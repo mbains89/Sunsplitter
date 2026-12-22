@@ -455,6 +455,14 @@ function realmChecks() {
   B.browser.localStorage.setItem(live, newerBuildSave(store.get(live)));
   store.deliver(A);
   expect(titleSays().includes("can't be read by this version"), `${label}: a save this version can't read is not named ("${titleSays()}")`);
+  // SUN-TITLE-MIDSAVE-02: B is replacing that unreadable save. Its new save is staged, live is not written yet.
+  B.browser.localStorage.setItem(staging, B.evaluate("JSON.stringify(snapshotState())"));
+  A.evaluate(`flashSaveStatus(${JSON.stringify(CHANGED(1))}, true, true)`);
+  store.deliver(A);
+  expect(A.evaluate("hasSave(1)") === false && titleSays() === CHANGED(1), `${label}: while an unreadable save is being replaced the title says "${titleSays()}"`);
+  B.browser.localStorage.removeItem(staging);
+  store.deliver(A);
+  expect(titleSays().includes("can't be read by this version"), `${label}: the save was not replaced after all, and the title does not say it can't be read ("${titleSays()}")`);
 }
 
 // One tab alone, real saves: 200 seeded choices (across runs: an ending starts the next the way Play
