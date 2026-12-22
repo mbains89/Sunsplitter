@@ -68,11 +68,19 @@
     <div class="menu-panel">
       <div class="menu-top">
         <h2 id="menu-heading">Menu</h2>
+        <button id="backlog-back" type="button" class="btn hidden" onclick="closeBacklogView()">Back to Menu</button>
         <button id="menu-close" type="button" class="btn" onclick="closeMenuSheet()">Back to the scene</button>
       </div>
-      <div class="menu-body">
-        <!-- SUN-BACKLOG-VIEW-01 (T5) puts the Backlog button here and its view inside this dialog. Empty until then. -->
-        <div id="menu-backlog" class="menu-group hidden"></div>
+      <!-- SUN-BACKLOG-VIEW-01 (L-062): the Backlog, a second view inside this one dialog. Filled when it opens. -->
+      <div id="backlog-view" class="hidden">
+        <p id="backlog-note" class="menu-chip hidden"></p>
+        <ol id="backlog-list" class="scene-text" role="list"></ol>
+      </div>
+      <div id="menu-body" class="menu-body">
+        <div id="menu-backlog" class="menu-group">
+          <button id="menu-backlog-open" type="button" class="btn" onclick="openBacklogView()" aria-describedby="menu-backlog-chip">Backlog</button>
+          <p id="menu-backlog-chip" class="menu-chip">Read back what was said and what you ordered this run</p>
+        </div>
         <div class="menu-group" role="group" aria-labelledby="menu-run-heading">
           <h3 id="menu-run-heading" class="menu-group-heading">This run</h3>
           <div class="menu-run-actions">
@@ -482,6 +490,8 @@
 <script src="src/scenes-53.js"></script>
 <script src="src/scenes-54.js"></script>
 <script src="src/scenes-55.js"></script>
+<script src="src/scenes-56.js"></script>
+<script src="src/scenes-57.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>
