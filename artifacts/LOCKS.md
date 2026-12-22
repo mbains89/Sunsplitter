@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `13b8eebccd5518e99de3c2719746e71421f1c38757d0ac01a273e45feed8a2a4`
+**Roadmap source SHA-256:** `e052debeb517ee2aef000947e0b56916a74731c16d0a64dcccf7854912531d47`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -135,6 +135,14 @@ Manraj ruled this on 2026-11-25 in the Orchestrator lead chat. Asked which batch
 | L-062 | LOCKED | Text backlog: a per-run, read-only record of the text shown and the orders given. It is kept beside its slot's save, in its own key, and bound to that save. Scenes, endings and saves never read it. Reply lines appear in it as history; L-057 still governs the live screen. It is cleared with the save and not exported. In-run only in Wave 2 | ROADMAP §14A Wave 2; §16 | 2026-11-25 | Manraj | `71c90450a68a914bea2047f22ffa5fe87f6f9b08` |
 
 The same answer settles two readings of existing locks, recorded in ROADMAP §14A Wave 2 and not as new rows. L-052 covers exactly the slot storage keys listed there. L-054's namespace holds a per-run trail of hard-call scene ids, which feeds only the memory board.
+
+## Ruled (2026-12-22)
+
+On 2026-12-22 Claude asked Manraj whether it could make the calls he had not ruled on in the open story questions, "with each one listed for you to reverse", and he answered "2 yes". Claude made this call under that answer. It is one of seven, listed in STATUS decision 37; the other six are story and art calls that need no lock. It mints no version paint and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-061 | LOCKED | Hub return key: one per-run flag, `hub_elias_hour`, written by the post-vault corridor's offer of Elias's hour and read only by that corridor's text. Narrower than the visit counter first proposed | ROADMAP §2 architecture | 2026-12-22 | Claude, delegated by Manraj | `PENDING_SHA` |
 
 ## Held, deferred, rejected, and limited
 
