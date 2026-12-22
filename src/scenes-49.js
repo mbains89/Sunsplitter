@@ -8,13 +8,17 @@ registerScenes({
     onEnter: () => {
       state.flags.junctionChoice = "mira";
       state.flags.mira_fault_known = true;
-      remember("was told about the weld behind junction seventeen");
+      remember("Mira told you about the weld behind junction seventeen.");
     },
     get text() {
       let t = `Junction seventeen, deck two. The access panel is already off, her worklight clipped to her collar, and the hour smells of hot flux and cold metal — solder smoke curling up through the lamp beam, unhurried, the first smoke on this ship in weeks that doesn't mean anything. She works the iron with the hand that still reads temperature. The other one she uses for holding things now. She doesn't mention it, so neither do you.\n\n`;
       t += `"The weld behind this panel. I rebuilt it in the dark during the crisis with forty percent of the correct filler and one hundred percent of the available time. Sixty percent it holds to landfall, error of ten either side. Sixty is not a number I log. A number without a root cause is a rumor in a uniform."\n\n`;
       t += `She hands you the worklight so you'll look where she's looking. "Nobody else knows the panel comes off in one move. Now two people do. You're the only redundancy I've got that isn't made of the same alloy as me. If it lets go, you'll know what's behind the alarm before the alarm does."`;
       if (state.romance.mira) {
+        // SUN-ROMANCE-ARC-02 (L-050): the answer she filed at the board is still open. Text only.
+        if (state.flags.mira_root_cause === "you") t += `\n\n"The fault I filed at the phase board is still open. No corrective action found. I have stopped looking for one."`;
+        else if (state.flags.mira_root_cause === "both") t += `\n\n"The variance from the phase board is still posted. Nobody has resolved it. I did not expect anyone to."`;
+        else if (state.flags.mira_root_cause === "drive") t += `\n\n"The sixty I logged at the phase board had a root cause. You gave it. That is the difference."`;
         t += `\n\n"Your pulse is down eight from the hatch. Mine isn't. Noted for the record. Stay while I close this up, or don't — but decide before I re-solder, I only heat this once."`;
       }
       const close = closingPartnerLine();
@@ -23,11 +27,12 @@ registerScenes({
     },
     get choices() {
       const c = [
-        { text: "Keep it between the two of you.", next: "faction_split" },
-        { text: "Order it into the log anyway.", next: "faction_split", effects: { cohesion: -1 } }
+        // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
+        { text: "Keep it between the two of you.", next: afterHour("mira") },
+        { text: "Order it into the log anyway.", next: afterHour("mira"), effects: { cohesion: -1 } }
       ];
       if (state.romance.mira) {
-        c.push({ text: "Stay while she closes it up.", next: "faction_split" });
+        c.push({ text: "Stay while she closes it up.", next: afterHour("mira") });
       }
       return c;
     }
@@ -53,7 +58,7 @@ registerScenes({
       }
       // MAKE iff promises.tomas absent
       if (!state.promises.tomas) {
-        t += `He tastes the soil first, bare-handed, the way he does, and then looks at you the way he doesn't. "I want six words, said where I can hear them. If the vault and the living need the same mercy, the living get it. That's the whole ask. Words are cheap tonight. That's exactly when they're worth taking."`;
+        t += `${state.flags.trays_dead ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask. Words are cheap tonight. That's exactly when they're worth taking."`;
       } else {
         // BREAK-ASK or FLOOR
         const made = [];
@@ -76,20 +81,21 @@ registerScenes({
     get choices() {
       if (!state.promises.tomas) {
         return [
-          { text: "Say the six words.", next: "offshift_tomas_r", flag: { prom_tomas: true } },
+          { text: "Say the sentence.", next: "offshift_tomas_r", flag: { prom_tomas: true } },
           { text: "Refuse the words.", next: "offshift_tomas_r" }
         ];
       }
       const made = ["lena", "sela", "elias", "mira"].some(p => state.promises[p] === "made" && isAlive(p));
+      // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
       if (made) {
         return [
-          { text: "Agree to weigh it in daylight.", next: "faction_split" },
-          { text: "Tell him a promise is a promise.", next: "faction_split" }
+          { text: "Agree to weigh it in daylight.", next: afterHour("tomas") },
+          { text: "Tell him a promise is a promise.", next: afterHour("tomas") }
         ];
       }
       return [
-        { text: "Eat with him.", next: "faction_split" },
-        { text: "Take yours and go.", next: "faction_split" }
+        { text: "Eat with him.", next: afterHour("tomas") },
+        { text: "Take yours and go.", next: afterHour("tomas") }
       ];
     }
   },
@@ -117,7 +123,7 @@ registerScenes({
       if (close) t += `\n\n` + close;
       return t;
     },
-    choices: [ { text: "Finish the meal.", next: "faction_split" } ]
+    get choices() { return [ { text: "Finish the meal.", next: afterHour("tomas") } ]; }
   },
 
 });

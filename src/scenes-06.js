@@ -20,14 +20,11 @@ registerScenes({
     },
     get text() {
       const shape = ideologyShape();
-      let t = `The quiet after the vault voice does not last.\n\n`;
-      t += `Two kinds of work are waiting. One lives in the numbers — drive, trajectory, the restart package that still draws power in the cold. The other lives in the warm sections — air, food, the people who still argue in the corridors.\n\n`;
+      let t = `Two kinds of work are waiting. One lives in the numbers — drive, trajectory, the restart package that still draws power in the cold. The other lives in the warm sections — air, food, the people who still argue in the corridors.\n\n`;
       if (shape === "future") t += `You have already leaned toward the future. The ship has noticed.\n\n`;
       else if (shape === "living") t += `You have already leaned toward the living. The ship has noticed.\n\n`;
       else t += `You have not yet forced the ship to choose a single language.\n\n`;
-      t += `Leadership is a separate question from ideology. You can hold hard rules and still protect the living. You can speak softly and still feed the vault. The next stretch of the voyage will not let you pretend those are the same choice.\n\n`;
-      t += `Embryo viability, hull, and cohesion will all be asked to pay. The board already knows which meters are soft.\n\n`;
-      t += `Where do you put your weight?`;
+      t += `You can hold hard rules and still protect the living. You can speak softly and still feed the vault.`;
       return t;
     },
     get choices() {
@@ -62,15 +59,15 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Cannibalize habitation relays. Get the drive to answer, even partially.", next: "arc_future_2", effects: { integrity: 6, cohesion: -6, supplies: -3 }, lean: { future: 3 }, affinity: { mira: 6, elias: 6, lena: -4 }, trust: { mira: 4, elias: 5, lena: -4 } },
-        { text: "Leave habitation alone. Find another path that does not steal breath.", next: "arc_future_2", effects: { cohesion: 4, integrity: -2, supplies: -5 }, lean: { living: 2 }, affinity: { lena: 5, mira: 2 }, requires: { supplies: { min: 10 } } }
+        { text: "Cannibalize habitation relays. Get the drive to answer, even partially.", next: "arc_future_2", effects: { integrity: 6, cohesion: -6, supplies: -3 }, lean: { future: 3 }, affinity: { mira: 6, elias: 6, lena: -4 }, trust: { mira: 4, elias: 5, lena: -4 }, reply: [{ who: "mira", text: `Mira pulls the habitation relays herself and labels each one with the corridor it used to keep warm. The drive controller answers on the fourth attempt: a handshake, a pressure rise in the feed lines, then quiet. "Partial," she reports. "Feed pressure at eleven percent of nominal. Yesterday it was zero."` }, { who: "lena", text: `In medical, Lena adds two blankets to the ward inventory and one line to her chart: ambient temperature, falling.` }] },
+        { text: "Leave habitation alone. Find another path that does not steal breath.", next: "arc_future_2", effects: { cohesion: 4, integrity: -2, supplies: -5 }, lean: { living: 2 }, affinity: { lena: 5, mira: 2 }, requires: { supplies: { min: 10 } }, reply: [{ who: "mira", text: `"Then I route around it," Mira says, and does: eleven hours, two burned fingers, a relay path through the empty Deck 2 berths. The drive still will not carry a colony burn. The corridors stay warm.` }] }
       ];
       const enabled = routes.some(choice =>
         (!choice.requires || meetsRequirements(choice.requires)) &&
         (!choice.effects || canAffordEffects(choice.effects))
       );
       if (!enabled) {
-        routes.push({ text: "Stop the work. Carry the failed restart forward.", next: "arc_future_2" });
+        routes.push({ text: "Stop the work. Carry the failed restart forward.", next: "arc_future_2", reply: [{ who: "mira", text: `Mira powers the schematic down screen by screen. "Restart failed," she logs. "Cause: no parts. Not: no will." She leaves the last screen on.` }] });
       }
       return routes;
     }
@@ -87,31 +84,34 @@ registerScenes({
         t += `He scrolls. Names of genetic lines. A mission profile that still assumes a destination with a sky.\n\n`;
         t += `"I can lock the vault into conservation mode. Habitation takes the brownouts — cold corridors, tighter rations, people noticing who the package ranks above. Or we keep the brownouts off the living and accept a permanent bleed in the cylinders. The ceiling does not recover."\n\n`;
       } else {
-        t += `The vault hatch is unmanned. The board still reports: embryo viability ${emb}%, power draw not. Conservation mode or permanent slow bleed. The numbers do not soften without him.\n\n`;
+        // SUN-MYTH-WORDING-01: Jiro is unrecovered whenever this scene plays (mid-A; he is recovered at
+        // act3_reckoning_cut), so this branch is the one that renders; "without him" pointed at a man the
+        // player has not met. Reassigning the briefing above is STATUS decision 5, Manraj's call.
+        t += `The vault hatch is unmanned. The board still reports: embryo viability ${emb}%, power draw not. Conservation mode or permanent slow bleed. The numbers do not soften.\n\n`;
       }
       if (emb < 70) {
         t += `The count is already wounded. Full conservation will only hold what is left; it will not restore what was spent.\n\n`;
       }
       if (isAlive("elias") && state.flags.leadership === "together") {
-        t += `Elias: "Soft leadership does not change thermodynamics. It only changes who gets blamed for the brownouts."`;
+        t += `"Soft leadership does not change thermodynamics," Elias says. "It changes who gets blamed for the brownouts."`;
       } else if (isAlive("elias")) {
         t += `Elias does not bother to argue. He is already counting which brownouts he can enforce and which people will notice.`;
       } else if (isAlive("lena")) {
-        t += `Lena, if she is near: "Every brownout is a medical problem I will have to solve with fewer supplies."`;
+        t += `Lena does not look up from the chart. "Every brownout is a medical problem I will solve with fewer supplies. Log that as a prognosis, not a complaint."`;
       }
       return t;
     },
     get choices() {
       const routes = [
-        { text: "Lock conservation mode. Habitation takes the brownouts.", next: "arc_future_3", effects: { embryos: 5, cohesion: -9, integrity: -4, supplies: -3 }, lean: { future: 4 }, affinity: { jiro: 8, elias: 6, tomas: -8, lena: -4 }, trust: { jiro: 6, tomas: -6 }, requires: { embryos: { min: 55 } } },
-        { text: "Refuse the brownouts. Accept the permanent vault bleed.", next: "arc_future_3", effects: { embryos: -10, cohesion: 6, supplies: -2 }, lean: { living: 3 }, affinity: { tomas: 7, lena: 5, jiro: -6 }, flag: { embryo_ceiling: "lowered" } }
+        { text: "Lock conservation mode. Habitation takes the brownouts.", next: "arc_future_3", effects: { embryos: 5, cohesion: -9, integrity: -4, supplies: -3 }, lean: { future: 4 }, affinity: { jiro: 8, elias: 6, tomas: -8, lena: -4 }, trust: { jiro: 6, tomas: -6 }, requires: { embryos: { min: 55 } }, reply: [{ who: "elias", text: `By the next watch the corridors are cold enough to see breath. Elias walks them with the enforcement list and finds he does not need it.` }, { who: "lena", text: `Lena logs the first chilblains as "conservation mode, side effect" and underlines it twice.` }] },
+        { text: "Refuse the brownouts. Accept the permanent vault bleed.", next: "arc_future_3", effects: { embryos: -10, cohesion: 6, supplies: -2 }, lean: { living: 3 }, affinity: { tomas: 7, lena: 5, jiro: -6 }, flag: { embryo_ceiling: "lowered" }, reply: [`The corridors stay warm. In the vault, the viability figure gives up a point, and then another, where nobody has to watch it.`, { who: "sela", text: `Sela watches it anyway. At yellow she says the number out loud, once, and does not explain.` }] }
       ];
       const enabled = routes.some(choice =>
         (!choice.requires || meetsRequirements(choice.requires)) &&
         (!choice.effects || canAffordEffects(choice.effects))
       );
       if (!enabled) {
-        routes.push({ text: "There are no parts left. Let the vault bleed and record the lower ceiling.", next: "arc_future_3", flag: { embryo_ceiling: "lowered" }, lean: { living: 2 } });
+        routes.push({ text: "There are no parts left. Let the vault bleed and record the lower ceiling.", next: "arc_future_3", flag: { embryo_ceiling: "lowered" }, lean: { living: 2 }, reply: [`The lower ceiling goes on the board. Nobody signs under it.`] });
       }
       return routes;
     }

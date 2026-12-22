@@ -23,20 +23,32 @@ registerScenes({
       if (isAlive("lena")) state.flags.clock_known = true;
     },
     text: () => {
+      // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
+      // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
+      const sweep = state.flags.planet ? ` The first sweep's fourteen months was a figure at the old thrust.` : ``;
       let t = `Jiro briefs standing, charts spread, voice steadier than his hands.
 
-"Position: confirmed to inside forty kilometers. Arrival window: opens day one hundred eighty-one, closes day one hundred eighty-four. Insertion: one corridor, one pass. That's what the burn bought, and that's what it cost.`;
+"Position: confirmed to inside forty kilometers. Arrival window: opens day one hundred eighty-one, closes day one hundred eighty-four, counted from the breach. Insertion: one corridor, one pass. That's what the burn bought, and that's what it cost.${sweep}`;
       if (state.flags.margin_spent_extra) {
         t += ` The cycle we waited narrowed the corridor further. Still one pass. Thinner.`;
       }
       t += `"`;
-      t += `\n\nThe room is quiet in a new way. For months every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
+      // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered
+      // the ship through it, so final_choice's "no destination" and its rogue-planet option read true.
+      if (state.flags.planet === "deferred") {
+        t += `\n\nNobody asks where. Everyone already knows: the rogue planet from the first sweep, the one you told to wait. Now it has a window. Going through it is still an order, and nobody has given that one.`;
+      } else if (state.flags.planet !== "committed") {
+        t += `\n\nNobody asks where. The charts answer anyway: one body inside the corridor, a rogue planet, starless, ice over rock. A window is a fact. Going through it is an order, and nobody has given that one.`;
+      }
+      t += `\n\nThe room is quiet in a new way. For weeks every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
       if (isAlive("lena")) {
         t += `\n\nLena breaks it, because of course she does. "He did my math while he was at it. I asked — don't make faces. Ninety to a hundred twenty cycles, and he refused to give me the kind number. First honest prognosis I've had that I didn't write myself."
 
 "Insufficient data would have been a lie," Jiro says. "You had sufficient data."
 
 Day one hundred eighty-one is on the board behind him. Nobody does the subtraction out loud.`;
+        // SUN-CALLBACKS-01: the first order on her chart, cited by the one who charted it. Text only.
+        if (state.flags.rourke === "stopped") t += `\n\nLena, to the board: "Rourke's chart still reads: treatment stopped, by order. I have not amended it. The prognosis under it was mine, and it was correct. Both entries stand."`;
       }
       if (isAlive("sela")) {
         t += `\n\n"We have traded a comfortable fog for an exact horizon," Sela says. "I prefer the horizon. I understand if others do not. They should say so to the horizon, not to Jiro."`;
@@ -51,7 +63,13 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name is not in the header."`,
+    text: () => {
+      let t = `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name is not in the header."`;
+      // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
+      const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
+      if (first) t += `\n\nHe turns one chart over before he goes on. "${first.name}: final position logged. Error bar zero. The one fix aboard I can certify to the centimeter. I keep the dead where they are."`;
+      return t;
+    },
     choices: [
       { text: "Then ask. Out loud. Now.", next: "observation_nightshift_ask", alive: "jiro" },
       { text: "Let it lie.", next: "observation_nightshift_leave", alive: "jiro" }
@@ -61,7 +79,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `"Not tonight. Position I can give you to the meter. Cause is not my column."\n\nA beat.\n\n"Not tonight."`,
+    text: `"Not tonight. Position I can give you inside forty kilometers. Cause is not my column."\n\nA beat.\n\n"Not tonight."`,
     choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
   },
 
@@ -77,7 +95,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   // ═══════════════════════════════════════════════════════════
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════
-  // SCENE_IDS: hold_bolts, hold_bolts_again, hold_bolts_silent
+  // SCENE_IDS: hold_bolts (hold_bolts_again/_silent folded into its replies, SUN-DIET-REPLY-FOLD-01)
   // VERSION: 0.29        TICKET: Cascade Allusive 3/6
   // PACKAGE: The Bolts
   // SPINE: adjacent after act3_vault_face / act3_vault_face_read;
@@ -92,7 +110,6 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
 
   act3_vault_face: {
     image: "images/vault.jpg",
-    onEnter: () => { state.flags.vault_face = true; },
     text: () => {
       let t = `Third watch. You take the long way back. Two decks up the annex still smells of soil; down here the vault is odorless, and a light is on that shouldn't be.`;
       if (isAlive("sela")) {
@@ -148,24 +165,13 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
     image: "images/vault.jpg",
     onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
     text: `Tomas is torquing the vault's deck bolts. They do not need it. He does it anyway, on a schedule only he keeps.\n\n"I bolted this down myself. Mass margin said the vault or the second printer. The vault does not eat. We do."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody signed that trade, and it was me."`,
+    // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
-      { text: "You'd sign it again?", next: "hold_bolts_again", alive: "tomas" },
-      { text: "Say nothing.", next: "hold_bolts_silent", alive: "tomas" }
+      { text: "You'd sign it again?", next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You will get a cleaner answer, and it will be worth less."` }] },
+      { text: "Say nothing.", next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."` }] }
     ]
-  },
-
-  hold_bolts_again: {
-    image: "images/vault.jpg",
-    onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
-    text: `"Ask me on a day the trays are full. You will get a cleaner answer, and it will be worth less."`,
-    choices: [ { text: "Return to the watch.", next: "act3_spine_next" } ]
-  },
-
-  hold_bolts_silent: {
-    image: "images/vault.jpg",
-    onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
-    text: `"Check the torque yourself if you want. The bolts hold. That was never the question."`,
-    choices: [ { text: "Return to the watch.", next: "act3_spine_next" } ]
   },
 
   // Spine after vault face → Vess window (0.24) then tomas_break / pregnancy / faction

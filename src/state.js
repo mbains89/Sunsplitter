@@ -14,6 +14,30 @@ const VERSION = "0.36";
 // Prefer state.recovered.vess over a separate vessAboard alias.
 // 0.24.1 crisis-request cost flags: pursuit_*_cost, lena_regen, mira_memory_public, amara_vent_delayed
 // 0.25: state.dying is a map { [name]: causeString }; legacy scalar "lena" normalized on load.
+// L-050 (2026-11-05, Wave 1 romance arcs): lena_last_hour (boolean; written once by the
+//   lena_last_hour scene; read by the ending footer). One flag per arc end state, no meters.
+//   mira_root_cause ("drive" | "you" | "both"; written by the mira_root_cause answers; read by
+//   mira_root_cause_logged, offshift_mira and the ending footer).
+//   vess_item_two ("floor" | "chair"; written by the vess_item_two answers; read by
+//   vess_item_two_logged and the ending footer).
+//   amara_page ("open" | "closed" | "hers"; written by the amara_page answers; read by
+//   amara_page_reply and the ending footer).
+//   sela_amber ("meaning" | "sentence" | "silence"; written by the sela_past_amber answers; read by
+//   sela_past_amber_reply, the ending footer and the Yellow Circle text).
+// ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
+//   written by the Commander's answer, read by the pair's reply scene. No meters.
+//   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
+//   pair_seal ("bulkhead" | "names" | "both"; Elias and Tomas on the Deck 4 feedstock, from the hub).
+//   pair_burn ("finding" | "width" | "both"; Mira and Jiro on the reckoning burn, from the hub).
+//   pair_fix ("fix" | "track" | "both"; Jiro and Vess on whose position is truer, from the hub).
+// L-061 (2026-12-22): hub_elias_hour (true once Elias's hour is taken from the post-vault hub; written by
+//   that hub choice; read only by act3_spine_next's text, to tell a return from a first visit).
+// L-054 (2026-11-05; rulings 2026-11-25 D1(a) D2(a) D5(a) D6(a) D7(a) D10), cross-run ship memory:
+//   localStorage "sunsplitter_ship_memory_v1", owned by src/ship-memory.js. Its own namespace, one
+//   per browser: { v, runs, endings, lost, plates, forks { crisis, vault, tether, lethal, final },
+//   last, prints, trail } (trail = each save slot's in-progress hard-call scene ids, keyed "1"-"3";
+//   SUN-SAVED-RUNS-01). Not run state: never in `state`,
+//   snapshotState, saves or the export, and no scene or rule reads it. Not `state.memories`.
 
 function freshState() {
   return {
@@ -63,7 +87,7 @@ const crew = {
   lena:   { name: "Dr. Lena Voss", first: "Lena", role: "Medical", bio: "Former trauma surgeon from the orbital hospitals. Lost her entire staff during the evacuation. Attractive, sharp, exhausted. The living come first until the math forces her hand." },
   elias:  { name: "Elias Kane", first: "Elias", role: "Security", bio: "Ex-corporate security. Believes soft leadership is a luxury the dead cannot afford. Tall, scarred, magnetic. The mission outranks comfort." },
   mira:   { name: "Mira Solis", first: "Mira", role: "Engineer", bio: "Drive systems specialist. Still believes the ship can be saved if she is given enough time and parts. Intense, brilliant, hungry for connection. Torn between systems and people." },
-  tomas:  { name: "Brother Tomas", first: "Tomas", role: "None", bio: "Hospital chaplain turned refugee. Carries no rank and no weapons, only presence. Quiet intensity under the calm. Keeps the human cost on the ledger." },
+  tomas:  { name: "Brother Tomas", first: "Tomas", role: "None", bio: "Hospital chaplain before the pads; a grower now, who kept the agri-annex alive alone. Carries no rank and no weapons, only presence. Quiet intensity under the calm. Keeps the human cost on the ledger." },
   amara:  { name: "Amara Vale", first: "Amara", role: "Hydroponics", bio: "Grew food for three habitats before the fall. Still carries the house key from her home in Lagos. Grounded, sensual, grieving. Living things are not a luxury." },
   jiro:   { name: "Jiro Okada", first: "Jiro", role: "Navigation", bio: "Navigator who plotted the escape trajectory. Speaks little. Watches everything. Reserved, precise, carrying quiet grief. The numbers are the only honest language left." },
   sela:   { name: "Sela", first: "Sela", role: "None", bio: "Twenty years old. Draws yellow circles that look like suns. Speaks carefully and precisely when she chooses to — refusal as much as grief. Quiet, watchful, present. Wants a world that is still warm." },
@@ -103,7 +127,11 @@ const sceneImages = {
   bond_jiro:        "images/bond_jiro.jpg",
   competence_watch: "images/competence_watch.jpg",
   crew_walk:       "images/corridor_pressure_4.jpg",
-  lead_prompt:     "images/lead_prompt.jpg",
+  // SUN-ART-RULINGS-01 (Decision 30, ruled 2026-11-25): the old lead_prompt plate showed a full face
+  // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
+  // audited empty, damaged blister instead of the wreck, because lead_together resolves to the wreck
+  // on fresh-run state and the same plate showed twice in a row (Muse, 66 of 200 runs).
+  lead_prompt:     "images/observation_bridge_alt_2.jpg",
   lead_together:   'images/lead_together.jpg',
   lead_hard:       "images/corridor_pressure_1.jpg",
   lead_watch:      "images/corridor_pressure_2.jpg",
@@ -130,7 +158,7 @@ const sceneImages = {
   arc_future_1:     "images/power_stress_2.jpg",
   arc_future_2:     'images/arc_future_2.jpg',
   arc_future_3:     "images/arc_future_3.jpg",
-  arc_future_4:     "images/abandoned_section.jpg",
+  arc_future_4:     "images/power_stress_1.jpg",
   arc_living_1:     "images/hydroponics.jpg",
   arc_living_2:     "images/sela_ritual.jpg",
   arc_living_3:     'images/arc_living_3.jpg',
@@ -203,14 +231,13 @@ const sceneImages = {
   act3_lethal_elias_sealant: "images/work_elias.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
   vess_signal:          "images/vess_signal.jpg",
-  vess_cost:            'images/vess_cost.jpg',
+  // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.
   vess_boarding:        "images/vess_boarding.jpg",
   vess_offer:           "images/vess_offer.jpg",
   vess_transmission:    'images/vess_transmission.jpg',
   vess_intimate:        "images/vess_intimate.jpg",
   ship_interrupt:   "images/ship_interrupt.jpg",
   ship_interrupt_resolve: "images/ship_interrupt_resolve.jpg",
-  ship_memory_payoff: "images/bulkhead.jpg",
   sun_payoff:       "images/sun_payoff.jpg",
   boarding_stories: "images/corridor.jpg",
   patch_fails:      "images/vent.jpg",
@@ -272,8 +299,6 @@ const sceneImages = {
   prom_price: "images/prom_price.jpg",
   prom_price_keep: "images/prom_price_keep.jpg",
   prom_price_break: "images/prom_price_break.jpg",
-  breath_word_given: "images/breath_word_given.jpg",
-  breath_word_refused: "images/breath_word_refused.jpg",
   breath_racks: "images/breath_racks.jpg",
   custody_onset: "images/custody_onset.jpg",
   custody_thaw: "images/custody_thaw.jpg",
@@ -351,10 +376,54 @@ function hasMark(who, tag) {
   return !!cur[tag];
 }
 
+// SUN-RECAP-HONESTY-01: "Something private still sits with you" cites only memories of a private
+// hour, a private word or a private promise; logged orders and public acts never print there. Matched
+// by the opening words of each remember() text below, so a reworded memory drops out rather than leaks.
+const PRIVATE_MEMORY_OPENINGS = [
+  "You and Lena had sex", "You and Mira had sex", "You and Amara claimed the hydroponics bay",
+  // SUN-HONESTY-LINES-01: the two openings these memories had until then, for saves that hold them.
+  "You and Lena crossed a line", "You and Mira crossed a line",
+  "Sela chose you without an audience", "You shared the hydroponics bay with Amara and Tomas",
+  "Shared the last long-range window and a private hour with Vess", "The ship interrupted a private hour",
+  "Lena came back while her clock", "Sela chose a second series under a private vow",
+  "Sela said refusal is half", "Sela called the Earth sunrise panels", "Amara put a living leaf",
+  "Elias named the cost of your seat", "Tomas told you he was running out", "You held Rourke's hand",
+  "You kept one name from a locker list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
+  "Tomas dealt cards", "Tomas said he refuses to call", "Jiro let you into the dull half", "Jiro said if command went silent",
+  "You promised ", "If the vault and the living need the same mercy",
+  "You took Lena's succession notes", "You counted Lena's cabinet", "Elias surrendered his off-log contingency",
+  "Mira told you about the weld", "Amara offered absolution", "Amara withheld absolution",
+  "You took the course numbers privately", "You attended the ritual performed for one person",
+  "You heard the beacon Vess was holding", "Vess brought you the beacon alone", "You kept the orphan beacon between the two of you",
+  "Elias said she was what the job was for"
+];
+function isPrivateMemory(text) {
+  const t = String(text || "");
+  return PRIVATE_MEMORY_OPENINGS.some(opening => t.startsWith(opening));
+}
+
+// The newest private memory, as a sentence, or null. `skip` drops a memory the caller must not cite.
+function lastPrivateMemory(skip) {
+  const memories = Array.isArray(state.memories) ? state.memories : [];
+  for (let i = memories.length - 1; i >= 0; i--) {
+    const memory = String(memories[i]);
+    if (!isPrivateMemory(memory) || (skip && skip(memory))) continue;
+    return /[.!?]$/.test(memory) ? memory : memory + ".";
+  }
+  return null;
+}
+
 function remember(text) {
   if (!text) return;
   if (state.memories.includes(text)) return;
-  if (state.memories.length < 12) state.memories.push(text);
+  // SUN-RECAP-HONESTY-01: the list stays at 12 (the save import cap), but a private memory is never
+  // crowded out by logged orders: it takes the place of the oldest non-private one, else the oldest.
+  if (state.memories.length >= 12) {
+    if (!isPrivateMemory(text)) return;
+    const drop = state.memories.findIndex(memory => !isPrivateMemory(memory));
+    state.memories.splice(drop < 0 ? 0 : drop, 1);
+  }
+  state.memories.push(text);
 }
 
 function lean(side, amount) {
@@ -414,7 +483,9 @@ function favoritism() {
   return null;
 }
 
-function namedDead() {
+// SUN-HONESTY-LINES-01 (item 31, decision 21): the endings list names only, `namedDead({ causes:
+// false })`; a death's cause prints once, in What Remains. reckon_summary keeps its causes.
+function namedDead({ causes = true } = {}) {
   // Dedup by crew key so the same death is never listed twice
   const seen = new Set();
   const out = [];
@@ -422,10 +493,89 @@ function namedDead() {
     if (seen.has(k)) continue;
     seen.add(k);
     const name = crew[k] ? crew[k].name : k;
-    const cause = state.deathCause && state.deathCause[k];
+    const cause = causes && state.deathCause && state.deathCause[k];
     out.push(cause ? `${name} (${cause})` : name);
   }
   return out;
+}
+
+// SUN-HONESTY-LINES-01 (item 33): what the crew board and sheet print after "Condition: Alive".
+// state.dying holds the cause a death will be logged with (Lena's is written at aftermath); while
+// she lives the board says how she lives, not how she will die. A death prints its logged cause.
+const LIVING_CLOCK_CONDITION = { lena: "on a clock she charted herself" };
+function crewConditionNote(key) {
+  if (!isAlive(key)) return (state.deathCause && state.deathCause[key]) || "gone";
+  if (!(state.dying && state.dying[key])) return "";
+  return LIVING_CLOCK_CONDITION[key] || "";
+}
+
+// SUN-CREW-MARK-WORDS-01 (decision 35, item 34): the crew board's words for state.marks, which
+// #565 stopped printing as raw tags. Each inner list is one thread of the run; the first tag
+// present prints its sentence, in What Remains' order (crewEpilogues). Many sentences are that
+// paragraph's own. A tag with no entry here prints nothing, so no raw tag reaches the board.
+const CREW_MARK_WORDS = {
+  lena: [
+    [["watched_vent", "She watched you vent the lower ring."]],
+    [["dying_held", "She said the sex did not change the math, and that she was glad it happened."],
+      ["held_only", "You stayed present without the rest."],
+      ["declined", "She offered; you stepped back."]],
+    [["pursuit_declined", "She asked a second time; you would not spend the last dose."]]
+  ],
+  elias: [
+    [["approved_vent", "He approved the vent."]],
+    [["bonded", "You sat with him over a drink that was never ship-issue."],
+      ["bond_skipped", "You left his drink untouched."]]
+  ],
+  mira: [
+    [["watched_stop", "She looked away when you ordered Rourke's treatment stopped."]],
+    [["people_first", "At the schematic you told her people come first."],
+      ["drive_first", "At the schematic you told her the ship comes first."]],
+    [["held_only", "You told her you cared, and that the chain of command came first that night."],
+      ["declined", "She offered the honest hour; you said not like this."]],
+    [["pursuit_declined", "She asked a second time; you would not make the record public."]]
+  ],
+  tomas: [
+    [["grief", "He grieved the lower ring."]],
+    [["bonded", "You sat in on his card game."],
+      ["bond_skipped", "You folded early; duty was waiting."]],
+    [["held", "He told you he was close to breaking; your answer let him hold."],
+      ["broke", "He told you he was close to breaking. You answered with the future; his calm came back all at once, and he did not argue."],
+      ["warned", "He told you he was close to breaking."]]
+  ],
+  amara: [
+    [["plants_matter", "She heard you say living things matter."],
+      ["math_first", "She heard you put the math first."]],
+    [["held_only", "You wanted her company without sex that night, and said so."],
+      ["declined", "She asked if you wanted her; you said no and kept the line clean."]],
+    [["privacy_left", "You left her and Tomas the hour they had claimed."],
+      ["interrupted", "You walked in on her and Tomas and asked them to stop."]],
+    [["pursuit_declined", "She asked a second time; you would not claim the vent delay."]]
+  ],
+  jiro: [
+    [["bonded", "You stayed with him at the star tracker."],
+      ["bond_skipped", "You left him the work."]]
+  ],
+  sela: [
+    [["spoken", "She spoke to you at her yellow circle."]],
+    [["held_only", "You sat with the ritual and made no further claim."],
+      ["declined", "She asked, in complete sentences; you did not take it further."]],
+    [["pursuit_declined", "She asked a second time; you refused the vault vow."]]
+  ],
+  vess: [
+    [["accepted", "She offered the attempt and you accepted; power stayed hers."],
+      ["declined", "She offered the attempt once; you declined, and she did not ask again."]]
+  ]
+};
+function crewMarkWords(key) {
+  // Living only, as the board printed marks before #565. Reads state; writes nothing.
+  if (!isAlive(key) || !state.marks || !state.marks[key]) return "";
+  // A recorded romance is the board's Romance line, so the stay-or-step-back sentence yields to
+  // it, as the What Remains paragraph does.
+  const romance = !!(state.romance && (state.romance[key] || (key === "amara" && state.romance.amara_tomas)));
+  return (CREW_MARK_WORDS[key] || []).map(thread => {
+    const hit = thread.find(([tag]) => hasMark(key, tag) && !(romance && (tag === "held_only" || tag === "declined")));
+    return hit ? hit[1] : "";
+  }).filter(Boolean).join(" ");
 }
 
 function isRecovered(who) {
@@ -469,9 +619,20 @@ function visibleLivingCrewCount() {
 }
 
 
+// SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
+// ship interrupted). Read from existing romance/marks/flags only.
+function privateHourTaken() {
+  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
+    !!state.romance.amara_tomas || !!state.flags.ship_interrupt_fired;
+}
+
 function relationshipDebtors() {
   // Living crew who notice heavy favoritism / exclusive romance and cool off.
   // Not jealousy minigame — people measuring who gets private time.
+  // SUN-RECAP-HONESTY-01: nobody measures private hours that were never spent, and nobody whose
+  // own numbers say they are fine is listed: trust 60+ (above every starting trust) or affinity 30+
+  // (the ending's "still looks for you" bar). See the return below.
+  if (!privateHourTaken()) return [];
   const keys = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
   const fav = favoritism();
   const romanced = ["lena", "mira", "amara", "sela", "vess"].filter(k => state.romance[k]);
@@ -486,8 +647,9 @@ function relationshipDebtors() {
     if (favored && topAff - aff >= 18) debtors.push(k);
     else if (romanced.length >= 1 && aff < 22 && topAff >= 35) debtors.push(k);
   }
-  // Cap so debt stays readable
-  return debtors.slice(0, 4);
+  // Cap so debt stays readable. SUN-RECAP-HONESTY-01: then drop anyone whose own numbers say they
+  // are fine, so the list only ever loses names the old rule printed.
+  return debtors.slice(0, 4).filter(k => (state.trust[k] || 0) < 60 && (state.affinity[k] || 0) < 30 && k !== state.flags.junctionChoice && !hasMark(k, "held_only"));
 }
 
 // ═══ CONTENT-BLOCK DECLARATION ══════════════════════════════════
@@ -525,17 +687,20 @@ function whatRemainsDeathClause(key, cause) {
     case "vented with the lower ring":
       return `${name} died when the lower ring was vented`;
     case "vented at twenty":
-      return `${name} died when the lower ring vented at twenty`;
+      return `${name} died when the lower ring was vented; she was twenty`;
     case "resources diverted to the vault":
       return `${name} died after medical power was diverted to the vault`;
+    // SUN-BLEAK-ENDING-HONESTY-01: this cause is written only after the Commander kept the packs and
+    // power committed elsewhere at act3_lethal_lena_clock, so the clause names that order.
     case "kept working until the clock ran out":
-      return `${name} died after working until her clock ran out`;
+      return `${name} died finishing the watch, with the packs and power kept elsewhere`;
     case "refused the order and paid for it":
       return `${name} died after refusing the order`;
     case "went back for the living and did not return":
       return `${name} went back for the living and did not return`;
+    // SUN-BLEAK-ENDING-HONESTY-01: written only when the Commander sealed B-four with Elias inside.
     case "held the line":
-      return `${name} died holding the line`;
+      return `${name} died sealed into Station B-four`;
     case "would not leave the board":
       return `${name} died after refusing to leave the board`;
     case "finished the repair":
@@ -579,16 +744,16 @@ function whatRemainsCrisisFact() {
     split: "At the vault fault, both habitation and the restart package were degraded"
   };
   const breathClauses = {
-    racks: "The Breath They Cost ended with sterile filters and outer embryo racks stripped into the air loop",
-    trunks: "The Breath They Cost ended with crew clearing the contaminated scrubber trunks by hand",
-    garden: "The Breath They Cost ended with the hydroponics garden converted into a disposable scrubber",
-    blacksleep: "The Breath They Cost ended with the vulnerable in controlled black sleep while Lena managed the loop awake"
+    racks: "the biofilm ended with sterile filters and outer embryo racks stripped into the air loop",
+    trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
+    garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
+    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake"
   };
   const custodyClauses = {
-    possession: "Custody of Tomorrow ended with heat dumped through the inhabited ring while the vault stayed whole",
-    thawed: "Custody of Tomorrow ended with outer embryo racks thawed to absorb the heat",
-    severed: "Custody of Tomorrow ended with Mira severing the fused junction and carrying the cold-radiation injury",
-    shared: "Custody of Tomorrow ended with Sela holding the second physical key"
+    possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
+    thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
+    severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
+    shared: "the thermal-spine overload ended with Sela holding the second physical key"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];
@@ -600,9 +765,14 @@ function whatRemainsCrisisFact() {
     const custody = custodyClauses[state.flags.custody_answer];
     if (custody) clauses.push(custody);
   }
-  return clauses.length ? clauses.join("; ") + "." : null;
+  // SUN-RECAP-HONESTY-01: the crisis clauses name the event, not its package title.
+  if (!clauses.length) return null;
+  const line = clauses.join("; ") + ".";
+  return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
+// Only two promise tests kill: prom_vent_break (Amara's) and prom_line_break (Lena's). The victim's
+// death is always in state.dead, so whatRemainsDeathFacts() has already printed it with its cause.
 function whatRemainsPromiseCausedDeath(owner) {
   if (state.promises[owner] !== "broken") return false;
   const causes = Object.values(state.deathCause || {});
@@ -611,22 +781,40 @@ function whatRemainsPromiseCausedDeath(owner) {
   return false;
 }
 
+// SUN-TOMAS-PROMISE-LINE-01 (Myth read of #597): Tomas's promise as a crisis test settled it, or null.
+// An Off-Shift vow is "kept" by fiat with no test (offshift_tomas_r), so a kept result counts only
+// after a pre-crisis make: prom_make_tomas is reached only from bond_tomas, and every bond_tomas
+// answer marks Tomas "bonded" or "bond_skipped"; a run that vows at Off-Shift never has either mark.
+// "broken" is written only by the crisis tests (custody_after, breath_trunks). No new key.
+function tomasCrisisResult() {
+  const result = state.promises.tomas;
+  if (result === "broken") return state.crisisPath === "custody" || state.crisisPath === "breath" ? "broken" : null;
+  if (result === "kept") return hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") ? "kept" : null;
+  return null;
+}
+
 function whatRemainsPromiseLine(owner) {
   const result = state.promises[owner];
   if (result !== "kept" && result !== "broken") return null;
-  if (owner === "tomas" && state.crisisPath !== "custody") return null;
+  if (owner === "tomas" && !tomasCrisisResult()) return null;
+  // SUN-PROMISE-DEATH-ONCE-01 (decision 21): when the break killed someone, the death line above
+  // carries the death and its cause, so the promise line says only that the promise broke.
   const lines = {
     amara: {
       kept: "At the service-pocket test, the vent stayed shut until the reader came out breathing.",
-      broken: "At the service-pocket test, the pocket was vented while the reader was still breathing."
+      broken: "At the service-pocket test, the pocket was vented while the reader was still breathing.",
+      fatal: "At the service-pocket test, the vent did not stay shut."
     },
     tomas: {
-      kept: "At the custody test, the living received the shared mercy promised to Tomas.",
-      broken: "At the custody test, the inhabited ring paid to keep the vault as possession."
+      kept: "At the crisis, the living received the mercy promised to Tomas.",
+      broken: state.crisisPath === "breath"
+        ? "At the crisis, the outer embryo racks were spared while crew went into the trunks."
+        : "At the custody test, the inhabited ring paid to keep the vault as possession."
     },
     lena: {
       kept: "At the shared-line test, the medical line stayed with the other patient.",
-      broken: "At the shared-line test, the medical line moved to Lena and the other patient died."
+      broken: "At the shared-line test, the medical line moved to Lena and the other patient died.",
+      fatal: "At the shared-line test, the medical line did not stay with the other patient."
     },
     sela: {
       kept: "At the petition test, Sela was not made the price of the crew's fear.",
@@ -647,7 +835,9 @@ function whatRemainsPromiseLine(owner) {
     }
     return null;
   }
-  return lines[owner] ? lines[owner][result] : null;
+  if (!lines[owner]) return null;
+  if (lines[owner].fatal && whatRemainsPromiseCausedDeath(owner)) return lines[owner].fatal;
+  return lines[owner][result];
 }
 
 function whatRemainsPromiseFact() {
@@ -668,24 +858,27 @@ function whatRemainsPromiseFact() {
 }
 
 function whatRemainsRelationalFact() {
-  const partners = ROMANCEABLE.filter(key => state.romance[key]);
+  // SUN-RECAP-HONESTY-01: the shared night in the bay makes Amara and Tomas partners too.
+  const shared = !!state.romance.amara_tomas;
+  const partners = ["lena", "mira", "amara", "tomas", "sela", "vess"]
+    .filter(key => state.romance[key] || (shared && (key === "amara" || key === "tomas")));
   if (!partners.length) return null;
   const living = partners.filter(isAlive);
   const dead = partners.filter(key => !isAlive(key));
   const allNames = whatRemainsJoinNames(partners);
   if (partners.length === 1) {
-    if (living.length) return `A private line was crossed with ${allNames}; she was alive when the run ended.`;
-    return `A private line was crossed with ${allNames} before her death.`;
+    if (living.length) return `You had a romance with ${allNames}; she was alive when the run ended.`;
+    return `You had a romance with ${allNames} before her death.`;
   }
   if (!dead.length) {
     const subject = partners.length === 2 ? "both" : "all";
-    return `Private lines were crossed with ${allNames}; ${subject} were alive when the run ended.`;
+    return `You had romances with ${allNames}; ${subject} were alive when the run ended.`;
   }
-  if (!living.length) return `Private lines were crossed with ${allNames} before their deaths.`;
+  if (!living.length) return `You had romances with ${allNames} before their deaths.`;
   const livingNames = whatRemainsJoinNames(living);
   const deadNames = whatRemainsJoinNames(dead);
   const livingVerb = living.length === 1 ? "was" : "were";
-  return `Private lines were crossed with ${allNames}; ${livingNames} ${livingVerb} alive at the ending, and ${deadNames} had died.`;
+  return `You had romances with ${allNames}; ${livingNames} ${livingVerb} alive at the ending, and ${deadNames} had died.`;
 }
 
 function whatRemainsFacts() {
@@ -703,6 +896,232 @@ function whatRemainsFacts() {
   const relational = whatRemainsRelationalFact();
   if (relational && facts.length < 6) facts.push(relational);
   return facts.filter(Boolean).slice(0, 6);
+}
+
+// SUN-CREW-EPILOGUES-01 (ROADMAP §14A Wave 1, workstream 4): one paragraph per crew member, alive
+// or dead, in the What Remains screen under the 3–6 reflection lines (which stay as L-008 has them).
+// Every sentence is a fact of this run: a tested promise, a private line, a recorded answer. The
+// logged cause of death is printed once, in the reflection lines above; a dead crew member's
+// paragraph opens on the person, not the cause (decision 21, 2026-11-06). When a broken promise
+// killed someone, the holder's sentence says where the line or the vent went, not that the other
+// one died (SUN-PROMISE-DEATH-ONCE-01). Untested promises are never mentioned (L-024). The dead are
+// past tense only and never speak. Unrecovered crew were never aboard and get one sentence saying
+// so. Each paragraph is written in that character's own lens for the dead (CHARACTER_BIBLE "Dead:"
+// rules): Lena clinical fact plus one detail, Elias by what is covered, Mira by what was built and whether it holds,
+// Tomas by present habits, Amara by what was tended and who is owed, Jiro by a logged position,
+// Sela by names at yellow, Vess by registry order.
+function crewEpilogues() {
+  const f = state.flags;
+  const dead = (k) => state.dead.includes(k);
+  const cause = (k) => state.deathCause[k];
+  const gone = (k) => `${crew[k] ? crew[k].first : k} was dead when the run ended.`;
+  // SUN-ROMANCE-ENDINGS-REACH-01: a partner who stayed after the junction hour had the last one.
+  const lastHour = (k, her) => lastPrivateHour() === k ? ` The last private hour of the run was ${her}.` : "";
+  const rootCause = f.burn_unverified || f.margin_spent_extra;
+  const out = [];
+
+  // Rourke: the opening dead. SUN-BLEAK-ENDING-HONESTY-01 (decision 21): his death and its cause are
+  // the reflection line's; the paragraph opens on him, like the others, with his crew-sheet fact.
+  if (dead("rourke")) out.push(`Rourke was dead when the run ended. He had been docking crew, and knew the ship better than most; the rest of the crew learned it without him.`);
+
+  // Lena — a clinical fact and one detail.
+  {
+    let p;
+    if (dead("lena")) {
+      p = gone("lena");
+      if (cause("lena") === "kept working until the clock ran out") p += ` Every treatment entry was complete except the one under her own name; the last line in the active chart was an unfinished set of observations on someone else.`;
+    } else {
+      // SUN-BLEAK-ENDING-HONESTY-01: every living Lena gave her own prognosis at aftermath (not
+      // reversible; months, not years). The trauma circuit or the cradle bus keeps her functional
+      // and clears state.dying.lena, but reverses nothing, so the clock she charted still runs.
+      p = `Lena was alive when the run ended, on a clock she had charted herself.`;
+    }
+    // SUN-FLAG-PAYOFFS-01: the succession notes from offshift_lena (lena_notes).
+    if (f.lena_notes) p += dead("lena") ? ` Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.` : ` Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.`;
+    if (f.rourke === "stopped") p += ` Rourke's chart still reads treatment stopped, by order; the prognosis under it was hers, and she never amended either line.`;
+    else if (f.rourke === "tried") p += ` She worked on Rourke for forty-three minutes past her own call.`;
+    if (state.promises.lena === "kept") p += ` When the one line that holds a crashing patient was tested, it stayed with the other patient.`;
+    else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When the one line that holds a crashing patient was tested, it moved to her.` : ` When the one line that holds a crashing patient was tested, it moved to her, and the other patient died.`;
+    if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
+    else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
+    else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
+    if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    p += lastHour("lena", "hers");
+    out.push(p);
+  }
+
+  // Elias — by what he covers.
+  {
+    let p;
+    if (dead("elias")) p = `${gone("elias")} The corridors he covered have no one counting them.`;
+    else p = `Elias was still counting exits when the run ended.`;
+    // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
+    // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
+    // she is not. That holds because Sela's one death (vent, scenes-02) comes before the vault face;
+    // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
+    if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
+    if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
+    if (f.ship_memory === "proper_seal") p += ` He argued the Deck 4 seal and got it; the feedstock went into a proper patch.`;
+    else if (f.ship_memory === "open_wound") p += ` He argued the Deck 4 seal and lost it to the paste; the schematic kept the wound.`;
+    else if (f.ship_memory === "jury_rig") p += ` He argued the Deck 4 seal and got half of one.`;
+    if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
+    else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
+    else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
+    if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
+    else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    p += lastHour("elias", "his");
+    out.push(p);
+  }
+
+  // Mira — what she built and whether it holds.
+  {
+    let p;
+    if (dead("mira")) {
+      p = gone("mira");
+      if (cause("mira") === "finished the repair") p += ` The repair outlasted her.`;
+      else if (cause("mira") === "would not leave the board") p += ` The board was still hers when the bay sealed.`;
+      else p += f.patch === "failed" ? ` Deck 4 did not hold the final burn.` : ` What she rebuilt was still holding.`;
+    } else {
+      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold the final burn" : ", and what she rebuilt was still holding"}.`;
+    }
+    if (f.custody_answer === "severed") p += ` She cut the fused junction in the unpressurized skin and carried the cold after.`;
+    else if (f.changeorders === "logged") p += ` The change orders went in the log with the justification field blank.`;
+    else if (f.changeorders === "buried") p += ` The change orders stayed buried.`;
+    if (hasMark("mira", "drive_first")) p += ` At the board she held you to the answer you gave her at the schematic: the ship first.`;
+    else if (hasMark("mira", "people_first")) p += ` At the board she read your answer back: a person, and also the repair.`;
+    if (state.promises.mira === "kept") p += ` The binding to the dead's directives was refused, and the interlocks were cleared of their signatures.`;
+    else if (state.promises.mira === "broken") p += ` The ark was rebound to directives written by the dead; the ration boards recalculated under signatures eight years old.`;
+    if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
+    else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
+    else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
+    if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
+    else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    p += lastHour("mira", "hers");
+    out.push(p);
+  }
+
+  // Tomas — present habits.
+  if (!isRecovered("tomas")) {
+    out.push(`Tomas was never brought aboard.`);
+  } else {
+    let p;
+    if (dead("tomas")) p = `${gone("tomas")} ${f.trays_dead ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
+    else if (f.trays_dead) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
+    else p = `Tomas was alive when the run ended. He still tastes the soil bare-handed before planting; nobody comments.`;
+    if (f.trays_dead && f.tomas_scapegoated) p += ` The trays died in the rushed catch, and the room held him responsible.`;
+    else if (f.trays_dead && f.manifest_lie) p += ` The trays died in the rushed catch; the manifest logged what he ate as breach loss.`;
+    else if (f.trays_dead) p += ` The trays died in the rushed catch; the manifest told the truth about it.`;
+    else if (f.stores === "seize") p += ` The private stores were seized before he came aboard.`;
+    else if (f.stores === "vote") p += ` The stores were put to a vote he was not aboard for.`;
+    if (f.tomas === "living") p += ` When he asked, you told him the living come first, and he held.`;
+    else if (f.tomas === "future") p += ` When he asked, you told him the future is what justifies this; his calm came back all at once, and he did not argue.`;
+    else if (f.tomas === "hold") p += ` When he asked, you asked him to hold on a little longer, and he held.`;
+    const tomasTest = tomasCrisisResult();
+    if (tomasTest === "kept") p += ` At the crisis the living got the mercy; he counted the cost.`;
+    else if (tomasTest === "broken" && state.crisisPath === "custody") p += ` At the custody test the inhabited ring paid to keep the vault, and he counted who paid.`;
+    else if (tomasTest === "broken") p += ` At the crisis the outer embryo racks were spared while crew went into the trunks, and he counted who was sent.`;
+    else if (f.vault_sacrifice === "future") p += ` The vault had already been kept when the annex docked; he counted who in the habitation ring paid for it.`;
+    if (f.pair_triage === "count") p += ` Rourke went into his count by name.`;
+    else if (f.pair_seal === "names") p += ` The Deck 4 feedstock went on his slate under names.`;
+    else if (f.pair_grudge) p += ` He and Jiro settled the aft-trunk account without an apology.`;
+    p += lastHour("tomas", "his");
+    out.push(p);
+  }
+
+  // Amara — what she tended and who she owed.
+  {
+    let p;
+    const green = f.breath_answer === "garden" ? "had gone into the air loop as a filter that would die with the biofilm"
+      : f.hydro === "full" ? "was still full" : f.hydro === "minimal" ? "was running minimal" : f.hydro === "rebuild" ? "was being rebuilt" : null;
+    if (dead("amara")) p = `${gone("amara")}${green ? ` The green she tended ${green} without her.` : ``}`;
+    else p = `Amara was alive when the run ended${green ? `; the green she tended ${green}` : ``}.`;
+    if (hasMark("amara", "math_first")) p += ` She heard you put the math first.`;
+    else if (hasMark("amara", "plants_matter")) p += ` She heard you say living things matter.`;
+    if (f.amara_vent_delayed) p += ` One cycle of a contaminated vent was delayed on her account.`;
+    if (state.promises.amara === "kept") p += ` The pocket vent stayed shut until the reader came out breathing.`;
+    else if (state.promises.amara === "broken") p += whatRemainsPromiseCausedDeath("amara") ? ` The pocket vent did not stay shut, and she logged it herself, every field, exact.` : ` The pocket was vented with the reader still breathing.`;
+    if (state.romance.amara) p += ` She asked if you wanted her; you said yes and meant it${f.amara_page ? `, and she opened her ledger to your page` : ``}.`;
+    else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
+    else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
+    else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
+    if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    p += lastHour("amara", "hers");
+    out.push(p);
+  }
+
+  // Jiro — final position logged.
+  if (!isRecovered("jiro")) {
+    out.push(`Jiro was never cut out of the blister.`);
+  } else {
+    let p;
+    if (dead("jiro")) p = `${gone("jiro")} His final position is logged.`;
+    else p = `Jiro saw the run end with the ship where he said it was, inside his bar.`;
+    if (f.burn_unverified) p += ` There is a burn in the ship's history he never got to verify; it lives in the error bars.`;
+    if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He had shown you the dead database he argued with and won by default.` : ` He showed you the dead database he argues with and wins by default.`;
+    if (f.pair_burn === "width") p += ` The reckoning burn is logged as his width, nothing under it.`;
+    if (f.pair_fix === "fix") p += ` The tracker board carries his fix alone.`;
+    p += lastHour("jiro", "his");
+    out.push(p);
+  }
+
+  // Sela — names spoken at yellow.
+  {
+    let p;
+    // SUN-RECAP-HONESTY-01: "at yellow" is her lamp hour, so the line needs that hour attended: her
+    // junction pick, or her late hour after another pick (lastPrivateHour's rule).
+    const selaHour = f.junctionChoice === "sela" ||
+      (lateHour("sela") && LATE_HOURS.sela.open() && (LATE_HOURS.sela.done() || isAlive("sela")));
+    const atYellow = hasMark("sela", "spoken") && selaHour;
+    if (dead("sela")) {
+      p = `${gone("sela")}${atYellow ? ` She had spoken once, at yellow, before that.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` Before that, she spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
+      // SUN-BLEAK-ENDING-HONESTY-01: one fact for a Sela the vent took before she spoke (the vent is her
+      // only death site): the circle the vent screen leaves above the sealed bulkhead, or what
+      // sun_payoff's order did to the circles.
+      if (p === gone("sela") && cause("sela") === "vented at twenty") p += f.sun_doctrine === "scrubbed"
+        ? ` Her yellow circles were ordered painted over.`
+        : ` Her last yellow circle is still fixed above the sealed bulkhead.`;
+    }
+    // SUN-BLEAK-ENDING-HONESTY-01: the amber lamp exists only in her hour, so it is cited only after it.
+    // Without her hour, the circles the run showed at sun_payoff, as its doctrine answer left them.
+    else p = `Sela was alive when the run ended${selaHour ? `; the lamp still goes amber on schedule`
+      : f.sun_doctrine === "doctrine" ? `; her yellow circles stand as unofficial doctrine`
+      : f.sun_doctrine === "scrubbed" ? `; her yellow circles were ordered painted over`
+      : f.sun_doctrine === "silent" ? `; her yellow circles are still up, with no order either way` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
+    // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
+    if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;
+    if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` The vault vow was spoken to her and not to the ship.` : ` The vault vow was spoken where the ship could log it: neither of you secures the other a place.`;
+    else if (f.sela_vault_vow === "refused") p += ` The vault vow was refused.`;
+    if (f.custody_answer === "shared") p += dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
+    if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
+    else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
+    if (state.romance.sela) p += ` She chose you without an audience.`;
+    else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
+    else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += lastHour("sela", "hers");
+    out.push(p);
+  }
+
+  // Vess — registry, order, one fact each.
+  if (!isRecovered("vess")) {
+    out.push(`Vess was never brought aboard.`);
+  } else {
+    let p;
+    if (dead("vess")) p = `${gone("vess")} The Dawnbreak registry has no one left to keep it in order.`;
+    else p = `Vess kept the Dawnbreak registry exact, in order of loss, to the end of the run.`;
+    if (f.busDowngraded) p += ` The environmental bus ran degraded to keep her relay core online.`;
+    if (f.vess_intimate && f.last_tx_spent) p += ` The last outward window was hers: one directed burst, and then the external lane closed.`;
+    else if (f.last_tx_spent) p += ` The last outward window went to the orphan beacon she had held for review.`;
+    else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
+    if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
+    else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
+    if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
+    else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
+    p += lastHour("vess", "hers");
+    out.push(p);
+  }
+
+  return out;
 }
 
 function romanceOpen(who) {
@@ -745,7 +1164,7 @@ function showScreen(id) {
   if (main) main.classList.toggle("cinematic-active", id === "cinematic");
   if (id !== "cinematic" && typeof cancelCinematic === "function") cancelCinematic();
   if (typeof releaseInactiveArtForScreen === "function") releaseInactiveArtForScreen(id);
-  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "status", "meta", "crew-panel"].forEach(x => {
+  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "memory-screen", "status", "meta", "crew-panel"].forEach(x => {
     const el = document.getElementById(x);
     if (el) el.classList.add("hidden");
   });
@@ -777,13 +1196,19 @@ function showScreen(id) {
   if (id === "ending") document.getElementById("ending-screen").classList.remove("hidden");
   if (id === "cinematic") document.getElementById("cinematic-screen").classList.remove("hidden");
   if (id === "what-remains") document.getElementById("what-remains-screen").classList.remove("hidden");
+  // SUN-GALLERY-01: reached from the title only (L-047); src/ship-gallery.js fills it.
+  if (id === "gallery") document.getElementById("gallery-screen").classList.remove("hidden");
+  // SUN-MEMORY-BOARD-01 (L-054): the post-run memory board (src/memory-board.js).
+  if (id === "memory") document.getElementById("memory-screen").classList.remove("hidden");
 
   const focusTargetId = {
     tone: "tone-heading",
     title: "title-heading",
     cinematic: "cinematic-heading",
     ending: "ending-title",
-    "what-remains": "what-remains-heading"
+    "what-remains": "what-remains-heading",
+    gallery: "gallery-heading",
+    memory: "memory-heading"
   }[id];
   const focusTarget = focusTargetId ? document.getElementById(focusTargetId) : null;
   if (focusTarget && typeof focusTarget.focus === "function") {
@@ -801,18 +1226,6 @@ function leansLiving() {
 function stillFavoring(who) {
   const fav = favoritism();
   return !!(fav && fav.favored === who);
-}
-
-function neglected(who) {
-  if (!isAlive(who)) return false;
-  if (hasMark(who, "bonded") || hasMark(who, "bond_skipped")) return false;
-  const living = Object.keys(state.affinity).filter(isAlive);
-  if (living.length < 2) return false;
-  let lowest = living[0], score = state.affinity[lowest];
-  for (const k of living) {
-    if (state.affinity[k] < score) { score = state.affinity[k]; lowest = k; }
-  }
-  return lowest === who;
 }
 
 // Attributable causes name command agency / spent order / resource choice.
@@ -836,11 +1249,25 @@ function attributableDeath(who) {
 function anyAttributableDeath() {
   return (state.dead || []).some(attributableDeath);
 }
+// SUN-CONSENT-WORDING-01 (item 20, ruled 2026-11-25): Elias's shield breaks when Mira dies by
+// Commander call (CHARACTER_BIBLE §2). Moving the shared medical line to Lena is that call, though
+// its cause does not name the order (the ending already counts it, ORDERED_DEATH_CAUSES), so the
+// shield's test adds it. Mira only: attributableDeath() and every other reader are unchanged.
+function miraDiedByCommanderCall() {
+  return attributableDeath("mira") ||
+    !!(state.deathCause && state.deathCause.mira === "lost the shared medical line to Lena");
+}
 function firstAttributableDeath() {
   for (const k of (state.dead || [])) {
     if (attributableDeath(k)) return { who: k, name: (crew[k] && crew[k].name) || k, cause: state.deathCause[k] };
   }
   return null;
+}
+// SUN-DEATH-REACTIONS-01: the dead who died aboard after Tomas's recovery, in order of death. Only
+// Rourke (wake) and the lower-ring vent (crisis) precede act2_tether_dock; every other kill() is Act 3.
+function deadSinceTether() {
+  const before = ["vented with the lower ring", "vented at twenty"];
+  return (state.dead || []).filter(k => k !== "rourke" && !before.includes(state.deathCause && state.deathCause[k]));
 }
 
 function eligLena()  { return isAlive("lena"); }
@@ -857,6 +1284,9 @@ function partnerUnchosen() {
   if (!jc || jc === "none") return null;
   const partners = ["lena", "mira", "amara", "sela", "vess"].filter(w => state.romance[w] && isAlive(w));
   for (const p of partners) {
+    // SUN-ROMANCE-ENDINGS-REACH-01: a partner whose late hour is still to come is not left behind;
+    // that hour opens on her light instead.
+    if (lateHourPending(p)) continue;
     if (p !== jc) {
       // only report if they were eligible
       if (p === "lena" && eligLena()) return p;
@@ -877,6 +1307,60 @@ function closingPartnerLine() {
   if (p === "vess") return "The relay bay light is on when you pass. Shut by morning.";
   if (p === "lena") return "Down-corridor, the medbay channel light burns past cycle-turn. Then it doesn't.";
   return "";
+}
+
+// SUN-ROMANCE-ENDINGS-REACH-01 (decision 12 widened, ruled 2026-11-08): a romance arc's last scene
+// no longer depends on the junction pick. After the hour the Commander chose, each living, aboard
+// partner whose last scene has not played gets one late hour, in crew order, and reaches the last
+// scene through that partner's own stay choice, as before. The late hour is the partner's own
+// off-shift scene: Lena's and Vess's last scenes continue theirs, and the endings cite Sela's
+// ritual. Amara's late hour is her absolution hour; with no death to absolve it is the kettle and
+// her stay choice only, so the ledger stays opt-in. Mira's arc ends at the Act III board, before
+// the junction, and is not routed here.
+// Each `open` is the arc's existing stay gate; `done` is the arc's existing end-state flag. No
+// state is written: the exits read junctionChoice, the arc flags and who is alive and aboard.
+const LATE_HOURS = {
+  lena:  { entry: () => "offshift_lena", open: () => (!!state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken", done: () => !!state.flags.lena_last_hour },
+  amara: { entry: () => "offshift_amara", open: () => !!state.romance.amara, done: () => !!state.flags.amara_page },
+  sela:  { entry: () => "offshift_sela", open: () => !!state.romance.sela, done: () => !!state.flags.sela_amber },
+  vess:  { entry: () => "offshift_vess", open: () => !!state.romance.vess, done: () => !!state.flags.vess_item_two }
+};
+// True while `who`'s scenes play after an hour the Commander spent with someone else.
+function lateHour(who) {
+  const jc = state.flags.junctionChoice;
+  return !!jc && jc !== "none" && jc !== who;
+}
+function lateHourPending(who) {
+  const hour = LATE_HOURS[who];
+  return !!hour && lateHour(who) && isAlive(who) && hour.open() && !hour.done();
+}
+// A late hour's first words. Late hours run in crew order, so the ones before `who` tonight are the
+// living partners ahead of her with their gates open: the first is past cycle-turn, each later one later.
+function lateHourOpener(who) {
+  const order = Object.keys(LATE_HOURS);
+  const before = order.slice(0, order.indexOf(who)).filter(w => lateHour(w) && isAlive(w) && LATE_HOURS[w].open()).length;
+  return ["Past cycle-turn", "Later", "Toward morning", "Nearly morning"][before];
+}
+// The exit of every off-shift scene; `from` is the crew member whose hour is ending. The junction
+// pick's hour leads to the first late hour, each late hour to the next, the last to the spine.
+function afterHour(from) {
+  const order = Object.keys(LATE_HOURS);
+  const start = from === state.flags.junctionChoice ? 0 : order.indexOf(from) + 1;
+  for (const who of order.slice(start)) if (lateHourPending(who)) return LATE_HOURS[who].entry();
+  return "faction_split";
+}
+// Whose hour was the run's last private one: the junction pick's, or the last partner whose late
+// hour followed it, whether or not she stayed (her hour was private either way, as the pick's is).
+// Every partner death site comes before the junction, so a partner living now with her gate open had
+// her late hour; done() also covers one who stayed and died later, should a later death site appear.
+function lastPrivateHour() {
+  const jc = state.flags.junctionChoice;
+  if (!jc || jc === "none") return null;
+  let last = jc;
+  for (const who of Object.keys(LATE_HOURS)) {
+    if (who !== jc && LATE_HOURS[who].open() && (LATE_HOURS[who].done() || isAlive(who))) last = who;
+  }
+  return last;
 }
 
 // Register scene maps; throw on duplicate IDs so act splits cannot silently collide

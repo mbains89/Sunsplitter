@@ -6,13 +6,13 @@ registerScenes({
 
   time_pass: {
     get text() {
-      let base = `Days pass. Or what pass for days on a ship with no sun.\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections. The daylight panels still rise and set on a schedule that no longer means anything.`;
+      let base = `Days pass. Or what pass for days on a ship with no sun.\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections.`;
 
       if (state.flags.priority === "repairs") {
-        if (isAlive("mira")) base += `\n\nMira's early work on the seals pays off in small ways. The temporary patches hold better than expected. She has begun sleeping in engineering rather than the common area.`;
-        else base += `\n\nThe early seal work pays off in small ways. The temporary patches hold better than expected. Engineering stays occupied even without her.`;
+        if (isAlive("mira")) base += `\n\nMira's early work on the seals pays off in small ways.`;
+        else base += `\n\nMira's early seal work pays off in small ways. Engineering stays occupied even without her.`;
       } else if (state.flags.priority === "ration") {
-        base += `\n\nThe rationing is working. Supplies fall more slowly. People move more carefully.`;
+        base += `\n\nThe rationing is working.`;
         if (isAlive("sela")) base += ` Sela has stopped asking for more paste.`;
         if (isAlive("amara")) base += ` Amara has started weighing every tray twice.`;
       } else if (state.flags.priority === "planet") {
@@ -30,7 +30,7 @@ registerScenes({
       }
 
       if (state.flags.power === "cut") {
-        base += `\n\nLarge sections of the ship remain dark. The observation blister is cold and unused. People stay closer together in the lit areas.`;
+        base += `\n\nLarge sections of the ship remain dark. People stay closer together in the lit areas.`;
       } else if (state.flags.power === "burn") {
         if (isAlive("mira")) base += `\n\nSystems remain online, but Mira has already written off any realistic chance of restoring full drive power without a miracle.`;
         else base += `\n\nSystems remain online, but any realistic chance of restoring full drive power has already been written off.`;
@@ -39,7 +39,7 @@ registerScenes({
       if (state.flags.planet === "committed") {
         base += `\n\nThe course remains locked on the rogue planet. Fourteen months. No one speaks of turning back, but no one speaks of arrival either.`;
       } else {
-        base += `\n\nYou still have no destination. The ship drifts. Purpose is a resource you have not yet spent.`;
+        base += `\n\nYou still have no destination. Purpose is a resource you have not yet spent.`;
       }
 
       // v0.08 delayed personal echoes
@@ -53,11 +53,11 @@ registerScenes({
         base += `\n\nAmara left a second leaf on the common-area table. It is already browning. No one has thrown it away.`;
       }
       if (state.deathCause.rourke) {
-        base += `\n\nSomeone has moved Rourke's body bag to a colder section. The corner of medical is empty now. The absence is noticed.`;
+        base += `\n\nSomeone has moved Rourke's body bag to a colder section.`;
       }
 
-      base += `\n\nThen the alarm sounds.`;
-      base += `\n\nIn the quiet cycles the ship shows its original scale: corridors that never warm fully, a mess hall with nine places set and a hundred left stacked, a PA system that still has channels labeled for departments that do not exist on this voyage.`;
+      // SUN-DIET-TRIMS-01: the remembered-choice lines below open their own paragraph; the alarm closes the scene.
+      base += `\n\n`;
       if (isAlive("mira") && state.flags.power === "risk") {
         base += ` Mira's risky grid still holds. Competence without applause.`;
       }
@@ -73,12 +73,17 @@ registerScenes({
         base += ` The jury-rigged Deck 4 seal holds for now. Mira's notes call it provisional.`;
       }
 
+      base += `\n\nThen the alarm sounds.`;
       return base;
     },
     choices: [
       { text: "Answer the alarm.", next: "crisis" }
     ]
   },
+  // PRE: from time_pass | WRITES: choice flags/effects/affinity only; nothing on entry
+  // DEATH: none here (vent kills on its own entry) | DEAD SPEECH/APPEARANCE: trapped names, Elias/Lena/Tomas lines
+  //   and the SUN-PROMISE-AT-STAKE-01 intercom lines are isAlive-gated
+  // IMAGE: REUSE images/crisis.jpg via the engine's crisis guards; no new art request
   crisis: {
     get text() {
       // 0.22.0: Jiro/Tomas may still be missing; name only the living trapped
@@ -101,6 +106,15 @@ registerScenes({
 
       if (isAlive("elias")) t += `\n\nElias: "Vent it. Now."\n\n`;
       if (isAlive("lena") && isAlive("sela")) t += `Lena: "Sela is in there."\n\n`;
+      // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
+      // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
+      // This scene renders once per run, so no one-shot flag. WRITES: none.
+      if (isAlive("amara") && state.promises.amara === "made") {
+        t += `Amara, on the intercom, dry even now: "I'm not calling anything in, love. Both books are open at this page. Write in the one you meant."\n\n`;
+      }
+      if (isAlive("sela") && state.promises.sela === "made") {
+        t += `Sela, on the intercom, each word complete: "Commander. The fear on your side of the bulkhead has found its nearest shape. Your sentence is still with the seeds."\n\n`;
+      }
       if (isAlive("tomas")) t += `Tomas looks only at you.\n\n`;
       t += `You have less than four minutes.`;
       return t;

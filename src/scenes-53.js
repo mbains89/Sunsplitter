@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-53.js
-// 0.28.1c size hygiene. Pure mechanical. exclusive: crisis router + declare + breath onset to word
+// 0.28.1c size hygiene. Pure mechanical. exclusive: crisis router + declare + breath onset (word folded into its replies)
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
@@ -50,65 +50,57 @@ registerScenes({
       if (state.crisisPath == null) state.crisisPath = "breath";
     },
     text: () => {
-      let t = `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load of every body you insisted on keeping alive.\n\n`;
+      // SUN-DEATH-REACTIONS-01: the load line and the rumor are true only while their people exist.
+      let t = deadSinceTether().length
+        ? `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load anyway. The empty berths have bought them no slack.\n\n`
+        : `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load of every body you insisted on keeping alive.\n\n`;
+      const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       if (isAlive("tomas")) {
         t += `Tomas meets you at the bulkhead. His voice is steady and public.\n\n`;
-        t += `"Commander. Some of the crew are already saying we should vent the newly recovered to buy the rest of us clean air. I need to hear you say the rescued will not be treated as the cause."`;
+        t += accusers
+          ? `"Commander. Some of the crew are already saying we should vent the newly recovered to buy the rest of us clean air. I need to hear you say the rescued will not be treated as the cause."`
+          : `"Commander. Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw. I need to hear you say the rescued will not be treated as the cause."`;
+        // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
+        const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
+        if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I have not stopped. The air is about to stop me."`;
       } else {
-        t += `The rumor is already moving: vent the late arrivals, save the filters. No one stands in front of it.`;
+        t += accusers
+          ? `The rumor is already moving: vent the late arrivals, save the filters. No one stands in front of it.`
+          : `Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw, and no one is left to stand in front of it.`;
       }
       return t;
     },
-    choices: [
-      {
-        text: '"The rescued will not be treated as the cause. We find another way."',
-        next: "breath_word_given"
-      },
-      {
-        text: '"I make no promises. Survival is hard math."',
-        next: "breath_word_refused"
-      }
-    ]
-  },
-
-  breath_word_given: {
-    image: "images/corridor_pressure_1.jpg",
-    onEnter: () => {
-      state.flags.breath_word = "given";
-    },
-    text: () => {
-      let t = "";
-      if (isAlive("tomas")) {
-        t += `Tomas nods once. The public word is given.\n\n`;
-        t += `"Then we hold the line together. I'll prep the crisis options. None of them are clean."`;
-      } else {
-        t += `The public word is given into the rumor. No one stands beside it to make it heavier.\n\n`;
-        t += `The crisis options still have to be prepped. None of them are clean.`;
-      }
-      return t;
-    },
-    choices: [
-      { text: "Proceed to the hub.", next: "breath_hub" }
-    ]
-  },
-
-  breath_word_refused: {
-    image: "images/corridor_pressure_2.jpg",
-    onEnter: () => {
-      state.flags.breath_word = "refused";
-    },
-    text: () => {
-      let t = `The refusal lands.\n\n`;
-      if (isAlive("tomas")) {
-        t += `Tomas does not argue.\n\n`;
-        t += `"Understood, Commander. The math is yours."\n\n`;
-      }
-      t += `The rumor does not die. It only goes quieter.`;
-      return t;
-    },
-    choices: [
-      { text: "Proceed to the hub.", next: "breath_hub" }
-    ]
+    // SUN-DIET-REPLY-FOLD-01 (L-057): the word writes breath_word on the choice (it was the answer
+    // screens' only entry write) and its answer is the reply; breath_word_given/_refused retired.
+    // SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 5): when Sela's promise is made and she
+    // lives, her petition test (prom_price, Breath variant) runs between the word and the hub, and its
+    // outcomes return to breath_hub. Otherwise the word goes straight to the hub, as before.
+    get choices() {
+      const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
+      const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
+      const given = isAlive("tomas")
+        ? [{ who: "tomas", text: `Tomas nods once. The public word is given.` },
+           { who: "tomas", text: `"Then we hold the line together. I'll prep the crisis options. None of them are clean."` }]
+        : [accusers ? `The public word is given into the rumor. No one stands beside it to make it heavier.`
+             : `The public word is given into the quiet. No one stands beside it to make it heavier.`,
+           `The crisis options still have to be prepped. None of them are clean.`];
+      return [
+        {
+          text: '"The rescued will not be treated as the cause. We find another way."',
+          next,
+          flag: { breath_word: "given" },
+          reply: given
+        },
+        {
+          text: '"I make no promises. Survival is hard math."',
+          next,
+          flag: { breath_word: "refused" },
+          reply: [`The refusal lands.`,
+            { who: "tomas", text: `Tomas does not argue. "Understood, Commander. The math is yours."` },
+            accusers ? `The rumor does not die. It only goes quieter.` : `Nobody is left to say it aloud. The line stays drawn anyway.`]
+        }
+      ];
+    }
   },
 
 });

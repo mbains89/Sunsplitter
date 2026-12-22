@@ -15,7 +15,7 @@ registerScenes({
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
         { text: "Drink. Let the quiet stand without turning it into a briefing.", next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back." },
-        { text: "Ask one question about what he was before the lists.", next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language." },
+        { text: "Ask one question about what he was before the lists.", next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "Selection security. Pad side. I checked names against berth lists. Long before the cascade." He drinks. "The lists were the job before they were the ship. That was one question, Commander."` }] },
         { text: "Leave the bulb untouched. You will not soften this chain of command.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" } }
       ];
     },
@@ -26,9 +26,9 @@ registerScenes({
     text: `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Same arithmetic. The ones who wanted a priest and the ones who wanted a witness were not always the same people."\n\nHe does not recruit you. He plays the next card.`,
     get choices() {
       return [
-        { text: "Play until the deck runs out. Be a witness, not a commander.", next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness." },
-        { text: "Ask what he still refuses to call lost.", next: "prom_make_tomas", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, mark: { tomas: "bonded" }, remember: "Tomas said he refuses to call the living a preliminary cost for the vault." },
-        { text: "Fold early. Duty is waiting in the corridor.", next: "prom_make_tomas", affinity: { tomas: 3 }, mark: { tomas: "bond_skipped" } }
+        { text: "Play until the deck runs out. Be a witness, not a commander.", next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness.", reply: [`You play until the deck runs out, and then he shuffles and it runs out again.`, { who: "tomas", text: `At the end Tomas squares the worn cards. "You watched every hand and wanted nothing from any of them," he says. "That is a witness. I had forgotten what one looks like from this side of the table."` }] },
+        { text: "Ask what he still refuses to call lost.", next: "prom_make_tomas", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, mark: { tomas: "bonded" }, remember: "Tomas said he refuses to call the living a preliminary cost for the vault.", reply: [{ who: "tomas", text: `Tomas plays a card before he answers. "The living," he says. "People keep calling us a preliminary cost for the vault, as if we were the deposit on something better. I will not call anyone breathing a deposit."` }] },
+        { text: "Fold early. Duty is waiting in the corridor.", next: "prom_make_tomas", affinity: { tomas: 3 }, mark: { tomas: "bond_skipped" }, reply: [{ who: "tomas", text: `Tomas gathers the cards without complaint. "Duty never runs short on this ship," he says. "Go on. The deck will keep."` }] }
       ];
     },
     image: "images/bond_tomas.jpg"
@@ -63,7 +63,7 @@ registerScenes({
     text: () => {
       if (!isAlive("elias")) return "The chair is empty. There is no conversation to finish. The ship's work remains.";
       // Preserve the already-authored unmended-jacket consequence, not a new reconciliation.
-      if (!isAlive("mira") && attributableDeath("mira")) {
+      if (!isAlive("mira") && miraDiedByCommanderCall()) {
         return `A work jacket lies folded beside Elias. The cuff is split. A needle rests across the open seam.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it where it is.`;
       }
       return `Before you leave, Elias draws a work jacket across his knees. The cuff has opened along an old seam. He puts the needle through where the previous stitches held.\n\n"Hold the edge, Commander."\n\nYou hold it. His stitches are small and close, the knot buried where it will not catch on a hatch. He tests the seam with both thumbs.\n\n"You do all of them?" you ask.\n\n"The torn ones."\n\nThere is no list beside the jacket. You have seen him keep lists for less.\n\nHe folds it with the repaired cuff on top.\n\n"Leave it on the chair. They know where to look."\n\nFor once, he has given you a task that ends when it is done.`;
@@ -97,7 +97,7 @@ registerScenes({
       if (hat === "hard") return "lead_hard";
       if (hat === "watch") return isAlive("elias") ? "lead_watch" : "power_crisis";
     },
-    get text() { return !isAlive("elias") ? ABSENT_CAST_TEXT : `${isAlive("elias") ? `Elias finds you in the observation blister.\n\n"They're already choosing sides. Some think you hesitate too much. Some think you don't hesitate enough. You need to decide what kind of ship this is going to be before they decide for you."` : ""}`; },
+    get text() { return !isAlive("elias") ? ABSENT_CAST_TEXT : `${isAlive("elias") ? `Elias finds you in the observation blister.\n\n"They're choosing sides. Some say you hesitate too much. Some say not enough. Name what kind of ship this is. Today."` : ""}`; },
     choices: [
       { text: "I will not rule by fear. We hold together or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
       { text: "Hard rules. Clear consequences. No debate.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
@@ -125,7 +125,7 @@ registerScenes({
     get text() { return `You draft the rules and post them.\n\nRations enforced. Work mandatory. Disobedience punished by reduced shares.\n\n${isAlive("elias") ? `Elias smiles with half his mouth.` : ""} ${isAlive("mira") ? `Mira looks at the list and says nothing.` : ""}\n\nTwo survivors stop speaking when you pass.\n\nOrder returns. Trust does not.`; },
     choices: [
       { text: "Answer the call from engineering.", next: "power_crisis", effects: { integrity: 1 } },
-      { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 } }
+      { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it is real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] }
     ]
   },
   lead_watch: {
@@ -135,10 +135,10 @@ registerScenes({
       if (hat === "hard") return "lead_hard";
       if (!isAlive("elias")) return "power_crisis";
     },
-    get text() { return `${isAlive("elias") ? `Elias gives you three names without hesitation.` : ""}\n\nYou do not act on them yet. The knowledge sits in your chest like a stone.\n\nWord spreads that you asked. The corridors grow quieter when you walk them.\n\nYou have drawn a line. People are already deciding which side of it they stand on.`; },
+    get text() { return `${isAlive("elias") ? `Elias gives you three names without hesitation.` : ""}\n\nYou do not act on them yet. The names stay where Elias put them.\n\nWord spreads that you asked. The corridors grow quieter when you walk them.\n\nYou have drawn a line. People are already deciding which side of it they stand on.`; },
     choices: [
       { text: "Answer the call from engineering.", next: "power_crisis" },
-      { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, trust: { elias: 8 } }
+      { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] }
     ]
   },
   // PRE: existing engineering call; capacitor label only, no entry change
@@ -146,11 +146,11 @@ registerScenes({
   // DEATH: none | DEAD SPEECH/APPEARANCE: Mira text/choice retain living guards
   // IMAGE: existing images/power_stress_2.jpg binding; no art work
   power_crisis: {
-    get text() { return `${isAlive("mira") ? `Mira calls you to engineering.` : ""} The main power bus is fluctuating again.\n\n${isAlive("mira") ? `"We can stabilize it by cutting non-essential systems for the next week — observation blister, most of the daylight panels, and half the common area lighting. That buys us stability.\n\nOr we can burn through the remaining high-grade capacitors to keep everything online. Those capacitors are also what I need if we ever want the drive back."` : ""}\n\nThe choice is simple and ugly: comfort and visibility now, or the possibility of real thrust later. Supplies and trust will decide which options stay open.`; },
+    get text() { return `${isAlive("mira") ? `Mira calls you to engineering.` : ""} The main power bus is fluctuating again.${isAlive("mira") ? `\n\n"We can stabilize it by cutting non-essential systems for the next week — observation blister, most of the daylight panels, and half the common area lighting. That buys us stability.\n\nOr we can burn through the remaining high-grade capacitors to keep everything online. Those capacitors are also what I need if we ever want the drive back."` : `\n\nThe choice is simple and ugly: comfort and visibility now, or the possibility of real thrust later.`}`; },
     choices: [
-      { text: "Cut non-essentials. Stabilize the ship.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" } },
-      { text: "Burn the drive-repair capacitors. Keep systems running now.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 } },
-      { text: "Ask Mira to invent a third option, even if it is riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 } }
+      { text: "Cut non-essentials. Stabilize the ship.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "mira", text: `The observation blister goes dark at oh-two-hundred. Mira posts the load figures before anyone can complain: "Bus variance down to four percent. The view was costing us eleven." By the next shift someone has taped a printed photograph of stars over the dead panel.` }] },
+      { text: "Burn the drive-repair capacitors. Keep systems running now.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira wires the capacitor banks into the bus herself, one at a time, and logs each serial number like something she is burying. "Systems nominal," she reports. "The drive is no longer a question. Log that I said so."` }] },
+      { text: "Ask Mira to invent a third option, even if it is riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third option is a cross-tie through the dead aft relay, run hotter than the spec allows. "Forty percent of the margin for ninety percent of the load. If it holds a week, it holds. If it does not, you will smell it before I tell you." She sets a check on it every two hours and logs each one.` }] }
     ]
   },
   // PRE: after power_crisis, before time_pass; the original early living roster
@@ -176,9 +176,9 @@ registerScenes({
     },
     get text() { return `${isAlive("elias") ? `Elias reports a problem he has been watching.` : ""}\n\nTwo of the remaining survivors have been holding back small private food stores. Not enough to change the math of the ship — enough to create a line between those who share and those who do not.\n\n${isAlive("elias") ? `"I can seize it and make an example. Or we can pretend we did not notice. Or you can address it yourself in front of everyone."` : ""}\n\nThe food is almost irrelevant. What it represents is not. Cohesion will notice either way.`; },
     choices: [
-      { text: "Seize the stores and make the rule clear: no private reserves.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 } },
-      { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 } },
-      { text: "Call everyone together and put the question to them. Let the group decide the rule.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" } }
+      { text: "Seize the stores and make the rule clear: no private reserves.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, reply: [{ who: "elias", text: `Elias does it at the evening meal, in front of everyone, without raising his voice: two tins, a bag of dried fruit, a tin of sweets someone carried through the cascade. He sets them on the common table. "Ship's stores," he says. Nobody touches them for an hour.` }] },
+      { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, reply: [{ who: "elias", text: `"Understood," Elias says, in the tone he keeps for things he will remember. The stores stay where they are. So does the line between the people who have them and the people who know.` }] },
+      { text: "Call everyone together and put the question to them. Let the group decide the rule.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`You put it to them in the common room. It takes forty minutes and gets louder than you expected: rations by need, rations by work, rations by nobody's business. The vote carries for one common store. One hand stays down, and nobody looks to see whose.`] }
     ]
   }
 });

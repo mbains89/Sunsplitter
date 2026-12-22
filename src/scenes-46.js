@@ -6,10 +6,12 @@ registerScenes({
   prom_line: {
     image: "images/medbay_dim.jpg",
     onEnter: () => {
-      if (state.promises.lena !== "made" || !isAlive("lena")) return "prom_direct";
+      // SUN-PROMISE-FORWARD-01: pre-crisis this runs from act3_lethal_lena_clock and returns there.
+      const out = state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct";
+      if (state.promises.lena !== "made" || !isAlive("lena")) return out;
       const v = (state.flags.custody_answer === "severed" && isAlive("mira")) ? "mira"
               : ["jiro", "vess"].find(k => isAlive(k));
-      if (!v) return "prom_direct";
+      if (!v) return out;
       state.flags.prom_line_other = v;
     },
     get text() {
@@ -18,17 +20,19 @@ registerScenes({
       const intro = v === "mira"
         ? `The same fault drops Mira where she stands. The cold she carried out of the junction cut has been waiting for exactly this much slack.
 
-"I priced the cut when I made it," she manages. "The bill came early. Don't refinance me with her line."`
+"I measured the cut when I made it," she manages. "The cold ran past the margin early. Don't patch me with her line."`
         : v === "jiro"
         ? `The fault arcs through the nav bay first. Jiro is carried in with burns already going gray at the edges.
 
-"I've run out of margin twice before," he says. "Take the reading, Commander. Don't round it kindly."`
+${state.promises.amara === "kept"
+          ? `"Twice in one watch," he says. "Take the reading, Commander. It's worse than the last one."`
+          : `"I've run out of margin twice before," he says. "Take the reading, Commander. Don't round it kindly."`}`
         : `The fault takes the relay bench with it. Vess comes in walking wrong and insisting she isn't.
 
 "Dawnbreak protocol for shared air was: youngest yields," she says, flat. "I never got to yield. Filed, in case it matters now."`;
       return `The med-loop fails its load test mid-cycle. One sustained line survives the fault.
 
-Lena is on the floor beside her own crash cart before the alarm finishes. The exposure the circuit never reversed is finally collecting.
+Lena is on the floor beside her own crash cart before the alarm finishes. ${state.crisisPath == null ? "The exposure on her chart is coming due." : "The exposure nothing aboard could reverse is finally collecting."}
 
 ${intro}
 
@@ -67,7 +71,7 @@ Lena, half-conscious, finds enough voice for one line. "Two patients. One line."
       }
       return t;
     },
-    choices: [ { text: "Leave both numbers on the board. Continue.", next: "prom_direct" } ]
+    get choices() { return [ { text: "Leave both numbers on the board. Continue.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
   },
 
   // PRE: from prom_line choice 2 | WRITES: onEnter kill(victim) + promises.lena="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse
@@ -96,20 +100,36 @@ Med-bay stays open after that. She does not.`;
       }
       return t;
     },
-    choices: [ { text: "Sign the board. Continue.", next: "prom_direct" } ]
+    // SUN-CONSENT-WORDING-01 (item 20, L-020): Mira on the line is a death by Commander call, so a
+    // living Elias answers it in pair_shield_cold, once, as after her lethal repair. Its exit,
+    // faction_split, is where prom_direct sends a dead Mira's run anyway.
+    // SUN-PROMISE-FORWARD-01: pre-crisis the test returns to Lena's clock. Mira can be the patient
+    // only post-crisis (custody_answer "severed"), so the Elias branch never applies there.
+    get choices() {
+      if (state.crisisPath == null) return [ { text: "Sign the board. Continue.", next: "act3_lethal_lena_clock" } ];
+      const next = state.flags.prom_line_other === "mira" && !isAlive("mira") && isAlive("elias") &&
+        miraDiedByCommanderCall() && !state.flags.pair_shield ? "pair_shield_cold" : "prom_direct";
+      return [ { text: "Sign the board. Continue.", next } ];
+    }
   },
 
   // PRE: promises.mira made && isAlive(mira) | WRITES: none | DEATH: none | IMG: reuse
   prom_direct: {
     image: "images/power_crisis.jpg",
     onEnter: () => {
-      if (state.promises.mira !== "made" || !isAlive("mira")) return "faction_split";
+      // SUN-PROMISE-FORWARD-01: pre-crisis this runs from act3_lethal_mira_board and returns there.
+      if (state.promises.mira !== "made" || !isAlive("mira")) return state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split";
     },
-    text: () => `The offer arrives on every console at once, in the flat idiom of the ship's founders: restore Earth-era directive authority. Every safety interlock, ration schedule, and triage rule re-bound to the commissioning library. Signed by the dead. Rated for a species.
+    text: () => {
+      let t = `The offer arrives on every console at once, in the flat idiom of the ship's founders: restore Earth-era directive authority. Every safety interlock, ration schedule, and triage rule re-bound to the commissioning library. Signed by the dead. Rated for a species.
 
 Mira has already modeled it twice.
 
-"Under their rules the hull fails eleven percent less often and we get zero votes. Both numbers are load-bearing."`,
+"Under their rules the hull fails eleven percent less often and we get zero votes. Both numbers are load-bearing."`;
+      // SUN-CALLBACKS-01: an attributable death, measured against the binding. Text only.
+      if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"The cradle bus stayed on the vault and Lena died on that diversion, with your name on the order. Under their rules the same bus stays on the vault with no order and no name. That is the difference I am asking you to measure."`;
+      return t;
+    },
     choices: [
       { text: "Refuse the binding. The living keep authority.",
         next: "prom_direct_keep",
@@ -137,7 +157,7 @@ She does not say safer. She says, "Ours."`;
       }
       return t;
     },
-    choices: [ { text: "Let the walls go quiet. Continue.", next: "faction_split" } ]
+    get choices() { return [ { text: "Let the walls go quiet. Continue.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
   },
 
   // PRE: from prom_direct choice 2 | WRITES: onEnter promises.mira="broken" (idempotent) | DEATH: none | IMG: reuse
@@ -155,7 +175,7 @@ She does not say safer. She says, "Ours."`;
       }
       return t;
     },
-    choices: [ { text: "Take the better numbers. Continue.", next: "faction_split" } ]
+    get choices() { return [ { text: "Take the better numbers. Continue.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
   },
 
   // ═══════════════ C. SELA TEST (Custody insertion) ═══════════════

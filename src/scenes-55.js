@@ -11,6 +11,8 @@ registerScenes({
     text: () => {
       let t = `The vault thermal spine is saturated. Heat must leave or the embryos cook.\n\n`;
       t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
+      // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. That was the order. This is the receipt."`;
       return t;
     },
     choices: [
@@ -25,7 +27,7 @@ registerScenes({
   custody_hub: {
     image: "images/vault.jpg",
     text: () => {
-      let t = `Four answers. One is ungated. The rest require a living specialist who still has the authority or the body to spend.\n\n`;
+      let t = `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
       t += `Whatever you choose becomes the permanent answer to who owns the future on this ship.`;
       return t;
     },
@@ -143,6 +145,8 @@ registerScenes({
     text: () => {
       let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key.\n\n`;
       t += `"No unilateral triage after this," she says. "If the future is to be spent, it is spent with both names on the order."\n\n`;
+      // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
+      if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
       t += `Command retains power. It no longer owns the vault alone.`;
       return t;
     },
@@ -158,7 +162,8 @@ registerScenes({
 
   // PRE: a custody answer is committed; legacy recovery may resume with a dead Tomas and an untested made promise
   // WRITES: resolves Tomas's made promise only while he is alive to witness the authored custody test
-  // DEATH: none | DEAD SPEECH/APPEARANCE: dead Tomas neither speaks nor receives a kept/broken result
+  // DEATH: none | DEAD SPEECH/APPEARANCE: dead Tomas neither speaks nor receives a kept/broken result;
+  //   Sela closes her private custody offer (partner, promise kept, non-shared answer) only while alive
   // IMAGE: REUSE images/corridor_pressure_1.jpg; no new art request
   custody_after: {
     image: "images/corridor_pressure_1.jpg",
@@ -179,6 +184,14 @@ registerScenes({
       else if (state.flags.custody_answer === "thawed") t += `Outer racks were thawed. The count is lower and permanent.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She carries the cold.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela holds the second key. Unilateral control is over.\n\n`;
+      // SUN-SELA-OFFER-PAYOFF-01: a partner heard the private custody offer in prom_price_keep, the
+      // only writer of promises.sela "kept" (custody_onset > prom_price > prom_price_keep > custody_hub,
+      // no romance write between). A non-shared answer closes it; custody_shared pays it. Text only.
+      // SUN-PROMISE-BREATH-01: prom_price_keep also keeps the promise on Breath, where the offer is
+      // gated off and this scene is never reached.
+      if (state.romance.sela && state.promises.sela === "kept" && isAlive("sela") &&
+          ["possession", "thawed", "severed"].includes(state.flags.custody_answer))
+        t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
         t += `Tomas reads the exposure log once. "You said: if the vault and the living need the same mercy, the living get it. The ring paid. Noted, Commander."\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
@@ -213,7 +226,6 @@ const livingCastImageOnly = {
   lena_shower: ["lena"], mira_shower: ["mira"],
   lena_rear: ["lena"], mira_rear: ["mira"], amara_rear: ["amara"], sela_rear: ["sela"],
   tomas_break: ["tomas"], act3_lethal_tomas_cost: ["tomas"],
-  act3_lethal_tomas_stores: ["tomas"], act3_lethal_tomas_structure: ["tomas"],
   act3_lethal_mira_board: ["mira"], act3_lethal_mira_reserve: ["mira"]
 };
 function requireLivingCast(ids, cast, next, options = {}) {
@@ -229,7 +241,7 @@ requireLivingCast("crisis cut_out self_risk", [], "aftermath", { render: trapped
 requireLivingCast("records_changeorders records_changeorders_after", ["mira"], "arc_future_4");
 requireLivingCast("act2_tether_manifest act2_tether_truth", ["tomas"], "act2_spine_next");
 requireLivingCast("act3_reckoning_briefing observation_nightshift observation_nightshift_ask observation_nightshift_leave", ["jiro"], "act3_lethal_lena_clock");
-requireLivingCast("hold_bolts hold_bolts_again hold_bolts_silent", ["tomas"], "act3_spine_next");
+requireLivingCast("hold_bolts", ["tomas"], "act3_spine_next");
 requireLivingCast("vess_offer vess_transmission vess_intimate", ["vess"], "act3_spine_next");
 requireLivingCast("aftermath_seal aftermath_seal_order aftermath_seal_holds", ["elias"], "offshift_open");
 requireLivingCast("romance_mira_1", ["mira"], "intimacy_window");
@@ -243,29 +255,32 @@ for (const who of ["mira", "amara", "sela", "lena"]) {
   requireLivingCast(`pursuit_${who}_sex`, [who], "debt_notice");
 }
 requireLivingCast("favor_mira", ["mira"], "pursuit_window");
-requireLivingCast("history_elias", ["elias"], "vault_voice");
+// SUN-SIGNAL-RETURN-01: the Elias detour returns to the signal decision while it is unmade.
+const signalDetourExit = () => state.flags.signal ? "vault_voice" : "transmission";
+requireLivingCast("history_elias", ["elias"], signalDetourExit);
 requireLivingCast("intro_elias", ["elias"], "vault_reveal");
 requireLivingCast("intro_lena", ["lena"], "intro_elias", { preserveEntry: true });
 requireLivingCast("dying", ["rourke"], "intro_lena");
 requireLivingCast("quiet_amara berths_manifest", ["amara"], "lead_prompt");
 requireLivingCast("quiet_mira", ["mira"], "lead_prompt");
 requireLivingCast("quiet_sela", ["sela"], "lead_prompt");
-// SUN-V035-PLAYTEST-SELA-ANSWER-01: same saved-cast contract, mid-arc exit.
-requireLivingCast("arc_living_sela_answer", ["sela"], "arc_living_3");
 requireLivingCast("quiet_tomas", ["tomas"], "act3_spine_next");
 for (const who of ["elias", "tomas", "jiro"]) {
   requireLivingCast(`bond_${who}`, [who], () => state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt");
 }
-for (const [who, next] of Object.entries({ amara: "lead_prompt", lena: "past_leak", elias: "vault_voice", sela: "lead_prompt", mira: "pursuit_window", tomas: () => state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" })) {
+for (const [who, next] of Object.entries({ amara: "lead_prompt", lena: "past_leak", elias: signalDetourExit, sela: "lead_prompt", mira: "pursuit_window", tomas: () => state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" })) {
   requireLivingCast(`prom_make_${who} prom_r_${who}`, [who], next);
 }
 for (const who of ["amara", "lena"]) {
   requireLivingCast(`prom_make_${who}_ag prom_r_${who}_ag`, [who], "debt_notice");
 }
-for (const [test, holder, next] of [["deck4", "elias", "prom_line"], ["direct", "mira", "faction_split"], ["price", "sela", "custody_hub"]]) {
+// SUN-PROMISE-FORWARD-01: Elias's, Lena's and Mira's tests run before their lethals while crisisPath is
+// null, so an absent holder exits back to that lethal pre-crisis and to the post-crisis ladder after it.
+const promiseExit = (pre, post) => () => state.crisisPath == null ? pre : post;
+for (const [test, holder, next] of [["deck4", "elias", promiseExit("act3_lethal_elias_order", "prom_line")], ["direct", "mira", promiseExit("act3_lethal_mira_board", "faction_split")], ["price", "sela", "custody_hub"]]) {
   requireLivingCast(`prom_${test} prom_${test}_keep prom_${test}_break`, [holder], next);
 }
-for (const [test, holder, next, patients] of [["vent", "amara", "prom_deck4", ["jiro", "vess"]], ["line", "lena", "prom_direct", ["mira", "jiro", "vess"]]]) {
+for (const [test, holder, next, patients] of [["vent", "amara", "prom_deck4", ["jiro", "vess"]], ["line", "lena", promiseExit("act3_lethal_lena_clock", "prom_direct"), ["mira", "jiro", "vess"]]]) {
   const patientPresent = () => patients.includes(state.flags.prom_line_other) && isAlive(state.flags.prom_line_other);
   // The original entry selects the patient. A marked resume must NOT select again.
   requireLivingCast(`prom_${test}`, [holder], next, { render: patientPresent });
@@ -275,17 +290,37 @@ for (const [test, holder, next, patients] of [["vent", "amara", "prom_deck4", ["
     enter: () => state.promises[holder] === "broken" || patientPresent()
   });
 }
+// SUN-PROMISE-BREATH-01 (decision 27): Sela's petition test also runs on Breath, from breath_onset, so
+// an absent holder exits to the hub of the path the run is on. This replaces the Custody-only exit
+// registered in the shared test loop above; cast and options are unchanged.
+requireLivingCast("prom_price prom_price_keep prom_price_break", ["sela"],
+  () => state.crisisPath === "breath" ? "breath_hub" : "custody_hub");
 for (const who of ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]) {
   requireLivingCast(`offshift_${who}`, [who], "faction_split");
 }
 requireLivingCast("offshift_tomas_r", ["tomas"], "faction_split");
+// SUN-ROMANCE-ARC-01 (L-050): the hour Lena asked for; same cast and exit as offshift_lena.
+requireLivingCast("lena_last_hour", ["lena"], "faction_split");
+// SUN-ROMANCE-ARC-02 (L-050): the root-cause pair after the board; same cast and exit as the lethal.
+requireLivingCast("mira_root_cause mira_root_cause_logged", ["mira"], "faction_split");
+// SUN-ROMANCE-ARC-03 (L-050): item two in the relay bay; same cast and exit as offshift_vess.
+requireLivingCast("vess_item_two vess_item_two_logged", ["vess"], "faction_split");
+// SUN-ROMANCE-ARC-04 (L-050): her ledger page after the absolution hour; same cast and exit as offshift_amara.
+requireLivingCast("amara_page amara_page_reply", ["amara"], "faction_split");
+// SUN-ROMANCE-ARC-05 (L-050): past amber, after the ritual for one person; same cast and exit as offshift_sela.
+requireLivingCast("sela_past_amber sela_past_amber_reply", ["sela"], "faction_split");
+// SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): the four pair scenes and their replies.
+requireLivingCast("pair_triage_chart pair_triage_after", ["lena", "tomas"], "act3_reckoning_pattern");
+requireLivingCast("pair_seal_ledger pair_seal_after", ["elias", "tomas"], "act3_spine_next");
+requireLivingCast("pair_burn_archive pair_burn_after", ["mira", "jiro"], "act3_spine_next");
+requireLivingCast("pair_fix_track pair_fix_after", ["jiro", "vess"], "act3_spine_next");
 // L-026 fresh zero/one/many entry behavior remains untouched. A marked saved
 // zero-invitation selector needs an exit without replaying junctionChoice.
 requireLivingCast("offshift_open", [], "faction_split", {
   preserveEntry: true,
   render: () => [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess].some(eligible => eligible())
 });
-requireLivingCast("filters_stencil filters_stencil_luck filters_stencil_silent", ["sela"], "faction_split");
+requireLivingCast("filters_stencil", ["sela"], "faction_split");
 requireLivingCast("pair_grudge_settle", ["tomas", "jiro"], "act3_spine_next");
 requireLivingCast("pair_favor_confront", ["amara", "sela"], "act3_spine_next");
 requireLivingCast("warmth_meal", ["tomas"], "act3_spine_next");
@@ -306,7 +341,7 @@ requireLivingCast("ship_interrupt ship_interrupt_resolve", [], "debt_notice", { 
 for (const [who, ids, recovery, next] of [
   ["tomas", "act2_tether_sighting act2_tether_vent act2_tether_rush", "act2_tether_dock", "act3_reckoning_pattern"],
   ["jiro", "act3_reckoning_pattern act3_reckoning_heading act3_reckoning_burn_stale", "act3_reckoning_cut", "act3_lethal_lena_clock"],
-  ["vess", "vess_signal vess_cost", "vess_boarding", "act3_spine_next"]
+  ["vess", "vess_signal", "vess_boarding", "act3_spine_next"] // SUN-DIET-VESS-MERGE-01: vess_cost merged into vess_signal
 ]) {
   const notDead = () => !state.dead.includes(who);
   requireLivingCast(ids, [], next, { enter: notDead, render: notDead });

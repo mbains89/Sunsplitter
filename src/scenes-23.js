@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-23.js
-// 0.28.1c size hygiene. Pure mechanical. late: elias order + sealant + brace + end
+// 0.28.1c size hygiene. Pure mechanical. late: elias order + sealant + end (brace result is a reply, SUN-DIET-REPLY-FOLD-01)
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
@@ -16,19 +16,24 @@ act3_lethal_elias_order: {
       return "faction_split";
     }
     if (!isAlive("elias")) return "act3_lethal_mira_board";
+    // SUN-PROMISE-FORWARD-01 (decision 27b/c): Elias's Deck Four test runs before his lethal, for every
+    // ship_memory state. Its outcomes return here. PRE: crisisPath null. WRITES: none here.
+    if (state.crisisPath == null && state.promises.elias === "made") return "prom_deck4";
   },
   get text() {
     if (!isAlive("elias")) return `Security is a set of permissions with no living holder.`;
 
-    let t;
+    // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
+    let t = (state.promises.elias === "kept" || state.promises.elias === "broken")
+      ? `The ship is not finished with Deck 4.\n\n` : ``;
     if (state.flags.ship_memory === "proper_seal") {
-      t = `The Deck 4 seal stays shut. The frame beside it does not.
+      t += `The Deck 4 seal stays shut. The frame beside it does not.
 
 Metal folds around Station B-four and leaves the pressure dog reporting CLOSED while pressure keeps falling. The feedstock held. The adjacent frame failed.`;
     } else if (state.flags.ship_memory === "open_wound") {
-      t = `Deck 4 opens along the seam left underfunded. First a white line of frost. Then the inner plate bows far enough for Station B-four to report CLOSED while pressure keeps falling.`;
+      t += `Deck 4 opens along the seam left underfunded. First a white line of frost. Then the inner plate bows far enough for Station B-four to report CLOSED while pressure keeps falling.`;
     } else {
-      t = `Deck 4's thin patch separates one fastener at a time. The jury-rig keeps its shape and loses its seal. Station B-four reports CLOSED while pressure keeps falling.`;
+      t += `Deck 4's thin patch separates one fastener at a time. The jury-rig keeps its shape and loses its seal. Station B-four reports CLOSED while pressure keeps falling.`;
     }
 
     t += `\n\nElias reads the access map before the gauge.
@@ -58,12 +63,18 @@ Elias keeps one finger on B-four.
         requires: { supplies: { min: 8 } },
         alive: "elias"
       },
+      // SUN-DIET-REPLY-FOLD-01 (L-057): the brace result is the reply; act3_lethal_elias_brace retired.
       {
         text: "Blow the exterior brace. Stop the pressure front and let the hull pay.",
-        next: "act3_lethal_elias_brace",
+        next: "act3_lethal_mira_board",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
-        alive: "elias"
+        alive: "elias",
+        reply: [
+          `The brace charges fire in order. Hull integrity drops by seven as the exterior frame turns away into the dark.`,
+          `The pressure front follows it out instead of moving toward habitation. B-four seats without anyone crossing the access line.`,
+          { who: "elias", text: `Elias reads the narrower structural envelope once. "Threat contained. That side of the ship is no longer ours to spend."` }
+        ]
       },
       {
         text: volunteers
@@ -119,44 +130,6 @@ Elias watches every downstream compartment hold before he releases the board.
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-// SCENE_ID: act3_lethal_elias_brace
-// VERSION:  0.25.0        TICKET: Lethal opportunities
-// PACKAGE:  Elias — Station B-Four
-// SPINE:    off-spine, reached via act3_lethal_elias_order choice 2
-//
-// PRECONDITIONS (live predicates, evaluated at render — never baked
-// at author time; must remain true if later versions add death vectors):
-//   requires: isAlive('elias')
-//
-// STATE WRITES (exhaustive — every mutation this scene can cause):
-//   writes NOTHING.
-//
-// DEATH EXPOSURE: none
-// DEAD-SPEECH CHECK: Elias dialogue/action guarded by isAlive('elias'); dead
-//   entry redirects before image/text/choices
-// IMAGE: images/debris_field.jpg [REUSE abandoned_section; EXISTS]
-// ═════════════════════════════════════════════════════════════════
-act3_lethal_elias_brace: {
-  onEnter: () => {
-    if (!isAlive("elias")) return "act3_lethal_mira_board";
-  },
-  get text() {
-    if (!isAlive("elias")) return `The missing brace remains visible on the hull schematic. Security does not.`;
-    return `The brace charges fire in order.
-
-Seven Integrity points leave the board as the exterior frame turns away into the dark. The pressure front follows it out instead of moving toward habitation. B-four seats without anyone crossing the access line.
-
-Elias reads the narrower structural envelope once.
-
-"Threat contained. That side of the ship is no longer ours to spend."`;
-  },
-  choices: [
-    { text: "Keep the missing brace on the schematic. Continue.", next: "act3_lethal_mira_board" }
-  ],
-  image: "images/debris_field.jpg"
-},
-
-// ═══ SCENE DECLARATION ═══════════════════════════════════════════
 // SCENE_ID: act3_lethal_elias_end
 // VERSION:  0.25.0        TICKET: Lethal opportunities
 // PACKAGE:  Elias — Station B-Four
@@ -193,9 +166,19 @@ act3_lethal_elias_end: {
 The pressure front breaks against B-four and falls away from habitation. Station B-four remains on the breach side. Its suit feed reaches zero before the section is safe to open.
 
 The line holds. Security authority remains on the board with no living name beside it.`,
-  choices: [
-    { text: "Mark the station sealed. Continue.", next: "act3_lethal_mira_board" }
-  ],
+  // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
+  get choices() {
+    const reply = isAlive("mira")
+      ? { who: "mira", text: `Mira reads B-four's suit feed down to zero twice before she clears it. "The door held. He checked it three times. It held with him on the wrong side of it."` }
+      : isAlive("tomas")
+        ? { who: "tomas", text: `Tomas looks at the hatch Elias always ate facing. "He stood there every meal so the rest of us could sit. Somebody tell me who stands there now."` }
+        : isAlive("jiro")
+          ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
+          : `The security rota prints with a blank where his name was. Nobody fills it.`;
+    return [
+      { text: "Mark the station sealed. Continue.", next: "act3_lethal_mira_board", reply: [reply] }
+    ];
+  },
   image: "images/corridor_variant.jpg"
 },
 

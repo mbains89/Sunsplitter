@@ -3,8 +3,13 @@
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
+// SUN-PROMISE-FORWARD-01 (decision 27c): Lena's shared-line test runs here, before her clock, when her
+// promise is made and a patient is aboard (pre-crisis the patient ladder is Jiro, then Vess). Its
+// outcomes return here. PRE: crisisPath null. WRITES: none here (prom_line owns its writes).
 act3_lethal_lena_clock: {
   onEnter: () => {
+    if (state.crisisPath == null && state.promises.lena === "made" && isAlive("lena") &&
+        state.dying && state.dying.lena && ["jiro", "vess"].some(k => isAlive(k))) return "prom_line";
     if (!isAlive("lena") || !state.dying || !state.dying.lena) {
       return "act3_vault_face";
     }
@@ -12,7 +17,10 @@ act3_lethal_lena_clock: {
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The watch continues.`;
 
-    let t = `The treatment-bay alarm is not a patient call. It is Lena's blood chemistry crossing the red limit she posted after Jiro's prognosis.
+    // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
+    const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
+      ? `The shared line was the first crash. Her chart always listed a second.\n\n` : ``;
+    let t = seam + `The treatment-bay alarm is not a patient call. It is Lena's blood chemistry crossing the red limit she posted after Jiro's prognosis.
 
 She catches herself on the sterile-field frame, looks past the red trace, and reaches for the triage slate.
 
@@ -25,8 +33,12 @@ She reads the trace again.
     if (state.flags.lena_regen) {
       t += `\n\nThe last regenerative bought months. It did not become a second dose. The cold drawer is empty.`;
     }
+    // SUN-ROMANCE-ARC-01 (L-050): the private debt lands inside the hard decision. Text only.
+    if (state.romance.lena) {
+      t += `\n\nShe lowers her voice for two sentences, the way she does when they are for you and not for the board. "Do not put the ${state.pursuit.lena ? "nights" : "night"} on this chart. The packs are for a physician the ship still needs, or they are for nobody."`;
+    }
 
-    t += `\n\nA sealed trauma circuit can be built from the remaining sterile packs and light stabilizer ampoules. It will keep her functional; it will not reverse the exposure. The other clean power source is the vault cradle bus. Ten viability points will not survive the transfer.
+    t += `\n\nA sealed trauma circuit can be built from the remaining sterile packs and light stabilizer ampoules. It will keep her functional; it will not reverse the exposure. The other clean power source is the vault cradle bus. The vault's viability figure will lose ten in the transfer.
 
 Without either, Lena can finish the watch. The clock will finish with her.`;
     return t;
@@ -91,7 +103,7 @@ act3_lethal_lena_sterile: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The expenditure remains on the board.`;
-    return `Eight points leave Supplies as sealed packs come open.
+    return `The stores board drops by eight as sealed packs come open.
 
 The circuit takes two attempts to hold pressure. On the third, Lena's blood trace comes back under the red line and stays there.
 

@@ -3,12 +3,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { readEngineSource } from "./simulate.mjs";
 
 // SUN-PLAYTEST-ART-EVENT-AUDIT-01. Audit table + one in-tree retarget +
 // Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const IMAGES_TREE = "fe94eb1917f3448d0536645db958674f410ffc1b"; // tip after HITL stage zip land
+const IMAGES_TREE = "137445048d56d60b1944c3c201b4dac4c220471b"; // + SUN-MEDBAY-EMPTY-01 medbay_dim_empty.jpg (was 04466461 after SUN-HITL-LATE-SIX-01)
 const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const PLAN_PATH = "artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md";
@@ -124,7 +125,7 @@ function sha256(relativePath) {
 function sourceErrors() {
   const errors = [];
   const stateSource = readFileSync(resolve(ROOT, "src/state.js"), "utf8");
-  const engineSource = readFileSync(resolve(ROOT, "src/engine.js"), "utf8");
+  const engineSource = readEngineSource(ROOT);
   const bondSource = readFileSync(resolve(ROOT, "src/scenes-30.js"), "utf8");
   const livingCastSource = readFileSync(resolve(ROOT, "src/scenes-55.js"), "utf8");
   const audit = readFileSync(resolve(ROOT, AUDIT_PATH), "utf8");
@@ -309,7 +310,7 @@ function runtimeErrors(runtime) {
       warmth_meal: "images/hydroponics.jpg",
       past_leak: "images/elias.jpg",
       bond_tomas: "images/bond_tomas.jpg",
-      hold_bolts_again: "images/vault.jpg",
+      hold_bolts: "images/vault.jpg", // SUN-DIET-REPLY-FOLD-01: hold_bolts_again is a reply on hold_bolts now
       pursuit_lena: "images/lingerie_lena.jpg",
       pursuit_amara: "images/lingerie_amara.jpg",
       prom_make_lena_ag: "images/afterglow_lena.jpg",

@@ -3,7 +3,10 @@ import { createHash } from "node:crypto";
 
 // SUN-V035-PLAYTEST-JOIN-TYPO-01. Exact predecessor's non-whitespace prose,
 // ordering, choices, image and state across the layout matrix.
-const BASELINE_FINGERPRINT = "9c57b7a0d190831e579a03bb7b96fbf2790710013811d3686003d84635bb5ac9";
+// SUN-RECAP-HONESTY-01: the debtor list no longer prints on faction_split; every other row is unchanged.
+// SUN-BLEAK-ENDING-HONESTY-01: one Future voice reads "X, who speaks in…", and "You backed down" no longer
+// opens on "Neither" when Elias is dead (94 of 188 rows; choices, image and state unchanged).
+const BASELINE_FINGERPRINT = "0915f9c1b6da21f8ae87402a9b4e234a757c7e1625bf0e89291efeb07202497c";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
@@ -86,7 +89,8 @@ function runJoinFixtures(fixtures, mode) {
         display("faction_split");
         const before = snapshot(), raw = scenes.faction_split.text;
         expect(state.scene === "faction_split", "fixture redirected");
-        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices,
+        // SUN-REPLY-BEATS-ACT3: L-057 replies are presentation, not descriptor; the predecessor fingerprint excludes them.
+        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => choice),
           resolveSceneImage("faction_split", scenes.faction_split), before]);
         expect(snapshot() === before, "render wrote state");
         expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
@@ -101,7 +105,7 @@ function runJoinFixtures(fixtures, mode) {
           { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
           { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
-        expect(JSON.stringify(scenes.faction_split.choices) === JSON.stringify(original), "choice descriptor changed");
+        expect(JSON.stringify(scenes.faction_split.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(original), "choice descriptor changed");
         const choice = original[f.pick], expected = JSON.parse(snapshot());
         expected.scene = choice.next; Object.assign(expected.flags, choice.flag);
         for (const [key, value] of Object.entries(choice.effects)) expected[key] += value;

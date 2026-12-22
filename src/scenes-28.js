@@ -8,7 +8,10 @@ registerScenes({
       let t = `The yellow marks have become a fact of the ship.\n\n`;
       if (isAlive("sela")) {
         t += `Sela does not ask permission for the next circle. She asks what you will do with the ones already there.\n\n`;
-        t += `"If you paint them over, the corridor becomes regulation again. If you leave them, people will keep using them as landmarks — and as an argument that warmth is not a soft metric."\n\n`;
+        t += `"If you paint them over, the corridor becomes regulation again. If you leave them, people will keep using them as landmarks — and as an argument that warmth can be measured."\n\n`;
+        // SUN-CALLBACKS-01: the petition test, filed with the marks. Text only.
+        if (state.promises.sela === "kept") t += `"At the petition you stood between me and the room. I have filed that under the same heading as the circles. It is not a small heading."\n\n`;
+        else if (state.promises.sela === "broken") t += `"The room put its fear on me, and you let it. The circles are still mine. They were never the room's to take, or yours to give."\n\n`;
       } else {
         t += `Their author is gone. The pigment remains. Someone will decide whether the ship keeps them.\n\n`;
       }
@@ -20,42 +23,20 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "ship_memory_payoff", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 } });
+        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 } });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "ship_memory_payoff", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 } });
-      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "ship_memory_payoff", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 } });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 } });
+      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 } });
       return opts;
     },
     get image() {
-      return isAlive("sela") ? "images/sela_ritual.jpg" : "images/observation.jpg";
+      return isAlive("sela") ? "images/sela_ritual.jpg" : "images/art_r2_observation_wreck.jpg";
     }
   },
 
-  ship_memory_payoff: {
-    get text() {
-      const mem = state.flags.ship_memory;
-      let t = `Before the last orders, the ship collects its debts.\n\n`;
-      if (mem === "jury_rig") {
-        t += `Deck 4's thin patch has been humming at the edge of tolerance for days. Any hard course change or full burn will ask it to hold under stress it was never given material for.\n\n`;
-      } else if (mem === "open_wound") {
-        t += `Deck 4 never got its seal. The section is living on pressure luck and remote valves. A destination burn will find the soft place.\n\n`;
-      } else if (mem === "proper_seal") {
-        t += `Deck 4's proper seal still holds. That feedstock is gone from the galley math — but the bulkhead does not argue when the drive spins up.\n\n`;
-      } else {
-        t += `Structural memory is quiet for once. Other debts are louder.\n\n`;
-      }
-      if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
-      else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
-      if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
-      else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
-      t += `The last choice is still yours. The ship has already made some of them permanent.`;
-      return t;
-    },
-    choices: [
-      { text: "Face the final orders.", next: "final_choice" }
-    ],
-    image: "images/bulkhead.jpg"
-  },
+  // SUN-DIET-MEMORY-FOLD-01 (D11 Deep step 1, C04): ship_memory_payoff, the one-exit screen that sat
+  // here between sun_payoff and final_choice, is retired. Its text opens final_choice on first arrival
+  // (RETIRED_SCENE_EXITS in engine.js resumes a parked save there).
 
   patch_fails: {
     text: `The course change loads Deck 4.\n\nThe jury-rig — or the absence of a seal — gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
@@ -69,11 +50,16 @@ registerScenes({
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
   // SCENE_ID: final_choice
   // VERSION:  0.30.1        TICKET: SUN-LOCK-V4-V5-SIM-01
-  // SPINE:    on-spine after ship_memory_payoff (also reachable from patch_fails abort)
+  // SPINE:    on-spine after sun_payoff (also reachable from patch_fails abort)
   //
   // PRECONDITIONS:
-  //   reached from ship_memory_payoff or patch_fails abort; no extra live-crew gate
+  //   reached from the three sun_payoff doctrine choices or patch_fails abort; no extra live-crew gate
   //   hold choice requires flags.patch !== "aborted" (SUN-FINAL-HOLD-ONCE-01; text names the failed burn)
+  // SUN-DIET-MEMORY-FOLD-01 (D11 Deep step 1, C04): the retired ship_memory_payoff text opens this
+  //   screen as its preamble on first arrival (flags.patch !== "aborted"): the Deck 4 patch state,
+  //   the yellow-marks doctrine and the departure truth, closed by the hinge line "The last choice is
+  //   still yours. The ship has already made some of them permanent." The patch_fails abort return
+  //   skips the preamble (the debts were collected on the first arrival). Text only; no new writes.
   // STATE WRITES:
   //   choice hold: flag.final = "hold"; optional integrity/cohesion effects on the no-buy-in hold
   //   choice comfort: flag.final = "comfort"; supplies paid equal to advertised min (15 or 18);
@@ -92,21 +78,70 @@ registerScenes({
   // ═════════════════════════════════════════════════════════════════
   final_choice: {
     get text() {
-      let t = `The remaining decisions are the ones that will define what the Sunsplitter becomes.\n\n`;
+      let t = ``;
+      // SUN-DIET-MEMORY-FOLD-01: the retired ship_memory_payoff screen, word for word, as the preamble
+      // of the first arrival. The patch_fails abort returns here with flags.patch === "aborted"; the
+      // debts were already collected then, so the preamble does not print twice.
+      if (state.flags.patch !== "aborted") {
+        const mem = state.flags.ship_memory;
+        t += `Before the last orders, the ship collects its debts.\n\n`;
+        // SUN-RECAP-HONESTY-01: from 0.25 every run has met the B-four breach (act3_lethal_elias_order),
+        // where the patch or the seam let go and was closed by cartridges, the brace or Elias; say so.
+        const breached = !isGameVersionBefore(loadedGameVersion, "0.25");
+        if (mem === "jury_rig") {
+          t += breached
+            ? `Deck 4's thin patch has already let go once, at B-four. Any hard course change or full burn will ask that section to hold under stress it was never given material for.\n\n`
+            : `Deck 4's thin patch has been humming at the edge of tolerance for days. Any hard course change or full burn will ask it to hold under stress it was never given material for.\n\n`;
+        } else if (mem === "open_wound") {
+          t += breached
+            ? `Deck 4 has already opened once along the underfunded seam. B-four is closed now, not sealed. A destination burn will find the soft place.\n\n`
+            : `Deck 4 never got its seal. The section is living on pressure luck and remote valves. A destination burn will find the soft place.\n\n`;
+        } else if (mem === "proper_seal") {
+          t += `Deck 4's proper seal still holds. That feedstock is gone from the galley math — but the bulkhead does not argue when the drive spins up.\n\n`;
+        } else {
+          t += `Structural memory is quiet for once. Other debts are louder.\n\n`;
+        }
+        // SUN-CANON-FIXES-01 (item 17): offshift_mira's sixty-percent weld pays off as holding. Text only;
+        // the dead fallback leaves her name out.
+        if (state.flags.mira_fault_known) t += isAlive("mira")
+          ? `Behind the panel at junction seventeen, Mira's weld is still holding: sixty percent, she said, ten either side. You still know which panel comes off in one move.\n\n`
+          : `Behind the panel at junction seventeen, the weld rebuilt in the dark is still holding. You still know which panel comes off in one move.\n\n`;
+        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
+        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
+        if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
+        else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
+        t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;
+      } else {
+        // The hinge above already frames the final orders on first arrival; the abort return keeps
+        // this opener so its screen does not start cold (Myth read, SUN-DIET-MEMORY-FOLD-01).
+        t += `The remaining decisions are the ones that will define what the Sunsplitter becomes.\n\n`;
+      }
+      // SUN-FINAL-DESTINATION-READ-01: an uncommitted run still has no destination, but it may have
+      // Jiro's posted window (position_certain) or a deferred survey; say which, and name the planet
+      // before the order that offers it.
+      const postedWindow = !!state.flags.position_certain;
       if (state.flags.patch === "aborted") {
         // SUN-FINAL-HOLD-ONCE-01: destination truth stays; the failed burn closes the hold.
         t += state.flags.planet === "committed"
           ? `The course is still locked on the rogue planet. The hard burn to hold it has already failed once, and Deck 4 will not carry it again.\n\n`
-          : `You still have no destination. The hard burn has already failed once, and Deck 4 will not carry it again.\n\n`;
+          : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard burn toward it has already failed once. Deck 4 will not carry it again.\n\n`
+          : `You still have no destination. The hard burn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
       } else if (state.flags.planet === "committed") {
         t += `The course is still locked on the rogue planet. You can hold it, alter it, or abandon it.\n\n`;
+      } else if (postedWindow) {
+        t += `You still have no destination. Jiro's arrival window is on the board: one corridor, one pass, at the rogue planet. A window is not an order. You can give one, or refuse the idea that a destination is required.\n\n`;
+      } else if (state.flags.planet === "deferred") {
+        t += `You still have no destination. The rogue planet from the first sweep is still on the charts, where you told it to wait. You can set course, or refuse the idea that a destination is required.\n\n`;
       } else {
-        t += `You still have no destination. You can set one, or refuse the idea that a destination is required.\n\n`;
+        t += `You still have no destination. The charts hold one candidate nobody has ordered the ship toward: a rogue planet, starless, ice over rock. You can set course, or refuse the idea that a destination is required.\n\n`;
       }
-      const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
-      if (debt.length) {
-        t += `Some of the people you still need have been rationing their help: ${debt.map(k => crew[k] ? crew[k].name : k).join(", ")}.\n\n`;
+      // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
+      if (state.flags.last_tx_spent) {
+        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She has the window. You have the record.\n\n`
+          : state.flags.vess_intimate ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She had the window. The record is yours now.\n\n`
+          : `There is no final transmission left to send. The last outward window went to a dead ship's beacon, answering a name that had been saying itself to nobody, on schedule.\n\n`;
       }
+      // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending; it still shapes the orders below.
       t += `What do you order?`;
       return t;
     },

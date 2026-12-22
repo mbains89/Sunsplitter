@@ -1,55 +1,7 @@
 // Sunsplitter — scenes-22.js
-// 0.28.1c size hygiene. Pure mechanical. late: tomas structure + end
+// 0.28.1c size hygiene. Pure mechanical. late: tomas end (structure result is a reply on act3_lethal_tomas_cost, SUN-DIET-REPLY-FOLD-01)
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
-
-act3_lethal_tomas_structure: {
-  onEnter: () => {
-    if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
-      return "act3_lethal_elias_order";
-    }
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
-    if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
-      if (!stranded) return "act3_lethal_elias_order";
-    } else if (state.flags.trays_dead) {
-      return "act3_lethal_elias_order";
-    }
-  },
-  get text() {
-    if (!isAlive("tomas")) return `The structural cost remains. Tomas does not.`;
-
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
-    if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
-      if (!stranded || !crew[stranded]) return `The service throat has no living tag. The watch continues.`;
-      const name = crew[stranded].first;
-      return `The rack quench is clean.
-
-Nitrogen leaves the vault, holds the service throat, and carries ${name} back through it. Eight viability points vanish without making a sound.
-
-Tomas releases the hatch when the crossing is complete.
-
-"Eight from the vault," Tomas says. He keeps ${name}'s suit tag beside the new count.`;
-    }
-
-    return `The Sunsplitter rolls three degrees against the drift.
-
-The spine takes the load. Seven Integrity points leave the board. The annex collar reseats with a sound felt through every deck.
-
-Tomas reads the new fracture line, then the green strip.
-
-"Seven from Integrity," Tomas says. He keeps the annex pressure trace beside the new fracture line.`;
-  },
-  choices: [
-    { text: "Keep the cost on the board. Continue.", next: "act3_lethal_elias_order" }
-  ],
-  image: "images/quiet_tomas.jpg"
-},
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════
 // SCENE_ID: act3_lethal_tomas_end
@@ -118,9 +70,20 @@ Security records a disobeyed order. Medical records exposure. The casualty board
 
 Tomas's suit tag remains beyond the hatch after the collar reports seated.`;
   },
-  choices: [
-    { text: "Post the cause. Continue.", next: "act3_lethal_elias_order" }
-  ],
+  // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
+  get choices() {
+    const where = state.dying && state.dying.tomas === "refused the order and paid for it" ? "Service throat, past the inner line" : "Annex collar, beyond the hatch";
+    const reply = isAlive("amara")
+      ? { who: "amara", text: `Amara opens her ledger to his page and leaves it open. "He kept the books on everyone else. Somebody has to keep his."` }
+      : isAlive("lena")
+        ? { who: "lena", text: `Lena closes his chart herself. "Exposure. He was the only patient I ever had who asked who else was waiting."` }
+        : isAlive("jiro")
+          ? { who: "jiro", text: `Jiro logs it before anyone asks. "Brother Tomas. ${where}. Final position."` }
+          : `The meal rota prints with one name fewer. Nobody sets the table.`;
+    return [
+      { text: "Post the cause. Continue.", next: "act3_lethal_elias_order", reply: [reply] }
+    ];
+  },
   image: "images/corridor_variant.jpg"
 },
 
