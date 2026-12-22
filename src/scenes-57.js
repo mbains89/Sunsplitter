@@ -21,12 +21,12 @@
 const CIRCLE_HOURS = {
   lena: `Lena comes off shift on time. She stands in your doorway holding that fact as if somebody had handed it to her to mind.
 
-"Nobody is dying," she says. "I looked. I have no reason to be here."
+"Nobody is dying tonight," she says. "I looked. I included me. I have no reason to be here."
 
 She undoes her own collar. She is unhurried and thorough, and she talks for the first part of it, dry little findings against your throat, and then she stops talking. You have never known her to lose the end of a sentence before. She loses two. Her hands are warm. They are always warm, she tells you later, it is only that you usually meet them in the cold.
 
 "Prognosis," she says afterward, flat on her back and pleased with the ceiling. "Same again tomorrow. I don't get to say that. Let me say it once more."`,
-  mira: `Mira arrives with a tool roll, because the panel over your bunk has been ticking for eleven cycles and she could hear it from the corridor. She fixes it in four minutes. Then there is no sound at all, and she is kneeling on your bed.
+  mira: `Mira arrives with a tool roll, because the panel over your bunk has been ticking for six cycles and she could hear it from the corridor. She fixes it in four minutes. Then there is no sound at all, and she is kneeling on your bed.
 
 "I had not planned past this point," she says. "That is a lie. I had planned it to two decimal places."
 
@@ -39,15 +39,15 @@ There is no confession in it, and no comfort either, not the kind either of you 
 
 "Leave it," she says. "They've had worse. So have we."
 
-In the morning there is a handprint on your ribs in good black dirt. You find it at the wash station, and you are slow about the water.`,
+By morning there will be a handprint on your ribs in good black dirt. You will find it at the wash station, and you will be slow about the water.`,
   sela: `The lamp has gone past yellow and she has let it. The names are said. There is nobody else in the room.
 
 "I have a circle to finish," Sela says. "I find that I do not want to finish it."
 
 There is pigment on her fingers. She looks at them, and at you, and makes a decision, and by the time the lamp has burned down there is yellow at your collarbone and along your side and in places nobody but her is going to see. She is quiet about it, and exact, and entirely certain. When she laughs it is one breath long.
 
-"That is the first one I have made that will not last," she says. She lays her palm flat over the brightest of them. "Then I will have to make it again. I believe that is the point. I had only ever explained it."`,
-  vess: `Vess is waiting in your quarters with the lights on. She used to need them on. Tonight she says she just wants to see.
+"This one will not last," she says. She lays her palm flat over the brightest of them. "Then I will have to make it again. I believe that is the point. I had only ever explained it."`,
+  vess: `Vess is waiting in your quarters with the lights on. She says she just wants to see.
 
 "Schedule's clear," she says. "I checked it twice. There's nothing on it. Do you know how long since I had a night with nothing on it?"
 
@@ -78,12 +78,12 @@ registerScenes({
         : f.final === "comfort" ? `The heat comes up through the deck plates, a little more than the ship can afford. For a few cycles people walk about with their gloves off, looking at their own hands.\n\n`
         : `There was no speech. The cycle after the last order, the lamps come up on time and somebody complains about the paste.\n\n`;
       t += `What does change is the walls.\n\n`;
-      t += isAlive("elias") ? `"Forty-three," Elias says. "Circles. Forty-one are fine. One is on a hatch seal. One is on a valve." He waits. "The valve is why I counted."\n\n`
-        : isAlive("mira") ? `"Forty-three circles," Mira says. "I counted because one of them is on a hatch seal and one is on a valve, and I have opinions about the valve."\n\n`
-        : `There are forty-three circles now. You count them because one is on a hatch seal and one is painted straight across the label of a pressure valve.\n\n`;
+      t += isAlive("elias") ? `"Thirty-seven," Elias says. "Circles. Thirty-five are fine. One is on a hatch seal. One is on a valve." He waits. "The valve is why I counted."\n\n`
+        : isAlive("mira") ? `"Thirty-seven circles," Mira says. "I counted because one of them is on a hatch seal and one is on a valve, and I have opinions about the valve."\n\n`
+        : `There are thirty-seven circles now. You count them because one is on a hatch seal and one is painted straight across the label of a pressure valve.\n\n`;
       t += `Sela has come to look at it. She stands with her head a little on one side.\n\n"That one is not mine," she says. "The diameter is wrong, and the hand is heavier. I do not know whose it is." It takes you a moment to understand that she is happy. "I would also like people to be able to read the valve."\n\n`;
       if (isAlive("mira") && isAlive("elias")) t += `"In the dark, with gloves on, somebody reads that label with a thumb," Mira says. "Paint fills the letters."\n\n`;
-      if (isAlive("jiro")) t += `"I plotted them," Jiro says. "I thought there'd be a pattern. There isn't one. They're thickest within twenty steps of where people sleep, give or take four."\n\n`;
+      if (isAlive("jiro")) t += `"I plotted them," Jiro says. "I thought there'd be a pattern. There isn't one. They're thickest within fifteen seconds' walk of where people sleep, give or take three."\n\n`;
       if (isAlive("vess")) t += `"Dawnbreak had regulation walls," Vess says. "Bow to stern. Six years." She touches the edge of the wet paint and looks at her finger. "I'd have liked one valve like this."\n\n`;
       t += `They are all looking at you. It is the smallest thing anyone has asked you to rule on since the breach.`;
       return t;
@@ -132,8 +132,9 @@ registerScenes({
     text: () => {
       const amara = isAlive("amara"), tomas = isAlive("tomas");
       let t = `Somebody has carried a table into hydroponics. Nobody will say who. It does not fit, and one end of it is under a tray of beans.\n\n`;
-      if (amara && tomas) t += `The argument is already going when you get there, and it is about paste.\n\n"It keeps," Tomas says. "It keeps, and it keeps people, and I've stood in that hold and counted it so that nobody else had to, and I'll not hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\nThey are both enjoying themselves enormously.\n\n`;
-      else if (tomas) t += `Tomas is defending the paste to anyone who will sit still. "It keeps," he says. "It keeps, and it keeps people. ${state.dead.includes("amara") ? `Amara would've told me I was wrong, and I'd have liked to hear it.` : `Somebody tell me I'm wrong. It's no good on my own.`}"\n\n`;
+      if (state.flags.breath_answer === "garden") t += `The garden went into the air and died there. These beans are the first thing anyone has got to grow in here since.\n\n`;
+      if (amara && tomas) t += `The argument is already going when you get there, and it is about paste.\n\n"It's been my enemy since the day I came aboard," Tomas says, "and I'll say this for an enemy, it keeps. It keeps, and it keeps people, and I've stood in that hold and counted it so that nobody else had to, and I won't hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\nThey are both enjoying themselves enormously.\n\n`;
+      else if (tomas) t += `Tomas is defending the paste to anyone who will sit still. "It's my enemy, and it keeps," he says. "It keeps, and it keeps people. ${state.dead.includes("amara") ? `Amara would've told me I was wrong, and I'd have liked to hear it.` : `Somebody tell me I'm wrong. It's no good on my own.`}"\n\n`;
       else if (amara) t += `Amara is pricing beans aloud, to nobody. "That's a week off the green stores if we eat them now, and a week on if we don't, and I've been good all my life," she says. "I'm only saying it out loud."\n\n`;
       else t += `The beans are in flower. Everyone has been told what they cost and when they will be ready, and everyone has come to look at them anyway.\n\n`;
       const voice = isAlive("mira") ? "mira" : isAlive("jiro") ? "jiro" : isAlive("elias") ? "elias" : "";
@@ -175,7 +176,7 @@ registerScenes({
       opts.push({ text: "Go and sit with whoever has come to the lamp.", next: "circle_log", effects: { cohesion: 1 }, flag: { circle_evening: "yellow" },
         reply: [`There are more people than the space was meant for. Somebody shifts over without looking up. At yellow nobody turns to see whether you are there.`] });
       opts.push({ text: "Go to bed. Sleep.", next: "circle_log", flag: { circle_evening: "sleep" },
-        reply: [`You sleep for nine hours. Nobody wakes you. When you come out, two people look at your face and then quickly at something else, smiling.`] });
+        reply: [`You sleep for nine hours. Nobody wakes you. When you come out, two people look at you and then quickly at something else, smiling.`] });
       return opts;
     }
   },
@@ -196,7 +197,7 @@ registerScenes({
       { text: "Stay the night. All of it.", next: "circle_log",
         reply: `You wake before the lamps do. Nothing woke you. You lie there and let it go on being nothing.` },
       { text: "Stay, and talk until the lamps come up.", next: "circle_log",
-        reply: `You talk about food, mostly, and a dog somebody had. Neither the ship nor the dark comes into it. When the lamps come up you are both hoarse.` }
+        reply: `You talk about food, mostly, and a dog somebody had. Neither the ship nor the dark comes into it. When the lamps come up there is not a whole voice left in the room.` }
     ]
   },
 
@@ -215,7 +216,7 @@ registerScenes({
     },
     choices: [
       { text: "\"Nothing to report.\"", next: "ending_check", flag: { circle_log: "nothing" } },
-      { text: "\"Forty-four.\"", next: "ending_check", flag: { circle_log: "count" } },
+      { text: "\"Thirty-eight.\"", next: "ending_check", flag: { circle_log: "count" } },
       { text: "The name of everyone who was at the table.", next: "ending_check", flag: { circle_log: "names" } },
       { text: "Leave it blank. Go and find out who is whistling.", next: "ending_check", flag: { circle_log: "blank" } }
     ]
