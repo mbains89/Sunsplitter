@@ -1,0 +1,227 @@
+// SUN-LANDFALL-ROUTE-01 (L-051, ROADMAP §14A Wave 3) — Landfall as a route.
+// Drives the real scripts through simulate.loadGame. Checks that:
+//   1. a hold order that will not end in Landfall reaches its ending without one route screen,
+//      and the route writes nothing on that run;
+//   2. every path through the route ends in Landfall, starting from the lowest numbers the ending
+//      allows, with an affordable choice on every screen;
+//   3. nobody dead or never recovered speaks, appears or is offered, for every cast;
+//   4. a partner is offered only when living, aboard, and not wronged by a broken promise, and the
+//      hour cannot be entered for anybody else;
+//   5. every stop on the route survives Continue, and an old save parked on the ending keeps its text;
+//   6. the plates are people-free ones already in the tree.
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "landfall_threshold"];
+const PLATES = {
+  landfall_window: "images/rogue_planet.jpg",
+  landfall_ground: "images/observation_reckon_2.jpg",
+  landfall_night: "images/observation_bridge_alt_3.jpg",
+  landfall_night_hour: "images/art_r2_empty_berths.jpg",
+  landfall_threshold: "images/abandoned_sealed.jpg"
+};
+const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
+
+function vmSetup(cast) {
+  globalThis.__lf = {
+    // A run on the last orders that will end in Landfall, at the ending's own floors unless told otherwise.
+    start(o = {}) {
+      localStorage.clear(); resetRunState();
+      const s = { survivors: 6, cohesion: 50, embryos: 65, integrity: 35, supplies: 0, ...o.stats };
+      Object.assign(state, s);
+      for (const who of Object.keys(state.recovered)) state.recovered[who] = !(o.missing || []).includes(who);
+      for (const who of o.dead || []) if (!state.dead.includes(who)) state.dead.push(who);
+      Object.assign(state.flags, { leadership: "together", final: "hold" }, o.flags);
+      for (const who of o.romance || []) state.romance[who] = true;
+      Object.assign(state.promises, o.promises);
+      return snapshotState();
+    },
+    text: () => document.getElementById("story").innerHTML,
+    ending: () => document.getElementById("ending-title").textContent,
+    endingText: () => document.getElementById("ending-text").textContent,
+    choices() { const c = scenes[state.scene].choices; return typeof c === "function" ? c() : c; },
+    open: c => (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)) && (!c.alive || isAlive(c.alive)),
+    replies: c => [].concat(typeof c.reply === "function" ? c.reply() : c.reply || []),
+    cast
+  };
+}
+
+const rt = loadGame(ROOT);
+rt.evaluate(`(${vmSetup})(${JSON.stringify(CAST)})`);
+const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
+
+// 1. Runs that are not landing.
+const others = run((route) => {
+  const L = globalThis.__lf, out = [];
+  const cases = {
+    "hull below the floor": { stats: { integrity: 34 } },
+    "too few survivors": { stats: { survivors: 5 } },
+    "low cohesion": { stats: { cohesion: 49 } },
+    "vault below the floor": { stats: { embryos: 64 } },
+    "vented": { flags: { crisis: "vent" } },
+    "living priority": { flags: { vault_sacrifice: "living" } },
+    "no shared leadership": { flags: { leadership: "alone" } }
+  };
+  for (const [name, o] of Object.entries(cases)) {
+    L.start(o);
+    const before = JSON.stringify([state.flags, state.memories, state.integrity, state.supplies, state.cohesion]);
+    showScene("landfall_window");
+    out.push({ name, scene: state.scene, title: L.ending(), same: before === JSON.stringify([state.flags, state.memories, state.integrity, state.supplies, state.cohesion]),
+      visited: (state.history || []).filter(id => route.includes(id)) });
+  }
+  return out;
+}, ROUTE);
+for (const r of others) {
+  assert.equal(r.scene, "ending_check", `${r.name}: a run that is not landing stopped at ${r.scene}`);
+  assert.notEqual(r.title, "Landfall", `${r.name}: ended in Landfall`);
+  assert.ok(r.title, `${r.name}: no ending`);
+  assert.ok(r.same, `${r.name}: the redirect changed the run`);
+  assert.deepEqual(r.visited, [], `${r.name}: a route screen was recorded`);
+}
+const gates = run(() => {
+  const L = globalThis.__lf; const seen = {};
+  for (const memory of ["quiet", "proper_seal", "jury_rig", "open_wound"]) {
+    L.start({ stats: { integrity: 80, supplies: 40 }, flags: { ship_memory: memory, final: undefined } });
+    for (const who of ["jiro", "mira"]) state.trust[who] = 90;
+    showScene("final_choice");
+    seen[memory] = L.choices().filter(c => c.flag && c.flag.final === "hold").map(c => c.next);
+  }
+  L.start(); state.scene = "patch_fails";
+  seen.patch = L.choices().filter(c => c.flag.final === "hold").map(c => c.next);
+  return seen;
+});
+for (const [k, next] of Object.entries(gates)) {
+  assert.ok(next.length, `${k}: no hold order offered`);
+  const want = k === "jury_rig" || k === "open_wound" ? "patch_fails" : "landfall_window";
+  assert.ok(next.every(n => n === want), `${k}: hold goes to ${next}`);
+}
+
+// 2, 3. Every path, for every cast of dead, and separately of never recovered. The cost-bearing paths
+// are open only in the richer start; the floor start proves there is always a way through.
+const paths = run((route, plates) => {
+  const L = globalThis.__lf, errors = [], sites = new Set(), firsts = new Set(), passes = new Set(), nights = new Set();
+  let count = 0, screens = 0;
+  const NAME = { lena: "Lena", mira: "Mira", jiro: "Jiro", elias: "Elias", amara: "Amara", tomas: "Tomas", sela: "Sela", vess: "Vess" };
+  // The lines where an absent person may be named: a possession, and the roll of the dead.
+  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|\d+ times) and say [^.]*\./g];
+  const absent = (html, where, gone) => {
+    let t = html; for (const re of allowed) t = t.replace(re, "");
+    for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);
+  };
+  const walk = (label, gone) => {
+    const here = state.scene;
+    if (here === "ending_check") {
+      count++;
+      if (L.ending() !== "Landfall") errors.push(`${label}: ended in ${L.ending()}`);
+      const text = L.endingText();
+      if (!text.includes("The Sunsplitter is down.")) errors.push(`${label}: ending does not cite the route`);
+      if (/undefined|null|\[object/.test(text)) errors.push(`${label}: broken ending text`);
+      sites.add(state.flags.landfall_site); firsts.add(state.flags.landfall_first); passes.add(state.flags.landfall_pass); nights.add(state.flags.landfall_night);
+      return;
+    }
+    if (!route.includes(here)) { errors.push(`${label}: left the route at ${here}`); return; }
+    screens++;
+    const html = L.text(), choices = L.choices();
+    if (/undefined|null|\[object/.test(html)) errors.push(`${label}/${here}: broken text`);
+    if (resolveSceneImage(here, scenes[here]) !== plates[here]) errors.push(`${here}: plate changed`);
+    absent(html, `${label}/${here}`, gone);
+    if (!landfallAhead()) errors.push(`${label}/${here}: no longer landing`);
+    const open = choices.filter(L.open);
+    if (!open.length) errors.push(`${label}/${here}: no way on`);
+    for (const c of choices) {
+      absent(c.text, `${label}/${here} order`, gone);
+      for (const line of L.replies(c)) {
+        if (typeof line === "object" && gone.includes(line.who)) errors.push(`${label}/${here}: ${line.who} answers and is gone`);
+        absent(typeof line === "object" ? line.text : line, `${label}/${here} reply`, gone);
+      }
+      if (["survivors", "embryos"].some(k => c.effects && k in c.effects) || c.lean) errors.push(`${here}: an order touches the ending's gate`);
+    }
+    const saved = JSON.stringify(snapshotState());
+    open.forEach(c => {
+      const save = JSON.parse(saved);
+      Object.assign(state, JSON.parse(saved));
+      state.flags = save.flags;
+      makeChoice(L.choices().find(x => x.text === c.text));
+      walk(label, gone);
+    });
+  };
+  const romance = ["lena", "mira", "amara", "sela", "vess"];
+  for (let mask = 0; mask < 256; mask++) {
+    const gone = L.cast.filter((_, i) => mask >> i & 1);
+    // Every cast at the floor; every path with money to spend for casts of up to one gone, plus all gone.
+    const rich = gone.length <= 1 || gone.length === 8;
+    for (const kind of ["dead", "missing"]) for (const stats of rich ? [{}, { integrity: 60, supplies: 30 }] : [{}]) {
+      if (kind === "missing" && !gone.every(who => who in state.recovered)) continue;
+      L.start({ stats, [kind]: gone, romance: rich ? romance : ["lena"] });
+      showScene("landfall_window");
+      walk(`${kind}:${gone.join("+") || "none"}`, gone);
+    }
+  }
+  return { count, screens, errors: [...new Set(errors)].slice(0, 20), sites: [...sites], firsts: [...firsts], passes: [...passes], nights: [...nights] };
+}, ROUTE, PLATES);
+assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
+assert.deepEqual(paths.sites.sort(), ["basin", "shelf"]);
+assert.deepEqual(paths.passes.sort(), ["centre", "edge", "stores"]);
+assert.deepEqual(paths.firsts.sort(), ["dead", "lamp", "noor", "walk"]);
+assert.deepEqual(paths.nights.sort(), ["amara", "lena", "mira", "sela", "vess", "walk", "watch"]);
+
+// 4. Partners.
+const partners = run(() => {
+  const L = globalThis.__lf, out = {};
+  const offers = o => { L.start(o); showScene("landfall_night"); return L.choices().filter(c => c.next === "landfall_night_hour").map(c => c.flag.landfall_night); };
+  out.none = offers({});
+  for (const who of ["lena", "mira", "amara", "sela", "vess"]) {
+    out[who] = offers({ romance: [who] });
+    out[who + " dead"] = offers({ romance: [who], dead: [who] });
+    out[who + " wronged"] = offers({ romance: [who], promises: { [who]: "broken" } });
+  }
+  out.both = offers({ romance: ["amara_tomas"] });
+  out["both, Tomas dead"] = offers({ romance: ["amara_tomas"], dead: ["tomas"] });
+  out["both, Tomas wronged"] = offers({ romance: ["amara_tomas"], promises: { tomas: "broken" } });
+  out.hours = {};
+  for (const who of ["lena", "mira", "amara", "sela", "vess", "amara_tomas"]) {
+    L.start({ romance: [who], flags: { landfall_night: who } }); const m = state.memories.length;
+    showScene("landfall_night_hour");
+    out.hours[who] = [state.scene, L.text().length > 600, state.memories.length - m];
+  }
+  L.start({ flags: { landfall_night: "lena" } }); showScene("landfall_night_hour");
+  out.stranger = state.scene;
+  return out;
+});
+for (const who of ["lena", "mira", "amara", "sela", "vess"]) {
+  assert.deepEqual(partners[who], [who]);
+  assert.deepEqual(partners[who + " dead"], [], `${who} is dead and offered`);
+  assert.deepEqual(partners[who + " wronged"], [], `${who} was wronged and offered`);
+}
+assert.deepEqual(partners.none, []);
+assert.deepEqual(partners.both, ["amara_tomas"]);
+assert.deepEqual(partners["both, Tomas dead"], []);
+assert.deepEqual(partners["both, Tomas wronged"], []);
+for (const [who, got] of Object.entries(partners.hours)) assert.deepEqual(got, ["landfall_night_hour", true, 1], `${who}: ${got}`);
+assert.equal(partners.stranger, "landfall_threshold");
+
+// 5. Continue at every stop, and an ending saved before the route existed.
+const saves = run((route) => {
+  const L = globalThis.__lf, out = [];
+  for (const stop of route) {
+    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", landfall_pass: "edge", landfall_site: "shelf" } });
+    showScene(stop);
+    if (!persistSave()) { out.push([stop, "not saved"]); continue; }
+    const before = JSON.stringify(state), html = L.text();
+    resetRunState(); state.supplies = 1;
+    out.push([stop, resumeGame() === true && state.scene === stop && JSON.stringify(state) === before && L.text() === html]);
+  }
+  L.start(); showScene("ending_check");
+  const old = L.endingText();
+  return { out, title: L.ending(), old: old.includes("Against every probability") && !old.includes("The Sunsplitter is down.") };
+}, ROUTE);
+for (const [stop, ok] of saves.out) assert.equal(ok, true, `Continue at ${stop}: ${ok}`);
+assert.equal(saves.title, "Landfall");
+assert.ok(saves.old, "an ending with no route behind it lost its old text");
+
+for (const plate of Object.values(PLATES)) assert.ok(existsSync(resolve(ROOT, plate)), `${plate} is missing`);
+console.log(`PASS landfall route: ${paths.count} landings over ${paths.screens} screens, ${others.length} other hold runs untouched, partners, Continue at ${ROUTE.length} stops`);

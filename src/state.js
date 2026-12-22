@@ -24,6 +24,10 @@ const VERSION = "0.36";
 //   amara_page_reply and the ending footer).
 //   sela_amber ("meaning" | "sentence" | "silence"; written by the sela_past_amber answers; read by
 //   sela_past_amber_reply, the ending footer and the Yellow Circle text).
+// L-051 (2026-11-05, Wave 3 story growth II), the Landfall route in src/scenes-56.js. Each is written
+//   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
+//   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
+//   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -393,7 +397,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Mira told you about the weld", "Amara offered absolution", "Amara withheld absolution",
   "You took the course numbers privately", "You attended the ritual performed for one person",
   "You heard the beacon Vess was holding", "Vess brought you the beacon alone", "You kept the orphan beacon between the two of you",
-  "Elias said she was what the job was for"
+  "Elias said she was what the job was for", "Spent the last night before landing with"
 ];
 function isPrivateMemory(text) {
   const t = String(text || "");

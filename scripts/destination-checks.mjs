@@ -7,6 +7,8 @@ import { createHash } from "node:crypto";
 // SUN-DIET-MEMORY-FOLD-01: final_choice opens with the retired ship_memory_payoff text on first arrival; all
 // 480 rows changed in the rendered text only (field 2: the preamble replaces the general opener, which the
 // abort return keeps); everything after that opener is unchanged. Outcomes digest unchanged.
+// SUN-LANDFALL-ROUTE-01: a hold order now goes through landfall_window, which passes every run that is not landing
+// straight to ending_check. The matrix reads that one field as its old value; the outcomes run is unchanged.
 // SUN-RECAP-HONESTY-01: the Deck 4 preamble names the B-four breach and the debtor list left final_choice; outcomes unchanged.
 const BASELINE_MATRIX = "ef4990614a43a207afbed0e6b1c04630bf0aad7b23cf2ed82566962d71c7ca71";
 const BASELINE_OUTCOMES = "144c4006befe4006c304c4582bf44c19c014f693cf49b1ca3eb15277752e087f";
@@ -132,7 +134,8 @@ function exerciseDestination(fixtures, mode) {
       } else if (mode === "matrix") {
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
         const choices = scenes.final_choice.choices.map(c =>
-          ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c);
+          ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c).map(c =>
+          c.flag.final === "hold" && c.next === "landfall_window" ? { ...c, next: "ending_check" } : c);
         rows.push([f, before, html(), choices, gameplayChoiceButtons().map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
