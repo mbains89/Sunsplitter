@@ -15,8 +15,10 @@
 // Focus goes to "Back to the scene" on open and back to the Menu button on close. It opens only in a
 // run, and never over another dialog.
 //
-// SUN-BACKLOG-VIEW-01 (T5) adds the Backlog: its button in #menu-backlog, and its view as a second
-// view inside this same dialog (one dialog, one focus trap). Nothing is built for it here.
+// SUN-BACKLOG-VIEW-01 (L-062): the Backlog is a second view inside this same dialog (one dialog, one
+// focus trap). It prints runBacklog (src/engine-backlog.js) as text and changes nothing. Escape and
+// Back to Menu return to the Menu; Back to the scene closes both. The screen the player is on is left
+// out: it is behind the sheet, and under paced reveal part of it may still be unread.
 
 const MENU_SHEET_ID = "menu-sheet";
 let menuSheetBackground = [];
@@ -100,6 +102,7 @@ function openMenuSheet() {
   syncMenuSheetSettings();
   syncMenuReturnTitleChip();
   setMenuSheetStatus("");
+  showBacklogView(false);
   menuSheetReturnFocus = document.getElementById("btn-menu");
   const app = document.getElementById("app");
   menuSheetBackground = Array.from((app && app.children) || [])
@@ -122,6 +125,7 @@ function closeMenuSheet(opts) {
   const wasOpen = menuSheetOpen();
   sheet.classList.add("hidden");
   sheet.classList.remove("visible");
+  showBacklogView(false);
   menuSheetBackground.forEach(([el, inert]) => { el.inert = inert; });
   menuSheetBackground = [];
   const returnFocus = menuSheetReturnFocus;
@@ -134,6 +138,69 @@ function closeMenuSheet(opts) {
   }
   const fallback = typeof firstStoryControl === "function" ? firstStoryControl() : null;
   if (fallback && typeof fallback.focus === "function") fallback.focus();
+  return true;
+}
+
+const BACKLOG_NOTE_GAP = "Earlier screens were not kept.";
+const BACKLOG_NOTE_EMPTY = "Nothing to read back yet. Screens join the backlog once you give an order.";
+
+function backlogViewOpen() {
+  const view = document.getElementById("backlog-view");
+  return menuSheetOpen() && !!view && !view.classList.contains("hidden");
+}
+
+// The kept screens the player has left, oldest first.
+function backlogPastEntries() {
+  const entries = typeof runBacklog === "object" && runBacklog && Array.isArray(runBacklog.entries) ? runBacklog.entries : [];
+  const last = entries[entries.length - 1];
+  return last && last.c === null && last.s === state.scene ? entries.slice(0, -1) : entries.slice();
+}
+
+// Stored text is shape-checked on load but not trusted: everything is escaped before it becomes markup.
+function backlogEntryHtml(entry) {
+  return "<li>" + choiceReplyHtml((entry.r || []).map(escapeHtml)) + sceneTextHtml(escapeHtml(entry.t)) +
+    (entry.m ? rememberedLineHtml(entry.m) : "") +
+    (entry.c ? `<p class="backlog-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</p>` : "") + "</li>";
+}
+
+// Swaps the sheet between the Menu and the Backlog. Leaving the Backlog drops its markup.
+function showBacklogView(on) {
+  const ids = { view: "backlog-view", body: "menu-body", back: "backlog-back", heading: "menu-heading", list: "backlog-list", note: "backlog-note" };
+  const el = {};
+  for (const key of Object.keys(ids)) {
+    el[key] = document.getElementById(ids[key]);
+    if (!el[key]) return false;
+  }
+  const entries = on ? backlogPastEntries() : [];
+  const gap = on && !!runBacklog.gap;
+  const note = !on ? "" : gap ? BACKLOG_NOTE_GAP : entries.length ? "" : BACKLOG_NOTE_EMPTY;
+  el.list.innerHTML = entries.map(backlogEntryHtml).join("");
+  el.note.textContent = note;
+  el.note.classList.toggle("hidden", !note);
+  el.heading.textContent = on ? "Backlog" : "Menu";
+  el.view.classList.toggle("hidden", !on);
+  el.back.classList.toggle("hidden", !on);
+  el.body.classList.toggle("hidden", on);
+  return true;
+}
+
+function openBacklogView() {
+  if (!menuSheetOpen() || backlogViewOpen() || !showBacklogView(true)) return false;
+  document.getElementById("backlog-back").focus();
+  // It opens on the newest screen left, so reading back goes up.
+  const sheet = document.getElementById(MENU_SHEET_ID);
+  const panel = sheet.querySelector ? sheet.querySelector(".menu-panel") : null;
+  if (panel) panel.scrollTop = panel.scrollHeight;
+  return true;
+}
+
+function closeBacklogView() {
+  if (!backlogViewOpen()) return false;
+  showBacklogView(false);
+  const sheet = document.getElementById(MENU_SHEET_ID);
+  const panel = sheet.querySelector ? sheet.querySelector(".menu-panel") : null;
+  if (panel) panel.scrollTop = 0;
+  document.getElementById("menu-backlog-open").focus();
   return true;
 }
 
@@ -191,7 +258,7 @@ function menuReturnToTitle() {
 
 (function registerMenuSheetDialog() {
   if (typeof MODAL_DIALOG_PRIMARY !== "undefined") MODAL_DIALOG_PRIMARY[MENU_SHEET_ID] = "menu-close";
-  if (typeof MODAL_DIALOG_CANCEL !== "undefined") MODAL_DIALOG_CANCEL[MENU_SHEET_ID] = () => closeMenuSheet();
+  if (typeof MODAL_DIALOG_CANCEL !== "undefined") MODAL_DIALOG_CANCEL[MENU_SHEET_ID] = () => closeBacklogView() || closeMenuSheet();
   // Any screen change closes the sheet first, so it can never sit over the title or an ending.
   if (typeof showScreen === "function") {
     const previousShow = showScreen;
