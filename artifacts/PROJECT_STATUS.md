@@ -3,8 +3,8 @@
 `schema_version: 3`
 `updated_utc: 2026-12-22`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (#615), after #613; rows below run through it`
-`main_sha: e5a71fc342f0d4bb151ccee92e989b65e2d0ab5a (close-out PR #492, 2026-11-05; NOT_CERTIFIED)`
+`work_branch_tip: the merge of the PR that carries this line (#580); rows below run through it`
+`main_sha: 3c17465e1b23248fd0c71606b8ffd1dbc8e4c3a4 (close-out PR #622, 2026-12-22, lane through 57315ba; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b29f58d188463421c8acd9e · commit f064b9f (PR #596, 2026-12-22) · rollback 6ab363f139fc952b12339989 (commit 0e7535d)`
 
@@ -22,7 +22,7 @@ This is the live page: where the work branch is, what landed, what is open, and 
 `pc_readiness_0_36_bot_evidence: docs/SUN_036_BROWSER_EVIDENCE.md — candidate evidence for the ROADMAP §11 exit; not an exit`
 `browser_bot_latest: 73b8901 (SUN-NUDITY-FILTER-01, the build PR #574 lands), 2026-11-24 — 8/8 runs reached an ending, 0 findings. Six chaos runs with the nudity setting on (3 desktop/mouse, 3 iPhone 13/touch; 120 reloads plus Continue): a listed picture was on screen and covered at 51 screen samples, none bare. Two phone/keys runs with it off: nothing covered. Before that: 6d44217 (after #570), 7/7 chaos runs, 0 findings.`
 
-- `main` was `e5a71fc`, the close-out of the lane through `8ff92ad` (PR #492, Manraj's go 2026-11-05), until the 2026-12-22 close-out, which Manraj approved that day ("you can merge to main"). The close-out's merge commit is recorded on its PR and in the next PR that moves state. The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
+- `main` is `3c17465`, the close-out of the lane through `57315ba` (PR #622). It followed `e4e3ef7`, the close-out through `fcf9506` (PR #617). Both were on 2026-12-22, under Manraj's go that day ("you can merge to main", and yes to merging finished work to `main` as it passes checks). The one before was `e5a71fc` (PR #492, 2026-11-05). The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
 - **Netlify production follows the work branch, on Manraj's go.** On 2026-12-22 he asked for the live site to be brought to the latest version, and then for it to be updated each time finished work merges. The deploy that day is `6b29f58d188463421c8acd9e`, from work-branch commit `f064b9f`; to roll back, restore `6ab363f139fc952b12339989` (commit `0e7535d`, 2026-09-23). Later deploys of the same night are listed in Netlify. A deploy is not a release or a certification.
 - `VERSION.md` paints `0.36`. That is paint, not certification.
 - Current art is **PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT**. Image presence implies no art approval, roster approval, publication right or release credit.
@@ -155,6 +155,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 619 | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 | 620 | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
 | 621 | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
+| 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
+| 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 | this PR | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
 
 ## Open
@@ -168,7 +170,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 - **Small tickets.** Landed since 2026-11-06: the phone-landscape plate (#533), `offshift_jiro`'s duplicate branch, `time_pass`'s "her" and the hatch count (#528), the hub resume line (#535), promise deaths printed once (#537), "You are the Commander." out of `wake` (#538). Still open:
   - "You are the Commander." still reads twice in the opening: the title prologue and the intro cinematic replay the same line. Reading it once would need a title or cinematic design change, not a trim (Myth, #538 read).
   - `final_choice`: "Other debts are louder." can render with nothing louder after it; probably unreachable, since `seal_or_food` always sets the Deck 4 flag (Myth, #532 read).
-- **Engine split (L-043), cleanup lane.** Saves are out (#570). Next, one PR each from the tip after the one before lands: endings (prepared, `src/engine-endings.js`), reveal, scene art. The cleanup chat opens them; the lead reviews and merges, because they touch `src/`. Follow-ups from the lead's 2026-11-24 review:
+- **Engine split (L-043), cleanup lane.** Saves are out (#570) and so are the endings (#580). Next, one PR each from the tip after the one before lands: reveal, scene art. The cleanup chat opens them; the lead reviews and merges, because they touch `src/`. Follow-ups from the lead's 2026-11-24 review:
   - For whenever a deploy is approved: a browser that pairs a stale cached `engine.js` with the new `engine-save.js` would fail on a `SAVE_KEY` redeclaration. Put a cache check on the deploy checklist.
   - When the pinned private package is next repinned past the split, `verify.mjs` `expectedDraftEvidencePaths` and `expectedTextPaths` need `src/engine-save.js`.
 - **Wave 3's story work (opened 2026-12-22, decision 38): built.** Landfall (#616) and The Yellow Circle (#618). Manraj's play of both routes is owed for gate 3. The choice counter and chapter start wait for gate 2.
@@ -292,6 +294,6 @@ L-020 through L-024 remain ruled.
 
 ## Next action
 
-**Lead:** close the lane out to `main` (approved 2026-12-22) and have the live site brought up to it; redo the endings move (#580) after the ending edits; close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297). **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
+**Lead:** the development plan's next features; the next engine-split move (reveal); a close-out to `main` and a site update after each batch (approved 2026-12-22). **Manraj:** close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297); finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
 
 <!-- STATUS_COMPLETE -->

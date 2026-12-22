@@ -12,6 +12,7 @@ export const EXPECTED_SCRIPTS = [
   "src/ship-memory.js",
   "src/ship-gallery.js",
   "src/engine-backlog.js",
+  "src/engine-endings.js",
   "src/engine-save.js",
   "src/engine.js",
   "src/validate.js",
