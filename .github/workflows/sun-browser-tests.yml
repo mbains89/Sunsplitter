@@ -1,0 +1,62 @@
+name: Sun Browser Tests
+
+# SUN-CI-BROWSER-01: the playerflow checks with a Chromium half print NOT_AVAILABLE in
+# sun-playerflow-tests, which has no browser. This job installs one and runs those files in full.
+# A half that still says NOT_AVAILABLE here is a failure, so the job cannot pass by skipping.
+
+on:
+  pull_request:
+    branches:
+      - "version/**"
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sun-browser-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22.16.0"
+  PLAYWRIGHT_VERSION: "1.63.0"
+
+jobs:
+  browser:
+    name: sun-browser
+    if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact pull-request head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Use exact Node.js version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          check-latest: false
+
+      - name: Install Chromium
+        run: |
+          set -euo pipefail
+          npm install --global --no-fund --no-audit "playwright@${PLAYWRIGHT_VERSION}"
+          playwright install --with-deps chromium
+
+      - name: Run the checks that have a browser half
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$(npm root --global)"
+          mapfile -t files < <(grep -l chromium scripts/sun-playerflow-*-checks.mjs)
+          test "${#files[@]}" -gt 0
+          failed=0
+          for f in "${files[@]}"; do
+            echo "RUN $f"
+            if ! node "$f" 2>&1 | tee /tmp/out.txt; then failed=1; echo "::error::$f failed"; fi
+            if grep -q NOT_AVAILABLE /tmp/out.txt; then failed=1; echo "::error::$f skipped its browser half"; fi
+          done
+          exit "$failed"

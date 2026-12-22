@@ -150,10 +150,11 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 613 | SUN-TITLE-MIDSAVE-01 | With two tabs open, the title no longer says a good save can't be read while the other tab is part way through saving. |
 | 615 | SUN-VERIFY-SHALLOW-HINT-01 | `verify.mjs` names a shallow clone as the reason it fails and says to run `git fetch --unshallow`. This PR also brings this page up to date. |
 | 614 | SUN-BACKLOG-VIEW-01 | Wave 2, L-062: the Menu has a Backlog button. It opens every kept screen the player has left this run, with the replies and "Your order" under each. Read-only. |
-| this PR | SUN-LANDFALL-ROUTE-01 | Landfall is played, not only read: five new screens between the last hold order and the ending (the pass, the ground, the last night, the hour with a partner, the hatch), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 234. |
-| this PR | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
-| this PR | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
-| this PR | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
+| 616 | SUN-LANDFALL-ROUTE-01 | Landfall is played, not only read: five new screens between the last hold order and the ending (the pass, the ground, the last night, the hour with a partner, the hatch), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 234. |
+| 618 | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
+| 619 | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
+| 620 | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
+| this PR | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
 
 ## Open
 
