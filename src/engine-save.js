@@ -329,9 +329,12 @@ function applySnapshot(data) {
   state.recovered = Object.assign({ tomas: false, jiro: false, vess: false }, data.recovered || {});
   state.promises = Object.assign({}, data.promises || {});
   state.crisisPath = data.crisisPath != null ? data.crisisPath : null;
-  if (typeof data.commanderCallsign === "string" && data.commanderCallsign) state.commanderCallsign = data.commanderCallsign;
-  if (typeof data.commanderSeal === "string" && data.commanderSeal) state.commanderSeal = data.commanderSeal;
-  if (typeof data.commanderOath === "string" && data.commanderOath) state.commanderOath = data.commanderOath;
+  // SUN-CALLSIGN-SLOT-LEAK-01: a save that names no Commander clears the last run's callsign, seal and
+  // oath, or this run would show them and autosave them into its own slot.
+  for (const key of ["commanderCallsign", "commanderSeal", "commanderOath"]) {
+    if (typeof data[key] === "string" && data[key]) state[key] = data[key];
+    else delete state[key];
+  }
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
