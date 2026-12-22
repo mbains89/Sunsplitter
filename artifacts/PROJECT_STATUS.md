@@ -148,7 +148,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 608 | SUN-DELETE-SLOT-01 | A saved run can be deleted from Saved runs, after a confirm. Another tab playing it is told and does not write it back by itself. Delete is off while saving is off. |
 | 612 | SUN-CALLSIGN-SLOT-LEAK-01 | Loading a run without a Commander name no longer keeps the last run's callsign, seal and oath, or saves them into that slot. |
 | 613 | SUN-TITLE-MIDSAVE-01 | With two tabs open, the title no longer says a good save can't be read while the other tab is part way through saving. |
-| #615 | SUN-VERIFY-SHALLOW-HINT-01 | `verify.mjs` names a shallow clone as the reason it fails and says to run `git fetch --unshallow`. This PR also brings this page up to date. |
+| 615 | SUN-VERIFY-SHALLOW-HINT-01 | `verify.mjs` names a shallow clone as the reason it fails and says to run `git fetch --unshallow`. This PR also brings this page up to date. |
 
 ## Open
 
