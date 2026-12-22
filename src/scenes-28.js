@@ -150,7 +150,7 @@ registerScenes({
       const opts = [];
       const committed = state.flags.planet === "committed";
       // Hold course needs Jiro or Mira trusting enough — structural dependence
-      const holdNext = (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound") ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects to ending_check unless Landfall is ahead
+      const holdNext = (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound") ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects unless Landfall is ahead
       // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): once the hard burn is aborted at
       // patch_fails, Hold is not offered again. Re-offering it made hold -> abort a repeatable lap
       // (+2 cohesion and hold lean per lap for 3 integrity).
@@ -164,16 +164,18 @@ registerScenes({
       } else {
         opts.push({ text: committed ? "Hold course anyway. Navigation will be rougher without full crew buy-in." : "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 } });
       }
+      // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to ending_check
+      // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
       if (!debt.includes("amara") && !debt.includes("tomas")) {
-        opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "ending_check", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 } });
+        opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 } });
       } else {
-        opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "ending_check", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 } });
+        opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 } });
       }
       if (!state.flags.last_tx_spent) {
         opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "ending_check", flag: { final: "transmission" }, requires: { integrity: { min: 20 } } });
       }
-      opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "ending_check", flag: { final: "endure" }, lean: { living: 2 } });
+      opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 } });
       return opts;
     }
   },

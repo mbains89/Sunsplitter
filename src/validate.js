@@ -182,6 +182,7 @@
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
+      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

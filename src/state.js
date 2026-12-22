@@ -28,6 +28,9 @@ const VERSION = "0.36";
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
 //   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
+// L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
+//   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
+//   circle_evening ("yellow" | "sleep" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -399,7 +402,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Mira told you about the weld", "Amara offered absolution", "Amara withheld absolution",
   "You took the course numbers privately", "You attended the ritual performed for one person",
   "You heard the beacon Vess was holding", "Vess brought you the beacon alone", "You kept the orphan beacon between the two of you",
-  "Elias said she was what the job was for", "Spent the last night before landing with"
+  "Elias said she was what the job was for", "Spent the last night before landing with", "Spent an ordinary night with"
 ];
 function isPrivateMemory(text) {
   const t = String(text || "");

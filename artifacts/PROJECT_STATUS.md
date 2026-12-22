@@ -143,7 +143,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 590 | SUN-RULINGS-2026-11-25B | Records Manraj's second 2026-11-25 ruling ("Go with your recommendations keep building!!"): every pending item that carried a lead recommendation is ruled as recommended (decision 35). ROADMAP records decisions 26 and 27. |
 | 610 | SUN-MEDBAY-EMPTY-01 | The original empty treatment bay is back as `medbay_dim_empty.jpg`. Medbay scenes use it instead of a corridor when Lena or Jiro is dead or not aboard. `medbay_dim.jpg` is unchanged. |
 | 611 | SUN-STORY-CALLS-01 | The seven open story questions (decision 37). |
-| this PR | SUN-LANDFALL-ROUTE-01 | Landfall is played, not only read: five new screens between the last hold order and the ending (the pass, the ground, the last night, the hour with a partner, the hatch), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 234. |
+| 616 | SUN-LANDFALL-ROUTE-01 | Landfall is played, not only read: five new screens between the last hold order and the ending (the pass, the ground, the last night, the hour with a partner, the hatch), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 234. |
+| this PR | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
 
 ## Open
 
