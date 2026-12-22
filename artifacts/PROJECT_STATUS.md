@@ -155,6 +155,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 619 | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 | 620 | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
 | this PR | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
+| 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 
 ## Open
@@ -298,6 +299,6 @@ L-020 through L-024 remain ruled.
 
 ## Next action
 
-**Lead:** close the lane out to `main` (approved 2026-12-22) and have the live site brought up to it; then the development plan's features, starting with the backlog view; redo the endings move (#580) after the ending edits; close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297). **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
+**Lead:** the development plan's next features; the next engine-split move (reveal); a close-out to `main` and a site update after each batch (approved 2026-12-22). **Manraj:** close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297); finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
 
 <!-- STATUS_COMPLETE -->

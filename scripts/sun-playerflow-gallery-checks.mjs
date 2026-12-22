@@ -30,7 +30,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { loadGame } from "./simulate.mjs";
+import { loadGame, readEngineSource } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
@@ -452,7 +452,7 @@ function checkWithheldAndRenderable(errors) {
   if (!out.hasOnerror || !out.brokenHidden || !out.otherShown) errors.push(`L: a picture that fails to load must hide its own tile only (${JSON.stringify(out)})`);
   for (const src of out.missing.slice(0, 10)) errors.push(`L: resolveSceneImage renders ${src}, which the gallery's renderable set lacks`);
   // Every ending's art (resolveEnding assigns it as a literal).
-  const engine = readFileSync(resolve(ROOT, "src/engine.js"), "utf8");
+  const engine = readEngineSource(ROOT); // src/engine.js plus its split parts (L-043)
   const endingArt = [...engine.matchAll(/\bart = "images\/([a-z0-9_]+)\.jpg"/g)].map(m => m[1]);
   const renderable = JSON.parse(rt.evaluate(`JSON.stringify([...galleryRenderableStems()])`));
   if (endingArt.length < 7) errors.push(`L: found ${endingArt.length} ending art assignments, expected 7`);
