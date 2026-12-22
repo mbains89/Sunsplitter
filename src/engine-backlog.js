@@ -1,6 +1,6 @@
 // Sunsplitter — engine-backlog.js
-// Text backlog (L-062, Manraj 2026-11-25): the recorder and the store. No UI; the Backlog view is a
-// later ticket. SUN-BACKLOG-RECORD-01, Wave 2 design WS1 sections 1-2, adapted to the three save
+// Text backlog (L-062, Manraj 2026-11-25): the recorder and the store. No UI; the Backlog view is
+// in src/menu-sheet.js. SUN-BACKLOG-RECORD-01, Wave 2 design WS1 sections 1-2, adapted to the three save
 // slots of src/engine-save.js. A plain script (L-043) that index.html loads before engine-save.js.
 //
 // What it keeps: each screen as the player saw it when it first rendered live, and the order given
