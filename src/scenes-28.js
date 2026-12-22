@@ -41,7 +41,7 @@ registerScenes({
   patch_fails: {
     text: `The course change loads Deck 4.\n\nThe jury-rig — or the absence of a seal — gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
     choices: [
-      { text: "Hold course anyway. Pay the structural cost.", next: "ending_check", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
+      { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
@@ -150,7 +150,7 @@ registerScenes({
       const opts = [];
       const committed = state.flags.planet === "committed";
       // Hold course needs Jiro or Mira trusting enough — structural dependence
-      const holdNext = (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound") ? "patch_fails" : "ending_check";
+      const holdNext = (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound") ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects to ending_check unless Landfall is ahead
       // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): once the hard burn is aborted at
       // patch_fails, Hold is not offered again. Re-offering it made hold -> abort a repeatable lap
       // (+2 cohesion and hold lean per lap for 3 integrity).
