@@ -34,7 +34,7 @@ export function artEventChecks(runtime) {
       for (const [id, image] of Object.entries(expected)) {
         // SUN-PLATE-FACES-06: the HITL re-art put named crew into medbay_dim (Lena, Jiro) and
         // corridor_pressure_1 (Tomas); a fixed alias holds only while everyone it shows is aboard.
-        const gated = PLATE_FACES[image] && !PLATE_FACES[image].every(isAlive) ? "images/corridor_variant_3.jpg" : image;
+        const gated = PLATE_FACES[image] && !PLATE_FACES[image].every(isAlive) ? (PLATE_FACE_FALLBACK[image] || "images/corridor_variant_3.jpg") : image;
         if (resolveSceneImage(id, scenes[id]) !== gated) return false;
       }
       if (JSON.stringify(state) !== before) return false;

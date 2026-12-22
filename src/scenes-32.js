@@ -66,7 +66,7 @@ registerScenes({
 
   pursuit_mira: {
     get text() {
-      let t = `Mira has washed the grease off. The lingerie is deliberate — not soft, not accidental. She stands between you and the only exit of the drive bay and does not pretend this is spontaneous.\n\n`;
+      let t = `Mira has washed the grease off. The lingerie is deliberate — not soft, not accidental. She has left the drive bay hatch unlocked at your back, and she does not pretend this is spontaneous.\n\n`;
       t += `"I will stay. But the price is not private."\n\n`;
       // SUN-PRIVATE-HOURS-01: the second approach comes in the same stretch of private time as the
       // first, and the vault talk is the Commander's own command log from the vault decision before it.
