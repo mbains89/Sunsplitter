@@ -10,9 +10,9 @@
 //   2. keys the opening walk or the private hours can spend do not turn a first visit into a return;
 //   3. rendering the hub text writes nothing, on a first visit and on a return; the allusion is spent
 //      by the exits of the visit that shows it (SUN-HUB-RESUME-01), so the save of that visit keeps it;
-//   4. seeded real play: the first rendered visit always prints the paragraph, it prints at most
-//      twice a run, and a second print follows only Elias's hour (whose mark the opening walk can
-//      also set, so it cannot prove a return).
+//   4. seeded real play: the first rendered visit always prints the paragraph, and it prints once a
+//      run. Elias's hour taken from the hub is known by hub_elias_hour (L-061); his mark alone, which
+//      the opening walk can set, never turns a first visit into a return.
 // SUN-HUB-REPEAT-01: a return prints the vault refrain at most once a run; other returns print a
 // corridor line that names no one and no place the player came from, never the same line on two
 // returns in a row, and a closing line once only the Continue exit is left. The first visit no
@@ -65,9 +65,11 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const buttons = () => choicesEl.children.map(b => ({ label: b.__ssChoiceLabelHtml || b.innerHTML, disabled: !!b.disabled }));
   // SUN-HUB-RESUME-01: the visit that shows the Tomas allusion spends it on every exit (choice flag);
   // the menu comparison below is of what the player is offered, so that write is read separately.
+  // Elias's offer also writes hub_elias_hour (L-061), read separately below.
   const offered = () => hub.choices.map(c => { const o = JSON.parse(JSON.stringify(c)); delete o.flag; return o; });
-  const spends = () => hub.choices.map(c => JSON.stringify(c.flag || null));
-  const visit = () => ({ scene: state.scene, story: story(), buttons: buttons(), choices: offered(), spends: spends() });
+  const spends = () => hub.choices.map(c => { const f = Object.assign({}, c.flag); delete f.hub_elias_hour; return JSON.stringify(Object.keys(f).length ? f : null); });
+  const eliasFlag = () => hub.choices.filter(c => c.flag && c.flag.hub_elias_hour).map(c => c.next).join();
+  const visit = () => ({ scene: state.scene, story: story(), buttons: buttons(), choices: offered(), spends: spends(), eliasFlag: eliasFlag() });
   const choose = start => {
     const sc = scenes[state.scene];
     const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
@@ -88,6 +90,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 })())`));
 
 const [first, ...later] = loop;
+assert.deepEqual(loop.map(row => row.eliasFlag), ["bond_elias", "bond_elias", "bond_elias", ""], "only Elias's hour writes hub_elias_hour");
 for (const [i, row] of loop.entries()) assert.equal(row.scene, "act3_spine_next", `scripted visit ${i + 1} did not land on the hub`);
 for (const line of PARAGRAPH) assert.ok(first.story.includes(line), `first visit must print the corridor paragraph: ${line}`);
 assert.ok(!first.story.includes(RETURN_LINE), "first visit must not print the return line");
@@ -167,7 +170,8 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     first: () => {},
     returning: () => { state.flags.warmth_music = true; },
     returningWithAllusion: () => { state.flags.warmth_meal = true; state.promises.tomas = "made"; },
-    returningAfterElias: () => { state.flags.warmth_music = true; mark("elias", "bonded"); },
+    returningAfterElias: () => { mark("elias", "bonded"); state.flags.hub_elias_hour = true; },
+    walkedWithEliasEarly: () => { state.flags.warmth_music = true; mark("elias", "bonded"); },
     closing: () => {
       for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
@@ -192,7 +196,8 @@ assert.ok(purity.first.text.startsWith(PARAGRAPH[0]), "pure first render prints 
 assert.equal(purity.returning.text, RETURN_LINE, "a return with no allusion prints the return line alone");
 assert.ok(purity.returningWithAllusion.text.startsWith(RETURN_LINE) && purity.returningWithAllusion.text.includes(ALLUSION),
   "a return that consumes the allusion prints both");
-assert.equal(purity.returningAfterElias.text, CORRIDOR_LINES[0], "a return after the refrain's step prints a corridor line");
+assert.equal(purity.returningAfterElias.text, RETURN_LINE, "a return from Elias's hour prints the return line, not the paragraph");
+assert.equal(purity.walkedWithEliasEarly.text, RETURN_LINE, "Elias's hour spent on the opening walk is not counted as a hub return");
 assert.equal(purity.closing.text, CLOSING_LINE, "a return with only Continue left prints the closing line");
 
 // 4. Seeded real play (runner pattern from sun-playerflow-no-repeat-lap-checks.mjs).
@@ -249,7 +254,7 @@ for (const picker of ["random", "cheapest"]) {
       if (!visits.length) continue;
       const full = visits.map(v => v.html.includes(PARAGRAPH[3]));
       if (!full[0]) sweep.firstNotFull.push(where);
-      if (full.filter(Boolean).length > 2) sweep.tooMany.push(where);
+      if (full.filter(Boolean).length > 1) sweep.tooMany.push(where);
       const lineOf = v => RETURN_LINES.find(line => v.html.includes(line)) || null;
       const lines = visits.map(lineOf);
       const refrains = lines.filter(line => line === RETURN_LINE).length;
@@ -264,21 +269,21 @@ for (const picker of ["random", "cheapest"]) {
         if (i === 0) return;
         if (!full[i]) { sweep.returns++; return; }
         sweep.repeats++;
-        if (!v.since.some(id => id === "bond_elias" || id === "bond_elias_mending")) sweep.badRepeat.push(`${where} visit ${i + 1} after ${v.since.join(" > ")}`);
+        sweep.badRepeat.push(`${where} visit ${i + 1} after ${v.since.join(" > ")}`);
       });
     }
   }
 }
 assert.deepEqual(sweep.firstNotFull, [], "the first rendered hub visit must always print the paragraph");
-assert.deepEqual(sweep.tooMany, [], "the paragraph must print at most twice a run");
-assert.deepEqual(sweep.badRepeat, [], "a second print may follow only Elias's hour");
+assert.deepEqual(sweep.tooMany, [], "the paragraph must print once a run");
+assert.deepEqual(sweep.badRepeat, [], "no return may print the first-visit paragraph");
 assert.deepEqual(sweep.buttonMismatch, [], "rendered hub buttons must match the hub's enabled choices in order");
 assert.deepEqual(sweep.refrainTwice, [], "the vault refrain must print on one return at most");
 assert.deepEqual(sweep.noReturnLine, [], "every return must print one return line");
 assert.deepEqual(sweep.sameLineTwice, [], "two returns in a row must not print the same line");
-assert.ok(sweep.returns > sweep.repeats * 5, `returns (${sweep.returns}) should dwarf repeats (${sweep.repeats})`);
+assert.ok(sweep.returns > 0, "seeded play never returned to the hub");
 
 console.log(`PASS sun-playerflow-hub-return: paragraph on first visit, return line after, allusion kept; ` +
   `choices equal less spent offers; pre-hub keys stay first; text pure; ` +
-  `${sweep.runs} seeded runs, ${sweep.visits} hub visits, ${sweep.returns} returns, ${sweep.repeats} Elias-hour repeats, ` +
+  `${sweep.runs} seeded runs, ${sweep.visits} hub visits, ${sweep.returns} returns, ${sweep.repeats} repeats, ` +
   `${sweep.refrains} vault refrains`);

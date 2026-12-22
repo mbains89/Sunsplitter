@@ -23,9 +23,12 @@ registerScenes({
       if (isAlive("lena")) state.flags.clock_known = true;
     },
     text: () => {
+      // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
+      // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
+      const sweep = state.flags.planet ? ` The first sweep's fourteen months was a figure at the old thrust.` : ``;
       let t = `Jiro briefs standing, charts spread, voice steadier than his hands.
 
-"Position: confirmed to inside forty kilometers. Arrival window: opens day one hundred eighty-one, closes day one hundred eighty-four. Insertion: one corridor, one pass. That's what the burn bought, and that's what it cost.`;
+"Position: confirmed to inside forty kilometers. Arrival window: opens day one hundred eighty-one, closes day one hundred eighty-four, counted from the breach. Insertion: one corridor, one pass. That's what the burn bought, and that's what it cost.${sweep}`;
       if (state.flags.margin_spent_extra) {
         t += ` The cycle we waited narrowed the corridor further. Still one pass. Thinner.`;
       }
@@ -37,7 +40,7 @@ registerScenes({
       } else if (state.flags.planet !== "committed") {
         t += `\n\nNobody asks where. The charts answer anyway: one body inside the corridor, a rogue planet, starless, ice over rock. A window is a fact. Going through it is an order, and nobody has given that one.`;
       }
-      t += `\n\nThe room is quiet in a new way. For months every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
+      t += `\n\nThe room is quiet in a new way. For weeks every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
       if (isAlive("lena")) {
         t += `\n\nLena breaks it, because of course she does. "He did my math while he was at it. I asked — don't make faces. Ninety to a hundred twenty cycles, and he refused to give me the kind number. First honest prognosis I've had that I didn't write myself."
 
