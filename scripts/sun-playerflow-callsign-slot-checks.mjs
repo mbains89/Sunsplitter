@@ -7,6 +7,8 @@
 //   - loading an unnamed run after a named one leaves no callsign, seal or oath, in state or in the
 //     slot after its next save, and the slot's line names nobody;
 //   - loading the named run again brings its own three names back, byte for byte;
+//   - Play Again keeps the finished run's Commander (SUN-PLAY-AGAIN-NAME-01), an unnamed one stays
+//     unnamed, and the completed slot is not written until the new run's first order;
 //   - a run that carries only a callsign keeps it and takes no seal or oath from the last run.
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +50,19 @@ game.evaluate(`(() => {
 expect(game.evaluate(`loadSaveSlot(3)`), true, "slot 3 loads");
 expect(game.evaluate(`__names(state)`), ["Wren", null, null], "a run with only a callsign");
 
+// SUN-PLAY-AGAIN-NAME-01
+expect(game.evaluate(`loadSaveSlot(1)`), true, "slot 1 loads for Play Again");
+const finished = game.evaluate(`localStorage.getItem(saveSlotKeys(1).live)`);
+game.evaluate(`playAgain()`);
+expect(game.evaluate(`__names(state)`), NAMED, "Play Again keeps the Commander");
+expect(game.evaluate(`[state.scene, state.memories.length <= 1]`), ["wake", true], "Play Again is a fresh run");
+expect(game.evaluate(`localStorage.getItem(saveSlotKeys(1).live)`) === finished, true, "Play Again leaves the completed slot alone");
+game.evaluate(`makeChoice((typeof scenes.wake.choices === "function" ? scenes.wake.choices() : scenes.wake.choices)[0])`);
+expect(game.evaluate(`__stored(1)`), NAMED, "the replay is saved with its Commander");
+expect(game.evaluate(`loadSaveSlot(2)`), true, "slot 2 loads for Play Again");
+game.evaluate(`playAgain()`);
+expect(game.evaluate(`__names(state)`), NOBODY, "Play Again after an unnamed run stays unnamed");
+
 for (const error of errors) console.error(`FAIL callsign-slot: ${error}`);
 if (errors.length) process.exit(1);
-console.log("PASS callsign-slot: each run keeps its own Commander names across slot loads and saves");
+console.log("PASS callsign-slot: each run keeps its own Commander names across slot loads, saves and Play Again");

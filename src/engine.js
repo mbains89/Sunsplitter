@@ -535,7 +535,11 @@ function startGame() {
 function playAgain() {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
-  if (beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) showCinematic("intro");
+  // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
+  const { commanderCallsign, commanderSeal, commanderOath } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return;
+  if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
+  showCinematic("intro");
 }
 
 function showTitleScreen() {
@@ -1680,16 +1684,7 @@ function resolveEnding() {
     text = buildYellowCircleText(vaultSac);
   }
   // Landfall — high bar, action-driven. Early planet commitment is not a substitute for the final hold order.
-  else if (
-    s >= 6 &&
-    c >= 50 &&
-    emb >= 65 &&
-    integ >= 35 &&
-    crisis !== "vent" &&
-    vaultSac !== "living" &&
-    final === "hold" &&
-    (leadership === "together" || reckon === "public" || reckon === "memory" || shape === "future")
-  ) {
+  else if (landfallGate()) {
     title = "Landfall";
     art = "images/ending_landfall.jpg";
     text = buildLandfallText(shape, planet, final);
@@ -1767,6 +1762,26 @@ function showWhatRemains() {
   }
 }
 
+// The Landfall gate, one source for resolveEnding and for the route that leads there.
+function landfallGate() {
+  const f = state.flags;
+  return (
+    state.survivors >= 6 &&
+    state.cohesion >= 50 &&
+    state.embryos >= 65 &&
+    state.integrity >= 35 &&
+    f.crisis !== "vent" &&
+    f.vault_sacrifice !== "living" &&
+    f.final === "hold" &&
+    (f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || ideologyShape() === "future")
+  );
+}
+
+// SUN-LANDFALL-ROUTE-01 (L-051): will this run end in Landfall? resolveEnding tries the Yellow Circle first.
+function landfallAhead() {
+  return landfallGate() && !canYellowCircle();
+}
+
 function canYellowCircle() {
   return (
     state.flags.crisis !== "vent" &&
@@ -1793,6 +1808,7 @@ function buildYellowCircleText(vaultSac) {
     text += ` Tomas kept the silence from turning into something worse.`;
   }
   text += `\n\n`;
+  text += yellowCircleRouteLines();
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
   if (state.flags.final === "hold") {
     text += `The rogue planet may still be ahead. The course is a fact on the board. The yellow circles are a fact on the bulkheads.\n\n`;
@@ -1809,7 +1825,28 @@ function buildYellowCircleText(vaultSac) {
   return text;
 }
 
+// SUN-YELLOW-CIRCLE-ROUTE-01 (L-051): what the route's orders left behind. Empty for a save from before the route.
+function yellowCircleRouteLines() {
+  const f = state.flags;
+  if (!f.circle_log) return "";
+  let text = f.circle_rule === "walls" ? `The valves can be read. Everything else is yellow.`
+    : f.circle_rule === "label" ? `There is a valve on this ship with two labels, and one of them is a sun.`
+    : `Nobody ever learned who painted the valve. Whoever it was keeps the label clean.`;
+  text += f.circle_hand === "paint" ? ` Somewhere there is a scrap of plate with a corner in its circle. No one has admitted to keeping it.`
+    : f.circle_hand === "lamp" ? ` When the lamp goes round now, people take it by turns, and change arms.`
+    : ` The names are said by whoever is nearest. They are still said slowly.`;
+  text += f.circle_table === "feast" ? ` The peaches are gone. People date things from them.\n\n`
+    : f.circle_table === "said" ? ` The vault count is spoken at the table every night, before the salt.\n\n`
+    : ` The argument about paste has rules now, and a champion.\n\n`;
+  text += f.circle_log === "nothing" ? `The log says there was nothing to report. It is the longest entry you ever thought about.\n\n`
+    : f.circle_log === "count" ? `The log has one number in it for that cycle, and no unit. Everyone who reads it knows.\n\n`
+    : f.circle_log === "names" ? `The log has a list of names in it for that cycle. For the first time since the breach, it is a list of the living.\n\n`
+    : `There is one blank line in the log. Nobody has ever asked you to fill it in.\n\n`;
+  return text;
+}
+
 function buildLandfallText(shape, planet, final) {
+  if (state.flags.landfall_first) return buildLandfallRouteText(shape, planet);
   let text = `Against every probability, the ship holds together long enough.\n\nThe rogue planet grows from a data point into a disc of ice and dark rock. There is no sun to rise over it. There is only the cold light of distant stars and the faint heat of the Sunsplitter's remaining systems.\n\n`;
   if (planet === "committed" && final === "hold") {
     text += `You locked the course early and held it when the ship tried to argue. The board still shows the same destination.\n\n`;
@@ -1822,6 +1859,30 @@ function buildLandfallText(shape, planet, final) {
   if (shape === "future") text += `You kept the future intact when it cost you. The numbers people will remember that the package arrived.\n\n`;
   else if (shape === "split") text += `You tried to hold both sides of the argument. Arrival does not resolve it. It only changes the room in which it continues.\n\n`;
   text += `You do not know if the subsurface ocean is real. You know only that the people who are left still look at one another, and that the restart package survived the journey with them.\n\nArrival and salvation were never the same thing.\n\nYou land anyway.`;
+  return text;
+}
+
+// SUN-LANDFALL-ROUTE-01 (L-051): the ending after the route was played. It cites the route's orders. A save
+// from before the route, parked on the ending, has no landfall_first and keeps the text above.
+function buildLandfallRouteText(shape, planet) {
+  const f = state.flags;
+  let text = `The Sunsplitter is down.\n\n`;
+  if (planet === "committed") text += `You locked the course early and held it when the ship tried to argue. `;
+  text += f.landfall_pass === "centre" ? `She came down the centre of the corridor, and the frame carried it. It will not carry anything again, and it does not have to.\n\n`
+    : f.landfall_pass === "stores" ? `She came down the centre of the corridor on stores you will miss. There is only one season here, and it is already winter.\n\n`
+    : `She came in by the shallow edge, and the planet chose the ground.\n\n`;
+  text += f.landfall_site === "basin" ? `There is heat under the ice, and maybe water. The drill has not reached anything yet. Someone is always standing beside it.\n\n`
+    : `The rock holds. It offers nothing else, and it never said it would. The ice has to be hauled.\n\n`;
+  const dead = [...new Set(state.dead)].map(crewFirstName);
+  text += f.landfall_first === "lamp" ? `The first light on this world was a yellow lamp at shoulder height, carried by someone who did not explain it.\n\n`
+    : f.landfall_first === "noor" ? `The first word spoken on this world was a name. Noor has not been born, and she was here before any of you.\n\n`
+    : f.landfall_first === "dead" ? `The first words spoken on this world were the names of people who did not reach it. ${dead.length > 1 ? `They were let through the hatch ahead of you, one at a time.` : `${dead[0]} went through the hatch ahead of you.`}\n\n`
+    : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
+  text += `The vault is still viable. The living are still breathing. That combination was never guaranteed.\n\n`;
+  if (shape === "future") text += `You kept the future intact when it cost you. The numbers people will remember that the package arrived.\n\n`;
+  else if (shape === "split") text += `You tried to hold both sides of the argument. Arrival does not resolve it. It only changes the room in which it continues.\n\n`;
+  text += `Arrival and salvation were never the same thing.\n\n`;
+  text += f.sun_doctrine === "scrubbed" ? `No sun is going to rise. You go out anyway, and start.` : `No sun is going to rise. By the second day there is one on the hatch, in yellow, about the size of a hand.`;
   return text;
 }
 

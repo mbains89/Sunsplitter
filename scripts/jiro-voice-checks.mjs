@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 // 81 rows changed in the rendered text only (field 2: the preamble replaces the general opener); everything
 // after that opener is unchanged. Labels, state and image unchanged.
 // SUN-RECAP-HONESTY-01: final_choice drops the debtor line and names the B-four breach; nothing else moved.
+// SUN-LANDFALL-ROUTE-01: a hold order's next is landfall_window, and
+// SUN-YELLOW-CIRCLE-ROUTE-01: comfort's and endure's is circle_count; the matrix reads that one field as its old value.
 const BASELINE_FINGERPRINT = "3a239dd70eb3b9b03efd7fb7186d9c4f0ad8e9baf31c1afeb46604b3ddb695c9";
 const planets = ["unset", "deferred", "committed"];
 export const jiroVoiceFixtures = planets.flatMap(planet =>
@@ -15,6 +17,7 @@ export const jiroVoiceFixtures = planets.flatMap(planet =>
 
 function exerciseJiroVoice(fixtures, mode) {
   const errors = [], rows = [];
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count" };
   const phrase = " even without Jiro's full voice";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
@@ -51,7 +54,8 @@ function exerciseJiroVoice(fixtures, mode) {
         }
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
         rows.push([f, before, html(), scenes.final_choice.choices.map(c =>
-          ({ ...c, text: c.text.replace(phrase, "") })), gameplayChoiceButtons().map(b => b.disabled),
+          ({ ...c, text: c.text.replace(phrase, ""),
+            next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
         checkVoice();

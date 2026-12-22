@@ -665,7 +665,7 @@ Rules that bind every wave:
 2. **Anonymous choice statistics (L-053).** After a run, counts such as how many commanders vented the tank: counts only, no identity, a serverless function on the existing host, and a privacy note in the game. The game plays the same with it down.
 3. **Chapter start after a finished run (L-055).** Once a run has ended, the title offers a start from Act 2 or Act 3 using that run's state at the act boundary.
 
-**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051.
+**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051. On 2026-12-22 Manraj opened workstream 1 (Story growth II) ahead of gate 2. Workstreams 2 and 3 still wait for it, and gate 2 itself is still owed.
 **Exit (gate 3):** both widened routes reachable in coverage; stats endpoint live and failing closed; chapter start verified by playerflow checks; Manraj plays both routes.
 
 ### 0.40 — Wave 4: Presentation
