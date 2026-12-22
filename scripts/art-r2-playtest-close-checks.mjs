@@ -73,7 +73,7 @@ const LOCKED_HASHES = {
 };
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
-const IMAGES_TREE = "04466461501e812051a9ec88e688bcc35932864e"; // + SUN-HITL-LATE-SIX-01 six recovered Grok cards (was 669a81ae after SUN-ART-R2-FALLBACKS-01)
+const IMAGES_TREE = "137445048d56d60b1944c3c201b4dac4c220471b"; // + SUN-MEDBAY-EMPTY-01 medbay_dim_empty.jpg (was 04466461 after SUN-HITL-LATE-SIX-01)
 // romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",

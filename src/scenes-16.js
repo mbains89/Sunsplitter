@@ -27,32 +27,30 @@ registerScenes({
       // SUN-DIET-HUB-01: a return is read from existing state, never written here. Each key below is
       // spent only by an offer this hub makes after the vault: the warmth, favor and crew-friction pair
       // scenes are offered nowhere else, and the Tomas, Jiro and Amara-Tomas offers elsewhere need a
-      // recovered Tomas or Jiro, which the opening walk and the private hours never have. Elias's hour
-      // is left out because the opening walk can spend it; a return that spent none of these shows the
-      // paragraph again, which errs toward the old text, never toward hiding the first visit. Telling
-      // that return apart needs a visit record the state does not keep (L-061, unruled).
+      // recovered Tomas or Jiro, which the opening walk and the private hours never have. Elias's
+      // mark can come from the opening walk, so his hour is read from hub_elias_hour (L-061), which only
+      // this hub's own offer writes. An older save without it shows the paragraph again.
       // SUN-HUB-REPEAT-01: one count per offer, so `spent` is the number of this hub's own offers the
-      // run has taken; with Elias's hour added it rises by one on every return the hub can tell apart.
+      // run has taken, and it rises by one on every return.
       const f = state.flags;
       const spent = [f.warmth_meal, f.warmth_laughter, f.warmth_music, f.pair_favor, f.pair_grudge,
         f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
         state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
         hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped")].filter(Boolean).length;
+        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour].filter(Boolean).length;
       let t;
       if (spent) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
-        const step = spent + (hasMark("elias", "bonded") || hasMark("elias", "bond_skipped") ? 1 : 0);
         const offersLeft = scenes.act3_spine_next.choices.length - 1;
         if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
-        else if (step === 1) t = `The vault light is still on. There is still work.`;
+        else if (spent === 1) t = `The vault light is still on. There is still work.`;
         else t = [
           `Back in the spine corridor. The deck hums underfoot.`,
           `The corridor again. Down the spine, a hatch cycles shut and settles.`,
           `You step back into the spine. The air handlers hold their one low note.`
-        ][(step - 2) % 3];
+        ][(spent - 2) % 3];
       } else {
         // SUN-HUB-REPEAT-01: the first visit follows Vess's arrival, not the vault, so the light is
         // placed down the corridor rather than behind the player.
@@ -75,7 +73,7 @@ registerScenes({
       // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
       // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
       if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
-        opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, alive: "elias", tag: "bond" });
+        opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
       }
       if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
         opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
@@ -169,7 +167,7 @@ registerScenes({
       remember("Environmental bus runs degraded for her relay core.");
     },
     text: () => {
-      let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months. `;
+      let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
       if (isAlive("mira")) {
         t += `Mira's filters finally pull a clean string.`;
       } else {
