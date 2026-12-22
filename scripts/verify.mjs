@@ -140,9 +140,9 @@ const PRIVATE_PACKAGE_SHA256 = "47d8d9c9fdea11971e8e62763344ff5308453358d6ada42f
 const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a85ff077d596476274a5c6435654ab11";
 // EXPECTED_SCRIPTS, the exact browser load order that manifestChecks pins, is in scripts/verify/shared.mjs.
 
-// Digest of the sorted scene IDs produced by executing the 56 numbered modules.
+// Digest of the sorted scene IDs produced by executing the 57 numbered modules.
 // Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "8aff704ce5091c31be1db906c346a1a536d637e2494a86ddbaa49e2ccd5b48e8"; // SUN-LANDFALL-ROUTE-01: 234 ids, the SUN-DIET-VESS-MERGE-01 set plus landfall_window, landfall_ground, landfall_night, landfall_night_hour, landfall_threshold
+const EXPECTED_SCENE_IDS_SHA256 = "c83930b0b19d89e2d55065d522e51aa130a40dc95de8d79cc4742e36c94f282b"; // SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 
 function syntaxChecks(scripts) {
   const errors = [];

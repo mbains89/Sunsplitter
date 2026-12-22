@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 // abort return keeps); everything after that opener is unchanged. Outcomes digest unchanged.
 // SUN-LANDFALL-ROUTE-01: a hold order now goes through landfall_window, which passes every run that is not landing
 // straight to ending_check. The matrix reads that one field as its old value; the outcomes run is unchanged.
+// SUN-YELLOW-CIRCLE-ROUTE-01: the same for comfort and endure through circle_count.
 // SUN-RECAP-HONESTY-01: the Deck 4 preamble names the B-four breach and the debtor list left final_choice; outcomes unchanged.
 const BASELINE_MATRIX = "ef4990614a43a207afbed0e6b1c04630bf0aad7b23cf2ed82566962d71c7ca71";
 const BASELINE_OUTCOMES = "144c4006befe4006c304c4582bf44c19c014f693cf49b1ca3eb15277752e087f";
@@ -21,6 +22,7 @@ export const destinationFixtures = planets.flatMap(planet => navs.flatMap(nav =>
 
 function exerciseDestination(fixtures, mode) {
   const errors = [], rows = [];
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count" };
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
   const html = () => document.getElementById("story").innerHTML;
@@ -135,7 +137,7 @@ function exerciseDestination(fixtures, mode) {
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
         const choices = scenes.final_choice.choices.map(c =>
           ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c).map(c =>
-          c.flag.final === "hold" && c.next === "landfall_window" ? { ...c, next: "ending_check" } : c);
+          ROUTE_ENTRY[c.flag.final] === c.next ? { ...c, next: "ending_check" } : c);
         rows.push([f, before, html(), choices, gameplayChoiceButtons().map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");

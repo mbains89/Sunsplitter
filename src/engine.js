@@ -1804,6 +1804,7 @@ function buildYellowCircleText(vaultSac) {
     text += ` Tomas kept the silence from turning into something worse.`;
   }
   text += `\n\n`;
+  text += yellowCircleRouteLines();
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
   if (state.flags.final === "hold") {
     text += `The rogue planet may still be ahead. The course is a fact on the board. The yellow circles are a fact on the bulkheads.\n\n`;
@@ -1817,6 +1818,26 @@ function buildYellowCircleText(vaultSac) {
   const memory = lastEndingMemory();
   if (memory) text += `Something private still sits with you: ${memory}\n\n`;
   text += `You did not win the argument between Future and Living. You made a ship where Living still had a voice.`;
+  return text;
+}
+
+// SUN-YELLOW-CIRCLE-ROUTE-01 (L-051): what the route's orders left behind. Empty for a save from before the route.
+function yellowCircleRouteLines() {
+  const f = state.flags;
+  if (!f.circle_log) return "";
+  let text = f.circle_rule === "walls" ? `The valves can be read. Everything else is yellow.`
+    : f.circle_rule === "label" ? `There is a valve on this ship with two labels, and one of them is a sun.`
+    : `Nobody ever learned who painted the valve. Whoever it was keeps the label clean.`;
+  text += f.circle_hand === "paint" ? ` Somewhere there is a scrap of plate with a corner in its circle. No one has admitted to keeping it.`
+    : f.circle_hand === "lamp" ? ` When the lamp goes round now, people take it by turns, and change arms.`
+    : ` The names are said by whoever is nearest. They are still said slowly.`;
+  text += f.circle_table === "feast" ? ` The peaches are gone. People date things from them.\n\n`
+    : f.circle_table === "said" ? ` The vault count is spoken at the table every night, before the salt.\n\n`
+    : ` The argument about paste has rules now, and a champion.\n\n`;
+  text += f.circle_log === "nothing" ? `The log says there was nothing to report. It is the longest entry you ever thought about.\n\n`
+    : f.circle_log === "count" ? `The log has one number in it for that cycle, and no unit. Everyone who reads it knows.\n\n`
+    : f.circle_log === "names" ? `The log has a list of names in it for that cycle. For the first time since the breach, it is a list of the living.\n\n`
+    : `There is one blank line in the log. Nobody has ever asked you to fill it in.\n\n`;
   return text;
 }
 
