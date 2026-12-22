@@ -329,9 +329,12 @@ function applySnapshot(data) {
   state.recovered = Object.assign({ tomas: false, jiro: false, vess: false }, data.recovered || {});
   state.promises = Object.assign({}, data.promises || {});
   state.crisisPath = data.crisisPath != null ? data.crisisPath : null;
-  if (typeof data.commanderCallsign === "string" && data.commanderCallsign) state.commanderCallsign = data.commanderCallsign;
-  if (typeof data.commanderSeal === "string" && data.commanderSeal) state.commanderSeal = data.commanderSeal;
-  if (typeof data.commanderOath === "string" && data.commanderOath) state.commanderOath = data.commanderOath;
+  // SUN-CALLSIGN-SLOT-LEAK-01: a save that names no Commander clears the last run's callsign, seal and
+  // oath, or this run would show them and autosave them into its own slot.
+  for (const key of ["commanderCallsign", "commanderSeal", "commanderOath"]) {
+    if (typeof data[key] === "string" && data[key]) state[key] = data[key];
+    else delete state[key];
+  }
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
@@ -956,7 +959,21 @@ function isSaveStorageKey(key) {
   return false;
 }
 
+// SUN-TITLE-MIDSAVE-01: true while the title repaints because another tab wrote. That tab may be part
+// way through a save, when the slot reads as unreadable although its live save is sound (the new save
+// still matches staging, or its backup went between two reads here).
+let repaintingForOtherTab = false;
+function slotMidSaveElsewhere(slot) {
+  if (!repaintingForOtherTab) return false;
+  try { return validRawSnapshot(localStorage.getItem(saveSlotKeys(slot).live)); } catch (e) { return false; }
+}
+
 function handleSaveStorageEvent(event) {
+  repaintingForOtherTab = true;
+  try { return followSaveStorageEvent(event); } finally { repaintingForOtherTab = false; }
+}
+
+function followSaveStorageEvent(event) {
   if (!event) return;
   try {
     if (event.storageArea && event.storageArea !== localStorage) return;
@@ -1851,7 +1868,9 @@ function refreshTitleResumeUI() {
       try { isUnreadable = !!unreadableSaveRaw(slot); } catch (e) { isUnreadable = false; }
     }
     if (isReadable) readable.push(slot);
-    if (isUnreadable) unreadable.push(slot);
+    // The other tab's save ends with another write, and so another repaint; saying "can't be read" now
+    // would stick after the slot reads again, over whatever the title was saying.
+    if (isUnreadable && !slotMidSaveElsewhere(slot)) unreadable.push(slot);
   }
   if (resumeBtn) {
     if (has) resumeBtn.classList.remove("hidden");
