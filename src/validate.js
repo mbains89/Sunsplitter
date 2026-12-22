@@ -180,7 +180,7 @@
       "prom_lena_alluded", "prom_sela_alluded", "prom_mira_alluded",
       "junctionChoice", "lena_notes", "lena_last_hour", "mira_root_cause", "vess_item_two", "amara_page", "sela_amber", "mira_fault_known", "course_briefed",
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
-      "warmth_meal", "warmth_laughter", "warmth_music",
+      "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
@@ -490,9 +490,16 @@ function showTutorialOverlay() {
 // A save by another tab in any other slot repaints the picker in place (refreshNewRunPickerInPlace).
 let pendingNewRunSlot = null;
 
+// SUN-BLOCKED-STORAGE-01: while the browser keeps nothing (savingIsOff), a new run writes nothing and
+// replaces nothing, so every slot reads as empty here and in the picker's rows.
+function newRunSavingOff() {
+  return typeof savingIsOff === "function" && savingIsOff();
+}
+
 function saveSlotsWithBytes() {
   const used = [];
   if (typeof SAVE_SLOT_COUNT === "undefined" || typeof slotHasAnyBytes !== "function") return used;
+  if (newRunSavingOff()) return used;
   for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
     let has = true; // a slot that cannot be read counts as in use, so it is never a default
     try { has = slotHasAnyBytes(slot); } catch (e) { has = true; }
@@ -539,7 +546,10 @@ function renderNewRunPicker(selectSlot) {
   let currentSlot = null;
   try { currentSlot = continueSlot(); } catch (e) { currentSlot = null; }
   const rows = [];
-  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) rows.push(savedRunRow(slot, currentSlot));
+  const off = newRunSavingOff();
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    rows.push(off ? { slot, kind: "empty", current: false, name: "Slot " + slot + " · Empty", detail: "" } : savedRunRow(slot, currentSlot));
+  }
   const selected = parseSaveSlot(selectSlot);
   for (const row of rows) {
     const radio = document.getElementById("new-run-slot-" + row.slot);
@@ -653,6 +663,8 @@ function showCommanderCreate() {
 function hideSavedRuns() {
   const panel = document.getElementById("saved-runs");
   if (!panel) return;
+  // SUN-DELETE-SLOT-01: closing the dialog closes an open delete confirm too, deleting nothing.
+  if (typeof cancelSavedRunsDelete === "function") cancelSavedRunsDelete({ focus: false });
   panel.classList.add("hidden");
   panel.classList.remove("visible");
   restoreModalDialogFocus("saved-runs");
@@ -733,7 +745,9 @@ const MODAL_DIALOG_CANCEL = {
   "tutorial-overlay": () => skipTutorial(),
   "commander-create": () => cancelCommanderCreate(),
   "new-run-confirm": () => cancelNewRun(),
-  "saved-runs": () => closeSavedRuns(),
+  // SUN-DELETE-SLOT-01: an open delete confirm takes Escape first (focus back on Delete).
+  "saved-runs": () => (typeof savedRunsDeleteConfirmOpen === "function" && savedRunsDeleteConfirmOpen()
+    ? cancelSavedRunsDelete() : closeSavedRuns()),
   "gallery-viewer": () => closeGalleryViewer()
 };
 const MODAL_TABBABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
