@@ -314,13 +314,14 @@ function returningRefusedCase(errors) {
     window.confirm = () => true;
     o.left = menuReturnToTitle();
     o.after = __title();
-    // Saved runs opens read-only: Load and Import disabled with the chip's reason, Export and
+    // Saved runs opens read-only: Load, Import and Delete disabled with the chip's reason, Export and
     // Download unreadable working on the bytes as stored (slot 2 holds bytes this build cannot read).
     realSet(saveSlotKeys(2).live, "{not this build");
     showSavedRuns();
     const action = id => { const el = document.getElementById(id); return { shown: !el.classList.contains("hidden"), disabled: el.disabled === true, describedBy: el.getAttribute("aria-describedby") }; };
     selectSavedRunsSlot(1);
-    o.slot1Actions = { load: action("saved-runs-load"), exportSave: action("btn-export-save"), importSave: action("btn-import-save"), chip: __text("export-import-chip") };
+    o.slot1Actions = { load: action("saved-runs-load"), exportSave: action("btn-export-save"), importSave: action("btn-import-save"), remove: action("saved-runs-delete"), chip: __text("export-import-chip") };
+    o.deleteOpened = requestDeleteSavedRun();
     const exported = buildSaveExport(1);
     o.exportExact = !!exported && exported.text === raw;
     o.loaded = loadSelectedSavedRun();
@@ -357,6 +358,7 @@ function returningRefusedCase(errors) {
   if (r.writesAfterLatch.length) fail(`save keys were still tried after the refusal was learned: ${r.writesAfterLatch.join(", ")}`);
   if (!r.left || r.after.resume || r.after.chip !== NOTICE || r.after.savedRunsDisabled || r.after.savedRunsDescribedBy !== "title-save-chip") fail(`the title after the unsaved run: ${JSON.stringify(r.after)}`);
   const a1 = r.slot1Actions;
+  if (!a1.remove.shown || !a1.remove.disabled || a1.remove.describedBy !== "export-import-chip" || r.deleteOpened !== false) fail(`Saved runs: Delete is not off while saving is off (${JSON.stringify(a1.remove)}, opened ${r.deleteOpened})`);
   if (!a1.load.shown || !a1.load.disabled || a1.load.describedBy !== "export-import-chip" || !a1.importSave.disabled || a1.chip !== NOTICE) fail(`Saved runs: Load and Import are not disabled with the reason (${JSON.stringify(a1)})`);
   if (!a1.exportSave.shown || a1.exportSave.disabled || !r.exportExact) fail(`Saved runs: Export is not available with the slot's exact bytes (${JSON.stringify(a1.exportSave)}, exact ${r.exportExact})`);
   if (r.loaded !== false || !r.stillTitle) fail("Saved runs: Load loaded a run with saving off");

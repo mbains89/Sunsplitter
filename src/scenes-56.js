@@ -42,7 +42,7 @@ She tells you what she wants, and in what order, and partway through she loses t
 
 Afterward she lays your palm flat on the plating beside hers.
 
-"The drive stops tomorrow. I have slept to that vibration since the pads, and I do not know what quiet does to me. Unverified." A breath. "I would like you there when I find out."`,
+"The drive stops tomorrow. I have slept to that vibration since the insertion burn, and I do not know what quiet does to me. Unverified." A breath. "I would like you there when I find out."`,
   amara: `Hydroponics is down to its red lamps. Amara has spread a blanket between the second rack and the third, and hung her key on a hook where you can both see it.
 
 "No confession," she says. "You've none left I haven't heard. Come here to me for nothing, for once."
@@ -93,7 +93,7 @@ registerScenes({
         : `The window is open. It will not stay open.\n\n`;
       t += `The planet stops being a number. It comes up in the glass as an absence, a round place with no stars in it, and by second shift it has an edge.\n\n`;
       if (state.flags.patch === "failed") t += `Deck 4 is still open from the burn that aimed you here. The ring groans whenever the attitude jets fire.\n\n`;
-      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the centre, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it eleven times. There is no third number."\n\n`;
+      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the centre, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There is no third number."\n\n`;
       else if (isAlive("vess")) t += `${isRecovered("jiro") ? `Jiro's corridor is on the board in his own figures. ` : ``}"Corridor's good," Vess says. "Centre brakes hard, and we choose our ground. Shallow edge is easy, and the ground chooses us. I've flown a ship alone. I can fly this one with help. Say which."\n\n`;
       else t += `Nobody left aboard is a navigator. The corridor is on the board all the same. Down the centre the braking is hardest and you choose your ground. Along the shallow edge it is gentler, and the ground chooses you.\n\n`;
       if (isAlive("mira")) t += `"The centre loads the frame past its last inspection," Mira says. "Or we throw stores forward as reaction mass and spare the frame. Mass is mass. It does not matter to the drive that some of it was supper."\n\n`;
@@ -110,7 +110,7 @@ registerScenes({
           reply: mira ? [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops.`, { who: "mira", text: `"Four ribs buckled," Mira says. "All four where I said. The keel is straight."` }]
             : [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops. The keel is still straight.`] },
         { text: "Down the centre, on stores. Throw them forward and spare the frame.", next: "landfall_ground", requires: { supplies: { min: 8 } }, effects: { supplies: -8 }, flag: { landfall_pass: "stores" },
-          reply: isAlive("tomas") ? [`The stores go out ahead of you in one bright line.`, { who: "tomas", text: `"I counted that in and I counted it out," Tomas says. "Best use anyone ever made of the paste."` }]
+          reply: isAlive("tomas") ? [`The stores go out ahead of you in one bright line.`, { who: "tomas", text: `"I've counted that every week since I came aboard, and now I've counted it out," Tomas says. "Best use anyone ever made of the paste."` }]
             : [`The stores go out ahead of you in one bright line. The frame does not make a sound.`] },
         { text: "The shallow edge. We land where it lets us.", next: "landfall_ground", flag: { landfall_pass: "edge" },
           reply: jiro ? [{ who: "jiro", text: `"Shallow edge, copied," Jiro says. An hour later: "We're through. Position confirmed. One landing field in reach, and I don't get to like it."` }]
@@ -168,7 +168,7 @@ registerScenes({
       let t = `The board calls it a hold: nine hours, descent at the end of them. Everyone else calls it the last night, and then stops, because nobody can say the last night of what.\n\n`;
       t += `The ship is loud with small work.\n\n`;
       if (isAlive("elias") && isAlive("mira")) t += `Elias is mending a glove. It is one of Mira's. Neither of them mentions it.\n\n`;
-      else if (isAlive("elias")) t += `Elias is mending a glove. He does not say whose it was.\n\n`;
+      else if (isAlive("elias")) t += `Elias has a torn glove on his knee and his kit closed beside it. He does not say whose it was.\n\n`;
       if (isAlive("vess")) t += `Vess is logging stars, by number, because tomorrow there will be cloud over them. "Six years of those," she says. "I know what they look like. I'm letting them see what I look like."\n\n`;
       if (isAlive("jiro")) t += `Jiro switches off the position display, looks at the dark glass for a count of ten, and switches it on again. "Just to see if I could," he says.\n\n`;
       if (isAlive("tomas")) t += `Tomas has scraped out one tray and is turning the empty box over in his hands, deciding which side is up.\n\n`;
@@ -220,7 +220,7 @@ registerScenes({
       let t = state.flags.landfall_site === "basin"
         ? `The ice takes the ship the way mud takes a boot, slowly, and then it stops. Everyone waits for the second half of the sound. It does not come.\n\n`
         : `The rock does not give at all. The ship gives instead, along a line nobody had inspected, and then she is lying on something that is not moving.\n\n`;
-      t += `The drive winds down. The floor stops humming. For the first time since the pads you can hear people breathe.\n\n`;
+      t += `The drive winds down. The floor stops humming. You had stopped hearing it, and now you can hear people breathe.\n\n`;
       if (isAlive("mira")) t += `"Drive secured," Mira says, and she keeps her hand on the plating a while longer, in case it changes its mind.\n\n`;
       t += `The only hatch on the ground side is in Section 7-4, and it has been welded shut for longer than anyone wants to work out. `;
       t += isAlive("elias") ? `Elias cuts it. He does not hurry the last ten centimetres. "On your word, Commander," he says.\n\n`
