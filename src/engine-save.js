@@ -1,11 +1,56 @@
 // Sunsplitter — engine-save.js
 // Save / resume: the save keys and schema limits, snapshot and apply, save export and import,
-// autosave (persistSave), load and resume, and the title screen's resume line.
+// autosave (persistSave), load and resume, the title screen's resume line, the title's Saved runs
+// dialog (rows and actions; SUN-SAVED-RUNS-01, with Delete; SUN-DELETE-SLOT-01), and the second-tab
+// guard (SUN-SECOND-TAB-GUARD-01).
 // Moved out of src/engine.js unchanged (SUN-CLEAN-ENGINE-SAVE-01, L-043). A plain script that
 // index.html loads just before engine.js, so everything here exists before engine.js runs.
 // Three run variables it uses are declared in engine.js: loadedGameVersion, pendingLegacyResume
 // and preserveCompletedSlotUntilChoice.
 
+// ---------- Storage keys (the full inventory) ----------
+// Every localStorage key in src/. scripts/sun-playerflow-storage-keys-checks.mjs holds the same
+// list and fails if a sunsplitter_ string literal in src/ is missing from it or extra to it.
+//
+// Save slots. L-052 covers exactly these keys (Manraj 2026-11-25, O-5; SUN-SAVE-SLOTS-CORE-01):
+//   slot 1   sunsplitter_save_v3            live snapshot (today's save, unchanged)
+//            sunsplitter_save_v3_staging    slot 1 write transaction
+//            sunsplitter_save_v3_backup     slot 1 write transaction
+//            sunsplitter_save_v2            legacy, read for slot 1 only, retired by a slot 1 new run or import
+//   slot 2   sunsplitter_save_v3_slot2, sunsplitter_save_v3_slot2_staging, sunsplitter_save_v3_slot2_backup
+//   slot 3   sunsplitter_save_v3_slot3, sunsplitter_save_v3_slot3_staging, sunsplitter_save_v3_slot3_backup
+//   pointer  sunsplitter_save_current_v1    1, 2 or 3: the slot Continue resumes. Written by a new run,
+//                                           a load and an import; never by autosave. Best effort.
+// Every slot holds the same v3 snapshot. No slot number, name or pointer goes inside a snapshot or
+// an export, so a file is a run, not a slot.
+//
+// Text backlog (L-062; SUN-BACKLOG-RECORD-01). One key per slot, beside that slot's save and bound to
+// it by savedAt. persistSave removes it before the save transaction and writes it again only after the
+// save has verified; clearSave and an import remove it; never in a snapshot or an export. Its code is
+// in src/engine-backlog.js.
+//   slot 1   sunsplitter_backlog_v1
+//   slot 2   sunsplitter_backlog_v1_slot2
+//   slot 3   sunsplitter_backlog_v1_slot3
+//
+// Reader settings and title keys. Not saves: never in a snapshot or an export, never touched by a
+// save, a new run, an import or clearSave. One exception, which changes no bytes in a browser that
+// saves: after a new run's first save fails, the tone key is written back with the value it holds
+// (or "1"), to learn whether the browser refuses every write (SUN-BLOCKED-STORAGE-01).
+//   sunsplitter_tone_ack_v1        content notice acknowledged (engine.js)
+//   sunsplitter_show_costs_v1      Show costs on choices (engine.js)
+//   sunsplitter_cover_nudity_v1    Cover nudity in pictures (engine.js)
+//   sunsplitter_text_pace_v1       text pace (engine.js)
+//   sunsplitter_text_size_v1       text size (engine.js)
+//   sunsplitter_line_spacing_v1    line spacing (engine.js)
+//   sunsplitter_reading_font_v1    reading font (engine.js)
+//   sunsplitter_tutorial_seen_v1   first-run tutorial seen (validate.js)
+//   sunsplitter_validate           developer scene validation switch (validate.js)
+//
+// Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
+// export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
+// isolation check keeps it out of every other file); the storage-keys check records it too.
+// clearSave never removes it; a new run, an import and a Delete (SUN-DELETE-SLOT-01) clear only that
+// slot's in-progress trail.
 const SAVE_KEY = "sunsplitter_save_v3";
 const SAVE_KEY_LEGACY = "sunsplitter_save_v2";
 const SAVE_STAGING_KEY = "sunsplitter_save_v3_staging";
@@ -14,8 +59,116 @@ const SAVE_SCHEMA_VERSION = 3;
 const MIN_IMPORT_SCHEMA_VERSION = 2;
 const MAX_IMPORT_BYTES = 1_048_576;
 
+// SUN-SAVE-SLOTS-CORE-01 (L-052, design S-1): three slots. Slot 1 is today's save on today's keys,
+// byte for byte, so an older build still sees it and nothing moves on upgrade. Slots 2 and 3 use
+// their own keys and have no legacy fallback, so a write to one slot never touches another.
+const SAVE_SLOT_COUNT = 3;
+const SAVE_POINTER_KEY = "sunsplitter_save_current_v1";
+const SAVE_SLOT_KEYS = Object.freeze({
+  1: Object.freeze({ live: SAVE_KEY, staging: SAVE_STAGING_KEY, backup: SAVE_BACKUP_KEY, legacy: SAVE_KEY_LEGACY }),
+  2: Object.freeze({
+    live: "sunsplitter_save_v3_slot2",
+    staging: "sunsplitter_save_v3_slot2_staging",
+    backup: "sunsplitter_save_v3_slot2_backup",
+    legacy: null
+  }),
+  3: Object.freeze({
+    live: "sunsplitter_save_v3_slot3",
+    staging: "sunsplitter_save_v3_slot3_staging",
+    backup: "sunsplitter_save_v3_slot3_backup",
+    legacy: null
+  })
+});
+// The slot this tab plays and saves. Set by a new run (its target slot) and by a Continue or Load
+// that succeeds (the slot loaded; a failed one leaves it as it was); an import does not change it.
+// Never stored except through the pointer.
+let activeSaveSlot = 1;
+
+// SUN-SECOND-TAB-GUARD-01 (L-052, design S-5): two tabs of the game share one localStorage, so
+// without this a tab's autosave could write over a newer run another tab saved in the same slot.
+// For each slot this tab remembers the save it last wrote or loaded there (saveSlotSeen, in memory
+// only: no storage key). When the slot later holds a different run, another tab saved it: the slot is
+// marked taken (saveSlotTaken), this tab stops writing it and says so, and nothing is deleted.
+// A Load or Continue of the slot, or a new run the player starts in it, gives this tab the slot back.
+// SUN-DELETE-SLOT-01: a slot another tab deleted while this tab played it is taken too ("deleted"):
+// autosave leaves it empty, and only the player's own Save (in the Menu) writes the run back there.
+const saveSlotSeen = {};
+const saveSlotTaken = {};
+
+function isSaveSlot(n) {
+  return Number.isInteger(n) && n >= 1 && n <= SAVE_SLOT_COUNT;
+}
+// 1-3 or "1"-"3" name that slot; any other value names no slot (null).
+function parseSaveSlot(n) {
+  const slot = typeof n === "string" && /^[0-9]$/.test(n) ? Number(n) : n;
+  return isSaveSlot(slot) ? slot : null;
+}
+// An optional slot argument. Left out, or an event object from a handler: the active slot.
+// Anything else must name a slot; a value that names none (4, "x", 0, null) gives null, and every
+// save function then fails closed without touching any slot.
+function saveSlotArg(slot) {
+  const isEvent = slot !== null && typeof slot === "object" && typeof slot.type === "string";
+  return parseSaveSlot(slot === undefined || isEvent ? activeSaveSlot : slot);
+}
+// The slot's keys, or null for a value that names no slot.
+function saveSlotKeys(n) {
+  const slot = parseSaveSlot(n);
+  return slot ? SAVE_SLOT_KEYS[slot] : null;
+}
+// Every key one slot owns, in the import transaction's order (slot 1 includes legacy v2).
+function saveSlotStorageKeys(slot) {
+  const keys = saveSlotKeys(slot);
+  return keys ? [keys.live, keys.legacy, keys.staging, keys.backup].filter(Boolean) : [];
+}
+
+function readCurrentSlotPointer() {
+  let raw = null;
+  try { raw = localStorage.getItem(SAVE_POINTER_KEY); } catch (e) { return null; }
+  return raw === "1" || raw === "2" || raw === "3" ? Number(raw) : null;
+}
+// Best effort: a failed pointer write never fails a save; continueSlot() then picks by savedAt.
+function writeCurrentSlotPointer(n) {
+  if (!isSaveSlot(n)) return false;
+  try {
+    const value = String(n);
+    if (localStorage.getItem(SAVE_POINTER_KEY) !== value) localStorage.setItem(SAVE_POINTER_KEY, value);
+    return localStorage.getItem(SAVE_POINTER_KEY) === value;
+  } catch (e) {
+    return false;
+  }
+}
+
+function savedAtOfSlot(slot) {
+  try {
+    const data = JSON.parse(readRawSave(slot));
+    return data && typeof data.savedAt === "number" && Number.isFinite(data.savedAt) ? data.savedAt : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+// The slot Continue resumes: the pointer's slot if it is readable; else the readable slot saved
+// most recently (ties go to the lowest number); else null, and there is no Continue. With no
+// pointer and only slot 1 readable this is slot 1, so "slot 1 is the current save" holds on
+// upgrade without writing anything.
+function continueSlot() {
+  const pointer = readCurrentSlotPointer();
+  if (pointer && hasSave(pointer)) return pointer;
+  let best = null;
+  let bestSavedAt = -Infinity;
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    if (!hasSave(slot)) continue;
+    const savedAt = savedAtOfSlot(slot);
+    if (savedAt > bestSavedAt) {
+      best = slot;
+      bestSavedAt = savedAt;
+    }
+  }
+  return best;
+}
+
 // ---------- Save / Resume (v0.19) ----------
-// Single slot. Survives refresh, background, tab close on iOS Safari via localStorage.
+// One run per slot (L-052). Survives refresh, background, tab close on iOS Safari via localStorage.
 // Schema versioned. Never wipe an existing save on failed write/parse.
 
 function snapshotState() {
@@ -75,7 +228,11 @@ const RETIRED_SCENE_EXITS = {
   // SUN-DIET-MEMORY-FOLD-01 (D11 Deep step 1, C04): the memory pass-through's text now opens
   // final_choice on first arrival; a save parked on it has no patch flag yet, so the resumed
   // final_choice prints the same debts the parked screen showed, then the final orders.
-  ship_memory_payoff: "final_choice"
+  ship_memory_payoff: "final_choice",
+  // SUN-DIET-VESS-MERGE-01: the cost screen is merged into the signal screen, which now carries its
+  // docking choices and its entry writes (idempotent: flags re-set, memories deduped by remember()).
+  // A save parked on vess_cost resumes on the merged screen with the same two choices it had.
+  vess_cost: "vess_signal"
 };
 function retiredSceneExit(id) {
   if (!Object.prototype.hasOwnProperty.call(RETIRED_SCENE_EXITS, id)) return null;
@@ -83,9 +240,26 @@ function retiredSceneExit(id) {
   return typeof exit === "function" ? exit() : exit;
 }
 
+// SUN-SAVE-VERSION-GUARD-01: a snapshot whose format version (v) is newer than SAVE_SCHEMA_VERSION
+// was written by a newer build and may carry fields this build misreads. This build cannot read it:
+// it is never loaded and never stood in for by older bytes, so it is kept as it is, shown as
+// unreadable and offered for download, like any unreadable slot. A missing or older v reads as before.
+function snapshotFormatIsNewer(data) {
+  return data !== null && typeof data === "object" && typeof data.v === "number" && data.v > SAVE_SCHEMA_VERSION;
+}
+function rawSnapshotFormatIsNewer(raw) {
+  if (typeof raw !== "string") return false;
+  try {
+    return snapshotFormatIsNewer(JSON.parse(raw));
+  } catch (e) {
+    return false;
+  }
+}
+
 function validSnapshotShape(data) {
   const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   if (!isRecord(data)) return false;
+  if (snapshotFormatIsNewer(data)) return false;
 
   const sceneId = typeof data.scene === "string" && data.scene ? data.scene : "";
   if (!sceneId || !(Object.prototype.hasOwnProperty.call(scenes, sceneId) ||
@@ -155,9 +329,12 @@ function applySnapshot(data) {
   state.recovered = Object.assign({ tomas: false, jiro: false, vess: false }, data.recovered || {});
   state.promises = Object.assign({}, data.promises || {});
   state.crisisPath = data.crisisPath != null ? data.crisisPath : null;
-  if (typeof data.commanderCallsign === "string" && data.commanderCallsign) state.commanderCallsign = data.commanderCallsign;
-  if (typeof data.commanderSeal === "string" && data.commanderSeal) state.commanderSeal = data.commanderSeal;
-  if (typeof data.commanderOath === "string" && data.commanderOath) state.commanderOath = data.commanderOath;
+  // SUN-CALLSIGN-SLOT-LEAK-01: a save that names no Commander clears the last run's callsign, seal and
+  // oath, or this run would show them and autosave them into its own slot.
+  for (const key of ["commanderCallsign", "commanderSeal", "commanderOath"]) {
+    if (typeof data[key] === "string" && data[key]) state[key] = data[key];
+    else delete state[key];
+  }
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
@@ -214,7 +391,7 @@ function validImportedSnapshot(data) {
   const isBoundedScore = value => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
   const booleanFlags = new Set([
     "amara_rear_done", "amara_vent_delayed", "burn_unverified", "busDowngraded", "clock_known", "course_briefed",
-    "course_option_lost", "custody_roll", "last_tx_spent", "lena_authority", "lena_last_hour", "lena_notes", "lena_rear_done",
+    "course_option_lost", "custody_roll", "hub_elias_hour", "last_tx_spent", "lena_authority", "lena_last_hour", "lena_notes", "lena_rear_done",
     "lena_regen", "lena_shower_done", "manifest_exposed", "manifest_lie", "margin_committed", "margin_spent_extra",
     "mira_fault_known", "mira_favor", "mira_memory_public", "mira_rear_done", "mira_shower_done", "pair_favor",
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
@@ -229,6 +406,12 @@ function validImportedSnapshot(data) {
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
+    // SUN-LANDFALL-ROUTE-01 (L-051)
+    landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
+    landfall_night: ["walk", "watch", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
+    // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
+    circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
+    circle_evening: ["yellow", "sleep", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
@@ -307,8 +490,10 @@ function inspectSaveImportText(text) {
   return { ok: true, raw: JSON.stringify(parsed), snapshot: parsed, legacyFile };
 }
 
-function buildSaveExport() {
-  const raw = readRawSave();
+function buildSaveExport(slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) return null;
+  const raw = readRawSave(slot);
   if (!validRawSnapshot(raw)) return null;
   const save = JSON.parse(raw);
   const exportedAt = Date.now();
@@ -320,8 +505,10 @@ function buildSaveExport() {
   };
 }
 
+// The Saved runs dialog's Export save button (SUN-SAVED-RUNS-01). It exports the slot of the row the
+// player selected, read once here and passed on explicitly; it never falls back to activeSaveSlot.
 function exportSaveFile() {
-  const prepared = buildSaveExport();
+  const prepared = buildSaveExport(savedRunsActionSlot());
   if (!prepared) {
     flashSaveStatus("No valid save to export", true, true);
     return false;
@@ -332,15 +519,17 @@ function exportSaveFile() {
 // SUN-UNREADABLE-EXPORT-01 (Manraj 2026-11-05, ruling 2): a slot this build cannot read can be
 // downloaded byte-for-byte before a new run replaces it. It is never loaded, validated or
 // re-exported as a playable save; Export save above stays fail-closed (0.32) for these bytes.
-function buildUnreadableSaveExport() {
-  const raw = unreadableSaveRaw();
+function buildUnreadableSaveExport(slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) return null;
+  const raw = unreadableSaveRaw(slot);
   if (!raw) return null;
   const stamp = new Date(Date.now()).toISOString().slice(0, 10);
   return { filename: `sunsplitter-unreadable-save-${stamp}.json`, text: raw };
 }
 
 function exportUnreadableSaveFile() {
-  const prepared = buildUnreadableSaveExport();
+  const prepared = buildUnreadableSaveExport(savedRunsActionSlot());
   if (!prepared) {
     flashSaveStatus("No unreadable save to download", true, true);
     return false;
@@ -378,8 +567,14 @@ function restoreStorageValue(key, value) {
   return localStorage.getItem(key) === value;
 }
 
-function commitImportedSave(raw) {
-  const keys = [SAVE_KEY, SAVE_KEY_LEGACY, SAVE_STAGING_KEY, SAVE_BACKUP_KEY];
+function commitImportedSave(raw, slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) {
+    flashSaveStatus("Import failed · original slot kept", true, true);
+    return false;
+  }
+  const slotKeys = saveSlotKeys(slot);
+  const keys = saveSlotStorageKeys(slot);
   let originals;
   try {
     originals = Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)]));
@@ -390,65 +585,83 @@ function commitImportedSave(raw) {
   const hadOriginal = keys.some(key => originals[key] !== null);
   let priorRaw = null;
   try {
-    priorRaw = readRawSave();
-    localStorage.setItem(SAVE_STAGING_KEY, raw);
-    if (localStorage.getItem(SAVE_STAGING_KEY) !== raw || !validRawSnapshot(raw)) throw new Error("staging verification failed");
+    priorRaw = readRawSave(slot);
+    localStorage.setItem(slotKeys.staging, raw);
+    if (localStorage.getItem(slotKeys.staging) !== raw || !validRawSnapshot(raw)) throw new Error("staging verification failed");
     if (validRawSnapshot(priorRaw)) {
-      localStorage.setItem(SAVE_BACKUP_KEY, priorRaw);
-      if (localStorage.getItem(SAVE_BACKUP_KEY) !== priorRaw) throw new Error("backup verification failed");
+      localStorage.setItem(slotKeys.backup, priorRaw);
+      if (localStorage.getItem(slotKeys.backup) !== priorRaw) throw new Error("backup verification failed");
     } else {
-      localStorage.removeItem(SAVE_BACKUP_KEY);
+      localStorage.removeItem(slotKeys.backup);
     }
-    localStorage.setItem(SAVE_KEY, raw);
-    if (localStorage.getItem(SAVE_KEY) !== raw || !validRawSnapshot(localStorage.getItem(SAVE_KEY))) {
+    localStorage.setItem(slotKeys.live, raw);
+    if (localStorage.getItem(slotKeys.live) !== raw || !validRawSnapshot(localStorage.getItem(slotKeys.live))) {
       throw new Error("import verification failed");
     }
-    localStorage.removeItem(SAVE_KEY_LEGACY);
-    if (localStorage.getItem(SAVE_KEY_LEGACY) !== null) throw new Error("legacy retirement failed");
-    localStorage.removeItem(SAVE_BACKUP_KEY);
-    localStorage.removeItem(SAVE_STAGING_KEY);
-    if (localStorage.getItem(SAVE_BACKUP_KEY) !== null || localStorage.getItem(SAVE_STAGING_KEY) !== null) {
+    if (slotKeys.legacy) {
+      localStorage.removeItem(slotKeys.legacy);
+      if (localStorage.getItem(slotKeys.legacy) !== null) throw new Error("legacy retirement failed");
+    }
+    localStorage.removeItem(slotKeys.backup);
+    localStorage.removeItem(slotKeys.staging);
+    if (localStorage.getItem(slotKeys.backup) !== null || localStorage.getItem(slotKeys.staging) !== null) {
       throw new Error("transaction cleanup failed");
     }
   } catch (e) {
     let liveRestored = false;
-    try { liveRestored = restoreStorageValue(SAVE_KEY, originals[SAVE_KEY]); } catch (restoreError) { /* recover below */ }
-    try { restoreStorageValue(SAVE_KEY_LEGACY, originals[SAVE_KEY_LEGACY]); } catch (restoreError) { /* recover below */ }
+    try { liveRestored = restoreStorageValue(slotKeys.live, originals[slotKeys.live]); } catch (restoreError) { /* recover below */ }
+    if (slotKeys.legacy) {
+      try { restoreStorageValue(slotKeys.legacy, originals[slotKeys.legacy]); } catch (restoreError) { /* recover below */ }
+    }
     if (liveRestored) {
-      try { restoreStorageValue(SAVE_STAGING_KEY, originals[SAVE_STAGING_KEY]); } catch (restoreError) { /* checked below */ }
-      try { restoreStorageValue(SAVE_BACKUP_KEY, originals[SAVE_BACKUP_KEY]); } catch (restoreError) { /* checked below */ }
+      try { restoreStorageValue(slotKeys.staging, originals[slotKeys.staging]); } catch (restoreError) { /* checked below */ }
+      try { restoreStorageValue(slotKeys.backup, originals[slotKeys.backup]); } catch (restoreError) { /* checked below */ }
     } else {
       // Keep a durable interrupted-transaction marker. readRawSave() treats
       // the matching live candidate as uncommitted and selects this backup.
-      try { restoreStorageValue(SAVE_STAGING_KEY, raw); } catch (restoreError) { /* checked below */ }
+      try { restoreStorageValue(slotKeys.staging, raw); } catch (restoreError) { /* checked below */ }
       if (validRawSnapshot(priorRaw)) {
-        try { restoreStorageValue(SAVE_BACKUP_KEY, priorRaw); } catch (restoreError) { /* checked below */ }
+        try { restoreStorageValue(slotKeys.backup, priorRaw); } catch (restoreError) { /* checked below */ }
       } else {
-        try { restoreStorageValue(SAVE_BACKUP_KEY, originals[SAVE_BACKUP_KEY]); } catch (restoreError) { /* checked below */ }
+        try { restoreStorageValue(slotKeys.backup, originals[slotKeys.backup]); } catch (restoreError) { /* checked below */ }
       }
     }
     let priorRecoverable = false;
     try {
-      const effective = readRawSave();
+      const effective = readRawSave(slot);
       priorRecoverable = priorRaw === null ? effective === null : effective === priorRaw;
     } catch (readError) { /* fail closed below */ }
     const message = priorRecoverable
       ? "Import failed · original slot kept"
       : (hadOriginal ? "Import failed · storage recovery required" : "Import failed · no replacement written");
-    flashSaveStatus(message, true, true);
     updateMetaSaveHint();
+    remarkNewRunSlot(slot); // SUN-SECOND-TAB-GUARD-01: this tab's own write
+    // Repaint first, so the title's unreadable-slot line cannot replace the failure (SUN-SAVED-RUNS-01).
     refreshTitleResumeUI();
+    flashSaveStatus(message, true, true);
     return false;
   }
-  pendingLegacyResume = null;
-  preserveCompletedSlotUntilChoice = false;
+  if (!pendingLegacyResume || pendingLegacyResume.slot === slot) pendingLegacyResume = null;
+  if (slot === activeSaveSlot) preserveCompletedSlotUntilChoice = false;
+  // SUN-SECOND-TAB-GUARD-01: the slot holds this tab's own import now, not another tab's run.
+  noteSaveSlotSeen(slot, raw);
+  writeCurrentSlotPointer(slot);
+  // SUN-MEMORY-STORE-01 (L-054): the imported run has faced no hard calls in this slot yet.
+  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot);
+  // L-062: the imported save replaced this slot's save, so the slot's backlog goes with it.
+  if (typeof backlogClear === "function") backlogClear(slot);
   updateMetaSaveHint();
   refreshTitleResumeUI();
   flashSaveStatus("Imported · Continue to load");
   return true;
 }
 
-function importSaveText(text) {
+function importSaveText(text, slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) {
+    flashSaveStatus("Import failed · original slot kept", true, true);
+    return false;
+  }
   const inspected = inspectSaveImportText(text);
   if (!inspected.ok) {
     flashSaveStatus(`Import rejected · ${inspected.error}`, true, true);
@@ -456,25 +669,29 @@ function importSaveText(text) {
   }
   let hasStoredBytes = false;
   try {
-    hasStoredBytes = [SAVE_KEY, SAVE_KEY_LEGACY, SAVE_STAGING_KEY, SAVE_BACKUP_KEY]
+    hasStoredBytes = saveSlotStorageKeys(slot)
       .some(key => localStorage.getItem(key) !== null);
   } catch (e) {
     flashSaveStatus("Import failed · storage unavailable", true, true);
     return false;
   }
+  // SUN-SAVED-RUNS-01: the prompt names the slot the file goes into.
   const prompt = hasStoredBytes
-    ? "Import this save? This will replace the saved run on this device."
-    : "Import this save onto this device?";
+    ? `Import this save into Slot ${slot}? This will replace the saved run in that slot.`
+    : `Import this save into Slot ${slot}?`;
   if (!window.confirm(prompt)) {
     flashSaveStatus("Import cancelled");
     return false;
   }
-  return commitImportedSave(inspected.raw);
+  return commitImportedSave(inspected.raw, slot);
 }
 
+// The Saved runs dialog's Import save button. The selected row's slot is read here, before the file
+// picker opens, and kept on the input until the file arrives, so the file goes into that slot.
 function requestSaveImport() {
   const input = document.getElementById("save-import-file");
   if (!input) return false;
+  if (typeof input.setAttribute === "function") input.setAttribute("data-slot", String(savedRunsActionSlot()));
   input.value = "";
   input.click();
   return true;
@@ -493,25 +710,36 @@ function readSaveImportFile(file) {
 async function handleSaveImportSelection(input) {
   const file = input && input.files ? input.files[0] : null;
   if (!file) return false;
+  // The slot requestSaveImport recorded; with none recorded, the selected row. A recorded value
+  // that names no slot fails closed in importSaveText.
+  const recorded = typeof input.getAttribute === "function" ? input.getAttribute("data-slot") : null;
+  const slot = recorded === null ? savedRunsActionSlot() : parseSaveSlot(recorded);
   try {
     if (typeof file.size === "number" && file.size > MAX_IMPORT_BYTES) {
       flashSaveStatus("Import rejected · file is too large", true, true);
       return false;
     }
-    return importSaveText(await readSaveImportFile(file));
+    return importSaveText(await readSaveImportFile(file), slot);
   } catch (e) {
     flashSaveStatus("Import failed · file could not be read", true, true);
     return false;
   } finally {
     input.value = "";
+    if (typeof input.removeAttribute === "function") input.removeAttribute("data-slot");
   }
 }
 
-function readRawSave() {
+function readRawSave(slot) {
+  const keys = saveSlotKeys(saveSlotArg(slot));
+  if (!keys) return null;
   try {
-    let raw = localStorage.getItem(SAVE_KEY);
-    const staging = localStorage.getItem(SAVE_STAGING_KEY);
-    const backup = localStorage.getItem(SAVE_BACKUP_KEY);
+    let raw = localStorage.getItem(keys.live);
+    const staging = localStorage.getItem(keys.staging);
+    const backup = localStorage.getItem(keys.backup);
+    // SUN-SAVE-VERSION-GUARD-01: a committed save from a newer build holds this slot. Neither the
+    // backup nor legacy v2 stands in for it, so nothing older is loaded here and then autosaved
+    // over it. (A live value that still matches staging never committed: it reads on as below.)
+    if (raw !== staging && rawSnapshotFormatIsNewer(raw)) return null;
     if (validRawSnapshot(staging) && raw === staging) {
       // A live value that still matches staging never completed its
       // transaction. Prefer the preserved prior slot, or fail closed.
@@ -519,10 +747,10 @@ function readRawSave() {
     } else if (!validRawSnapshot(raw)) {
       raw = validRawSnapshot(backup) ? backup : null;
     }
-    if (!validRawSnapshot(raw)) {
-      // Read legacy v2 without mutating storage. A successful explicit load
-      // adopts it through the ordinary verified v3 save transaction.
-      const legacy = localStorage.getItem(SAVE_KEY_LEGACY);
+    if (!validRawSnapshot(raw) && keys.legacy) {
+      // Read legacy v2 (slot 1 only) without mutating storage. A successful explicit
+      // load adopts it through the ordinary verified v3 save transaction.
+      const legacy = localStorage.getItem(keys.legacy);
       raw = validRawSnapshot(legacy) ? legacy : null;
     }
     return raw;
@@ -535,30 +763,40 @@ function readRawSave() {
 // know, a corrupt write). The title still fails closed (no Continue/Export, per 0.32), but it
 // says the slot exists and Begin confirms before replacing it; before this Begin replaced it unasked.
 // SUN-UNREADABLE-EXPORT-01: the raw bytes can be downloaded (buildUnreadableSaveExport).
-function unreadableSaveRaw() {
-  if (hasSave()) return null;
-  for (const key of [SAVE_KEY, SAVE_BACKUP_KEY, SAVE_KEY_LEGACY, SAVE_STAGING_KEY]) {
+function unreadableSaveRaw(slot) {
+  slot = saveSlotArg(slot);
+  if (!slot || hasSave(slot)) return null;
+  const keys = saveSlotKeys(slot);
+  for (const key of [keys.live, keys.backup, keys.legacy, keys.staging].filter(Boolean)) {
     let raw = null;
     try { raw = localStorage.getItem(key); } catch (e) { raw = null; }
     if (typeof raw === "string" && raw.trim()) return raw;
   }
   return null;
 }
-function slotHasAnyBytes() {
-  return hasSave() || !!unreadableSaveRaw();
+function slotHasAnyBytes(slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) return false;
+  return hasSave(slot) || !!unreadableSaveRaw(slot);
 }
 
-function hasSave() {
-  return validRawSnapshot(readRawSave());
+function hasSave(slot) {
+  slot = saveSlotArg(slot);
+  return !!slot && validRawSnapshot(readRawSave(slot));
 }
 
-function getSaveMeta() {
-  const raw = readRawSave();
+function getSaveMeta(slot) {
+  slot = saveSlotArg(slot);
+  if (!slot) return null;
+  const raw = readRawSave(slot);
   if (!raw) return null;
   try {
     const data = JSON.parse(raw);
     if (!data || !data.scene) return null;
     return {
+      slot,
+      callsign: typeof data.commanderCallsign === "string" && data.commanderCallsign ? data.commanderCallsign : "",
+      finished: data.scene === "ending_check",
       scene: data.scene,
       savedAt: data.savedAt || 0,
       survivors: data.survivors,
@@ -570,10 +808,279 @@ function getSaveMeta() {
   }
 }
 
+// ---------- Second tab (SUN-SECOND-TAB-GUARD-01) ----------
+// A save without its time: two saves with the same run point hold the same run at the same moment,
+// so writing one over the other loses nothing but the time.
+function saveRunPoint(raw) {
+  if (typeof raw !== "string") return null;
+  try {
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    delete data.savedAt;
+    return JSON.stringify(data);
+  } catch (e) {
+    return null;
+  }
+}
+
+// This tab holds the slot at this save, which it has just written or loaded.
+function noteSaveSlotSeen(slot, raw) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return;
+  saveSlotSeen[slot] = typeof raw === "string" ? raw : null;
+  delete saveSlotTaken[slot];
+  remarkNewRunSlot(slot);
+}
+
+// The bytes a slot holds as this tab compares them: its run if this build can read one, else the
+// first bytes it cannot read (unreadableSaveRaw), else null for an empty slot.
+function saveSlotBytesNow(slot) {
+  const raw = readRawSave(slot);
+  if (validRawSnapshot(raw)) return raw;
+  return unreadableSaveRaw(slot);
+}
+
+// True once another tab has put something else in the slot since this tab last wrote or loaded it:
+// a different run ("tab"), or bytes this build cannot read ("newer"; most likely a newer version of
+// the game open in another tab, and never to be written over). An empty slot stays free (site data
+// cleared): this tab's next save writes it, as before, unless another tab's Delete emptied it while
+// this tab played it ("deleted", noteSaveSlotDeletedElsewhere). A tab that has never written or
+// loaded the slot has nothing there to protect. A taken slot stays taken until this tab loads it,
+// imports into it or starts a new run in it (noteSaveSlotSeen), or, when it was deleted, until the
+// player's own Save writes this run back (persistSave opts.explicit).
+function saveSlotTakenElsewhere(slot) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return false;
+  // SUN-DELETE-SLOT-01: a deleted slot that holds something again was filled by another tab (a new run
+  // or an import there): that tab's run, which this tab must not write over either.
+  if (saveSlotTaken[slot] === "deleted" && saveSlotBytesNow(slot) !== null) {
+    saveSlotTaken[slot] = validRawSnapshot(readRawSave(slot)) ? "tab" : "newer";
+  }
+  if (saveSlotTaken[slot]) return true;
+  if (!Object.prototype.hasOwnProperty.call(saveSlotSeen, slot)) return false;
+  const seen = saveSlotSeen[slot];
+  const current = readRawSave(slot);
+  if (current === seen) return false;
+  if (!validRawSnapshot(current)) {
+    const bytes = unreadableSaveRaw(slot);
+    if (!bytes || bytes === seen) return false;
+    saveSlotTaken[slot] = "newer";
+    return true;
+  }
+  const point = saveRunPoint(current);
+  if (point !== null && point === saveRunPoint(seen)) {
+    // The other tab saved this same moment of this same run (a background save with a new time).
+    saveSlotSeen[slot] = current;
+    return false;
+  }
+  saveSlotTaken[slot] = "tab";
+  return true;
+}
+
+// SUN-DELETE-SLOT-01: another tab's storage event removed one of this slot's keys and left the slot
+// holding nothing, while this tab plays a run it wrote or loaded there. That is the other tab's Delete
+// (Saved runs), so the slot is taken as "deleted": no autosave writes this run back unasked, and the
+// Menu's Save may. A slot already taken by another tab's run becomes "deleted" too once that run is
+// deleted, since there is no longer anything there to load. Only the event tells a Delete from
+// cleared site data (which leaves the slot free, as before), so without one an emptied slot stays free.
+function noteSaveSlotDeletedElsewhere(slot) {
+  slot = parseSaveSlot(slot);
+  if (!slot || saveSlotTaken[slot] === "deleted") return false;
+  if (!Object.prototype.hasOwnProperty.call(saveSlotSeen, slot) || typeof saveSlotSeen[slot] !== "string") return false;
+  if (saveSlotBytesNow(slot) !== null) return false;
+  saveSlotTaken[slot] = "deleted";
+  return true;
+}
+
+function saveSlotDeletedNotice(slot) {
+  return `Slot ${slot} was deleted in another tab · not saving here · Save in Menu to keep this run there`;
+}
+
+function saveSlotTakenNotice(slot) {
+  if (saveSlotTaken[slot] === "deleted") return saveSlotDeletedNotice(slot);
+  return saveSlotTaken[slot] === "newer"
+    ? `A newer version saved Slot ${slot} · not saving here · reopen the game to play it`
+    : `Another tab saved Slot ${slot} · not saving here · Load in Menu`;
+}
+
+// The Menu's Return to title chip while the slot is taken: leaving saves nothing (menu-sheet.js).
+function saveSlotTakenChip(slot) {
+  if (saveSlotTaken[slot] === "deleted") return `Does not save · Save first to keep this run in Slot ${slot}`;
+  return `Does not save · Slot ${slot} keeps the other tab's run`;
+}
+
+// Showing the title clears the not-saving line: the title has no Menu, and Continue there opens
+// whatever the slot now holds (showTitleScreen).
+function clearSaveSlotTakenNotice() {
+  const slot = parseSaveSlot(activeSaveSlot);
+  if (!slot) return;
+  const lines = [
+    `Another tab saved Slot ${slot} · not saving here · Load in Menu`,
+    `A newer version saved Slot ${slot} · not saving here · reopen the game to play it`,
+    saveSlotDeletedNotice(slot)
+  ];
+  const targets = SAVE_STATUS_TARGETS.map(id => document.getElementById(id))
+    .filter(el => el && lines.includes(String(el.textContent || "")));
+  if (!targets.length) return;
+  clearTimeout(window.__ssSaveFlash);
+  targets.forEach(el => {
+    el.textContent = "";
+    el.classList.remove("error");
+    el.classList.remove("visible");
+  });
+}
+
+// What happened, what it means and what to do, short enough for the bar on a phone: Load (in the
+// Menu) picks up the other tab's save here; playing on saves nothing. Sticky, like a failed save.
+// Already on screen: left alone, so it is not announced again after every choice.
+function reportSaveSlotTaken(slot) {
+  const notice = saveSlotTakenNotice(slot);
+  const el = document.getElementById("save-status");
+  if (typeof syncMenuReturnTitleChip === "function") syncMenuReturnTitleChip();
+  if (el && el.textContent === notice && el.classList.contains("visible")) return;
+  flashSaveStatus(notice, true, true);
+}
+
+// Return to title (in the Menu) asks this before it leaves without saving: the other tab's save stays,
+// and Continue on the title loads it.
+function saveSlotTakenLeaveQuestion(slot) {
+  if (saveSlotTaken[slot] === "deleted") return `Slot ${slot} was deleted in another tab · this tab's run is not saved · Return to title anyway?`;
+  return `Another tab saved Slot ${slot} · this tab's run is not saved · Return to title anyway?`;
+}
+
+// The slot this tab's run keeps its ship-memory trail under (L-054): the active slot, or none once
+// another tab has saved over it, so play this tab no longer saves never joins that slot's run.
+function runTrailSaveSlot() {
+  return saveSlotTaken[activeSaveSlot] ? null : activeSaveSlot;
+}
+
+// The storage event reaches every other tab of this origin when one tab writes. A title screen
+// repaints its Continue line, chip and Saved runs rows; a tab playing a slot another tab has just
+// saved over says so at once, rather than at its next save.
+function isSaveStorageKey(key) {
+  if (key === SAVE_POINTER_KEY) return true;
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    if (saveSlotStorageKeys(slot).includes(key)) return true;
+  }
+  return false;
+}
+
+// SUN-TITLE-MIDSAVE-01: true while the title repaints because another tab wrote. That tab may be part
+// way through a save, when the slot reads as unreadable although its live save is sound (the new save
+// still matches staging, or its backup went between two reads here).
+let repaintingForOtherTab = false;
+function slotMidSaveElsewhere(slot) {
+  if (!repaintingForOtherTab) return false;
+  try { return validRawSnapshot(localStorage.getItem(saveSlotKeys(slot).live)); } catch (e) { return false; }
+}
+
+function handleSaveStorageEvent(event) {
+  repaintingForOtherTab = true;
+  try { return followSaveStorageEvent(event); } finally { repaintingForOtherTab = false; }
+}
+
+function followSaveStorageEvent(event) {
+  if (!event) return;
+  try {
+    if (event.storageArea && event.storageArea !== localStorage) return;
+  } catch (e) {
+    return;
+  }
+  // key null: another tab cleared the whole store.
+  const key = typeof event.key === "string" ? event.key : null;
+  if (key !== null && !isSaveStorageKey(key)) return;
+  const showing = id => {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains("hidden");
+  };
+  if (showing("title-screen")) {
+    // The New run flow closes only when the slot it would replace changed; any other save repaints
+    // the title behind it (paintTitleSaveState is the repaint without validate.js closing the flow).
+    const target = typeof newRunTargetSlot === "function" ? newRunTargetSlot() : activeSaveSlot;
+    if (["new-run-confirm", "commander-create"].some(showing) && newRunSlotChanged(target)) {
+      refreshTitleResumeUI();
+      reportNewRunSlotChanged(target);
+    } else {
+      paintTitleSaveState();
+      // SUN-NEW-RUN-SLOT-01: an open slot picker shows the slots too; repaint it in place.
+      if (typeof refreshNewRunPickerInPlace === "function") refreshNewRunPickerInPlace();
+    }
+    return;
+  }
+  // Only a tab with a run on screen (the story, its intro, an ending) has a slot to lose.
+  if (!["game-screen", "cinematic-screen", "ending-screen", "what-remains-screen"].some(showing)) return;
+  const slot = parseSaveSlot(activeSaveSlot);
+  if (!slot || (key !== null && !saveSlotStorageKeys(slot).includes(key))) return;
+  // SUN-DELETE-SLOT-01: one of this slot's keys removed in another tab (its Delete, if the slot is now empty).
+  if (key !== null && event.newValue === null) noteSaveSlotDeletedElsewhere(slot);
+  if (saveSlotTakenElsewhere(slot)) reportSaveSlotTaken(slot);
+}
+
+// ---------- New run beside another tab (SUN-SECOND-TAB-GUARD-01) ----------
+// The title's New run flow (validate.js) marks every slot's bytes when it opens. Begin run checks the
+// slot it is about to replace against that mark, and a title that hears another tab change that slot
+// closes the flow; either way the player is told and nothing is written. A save in any other slot
+// leaves the flow open. This tab's own writes move the mark with them, so only another tab counts.
+let newRunSlotMark = null;
+
+function saveSlotFingerprint(slot) {
+  try {
+    return JSON.stringify(saveSlotStorageKeys(slot).map(key => localStorage.getItem(key)));
+  } catch (e) {
+    return null;
+  }
+}
+function markNewRunSlots() {
+  newRunSlotMark = {};
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) newRunSlotMark[slot] = saveSlotFingerprint(slot);
+}
+function clearNewRunSlotMark() {
+  newRunSlotMark = null;
+}
+function remarkNewRunSlot(slot) {
+  slot = parseSaveSlot(slot);
+  if (newRunSlotMark && slot) newRunSlotMark[slot] = saveSlotFingerprint(slot);
+}
+function newRunSlotChanged(slot) {
+  slot = parseSaveSlot(slot);
+  if (!newRunSlotMark || !slot) return false;
+  return saveSlotFingerprint(slot) !== newRunSlotMark[slot];
+}
+function newRunSlotChangedNotice(slot) {
+  return `Slot ${slot} changed in another tab · this new run did not start`;
+}
+function reportNewRunSlotChanged(slot) {
+  clearNewRunSlotMark();
+  flashSaveStatus(newRunSlotChangedNotice(slot), true, true);
+}
+
 function persistSave(opts) {
   opts = opts || {};
   const silent = !!opts.silent;
-  const retireLegacy = !!opts.retireLegacy;
+  // SUN-BLOCKED-STORAGE-01: the browser keeps nothing, so nothing is tried; the line stays up.
+  if (savingIsOff()) {
+    showSavingOffNotice();
+    return false;
+  }
+
+  const slot = saveSlotArg(opts.slot);
+  if (!slot) {
+    // A slot value that names no slot: nothing is written anywhere.
+    reportSaveWriteFailure(silent, true);
+    return false;
+  }
+  // SUN-SECOND-TAB-GUARD-01: never write over a run another tab has saved in this slot. A new run
+  // the player confirmed (opts.newRun) replaces the slot on purpose and takes it back.
+  const guarded = !opts.newRun;
+  // SUN-DELETE-SLOT-01: a slot another tab deleted stays empty under autosave; the player's own Save
+  // (opts.explicit, saveGame) writes this run back there.
+  if (guarded && saveSlotTakenElsewhere(slot) && !(opts.explicit && saveSlotTaken[slot] === "deleted")) {
+    reportSaveSlotTaken(slot);
+    return false;
+  }
+  const slotKeys = saveSlotKeys(slot);
+  // Only slot 1 has a legacy v2 key to retire.
+  const retireLegacy = !!opts.retireLegacy && !!slotKeys.legacy;
   const snap = snapshotState();
   let previousRaw = null;
   let previousValid = false;
@@ -582,7 +1089,7 @@ function persistSave(opts) {
   let json;
   if (retireLegacy) {
     try {
-      previousLegacyRaw = localStorage.getItem(SAVE_KEY_LEGACY);
+      previousLegacyRaw = localStorage.getItem(slotKeys.legacy);
       previousLegacyValid = validRawSnapshot(previousLegacyRaw);
     } catch (e) {
       reportSaveWriteFailure(silent, false);
@@ -590,9 +1097,12 @@ function persistSave(opts) {
     }
   }
   try {
-    const liveRaw = localStorage.getItem(SAVE_KEY);
-    const recoveryRaw = localStorage.getItem(SAVE_BACKUP_KEY);
-    previousRaw = validRawSnapshot(liveRaw)
+    const liveRaw = localStorage.getItem(slotKeys.live);
+    const recoveryRaw = localStorage.getItem(slotKeys.backup);
+    // SUN-SAVE-VERSION-GUARD-01: a committed newer-format live save is the slot's prior bytes, as
+    // readRawSave reads it, not a backup beside it, so a failed write puts the newer save back.
+    const newerLive = rawSnapshotFormatIsNewer(liveRaw) && liveRaw !== localStorage.getItem(slotKeys.staging);
+    previousRaw = validRawSnapshot(liveRaw) || newerLive
       ? liveRaw
       : (validRawSnapshot(recoveryRaw) ? recoveryRaw : liveRaw);
     previousValid = validRawSnapshot(previousRaw);
@@ -604,52 +1114,62 @@ function persistSave(opts) {
     return false;
   }
   try {
+    // L-062: the slot's backlog never takes the room this transaction needs; it is written again,
+    // bound to the new save, once the save has verified.
+    if (typeof backlogClear === "function") backlogClear(slot);
     // Stage and verify before touching the live slot. If a prior slot exists,
     // preserve its exact bytes until the replacement has also verified.
-    localStorage.setItem(SAVE_STAGING_KEY, json);
-    if (localStorage.getItem(SAVE_STAGING_KEY) !== json) throw new Error("staging verification failed");
+    localStorage.setItem(slotKeys.staging, json);
+    if (localStorage.getItem(slotKeys.staging) !== json) throw new Error("staging verification failed");
     if (previousRaw !== null) {
-      localStorage.setItem(SAVE_BACKUP_KEY, previousRaw);
-      if (localStorage.getItem(SAVE_BACKUP_KEY) !== previousRaw) throw new Error("backup verification failed");
+      localStorage.setItem(slotKeys.backup, previousRaw);
+      if (localStorage.getItem(slotKeys.backup) !== previousRaw) throw new Error("backup verification failed");
     } else {
-      localStorage.removeItem(SAVE_BACKUP_KEY);
+      localStorage.removeItem(slotKeys.backup);
     }
-    localStorage.setItem(SAVE_KEY, json);
-    if (localStorage.getItem(SAVE_KEY) !== json) throw new Error("save verification failed");
+    localStorage.setItem(slotKeys.live, json);
+    if (localStorage.getItem(slotKeys.live) !== json) throw new Error("save verification failed");
     if (retireLegacy && previousLegacyRaw !== null) {
-      localStorage.removeItem(SAVE_KEY_LEGACY);
-      if (localStorage.getItem(SAVE_KEY_LEGACY) !== null) throw new Error("legacy retirement failed");
+      localStorage.removeItem(slotKeys.legacy);
+      if (localStorage.getItem(slotKeys.legacy) !== null) throw new Error("legacy retirement failed");
     }
   } catch (e) {
     let priorRecoverable = false;
     try {
-      if (previousRaw !== null && localStorage.getItem(SAVE_KEY) !== previousRaw) {
-        localStorage.setItem(SAVE_KEY, previousRaw);
+      if (previousRaw !== null && localStorage.getItem(slotKeys.live) !== previousRaw) {
+        localStorage.setItem(slotKeys.live, previousRaw);
       } else if (previousRaw === null) {
-        localStorage.removeItem(SAVE_KEY);
+        localStorage.removeItem(slotKeys.live);
       }
-      if (retireLegacy && previousLegacyRaw !== null && localStorage.getItem(SAVE_KEY_LEGACY) !== previousLegacyRaw) {
-        localStorage.setItem(SAVE_KEY_LEGACY, previousLegacyRaw);
+      if (retireLegacy && previousLegacyRaw !== null && localStorage.getItem(slotKeys.legacy) !== previousLegacyRaw) {
+        localStorage.setItem(slotKeys.legacy, previousLegacyRaw);
       }
     } catch (restoreError) { /* verified backup remains recovery authority */ }
     try {
       priorRecoverable = (previousValid && (
-          localStorage.getItem(SAVE_KEY) === previousRaw ||
-          localStorage.getItem(SAVE_BACKUP_KEY) === previousRaw
-        )) || (previousLegacyValid && localStorage.getItem(SAVE_KEY_LEGACY) === previousLegacyRaw);
+          localStorage.getItem(slotKeys.live) === previousRaw ||
+          localStorage.getItem(slotKeys.backup) === previousRaw
+        )) || (previousLegacyValid && localStorage.getItem(slotKeys.legacy) === previousLegacyRaw);
     } catch (readError) { /* status fails closed when custody cannot be read */ }
     try {
-      localStorage.removeItem(SAVE_STAGING_KEY);
-      if (localStorage.getItem(SAVE_KEY) === previousRaw) localStorage.removeItem(SAVE_BACKUP_KEY);
+      localStorage.removeItem(slotKeys.staging);
+      if (localStorage.getItem(slotKeys.live) === previousRaw) localStorage.removeItem(slotKeys.backup);
     } catch (cleanupError) { /* keep any verified backup for readRawSave recovery */ }
+    // Whatever the slot holds now is what this tab's own write left there, readable or not. A failed
+    // new run keeps what this tab held before: it did not take the slot.
+    if (guarded) saveSlotSeen[slot] = saveSlotBytesNow(slot);
+    remarkNewRunSlot(slot);
     reportSaveWriteFailure(silent, priorRecoverable);
     updateMetaSaveHint();
     return false;
   }
   try {
-    localStorage.removeItem(SAVE_STAGING_KEY);
-    localStorage.removeItem(SAVE_BACKUP_KEY);
+    localStorage.removeItem(slotKeys.staging);
+    localStorage.removeItem(slotKeys.backup);
   } catch (e) { /* committed live slot already verified */ }
+  noteSaveSlotSeen(slot, json);
+  // L-062: the run's backlog, bound to this save by savedAt. Best effort; never changes the result.
+  if (typeof backlogWrite === "function") backlogWrite(slot, snap.savedAt);
   if (!silent) flashSaveStatus("Saved");
   else clearSaveWriteFailure();
   updateMetaSaveHint();
@@ -663,18 +1183,33 @@ function reportSaveWriteFailure(silent, priorRecoverable) {
 }
 
 function saveGame() {
-  // Manual save — always visible feedback
-  const saved = persistSave({ silent: false });
+  // Manual save — always visible feedback. Explicit: it may write a run back into a slot another
+  // tab deleted (SUN-DELETE-SLOT-01).
+  const saved = persistSave({ silent: false, explicit: true });
   if (saved) preserveCompletedSlotUntilChoice = false;
   return saved;
 }
 
+// Back to the title after a failed load, keeping the failure the player needs to read: the title
+// repaint can post the sticky unreadable-slot line, so the failure is posted again after it
+// (SUN-SAVED-RUNS-01; the same order commitImportedSave uses).
+function showTitleKeepingSaveStatus() {
+  const el = document.getElementById("title-save-status");
+  const text = el ? String(el.textContent || "") : "";
+  const isError = !!(el && el.classList.contains("error"));
+  showTitleScreen();
+  if (text) flashSaveStatus(text, isError, true);
+}
+
+// Loads the active slot (resumeGame() first points it at continueSlot()).
 function loadGame() {
-  if (!hasSave()) {
+  wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: Continue, Load and an imported save are not fresh runs
+  const slot = saveSlotArg(activeSaveSlot);
+  if (!slot || !hasSave(slot)) {
     flashSaveStatus("No save", true);
     return false;
   }
-  const raw = readRawSave();
+  const raw = readRawSave(slot);
   let data;
   try {
     data = JSON.parse(raw);
@@ -682,19 +1217,23 @@ function loadGame() {
     flashSaveStatus("Save corrupt", true);
     return false;
   }
-  if (pendingLegacyResume && pendingLegacyResume.raw === raw) {
+  if (pendingLegacyResume && pendingLegacyResume.slot === slot && pendingLegacyResume.raw === raw) {
     if (!applySnapshot(pendingLegacyResume.snapshot)) {
       pendingLegacyResume = null;
       flashSaveStatus("Load failed", true, true);
       return false;
     }
+    // SUN-SECOND-TAB-GUARD-01: this tab now plays the slot from the save it just read.
+    noteSaveSlotSeen(slot, raw);
     loadedGameVersion = pendingLegacyResume.loadedGameVersion;
-    if (!persistSave({ silent: true })) {
-      showTitleScreen();
+    if (typeof backlogRestore === "function") backlogRestore(pendingLegacyResume.backlog); // L-062
+    if (!persistSave({ silent: true, slot })) {
+      showTitleKeepingSaveStatus();
       return false;
     }
     pendingLegacyResume = null;
     preserveCompletedSlotUntilChoice = false;
+    writeCurrentSlotPointer(slot);
     showScreen("game");
     renderStatus();
     showScene(state.scene, { skipOnEnter: true, resume: true });
@@ -702,13 +1241,19 @@ function loadGame() {
     flashSaveStatus("Resumed");
     return true;
   }
-  pendingLegacyResume = null;
+  // A held one-time entry belongs to one slot; loading another slot leaves it for that slot.
+  if (!pendingLegacyResume || pendingLegacyResume.slot === slot) pendingLegacyResume = null;
   // Do not wipe existing storage if apply fails
   const ok = applySnapshot(data);
   if (!ok) {
     flashSaveStatus("Load failed", true);
     return false;
   }
+  // SUN-SECOND-TAB-GUARD-01: this tab now plays the slot from the save it just read, so a Load or
+  // Continue of a slot another tab saved over gives it back to this tab.
+  noteSaveSlotSeen(slot, raw);
+  // L-062: the slot's backlog, kept only when it is bound to this save; otherwise a gap.
+  if (typeof backlogLoad === "function") backlogLoad(slot, data.savedAt);
   showScreen("game");
   renderStatus();
   // A save parked on a retired answer screen has not entered its exit yet (SUN-DIET-REPLY-FOLD-01):
@@ -718,38 +1263,88 @@ function loadGame() {
   showScene(state.scene, { skipOnEnter: sceneEntered, resume: !retiredResume });
   // Older snapshots predate the scene-entry marker. Preserve their one-time
   // compatibility entry, then adopt the marker so later resumes stay pure.
-  if (!sceneEntered && !persistSave({ silent: true })) {
+  if (!sceneEntered && !persistSave({ silent: true, slot })) {
     pendingLegacyResume = {
       raw,
       snapshot: snapshotState(),
-      loadedGameVersion
+      loadedGameVersion,
+      slot,
+      backlog: typeof backlogSnapshot === "function" ? backlogSnapshot() : null // L-062
     };
-    showTitleScreen();
+    showTitleKeepingSaveStatus();
     return false;
   }
   preserveCompletedSlotUntilChoice = false;
+  writeCurrentSlotPointer(slot);
   updateMetaSaveHint();
   flashSaveStatus("Resumed");
   return true;
 }
 
-function resumeGame() {
-  return loadGame();
+// Load one named slot (Continue, and the Saved runs dialog's Load). The slot becomes active only
+// if the load succeeds: a failed load puts the previous active slot back, so no later title action
+// (New run, the in-run Save) can land on a slot the player only tried to open (SUN-SAVED-RUNS-01).
+function loadSaveSlot(slot) {
+  // SUN-BLOCKED-STORAGE-01: a run that could not be saved is not loaded (Continue is absent and Load
+  // is disabled while saving is off; this holds for any other caller).
+  if (savingIsOff()) {
+    showSavingOffNotice();
+    return false;
+  }
+  slot = parseSaveSlot(slot);
+  if (!slot || !hasSave(slot)) {
+    flashSaveStatus("No save", true);
+    return false;
+  }
+  const previous = activeSaveSlot;
+  activeSaveSlot = slot;
+  let ok = false;
+  let threw = true;
+  try {
+    ok = loadGame();
+    threw = false;
+  } finally {
+    if (!ok) {
+      // Put the previous slot back when the load did not take: it returned false, or it threw
+      // before leaving the title. A throw after the run is on screen keeps the slot it shows (and
+      // points Continue at it), so the run's next save goes to its own slot.
+      const title = document.getElementById("title-screen");
+      const onTitle = !title || !title.classList.contains("hidden");
+      if (!threw || onTitle) activeSaveSlot = previous;
+      else writeCurrentSlotPointer(slot);
+    }
+  }
+  return ok;
 }
 
-function clearSave() {
+// Continue: resume the slot continueSlot() picks (the pointer's, else the newest readable).
+function resumeGame() {
+  const slot = continueSlot();
+  if (!slot) {
+    flashSaveStatus("No save", true);
+    return false;
+  }
+  return loadSaveSlot(slot);
+}
+
+// Removes one slot's keys (the active slot by default; slot 1 includes legacy v2). Other slots,
+// the pointer and the settings keys are never touched.
+function clearSave(slot) {
   try {
-    localStorage.removeItem(SAVE_KEY);
-    localStorage.removeItem(SAVE_KEY_LEGACY);
-    localStorage.removeItem(SAVE_STAGING_KEY);
-    localStorage.removeItem(SAVE_BACKUP_KEY);
+    // A value that names no slot has no keys, so nothing is removed.
+    for (const key of saveSlotStorageKeys(saveSlotArg(slot))) localStorage.removeItem(key);
   } catch (e) { /* ignore */ }
+  remarkNewRunSlot(saveSlotArg(slot)); // SUN-SECOND-TAB-GUARD-01: this tab's own write
+  if (typeof backlogClear === "function") backlogClear(saveSlotArg(slot)); // L-062: cleared with the save
   updateMetaSaveHint();
   refreshTitleResumeUI();
 }
 
+// #saved-runs-status repeats the title line inside the Saved runs dialog: a live region outside an
+// aria-modal dialog may not be announced while the dialog is open.
+const SAVE_STATUS_TARGETS = ["save-status", "title-save-status", "saved-runs-status"];
 function flashSaveStatus(msg, isError, sticky) {
-  const targets = [document.getElementById("save-status"), document.getElementById("title-save-status")].filter(Boolean);
+  const targets = SAVE_STATUS_TARGETS.map(id => document.getElementById(id)).filter(Boolean);
   if (!targets.length) {
     // Fallback if meta not in DOM yet
     if (isError) try { window.alert(msg); } catch (e) {}
@@ -773,7 +1368,7 @@ function flashSaveStatus(msg, isError, sticky) {
 }
 
 function clearSaveWriteFailure() {
-  const targets = [document.getElementById("save-status"), document.getElementById("title-save-status")]
+  const targets = SAVE_STATUS_TARGETS.map(id => document.getElementById(id))
     .filter(el => el && el.classList.contains("error"));
   if (!targets.length) return;
   clearTimeout(window.__ssSaveFlash);
@@ -787,7 +1382,8 @@ function clearSaveWriteFailure() {
 function updateMetaSaveHint() {
   const el = document.getElementById("save-hint");
   if (!el) return;
-  const meta = getSaveMeta();
+  // SUN-BLOCKED-STORAGE-01: with saving off, no slot line (an older save's time is not this run's).
+  const meta = savingIsOff() ? null : getSaveMeta();
   if (!meta || !meta.savedAt) {
     el.textContent = "";
     el.removeAttribute("data-paint");
@@ -796,32 +1392,506 @@ function updateMetaSaveHint() {
   const d = new Date(meta.savedAt);
   const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const paint = (typeof VERSION !== "undefined" ? String(VERSION) : "");
-  el.textContent = (paint ? "v" + paint + " · " : "") + "Slot · " + clock;
+  el.textContent = (paint ? "v" + paint + " · " : "") + "Slot " + meta.slot + " · " + clock;
   if (paint) el.setAttribute("data-paint", paint);
   else el.removeAttribute("data-paint");
+}
+
+// ---------- Saving is off (SUN-BLOCKED-STORAGE-01; Manraj 2026-11-25, O-7(A)) ----------
+// When the browser keeps nothing for this page (private browsing, storage turned off, localStorage
+// missing or throwing on access or on a read, or refusing every write), the game is played without
+// saving: a run starts and plays as usual, a sticky line says it can't save and why, Continue is
+// absent, the Menu's Save and Load are disabled with that line as their reason, and nothing tries to
+// write a save. Saved runs is disabled when nothing can be read; when saves can still be read it opens
+// read-only (Load and Import disabled, Export and Download unreadable kept, since they only read).
+// Before this, Begin run left the player on the title with "Autosave failed · progress not saved"
+// and no way to play.
+// No storage key of its own and nothing stored: the state below is this page's memory only.
+const SAVING_OFF_NOTICE = "Can't save in this browser · progress won't be kept";
+
+// Set once a write the page makes anyway is refused (the content notice's acknowledgement, or the
+// probe after a new run's first save failed). It stays set for this page: nothing is retried.
+let saveStorageWritesRefused = false;
+
+function saveStorageReadable() {
+  try {
+    if (!localStorage || typeof localStorage.getItem !== "function") return false;
+    localStorage.getItem(SAVE_KEY);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function savingIsOff() {
+  return saveStorageWritesRefused || !saveStorageReadable();
+}
+
+function noteSaveStorageRefused() {
+  saveStorageWritesRefused = true;
+}
+
+// After a new run's first save failed: true when that is because the browser keeps nothing, so the
+// run should start unsaved. A failure with storage that still takes writes is not that (a one-off
+// failure keeps today's rule: the title stays and every slot keeps its bytes). The probe is the
+// content notice's own write, which the player made to reach the title: it writes back the value the
+// key holds (or "1" when the browser kept none), so it changes no bytes in a browser that saves.
+function newRunPlaysUnsaved() {
+  if (savingIsOff()) return true;
+  let refused = true;
+  try {
+    const held = localStorage.getItem(TONE_ACK_KEY);
+    const value = held === null ? "1" : held;
+    localStorage.setItem(TONE_ACK_KEY, value);
+    refused = localStorage.getItem(TONE_ACK_KEY) !== value;
+  } catch (e) {
+    refused = true;
+  }
+  if (refused) noteSaveStorageRefused();
+  return refused;
+}
+
+// True while the save line shows the saving-off notice.
+function savingOffNoticeShown() {
+  const bar = document.getElementById("save-status");
+  return !!bar && bar.textContent === SAVING_OFF_NOTICE;
+}
+
+// The game bar's save line, sticky like a failed save. Already on screen: left alone, so it is not
+// announced again after every choice.
+function showSavingOffNotice() {
+  const bar = document.getElementById("save-status");
+  if (bar && bar.textContent === SAVING_OFF_NOTICE && bar.classList.contains("visible")) return;
+  flashSaveStatus(SAVING_OFF_NOTICE, true, true);
+}
+
+// The title while saving is off: the line in the save chip above Begin, no Continue, Begin (a new run
+// replaces nothing), and Saved runs described by the line: disabled when nothing can be read, read-only
+// (see syncSavedRunsReadOnly) when saves can still be read. With saving on, Saved runs is enabled and
+// the rest is as refreshTitleResumeUI painted it.
+function syncSavingOffTitle() {
+  const off = savingIsOff();
+  const savedRuns = document.getElementById("btn-saved-runs");
+  if (savedRuns) {
+    savedRuns.disabled = off && !saveStorageReadable();
+    if (typeof savedRuns.setAttribute === "function") {
+      if (off) savedRuns.setAttribute("aria-describedby", "title-save-chip");
+      else savedRuns.removeAttribute("aria-describedby");
+    }
+  }
+  if (!off) return false;
+  const resumeBtn = document.getElementById("btn-resume");
+  if (resumeBtn) resumeBtn.classList.add("hidden");
+  const resumeMeta = document.getElementById("resume-meta");
+  if (resumeMeta) {
+    resumeMeta.classList.add("hidden");
+    resumeMeta.textContent = "";
+  }
+  const beginBtn = document.getElementById("btn-begin");
+  if (beginBtn) beginBtn.textContent = "Begin";
+  const chip = document.getElementById("title-save-chip");
+  if (chip) {
+    chip.textContent = SAVING_OFF_NOTICE;
+    chip.classList.remove("hidden");
+  }
+  // The chip carries the line on the title, so the status lines below do not repeat it, and a save
+  // failure posted before saving was known to be off gives way to it.
+  for (const id of ["title-save-status", "saved-runs-status"]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.textContent = "";
+    el.classList.remove("error");
+    el.classList.remove("visible");
+  }
+  return true;
+}
+
+// Saved runs while saving is off but saves can still be read: Load (a run that could not be saved),
+// Import (a write) and Delete are disabled, and the chip above the transfer buttons carries the line as their
+// reason. Export save and Download unreadable save only read, so they work as usual.
+let savedRunsChipText = null;
+function syncSavedRunsReadOnly() {
+  const off = savingIsOff();
+  for (const id of ["saved-runs-load", "btn-import-save", "saved-runs-delete"]) {
+    const button = document.getElementById(id);
+    if (!button) continue;
+    button.disabled = off;
+    if (typeof button.setAttribute !== "function") continue;
+    if (off) button.setAttribute("aria-describedby", "export-import-chip");
+    else button.removeAttribute("aria-describedby");
+  }
+  const chip = document.getElementById("export-import-chip");
+  if (!chip) return off;
+  if (off) {
+    if (chip.textContent !== SAVING_OFF_NOTICE) savedRunsChipText = chip.textContent;
+    chip.textContent = SAVING_OFF_NOTICE;
+  } else if (savedRunsChipText !== null) {
+    chip.textContent = savedRunsChipText;
+    savedRunsChipText = null;
+  }
+  return off;
+}
+
+// ---------- Saved runs (SUN-SAVED-RUNS-01, L-052 design S-2) ----------
+// The title's Saved runs dialog: one row per slot, a radio each, and the actions that apply to the
+// selected row (Load, Export save, Download unreadable save, Import save). Each row's state is read
+// from its own slot. Every action reads the selected row's number once and passes it on explicitly;
+// none of them reads or changes activeSaveSlot except a successful Load (loadSaveSlot).
+// Slot names are derived, never typed (O-2(A)): "Slot N", plus " · callsign" when the run has one.
+
+function formatSaveWhen(savedAt) {
+  if (!savedAt) return "";
+  try {
+    return new Date(savedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    return "";
+  }
+}
+
+function saveSlotName(slot, meta) {
+  return "Slot " + slot + (meta && meta.callsign ? " · " + meta.callsign : "");
+}
+
+// "5 alive · 1 lost" (or "intact"), or "Run finished" for a completed run.
+function saveRunStanding(meta) {
+  if (!meta) return "";
+  if (meta.finished) return "Run finished";
+  const lost = meta.deadCount ? meta.deadCount + " lost" : "intact";
+  return (meta.livingCrew != null ? meta.livingCrew + " alive · " : "") + lost;
+}
+
+// One slot's row, computed from that slot alone. kind: filled, finished, empty or unreadable.
+// current: this is the slot Continue resumes (passed in, so every row compares against one answer).
+function savedRunRow(slot, currentSlot) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return null;
+  let readable = false;
+  let unreadable = false;
+  let meta = null;
+  try { readable = hasSave(slot); } catch (e) { readable = false; }
+  if (readable) {
+    try { meta = getSaveMeta(slot); } catch (e) { meta = null; }
+  } else {
+    try { unreadable = !!unreadableSaveRaw(slot); } catch (e) { unreadable = false; }
+  }
+  const row = {
+    slot,
+    kind: readable ? (meta && meta.finished ? "finished" : "filled") : (unreadable ? "unreadable" : "empty"),
+    current: readable && slot === currentSlot,
+    name: "",
+    detail: ""
+  };
+  if (readable) {
+    const when = formatSaveWhen(meta && meta.savedAt);
+    row.name = saveSlotName(slot, meta);
+    row.detail = [saveRunStanding(meta), when ? "saved " + when : ""].filter(Boolean).join(" · ") +
+      (row.current ? " · Continue loads this" : "");
+  } else if (unreadable) {
+    row.name = "Slot " + slot + " · Can't be read by this version";
+    row.detail = "Download it to keep a copy. A new run or an import into this slot replaces it.";
+  } else {
+    row.name = "Slot " + slot + " · Empty";
+  }
+  return row;
+}
+
+function savedRunsDialogOpen() {
+  const dialog = document.getElementById("saved-runs");
+  return !!(dialog && dialog.classList.contains("visible") && !dialog.classList.contains("hidden"));
+}
+
+// The checked row's slot, or null when no row is checked.
+function savedRunsSelectedSlot() {
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    const radio = document.getElementById("saved-runs-slot-" + slot);
+    if (radio && radio.checked === true) return slot;
+  }
+  return null;
+}
+
+// The row the dialog starts on: the slot Continue resumes, else slot 1.
+function savedRunsDefaultSlot() {
+  let slot = null;
+  try { slot = continueSlot(); } catch (e) { slot = null; }
+  return slot || 1;
+}
+
+// The slot a dialog action acts on: the checked row. Before the dialog has ever been painted (a
+// harness with no markup) that is the row it would start on, never activeSaveSlot.
+function savedRunsActionSlot() {
+  return savedRunsSelectedSlot() || savedRunsDefaultSlot();
+}
+
+// SUN-DELETE-SLOT-01: { slot, bytes } while the delete confirm is open (see "Delete a slot" below).
+let savedRunsDeletePending = null;
+
+const SAVED_RUNS_ACTIONS = [
+  // [button id, visible when, accessible name]
+  ["saved-runs-load", row => row.kind === "filled" || row.kind === "finished", slot => `Load Slot ${slot}`],
+  ["btn-export-save", row => row.kind === "filled" || row.kind === "finished", slot => `Export save from Slot ${slot}`],
+  ["btn-export-unreadable", row => row.kind === "unreadable", slot => `Download unreadable save from Slot ${slot}`],
+  ["btn-import-save", () => true, slot => `Import save into Slot ${slot}`],
+  // SUN-DELETE-SLOT-01: a row that holds a run, readable or not.
+  ["saved-runs-delete", row => row.kind !== "empty", slot => `Delete Slot ${slot}`]
+];
+
+// Paint the rows and the selected row's actions. selectSlot picks a row; without one, an open
+// dialog keeps its selection and a closed one returns to its starting row. While the delete confirm
+// is open it takes the actions' place (SUN-DELETE-SLOT-01).
+function renderSavedRuns(selectSlot) {
+  let currentSlot = null;
+  try { currentSlot = continueSlot(); } catch (e) { currentSlot = null; }
+  const rows = [];
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) rows.push(savedRunRow(slot, currentSlot));
+  const selected = parseSaveSlot(selectSlot) ||
+    (savedRunsDialogOpen() ? savedRunsSelectedSlot() : null) ||
+    currentSlot || 1;
+  for (const row of rows) {
+    const radio = document.getElementById("saved-runs-slot-" + row.slot);
+    if (radio) radio.checked = row.slot === selected;
+    const name = document.getElementById("saved-runs-slot-" + row.slot + "-name");
+    if (name) name.textContent = row.name;
+    const detail = document.getElementById("saved-runs-slot-" + row.slot + "-detail");
+    if (detail) {
+      detail.textContent = row.detail;
+      detail.classList.toggle("hidden", !row.detail);
+    }
+    const label = document.getElementById("saved-runs-row-" + row.slot);
+    if (label && typeof label.setAttribute === "function") label.setAttribute("data-kind", row.kind);
+  }
+  const chosen = rows[selected - 1];
+  // SUN-DELETE-SLOT-01: the delete confirm stays only on the row it names, in an open dialog, and only
+  // while that slot holds what it held when the confirm opened. Another tab's save or delete of the
+  // slot closes it (the storage event repaints the title), says so, and puts focus on the row.
+  let changedUnderConfirm = null;
+  if (savedRunsDeletePending) {
+    const pending = savedRunsDeletePending;
+    if (!savedRunsDialogOpen() || selected !== pending.slot) {
+      savedRunsDeletePending = null;
+    } else if (saveSlotFingerprint(pending.slot) !== pending.bytes) {
+      savedRunsDeletePending = null;
+      changedUnderConfirm = pending.slot;
+    }
+  }
+  const confirming = !!savedRunsDeletePending;
+  for (const [id, visible, name] of SAVED_RUNS_ACTIONS) {
+    const button = document.getElementById(id);
+    if (!button) continue;
+    button.classList.toggle("hidden", confirming || !visible(chosen));
+    if (typeof button.setAttribute === "function") button.setAttribute("aria-label", name(selected));
+  }
+  for (const id of ["export-import-chip", "saved-runs-close"]) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("hidden", confirming);
+  }
+  paintSavedRunsDeleteConfirm();
+  if (changedUnderConfirm) {
+    flashSaveStatus(savedRunsDeleteChangedNotice(changedUnderConfirm), true, true);
+    focusSavedRunsControl("saved-runs-slot-" + changedUnderConfirm);
+  }
+  // SUN-BLOCKED-STORAGE-01: read-only while saving is off.
+  syncSavedRunsReadOnly();
+  return { rows, selected, currentSlot };
+}
+
+// A radio's change handler: the row it belongs to becomes the selection (and an open delete confirm
+// for another row closes).
+function selectSavedRunsSlot(slot) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return false;
+  renderSavedRuns(slot);
+  return true;
+}
+
+// ---------- Delete a slot (SUN-DELETE-SLOT-01, L-052 design S-4) ----------
+// O-4 (Manraj 2026-11-25): a slot can be deleted, after a confirm. Delete shows for a row that holds a
+// run, readable or not, and opens a confirm in place of the row's actions that names what goes
+// ("Delete Slot 2 · Ash? This can't be undone."). Confirming removes every key the slot owns and
+// nothing else: its live, staging and backup keys (and legacy v2 for slot 1), its backlog (L-062:
+// cleared with the save) and its ship-memory trail of the run in progress (L-054; the endings, forks
+// and plates the ship remembers stay). If Continue pointed at the slot, the pointer is removed, so
+// Continue resumes the newest run left, or hides when none is left. No key is added.
+// The confirm acts on the slot it names while that slot holds what it held when the confirm opened:
+// choosing another row, Close, Escape or Cancel closes it, and another tab's change to the slot
+// closes it and says so; nothing is deleted then. (savedRunsDeletePending is declared above
+// renderSavedRuns, which reads it.)
+
+function savedRunsDeleteConfirmOpen() {
+  return !!savedRunsDeletePending;
+}
+
+// The confirm's question: what goes, and how to keep a copy first. No crew count (as New run's).
+function savedRunsDeleteQuestion(slot) {
+  let meta = null;
+  try { meta = hasSave(slot) ? getSaveMeta(slot) : null; } catch (e) { meta = null; }
+  return meta
+    ? `Delete ${saveSlotName(slot, meta)}? This can't be undone. Export it first to keep a copy.`
+    : `Delete the unreadable save in Slot ${slot}? This can't be undone. Download it first to keep a copy.`;
+}
+
+function paintSavedRunsDeleteConfirm() {
+  const pending = savedRunsDeletePending;
+  const box = document.getElementById("saved-runs-delete-confirm");
+  if (box) {
+    box.classList.toggle("hidden", !pending);
+    box.classList.toggle("visible", !!pending);
+  }
+  if (!pending) return;
+  const question = document.getElementById("saved-runs-delete-question");
+  if (question) question.textContent = savedRunsDeleteQuestion(pending.slot);
+  const ok = document.getElementById("saved-runs-delete-ok");
+  if (ok) {
+    ok.textContent = `Delete Slot ${pending.slot}`;
+    if (typeof ok.setAttribute === "function") ok.setAttribute("aria-label", `Delete Slot ${pending.slot}`);
+  }
+}
+
+function focusSavedRunsControl(id) {
+  const el = document.getElementById(id);
+  if (!el || el.classList.contains("hidden") || typeof el.focus !== "function") return false;
+  el.focus();
+  return true;
+}
+
+// Delete, the row's action: the confirm for the selected row, if that row holds a run.
+function requestDeleteSavedRun() {
+  if (!savedRunsDialogOpen() || savingIsOff()) return false; // SUN-BLOCKED-STORAGE-01: read-only
+  const slot = savedRunsSelectedSlot();
+  if (!slot || !slotHasAnyBytes(slot)) return false;
+  savedRunsDeletePending = { slot, bytes: saveSlotFingerprint(slot) };
+  renderSavedRuns(slot);
+  focusSavedRunsControl("saved-runs-delete-cancel");
+  return true;
+}
+
+// Cancel and Escape: close the confirm, delete nothing, and put focus back on Delete. Closing the
+// dialog passes { focus: false }.
+function cancelSavedRunsDelete(opts) {
+  const pending = savedRunsDeletePending;
+  savedRunsDeletePending = null;
+  paintSavedRunsDeleteConfirm();
+  if (!pending) return false;
+  if (savedRunsDialogOpen()) renderSavedRuns();
+  if (!opts || opts.focus !== false) {
+    if (!focusSavedRunsControl("saved-runs-delete")) focusSavedRunsControl("saved-runs-slot-" + pending.slot);
+  }
+  return false;
+}
+
+// The confirm's "Delete Slot N": deletes the slot it names, if that slot still holds what it held
+// when the confirm opened. Focus goes to the slot's row, which then reads Empty.
+function confirmSavedRunsDelete() {
+  const pending = savedRunsDeletePending;
+  if (!pending || !savedRunsDialogOpen()) return false;
+  savedRunsDeletePending = null;
+  paintSavedRunsDeleteConfirm();
+  const slot = pending.slot;
+  let deleted = false;
+  if (saveSlotFingerprint(slot) !== pending.bytes) {
+    // Another tab saved or changed the slot after the confirm opened (its storage event not yet in).
+    refreshTitleResumeUI();
+    flashSaveStatus(savedRunsDeleteChangedNotice(slot), true, true);
+  } else {
+    deleted = deleteSaveSlot(slot);
+  }
+  renderSavedRuns(slot);
+  focusSavedRunsControl("saved-runs-slot-" + slot);
+  return deleted;
+}
+
+function savedRunsDeleteChangedNotice(slot) {
+  return `Slot ${slot} changed in another tab · nothing deleted`;
+}
+
+// Removes one slot's save for good. The keys go staging and backup first, then legacy v2, then live,
+// so a removal that fails part way most likely leaves the committed save readable. Only once every
+// key reads empty do the slot's backlog, its ship-memory trail and a Continue pointer naming it go.
+// Says what happened on the save status line; true when the slot is empty.
+function deleteSaveSlot(slot) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return false;
+  const keys = saveSlotKeys(slot);
+  const order = [keys.staging, keys.backup, keys.legacy, keys.live].filter(Boolean);
+  const before = saveSlotBytesNow(slot);
+  let gone = true;
+  try {
+    for (const key of order) localStorage.removeItem(key);
+  } catch (e) {
+    gone = false;
+  }
+  try {
+    if (order.some(key => localStorage.getItem(key) !== null)) gone = false;
+  } catch (e) {
+    gone = false;
+  }
+  remarkNewRunSlot(slot); // SUN-SECOND-TAB-GUARD-01: this tab's own write
+  if (!gone) {
+    const kept = before !== null && saveSlotBytesNow(slot) === before;
+    updateMetaSaveHint();
+    // Repaint first, so the title's unreadable-slot line cannot replace the failure.
+    refreshTitleResumeUI();
+    flashSaveStatus(kept ? `Delete failed · Slot ${slot} kept` : `Delete failed · part of Slot ${slot} is left · try again`, true, true);
+    return false;
+  }
+  // This tab holds nothing in the slot now: to the second-tab guard it is a slot this tab never played.
+  delete saveSlotSeen[slot];
+  delete saveSlotTaken[slot];
+  if (pendingLegacyResume && pendingLegacyResume.slot === slot) pendingLegacyResume = null;
+  if (slot === activeSaveSlot) preserveCompletedSlotUntilChoice = false;
+  if (readCurrentSlotPointer() === slot) {
+    try { localStorage.removeItem(SAVE_POINTER_KEY); } catch (e) { /* continueSlot() passes over an empty slot anyway */ }
+  }
+  if (typeof backlogClear === "function") backlogClear(slot); // L-062: cleared with the save
+  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot); // L-054: this slot's trail only
+  updateMetaSaveHint();
+  refreshTitleResumeUI();
+  flashSaveStatus(`Slot ${slot} deleted`);
+  return true;
+}
+
+// "Slot 1", "Slots 1 and 3", "Slots 1, 2 and 3".
+function saveSlotList(slots) {
+  if (slots.length === 1) return "Slot " + slots[0];
+  return "Slots " + slots.slice(0, -1).join(", ") + " and " + slots[slots.length - 1];
 }
 
 function refreshTitleResumeUI() {
   const resumeBtn = document.getElementById("btn-resume");
   const resumeMeta = document.getElementById("resume-meta");
   const beginBtn = document.getElementById("btn-begin");
-  const exportBtn = document.getElementById("btn-export-save");
-  const has = hasSave();
+  // SUN-SAVED-RUNS-01: Continue and its line describe the slot Continue resumes. Export, Download
+  // unreadable and Import moved into the Saved runs dialog and act on its selected row. New run
+  // asks which slot (SUN-NEW-RUN-SLOT-01, validate.js).
+  const resumeSlot = continueSlot();
+  const has = resumeSlot !== null;
+  const readable = [];
+  const unreadable = [];
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    let isReadable = false;
+    let isUnreadable = false;
+    try { isReadable = hasSave(slot); } catch (e) { isReadable = false; }
+    if (!isReadable) {
+      try { isUnreadable = !!unreadableSaveRaw(slot); } catch (e) { isUnreadable = false; }
+    }
+    if (isReadable) readable.push(slot);
+    // The other tab's save ends with another write, and so another repaint; saying "can't be read" now
+    // would stick after the slot reads again, over whatever the title was saying.
+    if (isUnreadable && !slotMidSaveElsewhere(slot)) unreadable.push(slot);
+  }
   if (resumeBtn) {
     if (has) resumeBtn.classList.remove("hidden");
     else resumeBtn.classList.add("hidden");
   }
   if (resumeMeta) {
     if (has) {
-      const m = getSaveMeta();
-      const scene = m && m.scene ? m.scene : "run";
-      const dead = m && m.deadCount ? m.deadCount + " lost" : "intact";
-      const when = m && m.savedAt ? new Date(m.savedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      const m = getSaveMeta(resumeSlot);
+      const when = formatSaveWhen(m && m.savedAt);
       const paint = (typeof VERSION !== "undefined" ? String(VERSION) : "");
+      // v0.36 · Slot 2 · Ash · 5 alive · 1 lost · Nov 13, 09:58 PM
       resumeMeta.textContent =
         (paint ? "v" + paint + " · " : "") +
-        (m && m.livingCrew != null ? m.livingCrew + " alive · " : "") +
-        dead +
+        saveSlotName(resumeSlot, m) + " · " +
+        (m ? saveRunStanding(m) : "intact") +
         (when ? " · " + when : "");
       resumeMeta.classList.remove("hidden");
       resumeMeta.setAttribute("data-paint", paint);
@@ -830,33 +1900,42 @@ function refreshTitleResumeUI() {
       resumeMeta.textContent = "";
     }
   }
+  const used = readable.length + unreadable.length;
   if (beginBtn) {
+    // "New run" when any slot holds a run Continue could load; unreadable bytes alone keep "Begin"
+    // (verify's unknown-scene check pins this; Begin still opens the slot picker, which starts on
+    // an empty slot).
     beginBtn.textContent = has ? "New run" : "Begin";
   }
-  let unreadable = null;
-  if (!has) { try { unreadable = unreadableSaveRaw(); } catch (e) { unreadable = null; } }
-  if (unreadable) flashSaveStatus("A saved run here can't be read by this version. Download it to keep a copy; starting a new run will replace it.", true, true);
-  const unreadableBtn = document.getElementById("btn-export-unreadable");
-  if (unreadableBtn) unreadableBtn.classList.toggle("hidden", !unreadable);
-  if (exportBtn) {
-    let exportable = false;
-    try { exportable = validRawSnapshot(readRawSave()); } catch (e) { /* keep hidden */ }
-    exportBtn.classList.toggle("hidden", !exportable);
-    const xchip = document.getElementById("export-import-chip");
-    if (xchip) {
-      xchip.textContent = exportable
-        ? "Export ready · Import anytime (durable local slot)"
-        : "Import anytime · Export appears when a durable slot exists";
-    }
+  if (unreadable.length) {
+    // Name the slots and point to Saved runs, where each has its Download. A new run replaces an
+    // unreadable run only if the player picks that slot (SUN-NEW-RUN-SLOT-01), so no line promises it.
+    const message = unreadable.length === 1
+      ? `A saved run in ${saveSlotList(unreadable)} can't be read by this version · open Saved runs to download it`
+      : `The runs in ${saveSlotList(unreadable)} can't be read by this version · open Saved runs to download them`;
+    flashSaveStatus(message, true, true);
   }
   const saveChip = document.getElementById("title-save-chip");
   if (saveChip) {
-    if (has) {
-      saveChip.textContent = "Your run is saved on this device";
+    if (used) {
+      saveChip.textContent = `Saved on this device · ${used} of ${SAVE_SLOT_COUNT} slots used`;
       saveChip.classList.remove("hidden");
     } else {
       saveChip.textContent = "";
       saveChip.classList.add("hidden");
     }
   }
+  renderSavedRuns();
+  // SUN-BLOCKED-STORAGE-01: with saving off, the title says so and offers no saved run.
+  syncSavingOffTitle();
 }
+
+// SUN-SECOND-TAB-GUARD-01: the title's own repaint, kept before validate.js wraps refreshTitleResumeUI
+// to close the New run dialogs, so another tab's save repaints the title without closing them.
+const paintTitleSaveState = refreshTitleResumeUI;
+
+// SUN-SECOND-TAB-GUARD-01: the storage event fires in every other tab of this origin.
+(function wireSaveStorageWatch() {
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  window.addEventListener("storage", handleSaveStorageEvent);
+})();

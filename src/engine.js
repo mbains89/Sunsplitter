@@ -181,12 +181,17 @@ function hasAcknowledgedTone() {
 function acknowledgeTone() {
   try {
     localStorage.setItem(TONE_ACK_KEY, "1");
-  } catch (e) { /* private mode — still proceed */ }
+  } catch (e) {
+    // Private mode: still proceed. The browser refused a one-character write, so it will not keep a
+    // save either; the title says saving is off (SUN-BLOCKED-STORAGE-01).
+    noteSaveStorageRefused();
+  }
   showTitleScreen();
 }
 
 function revisitTone() {
   showScreen("tone");
+  syncShipRemembersLine("tone-remembers", typeof shipRemembersToneLine === "function" ? shipRemembersToneLine() : "");
 }
 
 // SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". Default OFF.
@@ -328,6 +333,10 @@ function refreshPictureCovers() {
     watchPictureCover(img);
     syncPictureCover(img);
   }
+  // SUN-GALLERY-01: the gallery's pictures follow the setting too.
+  if (typeof galleryPictureElements === "function") {
+    for (const img of galleryPictureElements()) syncPictureCover(img);
+  }
 }
 
 function setCoverNudity(on) {
@@ -442,6 +451,8 @@ function resetRunState() {
     state.promises = {};
     state.crisisPath = null;
   }
+  // SUN-BACKLOG-RECORD-01 (L-062): a new run starts with an empty backlog.
+  if (typeof backlogReset === "function") backlogReset();
 }
 
 function replaceRunState(next) {
@@ -451,6 +462,14 @@ function replaceRunState(next) {
 
 function beginFreshCampaign(opts) {
   opts = opts || {};
+  // SUN-SAVE-SLOTS-CORE-01 (L-052): a persisted new run writes opts.slot, else the active slot,
+  // and on success that slot becomes active and current. Play Again (no persist) stays in the slot.
+  const slot = saveSlotArg(opts.slot);
+  if (opts.persist && !slot) {
+    // A slot value that names no slot: keep the current run and write nothing.
+    flashSaveStatus("New run failed · current run kept", true, true);
+    return false;
+  }
   let previousState = null;
   const previousGameVersion = loadedGameVersion;
   const previousSlotGuard = preserveCompletedSlotUntilChoice;
@@ -462,17 +481,43 @@ function beginFreshCampaign(opts) {
       return false;
     }
   }
+  // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
+  const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
   resetRunState();
-  if (opts.persist && !persistSave({ silent: true, retireLegacy: true })) {
+  // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
+  // saved over, and gives it back to this tab.
+  // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
+  // and writes nothing (newRunPlaysUnsaved). Any other failed first write keeps the current run.
+  if (opts.persist && !persistSave({ silent: true, retireLegacy: true, slot, newRun: true }) && !newRunPlaysUnsaved()) {
     replaceRunState(previousState);
     loadedGameVersion = previousGameVersion;
     preserveCompletedSlotUntilChoice = previousSlotGuard;
+    if (previousBacklog && typeof backlogRestore === "function") backlogRestore(previousBacklog);
+    // SUN-BLOCKED-STORAGE-01: a read that failed once and works again is not saving off; the line
+    // persistSave posted for it gives way to the ordinary failure line.
+    if (!savingIsOff() && savingOffNoticeShown()) reportSaveWriteFailure(true, false);
     return false;
   }
+  const unsaved = savingIsOff();
+  // An unsaved run stays unsaved: if storage comes back mid-run, its autosave must not write this
+  // run over an older run in the slot.
+  if (unsaved) noteSaveStorageRefused();
+  if (opts.persist && !unsaved) {
+    activeSaveSlot = slot;
+    writeCurrentSlotPointer(slot);
+  }
+  // SUN-MEMORY-STORE-01 (L-054): a fresh run has faced no hard calls yet (in its slot; SUN-SAVED-RUNS-01).
+  // SUN-SECOND-TAB-GUARD-01: Play Again in a slot another tab has saved over clears no trail there.
+  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(opts.persist ? slot : runTrailSaveSlot());
   preserveCompletedSlotUntilChoice = !!opts.preserveCompletedSlotUntilChoice;
+  wakeRemembersArmed = true; // SUN-SHIP-REMEMBERS-01: this wake, and its first look after the intro
   showScreen("game");
   renderStatus();
   showScene("wake");
+  if (unsaved) {
+    updateMetaSaveHint();
+    showSavingOffNotice();
+  }
   return true;
 }
 
@@ -490,12 +535,29 @@ function startGame() {
 function playAgain() {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
-  if (beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) showCinematic("intro");
+  // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
+  const { commanderCallsign, commanderSeal, commanderOath } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return;
+  if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
+  showCinematic("intro");
 }
 
 function showTitleScreen() {
   showScreen("title");
+  // SUN-SECOND-TAB-GUARD-01: the in-run not-saving line names the Menu, which the title has not.
+  clearSaveSlotTakenNotice();
   refreshTitleResumeUI();
+  syncShipRemembersLine("title-remembers", typeof shipRemembersTitleLine === "function" ? shipRemembersTitleLine() : "");
+  // SUN-GALLERY-01: the Gallery button shows once a plate has been seen.
+  if (typeof renderGallery === "function") renderGallery();
+}
+
+// SUN-SHIP-REMEMBERS-01 (L-054): the title and tone screens' one line, hidden when there is none.
+function syncShipRemembersLine(id, line) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = line || "";
+  el.classList.toggle("hidden", !line);
 }
 
 function imageAlternative(src) {
@@ -533,6 +595,8 @@ function setManagedImageSource(img, src) {
   // SUN-NUDITY-FILTER-01: an emptied element shows nothing, so nothing is left to keep covered.
   if (!next) img.__ssLoadedSource = "";
   syncPictureCover(img);
+  // SUN-MEMORY-STORE-01 (L-054): the plate this element now shows, after the face gate.
+  if (next && typeof shipMemoryNotePlate === "function") shipMemoryNotePlate(img, next);
   return true;
 }
 
@@ -567,6 +631,8 @@ function releaseInactiveArtForScreen(id) {
     setManagedImageSource(sceneImage, "");
     if (sceneImage) sceneImage.alt = "";
   }
+  // SUN-GALLERY-01: leaving the gallery lets go of every picture it decoded.
+  if (id !== "gallery" && typeof releaseGalleryPictures === "function") releaseGalleryPictures();
   syncEndingArtForScreen(id);
 }
 
@@ -652,6 +718,10 @@ function prefetchChoicePlates(choices) {
 // onEnter may have just killed them). Held in memory only: never written to state or the save,
 // carried across onEnter redirects, dropped on resume and when the choice ends the run.
 let pendingChoiceReply = null;
+// SUN-SHIP-REMEMBERS-01 (L-054): the wake's ship-remembers paragraph shows only on a fresh run, from
+// beginFreshCampaign until the first committed choice. Load, Continue and import never arm it.
+// Presentation only, held in memory: never in state or the save.
+let wakeRemembersArmed = false;
 
 function choiceReplyLines(reply) {
   if (!reply) return [];
@@ -660,12 +730,33 @@ function choiceReplyLines(reply) {
     .filter(entry => entry && typeof entry.text === "string" && entry.text.trim());
 }
 
-function renderPendingChoiceReply() {
+// The pending reply's lines as they print: a dead or absent speaker's line is dropped here, once.
+// SUN-BACKLOG-RECORD-01 split this from the markup so the backlog (L-062) keeps exactly these lines.
+function takePendingChoiceReplyLines() {
   const lines = pendingChoiceReply || [];
   pendingChoiceReply = null;
-  return lines.filter(line => !line.who || isAlive(line.who))
-    .map(line => `<p class="choice-reply">${String(line.text).replace(/\n/g, "<br>")}</p>`)
+  return lines.filter(line => !line.who || isAlive(line.who)).map(line => String(line.text));
+}
+
+function choiceReplyHtml(lines) {
+  return (lines || []).map(text => `<p class="choice-reply">${String(text).replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+// SUN-EMPTY-PARAGRAPHS-01: a blank paragraph (a leading or trailing "\n\n", or one around a
+// conditional line that printed nothing) is dropped here, so paced reveal never spends a
+// "Read on" tap on nothing. Paced, instant and resume all render from this one markup, and the
+// backlog keeps the raw text this turns into #story's paragraphs (SUN-BACKLOG-RECORD-01).
+function sceneTextHtml(raw) {
+  return String(raw)
+    .split(/\n\n+/)
+    .filter(p => p.trim())
+    .map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`)
     .join("");
+}
+
+// The wake's remembered-ending paragraph (SUN-SHIP-REMEMBERS-01), one markup for the screen and the backlog.
+function rememberedLineHtml(line) {
+  return `<p class="ship-remembers">${escapeHtml(line)}</p>`;
 }
 
 function showScene(id, opts) {
@@ -697,6 +788,9 @@ function showScene(id, opts) {
       return;
     }
   }
+  // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
+  // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
+  if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // Scene illustration
   const imgWrap = document.getElementById("scene-image-wrap");
@@ -728,17 +822,22 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  // SUN-EMPTY-PARAGRAPHS-01: a blank paragraph (a leading or trailing "\n\n", or one around a
-  // conditional line that printed nothing) is dropped here, so paced reveal never spends a
-  // "Read on" tap on nothing. Paced, instant and resume all render from this one markup.
-  const html = String(raw)
-    .split(/\n\n+/)
-    .filter(p => p.trim())
-    .map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`)
-    .join("");
+  let html = sceneTextHtml(raw);
+  // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
+  // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
+  // as printed (SUN-BACKLOG-RECORD-01), since it is not part of the scene's text.
+  let rememberedLine = "";
+  if (id === "wake" && wakeRemembersArmed) {
+    const line = typeof shipRemembersWakeLine === "function" ? shipRemembersWakeLine() : "";
+    if (line) html += rememberedLineHtml(line);
+    rememberedLine = line || "";
+  }
 
-  const replyHtml = opts.resume ? (pendingChoiceReply = null, "") : renderPendingChoiceReply();
-  document.getElementById("story").innerHTML = `<div class="scene-text">${replyHtml}${html}</div>`;
+  const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
+  document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
+  // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
+  if (!opts.resume && typeof backlogRecordScreen === "function") backlogRecordScreen(id, raw, replyLines, rememberedLine);
 
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
@@ -862,6 +961,149 @@ function toggleTextPace() {
   return setTextPace(readTextPace() === "paced" ? "instant" : "paced");
 }
 
+// SUN-READER-TYPE-01 — reader settings "Size" and "Spacing" (Wave 2 design, WS6 §6-7).
+// Presentation only, like text pace: per-browser localStorage, a session value that wins when
+// storage throws, unknown stored values read "standard". Never in run state, saves or exports.
+// Applied as attributes on <html> (data-text-size, data-line-spacing); "standard" removes the
+// attribute, and css/reader-settings.css scales the reading surfaces only. Chrome is not scaled.
+const TEXT_SIZE_KEY = "sunsplitter_text_size_v1";
+const LINE_SPACING_KEY = "sunsplitter_line_spacing_v1";
+const TEXT_SIZE_STEPS = ["standard", "large", "larger", "largest"];
+const LINE_SPACING_STEPS = ["standard", "relaxed", "open"];
+const TEXT_SIZE_CHIPS = {
+  standard: "Standard · the usual size",
+  large: "Large · story and choices a step up",
+  larger: "Larger · two steps up",
+  largest: "Largest · three steps up"
+};
+const LINE_SPACING_CHIPS = {
+  standard: "Standard · the usual line spacing",
+  relaxed: "Relaxed · more room between lines",
+  open: "Open · the most room between lines"
+};
+let textSizeSession = null; // survives a session when storage is blocked
+let lineSpacingSession = null;
+// SUN-READER-FONT-01 — reader setting "Font" (Wave 2 design WS6 §6-8, T3; D3(a), 2026-11-25):
+// OpenDyslexic, named as such, with no claim that it helps anyone read. The same pattern as Size and
+// Spacing, applied as data-reading-font on <html>. css/reader-settings.css declares the typeface; the
+// browser fetches it only once text on a reading surface uses it, so "standard" downloads nothing.
+const READING_FONT_KEY = "sunsplitter_reading_font_v1";
+const READING_FONT_STEPS = ["standard", "opendyslexic"];
+const READING_FONT_NAMES = { standard: "standard", opendyslexic: "OpenDyslexic" };
+const READING_FONT_CHIPS = {
+  standard: "Standard · the usual typeface",
+  // The chip says where the typeface goes, not who it is for: "for dyslexic readers" read as a
+  // recommendation, the wrong side of D3(a). The design's "a typeface made for dyslexic readers" also
+  // wrapped in every title layout and moved the buttons under it on the first tap (Myth and Muse,
+  // 2026-11-26). One line at 360px.
+  opendyslexic: "OpenDyslexic · on story and choices"
+};
+let readingFontSession = null;
+
+function readReaderStep(session, key, steps) {
+  if (session) return session;
+  try {
+    const stored = localStorage.getItem(key);
+    return steps.includes(stored) ? stored : "standard";
+  } catch (e) {
+    return "standard";
+  }
+}
+
+function readTextSize() {
+  return readReaderStep(textSizeSession, TEXT_SIZE_KEY, TEXT_SIZE_STEPS);
+}
+
+function readLineSpacing() {
+  return readReaderStep(lineSpacingSession, LINE_SPACING_KEY, LINE_SPACING_STEPS);
+}
+
+function readReadingFont() {
+  return readReaderStep(readingFontSession, READING_FONT_KEY, READING_FONT_STEPS);
+}
+
+function applyReaderType() {
+  const root = typeof document !== "undefined" ? document.documentElement : null;
+  if (!root || typeof root.setAttribute !== "function") return;
+  for (const [attr, value] of [["data-text-size", readTextSize()], ["data-line-spacing", readLineSpacing()], ["data-reading-font", readReadingFont()]]) {
+    if (value === "standard") root.removeAttribute(attr);
+    else root.setAttribute(attr, value);
+  }
+}
+
+function syncReaderTypeControls() {
+  const size = readTextSize();
+  const spacing = readLineSpacing();
+  const sizeBtn = document.getElementById("btn-text-size");
+  if (sizeBtn) sizeBtn.textContent = `Size: ${size}`;
+  const sizeChip = document.getElementById("text-size-chip");
+  if (sizeChip) sizeChip.textContent = TEXT_SIZE_CHIPS[size];
+  const spacingBtn = document.getElementById("btn-line-spacing");
+  if (spacingBtn) spacingBtn.textContent = `Spacing: ${spacing}`;
+  const spacingChip = document.getElementById("line-spacing-chip");
+  if (spacingChip) spacingChip.textContent = LINE_SPACING_CHIPS[spacing];
+  const font = readReadingFont();
+  const fontBtn = document.getElementById("btn-reading-font");
+  if (fontBtn) fontBtn.textContent = `Font: ${READING_FONT_NAMES[font]}`;
+  const fontChip = document.getElementById("reading-font-chip");
+  if (fontChip) fontChip.textContent = READING_FONT_CHIPS[font];
+}
+
+function readerTypeChanged() {
+  applyReaderType();
+  syncReaderTypeControls();
+  // Larger lines need more room under a sticky Read on (watchRevealRoom).
+  if (typeof refreshRevealRoom === "function") refreshRevealRoom();
+}
+
+function setTextSize(step) {
+  const next = TEXT_SIZE_STEPS.includes(step) ? step : "standard";
+  textSizeSession = next;
+  try { localStorage.setItem(TEXT_SIZE_KEY, next); } catch (e) { /* storage blocked: this session only */ }
+  readerTypeChanged();
+  return next;
+}
+
+function setLineSpacing(step) {
+  const next = LINE_SPACING_STEPS.includes(step) ? step : "standard";
+  lineSpacingSession = next;
+  try { localStorage.setItem(LINE_SPACING_KEY, next); } catch (e) { /* storage blocked: this session only */ }
+  readerTypeChanged();
+  return next;
+}
+
+// Cycling wraps: largest -> standard, open -> standard.
+function cycleTextSize() {
+  return setTextSize(TEXT_SIZE_STEPS[(TEXT_SIZE_STEPS.indexOf(readTextSize()) + 1) % TEXT_SIZE_STEPS.length]);
+}
+
+function cycleLineSpacing() {
+  return setLineSpacing(LINE_SPACING_STEPS[(LINE_SPACING_STEPS.indexOf(readLineSpacing()) + 1) % LINE_SPACING_STEPS.length]);
+}
+
+function setReadingFont(step) {
+  const next = READING_FONT_STEPS.includes(step) ? step : "standard";
+  readingFontSession = next;
+  try { localStorage.setItem(READING_FONT_KEY, next); } catch (e) { /* storage blocked: this session only */ }
+  readerTypeChanged();
+  return next;
+}
+
+// Two steps, so cycling toggles: standard -> opendyslexic -> standard.
+function cycleReadingFont() {
+  return setReadingFont(READING_FONT_STEPS[(READING_FONT_STEPS.indexOf(readReadingFont()) + 1) % READING_FONT_STEPS.length]);
+}
+
+// Applied while the script is evaluated, before any screen is shown, so no story text is ever
+// laid out at the standard size first.
+applyReaderType();
+
+(function wireReaderTypeControls() {
+  if (typeof document === "undefined") return;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncReaderTypeControls);
+  else syncReaderTypeControls();
+})();
+
 function revealPrefersReducedMotion() {
   try {
     return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -890,6 +1132,8 @@ function setSceneRevealChrome(pending) {
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
+  // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.
+  if (pending) refreshRevealRoom();
   const next = document.getElementById("reveal-next");
   if (next && pending && sceneReveal) {
     next.setAttribute("aria-label", `Read on: paragraph ${sceneReveal.shown + 1} of ${sceneReveal.blocks.length}`);
@@ -1073,16 +1317,50 @@ function restartPlateDrift(img) {
 // open crew panel; phone landscape before SUN-LANDSCAPE-PLATE-01 put the plate beside the text,
 // 844x390: 137px, 640x360: 75px), a 66px sticky bar would cover a third to all of the text it
 // leads into, so below 160px the controls stay in normal flow.
+// SUN-READER-TYPE-01: 160px assumed ~28px lines. With a larger text size or line spacing the
+// threshold is Read on's height, #main's bottom padding and three of the scene's own lines, never
+// below the 160px floor. Standard on a phone: 66 + 20 + 3 x 28 = 171px; every tested standard
+// layout has #main at 228px or more (scripts/sun-playerflow-reader-type-checks.mjs, C).
 const REVEAL_STICKY_MIN_HEIGHT = 160;
+const REVEAL_STICKY_LINES = 3;
+let revealBarHeight = 66; // last measured Read on height; the controls measure 0 while hidden
+let revealRoomUpdate = null; // set once watchRevealRoom is bound to a real layout
+
+function revealStickyMinHeight() {
+  try {
+    // Measured only while sticky: in normal flow the bar has no 18px fade strip on top.
+    const main = document.getElementById("main");
+    const controls = document.getElementById("reveal-controls");
+    const sticky = !!(main && main.classList && main.classList.contains("reveal-roomy") && main.classList.contains("reveal-active"));
+    const bar = sticky && controls && typeof controls.getBoundingClientRect === "function" ? controls.getBoundingClientRect().height : 0;
+    if (bar > 0) revealBarHeight = bar;
+    const text = typeof document.querySelector === "function" ? document.querySelector("#story .scene-text") : null;
+    const line = text && typeof getComputedStyle === "function" ? parseFloat(getComputedStyle(text).lineHeight) : NaN;
+    if (!(line > 0)) return REVEAL_STICKY_MIN_HEIGHT;
+    // A stuck bar sits above #main's bottom padding (20px on a phone), so that strip is not room.
+    const pad = main && typeof getComputedStyle === "function" ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0;
+    return Math.max(REVEAL_STICKY_MIN_HEIGHT, Math.ceil(revealBarHeight + pad + REVEAL_STICKY_LINES * line));
+  } catch (e) {
+    return REVEAL_STICKY_MIN_HEIGHT;
+  }
+}
+
+// A text setting, or a new scene's text, can change the line height without resizing #main.
+function refreshRevealRoom() {
+  if (revealRoomUpdate) revealRoomUpdate();
+}
+
 (function watchRevealRoom() {
   if (typeof document === "undefined" || typeof ResizeObserver !== "function") return;
   function bind() {
     const main = document.getElementById("main");
     if (!main) return;
+    const roomy = () => main.classList.toggle("reveal-roomy", main.clientHeight >= revealStickyMinHeight());
     const update = () => {
-      main.classList.toggle("reveal-roomy", main.clientHeight >= REVEAL_STICKY_MIN_HEIGHT);
+      roomy();
       refollowRevealedBlock();
     };
+    revealRoomUpdate = roomy;
     try { new ResizeObserver(update).observe(main); } catch (e) { /* layout-free hosts */ }
     // A reader who scrolls by hand while the plate still resizes keeps their place.
     const stopFollow = () => { revealFollow = null; };
@@ -1447,12 +1725,13 @@ function resolveSceneImageUngated(id, scene) {
   // The Off-Shift portrait asserts Vess is present, including on saved renders.
   if (id === "offshift_vess" && !isAlive("vess")) return "images/corridor_variant_2.jpg";
 
-  // Crisis / priority_repairs: Amara + Jiro + Sela faces. Fallback when any missing.
+  // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
     if (state.flags.crisis === "cut" && map.cut_out) return map.cut_out;
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
-    if (!isAlive("amara") || !isAlive("jiro") || !isAlive("sela") || !isAlive("mira")) {
+    // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in the plate, so her death no longer hides it.
+    if (!isAlive("amara") || !isAlive("jiro") || !isAlive("mira")) {
       return "images/corridor_variant_2.jpg";
     }
   }
@@ -1486,7 +1765,7 @@ function resolveSceneImageUngated(id, scene) {
   // Elias's private Mira-loss plate requires the same living/death predicate
   // as the scene. Saved invalid state must never render a dead speaker's face.
   if (id === "pair_shield_cold") {
-    if (!isAlive("elias") || isAlive("mira") || !attributableDeath("mira")) {
+    if (!isAlive("elias") || isAlive("mira") || !miraDiedByCommanderCall()) {
       return "images/corridor_variant_2.jpg";
     }
   }
@@ -1556,7 +1835,7 @@ const PLATE_FACES = {
   "images/corridor.jpg": ["vess"],
   "images/corridor_variant.jpg": ["amara", "jiro"],
   "images/observation_bridge_alt.jpg": ["amara", "elias"],
-  "images/crisis.jpg": ["amara", "jiro", "sela", "mira"],
+  "images/crisis.jpg": ["amara", "jiro", "mira"], // SUN-ART-RULINGS-01: no Sela in the bytes
   "images/empty_berths.jpg": ["amara"],
   // SUN-PLATE-FACES-06: from the owner HITL approval record (SUN_ART_HITL_APPROVED_ANALYSIS.md,
   // 2026-09-27), each confirmed by eye against images/bodysuit_*.jpg. medbay_dim shows Lena in
@@ -1623,7 +1902,11 @@ const PLATE_FACES = {
   "images/custody_severed.jpg": ["mira"],
   "images/mira_thermal_cut.jpg": ["mira"],
   "images/medical_bay.jpg": ["lena", "elias", "rourke"],
-  "images/lena.jpg": ["lena"]
+  "images/lena.jpg": ["lena"],
+  // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
+  // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
+  "images/transmission.jpg": ["elias"],
+  "images/bulkhead.jpg": ["elias"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
@@ -1632,7 +1915,9 @@ const HITL_EVENT_PLATE_IDS = new Set([
   "act2_tether_truth", "act2_tether_lie", "act3_reckoning_heading", "act3_reckoning_burn_stale",
   "act3_reckoning_burn_verified", "act3_reckoning_delay", "act3_reckoning_cut", "act3_reckoning_briefing",
   "observation_nightshift", "observation_nightshift_ask", "observation_nightshift_leave", "vess_signal",
-  "vess_cost", "vess_transmission", "act3_lethal_mira_board", "act3_lethal_mira_reserve", "aftermath_seal",
+  // SUN-DIET-VESS-MERGE-01: vess_cost is retired (merged into vess_signal); its plate stays on disk
+  // and in PLATE_FACES, referenced by no scene.
+  "vess_transmission", "act3_lethal_mira_board", "act3_lethal_mira_reserve", "aftermath_seal",
   "aftermath_seal_order", "aftermath_seal_holds", "sun_payoff", "ship_interrupt", "pair_grudge_settle",
   "custody_shared",
   // SUN-HITL-LATE-SIX-01: njQ5P is berths_manifest's own plate; empty_berths keeps empty_berths.jpg.
@@ -1654,7 +1939,10 @@ const PLATE_FACE_FALLBACK = {
   "images/berths_manifest.jpg": "images/art_r2_empty_berths.jpg",
   // SUN-PLATE-FACES-07
   "images/observation.jpg": "images/art_r2_observation_wreck.jpg",
-  "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg"
+  "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
+  // SUN-MEDBAY-EMPTY-01 (Manraj, 2026-12-22): the v0.27.2 treatment bay (medbay_dim.jpg at f667962),
+  // empty beds and one faceless distant silhouette. medbay_dim.jpg itself is unchanged.
+  "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
@@ -1666,6 +1954,13 @@ function plateFacesPresent(src) {
 // opens her like any other name. UI state for one paint; never saved.
 let crewPanelDefaultPaint = false;
 
+// SUN-ART-RULINGS-01 (ruled 2026-11-25): the board used to open on Lena even when she was dead.
+// The default is now the first living member in board order (Lena while she lives). A dead
+// member's chip and sheet are unchanged: they stay on the board as a memorial.
+function crewPanelDefaultKey() {
+  return visibleCrewKeys().find(k => crew[k] && isAlive(k)) || null;
+}
+
 function toggleCrewPanel() {
   const el = document.getElementById("crew-panel");
   if (!el) return;
@@ -1676,7 +1971,7 @@ function toggleCrewPanel() {
   if (toggle) toggle.setAttribute("aria-expanded", opening ? "true" : "false");
   if (opening) {
     crewPanelDefaultPaint = true;
-    try { renderCrewPanel("lena"); }
+    try { renderCrewPanel(crewPanelDefaultKey()); }
     finally { crewPanelDefaultPaint = false; }
     // Opening Crew must not squeeze the story out of a short phone viewport.
     const wrap = document.getElementById("scene-image-wrap");
@@ -1709,6 +2004,27 @@ function toggleCrewPanel() {
   });
 })();
 
+// SUN-CREW-BOARD-LANDSCAPE-01: on a short landscape phone the board's own scroller is shorter
+// than nine names plus the picked member's facts, so Condition, Trust and Romance sat below its
+// fold. Scroll only #crew-panel (never #main or the page), with no animation and no focus change,
+// and only as far as needed: a detail that already fits leaves scrollTop exactly as it was.
+function revealCrewDetail(panel) {
+  if (!panel || typeof panel.querySelector !== "function" || typeof panel.getBoundingClientRect !== "function") return;
+  const detail = panel.querySelector(".crew-detail");
+  if (!detail || typeof detail.getBoundingClientRect !== "function") return;
+  const box = panel.getBoundingClientRect();
+  const viewTop = box.top + (panel.clientTop || 0);
+  const viewBottom = viewTop + (panel.clientHeight || 0);
+  const facts = detail.getBoundingClientRect();
+  // Measure the facts' full height even if a flex layout ever squeezes their box again.
+  const factsBottom = facts.top + Math.max(facts.height, detail.scrollHeight || 0);
+  const below = factsBottom - viewBottom;
+  if (!(below > 0.5)) return;
+  // Never push the detail's own first line above the fold to show its last.
+  const room = Math.max(0, facts.top - viewTop);
+  panel.scrollTop += Math.ceil(Math.min(below + 4, room));
+}
+
 function renderCrewPanel(selectedKey) {
   const el = document.getElementById("crew-panel");
   if (!el || el.classList.contains("hidden")) return;
@@ -1740,14 +2056,16 @@ function renderCrewPanel(selectedKey) {
     if ((selectedKey === "amara" || selectedKey === "tomas") && state.romance && state.romance.amara_tomas) {
       romance.push("Shared Amara–Tomas encounter recorded");
     }
-    const cause = dead ? ((state.deathCause && state.deathCause[selectedKey]) || "gone")
-      : (state.dying && state.dying[selectedKey]);
+    const cause = crewConditionNote(selectedKey);
     const condition = (dead ? "Dead" : "Alive") + (cause ? ` — ${cause}` : "");
     const bits = [role];
     // SUN-PHONE-UI-POLISH-01: player words, not internal tags. The ending's own phrase for
     // favoritism is "who you chose to keep close"; raw marks (e.g. "dying_held") stay internal.
     if (!dead && favored === selectedKey) bits.push("kept close");
-    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || "None recorded")}</div>`;
+    // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
+    // living members only; a member with no worded mark gets no extra line.
+    const between = !dead && typeof crewMarkWords === "function" ? crewMarkWords(selectedKey) : "";
+    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || "None recorded")}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
     detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
   }
@@ -1757,6 +2075,8 @@ function renderCrewPanel(selectedKey) {
   const countLine = `<div class="crew-count" role="status">Crew · ${livingN} living / ${listedN} listed</div>`;
   el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
+  // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
+  if (pickedKey && order.includes(pickedKey) && crew[pickedKey]) revealCrewDetail(el);
   el.querySelectorAll(".crew-chip[data-crew]").forEach(btn => {
     btn.onclick = () => {
       const key = btn.getAttribute("data-crew");
@@ -1793,7 +2113,10 @@ function makeChoice(choice) {
   if (choice.lean && typeof choice.lean === "object") {
     Object.keys(choice.lean).forEach(side => lean(side, choice.lean[side]));
   }
+  // SUN-BACKLOG-RECORD-01 (L-062): the order given closes the screen it was given on.
+  if (typeof backlogRecordOrder === "function") backlogRecordOrder(state.scene, choice.text);
   pendingChoiceReply = choiceReplyLines(choice.reply);
+  wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   showScene(choice.next);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);

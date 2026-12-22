@@ -180,7 +180,9 @@
       "prom_lena_alluded", "prom_sela_alluded", "prom_mira_alluded",
       "junctionChoice", "lena_notes", "lena_last_hour", "mira_root_cause", "vess_item_two", "amara_page", "sela_amber", "mira_fault_known", "course_briefed",
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
-      "warmth_meal", "warmth_laughter", "warmth_music",
+      "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
+      "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
+      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
@@ -249,7 +251,19 @@ function closeCrewSheet() {
   crewSheetBackground = [];
   const returnFocus = crewSheetReturnFocus;
   crewSheetReturnFocus = null;
-  if (returnFocus && returnFocus.isConnected !== false && typeof returnFocus.focus === "function") returnFocus.focus();
+  if (returnFocus && returnFocus.isConnected !== false && typeof returnFocus.focus === "function") {
+    returnFocus.focus();
+    // SUN-CREW-BOARD-LANDSCAPE-01: focusing the chip can scroll the board back up; keep the facts in view.
+    const board = document.getElementById("crew-panel");
+    if (board && typeof board.contains === "function" && board.contains(returnFocus)) {
+      // Keyboard Back keeps the focused chip whole (Muse, #577); mouse and touch keep the facts in view.
+      let keyboard = false;
+      try { keyboard = typeof returnFocus.matches === "function" && returnFocus.matches(":focus-visible"); }
+      catch (e) { keyboard = false; }
+      if (keyboard && typeof returnFocus.scrollIntoView === "function") returnFocus.scrollIntoView({ block: "nearest" });
+      else if (typeof revealCrewDetail === "function") revealCrewDetail(board);
+    }
+  }
   const img = document.getElementById("crew-sheet-image");
   if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, "");
   else if (img && typeof img.removeAttribute === "function") img.removeAttribute("src");
@@ -268,7 +282,7 @@ function openCrewSheet(key) {
   const c = crew[key];
   const dead = typeof isAlive === "function" ? !isAlive(key) : false;
   const role = c.role && c.role !== "None" ? c.role : "No rank";
-  const cause = dead ? ((state.deathCause && state.deathCause[key]) || "gone") : (state.dying && state.dying[key]);
+  const cause = crewConditionNote(key); // SUN-HONESTY-LINES-01: a living clock, never a future cause
   const condition = (dead ? "Dead" : "Alive") + (cause ? " - " + cause : "");
   const nameEl = document.getElementById("crew-sheet-name");
   const roleEl = document.getElementById("crew-sheet-role");
@@ -463,6 +477,133 @@ function showTutorialOverlay() {
   }
 })();
 
+// SUN-NEW-RUN-SLOT-01 (L-052, Wave 2 design S-3; O-3(A), Manraj 2026-11-25): New run asks which
+// slot. The picker shows the three slots with the same rows as Saved runs and starts on the first
+// empty slot; when every slot holds a run (readable or not) nothing is selected and Start stays
+// disabled until the player picks one. Start names what it does: "Start in Slot 3", or "Replace
+// Slot 1" for a slot that holds a run, with the line above it naming the run it replaces.
+// The chosen slot is read once, when Start is pressed, and held in pendingNewRunSlot through the
+// Commander panel. Only "Begin run" writes it (beginFreshCampaign then makes it the active slot and
+// points Continue at it); Cancel, Escape, Saved runs, a title repaint or leaving the title drop it
+// and write nothing. A New run never falls back to activeSaveSlot.
+// SUN-SECOND-TAB-GUARD-01 (#603) owns the check for another tab: the picker marks every slot when it
+// opens (markNewRunSlots), Begin run re-checks the chosen slot (newRunSlotChanged) and, if another tab
+// changed it, writes nothing and says "Slot N changed in another tab · this new run did not start".
+// A save by another tab in any other slot repaints the picker in place (refreshNewRunPickerInPlace).
+let pendingNewRunSlot = null;
+
+// SUN-BLOCKED-STORAGE-01: while the browser keeps nothing (savingIsOff), a new run writes nothing and
+// replaces nothing, so every slot reads as empty here and in the picker's rows.
+function newRunSavingOff() {
+  return typeof savingIsOff === "function" && savingIsOff();
+}
+
+function saveSlotsWithBytes() {
+  const used = [];
+  if (typeof SAVE_SLOT_COUNT === "undefined" || typeof slotHasAnyBytes !== "function") return used;
+  if (newRunSavingOff()) return used;
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    let has = true; // a slot that cannot be read counts as in use, so it is never a default
+    try { has = slotHasAnyBytes(slot); } catch (e) { has = true; }
+    if (has) used.push(slot);
+  }
+  return used;
+}
+// O-3(A): the first slot that holds nothing at all, else null (no default when all three hold a run).
+function newRunDefaultSlot() {
+  if (typeof SAVE_SLOT_COUNT === "undefined") return null;
+  const used = saveSlotsWithBytes();
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    if (!used.includes(slot)) return slot;
+  }
+  return null;
+}
+function newRunPickerOpen() {
+  const panel = document.getElementById("new-run-confirm");
+  return !!(panel && panel.classList.contains("visible") && !panel.classList.contains("hidden"));
+}
+// The checked row's slot, or null when no row is checked.
+function newRunSelectedSlot() {
+  if (typeof SAVE_SLOT_COUNT === "undefined") return null;
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    const radio = document.getElementById("new-run-slot-" + slot);
+    if (radio && radio.checked === true) return slot;
+  }
+  return null;
+}
+// What Start does to the selected row, for the line above the buttons and the button itself.
+function newRunChoiceText(row) {
+  if (!row) return { line: "All three slots hold a run. Choose the one to replace.", button: "Choose a slot" };
+  if (row.kind === "empty") return { line: `Slot ${row.slot} is empty. Your other slots stay as they are.`, button: `Start in Slot ${row.slot}` };
+  if (row.kind === "unreadable") {
+    return { line: `New run replaces the unreadable save in Slot ${row.slot}. To keep a copy, cancel and download it from Saved runs.`,
+      button: `Replace Slot ${row.slot}` };
+  }
+  return { line: `New run replaces ${row.name}. Your other slots stay as they are.`, button: `Replace Slot ${row.slot}` };
+}
+// Paint the rows (each read from its own slot, as in Saved runs), check selectSlot (null checks
+// none), and set the line and Start to match.
+function renderNewRunPicker(selectSlot) {
+  if (typeof SAVE_SLOT_COUNT === "undefined" || typeof savedRunRow !== "function") return null;
+  let currentSlot = null;
+  try { currentSlot = continueSlot(); } catch (e) { currentSlot = null; }
+  const rows = [];
+  const off = newRunSavingOff();
+  for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) {
+    rows.push(off ? { slot, kind: "empty", current: false, name: "Slot " + slot + " · Empty", detail: "" } : savedRunRow(slot, currentSlot));
+  }
+  const selected = parseSaveSlot(selectSlot);
+  for (const row of rows) {
+    const radio = document.getElementById("new-run-slot-" + row.slot);
+    if (radio) radio.checked = row.slot === selected;
+    const name = document.getElementById("new-run-slot-" + row.slot + "-name");
+    if (name) name.textContent = row.name;
+    const detail = document.getElementById("new-run-slot-" + row.slot + "-detail");
+    if (detail) {
+      detail.textContent = row.detail;
+      detail.classList.toggle("hidden", !row.detail);
+    }
+    const label = document.getElementById("new-run-row-" + row.slot);
+    if (label && typeof label.setAttribute === "function") label.setAttribute("data-kind", row.kind);
+  }
+  const chosen = selected ? rows[selected - 1] : null;
+  const words = newRunChoiceText(chosen);
+  const chip = document.getElementById("new-run-confirm-chip");
+  if (chip) chip.textContent = words.line;
+  const ok = document.getElementById("new-run-ok");
+  if (ok) {
+    ok.textContent = words.button;
+    ok.disabled = !chosen;
+  }
+  return { rows, selected };
+}
+// A radio's change handler: its row becomes the selection.
+function selectNewRunSlot(slot) {
+  slot = parseSaveSlot(slot);
+  if (!slot) return false;
+  renderNewRunPicker(slot);
+  return true;
+}
+// SUN-SECOND-TAB-GUARD-01: another tab saved a slot other than the selected one while the picker is
+// open (engine-save.js handleSaveStorageEvent). Repaint the rows in place, keeping the selection, and
+// take what the player now sees as the mark for those slots. With no row selected (all three held a
+// run), a slot that has since emptied becomes the selection, as it would on opening (O-3(A)).
+function refreshNewRunPickerInPlace() {
+  if (!newRunPickerOpen()) return false;
+  let selected = newRunSelectedSlot();
+  if (typeof remarkNewRunSlot === "function" && typeof SAVE_SLOT_COUNT !== "undefined") {
+    for (let slot = 1; slot <= SAVE_SLOT_COUNT; slot += 1) if (slot !== selected) remarkNewRunSlot(slot);
+  }
+  if (!selected) selected = newRunDefaultSlot();
+  renderNewRunPicker(selected);
+  return true;
+}
+function focusNewRunPickerRow() {
+  const slot = newRunSelectedSlot() || 1;
+  const radio = document.getElementById("new-run-slot-" + slot);
+  if (radio && typeof radio.focus === "function") radio.focus();
+}
+
 function hideNewRunConfirm() {
   const panel = document.getElementById("new-run-confirm");
   if (!panel) return;
@@ -470,16 +611,37 @@ function hideNewRunConfirm() {
   panel.classList.remove("visible");
   restoreModalDialogFocus("new-run-confirm");
 }
+// Opens the picker on the default slot (O-3(A)), with focus on that row's radio, or on the first
+// row when nothing is selected. startGame marks what every slot holds just before it opens
+// (SUN-SECOND-TAB-GUARD-01).
 function showNewRunConfirm() {
   const panel = document.getElementById("new-run-confirm");
   if (!panel) return false;
+  pendingNewRunSlot = null;
+  renderNewRunPicker(newRunDefaultSlot());
   panel.classList.remove("hidden");
   panel.classList.add("visible");
+  armTitleDialog(panel);
   focusModalDialog("new-run-confirm");
+  focusNewRunPickerRow();
   return true;
 }
+// A tap or click that opened a title dialog must not land inside it as well: a double-tap on Start
+// would otherwise press Begin run (or pick a seal) in the Commander panel that appears under it.
+// The dialog ignores the pointer for its first 400ms (css: .arming).
+function armTitleDialog(panel) {
+  if (!panel || !panel.classList) return;
+  panel.classList.add("arming");
+  if (panel.__armingTimer) clearTimeout(panel.__armingTimer);
+  panel.__armingTimer = setTimeout(() => {
+    panel.__armingTimer = null;
+    panel.classList.remove("arming");
+  }, 400);
+}
 
+// Closing the Commander panel, however it closes, drops the chosen slot: only "Begin run" writes it.
 function hideCommanderCreate() {
+  pendingNewRunSlot = null;
   const panel = document.getElementById("commander-create");
   if (!panel) return;
   panel.classList.add("hidden");
@@ -492,8 +654,63 @@ function showCommanderCreate() {
   hideNewRunConfirm();
   panel.classList.remove("hidden");
   panel.classList.add("visible");
+  armTitleDialog(panel);
   focusModalDialog("commander-create");
   return true;
+}
+
+// SUN-SAVED-RUNS-01 (L-052, design S-2): the title's Saved runs dialog. It opens on the slot
+// Continue resumes (else slot 1), with focus on that row's radio; Close and Escape close it and
+// focus returns to the Saved runs button. engine-save.js paints the rows and owns the actions.
+function hideSavedRuns() {
+  const panel = document.getElementById("saved-runs");
+  if (!panel) return;
+  // SUN-DELETE-SLOT-01: closing the dialog closes an open delete confirm too, deleting nothing.
+  if (typeof cancelSavedRunsDelete === "function") cancelSavedRunsDelete({ focus: false });
+  panel.classList.add("hidden");
+  panel.classList.remove("visible");
+  restoreModalDialogFocus("saved-runs");
+}
+function showSavedRuns() {
+  const panel = document.getElementById("saved-runs");
+  if (!panel) return false;
+  // Close the title's inline dialogs first (as showCommanderCreate does), so the modal lookup
+  // finds Saved runs and Tab and Escape work it, not a confirm hidden behind it. Focus still
+  // returns to whatever opened Saved runs.
+  const opener = document.activeElement || null;
+  hideNewRunConfirm();
+  hideCommanderCreate();
+  if (!Object.prototype.hasOwnProperty.call(modalDialogOpeners, "saved-runs")) modalDialogOpeners["saved-runs"] = opener;
+  const status = document.getElementById("saved-runs-status");
+  if (status) {
+    status.textContent = "";
+    status.classList.remove("error");
+    status.classList.remove("visible");
+  }
+  if (typeof renderSavedRuns === "function") renderSavedRuns(savedRunsDefaultSlot());
+  panel.classList.remove("hidden");
+  panel.classList.add("visible");
+  focusModalDialog("saved-runs");
+  const selected = typeof savedRunsSelectedSlot === "function" ? savedRunsSelectedSlot() : null;
+  const radio = selected ? document.getElementById("saved-runs-slot-" + selected) : null;
+  if (radio && typeof radio.focus === "function") radio.focus();
+  return true;
+}
+function closeSavedRuns() {
+  hideSavedRuns();
+  return false;
+}
+// Load: the checked row's slot, passed explicitly. The dialog closes only when the run loaded; a
+// failed load keeps it open with the reason in its status line (and the active slot unchanged).
+function loadSelectedSavedRun() {
+  const slot = typeof savedRunsSelectedSlot === "function" ? savedRunsSelectedSlot() : null;
+  if (!slot) {
+    flashSaveStatus("No save", true);
+    return false;
+  }
+  const loaded = loadSaveSlot(slot);
+  if (loaded) hideSavedRuns();
+  return loaded;
 }
 
 // SUN-MODAL-HOTKEYS-01: an open aria-modal dialog owns the keyboard. Number keys, Enter and
@@ -505,7 +722,9 @@ const MODAL_DIALOG_PRIMARY = {
   "tutorial-overlay": "tutorial-dismiss",
   "commander-create": "commander-create-ok",
   "new-run-confirm": "new-run-ok",
-  "crew-sheet": "crew-sheet-close"
+  "saved-runs": "saved-runs-close",
+  "crew-sheet": "crew-sheet-close",
+  "gallery-viewer": "gallery-viewer-close"
 };
 const modalDialogOpeners = {};
 function openModalDialogElement() {
@@ -527,7 +746,11 @@ function focusModalDialog(id) {
 const MODAL_DIALOG_CANCEL = {
   "tutorial-overlay": () => skipTutorial(),
   "commander-create": () => cancelCommanderCreate(),
-  "new-run-confirm": () => cancelNewRun()
+  "new-run-confirm": () => cancelNewRun(),
+  // SUN-DELETE-SLOT-01: an open delete confirm takes Escape first (focus back on Delete).
+  "saved-runs": () => (typeof savedRunsDeleteConfirmOpen === "function" && savedRunsDeleteConfirmOpen()
+    ? cancelSavedRunsDelete() : closeSavedRuns()),
+  "gallery-viewer": () => closeGalleryViewer()
 };
 const MODAL_TABBABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 function modalFocusUsable(el) {
@@ -630,13 +853,34 @@ function applyCommanderTokens(tokens) {
   state.commanderSeal = tokens.commanderSeal || "";
   state.commanderOath = tokens.commanderOath || "";
 }
+// SUN-SECOND-TAB-GUARD-01: the slot this New run would replace. SUN-NEW-RUN-SLOT-01: the slot the
+// player chose at Start during the Commander step; before it, the picker's selected row (null when
+// none is selected, so another tab's save repaints the picker instead of closing it).
+function newRunTargetSlot() {
+  const pending = typeof parseSaveSlot === "function" ? parseSaveSlot(pendingNewRunSlot) : null;
+  if (pending) return pending;
+  return newRunPickerOpen() ? newRunSelectedSlot() : null;
+}
+// "Begin run": the new run goes into the slot the player chose, and only that slot. With no chosen
+// slot (the Commander panel opened some other way) nothing starts and nothing is written.
+// SUN-SECOND-TAB-GUARD-01: if another tab changed that slot since New run opened (a storage event
+// the title missed, or one still on its way), stop, write nothing, and say so.
 function commitNewRunWithCommander() {
+  const slot = typeof parseSaveSlot === "function" ? parseSaveSlot(pendingNewRunSlot) : null;
+  const changed = !!slot && typeof newRunSlotChanged === "function" && newRunSlotChanged(slot);
   hideCommanderCreate();
+  if (!slot) return false;
+  if (changed) {
+    if (typeof refreshTitleResumeUI === "function") refreshTitleResumeUI();
+    reportNewRunSlotChanged(slot);
+    return false;
+  }
+  if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true });
+  const started = beginFreshCampaign({ persist: true, slot });
   if (!started) return false;
   applyCommanderTokens(draft);
-  if (typeof persistSave === "function") persistSave({ silent: true });
+  if (typeof persistSave === "function") persistSave({ silent: true, slot });
   const line = document.getElementById("intro-line-3");
   if (line && draft.commanderCallsign && line.setAttribute) {
     line.setAttribute("data-commander-callsign", draft.commanderCallsign);
@@ -652,35 +896,79 @@ function advancePastCommanderCreate() {
 }
 function cancelCommanderCreate() {
   hideCommanderCreate();
+  if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   return false;
 }
 
-function commitNewRun() {
+// The chosen slot goes to the Commander panel; "Begin run" there starts the run in it.
+function commitNewRun(slot) {
   hideNewRunConfirm();
+  slot = typeof parseSaveSlot === "function" ? parseSaveSlot(slot) : null;
+  if (!slot) return false;
+  pendingNewRunSlot = slot;
   if (showCommanderCreate()) return false;
   return commitNewRunWithCommander();
 }
-function confirmNewRun() { return commitNewRun(); }
-function cancelNewRun() { hideNewRunConfirm(); return false; }
+// The picker's Start: the checked row's slot, read once here. With none checked (every slot holds
+// a run and the player has not picked one) the picker stays open and nothing is written.
+function confirmNewRun() {
+  if (!newRunPickerOpen()) return false;
+  const slot = newRunSelectedSlot();
+  if (!slot) {
+    renderNewRunPicker(null);
+    focusNewRunPickerRow();
+    return false;
+  }
+  return commitNewRun(slot);
+}
+function cancelNewRun() {
+  pendingNewRunSlot = null;
+  hideNewRunConfirm();
+  if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
+  return false;
+}
+// Leaving the title (Continue, Load, Gallery, Memory board, the content notice) closes the picker
+// and the Commander panel without moving focus, and drops the chosen slot, so no title dialog stays
+// open over the next screen holding the keyboard, and no slot carries into it.
+function closeTitleNewRunDialogs() {
+  for (const id of ["new-run-confirm", "commander-create"]) {
+    const panel = document.getElementById(id);
+    if (!panel) continue;
+    panel.classList.add("hidden");
+    panel.classList.remove("visible");
+    delete modalDialogOpeners[id];
+  }
+  pendingNewRunSlot = null;
+  if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
+}
 (function overlayNewRunConfirm() {
   if (typeof startGame === "function") {
     startGame = function() {
-      const slotOccupied = typeof slotHasAnyBytes === "function" ? slotHasAnyBytes() : (typeof hasSave === "function" && hasSave());
-      if (slotOccupied) {
+      // SUN-SECOND-TAB-GUARD-01: what every slot holds as New run opens (see newRunSlotChanged).
+      if (typeof markNewRunSlots === "function") markNewRunSlots();
+      // Begin with nothing saved anywhere goes straight to the Commander panel, in slot 1 (the first
+      // empty slot). Once any slot holds bytes, readable or not, the player picks the slot.
+      if (saveSlotsWithBytes().length) {
         if (showNewRunConfirm()) {
+          // Harness compatibility: a stubbed window.confirm still sees one call. Its answer is
+          // ignored; the in-page picker decides.
           const confirmFn = typeof window !== "undefined" ? window.confirm : null;
           const confirmIsNative = typeof confirmFn === "function" && Function.prototype.toString.call(confirmFn).includes("[native code]");
           if (!confirmIsNative && typeof confirmFn === "function") {
             try { confirmFn("Start a new run? This will replace your saved progress."); } catch (e) {}
           }
-          return false;
         }
-        const ok = typeof window !== "undefined" && typeof window.confirm === "function"
-          ? window.confirm("Start a new run? This will replace your saved progress.")
-          : true;
-        if (!ok) return false;
+        // Without the picker no slot can be chosen, so no run starts.
+        return false;
       }
-      return commitNewRun();
+      return commitNewRun(newRunDefaultSlot());
+    };
+  }
+  if (typeof showScreen === "function") {
+    const previousShowScreen = showScreen;
+    showScreen = function(id) {
+      if (id !== "title") closeTitleNewRunDialogs();
+      return previousShowScreen.apply(this, arguments);
     };
   }
   if (typeof refreshTitleResumeUI === "function") {
@@ -707,6 +995,7 @@ function handleTitleChromeKeydown(event) {
   }
   if (!visible("title-screen")) return false;
   if (visible("commander-create") || visible("new-run-confirm")) return false;
+  if (typeof savedRunsDialogOpen === "function" && savedRunsDialogOpen()) return false;
   const resume = document.getElementById("btn-resume");
   if (resume && !resume.classList.contains("hidden")) {
     if (typeof event.preventDefault === "function") event.preventDefault();

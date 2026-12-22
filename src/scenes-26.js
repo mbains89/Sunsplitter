@@ -92,9 +92,10 @@ registerScenes({
     ]
   },
   reckon_truth: {
-    // SUN-STILL-BURNING-CORRIDOR-01 / PX6-F02: pay course_briefed; keep months line otherwise.
+    // SUN-STILL-BURNING-CORRIDOR-01 / PX6-F02: cite the corridor once Jiro has posted it.
+    // SUN-STORY-CALLS-01: his public briefing posts it (position_certain); the months line is for runs without a fix.
     get text() {
-      const destination = state.flags.course_briefed
+      const destination = state.flags.course_briefed || state.flags.position_certain
         ? `The rogue planet may have water under the ice. It may have nothing. The verified corridor is day 181 through day 184, one pass. That is still a long time for a damaged ship and a small group of people who have already begun to break.`
         : `The rogue planet may have water under the ice. It may have nothing. Fourteen months is a long time for a damaged ship and a small group of people who have already begun to break.`;
       return `You tell them the truth you have been carrying.\n\n${destination}\n\nYou ask what they still want from the time that remains.\n\nThe answers are not unified. Some want the planet. Some want speed. Some want comfort. Some want a final transmission aimed at nothing in particular.\n\nYou listen. Then you decide.`;
@@ -105,30 +106,3 @@ registerScenes({
     ]
   },
 });
-
-// SUN-STILL-BURNING-CORRIDOR-01 — wrap buildStillBurningText after engine.js loads.
-// engine.js is too large to remint; this file already shares the Fourteen-months lie.
-(function wireStillBurningCorridor() {
-  function wrap() {
-    if (typeof buildStillBurningText !== "function") return;
-    if (buildStillBurningText.__ssCorridorWired) return;
-    const prior = buildStillBurningText;
-    function buildStillBurningTextCorridor(crisis, shape, final, planet) {
-      const text = prior(crisis, shape, final, planet);
-      if (final === "hold" && state && state.flags && state.flags.course_briefed) {
-        return String(text).replace(
-          "The course remains locked on the rogue planet. Fourteen months. No guarantee.",
-          "The course remains locked on the rogue planet. Verified corridor: day 181 through day 184. One pass."
-        );
-      }
-      return text;
-    }
-    buildStillBurningTextCorridor.__ssCorridorWired = true;
-    buildStillBurningText = buildStillBurningTextCorridor;
-  }
-  if (typeof document !== "undefined" && document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", wrap);
-  } else {
-    wrap();
-  }
-})();

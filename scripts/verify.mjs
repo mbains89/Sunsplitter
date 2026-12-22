@@ -140,9 +140,9 @@ const PRIVATE_PACKAGE_SHA256 = "47d8d9c9fdea11971e8e62763344ff5308453358d6ada42f
 const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a85ff077d596476274a5c6435654ab11";
 // EXPECTED_SCRIPTS, the exact browser load order that manifestChecks pins, is in scripts/verify/shared.mjs.
 
-// Digest of the sorted scene IDs produced by executing the 55 numbered modules.
+// Digest of the sorted scene IDs produced by executing the 57 numbered modules.
 // Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "fb50b8e3349cb4e8c5e0c84bdce9f9fe59759face966a980d19b26a71f3bce72"; // SUN-DIET-MEMORY-FOLD-01: 230 ids, the SUN-DIET-REPLY-FOLD-01 set minus ship_memory_payoff (folded into final_choice)
+const EXPECTED_SCENE_IDS_SHA256 = "c83930b0b19d89e2d55065d522e51aa130a40dc95de8d79cc4742e36c94f282b"; // SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 
 function syntaxChecks(scripts) {
   const errors = [];
@@ -207,7 +207,7 @@ function desktopCompositionChecks() {
     ["grid-column: 2", "prose placement beside scene art"],
     ["width: min(calc(100% - 32px), 48dvh, 430px)", "portrait plate desktop sizing"],
     ["max-width: 68ch", "desktop prose line-length cap"],
-    ["font-size: 1.08rem", "desktop prose type scale"]
+    ["font-size: 1.02rem", "prose type scale (one size at every width, D5a 2026-11-25)"]
   ];
   for (const [rule, label] of requiredRules) {
     if (!cssSource.includes(rule)) errors.push(`0.32 desktop composition missing ${label}`);
@@ -353,8 +353,8 @@ function performanceSourceChecks() {
   const errors = [];
   const indexSource = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const engineSource = readEngineSource(ROOT);
-  if ((indexSource.match(/<img[^>]+decoding=["']async["']/g) || []).length !== 4) {
-    errors.push("all four runtime art surfaces, including cinematic, must request asynchronous decode");
+  if ((indexSource.match(/<img[^>]+decoding=["']async["']/g) || []).length !== 5) {
+    errors.push("all five runtime art surfaces, including cinematic and the gallery viewer, must request asynchronous decode");
   }
   for (const fragment of [
     "function setManagedImageSource(img, src)",
@@ -426,8 +426,15 @@ function validatorChecks(runtime) {
 
 function git(args) {
   const result = spawnSync("git", args, { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-  if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${(result.stderr || result.stdout).trim()}`);
+  if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${(result.stderr || result.stdout).trim()}${shallowCloneHint()}`);
   return result.stdout.trim();
+}
+
+// The checks read pinned commits from the full history. A shallow clone lacks them and still fails;
+// this says why, and what to run.
+function shallowCloneHint() {
+  const result = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" });
+  return (result.stdout || "").trim() === "true" ? " (this clone is shallow: run git fetch --unshallow, then verify again)" : "";
 }
 
 function sha256(text) {
@@ -974,7 +981,9 @@ function identityAndAuthorityChecks() {
   if (head !== testedSha) errors.push(`HEAD ${head} != expected tested SHA ${testedSha}`);
   if (git(["rev-parse", `${SOURCE_MAIN_SHA}^{tree}`]) !== SOURCE_MAIN_TREE) errors.push("bound source-main tree drifted");
   const ancestry = spawnSync("git", ["merge-base", "--is-ancestor", AUDITED_RECOVERY_BASE_SHA, "HEAD"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-  if (ancestry.status !== 0) errors.push("audited recovery base is not an ancestor of HEAD");
+  if (ancestry.status !== 0) {
+    errors.push(`audited recovery base is not an ancestor of HEAD${shallowCloneHint()}`);
+  }
 
   const status = readFileSync(resolve(ROOT, "artifacts/PROJECT_STATUS.md"), "utf8");
   const roadmap = readFileSync(resolve(ROOT, "artifacts/ROADMAP.md"), "utf8");

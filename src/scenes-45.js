@@ -3,28 +3,45 @@
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
+  // SUN-PROMISE-CUSTODY-AMARA-01 (decision 27, Hex design A step 6): the service-pocket test runs on both
+  // crisis paths, from breath_after and from custody_after. On Custody the pocket holds trapped heat from
+  // the thermal spine instead of the biofilm; the service run, the reader, the choices and the outcomes
+  // are the same, so What Remains, the epilogue and the death cause read true on either path.
+  // PRE: crisisPath breath|custody && promises.amara made && isAlive(amara) && reader (jiro, else vess) alive
+  // WRITES: onEnter prom_line_other | DEATH: none here (the break kills the reader, never Amara) | IMG: reuse
   prom_vent: {
     image: "images/corridor_variant.jpg",
     onEnter: () => {
-      if (state.crisisPath !== "breath" || state.promises.amara !== "made" || !isAlive("amara")) return "prom_deck4";
+      if (!["breath", "custody"].includes(state.crisisPath) || state.promises.amara !== "made" || !isAlive("amara")) return "prom_deck4";
       const v = ["jiro", "vess"].find(k => isAlive(k));
       if (!v) return "prom_deck4";
       state.flags.prom_line_other = v;
     },
     get text() {
       const v = state.flags.prom_line_other;
-      if (!v || !crew[v] || !isAlive(v)) return `The service run reads clear. The loop holds.`;
+      const heat = state.crisisPath === "custody";
+      if (!v || !crew[v] || !isAlive(v)) return heat ? `The service run reads clear. The spine holds.` : `The service run reads clear. The loop holds.`;
       const name = crew[v].first;
+      // SUN-PROMISE-FORWARD-01 (Myth read): prom_line now runs first, so after a kept shared line Jiro
+      // has already said his "twice before" line once; he counts on instead of repeating it.
       const line = v === "jiro"
-        ? `"I've run out of margin twice before," Jiro says over the panel channel, even now. "Take the reading, Commander. Don't round it kindly."`
-        : `"Dawnbreak protocol for shared air was: youngest yields," Vess says, log-flat. "I never got to yield. Filed, in case it matters now."`;
-      return `The biofilm is not finished. Its last pocket re-blooms in the dead-end service run behind the scrubber manifold, and the loop's answer is already queued: vent the pocket, keep the margin it just paid for.
+        ? (state.promises.lena === "kept"
+          ? `"That makes four times out of margin," Jiro says over the panel channel, even now. "Last time Lena covered the difference. Take the reading, Commander. Same rule: no kind numbers."`
+          : `"I've run out of margin twice before," Jiro says over the panel channel, even now. "Take the reading, Commander. Don't round it kindly."`)
+        : `"Dawnbreak protocol for ${heat ? "a hot section" : "shared air"} was: youngest yields," Vess says, log-flat. "I never got to yield. Filed, in case it matters now."`;
+      return `${heat
+        ? `The heat is not finished. The last of it has pooled in the dead-end service run beside the thermal spine, and the spine's answer is already queued: vent the pocket, keep the margin it just paid for.
 
-${name} is inside it, taking the manual readings the rebuilt loop still cannot.
+${name} is inside it, taking the manual readings the cooled spine still cannot.`
+        : `The biofilm is not finished. Its last pocket re-blooms in the dead-end service run behind the scrubber manifold, and the loop's answer is already queued: vent the pocket, keep the margin it just paid for.
+
+${name} is inside it, taking the manual readings the rebuilt loop still cannot.`}
 
 ${line}
 
-Amara is at the panel with her hand flat beside the vent control, not on it. "The pocket reads one body and bad air," she says. "The loop reads margin. Somebody here keeps the other book."${state.romance.amara && state.flags.amara_vent_delayed ? `
+Amara is at the panel with her hand flat beside the vent control, not on it. ${heat
+        ? `"The pocket reads one body and too much heat," she says. "The spine reads margin. Somebody here keeps the other book."`
+        : `"The pocket reads one body and bad air," she says. "The loop reads margin. Somebody here keeps the other book."`}${state.romance.amara && state.flags.amara_vent_delayed ? `
 
 She doesn't look at you when she adds, lower: "You held a vent on my asking once and put your name on the board for it. Roots, that was. This is a reader. Don't mix the books, love."` : ""}`;
     },
@@ -52,7 +69,12 @@ She doesn't look at you when she adds, lower: "You held a vent on my asking once
     get text() {
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "The reader";
-      let t = `The cut takes most of a watch and a hull rating you did not have to spare. ${name} comes out coughing, breathing, carried the last three meters.
+      // SUN-PROMISE-CUSTODY-AMARA-01: on Custody the reader comes out of trapped heat, not the biofilm.
+      let t = state.crisisPath === "custody"
+        ? `The cut takes most of a watch and a hull rating you did not have to spare. ${name} comes out heat-sick, breathing, carried the last three meters.
+
+The pocket's heat bleeds back into the margin it was going to buy. The boards show it without comment.`
+        : `The cut takes most of a watch and a hull rating you did not have to spare. ${name} comes out coughing, breathing, carried the last three meters.
 
 The pocket re-fouls the margin it was going to buy. The boards show it without comment.`;
       if (isAlive("amara")) {
@@ -92,13 +114,14 @@ She logs the vent herself, every field, exact. "The next time you say living to 
     choices: [ { text: "Close the log. Continue.", next: "prom_deck4" } ]
   },
 
-  // PRE: promises.elias made && isAlive(elias) && ship_memory open_wound|jury_rig | WRITES: none | DEATH: none | IMG: reuse
+  // PRE: promises.elias made && isAlive(elias); any ship_memory (SUN-PROMISE-FORWARD-01, decision 27b dropped
+  // the proper_seal gate). Pre-crisis it runs from act3_lethal_elias_order and its outcomes return there;
+  // post-crisis it stays in the ladder before prom_line. | WRITES: none | DEATH: none | IMG: reuse
   prom_deck4: {
     image: "images/bulkhead.jpg",
     onEnter: () => {
-      if (state.promises.elias !== "made" || !isAlive("elias") ||
-          (state.flags.ship_memory !== "open_wound" && state.flags.ship_memory !== "jury_rig")) {
-        return "prom_line";
+      if (state.promises.elias !== "made" || !isAlive("elias")) {
+        return state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line";
       }
     },
     text: () => `The ship finishes a sentence it started years ago.
@@ -138,7 +161,7 @@ By second shift the whole ship has heard it. He played it in the mess, once, at 
 
 Nobody works well that day.`;
     },
-    choices: [ { text: "Let the ship carry it. Continue.", next: "prom_line" } ]
+    get choices() { return [ { text: "Let the ship carry it. Continue.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
 
   // PRE: from prom_deck4 choices 2/3 | WRITES: onEnter promises.elias="broken" (idempotent) | DEATH: none | IMG: reuse
@@ -165,7 +188,7 @@ Elias hears the record standing in the mess with everyone else.
 
 "You said: if Deck Four comes back, I hear it from you first." His voice stays at report volume. "I heard it from the wall."`;
     },
-    choices: [ { text: "Take the report. Continue.", next: "prom_line" } ]
+    get choices() { return [ { text: "Take the report. Continue.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
 
   // PRE: promises.lena made && isAlive(lena) && ladder(mira-if-severed→jiro→vess) | WRITES: onEnter prom_line_other (deterministic recompute) | DEATH: none here | IMG: reuse

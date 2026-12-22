@@ -12,12 +12,22 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BUTTONS = [
   { id: "btn-begin", primary: true, containers: [".title-actions"] },
   { id: "btn-resume", primary: true, containers: [".title-actions"] },
-  { id: "btn-import-save", primary: false, containers: [".title-actions", ".save-transfer-actions"] },
-  { id: "btn-export-save", primary: false, containers: [".title-actions", ".save-transfer-actions"] },
-  { id: "btn-export-unreadable", primary: false, containers: [".title-actions", ".save-transfer-actions"] },
+  // SUN-SAVED-RUNS-01: the save transfer buttons moved into the Saved runs dialog (still in .title-actions).
+  { id: "btn-saved-runs", primary: false, containers: [".title-actions"] },
+  { id: "saved-runs-load", primary: true, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions"] },
+  { id: "saved-runs-close", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions"] },
+  { id: "btn-import-save", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions", ".save-transfer-actions"] },
+  { id: "btn-export-save", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions", ".save-transfer-actions"] },
+  { id: "btn-export-unreadable", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions", ".save-transfer-actions"] },
+  // SUN-DELETE-SLOT-01: Delete, and its confirm's two buttons in place of the row's actions.
+  { id: "saved-runs-delete", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions"] },
+  { id: "saved-runs-delete-cancel", primary: false, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions", ".saved-runs-delete-confirm"] },
+  { id: "saved-runs-delete-ok", primary: true, containers: [".title-actions", "#saved-runs", ".saved-runs-panel", ".saved-runs-actions", ".saved-runs-delete-confirm"] },
   { id: "btn-content-notice", primary: false, containers: [".title-actions", ".content-notice-actions"] },
-  { id: "new-run-ok", primary: true, containers: [".title-actions", "#new-run-confirm"] },
-  { id: "new-run-cancel", primary: false, containers: [".title-actions", "#new-run-confirm"] },
+  { id: "btn-gallery", primary: false, containers: [".title-actions"] },
+  // SUN-NEW-RUN-SLOT-01: the New run slot picker uses the Saved runs panel and action grid.
+  { id: "new-run-ok", primary: true, containers: [".title-actions", "#new-run-confirm", ".saved-runs-panel", ".new-run-panel", ".saved-runs-actions", ".new-run-actions"] },
+  { id: "new-run-cancel", primary: false, containers: [".title-actions", "#new-run-confirm", ".saved-runs-panel", ".new-run-panel", ".saved-runs-actions", ".new-run-actions"] },
   { id: "commander-create-ok", primary: true, containers: [".title-actions", "#commander-create"] },
   { id: "commander-create-cancel", primary: false, containers: [".title-actions", "#commander-create"] }
 ];
@@ -113,6 +123,9 @@ function collect(css, width) {
 function selectorApplies(selector, button, pseudo) {
   const one = selector.trim();
   if (!one || one.startsWith("@")) return false;
+  // A disabled button is not one of the states checked here (SUN-BLOCKED-STORAGE-01: Saved runs is
+  // disabled while saving is off); its rule must not count as rest, hover or pressed.
+  if (/:disabled\b|\[disabled\]/.test(one)) return false;
   const pseudoMatch = one.match(/:(hover|focus-visible|active|focus)\b/);
   const got = pseudoMatch ? pseudoMatch[1] : "";
   if (got !== pseudo) return false;
@@ -210,5 +223,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error("FAIL sun-playerflow-title-states", errors);
     process.exit(1);
   }
-  console.log("PASS sun-playerflow-title-states 9 buttons x 3 pairwise (hover/focus-visible/active differ on a non-colour cue and a colour) + phone 390px unchanged from style.css BASE");
+  console.log("PASS sun-playerflow-title-states " + BUTTONS.length + " buttons x 3 pairwise (hover/focus-visible/active differ on a non-colour cue and a colour) + phone 390px unchanged from style.css BASE");
 }

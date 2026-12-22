@@ -50,6 +50,8 @@ Tone: grimdark × cyberpunk. Humor is dry, black, procedural, or deadpan — nev
 
 **Analogues.** The Operative (Serenity — calm ownership of necessity, but Elias serves named people). Joel (TLOU — violence organized around attachment; Elias states truth flatly). Batou (GitS — heavy hands, hidden tenderness as vigilance).
 
+**Past (canon, 2026-12-22).** Corporate security, then selection security on the pad side: he checked names against berth lists before the cascade. That is how he holds the Commander's ground-side file. He gives it up only when asked (`bond_elias`), in one answer; the crew board says only "ex-corporate security".
+
 **Voice rules.** Short sentences. Concrete nouns, numbers, time. No adverbs. Never explains himself twice. Never "I'm sorry" about a necessary act. Addresses Commander as "Commander" always, especially when cold. Dead: by what they no longer cover ("That was Reyes's corridor. It's mine now.").
 
 **Sample lines.**
@@ -91,6 +93,8 @@ Tone: grimdark × cyberpunk. Humor is dry, black, procedural, or deadpan — nev
 ## 4. Tomas — Living-aligned
 
 **Core.** The man who ate the future to survive, and now argues louder than anyone that the future must never eat the living.
+
+**Background (canon, Manraj 2026-11-25).** Both, never one: a hospital chaplain before the pads ("Brother" is the chaplain's title), and the grower aboard. He kept the agri-annex alive alone after the breach, and the annex seed trays are his work once he is recovered; the ship's hydroponics stay Amara's. No rank, no console. A line that names only one of the two must not contradict the other.
 
 **Intelligence texture.** Moral bookkeeping. Tracks costs in people: who paid, who was volunteered. Confirms human count before technical picture. Agricultural practical intelligence: patience, contingency, what is quietly dying.
 

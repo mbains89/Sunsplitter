@@ -1,5 +1,6 @@
 // Sunsplitter — scenes-16.js
-// 0.28.1c size hygiene. Pure mechanical. crises: spine_next + vess_signal + cost
+// 0.28.1c size hygiene. Pure mechanical. crises: spine_next + vess_signal (the cost screen merged in,
+// SUN-DIET-VESS-MERGE-01)
 // Strict scene shape only: text | choices | onEnter | image
 
 // SUN-HUB-RESUME-01: the Tomas allusion is due while his promise is made, he lives and the line is
@@ -26,32 +27,30 @@ registerScenes({
       // SUN-DIET-HUB-01: a return is read from existing state, never written here. Each key below is
       // spent only by an offer this hub makes after the vault: the warmth, favor and crew-friction pair
       // scenes are offered nowhere else, and the Tomas, Jiro and Amara-Tomas offers elsewhere need a
-      // recovered Tomas or Jiro, which the opening walk and the private hours never have. Elias's hour
-      // is left out because the opening walk can spend it; a return that spent none of these shows the
-      // paragraph again, which errs toward the old text, never toward hiding the first visit. Telling
-      // that return apart needs a visit record the state does not keep (L-061, unruled).
+      // recovered Tomas or Jiro, which the opening walk and the private hours never have. Elias's
+      // mark can come from the opening walk, so his hour is read from hub_elias_hour (L-061), which only
+      // this hub's own offer writes. An older save without it shows the paragraph again.
       // SUN-HUB-REPEAT-01: one count per offer, so `spent` is the number of this hub's own offers the
-      // run has taken; with Elias's hour added it rises by one on every return the hub can tell apart.
+      // run has taken, and it rises by one on every return.
       const f = state.flags;
       const spent = [f.warmth_meal, f.warmth_laughter, f.warmth_music, f.pair_favor, f.pair_grudge,
         f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
         state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
         hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped")].filter(Boolean).length;
+        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour].filter(Boolean).length;
       let t;
       if (spent) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
-        const step = spent + (hasMark("elias", "bonded") || hasMark("elias", "bond_skipped") ? 1 : 0);
         const offersLeft = scenes.act3_spine_next.choices.length - 1;
         if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
-        else if (step === 1) t = `The vault light is still on. There is still work.`;
+        else if (spent === 1) t = `The vault light is still on. There is still work.`;
         else t = [
           `Back in the spine corridor. The deck hums underfoot.`,
           `The corridor again. Down the spine, a hatch cycles shut and settles.`,
           `You step back into the spine. The air handlers hold their one low note.`
-        ][(step - 2) % 3];
+        ][(spent - 2) % 3];
       } else {
         // SUN-HUB-REPEAT-01: the first visit follows Vess's arrival, not the vault, so the light is
         // placed down the corridor rather than behind the player.
@@ -74,7 +73,7 @@ registerScenes({
       // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
       // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
       if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
-        opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, alive: "elias", tag: "bond" });
+        opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
       }
       if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
         opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
@@ -93,7 +92,7 @@ registerScenes({
       }
       // 0.28: pair settle + warmth optional one-shots (gated)
       // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
-      if (isAlive("elias") && !isAlive("mira") && attributableDeath("mira") && !state.flags.pair_shield) {
+      if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
         opts.push({ text: "Elias is still at the board after Mira. The argument is not finished.", next: "pair_shield_cold" });
       }
       if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
@@ -144,11 +143,31 @@ registerScenes({
   // power stays hers, fewer beats, one explicit sufficient. Not a fifth ladder.
   // ═════════════════════════════════════════════
 
+  // PRE: act3_spine_next routes here once per run while Vess is unrecovered and not dead (the
+  // scenes-55 living-cast contract exits to the hub if she is recorded dead)
+  // WRITES: on entry, the docking cost: flags busDowngraded + reaction_mass_spent and their two
+  // memories (moved here from the retired vess_cost; remember() dedupes, so a re-entry is idempotent)
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Mira's and Elias's lines are living-gated; the plate shows
+  // Mira and Elias and is face-gated by PLATE_FACES | IMAGE: images/vess_signal.jpg via the HITL
+  // event-plate map (scene.image transmission.jpg is the pre-HITL default it shadows)
+  // SUN-DIET-VESS-MERGE-01 (D11 Deep step 1, item C10; Manraj, decision 25, 2026-11-25): the
+  // vess_cost screen is merged in below the signal. Its only exit ("Prepare the intercept. Bring her
+  // in.") carried no effect, so the two docking choices sit on this screen now, unchanged. The cost
+  // paragraph is the author's text, less "The window does not stay open by hesitation.", which
+  // restated "no second window" above. A save parked on vess_cost resumes here (RETIRED_SCENE_EXITS)
+  // as a live entry. A save parked on the pre-merge vess_signal resumes with its entry skipped, so
+  // both docking choices also set the two cost flags (idempotent); only the two memories stay
+  // unwritten on that one legacy path.
   vess_signal: {
     image: "images/transmission.jpg",
-    onEnter: () => {},
+    onEnter: () => {
+      state.flags.busDowngraded = true;
+      state.flags.reaction_mass_spent = true;
+      remember("Spent reaction mass on the docking burn to recover Vess from Dawnbreak.");
+      remember("Environmental bus runs degraded for her relay core.");
+    },
     text: () => {
-      let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months. `;
+      let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
       if (isAlive("mira")) {
         t += `Mira's filters finally pull a clean string.`;
       } else {
@@ -158,30 +177,17 @@ registerScenes({
       if (isAlive("mira")) {
         t += `\n\nThe board shows the intercept geometry: relative velocity is matchable, and there is no second window on this heading. Mira does not look away from the board. "Reaction-mass cost is not optional. The bus will have to run degraded to keep her relay core online."`;
       } else {
-        t += `\n\nThe geometry is clear from the boards: matchable, but the docking burn will spend reaction mass now, and the environmental bus will run degraded to power her relay core. No second window.`;
+        t += `\n\nThe geometry is clear from the boards: matchable, but the environmental bus will run degraded to power her relay core. No second window.`;
       }
       if (isAlive("elias")) {
         t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that is a gift or a problem after she is aboard."`;
       }
+      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction-mass gauge falls and does not come back. The environmental bus is already being re-routed; lights will be dimmer on the outer ring and the air will cycle slower.\n\nShe is coming aboard.`;
       return t;
     },
     choices: [
-      { text: "Prepare the intercept. Bring her in.", next: "vess_cost" }
-    ]
-  },
-
-  vess_cost: {
-    image: "images/transmission.jpg",
-    onEnter: () => {
-      state.flags.busDowngraded = true;
-      state.flags.reaction_mass_spent = true;
-      remember("Spent reaction mass on the docking burn to recover Vess from Dawnbreak.");
-      remember("Environmental bus runs degraded for her relay core.");
-    },
-    text: () => `Matching the fragment requires an immediate docking burn. The reaction-mass gauge falls and does not come back. The environmental bus is already being re-routed; lights will be dimmer on the outer ring and the air will cycle slower.\n\nThe window does not stay open by hesitation.\n\nShe is coming aboard.`,
-    choices: [
-      { text: "Dock the fragment.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I will check it at oh-four-hundred."` }] }
+      { text: "Dock the fragment.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
+      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I will check it at oh-four-hundred."` }] }
     ]
   },
 

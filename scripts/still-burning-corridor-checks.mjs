@@ -48,13 +48,17 @@ function sampleStillBurning(runtime) {
       };
     };
     const first = { briefed: read(true), unbriefed: read(false), absent: read(undefined) };
+    // SUN-STORY-CALLS-01: Jiro's public fix (position_certain) posts the same corridor.
+    resetRunState(); state.flags.position_certain = true;
+    const posted = { hold: call(null, "split", "hold", null), truth: String(scenes.reckon_truth.text) };
     const second = { briefed: read(true), unbriefed: read(false), absent: read(undefined) };
     resetRunState();
     return {
       readyState: document.readyState,
       wired: !!buildStillBurningText.__ssCorridorWired,
       first,
-      second
+      second,
+      posted
     };
   })()`);
 }
@@ -81,6 +85,9 @@ export function stillBurningCorridorChecks(runtime) {
     errors.push("unbriefed hold text changed between two calls");
   }
 
+  for (const [label, text] of Object.entries(fixture.posted)) {
+    if (!citesCorridor(text) || text.includes("Fourteen months")) errors.push(`${label} after Jiro's public fix does not cite the corridor`);
+  }
   const briefed = fixture.first.briefed;
   const unbriefed = fixture.first.unbriefed;
   const absent = fixture.first.absent;

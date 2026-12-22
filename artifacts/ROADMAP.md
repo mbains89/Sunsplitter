@@ -143,6 +143,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The tooling reads the engine as `src/engine.js` plus any `src/engine-<part>.js` that `index.html` loads: the headless harness, the checks that read engine text, and the repo guards. Part files take that name.
   - This is the separate approval the §16 register named, and it covers `src/engine.js` only. A split of `src/state.js` stays deferred until after 1.0 or a separate approval.
 - No combat loop, mining, inventory, crafting, quest log, skill tree, visible gameplay dashboard, or new management system.
+- **L-061 (2026-12-22), hub return key:** one per-run flag, `hub_elias_hour`, is written when the player takes Elias's hour from the post-vault corridor. Only that corridor's text reads it, so its first-visit paragraph prints once a run. His hour stays offered from the first visit. No counter, no meter.
 - New state keys require a recorded lock and same-change registry/schema coverage. Never invent keys speculatively.
 - Every changed scene declares live preconditions, exhaustive writes, death exposure, dead-speech/appearance checks, and image status.
 
@@ -331,6 +332,7 @@ Strict candidate simulation remains random, cheapest, and priciest at seed `2026
 ### Systemic-truth law
 
 - **L-024:** an untested dead holder remains `made` and is omitted from reflection; never invent a betrayal.
+  - **Decision 27 (Manraj, 2026-11-25).** A promise never resolves as broken in the same act that kills its holder; that moment gets an at-stake line instead. Lena's, Elias's and Mira's promise tests run just before their own Act 3 lethal scenes (VC-09/VC-10 follow), and Elias's test also runs on `proper_seal`. The higher Jiro death rate this brings (about 86 in 800 seeded runs, from 16) is accepted.
 - **L-026:** Last Off-Shift zero/one routes remain defensive save-recovery guards and preserve `junctionChoice`.
 - **L-027:** `vess_course_lost` and its promised downstream course are retired; do not add a consumer.
 - V2 stays a classified spike detector. V1, V3, V4, V5, and approved V6 semantics are hard at candidate closure, which this file does not authorize.
@@ -628,6 +630,7 @@ Rules that bind every wave:
 **Exit (gate 1):** Manraj plays a full run on the tip, and one person who has never seen the game reads a full run. Scene coverage, verify and the browser bot are green at the tip; face exposures stay at zero.
 
 **Hard holds:** ART-R2 beyond people-free fallbacks; audio; any meter or score; new named crew.
+**Ruled 2026-11-25 (decision 26):** no cap of one late hour a night for now; #557 stays unmerged.
 
 ### 0.38 — Wave 2: Replay Tools
 
@@ -662,7 +665,7 @@ Rules that bind every wave:
 2. **Anonymous choice statistics (L-053).** After a run, counts such as how many commanders vented the tank: counts only, no identity, a serverless function on the existing host, and a privacy note in the game. The game plays the same with it down.
 3. **Chapter start after a finished run (L-055).** Once a run has ended, the title offers a start from Act 2 or Act 3 using that run's state at the act boundary.
 
-**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051.
+**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051. On 2026-12-22 Manraj opened workstream 1 (Story growth II) ahead of gate 2. Workstreams 2 and 3 still wait for it, and gate 2 itself is still owed.
 **Exit (gate 3):** both widened routes reachable in coverage; stats endpoint live and failing closed; chapter start verified by playerflow checks; Manraj plays both routes.
 
 ### 0.40 — Wave 4: Presentation

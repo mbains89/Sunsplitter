@@ -26,7 +26,7 @@ registerScenes({
           : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
       }
       if (open.length) {
-        t += `Someone you already crossed a line with may still come looking: ${open.join(", ")}. A second approach is not free — the crew will read it as a pattern.\n\n`;
+        t += `Someone you have already had sex with may still come looking: ${open.join(", ")}. A second approach is not free — the crew will read it as a pattern.\n\n`;
       } else {
         t += `No one is initiating a second private claim right now.\n\n`;
       }
@@ -66,7 +66,7 @@ registerScenes({
 
   pursuit_mira: {
     get text() {
-      let t = `Mira has washed the grease off. The lingerie is deliberate — not soft, not accidental. She stands between you and the only exit of the drive bay and does not pretend this is spontaneous.\n\n`;
+      let t = `Mira has washed the grease off. The lingerie is deliberate — not soft, not accidental. She has left the drive bay hatch unlocked at your back, and she does not pretend this is spontaneous.\n\n`;
       t += `"I will stay. But the price is not private."\n\n`;
       // SUN-PRIVATE-HOURS-01: the second approach comes in the same stretch of private time as the
       // first, and the vault talk is the Commander's own command log from the vault decision before it.
@@ -114,7 +114,7 @@ registerScenes({
         state.pursuit.mira = true;
         addAffinity("mira", 22);
         if (state.flags.mira_memory_public) {
-          remember("Mira came back. The second crossing forced full disclosure of the retained intimate and vault record. The closed door is gone.");
+          remember("Mira came back. Sex with her a second time forced full disclosure of the retained intimate and vault record. The closed door is gone.");
         } else {
           remember("Mira came back. Partial disclosure of the vault talk. The pattern is public enough.");
         }
