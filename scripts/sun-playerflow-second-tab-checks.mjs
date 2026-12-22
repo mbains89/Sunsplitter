@@ -26,6 +26,9 @@
 //     points Continue at its slot, and leaving a taken slot does not;
 //   - New run on the title: another slot's save leaves it open; a save in the slot it would replace
 //     closes it and says so; Begin run re-checks that slot when no event arrived;
+//   - a title repainted while another tab is part way through a save never says that slot can't be
+//     read, and keeps what it was saying; a save that really can't be read is still named
+//     (SUN-TITLE-MIDSAVE-01);
 //   - a single tab: 200 seeded choices with real saves (and a hidden-tab save every 20) never
 //     raise the notice, and every choice is saved.
 // Part 2, Chromium through Playwright: two pages in one browser context (one localStorage, real
@@ -432,6 +435,26 @@ function realmChecks() {
   A.evaluate("confirmNewRun()");
   expect(A.evaluate("confirmCommanderCreate()") === true && JSON.parse(store.get("sunsplitter_save_v3")).scene === "wake" &&
     store.get("sunsplitter_save_v3") === seen(A, 1), `${label}: an unchanged slot did not start the new run`);
+
+  // SUN-TITLE-MIDSAVE-01: B is part way through a save (live and staging match, no backup) when A's
+  // title repaints. A keeps its own line; once B's save ends the title counts the slot as used.
+  label = "title during another tab's save";
+  const titleSays = () => A.evaluate(`document.getElementById("title-save-status").textContent`);
+  const [live, staging] = SLOT1;
+  store.reset();
+  A.evaluate("showTitleScreen()");
+  expect(B.evaluate("beginFreshCampaign({ persist: true, slot: 1 })") === true, `${label}: B's new run failed`);
+  B.browser.localStorage.setItem(staging, store.get(live));
+  A.evaluate(`flashSaveStatus(${JSON.stringify(CHANGED(1))}, true, true)`);
+  expect(A.evaluate("hasSave(1)") === false, `${label}: the slot reads as saved mid-save, so this case tests nothing`);
+  store.deliver(A);
+  expect(titleSays() === CHANGED(1), `${label}: the title says "${titleSays()}"`);
+  B.browser.localStorage.removeItem(staging);
+  store.deliver(A);
+  expect(titleSays() === CHANGED(1) && A.evaluate("hasSave(1)") === true, `${label}: after B's save the title says "${titleSays()}"`);
+  B.browser.localStorage.setItem(live, newerBuildSave(store.get(live)));
+  store.deliver(A);
+  expect(titleSays().includes("can't be read by this version"), `${label}: a save this version can't read is not named ("${titleSays()}")`);
 }
 
 // One tab alone, real saves: 200 seeded choices (across runs: an ending starts the next the way Play
