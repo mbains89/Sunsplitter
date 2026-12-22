@@ -3,10 +3,10 @@
 `schema_version: 3`
 `updated_utc: 2026-12-22`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: 564ab05 (after PR #577; PR #590 carries the rows for #576–#579, #529 and #577, and records the second 2026-11-25 ruling)`
+`work_branch_tip: the merge of the PR that carries this line (#615), after #613; rows below run through it`
 `main_sha: e5a71fc342f0d4bb151ccee92e989b65e2d0ab5a (close-out PR #492, 2026-11-05; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
-`netlify_production: deploy 6ab363f139fc952b12339989 · commit 0e7535d (PR #371, 2026-09-23) · API deploy`
+`netlify_production: deploy 6b29f58d188463421c8acd9e · commit f064b9f (PR #596, 2026-12-22) · rollback 6ab363f139fc952b12339989 (commit 0e7535d)`
 
 This is the live page: where the work branch is, what landed, what is open, and the single next action. Process is in `/AGENTS.md` (contract v2), dispositions are in `LOCKS.md`, and approved scope and order are in `ROADMAP.md`. Vocabulary follows ROADMAP §1. **LANDED ON VERSION LANE** means merge-committed into the work branch. It is not on `main` and not certified.
 
@@ -22,8 +22,8 @@ This is the live page: where the work branch is, what landed, what is open, and 
 `pc_readiness_0_36_bot_evidence: docs/SUN_036_BROWSER_EVIDENCE.md — candidate evidence for the ROADMAP §11 exit; not an exit`
 `browser_bot_latest: 73b8901 (SUN-NUDITY-FILTER-01, the build PR #574 lands), 2026-11-24 — 8/8 runs reached an ending, 0 findings. Six chaos runs with the nudity setting on (3 desktop/mouse, 3 iPhone 13/touch; 120 reloads plus Continue): a listed picture was on screen and covered at 51 screen samples, none bare. Two phone/keys runs with it off: nothing covered. Before that: 6d44217 (after #570), 7/7 chaos runs, 0 findings.`
 
-- `main` is `e5a71fc`, the close-out of the lane through `8ff92ad` (PR #492, Manraj's go 2026-11-05). All three `main` gates passed on the head. That is evidence, not certification. `source_main_sha` above stays the lane's starting point. The next close-out needs Manraj's go.
-- **Netlify production is not the work branch.** The live production deploy, observed 2026-11-05 through the Netlify API, is commit `0e7535d` from 2026-09-23. That is roughly 300 commits behind the tip. Earlier STATUS text named `a91a26d` as the owner playtest pin, but the API shows `0e7535d` live. Any redeploy or repin needs Manraj's explicit go.
+- `main` was `e5a71fc`, the close-out of the lane through `8ff92ad` (PR #492, Manraj's go 2026-11-05), until the 2026-12-22 close-out, which Manraj approved that day ("you can merge to main"). The close-out's merge commit is recorded on its PR and in the next PR that moves state. The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
+- **Netlify production follows the work branch, on Manraj's go.** On 2026-12-22 he asked for the live site to be brought to the latest version, and then for it to be updated each time finished work merges. The deploy that day is `6b29f58d188463421c8acd9e`, from work-branch commit `f064b9f`; to roll back, restore `6ab363f139fc952b12339989` (commit `0e7535d`, 2026-09-23). Later deploys of the same night are listed in Netlify. A deploy is not a release or a certification.
 - `VERSION.md` paints `0.36`. That is paint, not certification.
 - Current art is **PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT**. Image presence implies no art approval, roster approval, publication right or release credit.
 - PR 45 and draft PR 46 remain held and untouched.
@@ -141,8 +141,18 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 529 | SUN-DIET-VESS-MERGE-01 | Decision 25: `vess_signal` and `vess_cost` become one screen; `vess_cost` resumes there. Rebased by the lead onto the split save code and verify. Scene count 229. |
 | 577 | SUN-CREW-BOARD-LANDSCAPE-01 | On a phone held sideways with 9 crew, the board's facts (condition, trust, romance) show for every pick (0/9 before). After keyboard Back to crew, the focused chip shows in full (Muse's fix). Portrait and desktop unchanged. |
 | 590 | SUN-RULINGS-2026-11-25B | Records Manraj's second 2026-11-25 ruling ("Go with your recommendations keep building!!"): every pending item that carried a lead recommendation is ruled as recommended (decision 35). ROADMAP records decisions 26 and 27. |
+| 581–606 | Wave 2 and the pending-doc fixes | Landed 2026-11-25 and 26, one PR each: #581 and #582 (cleanup), #583 (text size and spacing), #584 (the ship remembers), #585 (Gallery), #586 (Memory board), #587 (art rulings), #588 (consent wording), #589 (canon fixes), #591 (honesty lines), #592 and #597 and #599 and #602 and #606 (promise tests and lines), #593 (watch exit), #594 (Saved runs), #595 (Sela's offer), #598 (Menu sheet), #600 (OpenDyslexic), #601 (crew mark words), #603 (second-tab guard), #604 (New run slot), #605 (save version guard), #596 (backlog recorder, no view yet). |
+| 607 | SUN-BLOCKED-STORAGE-01 | When the browser can't save, the game now starts and plays unsaved and says so, instead of refusing to begin. Saved runs is read-only or off. |
 | 610 | SUN-MEDBAY-EMPTY-01 | The original empty treatment bay is back as `medbay_dim_empty.jpg`. Medbay scenes use it instead of a corridor when Lena or Jiro is dead or not aboard. `medbay_dim.jpg` is unchanged. |
-| this PR | SUN-STORY-CALLS-01 | The seven open story questions (decision 37). |
+| 611 | SUN-STORY-CALLS-01 | The seven open story questions (decision 37). |
+| 608 | SUN-DELETE-SLOT-01 | A saved run can be deleted from Saved runs, after a confirm. Another tab playing it is told and does not write it back by itself. Delete is off while saving is off. |
+| 612 | SUN-CALLSIGN-SLOT-LEAK-01 | Loading a run without a Commander name no longer keeps the last run's callsign, seal and oath, or saves them into that slot. |
+| 613 | SUN-TITLE-MIDSAVE-01 | With two tabs open, the title no longer says a good save can't be read while the other tab is part way through saving. |
+| 615 | SUN-VERIFY-SHALLOW-HINT-01 | `verify.mjs` names a shallow clone as the reason it fails and says to run `git fetch --unshallow`. This PR also brings this page up to date. |
+| 614 | SUN-BACKLOG-VIEW-01 | Wave 2, L-062: the Menu has a Backlog button. It opens every kept screen the player has left this run, with the replies and "Your order" under each. Read-only. |
+| this PR | SUN-LANDFALL-ROUTE-01 | Landfall is played, not only read: five new screens between the last hold order and the ending (the pass, the ground, the last night, the hour with a partner, the hatch), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 234. |
+| this PR | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
+| this PR | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 | this PR | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
 
 ## Open
@@ -245,6 +255,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 35. **Every recommendation in the pending doc: RULED 2026-11-25.** After the night's first report Manraj wrote "Go with your recommendations keep building!!" (verbatim, with the lead's reading and the full item table, in the project doc `claude/decisions/2026-11-25.md`). Every item in `claude/decisions/pending-2026-11-13.md` that carried a lead recommendation is ruled as recommended: decision 27 (promise payoffs, Hex's four answers), decision 28 (session `013z2UzK5…` is the lead; the cleanup chat keeps its lane), decision 30 (`lead_prompt` rewired), decision 26 (no; #557 stays unmerged), decision 25 (#529 landed), decision 33 (Vess's corridor picture stays uncovered; no phone in-run filter toggle), the canon fixes (Tomas chaplain and grower, Jiro at the hatch, Amara's boarding, Sela's offer private, Mira's weld holds), the consent wording (explicit yes from Amara and Tomas, Lena plain, Mira's line death counts as an order), the honesty lines and the art rulings. Items with no recommendation stay open: 8, 14, 35, 36, 38, 39, 40, and the repeated corridor plate.
 36. **Two calls: RULED 2026-11-25.** Manraj answered "1 swap 2 keep" (recorded in the project doc `claude/decisions/2026-11-25.md`). (1) `lead_prompt` takes `images/observation_bridge_alt_2.jpg`, the audited empty damaged blister, instead of the empty wreck, because `lead_together` resolves to the wreck on fresh-run state and the same plate showed twice in a row in 66 of 200 runs (Muse on #587). (2) Pending item 23: the public repair hour after `debt_notice` stays offered on the later return; Hex measured it as bounded and rare (a second offer in 13.4% of random runs, never under cheapest or priciest; gating it changes 5 of 2,000 endings), report in the project doc `claude/hex/2026-11-26-repair-hour.md`.
 37. **The seven open story questions: CALLED BY CLAUDE 2026-12-22, under Manraj's "2 yes".** He let Claude make the calls he had not ruled on, each listed so he can reverse it. Item numbers are from `claude/decisions/pending-2026-11-13.md`. "3 yes" the same day approved the empty treatment bay (#610).
+38. **Wave 3's story work: OPENED by Manraj 2026-12-22, ahead of the outside playtest.** Asked "Open Wave 3's story work now, before outside players have tested?", the answer was "Yes, open the story part now". It covers the Landfall and Yellow Circle routes (L-051) only. The choice counter (L-053) and chapter start (L-055) still wait for gate 2, and gate 2 is still owed. Recorded in ROADMAP §14A, 0.39.
    - **8, unknown faces:** the man in `transmission.jpg` and `bulkhead.jpg` is Elias; neither shows once he is dead (#610). Reverse: drop the two `PLATE_FACES` lines.
    - **14, one timeline:** days count from the breach. Tomas's "day forty-one" is now "day six"; Jiro's nineteen days stand; the window is day 181 to 184 on the same count and replaces the first sweep's fourteen months once Jiro posts it; Vess's eleven months began before the ship had a crew. Full reasoning: `VOYAGE_CHRONOLOGY.md` §1A. Reverse: the lines in `scenes-12.js`, `scenes-15.js`, `scenes-16.js`, `scenes-26.js` and `engine.js`.
    - **35, one affordable choice at low Cohesion:** intended pressure, no change. In 180 seeded random runs it was 44 of 17,698 screens, and none of those forced choices killed anyone on the spot. Every such screen still shows why the others are closed.
@@ -280,11 +291,11 @@ L-020 through L-024 remain ruled.
 
 ## Blockers
 
-- `NO-PUBLISH / NOT_CERTIFIED` remains controlling. No release artifact or deployment is authorized.
+- `NO-PUBLISH / NOT_CERTIFIED` remains controlling. No release artifact, tag or certification is authorized. The Netlify site is updated under Manraj's 2026-12-22 go (above).
 - The lead cannot close PRs or delete remote branches through the API in this session. Pushing a branch deletion works.
 
 ## Next action
 
-**Lead:** land tonight's ticket PRs as their reads come back (Wave 2 lines, promise payoffs, canon, consent, honesty and art); then the endings move (#580) is redone on the new tip; turn the 2026-11-23 playtest notes into one-PR tickets once Manraj says he is done giving feedback; send a playtest build once the batch is in. **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
+**Lead:** close the lane out to `main` (approved 2026-12-22) and have the live site brought up to it; then the development plan's features, starting with the backlog view; redo the endings move (#580) after the ending edits; close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297). **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
 
 <!-- STATUS_COMPLETE -->
