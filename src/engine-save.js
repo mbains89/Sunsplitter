@@ -920,7 +920,21 @@ function isSaveStorageKey(key) {
   return false;
 }
 
+// SUN-TITLE-MIDSAVE-01: true while the title repaints because another tab wrote. That tab may be part
+// way through a save, when the slot reads as unreadable although its live save is sound (the new save
+// still matches staging, or its backup went between two reads here).
+let repaintingForOtherTab = false;
+function slotMidSaveElsewhere(slot) {
+  if (!repaintingForOtherTab) return false;
+  try { return validRawSnapshot(localStorage.getItem(saveSlotKeys(slot).live)); } catch (e) { return false; }
+}
+
 function handleSaveStorageEvent(event) {
+  repaintingForOtherTab = true;
+  try { return followSaveStorageEvent(event); } finally { repaintingForOtherTab = false; }
+}
+
+function followSaveStorageEvent(event) {
   if (!event) return;
   try {
     if (event.storageArea && event.storageArea !== localStorage) return;
@@ -1484,7 +1498,9 @@ function refreshTitleResumeUI() {
       try { isUnreadable = !!unreadableSaveRaw(slot); } catch (e) { isUnreadable = false; }
     }
     if (isReadable) readable.push(slot);
-    if (isUnreadable) unreadable.push(slot);
+    // The other tab's save ends with another write, and so another repaint; saying "can't be read" now
+    // would stick after the slot reads again, over whatever the title was saying.
+    if (isUnreadable && !slotMidSaveElsewhere(slot)) unreadable.push(slot);
   }
   if (resumeBtn) {
     if (has) resumeBtn.classList.remove("hidden");
