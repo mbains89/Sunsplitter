@@ -154,7 +154,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 618 | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
 | 619 | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 | 620 | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
-| this PR | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. |
+| this PR | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
 
 ## Open
 

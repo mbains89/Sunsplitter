@@ -1552,8 +1552,9 @@ body::before {
   text-align: left;
   overflow-wrap: anywhere;
 }
-/* Narrow phones: the unreadable-slot line runs to three lines, so hold three. */
-@media (max-width: 380px) {
+/* Phones: the unreadable-slot line can run to three lines (at 390px it depends on the system font,
+   found by SUN-CI-BROWSER-01), so hold three. */
+@media (max-width: 480px) {
   #title-screen #new-run-confirm .new-run-confirm-chip {
     min-height: 4.05em;
   }
