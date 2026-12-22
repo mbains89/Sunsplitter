@@ -149,6 +149,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 612 | SUN-CALLSIGN-SLOT-LEAK-01 | Loading a run without a Commander name no longer keeps the last run's callsign, seal and oath, or saves them into that slot. |
 | 613 | SUN-TITLE-MIDSAVE-01 | With two tabs open, the title no longer says a good save can't be read while the other tab is part way through saving. |
 | 615 | SUN-VERIFY-SHALLOW-HINT-01 | `verify.mjs` names a shallow clone as the reason it fails and says to run `git fetch --unshallow`. This PR also brings this page up to date. |
+| 614 | SUN-BACKLOG-VIEW-01 | Wave 2, L-062: the Menu has a Backlog button. It opens every kept screen the player has left this run, with the replies and "Your order" under each. Read-only. |
 
 ## Open
 

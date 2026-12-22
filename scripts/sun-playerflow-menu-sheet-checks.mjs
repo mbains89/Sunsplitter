@@ -44,7 +44,8 @@ function elementMarkup(id) {
   return null;
 }
 
-const SHEET_STOPS = ["menu-close", "menu-save", "menu-load", "menu-return-title", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs"];
+// The Menu view's controls. "Back to Menu" shows only in the Backlog view (sun-playerflow-backlog-view-checks).
+const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-save", "menu-load", "menu-return-title", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs"];
 
 // ---------- A. markup ----------
 function markupChecks(errors) {
@@ -64,7 +65,8 @@ function markupChecks(errors) {
   if (HTML.indexOf('id="menu-sheet"') < HTML.indexOf('id="crew-sheet"')) errors.push("A: #menu-sheet goes after #crew-sheet (design §4)");
   const sheet = elementMarkup("menu-sheet") || "";
   const stops = [...sheet.matchAll(/<button\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
-  if (stops.join(",") !== SHEET_STOPS.join(",")) errors.push(`A: the sheet's controls are ${stops.join(",")}; expected ${SHEET_STOPS.join(",")}`);
+  const wantStops = ["backlog-back", ...SHEET_STOPS];
+  if (stops.join(",") !== wantStops.join(",")) errors.push(`A: the sheet's controls are ${stops.join(",")}; expected ${wantStops.join(",")}`);
   const handlers = { "menu-close": "closeMenuSheet()", "menu-save": "menuSaveGame()", "menu-load": "menuLoadGame()", "menu-return-title": "menuReturnToTitle()",
     "menu-text-pace": "menuSheetSetting('pace')", "menu-text-size": "menuSheetSetting('size')", "menu-line-spacing": "menuSheetSetting('spacing')", "menu-reading-font": "menuSheetSetting('font')", "menu-show-costs": "menuSheetSetting('costs')" };
   for (const [id, fn] of Object.entries(handlers)) {
@@ -72,9 +74,6 @@ function markupChecks(errors) {
     if (!tag.includes('type="button"') || !tag.includes(`onclick="${fn}"`)) errors.push(`A: #${id} must be a native button calling ${fn}`);
   }
   if (!/<button id="menu-close"[^>]*>Back to the scene<\/button>/.test(sheet)) errors.push("A: the sheet's Back reads \"Back to the scene\"");
-  if (!/<div id="menu-backlog" class="menu-group hidden"><\/div>/.test(sheet)) errors.push("A: the empty, marked place for the Backlog (T5) is missing or not empty");
-  if (!/SUN-BACKLOG-VIEW-01/.test(sheet)) errors.push("A: the Backlog's place must name SUN-BACKLOG-VIEW-01");
-  if (/backlog-list|backlog-entry/.test(sheet)) errors.push("A: T2 builds no backlog");
   const links = [...HTML.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
   if (links.indexOf("css/menu-sheet.css") < 0 || links.indexOf("css/menu-sheet.css") > links.indexOf("css/reader-settings.css")) errors.push("A: css/menu-sheet.css must be linked, before css/reader-settings.css (which stays last)");
   const scripts = [...HTML.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
