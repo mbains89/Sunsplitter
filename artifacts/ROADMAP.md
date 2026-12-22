@@ -143,6 +143,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The tooling reads the engine as `src/engine.js` plus any `src/engine-<part>.js` that `index.html` loads: the headless harness, the checks that read engine text, and the repo guards. Part files take that name.
   - This is the separate approval the §16 register named, and it covers `src/engine.js` only. A split of `src/state.js` stays deferred until after 1.0 or a separate approval.
 - No combat loop, mining, inventory, crafting, quest log, skill tree, visible gameplay dashboard, or new management system.
+- **L-061 (2026-12-22), hub return key:** one per-run flag, `hub_elias_hour`, is written when the player takes Elias's hour from the post-vault corridor. Only that corridor's text reads it, so its first-visit paragraph prints once a run. His hour stays offered from the first visit. No counter, no meter.
 - New state keys require a recorded lock and same-change registry/schema coverage. Never invent keys speculatively.
 - Every changed scene declares live preconditions, exhaustive writes, death exposure, dead-speech/appearance checks, and image status.
 
@@ -664,7 +665,7 @@ Rules that bind every wave:
 2. **Anonymous choice statistics (L-053).** After a run, counts such as how many commanders vented the tank: counts only, no identity, a serverless function on the existing host, and a privacy note in the game. The game plays the same with it down.
 3. **Chapter start after a finished run (L-055).** Once a run has ended, the title offers a start from Act 2 or Act 3 using that run's state at the act boundary.
 
-**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051.
+**Entry:** gate 2 passed; the canon ruling for Story growth II is L-051. On 2026-12-22 Manraj opened workstream 1 (Story growth II) ahead of gate 2. Workstreams 2 and 3 still wait for it, and gate 2 itself is still owed.
 **Exit (gate 3):** both widened routes reachable in coverage; stats endpoint live and failing closed; chapter start verified by playerflow checks; Manraj plays both routes.
 
 ### 0.40 — Wave 4: Presentation

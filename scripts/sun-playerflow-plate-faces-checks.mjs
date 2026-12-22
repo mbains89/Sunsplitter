@@ -60,7 +60,8 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   const PINNED_FALLBACKS = {
     "images/observation.jpg": "images/art_r2_observation_wreck.jpg",
-    "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg"
+    "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
+    "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg"
   };
   for (const [plate, fallback] of Object.entries(PINNED_FALLBACKS)) {
     if (PLATE_FACE_FALLBACK[plate] !== fallback) fallbackErrors.push(plate + " does not fall back to " + fallback);
@@ -74,7 +75,9 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/custody_severed.jpg": ["mira"],
     "images/mira_thermal_cut.jpg": ["mira"],
     "images/medical_bay.jpg": ["lena", "elias", "rourke"],
-    "images/lena.jpg": ["lena"]
+    "images/lena.jpg": ["lena"],
+    "images/transmission.jpg": ["elias"],
+    "images/bulkhead.jpg": ["elias"]
   };
   for (const [plate, faces] of Object.entries(AUDIT_FACES)) {
     if (JSON.stringify(PLATE_FACES[plate]) !== JSON.stringify(faces)) fallbackErrors.push(plate + " face roster is not " + faces.join(","));
@@ -94,6 +97,17 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in crisis.jpg, so her death leaves the plate up.
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
   if (resolveSceneImage("crisis", scenes.crisis) !== "images/crisis.jpg") fallbackErrors.push("crisis without Sela no longer shows crisis.jpg");
+  // SUN-MEDBAY-EMPTY-01: the treatment bay is empty, not a corridor, when Lena or Jiro is not there.
+  resetRunState(); state.recovered.tomas = true;
+  if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act2_tether_manifest before Jiro's recovery did not use the empty treatment bay");
+  resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
+  if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_clock with Lena and Jiro aboard lost medbay_dim.jpg");
+  state.dead.push("jiro");
+  if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act3_lethal_lena_clock without Jiro did not use the empty treatment bay");
+  resetRunState();
+  if (resolveSceneImage("transmission", scenes.transmission) !== "images/transmission.jpg") fallbackErrors.push("transmission with Elias alive lost its plate");
+  state.dead.push("elias");
+  if (resolveSceneImage("transmission", scenes.transmission) === "images/transmission.jpg") fallbackErrors.push("transmission still shows a dead Elias");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("lena");
   if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
   resetRunState(); state.recovered.jiro = state.recovered.vess = true;

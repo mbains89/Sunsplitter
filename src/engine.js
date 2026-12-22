@@ -181,7 +181,11 @@ function hasAcknowledgedTone() {
 function acknowledgeTone() {
   try {
     localStorage.setItem(TONE_ACK_KEY, "1");
-  } catch (e) { /* private mode — still proceed */ }
+  } catch (e) {
+    // Private mode: still proceed. The browser refused a one-character write, so it will not keep a
+    // save either; the title says saving is off (SUN-BLOCKED-STORAGE-01).
+    noteSaveStorageRefused();
+  }
   showTitleScreen();
 }
 
@@ -482,14 +486,23 @@ function beginFreshCampaign(opts) {
   resetRunState();
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
-  if (opts.persist && !persistSave({ silent: true, retireLegacy: true, slot, newRun: true })) {
+  // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
+  // and writes nothing (newRunPlaysUnsaved). Any other failed first write keeps the current run.
+  if (opts.persist && !persistSave({ silent: true, retireLegacy: true, slot, newRun: true }) && !newRunPlaysUnsaved()) {
     replaceRunState(previousState);
     loadedGameVersion = previousGameVersion;
     preserveCompletedSlotUntilChoice = previousSlotGuard;
     if (previousBacklog && typeof backlogRestore === "function") backlogRestore(previousBacklog);
+    // SUN-BLOCKED-STORAGE-01: a read that failed once and works again is not saving off; the line
+    // persistSave posted for it gives way to the ordinary failure line.
+    if (!savingIsOff() && savingOffNoticeShown()) reportSaveWriteFailure(true, false);
     return false;
   }
-  if (opts.persist) {
+  const unsaved = savingIsOff();
+  // An unsaved run stays unsaved: if storage comes back mid-run, its autosave must not write this
+  // run over an older run in the slot.
+  if (unsaved) noteSaveStorageRefused();
+  if (opts.persist && !unsaved) {
     activeSaveSlot = slot;
     writeCurrentSlotPointer(slot);
   }
@@ -501,6 +514,10 @@ function beginFreshCampaign(opts) {
   showScreen("game");
   renderStatus();
   showScene("wake");
+  if (unsaved) {
+    updateMetaSaveHint();
+    showSavingOffNotice();
+  }
   return true;
 }
 
@@ -1913,7 +1930,7 @@ function buildStillBurningText(crisis, shape, final, planet) {
   else if (shape === "living") text += byVault ? `At the vault fault you chose the breathing. The embryo counts are wounded. The room is not.\n\n` : `You leaned toward the breathing. The embryo counts are wounded. The room is not.\n\n`;
   else text += `You refused to let either side of the argument own the ship completely.\n\n`;
   if (final === "hold") {
-    text += state.flags.course_briefed
+    text += state.flags.course_briefed || state.flags.position_certain
       ? `The course remains locked on the rogue planet. Verified corridor: day 181 through day 184. One pass.\n\n`
       : `The course remains locked on the rogue planet. Fourteen months. No guarantee.\n\n`;
   }
@@ -2286,7 +2303,11 @@ const PLATE_FACES = {
   "images/custody_severed.jpg": ["mira"],
   "images/mira_thermal_cut.jpg": ["mira"],
   "images/medical_bay.jpg": ["lena", "elias", "rourke"],
-  "images/lena.jpg": ["lena"]
+  "images/lena.jpg": ["lena"],
+  // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
+  // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
+  "images/transmission.jpg": ["elias"],
+  "images/bulkhead.jpg": ["elias"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
@@ -2319,7 +2340,10 @@ const PLATE_FACE_FALLBACK = {
   "images/berths_manifest.jpg": "images/art_r2_empty_berths.jpg",
   // SUN-PLATE-FACES-07
   "images/observation.jpg": "images/art_r2_observation_wreck.jpg",
-  "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg"
+  "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
+  // SUN-MEDBAY-EMPTY-01 (Manraj, 2026-12-22): the v0.27.2 treatment bay (medbay_dim.jpg at f667962),
+  // empty beds and one faceless distant silhouette. medbay_dim.jpg itself is unchanged.
+  "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
