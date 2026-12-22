@@ -967,11 +967,17 @@ function isSaveStorageKey(key) {
 
 // SUN-TITLE-MIDSAVE-01: true while the title repaints because another tab wrote. That tab may be part
 // way through a save, when the slot reads as unreadable although its live save is sound (the new save
-// still matches staging, or its backup went between two reads here).
+// still matches staging, or its backup went between two reads here), or about to be replaced: a sound
+// save in staging while live still holds bytes this version can't read (SUN-TITLE-MIDSAVE-02).
 let repaintingForOtherTab = false;
 function slotMidSaveElsewhere(slot) {
   if (!repaintingForOtherTab) return false;
-  try { return validRawSnapshot(localStorage.getItem(saveSlotKeys(slot).live)); } catch (e) { return false; }
+  try {
+    const keys = saveSlotKeys(slot);
+    return validRawSnapshot(localStorage.getItem(keys.live)) || validRawSnapshot(localStorage.getItem(keys.staging));
+  } catch (e) {
+    return false;
+  }
 }
 
 function handleSaveStorageEvent(event) {
