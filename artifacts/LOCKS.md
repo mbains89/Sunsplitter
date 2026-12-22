@@ -142,7 +142,7 @@ On 2026-12-22 Claude asked Manraj whether it could make the calls he had not rul
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-061 | LOCKED | Hub return key: one per-run flag, `hub_elias_hour`, written by the post-vault corridor's offer of Elias's hour and read only by that corridor's text. Narrower than the visit counter first proposed | ROADMAP §2 architecture | 2026-12-22 | Claude, delegated by Manraj | `PENDING_SHA` |
+| L-061 | LOCKED | Hub return key: one per-run flag, `hub_elias_hour`, written by the post-vault corridor's offer of Elias's hour and read only by that corridor's text. Narrower than the visit counter first proposed | ROADMAP §2 architecture | 2026-12-22 | Claude, delegated by Manraj | `b78cccb865196b1f556d1d05c6d3f4d4e09dd429` |
 
 ## Held, deferred, rejected, and limited
 
