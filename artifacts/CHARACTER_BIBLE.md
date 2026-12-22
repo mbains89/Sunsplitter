@@ -50,6 +50,8 @@ Tone: grimdark × cyberpunk. Humor is dry, black, procedural, or deadpan — nev
 
 **Analogues.** The Operative (Serenity — calm ownership of necessity, but Elias serves named people). Joel (TLOU — violence organized around attachment; Elias states truth flatly). Batou (GitS — heavy hands, hidden tenderness as vigilance).
 
+**Past (canon, 2026-12-22).** Corporate security, then selection security on the pad side: he checked names against berth lists before the cascade. That is how he holds the Commander's ground-side file. He gives it up only when asked (`bond_elias`), in one answer; the crew board says only "ex-corporate security".
+
 **Voice rules.** Short sentences. Concrete nouns, numbers, time. No adverbs. Never explains himself twice. Never "I'm sorry" about a necessary act. Addresses Commander as "Commander" always, especially when cold. Dead: by what they no longer cover ("That was Reyes's corridor. It's mine now.").
 
 **Sample lines.**

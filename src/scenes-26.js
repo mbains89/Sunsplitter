@@ -92,9 +92,10 @@ registerScenes({
     ]
   },
   reckon_truth: {
-    // SUN-STILL-BURNING-CORRIDOR-01 / PX6-F02: pay course_briefed; keep months line otherwise.
+    // SUN-STILL-BURNING-CORRIDOR-01 / PX6-F02: cite the corridor once Jiro has posted it.
+    // SUN-STORY-CALLS-01: his public briefing posts it (position_certain); the months line is for runs without a fix.
     get text() {
-      const destination = state.flags.course_briefed
+      const destination = state.flags.course_briefed || state.flags.position_certain
         ? `The rogue planet may have water under the ice. It may have nothing. The verified corridor is day 181 through day 184, one pass. That is still a long time for a damaged ship and a small group of people who have already begun to break.`
         : `The rogue planet may have water under the ice. It may have nothing. Fourteen months is a long time for a damaged ship and a small group of people who have already begun to break.`;
       return `You tell them the truth you have been carrying.\n\n${destination}\n\nYou ask what they still want from the time that remains.\n\nThe answers are not unified. Some want the planet. Some want speed. Some want comfort. Some want a final transmission aimed at nothing in particular.\n\nYou listen. Then you decide.`;
