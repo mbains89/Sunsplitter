@@ -535,7 +535,11 @@ function startGame() {
 function playAgain() {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
-  if (beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) showCinematic("intro");
+  // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
+  const { commanderCallsign, commanderSeal, commanderOath } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return;
+  if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
+  showCinematic("intro");
 }
 
 function showTitleScreen() {

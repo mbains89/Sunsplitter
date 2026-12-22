@@ -143,6 +143,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 590 | SUN-RULINGS-2026-11-25B | Records Manraj's second 2026-11-25 ruling ("Go with your recommendations keep building!!"): every pending item that carried a lead recommendation is ruled as recommended (decision 35). ROADMAP records decisions 26 and 27. |
 | 610 | SUN-MEDBAY-EMPTY-01 | The original empty treatment bay is back as `medbay_dim_empty.jpg`. Medbay scenes use it instead of a corridor when Lena or Jiro is dead or not aboard. `medbay_dim.jpg` is unchanged. |
 | this PR | SUN-STORY-CALLS-01 | The seven open story questions (decision 37). |
+| this PR | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 
 ## Open
 
