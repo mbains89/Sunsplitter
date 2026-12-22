@@ -26,7 +26,7 @@ registerScenes({
       else if (state.flags.vault_voice === "on") t += ` Vault voice left running.`;
       else if (state.flags.vault_voice === "restricted") t += ` Vault voice restricted.`;
       if (state.flags.sela_attention === "present") t += ` You sat with Sela's ritual.`;
-      else if (state.flags.sela_attention === "ignored") t += ` You walked past Sela's ritual.`;
+      else if (state.flags.sela_attention === "ignored") t += ` You told Sela the ship runs on numbers, not pigment.`;
       if (state.flags.rourke === "stopped") t += ` Rourke was ordered cut.`;
       else if (state.flags.rourke === "stayed") t += ` You stayed with Rourke.`;
       else if (state.flags.rourke === "tried") t += ` You spent supplies on Rourke.`;
