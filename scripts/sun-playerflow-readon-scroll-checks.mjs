@@ -10,7 +10,8 @@
 //   C. resume, instant mode and Show all do not scroll; keyboard read-on scrolls like a tap;
 //   D. source pins: the engine scrolls #main, not the sticky bar;
 //   E. a plate that grows back while a Read on lands (a new scene's plate expanding from minimized)
-//      shrinks #main; for a short time after the tap a resize brings the paragraph back into view.
+//      shrinks #main; for a short time after the tap a resize brings the paragraph back into view;
+//   F. the last Read on from the keyboard: the focused first choice does not push the paragraph's top off.
 // A real-browser hand run covers the same ground: `node scripts/sun-browser-bot.mjs --viewport iphone13
 // --input touch` fails with READON_BLIND when a tap reveals text the reader cannot see.
 import { dirname, resolve } from "node:path";
@@ -204,6 +205,39 @@ export function sunPlayerflowReadonScrollChecks() {
     check(!r.showAll.pending && r.showAll.scrolls === 0 && !r.showAll.moved, `C: Show all moved the reader's place: ${JSON.stringify(r.showAll)}`);
     check(r.keys.length >= 5 && r.keys.every(Boolean), `C: Space/Enter in the passage left a paragraph out of view: ${JSON.stringify(r.keys)}`);
     check(r.controlKey.length >= 5 && r.controlKey.every(Boolean), `C: Enter on Read on left a paragraph out of view: ${JSON.stringify(r.controlKey)}`);
+  }
+
+  // F. SUN-READON-KEY-SCROLL-01: Enter on the last Read on focuses the first choice, and the browser
+  // centres what it focuses. The last paragraph must still show in full when both fit; when they do
+  // not, the focused choice stays on screen.
+  for (const layout of LAYOUTS.slice(0, 2)) {
+    const runtime = loadGame(ROOT);
+    runtime.evaluate(`${INSTALL_LAYOUT}(${JSON.stringify(layout)})`);
+    const r = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+      const out = { fits: 0, tight: 0, cut: [], lost: [] };
+      const main = document.getElementById("main");
+      const proto = Object.getPrototypeOf(main), plain = proto.focus;
+      proto.focus = function () {
+        plain.call(this);
+        if (!gameplayChoiceButtons().includes(this)) return;
+        const box = document.querySelector("#choices:not(.reveal-pending) button").getBoundingClientRect();
+        main.scrollTop = Math.max(0, Math.min(main.scrollHeight - __cfg.mainH, main.scrollTop + (box.top + box.bottom) / 2 - __cfg.mainTop - __cfg.mainH / 2));
+      };
+      for (const id of Object.keys(scenes)) {
+        __fresh();
+        try { showScene(id); } catch (e) { continue; }
+        if (!sceneReveal || state.scene !== id) continue;
+        for (let i = 0; i < 60 && sceneReveal; i++) readOnFromControl({ detail: 0 });
+        const c = __choice();
+        if (!c.shown) continue;
+        if (c.fits) { out.fits++; if (!__seen().ok || !c.inView) out.cut.push(id); }
+        else { out.tight++; if (!c.inView) out.lost.push(id); }
+      }
+      return out;
+    })())`));
+    check(r.fits >= 50, `F ${layout.name}: only ${r.fits} scenes fit the last paragraph and first choice; the layout model is off`);
+    check(r.cut.length === 0, `F ${layout.name}: by keyboard, the last paragraph or the first choice was cut in ${r.cut.length} of ${r.fits} scenes where both fit: ${r.cut.slice(0, 6).join(", ")}`);
+    check(r.lost.length === 0, `F ${layout.name}: by keyboard, the focused choice was off screen in ${r.lost.length} of ${r.tight} scenes: ${r.lost.slice(0, 6).join(", ")}`);
   }
 
   // D. Source pins.

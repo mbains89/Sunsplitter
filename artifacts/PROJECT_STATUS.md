@@ -154,7 +154,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 618 | SUN-YELLOW-CIRCLE-ROUTE-01 | The Yellow Circle is played, not only read: six new screens of ordinary life after the last order (the count, the brush, the table, the evening, the hour with a partner, the log), and an ending that cites those orders. Runs that end elsewhere never see them. Scene count 240. |
 | 619 | SUN-PLAY-AGAIN-NAME-01 | Play Again keeps the finished run's callsign, seal and oath, so the replay is not nameless. |
 | 620 | SUN-SELA-RECAP-01 | `reckon_summary` says what the player told Sela, instead of "You walked past Sela's ritual", which never happened in a run that answered her. |
-| this PR | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
+| 621 | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
+| this PR | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
 
 ## Open
 
@@ -168,7 +169,6 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
   - `arc_living_4` promises an unwired "double cycle" option (decision 22).
   - Flags written but never read: `embryo_ceiling`, `leadership_style`, `vault_face`, `busDowngraded`, `reaction_mass_spent`.
   - "You are the Commander." still reads twice in the opening: the title prologue and the intro cinematic replay the same line. Reading it once would need a title or cinematic design change, not a trim (Myth, #538 read).
-  - At 768×1024 (tablet portrait) the plate cover-crops about 40% of the frame.
   - `final_choice`: "Other debts are louder." can render with nothing louder after it; probably unreachable, since `seal_or_food` always sets the Deck 4 flag (Myth, #532 read).
   - The late-hour cap, if Manraj says yes to decision 26.
 - **Engine split (L-043), cleanup lane.** Saves are out (#570). Next, one PR each from the tip after the one before lands: endings (prepared, `src/engine-endings.js`), reveal, scene art. The cleanup chat opens them; the lead reviews and merges, because they touch `src/`. Follow-ups from the lead's 2026-11-24 review:

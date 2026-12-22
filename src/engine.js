@@ -1183,7 +1183,7 @@ function revealScrollTarget(v) {
 // always counts as in view: scrolling it "into view" never moved #main, the plate never minimized,
 // and on a 390x664 phone 221 of 403 taps revealed a paragraph under the bar or below the fold.
 // Scrolling #main past MINIMIZE_AT minimizes the plate as any scroll does, which frees more room.
-function scrollRevealedIntoView(block) {
+function scrollRevealedIntoView(block, keepChoice) {
   const main = document.getElementById("main");
   const controls = document.getElementById("reveal-controls");
   if (!block || !main || typeof block.getBoundingClientRect !== "function" || typeof main.getBoundingClientRect !== "function") return;
@@ -1199,6 +1199,9 @@ function scrollRevealedIntoView(block) {
     // the first one along with the last paragraph when both fit, as the in-flow bar comes along.
     const firstChoice = !pending && typeof document.querySelector === "function" ? document.querySelector("#choices:not(.reveal-pending) button") : null;
     const choiceBox = firstChoice && typeof firstChoice.getClientRects === "function" && firstChoice.getClientRects().length ? firstChoice.getBoundingClientRect() : null;
+    // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
+    // paragraph and it do not both fit.
+    if (keepChoice && choiceBox && choiceBox.bottom - box.top > main.clientHeight) return;
     const target = revealScrollTarget({
       scrollTop: main.scrollTop,
       viewHeight: main.clientHeight,
@@ -1221,17 +1224,17 @@ function scrollRevealedIntoView(block) {
 // brings that paragraph back into view. Resizes after that leave the reader's place alone, and so
 // does any resize after the reader scrolls by hand (touch drag, wheel, scrolling keys).
 const REVEAL_FOLLOW_MS = 700;
-let revealFollow = null; // { block, until } just after a Read on
-function followRevealedBlock(block) {
-  revealFollow = block ? { block, until: Date.now() + REVEAL_FOLLOW_MS } : null;
-  scrollRevealedIntoView(block);
+let revealFollow = null; // { block, keepChoice, until } just after a Read on
+function followRevealedBlock(block, keepChoice) {
+  revealFollow = block ? { block, keepChoice, until: Date.now() + REVEAL_FOLLOW_MS } : null;
+  scrollRevealedIntoView(block, keepChoice);
 }
 function refollowRevealedBlock() {
   const follow = revealFollow;
   if (!follow) return;
   const main = document.getElementById("main");
   if (Date.now() > follow.until || !main || typeof main.contains !== "function" || !main.contains(follow.block)) { revealFollow = null; return; }
-  scrollRevealedIntoView(follow.block);
+  scrollRevealedIntoView(follow.block, follow.keepChoice);
 }
 
 function showRevealBlock(block) {
@@ -1255,9 +1258,9 @@ function advanceSceneReveal(source) {
     return true;
   }
   finishSceneReveal(source);
-  // From a keyboard control, focusing the first choice scrolls it in; otherwise keep the
-  // last paragraph in view with the choices under it.
-  if (source !== "control-key") followRevealedBlock(block);
+  // Keep the last paragraph in view with the choices under it. From a keyboard control, focusing the
+  // first choice has just scrolled that choice in, which could push the paragraph's top off screen.
+  followRevealedBlock(block, source === "control-key");
   return true;
 }
 
