@@ -152,6 +152,12 @@ Manraj was asked whether he wants audio and answered "Yes to audio" in the proje
 |---|---|---|---|---|---|---|
 | L-063 | LOCKED | Audio: eight ambient beds by location and three music cues, made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23 | Manraj | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
 
+The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to him, and built them. He can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-064 | LOCKED | Optional evenings from the post-vault corridor, once each per run, with the existing cast and existing pictures: card night, a shift outside, the Book. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
+
 ## Held, deferred, rejected, and limited
 
 | ID | Disposition | Subject | Authority |
