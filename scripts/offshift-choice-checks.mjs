@@ -27,7 +27,7 @@ export function offshiftChoiceChecks(runtime) {
           // repeated, and the table between them) and comes back to the hub.
           // Tomas's promise is "kept" since SUN-PROMISE-BREATH-01: the walk strips the racks at breath_hub,
           // which keeps it at breath_after. The Off-Shift floor reads only that it is no longer absent.
-          return step === 125 && isAlive("tomas") && !isAlive("sela") &&
+          return step === 131 && isAlive("tomas") && !isAlive("sela") &&
             state.promises.sela === "made" && state.promises.tomas === "kept" &&
             scenes.offshift_tomas.text.includes("He doesn't ask for anything.") &&
             scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take yours and go.";

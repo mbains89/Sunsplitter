@@ -421,6 +421,9 @@ function validImportedSnapshot(data) {
     outside_with: ["none", ...LIVING_CREW_KEYS], outside_weld: ["nine", "four", "lockers"],
     // SUN-THE-BOOK-01 (L-064)
     book: ["run", "closed", "hold", "leave"],
+    // SUN-NIGHT-RADIO-01 (L-064)
+    radio: ["none", "ship", "voices", "blank", "private"], radio_one: ["tick", "hail", "cargo"], radio_two: ["tick", "hail", "cargo"],
+    radio_voices: ["2", "3", "4", "5", "6", "7", "8"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],

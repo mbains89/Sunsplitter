@@ -39,6 +39,8 @@ const VERSION = "0.36";
 //   outside_weld ("nine" | "four" | "lockers"; read by final_choice), outside_cycle (true).
 // L-064, the Book in src/scenes-60.js: book ("run" | "closed" | "hold" | "leave"; also the hub's one-shot gate; read by
 //   final_choice and the endings), book_pin (true). No currency, no tally.
+// L-064, night radio in src/scenes-61.js: radio ("none" | "ship" | "voices" | "blank" | "private"; also the hub's one-shot
+//   gate; read by the endings), radio_one and radio_two ("tick" | "hail" | "cargo"), radio_voices (a count, as text).
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).

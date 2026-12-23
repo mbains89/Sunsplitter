@@ -183,6 +183,7 @@ function buildYellowCircleText(vaultSac) {
   }
   text += `\n\n`;
   text += yellowCircleRouteLines();
+  if (radioEndingLine()) text += `${radioEndingLine()}\n\n`; // SUN-NIGHT-RADIO-01, for the same reason
   if (bookEndingLine()) text += `${bookEndingLine()}\n\n`; // SUN-THE-BOOK-01: this ending skips the footer
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
   if (state.flags.final === "hold") {
@@ -431,6 +432,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) text += `\n\nThe queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`;
   // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet.
+  if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text;

@@ -140,9 +140,9 @@ const PRIVATE_PACKAGE_SHA256 = "47d8d9c9fdea11971e8e62763344ff5308453358d6ada42f
 const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a85ff077d596476274a5c6435654ab11";
 // EXPECTED_SCRIPTS, the exact browser load order that manifestChecks pins, is in scripts/verify/shared.mjs.
 
-// Digest of the sorted scene IDs produced by executing the 60 numbered modules.
+// Digest of the sorted scene IDs produced by executing the 61 numbered modules.
 // Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "a9101e595ccc118011c37b4c3567732e0032023598cd034763351edf0108428c"; // SUN-THE-BOOK-01: 251 ids, the set below plus book_slate, book_pinned, book_bet; SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
+const EXPECTED_SCENE_IDS_SHA256 = "dbfe4dfc6dd8744f3415d9e4d87227cb4ee9818dbe9133d0144f665cd9990d3e"; // SUN-NIGHT-RADIO-01: 257 ids, the set below plus radio_desk, radio_first, radio_second, radio_record, radio_round, radio_private; SUN-THE-BOOK-01: 251 ids, the set below plus book_slate, book_pinned, book_bet; SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 
 function syntaxChecks(scripts) {
   const errors = [];
