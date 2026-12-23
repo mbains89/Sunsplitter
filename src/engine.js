@@ -68,9 +68,11 @@ function renderCinematicFrame(resetScroll = false) {
 function showCinematic(kind) {
   cancelCinematic();
   const intro = kind === "intro";
-  // Reuse the existing prologue or already-resolved ending, never new prose.
+  // SUN-OPENING-01: the title prologue has just been read, so the intro does not replay it. Its three
+  // lines (INTRO_SLIDE_TEXT, src/validate.js) go with its three pictures and end where wake begins.
+  // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
-    ? [1, 2, 3].map(n => document.getElementById(`intro-line-${n}`).textContent.trim())
+    ? INTRO_SLIDE_TEXT.slice()
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   currentCinematic = { kind, frames, index: 0, paused: reduced };

@@ -6,7 +6,7 @@ import { readEngineSource } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const INTRO_SLIDE_ART = [
-  "images/empty_berths.jpg",
+  "images/art_r2_empty_berths.jpg",
   "images/ship_exterior_2.jpg",
   "images/onboarding_background.jpg"
 ];

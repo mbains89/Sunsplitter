@@ -42,7 +42,6 @@ Plan and measurements: the project doc `claude/hex/2026-11-06-d11-run-length.md`
 - **Small tickets.** Landed: the phone-landscape plate (#533), `offshift_jiro`, `time_pass` and the hatch count (#528), the hub resume line (#535), promise deaths once (#537), the `wake` Commander line (#538). Open:
   - the `arc_living_4` "double cycle" sentence (decision 22);
   - five flags written but never read;
-  - "You are the Commander." reads twice (title prologue and cinematic replay; a design change, not a trim);
   - the plate cover-crops about 40% at 768×1024;
   - `final_choice`'s "Other debts are louder." with nothing after it (probably unreachable).
 

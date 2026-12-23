@@ -20,8 +20,9 @@ import { playtestTutorialTopfieldsChecks } from "./playtest-tutorial-topfields-c
 import { playtestAmaraRomanceReproChecks } from "./playtest-amara-romance-repro-checks.mjs";
 import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
 
-// SUN-V035-OPENING-BACKSTORY-01. Opening path may read only the already-in-tree
-// title prologue and onboarding plate. No new invented cascade backstory.
+// SUN-V035-OPENING-BACKSTORY-01. The opening uses the in-tree title prologue and plates and invents
+// no cascade backstory. SUN-OPENING-01: the intro slides no longer replay the prologue; they carry
+// their own three lines (INTRO_SLIDE_TEXT, src/validate.js), pinned here word for word.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -30,13 +31,18 @@ const EXISTING_INTRO_LINES = [
   "The Sunsplitter was a colonization ark — built for thousands. Nine of you cleared the hatch.",
   "You are the Commander. The ship is damaged. The living are already arguing about what to save."
 ];
+const INTRO_SLIDE_TEXT = [
+  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
+  "The docking ring was hit on the way out. The drive is dark. No one has set a course, because no one has said where there is left to go.",
+  "Alarm lights run the length of the corridor. In the medical bay at the end of it, a man is dying on the next table, and you open your eyes."
+];
 const EXISTING_PLATE = "images/onboarding_background.jpg";
 const INTRO_SLIDE_ART = [
-  "images/empty_berths.jpg",
+  "images/art_r2_empty_berths.jpg",
   "images/ship_exterior_2.jpg",
   "images/onboarding_background.jpg"
 ];
-// SUN-CONTINUITY-01: the head count lives in the title prologue and intro slide 2; wake keeps the official story only.
+// SUN-CONTINUITY-01: the head count lives in the title prologue; wake keeps the official story only.
 const EXISTING_WAKE_OFFICIAL = "The official story is that the cascade gave you hours, maybe two days.";
 const PROLOGUE_HEAD_COUNT = "Nine of you cleared the hatch.";
 const INVENTED_OPENING = [
@@ -79,12 +85,11 @@ function sourceErrors() {
   if (!indexSource.includes(`id="intro-line-1"`) || !indexSource.includes(`id="intro-line-2"`) || !indexSource.includes(`id="intro-line-3"`)) {
     errors.push("title prologue intro-line ids missing");
   }
-  if (!engineSource.includes("Reuse the existing prologue or already-resolved ending, never new prose.")) {
-    errors.push("engine no longer documents reuse of existing prologue");
+  if (!engineSource.includes("still reuses the already-resolved ending, never new prose.")) {
+    errors.push("engine no longer documents that the ending cinematic reuses the resolved ending");
   }
-  if (!/intro\s*\n\s*\? \[1, 2, 3\]\.map\(n => document\.getElementById\(`intro-line-\$\{n\}`\)\.textContent\.trim\(\)\)/.test(engineSource)
-    && !engineSource.includes("document.getElementById(`intro-line-${n}`).textContent.trim()")) {
-    errors.push("intro cinematic no longer reads existing intro-line DOM text");
+  if (!/intro\s*\n\s*\? INTRO_SLIDE_TEXT\.slice\(\)/.test(engineSource)) {
+    errors.push("intro cinematic no longer reads INTRO_SLIDE_TEXT");
   }
   if (engineSource.includes('showCinematic("intro")') === false) {
     errors.push("start path no longer shows the existing intro cinematic");
@@ -98,6 +103,12 @@ function sourceErrors() {
       errors.push(`intro cinematic lost in-tree slide plate ${plate}`);
     }
   }
+  for (const line of INTRO_SLIDE_TEXT) {
+    if (!validateSource.includes(JSON.stringify(line))) errors.push(`intro slide line changed or missing: ${JSON.stringify(line)}`);
+  }
+  if (validateSource.includes("You are the Commander.") || EXISTING_INTRO_LINES.some(line => validateSource.includes(line))) {
+    errors.push("the intro slides replay the title prologue");
+  }
   if (EXISTING_INTRO_LINES.some(line => engineSource.includes(line))) {
     errors.push("engine hardcodes opening backstory instead of reading in-tree prologue");
   }
@@ -107,7 +118,7 @@ function sourceErrors() {
   if (!EXISTING_INTRO_LINES[1].includes(PROLOGUE_HEAD_COUNT) || wakeSource.includes(PROLOGUE_HEAD_COUNT)) {
     errors.push("the head count must be read once, in the prologue, not repeated in wake");
   }
-  const openingSurfaces = [indexSource, engineSource.match(/function showCinematic[\s\S]*?\n\}/)?.[0] || ""];
+  const openingSurfaces = [indexSource, INTRO_SLIDE_TEXT.join("\n"), engineSource.match(/function showCinematic[\s\S]*?\n\}/)?.[0] || ""];
   for (const phrase of INVENTED_OPENING) {
     if (openingSurfaces.some(source => source.includes(phrase))) {
       errors.push(`opening surface invents later contested backstory: ${phrase}`);
@@ -116,20 +127,19 @@ function sourceErrors() {
   return errors;
 }
 
-function openingPathErrors(runtime, lines) {
+function openingPathErrors(runtime) {
   const errors = [];
   const check = (label, source) => {
     try { assert.equal(runtime.evaluate(source), true); }
     catch (e) { errors.push(`opening path ${label}: ${e.message}`); }
   };
-  const seeded = JSON.stringify(lines);
-  check("Begin reads existing prologue/plate, not invented frames", `(() => {
+  const seeded = JSON.stringify(INTRO_SLIDE_TEXT);
+  check("Begin shows the three pinned slide lines over their plates", `(() => {
     const lines = ${seeded};
     const invented = ${JSON.stringify(INVENTED_OPENING)};
     const plates = ${JSON.stringify(INTRO_SLIDE_ART)};
     localStorage.clear();
     resetRunState();
-    for (let n = 1; n <= 3; n++) document.getElementById("intro-line-" + n).textContent = lines[n - 1];
     if (!(startGame() || (typeof advancePastCommanderCreate === "function" && advancePastCommanderCreate())) || !currentCinematic || currentCinematic.kind !== "intro") return false;
     if (currentCinematic.frames.length !== 3) return false;
     for (let i = 0; i < 3; i++) {
@@ -148,12 +158,11 @@ function openingPathErrors(runtime, lines) {
     if (invented.some(phrase => String(wake).includes(phrase))) return false;
     return true;
   })()`);
-  check("Play Again intro still reads the same existing prologue", `(() => {
+  check("Play Again intro shows the same three slide lines", `(() => {
     const lines = ${seeded};
     resetRunState();
     state.scene = "ending_check";
     persistSave({ silent: true });
-    for (let n = 1; n <= 3; n++) document.getElementById("intro-line-" + n).textContent = lines[n - 1];
     const plates = ${JSON.stringify(INTRO_SLIDE_ART)};
     playAgain();
     if (!currentCinematic || currentCinematic.kind !== "intro") return false;
@@ -191,6 +200,5 @@ export function openingBackstoryChecks(runtime) {
   errors.push(...playtestAmaraRomanceReproChecks(runtime));
   errors.push(...playtestNewRunChecks(runtime));
   if (errors.length) return errors;
-  const indexSource = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  return openingPathErrors(runtime, parseExistingIntroLines(indexSource));
+  return openingPathErrors(runtime);
 }
