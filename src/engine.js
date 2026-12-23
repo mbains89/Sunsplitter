@@ -1739,10 +1739,11 @@ function resolveSceneImageUngated(id, scene) {
     }
   }
 
-  // Competence / pattern plates: act3_reckoning_pattern.jpg shows Tomas, Lena, Mira and Sela (faces
-  // gated below via PLATE_FACES); without Jiro these scenes use the people-free, text-free bridge.
+  // Competence plate: without Jiro this scene uses the people-free, text-free bridge.
   // SUN-PLATE-FACES-07: observation_bridge.jpg carried baked "HULL INTEGRITY 23%" (ART_RULES rule 4).
-  if (id === "competence_watch" || id === "act3_reckoning_pattern") {
+  // SUN-HIDDEN-PLATES-01: act3_reckoning_pattern left this guard. Its plate shows Tomas, Lena, Mira and
+  // Sela, not Jiro, who is never aboard yet at that scene, so the plate never rendered.
+  if (id === "competence_watch") {
     if (!isAlive("jiro")) {
       return "images/observation_bridge_alt_2.jpg";
     }
@@ -1776,8 +1777,10 @@ function resolveSceneImageUngated(id, scene) {
   // Group / observation_crew family — never show while Tomas or Jiro unrecovered
   // SUN-PLATE-FACES-07: observation.jpg shows Tomas and Elias plus baked crew text, so the guard now
   // uses the people-free ART-R2 observation wreck.
-  if (id === "status" || id === "lead_together" || id === "arc_fork" ||
-      id === "act2_tether_truth" || id === "reckon_truth" || id === "observation_crew") {
+  // SUN-HIDDEN-PLATES-01: lead_together (Elias, Amara) and act2_tether_truth (Tomas, Sela, Mira, Amara,
+  // Elias) left this guard. Their own approved plates do not show whoever is not aboard yet; the face
+  // gate still swaps in this same wreck when anyone they do show is gone.
+  if (id === "status" || id === "arc_fork" || id === "reckon_truth" || id === "observation_crew") {
     if (!isAlive("tomas") || !isAlive("jiro")) {
       return "images/art_r2_observation_wreck.jpg";
     }
@@ -1807,9 +1810,11 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-CORRIDOR-SCENES-04 (Myth ruling): corridor_variant.jpg shows Amara and Jiro, so these
   // scenes may render it only while both are alive and aboard (isAlive is false for unrecovered
   // Jiro). Always-empty scenes can never have both present, so they always use an empty hall.
+  // SUN-HIDDEN-PLATES-01: aftermath_seal(_order, _holds) left this list. They now use their own plates,
+  // which show only Elias, and no longer use corridor_variant.jpg.
   if (["coolant_trade", "seal_or_food", "prom_vent_break"].includes(id)) return "images/corridor_variant_3.jpg";
   if (["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
-      "aftermath_seal", "aftermath_seal_order", "aftermath_seal_holds", "prom_vent", "prom_vent_keep"].includes(id) &&
+      "prom_vent", "prom_vent_keep"].includes(id) &&
       !(isAlive("amara") && isAlive("jiro"))) {
     return "images/corridor_variant_2.jpg";
   }
@@ -1945,7 +1950,11 @@ const PLATE_FACE_FALLBACK = {
   "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
   // SUN-MEDBAY-EMPTY-01 (Manraj, 2026-12-22): the v0.27.2 treatment bay (medbay_dim.jpg at f667962),
   // empty beds and one faceless distant silhouette. medbay_dim.jpg itself is unchanged.
-  "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg"
+  "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg",
+  // SUN-HIDDEN-PLATES-01: the same empty plates these scenes showed before their own plates came back.
+  "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
+  "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
+  "images/act3_reckoning_pattern.jpg": "images/observation_bridge_alt_2.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
