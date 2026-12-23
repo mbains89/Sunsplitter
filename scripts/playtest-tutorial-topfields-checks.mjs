@@ -86,7 +86,7 @@ export function playtestTutorialTopfieldsChecks(runtime) {
         scene: state.scene
       };
       const blocked = afterSkip.scene !== "dying" || !afterSkip.game;
-      resetRunState(); showScene("wake"); makeChoice(scenes.wake.choices[1]);
+      resetRunState(); showScene("wake"); showCinematic("intro"); finishCinematic(); makeChoice(scenes.wake.choices[1]);
       const again = isTutorialOpen();
       return { afterIntro, afterSkip, blocked, clearOnWake, allMoveCohesion, again };
     })()`);

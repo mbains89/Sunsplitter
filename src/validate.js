@@ -460,14 +460,27 @@ function showTutorialOverlay() {
 }
 // SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene. Every
 // choice in wake moves cohesion, which is what the card's first sentence says.
+let tutorialAfterFirstOrder = false;
 (function overlayTutorialTopfields() {
+  if (typeof finishCinematic === "function") {
+    const previousFinish = finishCinematic;
+    finishCinematic = function() {
+      const kind = currentCinematic && currentCinematic.kind;
+      const ok = previousFinish();
+      if (ok && kind === "intro") tutorialAfterFirstOrder = !tutorialSeen();
+      return ok;
+    };
+  }
   if (typeof makeChoice === "function") {
     const previousChoice = makeChoice;
     makeChoice = function(...args) {
-      const first = state.scene === "wake";
+      const first = tutorialAfterFirstOrder && state.scene === "wake";
       const result = previousChoice.apply(this, args);
       const game = document.getElementById("game-screen");
-      if (first && state.scene !== "wake" && !tutorialSeen() && game && !game.classList.contains("hidden")) showTutorialOverlay();
+      if (first && state.scene !== "wake" && game && !game.classList.contains("hidden")) {
+        tutorialAfterFirstOrder = false;
+        showTutorialOverlay();
+      }
       return result;
     };
   }
