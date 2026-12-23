@@ -89,7 +89,7 @@ assert.deepEqual(pinned, { errors: [], two: true, pending: false, none: true, ba
 const exits = run(() => {
   const B = globalThis.__tb, out = [];
   for (const [planet, path] of [["committed", ["You never saw it"]], ["committed", ["Close it."]], ["committed", ["the house", "says I hold"]], ["deferred", ["the house", "says I set the course"]], ["deferred", ["the house", "says I don't"]], ["deferred", ["the house", "Think better"]]]) {
-    B.start({ flags: { planet } }); B.show("book_slate");
+    B.start({ flags: { planet } }); B.show("act3_spine_next"); B.take("rattling behind");
     let free = true, kept = true;
     for (const step of path) { free = free && B.enabled() === B.choices().length; const t = B.text(); kept = kept && B.reload() && B.text().trim() === t.trim(); B.take(step); }
     const flag = state.flags.book, kept2 = B.reload() && state.flags.book === flag;
