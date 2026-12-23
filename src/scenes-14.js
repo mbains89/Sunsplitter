@@ -79,11 +79,19 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
     text: () => {
       let t = `The cut is a one-way decision made of six hours of torch work. Buckled spine doesn't reseal; what opens stays open. `;
       if (isAlive("elias")) {
-        t += `Elias runs the torch himself and doesn't hand it off once.`;
+        t += state.flags.elias_power === "limited"
+          ? `Elias asks for the order, gets it, and then doesn't hand the torch off once.`
+          : `Elias runs the torch himself and doesn't hand it off once.`;
       } else {
         t += `The torch work goes in shifts, and nobody talks over it.`;
       }
       t += `\n\nThe blister opens on stale air and a man surrounded by paper. Printed starcharts, margins black with handwritten fixes — nineteen days of positions run by hand, every four hours, in a place with no one to report them to. Jiro comes out on his own, logs first, then himself, in that order.`;
+      // SUN-SECOND-RUN-01: he comes back to the crew this run still has. Text only.
+      if (state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela")) {
+        t += ` He looks along the corridor at who has come to meet him, and then looks along it again. He gets as far as "Where is" and doesn't pick a name.`;
+      } else if (isAlive("sela")) {
+        t += ` Sela is at the front of the corridor. She holds up nineteen fingers, in two goes. He nods. It is the right number.`;
+      }
       if (state.flags.burn_unverified) {
         t += `\n\nOn the way in he asks for the burn log. He reads it once, top to bottom, at his own pace. "Logged," he says, and nothing else.`;
       }

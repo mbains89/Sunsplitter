@@ -21,7 +21,12 @@ registerScenes({
     text: () => {
       let t;
       if (isAlive("mira")) {
-        t = `Mira has been staring at the attitude log for an hour when she finally says it.
+        // SUN-SECOND-RUN-01: the second repeating signal is heard through what was done with the first.
+        t = `${{
+          chase: `The last time something repeated, you turned the ship for it, and it thinned out to nothing. So Mira sits with the attitude log for an hour before she says it out loud.`,
+          ignore: `The last time something repeated, you logged it and held course. So Mira sits with the attitude log for an hour, until she has something nobody can just log.`,
+          study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
+        }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}
 
 "The ring's been micro-correcting for nineteen days. I logged it as sensor drift. It isn't. Four adjustments, a pause, four more — repeating every six hours to within a second. Drift doesn't keep a schedule. Somebody in the severed blister is flying it by hand."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
@@ -36,10 +41,10 @@ registerScenes({
       }
       t += `\n\nThe blister sheared off with the spine section in the breach. No comms, its own air loop, written off in the first casualty count. Jiro's station.`;
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\n"Jiro." Tomas says the name like it has a hole burned through it. "If that's him, he's been alive out there the whole time you grieved him at half-rations. I'll keep the rest of what I think until he can hear it. He's earned that much and exactly that much."`;
+        t += `\n\n"Jiro." Tomas says the name like it has a hole burned through it. "If that's him, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. I'll keep the rest of what I think until he can hear it. He's earned that much and exactly that much."`;
       }
       if (isAlive("lena")) {
-        t += `\n\n"Nineteen days on a closed air loop," Lena says. "He'll be hypercapnic, dehydrated, and right about everything. Bring him in before the first two finish the job the breach started."`;
+        t += `\n\n"Nineteen days on a closed air loop," Lena says. "${state.flags.crisis === "self" ? "You had four minutes of bad air, and I kept you a day. " : ""}He'll be hypercapnic, dehydrated, and right about everything. Bring him in before the first two finish the job the breach started."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.lena === "made" &&
             (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
@@ -70,15 +75,21 @@ registerScenes({
     text: () => {
       let t = `The geometry is unforgiving. The blister rides a buckled spine section that can't be flown to twice — reaching it takes a correction burn, and the burn spends most of the propellant margin held back for orbital insertion at the end of everything. Arrival stops being a landing and becomes a threading problem.
 
-Worse: the heading has to be committed now, publicly, logged — before Jiro's hand-run data is in anyone's hands. You are betting the insertion margin on numbers you haven't seen.`;
+Worse: the heading has to be committed now, publicly, logged — before Jiro's hand-run data is in anyone's hands. ${state.flags.planet === "committed"
+        ? `You promised this crew a landing. You would be betting it on numbers you haven't seen.`
+        : `You are betting the insertion margin on numbers you haven't seen.`}`;
       if (isAlive("mira")) {
         t += `\n\n"Give me forty minutes," Mira says, "and I turn the blister's last telemetry into a solution with a confidence figure attached. Burn before that and you're steering on eleven-day-old numbers I never checked. I can't put a percentage on that, which is my entire objection."`;
       }
       if (isAlive("elias")) {
-        t += `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
+        t += state.flags.tether_rushed
+          ? `\n\n"You caught the last one fast and paid for it," Elias says. "This time Jiro's air loop is the clock, and we can't read it. Every hour is his."`
+          : state.flags.water_vented
+            ? `\n\n"For the last one we could read the clock," Elias says. "Nine hours. This time the clock is Jiro's air loop, and we can't read it. Every hour is his."`
+            : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
       }
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food will not, and I have counted the mouths at every table on this ship including his."`;
+        t += state.flags.trays_dead ? `\n\nTomas puts it on the record, by your rank, in front of everyone. "Commander, that margin is the difference between setting down in soil and starving in orbit above it. You have already broken one garden to bring a man home. I was the man, so I may say it: the stars will keep, and the food will not, and I have counted the mouths at every table on this ship including his."` : `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food will not, and I have counted the mouths at every table on this ship including his."`;
       }
       return t;
     },

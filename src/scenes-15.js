@@ -40,7 +40,8 @@ registerScenes({
       } else if (state.flags.planet !== "committed") {
         t += `\n\nNobody asks where. The charts answer anyway: one body inside the corridor, a rogue planet, starless, ice over rock. A window is a fact. Going through it is an order, and nobody has given that one.`;
       }
-      t += `\n\nThe room is quiet in a new way. For weeks every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
+      if (state.flags.planet === "committed") t += `\n\nThe room is quiet in a new way. You gave them that world when it was a smudge on a sweep and the date was a guess. Now there is a window three days wide, and three days can be missed.`;
+      else t += `\n\nThe room is quiet in a new way. For weeks every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
       if (isAlive("lena")) {
         t += `\n\nLena breaks it, because of course she does. "He did my math while he was at it. I asked — don't make faces. Ninety to a hundred twenty cycles, and he refused to give me the kind number. First honest prognosis I've had that I didn't write myself."
 
@@ -111,7 +112,10 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   act3_vault_face: {
     image: "images/vault.jpg",
     text: () => {
-      let t = `Third watch. You take the long way back. Two decks up the annex still smells of soil; down here the vault is odorless, and a light is on that shouldn't be.`;
+      let t = `Third watch. You take the long way back. Two decks up the annex still smells of soil; down here the vault is odorless, ${{
+        living: `some of the gauges have stood lower since your order, and a light is on that shouldn't be.`,
+        future: `the gauges have not dropped since your order, and a light is on that shouldn't be.`
+      }[state.flags.vault_sacrifice] || `and a light is on that shouldn't be.`}`;
       if (isAlive("sela")) {
         t += `\n\nSela is sitting with the manifest terminal, reading aloud to a room of frost and steel. She does not stop when you come in. She finishes the entry first.
 
@@ -164,7 +168,10 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
   hold_bolts: {
     image: "images/vault.jpg",
     onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
-    text: `Tomas is torquing the vault's deck bolts. They do not need it. He does it anyway, on a schedule only he keeps.\n\n"I bolted this down myself. Mass margin said the vault or the second printer. The vault does not eat. We do."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody signed that trade, and it was me."`,
+    get text() { return `Tomas is torquing the vault's deck bolts. ${{
+      future: `He does the ones by the hatch twice, now that you have let the corridors go dark for what is in here.`,
+      living: `He does the ones under the dead cylinders as carefully as the rest.`
+    }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. Mass margin said the vault or the second printer. The vault does not eat. We do."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody signed that trade, and it was me."`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
       { text: "You'd sign it again?", next: "act3_spine_next", alive: "tomas",

@@ -15,7 +15,10 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The fragment comes onto the aft collar with no working attitude thrusters of its own, and the pressure equalize makes the whole cylinder complain. The hatch opens on Vess, twenty-two, Dawnbreak's comms officer: a tall, wiry figure in a suit patched by the same hands for six years. Long white-silver hair, still held back out of solo habit. She looks at you too long, then not at all.
+      let t = `The fragment comes onto the aft collar with no working attitude thrusters of its own, and the pressure equalize makes the whole cylinder complain. The hatch opens on Vess, twenty-two, Dawnbreak's comms officer: a tall, wiry figure in a suit patched by the same hands for six years. Long white-silver hair, still held back out of solo habit. ${{
+        living: `Warm air goes past you into the lock, and she stops in it for a second with her eyes shut. Then she looks at you too long, then not at all.`,
+        future: `The corridor behind you is dark, because the vault has the power. She checks it before she checks you. Then she looks at you too long, then not at all.`
+      }[state.flags.vault_sacrifice] || `She looks at you too long, then not at all.`}
 
 "Commander. Your hull ID has been in my night log for eleven months. I said the names of the Dawnbreak dead every night so somebody did. Yours I already knew."
 

@@ -21,23 +21,33 @@ registerScenes({
     text: () => {
       let t = `The contact resolves on the third scope pass: the agri-annex, whole, trailing four kilometers back on nothing but its own dying momentum. The observation strip still glows green. Someone is keeping the grow-lamps fed. The annex roster has one name on it: Brother Tomas, grower. Before the pads he was a hospital chaplain.
 
-Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has been falling while nobody was looking back.`;
+${{
+        // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
+        future: `Four kilometers. You have just darkened the corridors for people who have not been born. There is a man under that green light who has.`,
+        living: `Four kilometers. You have just spent the vault to keep everyone aboard warm, and all that time there was one more, back there, keeping his own lamps lit.`
+      }[state.flags.vault_sacrifice] || `Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has been falling while nobody was looking back.`}`;
       if (isAlive("mira")) {
         t += `\n\nMira reads the drift twice before she says it out loud. "Relative velocity is decaying — eleven meters a second and widening. In nine hours it starts to tumble, and nothing catches a tumble. We can match it by venting reserve water as reaction mass. Eleven hundred liters. That's the number. It doesn't get smaller by waiting."`;
       } else {
         t += `\n\nThe drift solution comes off the boards the same way either way: nine hours until the annex starts to tumble. Matching it means venting eleven hundred liters of reserve water as reaction mass. The number does not get smaller by waiting.`;
       }
       if (isAlive("elias")) {
-        t += `\n\n"Nine hours," Elias says. "Suit prep takes one. Decide in eight."`;
+        t += `\n\n"Nine hours," Elias says. "${{
+          chase: "You turned this ship for a voice that never gave a name. This one is on the roster. ",
+          ignore: "You held course past the last signal, and I agreed with you. This one is on the roster. "
+        }[state.flags.signal] || ""}Suit prep takes one. Decide in eight."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.elias === "made" &&
             (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && state.flags.prom_elias_alluded))) {
           t += `\n\n"Deck Four pushed back another fragment last night. When it finishes, I hold you to the order of operations."`;
         }
       }
-      if (isAlive("lena")) t += `\n\n"If Tomas is alive in there, he's been living on sprouted seed stock and reclaimed water," Lena says. "Malnourished, half-blind from the lamps, and treatable. Dead isn't. Factor that."`;
+      if (isAlive("lena")) t += `\n\n"If Tomas is alive in there, he's been living on sprouted seed stock and reclaimed water," Lena says. "Malnourished, half-blind from the lamps, and treatable. ${state.flags.crisis === "vent" ? "The lower ring was not treatable. Factor that." : "Dead isn't. Factor that."}"`;
       if (isAlive("amara")) {
-        t += `\n\nAmara doesn't look away from the green light. "That's Tomas and every growing thing we own, on one bad rope. You'll not be offered a cheaper miracle than eleven hundred liters. You'll also never drink a miracle."`;
+        t += `\n\nAmara doesn't look away from the green light. "${{
+          full: "Whatever I've kept green in here, he has the rest of it out there with him, on one bad rope.",
+          minimal: "You left me a single row, and there's a whole garden out there with a man in it, on one bad rope."
+        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} You'll not be offered a cheaper miracle than eleven hundred liters. You'll also never drink a miracle."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.amara === "made" &&
             (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {

@@ -107,7 +107,10 @@ registerScenes({
           ? `There is still some of the night left. Two people pass you in the corridor, and neither of them asks where you have been.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
           : `By now the corridor goes quiet a little before you come round the bend.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`;
       }
-      let t = `Between the vault decision and the next fracture, there is a narrow stretch of private time.\n\n`;
+      let t = `Between the vault decision and the next fracture, there is a narrow stretch of private time.${{
+        living: ` The heat is back in the berths, and people have started closing their doors again.`,
+        future: ` The corridors are cold now, and people sit closer together than they used to.`
+      }[state.flags.vault_sacrifice] || ``}\n\n`;
       t += `People notice who you seek out. Favoritism is not invisible on a ship this empty.\n\n`;
       if (avail.length) {
         t += `Someone is still willing to meet you without an audience: ${avail.join(", ")}.\n\n`;
