@@ -22,6 +22,21 @@
   grid-column: auto;
 }
 
+/* SUN-OPENING-01 — intro only: the line sits under the picture, and the picture is not
+   dimmed where no text covers it. The ending cinematic keeps its full scrim. */
+#cinematic-screen.cinematic-intro::before {
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.5), rgba(8, 9, 11, 0.08) 22%, rgba(8, 9, 11, 0.16) 40%, rgba(8, 9, 11, 0.8) 58%, #08090b);
+}
+.cinematic-intro .cinematic-body {
+  display: flex;
+  flex-direction: column;
+}
+.cinematic-intro .cinematic-caption {
+  width: 100%;
+  margin-top: auto;
+  text-shadow: 0 1px 3px rgba(8, 9, 11, 0.95);
+}
+
 /* SUN-FIX-UIUX-P2-INTRO-BAR-WRAP-01 — at ~390px a 4-col bar wraps
    BACK TO TITLE and crushes SKIP INTRO. 2-col from 480px down.
    Touch target stays 48px. No engine.js. */

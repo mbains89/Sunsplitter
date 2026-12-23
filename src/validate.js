@@ -372,8 +372,8 @@ function toggleSceneArtSize() {
   return wrap.classList.contains("minimized");
 }
 
-const INTRO_SLIDE_ART = ["images/empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
-const INTRO_SLIDE_ALT = ["Records of Earth's cascade.", "The Sunsplitter colonization ark.", "The living already arguing what to save."];
+const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
+const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
 function introSlideArt(index) { return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0]; }
 function retreatCinematic() {
   if (!currentCinematic) return false;
@@ -387,6 +387,7 @@ function retreatCinematic() {
   renderCinematicFrame = function(resetScroll) {
     previousRender(resetScroll);
     if (!currentCinematic) return;
+    document.getElementById("cinematic-screen").classList.toggle("cinematic-intro", currentCinematic.kind === "intro");
     const back = document.getElementById("cinematic-back");
     if (back) {
       const showBack = currentCinematic.kind === "intro" || (currentCinematic.kind === "ending" && currentCinematic.index > 0);

@@ -30,6 +30,13 @@ She reads the trace again.
 
 "Me. Put it under my name."`;
 
+    // SUN-OPENING-01: the first order you gave her comes back on her own chart. Text only.
+    if (state.flags.lena_authority === true) {
+      t += `\n\nShe signs the line herself. You gave her that on the first day, without question, and she does not look up to see whether you still mean it.`;
+    } else if (state.flags.lena_authority === false) {
+      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"You wanted your name on every major intervention. If it were anyone else bleeding, I would not wait for it. This one is me. Sign."`;
+    }
+
     if (state.flags.lena_regen) {
       t += `\n\nThe last regenerative bought months. It did not become a second dose. The cold drawer is empty.`;
     }

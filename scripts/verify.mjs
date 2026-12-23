@@ -1585,7 +1585,7 @@ async function main() {
     failures.push(...remainsLeanErrors);
 
     const openingBackstoryErrors = openingBackstoryChecks(runtime);
-    printCheck("0.35 opening path reads existing prologue/plates only", openingBackstoryErrors);
+    printCheck("0.35 opening path shows only the pinned prologue, slide lines and plates", openingBackstoryErrors);
     failures.push(...openingBackstoryErrors);
 
     const artR2PlaytestCloseErrors = artR2PlaytestCloseChecks(runtime);
