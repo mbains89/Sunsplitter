@@ -147,6 +147,8 @@ registerScenes({
           : state.flags.vess_intimate ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She had the window. The record is yours now.\n\n`
           : `There is no final transmission left to send. The last outward window went to a dead ship's beacon, answering a name that had been saying itself to nobody, on schedule.\n\n`;
       }
+      // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
+      if (state.flags.patch !== "aborted") t += beforeLastOrderLine();
       // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending; it still shapes the orders below.
       t += `What do you order?`;
       return t;

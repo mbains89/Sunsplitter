@@ -57,7 +57,9 @@ registerScenes({
       }
     },
     get text() {
-      let t = `The crew is no longer one group.\n\n`;
+      // SUN-ENDINGS-01: with four or fewer left, "no longer one group" is not what the room looks like.
+      let t = visibleLivingCrewCount() <= 4 ? `There are not many of you left. It is still enough to disagree.\n\n`
+        : `The crew is no longer one group.\n\n`;
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
       if (state.flags.drift && state.flags.drift !== "none") t += `Not long ago all of them were holding on to the same end of a corridor.\n\n`;
       else if (state.flags.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the galley table, squared off. Nobody has dealt.\n\n`;
@@ -157,48 +159,48 @@ registerScenes({
       if (isAlive("amara")) t += ` Amara has stopped pretending the hydroponics bay is only about food.`;
       t += `\n\nYou can feel the lines hardening. The next order will not be answered the same way by everyone.\n\n`;
       
-      if (state.flags.cascade_truth === "open") t += `The cascade records are out. Trust is a different shape now.\n\n`;
-      else if (state.flags.cascade_truth === "sealed") t += `You sealed the cascade records. Someone will unseal them eventually.\n\n`;
-      if (hasMark("conflict", "held")) t += `You held the line when the corridor refused you. That fact is still walking around.\n\n`;
+      // SUN-ENDINGS-01: this screen is followed at once by the stock-taking in reckon_summary, so what
+      // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
+      const standing = [];
+      const f = state.flags;
+      if (f.cascade_truth === "open") standing.push(`The cascade records are out. Trust is a different shape now.`);
+      else if (f.cascade_truth === "sealed") standing.push(`You sealed the cascade records. Someone will unseal them eventually.`);
+      if (hasMark("conflict", "held")) standing.push(`You held the line when the corridor refused you. That fact is still walking around.`);
       else if (hasMark("conflict", "backed")) {
         // SUN-BLEAK-ENDING-HONESTY-01: "Neither" needs Elias's sentence before it.
-        t += isAlive("elias")
-          ? `You backed down a step when the crew pushed. Elias has not forgotten. Neither have the people who needed it.\n\n`
-          : `You backed down a step when the crew pushed. The people who needed it have not forgotten.\n\n`;
+        standing.push(isAlive("elias")
+          ? `You backed down a step when the crew pushed. Elias has not forgotten. Neither have the people who needed it.`
+          : `You backed down a step when the crew pushed. The people who needed it have not forgotten.`);
       }
-      if (state.flags.mid_arc === shape) { /* same lean as above */ }
-      else if (state.flags.mid_arc === "future") t += `The mid-voyage work leaned Future. The living sections felt it.\n\n`;
-      else if (state.flags.mid_arc === "living") t += `The mid-voyage work leaned Living. The vault sections felt it.\n\n`;
-      if (state.flags.elias_power === "high") {
-        t += isAlive("elias")
-          ? `Elias still holds the security authority you gave him. That has not been free.\n\n`
-          : `The security authority you gave Elias has no holder. The rules he wrote are still being followed.\n\n`;
+      if (f.elias_power === "high") {
+        standing.push(isAlive("elias")
+          ? `Elias still holds the security authority you gave him. That has not been free.`
+          : `The security authority you gave Elias has no holder. The rules he wrote are still being followed.`);
       }
-      if (hasMark("elias", "bonded") && isAlive("elias")) t += `Elias still answers faster when you ask without an audience.\n\n`;
-      if (hasMark("tomas", "bonded") && isAlive("tomas")) t += `Tomas's silence toward you is less braced.\n\n`;
-      if (hasMark("jiro", "bonded") && isAlive("jiro")) t += `Jiro's reports carry an extra careful line.\n\n`;
+      if (f.past === "owned") {
+        standing.push(isAlive("elias")
+          ? `Your past is not only Elias's private resource now. You owned it once in front of him.`
+          : `You owned your past out loud once, in front of Elias. That was the last time it was anyone's leverage.`);
+      } else if (f.past === "deflected" || f.past === "denied") {
+        standing.push(isAlive("elias")
+          ? `Your past is still a lever. Elias has not spent it yet — or has not needed to.`
+          : `Your past is still on file somewhere. The man who knew where stopped being able to say.`);
+      } else if (f.past === "threatened" && isAlive("elias")) {
+        standing.push(`Elias has not spent the file. He has also not forgotten the threat.`);
+      }
+      if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`Elias still answers faster when you ask without an audience.`);
+      if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas's silence toward you is less braced.`);
+      if (hasMark("jiro", "bonded") && isAlive("jiro")) standing.push(`Jiro's reports carry an extra careful line.`);
       // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending, not here and at final_choice too.
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
-        t += `Lena knows enough of your ground-side file to factor it into medical priorities. She has not made a speech about it.\n\n`;
+        standing.push(`Lena knows enough of your ground-side file to factor it into medical priorities. She has not made a speech about it.`);
       }
-      if (state.flags.past === "threatened" && isAlive("elias")) {
-        t += `Elias has not spent the file. He has also not forgotten the threat.\n\n`;
-      }
-      if (state.flags.mira_favor && isAlive("mira")) {
-        t += `Mira's one-time stock release is already spent. She will not invent another.\n\n`;
-      }
-      if (state.flags.elias_power === "limited" && isAlive("elias")) t += `Elias works without freelancing. He has not forgotten the leash.\n\n`;
-      if (state.flags.past === "owned") {
-        t += isAlive("elias")
-          ? `Your past is not only Elias's private resource now. You owned it once in front of him.\n\n`
-          : `You owned your past out loud once, in front of Elias. That was the last time it was anyone's leverage.\n\n`;
-      }
-      else if (state.flags.past === "deflected" || state.flags.past === "denied") {
-        t += isAlive("elias")
-          ? `Your past is still a lever. Elias has not spent it yet — or has not needed to.\n\n`
-          : `Your past is still on file somewhere. The man who knew where stopped being able to say.\n\n`;
-      }
-      if (isAlive("lena") && state.dying && state.dying.lena) t += `Lena's clock is still running. The crew knows.\n\n`;
+      if (f.mira_favor && isAlive("mira")) standing.push(`Mira's one-time stock release is already spent. She will not invent another.`);
+      if (f.elias_power === "limited" && isAlive("elias")) standing.push(`Elias works without freelancing. He has not forgotten the leash.`);
+      if (f.mid_arc === shape) { /* same lean as above */ }
+      else if (f.mid_arc === "future") standing.push(`The mid-voyage work leaned Future. The living sections felt it.`);
+      else if (f.mid_arc === "living") standing.push(`The mid-voyage work leaned Living. The vault sections felt it.`);
+      if (standing.length) t += `${standing.slice(0, 4).join("\n\n")}\n\n`;
       if (state.cohesion <= 0) t += `Cohesion is gone. People still obey the minimum. They do not offer anything extra. Conversations stop when you enter a room.\n\n`;
       else if (state.cohesion <= 12) t += `Cohesion is near the floor. Offers of help arrive late or not at all.\n\n`;
       if (state.supplies <= 0) t += `Supplies are at zero. The next real expenditure will come out of bodies or hull.\n\n`;
