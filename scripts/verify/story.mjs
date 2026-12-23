@@ -688,7 +688,7 @@ export function cascadeAndMirrorChecks(runtime) {
       after: changeorderFlow.legacyAfter
     })}`);
   }
-  if (bindings.briefing.length !== 1 || bindings.briefing[0] !== "observation_nightshift") {
+  if (bindings.briefing.length !== 2 || bindings.briefing.some(next => next !== "observation_nightshift")) {
     errors.push(`reckoning briefing route mismatch: ${bindings.briefing.join(",")}`);
   }
   const vaultDirect = bindings.vault.filter(next => next !== "act3_vault_face_read");

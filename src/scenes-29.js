@@ -46,7 +46,7 @@ registerScenes({
         ? `Someone else bleeds time on the patch. The private hour is still ahead of you. Later, the schematic will show a messier seal than if you had gone yourself.\n\n`
         : `Someone else bleeds time on the patch. The private hour holds. Later, the schematic will show a messier seal than if you had gone yourself.\n\n`;
       else t += `Remote lockout holds for now. A proper inspection is still owed.\n\n`;
-      t += `The ship has made its point: personal beats are not outside the pressure envelope.`;
+      t += `Nobody aboard is ever off duty. The ship keeps finding new ways to say so.`;
       return t;
     },
     get choices() {

@@ -57,7 +57,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       return t;
     },
     choices: [
-      { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", next: "observation_nightshift" }
+      { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", next: "observation_nightshift" },
+      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I cannot," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we would find out. I have not been able to say that about anything for some time."`] }
     ]
   },
 
