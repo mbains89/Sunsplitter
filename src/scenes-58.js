@@ -55,6 +55,12 @@ function cardsBluffing() {
   return String(state.flags.cards_vs || "").endsWith("_bluff");
 }
 
+// The private hand: a partner the routes would also open the door to. Vess only after the hour itself, not
+// the offer alone (scenes-51 still calls that attempt pending).
+function cardsPrivateWith(who) {
+  return !!CARD_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || !!state.flags.vess_intimate);
+}
+
 // The deal is read from the run, so a hand is the same hand after Continue, and two runs differ.
 function cardsDeal(who) {
   const seed = [who, state.survivors, state.integrity, state.supplies, state.embryos, state.trust[who], state.affinity[who], cardsPlayed().join()].join("|");
@@ -69,9 +75,9 @@ function cardsResult(outcome) {
 
 const CARD_TALK = {
   lena: {
-    real: `Lena reads her cards the way she reads a scan, once and fast. "It's terminal," she says. "Your hand, not mine. Eighty percent. Call it eighty-five. I'd tell the family to come now."`,
+    real: `Lena reads her cards the way she reads a scan, once and fast. "It's terminal," she says. "Your hand, not mine. Eighty-five percent, give or take four. I'd tell the family to come now."`,
     realAgain: `"You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner."`,
-    bluff: `Lena looks at her cards, and then, very kindly, at you. "Don't worry about a thing," she says. "Everything will be fine."`,
+    bluff: `Lena looks at her cards, and then at you. "Don't worry about a thing," she says. "Everything will be fine."`,
     bluffAgain: `"Really," Lena says, and pats the table near your hand. "It's nothing. You'll be fine."`,
     won: `She turns them over. There is nothing there, in four suits.\n\n"I told you it would be fine," Lena says. "When have I ever told anybody that?"`,
     lost: `She turns over three queens.\n\n"I gave you the prognosis," Lena says. "Nobody ever listens to the number."`,
@@ -91,14 +97,14 @@ const CARD_TALK = {
     realAgain: `Elias looks at you. He has already said it.`,
     bluff: `"It's a good hand," Elias says. "I was lucky with the draw. I wasn't expecting it, so I thought I should mention it. In the interest of a fair game."`,
     bluffAgain: `"As I was explaining," Elias says, and he explains it. It takes eleven seconds. There is an apology in it.`,
-    won: `He turns them over. The best of them is a seven.\n\n"Talked too much," Elias says. "Noted."`,
+    won: `He turns them over. The best of them is a seven.\n\n"Well," Elias says. It is the shortest thing he has said all hand.`,
     lost: `Three tens.\n\n"I said," says Elias.`,
     fold: `Elias puts his cards back in the deck. He does not say which way it would have gone. You understand that he never will.`,
     ask: [
       { text: "Ask how many exits this room has.", reply: `"Three. Hatch, service panel, vent." Elias squares the cards. "Four, if somebody stays behind to hold the hatch. I don't usually mention the fourth one."` },
       { text: "Ask what he wanted to be, before all this.", reply: `"Tailor," Elias says. Somebody laughs. He doesn't. "My uncle had a shop. The door had a bell on it."` }
     ],
-    question: `"You, me, one suit," Elias says. "Who goes out the hatch?"`,
+    question: `"You, me, one suit, Commander," Elias says. "Who goes out the hatch?"`,
     answers: [
       { text: "\"You do. You'd come back for me.\"", trust: 2, reply: `"Correct," Elias says. He goes on looking at his hand for a while. There are no cards in it.` },
       { text: "\"I do. It's my ship.\"", affinity: 3, reply: `"Wrong," Elias says. The next hand has been dealt before he adds to it. "Noted, though."` }
@@ -109,7 +115,7 @@ const CARD_TALK = {
     realAgain: `"Eighty-one," Mira says. "It has not changed. You are the part that is changing."`,
     bluff: `Mira arranges her cards, and then arranges them back.\n\n"This is probably a strong hand," she says.`,
     bluffAgain: `"Probably," Mira says again. She is looking at the wall.`,
-    won: `She turns over a straight with a hole in the middle of it.\n\n"The fault was in the word," Mira says. "I heard it leave. I could not get it back."`,
+    won: `She turns over a straight with a hole in the middle of it.\n\n"There is a fault in this hand," Mira says. "It is in the middle. It was there when I spoke."`,
     lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\n"I gave you the figure. You called against the figure. I would like to understand the mechanism."`,
     fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I am allowed to be disappointed about the data."`,
     ask: [
@@ -127,7 +133,7 @@ const CARD_TALK = {
     realAgain: `"Same as I said. It's a good bed and it's come up all at once, and I'd be ashamed to take your answer off you without telling you twice."`,
     bluff: `Tomas studies his cards.\n\n"Strong," he says. "Very strong."`,
     bluffAgain: `"Yes," says Tomas. "Strong."`,
-    won: `He turns over five cards with nothing to say to each other.\n\n"Three words," Tomas says. "I got three words out and the whole room knew."`,
+    won: `He turns over five cards with nothing to say to each other.\n\n"I never could keep it short and honest both," Tomas says.`,
     lost: `A full house.\n\n"I told you it would feed a family," Tomas says. "There they all are."`,
     fold: `Tomas tucks the hand away without showing it. "A person's entitled to leave a thing in the ground," he says. "You'll wonder, though. I would."`,
     ask: [
@@ -159,16 +165,16 @@ const CARD_TALK = {
     ]
   },
   jiro: {
-    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. You are about to ask whether this is the twentieth. Insufficient data."`,
+    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. You're about to ask whether this is the twentieth. Insufficient data."`,
     realAgain: `"Nineteen in twenty," Jiro says. "Nothing has moved."`,
     bluff: `Jiro lines up the edges of his cards.\n\n"I would guess about half," he says. "Roughly. It might go well for you."`,
     bluffAgain: `"Half or so," says Jiro. "Who can say?"`,
-    won: `He shows you five cards that have never met.\n\n"I said 'roughly,'" says Jiro. "I heard it too. I have not used that word since the academy."`,
-    lost: `He lays down five cards in sequence, evenly spaced.\n\n"Position confirmed," Jiro says.`,
+    won: `He shows you five cards that have never met.\n\n"Position confirmed," says Jiro. "Nowhere."`,
+    lost: `He lays down five cards in sequence, evenly spaced.\n\n"As stated," Jiro says.`,
     fold: `Jiro returns the hand to the deck. "The outcome is now unobservable," he says. He seems to be enjoying that more than he would have enjoyed winning.`,
     ask: [
       { text: "Ask if he has ever been lost.", reply: `"Once. In a department store. I was five," Jiro says. "I gave the guard my height, my last known position and my rate of travel. They located my father. He was the one who had moved."` },
-      { text: "Ask what heading he would set for home, if there were one.", reply: `"Two rooms over a noodle shop," Jiro says. "There is no heading. I computed one anyway. It is some of my best work."` }
+      { text: "Ask what heading he would set for home, if there were one.", reply: `"Two rooms over a tram depot," Jiro says. "First one out at four-fifty." He waits, as if for the tram. "There's no heading. I computed one anyway. It is some of my best work."` }
     ],
     question: `"When you ask me for a fix," Jiro says, "do you want to know where we are? Or do you want to hear somebody sound certain?"`,
     answers: [
@@ -197,13 +203,13 @@ const CARD_TALK = {
   vess: {
     real: `"Hand's good. Twenty-one fourteen, confirmed," Vess says, almost before she has looked at it. "Say again: good."`,
     realAgain: `"Twenty-one fifteen," Vess says. "No change."`,
-    bluff: `Vess looks at her cards for a while. Then she tries a smile.\n\n"I feel lucky," she says. "In my heart."`,
+    bluff: `Vess looks at her cards. She tries a smile.\n\n"I feel lucky," she says.`,
     bluffAgain: `"So lucky," says Vess. The smile has not moved at all.`,
     won: `She drops the cards and the smile together.\n\n"That was banter," Vess says. "It was meant to be banter. I'm logging your call as a hostile act."`,
-    lost: `She has them face up before you finish calling.\n\n"Confirmed," Vess says. Half a beat late, she grins. "I played four thousand hands against myself out there. One of us got very good."`,
+    lost: `She has them face up before you finish calling.\n\n"Confirmed," Vess says. Then she remembers to grin. "I played four thousand hands against myself out there. One of us got very good."`,
     fold: `Vess has the cards back in the deck before you can lean. "Contact lost," she says. "No second window on that one."`,
     ask: [
-      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Across the galley, Tomas has started counting under his breath.` },
+      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas stops dealing and looks at the cutlery tin.` },
       { text: "Ask if she still keeps her own ship's time.", reply: `This one she answers slowly. "Left wrist. Yours is on the right," Vess says. "They're eleven minutes apart. Some nights I stand in the gap for a while."` }
     ],
     question: `"Query," Vess says. "When somebody on this ship says 'see you tomorrow,' is that a forecast or an order?"`,
@@ -215,7 +221,7 @@ const CARD_TALK = {
 };
 
 const CARD_PRIVATE = {
-  lena: `Lena deals on the treatment couch, because it is the only flat surface she trusts, and reads you the terms like a consent form. "Loser removes an item. Loser answers no questions. I've answered enough of them tonight."
+  lena: `Lena deals on the treatment couch, because it is the only flat surface she trusts, and reads you the terms like a consent form. "Loser removes an item. Loser answers no questions. I take histories. I don't give them."
 
 You take the first hand, and the second. On the third she looks at her cards, and then at you over the top of them, and says very sweetly, "Everything is going to be fine."
 
@@ -234,16 +240,16 @@ So she loses, with rigor. Boots. Coverall. Each piece is folded on the bench in 
 
 When there is nothing left on her to wager, she picks up one more hand and looks at it. "It is probably good," says Mira, on purpose, with no figure attached, and you have never in your life heard her say anything so indecent.
 
-She tells you what she wants. She asks for it in the correct sequence, and then in no sequence, with her back against the cold panel and her heels locked behind you, and for a while the only measurement anybody takes is how quiet she fails to be.
+She tells you what she wants, once, with tolerances, and she holds you to them, with her back against the cold panel and her heels locked behind you, and for a while the only measurement anybody takes is how quiet she fails to be.
 
 "Repeatable," she says a good while later, into your neck. "I would want to confirm that."`,
-  amara: `Amara cheats. She makes no secret of it. She has spread a sack between the racks and turned the lamps low, and she deals herself six cards and dares you to count them.
+  amara: `Amara cheats. She makes no secret of it. She has spread a sack on the floor behind the pump housing and turned the lamps low, and she deals herself six cards and dares you to count them.
 
 "There's one in my boot as well," she says. "You'd have to come and find it."
 
-You find it. You find another under the strap at her shoulder, and one at her hip, and by then the game has lost most of its structure and Amara has lost most of her clothes, and she is laughing so hard that the leaves shake. "That's the lot," she says. "I swear it on the basil. You may check."
+You find it. You find another under the strap at her shoulder, and one at her hip, and by then the game has lost most of its structure and Amara has lost most of her clothes, and she is laughing so hard that she drops the rest of the deck. "That's the lot," she says. "I swear it on the basil. You may check."
 
-You check. She stops laughing by degrees. She pulls you in by the hips and tells you exactly how, and when you have it right she tells you that too, at some volume. She has never seen the use in being quiet about a thing that's going well.
+You check. She stops laughing by degrees. She pulls you in by the hips and tells you exactly how, and when you have it right she tells you that too. She has never seen the use in keeping quiet about a thing that's going well.
 
 After, she picks an ace off the damp skin of her stomach and tucks it behind your ear. "Keep that," says Amara. "You'll need all the help you can get, the way you play."`,
   sela: `Sela has never played for clothes. She asks you to state the rules once, and she listens to all of them.
@@ -259,7 +265,7 @@ It is the contraction that does it. It is not cold in here at all. "I call," you
 She is warm all the way down. She keeps her eyes on yours and moves your hands where she wants them, and when her sentences stop being complete she lets them go, one after another, and does not go back for any of them.
 
 "That was a good game," she says at last, with her head on your chest. "I do not believe that I lost it."`,
-  vess: `Vess wants the procedure, so you explain it.
+  vess: `Vess wants the rules, so you explain them.
 
 "That's inefficient," she says. "I could just take them off."
 
@@ -269,11 +275,11 @@ She is warm all the way down. She keeps her eyes on yours and moves your hands w
 
 On the seventh she checks her cards, and then she checks you. She does not hurry the answer. "I feel lucky," she says.
 
-"In your heart?"
+"Is that a report?"
 
-"No." It comes slowly, at human speed, and a flush climbs her neck with it. "Lower down."
+"Yes." It comes slowly, at human speed, and a flush climbs her neck with it. "It isn't about the cards."
 
-She gets out of the rest without any procedure whatever. She wants to be on top, where she can see, and she wants you to talk to her, and when her voice cracks she laughs and keeps going. Later she lies across you and deals solitaire on your chest, one-handed, very seriously. "Seven of hearts," she says. "Hold still. You're the table."`
+She gets out of the rest without any procedure whatever. She wants to be on top, where she can see, and she wants you to talk to her, and when you run out of things to say she tells you to start again from the top. Later she lies across you and deals solitaire on your chest, one-handed, very seriously. "Seven of hearts," she says. "Hold still. You're the table."`
 };
 
 registerScenes({
@@ -299,14 +305,16 @@ registerScenes({
       }
       if (!cardsOver()) {
         let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and somebody has turned the overhead off. The last hand always takes longer to start.\n\n`;
-        t += played[played.length - 1].endsWith("_won") ? `"Beginner's luck," he says. "I've seen it kill people. Who's next?"`
-          : played[played.length - 1].endsWith("_lost") ? `"You called that like you give orders," he says. "All at once. Who's next?"`
-          : `"Nothing wrong with a fold," he says. "I've known it to add years. Who's next?"`;
+        const outcomes = played.map(result => result.split("_")[1]), last = outcomes[outcomes.length - 1];
+        const twice = outcomes.length > 1 && outcomes[0] === last;
+        t += last === "won" ? (twice ? `"That's two," he says. "Now they'll be careful. It won't help them. Who's next?"` : `"Beginner's luck," he says. "I've seen it kill people. Who's next?"`)
+          : last === "lost" ? (twice ? `"Twice," he says. "I admire a person who won't be taught. Who's next?"` : `"You called that like you give orders," he says. "All at once. Who's next?"`)
+          : (twice ? `"Twice," he says. "The cards are starting to take it personally. Who's next?"` : `"Nothing wrong with a fold," he says. "I've known it to add years. Who's next?"`);
         return t;
       }
       let t = `That is the last hand. Nobody gets up.\n\n`;
       if (won >= 3) t += `Tomas goes through the deck until he finds the queen with the missing corner. He looks at it, and then he puts it in your shirt pocket and buttons the flap.\n\n"Nobody's ever taken three off this table," he says. "I can't have you holding that over us and no proof of it. Bring it back when you're ready to lose."`;
-      else if (won === 0) t += `"I don't think I've ever seen anybody go through a whole night of it like that," Tomas says, with something close to awe. "Commander, I say this with love. We should do it every week."`;
+      else if (won === 0) t += `"I don't think I've ever seen anybody go through a whole night of it like that," Tomas says, with something close to awe. "I say this with love. We should do it every week."`;
       else t += `Tomas squares the deck and wraps it in its cloth. "You listen better than you used to," he says. "Not well. Better."`;
       t += `\n\nFor a while there is only the sound of people who could go to bed and have decided not to.`;
       return t;
@@ -320,11 +328,11 @@ registerScenes({
           reply: [{ who: "tomas", text: `"The crate's yours," Tomas says, not looking up from the shuffle. "I'll put your name on it."` }] });
         return opts;
       }
-      const opts = landfallPartners().filter(who => CARD_PRIVATE[who]).map(who => ({
+      const opts = landfallPartners().filter(cardsPrivateWith).map(who => ({
         text: `${crewFirstName(who)} has kept the deck. One more hand, just the two of you, for clothes.`, next: "cards_private", alive: who, tag: "private", flag: { cards_private: who }
       }));
       opts.push({ text: "Stay until the lamps go down. Then say goodnight.", next: "act3_spine_next", effects: { cohesion: 3 },
-        reply: [`You stay until the lamps go down by halves. Somebody washes the bowls. Somebody else dries, and does it wrong, and is told so all the way down the corridor.`] });
+        reply: [`You stay until somebody turns the heater off to make a point. Somebody washes the bowls. Somebody else dries, and does it wrong, and is told so all the way down the corridor.`] });
       return opts;
     }
   },
@@ -338,7 +346,7 @@ registerScenes({
       const who = cardsAcross();
       if (!who) return `The crate across from you is empty.`;
       const talk = CARD_TALK[who], lie = cardsBluffing();
-      const own = who === "tomas" ? `Tomas deals to you and then to himself, and turns his chair around.` : `Tomas deals five and five. ${crewFirstName(who)} picks them up.`;
+      const own = who === "tomas" ? `Tomas deals to you and then to himself, and pulls his crate round to face you.` : `Tomas deals five and five. ${crewFirstName(who)} picks them up.`;
       const repeated = state.flags.cards_tell === state.flags.cards_vs;
       return `${own} Yours are nothing much: a pair of eights.\n\n${lie ? talk.bluff : talk.real}`
         + (repeated ? `\n\nYou ask to hear that again.\n\n${lie ? talk.bluffAgain : talk.realAgain}` : ``)
@@ -383,10 +391,10 @@ registerScenes({
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.cards_private;
-      if (!CARD_PRIVATE[who] || !landfallPartners().includes(who)) return "act3_spine_next";
+      if (!cardsPrivateWith(who)) return "act3_spine_next";
       remember(`Played one more hand with ${crewFirstName(who)}, for clothes.`);
     },
-    text: () => CARD_PRIVATE[state.flags.cards_private] && landfallPartners().includes(state.flags.cards_private)
+    text: () => cardsPrivateWith(state.flags.cards_private)
       ? CARD_PRIVATE[state.flags.cards_private] : `The berth is empty. The deck is on the blanket.`,
     get choices() {
       const who = state.flags.cards_private;

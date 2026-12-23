@@ -25,7 +25,12 @@ const PICKERS = ["random", "cheapest"];
 // Laps known to repeat, keyed by the lap as printed. Matching is by cycle, so a rotation of the
 // same loop is covered by one entry. Anything not listed here that repeats is a failure.
 // The two Amara walk-in laps were listed here until SUN-AMARA-WALKIN-GATE-01 (#512) closed them.
-const ALLOWED_REPEATS = {};
+const CARD_HANDS = "SUN-CARD-NIGHT-01 (L-064): the three hands of one evening. Each is against a different person, the count is " +
+  "saved in the run, and sun-playerflow-card-night-checks.mjs pins it at three.";
+const ALLOWED_REPEATS = {
+  "cards_table > cards_hand > cards_show > cards_table": CARD_HANDS,
+  "cards_table > cards_hand > cards_table": CARD_HANDS
+};
 
 // One lap's identity as a cycle: drop the closing scene and rotate to the smallest rotation.
 function cycleKey(lap) {

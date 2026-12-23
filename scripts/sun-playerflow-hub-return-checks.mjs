@@ -120,9 +120,13 @@ const spent = [
   { next: "bond_tomas", label: "Sit a low-stakes game with Tomas if he will play." },
   { next: "bond_elias", label: "Share a quiet hour with Elias — no orders." }
 ];
+// SUN-CARD-NIGHT-01 (L-064): the card table opens on the return from Tomas's own game, and stays.
+assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "cards_table").length), [0, 0, 1, 1], "the card table opens once Tomas's game is settled");
+const LATER_LABEL = "There is a card game in the galley.";
+const withoutLater = row => ({ choices: row.choices.filter(c => c.next !== "cards_table"), buttons: row.buttons.filter(b => !b.label.includes(LATER_LABEL)) });
 for (let i = 1; i < loop.length; i++) {
   const { next, label } = spent[i - 1];
-  const before = loop[i - 1], after = loop[i];
+  const before = withoutLater(loop[i - 1]), after = withoutLater(loop[i]);
   assert.equal(before.choices.filter(c => c.next === next).length, 1, `visit ${i} must offer ${next} once`);
   assert.deepEqual(after.choices, before.choices.filter(c => c.next !== next),
     `visit ${i + 1} choices must equal visit ${i}'s less ${next}`);
@@ -173,7 +177,7 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     returningAfterElias: () => { mark("elias", "bonded"); state.flags.hub_elias_hour = true; },
     walkedWithEliasEarly: () => { state.flags.warmth_music = true; mark("elias", "bonded"); },
     closing: () => {
-      for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge"]) state.flags[k] = true;
+      for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge", "cards_night"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
       mark("amara", "privacy_left");
     }

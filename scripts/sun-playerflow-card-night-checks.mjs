@@ -58,7 +58,7 @@ assert.deepEqual(offers, { open: true, unsettled: false, done: false, noTomas: f
 const HABITS = {
   // The truth never does this, and the lie always does.
   lena: /\bfine\b/i, elias: /I was lucky|apology/, mira: /probably/i, amara: /beautifully|becoming/,
-  jiro: /guess|roughly|or so/i, sela: /\b(I'm|It's)\b/, vess: /\bheart\b|So lucky/
+  jiro: /guess|roughly|or so/i, sela: /\b(I'm|It's)\b/, vess: /lucky/
 };
 const hands = run((cast) => {
   const C = globalThis.__cn, out = [];
@@ -146,10 +146,10 @@ assert.ok(share > 0.4 && share < 0.6, `lies are ${Math.round(share * 100)}% of t
 // 6 and 7. The private hand, the queen and the ending line.
 const late = run((partners) => {
   const C = globalThis.__cn, over = { cards_night: true, cards_one: "jiro_won", cards_two: "elias_won", cards_three: "tomas_won" };
-  const offered = o => { C.start({ flags: over, ...o }); C.show("cards_table"); return C.choices().filter(c => c.next === "cards_private").map(c => c.flag.cards_private); };
-  const out = { none: offered({}), all: offered({ romance: partners }), dead: offered({ romance: partners, dead: ["mira"] }), broken: offered({ romance: partners, promises: { lena: "broken" } }), hours: {} };
+  const offered = o => { C.start({ flags: { ...over, vess_intimate: true }, ...o }); C.show("cards_table"); return C.choices().filter(c => c.next === "cards_private").map(c => c.flag.cards_private); };
+  const out = { none: offered({}), all: offered({ romance: partners }), dead: offered({ romance: partners, dead: ["mira"] }), offerOnly: offered({ romance: partners, flags: over }), broken: offered({ romance: partners, promises: { lena: "broken" } }), hours: {} };
   for (const who of partners) {
-    C.start({ flags: over, romance: [who] }); C.show("cards_table"); C.take("for clothes");
+    C.start({ flags: { ...over, vess_intimate: who === "vess" }, romance: [who] }); C.show("cards_table"); C.take("for clothes");
     const text = C.text(), kept = C.reload() && C.text() === text;
     out.hours[who] = { scene: state.scene, length: text.length, kept, memory: state.memories.length, image: scenes.cards_private.image };
     C.start({ flags: { ...over, cards_private: who } }); C.show("cards_private"); out.hours[who].uninvited = state.scene;
@@ -161,6 +161,7 @@ const late = run((partners) => {
   return out;
 }, ["lena", "mira", "amara", "sela", "vess"]);
 assert.deepEqual(late.none, []); assert.equal(late.all.length, 5);
+assert.ok(!late.offerOnly.includes("vess") && late.offerOnly.length === 4, "Vess's hand needs the hour, not the offer alone");
 assert.ok(!late.dead.includes("mira") && late.dead.length === 4); assert.ok(!late.broken.includes("lena") && late.broken.length === 4);
 for (const [who, h] of Object.entries(late.hours)) {
   assert.equal(h.scene, "cards_private", who); assert.ok(h.kept, `${who}: Continue`); assert.ok(h.length > 400, who);
