@@ -45,7 +45,7 @@ function elementMarkup(id) {
 }
 
 // The Menu view's controls. "Back to Menu" shows only in the Backlog view (sun-playerflow-backlog-view-checks).
-const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-save", "menu-load", "menu-return-title", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs", "menu-sound"];
+const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-save", "menu-load", "menu-return-title", "menu-report", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs", "menu-sound"];
 
 // ---------- A. markup ----------
 function markupChecks(errors) {

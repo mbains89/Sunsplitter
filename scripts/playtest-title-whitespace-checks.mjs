@@ -25,7 +25,7 @@ export function playtestTitleWhitespaceChecks(runtime) {
   if (!styleCss.includes("min-height: calc(100dvh - 100px)")) {
     errors.push("base title/ending min-height contract dropped from style.css");
   }
-  if (!html.includes("I understand — continue") || !html.includes("Adult sexual content is permanent.") || !html.includes('id="btn-begin"') || !html.includes('onclick="startGame()"') || !html.includes('id="btn-content-notice"') || !html.includes('onclick="revisitTone()"') || !html.includes("Earth failed in a cascade measured in hours.")) {
+  if (!html.includes("I am 18 or over — continue") || !html.includes("Adult sexual content is permanent.") || !html.includes('id="btn-begin"') || !html.includes('onclick="startGame()"') || !html.includes('id="btn-content-notice"') || !html.includes('onclick="revisitTone()"') || !html.includes("Earth failed in a cascade measured in hours.")) {
     errors.push("notice/start copy or continue/begin controls dropped");
   }
   try {

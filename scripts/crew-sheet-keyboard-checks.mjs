@@ -38,7 +38,7 @@ const startRun = async (options = {}) => {
   context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options });
   page = await context.newPage();
   await page.goto(url);
-  await page.getByRole("button", { name: "I understand — continue", exact: true }).click();
+  await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
   await page.locator("#btn-begin").click();
   await page.locator("#commander-create-ok").click();
   await page.locator("#cinematic-skip").click();

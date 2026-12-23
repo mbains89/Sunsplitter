@@ -311,3 +311,7 @@
   background-color: transparent;
   box-shadow: none;
 }
+
+#menu-report {
+  width: 100%;
+}

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Grim narrative survival. You are the Commander of the last ship out.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0c">
 <title>Sunsplitter</title>
 <script>
@@ -137,6 +138,11 @@
           <p id="menu-return-title-chip" class="menu-chip">Saves first · Continue on the title picks up here</p>
           <p id="menu-status" class="menu-status" aria-live="polite"></p>
         </div>
+        <div class="menu-group" role="group" aria-labelledby="menu-report-heading">
+          <h3 id="menu-report-heading" class="menu-group-heading">Something wrong?</h3>
+          <button id="menu-report" type="button" class="btn" onclick="copyProblemReport('menu-report-chip')" aria-describedby="menu-report-chip">Copy a problem report</button>
+          <p id="menu-report-chip" class="menu-chip" role="status">Copies where you are, to paste to whoever sent you the game · nothing is sent</p>
+        </div>
         <div class="menu-group" role="group" aria-labelledby="menu-reader-heading">
           <h3 id="menu-reader-heading" class="menu-group-heading">Reader settings</h3>
           <div class="menu-setting">
@@ -200,9 +206,10 @@
         <p class="tone-body">
           Grim narrative survival. You are the Commander of the last ship out.
         </p>
+        <p id="tone-adults" class="tone-adults">This game is for adults. Do not play if you are under 18.</p>
         <ul class="tone-list">
-          <li>Adult sexual content is permanent.</li>
-          <li>Named characters die. Deaths stick.</li>
+          <li>Adult sexual content is permanent. Explicit sex and nudity, in words and in pictures.</li>
+          <li>Named characters die. Deaths stick. Expect blood, illness, grief and hard orders.</li>
           <li>Early choices return later — the game does not forget what you ordered.</li>
           <li>Resources gate options. Numbers are not decoration.</li>
         </ul>
@@ -210,7 +217,7 @@
           Story and consequences. Not a management sim, not combat, not a checklist.
         </p>
         <p id="tone-remembers" class="ship-remembers hidden"></p>
-        <button class="btn btn-primary" type="button" onclick="acknowledgeTone()">I understand — continue</button>
+        <button class="btn btn-primary" type="button" onclick="acknowledgeTone()">I am 18 or over — continue</button>
       </div>
     </div>
 
@@ -235,6 +242,7 @@
         <p id="resume-meta" class="resume-meta hidden"></p>
         <p id="title-save-chip" class="title-save-chip hidden" role="status"></p>
         <button id="btn-begin" class="btn btn-primary" type="button" onclick="startGame()">Begin</button>
+        <p id="title-save-note" class="title-save-note">Your run saves after every choice, in this browser on this device.</p>
         <button id="btn-memory-board" class="btn hidden" type="button" onclick="openMemoryBoard('title')">Memory board</button>
         <div id="new-run-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="new-run-title" aria-describedby="new-run-confirm-copy">
           <div class="saved-runs-panel new-run-panel">
@@ -377,6 +385,10 @@
           <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
           <button id="btn-cover-nudity" class="btn" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip">Cover nudity in pictures</button>
         </div>
+        <div class="reader-settings-actions" role="group" aria-label="Problem report">
+          <p id="title-report-chip" class="report-chip" role="status">Something wrong? Copy a report to paste to whoever sent you the game</p>
+          <button id="btn-report" class="btn" type="button" onclick="copyProblemReport('title-report-chip')" aria-describedby="title-report-chip">Copy a problem report</button>
+        </div>
         <input id="save-import-file" class="hidden" type="file" accept="application/json,.json" aria-label="Import save file" onchange="handleSaveImportSelection(this)" />
         <p id="title-save-status" class="title-save-status" aria-live="polite"></p>
       </div>
@@ -428,6 +440,8 @@
       <div class="ending-text" id="what-remains-text"></div>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <div class="ending-text" id="what-remains-crew"></div>
+      <p id="remains-report-chip" class="report-chip" role="status">Something wrong in this run? Copy a report to paste to whoever sent you the game</p>
+      <button id="btn-report-remains" class="btn" type="button" onclick="copyProblemReport('remains-report-chip')" aria-describedby="remains-report-chip">Copy a problem report</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
       <button class="btn" type="button" onclick="showScreen('ending')">Return to ending</button>
       <button class="btn" type="button" onclick="playAgain()">Play Again</button>
