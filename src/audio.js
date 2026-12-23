@@ -25,7 +25,7 @@ const SOUND_SCENE_BEDS = {
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
-    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep`,
+    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay`,
   corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores
     time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
@@ -33,7 +33,7 @@ const SOUND_SCENE_BEDS = {
     favor_mira coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias
     bond_elias_mending prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break
     pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock
-    book_slate book_pinned book_bet
+    book_slate book_pinned book_bet drift_bell drift_loose drift_race
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
     arc_living_2`,
@@ -45,11 +45,11 @@ const SOUND_SCENE_BEDS = {
     ending_check intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro offshift_vess
     vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
     pair_fix_track pair_fix_after custody_shared landfall_window landfall_night circle_log
-    radio_desk radio_first radio_second radio_record radio_round radio_private`,
+    radio_desk radio_first radio_second radio_record radio_round radio_private drift_blister`,
   garden: `hydroponics quiet_amara bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
-    pair_favor_confront warmth_meal breath_garden circle_table`,
+    pair_favor_confront warmth_meal breath_garden circle_table drift_garden`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read
     hold_bolts prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub
     custody_possession custody_thaw custody_severed`,
@@ -63,7 +63,7 @@ const SOUND_SCENE_BEDS = {
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
-    circle_evening_hour cards_table cards_hand cards_show cards_private`,
+    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
     landfall_threshold outside_hull outside_dark outside_cycle`
@@ -77,7 +77,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private`.trim().split(/\s+/));
 
 const SOUND_BED_BY_SCENE = (() => {
   const map = Object.create(null);
@@ -107,6 +107,7 @@ function soundCloseCastPresent(id) {
   // The lock names its companion in state too.
   if (id === "outside_cycle") return !!outsideCompanion();
   if (id === "radio_private") return isAlive("vess");
+  if (id === "drift_private") return !!driftPartner();
   return true;
 }
 
