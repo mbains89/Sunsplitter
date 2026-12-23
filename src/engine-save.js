@@ -426,6 +426,8 @@ function validImportedSnapshot(data) {
     radio_voices: ["2", "3", "4", "5", "6", "7", "8"],
     // SUN-NO-WEIGHT-01 (L-064)
     drift: ["none", "hard", "aim", "belt"], spine_late: ["open", "done"], drift_place: ["garden", "blister", "medbay", "race", "lena", "mira", "amara", "sela", "vess"],
+    // SUN-CREW-ARCS-01 (L-064)
+    jiro_gap: ["marked", "kept", "watch"], vess_bunk: ["granted", "carried", "captain"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],

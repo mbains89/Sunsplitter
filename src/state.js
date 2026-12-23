@@ -43,6 +43,8 @@ const VERSION = "0.36";
 //   gate; read by the endings), radio_one and radio_two ("tick" | "hail" | "cargo"), radio_voices (a count, as text).
 // L-064, the hour without weight in src/scenes-62.js: drift ("none" | "hard" | "aim" | "belt"; also the hub's one-shot gate),
 //   spine_late ("open" | "done") is the second corridor stop's own gate (SUN-CORRIDOR-PACE-01); drift_place ("garden" | "blister" | "medbay" | "race" | a partner's key).
+// SUN-CREW-ARCS-01 (L-064), src/scenes-63.js: jiro_gap ("marked" | "kept" | "watch") and vess_bunk ("granted" | "carried" |
+//   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -1080,6 +1082,9 @@ function crewEpilogues() {
     if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He had shown you the dead database he argued with and won by default.` : ` He showed you the dead database he argues with and wins by default.`;
     if (f.pair_burn === "width") p += ` The reckoning burn is logged as his width, nothing under it.`;
     if (f.pair_fix === "fix") p += ` The tracker board carries his fix alone.`;
+    if (f.jiro_gap === "marked") p += ` One fix in his log is marked "estimated," in his own hand.`;
+    else if (f.jiro_gap === "kept") p += ` He told you about the one fix he never took, and it went no further.`;
+    else if (f.jiro_gap === "watch") p += ` You ran the four o'clock fix, badly, so that he could sleep.`;
     p += lastHour("jiro", "his");
     out.push(p);
   }
@@ -1136,6 +1141,7 @@ function crewEpilogues() {
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
+    if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
     p += lastHour("vess", "hers");
     out.push(p);
   }

@@ -156,7 +156,7 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-064 | LOCKED | Optional evenings, once each per run, from the post-vault corridor or from the quiet stop after the crises, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
+| L-064 | LOCKED | Optional evenings, once each per run, from the post-vault corridor or from the quiet stop after the crises, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight, and one private hour each with Jiro and with Vess. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
 
 ## Held, deferred, rejected, and limited
 

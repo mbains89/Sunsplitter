@@ -18,14 +18,14 @@ function act3SpineSpent() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk].filter(Boolean).length;
 }
 
 // SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
 // a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
 // act3SpineOffers() below is the whole list, and every offer on it gets its turn.
 const SPINE_KINDS = {
-  romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond",
+  romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
@@ -51,7 +51,9 @@ const SPINE_RETURNS = [
   `You know this corridor well enough by now to walk it with your eyes shut. You try it, for six steps.`,
   `The gauge by the third hatch reads what it read before. You look anyway.`,
   `Somebody has wiped the grime off one wall panel. Just the one, as high as an arm can reach.`,
-  `For once, nothing in the spine needs you. It lasts for about a minute.`
+  `For once, nothing in the spine needs you. It lasts for about a minute.`,
+  `One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.`,
+  `The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it.`
 ];
 
 function act3SpineShown(offers) {
@@ -135,6 +137,13 @@ function eveningOffers() {
   }
   if (isAlive("vess") && !f.radio && act3SpineSpent() >= 3) {
     opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
+  }
+  // SUN-CREW-ARCS-01: one hour each. His follows the stool he pulled out for you; hers waits until she has been aboard a while.
+  if (isAlive("jiro") && !f.jiro_gap && hasMark("jiro", "bonded") && act3SpineSpent() >= 3) {
+    opts.push({ text: "It is past three in the morning by the board, and Jiro's lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
+  }
+  if (isAlive("vess") && !f.vess_bunk && act3SpineSpent() >= 2) {
+    opts.push({ text: "Somebody is standing in the berth row, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
   }
   return opts;
 }

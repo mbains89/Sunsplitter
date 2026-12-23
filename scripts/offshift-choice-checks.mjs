@@ -26,9 +26,10 @@ export function offshiftChoiceChecks(runtime) {
           // 123 since SUN-CARD-NIGHT-01: the walk sits down at the card table (three hands, one of them
           // repeated, and the table between them) and comes back to the hub.
           // 141 since SUN-CORRIDOR-PACE-01: the hub shows six offers, and the walk stops at spine_late.
+          // 146 since SUN-CREW-ARCS-01: the walk stops for Jiro's hour and for Vess's.
           // Tomas's promise is "kept" since SUN-PROMISE-BREATH-01: the walk strips the racks at breath_hub,
           // which keeps it at breath_after. The Off-Shift floor reads only that it is no longer absent.
-          return step === 141 && isAlive("tomas") && !isAlive("sela") &&
+          return step === 146 && isAlive("tomas") && !isAlive("sela") &&
             state.promises.sela === "made" && state.promises.tomas === "kept" &&
             scenes.offshift_tomas.text.includes("He doesn't ask for anything.") &&
             scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take yours and go.";
