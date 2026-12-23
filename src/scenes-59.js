@@ -12,7 +12,8 @@
 // STATE WRITES: flags outside_with (a crew key, or "none" when the job is turned down),
 //   outside_weld ("nine" | "four" | "lockers"), outside_cycle (true); declared hull, supplies and cohesion;
 //   small trust and affinity; one private memory for the lock.
-// DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: only the companion speaks or is named.
+// DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: only the companion speaks. Vess's lock names Tomas, who is
+//   always aboard before she is; nobody else is named.
 // IMAGE: REUSE of people-free plates only (corridor_variant_3, ship_exterior_2). No new art.
 // CHRONOLOGY: VC-09, one more interval in the post-vault corridor. The ship spins, so outside, down is outward.
 // ═════════════════════════════════════════════════════════════════
@@ -46,7 +47,7 @@ He works without talking. When you fumble a plate he has it before you know that
     hull: `Tomas crosses himself at the lock. It's an old habit of the arm, he says, and he lets the arm do as it likes.
 
 Outside he is slow, and careful, and not graceful. He wants to know what is behind each plate before he fixes it. Storage. Laundry. Forty berths that nobody ever slept in. He leaves his palm on every finished one for about as long as you would leave it on a shoulder.`,
-    dark: `"Some nights in the annex I could see you," Tomas says. "When it came round the right way. One light. I didn't know if there was anybody behind it. I used to tell it good night." The radio hisses. "I've just worked out that this is the place. I've wondered what it looked like from this end."`,
+    dark: `"Some nights in the annex I could see you," Tomas says. "When the ship came round the right way. One light. I didn't know if there was anybody behind it. I used to tell it good night." The radio hisses. "I've just worked out that this is the place. I've wondered what it looked like from this end."`,
     say: { text: "\"There was somebody behind it.\"", reply: `"I know that now," says Tomas. "I've seen you at it. You're up half the night." He finds your shoulder in the dark and pats it firmly, twice, as if he had just put something in the ground there.` },
     hush: `You leave it with him. Presently, under his breath, Tomas says good night to the light, out of habit. Then he laughs at himself. Then he says it again, properly.`
   },
@@ -61,15 +62,21 @@ She hums while she works, a little flat, and forgets that the radio carries it. 
   jiro: {
     hull: `Jiro stops with one boot out of the lock. He had nineteen days of this through a window. You wait. "It's the same sky," he says finally. "I was checking."
 
-Then he climbs out into it, and he is neat. Every plate goes down square to the one before. Between the fifth and the sixth he points his torch, without looking up, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
+Then he climbs out into it, and he is neat. Every plate goes down square to the one before. Between the fifth and the sixth he points his torch, without looking down, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
     dark: `"I reported to it," Jiro says. "The star. Every four hours I gave it our position. It was the only other party on the channel." A pause, with error bars. "On day twelve I told it we'd be fine. I had no data for that."`,
     say: { text: "\"You weren't wrong.\"", reply: `"I was early," Jiro says. "That's a separate category of error." And then, after a second or two: "Thank you."` },
     hush: `In the dark, quietly, Jiro gives the star your position. He gives the heading and the spin. At the end he adds one item that was never in the old reports: "Two aboard this section."`
   },
   sela: {
-    hull: `Sela has never been outside. She tells you so at the lock, as a fact you might need. Then she looks, and she is silent for so long that you check her air.
+    // She may have ridden the tether to the annex (act2_tether_hand_sela).
+    get hull() {
+      return state.flags.tether_hand_sela ? `Sela has been outside once. "I was counting range," she tells you at the lock. "I did not look. I would like to look." Then she does, and she is silent for so long that you check her air.
 
-"I had been told," she says. "I had imagined a great deal of dark, with some stars in it. It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`,
+"I had thought of it as a great deal of dark, with some stars in it," she says. "It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`
+        : `Sela has never been outside. She tells you so at the lock, as a fact you might need. Then she looks, and she is silent for so long that you check her air.
+
+"I had been told," she says. "I had imagined a great deal of dark, with some stars in it. It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`;
+    },
     dark: `"I am asked sometimes why I draw a sun," Sela says, "when there is not one here." Her voice is quite level. "There are thousands. I can see them. I expect that somebody is standing beside one of them now, and is too warm, and is complaining of it. I do not need it to be me. I am only glad to have checked."`,
     say: { text: "\"Which one is yours?\"", reply: `She takes the question seriously. She points, and then moves her arm a little to the left. "That one," says Sela. "It is not the brightest. It looked as though nobody had asked it."` },
     hush: `You say nothing. Beside you, Sela lifts one thumb and covers a star with it, and uncovers it, and covers it again, like somebody making sure that a lamp works.`
@@ -89,7 +96,7 @@ const OUTSIDE_CYCLE = {
 
 "Rapid breathing," Lena says. "Flushed. Pupils." She has one glove between her teeth and her bare hand inside your suit. "I'd diagnose it, but I think it's going around."
 
-There is no room to lie down, and she doesn't want any. She wants the wall at her back, and your weight, and her legs around you, and she wants all of it before the clock runs out, because she has never in her life been able to leave a clock alone. She beats it with most of a minute to spare. She bites your shoulder to keep from being heard three decks away, and then informs you, out of breath, that somebody ought to look at that.
+There is no room to lie down, and she doesn't want any. She wants the wall at her back, and your weight, and her legs around you, and she wants all of it before the clock runs out, because she has never in her life been able to leave a clock alone. She beats it with most of a minute to spare. She bites your shoulder, hard, for no reason but wanting to, and then informs you, out of breath, that somebody ought to look at that.
 
 The inner door chimes.
 
@@ -98,7 +105,7 @@ The inner door chimes.
 
 She opens your seals by touch, from the top down, like something that she intends to put back together. Her fingers are freezing. She lays them on your bare stomach regardless, and watches what that does. "Thermal shock," says Mira, with interest.
 
-You return it. The sound she makes goes around the lock and comes back to her, and she hears it, and something in her face stops being an instrument. After that she has one boot on, and a knee over your hip, and her back to the cold door, and she is saying "there," and then "there," and then nothing with any information in it at all.
+You return it. The sound she makes goes around the lock and comes back to her, and she hears it, and something in her face stops being an instrument. After that she has one boot on, and a knee over your hip, and her back to the cold door, and she is saying "there," and then she takes your wrist and corrects you by a centimeter, and does not need to say it again.
 
 Neither of you hears the first chime.
 
@@ -114,7 +121,7 @@ When it takes her, one hand flies up and grabs the rail above her head, out of p
 
 "I have been looking at a very great distance," she says. "I would like there not to be any."
 
-You see to it. She undoes the suit, and the liner after it, and comes up against you in the little red light with nothing between you anywhere. She is particular to begin with. She tells you where, with her mouth beside your ear, and each word is in its place. Then the words get shorter. Then both her arms are around your neck and her feet have left the deck, and she says "closer," although there is no closer, and you find some.
+You see to it. She undoes the suit, and the liner after it, and comes up against you in the little red light with nothing between you anywhere. She is particular to begin with. She tells you where, with her mouth beside your ear, and each word is in its place. Then she stops telling you and shows you, with her hand over yours. Then both her arms are around your neck and her feet have left the deck, and she says "closer," although there is no closer, and you find some.
 
 The door chimes. Sela rests her forehead on your collarbone and lets it.
 
@@ -123,7 +130,7 @@ The door chimes. Sela rests her forehead on your collarbone and lets it.
 
 She watches you struggle. She comes over to help, and it isn't help. "Checking," she says, and does it with her hands, and then she looks up at you, slowly, and does it with her mouth, and goes on giving you findings for as long as she can still talk.
 
-You pull her up and she goes up the wall as if she weighed nothing, strong and quick, ankles locked behind you. She keeps her eyes on the red light over the door the whole time, like the first thing in six years that she has been glad to be late for. When it turns green she says a word that she can only have learned from Tomas.
+You pull her up and she goes up the wall as if she weighed nothing, strong and quick, one boot braced on the far wall. She keeps her eyes on the red light over the door the whole time, like the first schedule that she has ever been glad to miss. When it turns green she says a word that she can only have learned from Tomas.
 
 "Log?" you ask her, once you can.
 
@@ -212,7 +219,7 @@ registerScenes({
     onEnter: () => {
       const who = outsideCompanion();
       if (!OUTSIDE_CYCLE[who] || !landfallPartners().includes(who)) return "act3_spine_next";
-      remember(`Nine minutes in the outer lock with ${crewFirstName(who)}, and nobody called ahead.`);
+      remember(`Nine minutes in the outer lock with ${crewFirstName(who)}, and nobody hurried the clock.`);
     },
     text: () => OUTSIDE_CYCLE[outsideCompanion()] || `The lock finishes its cycle. The inner door opens.`,
     choices: [
