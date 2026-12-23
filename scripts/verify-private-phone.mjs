@@ -258,7 +258,7 @@ async function runDeviceProof({ browser, playwright, deviceName, url, alternateU
     assert.ok(initial.toneVisible, "content notice did not open");
     assert.ok(initial.scrollWidth <= initial.width, `initial horizontal overflow ${initial.scrollWidth} > ${initial.width}`);
 
-    await page.getByRole("button", { name: "I understand — continue" }).click();
+    await page.getByRole("button", { name: "I am 18 or over — continue" }).click();
     await page.getByRole("button", { name: "Begin", exact: true }).click();
     const started = await page.evaluate(() => ({
       scene: state.scene,

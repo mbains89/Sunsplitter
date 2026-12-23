@@ -916,6 +916,15 @@ body::before {
   margin-bottom: 14px;
 }
 
+/* SUN-TESTER-READY-01: who the game is for, before anything else about it. */
+.tone-adults {
+  color: #f0f0f0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
 .tone-list {
   list-style: none;
   margin: 0 0 16px;
@@ -1368,6 +1377,27 @@ body::before {
   max-width: 28rem;
 }
 .title-save-chip.hidden { display: none !important; }
+
+/* SUN-TESTER-READY-01: where the run is kept. The chip above says so instead when saving is off. */
+.title-save-note,
+.report-chip {
+  margin: 0.35rem 0 0.75rem;
+  font: 400 13px/1.45 system-ui, sans-serif;
+  color: #d8e4f0;
+  max-width: 28rem;
+}
+.title-save-chip:not(.hidden) ~ .title-save-note { display: none; }
+
+.report-text {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 8px;
+  font: 16px/1.4 var(--font-mono);
+  color: var(--text);
+  background: #101216;
+  border: 1px solid var(--border);
+}
 
 .new-run-confirm-chip {
   margin: 0.25rem 0 0.5rem;
