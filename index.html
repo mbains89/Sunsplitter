@@ -6,6 +6,52 @@
 <meta name="description" content="Grim narrative survival. You are the Commander of the last ship out.">
 <meta name="theme-color" content="#0a0a0c">
 <title>Sunsplitter</title>
+<script>
+// SUN-LOAD-FAILURE-01: a dropped file used to leave a game that started and broke partway. If any of the
+// page's own scripts or stylesheets does not arrive, cover the game and offer a reload. It is inline, and
+// styles itself, so that it needs none of the files it reports on. It reads and writes no save.
+(function watchGameFiles() {
+  var shown = false, done = false;
+  function show() {
+    if (shown) return;
+    if (!document.body) { document.addEventListener("DOMContentLoaded", show); return; }
+    shown = true;
+    var app = document.getElementById("app");
+    if (app) { app.setAttribute("inert", ""); app.style.visibility = "hidden"; }
+    var box = document.createElement("div");
+    box.id = "load-failure";
+    box.setAttribute("role", "alertdialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "load-failure-title");
+    box.setAttribute("aria-describedby", "load-failure-copy");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#0a0a0c;color:#e8e6e3;font:18px/1.5 system-ui,sans-serif";
+    var title = document.createElement("h1");
+    title.id = "load-failure-title";
+    title.style.cssText = "margin:0;font-size:22px";
+    title.textContent = "Part of the game did not download";
+    var copy = document.createElement("p");
+    copy.id = "load-failure-copy";
+    copy.style.cssText = "margin:0;max-width:32em";
+    copy.textContent = "Your saved runs are safe. Check your connection, then reload.";
+    var button = document.createElement("button");
+    button.type = "button";
+    button.style.cssText = "min-height:48px;padding:0 28px;border:1px solid #e8e6e3;background:#e8e6e3;color:#0a0a0c;font:inherit;cursor:pointer";
+    button.textContent = "Reload";
+    button.addEventListener("click", function () { window.location.reload(); });
+    box.appendChild(title); box.appendChild(copy); box.appendChild(button);
+    document.body.appendChild(box);
+    button.focus();
+  }
+  window.addEventListener("error", function (event) {
+    if (done) return;
+    var el = event.target, tag = el && el.tagName;
+    if (tag === "SCRIPT" || (tag === "LINK" && el.rel === "stylesheet")) { show(); return; }
+    // A file cut off halfway arrives and does not parse.
+    if (event.error instanceof SyntaxError && String(event.filename).indexOf(window.location.origin) === 0) show();
+  }, true);
+  window.addEventListener("load", function () { done = true; });
+})();
+</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/crew-sheet.css">
 <link rel="stylesheet" href="css/art-panel.css">
