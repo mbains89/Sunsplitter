@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-AUDIO-01, #626); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-HIDDEN-PLATES-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -159,7 +159,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 | 624 | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
 | 627 | SUN-PREPLAYTEST-FIXES-01 | Fixes from nine full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
-| this PR | SUN-AUDIO-01 | **L-063.** The game has sound: eight ambient beds by place, three music cues, and Sound: on / low / off on the title and in the Menu. Made in the browser, no audio files. Nothing in run state or saves. |
+| 626 | SUN-AUDIO-01 | **L-063.** The game has sound: eight ambient beds by place, three music cues, and Sound: on / low / off on the title and in the Menu. Made in the browser, no audio files. Nothing in run state or saves. |
+| this PR | SUN-HIDDEN-PLATES-01 | Four sets of approved pictures show again: `lead_together`, `act2_tether_truth`, `act3_reckoning_pattern`, and `aftermath_seal` with its order and hold follow-ups. Older guards, written for shared pictures those scenes no longer use, hid them until Tomas or Jiro was aboard, or unless Amara and Jiro were both alive. The face gate still hides each one when anyone it shows is dead or not aboard, and uses the same empty picture as before. No picture file changed. |
 
 ## Open
 
