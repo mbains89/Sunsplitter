@@ -11,7 +11,7 @@ import vm from "node:vm";
 
 export const POLICY_NAMES = ["living", "future", "pragmatic"];
 export const LOCKED_POLICY_NAMES = ["random", "cheapest", "priciest"];
-export const EXPECTED_SCENE_COUNT = 248; // SUN-OUTSIDE-SHIFT-01: + four hull scenes; SUN-CARD-NIGHT-01: + four card scenes; SUN-YELLOW-CIRCLE-ROUTE-01: + six circle scenes; SUN-LANDFALL-ROUTE-01: + five landfall scenes; SUN-CREW-FRICTION-01: + four pair scenes and their replies; SUN-DIET-REPLY-FOLD-01: - 11 answer screens folded into replies (RETIRED_SCENE_EXITS); SUN-DIET-MEMORY-FOLD-01: - ship_memory_payoff folded into final_choice; SUN-DIET-VESS-MERGE-01: - vess_cost merged into vess_signal
+export const EXPECTED_SCENE_COUNT = 251; // SUN-THE-BOOK-01: + three scenes; SUN-OUTSIDE-SHIFT-01: + four hull scenes; SUN-CARD-NIGHT-01: + four card scenes; SUN-YELLOW-CIRCLE-ROUTE-01: + six circle scenes; SUN-LANDFALL-ROUTE-01: + five landfall scenes; SUN-CREW-FRICTION-01: + four pair scenes and their replies; SUN-DIET-REPLY-FOLD-01: - 11 answer screens folded into replies (RETIRED_SCENE_EXITS); SUN-DIET-MEMORY-FOLD-01: - ship_memory_payoff folded into final_choice; SUN-DIET-VESS-MERGE-01: - vess_cost merged into vess_signal
 export const LOCKED_SEED = 20260817;
 export const STRICT_RUNS_PER_POLICY = 2_000;
 export const STRICT_SHARD_SIZE = 500;

@@ -390,7 +390,7 @@ function validImportedSnapshot(data) {
   const isCause = value => typeof value === "string" && value.length > 0;
   const isBoundedScore = value => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
   const booleanFlags = new Set([
-    "amara_rear_done", "amara_vent_delayed", "burn_unverified", "busDowngraded", "cards_night", "clock_known", "course_briefed",
+    "amara_rear_done", "amara_vent_delayed", "book_pin", "burn_unverified", "busDowngraded", "cards_night", "clock_known", "course_briefed",
     "course_option_lost", "custody_roll", "hub_elias_hour", "last_tx_spent", "lena_authority", "lena_last_hour", "lena_notes", "lena_rear_done",
     "lena_regen", "lena_shower_done", "manifest_exposed", "manifest_lie", "margin_committed", "margin_spent_extra",
     "mira_fault_known", "mira_favor", "mira_memory_public", "mira_rear_done", "mira_shower_done", "outside_cycle", "pair_favor",
@@ -418,6 +418,8 @@ function validImportedSnapshot(data) {
     cards_three: LIVING_CREW_KEYS.flatMap(who => [`${who}_won`, `${who}_lost`, `${who}_fold`]), cards_private: ["lena", "mira", "amara", "sela", "vess"],
     // SUN-OUTSIDE-SHIFT-01 (L-064)
     outside_with: ["none", ...LIVING_CREW_KEYS], outside_weld: ["nine", "four", "lockers"],
+    // SUN-THE-BOOK-01 (L-064)
+    book: ["run", "closed", "hold", "leave"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
