@@ -35,9 +35,9 @@ Manraj handed the open story questions to Claude on 2026-12-22 ("2 yes"); each c
 - **Day one is the breach**, the day the game opens. Days are counted from there.
 - **Tomas ate the Hokkaidō rice on day six** (was day forty-one). Forty-one could not be right: his annex and Jiro's blister were lost in the same breach, and Jiro is recovered after him on day nineteen. Day six also fits the five weeks of food at hard ration.
 - **Jiro is recovered around day nineteen**, after nineteen days alone from the breach. Telemetry eleven days old fits inside that.
-- **The arrival window is day 181 to day 184 on the same count**, about 160 days after his briefing. The first sweep's fourteen months was a figure at the old thrust; the burn replaced it. Once his fix is posted (`position_certain`), late scenes cite the window and not the months.
+- **The arrival window is day 181 to day 184 on the same count**, about 160 days after his briefing. The first sweep's fourteen months was a figure at the old thrust; the burn replaced it. Once his fix is posted (`position_certain`), late scenes cite the window and not the months, and the Landfall route opens on day 181.
 - **Lena's 90 to 120 cycles run from that briefing**, so on day nineteen they end before the window opens. Treatment after her red-limit crisis is what later lets Jiro say it fits, barely.
-- **Vess's eleven months began before the voyage.** She has logged the ship's hull ID, and the ship's receivers have carried her signal, since before there was a crew.
+- **Vess's eleven months began before the voyage.** She has logged the ship's hull ID, and the ship's receivers have carried her signal, since before there was a crew. The crew has not been aboard that long: at the shared meal Jiro counts seasons from the breach (was "eleven months").
 - **Vess's six years stand.** She is twenty-two and has been her own captain since sixteen (CHARACTER_BIBLE §8).
 
 There is still no player-facing calendar, and gaps with no number stay unnumbered.

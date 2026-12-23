@@ -623,9 +623,15 @@ body::before {
   transform: scale(0.985);
 }
 
+/* SUN-PREPLAYTEST-FIXES-01: only the order itself dims. The line that says why it is locked stays at full
+   strength, because a reader has to be able to read it; at 48% it was about 2:1 on a phone. */
+.choice-btn:disabled .choice-label,
+.choice-btn.disabled .choice-label {
+  opacity: 0.6;
+}
+
 .choice-btn:disabled,
 .choice-btn.disabled {
-  opacity: 0.48;
   cursor: not-allowed;
   border-color: var(--border);
   background: #12151a;

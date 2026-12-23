@@ -88,7 +88,7 @@ registerScenes({
     onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : "ending_check"; },
     text: () => {
       let t = `The passage has no story in it, which is the best thing anyone can say of a passage. Everyone who was breathing when you gave the order is breathing now.\n\n`;
-      t += state.flags.course_briefed
+      t += state.flags.course_briefed || state.flags.position_certain
         ? `Day one hundred eighty-one. The window is open. It shuts on day one hundred eighty-four.\n\n`
         : `The window is open. It will not stay open.\n\n`;
       t += `The planet stops being a number. It comes up in the glass as an absence, a round place with no stars in it, and by second shift it has an edge.\n\n`;
