@@ -11,8 +11,10 @@ import { createHash } from "node:crypto";
 // straight to ending_check. The matrix reads that one field as its old value; the outcomes run is unchanged.
 // SUN-YELLOW-CIRCLE-ROUTE-01: the same for comfort and endure through circle_count.
 // SUN-RECAP-HONESTY-01: the Deck 4 preamble names the B-four breach and the debtor list left final_choice; outcomes unchanged.
-const BASELINE_MATRIX = "ef4990614a43a207afbed0e6b1c04630bf0aad7b23cf2ed82566962d71c7ca71";
-const BASELINE_OUTCOMES = "144c4006befe4006c304c4582bf44c19c014f693cf49b1ca3eb15277752e087f";
+// SUN-ENDINGS-01: the closest person speaks before the last order (text of 120 of 480 rows) and every ending closes on
+// a person (ending text of all 162 outcome rows); state, choices, images, titles and What Remains unchanged.
+const BASELINE_MATRIX = "7aad625e383e44fa2fcb756c8e7a76242879fcdd2dd65717c27c51b981023e5e";
+const BASELINE_OUTCOMES = "f126323656e86db05c23a8bc1b6775fbd9892b3a1d95edf2186f0ebd0a73b659";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
 const memories = ["quiet", "proper_seal", "jury_rig", "open_wound"];

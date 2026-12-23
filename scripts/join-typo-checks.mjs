@@ -6,7 +6,9 @@ import { createHash } from "node:crypto";
 // SUN-RECAP-HONESTY-01: the debtor list no longer prints on faction_split; every other row is unchanged.
 // SUN-BLEAK-ENDING-HONESTY-01: one Future voice reads "X, who speaks in…", and "You backed down" no longer
 // opens on "Neither" when Elias is dead (94 of 188 rows; choices, image and state unchanged).
-const BASELINE_FINGERPRINT = "0915f9c1b6da21f8ae87402a9b4e234a757c7e1625bf0e89291efeb07202497c";
+// SUN-ENDINGS-01: at most four standing lines, and "There are not many of you left" with four or fewer aboard
+// (text of 16 of 188 rows; choices, image and state unchanged).
+const BASELINE_FINGERPRINT = "c13ec748d1380eba0ddf303ca0ffa7307cad71733b72c4d84311249a60f75033";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])

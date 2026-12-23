@@ -44,6 +44,19 @@ const MEMORY_BOARD_RUN_LABEL = { title: "Last run", "what-remains": "This run" }
 const MEMORY_BOARD_BACK_LABEL = { title: "Back to title", "what-remains": "Return to what remains" };
 const MEMORY_BOARD_OPENERS = { title: "btn-memory-board", "what-remains": "btn-memory-board-remains" };
 
+// SUN-ENDINGS-01: one line under the endings, by the ending the last run reached. It says that this was
+// one way through and never what another way holds: no unreached ending, branch or person is named.
+const MEMORY_BOARD_NEXT_ALL = "You have seen every way this ends. You have not met everyone these people could be.";
+const MEMORY_BOARD_NEXT = {
+  yellow_circle: "You know this ship with the circles on its walls. There were other things to hold on to.",
+  landfall: "You put them on the ground. There was more than one way to be with them on the way there.",
+  living_ship: "You know what the warmth cost, this time.",
+  quiet_ship: "It went dark. Some of what was lost on the way there did not have to be.",
+  still_burning: "They held. It was not the only way to hold them.",
+  fracture: "They stopped telling you things. There was a point where they still did.",
+  long_dark: "You kept them alive. You do not know what else they would have done for you."
+};
+
 let memoryBoardOrigin = "title";
 let memoryBoardConfirmBackground = [];
 
@@ -99,6 +112,14 @@ function renderMemoryBoard(origin) {
     }
   }
 
+  const nextEl = document.getElementById("memory-next");
+  if (nextEl) {
+    const all = Object.keys(MEMORY_BOARD_ENDING_TITLES).every(id => memory.endings[id]);
+    nextEl.textContent = !remembers ? "" : all ? MEMORY_BOARD_NEXT_ALL : MEMORY_BOARD_NEXT[last.ending] || "";
+    nextEl.classList.toggle("hidden", !nextEl.textContent);
+  }
+
+  let anyUntaken = false;
   const forksEl = document.getElementById("memory-forks");
   if (forksEl) {
     memoryBoardClear(forksEl);
@@ -138,6 +159,7 @@ function renderMemoryBoard(origin) {
       }
       for (const label of earlier) list.appendChild(memoryBoardElement("li", "memory-branch is-dim", label));
       if (untaken) {
+        anyUntaken = true;
         const marker = memoryBoardElement("li", "memory-branch memory-marker");
         marker.setAttribute("aria-label", MEMORY_BOARD_MARKER_LABEL);
         const glyph = memoryBoardElement("span", "", "◌");
@@ -149,6 +171,9 @@ function renderMemoryBoard(origin) {
       forksEl.appendChild(row);
     }
   }
+
+  const legend = document.getElementById("memory-legend");
+  if (legend) legend.classList.toggle("hidden", !anyUntaken);
 
   const back = document.getElementById("memory-back");
   if (back) back.textContent = MEMORY_BOARD_BACK_LABEL[where];
