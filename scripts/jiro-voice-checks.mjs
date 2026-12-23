@@ -8,7 +8,8 @@ import { createHash } from "node:crypto";
 // SUN-RECAP-HONESTY-01: final_choice drops the debtor line and names the B-four breach; nothing else moved.
 // SUN-LANDFALL-ROUTE-01: a hold order's next is landfall_window, and
 // SUN-YELLOW-CIRCLE-ROUTE-01: comfort's and endure's is circle_count; the matrix reads that one field as its old value.
-const BASELINE_FINGERPRINT = "3a239dd70eb3b9b03efd7fb7186d9c4f0ad8e9baf31c1afeb46604b3ddb695c9";
+// SUN-ENDINGS-01: the closest person speaks before the last order (text of 27 of 81 rows; nothing else moved).
+const BASELINE_FINGERPRINT = "48c8d8353dbc6f241acae0f80044e23ee4ad6b282c45de31c49b676688e5df0d";
 const planets = ["unset", "deferred", "committed"];
 export const jiroVoiceFixtures = planets.flatMap(planet =>
   ["alive", "dead", "missing"].flatMap(life =>
