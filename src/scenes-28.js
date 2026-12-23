@@ -39,7 +39,8 @@ registerScenes({
   // (RETIRED_SCENE_EXITS in engine.js resumes a parked save there).
 
   patch_fails: {
-    text: `The course change loads Deck 4.\n\nThe jury-rig — or the absence of a seal — gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
+    // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
+    text: () => `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
     choices: [
       { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
