@@ -553,6 +553,7 @@ export function contentNoticeRevisitChecks(runtime) {
 export function keyboardChoiceChecks(runtime) {
   const errors = [];
   const fixture = runtime.evaluate(`(() => {
+    tutorialAfterFirstOrder = false; // an earlier check's intro may have left the top-bar card waiting
     const originalChoices = scenes.wake.choices;
     const choicesEl = document.getElementById("choices");
     const game = document.getElementById("game-screen");
