@@ -24,13 +24,17 @@ registerScenes({
     onEnter: () => { if (state.flags.coolant) return "seal_or_food"; },
     get text() {
       let t = isAlive("mira") && isAlive("lena")
-        ? `Mira and Lena are arguing over the same tank of coolant-grade fluid.` : "";
+        ? `Mira and Lena are arguing over the same tank of coolant-grade fluid${{
+          cut: `, by hand lamp, because you had the lights in this corridor cut`,
+          burn: `. The rack behind them, where the drive capacitors used to be, is empty, and neither of them has mentioned it`,
+          risk: `. Behind them the cross-tie you asked for runs hotter than the spec allows, and it could use the tank as well`
+        }[state.flags.power] || ``}.` : "";
 
       if (isAlive("mira")) {
         t += `\n\n"I can stabilize the secondary loop for three weeks if I take it," Mira says. She keeps one hand on the secondary-loop trace.\n\n"What's broken is remote authority. The tank buys time; it does not restore the contactor. If the cross-feed welds, control goes local. Whoever takes the phase board stays until both traces are flat."`;
       }
       if (isAlive("lena")) {
-        t += `\n\nLena does not raise her voice. "Or I can keep the last sterile field cold enough that surgery remains possible. Choose which future injury you prefer."`;
+        t += `\n\nLena does not raise her voice. "${state.flags.lena_authority === true ? "You gave me medical without question. This is the question. She can have her loop, or" : state.flags.lena_authority === false ? "You approve the major things, so approve one. She can have her loop, or" : "Or"} I can keep the last sterile field cold enough that surgery remains possible. Choose which future injury you prefer."`;
       }
 
       t += `\n\nThe tank is not big enough for both uses.`;
@@ -82,10 +86,18 @@ registerScenes({
         t += `\n\nElias wants the seal. He tests the manual dog.\n\n"What's the threat? The status light that says a bad seal held. Remote is lying. Close upstream once. No retrieval team until pressure is flat."`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara wants the paste.`;
+        t += `\n\nAmara wants the paste.${{
+          full: ` "The trays are coming, love, but not this week. Ten days is the gap. I'm only asking you for the gap."`,
+          minimal: ` "You left me one row to feed everyone. If you'll not give me the feedstock either, come down and tell the row."`,
+          rebuild: ` "The small system works. It works in about ten days. See if you can spot my difficulty."`
+        }[state.flags.hydro] || ``}`;
       }
 
-      t += `\n\nEvery claim on the table is correct. Whatever you choose will stay in the bulkhead. The ship does not forget structural decisions the way people forget arguments.`;
+      t += `\n\nEvery claim on the table is correct. ${{
+        seize: `The food you had Elias take is already counted in all of them. `,
+        ignore: `Nobody mentions the private tins, and everybody is thinking about them. `,
+        vote: `Someone asks whether this one goes to a vote as well. It does not. `
+      }[state.flags.stores] || ``}Whatever you choose will stay in the bulkhead. The ship does not forget structural decisions the way people forget arguments.`;
       return t;
     },
     choices: [

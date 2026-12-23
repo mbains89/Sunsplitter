@@ -276,6 +276,13 @@ registerScenes({
       } else {
         t += `The automatic filters finally pull a clean string.`;
       }
+      // SUN-SECOND-RUN-01: what became of the earlier looping signal (flags.signal), which nothing
+      // used to say. It stays unexplained; it only is not her. Text only.
+      t += {
+        chase: `\n\nIt is not the looping string you turned the ship for. That one thinned out and never became anybody. This was underneath it.`,
+        ignore: `\n\nThe last carrier you logged only repeated itself. This one is asking for something.`,
+        study: `\n\nIt is not the string you had decoded, forty percent of a name and then nothing. This one gives all of it.`
+      }[state.flags.signal] || ``;
       t += `\n\nAuthentication request. Protocol three. Dawnbreak fragment. Sole survivor. Docking on your aft collar. Acknowledge.\n\nThe voice is flat, timestamped, log-trained — a woman who has been her own captain for six years.`;
       if (isAlive("mira")) {
         t += `\n\nThe board shows the intercept geometry: relative velocity is matchable, and there is no second window on this heading. Mira does not look away from the board. "Reaction-mass cost is not optional. The bus will have to run degraded to keep her relay core online."`;
@@ -285,7 +292,7 @@ registerScenes({
       if (isAlive("elias")) {
         t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that is a gift or a problem after she is aboard."`;
       }
-      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction-mass gauge falls and does not come back. The environmental bus is already being re-routed; lights will be dimmer on the outer ring and the air will cycle slower.\n\nShe is coming aboard.`;
+      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction-mass gauge falls and does not come back. The environmental bus is already being re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\nShe is coming aboard.`;
       return t;
     },
     choices: [

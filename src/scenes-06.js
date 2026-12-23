@@ -24,7 +24,11 @@ registerScenes({
       if (shape === "future") t += `You have already leaned toward the future. The ship has noticed.\n\n`;
       else if (shape === "living") t += `You have already leaned toward the living. The ship has noticed.\n\n`;
       else t += `You have not yet forced the ship to choose a single language.\n\n`;
-      t += `You can hold hard rules and still protect the living. You can speak softly and still feed the vault.`;
+      t += {
+        together: `You said this crew would hold together. It cannot all be in both places.`,
+        hard: `Your rules will enforce whichever one you pick. They will not pick it.`,
+        watch: `Somewhere on this ship two people are already guessing which, and one of them will tell Elias.`
+      }[state.flags.leadership] || `You can hold hard rules and still protect the living. You can speak softly and still feed the vault.`;
       return t;
     },
     get choices() {

@@ -471,6 +471,15 @@ let tutorialAfterFirstOrder = false;
       return ok;
     };
   }
+  // A reload before the first order comes back through Continue, not the intro: wait for the order again.
+  if (typeof loadSaveSlot === "function") {
+    const previousLoad = loadSaveSlot;
+    loadSaveSlot = function(...args) {
+      const ok = previousLoad.apply(this, args);
+      if (ok) tutorialAfterFirstOrder = state.scene === "wake" && !tutorialSeen();
+      return ok;
+    };
+  }
   if (typeof makeChoice === "function") {
     const previousChoice = makeChoice;
     makeChoice = function(...args) {

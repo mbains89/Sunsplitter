@@ -88,10 +88,18 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       const blocked = afterSkip.scene !== "dying" || !afterSkip.game;
       resetRunState(); showScene("wake"); showCinematic("intro"); finishCinematic(); makeChoice(scenes.wake.choices[1]);
       const again = isTutorialOpen();
-      return { afterIntro, afterSkip, blocked, clearOnWake, allMoveCohesion, again };
+      // A reload in the first scene, then Continue: the card still waits for the first order.
+      localStorage.clear(); resetRunState(); state.scene = "wake"; persistSave({ silent: true });
+      tutorialAfterFirstOrder = false;
+      const resumed = resumeGame() && !isTutorialOpen();
+      makeChoice(scenes.wake.choices[1]);
+      const afterReload = resumed && isTutorialOpen();
+      dismissTutorial();
+      return { afterIntro, afterSkip, blocked, clearOnWake, allMoveCohesion, again, afterReload };
     })()`);
     if (!fixture.clearOnWake) errors.push("something covers the first scene after the intro");
     if (!fixture.allMoveCohesion) errors.push("a wake choice moves no number; the tutorial's first sentence is not true");
+    if (!fixture.afterReload) errors.push("tutorial overlay did not open after a reload in the first scene");
     if (fixture.again) errors.push("tutorial overlay came back after it was seen");
     if (!fixture.afterIntro || !fixture.afterIntro.overlayOpen) {
       errors.push("tutorial overlay did not open after the first order on a fresh start");

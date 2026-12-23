@@ -70,7 +70,7 @@ registerScenes({
 
       // Lena's confession only if alive
       if (isAlive("lena")) {
-        t += `Lena finds you in the observation blister.\n\n"I can keep the remaining bodies alive for a while. I cannot keep their promises."\n\nShe hesitates, then adds quietly: "And there is something else. My own readings. The exposure from the earlier work is not reversible. I have months, not years. Maybe less if we keep taking risks."`;
+        t += `Lena finds you in the observation blister.\n\n"I can keep the remaining bodies alive for a while. I cannot keep their promises."\n\nShe hesitates, then adds quietly: "And there is something else. ${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The exposure from the earlier work is not reversible. I have months, not years. Maybe less if we keep taking risks."`;
       } else {
         t += `There is no medical officer left to translate the cost into months. The ship simply continues, thinner than it was.`;
       }
