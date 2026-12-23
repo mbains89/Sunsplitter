@@ -62,6 +62,10 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       }
       finishCinematic();
       const overlay = document.getElementById("tutorial-overlay");
+      // SUN-FIRST-SCENE-CLEAR-01: nothing covers the first scene, and its every choice moves cohesion.
+      const clearOnWake = state.scene === "wake" && !isTutorialOpen();
+      const allMoveCohesion = scenes.wake.choices.every(c => c.effects && c.effects.cohesion);
+      makeChoice(scenes.wake.choices[1]);
       const copy = [
         document.getElementById("tutorial-copy") && document.getElementById("tutorial-copy").textContent,
         document.getElementById("tutorial-topfields") && document.getElementById("tutorial-topfields").textContent
@@ -81,11 +85,16 @@ export function playtestTutorialTopfieldsChecks(runtime) {
         game: !document.getElementById("game-screen").classList.contains("hidden"),
         scene: state.scene
       };
-      const blocked = afterSkip.scene !== "wake" || !afterSkip.game;
-      return { afterIntro, afterSkip, blocked };
+      const blocked = afterSkip.scene !== "dying" || !afterSkip.game;
+      resetRunState(); showScene("wake"); makeChoice(scenes.wake.choices[1]);
+      const again = isTutorialOpen();
+      return { afterIntro, afterSkip, blocked, clearOnWake, allMoveCohesion, again };
     })()`);
+    if (!fixture.clearOnWake) errors.push("something covers the first scene after the intro");
+    if (!fixture.allMoveCohesion) errors.push("a wake choice moves no number; the tutorial's first sentence is not true");
+    if (fixture.again) errors.push("tutorial overlay came back after it was seen");
     if (!fixture.afterIntro || !fixture.afterIntro.overlayOpen) {
-      errors.push("tutorial overlay did not open after intro on a fresh start");
+      errors.push("tutorial overlay did not open after the first order on a fresh start");
     }
     if (fixture.afterIntro && fixture.afterIntro.labels.some(ok => !ok)) {
       errors.push("tutorial overlay does not surface Crew/Hull/Coh/Sup/Emb");
@@ -96,8 +105,8 @@ export function playtestTutorialTopfieldsChecks(runtime) {
     if (!fixture.afterSkip || !fixture.afterSkip.skipped || !fixture.afterSkip.overlayHidden) {
       errors.push("Skip did not dismiss the tutorial overlay");
     }
-    if (!fixture.afterSkip || fixture.blocked || fixture.afterSkip.scene !== "wake") {
-      errors.push("Skip blocked start or left the player off wake");
+    if (!fixture.afterSkip || fixture.blocked || fixture.afterSkip.scene !== "dying") {
+      errors.push("Skip blocked the run or moved the player");
     }
   } catch (error) {
     errors.push(`tutorial topfields runtime: ${error.message}`);

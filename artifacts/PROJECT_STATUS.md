@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-OPENING-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-FIRST-SCENE-CLEAR-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -171,7 +171,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 642 | SUN-REPEAT-LINES-01 | Lines that one full run used to print more than once: the corridor has sixteen return lines instead of three, the private hours explain themselves once, each card hand deals the player different cards, and Tomas's old job is told once. If the power was cut, Lena's hour in the blister remembers the photograph of stars over the dead panel. |
 | 643 | SUN-FIRST-WORDS-01 | Tomas, Jiro and Vess each came aboard on a screen with one button. The player can now say or do one thing first: thank Tomas or count his trays, carry Jiro's charts or go after Tomas, tell Vess that somebody is answering or ask what she needs. Each is answered, and warms that person a little. No new flag, art or scene. |
 | 644 | SUN-LAST-RECAP-01 | The stock-taking before the final order read like a printout ("Vault crisis: living. Signal ignored."). The orders are now sentences, in the order the run gives them, and Rourke's stopped treatment is not said twice. `patch_fails` says whether a thin patch or an unsealed seam is giving way, where it used to say "the jury-rig, or the absence of a seal". Text only. |
-| this PR | SUN-OPENING-01 | The setup was told on the title screen and then word for word again in the intro, over pictures too dark to see. The three intro slides now carry their own lines, end where the first scene begins, and leave their pictures lit; slide 1 uses the people-free bunks. The first two orders come back: Lena's authority and Elias's powers now change the roll call, the private food stores and Lena's own chart. Text, one existing plate and a style rule; no new flag or scene. |
+| 646 | SUN-OPENING-01 | The setup was told on the title screen and then word for word again in the intro, over pictures too dark to see. The three intro slides now carry their own lines, end where the first scene begins, and leave their pictures lit; slide 1 uses the people-free bunks. The first two orders come back: Lena's authority and Elias's powers now change the roll call, the private food stores and Lena's own chart. Text, one existing plate and a style rule; no new flag or scene. |
+| this PR | SUN-FIRST-SCENE-CLEAR-01 | The first-run card that explains the top bar opened over the first scene before a word of it was read. It now waits for the first order, and says that the order has already moved one of the numbers, which every first choice does. Still once per device, still skippable. |
 
 ## Open
 

@@ -450,7 +450,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "The status bar is live. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
+  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -458,14 +458,17 @@ function showTutorialOverlay() {
   focusModalDialog("tutorial-overlay");
   return true;
 }
+// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene. Every
+// choice in wake moves cohesion, which is what the card's first sentence says.
 (function overlayTutorialTopfields() {
-  if (typeof finishCinematic === "function") {
-    const previousFinish = finishCinematic;
-    finishCinematic = function() {
-      const kind = currentCinematic && currentCinematic.kind;
-      const ok = previousFinish();
-      if (ok && kind === "intro" && !tutorialSeen()) showTutorialOverlay();
-      return ok;
+  if (typeof makeChoice === "function") {
+    const previousChoice = makeChoice;
+    makeChoice = function(...args) {
+      const first = state.scene === "wake";
+      const result = previousChoice.apply(this, args);
+      const game = document.getElementById("game-screen");
+      if (first && state.scene !== "wake" && !tutorialSeen() && game && !game.classList.contains("hidden")) showTutorialOverlay();
+      return result;
     };
   }
   if (typeof showScreen === "function") {
