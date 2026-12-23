@@ -113,6 +113,10 @@
             <button id="menu-show-costs" type="button" class="btn" onclick="menuSheetSetting('costs')" aria-pressed="false" aria-describedby="menu-show-costs-chip">Show costs on choices</button>
             <p id="menu-show-costs-chip" class="menu-chip" role="status">Off · choices show no costs · locked choices still say why</p>
           </div>
+          <div class="menu-setting">
+            <button id="menu-sound" type="button" class="btn" onclick="menuSheetSetting('sound')" aria-describedby="menu-sound-chip">Sound: on</button>
+            <p id="menu-sound-chip" class="menu-chip" role="status">On · the ship, and a little music</p>
+          </div>
         </div>
       </div>
     </div>
@@ -319,6 +323,10 @@
           <p id="reading-font-chip" class="reading-font-chip" role="status">Standard · the usual typeface</p>
           <button id="btn-reading-font" class="btn" type="button" onclick="cycleReadingFont()" aria-describedby="reading-font-chip">Font: standard</button>
         </div>
+        <div class="reader-settings-actions" role="group" aria-label="Sound setting">
+          <p id="sound-chip" class="sound-chip" role="status">On · the ship, and a little music</p>
+          <button id="btn-sound" class="btn" type="button" onclick="cycleSound()" aria-describedby="sound-chip">Sound: on</button>
+        </div>
         <div class="reader-settings-actions" role="group" aria-label="Picture setting">
           <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
           <button id="btn-cover-nudity" class="btn" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip">Cover nudity in pictures</button>
@@ -502,6 +510,7 @@
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
 (function wireMobileImageDoubleTap() {

@@ -278,7 +278,7 @@ function buildFinalOrderText(final) {
 
 function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   let text = `You chose the people who were already breathing.\n\nThe embryo counts are permanently lower (${emb}%). The vault remembers the cost.\n`;
-  if (futureVoices.length) text += ` ${futureVoices.join(" and ")} call it a failure of nerve.\n\n`;
+  if (futureVoices.length) text += ` ${futureVoices.join(" and ")} ${futureVoices.length === 1 ? "calls" : "call"} it a failure of nerve.\n\n`;
   else text += `\n\n`;
   text += `But the habitation decks are warmer. The remaining crew still argues, eats, and now and then reaches for one another.\n\n`;
   if (preg === true) text += `A living pregnancy is possible. That fact sits in the medical bay like a second vault.\n\n`;

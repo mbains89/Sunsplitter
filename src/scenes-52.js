@@ -416,7 +416,7 @@ registerScenes({
       if (isAlive("lena"))  t += `Lena doses herself on the exact schedule, mid-meal, not mid-task, and tells the table: "Eat slower. You all metabolize like you're being chased."\n\n`;
       if (isAlive("elias")) t += `Elias eats standing where he can see the hatch. He takes seconds. From him that's a toast.\n\n`;
       if (isAlive("mira"))  t += `Mira: "Nutrient density up forty percent on the paste. Flavor: present. That's a measurement, not praise." She has thirds.\n\n`;
-      if (isAlive("jiro"))  t += `Jiro: "Eleven months since anything on this ship had a season. Logging it."\n\n`;
+      if (isAlive("jiro"))  t += `Jiro: "${state.flags.trays_dead ? "Nothing on this ship has had a season since the breach." : "First thing with a season in it since the breach."} Logging it."\n\n`;
       if (isAlive("amara")) t += `Amara watches who passes dishes to whom, and pours for the one who poured for no one.\n\n`;
       if (isAlive("sela"))  t += `Sela: "I will say the grace of the old way. It is short. It is the count of the living, said aloud." She counts. The count is exact.\n\n`;
       if (isAlive("vess"))  t += `Vess: "It's quiet on every band tonight. First time I've liked that." Half a beat late, checking the room. The room lets her have it.`;

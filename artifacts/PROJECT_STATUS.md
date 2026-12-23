@@ -1,12 +1,12 @@
 # Sunsplitter — Current Status
 
 `schema_version: 3`
-`updated_utc: 2026-12-22`
+`updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (#580); rows below run through it`
-`main_sha: 3c17465e1b23248fd0c71606b8ffd1dbc8e4c3a4 (close-out PR #622, 2026-12-22, lane through 57315ba; NOT_CERTIFIED)`
+`work_branch_tip: the merge of the PR that carries this line (SUN-AUDIO-01, #626); rows below run through it`
+`main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
-`netlify_production: deploy 6b29f58d188463421c8acd9e · commit f064b9f (PR #596, 2026-12-22) · rollback 6ab363f139fc952b12339989 (commit 0e7535d)`
+`netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
 
 This is the live page: where the work branch is, what landed, what is open, and the single next action. Process is in `/AGENTS.md` (contract v2), dispositions are in `LOCKS.md`, and approved scope and order are in `ROADMAP.md`. Vocabulary follows ROADMAP §1. **LANDED ON VERSION LANE** means merge-committed into the work branch. It is not on `main` and not certified.
 
@@ -22,7 +22,7 @@ This is the live page: where the work branch is, what landed, what is open, and 
 `pc_readiness_0_36_bot_evidence: docs/SUN_036_BROWSER_EVIDENCE.md — candidate evidence for the ROADMAP §11 exit; not an exit`
 `browser_bot_latest: 73b8901 (SUN-NUDITY-FILTER-01, the build PR #574 lands), 2026-11-24 — 8/8 runs reached an ending, 0 findings. Six chaos runs with the nudity setting on (3 desktop/mouse, 3 iPhone 13/touch; 120 reloads plus Continue): a listed picture was on screen and covered at 51 screen samples, none bare. Two phone/keys runs with it off: nothing covered. Before that: 6d44217 (after #570), 7/7 chaos runs, 0 findings.`
 
-- `main` is `3c17465`, the close-out of the lane through `57315ba` (PR #622). It followed `e4e3ef7`, the close-out through `fcf9506` (PR #617). Both were on 2026-12-22, under Manraj's go that day ("you can merge to main", and yes to merging finished work to `main` as it passes checks). The one before was `e5a71fc` (PR #492, 2026-11-05). The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
+- `main` is `718a184`, the close-out of the lane through `6f6573e` (PR #625). It followed `3c17465`, the close-out through `57315ba` (PR #622), and `e4e3ef7`, the close-out through `fcf9506` (PR #617). All three were on 2026-12-22, under Manraj's go that day ("you can merge to main", and yes to merging finished work to `main` as it passes checks). The one before was `e5a71fc` (PR #492, 2026-11-05). The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
 - **Netlify production follows the work branch, on Manraj's go.** On 2026-12-22 he asked for the live site to be brought to the latest version, and then for it to be updated each time finished work merges. The deploy that day is `6b29f58d188463421c8acd9e`, from work-branch commit `f064b9f`; to roll back, restore `6ab363f139fc952b12339989` (commit `0e7535d`, 2026-09-23). Later deploys of the same night are listed in Netlify. A deploy is not a release or a certification.
 - `VERSION.md` paints `0.36`. That is paint, not certification.
 - Current art is **PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT**. Image presence implies no art approval, roster approval, publication right or release credit.
@@ -157,7 +157,9 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 621 | SUN-CI-BROWSER-01 | CI also runs the browser halves of eleven playerflow checks, in a new `sun-browser` job. Not a required check yet. Its first run found the New run picker's rows jumping 17px on a 390px phone with a wider system font; fixed here. |
 | 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
-| this PR | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
+| 624 | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
+| 627 | SUN-PREPLAYTEST-FIXES-01 | Fixes from nine full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
+| this PR | SUN-AUDIO-01 | **L-063.** The game has sound: eight ambient beds by place, three music cues, and Sound: on / low / off on the title and in the Menu. Made in the browser, no audio files. Nothing in run state or saves. |
 
 ## Open
 
@@ -184,7 +186,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 - Playtest bugs Manraj reports become one-PR tickets on the work branch (ROADMAP §14/§15). Manraj will play once there is more substantial progress (2026-11-05).
 - Helper-chat bootstraps are saved in the Sunsplitter project (`claude/sunsplitter-helper-bootstraps.md`), ready when Manraj opens those chats.
 
-**Stale PRs to close.** Manraj closes these; the lead's close calls are blocked by the session's permission policy. #539 (its text landed in #543). #297 and #304 (Copilot; #297 is on the do-not-merge list), #389 and #390 (superseded by #481), #407 (superseded), #436, #445 and #465 (retired multi-bot roadmap docs), #451 (superseded by the landed 0.36 keyboard work), #452 (superseded by #474–#477 and #484).
+**Stale PRs: closed.** #297, #304, #389, #390, #407, #436, #445, #451, #452, #465 and #557 were closed on 2026-12-23 on Manraj's word that day ("You can close the pull requests"). #539 was closed earlier.
 
 ## Decisions for Manraj
 
@@ -290,10 +292,9 @@ L-020 through L-024 remain ruled.
 ## Blockers
 
 - `NO-PUBLISH / NOT_CERTIFIED` remains controlling. No release artifact, tag or certification is authorized. The Netlify site is updated under Manraj's 2026-12-22 go (above).
-- The lead cannot close PRs or delete remote branches through the API in this session. Pushing a branch deletion works.
 
 ## Next action
 
-**Lead:** the development plan's next features; the next engine-split move (reveal); a close-out to `main` and a site update after each batch (approved 2026-12-22). **Manraj:** close the superseded PRs (#557, ruled no by decision 26; #465, #452, #451, #445, #436, #407, #390, #389, #304, #297); finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
+**Lead:** the development plan's next features; the next engine-split move (reveal); a close-out to `main` and a site update after each batch (approved 2026-12-22). **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
 
 <!-- STATUS_COMPLETE -->
