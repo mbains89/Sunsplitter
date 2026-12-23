@@ -37,7 +37,7 @@ registerScenes({
         f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
         state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
         hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour].filter(Boolean).length;
+        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night].filter(Boolean).length;
       let t;
       if (spent) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
@@ -77,6 +77,10 @@ registerScenes({
       }
       if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
         opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
+      }
+      // SUN-CARD-NIGHT-01 (L-064): the whole table, once the two-handed game is settled either way.
+      if (cardNightOpen() && !state.flags.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
+        opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
       }
       // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
       if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
