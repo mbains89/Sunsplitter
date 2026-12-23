@@ -6,7 +6,11 @@ registerScenes({
 
   time_pass: {
     get text() {
-      let base = `Days pass. Or what pass for days on a ship with no sun.\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections.`;
+      let base = `Days pass. Or what pass for days on a ship with no sun.${{
+        together: ` People have started eating at the same hour, though nobody told them to.`,
+        hard: ` Shifts start on the mark. Nobody sits on at the table afterward.`,
+        watch: ` Conversations stop a little before you arrive and start again a little after.`
+      }[state.flags.leadership] || ``}\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections.`;
 
       if (state.flags.priority === "repairs") {
         if (isAlive("mira")) base += `\n\nMira's early work on the seals pays off in small ways.`;
@@ -92,7 +96,11 @@ registerScenes({
       if (isAlive("jiro")) trapped.push("Jiro Okada");
       if (isAlive("sela")) trapped.push("Sela");
       const countWord = ["No", "One", "Two", "Three"][trapped.length];
-      let t = `The alarm is not loud. It does not need to be.\n\nLife support on the lower habitation ring is failing. CO₂ climbing. ${countWord} ${trapped.length === 1 ? "person is" : "people are"} trapped behind a warped bulkhead: ${trapped.join(", ")}.\n\n${isAlive("mira") ? "Mira is already at the panel." : ""}`;
+      let t = `The alarm is not loud. It does not need to be.\n\nLife support on the lower habitation ring is failing. CO₂ climbing.${{
+        loop: ` The secondary loop is holding. It is the only thing down there that is.`,
+        medical: ` The secondary loop tripped first. The coolant that would have held it is in Lena's sterile field.`,
+        split: ` The secondary loop tripped first, on half a tank.`
+      }[state.flags.coolant] || ``} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} trapped behind a warped bulkhead: ${trapped.join(", ")}.\n\n${isAlive("mira") ? "Mira is already at the panel." : ""}`;
 
       if (isAlive("mira") && state.flags.priority === "repairs") {
         t += `\n\n"The seals we reinforced earlier are buying us minutes. I can try to cut them out. The risk of cascade is lower than it would have been."`;
@@ -104,8 +112,14 @@ registerScenes({
         t += `\n\nThe trapped have been on reduced oxygen for two days. They will not last as long as they should.`;
       }
 
-      if (isAlive("elias")) t += `\n\nElias: "Vent it. Now."\n\n`;
-      if (isAlive("lena") && isAlive("sela")) t += `Lena: "Sela is in there."\n\n`;
+      if (isAlive("elias")) t += state.flags.elias_power === "high"
+        ? `\n\nElias: "Vent it. Now. I can have the section sealed before you finish the sentence."\n\n`
+        : state.flags.elias_power === "limited"
+          ? `\n\nElias, with his hands well clear of the panel: "Vent it. Now. I am waiting on your order."\n\n`
+          : `\n\nElias: "Vent it. Now."\n\n`;
+      if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
+        ? `Lena: "Sela is in there. Do you need that in writing?"\n\n`
+        : `Lena: "Sela is in there."\n\n`;
       // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.

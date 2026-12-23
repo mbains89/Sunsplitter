@@ -45,15 +45,27 @@ She is explicit in what she wants and does not ask you to be careful. The sex is
   // DEATH: none | DEAD SPEECH/APPEARANCE: Elias is guaranteed living by the route
   // IMAGE: REUSE images/elias.jpg; no new art request
   past_leak: {
-    text: `Elias is waiting when you leave the blister.
+    // SUN-SECOND-RUN-01: how he opens follows your rule (leadership), why he kept quiet follows the lower
+    // ring (crisis), and how he ends follows the powers you gave him or kept (elias_power). Text only.
+    get text() { return `Elias is waiting when you leave the blister.
 
-He does not raise his voice. He never needs to.
+${{
+      together: `He has waited until the corridor is empty, which takes longer now that people sit together.`,
+      watch: `He gave you three names when you asked for them. He has been holding a fourth.`
+    }[state.flags.leadership] || `He does not raise his voice. He never needs to.`}
 
-"I know what you did to get your place on this ship. The people who should have been in your seat are not here because of a decision you made on the ground. I have the records. I have kept them quiet because a ship without a commander is worse than a ship with a compromised one."
+"I know what you did to get your place on this ship. The people who should have been in your seat are not here because of a decision you made on the ground. I have the records. I have kept them quiet because a ship without a commander is worse than a ship with a compromised one.${{
+      vent: ` And because when the lower ring had to be vented, you gave the order yourself and did not look for someone to share it.`,
+      cut: ` I kept them quiet on the lower ring too, while you spent the hull on people the numbers had already let go.`,
+      self: ` Then you went in after them yourself. I helped you force the access, so I know what it cost. I put that on the other side of the page. It does not fill it.`
+    }[state.flags.crisis] || ``}"
 
 He lets that sit.
 
-"I am not asking for a confession. I am telling you that the truth is a resource. If cohesion keeps falling, I will spend it."`,
+"${{
+      high: `I am not asking for a confession. You gave me this ship's security, so you should know what I hold.`,
+      limited: `I am not asking for a confession. You kept security in your own hands. This part of it was never in them.`
+    }[state.flags.elias_power] || `I am not asking for a confession. I am telling you.`} The truth is a resource. If cohesion keeps falling, I will spend it."`; },
     choices: [
       { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it is yours instead of mine," he says. "That is worth something. Less than you think." The records stay where they are.` }] },
       { text: "Tell him that the past is dead and the only ledger that matters is the living.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," Elias repeats. "The living are the ones who will read the records, Commander." He does not argue further. He has the records.` }] },
@@ -81,13 +93,16 @@ He looks at you without expression.
 "Investigating it will cost fuel and time we may not recover. Ignoring it means we accept that we are the only ones left. Or that we are being hunted."`;
       }
       if (isAlive("mira")) {
-        return `Mira finds you with a tablet and a face that has not slept.
+        return `${{
+          burn: `Mira finds you with a tablet. She has been listening to the passive array, because you left her no drive to work on.`,
+          risk: `Mira finds you with a tablet, on her way between two checks of the cross-tie.`
+        }[state.flags.power] || `Mira finds you with a tablet and a face that has not slept.`}
 
 "There is a signal. Faint. Repeating. Not natural, not from the vault. Human carrier wave, degraded — short identification string and coordinates that do not match any known system."
 
 She does not soften it.
 
-"Investigating it will cost fuel and time we may not recover. Ignoring it means we accept that we are the only ones left. Or that we are being hunted."`;
+"${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time we may not recover. Ignoring it means we accept that we are the only ones left. Or that we are being hunted."`;
       }
       return `A repeating carrier wave surfaces on the passive array. Faint. Degraded. Human-shaped identification string and coordinates that match no known system.
 

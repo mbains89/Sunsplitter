@@ -80,15 +80,30 @@ She turns the key once between her fingers.
     ]
   },
   crew_walk: {
+    // SUN-SECOND-RUN-01: the walk shows what the first orders did (priority, hydro, vault_priority). Text only.
     get text() { return `You move through the ship.
 
-Deck 2 berths: a house key on a locker lip, in a size no one on this crew wears.
+${{
+      ration: `Deck 2 berths: one of your ration notices, taken down, folded very small, and pushed into a locker vent.`,
+      planet: `Deck 2 berths: someone has drawn a circle on a locker door and left it empty. No star beside it. It takes you a moment to see that it is the candidate.`
+    }[state.flags.priority] || `Deck 2 berths: a house key on a locker lip, in a size no one on this crew wears.`}
 
-${isAlive("mira") ? `Engineering: Mira is asleep at her console — face lit by warning lights. One is a drive fault she has not yet reported. Her hands, even asleep, rest near the manual overrides.` : ""}
+${isAlive("mira") ? `Engineering: Mira is asleep at her console${{
+      repairs: `, sealant to the elbows, face lit by warning lights`,
+      ration: `, half a portion going cold beside her, face lit by warning lights`,
+      planet: ` over a burn calculation that does not close, face lit by warning lights`
+    }[state.flags.priority] || `, face lit by warning lights`}. One is a drive fault she has not yet reported. Her hands, even asleep, rest near the manual overrides.` : ""}
 
-${isAlive("amara") ? `Common area: Amara sits alone with a cold cup. Two names from the boarding list have not answered a muster since the breach.` : ""}
+${isAlive("amara") ? `Common area: ${{
+      full: `Amara sits with nutrient salt dried white on both sleeves and has not brushed it off.`,
+      minimal: `Amara sits alone with a cold cup and her back to the hydroponics hatch.`,
+      rebuild: `Amara sits alone with a cold cup, sorting salvaged couplings by size.`
+    }[state.flags.hydro] || `Amara sits alone with a cold cup.`} Two names from the boarding list have not answered a muster since the breach.` : ""}
 
-Observation blister: stars drift at an uneven rate. Daylight panels still cycle an obsolete Earth sunrise over empty rows. The star tracker console is dark.
+Observation blister: ${{
+      living: `the heat is back on, with power that was the vault's until you moved it. Stars drift at an uneven rate.`,
+      future: `your breath shows. The vault is keeping this heat. Stars drift at an uneven rate.`
+    }[state.flags.vault_priority] || `stars drift at an uneven rate. Daylight panels still cycle an obsolete Earth sunrise over empty rows.`} The star tracker console is dark.
 
 ${isAlive("tomas") && isAlive("jiro") && !state.flags.pair_grudge && !state.flags.tomas_scapegoated ? `A trunk hatch is open. Two recovered men are working the same seam and not sharing the tool.` : ""}
 

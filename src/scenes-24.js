@@ -37,7 +37,10 @@ Two pumps begin driving against each other. The remote cutout reports OPEN. Temp
 
 She answers from the trace.
 
-"Cross-feed contactor welded. Remote drive stripped. Twelve minutes until heat reaches the pressure envelope."
+"Cross-feed contactor welded. Remote drive stripped. ${{
+      burn: `The capacitors would have thrown the contactor clear, and we burned the capacitors. `,
+      risk: `The contactor carried the cross-tie's load for as long as it could. `
+    }[state.flags.power] || ``}Twelve minutes until heat reaches the pressure envelope."
 
 The sealed reserve can flood the bay and force the contactor open. The transfer collar can be cut loose, taking a permanent piece of the drive with it. The clean repair is local: one person at the phase board until both traces lie flat, with the access door sealed against the heat.`;
 

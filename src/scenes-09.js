@@ -120,13 +120,24 @@ registerScenes({
       } else {
         t += `You tried to protect both. The ship is no longer offering that luxury.\n\n`;
       }
-      if (isAlive("elias")) t += `Elias: "If the vault dies, every death so far bought nothing. Feed the future."\n\n`;
+      if (isAlive("elias")) t += `Elias: "${state.flags.elias_power === "high" ? "I have kept this ship quiet so that there would be something left to deliver. " : ""}If the vault dies, every death so far bought nothing. Feed the future."\n\n`;
       if (isAlive("jiro")) t += `Jiro: "The trajectory was always for the package. We were the escort."\n\n`;
-      if (isAlive("lena")) t += `Lena: "I can treat the people in this room. I cannot treat a percentage on a screen."\n\n`;
+      if (isAlive("lena")) t += `Lena: "${{
+        vent: "You have already given me one section with nobody left in it to treat.",
+        cut: "You took people out from behind a wall. They are standing in this room.",
+        self: "You burned your lungs for people who are standing in this room."
+      }[state.flags.crisis] || "I can treat the people in this room."} I cannot treat a percentage on a screen."\n\n`;
       if (isAlive("tomas")) t += `Tomas: "Whatever you choose, someone will carry it. Choose knowing that."\n\n`;
-      if (isAlive("amara")) t += `Amara: "The trays are still green. That's not a percentage. That's breath."\n\n`;
+      if (isAlive("amara")) t += `Amara: "${{
+        minimal: "One row, love. That's what you left me, and it's still green.",
+        rebuild: "There's not much of it, love, and it's ugly, and it's green."
+      }[state.flags.hydro] || "The trays are still green."} That's not a percentage. That's breath."\n\n`;
       if (isAlive("sela")) t += `Sela says nothing. Her latest yellow circle is taped above the vault hatch.\n\n`;
-      if (isAlive("mira")) t += `Mira waits on the switch. "I need an order."`;
+      if (isAlive("mira")) t += `Mira waits on the switch. "${{
+        cut: "I have already dimmed what we could spare. ",
+        burn: "There are no capacitors to spend this time. ",
+        risk: "There is no third option this time. I looked. "
+      }[state.flags.power] || ""}I need an order."`;
       return t;
     },
     get choices() {
