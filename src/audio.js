@@ -32,7 +32,7 @@ const SOUND_SCENE_BEDS = {
     faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice
     favor_mira coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias
     bond_elias_mending prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break
-    pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter
+    pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
     arc_living_2`,
@@ -64,7 +64,7 @@ const SOUND_SCENE_BEDS = {
     circle_evening_hour cards_table cards_hand cards_show cards_private`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
-    landfall_threshold`
+    landfall_threshold outside_hull outside_dark outside_cycle`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
@@ -75,7 +75,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle`.trim().split(/\s+/));
 
 const SOUND_BED_BY_SCENE = (() => {
   const map = Object.create(null);
@@ -102,6 +102,8 @@ function soundCloseCastPresent(id) {
   if (typeof isAlive !== "function") return true;
   for (const match of id.matchAll(named)) if (!isAlive(match[1])) return false;
   if (id === "landfall_night_hour" || id === "circle_evening_hour" || id === "cards_private") return soundLateHourPartnerPresent();
+  // The lock names its companion in state too.
+  if (id === "outside_cycle") return !!outsideCompanion();
   return true;
 }
 

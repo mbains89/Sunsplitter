@@ -140,9 +140,9 @@ const PRIVATE_PACKAGE_SHA256 = "47d8d9c9fdea11971e8e62763344ff5308453358d6ada42f
 const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a85ff077d596476274a5c6435654ab11";
 // EXPECTED_SCRIPTS, the exact browser load order that manifestChecks pins, is in scripts/verify/shared.mjs.
 
-// Digest of the sorted scene IDs produced by executing the 58 numbered modules.
+// Digest of the sorted scene IDs produced by executing the 59 numbered modules.
 // Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "a2d6088a0552cecb85cba823962db64aa0842cb658539877757cf415b03532ea"; // SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
+const EXPECTED_SCENE_IDS_SHA256 = "1a32cb3aee11faea32ef24f418c64be58d0624d440eaeb4dc55d88febf56a27b"; // SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 
 function syntaxChecks(scripts) {
   const errors = [];

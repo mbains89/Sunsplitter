@@ -35,6 +35,8 @@ const VERSION = "0.36";
 //   the hub's one-shot gate and one line of the ending footer.
 //   cards_night (true once the evening opens), cards_vs and cards_tell ("<crew>_real" | "<crew>_bluff"),
 //   cards_one, cards_two, cards_three ("<crew>_won" | "<crew>_lost" | "<crew>_fold"), cards_private (a partner's key).
+// L-064, the shift outside in src/scenes-59.js: outside_with (a crew key, or "none"; also the hub's one-shot gate),
+//   outside_weld ("nine" | "four" | "lockers"; read by final_choice), outside_cycle (true).
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
