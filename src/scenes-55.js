@@ -9,14 +9,17 @@ registerScenes({
       if (state.crisisPath == null) state.crisisPath = "custody";
     },
     text: () => {
-      let t = `The vault thermal spine is saturated. Heat must leave or the embryos cook.\n\n`;
+      // SUN-CRISIS-PEOPLE-01: the crisis is met by the people standing in it. Each voice only while alive.
+      let t = `The vault hatch is warm. You put your palm on it, and take it away again.\n\n`;
+      if (isAlive("mira")) t += `"The thermal spine is saturated," Mira says. "Vault's nine degrees over hold and climbing one a shift. Nothing in there will look different. They stop being viable, in order, from the outside in."\n\n`;
+      else t += `The thermal spine is saturated. The vault is nine degrees over hold and climbing. Nothing in there will look different. The embryos will stop being viable, in order, from the outside in.\n\n`;
       t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
       if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. That was the order. This is the receipt."`;
       return t;
     },
     choices: [
-      { text: "Open the custody hub.", next: "prom_price" }
+      { text: "Ask everyone aboard what can be done.", next: "prom_price" }
     ]
   },
 
@@ -27,7 +30,11 @@ registerScenes({
   custody_hub: {
     image: "images/vault.jpg",
     text: () => {
-      let t = `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
+      let t = `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+      if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, say it to our faces, love."\n\n`;
+      if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
+      if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
+      t += `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
       t += `Whatever you choose becomes the permanent answer to who owns the future on this ship.`;
       return t;
     },
@@ -64,7 +71,7 @@ registerScenes({
   },
 
   // PRE: custody_hub ungated possession route | WRITES: onEnter custody_answer/custody_roll; paid choices affect resources; governed floor writes nothing
-  // DEATH: none | DEAD SPEECH/APPEARANCE: no named character speaks or appears
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Lena appears only while alive
   // IMAGE: REUSE images/bulkhead.jpg; no new art request
   custody_possession: {
     image: "images/bulkhead.jpg",
@@ -73,8 +80,10 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Heat dumps into the inhabited ring. The vault stays sealed and whole.\n\n`;
-      t += `Crew take the thermal exposure. You can spend stores and hull margin to treat them and keep the ring habitable, or seal it and let cohesion carry the abandonment. The future was treated as the Commander's possession; only the reserve that absorbs the aftermath is still yours to choose.`;
+      let t = `The dump valves open and the ring takes it. Paint lifts off the pipes. The deck is too hot for bare feet, and then for boots. People carry out what they can hold: a blanket, a pan, somebody else's shoes.\n\n`;
+      t += `The vault stays sealed and whole.\n\n`;
+      if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up, and she goes down the row. She does not look at you when she gets to the end of it.\n\n`;
+      t += `You can spend stores and hull margin to treat the burns and make the ring fit to live in. Or you can seal it, and they can sleep in the corridor and know why.`;
       return t;
     },
     get choices() {
@@ -102,7 +111,7 @@ registerScenes({
 
   // PRE: newly committed thaw choice, or a pre-FH-01B save already parked here
   // WRITES: entry records custody_answer/custody_roll; acknowledgement writes nothing and never charges a parked legacy save
-  // DEATH: none | DEAD SPEECH/APPEARANCE: no named character speaks or appears
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Sela appears only while alive
   // IMAGE: REUSE images/vault_interior_alt.jpg; no new art request
   custody_thaw: {
     image: "images/vault_interior_alt.jpg",
@@ -111,11 +120,17 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Outer racks are thawed to drink the heat. The numbers drop. The living sections stay cool.\n\n`;
-      t += `The thawed embryos become an explicit fact the endings will have to name.`;
+      let t = `The outer racks are rolled into the passage and opened. Frost comes off them in sheets and runs along the deck, and the hatch goes cool under your hand. The living sections never feel a thing.\n\n`;
+      if (isAlive("sela")) t += `Sela mops the water up herself. She will not let it go down the drain. When the bucket is full she stands and holds it, because she has not decided where it should go.\n\n`;
+      t += `The count on the board drops while you watch, and does not come back.`;
       return t;
     },
-    choices: [ { text: "Accept the reduced count.", next: "custody_after" } ]
+    get choices() {
+      const own = isAlive("sela") && isAlive("amara")
+        ? { text: "Ask where the water should go.", next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
+        : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
+      return [own, { text: "Accept the reduced count.", next: "custody_after" }];
+    }
   },
 
   // PRE: newly committed sever choice with living Mira, or a pre-FH-01B save already parked here
@@ -129,11 +144,15 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Mira goes into the unpressurized maintenance throat alone. The cut is exact. Redundancy dies with the junction.\n\n`;
-      t += `She comes back with cold-radiation injury she will carry for the rest of the voyage. She does not ask for thanks.`;
+      let t = `Mira goes into the unpressurized maintenance throat alone, with a cutter and a light. She talks the whole way, weld numbers and temperatures, and under that, very quietly, she is counting.\n\n`;
+      t += `The cut is exact. Redundancy dies with the junction. The hatch cools under your palm before she is back inside.\n\n`;
+      t += `She comes back with a cold-radiation injury she will carry for the rest of the voyage. "Junction's clear," she says. "This hand has stopped reading temperature. That's a finding, not a complaint."`;
       return t;
     },
-    choices: [ { text: "Get her to medical. Log the cut.", next: "custody_after" } ]
+    choices: [
+      { text: "Take her hand and warm it.", next: "custody_after", reply: [`You put her hand between yours. "That won't change the reading," Mira says. She leaves it there for as long as it takes to be sure.`] },
+      { text: "Get her to medical. Log the cut.", next: "custody_after" }
+    ]
   },
 
   custody_shared: {
@@ -143,7 +162,8 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key.\n\n`;
+      let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key. She closes her hand round it and waits until it is as warm as she is.\n\n`;
+      t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
       t += `"No unilateral triage after this," she says. "If the future is to be spent, it is spent with both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
       if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
@@ -179,7 +199,7 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The thermal spine cools. The answer is on the record.\n\n`;
+      let t = `The thermal spine ticks as it cools. The answer is on the record.\n\n`;
       if (state.flags.custody_answer === "possession") t += `The vault was kept as possession. The living paid in heat and trust.\n\n`;
       else if (state.flags.custody_answer === "thawed") t += `Outer racks were thawed. The count is lower and permanent.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She carries the cold.\n\n`;
@@ -196,7 +216,8 @@ registerScenes({
         t += `Tomas reads the exposure log once. "You said: if the vault and the living need the same mercy, the living get it. The ring paid. Noted, Commander."\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas counts the cost without flinching from it. "Whatever the next order is, you won't have to give it twice."\n\n`;
-      t += `The ship has a path again. The fracture has not closed.`;
+      t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
+        : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;
     },
     choices: [

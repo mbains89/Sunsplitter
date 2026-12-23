@@ -17,6 +17,8 @@ import { loadGame } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LEAD = "Before the log closes, Sela speaks to you alone.";
 const CLOSE = "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it.";
+// The last thing custody_after says, by answer. Sela's line comes before it.
+const LAST = /By the end of the watch there is (?:frost on the vault hatch again|a clean patch in the frost)/;
 const OFFER = "I will offer you shared custody of what I keep. I did not say that to them.";
 const NON_SHARED = ["possession", "thawed", "severed"];
 const count = (hay, needle) => hay.split(needle).length - 1;
@@ -140,7 +142,7 @@ for (const t of out.targeted) {
     if (s.id === "custody_after") {
       assert.equal(n, expected, `${label}: custody_after carries the closing line ${n} times, expected ${expected}`);
       assert.equal(m, expected, `${label}: custody_after carries the lead-in ${m} times, expected ${expected}`);
-      if (n) assert.ok(s.text.indexOf(CLOSE) < s.text.indexOf("The ship has a path again."), `${label}: the line should come before the closing sentence`);
+      if (n) assert.ok(LAST.test(s.text) && s.text.indexOf(CLOSE) < s.text.search(LAST), `${label}: the line should come before the closing sentence`);
     } else {
       assert.equal(n + m, 0, `${label}: the closing line renders on ${s.id}`);
     }

@@ -88,9 +88,13 @@ registerScenes({
       }
       return t;
     },
-    choices: [
-      { text: "Continue.", next: "act2_spine_next" }
-    ]
+    get choices() {
+      if (!isAlive("amara")) return [{ text: "Continue.", next: "act2_spine_next" }];
+      return [
+        { text: "Tell her that she counted right.", next: "act2_spine_next", reply: [`"I know I did, love," Amara says. "I wanted to see would you say it." She puts the tablet under her arm. The report stays as you wrote it.`] },
+        { text: "Say nothing. She has not asked.", next: "act2_spine_next", reply: [`She waits a breath longer than she needs to. "Right so," says Amara, and she goes back to her trays.`] }
+      ];
+    }
   },
 
   // Spine placeholder after Tomas recovery → Jiro recovery
