@@ -424,6 +424,8 @@ function validImportedSnapshot(data) {
     // SUN-NIGHT-RADIO-01 (L-064)
     radio: ["none", "ship", "voices", "blank", "private"], radio_one: ["tick", "hail", "cargo"], radio_two: ["tick", "hail", "cargo"],
     radio_voices: ["2", "3", "4", "5", "6", "7", "8"],
+    // SUN-NO-WEIGHT-01 (L-064)
+    drift: ["none", "hard", "aim", "belt"], drift_place: ["garden", "blister", "medbay", "race", "lena", "mira", "amara", "sela", "vess"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
