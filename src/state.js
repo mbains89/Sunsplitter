@@ -43,6 +43,8 @@ const VERSION = "0.36";
 //   gate; read by the endings), radio_one and radio_two ("tick" | "hail" | "cargo"), radio_voices (a count, as text).
 // L-064, the hour without weight in src/scenes-62.js: drift ("none" | "hard" | "aim" | "belt"; also the hub's one-shot gate),
 //   spine_late ("open" | "done") is the second corridor stop's own gate (SUN-CORRIDOR-PACE-01); drift_place ("garden" | "blister" | "medbay" | "race" | a partner's key).
+// SUN-ONE-STORY-01 (L-064), src/scenes-63.js: amara_rows ("arrival" | "table" | "both"), what Amara's last spare lamp was
+// given to after the briefing. Read by the shared meal, offshift_amara, the closing image and What Remains.
 // SUN-CREW-ARCS-01 (L-064), src/scenes-63.js: jiro_gap ("marked" | "kept" | "watch") and vess_bunk ("granted" | "carried" |
 //   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
@@ -1066,6 +1068,7 @@ function crewEpilogues() {
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
     else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
+    if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += lastHour("amara", "hers");
     out.push(p);

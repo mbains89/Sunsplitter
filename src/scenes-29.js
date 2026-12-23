@@ -99,13 +99,14 @@ registerScenes({
       if (romanceOpen("sela")) avail.push("Sela");
       if (romanceOpen("lena")) avail.push("Lena");
       // SUN-REPEAT-LINES-01: the window explains itself once. A return says who is left.
-      const spent = ["mira", "amara", "sela"].filter(who => state.romance[who] || hasMark(who, "held_only") || hasMark(who, "declined")).length +
+      const spent = ["mira", "amara", "sela", "lena"].filter(who => state.romance[who] || hasMark(who, "held_only") || hasMark(who, "declined")).length +
         (state.romance.amara_tomas || hasMark("amara", "interrupted") ? 1 : 0);
       if (spent && avail.length) {
         const names = avail.length > 1 ? `${avail.slice(0, -1).join(", ")} and ${avail.at(-1)}` : avail[0];
         return spent === 1
           ? `There is still some of the night left. Two people pass you in the corridor, and neither of them asks where you have been.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
-          : `By now the corridor goes quiet a little before you come round the bend.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`;
+          : spent === 2 ? `By now the corridor goes quiet a little before you come round the bend.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
+          : `It is late enough now that nobody is pretending not to know. Somebody has left a lamp on for you at the turn of the corridor.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`;
       }
       let t = `Between the vault decision and the next fracture, there is a narrow stretch of private time.${{
         living: ` The heat is back in the berths, and people have started closing their doors again.`,

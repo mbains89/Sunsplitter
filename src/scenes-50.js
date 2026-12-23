@@ -27,6 +27,11 @@ registerScenes({
       const whoName = first ? first.name : "the dead";
       let t = lateHour("amara") ? `${lateHourOpener("amara")}, the light in hydroponics is still on, the way she leaves it.\n\n` : ``;
       t += `Night-cycle hydroponics. Condensation ticks off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"} one drop at a time, the only clock she keeps, and the kettle between you is real heat you can hold your hands over — an hour of warmth spent here and nowhere else on the ship. Two cups. She was expecting you or she always sets two.\n\n`;
+      // SUN-ONE-STORY-01: what the spare lamp was given to, or what is left of it once the bay is spent.
+      const rows = state.flags.amara_rows, spent = state.flags.breath_answer === "garden";
+      if (rows === "table") t += spent ? `One dried pepper hangs on a thread above the kettle. It is what is left of the plant.\n\n` : `Three small red peppers sit in a saucer between the cups, like something in a shrine. "Look with your eyes," says Amara.\n\n`;
+      else if (rows === "arrival") t += spent ? `There is a twist of paper beside the cups. "Forty grains of barley," says Amara. "I never sow the whole packet."\n\n` : `Behind her the barley has come up knee-high under your lamp, and very even.\n\n`;
+      else if (rows === "both") t += spent ? `One dried pepper hangs on a thread above the kettle, and beside the cups is a twist of paper with the barley she never sowed.\n\n` : `The barley and the pepper have both grown thin, and they are leaning in toward the one lamp from opposite sides.\n\n`;
       // No death to absolve (a partner's late hour only): the kettle and the stay, nothing else.
       if (!first) return t + `"Sit. The kettle's honest even when the company isn't."`;
       t += `"You'll have come about ${whoName}," she says, no cruelty in it, no cushion either. "Sit. The kettle's honest even when the company isn't."\n\n`;

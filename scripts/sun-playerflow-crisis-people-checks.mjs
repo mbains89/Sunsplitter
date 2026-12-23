@@ -43,7 +43,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (new RegExp("\\\\b" + name + "\\\\b").test(all)) r.names.push(id + ":" + who);
     }
   for (const id of ["breath_racks", "breath_garden", "breath_blacksleep", "custody_thaw", "custody_severed", "act3_reckoning_pattern", "act3_reckoning_briefing", "act2_tether_lie"]) {
-    start("breath"); const c = list(id);
+    start("breath"); const c = list(id).filter(x => x.next !== "amara_rows"); // her scene (SUN-ONE-STORY-01) is a third answer, not a second
     r.pairs.push([id, c.length, new Set(c.map(x => x.next)).size, c.some(x => x.effects || x.onChoose || x.requires), c.filter(x => x.reply).length]);
   }
   for (const [id, key, answers] of [["breath_after", "breath_answer", ["racks", "trunks", "garden", "blacksleep"]], ["custody_after", "custody_answer", ["possession", "thawed", "severed", "shared"]]])
