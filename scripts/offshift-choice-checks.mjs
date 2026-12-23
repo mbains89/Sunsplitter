@@ -25,9 +25,10 @@ export function offshiftChoiceChecks(runtime) {
           // 111 since SUN-DIET-VESS-MERGE-01: the same walk, minus the vess_cost screen (merged into vess_signal).
           // 123 since SUN-CARD-NIGHT-01: the walk sits down at the card table (three hands, one of them
           // repeated, and the table between them) and comes back to the hub.
+          // 141 since SUN-CORRIDOR-PACE-01: the hub shows six offers, and the walk stops at spine_late.
           // Tomas's promise is "kept" since SUN-PROMISE-BREATH-01: the walk strips the racks at breath_hub,
           // which keeps it at breath_after. The Off-Shift floor reads only that it is no longer absent.
-          return step === 136 && isAlive("tomas") && !isAlive("sela") &&
+          return step === 141 && isAlive("tomas") && !isAlive("sela") &&
             state.promises.sela === "made" && state.promises.tomas === "kept" &&
             scenes.offshift_tomas.text.includes("He doesn't ask for anything.") &&
             scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take yours and go.";

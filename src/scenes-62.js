@@ -4,8 +4,8 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: drift_bell, drift_loose, drift_race, drift_garden, drift_blister, drift_medbay, drift_private
-// SPINE: off-spine, once per run, offered at act3_spine_next from the fifth visit on, while at least three
-//   crew live. Every exit returns to act3_spine_next.
+// SPINE: off-spine, once per run, offered at spine_late, after the crises, while at least three crew live
+//   (SUN-CORRIDOR-PACE-01 moved it there). Every exit goes to act3_spine_next, which passes it on to spine_late.
 // WHAT IT DOES: the spin is stopped so that a bearing can be dressed. The crew races the length of the spine,
 //   and the player's way of pushing off decides how it goes; then there is time for one other place.
 // STATE WRITES: flags drift ("none" | "hard" | "aim" | "belt"), drift_place ("garden" | "blister" | "medbay" |
@@ -14,7 +14,7 @@
 //   offered only while its person lives, and checks again on entry.
 // IMAGE: REUSE of people-free plates only: corridor_variant_3, hydroponics, art_r2_observation_wreck,
 //   medbay_dim_empty, art_r2_empty_berths. No new art.
-// CHRONOLOGY: VC-09, one hour in the post-vault corridor. Weight aboard comes from the ship's turning, as in
+// CHRONOLOGY: VC-09, one hour after the crises. Weight aboard comes from the ship's turning, as in
 //   src/scenes-59.js. Vess's fragment had no attitude thrusters (vess_boarding), so it never turned to order.
 // ═════════════════════════════════════════════════════════════════
 
@@ -64,15 +64,16 @@ It is the best idea that anybody has had since the launch. There is no floor and
 You turn over slowly in the middle of the room, the two of you, for some time.
 
 "No losses," Mira says. Her face is hot against your neck. "Everything went in. I did not think there was such a thing."`,
-  amara: `She has turned on the misters. There is no down for it to fall to, so it hangs, the whole bay of it, a million bits of water as big as seeds with a lamp lit in every one.
+  // The garden may have been spent on the air loop by now (breath_garden).
+  get amara() { return `${state.flags.breath_answer === "garden" ? "There is nothing left in the racks to water. She has turned on the misters all the same." : "She has turned on the misters."} There is no down for it to fall to, so it hangs, the whole bay of it, a million bits of water as big as seeds with a lamp lit in every one.
 
-"I'll have to dry every leaf in here by hand," says Amara. "I don't care. Come in to me."
+"I'll have to dry every ${state.flags.breath_answer === "garden" ? "shelf" : "leaf"} in here by hand," says Amara. "I don't care. Come in to me."
 
-You come in through it, and it breaks over you both, warm as breath. By the time you reach her you're soaked, and so is she, and her clothes are floating off by the pump with their legs crossed. The water doesn't run off. It clings. It slides over her in one long shivering skin, and you chase it down her throat with your mouth, and over her breasts, and down, and she takes a fistful of vine in one hand and a fistful of your hair in the other and lets the rest of herself go where it likes.
+You come in through it, and it breaks over you both, warm as breath. By the time you reach her you're soaked, and so is she, and her clothes are floating off by the pump with their legs crossed. The water doesn't run off. It clings. It slides over her in one long shivering skin, and you chase it down her throat with your mouth, and over her breasts, and down, and she takes a fistful of ${state.flags.breath_answer === "garden" ? "netting" : "vine"} in one hand and a fistful of your hair in the other and lets the rest of herself go where it likes.
 
 There's no keeping still. Each time that she arches the whole two of you go wheeling off through the lights, and she laughs until she can't, and then she's wound round you, arms and legs, with her mouth open on your shoulder, and the drops shiver in the air at the sound of it.
 
-"Well," Amara says, when there's breath for it. She blows at a drop beside your ear, and it goes away across the garden. "That's the watering done."`,
+"Well," Amara says, when there's breath for it. She blows at a drop beside your ear, and it goes away across the garden. "That's the watering done."`; },
   sela: `"I would like not to hold on to anything," says Sela.
 
 So you don't. You turn the lamp down. You undress each other in the dark of the berth, and you let each thing go where it wants. Then there are only the two of you, in the middle of the air, with nothing touching you on any side but one another.
@@ -175,7 +176,7 @@ It needs the Commander's initials.`,
     },
     get choices() {
       const opts = [];
-      if (isAlive("amara") || isAlive("tomas")) opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
+      if ((isAlive("amara") || isAlive("tomas")) && state.flags.breath_answer !== "garden") opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
       if (isAlive("jiro") || isAlive("sela")) opts.push({ text: "Go up to the blister. The stars should be standing still.", next: "drift_blister", flag: { drift_place: "blister" } });
       if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Lena has gone back to the medbay without a word. Look in on her.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
       landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>

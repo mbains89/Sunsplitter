@@ -24,9 +24,10 @@ const PAIRS = [
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const resources = () => [state.survivors, state.integrity, state.cohesion, state.supplies, state.embryos].join("/");
-  const fresh = () => { resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.crisisPath = "breath"; state.flags.junctionChoice = "none"; state.supplies = 60; state.integrity = 60; state.cohesion = 50; };
+  const fresh = () => { resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.flags.junctionChoice = "none"; state.supplies = 60; state.integrity = 60; state.cohesion = 50; };
   const story = () => document.getElementById("story").innerHTML;
-  const choicesOf = (scene) => { const sc = scenes[scene]; const c = typeof sc.choices === "function" ? sc.choices.call(sc) : sc.choices; return (c || []).map(x => x.text + ">" + x.next); };
+  // SUN-CORRIDOR-PACE-01: the corridor shows six offers at a time, so its whole list is read.
+  const choicesOf = (scene) => { const sc = scenes[scene]; const c = scene === "act3_spine_next" ? [...act3SpineOffers(), sc.choices.at(-1)] : typeof sc.choices === "function" ? sc.choices.call(sc) : sc.choices; return (c || []).map(x => x.text + ">" + x.next); };
   const rows = {};
   for (const p of ${JSON.stringify(PAIRS)}) {
     const row = {};
