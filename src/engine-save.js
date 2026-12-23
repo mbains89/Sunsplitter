@@ -43,6 +43,7 @@
 //   sunsplitter_text_size_v1       text size (engine.js)
 //   sunsplitter_line_spacing_v1    line spacing (engine.js)
 //   sunsplitter_reading_font_v1    reading font (engine.js)
+//   sunsplitter_sound_v1           sound: on, low or off (audio.js, L-063)
 //   sunsplitter_tutorial_seen_v1   first-run tutorial seen (validate.js)
 //   sunsplitter_validate           developer scene validation switch (validate.js)
 //

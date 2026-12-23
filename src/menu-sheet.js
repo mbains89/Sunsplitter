@@ -25,21 +25,23 @@ let menuSheetBackground = [];
 let menuSheetReturnFocus = null;
 
 // Each reader control in the sheet mirrors its title twin, which the engine's setters keep in sync
-// (syncTextPaceControls, syncReaderTypeControls, syncShowCostsControls). Mirroring keeps the strings
+// (syncTextPaceControls, syncReaderTypeControls, syncShowCostsControls, syncSoundControls). Mirroring keeps the strings
 // in one place. [sheet button, title button, sheet chip, title chip]
 const MENU_SETTING_TWINS = [
   ["menu-text-pace", "btn-text-pace", "menu-text-pace-chip", "text-pace-chip"],
   ["menu-text-size", "btn-text-size", "menu-text-size-chip", "text-size-chip"],
   ["menu-line-spacing", "btn-line-spacing", "menu-line-spacing-chip", "line-spacing-chip"],
   ["menu-reading-font", "btn-reading-font", "menu-reading-font-chip", "reading-font-chip"], // SUN-READER-FONT-01
-  ["menu-show-costs", "btn-show-costs", "menu-show-costs-chip", "show-costs-chip"]
+  ["menu-show-costs", "btn-show-costs", "menu-show-costs-chip", "show-costs-chip"],
+  ["menu-sound", "btn-sound", "menu-sound-chip", "sound-chip"] // SUN-AUDIO-01
 ];
 const MENU_SETTING_ACTIONS = {
   pace: () => toggleTextPace(),
   size: () => cycleTextSize(),
   spacing: () => cycleLineSpacing(),
   font: () => cycleReadingFont(),
-  costs: () => toggleShowCosts()
+  costs: () => toggleShowCosts(),
+  sound: () => cycleSound()
 };
 const MENU_RETURN_TITLE_CHIP = "Saves first · Continue on the title picks up here";
 // After Play Again and before the new run's first order, the slot still holds the finished run, and

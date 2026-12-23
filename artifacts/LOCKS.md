@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `220ce6e6c80210b79ea1aa66cff0438723e2aa8daa95bb8bdb726c4ecaa082ba`
+**Roadmap source SHA-256:** `822157625cd3477639910fde4cf3f6ec9ce9f8ecc8270a0f8d0c94612745240d`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -143,6 +143,20 @@ On 2026-12-22 Claude asked Manraj whether it could make the calls he had not rul
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-061 | LOCKED | Hub return key: one per-run flag, `hub_elias_hour`, written by the post-vault corridor's offer of Elias's hour and read only by that corridor's text. Narrower than the visit counter first proposed | ROADMAP §2 architecture | 2026-12-22 | Claude, delegated by Manraj | `b78cccb865196b1f556d1d05c6d3f4d4e09dd429` |
+
+## Ruled (2026-12-23)
+
+Manraj was asked whether he wants audio and answered "Yes to audio" in the project chat. That opens ROADMAP §14A Wave 4 workstream 1 ahead of gate 3. The design in the row is Claude's reading of that workstream, for Manraj to change in play. It mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-063 | LOCKED | Audio: eight ambient beds by location and three music cues, made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23 | Manraj | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
+
+The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to him, and built them. He can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-064 | LOCKED | Optional evenings from the post-vault corridor, once each per run, with the existing cast and existing pictures: card night, a shift outside, the Book. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
 
 ## Held, deferred, rejected, and limited
 
