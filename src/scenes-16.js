@@ -37,7 +37,7 @@ registerScenes({
         f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
         state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
         hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night].filter(Boolean).length;
+        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with].filter(Boolean).length;
       let t;
       if (spent) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
@@ -124,6 +124,10 @@ registerScenes({
       }
       if (!state.flags.warmth_music) {
         opts.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
+      }
+      // SUN-OUTSIDE-SHIFT-01 (L-064): one shift on the outer hull, once, while the hull or the stores need it.
+      if (!state.flags.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+        opts.push({ text: "Take the hull job nobody has got to. Two suits, one rail.", next: "outside_lock" });
       }
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
