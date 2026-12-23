@@ -33,6 +33,7 @@ const SOUND_SCENE_BEDS = {
     favor_mira coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias
     bond_elias_mending prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break
     pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock
+    book_slate book_pinned book_bet
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
     arc_living_2`,
