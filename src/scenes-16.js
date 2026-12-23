@@ -18,7 +18,7 @@ function act3SpineSpent() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio].filter(Boolean).length;
 }
 
 registerScenes({
@@ -138,6 +138,10 @@ registerScenes({
       // SUN-THE-BOOK-01 (L-064): found once the corridor has been walked a while, so it never crowds a first visit.
       if (isAlive("jiro") && !state.flags.book && act3SpineSpent() >= 2) {
         opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
+      }
+      // SUN-NIGHT-RADIO-01 (L-064): one visit after the slate, for the same reason.
+      if (isAlive("vess") && !state.flags.radio && act3SpineSpent() >= 3) {
+        opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
       }
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
