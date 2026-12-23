@@ -26,7 +26,12 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       }
       return t;
     },
+    // SUN-FIRST-WORDS-01: the player's first words to her. Affinity only; no flag.
     choices: [
+      { text: "Tell her that somebody is answering now.", next: "vess_offer", alive: "vess", affinity: { vess: 3 },
+        reply: [{ who: "vess", text: `"Received," says Vess. She waits the full interval for the rest of the message, out of habit, and then works out that there isn't any more. "Received," she says again, differently.` }] },
+      { text: "Ask what she needs first.", next: "vess_offer", alive: "vess", affinity: { vess: 3 },
+        reply: [{ who: "vess", text: `"A door," says Vess, almost before you have finished. "With somebody on the other side of it." She looks past you, through the open hatch. "This one will do."` }] },
       { text: "Get her through the collar. Then talk.", next: "vess_offer" }
     ]
   },

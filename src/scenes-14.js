@@ -96,9 +96,17 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
       t += `\n\nHis name is on the board before the briefing starts.`;
       return t;
     },
-    choices: [
-      { text: "Briefing. One hour.", next: "act3_reckoning_briefing" }
-    ]
+    // SUN-FIRST-WORDS-01: Tomas can be followed only when he was there to walk away.
+    get choices() {
+      const opts = [{ text: "Offer to carry the charts.", next: "act3_reckoning_briefing", alive: "jiro", affinity: { jiro: 3 },
+        reply: [{ who: "jiro", text: `He hands them over one roll at a time, in date order, and watches where you put your thumbs. "Day eleven is smudged," Jiro says. "I sneezed. It is still correct."` }] }];
+      if (isAlive("tomas") && state.recovered.tomas && !state.flags.tomas_scapegoated) {
+        opts.push({ text: "Go after Tomas.", next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
+          reply: [{ who: "tomas", text: `He has stopped at the second hatch, with one hand flat on it. "I'll be civil by the briefing," says Tomas. "You can have that from me. Let me have the hour."` }] });
+      }
+      opts.push({ text: "Briefing. One hour.", next: "act3_reckoning_briefing" });
+      return opts;
+    }
   },
 
 });
