@@ -1687,7 +1687,8 @@ function resolveSceneImageUngated(id, scene) {
     // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff is retired (its text opens final_choice, which keeps
     // images/final_choice.jpg); the corridor_pressure_4 alias went with it.
     patch_fails: "images/power_stress_2.jpg",
-    custody_possession: "images/corridor_pressure_1.jpg",
+    // SUN-CREW-ARCS-01: the ring takes the heat; the people-free hot corridor fits it, a portrait did not.
+    custody_possession: "images/custody_onset.jpg",
     prom_deck4: "images/corridor_pressure_3.jpg",
     vault_voice: "images/vault.jpg"
   };
@@ -1714,7 +1715,9 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "pregnancy_check") {
     return isAlive("lena") ? "images/lena.jpg" : "images/corridor_pressure_3.jpg";
   }
-  if (["filters_stencil", "offshift_sela"].includes(id)) {
+  // SUN-CREW-ARCS-01: her hour is lit by the lamp at amber, as her own off-shift plate is.
+  if (id === "offshift_sela") return isAlive("sela") ? "images/offshift_sela.jpg" : "images/corridor_pressure_3.jpg";
+  if (id === "filters_stencil") {
     return isAlive("sela") ? "images/sela.jpg" : "images/corridor_pressure_3.jpg";
   }
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living Elias tether uses staged event_id plate;
@@ -1923,6 +1926,10 @@ const PLATE_FACES = {
   "images/mira_thermal_cut.jpg": ["mira"],
   "images/medical_bay.jpg": ["lena", "elias", "rourke"],
   "images/lena.jpg": ["lena"],
+  // SUN-CREW-ARCS-01: three plates locked on 2026-08-25, first shown now.
+  "images/offshift_lena.jpg": ["lena"],
+  "images/offshift_sela.jpg": ["sela"],
+  "images/offshift_amara.jpg": ["amara"],
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
   "images/transmission.jpg": ["elias"],

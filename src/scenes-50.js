@@ -1,17 +1,20 @@
 // Sunsplitter — scenes-50.js
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: amara + jiro
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-CREW-ARCS-01: her late hour uses her own 2026-08-25 off-shift plate, among living trays. Once the
+// garden has gone into the air loop there are no leaves to show, so it is her portrait. Paths are
+// written out in each scene because the gallery reads them there.
 registerScenes({
 
   // PRE: Last Off-Shift selects living Amara | WRITES: junction choice and one deduplicated absolution memory on entry
-  // DEATH: none | DEAD SPEECH/APPEARANCE: Amara is eligibility-gated by offshift_open | IMAGE: existing quiet-Amara plate
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Amara is eligibility-gated by offshift_open | IMAGE: her own off-shift plate; her portrait once the garden is gone
   // SUN-ROMANCE-ENDINGS-REACH-01: also a partner's late hour after the Commander spent the junction
   // hour with someone else, with or without an attributable death. With none (a late hour only) the
   // absolution is not played: the kettle, then the cup or her stay choice, so the ledger stays
   // opt-in. junctionChoice keeps the pick, a bridge line opens the scene and no closing line prints.
   // Exits: afterHour.
   offshift_amara: {
-    image: "images/quiet_amara.jpg",
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
     onEnter: () => {
       if (!lateHour("amara")) state.flags.junctionChoice = "amara";
       const first = firstAttributableDeath();
@@ -72,7 +75,7 @@ registerScenes({
   // NOTE: spends CHARACTER_BIBLE's handwritten favor ledger, opened to the Commander's page.
   // ═════════════════════════════════════════════════════════════════
   amara_page: {
-    image: "images/quiet_amara.jpg",
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
     onEnter: () => {
       if (!isAlive("amara") || !state.romance.amara) return "faction_split";
     },
@@ -118,7 +121,7 @@ registerScenes({
   // IMAGE: REUSE images/quiet_amara.jpg. No new art.
   // ═════════════════════════════════════════════════════════════════
   amara_page_reply: {
-    image: "images/quiet_amara.jpg",
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
     onEnter: () => {
       if (!isAlive("amara")) return "faction_split";
       if (!state.flags.amara_page) return "faction_split";
@@ -163,6 +166,10 @@ registerScenes({
       if (state.flags.clock_known && isAlive("lena")) {
         t += `He squares the chart edges. "The crew knows Lena's clock to the cycle. So do I. It fits inside the window. Barely. That sentence took me four days to be able to say sitting down."\n\n`;
       }
+      // SUN-CREW-ARCS-01: what came of day fourteen.
+      if (state.flags.jiro_gap === "marked") t += `"One entry in the log behind those numbers says 'estimated.' I expected to mind that more. The numbers are the same."\n\n`;
+      else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;
+      else if (state.flags.jiro_gap === "watch") t += `"I slept until six. I'm told that's ordinary. The figures are better for it, and I can prove that."\n\n`;
       t += `"Now it's a briefing," he says. "Left alone, it arrives as a crisis at the worst possible hour. I've run that hour. You'd rather have this one."`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

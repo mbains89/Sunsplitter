@@ -110,14 +110,14 @@ assert.deepEqual(spentGarden, { garden: false, leaf: false, shelf: true });
 
 // 6.
 const stop = run(() => {
-  const W = globalThis.__nw, out = {}, over = { book: "run", radio: "none", cards_night: true, outside_with: "none" };
+  const W = globalThis.__nw, out = {}, over = { book: "run", radio: "none", cards_night: true, outside_with: "none", vess_bunk: "granted" };
   const enter = flags => { W.start({ flags }); W.pick({ text: "On.", next: "faction_split" }); return state.scene; };
   out.nothing = enter({ ...over, drift: "aim" });
   out.first = enter(over); out.kept = W.kept();
   W.take("Go and see who else"); out.leftTo = state.scene; W.show("faction_split"); out.again = state.scene;
   enter(over); W.take("work order"); W.take("night watch"); out.home = state.scene; out.onlyExit = W.choices().length;
   W.take("Go and see who else"); out.on = state.scene;
-  enter({ radio: "none", cards_night: true, outside_with: "none", drift: "none", book: undefined }); out.book = W.choices().map(c => c.next);
+  enter({ radio: "none", cards_night: true, outside_with: "none", drift: "none", vess_bunk: "granted", book: undefined }); out.book = W.choices().map(c => c.next);
   W.take("rattling behind"); while (state.scene.startsWith("book_")) W.pick(W.choices().at(-1)); out.bookHome = state.scene;
   W.start({ flags: over }); state.crisisPath = null; W.show("spine_late"); out.early = state.scene;
   return out;

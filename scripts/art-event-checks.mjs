@@ -8,7 +8,7 @@ export const FIXED_EVENT_ART = {
   // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff (corridor_pressure_4 alias) is retired; its text is
   // final_choice's first-arrival preamble, under final_choice's own plate (checked below).
   patch_fails: "images/power_stress_2.jpg",
-  custody_possession: "images/corridor_pressure_1.jpg",
+  custody_possession: "images/custody_onset.jpg",
   prom_deck4: "images/corridor_pressure_3.jpg",
   vault_voice: "images/vault.jpg"
 };
@@ -59,7 +59,9 @@ export function artEventChecks(runtime) {
     for (const [id, who] of Object.entries(${JSON.stringify(PORTRAIT_EVENTS)})) for (const live of [true, false]) {
       resetRunState(); if (!live) state.dead.push(who);
       const before = JSON.stringify(state);
-      const expected = live ? "images/" + who + ".jpg" : "images/corridor_pressure_3.jpg";
+      // SUN-CREW-ARCS-01: her Off-Shift hour shows her own amber-lit plate.
+      const portrait = id === "offshift_sela" ? "offshift_sela" : who;
+      const expected = live ? "images/" + portrait + ".jpg" : "images/corridor_pressure_3.jpg";
       if (resolveSceneImage(id, scenes[id]) !== expected || JSON.stringify(state) !== before) return false;
     }
     return true;

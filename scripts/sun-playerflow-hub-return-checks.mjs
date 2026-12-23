@@ -28,7 +28,9 @@ const CORRIDOR_LINES = [
   "Back in the spine corridor. The deck hums underfoot.",
   "The corridor again. Down the spine, a hatch cycles shut and settles.",
   "You step back into the spine. The air handlers hold their one low note.",
-  ...JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))"))
+  ...JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))")),
+  "One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.",
+  "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it."
 ];
 const CLOSING_LINE = "Every door along the spine has had its hour. What is left is the work.";
 const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE];
@@ -127,7 +129,9 @@ assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "cards_table
 assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "book_slate").length), [0, 0, 1, 1], "the slate is found once two offers are spent");
 // SUN-NIGHT-RADIO-01 (L-064): Vess's night watch opens one visit after the slate.
 assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "radio_desk").length), [0, 0, 0, 1], "the night watch opens once three offers are spent");
-const LATER = ["cards_table", "book_slate", "radio_desk"];
+// SUN-CREW-ARCS-01 (L-064): Vess asks for her bunk from the third visit on.
+assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "vess_bunk").length), [0, 0, 1, 1], "Vess asks once two offers are spent");
+const LATER = ["cards_table", "book_slate", "radio_desk", "vess_bunk"];
 const withoutLater = row => ({ choices: row.choices.filter(c => !LATER.includes(c.next)) });
 for (let i = 1; i < loop.length; i++) {
   const { next } = spent[i - 1];
@@ -187,7 +191,7 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     closing: () => {
       for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge", "cards_night"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
-      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none";
+      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none"; state.flags.vess_bunk = "granted";
       mark("amara", "privacy_left");
     }
   })) {
