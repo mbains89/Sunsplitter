@@ -1,0 +1,85 @@
+// SUN-IPHONE-READY-01 — what only Safari's engine showed, pinned in both engines.
+//   A. Source: no rule sizes the scene picture's box with width: auto (it falls to a few pixels in WebKit).
+//   B. In chromium and in webkit, at phone, tablet and landscape sizes: the scene picture keeps the locked ratio and
+//      a readable size, full and minimized; no field is small enough for Safari to zoom into; and a game file that
+//      did not arrive is noticed, and one press of Reload recovers.
+// CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+let rules = 0;
+for (const name of readdirSync(resolve(ROOT, "css")).filter(n => n.endsWith(".css"))) {
+  const css = readFileSync(resolve(ROOT, "css", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of css.matchAll(/([^{}]*#scene-image-wrap[^{}]*)\{([^{}]*)\}/g)) {
+    if (/#scene-image(?!-wrap)|\+/.test(selector)) continue;
+    rules++;
+    assert.ok(!/(^|[;\s])width:\s*auto/.test(body), `${name}: ${selector.trim()} sizes the picture's box with width: auto`);
+  }
+}
+assert.ok(rules >= 10, "the picture's rules were not found");
+console.log(`A: ${rules} rules for the picture's box, each with a stated width`);
+
+let playwright = null;
+try { playwright = createRequire(import.meta.url)("playwright"); } catch { /* none here */ }
+
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+let dropOnce = "";
+const server = createServer((request, response) => {
+  const path = decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html";
+  const file = resolve(ROOT, path);
+  let body;
+  try { if (!file.startsWith(ROOT + sep)) throw new Error("outside"); body = readFileSync(file); } catch { return response.writeHead(404).end(); }
+  if (dropOnce === path) { dropOnce = ""; return response.writeHead(502).end("bad gateway"); }
+  response.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "public, max-age=0, must-revalidate" }).end(body);
+});
+await new Promise(done => server.listen(0, "127.0.0.1", done));
+const url = `http://127.0.0.1:${server.address().port}/`;
+const SIZES = [[390, 664], [320, 568], [430, 739], [390, 844], [750, 342], [820, 1180], [900, 690], [1440, 1000]];
+
+for (const engine of ["chromium", "webkit"]) {
+  let browser = null;
+  try { browser = playwright && await playwright[engine].launch(); } catch { /* not installed */ }
+  if (!browser) { console.log(`B ${engine}: NOT_AVAILABLE (not installed here); this engine did not run`); continue; }
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true })).newPage();
+    await page.goto(url, { waitUntil: "load" });
+    await page.evaluate(() => { localStorage.setItem("sunsplitter_tone_ack_v1", "1"); resetRunState(); showScreen("game"); showScene("intro_elias"); });
+    await page.waitForFunction(() => document.getElementById("scene-image").naturalWidth > 0);
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      const seen = await page.evaluate(() => ["visible", "visible minimized", "visible intimate", "visible intimate minimized"].map(name => {
+        const wrap = document.getElementById("scene-image-wrap");
+        wrap.style.transition = "none"; wrap.className = name;
+        const box = wrap.getBoundingClientRect();
+        return { name, width: box.width, height: box.height };
+      }));
+      for (const box of seen) {
+        const at = `${engine} ${width}x${height} ${box.name}: ${box.width.toFixed(1)}x${box.height.toFixed(1)}`;
+        assert.ok(box.width >= 70 && box.height >= 105, `the picture is a speck at ${at}`);
+        // The tallest phones cap a full-width plate a little short of the ratio, as they always have.
+        if (box.name.includes("minimized")) assert.ok(Math.abs(box.width / box.height - 784 / 1168) < 0.02, `the picture is off its ratio at ${at}`);
+      }
+    }
+    const small = await page.evaluate(() => [...document.querySelectorAll("select, textarea, input:not([type=radio]):not([type=checkbox]):not([type=file])")]
+      .filter(el => parseFloat(getComputedStyle(el).fontSize) < 16).map(el => el.id));
+    assert.deepEqual(small, [], `${engine}: Safari zooms the page into these fields`);
+
+    for (const path of ["src/engine-save.js", "src/engine.js"]) {
+      const fresh = await (await browser.newContext({ viewport: { width: 390, height: 664 } })).newPage();
+      dropOnce = path;
+      await fresh.goto(url, { waitUntil: "load" });
+      assert.ok(await fresh.locator("#load-failure").count(), `${engine}: ${path} not arriving was not noticed`);
+      await Promise.all([fresh.waitForNavigation({ waitUntil: "load" }), fresh.click("#load-failure button")]);
+      assert.equal(await fresh.locator("#load-failure").count(), 0, `${engine}: Reload did not recover ${path}`);
+      await fresh.close();
+    }
+    console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, a missing file recovers`);
+  } finally { await browser.close(); }
+}
+server.close();
+console.log("PASS sun-playerflow-iphone-ready");

@@ -54,6 +54,8 @@ body,
 @media (min-width: 800px) and (max-width: 1023px) and (max-height: 760px) {
   #scene-image-wrap,
   #scene-image-wrap.intimate {
+    /* SUN-IPHONE-READY-01: the width this cap allows at the locked ratio, as in style.css. */
+    width: min(calc(100% - 16px), calc(min(36dvh, 240px) * 784 / 1168));
     max-height: min(36dvh, 240px);
   }
 

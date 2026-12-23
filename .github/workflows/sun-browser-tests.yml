@@ -2,6 +2,7 @@ name: Sun Browser Tests
 
 # SUN-CI-BROWSER-01: the playerflow checks with a Chromium half print NOT_AVAILABLE in
 # sun-playerflow-tests, which has no browser. This job installs one and runs those files in full.
+# SUN-IPHONE-READY-01: and WebKit, the engine every browser on an iPhone uses.
 # A half that still says NOT_AVAILABLE here is a failure, so the job cannot pass by skipping.
 
 on:
@@ -41,11 +42,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           check-latest: false
 
-      - name: Install Chromium
+      - name: Install Chromium and WebKit
         run: |
           set -euo pipefail
           npm install --global --no-fund --no-audit "playwright@${PLAYWRIGHT_VERSION}"
-          playwright install --with-deps chromium
+          playwright install --with-deps chromium webkit
 
       - name: Run the checks that have a browser half
         run: |
