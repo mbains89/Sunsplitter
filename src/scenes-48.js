@@ -119,7 +119,7 @@ registerScenes({
   //   corridor fallback. No new art.
   // ═════════════════════════════════════════════════════════════════
   lena_last_hour: {
-    image: "images/medbay_dim.jpg",
+    get image() { return state.romance.lena ? "images/offshift_lena.jpg" : "images/lena.jpg"; },
     onEnter: () => {
       if (!isAlive("lena")) return "faction_split";
       if (!state.flags.lena_last_hour) {

@@ -560,6 +560,9 @@ const CLOSING_AMARA_SEED = {
   close: `Amara has given you an empty rack of your own, the worst one, by the cold wall. There is one seed in it. She hasn't said a word to you about it, and she has shown everyone else.`,
   quiet: `Amara put a seed in your hand and closed your fingers over it. She did not say what it was for.`
 };
+// SUN-CREW-ARCS-01: the four o'clock fix you ran for him, and the bunk she asked you for.
+const CLOSING_JIRO_WATCH = `Jiro sends you the ship's position every four hours, except at four in the morning. That one is yours. You are down to two minutes out. He sleeps through it, and in the morning he writes your error beside it, and then the word "improving."`;
+const CLOSING_VESS_BUNK = `When you call Vess on watch, she answers at once. When her watch is over, she leaves the channel open, and all that comes down it is snoring. She is in berth fourteen, under the bad lamp, and there is somebody else listening.`;
 const CLOSING_TOMAS_WITHOUT_AMARA = `Tomas eats late now, so that you don't have to eat alone. He puts out two bowls and calls you by your name instead of your rank. There is a third bowl on the shelf. He leaves it there, and he does not say whose it is.`;
 function endingClosing(title) {
   const near = closestLiving();
@@ -576,6 +579,8 @@ function endingClosing(title) {
   if (title === "The Quiet Ship") return racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who];
   if (title === "Landfall") return CLOSING_LANDFALL[near.who];
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+    : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
+    : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && state.promises.amara === "broken" ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && CLOSING_PARTNER[near.who]) || CLOSING_CLOSE[near.who];
   return title === "Fracture" ? `Not everyone has pulled away. ${closing}` : closing;
