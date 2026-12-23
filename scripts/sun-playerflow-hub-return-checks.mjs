@@ -27,7 +27,8 @@ const RETURN_LINE = "The vault light is still on. There is still work.";
 const CORRIDOR_LINES = [
   "Back in the spine corridor. The deck hums underfoot.",
   "The corridor again. Down the spine, a hatch cycles shut and settles.",
-  "You step back into the spine. The air handlers hold their one low note."
+  "You step back into the spine. The air handlers hold their one low note.",
+  ...JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))"))
 ];
 const CLOSING_LINE = "Every door along the spine has had its hour. What is left is the work.";
 const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE];
@@ -214,7 +215,7 @@ assert.equal(purity.closing.text, CLOSING_LINE, "a return with only Continue lef
 
 // 4. Seeded real play (runner pattern from sun-playerflow-no-repeat-lap-checks.mjs).
 const RUNS_PER_PICKER = 100;
-const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [], wrongRoom: [],
+const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [], lineTwice: [], wrongRoom: [],
   refrainTwice: [], sameLineTwice: [], noReturnLine: [] };
 for (const picker of ["random", "cheapest"]) {
   for (let chunk = 0; chunk * 20 < RUNS_PER_PICKER; chunk++) {
@@ -272,6 +273,9 @@ for (const picker of ["random", "cheapest"]) {
       const refrains = lines.filter(line => line === RETURN_LINE).length;
       sweep.refrains += refrains;
       if (refrains > 1) sweep.refrainTwice.push(where);
+      // SUN-REPEAT-LINES-01: no line of the corridor comes round twice in a run.
+      const said = lines.filter(Boolean);
+      if (new Set(said).size !== said.length) sweep.lineTwice.push(`${where}: ${said.find((line, i) => said.indexOf(line) !== i)}`);
       lines.forEach((line, i) => {
         if (i && !full[i] && !line) sweep.noReturnLine.push(`${where} visit ${i + 1}`);
         if (i && line && line === lines[i - 1]) sweep.sameLineTwice.push(`${where} visits ${i}-${i + 1}: ${line}`);
@@ -294,6 +298,7 @@ assert.deepEqual(sweep.buttonMismatch, [], "rendered hub buttons must match the 
 assert.deepEqual(sweep.wrongRoom, [], "a visit shows six offers, or all that are left, and Continue");
 assert.deepEqual(sweep.refrainTwice, [], "the vault refrain must print on one return at most");
 assert.deepEqual(sweep.noReturnLine, [], "every return must print one return line");
+assert.deepEqual(sweep.lineTwice, [], "a return line must not come round twice in a run");
 assert.deepEqual(sweep.sameLineTwice, [], "two returns in a row must not print the same line");
 assert.ok(sweep.returns > 0, "seeded play never returned to the hub");
 

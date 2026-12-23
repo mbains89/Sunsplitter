@@ -34,6 +34,26 @@ const SPINE_KINDS = {
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 6;
 
+// One line for each return to the corridor (SUN-REPEAT-LINES-01). None names anybody, or a place just left.
+const SPINE_RETURNS = [
+  `Back in the spine corridor. The deck hums underfoot.`,
+  `The corridor again. Down the spine, a hatch cycles shut and settles.`,
+  `You step back into the spine. The air handlers hold their one low note.`,
+  `One of the corridor lamps has started to flicker. By the time you reach it, it has stopped.`,
+  `This stretch of the spine is empty. Your boots ring on the deck plates.`,
+  `Somewhere under the deck the hull knocks twice, and leaves it at that.`,
+  `Somebody has left a mug on a pipe bracket. It is still warm.`,
+  `It is colder at this end of the spine than at the other. Nobody has ever found out why.`,
+  `There is a boot print on the wall, at knee height. It was not there this morning.`,
+  `A fan changes pitch, thinks better of it, and changes back.`,
+  `Strips of tape on the deck show where a crate used to stand. People still walk around it.`,
+  `The next lamp comes on as you pass under it, a second late, the way it always does.`,
+  `You know this corridor well enough by now to walk it with your eyes shut. You try it, for six steps.`,
+  `The gauge by the third hatch reads what it read before. You look anyway.`,
+  `Somebody has wiped the grime off one wall panel. Just the one, as high as an arm can reach.`,
+  `For once, nothing in the spine needs you. It lasts for about a minute.`
+];
+
 function act3SpineShown(offers) {
   const room = Object.assign({}, SPINE_ROOM);
   const shown = new Set(offers.filter(c => room[SPINE_KINDS[c.next]]-- > 0));
@@ -182,11 +202,8 @@ registerScenes({
         const offersLeft = act3SpineOffers().length;
         if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
         else if (spent === 1) t = `The vault light is still on. There is still work.`;
-        else t = [
-          `Back in the spine corridor. The deck hums underfoot.`,
-          `The corridor again. Down the spine, a hatch cycles shut and settles.`,
-          `You step back into the spine. The air handlers hold their one low note.`
-        ][(spent - 2) % 3];
+        // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
+        else t = SPINE_RETURNS[(spent - 2) % SPINE_RETURNS.length];
       } else {
         // SUN-HUB-REPEAT-01: the first visit follows Vess's arrival, not the vault, so the light is
         // placed down the corridor rather than behind the player.
