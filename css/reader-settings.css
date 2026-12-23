@@ -50,7 +50,8 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
    its button, laid out like the text-pace chip (css/paced-reveal.css). */
 .reader-settings-actions .text-size-chip,
 .reader-settings-actions .line-spacing-chip,
-.reader-settings-actions .reading-font-chip {
+.reader-settings-actions .reading-font-chip,
+.reader-settings-actions .sound-chip {
   flex: 1 0 100%;
   margin: 0;
   text-align: center;

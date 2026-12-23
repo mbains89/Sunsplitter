@@ -672,11 +672,11 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`).
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
-**Entry:** gate 3 passed, plus Manraj's audio and art go.
+**Entry:** gate 3 passed, plus Manraj's audio and art go. On 2026-12-23 Manraj opened workstream 1 (audio) ahead of gate 3: "Yes to audio". Workstream 2 still waits for his art go, and gates 1 to 3 are still owed.
 **Exit (gate 4):** audio and title land without a layout or performance regression on phone; Manraj signs off in play. If this wave is still waiting on audio or art, Manraj may open 0.41 by name.
 
 ### 0.41 — External Review Pilot (was 0.37)
