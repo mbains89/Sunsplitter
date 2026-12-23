@@ -1,9 +1,10 @@
 // Sunsplitter — scenes-63.js
 // SUN-CREW-ARCS-01 (L-064): one private hour each for the two people who had the fewest of their own.
+// SUN-ONE-STORY-01: and one for Amara, in the stretch where she used to go silent (amara_rows, declared below).
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
-// SCENE_IDS: jiro_gap, jiro_gap_watch, vess_bunk, vess_bunk_night
+// SCENE_IDS: jiro_gap, jiro_gap_watch, vess_bunk, vess_bunk_night (amara_rows is off the briefing instead)
 // SPINE: off-spine, each once per run, offered by the post-vault corridor or at spine_late (scenes-16.js).
 //   Jiro's needs the second stool taken (mark bonded). Every exit goes to act3_spine_next.
 // WHAT IT DOES: Jiro shows the one fix in his nineteen days that he never took. Vess asks for a bunk.
@@ -114,6 +115,33 @@ registerScenes({
     choices: [
       { text: "Reach up and stop the lamp buzzing.", next: "act3_spine_next", reply: [{ who: "vess", text: `"Leave it," says Vess. "That's how I'll know which one's mine." She shuts her eyes, and then she opens one of them, to see whether you're still there. You are.` }] },
       { text: "\"Same number tomorrow. Go to sleep.\"", next: "act3_spine_next", reply: [{ who: "vess", text: `"That's not a figure you can give me," Vess says. She thinks it over. "I'll take it anyway." She is asleep before you reach the end of the row, still lying at attention.` }] }
+    ]
+  },
+
+  // SUN-ONE-STORY-01 (L-064)
+  // PRE: living Amara; only from act3_reckoning_briefing "Go after Amara." | EXIT: observation_nightshift
+  // WRITES: amara_rows by choice (arrival | table | both); affinity, trust and one memory; no resources
+  // DEATH: none | IMAGE: existing quiet-Amara plate (her among living trays; the bay is never spent this early)
+  amara_rows: {
+    image: "images/quiet_amara.jpg",
+    onEnter: () => { if (!isAlive("amara")) return "observation_nightshift"; },
+    get text() {
+      if (!isAlive("amara")) return `The trays tick over by themselves. Nobody is with them.`;
+      let t = `Amara is back among the trays before you catch up with her. The number on her hand is 181.\n\n`;
+      t += `"Everyone in that room did the same sum, love," she says. "They did it in air. I did it in crops."\n\n`;
+      t += `She has the last spare grow lamp under one arm. She sets it down between two trays. One is barley, a finger high. The other is a pepper plant, just the one, coming into flower.\n\n`;
+      t += `"The barley's no use to anybody aboard. It's so that something gets there already growing, and not out of a freezer. The pepper is my mother's kind. There's no nourishment in it worth writing down. It would only make the paste taste of something, and make ${isAlive("elias") ? "Elias" : "grown adults"} cry."\n\n`;
+      if (hasMark("amara", "plants_matter")) t += `She folds her arms. "You told me that living things matter. Well, there's two of them, and there's one lamp."`;
+      else if (hasMark("amara", "math_first")) t += `She folds her arms. "You told me once that the math would decide. I've asked it. It says it's never tasted either of them."`;
+      else t += `She folds her arms. "One lamp. I'm too fond of the pair of them to be honest about it, so you're to say."`;
+      if (state.romance.amara) t += `\n\nShe licks her thumb and rubs at the number on her hand. It smears, and it stays. "You'll be looking at that later," she says, "so you'd better like it."`;
+      else if (hasMark("amara", "declined")) t += `\n\nThen she sees your face. "You said no to me once, and I didn't die of it," says Amara. "Don't be careful with me. Pick."`;
+      return t;
+    },
+    choices: [
+      { text: "\"The barley. Something should get there growing.\"", next: "observation_nightshift", flag: { amara_rows: "arrival" }, trust: { amara: 6 }, affinity: { amara: 10 }, remember: "You gave Amara's last spare lamp to the barley.", reply: [{ who: "amara", text: `"Right so." Amara swings the lamp over the barley. Then she turns the pepper until it gets the edge of the light, and looks round at you. "You didn't see that," she says.` }] },
+      { text: "\"The pepper. People have to want to get there.\"", next: "observation_nightshift", flag: { amara_rows: "table" }, trust: { amara: 6 }, affinity: { amara: 10 }, remember: "You gave Amara's last spare lamp to the pepper plant.", reply: [{ who: "amara", text: `"Listen to you, with an appetite," says Amara, and she moves the lamp. "I'd begun to worry. You'll be sorry the first time you rub your eye."` }] },
+      { text: "Hang the lamp between them.", next: "observation_nightshift", flag: { amara_rows: "both" }, trust: { amara: 4 }, affinity: { amara: 8 }, remember: "You hung Amara's last spare lamp between the barley and the pepper.", reply: [{ who: "amara", text: `"Then they'll both be thin, and they'll both blame me," says Amara. She moves it a little to the left. She moves it a little to the right. She is still at it when you go.` }] }
     ]
   }
 });

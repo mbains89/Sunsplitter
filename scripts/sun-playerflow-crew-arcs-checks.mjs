@@ -68,4 +68,32 @@ assert.deepEqual(out.plates.friend, "lena.jpg"); assert.equal(out.plates.lena, "
 assert.deepEqual(out.plates.sela, ["offshift_sela.jpg", "offshift_sela.jpg"]);
 assert.equal(out.plates.amara, "offshift_amara.jpg"); assert.equal(out.plates.bare, "amara.jpg");
 assert.ok(out.plates.gone.every(p => /^corridor|^art_r2/.test(p)), `a dead owner's plate is still shown: ${out.plates.gone}`);
+
+// SUN-ONE-STORY-01: Amara's lamp. Only from the briefing, only while she lives, no cost, and heard again.
+const lamp = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const list = id => { const s = scenes[id]; return typeof s.choices === "function" ? s.choices() : s.choices; };
+  const read = id => { const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text; };
+  const begin = () => { resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true; };
+  const r = { rows: {} };
+  begin(); r.offered = list("act3_reckoning_briefing").some(c => c.next === "amara_rows" && c.alive === "amara"); r.brief = read("act3_reckoning_briefing");
+  kill("amara", "test"); r.deadBrief = read("act3_reckoning_briefing"); r.deadEntry = scenes.amara_rows.onEnter(); r.deadText = read("amara_rows");
+  for (const garden of [false, true]) list("amara_rows").forEach((c, i) => {
+    begin(); showScene("amara_rows"); const was = JSON.stringify([state.integrity, state.cohesion, state.supplies, state.embryos]);
+    makeChoice(list("amara_rows")[i]);
+    const row = { at: state.scene, paid: was !== JSON.stringify([state.integrity, state.cohesion, state.supplies, state.embryos]) };
+    if (garden) state.flags.breath_answer = "garden";
+    state.affinity.amara = 95; row.off = read("offshift_amara"); row.meal = read("warmth_meal"); row.end = endingClosing("The Living Ship"); row.land = endingClosing("Landfall"); row.remains = crewEpilogues().join(" ");
+    r.rows[state.flags.amara_rows + (garden ? "+garden" : "")] = row;
+  });
+  return r;
+})())`));
+assert.ok(lamp.offered); assert.match(lamp.brief, /Amara has borrowed the grease pencil/);
+assert.doesNotMatch(lamp.deadBrief + lamp.deadText, /Amara/); assert.equal(lamp.deadEntry, "observation_nightshift");
+assert.equal(Object.keys(lamp.rows).length, 6);
+for (const [k, row] of Object.entries(lamp.rows)) { assert.equal(row.at, "observation_nightshift", k); assert.equal(row.paid, false, k); assert.match(row.remains, /last spare lamp/, k); }
+assert.match(lamp.rows.arrival.off, /knee-high/); assert.match(lamp.rows["arrival+garden"].off, /Forty grains/); assert.match(lamp.rows.table.off, /Three small red peppers/);
+assert.match(lamp.rows["both+garden"].off, /dried pepper.*barley she never sowed/); assert.match(lamp.rows.table.meal, /four flowers/); assert.doesNotMatch(lamp.rows.arrival.meal, /flowers/);
+assert.match(lamp.rows.table.end, /red pepper on your plate/); assert.doesNotMatch(lamp.rows["table+garden"].end, /red pepper/);
+assert.match(lamp.rows.arrival.land, /tray of the barley/); assert.match(lamp.rows["both+garden"].land, /twist of paper/); assert.doesNotMatch(lamp.rows.table.land, /barley/);
+
 console.log(`PASS sun-playerflow-crew-arcs: Jiro's and Vess's hours open once each, ${out.walks.length} walks return to the corridor and cost nothing, every answer is heard again later, and nobody dead is shown`);

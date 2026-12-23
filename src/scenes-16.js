@@ -161,6 +161,16 @@ function spineLateDue() {
   return state.crisisPath != null && state.flags.spine_late !== "done" && (state.flags.spine_late === "open" || lateSpineOffers().length > 0);
 }
 
+// SUN-ONE-STORY-01: the late corridor is walked up to six times, so it has a line for each.
+const LATE_RETURNS = [
+  `Still no alarm. The spine is dim, and a long way off somebody is whistling.`,
+  `Nothing went wrong while you were away. You check the boards to be sure.`,
+  `Someone has left a pair of boots at the foot of the ladder, side by side, so as not to wake anybody.`,
+  `The night lamps are on. They make the corridor look longer than it is.`,
+  `Two of the boards have been wiped clean. For once it is because the work on them was done.`,
+  `You stand still and listen. You can hear the fans, and under the fans, nothing.`
+];
+
 registerScenes({
 
   // PRE: the crises are resolved and at least one evening is left; faction_split sends the run here once
@@ -173,7 +183,7 @@ registerScenes({
     text: () => {
       if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`;
       if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
-      return act3SpineSpent() % 2 ? `Nothing went wrong while you were away. You check the boards to be sure.` : `Still no alarm. The spine is dim, and a long way off somebody is whistling.`;
+      return LATE_RETURNS[act3SpineSpent() % LATE_RETURNS.length];
     },
     get choices() {
       return [...lateSpineOffers(), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
@@ -210,7 +220,7 @@ registerScenes({
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
         if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
-        else if (spent === 1) t = `The vault light is still on. There is still work.`;
+        else if (spent === 1) t = `The vault light is still on. The work order under it hasn't gotten any shorter.`;
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = SPINE_RETURNS[(spent - 2) % SPINE_RETURNS.length];
       } else {

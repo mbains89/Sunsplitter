@@ -54,11 +54,14 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       if (isAlive("sela")) {
         t += `\n\n"We have traded a comfortable fog for an exact horizon," Sela says. "I prefer the horizon. I understand if others do not. They should say so to the horizon, not to Jiro."`;
       }
+      // SUN-ONE-STORY-01: she was silent from here to the vault. The number is on her hand if you follow.
+      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she is gone before the charts are rolled up.`;
       return t;
     },
     choices: [
       { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", next: "observation_nightshift" },
-      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I cannot," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we would find out. I have not been able to say that about anything for some time."`] }
+      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I cannot," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we would find out. I have not been able to say that about anything for some time."`] },
+      { text: "Go after Amara.", next: "amara_rows", alive: "amara" }
     ]
   },
 

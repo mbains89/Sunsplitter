@@ -27,6 +27,7 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       if (isAlive("lena")) {
         t += `\n\nLena is already moving toward the hatch with a med kit. "Six years closed-loop. Hypercapnia baseline, possible calcium loss, treatable. Let me see her before anyone else does."`;
       }
+      if (isAlive("amara")) t += `\n\n${isAlive("lena") ? "Amara gets there first" : "Amara is waiting inside the collar"}, with a cup of something hot. She holds it out and doesn't say what it is. Vess takes it in both hands and looks down into the steam.`;
       return t;
     },
     // SUN-FIRST-WORDS-01: the player's first words to her. Affinity only; no flag.

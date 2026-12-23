@@ -19,14 +19,16 @@ registerScenes({
       for (const who of ["mira", "amara", "sela", "lena"]) {
         if (state.romance[who] && !state.pursuit[who] && isAlive(who)) open.push(crew[who].name);
       }
-      let t = `Private time is almost spent.\n\n`;
+      // SUN-ONE-STORY-01: the window explains itself once. A return only says who is left.
+      const again = Object.values(state.pursuit).some(Boolean);
+      let t = again ? `There is a little of the night left, and not much.\n\n` : `Private time is almost spent.\n\n`;
       if (state.romance.vess && isAlive("vess")) {
         t += state.flags.vess_intimate
           ? `Shared the last long-range window and a private hour with Vess.\n\n`
           : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
       }
       if (open.length) {
-        t += `Someone you have already had sex with may still come looking: ${open.join(", ")}. A second approach is not free — the crew will read it as a pattern.\n\n`;
+        t += again ? `${open.length > 1 ? `${open.slice(0, -1).join(", ")} and ${open.at(-1)}` : open[0]} may still come looking.\n\n` : `Someone you have already had sex with may still come looking: ${open.join(", ")}. A second approach is not free — the crew will read it as a pattern.\n\n`;
       } else {
         t += `No one is initiating a second private claim right now.\n\n`;
       }
@@ -34,7 +36,7 @@ registerScenes({
         t += `You can still check who is willing to meet without an audience — but every hour here is an hour not spent on the ship.\n\n`;
       }
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
-      if (debt.length) {
+      if (debt.length && !again) {
         t += `Already, ${debt.map(k => crew[k].name).join(", ")} ${debt.length === 1 ? "has" : "have"} gone quieter when you pass.`;
       }
       return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: no trailing "\n\n" when no one has gone quiet
