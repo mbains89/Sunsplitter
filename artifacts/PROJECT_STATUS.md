@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-NO-WEIGHT-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-LOAD-FAILURE-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -165,7 +165,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 632 | SUN-OUTSIDE-SHIFT-01 | **L-064.** One shift on the outer hull, offered once in the post-vault corridor while hull is at 70 or lower or stores at 25 or lower. The player picks who holds the other end of the line; eight companions, each with their own four minutes in the dark, and a private lock for a living partner. Repairs hull or brings back stores, so a run that saved everyone can still try for Landfall: for a simulated player who watches both, Landfall goes from 200 to 214 of 250 runs. No new art. Scene count 248. |
 | 633 | SUN-THE-BOOK-01 | **L-064.** The Book: from the third visit to the post-vault corridor, the player can find the slate on which the crew bets on the Commander's orders. It reads back orders this run gave, and two open bets settle on the yellow marks and the last order, in `final_choice` and the ending. The player can leave it, close it or bet on themselves. No new art, no currency, no tally. Scene count 251. |
 | 635 | SUN-NIGHT-RADIO-01 | **L-064.** Night radio: from the fourth visit to the post-vault corridor, a watch with Vess. Two of three recordings from her six years alone, then the player chooses what goes on the last blank spool: everybody, the engines, nothing yet, or, for a living partner, a private hour with the recorder running. The endings say what became of the spool and never play back the dead. No new art. Scene count 257. |
-| this PR | SUN-NO-WEIGHT-01 | **L-064.** An hour without weight: from the fifth visit to the post-vault corridor, while three or more crew live, the ship can stop turning so that a bearing can be dressed. The crew races the spine, the player's way of pushing off decides how it goes, and there is time for one more place: the garden, the blister, Lena in the medbay, another race, or a private hour with a living partner. Hull +3 either way. No new art. Scene count 264. |
+| 637 | SUN-NO-WEIGHT-01 | **L-064.** An hour without weight: from the fifth visit to the post-vault corridor, while three or more crew live, the ship can stop turning so that a bearing can be dressed. The crew races the spine, the player's way of pushing off decides how it goes, and there is time for one more place: the garden, the blister, Lena in the medbay, another race, or a private hour with a living partner. Hull +3 either way. No new art. Scene count 264. |
+| this PR | SUN-LOAD-FAILURE-01 | If one of the game's own scripts or stylesheets does not arrive, a notice covers the game and offers Reload. Before, the game started and broke partway. No save is read or written. |
 
 ## Open
 
