@@ -10,6 +10,17 @@ function act3SpineTomasAllusionDue() {
   return state.promises.tomas === "made" && isAlive("tomas") && !state.flags.prom_tomas_alluded;
 }
 
+// How many of the hub's own offers this run has taken. One entry per offer, so it rises by one on every
+// return. SUN-THE-BOOK-01 moved it here so that the choices can read it as well as the text.
+function act3SpineSpent() {
+  const f = state.flags;
+  return [f.warmth_meal, f.warmth_laughter, f.warmth_music, f.pair_favor, f.pair_grudge,
+    f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
+    state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
+    hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book].filter(Boolean).length;
+}
+
 registerScenes({
 
   // PRE: post-vault spine, Vess recovered, living Tomas with made unalluded promise | WRITES: none on entry;
@@ -32,12 +43,7 @@ registerScenes({
       // this hub's own offer writes. An older save without it shows the paragraph again.
       // SUN-HUB-REPEAT-01: one count per offer, so `spent` is the number of this hub's own offers the
       // run has taken, and it rises by one on every return.
-      const f = state.flags;
-      const spent = [f.warmth_meal, f.warmth_laughter, f.warmth_music, f.pair_favor, f.pair_grudge,
-        f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
-        state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
-        hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-        hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour].filter(Boolean).length;
+      const spent = act3SpineSpent();
       let t;
       if (spent) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
@@ -77,6 +83,10 @@ registerScenes({
       }
       if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
         opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
+      }
+      // SUN-CARD-NIGHT-01 (L-064): the whole table, once the two-handed game is settled either way.
+      if (cardNightOpen() && !state.flags.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
+        opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
       }
       // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
       if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
@@ -120,6 +130,14 @@ registerScenes({
       }
       if (!state.flags.warmth_music) {
         opts.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
+      }
+      // SUN-OUTSIDE-SHIFT-01 (L-064): one shift on the outer hull, once, while the hull or the stores need it.
+      if (!state.flags.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+        opts.push({ text: "Take the hull job nobody has got to. Two suits, one rail.", next: "outside_lock" });
+      }
+      // SUN-THE-BOOK-01 (L-064): found once the corridor has been walked a while, so it never crowds a first visit.
+      if (isAlive("jiro") && !state.flags.book && act3SpineSpent() >= 2) {
+        opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
       }
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance

@@ -120,9 +120,15 @@ const spent = [
   { next: "bond_tomas", label: "Sit a low-stakes game with Tomas if he will play." },
   { next: "bond_elias", label: "Share a quiet hour with Elias — no orders." }
 ];
+// SUN-CARD-NIGHT-01 (L-064): the card table opens on the return from Tomas's own game, and stays.
+assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "cards_table").length), [0, 0, 1, 1], "the card table opens once Tomas's game is settled");
+// SUN-THE-BOOK-01 (L-064): the slate is found from the third visit on.
+assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "book_slate").length), [0, 0, 1, 1], "the slate is found once two offers are spent");
+const LATER = ["cards_table", "book_slate"], LATER_LABELS = ["There is a card game in the galley.", "Something is rattling behind the galley heater."];
+const withoutLater = row => ({ choices: row.choices.filter(c => !LATER.includes(c.next)), buttons: row.buttons.filter(b => !LATER_LABELS.some(l => b.label.includes(l))) });
 for (let i = 1; i < loop.length; i++) {
   const { next, label } = spent[i - 1];
-  const before = loop[i - 1], after = loop[i];
+  const before = withoutLater(loop[i - 1]), after = withoutLater(loop[i]);
   assert.equal(before.choices.filter(c => c.next === next).length, 1, `visit ${i} must offer ${next} once`);
   assert.deepEqual(after.choices, before.choices.filter(c => c.next !== next),
     `visit ${i + 1} choices must equal visit ${i}'s less ${next}`);
@@ -173,8 +179,9 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     returningAfterElias: () => { mark("elias", "bonded"); state.flags.hub_elias_hour = true; },
     walkedWithEliasEarly: () => { state.flags.warmth_music = true; mark("elias", "bonded"); },
     closing: () => {
-      for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge"]) state.flags[k] = true;
+      for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge", "cards_night"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
+      state.flags.outside_with = "none"; state.flags.book = "run";
       mark("amara", "privacy_left");
     }
   })) {

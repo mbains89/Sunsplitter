@@ -106,8 +106,13 @@ registerScenes({
         if (state.flags.mira_fault_known) t += isAlive("mira")
           ? `Behind the panel at junction seventeen, Mira's weld is still holding: sixty percent, she said, ten either side. You still know which panel comes off in one move.\n\n`
           : `Behind the panel at junction seventeen, the weld rebuilt in the dark is still holding. You still know which panel comes off in one move.\n\n`;
+        // SUN-OUTSIDE-SHIFT-01 (L-064): the plates from the shift outside. Text only.
+        if (state.flags.outside_weld === "nine") t += `Between frame twenty and frame twenty-eight there are nine good plates, and nothing behind them ticks.\n\n`;
+        else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
+        else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
         if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
         else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
+        t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
         t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;

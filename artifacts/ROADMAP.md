@@ -679,6 +679,16 @@ Rules that bind every wave:
 **Entry:** gate 3 passed, plus Manraj's audio and art go. On 2026-12-23 Manraj opened workstream 1 (audio) ahead of gate 3: "Yes to audio". Workstream 2 still waits for his art go, and gates 1 to 3 are still owed.
 **Exit (gate 4):** audio and title land without a layout or performance regression on phone; Manraj signs off in play. If this wave is still waiting on audio or art, Manraj may open 0.41 by name.
 
+### Additions, 2026-12-23 (L-064)
+
+Manraj asked for more to be built, and for fresh ideas of what would be fun. Three optional evenings from the post-vault corridor, each once a run, with no new crew and no new art. They belong to no wave and close no gate.
+
+1. **Card night.** Tomas deals. The player picks who to sit across from, up to three times. A bluff is told by breaking the speaker's own voice-card habit, and the winner asks one honest question.
+2. **A shift outside.** The player and one companion weld the outer hull. It is an earned way to win back hull or stores before the last orders.
+3. **The Book.** The crew has been betting on the Commander's orders. The open bets settle on what the run really does.
+
+Not started, and Manraj's to pick: Vess's night radio, an hour without weight. A question for him, because it changes the core design (L-046): shuffling the order of the big events between runs.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

@@ -16,7 +16,7 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 | garden | Hydroponics | Pumps, warm lamps, water |
 | vault | The embryo vault | A slow compressor, a hiss, a cold chord |
 | engine | Drive, Deck 4, breaches | A turning pulse, pressure letting go |
-| berths | Quarters | Small rooms, the ship through a wall |
+| berths | Quarters, the card table | Small rooms, the ship through a wall |
 | outside | Tether, hull, landing, and every screen outside a run | Suit and hull, no air |
 
 Seven emergency scenes add a far-off two-note alarm, which stops insisting after half a minute.
