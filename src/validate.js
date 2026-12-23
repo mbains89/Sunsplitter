@@ -372,8 +372,8 @@ function toggleSceneArtSize() {
   return wrap.classList.contains("minimized");
 }
 
-const INTRO_SLIDE_ART = ["images/empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
-const INTRO_SLIDE_ALT = ["Records of Earth's cascade.", "The Sunsplitter colonization ark.", "The living already arguing what to save."];
+const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
+const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
 function introSlideArt(index) { return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0]; }
 function retreatCinematic() {
   if (!currentCinematic) return false;
@@ -387,6 +387,7 @@ function retreatCinematic() {
   renderCinematicFrame = function(resetScroll) {
     previousRender(resetScroll);
     if (!currentCinematic) return;
+    document.getElementById("cinematic-screen").classList.toggle("cinematic-intro", currentCinematic.kind === "intro");
     const back = document.getElementById("cinematic-back");
     if (back) {
       const showBack = currentCinematic.kind === "intro" || (currentCinematic.kind === "ending" && currentCinematic.index > 0);
@@ -449,7 +450,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "The status bar is live. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
+  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -457,14 +458,30 @@ function showTutorialOverlay() {
   focusModalDialog("tutorial-overlay");
   return true;
 }
+// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene. Every
+// choice in wake moves cohesion, which is what the card's first sentence says.
+let tutorialAfterFirstOrder = false;
 (function overlayTutorialTopfields() {
   if (typeof finishCinematic === "function") {
     const previousFinish = finishCinematic;
     finishCinematic = function() {
       const kind = currentCinematic && currentCinematic.kind;
       const ok = previousFinish();
-      if (ok && kind === "intro" && !tutorialSeen()) showTutorialOverlay();
+      if (ok && kind === "intro") tutorialAfterFirstOrder = !tutorialSeen();
       return ok;
+    };
+  }
+  if (typeof makeChoice === "function") {
+    const previousChoice = makeChoice;
+    makeChoice = function(...args) {
+      const first = tutorialAfterFirstOrder && state.scene === "wake";
+      const result = previousChoice.apply(this, args);
+      const game = document.getElementById("game-screen");
+      if (first && state.scene !== "wake" && game && !game.classList.contains("hidden")) {
+        tutorialAfterFirstOrder = false;
+        showTutorialOverlay();
+      }
+      return result;
     };
   }
   if (typeof showScreen === "function") {
