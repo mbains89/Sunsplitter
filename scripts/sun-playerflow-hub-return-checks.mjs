@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const RETURN_LINE = "The vault light is still on. There is still work.";
+const RETURN_LINE = "The vault light is still on. The work order under it hasn't gotten any shorter.";
 const CORRIDOR_LINES = [
   "Back in the spine corridor. The deck hums underfoot.",
   "The corridor again. Down the spine, a hatch cycles shut and settles.",

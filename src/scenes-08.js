@@ -22,7 +22,7 @@ registerScenes({
     get choices() {
       const routes = [
         { text: "Give Amara the margin. Keep something green alive.", next: "arc_living_2", effects: { supplies: -6, cohesion: 6, integrity: -2 }, lean: { living: 3 }, affinity: { amara: 10, lena: 3 }, trust: { amara: 8 }, flag: { hydro: "full" }, requires: { supplies: { min: 8 } }, alive: "amara", reply: [{ who: "amara", text: `Amara takes the margin without ceremony and has the wash cycle running by next shift. "That was a policy, then," she says. "Good. I will hold you to it, and so will the tomatoes."` }] },
-        { text: "Shut the green down. Recyclers and paste first.", next: "arc_living_2", effects: { supplies: 4, cohesion: -5, integrity: 3 }, lean: { future: 2 }, affinity: { amara: -6, elias: 4 }, trust: { amara: -6 }, reply: [`The trays go dark row by row.`, { who: "amara", text: `Amara shuts them down herself and asks no one to help. She leaves one strip lit at the back and does not mention it. When she is done she touches the key at her throat, once. "Paste it is," she says. "I will remember who ordered the paste."` }] }
+        { text: "Shut the green down. Recyclers and paste first.", next: "arc_living_2", effects: { supplies: 4, cohesion: -5, integrity: 3 }, lean: { future: 2 }, affinity: { amara: -6, elias: 4 }, trust: { amara: -6 }, reply: [`The trays go dark, one after another.`, { who: "amara", text: `Amara shuts them down herself and asks no one to help. She leaves a little lit at the back, and she does not mention it. When she is done she touches the key at her throat, once. "Paste it is," she says. "I will remember who ordered the paste."` }] }
       ];
       const legal = choice => (!choice.alive || isAlive(choice.alive)) &&
         (!choice.requires || meetsRequirements(choice.requires)) &&
@@ -46,7 +46,7 @@ registerScenes({
         t += `Sela is not at the bulkhead to be observed. She is working.\n\n`;
         t += `The yellow circle is tighter than last time. Cleaner. When she speaks, it is without asking permission.\n\n`;
         t += `"The panels still run an Earth sunrise. That is a lie with a schedule. I am not trying to replace the sky. I am keeping a measurement the ship keeps trying to delete."\n\n`;
-        t += `She turns the plate so you can see the latest version.\n\n`;
+        t += `She tilts the plate until it catches the light, and waits for you to look.\n\n`;
         if (isAlive("jiro")) {
           t += `"Jiro thinks I am mourning. He is half right. The other half is refusal. If we only optimize for what survives the dark, we will arrive as the dark."\n\n`;
         } else {

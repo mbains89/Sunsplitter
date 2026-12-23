@@ -354,11 +354,15 @@ registerScenes({
       const who = cardsAcross();
       if (!who) return `The crate across from you is empty.`;
       const talk = CARD_TALK[who], lie = cardsBluffing();
-      const own = who === "tomas" ? `Tomas deals to you and then to himself, and pulls his crate round to face you.` : `Tomas deals five and five. ${crewFirstName(who)} picks them up.`;
+      // SUN-ONE-STORY-01: the second and third hands are dealt in their own words.
+      const hand = state.flags.cards_two ? 2 : state.flags.cards_one ? 1 : 0;
+      const own = who === "tomas"
+        ? [`Tomas deals to you and then to himself, and pulls his crate round to face you.`, `Tomas pulls his crate round to your side of the table and deals himself in.`, `"My turn to be looked at, then," Tomas says, and deals himself the last hand.`][hand]
+        : [`Tomas deals five and five. ${crewFirstName(who)} picks them up.`, `Tomas deals again, slower. ${crewFirstName(who)} waits for all five before touching them.`, `"Last one," Tomas says, and deals. ${crewFirstName(who)} has the cards up before they have stopped sliding.`][hand];
       const repeated = state.flags.cards_tell === state.flags.cards_vs;
       return `${own} Yours are ${CARD_HANDS[cardsPlayed().length % CARD_HANDS.length]}\n\n${lie ? talk.bluff : talk.real}`
         + (repeated ? `\n\nYou ask to hear that again.\n\n${lie ? talk.bluffAgain : talk.realAgain}` : ``)
-        + `\n\nThe table waits for you.`;
+        + `\n\n${["The table waits for you.", "Somebody shifts on a crate. Everybody else is looking at you.", "Nobody is pretending to be off to bed anymore. Call it, or fold."][hand]}`;
     },
     get choices() {
       const who = cardsAcross();

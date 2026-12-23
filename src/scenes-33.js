@@ -23,7 +23,7 @@ registerScenes({
 
   pursuit_amara_sex: {
     get text() {
-      let t = `She is vocal again — less performance, more insistence. The bay smells of damp green and skin. Afterward she puts the key back around her neck and looks at you without soft focus. The lingerie is on the deck. The purge timer has been pushed.\n\n`;
+      let t = `She is vocal again — less performance, more insistence. The bay smells of damp green and skin. Afterward she puts the key back around her neck and looks at you without soft focus. The lingerie is on the deck. She has pushed the purge timer back, with your name on the delay.\n\n`;
       if (state.flags.pursuit_amara_cost === "vent_delay") {
         t += `"If they ask, tell the truth," she says. "I delayed a contaminated vent to keep roots alive. You claimed it while you were inside me. That is the version I will not edit."\n\n`;
       } else {

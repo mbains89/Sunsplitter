@@ -562,6 +562,10 @@ const CLOSING_AMARA_SEED = {
 };
 // SUN-CREW-ARCS-01: the four o'clock fix you ran for him, and the bunk she asked you for.
 const CLOSING_JIRO_WATCH = `Jiro sends you the ship's position every four hours, except at four in the morning. That one is yours. You are down to two minutes out. He sleeps through it, and in the morning he writes your error beside it, and then the word "improving."`;
+// SUN-ONE-STORY-01: what her last spare lamp grew.
+const CLOSING_AMARA_PEPPER = `Whenever the plant has one to spare, Amara puts a small red pepper on your plate, and she watches you eat it. You haven't cried yet. She is taking bets, and she has one on herself.`;
+const CLOSING_AMARA_BARLEY = `Amara carries a tray of the barley down to the hatch and sets it where it can see out. "There, now," she tells it. "That's a place. You'll only have heard of places."`;
+const CLOSING_AMARA_GRAINS = `Amara stands at the open hatch and undoes a twist of paper, just far enough. There is barley in it, forty grains or so. "There, now," she tells it. "That's a place. You'll only have heard of places."`;
 const CLOSING_VESS_BUNK = `When you call Vess on watch, she answers at once. When her watch is over, she leaves the channel open, and all that comes down it is snoring. She is in berth fourteen, under the bad lamp, and there is somebody else listening.`;
 const CLOSING_TOMAS_WITHOUT_AMARA = `Tomas eats late now, so that you don't have to eat alone. He puts out two bowls and calls you by your name instead of your rank. There is a third bowl on the shelf. He leaves it there, and he does not say whose it is.`;
 function endingClosing(title) {
@@ -577,8 +581,10 @@ function endingClosing(title) {
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
   if (title === "The Quiet Ship") return racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who];
-  if (title === "Landfall") return CLOSING_LANDFALL[near.who];
+  if (title === "Landfall") return near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
+    ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who];
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+    : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && state.promises.amara === "broken" ? CLOSING_TOMAS_WITHOUT_AMARA

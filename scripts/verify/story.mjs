@@ -688,7 +688,9 @@ export function cascadeAndMirrorChecks(runtime) {
       after: changeorderFlow.legacyAfter
     })}`);
   }
-  if (bindings.briefing.length !== 2 || bindings.briefing.some(next => next !== "observation_nightshift")) {
+  // SUN-ONE-STORY-01: the third answer goes after Amara; her scene's own exits return to the night shift
+  // (scripts/sun-playerflow-crew-arcs-checks.mjs walks all three).
+  if (bindings.briefing.join() !== "observation_nightshift,observation_nightshift,amara_rows") {
     errors.push(`reckoning briefing route mismatch: ${bindings.briefing.join(",")}`);
   }
   const vaultDirect = bindings.vault.filter(next => next !== "act3_vault_face_read");
