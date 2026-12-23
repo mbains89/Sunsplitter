@@ -10,7 +10,11 @@ registerScenes({
   breath_hub: {
     image: "images/power_stress_1.jpg",
     text: () => {
-      let t = `The air is turning. There are still ways to hold the loop that do not mean naming a living person for the vents.\n\n`;
+      // SUN-CRISIS-PEOPLE-01: the crisis is met by the people breathing it. Each voice only while alive.
+      let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker, and people have started taking the ladders slowly.\n\n`;
+      if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. It eats a filter every six hours. A change takes me four," she says. "That holds until I need to sleep."\n\n`;
+      if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. I'd like to stop writing 'tired.'"\n\n`;
+      t += `There are still ways to hold the loop that do not mean naming a living person for the vents.\n\n`;
       t += `One needs nothing but hands. The others burn stock, or need someone still breathing and still able.`;
       return t;
     },
@@ -46,7 +50,7 @@ registerScenes({
 
   // PRE: newly committed racks choice, or a pre-FH-01B save already parked here
   // WRITES: entry records breath_answer; acknowledgement writes nothing and never charges a parked legacy save
-  // DEATH: none | DEAD SPEECH/APPEARANCE: no named character speaks or appears
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Sela reads only while alive
   // IMAGE: REUSE images/vault_interior_alt.jpg; no new art request
   breath_racks: {
     image: "images/vault_interior_alt.jpg",
@@ -54,7 +58,9 @@ registerScenes({
       state.flags.breath_answer = "racks";
     },
     text: () => {
-      let t = `Outer racks are stripped. Sterile filters and cryogenic reserves move into the air loop. The biofilm dies back.\n\n`;
+      let t = `The racks were never built to be emptied by hand. Each cylinder is as long as a forearm. Each one has a number on it, and the manifest has a place beside the number for a name.\n\n`;
+      if (isAlive("sela")) t += `Sela stands at the hatch while the cylinders go by. She reads aloud the ones that have names. It takes her most of an hour, and nobody asks her to hurry.\n\n`;
+      t += `The sterile filters go into the air loop, and the cold stock goes in after them, a cylinder at a time. The biofilm has begun to die back.\n\n`;
       // SUN-BLEAK-ENDING-HONESTY-01: "came through whole" only while the embryos were at full viability
       // before this choice's -12 (embryos cap at 100, effects are unscaled). This is the embryo vault; the
       // germplasm vault is named apart wherever it is meant (#556).
@@ -63,7 +69,10 @@ registerScenes({
         : `One hundred forty thousand and six becomes a smaller number. Viability had already fallen; now whole racks are gone.`;
       return t;
     },
-    choices: [ { text: "Accept the count and move on.", next: "breath_after" } ]
+    choices: [
+      { text: "Carry the last cylinder yourself.", next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you are sure that you will know it again, and then you hand it over.`] },
+      { text: "Accept the count and move on.", next: "breath_after" }
+    ]
   },
 
   // PRE: breath_hub's free trunks choice | WRITES: entry records breath_answer; SUN-PROMISE-BREATH-01
@@ -71,7 +80,7 @@ registerScenes({
   //   only if the racks were open at the hub, so the vault could have paid instead. The trunks' own
   //   choices pay after entry, so the resources read here are still the hub's. With the racks closed
   //   the promise stays made (untested, L-024), even if garden or black sleep was open.
-  // DEATH: none (the break kills no one, ruling a) | DEAD SPEECH/APPEARANCE: none here | IMAGE: reuse
+  // DEATH: none (the break kills no one, ruling a) | DEAD SPEECH/APPEARANCE: Elias speaks only while alive | IMAGE: reuse
   breath_trunks: {
     image: "images/corridor_pressure_3.jpg",
     onEnter: () => {
@@ -85,8 +94,11 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `Crew in suits crawl the contaminated trunks. Filters are scrubbed by hand. The air clears by degrees.\n\n`;
-      t += `Lungs remember the work. Cohesion remembers who was sent.`;
+      let t = `They go in head first, in suits, with scrapers made out of tray rails. The trunks are sixty centimeters across. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet, a scrape.\n\n`;
+      t += `Four hours in, the grille over your head breathes out, and all it smells of is cold.\n\n`;
+      if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. Say the word and I go on."\n\n`;
+      else t += `The suit channel says that it is clear as far as frame nine. Frame ten is still foul. Whoever is at the front can't close their hands anymore.\n\n`;
+      t += `Lungs remember the work. People remember who was sent.`;
       return t;
     },
     choices: [
@@ -114,15 +126,18 @@ registerScenes({
       state.flags.breath_answer = "garden";
     },
     text: () => {
-      let t = `Amara does not look at you while she opens the mature cultures.\n\n`;
+      let t = `Amara does not look at you while she opens the mature cultures. She does the oldest ones first, and she does them with her own knife.\n\n`;
       t += `"This was the first piece of another world," she says. "Now it is a filter that will die with the biofilm."\n\n`;
       // SUN-ROMANCE-ARC-04 (L-050): the private debt lands inside the hard decision. Text only.
       if (state.romance.amara && state.flags.amara_vent_delayed) t += `"I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even."\n\n`;
       else if (state.romance.amara) t += `"Don't stand there owing me, love. Stand there breathing."\n\n`;
-      t += `The garden becomes disposable biology. The air improves. The later ration boards will not.`;
+      t += `It is loud. Nobody told you it would be loud: the blowers, and the stems going through the grille. Half the bay is a brown mat already, and the air has begun to turn. The ration boards will not recover from it.`;
       return t;
     },
-    choices: [ { text: "Let her finish the work.", next: "breath_after" } ]
+    choices: [
+      { text: "Pick up a crate and help her carry.", next: "breath_after", reply: [`You carry. She lets you. After the fourth crate she puts something small in her pocket, a twist of paper with seed in it, and she sees you see it, and neither of you mentions it.`] },
+      { text: "Let her finish the work.", next: "breath_after" }
+    ]
   },
 
   // PRE: newly committed black-sleep choice with living Lena, or a pre-FH-01B save already parked here
@@ -135,11 +150,16 @@ registerScenes({
       state.flags.breath_answer = "blacksleep";
     },
     text: () => {
-      let t = `Lena sets the doses herself. The vulnerable go under. She stays awake to watch the margins.\n\n`;
+      let t = `Lena sets the doses herself. The weakest lungs go under first.\n\n`;
+      if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I will want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
+      t += `One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count. She stays awake to watch the margins.\n\n`;
       t += `"I will not sleep until the loop is stable," she says. "If the numbers drift, I correct. That is the scar I am accepting."`;
       return t;
     },
-    choices: [ { text: "Accept her terms.", next: "breath_after" } ]
+    choices: [
+      { text: "Sit up with her.", next: "breath_after", reply: [`You take the other stool. Around the sixth hour she tells you the name of every bone in the hand, to keep herself awake, and then she makes you say them back.`] },
+      { text: "Accept her terms.", next: "breath_after" }
+    ]
   },
 
   // PRE: a breath answer is committed | WRITES: SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 4):
@@ -156,7 +176,7 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The air loop stabilizes. The cost is already on the boards.\n\n`;
+      let t = `The air loop steadies. The cost is already on the boards.\n\n`;
       if (state.flags.breath_word === "given" && isAlive("tomas")) t += `Tomas's public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "given") t += `The public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "refused") t += `The refused word is still walking the corridors.\n\n`;
@@ -166,7 +186,8 @@ registerScenes({
         t += `Tomas has the trunk roster in his hand, every name on it. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
         t += `Tomas reads the shift board twice, names, not numbers. Nobody on it went into the trunks. "Whatever it cost instead," he says, "put me down for a share."\n\n`;
-      t += `The ship has a path again. The fracture has not closed.`;
+      t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
+        : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;
     },
     choices: [
