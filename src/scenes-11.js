@@ -96,9 +96,18 @@ The hatch opens on the smell of soil. Nobody aboard has smelled soil in a long t
       t += `\n\nHe looks at you before he looks at anyone else.\n\n"Count the trays before you thank me. Then decide whether you still want to."`;
       return t;
     },
-    choices: [
-      { text: "Get him to medbay.", next: "act2_tether_manifest" }
-    ]
+    // SUN-FIRST-WORDS-01: the player's first words to each person brought aboard. Affinity only; no flag.
+    get choices() {
+      return [
+        { text: "Thank him first. Count afterward.", next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
+          reply: [{ who: "tomas", text: `"You've done that in the wrong order," says Tomas. Then his knees go, quite slowly, and he sits down on the deck and laughs until it turns into coughing.` }] },
+        { text: "Count the trays.", next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
+          reply: [{ who: "tomas", text: state.flags.trays_dead
+            ? `"One," you say. "One," Tomas agrees, after a while. "That's what there is, then. I wanted somebody else to have counted it."`
+            : `You lose your place at forty and start again. Tomas does not help. When you give him your number, he corrects it by three. "But you stopped for it," he says. "I'll remember that."` }] },
+        { text: "Get him to medbay.", next: "act2_tether_manifest" }
+      ];
+    }
   },
 
 });
