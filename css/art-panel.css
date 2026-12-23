@@ -4,7 +4,7 @@
 @media (min-width: 1024px) and (min-height: 640px) {
   #scene-image-wrap.minimized,
   #scene-image-wrap.intimate.minimized {
-    width: auto;
+    width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
     max-width: calc(100% - 28px);
     max-height: min(26vh, 200px);
   }
