@@ -142,7 +142,7 @@ const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a8
 
 // Digest of the sorted scene IDs produced by executing the 60 numbered modules.
 // Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "1a32cb3aee11faea32ef24f418c64be58d0624d440eaeb4dc55d88febf56a27b"; // SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
+const EXPECTED_SCENE_IDS_SHA256 = "a9101e595ccc118011c37b4c3567732e0032023598cd034763351edf0108428c"; // SUN-THE-BOOK-01: 251 ids, the set below plus book_slate, book_pinned, book_bet; SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 
 function syntaxChecks(scripts) {
   const errors = [];
