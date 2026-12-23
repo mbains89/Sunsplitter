@@ -14,22 +14,19 @@ registerScenes({
 
 `;
       if (deadList.length) t += `Dead: ${deadList.join("; ")}.\n\n`;
-      t += `Early priority: ${pri}.`;
-      if (sac) t += ` Vault crisis: ${sac}.`;
-      if (state.flags.abandoned === "opened") t += ` Abandoned section opened.`;
-      else if (state.flags.abandoned === "sealed") t += ` Abandoned section left sealed.`;
-      else if (state.flags.abandoned === "scanned") t += ` Abandoned section scanned only.`;
-      if (state.flags.signal === "chase") t += ` Signal pursued.`;
-      else if (state.flags.signal === "ignore") t += ` Signal ignored.`;
-      else if (state.flags.signal === "study") t += ` Signal studied.`;
-      if (state.flags.vault_voice === "off") t += ` Vault voice silenced.`;
-      else if (state.flags.vault_voice === "on") t += ` Vault voice left running.`;
-      else if (state.flags.vault_voice === "restricted") t += ` Vault voice restricted.`;
-      if (state.flags.sela_attention === "present") t += ` You sat with Sela's ritual.`;
-      else if (state.flags.sela_attention === "ignored") t += ` You told Sela the ship runs on numbers, not pigment.`;
-      if (state.flags.rourke === "stopped") t += ` Rourke was ordered cut.`;
-      else if (state.flags.rourke === "stayed") t += ` You stayed with Rourke.`;
-      else if (state.flags.rourke === "tried") t += ` You spent supplies on Rourke.`;
+      // SUN-LAST-RECAP-01: the orders read as sentences, in the order a run gives them. Rourke's stopped
+      // treatment is already on the line of the dead, so it is not said twice.
+      const f = state.flags;
+      const orders = [
+        { stayed: `You stayed with Rourke until the end.`, tried: `You spent supplies on Rourke, and he died anyway.` }[f.rourke],
+        { living: `You put the living ahead of the vault.`, future: `You put the vault ahead of the living.` }[pri] || `You kept the vault and the living both on power.`,
+        { chase: `You went after the signal.`, ignore: `You let the signal go by.`, study: `You had the signal studied, and held your course.` }[f.signal],
+        { off: `You silenced the voice in the vault.`, on: `You let the voice in the vault go on talking.`, restricted: `You kept the voice in the vault behind two keys.` }[f.vault_voice],
+        { present: `You sat with Sela at her circles.`, ignored: `You told Sela the ship runs on numbers, not pigment.` }[f.sela_attention],
+        { opened: `You opened the sealed section.`, sealed: `You left the sealed section shut.`, scanned: `You scanned the sealed section, and left it shut.` }[f.abandoned],
+        (sac === "living" || sac === "future") && `When there was power for only one, you ${sac === pri ? "kept to that, and " : ""}gave it to the ${sac === "living" ? "living" : "vault"}.`
+      ].filter(Boolean);
+      t += `The log has the rest of it under your name. ${orders.join(" ")}`;
       t += `\n`;
       // SUN-RECAP-HONESTY-01: the change orders (SUN-CASCADE-ALLUSIVE-PAYOFF-01) are paid on faction_split,
       // the screen before this one, and are not restated here.
