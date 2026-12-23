@@ -147,7 +147,7 @@ registerScenes({
   book_bet: {
     image: "images/bond_jiro.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
-    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up. Out in the corridor, three separate conversations have gone quiet.`,
+    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up. Out in the corridor, somebody has stopped talking.`,
     get choices() { const held = bookCommitted(); return [
       { text: held ? "\"A week of washing-up says I hold.\"" : "\"A week of washing-up says I set the course.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "hold" },
         reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "It'll be round the ship in six minutes. I give that very narrow error bars."` }] },

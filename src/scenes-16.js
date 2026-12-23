@@ -21,7 +21,135 @@ function act3SpineSpent() {
     hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift].filter(Boolean).length;
 }
 
+// SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
+// a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
+// act3SpineOffers() below is the whole list, and every offer on it gets its turn.
+const SPINE_KINDS = {
+  romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond",
+  pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
+  pair_burn_archive: "friction", pair_fix_track: "friction",
+  warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
+  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening"
+};
+const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
+const SPINE_SHOWN = 6;
+
+function act3SpineShown(offers) {
+  const room = Object.assign({}, SPINE_ROOM);
+  const shown = new Set(offers.filter(c => room[SPINE_KINDS[c.next]]-- > 0));
+  for (const c of offers) if (shown.size < SPINE_SHOWN) shown.add(c);
+  return offers.filter(c => shown.has(c));
+}
+
+// Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
+function act3SpineOffers() {
+  const opts = [];
+  // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
+  // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
+  if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
+    opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
+  }
+  if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
+    opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
+  }
+  // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
+  if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
+    opts.push({ text: "Sit with Tomas without asking for anything.", next: "quiet_tomas", effects: { cohesion: 3 }, affinity: { tomas: 10 }, alive: "tomas", tag: "bond" });
+  }
+  // 0.28.1b: Amara+Tomas private — closed by shared encounter OR privacy leave (not a fabricated relationship)
+  // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
+  if (isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full") {
+    opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
+  }
+  if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
+    opts.push({ text: "Join Jiro on a competence hang at the star tracker.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
+  }
+  // 0.28: pair settle + warmth optional one-shots (gated)
+  // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
+  if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
+    opts.push({ text: "Elias is still at the board after Mira. The argument is not finished.", next: "pair_shield_cold" });
+  }
+  if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
+    opts.push({ text: "Go to the trunk, where Tomas and Jiro are working and not speaking.", next: "pair_grudge_settle" });
+  }
+  if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
+    opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
+  }
+  // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
+  // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
+  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
+    opts.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
+  }
+  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
+    opts.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
+  }
+  if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
+    opts.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
+  }
+  if (isAlive("tomas") && !state.flags.warmth_meal) {
+    opts.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
+  }
+  if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter) {
+    opts.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
+  }
+  if (!state.flags.warmth_music) {
+    opts.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
+  }
+  opts.push(...eveningOffers());
+  return opts;
+}
+
+// The evenings (L-064) that this run has not taken, for either corridor stop.
+function eveningOffers() {
+  const f = state.flags, opts = [];
+  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
+    opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
+  }
+  // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
+  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+    opts.push({ text: "Take the hull job nobody has got to. Two suits, one rail.", next: "outside_lock" });
+  }
+  // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
+  if (isAlive("jiro") && !f.book && act3SpineSpent() >= 2) {
+    opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
+  }
+  if (isAlive("vess") && !f.radio && act3SpineSpent() >= 3) {
+    opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
+  }
+  return opts;
+}
+
+// SUN-CORRIDOR-PACE-01: the second stop, after the crises. SUN-NO-WEIGHT-01's hour waits for it.
+function lateSpineOffers() {
+  const opts = eveningOffers();
+  if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
+    opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
+  }
+  return opts.map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
+}
+
+function spineLateDue() {
+  return state.crisisPath != null && state.flags.spine_late !== "done" && (state.flags.spine_late === "open" || lateSpineOffers().length > 0);
+}
+
 registerScenes({
+
+  // PRE: the crises are resolved and at least one evening is left; faction_split sends the run here once
+  // WRITES: spine_late by choice ("open" with an evening, "done" on leaving) | DEATH: none
+  // DEAD SPEECH/APPEARANCE: nobody speaks; each offer is gated on its people
+  // IMAGE: REUSE images/corridor_variant_2.jpg (roster-neutral)
+  spine_late: {
+    image: "images/corridor_variant_2.jpg",
+    onEnter: () => { if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split"; },
+    text: () => {
+      if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`;
+      if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
+      return act3SpineSpent() % 2 ? `Nothing went wrong while you were away. You check the boards to be sure.` : `Still no alarm. The spine is dim, and a long way off somebody is whistling.`;
+    },
+    get choices() {
+      return [...lateSpineOffers(), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
+    }
+  },
 
   // PRE: post-vault spine, Vess recovered, living Tomas with made unalluded promise | WRITES: none on entry;
   //   on the visit that shows the Tomas allusion, every exit spends it (choice flag prom_tomas_alluded)
@@ -31,6 +159,8 @@ registerScenes({
   act3_spine_next: {
     image: "images/corridor_variant_2.jpg",
     onEnter: () => {
+      // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
+      if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";
       // 0.24: Vess arrival window opens once after vault face; guaranteed, no refuse-contact
       if ((!state.recovered || !state.recovered.vess) && !state.dead.includes("vess")) return "vess_signal";
     },
@@ -49,7 +179,7 @@ registerScenes({
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
-        const offersLeft = scenes.act3_spine_next.choices.length - 1;
+        const offersLeft = act3SpineOffers().length;
         if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
         else if (spent === 1) t = `The vault light is still on. There is still work.`;
         else t = [
@@ -67,6 +197,7 @@ registerScenes({
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
         t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
+        if (act3SpineOffers().length > SPINE_SHOWN) t += ` There are more hatches open along here than you can look into at once.`;
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {
@@ -75,78 +206,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = [];
-      // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
-      // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
-      if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
-        opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
-      }
-      if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
-        opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
-      }
-      // SUN-CARD-NIGHT-01 (L-064): the whole table, once the two-handed game is settled either way.
-      if (cardNightOpen() && !state.flags.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
-        opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
-      }
-      // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
-      if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
-        opts.push({ text: "Sit with Tomas without asking for anything.", next: "quiet_tomas", effects: { cohesion: 3 }, affinity: { tomas: 10 }, alive: "tomas", tag: "bond" });
-      }
-      // 0.28.1b: Amara+Tomas private — closed by shared encounter OR privacy leave (not a fabricated relationship)
-      // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
-      if (isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full") {
-        opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
-      }
-      if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
-        opts.push({ text: "Join Jiro on a competence hang at the star tracker.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
-      }
-      // 0.28: pair settle + warmth optional one-shots (gated)
-      // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
-      if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
-        opts.push({ text: "Elias is still at the board after Mira. The argument is not finished.", next: "pair_shield_cold" });
-      }
-      if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
-        opts.push({ text: "Go to the trunk, where Tomas and Jiro are working and not speaking.", next: "pair_grudge_settle" });
-      }
-      if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
-        opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
-      }
-      // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
-      // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
-      if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
-        opts.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
-      }
-      if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
-        opts.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
-      }
-      if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
-        opts.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
-      }
-      if (isAlive("tomas") && !state.flags.warmth_meal) {
-        opts.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
-      }
-      if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter) {
-        opts.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
-      }
-      if (!state.flags.warmth_music) {
-        opts.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
-      }
-      // SUN-OUTSIDE-SHIFT-01 (L-064): one shift on the outer hull, once, while the hull or the stores need it.
-      if (!state.flags.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
-        opts.push({ text: "Take the hull job nobody has got to. Two suits, one rail.", next: "outside_lock" });
-      }
-      // SUN-THE-BOOK-01 (L-064): found once the corridor has been walked a while, so it never crowds a first visit.
-      if (isAlive("jiro") && !state.flags.book && act3SpineSpent() >= 2) {
-        opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
-      }
-      // SUN-NIGHT-RADIO-01 (L-064): one visit after the slate, for the same reason.
-      if (isAlive("vess") && !state.flags.radio && act3SpineSpent() >= 3) {
-        opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
-      }
-      // SUN-NO-WEIGHT-01 (L-064): an hour for the whole crew, so it waits until the corridor is familiar.
-      if (!state.flags.drift && act3SpineSpent() >= 4 && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
-        opts.push({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
-      }
+      const opts = act3SpineShown(act3SpineOffers());
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);

@@ -36,9 +36,9 @@ He works without talking. When you fumble a plate he has it before you know that
     hush: `You don't answer, and he doesn't need it answered. When the lamp comes back Elias is facing outward with one hand closed on your line, and it has plainly been there the whole time.`
   },
   mira: {
-    hull: `Mira goes along the rail hand over hand and does not once look down. She is reading the plates through her gloves.
+    get hull() { return `${state.flags.custody_answer === "severed" ? `"The cold from the junction is still in me," Mira says at the lock. "I have allowed for it."\n\n` : ""}Mira goes along the rail hand over hand and does not once look down. She is reading the plates through her gloves.
 
-"This one is mine," she says. "The week of the breach. I was tired. Observe the bead." You observe it. To you it is a weld. "It is a confession," says Mira. "I will do that one again myself. You may hold the lamp."`,
+"This one is mine," she says. "The week of the breach. I was tired. Observe the bead." You observe it. To you it is a weld. "It is a confession," says Mira. "I will do that one again myself. You may hold the lamp."`; },
     dark: `"I am not looking at the stars," Mira says. "I want that understood. I have my hand on the hull, and I am listening." A long breath over the radio. "From inside, you hear what is failing. From here you hear how much is not."`,
     say: { text: "\"What does she sound like?\"", reply: `"Like somebody who has been ordered to rest and has no intention of it," Mira says. "I am fond of her. Do not put that in the log."` },
     hush: `Neither of you says anything. After a while Mira's glove raps the rail twice, beside yours. It is a diagnostic. You are nearly sure that it is also company.`
@@ -156,7 +156,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who)).map(who => ({
+      const opts = LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who) && !(who === "amara" && state.promises.amara === "broken")).map(who => ({
         text: `Ask ${crewFirstName(who)}.`, next: "outside_hull", alive: who, flag: { outside_with: who }
       }));
       opts.push({ text: "Not this shift. Leave it on the board.", next: "act3_spine_next", flag: { outside_with: "none" } });

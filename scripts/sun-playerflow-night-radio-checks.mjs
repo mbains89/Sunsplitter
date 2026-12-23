@@ -45,7 +45,7 @@ const SPOOLS = { tick: "CONTACT", hail: "neat label", cargo: "face the wall" };
 
 // 1.
 const offers = run(() => {
-  const N = globalThis.__nr, seen = o => { N.start(o); N.show("act3_spine_next"); return N.choices().some(c => c.next === "radio_desk"); };
+  const N = globalThis.__nr, seen = o => { N.start(o); N.show("act3_spine_next"); return act3SpineOffers().some(c => c.next === "radio_desk"); };
   return { fourth: seen(), third: seen({ flags: { warmth_music: false } }), dead: seen({ dead: ["vess"] }),
     ...Object.fromEntries(["none", "ship", "voices", "blank", "private"].map(radio => [radio, seen({ flags: { radio } })])) };
 });
@@ -58,7 +58,7 @@ const walks = run(spools => {
   for (const one of Object.keys(spools)) for (const two of Object.keys(spools)) for (const [how, end] of [["Play it again", "engines"], ["talk to the ship", "in a year"], ["Play it again", "everybody"], ["talk to the ship", "Shut the hatch"]]) {
     if (one === two) continue;
     const at = `${one}, ${two}, ${end}`;
-    N.start({ romance: ["vess"], flags: { vess_intimate: true } }); N.show("act3_spine_next"); N.take("night watch");
+    N.start({ romance: ["vess"], flags: { vess_intimate: true, book: "run" } }); N.show("act3_spine_next"); N.take("night watch");
     step(at); N.take(spools[one]);
     if (N.choices().length !== 2 || N.choices().some(c => c.text.includes(spools[one]))) errors.push(`${at}: the same spool twice`);
     step(at); N.take(spools[two]); step(at); N.take(how);
