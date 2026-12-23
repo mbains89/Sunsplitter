@@ -51,12 +51,16 @@ registerScenes({
     onEnter: () => {
       if (state.crisisPath == null) return "act3_crisis_router"; // existing 0.26
       if (!state.flags.junctionChoice) {
+        if (spineLateDue()) return "spine_late"; // SUN-CORRIDOR-PACE-01
         if (isAlive("elias")) return "aftermath_seal";
         return "offshift_open";
       }
     },
     get text() {
       let t = `The crew is no longer one group.\n\n`;
+      // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
+      if (state.flags.drift && state.flags.drift !== "none") t += `Not long ago all of them were holding on to the same end of a corridor.\n\n`;
+      else if (state.flags.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the galley table, squared off. Nobody has dealt.\n\n`;
       const shape = ideologyShape();
       const futureVoices = voicesFor("future");
       const livingVoices = voicesFor("living");
@@ -69,7 +73,7 @@ registerScenes({
         t += `The vault is intact. Habitation is colder.\n\n`;
       } else if (state.flags.vault_sacrifice === "living") {
         t += `The living are warmer. The embryo counts are lower.`;
-        if (isAlive("jiro")) t += ` Jiro has not spoken since the numbers updated.`;
+        if (isAlive("jiro")) t += ` Jiro has not spoken of it since the numbers updated.`;
         t += `\n\n`;
       }
 

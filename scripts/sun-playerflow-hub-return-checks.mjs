@@ -5,8 +5,8 @@
 // is read from existing one-shot state the hub alone can spend after the vault; nothing is added.
 // Checks, through the real engine:
 //   1. a scripted hub loop: full paragraph on the first visit, the return line after, and every
-//      later visit offers the first visit's choices (labels, exits, effects, order) less only the
-//      offers already spent;
+//      later visit has the first visit's offers (labels, exits, effects, order) less only the ones
+//      already spent. SUN-CORRIDOR-PACE-01: the screen shows six of them at most, in that order;
 //   2. keys the opening walk or the private hours can spend do not turn a first visit into a return;
 //   3. rendering the hub text writes nothing, on a first visit and on a return; the allusion is spent
 //      by the exits of the visit that shows it (SUN-HUB-RESUME-01), so the save of that visit keeps it;
@@ -66,10 +66,10 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // SUN-HUB-RESUME-01: the visit that shows the Tomas allusion spends it on every exit (choice flag);
   // the menu comparison below is of what the player is offered, so that write is read separately.
   // Elias's offer also writes hub_elias_hour (L-061), read separately below.
-  const offered = () => hub.choices.map(c => { const o = JSON.parse(JSON.stringify(c)); delete o.flag; return o; });
+  const offered = () => [...act3SpineOffers(), hub.choices.at(-1)].map(c => { const o = JSON.parse(JSON.stringify(c)); delete o.flag; return o; });
   const spends = () => hub.choices.map(c => { const f = Object.assign({}, c.flag); delete f.hub_elias_hour; return JSON.stringify(Object.keys(f).length ? f : null); });
   const eliasFlag = () => hub.choices.filter(c => c.flag && c.flag.hub_elias_hour).map(c => c.next).join();
-  const visit = () => ({ scene: state.scene, story: story(), buttons: buttons(), choices: offered(), spends: spends(), eliasFlag: eliasFlag() });
+  const visit = () => ({ scene: state.scene, story: story(), buttons: buttons(), choices: offered(), shown: hub.choices.map(c => c.next), spends: spends(), eliasFlag: eliasFlag() });
   const choose = start => {
     const sc = scenes[state.scene];
     const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
@@ -82,7 +82,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   state.flags.vault_sacrifice = "living";
   const v = [];
   showScene("act3_spine_next"); v.push(visit());
-  choose("Follow the music coming"); choose("Go."); v.push(visit());
+  choose("Follow the smell of green"); choose("Take yours and go."); v.push(visit());
   choose("Sit a low-stakes game with Tomas"); choose("Play until the deck runs out");
   choose('"If the vault'); choose("Leave him to the trays."); v.push(visit());
   choose("Share a quiet hour with Elias"); choose("Leave the bulb untouched"); v.push(visit());
@@ -116,9 +116,9 @@ for (const line of [...RETURN_LINES, ...PARAGRAPH]) assert.ok(!line.includes("be
 // Each visit offers the previous visit's choices, in the same order with the same exits and
 // effects, less only the offer spent between them.
 const spent = [
-  { next: "warmth_music", label: "Follow the music coming from the empty berths." },
-  { next: "bond_tomas", label: "Sit a low-stakes game with Tomas if he will play." },
-  { next: "bond_elias", label: "Share a quiet hour with Elias — no orders." }
+  { next: "warmth_meal" },
+  { next: "bond_tomas" },
+  { next: "bond_elias" }
 ];
 // SUN-CARD-NIGHT-01 (L-064): the card table opens on the return from Tomas's own game, and stays.
 assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "cards_table").length), [0, 0, 1, 1], "the card table opens once Tomas's game is settled");
@@ -126,18 +126,21 @@ assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "cards_table
 assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "book_slate").length), [0, 0, 1, 1], "the slate is found once two offers are spent");
 // SUN-NIGHT-RADIO-01 (L-064): Vess's night watch opens one visit after the slate.
 assert.deepEqual(loop.map(row => row.choices.filter(c => c.next === "radio_desk").length), [0, 0, 0, 1], "the night watch opens once three offers are spent");
-const LATER = ["cards_table", "book_slate", "radio_desk"], LATER_LABELS = ["Vess has the night watch, and a spare half of the headset.", "There is a card game in the galley.", "Something is rattling behind the galley heater."];
-const withoutLater = row => ({ choices: row.choices.filter(c => !LATER.includes(c.next)), buttons: row.buttons.filter(b => !LATER_LABELS.some(l => b.label.includes(l))) });
+const LATER = ["cards_table", "book_slate", "radio_desk"];
+const withoutLater = row => ({ choices: row.choices.filter(c => !LATER.includes(c.next)) });
 for (let i = 1; i < loop.length; i++) {
-  const { next, label } = spent[i - 1];
+  const { next } = spent[i - 1];
   const before = withoutLater(loop[i - 1]), after = withoutLater(loop[i]);
   assert.equal(before.choices.filter(c => c.next === next).length, 1, `visit ${i} must offer ${next} once`);
   assert.deepEqual(after.choices, before.choices.filter(c => c.next !== next),
     `visit ${i + 1} choices must equal visit ${i}'s less ${next}`);
-  assert.deepEqual(after.buttons, before.buttons.filter(b => !b.label.includes(label)),
-    `visit ${i + 1} buttons must equal visit ${i}'s less ${next}`);
 }
-assert.ok(first.buttons.length >= 8 && first.buttons.every(b => !b.disabled), "scripted first visit renders its full, affordable menu");
+assert.ok(first.choices.length > 7 && first.story.includes("more hatches open along here"), "the first visit says there is more than it shows");
+for (const [i, row] of loop.entries()) {
+  assert.ok(row.buttons.length === row.shown.length && row.buttons.every(b => !b.disabled), `visit ${i + 1} renders its menu, all of it affordable`);
+  assert.equal(row.shown.length, Math.min(6, row.choices.length - 1) + 1, `visit ${i + 1} shows six offers while it has six`);
+  assert.deepEqual(row.shown, row.choices.map(c => c.next).filter(n => row.shown.includes(n)), `visit ${i + 1} shows its offers in order`);
+}
 assert.equal(first.choices.at(-1).text, "Continue.", "the hub keeps its Continue exit last");
 for (const row of later) assert.deepEqual(row.choices.at(-1), first.choices.at(-1), "the Continue exit is unchanged on a return");
 
@@ -183,7 +186,7 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     closing: () => {
       for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge", "cards_night"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
-      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none"; state.flags.drift = "none";
+      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none";
       mark("amara", "privacy_left");
     }
   })) {
@@ -211,7 +214,7 @@ assert.equal(purity.closing.text, CLOSING_LINE, "a return with only Continue lef
 
 // 4. Seeded real play (runner pattern from sun-playerflow-no-repeat-lap-checks.mjs).
 const RUNS_PER_PICKER = 100;
-const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [],
+const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [], wrongRoom: [],
   refrainTwice: [], sameLineTwice: [], noReturnLine: [] };
 for (const picker of ["random", "cheapest"]) {
   for (let chunk = 0; chunk * 20 < RUNS_PER_PICKER; chunk++) {
@@ -243,7 +246,7 @@ for (const picker of ["random", "cheapest"]) {
             const html = story();
             const labels = choicesEl.children.map(b => b.__ssChoiceLabelHtml || "");
             const expected = hub.choices.filter(enabled).map(c => c.text);
-            visits.push({ html, since: path.slice(0, -1).slice(-3),
+            visits.push({ html, room: hub.choices.length === Math.min(6, act3SpineOffers().length) + 1, since: path.slice(0, -1).slice(-3),
               buttonsMatch: labels.length === expected.length && labels.every((l, i) => l.includes(escapeHtml(expected[i]))) });
           }
           if (id === "ending_check" || !scenes[id]) break;
@@ -274,6 +277,7 @@ for (const picker of ["random", "cheapest"]) {
         if (i && line && line === lines[i - 1]) sweep.sameLineTwice.push(`${where} visits ${i}-${i + 1}: ${line}`);
       });
       visits.forEach((v, i) => {
+        if (!v.room) sweep.wrongRoom.push(`${where} visit ${i + 1}`);
         if (!v.buttonsMatch) sweep.buttonMismatch.push(`${where} visit ${i + 1}`);
         if (i === 0) return;
         if (!full[i]) { sweep.returns++; return; }
@@ -287,6 +291,7 @@ assert.deepEqual(sweep.firstNotFull, [], "the first rendered hub visit must alwa
 assert.deepEqual(sweep.tooMany, [], "the paragraph must print once a run");
 assert.deepEqual(sweep.badRepeat, [], "no return may print the first-visit paragraph");
 assert.deepEqual(sweep.buttonMismatch, [], "rendered hub buttons must match the hub's enabled choices in order");
+assert.deepEqual(sweep.wrongRoom, [], "a visit shows six offers, or all that are left, and Continue");
 assert.deepEqual(sweep.refrainTwice, [], "the vault refrain must print on one return at most");
 assert.deepEqual(sweep.noReturnLine, [], "every return must print one return line");
 assert.deepEqual(sweep.sameLineTwice, [], "two returns in a row must not print the same line");

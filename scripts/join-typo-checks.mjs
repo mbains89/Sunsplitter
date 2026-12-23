@@ -141,6 +141,7 @@ function runJoinFixtures(fixtures, mode) {
         }
       } else if (mode === "entry") {
         state.crisisPath = f.crisis; delete state.flags.junctionChoice;
+        if (f.left) state.flags.spine_late = "done"; // SUN-CORRIDOR-PACE-01: the quiet stop, already left
         const before = snapshot();
         expect(scenes.faction_split.onEnter() === f.next && snapshot() === before, "entry gate changed");
       }
@@ -167,8 +168,9 @@ export function joinTypoChecks(runtime) {
       [false, true].map(legacy => ({ ...f, ...cast, legacy }))));
   const gates = [
     { crisis: null, next: "act3_crisis_router" },
-    { crisis: "breath", next: "aftermath_seal" },
-    { crisis: "breath", absent: ["elias"], next: "offshift_open" }
+    { crisis: "breath", next: "spine_late" },
+    { crisis: "breath", left: true, next: "aftermath_seal" },
+    { crisis: "breath", left: true, absent: ["elias"], next: "offshift_open" }
   ];
   for (const [mode, fixtures] of [["arrivals", reported], ["choices", transactions],
     ["saves", saves], ["entry", gates]]) {

@@ -34,7 +34,8 @@ function cardsWon() {
 
 function cardsOpponents() {
   const sat = cardsPlayed().map(result => result.split("_")[0]);
-  return LIVING_CREW_KEYS.filter(who => isAlive(who) && !sat.includes(who));
+  // Amara keeps away once a promise to her is broken (prom_vent_break).
+  return LIVING_CREW_KEYS.filter(who => isAlive(who) && !sat.includes(who) && !(who === "amara" && state.promises.amara === "broken"));
 }
 
 function cardsOver() {
@@ -160,7 +161,7 @@ const CARD_TALK = {
     ],
     question: `"What's one thing you've had from somebody on this ship," Amara says, "that you never said thank you for?"`,
     answers: [
-      { text: "\"The good greens. They end up on my tray and nobody ever says how.\"", trust: 2, reply: `"So you did notice." Amara writes something in a small book and shuts it before you can read it. "That's you paid up. Don't let it go to your head."` },
+      { text: "\"The good greens. They ended up on my tray and nobody ever said how.\"", trust: 2, reply: `"So you did notice." Amara writes something in a small book and shuts it before you can read it. "That's you paid up. Don't let it go to your head."` },
       { text: "\"Being told no.\"", affinity: 3, reply: `She laughs, the big one, the one that carries down the corridor. "There's plenty more where that came from, love. It's the one crop that's never failed me."` }
     ]
   },
@@ -191,7 +192,7 @@ const CARD_TALK = {
     lost: `A straight, in order, squared to the edge of the table.\n\n"I did tell you," Sela says. "I have noticed that people do not expect that."`,
     fold: `Sela puts her cards back exactly where they came from. "You were careful," she says. "I will not tell you whether you were right to be. You would stop."`,
     ask: [
-      { text: "Ask if there is anything she does badly.", reply: `"Whistling," Sela says. "I practice in the vault, where nobody has to be polite about it. The embryos have made no complaint. I do not take that as encouragement."` },
+      { text: "Ask if there is anything she does badly.", reply: `"Whistling," Sela says. "I practice in the vault, where nobody has to be polite about it. The vault has made no complaint. I do not take that as encouragement."` },
       { text: "Ask what she would do with a whole day off.", reply: `She gives the question all the silence it needs. "I would be late for something," Sela says. "On purpose. I would like to know what it is to come in after everyone has waited, and be let in anyway."` }
     ],
     question: `"I have had this question for some time," Sela says. "When you pass one of the circles, you do not look at it. You look back at it afterward. Why?"`,
@@ -296,7 +297,7 @@ registerScenes({
       const played = cardsPlayed(), won = cardsWon();
       if (!played.length) {
         let t = `The galley table has been cleared down to the metal. Tomas has the deck, the thin one, the one that has been through the wash. There are bowls stacked by the sink and more people on crates than there are off shift.\n\n`;
-        if (isAlive("amara")) t += `Amara has the only chair with a back. She got here first and is not sorry.\n\n`;
+        if (isAlive("amara") && state.promises.amara !== "broken") t += `Amara has the only chair with a back. She got here first and is not sorry.\n\n`;
         if (isAlive("elias")) t += `Elias has taken the seat that faces the hatch.\n\n`;
         if (isAlive("vess")) t += `Vess sits very straight, like somebody waiting for a briefing on fun.\n\n`;
         t += `"House rules," Tomas says. "You sit across from one person. They look at their cards and tell you one thing about them, out loud, and it's allowed to be a lie. Then you call it or you fold. Whoever wins the hand asks one question, and the other one answers it straight. Three hands, because people have shifts."\n\n`;

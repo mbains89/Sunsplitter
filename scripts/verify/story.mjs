@@ -628,7 +628,8 @@ export function cascadeAndMirrorChecks(runtime) {
       briefing: scenes.act3_reckoning_briefing.choices.map(choice => choice.next),
       vault: scenes.act3_vault_face.choices.map(choice => choice.next),
       vaultRead: scenes.act3_vault_face_read.choices.map(choice => choice.next),
-      factionFirst: scenes.faction_split.onEnter()
+      factionStop: scenes.faction_split.onEnter(), // SUN-CORRIDOR-PACE-01: the quiet stop comes first, once
+      factionFirst: (() => { state.flags.spine_late = "done"; return scenes.faction_split.onEnter(); })()
     };
   })()`);
   if (!bindings.manifest.length || bindings.manifest.some(next => next !== "berths_manifest")) {
@@ -696,6 +697,9 @@ export function cascadeAndMirrorChecks(runtime) {
   }
   if (bindings.vaultRead.length !== 1 || bindings.vaultRead[0] !== "hold_bolts") {
     errors.push(`vault-face-read route mismatch: ${bindings.vaultRead.join(",")}`);
+  }
+  if (bindings.factionStop !== "spine_late") {
+    errors.push(`first post-crisis route missed the quiet stop: ${bindings.factionStop}`);
   }
   if (bindings.factionFirst !== "aftermath_seal") {
     errors.push(`first post-crisis route bypassed aftermath_seal: ${bindings.factionFirst}`);

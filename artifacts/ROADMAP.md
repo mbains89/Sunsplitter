@@ -683,6 +683,8 @@ Rules that bind every wave:
 
 Manraj asked for more to be built, and for fresh ideas of what would be fun. Five optional evenings from the post-vault corridor, each once a run, with no new crew and no new art. They belong to no wave and close no gate.
 
+The corridor shows six offers at a time, and the rest come up as those are taken. Whatever is left of the evenings is offered once more at a quiet stop after the crises, and the hour without weight waits for that stop (SUN-CORRIDOR-PACE-01).
+
 1. **Card night.** Tomas deals. The player picks who to sit across from, up to three times. A bluff is told by breaking the speaker's own voice-card habit, and the winner asks one honest question.
 2. **A shift outside.** The player and one companion weld the outer hull. It is an earned way to win back hull or stores before the last orders.
 3. **The Book.** The crew has been betting on the Commander's orders. The open bets settle on what the run really does.

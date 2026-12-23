@@ -14,6 +14,7 @@ Spine anchors (display-only; not file-split points):
 |---|---|---|
 | `act2_spine_next` | `src/scenes-12.js` | after Tomas recovery, before Jiro |
 | `act3_spine_next` | `src/scenes-16.js` | after vault + Vess window |
+| `spine_late` | `src/scenes-16.js` | after the crises, before `faction_split`, while an evening is left |
 | exclusive entry | `faction_split` → `act3_crisis_router` | `src/scenes-25.js` → `src/scenes-53.js` |
 
 Image authority (read-only note; no rewires in this ticket):

@@ -558,6 +558,8 @@ export function act3SpineImageRepeatChecks(runtime) {
       localStorage.clear();
       resetRunState();
       state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
+      // SUN-CORRIDOR-PACE-01: the hub shows six offers at a time; spend enough to bring both warmth scenes up.
+      Object.assign(state.flags, { warmth_meal: true, quiet_tomas_done: true, pair_grudge: true, outside_with: "none", book: "run", radio: "none" });
       if (status === "dead") { kill("vess", "image fixture"); kill("sela", "image fixture"); }
       if (status === "unrecovered") state.recovered.vess = false;
     };
