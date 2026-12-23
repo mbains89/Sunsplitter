@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `6c0860d44d9079b2f69b64f701009427d3e60e539a49c3744cfae62e11648a11`
+**Roadmap source SHA-256:** `2e399dee4f29f8bcd81aa6e5520dd4813b122d391481ae62c2999ee18e52b9ae`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -156,7 +156,7 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-064 | LOCKED | Optional evenings from the post-vault corridor, once each per run, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
+| L-064 | LOCKED | Optional evenings from the post-vault corridor, once each per run, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
 
 ## Held, deferred, rejected, and limited
 

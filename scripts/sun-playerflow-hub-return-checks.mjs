@@ -183,7 +183,7 @@ const purity = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     closing: () => {
       for (const k of ["warmth_meal", "warmth_laughter", "warmth_music", "quiet_tomas_done", "pair_grudge", "cards_night"]) state.flags[k] = true;
       for (const who of ["elias", "tomas", "jiro"]) mark(who, "bond_skipped");
-      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none";
+      state.flags.outside_with = "none"; state.flags.book = "run"; state.flags.radio = "none"; state.flags.drift = "none";
       mark("amara", "privacy_left");
     }
   })) {
