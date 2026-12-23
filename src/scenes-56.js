@@ -223,9 +223,9 @@ registerScenes({
       t += `The drive winds down. The floor stops humming. You had stopped hearing it, and now you can hear people breathe.\n\n`;
       if (isAlive("mira")) t += `"Drive secured," Mira says, and she keeps her hand on the plating a while longer, in case it changes its mind.\n\n`;
       t += `The only hatch on the ground side is in Section 7-4, and it has been welded shut for longer than anyone wants to work out. `;
-      t += isAlive("elias") ? `Elias cuts it. He does not hurry the last ten centimetres. "On your word, Commander," he says.\n\n`
+      t += isAlive("elias") ? `Elias cuts it. He does not hurry the last ten centimeters. "On your word, Commander," he says.\n\n`
         : `The weld takes forty minutes to cut. When the torch goes out, everyone looks at you.\n\n`;
-      t += `Outside there is no dawn, and there is not going to be one. The hand lamps reach thirty metres. After that it is a world.\n\n`;
+      t += `Outside there is no dawn, and there is not going to be one. The hand lamps reach thirty meters. After that it is a world.\n\n`;
       t += `Something goes through that hatch first. It does not have to be a person.`;
       return t;
     },

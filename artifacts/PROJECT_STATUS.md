@@ -158,7 +158,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 | 624 | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
-| this PR | SUN-PREPLAYTEST-FIXES-01 | Fixes from eight full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
+| this PR | SUN-PREPLAYTEST-FIXES-01 | Fixes from nine full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
 
 ## Open
 
