@@ -1,9 +1,9 @@
 # Sunsplitter — Current Status
 
 `schema_version: 3`
-`updated_utc: 2026-12-22`
+`updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-PREPLAYTEST-FIXES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-CARD-NIGHT-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -158,7 +158,10 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 | 624 | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
-| this PR | SUN-PREPLAYTEST-FIXES-01 | Fixes from nine full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
+| 627 | SUN-PREPLAYTEST-FIXES-01 | Fixes from nine full phone-size runs and a read of decision 37's wording. Landfall opens on day 181 whenever Jiro has posted the window, and his meal line no longer counts eleven months aboard (both missed by the one day count). Amara leaves one strip lit when the green is shut down, so the trays that later scenes show are still there. The reason under a locked choice is readable on a phone. "Jiro Okada calls it", one name for one death, and "You name the dead." |
+| 626 | SUN-AUDIO-01 | **L-063.** The game has sound: eight ambient beds by place, three music cues, and Sound: on / low / off on the title and in the Menu. Made in the browser, no audio files. Nothing in run state or saves. |
+| 628 | SUN-HIDDEN-PLATES-01 | Four sets of approved pictures show again: `lead_together`, `act2_tether_truth`, `act3_reckoning_pattern`, and `aftermath_seal` with its order and hold follow-ups. Older guards, written for shared pictures those scenes no longer use, hid them until Tomas or Jiro was aboard, or unless Amara and Jiro were both alive. The face gate still hides each one when anyone it shows is dead or not aboard, and uses the same empty picture as before. No picture file changed. |
+| this PR | SUN-CARD-NIGHT-01 | **L-064.** Card night, offered once in the post-vault corridor after Tomas's own game. Three hands against people the player picks. Each bluff breaks that person's own way of speaking, so knowing the crew wins hands; the winner asks one honest question. A living partner may keep the deck for one private hand. No new art. Scene count 244. |
 
 ## Open
 
@@ -255,6 +258,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 36. **Two calls: RULED 2026-11-25.** Manraj answered "1 swap 2 keep" (recorded in the project doc `claude/decisions/2026-11-25.md`). (1) `lead_prompt` takes `images/observation_bridge_alt_2.jpg`, the audited empty damaged blister, instead of the empty wreck, because `lead_together` resolves to the wreck on fresh-run state and the same plate showed twice in a row in 66 of 200 runs (Muse on #587). (2) Pending item 23: the public repair hour after `debt_notice` stays offered on the later return; Hex measured it as bounded and rare (a second offer in 13.4% of random runs, never under cheapest or priciest; gating it changes 5 of 2,000 endings), report in the project doc `claude/hex/2026-11-26-repair-hour.md`.
 37. **The seven open story questions: CALLED BY CLAUDE 2026-12-22, under Manraj's "2 yes".** He let Claude make the calls he had not ruled on, each listed so he can reverse it. Item numbers are from `claude/decisions/pending-2026-11-13.md`. "3 yes" the same day approved the empty treatment bay (#610).
 38. **Wave 3's story work: OPENED by Manraj 2026-12-22, ahead of the outside playtest.** Asked "Open Wave 3's story work now, before outside players have tested?", the answer was "Yes, open the story part now". It covers the Landfall and Yellow Circle routes (L-051) only. The choice counter (L-053) and chapter start (L-055) still wait for gate 2, and gate 2 is still owed. Recorded in ROADMAP §14A, 0.39.
+39. **Additions Claude chose, 2026-12-23 (L-064).** Manraj wrote "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude picked card night, a shift outside and the Book, and posted the list to him. New small facts about the crew in them, his to reverse: Elias wanted to be a tailor, Mira once fixed a music box, Jiro lived over a tram depot, and Vess has nine spoons.
    - **8, unknown faces:** the man in `transmission.jpg` and `bulkhead.jpg` is Elias; neither shows once he is dead (#610). Reverse: drop the two `PLATE_FACES` lines.
    - **14, one timeline:** days count from the breach. Tomas's "day forty-one" is now "day six"; Jiro's nineteen days stand; the window is day 181 to 184 on the same count and replaces the first sweep's fourteen months once Jiro posts it; Vess's eleven months began before the ship had a crew. Full reasoning: `VOYAGE_CHRONOLOGY.md` §1A. Reverse: the lines in `scenes-12.js`, `scenes-15.js`, `scenes-16.js`, `scenes-26.js` and `engine.js`.
    - **35, one affordable choice at low Cohesion:** intended pressure, no change. In 180 seeded random runs it was 44 of 17,698 screens, and none of those forced choices killed anyone on the spot. Every such screen still shows why the others are closed.

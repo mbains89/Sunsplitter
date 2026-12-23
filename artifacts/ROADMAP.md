@@ -672,12 +672,22 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`).
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
-**Entry:** gate 3 passed, plus Manraj's audio and art go.
+**Entry:** gate 3 passed, plus Manraj's audio and art go. On 2026-12-23 Manraj opened workstream 1 (audio) ahead of gate 3: "Yes to audio". Workstream 2 still waits for his art go, and gates 1 to 3 are still owed.
 **Exit (gate 4):** audio and title land without a layout or performance regression on phone; Manraj signs off in play. If this wave is still waiting on audio or art, Manraj may open 0.41 by name.
+
+### Additions, 2026-12-23 (L-064)
+
+Manraj asked for more to be built, and for fresh ideas of what would be fun. Three optional evenings from the post-vault corridor, each once a run, with no new crew and no new art. They belong to no wave and close no gate.
+
+1. **Card night.** Tomas deals. The player picks who to sit across from, up to three times. A bluff is told by breaking the speaker's own voice-card habit, and the winner asks one honest question.
+2. **A shift outside.** The player and one companion weld the outer hull. It is an earned way to win back hull or stores before the last orders.
+3. **The Book.** The crew has been betting on the Commander's orders. The open bets settle on what the run really does.
+
+Not started, and Manraj's to pick: Vess's night radio, an hour without weight. A question for him, because it changes the core design (L-046): shuffling the order of the big events between runs.
 
 ### 0.41 — External Review Pilot (was 0.37)
 
