@@ -22,7 +22,7 @@ import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
 
 // SUN-V035-OPENING-BACKSTORY-01. The opening uses the in-tree title prologue and plates and invents
 // no cascade backstory. SUN-OPENING-01: the intro slides no longer replay the prologue; they carry
-// their own three lines (INTRO_SLIDE_TEXT, src/validate.js), pinned here word for word.
+// their own three lines (INTRO_SLIDE_TEXT, src/engine.js), pinned here word for word.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -33,8 +33,8 @@ const EXISTING_INTRO_LINES = [
 ];
 const INTRO_SLIDE_TEXT = [
   "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
-  "The docking ring was hit on the way out. The drive is dark. No one has set a course, because no one has said where there is left to go.",
-  "Alarm lights run the length of the corridor. In the medical bay at the end of it, a man is dying on the next table, and you open your eyes."
+  "The docking ring is torn open. The drive is dark. No one has set a course, because no one has said where there is left to go.",
+  "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table, and you open your eyes."
 ];
 const EXISTING_PLATE = "images/onboarding_background.jpg";
 const INTRO_SLIDE_ART = [
@@ -104,10 +104,7 @@ function sourceErrors() {
     }
   }
   for (const line of INTRO_SLIDE_TEXT) {
-    if (!validateSource.includes(JSON.stringify(line))) errors.push(`intro slide line changed or missing: ${JSON.stringify(line)}`);
-  }
-  if (validateSource.includes("You are the Commander.") || EXISTING_INTRO_LINES.some(line => validateSource.includes(line))) {
-    errors.push("the intro slides replay the title prologue");
+    if (!engineSource.includes(JSON.stringify(line))) errors.push(`intro slide line changed or missing: ${JSON.stringify(line)}`);
   }
   if (EXISTING_INTRO_LINES.some(line => engineSource.includes(line))) {
     errors.push("engine hardcodes opening backstory instead of reading in-tree prologue");

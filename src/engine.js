@@ -65,11 +65,21 @@ function renderCinematicFrame(resetScroll = false) {
   scheduleCinematicFrame();
 }
 
+// SUN-OPENING-01: one line for each picture (INTRO_SLIDE_ART, src/validate.js). Slide 1 uses the people-free bunks, because the reader has
+// met no one yet. Only what the first scenes already state (the damaged docking ring, the dark drive, no
+// destination, Rourke on the table). How the Commander came aboard and what the cascade was are left
+// alone, and no cross-run line goes here (L-054: title, tone and wake only).
+const INTRO_SLIDE_TEXT = [
+  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
+  "The docking ring is torn open. The drive is dark. No one has set a course, because no one has said where there is left to go.",
+  "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table, and you open your eyes."
+];
+
 function showCinematic(kind) {
   cancelCinematic();
   const intro = kind === "intro";
   // SUN-OPENING-01: the title prologue has just been read, so the intro does not replay it. Its three
-  // lines (INTRO_SLIDE_TEXT, src/validate.js) go with its three pictures and end where wake begins.
+  // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
     ? INTRO_SLIDE_TEXT.slice()

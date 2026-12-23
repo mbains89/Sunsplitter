@@ -374,15 +374,6 @@ function toggleSceneArtSize() {
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
 const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
-// SUN-OPENING-01: one line for each picture. Slide 1 uses the people-free bunks, because the reader has
-// met no one yet. Only what the first scenes already state (the damaged docking ring, the dark drive, no
-// destination, Rourke on the table). How the Commander came aboard and what the cascade was are left
-// alone, and no cross-run line goes here (L-054: title, tone and wake only).
-const INTRO_SLIDE_TEXT = [
-  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
-  "The docking ring was hit on the way out. The drive is dark. No one has set a course, because no one has said where there is left to go.",
-  "Alarm lights run the length of the corridor. In the medical bay at the end of it, a man is dying on the next table, and you open your eyes."
-];
 function introSlideArt(index) { return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0]; }
 function retreatCinematic() {
   if (!currentCinematic) return false;

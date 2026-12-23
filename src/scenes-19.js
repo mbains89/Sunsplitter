@@ -34,7 +34,7 @@ She reads the trace again.
     if (state.flags.lena_authority === true) {
       t += `\n\nShe signs the line herself. You gave her that on the first day, without question, and she does not look up to see whether you still mean it.`;
     } else if (state.flags.lena_authority === false) {
-      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"Major intervention. Those need your approval, Commander. You said so on the first day."`;
+      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"You wanted your name on every major intervention. If it were anyone else bleeding, I would not wait for it. This one is me. Sign."`;
     }
 
     if (state.flags.lena_regen) {
