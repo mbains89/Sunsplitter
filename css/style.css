@@ -402,14 +402,17 @@ body::before {
   display: block;
 }
 
+/* SUN-IPHONE-READY-01: every capped plate states its width, the one its max-height allows at the locked
+   ratio. With width: auto Safari's engine sized the box from the picture and the picture from the box, and
+   both fell to a few pixels: no plate at all on a short phone, and none once scrolling shrank it. */
 /* 0.24.7 minimized on scroll: same compact size as 0.24.5 minimized */
 #scene-image-wrap.minimized {
-  width: auto;
+  width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
   max-width: calc(100% - 28px);
   max-height: min(26vh, 200px);
 }
 #scene-image-wrap.intimate.minimized {
-  width: auto;
+  width: min(calc(100% - 28px), calc(min(30vh, 230px) * 784 / 1168));
   max-width: calc(100% - 28px);
   max-height: min(30vh, 230px);
 }
@@ -457,12 +460,12 @@ body::before {
     aspect-ratio: 784 / 1168;
   }
   #scene-image-wrap.minimized {
-    width: auto;
+    width: min(calc(100% - 24px), calc(min(24vh, 180px) * 784 / 1168));
     max-width: calc(100% - 24px);
     max-height: min(24vh, 180px);
   }
   #scene-image-wrap.intimate.minimized {
-    width: auto;
+    width: min(calc(100% - 24px), calc(min(28vh, 210px) * 784 / 1168));
     max-width: calc(100% - 24px);
     max-height: min(28vh, 210px);
   }
@@ -1179,13 +1182,14 @@ body::before {
 @media (max-width: 480px) and (max-height: 700px) {
   #scene-image-wrap,
   #scene-image-wrap.intimate {
-    width: auto;
+    width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
     max-width: calc(100% - 12px);
     max-height: min(48dvh, 320px);
   }
 
   #scene-image-wrap.minimized,
   #scene-image-wrap.intimate.minimized {
+    width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
     max-width: calc(100% - 20px);
     max-height: min(20dvh, 140px);
   }
@@ -1211,13 +1215,14 @@ body::before {
 @media (min-width: 481px) and (max-width: 1023px) and (max-height: 700px) {
   #scene-image-wrap,
   #scene-image-wrap.intimate {
-    width: auto;
+    width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
     max-width: calc(100% - 12px);
     max-height: min(48dvh, 320px);
   }
 
   #scene-image-wrap.minimized,
   #scene-image-wrap.intimate.minimized {
+    width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
     max-width: calc(100% - 20px);
     max-height: min(20dvh, 140px);
   }
