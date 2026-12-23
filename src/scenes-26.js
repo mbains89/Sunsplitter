@@ -5,7 +5,7 @@ registerScenes({
 
   reckon_public: {
     get text() {
-      let t = `You gather the living in the common area.\n\nYou do not soften what was done. You name the dead if there are dead. You name the living. You state the costs in supplies, hull, and time.\n\nSome cry. Some stare at the floor.`;
+      let t = `You gather the living in the common area.\n\nYou do not soften what was done. You name the dead. You name the living. You state the costs in supplies, hull, and time.\n\nSome cry. Some stare at the floor.`;
       // SUN-CASCADE-SECOND-FLAG-PAYOFF-01: late pay of midgame manifest write.
       if (state.flags.manifest === "read") {
         t += isAlive("tomas")
