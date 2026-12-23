@@ -32,6 +32,13 @@ function cardsWon() {
   return cardsPlayed().filter(result => result.endsWith("_won")).length;
 }
 
+// What the player holds, one for each hand of the night: a pair that beats a bluff and nothing else.
+const CARD_HANDS = [
+  `nothing much: a pair of eights.`,
+  `a pair of sixes, and three cards that have come along to watch.`,
+  `a pair of nines. It is the best hand you have had all night, which tells you about the night.`
+];
+
 function cardsOpponents() {
   const sat = cardsPlayed().map(result => result.split("_")[0]);
   // Amara keeps away once a promise to her is broken (prom_vent_break).
@@ -349,7 +356,7 @@ registerScenes({
       const talk = CARD_TALK[who], lie = cardsBluffing();
       const own = who === "tomas" ? `Tomas deals to you and then to himself, and pulls his crate round to face you.` : `Tomas deals five and five. ${crewFirstName(who)} picks them up.`;
       const repeated = state.flags.cards_tell === state.flags.cards_vs;
-      return `${own} Yours are nothing much: a pair of eights.\n\n${lie ? talk.bluff : talk.real}`
+      return `${own} Yours are ${CARD_HANDS[cardsPlayed().length % CARD_HANDS.length]}\n\n${lie ? talk.bluff : talk.real}`
         + (repeated ? `\n\nYou ask to hear that again.\n\n${lie ? talk.bluffAgain : talk.realAgain}` : ``)
         + `\n\nThe table waits for you.`;
     },
