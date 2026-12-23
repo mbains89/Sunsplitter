@@ -38,6 +38,7 @@ const SETTINGS_KEYS = [
   "sunsplitter_text_size_v1", // SUN-READER-TYPE-01
   "sunsplitter_line_spacing_v1", // SUN-READER-TYPE-01
   "sunsplitter_reading_font_v1", // SUN-READER-FONT-01
+  "sunsplitter_sound_v1", // SUN-AUDIO-01 (L-063)
   "sunsplitter_tutorial_seen_v1",
   "sunsplitter_validate"
 ];

@@ -61,7 +61,10 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const PINNED_FALLBACKS = {
     "images/observation.jpg": "images/art_r2_observation_wreck.jpg",
     "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
-    "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg"
+    "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg",
+    "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
+    "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
+    "images/act3_reckoning_pattern.jpg": "images/observation_bridge_alt_2.jpg"
   };
   for (const [plate, fallback] of Object.entries(PINNED_FALLBACKS)) {
     if (PLATE_FACE_FALLBACK[plate] !== fallback) fallbackErrors.push(plate + " does not fall back to " + fallback);
@@ -97,6 +100,30 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in crisis.jpg, so her death leaves the plate up.
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
   if (resolveSceneImage("crisis", scenes.crisis) !== "images/crisis.jpg") fallbackErrors.push("crisis without Sela no longer shows crisis.jpg");
+  // SUN-HIDDEN-PLATES-01: these approved plates render at the roster their scene really has (Jiro and
+  // Vess, and for lead_together Tomas, not aboard yet), and give way when anyone they show has died.
+  for (const [id, aboard, faces, fallback] of [
+    ["lead_together", [], ["elias", "amara"], "images/art_r2_observation_wreck.jpg"],
+    ["act2_tether_truth", ["tomas"], ["tomas", "sela", "mira", "amara", "elias"], "images/art_r2_observation_wreck.jpg"],
+    ["act3_reckoning_pattern", ["tomas"], ["tomas", "lena", "mira", "sela"], "images/observation_bridge_alt_2.jpg"]
+  ]) {
+    const own = "images/" + id + ".jpg";
+    const board = () => { resetRunState(); for (const k of aboard) state.recovered[k] = true; };
+    board();
+    if (resolveSceneImage(id, scenes[id]) !== own) fallbackErrors.push(id + " no longer shows its own plate before Jiro is aboard");
+    for (const face of faces) {
+      board(); state.dead.push(face);
+      const src = resolveSceneImage(id, scenes[id]);
+      // The living-cast guard may answer first (a scene whose own speaker is gone); either way the plate is people-free.
+      if (src === own || PLATE_FACES[src]) fallbackErrors.push(id + " without " + face + " rendered " + src);
+      else if (src !== fallback && src !== "images/corridor_variant_2.jpg") fallbackErrors.push(id + " without " + face + " used " + src + ", not " + fallback);
+    }
+  }
+  // Elias alone is in the three seal plates, so Amara's or Jiro's death leaves them up.
+  for (const id of ["aftermath_seal", "aftermath_seal_order", "aftermath_seal_holds"]) for (const gone of ["amara", "jiro"]) {
+    resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push(gone);
+    if (resolveSceneImage(id, scenes[id]) !== "images/" + id + ".jpg") fallbackErrors.push(id + " without " + gone + " lost its Elias plate");
+  }
   // SUN-MEDBAY-EMPTY-01: the treatment bay is empty, not a corridor, when Lena or Jiro is not there.
   resetRunState(); state.recovered.tomas = true;
   if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act2_tether_manifest before Jiro's recovery did not use the empty treatment bay");
