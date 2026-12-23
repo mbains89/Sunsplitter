@@ -1,7 +1,7 @@
 # Sunsplitter — Current Status
 
 `schema_version: 3`
-`updated_utc: 2026-12-22`
+`updated_utc: 2026-12-23`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
 `work_branch_tip: the merge of the PR that carries this line (#580); rows below run through it`
 `main_sha: 3c17465e1b23248fd0c71606b8ffd1dbc8e4c3a4 (close-out PR #622, 2026-12-22, lane through 57315ba; NOT_CERTIFIED)`
@@ -158,6 +158,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 623 | SUN-TITLE-MIDSAVE-02 | The case #613 left open: no false "can't be read" line while another tab replaces an unreadable save. |
 | 580 | SUN-CLEAN-ENGINE-ENDINGS-01 | Second step of the L-043 engine split: the endings move unchanged from `src/engine.js` to `src/engine-endings.js`. 194 top-level statements = 21 + 173, identical and in order. No behaviour change. |
 | this PR | SUN-READON-KEY-SCROLL-01 | On a phone-size screen with a keyboard, the last paragraph no longer starts off the top when focus moves to the first choice. Found by the browser bot on `059a5ca` (six runs, all reached an ending, one finding). |
+| this PR | SUN-AUDIO-01 | **L-063.** The game has sound: eight ambient beds by place, three music cues, and Sound: on / low / off on the title and in the Menu. Made in the browser, no audio files. Nothing in run state or saves. |
 
 ## Open
 
