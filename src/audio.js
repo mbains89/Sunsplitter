@@ -44,7 +44,8 @@ const SOUND_SCENE_BEDS = {
     vess_signal vess_offer vess_transmission reckon_truth reckon_summary reckon_suppress final_choice
     ending_check intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro offshift_vess
     vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
-    pair_fix_track pair_fix_after custody_shared landfall_window landfall_night circle_log`,
+    pair_fix_track pair_fix_after custody_shared landfall_window landfall_night circle_log
+    radio_desk radio_first radio_second radio_record radio_round radio_private`,
   garden: `hydroponics quiet_amara bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
@@ -76,7 +77,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private`.trim().split(/\s+/));
 
 const SOUND_BED_BY_SCENE = (() => {
   const map = Object.create(null);
@@ -105,6 +106,7 @@ function soundCloseCastPresent(id) {
   if (id === "landfall_night_hour" || id === "circle_evening_hour" || id === "cards_private") return soundLateHourPartnerPresent();
   // The lock names its companion in state too.
   if (id === "outside_cycle") return !!outsideCompanion();
+  if (id === "radio_private") return isAlive("vess");
   return true;
 }
 
