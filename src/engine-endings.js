@@ -427,6 +427,8 @@ function buildEndingFooter(deadNames, title, fav, shape) {
     text += `\n\n${asked}${isAlive("mira") ? "" : " That fact outlived her."}`;
   }
   if (hasMark("mira", "drive_first") && isAlive("mira")) text += `\n\nMira still believes the drive can be saved because you once let her try.`;
+  // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
+  if (cardsWon() === 3) text += `\n\nThe queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`;
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text;
 }
