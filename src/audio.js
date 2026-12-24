@@ -26,7 +26,7 @@ const SOUND_SCENE_BEDS = {
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
     prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door lighter_ward lighter_book`,
-  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift customs_table
+  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift customs_table trouble_quiet trouble_live trouble_page
     time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
     faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice
@@ -71,7 +71,7 @@ const SOUND_SCENE_BEDS = {
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
     landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose
-    turn_over stop_barge stop_suite stop_customs stop_knock knock_answer`
+    turn_over trouble_lamps trouble_drums trouble_refuse stop_barge stop_suite stop_customs stop_knock knock_answer`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
