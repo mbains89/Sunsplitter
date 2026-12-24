@@ -47,15 +47,15 @@ A manual hold takes longer than the station suit feed.
 Elias keeps one finger on B-four.
 
 "No retrieval until pressure is flat."`;
-    return t;
+    return t + livesOrderLine(); // SUN-CREW-LIVES-01
   },
   get choices() {
     if (!isAlive("elias")) {
       return [{ text: "Continue without security.", next: "act3_lethal_mira_board" }];
     }
 
-    const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high";
-    return [
+    const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
+    const opts = [
       {
         text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.",
         next: "act3_lethal_elias_sealant",
@@ -84,6 +84,20 @@ Elias keeps one finger on B-four.
         alive: "elias"
       }
     ];
+    // SUN-CREW-LIVES-01: the two who would not share a deck, on the same handle.
+    if (livesMiraTries()) opts.splice(2, 0, {
+      text: "Let Mira try it, with Elias on the other end of the bar.",
+      next: "act3_lethal_mira_board",
+      effects: { integrity: -3, supplies: -3 },
+      requires: { integrity: { min: 13 }, supplies: { min: 3 } },
+      aliveAll: ["elias", "mira"],
+      reply: [
+        { who: "mira", text: `"On three," says Mira. "I count evenly. You don't."` },
+        `It takes both of them, and a pipe, and most of a locker of patch stock. The dog goes home with a bang that you feel in your teeth. The gauge goes flat.`,
+        { who: "mira", text: `Her sleeve is torn to the elbow. Elias looks at it. "It can wait until Thursday," says Mira.` }
+      ]
+    });
+    return opts;
   },
   image: "images/act3_lethal_elias_order.jpg"
 },
@@ -168,13 +182,13 @@ The pressure front breaks against B-four and falls away from habitation. Station
 The line holds. Security authority remains on the board with no living name beside it.`,
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
-    const reply = isAlive("mira")
+    const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01
       ? { who: "mira", text: `Mira reads B-four's suit feed down to zero twice before she clears it. "The door held. He checked it three times. It held with him on the wrong side of it."` }
       : isAlive("tomas")
         ? { who: "tomas", text: `Tomas looks at the hatch Elias always ate facing. "He stood there every meal so the rest of us could sit. Somebody tell me who stands there now."` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
-          : `The security rota prints with a blank where his name was. Nobody fills it.`;
+          : `The security rota prints with a blank where his name was. Nobody fills it.`);
     return [
       { text: "Mark the station sealed. Continue.", next: "act3_lethal_mira_board", reply: [reply] }
     ];

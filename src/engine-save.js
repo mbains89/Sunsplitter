@@ -456,6 +456,9 @@ function validImportedSnapshot(data) {
     // SUN-TURN-BACK-01 (L-066)
     turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
     turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
+    // SUN-CREW-LIVES-01 (L-069)
+    lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
+    refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],

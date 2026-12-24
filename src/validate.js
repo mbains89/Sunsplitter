@@ -192,6 +192,7 @@
       "file", "file_call", "file_days", "file_end",
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "left_jiro", "left_vess",
+      "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

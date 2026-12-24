@@ -742,6 +742,17 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
 
+### Crew with lives of their own, 2026-12-24 (L-069)
+
+Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It starts with a few pairs, and more follow only after Manraj has played. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`.
+
+- **Lena and Elias** are together in a run where the Commander never shared a bed or a night's company with her. Otherwise he has been mending the pocket of her coat, and says nothing. Split them up, and when her clock runs out he spends the sterile packs without an order, at the price the order would have cost.
+- **One refusal a run**, over a death: Mira and Elias after the lower ring is vented, Tomas and Lena when Jiro died for the shared line, Lena and Mira when Elias died at Station B-four. The Commander can take the blame, give the order, or carry things between them.
+- **Sela and Vess**, after the last crisis, read Dawnbreak's dead aloud over the ship and paint a circle for each. The text gives no names and no number.
+- Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
+- There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
+- This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

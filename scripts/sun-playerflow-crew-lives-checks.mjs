@@ -1,0 +1,138 @@
+// SUN-CREW-LIVES-01 (L-069) — the crew's own romances, grudges and friendships.
+// Drives the real scripts through simulate.loadGame. Checks that:
+//   1. each moment plays only when it is due, once, with its whole cast living and aboard, and never in an older save;
+//   2. every answer lands on the scene the moment stood in front of, writes its flags, pays what it says and
+//      survives Continue, and no screen can trap a player with nothing left;
+//   3. what Elias does for Lena costs what the order would have cost, and clears her clock;
+//   4. nobody dead is named as present on any of these screens;
+//   5. the later scenes, the endings and What Remains remember it, and a run where it never happened reads as before;
+//   6. in whole random runs a moment never repeats, never leaves its bookmark behind and never blocks an ending.
+import assert from "node:assert/strict";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  const clear = () => { document.getElementById("choices").children = []; };
+  const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.adrift || []).includes(w)) state.recovered[w] = true;
+    if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none" });
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); Object.assign(state.flags, o.flags); Object.assign(state.promises, o.promises);
+    if (o.crisisPath) state.crisisPath = o.crisisPath; for (const [w, tag] of Object.entries(o.marks || {})) mark(w, tag);
+    if (o.romance) state.romance[o.romance] = true; if (o.clock) state.dying.lena = "kept working until the clock ran out";
+    for (const [w, cause] of Object.entries(o.dead || {})) kill(w, cause); state.scene = o.from || "act3_spine_next"; };
+  const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");
+  const show = id => { clear(); showScene(id); return state.scene; };
+  const go = id => { clear(); makeChoice({ text: "On.", next: id }); return state.scene; }; // a real hand-off, which also saves
+  const list = () => scenes[state.scene].choices;
+  const enabled = () => document.getElementById("choices").children.filter(b => !b.disabled).length;
+  const reload = at => { const seen = text().replace(/\\s+/g, " "), raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); clear();
+    if (!resumeGame()) errors.push(at + ": Continue failed"); if (!seen.includes(text().replace(/\\s+/g, " ").trim())) errors.push(at + ": Continue changed " + state.scene); };
+
+  // Each case: the run it needs, the scene it stands in front of, the moment, and where it lets go.
+  const cases = {
+    love: [{ from: "debt_notice" }, "act2_tether_sighting", "lamp_on"],
+    map: [{ from: "debt_notice", flags: { course_marks: "tender-relay" }, adrift: ["tomas", "jiro", "vess"] }, "act2_tether_sighting", "lamp_on", "course_men"], // before the first pick
+    lent: [{ from: "debt_notice", romance: "lena" }, "act2_tether_sighting", "lamp_on"],
+    held: [{ from: "debt_notice", marks: { lena: "held_only" } }, "act3_spine_next", "lamp_on"],
+    packs: [{ clock: true, flags: { lamp: "apart" } }, "act3_lethal_lena_clock", "packs_gone", "act3_vault_face"],
+    ring: [{ flags: { crisis: "vent" }, dead: { amara: "vented with the lower ring", sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "arc_living_2", "refuse_ring"],
+    ring2: [{ flags: { crisis: "vent" }, dead: { amara: "vented with the lower ring", sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "arc_future_2", "refuse_ring"],
+    line: [{ promises: { lena: "broken" }, flags: { prom_line_other: "jiro" }, dead: { jiro: "test" }, adrift: ["vess"] }, "vess_signal", "refuse_line"],
+    door: [{ flags: { lamp: "left" }, dead: { elias: "held the line" } }, "faction_split", "refuse_door", "act3_crisis_declare"],
+    names: [{ crisisPath: "breath" }, "faction_split", "names_up", "spine_late"]
+  };
+  const r = { due: {}, off: {}, ways: 0, redirects: {} };
+  for (const [name, [o, to, beat, landing = to]] of Object.entries(cases)) {
+    start(o); r.due[name] = show(to) === beat; if (!r.due[name]) { errors.push(name + ": not due, went to " + state.scene); continue; }
+    if (/undefined|\\[object/.test(text())) errors.push(name + ": broken text");
+    for (const w of Object.keys(o.dead || {})) if (list().some(c => [c.reply || []].flat().some(x => x.who === w))) errors.push(name + ": " + w + " is dead and answers");
+    // Not in a run from before the event order; not twice; not with any of its cast missing.
+    start({ ...o, old: true }); const old = show(to) !== beat;
+    const gone = LIVES_BEATS[beat].cast.map(w => { start(o); if (!state.dead.includes(w)) kill(w, "test"); return show(to) !== beat; });
+    r.off[name] = [old, ...gone];
+    r.redirects[beat] = LIVES_BEATS[beat].cast.map(w => { start(o); if (!state.dead.includes(w)) kill(w, "test"); state.flags.lives_next = "status"; clear(); showScene(beat); return state.scene; });
+    start(o); show(to); const answers = list().length;
+    for (let n = 0; n < answers; n++) for (const poor of [false, true]) {
+      start(poor ? { ...o, stats: { integrity: 1, cohesion: 0, supplies: beat === "packs_gone" ? 8 : 0 } } : o); go(to); reload(name);
+      if (enabled() < 1) errors.push(name + ": nothing to press with nothing left");
+      const c = list()[n], before = [state.supplies, state.cohesion, state.integrity]; if (!canAffordEffects(c.effects)) continue;
+      clear(); makeChoice(c); r.ways++;
+      ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== before[i] + ((c.effects || {})[k] || 0)) errors.push(name + ": paid " + k + " wrong for " + c.text); });
+      if (state.flags.lives_next !== undefined) errors.push(name + ": bookmark left behind");
+      if (LIVES_BEATS[state.scene]) errors.push(name + ": ran straight into " + state.scene);
+      if (!poor && n === 0) r[name + "To"] = state.scene; if (!poor && state.scene !== r[name + "To"]) errors.push(name + ": answers land in different places");
+      for (const [k, v] of Object.entries(c.flag)) if (state.flags[k] !== v) errors.push(name + ": did not write " + k);
+      if (beat === "packs_gone" && state.dying.lena) errors.push("her clock is still running");
+      reload(name + " after"); const again = state.scene; state.scene = o.from || "act3_spine_next"; if (beat === "packs_gone") state.dying.lena = "x"; if (show(to) === beat) errors.push(name + ": happened twice");
+    }
+    if (r[name + "To"] !== landing) errors.push(name + ": landed on " + r[name + "To"] + ", not " + landing);
+  }
+  // Too poor for the packs, or with her promise still to be tested, the clock plays as written.
+  start({ clock: true, flags: { lamp: "apart" }, stats: { supplies: 7 } }); r.short = show("act3_lethal_lena_clock");
+  start({ clock: true, flags: { lamp: "apart" }, promises: { lena: "made" } }); r.promised = show("act3_lethal_lena_clock");
+  start({ clock: true, flags: { lamp: "left" } }); r.asks = show("act3_lethal_lena_clock") === "act3_lethal_lena_clock" && /I'm asking/.test(text());
+  start({ clock: true }); show("act3_lethal_lena_clock"); r.quiet = !/I'm asking/.test(text());
+
+  // A free hand-off outside debt_notice does not trip the lamp; once they are together, Lena is not on offer.
+  start(); r.elsewhere = show("act2_tether_sighting"); start({ flags: { lamp: "watch" } }); r.taken = romanceOpen("lena"); start({ flags: { lamp: "asked" } }); r.free = romanceOpen("lena");
+
+  // What Vess can say of her mother depends on what was said aboard Dawnbreak.
+  r.names = [{}, { dawn_end: "hand", dawn_door: "left" }, { dawn_end: "hand", dawn_door: "measured" }].map(flags => { start({ crisisPath: "breath", flags }); show("faction_split"); return [/once before/.test(text()), /Stand up straight/.test(text()), /can hear her not saying it/.test(text())]; });
+
+  // The handle they share.
+  const order = f => { start({ flags: { call_now: "elias", ...f } }); show("act3_lethal_elias_order"); return [text(), list().map(c => c.text)]; };
+  r.order = { none: order({}), mine: order({ refusal: "ring", refusal_end: "mine" }), told: order({ refusal: "ring", refusal_end: "order" }), love: order({ lamp: "left" }) };
+
+  // What is said later, with everybody and with either of them gone.
+  const later = (flags, dead = {}) => { start({ flags, dead }); return [livesEndingLine(), crewEpilogues().join("\\n")]; };
+  r.never = later({}); r.lines = {};
+  for (const lamp of ["left", "watch", "apart", "asked", "carried", "told"]) for (const dead of [[], ["lena"], ["elias"], ["lena", "elias"]]) r.lines[[lamp, ...dead]] = later({ lamp }, Object.fromEntries(dead.map(w => [w, "test"])))[0];
+  for (const [refusal, cast] of [["ring", ["mira", "elias"]], ["line", ["tomas", "lena"]], ["door", ["lena", "mira"]]]) for (const refusal_end of ["mine", "order", "apart"]) for (const dead of [[], [cast[0]], [cast[1]]]) r.lines[[refusal, refusal_end, ...dead]] = later({ refusal, refusal_end }, Object.fromEntries(dead.map(w => [w, "test"])))[0];
+  for (const names_up of ["helped", "ours", "scrubbed"]) r.lines[names_up] = later({ names_up })[0];
+  r.cups = [["left", []], ["left", ["elias"]], ["asked", []]].map(([lamp, dead]) => { later({ lamp }, Object.fromEntries(dead.map(w => [w, "test"]))); return !!livesClosingLine("lena"); });
+  r.most = later({ lamp: "left", refusal: "ring", refusal_end: "mine", names_up: "ours" })[0].split("\\n\\n").length;
+  r.remains = later({ lamp: "apart", packs: "stood", refusal: "ring", refusal_end: "apart", names_up: "helped" })[1];
+
+  // Whole runs, choosing at random.
+  const seen = {}; let runs = 0;
+  for (let run = 0; run < 150; run++) {
+    let s = 41 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
+    for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
+      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
+      const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+      if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
+    }
+    if (state.scene === "ending_check") runs++; if (new Set(mine).size !== mine.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);
+    if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
+  }
+  return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs });
+})())`, 100_000));
+
+assert.deepEqual(out.errors, []);
+for (const [name, due] of Object.entries(out.due)) assert.ok(due, `${name} is due and did not play`);
+for (const [name, off] of Object.entries(out.off)) assert.ok(off.every(Boolean), `${name} played in an old save or without its cast: ${off}`);
+for (const [beat, landed] of Object.entries(out.redirects)) assert.ok(landed.every(id => id === "status"), `${beat} without its cast went to ${landed}`);
+assert.deepEqual([out.short, out.promised, out.asks, out.quiet], ["act3_lethal_lena_clock", "prom_line", true, true]);
+assert.deepEqual([out.elsewhere, out.taken, out.free], ["act2_tether_sighting", false, true]);
+assert.deepEqual(out.names, [[false, false, true], [true, false, true], [true, true, false]]);
+const { none, mine, told, love } = out.order;
+assert.equal(none[1].length, 3); assert.equal(told[1].length, 3); assert.equal(mine[1].length, 4); assert.match(mine[1][2], /Let Mira try it/);
+assert.match(mine[0], /Six minutes ten/); assert.match(told[0], /She calls him Station B-four/); assert.match(love[0], /You can hear her breathing/);
+assert.doesNotMatch(none[0], /breathing|Six minutes ten|calls him/);
+assert.equal(out.never[0], ""); assert.doesNotMatch(out.never[1], /lamp on|same pocket|line of tape|eight sealed packs|holding the brush/);
+for (const [key, line] of Object.entries(out.lines)) {
+  const gone = key.split(",").slice(1);
+  if (gone.includes("elias")) assert.doesNotMatch(line, /Elias (still|has|sleeps)|sleeps in medbay/, `${key}: ${line}`);
+  if (gone.includes("lena")) assert.doesNotMatch(line, /Lena (still|has|does|leaves|tells)/, `${key}: ${line}`);
+  if (gone.includes("mira")) assert.doesNotMatch(line, /Mira (steps|has|eats)/, `${key}: ${line}`);
+  if (!gone.length || key.split(",").length === 2 && !["lena", "elias"].includes(gone[0])) assert.ok(line, `${key} is forgotten`);
+}
+assert.deepEqual(out.cups, [true, false, false], "three cups only while Lena and Elias are together");
+assert.equal(out.most, 2, "an ending carries at most two of these lines");
+for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
+assert.equal(out.runs, 150);
+for (const beat of ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up"]) assert.ok(out.seen[beat], `${beat} never plays in 150 random runs`);
+console.log(`PASS sun-playerflow-crew-lives (${out.ways} answers, 150 runs: ${Object.entries(out.seen).map(([k, v]) => `${k} ${v}`).join(", ")})`);
