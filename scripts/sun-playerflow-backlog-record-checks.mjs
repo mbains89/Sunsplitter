@@ -51,7 +51,8 @@ function vmSetup(keys) {
     keys,
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
-    story: () => document.getElementById("story").innerHTML,
+    // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="course-map"[^]*?<\/svg>/, ""),
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${sceneTextHtml(entry.t)}${entry.m ? rememberedLineHtml(entry.m) : ""}</div>`,
     // The reply paragraphs #story printed, back to text.

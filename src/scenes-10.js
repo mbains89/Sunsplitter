@@ -23,9 +23,9 @@ registerScenes({
 
 ${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
-        future: `Four kilometers. You have just darkened the corridors for people who have not been born. There is a man under that green light who has.`,
-        living: `Four kilometers. You have just spent the vault to keep everyone aboard warm, and all that time there was one more, back there, keeping his own lamps lit.`
-      }[state.flags.vault_sacrifice] || `Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has been falling while nobody was looking back.`}`;
+        future: `Four kilometers. You have ${isAlive("jiro") ? "" : "just "}darkened the corridors for people who have not been born. There is a man under that green light who has.`,
+        living: `Four kilometers. You have ${isAlive("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm, and all that time there was one more, back there, keeping his own lamps lit.`
+      }[state.flags.vault_sacrifice] || `Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has ${isAlive("jiro") ? `fallen behind while you went for somebody else` : `been falling while nobody was looking back`}.`}`;
       if (isAlive("mira")) {
         t += `\n\nMira reads the drift twice before she says it out loud. "Relative velocity is decaying — eleven meters a second and widening. In nine hours it starts to tumble, and nothing catches a tumble. We can match it by venting reserve water as reaction mass. Eleven hundred liters. That's the number. It doesn't get smaller by waiting."`;
       } else {
@@ -34,9 +34,9 @@ ${{
       if (isAlive("elias")) {
         t += `\n\n"Nine hours," Elias says. "${{
           chase: { berthed: "You turned this ship for two people who were already dead. This one isn't. ", stripped: "You turned this ship for two people who were already dead. This one isn't. ",
-            answered: "You turned this ship for two people who were already dead. This one isn't. ", shut: "You turned this ship once and left the hatch shut. This one has a man behind it. " }[state.flags.tug]
+            answered: "You turned this ship for two people who were already dead. This one isn't. ", shut: "You turned this ship for a tug and left the hatch shut. This one has a man behind it. " }[state.flags.tug]
             || "You turned this ship for a voice that never gave a name. This one is on the roster. ",
-          ignore: "You held course past the last signal, and I agreed with you. This one is on the roster. "
+          ignore: "You held course past the first signal, and I agreed with you. This one is on the roster. "
         }[state.flags.signal] || ""}Suit prep takes one. Decide in eight."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.elias === "made" &&
@@ -56,6 +56,8 @@ ${{
           t += `\n\n"The beds are holding. So is your line in my book. I reread it when the air runs thin."`;
         }
       }
+      // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.
+      if (isAlive("jiro")) t += `\n\nJiro has hardly sat down since you cut him out of the wall. "It should be ninety kilometers back," he says. "We burned, and it followed. Somebody has been venting his own water to keep up with us. He has just run out." He puts a finger on the plot. "Let me fly the match. I can do it on half of what you were quoted."`;
       if (isAlive("sela")) t += `\n\n"The annex was built to carry seeds through the death of a world," Sela says. "It may have carried a man instead. I would like to know which."`;
       return t;
     },
@@ -64,6 +66,7 @@ ${{
         { text: "Vent the reserve. Match the drift.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
         { text: "Hard intercept. Catch it fast and keep the water.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
       ];
+      if (isAlive("jiro")) routes.push({ text: "Let Jiro fly the match. Vent half.", next: "act2_tether_vent", effects: { supplies: -3 }, flag: { tether_jiro: true }, trust: { jiro: 3 }, lean: { living: 1 } });
       // SUN-TETHER-FLOOR-01: both routes cost; with no reserve water and no hull margin the scene
       // would render zero enabled exits. Governed floor writes nothing, like arc_fork / custody.
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
@@ -77,10 +80,12 @@ ${{
     image: "images/power_crisis.jpg",
     onEnter: () => {
       state.flags.water_vented = true;
-      remember("Vented 1,100 liters of reserve water to match the agri-annex drift.");
+      remember(`Vented ${state.flags.tether_jiro ? "550" : "1,100"} liters of reserve water to match the agri-annex drift.`);
     },
     text: () => {
-      let t = `The vent takes eleven minutes. The whole ship feels it — a long shudder through the deck as a year of drinking water leaves as fog and thrust.`;
+      let t = state.flags.tether_jiro // SUN-COURSE-MAP-01
+        ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. The deck shudders each time. Half a year of drinking water leaves as fog and thrust. The other half stays in the tanks, where he said it would.`
+        : `The vent takes eleven minutes. The whole ship feels it — a long shudder through the deck as a year of drinking water leaves as fog and thrust.`;
       if (isAlive("mira")) {
         t += `\n\n"Closing at two meters a second," Mira reports. "Match in forty minutes. Whoever rides the tether launches in twenty."`;
       } else {
