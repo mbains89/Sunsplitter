@@ -435,11 +435,11 @@ registerScenes({
     },
     get text() {
       const living = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
-      let t = `You stop short of the bend and don't round it. Two of them`;
+      let t = `You stop short of the bend and don't round it. `;
       if (isAlive("vess")) {
-        t += ` — and Vess is one — and Vess is telling a joke a half-beat behind her own timing, like reading music at sight.`;
+        t += `There are two voices, and one of them is Vess. She is telling a joke a half-beat behind her own timing, like reading music at sight.`;
       } else {
-        t += ` — and one of them is telling a joke, timing it by the other voice.`;
+        t += `There are two voices, and one of them is telling a joke, timing it by the other.`;
       }
       t += ` The setup is old. Rourke's, by the shape of it. Someone else lands it now, and the laugh that comes back is real — short, ugly, the kind that survives on this ship because it has to be fed so little.`;
       if (living.length <= 3) {
