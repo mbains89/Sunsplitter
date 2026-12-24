@@ -26,9 +26,9 @@ for (const a of ARRIVALS) {
       Object.assign(state.flags, a.flags);
       const buttons = document.getElementById("choices"); buttons.children = [];
       showScene(a.id);
-      const list = scenes[a.id].choices;
+      const list = scenes[a.id].choices.filter(c => c.next !== "dawn_hatch"); // SUN-DAWNBREAK-01: going aboard her ship has its own check
       if (i >= list.length) return rows;
-      const enabled = buttons.children.filter(b => !b.disabled).length, before = JSON.parse(JSON.stringify(state));
+      const enabled = buttons.children.filter(b => !b.disabled).length - (scenes[a.id].choices.length - list.length), before = JSON.parse(JSON.stringify(state));
       buttons.children = []; makeChoice(list[i]);
       const changed = Object.keys(state).filter(k => !["scene", "affinity"].includes(k) && JSON.stringify(state[k]) !== JSON.stringify(before[k]));
       rows.push({ count: list.length, enabled, text: list[i].text, scene: state.scene, story: document.getElementById("story").innerHTML, changed,
