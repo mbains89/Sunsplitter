@@ -18,7 +18,7 @@ export function warmthLaughterChecks(runtime) {
     return { livingVessText, deadVessText };
   })()`);
 
-  if (!fixture.livingVessText.includes("Vess is one — and Vess is telling a joke")) {
+  if (!fixture.livingVessText.includes("one of them is Vess. She is telling a joke")) {
     errors.push("living Vess no longer participates in warmth_laughter");
   }
   if (fixture.deadVessText.includes("Vess")) {

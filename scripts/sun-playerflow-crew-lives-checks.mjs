@@ -6,7 +6,8 @@
 //   3. what Elias does for Lena costs what the order would have cost, and clears her clock;
 //   4. nobody dead is named as present on any of these screens;
 //   5. the later scenes, the endings and What Remains remember it, and a run where it never happened reads as before;
-//   6. in whole random runs a moment never repeats, never leaves its bookmark behind and never blocks an ending.
+//   6. in whole random runs a moment never repeats, never leaves its bookmark behind, never costs the player a stop
+//      on the course map or a rescue (SUN-PACKS-ROUTE-01) and never blocks an ending.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +38,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     lent: [{ from: "debt_notice", romance: "lena" }, "act2_tether_sighting", "lamp_on"],
     held: [{ from: "debt_notice", marks: { lena: "held_only" } }, "act3_spine_next", "lamp_on"],
     packs: [{ clock: true, flags: { lamp: "apart" } }, "act3_lethal_lena_clock", "packs_gone", "act3_vault_face"],
+    // SUN-PACKS-ROUTE-01: the stop after a rescue, and a rescue still to come, are waiting behind the packs.
+    packsFirst: [{ clock: true, flags: { lamp: "apart", course_marks: "tender-relay-lighter-barge", course: "blister" }, adrift: ["tomas", "vess"] }, "act3_lethal_lena_clock", "packs_gone", "course_open"],
+    packsSecond: [{ clock: true, flags: { lamp: "apart", course_marks: "tender-relay-lighter-barge", course: "annex", course_leg: "first" }, adrift: ["vess"] }, "act3_lethal_lena_clock", "packs_gone", "course_open"],
     ring: [{ flags: { crisis: "vent" }, dead: { amara: "vented with the lower ring", sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "arc_living_2", "refuse_ring"],
     ring2: [{ flags: { crisis: "vent" }, dead: { amara: "vented with the lower ring", sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "arc_future_2", "refuse_ring"],
     line: [{ promises: { lena: "broken" }, flags: { prom_line_other: "jiro" }, dead: { jiro: "test" }, adrift: ["vess"] }, "vess_signal", "refuse_line"],
@@ -106,6 +110,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
     if (state.scene === "ending_check") runs++; if (new Set(mine).size !== mine.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);
+    if (state.scene === "ending_check" && state.flags.course && state.flags.course_leg !== "second") errors.push("run " + run + " lost a stop on the map: " + mine);
     if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
   }
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs });
