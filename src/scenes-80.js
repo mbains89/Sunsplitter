@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-80.js
-// SUN-CREW-LIVES-01 (L-068): the crew have lives of their own, and your orders shape them.
+// SUN-CREW-LIVES-01 (L-069): the crew have lives of their own, and your orders shape them.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

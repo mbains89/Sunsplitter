@@ -444,7 +444,7 @@ function validImportedSnapshot(data) {
     tug: ["berthed", "stripped", "answered", "shut"], tug_with: ["elias", "mira", "lena", "amara", "sela"], tug_tree: ["bay", "table", "bunk"],
     // SUN-ELIAS-FILE-01 (L-066)
     file: ["yielded", "held", "outvoted"], file_call: ["stood", "corridor"], file_days: ["work", "table", "watch"], file_end: ["post", "keys", "back", "shared", "wall"],
-    // SUN-CREW-LIVES-01 (L-068)
+    // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],

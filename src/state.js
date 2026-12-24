@@ -129,7 +129,7 @@ function eventHandoff(id) {
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
-// SUN-CREW-LIVES-01 (L-068), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
+// SUN-CREW-LIVES-01 (L-069), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next

@@ -1,4 +1,4 @@
-// SUN-CREW-LIVES-01 (L-068) — the crew's own romances, grudges and friendships.
+// SUN-CREW-LIVES-01 (L-069) — the crew's own romances, grudges and friendships.
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. each moment plays only when it is due, once, with its whole cast living and aboard, and never in an older save;
 //   2. every answer lands on the scene the moment stood in front of, writes its flags, pays what it says and
