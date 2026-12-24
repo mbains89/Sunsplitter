@@ -75,7 +75,8 @@ registerScenes({
       if (isAlive("mira")) t += ` — the abandoned section Mira has been warning about`;
       else t += ` — the abandoned section the board has been flagging`;
       t += `.\n\n`;
-      t += `Opening it could yield parts, sealed stores, maybe intact embryo transit gear. It could also vent a corridor you still use.\n\n`;
+      t += `If you put your ear to the door you can hear it. It sounds like somebody breathing in, and not breathing out.\n\n`;
+      t += `There could be parts behind it, or sealed stores, or transit gear for the vault. There is certainly a corridor in front of it, and people use that corridor to get to bed.\n\n`;
       if (state.flags.cascade_truth === "open" && isAlive("tomas")) {
         t += `Tomas finds you before you reach the hatch. "If you open that door to feed the vault, say so. Do not call it safety."\n\n`;
       }
@@ -83,9 +84,9 @@ registerScenes({
         t += `Mira: "Under your rules I should already be cutting. Give the order or someone else will."\n\n`;
       }
       if (hasMark("mira", "people_first") && isAlive("mira")) {
-        t += `She waits longer than the schedule allows. People-first is still a mark she carries.\n\n`;
+        t += `Mira has already had everybody's things moved out of that corridor. "You said people come first," she says. "I wrote it down."\n\n`;
       }
-      t += `What is behind the seal is not neutral. Neither is leaving it closed.`;
+      t += `Nothing about that door is safe. That includes leaving it shut.`;
       return t;
     },
     choices: [

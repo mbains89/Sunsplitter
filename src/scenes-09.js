@@ -1,12 +1,39 @@
 // Sunsplitter — scenes-09.js
 // 0.28.1c size hygiene. Pure mechanical. mid-a: arc_living_3 + living_4 + vault_sacrifice
 // Strict scene shape only: text | choices | onEnter | image
+// What the open quarrel in arc_living_3 is about, in the order its text decides it: how you end it, and what comes back.
+// Tomas's own refusal (he is never aboard this early now) and a quarrel with one voice missing keep the plain answers.
+function livingQuarrel() {
+  const f = state.flags;
+  if (isAlive("tomas") && (f.leadership === "hard" || f.stores === "seize" || f.vault_priority === "future")) return null;
+  if (isAlive("amara") && hasMark("amara", "plants_matter") && f.hydro === "minimal") return {
+    back: "Back down a step. She keeps the tray, and the branch goes back round it.",
+    backed: [{ who: "amara", text: `"Round it," says Amara. "Well, now. That's nearly an apology." She hands you the wrench.` }],
+    hold: "Hold the line. The branch goes back the way it was, tonight.",
+    held: [`The branch goes back.`, { who: "amara", text: `The tray goes to Amara's bunk, under her reading lamp. She doesn't hide it, and she doesn't mention it either.` }]
+  };
+  if (isAlive("lena") && f.lena_authority === false) return {
+    back: "Back down a step. Sign it, and don't ask what else she has used.",
+    backed: [{ who: "lena", text: `"Two packs and a mint," says Lena, though you didn't ask. "The mint was for me."` }],
+    hold: "Hold the line. It comes out of her own allocation.",
+    held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "One patient treated, and one Commander obeyed. Only one of those was urgent."` }]
+  };
+  if (isAlive("mira") && isAlive("elias")) return {
+    back: "Back down a step. The lock comes off, and Mira signs once the pump is running.",
+    backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
+    hold: "Hold the line. She signs first, like anybody.",
+    held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes eleven minutes. "I have logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
+  };
+  return null;
+}
+
 registerScenes({
 
   arc_living_3: {
+    // SUN-WHOLE-RUN-01: each quarrel is about one thing you can see, and is answered. Same two ways out, same prices.
     get text() {
       // Reactive crew conflict — branches on prior behavior
-      let t = `The conflict does not wait for a meeting.\n\n`;
+      let t = ``;
       const hard = state.flags.leadership === "hard";
       const seized = state.flags.stores === "seize";
       const vented = state.flags.crisis === "vent";
@@ -20,17 +47,21 @@ registerScenes({
         if (vented) t += `He does not mention the bulkhead. He does not have to. Everyone still feels the missing air.\n\n`;
         t += `Elias, if he is present, waits to see whether you treat this as mutiny or information.`;
       } else if (isAlive("amara") && hasMark("amara", "plants_matter") && state.flags.hydro === "minimal") {
-        t += `Amara has shut down a recycler branch without authorization to keep one tray alive.\n\n`;
+        t += `Amara has taken a recycler branch apart, without asking, to keep one tray alive. She is sitting beside it with the wrench in her lap, in case anybody would like to discuss it.\n\n`;
         t += `"You told me living things matter. Then you starved them. I chose the tray. Write me up or live with it."\n\n`;
-        t += `The ship remembers what you promised when it was still cheap.`;
+        t += `There are nine shoots in the tray. She has given all of them names. Two of the names are rude.`;
       } else if (isAlive("lena") && state.flags.lena_authority === false) {
-        t += `Lena has treated a wound with stock you did not approve. She does not apologize.\n\n`;
-        t += `"I will not wait for signatures while someone bleeds. You wanted control. This is what control costs in trust."\n\n`;
+        t += `Lena has treated a wound with stock you did not approve. She does not apologize.${isAlive("mira") ? ` Mira is on the couch with eleven new stitches in her palm, trying to look like part of the furniture.` : ``}\n\n`;
+        t += `"I will not wait for signatures while someone bleeds," says Lena. She holds out a form. She has filled in all of it but the last line. "You wanted to sign for things. Sign for that."\n\n`;
       } else {
         const miraPresent = isAlive("mira");
         const eliasPresent = isAlive("elias");
         if (miraPresent && eliasPresent) {
-          t += `Mira and Elias argue in the open about a parts allocation. The crew stops working to listen.\n\n`;
+          t += `Mira and Elias argue in the open about a parts allocation. Elias has put a lock on the parts cage. Mira has taken the hinges off. The door is leaning on the wall between them with the lock still shut.\n\n`;
+          t += `"Everything that leaves here gets signed for," says Elias. "That's how you know what you've got left."\n\n`;
+          t += `"I know what we have left," says Mira. "It is in my hand." It's a bearing, about as big as a coin. "If I fill in the form, the pump stops before I get to page two."\n\n`;
+          t += `They aren't shouting. That is why everybody has stopped work to listen.${isAlive("amara") ? ` Amara has pulled up a crate.` : ``}\n\n`;
+          t += `He hasn't once looked at the bearing. He is looking at the burn across her knuckles.`;
         } else if (miraPresent) {
           t += `Mira argues in the open about a parts allocation. The crew stops working to listen.\n\n`;
         } else if (eliasPresent) {
@@ -38,7 +69,7 @@ registerScenes({
         } else {
           t += `A parts allocation dispute breaks into the open. The crew stops working to listen.\n\n`;
         }
-        t += `This is what soft fractures look like before they become factions.`;
+        if (!miraPresent || !eliasPresent) t += `Nobody takes a side out loud. You can see them doing it.`;
       }
       if (state.flags.past === "owned" && isAlive("elias")) {
         t += `\n\nElias's eyes flick to you once. The past you owned in front of him is still on the table between the words.`;
@@ -46,9 +77,10 @@ registerScenes({
       return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: Lena's branch ends on "\n\n"
     },
     get choices() {
+      const quarrel = livingQuarrel();
       const routes = [
-        { text: "Back down a step. Give ground on what started this.", next: "arc_living_4", effects: { cohesion: 6, integrity: -2, supplies: -2 }, lean: { living: 2 }, affinity: { tomas: 8, lena: 4 }, trust: { tomas: 10 }, mark: { conflict: "backed" } },
-        { text: "Hold the line. The orders stand as given.", next: "arc_living_4", effects: { cohesion: -8, integrity: 3 }, lean: { future: 2 }, affinity: { elias: 8, tomas: -8 }, trust: { elias: 8, tomas: -12 }, mark: { conflict: "held" } }
+        { text: quarrel ? quarrel.back : "Back down a step. Give ground on what started this.", next: "arc_living_4", effects: { cohesion: 6, integrity: -2, supplies: -2 }, lean: { living: 2 }, affinity: { tomas: 8, lena: 4 }, trust: { tomas: 10 }, mark: { conflict: "backed" }, ...(quarrel ? { reply: quarrel.backed } : {}) },
+        { text: quarrel ? quarrel.hold : "Hold the line. The orders stand as given.", next: "arc_living_4", effects: { cohesion: -8, integrity: 3 }, lean: { future: 2 }, affinity: { elias: 8, tomas: -8 }, trust: { elias: 8, tomas: -12 }, mark: { conflict: "held" }, ...(quarrel ? { reply: quarrel.held } : {}) }
       ];
       const enabled = routes.some(choice =>
         (!choice.requires || meetsRequirements(choice.requires)) &&
@@ -63,8 +95,12 @@ registerScenes({
 
   arc_living_4: {
     get text() {
-      let t = `Power, food, and hull come due on the same board.\n\n`;
-      t += `You can stabilize the ring for another stretch by burning supply margin. You can protect the margin and accept colder corridors.\n\n`;
+      let t = `Power, food, and hull come due on the same board, on the same morning.\n\n`;
+      const there = [isAlive("lena") ? `Lena does her charts there, standing up.` : ``, isAlive("amara") ? `Amara has brought the seedlings.` : ``].filter(Boolean).join(" ");
+      t += `There is one stretch of corridor in the ring where the wall is still warm, and people have started finding reasons to be in it. ${there ? there + ` ` : ``}Nobody says it's because of the wall.\n\n`;
+      t += isAlive("mira")
+        ? `"It is warm because I am burning stores to keep it warm," says Mira. "I can go on doing that, or I can stop. I would like somebody to say which, so that it is not me."\n\n`
+        : `It is warm because stores are being burned to keep it warm. That can go on, or it can stop.\n\n`;
       if (hasMark("conflict", "held") && isAlive("tomas")) {
         t += `Tomas is present and silent. Holding the line earlier has a cost in how he looks at the options.\n\n`;
       }
@@ -74,7 +110,7 @@ registerScenes({
       if (state.flags.cascade_truth === "open") {
         t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
       }
-      t += `There is no clean package. Only which shortage you schedule first.`;
+      t += `There isn't enough for all three. All you get to say is which one goes short first.`;
       return t;
     },
     get choices() {

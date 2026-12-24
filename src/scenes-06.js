@@ -93,7 +93,11 @@ registerScenes({
         // SUN-MYTH-WORDING-01: Jiro is unrecovered whenever this scene plays (mid-A; he is recovered at
         // act3_reckoning_cut), so this branch is the one that renders; "without him" pointed at a man the
         // player has not met. Reassigning the briefing above is STATUS decision 5, Manraj's call.
-        t += `The vault hatch is unmanned. The board still reports: embryo viability ${emb}%, power draw not. Conservation mode or permanent slow bleed. The numbers do not soften.\n\n`;
+        // SUN-WHOLE-RUN-01: Mira has the grid, so she puts the question.
+        t += `Nobody is on watch at the vault hatch. There is a chair, for whoever it ought to be. The board reports to the chair. Embryo viability, ${emb}%. Power draw, more than there is.\n\n`;
+        t += isAlive("mira")
+          ? `"There are two ways," says Mira. "I put the vault into conservation, and the ring goes dark and cold in turns to pay for it. Or the ring stays lit, and the cylinders lose a little every day, and what they lose does not come back." She looks at the chair. "I do not like either of them. I want that logged first."\n\n`
+          : `There are two ways to pay for it. The vault goes into conservation, and the ring goes dark and cold in turns. Or the ring stays lit, and the cylinders lose a little every day, and what they lose does not come back.\n\n`;
       }
       if (emb < 70) {
         t += `The count is already wounded. Full conservation will only hold what is left; it will not restore what was spent.\n\n`;
