@@ -155,6 +155,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
       if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
       else if (f.past === "threatened") t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
+      t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
 "I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} This ship can't agree on what time to eat. It can agree on this."

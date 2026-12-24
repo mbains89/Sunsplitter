@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `ad14a69908b9cbe38309c35174cbcd3b562ac9320c95cbfc362282fd6c63eb5b`
+**Roadmap source SHA-256:** `263cd91a7a42601c3517742532f45446bf9f27365718abbbb6c26b6dc34f83a2`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -160,6 +160,7 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 | L-065 | LOCKED | Reasons to play again: the private hours and endings a player has reached are kept as printed, in their own key `sunsplitter_private_hours_v1`, to read again from the gallery. Nothing unreached is listed and nothing is counted. It is never in run state, saves or exports, and changes no outcome (L-054). A later run also shows an old command-log entry and at most one line at the places where the last finished run turned; it names nobody lost and grades no order. The Commander panel offers four harder starts beside the usual run (failing hull, short stores, nobody else dies, all three), kept in the flags `terms` and `terms_broken`; nothing is graded or unlocked | ROADMAP §14A, Reasons to play again | 2026-12-24 | Claude, delegated by Manraj | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
 | L-067 | LOCKED | A different run each time. The crew secret: one of Lena, Elias, Mira, Amara and Sela is hiding something, drawn once a run from the living, and never the person who had it last run. Two clues fit one person; the player has one guess. Every run learns the truth once: asked, caught, owned up to, or found among what the dead left. Kept, told or ended, each with its own small cost and none graded. Kept in the flags `secret`, `secret_was`, `secret_how`, `secret_asked` and `secret_end`. Each secret is true only in the run that draws it. The order of events: four events before the lower ring fails and three after the corridor are drawn in a new order at the start of each run, kept in the flags `act1_left`, `act1_now`, `calls_left` and `call_now`; a run short of hull, stores or Cohesion plays the written order; the vault, the lower ring, the last crisis and the final order never move | ROADMAP §14A, The crew secret, and Events in a different order | 2026-12-24 | Manraj ("Yes to each"); the details by Claude, delegated | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
 | L-068 | LOCKED | The course map and travel. The Menu holds a map of the route, drawn from the run's flags, which names only what the player has seen and shows no numbers. The player picks which rescue comes first, and after a rescue is offered two marks with fuel for one, or eases the hull instead. Marks are drawn once a run and kept in `course_marks`; the rest is in `course`, `course_leg`, `course_seen` and `course_spare`. A place is a scene group from `stop_<key>` to `course_back`. A run with no marks plays the written route | ROADMAP §14A, The course map | 2026-12-24 | Manraj ("Yes they should be able to, we can trigger certain events when we go to a certain location"); the details by Claude, delegated | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
+| L-069 | LOCKED | Crew with lives of their own. Romances, grudges and friendships between the existing crew, shaped by the Commander's orders and acted on without asking, kept in one flag per moment (`lamp`, `packs`, `refusal`, `refusal_end`, `names_up`) with no meter. Moments are played by `livesHandoff` in front of the scene a run was walking into, each once, at most one refusal a run. While Lena is with Elias she is not offered to the Commander. More pairs wait until Manraj has played these | ROADMAP §14A, Crew with lives of their own | 2026-12-24 | Manraj (chose "Crew with lives of their own"); the pairs and details by Claude, delegated | `684bcd10030a1052444d0277e21a0310ef1bb382` |
 
 ## Ruled (2026-12-24): new branches
 
@@ -173,7 +174,7 @@ Manraj wrote in the project chat: "Yes to each. Also explore new potential branc
 
 | ID | Disposition | Subject | Authority |
 |---|---|---|---|
-| L-041 | DEFERRED | Pair residual textures, debt, and pregnancy texture to evidence-gated 0.29 scope | ROADMAP §14 |
+| L-041 | DEFERRED | Pair residual textures, debt, and pregnancy texture to evidence-gated 0.29 scope. Pairs among the crew were opened by Manraj on 2026-12-24 (L-069) | ROADMAP §14 |
 | L-042 | REJECTED | Unrestricted AI roadmap editing; proposal PR only | ROADMAP §14 |
 | L-044 | OUT | Native wrapper, gamepad, achievements, and cloud saves before 1.0 | ROADMAP §§13, 14 |
 | L-045 | DEFERRED | Steam launch to a separate post-1.0 decision | ROADMAP §§12–14 |

@@ -793,7 +793,9 @@ function rememberedLineHtml(line) {
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
   opts = opts || {};
-  if (!opts.resume && !opts.skipOnEnter) id = courseHandoff(eventHandoff(id)); // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops
+  // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
+  // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
+  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(courseHandoff(eventHandoff(id)));
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
