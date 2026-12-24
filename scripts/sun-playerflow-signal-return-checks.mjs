@@ -129,7 +129,8 @@ for (const row of scripted) {
   for (const [value, start] of Object.entries(SIGNALS)) {
     const pick = Object.entries(row.picks).find(([text]) => text.startsWith(start));
     assert.ok(pick, `${where}: the return offers the ${value} choice`);
-    assert.deepEqual(pick[1], { scene: "vault_voice", signal: value }, `${where}: ${value} sets the signal and leaves for vault_voice`);
+    // SUN-TUG-BRANCH-01: the chase goes by way of the tug.
+    assert.deepEqual(pick[1], { scene: value === "chase" ? "tug_lamps" : "vault_voice", signal: value }, `${where}: ${value} sets the signal and goes on`);
   }
 }
 
@@ -208,7 +209,7 @@ for (const { id, legacy, raw, live } of parked) {
   assert.equal(back.walked.at(-1), "transmission", `${where}: the detour leads back to the signal decision (${back.walked.join(" > ")})`);
   assert.equal(back.back.signal, null, `${where}: the signal is still unmade on return`);
   assert.ok(back.back.story.includes(RETURN_LINE), `${where}: the resumed return prints the return line`);
-  assert.deepEqual(back.back.choices.map(c => c.next), ["vault_voice", "vault_voice", "vault_voice"], `${where}: the resumed return offers the three signal choices`);
+  assert.deepEqual(back.back.choices.map(c => c.next), ["tug_lamps", "vault_voice", "vault_voice"], `${where}: the resumed return offers the three signal choices`);
 }
 
 });

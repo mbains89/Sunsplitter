@@ -434,6 +434,8 @@ function validImportedSnapshot(data) {
     drift: ["none", "hard", "aim", "belt"], spine_late: ["open", "done"], drift_place: ["garden", "blister", "medbay", "race", "lena", "mira", "amara", "sela", "vess"],
     // SUN-CREW-ARCS-01 (L-064)
     jiro_gap: ["marked", "kept", "watch"], vess_bunk: ["granted", "carried", "captain"], amara_rows: ["arrival", "table", "both"],
+    // SUN-TUG-BRANCH-01 (L-066)
+    tug: ["berthed", "stripped", "answered", "shut"], tug_with: ["elias", "mira", "lena", "amara", "sela"], tug_tree: ["bay", "table", "bunk"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],

@@ -701,6 +701,16 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
 3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
 
+### Additions, 2026-12-24 (L-066): new branches
+
+Branches leave from one existing choice and come back at one existing scene, each in its own file from `src/scenes-70.js` up. A missing picture does not hold a branch back.
+
+1. **The signal you chase.** Turning the ship for it now reaches a pad tug, two people who were asking for their berths, and a lemon tree in a boot. The other two orders are unchanged.
+2. **Elias spends the file.** When the crew has come apart, he takes command.
+3. **Aboard Dawnbreak.** With Vess, before her ship is cut loose.
+4. **Leaving someone behind.** A rescue can be refused.
+5. **Turning back for Earth.** An eighth ending.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

@@ -298,7 +298,8 @@ registerScenes({
       // SUN-SECOND-RUN-01: what became of the earlier looping signal (flags.signal), which nothing
       // used to say. It stays unexplained; it only is not her. Text only.
       t += {
-        chase: `\n\nIt is not the looping string you turned the ship for. That one thinned out and never became anybody. This was underneath it.`,
+        chase: state.flags.tug ? `\n\nIt is not the string you turned the ship for. The tug went quiet behind you a long time ago. This was underneath it.` // SUN-TUG-BRANCH-01
+          : `\n\nIt is not the looping string you turned the ship for. That one thinned out and never became anybody. This was underneath it.`,
         ignore: `\n\nThe last carrier you logged only repeated itself. This one is asking for something.`,
         study: `\n\nIt is not the string you had decoded, forty percent of a name and then nothing. This one gives all of it.`
       }[state.flags.signal] || ``;

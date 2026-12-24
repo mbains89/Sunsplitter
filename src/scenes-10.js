@@ -33,7 +33,9 @@ ${{
       }
       if (isAlive("elias")) {
         t += `\n\n"Nine hours," Elias says. "${{
-          chase: "You turned this ship for a voice that never gave a name. This one is on the roster. ",
+          chase: { berthed: "You turned this ship for two people who were already dead. This one isn't. ", stripped: "You turned this ship for two people who were already dead. This one isn't. ",
+            answered: "You turned this ship for two people who were already dead. This one isn't. ", shut: "You turned this ship once and left the hatch shut. This one has a man behind it. " }[state.flags.tug]
+            || "You turned this ship for a voice that never gave a name. This one is on the roster. ",
           ignore: "You held course past the last signal, and I agreed with you. This one is on the roster. "
         }[state.flags.signal] || ""}Suit prep takes one. Decide in eight."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
