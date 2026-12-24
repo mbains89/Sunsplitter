@@ -693,6 +693,16 @@ The corridor shows six offers at a time, and the rest come up as those are taken
 
 A question for Manraj, because it changes the core design (L-046): shuffling the order of the big events between runs.
 
+### Additions, 2026-12-24 (L-065): new branches
+
+Branches leave from one existing choice and come back at one existing scene, each in its own file from `src/scenes-70.js` up. A missing picture does not hold a branch back.
+
+1. **The signal you chase.** Turning the ship for it now reaches a pad tug, two people who were asking for their berths, and a lemon tree in a boot. The other two orders are unchanged.
+2. **Elias spends the file.** When the crew has come apart, he takes command.
+3. **Aboard Dawnbreak.** With Vess, before her ship is cut loose.
+4. **Leaving someone behind.** A rescue can be refused.
+5. **Turning back for Earth.** An eighth ending.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

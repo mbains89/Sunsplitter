@@ -158,6 +158,14 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 |---|---|---|---|---|---|---|
 | L-064 | LOCKED | Optional evenings, once each per run, from the post-vault corridor or from the quiet stop after the crises, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight, and one private hour each with Jiro and with Vess, and Amara's last grow lamp. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
 
+## Ruled (2026-12-24): new branches
+
+Manraj wrote in the project chat: "Yes to each. Also explore new potential branching paths even if we don't have art for them yet". Claude ranked the branches, sent him the list, and asked about the two that change the story most; he chose "Both". The row mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-065 | LOCKED | New branches with the existing cast, built before their pictures exist and shown with people-free plates until then. Claude's own calls, reversible one by one: the chased signal leads to a tug; Elias spends the file; aboard Dawnbreak. Manraj's rulings: a rescue may be refused, so Tomas, Jiro or Vess can be left behind and die; and the ship may be turned back for Earth, an eighth ending that does not say what is left there. No new named crew, no meter, and nothing marks a branch as important | ROADMAP §14A, Additions | 2026-12-24 | Manraj | `12d15009bca3cacc3975573cea73018d580af515` |
+
 ## Held, deferred, rejected, and limited
 
 | ID | Disposition | Subject | Authority |

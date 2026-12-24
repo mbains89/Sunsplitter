@@ -72,7 +72,7 @@ The hatch opens on wet ruin. Grey-green mash where the trays were.`;
       } else {
         t = `The catch takes eight minutes and sounds like nothing at all — the tether singing once as it loads, the collar meeting the ring, a kiss and a seal. Through the strip the trays stand in their racks, rank on rank of green, untouched.
 
-The hatch opens on the smell of soil. Nobody aboard has smelled soil in a long time.`;
+The hatch opens on the smell of soil. Nobody aboard has smelled ${state.flags.tug_tree ? `this much soil` : `soil`} in a long time.`;
       }
       // Rider-comm payoffs (guarded)
       if (state.flags.tether_hand_sela && isAlive("sela")) {
