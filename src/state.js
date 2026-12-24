@@ -51,12 +51,11 @@ const VERSION = "0.36";
 //   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
-//   tether, Jiro's pattern, Vess's signal, reckon_summary and the ending footer.
+//   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
 // SUN-CREW-SECRET-01 (L-067), src/scenes-64.js: secret (the crew key of whoever is hiding something; drawn in time_pass),
 //   secret_was (who it was last run, so the draw passes them over), secret_how ("left" | "asked" | "wrong" | "caught" |
 //   "came" | "found"), secret_asked (who you asked), secret_end ("kept" | "told" | "ended"). Read by that scene group,
 //   the stock-taking, the endings and What Remains.
-//   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
