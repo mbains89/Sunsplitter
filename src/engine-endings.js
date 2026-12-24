@@ -114,6 +114,8 @@ function resolveEnding() {
   // SUN-MEMORY-STORE-01 (L-054): one record per finished run, after the ending text is set.
   // SUN-SECOND-TAB-GUARD-01: a run this tab no longer saves reads and clears the trail of no slot.
   if (typeof shipMemoryRecordRun === "function") shipMemoryRecordRun(title, runTrailSaveSlot());
+  // SUN-READ-AGAIN-01 (L-054): the ending as printed, to read again from the gallery.
+  if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, text, art);
 }
 
 function showWhatRemains() {

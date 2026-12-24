@@ -18,6 +18,7 @@ export const EXPECTED_SCRIPTS = [
   "src/validate.js",
   "src/menu-sheet.js",
   "src/memory-board.js",
+  "src/private-hours.js",
   "src/hitl-unshadow.js",
   "src/audio.js",
   "src/review-build-stamp.js"

@@ -349,6 +349,9 @@ function refreshPictureCovers() {
   if (typeof galleryPictureElements === "function") {
     for (const img of galleryPictureElements()) syncPictureCover(img);
   }
+  if (typeof privateHoursPictures === "function") {
+    for (const img of privateHoursPictures()) syncPictureCover(img);
+  }
 }
 
 function setCoverNudity(on) {
@@ -849,7 +852,11 @@ function showScene(id, opts) {
   document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
-  if (!opts.resume && typeof backlogRecordScreen === "function") backlogRecordScreen(id, raw, replyLines, rememberedLine);
+  if (!opts.resume && typeof backlogRecordScreen === "function") {
+    backlogRecordScreen(id, raw, replyLines, rememberedLine);
+    // SUN-READ-AGAIN-01 (L-054): a private hour is also kept to read again from the gallery.
+    if (typeof privateHoursNoteScreen === "function") privateHoursNoteScreen(id, raw, replyLines, imgSrc, runBacklog.entries[runBacklog.entries.length - 2]);
+  }
 
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";

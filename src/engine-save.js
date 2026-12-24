@@ -47,6 +47,10 @@
 //   sunsplitter_tutorial_seen_v1   first-run tutorial seen (validate.js)
 //   sunsplitter_validate           developer scene validation switch (validate.js)
 //
+// Private hours and endings to read again (L-054; SUN-READ-AGAIN-01). One key per browser, outside the
+// save slots, never in a snapshot or an export; only "Forget this ship" clears it (private-hours.js).
+//   sunsplitter_private_hours_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
@@ -1076,6 +1080,17 @@ function reportNewRunSlotChanged(slot) {
   flashSaveStatus(newRunSlotChangedNotice(slot), true, true);
 }
 
+// SUN-READ-AGAIN-01: the kept private hours never cost a save. When the browser is full they leave
+// storage (this session still has them) and the write is tried once more.
+function putSaveBytes(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {
+    if (typeof privateHoursMakeRoom !== "function" || !privateHoursMakeRoom()) throw e;
+    localStorage.setItem(key, value);
+  }
+}
+
 function persistSave(opts) {
   opts = opts || {};
   const silent = !!opts.silent;
@@ -1141,15 +1156,15 @@ function persistSave(opts) {
     if (typeof backlogClear === "function") backlogClear(slot);
     // Stage and verify before touching the live slot. If a prior slot exists,
     // preserve its exact bytes until the replacement has also verified.
-    localStorage.setItem(slotKeys.staging, json);
+    putSaveBytes(slotKeys.staging, json);
     if (localStorage.getItem(slotKeys.staging) !== json) throw new Error("staging verification failed");
     if (previousRaw !== null) {
-      localStorage.setItem(slotKeys.backup, previousRaw);
+      putSaveBytes(slotKeys.backup, previousRaw);
       if (localStorage.getItem(slotKeys.backup) !== previousRaw) throw new Error("backup verification failed");
     } else {
       localStorage.removeItem(slotKeys.backup);
     }
-    localStorage.setItem(slotKeys.live, json);
+    putSaveBytes(slotKeys.live, json);
     if (localStorage.getItem(slotKeys.live) !== json) throw new Error("save verification failed");
     if (retireLegacy && previousLegacyRaw !== null) {
       localStorage.removeItem(slotKeys.legacy);
