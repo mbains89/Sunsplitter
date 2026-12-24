@@ -222,7 +222,7 @@ export function tomasDeadHolderPromiseChecks(runtime) {
 export function finalOrderEndingChecks(runtime) {
   const errors = [];
   const fixture = runtime.evaluate(`(() => {
-    const finals = ["hold", "comfort", "transmission", "endure"];
+    const finals = ["hold", "comfort", "transmission", "endure", "turn"];
     return {
       living: Object.fromEntries(finals.map(final => [final, buildLivingShipText([], [], false, 52, final)])),
       quiet: Object.fromEntries(finals.map(final => [final, buildQuietShipText([], "split", final)])),
@@ -234,11 +234,12 @@ export function finalOrderEndingChecks(runtime) {
     hold: "rogue-planet course",
     comfort: "destination for speed and comfort",
     transmission: "final transmission",
-    endure: "next day, then the next"
+    endure: "next day, then the next",
+    turn: "turned around for Earth"
   };
   for (const [ending, variants] of Object.entries(fixture)) {
-    if (new Set(Object.values(variants)).size !== 4) {
-      errors.push(`${ending} ending does not distinguish all four final orders`);
+    if (new Set(Object.values(variants)).size !== 5) {
+      errors.push(`${ending} ending does not distinguish all five final orders`);
     }
     for (const [final, needle] of Object.entries(needles)) {
       if (!variants[final].includes(needle)) {

@@ -137,10 +137,13 @@ function exerciseDestination(fixtures, mode) {
         checkLabels(); continueTwice(snapshot(), html(), readRawSave());
       } else if (mode === "matrix") {
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
-        const choices = scenes.final_choice.choices.map(c =>
+        // SUN-TURN-BACK-01 (L-066): the turn order is left out of the rows, so they still prove that nothing else moved.
+        const turnAt = scenes.final_choice.choices.findIndex(c => c.flag.final === "turn");
+        expect(turnAt > 0 && scenes.final_choice.choices[turnAt].next === "turn_count", "final orders lost the turn for Earth");
+        const choices = scenes.final_choice.choices.filter((c, i) => i !== turnAt).map(c =>
           ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c).map(c =>
           ROUTE_ENTRY[c.flag.final] === c.next ? { ...c, next: "ending_check" } : c);
-        rows.push([f, before, html(), choices, gameplayChoiceButtons().map(b => b.disabled),
+        rows.push([f, before, html(), choices, gameplayChoiceButtons().filter((b, i) => i !== turnAt).map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
         checkLabels();
