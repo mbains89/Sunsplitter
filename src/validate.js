@@ -185,6 +185,8 @@
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
+      "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
+      "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree", "file", "file_call", "file_days", "file_end",
       "manifest", "changeorders"
     ]);

@@ -29,6 +29,7 @@ registerScenes({
         hard: `Your rules will enforce whichever one you pick. They will not pick it.`,
         watch: `Somewhere on this ship two people are already guessing which, and one of them will tell Elias.`
       }[state.flags.leadership] || `You can hold hard rules and still protect the living. You can speak softly and still feed the vault.`;
+      t += secretForkText(); // SUN-CREW-SECRET-01
       return t;
     },
     get choices() {
@@ -39,6 +40,7 @@ registerScenes({
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({ text: "There is no margin left to spend. Send engineering a work order without pulling resources.", next: "arc_future_1", flag: { mid_arc: "future" }, lean: { future: 1 } });
       }
+      routes.push(...secretForkChoices()); // SUN-CREW-SECRET-01: once, and it comes back here
       return routes;
     }
   },

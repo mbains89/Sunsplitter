@@ -711,6 +711,16 @@ Branches leave from one existing choice and come back at one existing scene, eac
 4. **Leaving someone behind.** A rescue can be refused.
 5. **Turning back for Earth.** An eighth ending.
 
+### The crew secret, 2026-12-24 (L-067)
+
+Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
+
+- The holder is one of the five people who are always aboard: Lena, Elias, Mira, Amara or Sela. They are drawn once a run, in `time_pass`, from whoever is alive, and the person who had it last run is passed over. Tomas, Jiro and Vess never hold it, because a run may never bring them aboard.
+- What the player sees first is the same every time: forty minutes missing from the power log. Which trunk it leaves by and what the breaker closet was left like fit one person between them. The player may ask one person, wait to see who comes, or leave it. Asking the wrong person costs that person's trust, and there is one guess.
+- Every run learns the truth once. A holder nobody asked owns up after the annex is brought in. A holder who has died is found out by what they left behind, and is never heard or pictured.
+- Then the player keeps it, tells the crew, or puts a stop to it. Each answer has its own small cost, its own reply, and a line in the endings and What Remains. None is graded.
+- Each secret is true only in the run that draws it. No other run asserts or denies it.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.
