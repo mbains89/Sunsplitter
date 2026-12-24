@@ -19,7 +19,9 @@
 
 const RESCUE_TROUBLES = {
   annex: { who: "tomas", before: "act2_tether_dock", draws: { lamps: ["lights", "dark", "talk"], drums: ["netted", "passed", "one"], refuse: ["order", "cook", "knock"] } },
-  blister: { who: "jiro", before: "act3_reckoning_cut", draws: { quiet: ["cut", "tapped", "air"], live: ["dark", "round", "vault"], page: ["waited", "cut", "wrote"] } }
+  blister: { who: "jiro", before: "act3_reckoning_cut", draws: { quiet: ["cut", "tapped", "air"], live: ["dark", "round", "vault"], page: ["waited", "cut", "wrote"] } },
+  // SUN-VESS-ARRIVAL-01: its three scenes are in src/scenes-76.js
+  collar: { who: "vess", before: "vess_boarding", draws: { word: ["guessed", "supper", "breach"], mike: ["private", "third", "everyone"], beacon: ["answered", "hers", "pulled"] } }
 };
 
 // Called with the event order at a new run. annex_was and blister_was are last run's, and are passed over.
@@ -58,7 +60,16 @@ const TROUBLE_REMEMBERED = {
     vault: `There's a line in the vault log for the six hours that it paid for Jiro. He knows the figure. He has never rounded it.` },
   page: { waited: `The last page from the blister is on the bridge. THANK YOU, it says, and under that, how long you'd taken.`,
     cut: `The word that Jiro held up at the window has been framed. He says it was justified. He'd still like it taken down.`,
-    wrote: `Jiro kept the page that you held up to the glass. He has corrected it. He won't say what was wrong with it.` }
+    wrote: `Jiro kept the page that you held up to the glass. He has corrected it. He won't say what was wrong with it.` },
+  word: { guessed: `Every morning there's a new word on the galley board. Vess puts it up. Nobody has ever been asked for it.`,
+    supper: `The word of the day is still "supper." Vess has never seen a reason to change it.`,
+    breach: `Vess's first entry in your log is a breach of protocol, and it's yours. She has marked it "resolved."` },
+  mike: { private: `Vess has a very good way of saying hello. Nobody has ever told her that they know how she came by it.`,
+    third: `When Vess has something hard to say, she says it three times to the wall first. She asks you which one was the best.`,
+    everyone: `There's no bowing on this ship. It's the only rule that everyone voted for.` },
+  beacon: { answered: `Vess still talks in gaps. She'll wait for a noise to finish that nobody else can hear, and then she'll tell you what she wanted.`,
+    hers: `The beacon's log has one last line, and it's a time, and the word "assisted." Vess has it on the wall over her bunk.`,
+    pulled: `The beacon's cell runs the galley lights now. Vess says goodnight to it when she turns them off.` }
 };
 function troubleLines() {
   return Object.entries(RESCUE_TROUBLES).filter(([, trouble]) => isAlive(trouble.who))
@@ -71,6 +82,8 @@ function troubleLateLine() {
   if (f.annex_end === "netted") return `The whole of the lower corridor smells of potatoes. Nobody has complained about it yet.`;
   if (f.blister_end === "wrote" && isAlive("jiro")) return `There's a comma drawn on the inside of the bridge window, where somebody has breathed on it. You know whose finger that was.`;
   if (f.blister_end === "dark") return `There are still blankets along the wall by the spine hatch, folded. Nobody has liked to put them away.`;
+  if (f.collar_end === "supper" && isAlive("vess")) return `Somebody has chalked the word of the day outside the galley. It says SUPPER. It said that yesterday.`;
+  if (f.collar_end === "everyone") return `Two people pass each other at the far hatch, and stop, and say hello. They've both got a lot better at it.`;
   if (f.blister_end === "tapped") return `Somebody is practicing, a long way off, on a pipe. Four, a pause, four. They've nearly got it.`;
   return "";
 }

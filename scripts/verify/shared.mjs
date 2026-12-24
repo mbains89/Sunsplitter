@@ -9,7 +9,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const EXPECTED_SCRIPTS = [
   "src/state.js",
   // 64 is the crew secret, 65 to 68 the course map, 69 trouble at the rescues; new branches start at 70.
-  ...[...Array.from({ length: 69 }, (_, index) => index + 1), 70, 71, 72, 73, 74, 75, 80].map(n => `src/scenes-${String(n).padStart(2, "0")}.js`),
+  ...[...Array.from({ length: 69 }, (_, index) => index + 1), 70, 71, 72, 73, 74, 75, 76, 80].map(n => `src/scenes-${String(n).padStart(2, "0")}.js`),
   "src/ship-memory.js",
   "src/ship-gallery.js",
   "src/engine-backlog.js",
