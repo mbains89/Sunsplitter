@@ -22,19 +22,11 @@
 
 const LEFT_CAUSE = { tomas: "left on the annex", jiro: "left in the blister", vess: "left on Dawnbreak" };
 
-function leftBehind(who) { return (state.dead || []).includes(who) && !isRecovered(who); }
+function leftBehind(who) { return who in LEFT_CAUSE && (state.dead || []).includes(who) && !isRecovered(who); }
 
 function anyLeftBehind() { return Object.keys(LEFT_CAUSE).some(leftBehind); }
 // Every rescue of the run was refused: there is no late arrival aboard for a rumor to point at.
 function noLateArrivals() { return !Object.keys(LEFT_CAUSE).some(isRecovered); }
-
-// Vess was never in the count of survivors (vess_boarding adds her), so her death does not lower it.
-function leaveBehind(who) {
-  if ((state.dead || []).includes(who)) return;
-  const before = state.survivors;
-  kill(who, LEFT_CAUSE[who]);
-  if (who === "vess") state.survivors = before;
-}
 
 // faction_split, among what stands between the Commander and the crew. Text only.
 function leftStandingLine() {
@@ -91,7 +83,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     image: "images/debris_field_3.jpg",
     onEnter: () => {
       if (isRecovered("tomas")) return "act2_spine_next";
-      leaveBehind("tomas");
+      kill("tomas", LEFT_CAUSE.tomas);
       remember("Held course, and left Tomas on the agri-annex.");
     },
     text: () => {
@@ -143,7 +135,7 @@ Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour 
     image: "images/debris_field_3.jpg",
     onEnter: () => {
       if (isRecovered("jiro")) return "act3_lethal_lena_clock";
-      leaveBehind("jiro");
+      kill("jiro", LEFT_CAUSE.jiro);
       remember("Kept the insertion margin, and left Jiro in the astrogation blister.");
     },
     text: () => {
@@ -206,7 +198,9 @@ She asks again. She leaves the full interval first, to the second, as you would 
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => {
       if (isRecovered("vess")) return "act3_spine_next";
-      leaveBehind("vess");
+      // Vess was never in the count of survivors (vess_boarding adds her), so her death does not lower it.
+      if (!state.dead.includes("vess")) state.survivors += 1;
+      kill("vess", LEFT_CAUSE.vess);
       remember("Held course, and left the sole survivor of Dawnbreak aboard her ship.");
     },
     text: () => {
