@@ -187,6 +187,7 @@
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
+      "file", "file_call", "file_days", "file_end",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

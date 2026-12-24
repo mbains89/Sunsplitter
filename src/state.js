@@ -118,7 +118,7 @@ function eventHandoff(id) {
 //   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
-//   tether, Jiro's pattern, Vess's signal, reckon_summary and the ending footer.
+//   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
 // SUN-CREW-SECRET-01 (L-067), src/scenes-64.js: secret (the crew key of whoever is hiding something; drawn in time_pass),
 //   secret_was (who it was last run, so the draw passes them over), secret_how ("left" | "asked" | "wrong" | "caught" |
 //   "came" | "found"), secret_asked (who you asked), secret_end ("kept" | "told" | "ended"). Read by that scene group,
@@ -126,6 +126,9 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
+// L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
+//   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
+//   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).

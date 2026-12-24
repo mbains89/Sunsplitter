@@ -55,11 +55,13 @@ registerScenes({
         if (isAlive("elias")) return "aftermath_seal";
         return "offshift_open";
       }
+      if (fileDue()) return "file_spent"; // SUN-ELIAS-FILE-01
     },
     get text() {
       // SUN-ENDINGS-01: with four or fewer left, "no longer one group" is not what the room looks like.
       let t = visibleLivingCrewCount() <= 4 ? `There are not many of you left. It is still enough to disagree.\n\n`
         : `The crew is no longer one group.\n\n`;
+      t += fileFactionLine(); // SUN-ELIAS-FILE-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
       if (state.flags.drift && state.flags.drift !== "none") t += `Not long ago all of them were holding on to the same end of a corridor.\n\n`;
       else if (state.flags.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the galley table, squared off. Nobody has dealt.\n\n`;
@@ -155,7 +157,7 @@ registerScenes({
       if (state.flags.crisis === "vent") {
         t += `The sealed section is still sealed. No one has asked to open it.\n\n`;
       }
-      if (isAlive("elias")) t += `Elias has begun keeping his own informal watch list.`;
+      if (isAlive("elias")) t += state.flags.file ? `Elias checks the seals at the same hours as before.` : `Elias has begun keeping his own informal watch list.`;
       if (isAlive("amara")) t += ` Amara has stopped pretending the hydroponics bay is only about food.`;
       t += `\n\nYou can feel the lines hardening. The next order will not be answered the same way by everyone.\n\n`;
       
@@ -177,7 +179,8 @@ registerScenes({
           ? `Elias still holds the security authority you gave him. That has not been free.`
           : `The security authority you gave Elias has no holder. The rules he wrote are still being followed.`);
       }
-      if (f.past === "owned") {
+      if (f.file) { /* SUN-ELIAS-FILE-01: the whole ship has heard the file; the top of this screen says so */ }
+      else if (f.past === "owned") {
         standing.push(isAlive("elias")
           ? `Your past is not only Elias's private resource now. You owned it once in front of him.`
           : `You owned your past out loud once, in front of Elias. That was the last time it was anyone's leverage.`);

@@ -33,7 +33,7 @@ const SOUND_SCENE_BEDS = {
     favor_mira coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias
     bond_elias_mending prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break
     pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock
-    book_slate book_pinned book_bet drift_bell drift_loose drift_race spine_late
+    book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
     arc_living_2`,
@@ -64,7 +64,7 @@ const SOUND_SCENE_BEDS = {
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
-    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night`,
+    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
     landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths`
