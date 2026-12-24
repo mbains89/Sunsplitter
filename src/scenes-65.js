@@ -61,7 +61,7 @@ function courseReach() {
 function courseHandoff(id) {
   const f = state.flags;
   if (!f.course_marks) return id;
-  if (!f.course) return id === "act2_tether_sighting" && !isRecovered("jiro") ? "course_men" : id;
+  if (!f.course) return id === "act2_tether_sighting" && !rescueSettled("jiro") ? "course_men" : id;
   if (id.startsWith("stop_")) {
     const key = id.slice(5), seen = courseSeen();
     if (!seen.includes(key)) {
