@@ -29,18 +29,18 @@ const out = run(`
     for (const who of dead || []) kill(who, "test");
   };
   let seed = 7; const rnd = () => { seed = Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x6D2B79F5 | 0; return ((seed ^ (seed >>> 13)) >>> 0) / 4294967296; };
-  const isStop = id => /^(stop_|tender_|relay_)/.test(id);
-  // Plays from debt_notice to the vault, picking with pick(scene, choices). Never the answer that kills Lena.
-  const walk = pick => {
+  const isStop = id => /^(stop_|tender_|relay_|lighter_|barge_)/.test(id);
+  // Plays from debt_notice to the vault, picking with pick(scene, choices). Never the answer that kills Lena, and never one that leaves a man behind unless refuse names him.
+  const walk = (pick, refuse) => {
     const seen = [];
     showScene("debt_notice");
     for (let i = 0; i < 90; i++) {
       seen.push(state.scene);
       count.screens[state.scene] = 1;
       if (state.scene === "act3_vault_face") break;
-      const options = list(state.scene).filter(pay).filter(c => c.next !== "act3_lethal_lena_end");
+      const options = list(state.scene).filter(pay).filter(c => c.next !== "act3_lethal_lena_end" && (!/^left_/.test(c.next) || (refuse || []).some(who => c.next.startsWith("left_" + who))));
       if (!options.length) { bad.push("no way on from " + state.scene); break; }
-      if (/^(course_|stop_|tender_|relay_)/.test(state.scene) && !options.some(c => !c.effects || Object.values(c.effects).every(v => v >= 0))) bad.push("nothing free at " + state.scene);
+      if (/^(course_|stop_|tender_|relay_|lighter_|barge_)/.test(state.scene) && !options.some(c => !c.effects || Object.values(c.effects).every(v => v >= 0))) bad.push("nothing free at " + state.scene);
       if (/undefined|\\[object|—/.test(document.getElementById("story").innerHTML) && (isStop(state.scene) || state.scene.startsWith("course_"))) bad.push("text at " + state.scene);
       makeChoice((pick && pick(state.scene, options)) || options[Math.floor(rnd() * options.length)]);
     }
@@ -57,7 +57,7 @@ const out = run(`
 
   // B and C. every first light, draw and stop, twelve times each
   const casts = [[], ["mira"], ["lena"], ["sela"], ["elias", "mira"], ["lena", "elias", "mira", "amara", "sela"]];
-  for (const marks of ["tender-relay", "relay-tender"]) for (const first of ["annex", "blister"]) for (const stop of ["tender", "relay", "neither"]) for (let n = 0; n < 12; n++) {
+  for (const marks of ["tender-relay", "relay-tender", "tender-relay-lighter-barge", "relay-tender-barge-lighter"]) for (const first of ["annex", "blister"]) for (const stop of ["tender", "relay", "neither"]) for (let n = 0; n < 12; n++) {
     fresh(marks, casts[n % casts.length]);
     const hull = {};
     seen = walk((id, options) => {
@@ -72,17 +72,30 @@ const out = run(`
     if (state.flags.course_leg !== "second") bad.push(label + " leg " + state.flags.course_leg);
     const stops = seen.filter(id => id.startsWith("stop_"));
     if (stop === "neither" ? stops.length : stops[0] !== "stop_" + stop) bad.push(label + " stops " + stops);
-    if (stops.length > 1 && !(stop === "tender" && state.flags.course_spare === "used" && ["signed", "rourke"].includes(state.flags.tender))) bad.push(label + " two stops on one burn");
+    // one stop for each pair of marks this run drew, and one more on the tender's fuel
+    const fuel = marks.split("-").length / 2 + (stop === "tender" && state.flags.course_spare === "used" && ["signed", "rourke"].includes(state.flags.tender) ? 1 : 0);
+    if (stops.length > fuel) bad.push(label + " too many stops on one burn");
     if (new Set(stops).size !== stops.length) bad.push(label + " a stop twice");
     if (stop === "tender" && state.flags.course_spare && !seen.slice(at(seen, "tender_done")).includes("course_open")) bad.push(label + " the tender's fuel buys nothing");
   }
-  for (const id of Object.keys(scenes)) if (/^(course_men|course_open|stop_|tender_|relay_)/.test(id) && !count.screens[id]) bad.push("never seen: " + id);
+  for (const id of Object.keys(scenes)) if (/^(course_men|course_open|stop_|tender_|relay_|lighter_|barge_)/.test(id) && !count.screens[id]) bad.push("never seen: " + id);
 
   // D. a rescue the player refuses leaves by the scene that follows it
   fresh("tender-relay"); state.flags.course = "annex"; showScene("act3_reckoning_pattern");
   if (state.scene !== "course_open" || state.flags.course_leg !== "first") bad.push("refused annex: " + state.scene);
   makeChoice(list("course_open").find(c => c.effects)); if (state.scene !== "act3_reckoning_pattern") bad.push("after refusing the annex: " + state.scene);
   showScene("act3_vault_face"); if (state.scene !== "act3_vault_face" || state.flags.course_leg !== "second") bad.push("no marks left still stops at " + state.scene);
+
+  // and the same for real (SUN-LEFT-BEHIND-01): either man or both refused, in either order, still gets every stop and the vault
+  for (const first of ["annex", "blister"]) for (const left of [["tomas"], ["jiro"], ["tomas", "jiro"]]) {
+    fresh("tender-relay");
+    seen = walk((id, options) => id === "course_men" ? options.find(c => c.flag.course === first) : id === "course_open" ? options.find(c => c.effects)
+      : left.map(who => options.find(c => c.next === "left_" + who || c.next === { tomas: "left_tomas_dark", jiro: "left_jiro_quiet" }[who])).find(Boolean), left);
+    const label = first + " first, without " + left;
+    if (left.some(who => !leftBehind(who)) || ["tomas", "jiro"].some(who => !left.includes(who) && !isRecovered(who))) bad.push(label + ": the wrong men came aboard");
+    if (state.scene !== "act3_vault_face" || state.flags.course_leg !== "second" || seen.filter(id => id === "course_open").length !== 1) bad.push(label + ": " + state.scene + " " + state.flags.course_leg);
+    if (seen.filter(id => id === "act2_tether_sighting").length !== 1 || seen.filter(id => id === "act3_reckoning_pattern").length !== 1) bad.push(label + ": a rescue comes back");
+  }
 
   // E. the map
   const labels = () => { const s = courseStations(); return [...s.past, ...s.ahead].map(p => p.label).join("|"); };

@@ -25,8 +25,8 @@ const SOUND_SCENE_BEDS = {
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
-    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door`,
-  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela
+    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door lighter_ward lighter_book`,
+  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift
     time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
     faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice
@@ -46,7 +46,10 @@ const SOUND_SCENE_BEDS = {
     vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
     pair_fix_track pair_fix_after landfall_window landfall_night circle_log
     radio_desk radio_first radio_second radio_record radio_round radio_private drift_blister
-    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read`,
+    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read
+    left_tomas
+    left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
+    turn_count turn_light stop_lighter`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
@@ -64,10 +67,11 @@ const SOUND_SCENE_BEDS = {
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
-    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back dawn_door dawn_room`,
+    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back dawn_door dawn_room turn_watch turn_watch_hour`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
-    landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose`
+    landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose
+    turn_over stop_barge`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
@@ -78,7 +82,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour`.trim().split(/\s+/));
 
 const SOUND_BED_BY_SCENE = (() => {
   const map = Object.create(null);

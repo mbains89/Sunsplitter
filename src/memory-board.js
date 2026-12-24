@@ -4,7 +4,7 @@
 // is never on the game screen, the status bar, the meta bar or any other in-run surface (L-047).
 //
 // It shows what the ship memory store (src/ship-memory.js) holds and nothing else:
-// - the seven endings as tiles: reached ones lit with their title, the one the last run reached
+// - the eight endings as tiles: reached ones lit with their title, the one the last run reached
 //   marked, the rest dim and empty (no text, so an unreached ending is never named);
 // - the five great forks: the branch the last run took (lit), branches earlier runs took (dim),
 //   and one unnamed marker while any branch of that fork has never been taken (D9(a));
@@ -20,9 +20,10 @@ const MEMORY_BOARD_ENDING_TITLES = {
   quiet_ship: "The Quiet Ship",
   still_burning: "Still Burning",
   fracture: "Fracture",
-  long_dark: "The Long Dark"
+  long_dark: "The Long Dark",
+  way_back: "The Way Back"
 };
-const MEMORY_BOARD_ENDING_COUNT = 7;
+const MEMORY_BOARD_ENDING_COUNT = 8;
 // Row label, then each branch's label in the store's branch order. D1(a): the crisis is the Act 3
 // one, named by its event as What Remains names it (SUN-RECAP-HONESTY-01). D2(a): the tether
 // fork is the catch.
@@ -31,7 +32,7 @@ const MEMORY_BOARD_FORKS = [
   { fork: "vault", label: "The vault fault", branches: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded" } },
   { fork: "tether", label: "The tether", branches: { slow: "The slow catch", hard: "The hard catch" } },
   { fork: "lethal", label: "The hard calls" },
-  { fork: "final", label: "The last order", branches: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time" } }
+  { fork: "final", label: "The last order", branches: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time", turn: "Back to Earth" } }
 ];
 // D3(a): a hard call reads "came back" or "did not come back". Fixed order; a person no run has
 // faced is never named.
@@ -54,7 +55,8 @@ const MEMORY_BOARD_NEXT = {
   quiet_ship: "It went dark. Some of what was lost on the way there did not have to be.",
   still_burning: "They held. It was not the only way to hold them.",
   fracture: "They stopped telling you things. There was a point where they still did.",
-  long_dark: "You kept them alive. You do not know what else they would have done for you."
+  long_dark: "You kept them alive. You do not know what else they would have done for you.",
+  way_back: "You took them back, and you looked. There was more than one way to have made that trip with them."
 };
 
 let memoryBoardOrigin = "title";

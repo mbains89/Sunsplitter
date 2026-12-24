@@ -72,6 +72,8 @@ ${{
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({ text: "No water to vent and no hull to spare. Hard intercept on what is left.", next: "act2_tether_rush", lean: { future: 1 } });
       }
+      // SUN-LEFT-BEHIND-01 (L-066): the rescue can be refused. Listed last, so the deterministic walkers keep their path.
+      routes.push({ text: "Hold course. Let the annex go.", next: "left_tomas", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { amara: -8 }, trust: { amara: -10, lena: -4, sela: -4, elias: -2 } });
       return routes;
     }
   },

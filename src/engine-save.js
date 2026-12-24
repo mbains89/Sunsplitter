@@ -417,6 +417,7 @@ function validImportedSnapshot(data) {
     course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
     course_marks: orderedPicks(COURSE_MARKS), course_seen: orderedPicks(COURSE_MARKS),
     tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], relay_sela: ["owed"],
+    lighter: ["signed", "shared", "emptied", "passed"], barge: ["vault", "seed", "plate", "boots", "passed"],
     // SUN-EVENT-ORDER-01 (L-067)
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
@@ -450,6 +451,11 @@ function validImportedSnapshot(data) {
     file: ["yielded", "held", "outvoted"], file_call: ["stood", "corridor"], file_days: ["work", "table", "watch"], file_end: ["post", "keys", "back", "shared", "wall"],
     // SUN-DAWNBREAK-01 (L-066)
     dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
+    // SUN-LEFT-BEHIND-01 (L-066)
+    left_tomas: ["watched", "logged", "shut"], left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
+    // SUN-TURN-BACK-01 (L-066)
+    turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
+    turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
     // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
@@ -458,7 +464,7 @@ function validImportedSnapshot(data) {
     custody_answer: ["severed", "possession", "thawed", "shared"],
     departure_truth: ["plural", "records", "living_only"], elias_power: ["high", "limited", "low"],
     embryo_ceiling: ["lowered"], feedstock: ["seal", "food", "thin"],
-    final: ["endure", "hold", "comfort", "transmission"], hydro: ["full", "minimal", "rebuild"],
+    final: ["endure", "hold", "comfort", "transmission", "turn"], hydro: ["full", "minimal", "rebuild"],
     interrupt_return: ["bond_mira", "bond_amara", "bond_sela", "bond_lena", null],
     junctionChoice: ["none", "lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"],
     leadership: ["together", "hard", "watch"], leadership_style: ["hard", "balanced", "soft"],

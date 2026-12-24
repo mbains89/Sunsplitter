@@ -1,5 +1,5 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 900 until every live scene is
+// Seeded random play (at least 300 runs, continuing in chunks up to 2,000 until every live scene is
 // reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
@@ -10,14 +10,14 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 900;
+const MAX_RUNS = 2000; // was 900; a run is about 25 times quicker since the harness drops old buttons
 const CHUNK = 20;
 const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
-  course_back: "redirect-only: onEnter always returns the next stage of the route",
-  lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of",
+  course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
+  lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",
   records_changeorders_after: "legacy save compatibility only (scenes-07 header)"
 };
 
@@ -43,8 +43,8 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
-      drawEventOrder(); // SUN-CREW-LIVES-01: as startGame does, or the crew's moments and the map's stops never come up
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
+      if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       showScene("wake");
       for (let step = 0; step < 700; step++) {
         const id = state.scene;
@@ -53,7 +53,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const scene = scenes[id];
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
-        document.getElementById("choices").children = []; // the harness keeps every old button otherwise, and slows down
+        document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
         try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }

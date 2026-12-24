@@ -2,15 +2,15 @@
 // On a later run a few fixed lines acknowledge the last ending: one under the title contract (every
 // ending reached overrides it), one on the tone screen (seen through "Revisit content notice"), and one
 // paragraph in the wake of a fresh run. Drives the real engine through simulate.loadGame.
-//   A  the line tables: one title and one wake line per ending, plus the all-seven and tone lines;
+//   A  the line tables: one title and one wake line per ending, plus the all-eight and tone lines;
 //      no line names a crew member or prints a number.
 //   B  an empty store shows no line on the title, the tone screen or the wake.
 //   C  per ending as last.ending: the title line follows it; the tone line shows on revisit; the wake
 //      line shows on the fresh run's wake (behind the intro and on the first look after it) and
-//      Play again; it is gone after the first choice. All seven reached: the title override.
+//      Play again; it is gone after the first choice. All eight reached: the title override.
 //   D  the wake line is absent on Continue (a save parked on the wake), Load in a run, and Continue
 //      after an import.
-//   E  the seven forced endings: ending title, text, cinematic frames, What Remains text and crew
+//   E  the eight forced endings: ending title, text, cinematic frames, What Remains text and crew
 //      are byte-identical with the store empty and full; no line appears on those screens.
 //   F  paced reveal: the wake line is one more paragraph; Read on reaches it before the choices.
 import { pathToFileURL } from "node:url";
@@ -20,7 +20,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
-const ENDING_IDS = ["yellow_circle", "landfall", "living_ship", "quiet_ship", "still_burning", "fracture", "long_dark"];
+const ENDING_IDS = ["yellow_circle", "landfall", "living_ship", "quiet_ship", "still_burning", "fracture", "long_dark", "way_back"];
 // The setups of sun-playerflow-endings-checks.mjs, tightened so each reaches its own title (checked).
 const FORCED_ENDINGS = [
   { title: "The Quiet Ship", apply: "state.survivors = 3; state.cohesion = 10; state.flags.final = 'endure';" },
@@ -29,7 +29,8 @@ const FORCED_ENDINGS = [
   { title: "Still Burning", apply: "state.survivors = 7; state.cohesion = 60; state.integrity = 40; state.flags.leadership = 'together'; state.flags.final = 'endure'; state.flags.vault_sacrifice = 'split';" },
   { title: "Fracture", apply: "state.survivors = 6; state.cohesion = 12; state.flags.leadership = 'watch'; state.flags.final = 'endure';" },
   { title: "The Long Dark", apply: "state.survivors = 6; state.cohesion = 36; state.integrity = 28; state.flags.final = 'endure'; state.flags.vault_sacrifice = 'split';" },
-  { title: "The Yellow Circle", apply: "state.survivors = 7; state.cohesion = 55; state.flags.final = 'endure'; state.marks.sela = 'spoken'; state.flags.sela_attention = 'present'; state.flags.vault_sacrifice = 'living';" }
+  { title: "The Yellow Circle", apply: "state.survivors = 7; state.cohesion = 55; state.flags.final = 'endure'; state.marks.sela = 'spoken'; state.flags.sela_attention = 'present'; state.flags.vault_sacrifice = 'living';" },
+  { title: "The Way Back", apply: "state.survivors = 7; state.cohesion = 40; state.flags.final = 'turn'; state.flags.turn_why = 'look'; state.flags.turn_stop = 'frame'; state.flags.turn_last = 'quiet';" }
 ];
 
 function memoryWith(lastEnding, endings) {
@@ -90,7 +91,7 @@ export function sunPlayerflowShipRemembersChecks() {
     allLines.push(tables.title[id], tables.wake[id]);
   }
   for (const id of ENDING_IDS) check(!/\bthis room\b/i.test(tables.wake[id]), `A: wake line ${id} repeats the wake's closing "this room"`);
-  check(Object.keys(tables.title).length === 7 && Object.keys(tables.wake).length === 7, "A: a table holds a line for something other than the seven endings");
+  check(Object.keys(tables.title).length === 8 && Object.keys(tables.wake).length === 8, "A: a table holds a line for something other than the eight endings");
   check(new Set(allLines).size === allLines.length, "A: two surfaces share a line");
   const names = [...new Set(tables.names.map(n => n.replace(/[^A-Za-z]/g, "")).filter(n => n.length > 2 && n !== "Brother"))];
   for (const text of allLines) {
@@ -135,7 +136,7 @@ export function sunPlayerflowShipRemembersChecks() {
     return JSON.stringify({ title: titleNow(), wake: freshRun().first });`));
   check(corrupt.title.hidden && !corrupt.wake.length, `B: a corrupt store shows a line: ${JSON.stringify(corrupt)}`);
 
-  // C — per ending, then all seven.
+  // C — per ending, then all eight.
   for (const id of ENDING_IDS) {
     const got = JSON.parse(run(runtime, `
       localStorage.clear(); localStorage.setItem("sunsplitter_tone_ack_v1", "1");
@@ -170,9 +171,9 @@ export function sunPlayerflowShipRemembersChecks() {
     const six = ${JSON.stringify(memoryWith("fracture", Object.fromEntries(ENDING_IDS.slice(1).map(id => [id, 1]))))};
     setMemory(six);
     return JSON.stringify({ title, wake, six: titleNow() });`));
-  check(all.title.text === tables.all && !all.title.hidden, `C all seven: title ${JSON.stringify(all.title)}`);
-  check(JSON.stringify(all.wake) === JSON.stringify([tables.wake.fracture]), `C all seven: the wake still follows last.ending ${JSON.stringify(all.wake)}`);
-  check(all.six.text === tables.title.fracture, `C six of seven: title ${JSON.stringify(all.six)}`);
+  check(all.title.text === tables.all && !all.title.hidden, `C all eight: title ${JSON.stringify(all.title)}`);
+  check(JSON.stringify(all.wake) === JSON.stringify([tables.wake.fracture]), `C all eight: the wake still follows last.ending ${JSON.stringify(all.wake)}`);
+  check(all.six.text === tables.title.fracture, `C six of eight: title ${JSON.stringify(all.six)}`);
 
   // D — Continue, Load and import are not fresh runs.
   const resumed = JSON.parse(run(runtime, `
@@ -195,7 +196,7 @@ export function sunPlayerflowShipRemembersChecks() {
   check(resumed.imported === true, `D: the import fixture was not accepted (${JSON.stringify(resumed.imported)})`);
   check(resumed.afterImport.scene === "wake" && !resumed.afterImport.lines.length, `D: Continue after import ${JSON.stringify(resumed.afterImport)}`);
 
-  // E — the seven forced endings, store empty and full.
+  // E — the eight forced endings, store empty and full.
   const lineTexts = allLines;
   const reached = new Set();
   for (const setup of FORCED_ENDINGS) {
@@ -225,7 +226,7 @@ export function sunPlayerflowShipRemembersChecks() {
     const shown = JSON.stringify(b);
     for (const text of lineTexts) check(!shown.includes(text), `E ${setup.title}: a ship-remembers line on the ending screens: "${text}"`);
   }
-  check(reached.size === 7, `E: forced endings reached ${reached.size} of 7: ${[...reached].join(", ")}`);
+  check(reached.size === 8, `E: forced endings reached ${reached.size} of 8: ${[...reached].join(", ")}`);
 
   // F — paced reveal: the wake line is one more paragraph and Read on reaches it before the choices.
   const paced = JSON.parse(run(runtime, `
@@ -277,6 +278,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     process.exit(1);
   }
   console.log(`PASS sun-playerflow-ship-remembers (${lines} lines, no crew name or number; empty and corrupt store silent; ` +
-    `title follows last.ending with the all-seven override; tone on revisit; wake on a fresh run and its first look, ` +
-    `not after the first choice, Continue, Load or import; seven forced endings and What Remains byte-identical; wake line paced as one more paragraph)`);
+    `title follows last.ending with the all-eight override; tone on revisit; wake on a fresh run and its first look, ` +
+    `not after the first choice, Continue, Load or import; eight forced endings and What Remains byte-identical; wake line paced as one more paragraph)`);
 }

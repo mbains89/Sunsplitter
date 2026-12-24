@@ -641,7 +641,7 @@ Rules that bind every wave:
 1. **Text backlog (L-062).** A scrollable history of the run's scenes and choices, from the in-run Menu. Read-only; not a quest log.
 2. **Three save slots plus autosave (L-052).** Named slots on the title; slot 1 is the current save; legacy saves migrate without loss; export stays.
 3. **Gallery (L-054).** Plates unlock as they are seen, adult plates included; nothing unseen is shown.
-4. **Memory board (L-054).** After a run: the seven endings as silhouettes with the ones reached lit, and the five great forks (crisis path, vault, tether, the lethals, the final choice) showing the branch taken and a marker where something else was possible. No scene-level spoilers. Post-run only, so L-047 holds.
+4. **Memory board (L-054).** After a run: the eight endings as silhouettes with the ones reached lit, and the five great forks (crisis path, vault, tether, the lethals, the final choice) showing the branch taken and a marker where something else was possible. No scene-level spoilers. Post-run only, so L-047 holds.
 5. **The ship remembers (L-054).** On a later run, a handful of lines acknowledge earlier endings: the title, the tone screen, one line in the wake. Never inside an ending.
 6. **Reader settings.** Text size, line spacing and a dyslexia-friendly font, beside the existing high-contrast mode and the text-pace and cost-tag settings (L-058, L-059).
 
@@ -738,9 +738,20 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - **The map** opens from the Menu and shows the route since Earth, who came aboard where, and what was passed by. It is drawn from the run's own flags and names only what the player has seen. A mark that was never reached stays "Unknown contact". It is not a HUD (L-047): it is a page the player opens, and it holds no numbers.
 - **Which light first.** After the private hours, the player picks the green light astern or the fault in the attitude log. That puts either rescue first. The second one finds the first man aboard: Jiro can fly the annex in on half the water, and Tomas can argue the burn for Jiro.
 - **Fuel for one.** After each rescue the map offers two marks, described only by what a scope can see, with fuel for one, or the burn can go into easing the hull. Going somewhere starts what happens there.
-- **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. A hospital lighter and a sister ark's cargo section follow from the new-branches thread, and fill the second set of marks. Until then only the first rescue is followed by a choice of stops.
+- **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. SUN-COURSE-STOPS-01 adds two more in `src/scenes-75.js`: a hospital lighter with its beds counted down in paint on the side, and the cargo section of a twin of this ship, with fuel to bring back one crate. With four places, both rescues are followed by a choice of stops, and which pair comes first changes from run to run.
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
+
+### Crew with lives of their own, 2026-12-24 (L-069)
+
+Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It starts with a few pairs, and more follow only after Manraj has played. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`.
+
+- **Lena and Elias** are together in a run where the Commander never shared a bed or a night's company with her. Otherwise he has been mending the pocket of her coat, and says nothing. Split them up, and when her clock runs out he spends the sterile packs without an order, at the price the order would have cost.
+- **One refusal a run**, over a death: Mira and Elias after the lower ring is vented, Tomas and Lena when Jiro died for the shared line, Lena and Mira when Elias died at Station B-four. The Commander can take the blame, give the order, or carry things between them.
+- **Sela and Vess**, after the last crisis, read Dawnbreak's dead aloud over the ship and paint a circle for each. The text gives no names and no number.
+- Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
+- There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
+- This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
 
 ### 0.41 — External Review Pilot (was 0.37)
 

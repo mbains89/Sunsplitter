@@ -403,23 +403,30 @@ export function vessCourseRetirementChecks(runtime) {
     const signalWithoutMira = renderText("vess_signal");
 
     resetRunState();
-    // SUN-DIET-VESS-MERGE-01: the cost screen is merged into vess_signal, which now carries its entry
-    // writes and its two docking choices; vess_cost itself is retired and resumes here.
-    const redirect = scenes.vess_signal.onEnter();
+    // SUN-DIET-VESS-MERGE-01: the cost screen is merged into vess_signal; vess_cost itself is retired and resumes here.
+    // SUN-LEFT-BEHIND-01 (L-066): she can be refused, so the signal itself spends nothing. Each docking order writes the
+    // two flags, and coming aboard writes the memories.
+    const redirect = scenes.vess_signal.onEnter ? scenes.vess_signal.onEnter() : null;
+    const spentOnSignal = !!(state.flags.busDowngraded || state.flags.reaction_mass_spent);
+    const signalChoices = scenes.vess_signal.choices;
+    Object.assign(state.flags, signalChoices[0].flag);
+    scenes.vess_boarding.onEnter();
     const cost = {
+      spentOnSignal,
       redirect: redirect || null,
       text: renderText("vess_signal"),
       busDowngraded: state.flags.busDowngraded,
       reactionMassSpent: state.flags.reaction_mass_spent,
       hasRetiredFlag: Object.prototype.hasOwnProperty.call(state.flags, "vess_course_lost"),
       memories: state.memories.slice(),
-      choices: scenes.vess_signal.choices.map(choice => ({
+      refusals: signalChoices.filter(choice => choice.next === "left_vess" && !choice.flag).length,
+      choices: signalChoices.filter(choice => choice.next !== "left_vess").map(choice => ({
         next: choice.next,
         effects: choice.effects || null,
         flag: choice.flag || null
       })),
       retired: !scenes.vess_cost && retiredSceneExit("vess_cost") === "vess_signal",
-      carriesCost: /reaction-mass gauge falls/.test(renderText("vess_signal")) && /She is coming aboard\\./.test(renderText("vess_signal"))
+      carriesCost: /The reaction mass it takes does not come back/.test(renderText("vess_signal"))
     };
 
     const legacy = snapshotState();
@@ -441,6 +448,7 @@ export function vessCourseRetirementChecks(runtime) {
   if (!fixture.cost.busDowngraded || !fixture.cost.reactionMassSpent) {
     errors.push("Vess recovery no longer preserves busDowngraded and reaction_mass_spent");
   }
+  if (fixture.cost.spentOnSignal || fixture.cost.refusals !== 1) errors.push("vess_signal spends the docking cost before the order, or cannot be refused once");
   if (fixture.cost.redirect !== null) errors.push(`vess_signal unexpectedly redirects to ${fixture.cost.redirect}`);
   if (fixture.cost.choices.length !== 2 || fixture.cost.choices.some(choice => choice.next !== "vess_boarding")) {
     errors.push("vess_signal no longer preserves both boarding routes");

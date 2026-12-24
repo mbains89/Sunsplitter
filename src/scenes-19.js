@@ -20,7 +20,7 @@ act3_lethal_lena_clock: {
     // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
     const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
       ? `The shared line was the first crash. Her chart always listed a second.\n\n` : ``;
-    let t = seam + `The treatment-bay alarm is not a patient call. It is Lena's blood chemistry crossing the red limit she posted after Jiro's prognosis.
+    let t = seam + `The treatment-bay alarm is not a patient call. It is Lena's blood chemistry crossing the red limit she posted ${leftBehind("jiro") ? "for herself" : "after Jiro's prognosis"}.
 
 She catches herself on the sterile-field frame, looks past the red trace, and reaches for the triage slate.
 

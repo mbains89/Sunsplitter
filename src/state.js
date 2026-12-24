@@ -71,7 +71,7 @@ function eventOrders(group) {
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
 // leaves by course_back. A run draws an order; the first two are offered after the first rescue, the next two
 // after the second. src/scenes-65.js holds the rest.
-const COURSE_MARKS = ["tender", "relay"];
+const COURSE_MARKS = ["tender", "relay", "lighter", "barge"];
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
 function drawnOrder(keys) {
@@ -142,6 +142,12 @@ function eventHandoff(id) {
 //   light the Commander went to first), course_leg ("first" | "second"; rescues behind the ship), course_seen
 //   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
 //   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
+//   src/scenes-75.js (L-066): lighter ("signed" | "shared" | "emptied" | "passed"), barge ("vault" | "seed" | "plate" | "boots" | "passed").
+// L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
+//   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
+// L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
+//   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
+//   Read by The Way Back.
 // SUN-CREW-LIVES-01 (L-069), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
@@ -926,6 +932,11 @@ function whatRemainsDeathClause(key, cause) {
       return `${name} died when the shared medical line moved to Lena`;
     case "vented breathing in the service pocket":
       return `${name} died breathing when the service pocket was vented`;
+    // SUN-LEFT-BEHIND-01: a rescue refused.
+    case "left on the annex":
+    case "left in the blister":
+    case "left on Dawnbreak":
+      return `${name} was ${cause}`;
     default:
       return `${name} died`;
   }
@@ -1228,7 +1239,7 @@ function crewEpilogues() {
 
   // Tomas — present habits.
   if (!isRecovered("tomas")) {
-    out.push(`Tomas was never brought aboard.`);
+    out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
     if (dead("tomas")) p = `${gone("tomas")} ${f.trays_dead ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
@@ -1280,7 +1291,7 @@ function crewEpilogues() {
 
   // Jiro — final position logged.
   if (!isRecovered("jiro")) {
-    out.push(`Jiro was never cut out of the blister.`);
+    out.push(leftBehind("jiro") ? leftEpilogue("jiro") : `Jiro was never cut out of the blister.`);
   } else {
     let p;
     if (dead("jiro")) p = `${gone("jiro")} His final position is logged.`;
@@ -1336,7 +1347,7 @@ function crewEpilogues() {
 
   // Vess — registry, order, one fact each.
   if (!isRecovered("vess")) {
-    out.push(`Vess was never brought aboard.`);
+    out.push(leftBehind("vess") ? leftEpilogue("vess") : `Vess was never brought aboard.`);
   } else {
     let p;
     if (dead("vess")) p = `${gone("vess")} The Dawnbreak registry has no one left to keep it in order.`;
@@ -1473,7 +1484,8 @@ const ATTRIBUTABLE_CAUSES = [
   "vented at twenty",
   "ordered to stop treatment",
   "finished the repair",
-  "would not leave the board"
+  "would not leave the board",
+  "left on the annex", "left in the blister", "left on Dawnbreak" // SUN-LEFT-BEHIND-01
 ];
 function attributableDeath(who) {
   const cause = state.deathCause && state.deathCause[who];
@@ -1505,7 +1517,7 @@ function firstAttributableDeath() {
 // Rourke (wake) and the lower-ring vent (crisis) precede act2_tether_dock; every other kill() is Act 3.
 function deadSinceTether() {
   const before = ["vented with the lower ring", "vented at twenty"];
-  return (state.dead || []).filter(k => k !== "rourke" && !before.includes(state.deathCause && state.deathCause[k]));
+  return (state.dead || []).filter(k => k !== "rourke" && !leftBehind(k) && !before.includes(state.deathCause && state.deathCause[k]));
 }
 
 function eligLena()  { return isAlive("lena"); }
