@@ -413,6 +413,9 @@ function validImportedSnapshot(data) {
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
     // SUN-RUN-TERMS-01 (L-065)
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS,
+    // SUN-CREW-SECRET-01 (L-067)
+    secret: SECRET_HOLDERS, secret_was: SECRET_HOLDERS, secret_asked: SECRET_HOLDERS,
+    secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
     landfall_night: ["walk", "watch", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
