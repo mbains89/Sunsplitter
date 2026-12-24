@@ -52,6 +52,10 @@ const VERSION = "0.36";
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary and the ending footer.
+// SUN-CREW-SECRET-01 (L-067), src/scenes-64.js: secret (the crew key of whoever is hiding something; drawn in time_pass),
+//   secret_was (who it was last run, so the draw passes them over), secret_how ("left" | "asked" | "wrong" | "caught" |
+//   "came" | "found"), secret_asked (who you asked), secret_end ("kept" | "told" | "ended"). Read by that scene group,
+//   the stock-taking, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -1069,6 +1073,7 @@ function crewEpilogues() {
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    p += secretRemainsLine("lena");
     p += lastHour("lena", "hers");
     out.push(p);
   }
@@ -1093,6 +1098,7 @@ function crewEpilogues() {
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
     if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
     out.push(p);
   }
@@ -1120,6 +1126,7 @@ function crewEpilogues() {
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    p += secretRemainsLine("mira");
     p += lastHour("mira", "hers");
     out.push(p);
   }
@@ -1170,6 +1177,7 @@ function crewEpilogues() {
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    p += secretRemainsLine("amara");
     p += lastHour("amara", "hers");
     out.push(p);
   }
@@ -1225,6 +1233,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += secretRemainsLine("sela");
     p += lastHour("sela", "hers");
     out.push(p);
   }

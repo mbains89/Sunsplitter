@@ -475,6 +475,19 @@ function replaceRunState(next) {
   Object.assign(state, next);
 }
 
+// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: the run in memory, else the run
+// saved in the slot this one goes into. A slot that can't be read just means nobody is passed over.
+function lastSecretHolder(slot) {
+  const known = who => (Object.prototype.hasOwnProperty.call(SECRETS, who) ? who : null);
+  if (state.flags && known(state.flags.secret)) return state.flags.secret;
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveSlotKeys(slot).live));
+    return known(saved.flags.secret);
+  } catch (e) {
+    return null;
+  }
+}
+
 function beginFreshCampaign(opts) {
   opts = opts || {};
   // SUN-SAVE-SLOTS-CORE-01 (L-052): a persisted new run writes opts.slot, else the active slot,
@@ -498,7 +511,9 @@ function beginFreshCampaign(opts) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   resetRunState();
+  if (lastSecret) state.flags.secret_was = lastSecret;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,

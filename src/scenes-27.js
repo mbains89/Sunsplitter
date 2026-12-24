@@ -60,6 +60,7 @@ registerScenes({
       else if (hasMark("tomas", "broke")) rest.push(`Tomas broke when you chose the future over him. That conversation is finished.`);
       else if (hasMark("tomas", "held") && isAlive("tomas")) rest.push(`Tomas is still holding after you asked him to.`);
       else if (hasMark("tomas", "warned") && isAlive("tomas")) rest.push(`Tomas warned you he was running out of something quieter than faith.`);
+      if (secretRecapLine()) rest.push(secretRecapLine()); // SUN-CREW-SECRET-01
       if (rest.length) t += `\nSome of it was never an order. ${rest.join(" ")}\n`;
       // SUN-RECAP-HONESTY-01: the newest private memory, never a logged order or public act.
       const privateMemory = lastPrivateMemory();

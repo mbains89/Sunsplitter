@@ -154,6 +154,7 @@ export function midgameVarietyChecks(runtime) {
         Math.random = () => { throw new Error("old in-flight save rerolled"); };
         loadGame();
         if (state.scene !== id) return false;
+        if (id === "seal_or_food") Math.random = () => 0; // the next scene draws who has the secret (SUN-CREW-SECRET-01)
         makeChoice(scenes[id].choices[0]);
         const expected = { private_stores: "coolant_trade", coolant_trade: "seal_or_food", seal_or_food: "time_pass" };
         if (state.scene !== expected[id]) return false;
