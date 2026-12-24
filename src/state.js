@@ -49,7 +49,10 @@ const VERSION = "0.36";
 //   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
-//   tether, Jiro's pattern, Vess's signal, reckon_summary and the ending footer.
+//   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
+// L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
+//   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
+//   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
