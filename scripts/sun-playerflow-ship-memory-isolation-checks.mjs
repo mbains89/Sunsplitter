@@ -188,7 +188,7 @@ function fullMemory(root) {
   return {
     v: 1,
     runs: 40,
-    endings: { long_dark: 9, fracture: 7, quiet_ship: 6, still_burning: 6, living_ship: 5, landfall: 4, yellow_circle: 3 },
+    endings: { long_dark: 9, fracture: 7, quiet_ship: 6, still_burning: 6, living_ship: 5, landfall: 4, yellow_circle: 3, way_back: 2 },
     lost: { rourke: 40, lena: 12, elias: 9, mira: 8, tomas: 7, amara: 6, jiro: 5, sela: 4, vess: 3 },
     plates,
     forks: {
@@ -196,7 +196,7 @@ function fullMemory(root) {
       vault: { future: 15, living: 15, split: 10 },
       tether: { slow: 20, hard: 20 },
       lethal: { lena: { lived: 5, lost: 5 }, tomas: { lived: 3, lost: 3 }, elias: { lived: 4, lost: 4 }, mira: { lived: 2, lost: 2 } },
-      final: { hold: 10, comfort: 10, transmission: 10, endure: 10 }
+      final: { hold: 10, comfort: 10, transmission: 10, endure: 10, turn: 10 }
     },
     last: { ending: "yellow_circle", lost: ["rourke", "lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"],
       forks: { crisis: "custody", vault: "split", tether: "hard", lethal: { lena: "lost", tomas: "lived", elias: "lost", mira: "lived" }, final: "endure" } },

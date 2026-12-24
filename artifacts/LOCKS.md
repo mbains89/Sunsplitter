@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `cac7d1168ac22f4853bea14a446f422f6ac858132b27cf51b7a06bc22875aba0`
+**Roadmap source SHA-256:** `d79ad18a8e9f81a8068d0ab34644ddc489c4be055cc04f1d0e3cef0505001f7a`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 

@@ -139,8 +139,8 @@ Turning her was free. She is still going the other way, tail first, as fast as s
           reply: isAlive("tomas") ? [{ who: "tomas", text: `"I've fed people on less," says Tomas. "Not nicer people." He takes the chalk, and he changes the board himself, so that nobody has to watch you do it.` }]
             : [`The board in the galley is changed that night. The burn is so soft that a cup of water on the table hardly leans.`] },
         { text: "Cut the vault loose. Let it go on without us.", next: "turn_watch", flag: { turn_stop: "vault" },
-          reply: isAlive("sela") ? [`Sela asks to close it herself. She is in there for an hour. When she comes out, there is yellow on her fingers.`, { who: "sela", text: `"I have left them one," she says. "On the inside, where they will see it first."`}, `The bolts go. For a moment the vault hangs there beside you. Then the drive lights, and it draws ahead along the old road. It is you that is falling behind.`]
-            : [`It takes four hours to unbolt. Somebody has written on the outer hatch, in grease pencil: GO ON, WE FORGOT SOMETHING.`, `The bolts go. For a moment the vault hangs there beside you. Then the drive lights, and it draws ahead along the old road. It is you that is falling behind.`] }
+          reply: isAlive("sela") ? [`Sela asks to close it herself. She is in there for an hour. When she comes out, there is yellow on her fingers.`, { who: "sela", text: `"I have left them one," she says. "On the inside, where they will see it first."`}, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`]
+            : [`It takes four hours to unbolt. Somebody has written on the outer hatch, in grease pencil: GO ON, WE FORGOT SOMETHING.`, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`] }
       ];
     }
   },

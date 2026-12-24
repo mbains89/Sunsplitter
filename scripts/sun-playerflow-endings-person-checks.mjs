@@ -15,7 +15,7 @@ import { loadGame } from "./simulate.mjs";
 const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-  const TITLES = ["The Living Ship", "Still Burning", "Fracture", "The Long Dark", "The Quiet Ship", "Landfall", "The Yellow Circle"];
+  const TITLES = ["The Living Ship", "Still Burning", "Fracture", "The Long Dark", "The Quiet Ship", "Landfall", "The Yellow Circle", "The Way Back"];
   const start = () => { resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true; kill("rourke", "test"); };
   const pure = fn => { const before = JSON.stringify(state), r = fn(); if (JSON.stringify(state) !== before) throw new Error("reading wrote state"); return r; };
   const partner = k => { if (k === "tomas" || k === "amara") state.romance.amara_tomas = true; if (k !== "tomas") state.romance[k] = true; state.affinity[k] = 60; };
@@ -55,7 +55,7 @@ const FIRST = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 const all = [];
 for (const [who, name] of Object.entries(FIRST)) {
   for (const line of out.close[who]) assert.ok(line.includes(name), `${who}: a closing does not name them: ${line}`);
-  assert.equal(new Set(out.close[who]).size, 4, `${who}: aboard, Fracture, Quiet and Landfall closings are not four texts`);
+  assert.equal(new Set(out.close[who]).size, 5, `${who}: aboard, Fracture, Quiet, Landfall and Way Back closings are not five texts`);
   assert.ok(out.before[who].includes(name) && out.before[`${who}_shown`] && !out.before[`${who}_again`], `${who}: the line before the last order is missing or prints twice`);
   assert.ok(/used to look for you/.test(out.away[who][0]) && out.away[who][1] === "", `${who}: a broken promise still closed warmly`);
   if (out.partner[who]) assert.notEqual(out.partner[who], out.close[who][0], `${who}: a partner closes like a friend`);
@@ -71,7 +71,7 @@ assert.ok(/^Tomas/.test(out.tomasAlone) && !/Amara/.test(out.tomasAlone), "Amara
 assert.equal(out.noOrders, "");
 assert.ok(!/no longer move as one|isolated survivors/.test(out.fracture[100]) && /no longer move as one/.test(out.fracture[20]), "Fracture does not read its cohesion");
 assert.ok(out.standing <= 4, `faction_split printed ${out.standing} standing lines`);
-assert.ok(out.boardIds, "the board's lines do not match the seven endings");
+assert.ok(out.boardIds, "the board's lines do not match the eight endings");
 assert.ok(out.board.every(t => ![...out.titles, ...out.names].some(n => t.includes(n))), "a board line names an ending or a person");
 assert.ok([...all, ...out.orders, ...out.board, ...out.alone].every(t => !/undefined|\[object|—/.test(t)), "broken text or a dash");
-console.log("PASS sun-playerflow-endings-person (8 people, 7 endings, 36 sets of orders, the board's line)");
+console.log("PASS sun-playerflow-endings-person (8 people, 8 endings, 36 sets of orders, the board's line)");
