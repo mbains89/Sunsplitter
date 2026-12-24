@@ -693,7 +693,13 @@ The corridor shows six offers at a time, and the rest come up as those are taken
 
 A question for Manraj, because it changes the core design (L-046): shuffling the order of the big events between runs.
 
-### Additions, 2026-12-24 (L-065): new branches
+### Reasons to play again, 2026-12-24 (L-065)
+
+Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other cool things can we do with the game?" Claude chose these, for Manraj to reverse.
+
+1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
+
+### Additions, 2026-12-24 (L-066): new branches
 
 Branches leave from one existing choice and come back at one existing scene, each in its own file from `src/scenes-70.js` up. A missing picture does not hold a branch back.
 

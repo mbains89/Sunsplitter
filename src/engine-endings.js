@@ -114,6 +114,8 @@ function resolveEnding() {
   // SUN-MEMORY-STORE-01 (L-054): one record per finished run, after the ending text is set.
   // SUN-SECOND-TAB-GUARD-01: a run this tab no longer saves reads and clears the trail of no slot.
   if (typeof shipMemoryRecordRun === "function") shipMemoryRecordRun(title, runTrailSaveSlot());
+  // SUN-READ-AGAIN-01 (L-054): the ending as printed, to read again from the gallery.
+  if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, text, art);
 }
 
 function showWhatRemains() {
@@ -445,7 +447,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) text += `\n\nThe queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`;
   // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet.
-  if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-065)
+  if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-066)
   if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;
   // No raw ideology debug dump in player-facing text (0.20.2)

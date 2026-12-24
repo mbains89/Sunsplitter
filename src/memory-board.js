@@ -239,10 +239,11 @@ function cancelMemoryForget() {
   return false;
 }
 
-// Clears the memory key only, then returns to the title, where the board's entry is now hidden.
+// Clears the memory key and the kept private hours, then returns to the title, where the board's entry is now hidden.
 function confirmMemoryForget() {
   hideMemoryForgetConfirm(false);
   if (typeof shipMemoryForget === "function") shipMemoryForget();
+  if (typeof privateHoursForget === "function") privateHoursForget(); // SUN-READ-AGAIN-01
   memoryBoardOrigin = "title";
   closeMemoryBoard();
   const status = document.getElementById("title-save-status");

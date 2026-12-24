@@ -47,7 +47,7 @@ const VERSION = "0.36";
 // given to after the briefing. Read by the shared meal, offshift_amara, the closing image and What Remains.
 // SUN-CREW-ARCS-01 (L-064), src/scenes-63.js: jiro_gap ("marked" | "kept" | "watch") and vess_bunk ("granted" | "carried" |
 //   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
-// L-065 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
+// L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary and the ending footer.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
@@ -1195,7 +1195,7 @@ function showScreen(id) {
   if (main) main.classList.toggle("cinematic-active", id === "cinematic");
   if (id !== "cinematic" && typeof cancelCinematic === "function") cancelCinematic();
   if (typeof releaseInactiveArtForScreen === "function") releaseInactiveArtForScreen(id);
-  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "memory-screen", "status", "meta", "crew-panel"].forEach(x => {
+  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "hours-screen", "memory-screen", "status", "meta", "crew-panel"].forEach(x => {
     const el = document.getElementById(x);
     if (el) el.classList.add("hidden");
   });
@@ -1229,6 +1229,8 @@ function showScreen(id) {
   if (id === "what-remains") document.getElementById("what-remains-screen").classList.remove("hidden");
   // SUN-GALLERY-01: reached from the title only (L-047); src/ship-gallery.js fills it.
   if (id === "gallery") document.getElementById("gallery-screen").classList.remove("hidden");
+  // SUN-READ-AGAIN-01: reached from the gallery only; src/private-hours.js fills it.
+  if (id === "hours") document.getElementById("hours-screen").classList.remove("hidden");
   // SUN-MEMORY-BOARD-01 (L-054): the post-run memory board (src/memory-board.js).
   if (id === "memory") document.getElementById("memory-screen").classList.remove("hidden");
 
@@ -1239,6 +1241,7 @@ function showScreen(id) {
     ending: "ending-title",
     "what-remains": "what-remains-heading",
     gallery: "gallery-heading",
+    hours: "hours-heading",
     memory: "memory-heading"
   }[id];
   const focusTarget = focusTargetId ? document.getElementById(focusTargetId) : null;

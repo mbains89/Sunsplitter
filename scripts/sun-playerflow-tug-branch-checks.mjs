@@ -1,4 +1,4 @@
-// SUN-TUG-BRANCH-01 (L-065) — the signal the Commander turns the ship for leads somewhere.
+// SUN-TUG-BRANCH-01 (L-066) — the signal the Commander turns the ship for leads somewhere.
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. only the chase order reaches the tug, and the other two go straight to the vault voice as before;
 //   2. for every companion and every order, the walk ends at the vault voice, writes its flags and pays what it says;

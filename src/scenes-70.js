@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-70.js
-// SUN-TUG-BRANCH-01 (L-065): the signal the Commander turns the ship for leads somewhere.
+// SUN-TUG-BRANCH-01 (L-066): the signal the Commander turns the ship for leads somewhere.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

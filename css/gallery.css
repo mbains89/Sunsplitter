@@ -75,6 +75,7 @@
 }
 
 .gallery-tile-frame.picture-covered::after,
+.hours-picture.picture-covered::after,
 #gallery-viewer-frame.picture-covered::after {
   position: absolute;
   left: 6px;
@@ -95,7 +96,8 @@
   pointer-events: none;
 }
 
-.gallery-tile-frame.picture-covered::after {
+.gallery-tile-frame.picture-covered::after,
+.hours-picture.picture-covered::after {
   content: "Covered";
 }
 
@@ -187,4 +189,86 @@
     gap: 12px;
     max-width: 680px;
   }
+}
+
+/* SUN-READ-AGAIN-01: private hours and endings, to read again. One column, the story's own width. */
+#hours-screen {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 16px 0 calc(16px + var(--safe-bottom, 0px));
+}
+
+#hours-index,
+#hours-reader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+#hours-index.hidden,
+#hours-reader.hidden {
+  display: none;
+}
+
+#hours-screen .ending-title {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+#hours-list,
+#hours-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.hours-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.hours-group .ending-subheading {
+  margin: 0;
+}
+
+.hours-entry {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  white-space: normal;
+}
+
+.hours-picture {
+  display: block;
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 784 / 1168;
+  margin: 0 auto 18px;
+  overflow: hidden;
+}
+
+.hours-picture.hidden {
+  display: none;
+}
+
+.hours-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hours-text {
+  overflow-wrap: anywhere;
+}
+
+.hours-order {
+  margin: 18px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
 }

@@ -52,7 +52,11 @@ const BACKLOG_KEYS = [
   "sunsplitter_backlog_v1_slot2",
   "sunsplitter_backlog_v1_slot3"
 ];
-const RECORDED = new Set([...SAVE_SLOT_KEYS, ...SETTINGS_KEYS, ...SHIP_MEMORY_KEYS, ...BACKLOG_KEYS]);
+// SUN-READ-AGAIN-01 (L-054): private hours and endings as printed, to read again from the gallery.
+const READ_AGAIN_KEYS = [
+  "sunsplitter_private_hours_v1"
+];
+const RECORDED = new Set([...SAVE_SLOT_KEYS, ...SETTINGS_KEYS, ...SHIP_MEMORY_KEYS, ...BACKLOG_KEYS, ...READ_AGAIN_KEYS]);
 
 function sourceFiles(dir) {
   return readdirSync(dir).sort().flatMap(name => {
@@ -92,9 +96,9 @@ const engineSave = readFileSync(join(SRC, "engine-save.js"), "utf8");
 const blockEnd = engineSave.indexOf("const SAVE_KEY =");
 assert.ok(blockEnd > 0, "src/engine-save.js lost const SAVE_KEY");
 const block = engineSave.slice(0, blockEnd);
-for (const key of [...SAVE_SLOT_KEYS, ...BACKLOG_KEYS, ...SETTINGS_KEYS]) {
+for (const key of [...SAVE_SLOT_KEYS, ...BACKLOG_KEYS, ...SETTINGS_KEYS, ...READ_AGAIN_KEYS]) {
   if (!new RegExp(`\\b${key}\\b`).test(block)) problems.push(`the key-list comment above SAVE_KEY in src/engine-save.js does not name ${key}`);
 }
 
 assert.deepEqual(problems, [], problems.join("\n"));
-console.log(`PASS sun-playerflow-storage-keys: ${found.size} storage keys in src/, all recorded (${SAVE_SLOT_KEYS.length} save-slot keys under L-052, ${BACKLOG_KEYS.length} backlog keys under L-062, ${SETTINGS_KEYS.length} settings and title keys, ${SHIP_MEMORY_KEYS.length} ship memory key under L-054)`);
+console.log(`PASS sun-playerflow-storage-keys: ${found.size} storage keys in src/, all recorded (${SAVE_SLOT_KEYS.length} save-slot keys under L-052, ${BACKLOG_KEYS.length} backlog keys under L-062, ${SETTINGS_KEYS.length} settings and title keys, ${SHIP_MEMORY_KEYS.length} ship memory key and ${READ_AGAIN_KEYS.length} read-again key under L-054)`);
