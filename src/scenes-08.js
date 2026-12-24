@@ -5,7 +5,7 @@ registerScenes({
 
   arc_living_1: {
     get text() {
-      let t = `The habitation ring is warmer than the rest of the ship — and failing in smaller, meaner ways.\n\n`;
+      let t = `The habitation ring is warmer than the rest of the ship — and failing in smaller, meaner ways. There is a tap that runs hot for nine seconds. There is a light that works if you hit it, and a dent in the wall where people do.\n\n`;
       if (isAlive("amara")) {
         t += `Amara Vale has rerouted a water line with her own hands. The house key from Lagos hangs at her throat while she works.\n\n`;
         t += `"I can keep the trays and the wash cycle if you give me supply margin. Or I can shut the green down to keep the recyclers honest."\n\n`;
@@ -62,12 +62,14 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Tell her refusal is a kind of navigation. Keep the ritual protected.", next: "arc_living_3", effects: { cohesion: 4, supplies: -1 }, lean: { living: 3 }, affinity: { sela: 12, jiro: 6 }, trust: { sela: 10 }, mark: { sela: "spoken" }, flag: { sela_attention: "present" }, alive: "sela" },
+        { text: "Tell her refusal is a kind of navigation. Keep the ritual protected.", next: "arc_living_3", effects: { cohesion: 4, supplies: -1 }, lean: { living: 3 }, affinity: { sela: 12, jiro: 6 }, trust: { sela: 10 }, mark: { sela: "spoken" }, flag: { sela_attention: "present" }, alive: "sela",
+          reply: [{ who: "sela", text: `"I had not thought of it as navigation," says Sela. She thinks of it as navigation. "Then I should take more care with the edges."` }] },
         // SUN-DIET-REPLY-FOLD-01 (L-057): her answer (exact quiet_sela prose, SUN-V035-PLAYTEST-SELA-ANSWER-01)
         // is the reply above the conflict; arc_living_sela_answer retired.
         { text: "Ask what she would spend to keep a warm world possible.", next: "arc_living_3", effects: { cohesion: 2 }, lean: { living: 2 }, affinity: { sela: 8 }, trust: { sela: 8 }, mark: { sela: "spoken" }, alive: "sela",
           reply: [{ who: "sela", text: `Sela answers.` }, { who: "sela", text: `"I would spend all that is mine. It is a short list: the pigment, the hours, the word no. I will not spend what belongs to someone else."` }] },
-        { text: "Tell her the ship runs on numbers, not pigment.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela" }
+        { text: "Tell her the ship runs on numbers, not pigment.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela",
+          reply: [{ who: "sela", text: `"It does," says Sela. "This one is nineteen centimeters across." She goes back to work.` }] }
       ];
       if (!isAlive("sela")) {
         return [{ text: "Leave the marks where they are.", next: "arc_living_3" }];

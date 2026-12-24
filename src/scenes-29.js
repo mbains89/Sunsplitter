@@ -108,6 +108,7 @@ registerScenes({
           : spent === 2 ? `By now the corridor goes quiet a little before you come round the bend.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
           : `It is late enough now that nobody is pretending not to know. Somebody has left a lamp on for you at the turn of the corridor.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`;
       }
+      if (spent) return `The corridor is quiet from one end to the other. Every door along it has either opened to you or closed, and people are asleep behind both kinds.`;
       let t = `Between the vault decision and the next fracture, there is a narrow stretch of private time.${{
         living: ` The heat is back in the berths, and people have started closing their doors again.`,
         future: ` The corridors are cold now, and people sit closer together than they used to.`

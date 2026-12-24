@@ -128,9 +128,16 @@ The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}.`;
 ${second ? `There are two marks inside that reach, in opposite directions.` : `The mark you left for later is still on the board, and it needs more than that. But there are two others, close in, in opposite directions.`}
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
-      if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "I cannot tell you what they are. That is a different trade."`;
+      // The second time of asking, nobody says again what they said at the first.
+      const blister = state.flags.course === "blister", eased = !courseSeen().length;
+      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "I have the positions. I still have nothing else."`;
+      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "I cannot tell you what they are. That is a different trade."`;
+      else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
       else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
-      if (isAlive("mira")) t += `\n\n"Or neither," Mira says. "I can always find a use for a burn. There are frames aft that would like to be leaned on."`;
+      if (second && isAlive("mira")) t += eased
+        ? `\n\n"Or neither," says Mira. "There are other frames. There are always other frames."`
+        : `\n\n"The frames aft have not gone anywhere," says Mira. "They only sound as if they are about to."`;
+      else if (isAlive("mira")) t += `\n\n"Or neither," Mira says. "I can always find a use for a burn. There are frames aft that would like to be leaned on."`;
       return t;
     },
     get choices() {
@@ -138,7 +145,8 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
       if (reach.length === 1) opts.push({ text: "Leave that one alone. Spend the burn on easing the hull.", next: courseNext(), flag: { course_spare: "used" }, effects: { integrity: 2 },
         reply: [`The hull settles, all the way along, like somebody sitting down. The mark slides off the edge of the board during the night.`] });
       else opts.push({ text: "Neither. Spend the burn on easing the hull.", next: courseNext(), effects: { integrity: 2 },
-        reply: [`The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
+        reply: [state.flags.course_leg === "second" ? `You give this one to the hull. Aft, a long low note that everybody had taken for a pump stops, and people come out of their berths to ask what the matter is. The two marks go by in the night, one on each side.`
+          : `The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
       return opts;
     }
   },

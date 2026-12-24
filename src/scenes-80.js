@@ -6,7 +6,8 @@
 // SCENE_IDS: lamp_on, packs_gone, refuse_ring, refuse_line, refuse_door, names_up, lives_back
 // SPINE: none of these has a fixed place. livesHandoff(id), called by showScene after eventHandoff, looks at the
 //   scene a run is walking into, and when a moment is due it plays first. The scene it stood in front of waits in
-//   flags.lives_next, and lives_back sends the run on to it. No other scene's exits change.
+//   flags.lives_next, and lives_back sends the run on to it, by way of the course map where the moment names its own
+//   way back. No other scene's exits change.
 //   lamp_on       leaving debt_notice                   Lena and Elias
 //   packs_gone    instead of act3_lethal_lena_clock     Elias, for Lena, against an order
 //   refuse_*      before arc_future_2 / arc_living_2 / vess_signal / faction_split    one refusal a run
@@ -200,7 +201,10 @@ registerScenes({
     onEnter: () => {
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
-      return next && scenes[next] && next !== "lives_back" ? next : "act3_spine_next";
+      if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
+      // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
+      // see it, or the stop after this rescue, and any rescue still to come, are lost.
+      return Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
     },
     text: `The watch goes on.`,
     choices: [{ text: "Go on.", next: "act3_spine_next" }]
@@ -215,7 +219,7 @@ registerScenes({
     text: () => {
       const f = state.flags;
       if (livesTaken()) {
-        let t = `Elias is sitting on the floor outside medbay. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
+        let t = `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
 
 He doesn't get up. That is how you know something is wrong.
 
