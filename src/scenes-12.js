@@ -100,7 +100,7 @@ registerScenes({
   // Spine placeholder after Tomas recovery → Jiro recovery
   act2_spine_next: {
     image: "images/corridor.jpg",
-    onEnter: () => {},
+    onEnter: () => { if (secretComesDue()) return "dark_named"; }, // SUN-CREW-SECRET-01: nobody asked in time
     text: () => `${isAlive("tomas") ? "The annex is secured. Tomas is aboard. The ship has one more green thing and one more mouth.\n\n" : ""}The boards keep working. So do you.`,
     get choices() {
       const opts = [ { text: "Back to the work.", next: "act3_reckoning_pattern" } ];

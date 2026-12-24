@@ -65,6 +65,7 @@ function install() {
     document.getElementById("ending-title").textContent = "";
     document.getElementById("ending-text").textContent = "";
     Math.random = rng(seed ^ 0x53554e);
+    drawEventOrder(); // SUN-EVENT-ORDER-01: as a real New run does
     showScreen("game");
     showScene("wake");
   }

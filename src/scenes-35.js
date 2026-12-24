@@ -78,7 +78,7 @@ registerScenes({
   // WRITES: existing feedstock/ship_memory choices only | DEATH: none
   // DEAD SPEECH/APPEARANCE: unchanged early living roster | IMAGE: unchanged
   seal_or_food: {
-    onEnter: () => { if (!state.flags.stores) return "private_stores"; },
+    onEnter: () => { if (!state.flags.stores && !eventOrderDrawn("act1")) return "private_stores"; },
     get text() {
       let t = `A pressure seal on Deck 4 is failing in slow motion. The same fabrication feedstock can patch it for months — or be rendered into calorie paste that extends ration estimates by ten days.`;
 

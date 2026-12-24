@@ -185,7 +185,11 @@
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
-      "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree", "file", "file_call", "file_days", "file_end", "dawn_box", "dawn_door", "dawn_end", "left_tomas", "left_jiro", "left_vess",
+      "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
+      "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
+      "file", "file_call", "file_days", "file_end",
+      "dawn_box", "dawn_door", "dawn_end",
+      "left_tomas", "left_jiro", "left_vess",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
@@ -869,11 +873,13 @@ function handleModalDialogKeydown(event) {
 function readCommanderCreateDraft() {
   const callsignEl = document.getElementById("commander-callsign");
   const oathEl = document.getElementById("commander-oath");
+  const termsEl = document.getElementById("commander-terms");
   const sealEl = document.querySelector('input[name="commander-seal"]:checked');
   return {
     commanderCallsign: callsignEl && callsignEl.value ? String(callsignEl.value).slice(0, 32) : "Ash",
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
-    commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing."
+    commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
+    terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : ""
   };
 }
 function applyCommanderTokens(tokens) {
@@ -909,6 +915,7 @@ function commitNewRunWithCommander() {
   const started = beginFreshCampaign({ persist: true, slot });
   if (!started) return false;
   applyCommanderTokens(draft);
+  if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
   if (typeof persistSave === "function") persistSave({ silent: true, slot });
   const line = document.getElementById("intro-line-3");
   if (line && draft.commanderCallsign && line.setAttribute) {

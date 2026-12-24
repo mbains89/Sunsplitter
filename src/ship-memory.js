@@ -390,11 +390,12 @@ function shipMemoryRecordRun(title, slot) {
 }
 
 // ─── SUN-SHIP-REMEMBERS-01 (L-054, ROADMAP §14A Wave 2 workstream 5): the ship remembers ───
-// On a later run a few lines acknowledge earlier endings, at three points only: the title, the tone
+// On a later run a few lines acknowledge earlier endings, at three points: the title, the tone
 // screen (seen after the first run only through "Revisit content notice"; D11 kept it), and one
 // paragraph in the wake of a fresh run. Never on an ending, What Remains or the cinematic. Each line
 // is fixed per ending (no randomness), names no crew member, prints no count and points at no choice.
-// The engine places them; these three functions are the only readers.
+// The engine places them; these three functions read it, and
+// shipRemembersEchoLine below (SUN-SHIP-ECHOES-01) places the lines further into a run.
 
 // Title: every ending reached overrides the last ending's line.
 const SHIP_REMEMBERS_TITLE_ALL = "The ship has ended every way it knows. It wakes you anyway.";
@@ -451,6 +452,78 @@ function shipRemembersToneLine() {
 function shipRemembersWakeLine() {
   try {
     return shipRemembersLastLine(shipMemoryRead(), SHIP_REMEMBERS_WAKE);
+  } catch (e) {
+    return "";
+  }
+}
+
+// ─── SUN-SHIP-ECHOES-01 (L-065, L-054): the last run, felt again at the places it turned ───
+// One line under the scene's own text when this run reaches a place where the
+// last finished run did something the ship still holds: an entry in the command log, the vault, the
+// tether, the crisis, a hard call, the last order, and the first sight of someone who was lost then.
+// Fixed per fact, no randomness and no count. A line says what was done before and never which order is
+// better. It is only the Commander's own sense: nobody aboard remembers, and no lost person is named.
+// It changes no choice, cost or outcome. A run that has nothing in common with the last one sees the log entry only.
+const SHIP_ECHO_LOG = {
+  yellow_circle: "\"Leave the circle where they painted it.\"",
+  landfall: "\"The ground holds. Mind the wind.\"",
+  living_ship: "\"They ate at one table. Ask me what I paid for the table.\"",
+  quiet_ship: "\"Nobody left to hand the watch to. I have left a light on.\"",
+  still_burning: "\"All present who could be. Carry on.\"",
+  fracture: "\"They have stopped using each other's names.\"",
+  long_dark: "\"One more day. I have written this before.\""
+};
+const SHIP_ECHO_VAULT = {
+  future: "Your hand already knows this switch. The last time, it chose the ones who had not been born, and you listened to the corridor afterwards.",
+  living: "Your hand already knows this switch. The last time, it chose the ones who were breathing, and afterwards you did not go down to the vault for a long while.",
+  split: "Your hand already knows this switch. The last time, it tried to choose both."
+};
+const SHIP_ECHO_TETHER = {
+  slow: "You have watched a green light come in on this line before. It came in slowly, and you heard the water go.",
+  hard: "You have watched a green light come in on this line before. Your knees remember the deck when it hit."
+};
+const SHIP_ECHO_CRISIS = {
+  breath_onset: {
+    breath: "You have counted air on this ship before. You find that you are already doing it.",
+    custody: "You came up here braced for a warm hatch. It is the air this time."
+  },
+  custody_onset: {
+    custody: "Your palm knew how warm it would be. It has been on this hatch before.",
+    breath: "You had been counting breaths. It is heat this time."
+  }
+};
+const SHIP_ECHO_CALL = {
+  lost: "You have been asked this before. The last time, it ended with an empty bunk.",
+  lived: "You have been asked this before. The last time, everybody walked out. It does not feel like a promise."
+};
+const SHIP_ECHO_FINAL = {
+  hold: "The last time you stood here, you gave the ship a heading.",
+  comfort: "The last time you stood here, you gave the ship no heading at all, and told them to be comfortable.",
+  transmission: "The last time you stood here, you turned the ship around and spoke into the dark.",
+  endure: "The last time you stood here, you asked for one more day."
+};
+const SHIP_ECHO_LOST = {
+  intro_lena: ["lena", "For a second you are so glad to see her that you do not know what to do with your face. You cannot think why."],
+  intro_elias: ["elias", "You had been certain, for no reason you could give, that you would never hear that voice again."],
+  act2_tether_dock: ["tomas", "You had been smiling before the hatch opened. You had no reason to be sure that anybody was behind it."],
+  act3_reckoning_cut: ["jiro", "You have the feeling that you have been late for this man before."],
+  vess_boarding: ["vess", "She is a stranger. You want very badly to tell her that you are sorry."]
+};
+
+function shipRemembersEchoLine(id) {
+  try {
+    const memory = shipMemoryRead();
+    const last = memory.runs ? memory.last : null;
+    if (!last) return "";
+    if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${SHIP_ECHO_LOG[last.ending]}`;
+    if (id === "vault_sacrifice") return SHIP_ECHO_VAULT[last.forks.vault] || "";
+    if (id === "act2_tether_sighting") return SHIP_ECHO_TETHER[last.forks.tether] || "";
+    if (id === "final_choice") return SHIP_ECHO_FINAL[last.forks.final] || "";
+    if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_CRISIS, id)) return SHIP_ECHO_CRISIS[id][last.forks.crisis] || "";
+    if (id === "intro_elias" && last.lost.includes("lena")) return ""; // hers was the screen before
+    if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_LOST, id)) return last.lost.includes(SHIP_ECHO_LOST[id][0]) ? SHIP_ECHO_LOST[id][1] : "";
+    const who = Object.keys(SHIP_MEMORY_LETHALS).find(key => SHIP_MEMORY_LETHALS[key][0] === id);
+    return who ? SHIP_ECHO_CALL[(last.forks.lethal || {})[who]] || "" : "";
   } catch (e) {
     return "";
   }

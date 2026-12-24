@@ -100,6 +100,28 @@ export function sunPlayerflowShipRemembersChecks() {
     check(!/\b(endings?|runs? through|saved?|play(?:ed|through)?|game|choices?|score)\b/i.test(text), `A: line talks about the game, not the ship: "${text}"`);
   }
 
+  // A2 — SUN-SHIP-ECHOES-01: every place answers every fact it can be given, in the same terms.
+  const echoes = JSON.parse(run(runtime, `
+    const at = (scene, last) => { setMemory({ v: 1, runs: 1, endings: { long_dark: 1 }, last: { ending: "long_dark", lost: [], forks: {}, ...last } }); return [scene, shipRemembersEchoLine(scene)]; };
+    const out = [];
+    for (const id of SHIP_MEMORY_ENDING_IDS) out.push(at("status", { ending: id }));
+    for (const [fork, scene] of [["vault", "vault_sacrifice"], ["tether", "act2_tether_sighting"], ["final", "final_choice"], ["crisis", "breath_onset"], ["crisis", "custody_onset"]])
+      for (const branch of SHIP_MEMORY_FORKS[fork]) out.push(at(scene, { forks: { [fork]: branch } }));
+    for (const who of Object.keys(SHIP_MEMORY_LETHALS)) for (const end of ["lived", "lost"]) out.push(at(SHIP_MEMORY_LETHALS[who][0], { forks: { lethal: { [who]: end } } }));
+    for (const [scene, [who]] of Object.entries(SHIP_ECHO_LOST)) out.push(at(scene, { lost: [who] }));
+    const quiet = ["vault_sacrifice", "act2_tether_sighting", "final_choice", "breath_onset", "act3_lethal_mira_board", "vess_boarding", "crew_walk"].map(scene => at(scene, {}));
+    const both = at("intro_elias", { lost: ["lena", "elias"] });
+    localStorage.removeItem(KEY);
+    return JSON.stringify({ out, quiet, both, none: shipRemembersEchoLine("status"), scenes: out.every(([id]) => scenes[id]) });`));
+  check(echoes.scenes, "A2: an echo is keyed to a scene that does not exist");
+  check(echoes.none === "" && echoes.both[1] === "" && echoes.quiet.every(row => row[1] === ""), `A2: a line with nothing to remember ${JSON.stringify(echoes.quiet)}`);
+  for (const [scene, text] of echoes.out) {
+    check(text, `A2: ${scene} has no line for one of its facts`);
+    for (const name of names) check(!new RegExp(`\\b${name}\\b`).test(text), `A2: line names ${name}: "${text}"`);
+    check(!/[\d<>&—]/.test(text), `A2: line prints a number, markup or a dash: "${text}"`);
+    check(!/\b(endings?|runs? through|play(?:ed|through)?|game|choices?|score|better|wrong|should)\b/i.test(text), `A2: line talks about the game or grades an order: "${text}"`);
+  }
+
   // B — empty store.
   const empty = JSON.parse(run(runtime, `
     localStorage.clear(); localStorage.setItem("sunsplitter_tone_ack_v1", "1");
@@ -136,7 +158,7 @@ export function sunPlayerflowShipRemembersChecks() {
     check(got.fresh.intro && got.fresh.scene === "wake", `C ${id}: Begin did not play the intro into the wake: ${JSON.stringify(got.fresh)}`);
     check(JSON.stringify(got.fresh.behind) === JSON.stringify([tables.wake[id]]), `C ${id}: wake behind the intro ${JSON.stringify(got.fresh.behind)}`);
     check(JSON.stringify(got.fresh.first) === JSON.stringify([tables.wake[id]]), `C ${id}: wake on the first look ${JSON.stringify(got.fresh.first)}`);
-    check(got.afterChoice.scene !== "wake" && !got.afterChoice.lines.length, `C ${id}: a line after the first choice ${JSON.stringify(got.afterChoice)}`);
+    check(got.afterChoice.scene !== "wake" && !got.afterChoice.lines.includes(tables.wake[id]), `C ${id}: the wake line after the first choice ${JSON.stringify(got.afterChoice)}`);
     check(!got.rerender.length, `C ${id}: the wake re-rendered after the first choice still shows a line`);
     check(JSON.stringify(got.again) === JSON.stringify([tables.wake[id]]), `C ${id}: Play again's fresh wake ${JSON.stringify(got.again)}`);
   }

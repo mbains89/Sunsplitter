@@ -43,7 +43,9 @@ jobs:
           shopt -s nullglob
           files=(scripts/sun-playerflow-*-checks.mjs)
           test "${#files[@]}" -gt 0
-          for f in "${files[@]}"; do
-            echo "RUN $f"
-            node "$f"
-          done
+          # Four at a time: one after another they no longer fit in the time limit. Every file still runs,
+          # each prints as one block, and any failure fails the job (xargs exits non-zero).
+          printf '%s\n' "${files[@]}" | xargs -P 4 -I{} bash -c '
+            code=0; out="$(node "$1" 2>&1)" || code=$?
+            printf "RUN %s\n%s\n" "$1" "$out"
+            exit "$code"' _ {}

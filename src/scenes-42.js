@@ -1,6 +1,11 @@
 // Sunsplitter — scenes-42.js
 // 0.28.1c size hygiene. Pure mechanical. early: bond_elias through private_stores
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-EVENT-ORDER-01 (L-067): the first call of the week is engineering's only when the power comes first.
+function act1CallText() {
+  return !eventOrderDrawn("act1") || eventNext("act1") === "power" ? "Answer the call from engineering." : "Go and see what needs you first.";
+}
+
 registerScenes({
 
   // SUN-V035-PLAYTEST-MALE-CREW-01: accepted bond now includes a zero-write follow-through.
@@ -112,7 +117,7 @@ registerScenes({
     },
     get text() { return `You say it loud enough for anyone nearby to hear.\n\n${isAlive("elias") ? `Elias studies you, then nods once. Not agreement — acknowledgment.` : ""}\n\n${isAlive("amara") ? `Amara catches your eye from the far hatch and does not look away.` : ""} The empty chairs stay empty.\n\nThe ship does not become kinder. But the air feels less sharp.`; },
     choices: [
-      { text: "Answer the call from engineering.", next: "power_crisis" },
+      { get text() { return act1CallText(); }, next: "power_crisis" },
       { text: "Spend one more cycle with the crew before the next crisis.", next: "competence_watch", effects: { cohesion: 3, supplies: -2 } }
     ]
   },
@@ -124,7 +129,7 @@ registerScenes({
     },
     get text() { return `You draft the rules and post them.\n\nRations enforced. Work mandatory. Disobedience punished by reduced shares.\n\n${isAlive("elias") ? `Elias smiles with half his mouth.` : ""} ${isAlive("mira") ? `Mira looks at the list and says nothing.` : ""}\n\nTwo survivors stop speaking when you pass.\n\nOrder returns. Trust does not.`; },
     choices: [
-      { text: "Answer the call from engineering.", next: "power_crisis", effects: { integrity: 1 } },
+      { get text() { return act1CallText(); }, next: "power_crisis", effects: { integrity: 1 } },
       { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it is real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] }
     ]
   },
@@ -137,7 +142,7 @@ registerScenes({
     },
     get text() { return `${isAlive("elias") ? `Elias gives you three names without hesitation.` : ""}\n\nYou do not act on them yet. The names stay where Elias put them.\n\nWord spreads that you asked. The corridors grow quieter when you walk them.\n\nYou have drawn a line. People are already deciding which side of it they stand on.`; },
     choices: [
-      { text: "Answer the call from engineering.", next: "power_crisis" },
+      { get text() { return act1CallText(); }, next: "power_crisis" },
       { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] }
     ]
   },
@@ -168,7 +173,7 @@ registerScenes({
       // no-supplies patch. Every legal reversed outcome retains an exit.
       // Depleted runs retain their original order. Legacy resumes retain the
       // already offered stores scene even without the sceneEntered marker.
-      if (!entry.resume && !state.flags.coolant && state.supplies >= 6 && state.cohesion >= 13) {
+      if (!entry.resume && !eventOrderDrawn("act1") && !state.flags.coolant && state.supplies >= 6 && state.cohesion >= 13) {
         const coolantAvailable = scenes.coolant_trade.choices.some(c =>
           (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
         if (coolantAvailable && Math.random() < 0.5) return "coolant_trade";
