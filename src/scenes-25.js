@@ -165,6 +165,7 @@ registerScenes({
       // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
       const standing = [];
       const f = state.flags;
+      if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
       if (f.cascade_truth === "open") standing.push(`The cascade records are out. Trust is a different shape now.`);
       else if (f.cascade_truth === "sealed") standing.push(`You sealed the cascade records. Someone will unseal them eventually.`);
       if (hasMark("conflict", "held")) standing.push(`You held the line when the corridor refused you. That fact is still walking around.`);

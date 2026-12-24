@@ -200,7 +200,7 @@ registerScenes({
     onEnter: () => {
       // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
       if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";
-      // 0.24: Vess arrival window opens once after vault face; guaranteed, no refuse-contact
+      // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.
       if ((!state.recovered || !state.recovered.vess) && !state.dead.includes("vess")) return "vess_signal";
     },
     text: () => {
@@ -267,8 +267,8 @@ registerScenes({
 
   // PRE: act3_spine_next routes here once per run while Vess is unrecovered and not dead (the
   // scenes-55 living-cast contract exits to the hub if she is recorded dead)
-  // WRITES: on entry, the docking cost: flags busDowngraded + reaction_mass_spent and their two
-  // memories (moved here from the retired vess_cost; remember() dedupes, so a re-entry is idempotent)
+  // WRITES: none on entry. SUN-LEFT-BEHIND-01: the docking cost is the docking choices' (busDowngraded,
+  // reaction_mass_spent), and its two memories are written at vess_boarding, since she can now be refused.
   // DEATH: none | DEAD SPEECH/APPEARANCE: Mira's and Elias's lines are living-gated; the plate shows
   // Mira and Elias and is face-gated by PLATE_FACES | IMAGE: images/vess_signal.jpg via the HITL
   // event-plate map (scene.image transmission.jpg is the pre-HITL default it shadows)
@@ -277,17 +277,9 @@ registerScenes({
   // in.") carried no effect, so the two docking choices sit on this screen now, unchanged. The cost
   // paragraph is the author's text, less "The window does not stay open by hesitation.", which
   // restated "no second window" above. A save parked on vess_cost resumes here (RETIRED_SCENE_EXITS)
-  // as a live entry. A save parked on the pre-merge vess_signal resumes with its entry skipped, so
-  // both docking choices also set the two cost flags (idempotent); only the two memories stay
-  // unwritten on that one legacy path.
+  // as a live entry.
   vess_signal: {
     image: "images/transmission.jpg",
-    onEnter: () => {
-      state.flags.busDowngraded = true;
-      state.flags.reaction_mass_spent = true;
-      remember("Spent reaction mass on the docking burn to recover Vess from Dawnbreak.");
-      remember("Environmental bus runs degraded for her relay core.");
-    },
     text: () => {
       let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
       if (isAlive("mira")) {
@@ -312,12 +304,14 @@ registerScenes({
       if (isAlive("elias")) {
         t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that is a gift or a problem after she is aboard."`;
       }
-      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction-mass gauge falls and does not come back. The environmental bus is already being re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\nShe is coming aboard.`;
+      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${["tomas", "jiro"].some(leftBehind) ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
       return t;
     },
     choices: [
       { text: "Dock the fragment.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I will check it at oh-four-hundred."` }] }
+      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I will check it at oh-four-hundred."` }] },
+      // SUN-LEFT-BEHIND-01 (L-066)
+      { text: "Don't acknowledge. Hold course.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ]
   },
 

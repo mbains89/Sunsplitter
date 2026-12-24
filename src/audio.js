@@ -46,7 +46,8 @@ const SOUND_SCENE_BEDS = {
     vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
     pair_fix_track pair_fix_after landfall_window landfall_night circle_log
     radio_desk radio_first radio_second radio_record radio_round radio_private drift_blister
-    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box`,
+    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box left_tomas
+    left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply

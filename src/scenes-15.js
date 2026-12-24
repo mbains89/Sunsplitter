@@ -72,7 +72,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       let t = `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name is not in the header."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
-      if (first) t += `\n\nHe turns one chart over before he goes on. "${first.name}: final position logged. Error bar zero. The one fix aboard I can certify to the centimeter. I keep the dead where they are."`;
+      if (first && leftBehind(first.who)) t += `\n\nHe turns one chart over before he goes on. "${first.name}: last position logged, four kilometers aft of a heading we no longer hold. The bar on that one opens a little every day. I keep it current."`; // SUN-LEFT-BEHIND-01
+      else if (first) t += `\n\nHe turns one chart over before he goes on. "${first.name}: final position logged. Error bar zero. The one fix aboard I can certify to the centimeter. I keep the dead where they are."`;
       return t;
     },
     choices: [

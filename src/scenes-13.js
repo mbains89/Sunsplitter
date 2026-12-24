@@ -42,6 +42,7 @@ registerScenes({
         t = `The ring-wear audit flags it: four micro-corrections, a pause, four more, repeating every six hours to the second. Drift does not keep a schedule. Someone in the severed astrogation blister is flying it by hand.`;
       }
       t += `\n\nThe blister sheared off with the spine section in the breach. No comms, its own air loop, written off in the first casualty count. Jiro's station.`;
+      if (leftBehind("tomas")) t += `\n\nFor a moment nobody looks at anybody. The last one was four kilometers away.`; // SUN-LEFT-BEHIND-01
       if (isAlive("tomas") && state.recovered.tomas) {
         t += `\n\n"Jiro." Tomas says the name like it has a hole burned through it. "If that's him, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. I'll keep the rest of what I think until he can hear it. He's earned that much and exactly that much."`;
       }
@@ -89,7 +90,9 @@ Worse: the heading has to be committed now, publicly, logged — before Jiro's h
           ? `\n\n"You caught the last one fast and paid for it," Elias says. "This time Jiro's air loop is the clock, and we can't read it. Every hour is his."`
           : state.flags.water_vented
             ? `\n\n"For the last one we could read the clock," Elias says. "Nine hours. This time the clock is Jiro's air loop, and we can't read it. Every hour is his."`
-            : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
+            : leftBehind("tomas")
+              ? `\n\n"You let the last one go," Elias says. "I'm not arguing it. This one is on his own air loop, and we can't read the clock. Every hour is his."` // SUN-LEFT-BEHIND-01
+              : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
       }
       if (isAlive("tomas") && state.recovered.tomas) {
         t += state.flags.trays_dead ? `\n\nTomas puts it on the record, by your rank, in front of everyone. "Commander, that margin is the difference between setting down in soil and starving in orbit above it. You have already broken one garden to bring a man home. I was the man, so I may say it: the stars will keep, and the food will not, and I have counted the mouths at every table on this ship including his."` : `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food will not, and I have counted the mouths at every table on this ship including his."`;
@@ -107,6 +110,8 @@ Worse: the heading has to be committed now, publicly, logged — before Jiro's h
         opts.push({ text: "One full cycle. We argue it properly, then we go.", next: "act3_reckoning_delay", effects: { supplies: -4, cohesion: -1 } });
       }
       opts.push({ text: "Make the minimum burn. Accept the wider intercept.", next: "act3_reckoning_burn_stale" });
+      // SUN-LEFT-BEHIND-01 (L-066)
+      opts.push({ text: "Hold the margin. It can't be spent on one man.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;
     }
   },
