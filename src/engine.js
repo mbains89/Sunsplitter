@@ -844,9 +844,13 @@ function showScene(id, opts) {
   let rememberedLine = "";
   if (id === "wake" && wakeRemembersArmed) {
     const line = typeof shipRemembersWakeLine === "function" ? shipRemembersWakeLine() : "";
-    if (line) html += rememberedLineHtml(line);
     rememberedLine = line || "";
+  } else if (id !== "wake") {
+    // SUN-SHIP-ECHOES-01 (L-065): the same, at the places where the last finished run turned. A resume
+    // prints it again, like the rest of the screen.
+    rememberedLine = typeof shipRemembersEchoLine === "function" ? shipRemembersEchoLine(id) : "";
   }
+  if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
   document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
