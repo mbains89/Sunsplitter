@@ -417,6 +417,7 @@ function validImportedSnapshot(data) {
     course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
     course_marks: orderedPicks(COURSE_MARKS), course_seen: orderedPicks(COURSE_MARKS),
     tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], relay_sela: ["owed"],
+    lighter: ["signed", "shared", "emptied", "passed"], barge: ["vault", "seed", "plate", "boots", "passed"],
     // SUN-EVENT-ORDER-01 (L-067)
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),

@@ -25,8 +25,8 @@ const SOUND_SCENE_BEDS = {
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
-    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay`,
-  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela
+    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lighter_ward lighter_book`,
+  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift
     time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
     faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice
@@ -49,7 +49,7 @@ const SOUND_SCENE_BEDS = {
     jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read
     left_tomas
     left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light`,
+    turn_count turn_light stop_lighter`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
@@ -71,7 +71,7 @@ const SOUND_SCENE_BEDS = {
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
     landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose
-    turn_over`
+    turn_over stop_barge`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset

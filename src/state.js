@@ -71,7 +71,7 @@ function eventOrders(group) {
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
 // leaves by course_back. A run draws an order; the first two are offered after the first rescue, the next two
 // after the second. src/scenes-65.js holds the rest.
-const COURSE_MARKS = ["tender", "relay"];
+const COURSE_MARKS = ["tender", "relay", "lighter", "barge"];
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
 function drawnOrder(keys) {
@@ -142,6 +142,7 @@ function eventHandoff(id) {
 //   light the Commander went to first), course_leg ("first" | "second"; rescues behind the ship), course_seen
 //   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
 //   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
+//   src/scenes-75.js (L-066): lighter ("signed" | "shared" | "emptied" | "passed"), barge ("vault" | "seed" | "plate" | "boots" | "passed").
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
