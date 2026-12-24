@@ -46,7 +46,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (document.getElementById("ending-title").textContent) t.ended++;
       const seen = runBacklog.entries.filter(e => places.includes(e.s)).length;
       const slipping = !!(RUN_TERMS[terms] && Object.keys(RUN_TERMS[terms].slip).length);
-      if (new Set(runBacklog.entries.filter(e => places.includes(e.s)).map(e => e.s)).size !== seen) wrong.push(seed + " a place is visited twice");
+      if (new Set(runBacklog.entries.filter(e => places.includes(e.s)).map(e => e.s)).size !== seen) wrong.push(seed + " a place is visited twice: " + runBacklog.entries.filter(e => places.includes(e.s)).map(e => e.s).join(" "));
       if (RUN_TERMS[terms] && slips !== seen) wrong.push(terms + " " + seed + ": " + slips + " slips over " + seen + " places");
       t.slips += slips;
       for (const e of runBacklog.entries) {

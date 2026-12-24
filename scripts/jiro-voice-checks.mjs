@@ -54,9 +54,11 @@ function exerciseJiroVoice(fixtures, mode) {
           state.affinity.lena = 80; state.romance.lena = true; state.affinity.jiro = 0;
         }
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
-        rows.push([f, before, html(), scenes.final_choice.choices.map(c =>
+        // SUN-TURN-BACK-01 (L-066): the turn order is left out of the rows, so they still prove that nothing else moved.
+        const turnAt = scenes.final_choice.choices.findIndex(c => c.flag.final === "turn");
+        rows.push([f, before, html(), scenes.final_choice.choices.filter((c, i) => i !== turnAt).map(c =>
           ({ ...c, text: c.text.replace(phrase, ""),
-            next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().map(b => b.disabled),
+            next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().filter((b, i) => i !== turnAt).map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
         checkVoice();

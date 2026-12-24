@@ -68,7 +68,8 @@ const endings = new Set();
 // SUN-OUTSIDE-SHIFT-01: one more hub offer shifted it again; random/37005 reaches act3_lethal_lena_end and ends in Fracture.
 // SUN-CREW-SECRET-01: the draw in time_pass shifted it once more. 30 of the 40 random runs from 37001 reach a death aftermath; 37006 does, and ends in Fracture.
 // SUN-EVENT-ORDER-01: the drawn order of events shifted it again; random/37010 reaches act3_lethal_lena_end and ends in Fracture.
-for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["pragmatic", 37006], ["random", 37010]]) {
+// SUN-LEFT-BEHIND-01: the pragmatic player now refuses a rescue, so its second seed gave way to a second random one.
+for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["random", 37002], ["random", 37010]]) {
   const route = simulateRun(root, { policy, seed });
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });

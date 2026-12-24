@@ -22,7 +22,8 @@ const SHIP_MEMORY_ENDINGS = {
   "The Quiet Ship": "quiet_ship",
   "Still Burning": "still_burning",
   "Fracture": "fracture",
-  "The Long Dark": "long_dark"
+  "The Long Dark": "long_dark",
+  "The Way Back": "way_back" // SUN-TURN-BACK-01 (L-066)
 };
 const SHIP_MEMORY_ENDING_IDS = Object.values(SHIP_MEMORY_ENDINGS);
 const SHIP_MEMORY_CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "rourke"];
@@ -31,7 +32,7 @@ const SHIP_MEMORY_FORKS = {
   crisis: ["breath", "custody"],
   vault: ["future", "living", "split"],
   tether: ["slow", "hard"],
-  final: ["hold", "comfort", "transmission", "endure"]
+  final: ["hold", "comfort", "transmission", "endure", "turn"]
 };
 // The hard calls (D10): each person's opener and the scene that ends them. A redirected opener is
 // never rendered, so it never reaches the trail.
@@ -406,7 +407,8 @@ const SHIP_REMEMBERS_TITLE = {
   quiet_ship: "The observation blister has watched the last light go out before.",
   still_burning: "The ship has carried a crew that held together. It keeps no record of how.",
   fracture: "The hull remembers a crew that stopped moving as one.",
-  long_dark: "The Sunsplitter has pushed through the black before. One more day, then the next."
+  long_dark: "The Sunsplitter has pushed through the black before. One more day, then the next.",
+  way_back: "The ship has turned around before. It did not write down what it found."
 };
 // Tone screen: one line for any later run.
 const SHIP_REMEMBERS_TONE = "You have commanded this ship before. It will not go easier for that.";
@@ -421,7 +423,8 @@ const SHIP_REMEMBERS_WAKE = {
   quiet_ship: "You find yourself listening for the systems to fail one by one. For now, they run.",
   still_burning: "Something in you expects these people to hold. You have no grounds for it yet.",
   fracture: "Before anyone has spoken, you are listening for where this crew will split.",
-  long_dark: "Before you have even sat up, you are thinking about the next day, and the one after it."
+  long_dark: "Before you have even sat up, you are thinking about the next day, and the one after it.",
+  way_back: "You wake with your head turned aft, as if somebody had just said: there."
 };
 
 // The last ending's line from a table, or "" when no run has finished. Never throws into play.
@@ -471,7 +474,8 @@ const SHIP_ECHO_LOG = {
   quiet_ship: "\"Nobody left to hand the watch to. I have left a light on.\"",
   still_burning: "\"All present who could be. Carry on.\"",
   fracture: "\"They have stopped using each other's names.\"",
-  long_dark: "\"One more day. I have written this before.\""
+  long_dark: "\"One more day. I have written this before.\"",
+  way_back: "\"We went back to look. I have left the next page for whoever reads this.\""
 };
 const SHIP_ECHO_VAULT = {
   future: "Your hand already knows this switch. The last time, it chose the ones who had not been born, and you listened to the corridor afterwards.",
@@ -500,7 +504,8 @@ const SHIP_ECHO_FINAL = {
   hold: "The last time you stood here, you gave the ship a heading.",
   comfort: "The last time you stood here, you gave the ship no heading at all, and told them to be comfortable.",
   transmission: "The last time you stood here, you turned the ship around and spoke into the dark.",
-  endure: "The last time you stood here, you asked for one more day."
+  endure: "The last time you stood here, you asked for one more day.",
+  turn: "The last time you stood here, you took them back the way they had come."
 };
 const SHIP_ECHO_LOST = {
   intro_lena: ["lena", "For a second you are so glad to see her that you do not know what to do with your face. You cannot think why."],

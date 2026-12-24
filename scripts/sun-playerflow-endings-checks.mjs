@@ -13,7 +13,8 @@ const SETUPS = [
   { name: "Still Burning", apply: "state.survivors = 7; state.cohesion = 60; state.integrity = 40; state.leadership = 'together'; state.flags.final = 'hold'; state.flags.vault_sacrifice = 'split';" },
   { name: "Fracture", apply: "state.survivors = 6; state.cohesion = 12; state.leadership = 'watch'; state.flags.final = 'endure';" },
   { name: "The Long Dark", apply: "state.survivors = 6; state.cohesion = 36; state.integrity = 28; state.flags.final = 'endure'; state.flags.vault_sacrifice = 'split'; state.leadership = 'together';" },
-  { name: "The Yellow Circle", apply: "state.survivors = 7; state.cohesion = 55; state.flags.final = 'endure'; state.marks.sela = 'spoken'; state.flags.vault_sacrifice = 'living';" }
+  { name: "The Yellow Circle", apply: "state.survivors = 7; state.cohesion = 55; state.flags.final = 'endure'; state.marks.sela = 'spoken'; state.flags.vault_sacrifice = 'living';" },
+  { name: "The Way Back", apply: "state.survivors = 7; state.cohesion = 40; state.flags.final = 'turn';" }
 ];
 
 export function sunPlayerflowEndingsChecks() {

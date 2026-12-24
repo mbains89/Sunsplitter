@@ -5,7 +5,7 @@
 //     cinematic (pause) or ending markup; the board cannot open while a run, a cinematic or the
 //     ending screen is on screen; showing any in-run screen hides it, and the bars stay hidden
 //     while it is shown. The entries are hidden while the store holds no finished run.
-//  2. Seven ending tiles at every fill; dim tiles hold no text and no children; reached tiles in
+//  2. Eight ending tiles at every fill; dim tiles hold no text and no children; reached tiles in
 //     first-reached order, then the dim ones.
 //  3. A branch is named only after some run has taken it: every fork's labels, one branch at a
 //     time; a hard-call person no run has faced is never named.
@@ -38,13 +38,13 @@ const SEED = 47;
 
 const ENDINGS = {
   yellow_circle: "The Yellow Circle", landfall: "Landfall", living_ship: "The Living Ship", quiet_ship: "The Quiet Ship",
-  still_burning: "Still Burning", fracture: "Fracture", long_dark: "The Long Dark"
+  still_burning: "Still Burning", fracture: "Fracture", long_dark: "The Long Dark", way_back: "The Way Back"
 };
 const FORK_LABELS = {
   crisis: { breath: "The biofilm", custody: "The thermal-spine overload" },
   vault: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded" },
   tether: { slow: "The slow catch", hard: "The hard catch" },
-  final: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time" }
+  final: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time", turn: "Back to Earth" }
 };
 const LETHAL_FIRST = { lena: "Lena", tomas: "Tomas", elias: "Elias", mira: "Mira" };
 const LETHAL_OUTCOME = { lived: "came back", lost: "did not come back" };
@@ -77,12 +77,12 @@ function memory(fill) {
 function fullMemory() {
   return memory({
     runs: 40,
-    endings: { long_dark: 9, fracture: 7, quiet_ship: 6, still_burning: 6, living_ship: 5, landfall: 4, yellow_circle: 3 },
+    endings: { long_dark: 9, fracture: 7, quiet_ship: 6, still_burning: 6, living_ship: 5, landfall: 4, yellow_circle: 3, way_back: 2 },
     lost: { rourke: 40, lena: 12 },
     forks: {
       crisis: { breath: 20, custody: 20 }, vault: { future: 15, living: 15, split: 10 }, tether: { slow: 20, hard: 20 },
       lethal: { lena: { lived: 5, lost: 5 }, tomas: { lived: 3, lost: 3 }, elias: { lived: 4, lost: 4 }, mira: { lived: 2, lost: 2 } },
-      final: { hold: 10, comfort: 10, transmission: 10, endure: 10 }
+      final: { hold: 10, comfort: 10, transmission: 10, endure: 10, turn: 10 }
     },
     last: { ending: "yellow_circle", lost: ["rourke", "lena"],
       forks: { crisis: "custody", vault: "split", tether: "hard", lethal: { lena: "lost", tomas: "lived" }, final: "endure" } }
@@ -185,7 +185,7 @@ function openFromTitle(runtime, value) {
 
 function checkTiles(board, value, origin, where, errors) {
   const reached = Object.keys(value.endings);
-  if (board.endings.length !== 7) errors.push(`${where}: ${board.endings.length} ending tiles, not 7`);
+  if (board.endings.length !== 8) errors.push(`${where}: ${board.endings.length} ending tiles, not 8`);
   board.endings.forEach((tile, i) => {
     if (i < reached.length) {
       if (!tile.classes.includes("is-lit") || tile.title !== ENDINGS[reached[i]]) errors.push(`${where}: tile ${i} is not the lit "${ENDINGS[reached[i]]}" (${tile.title})`);
@@ -508,7 +508,7 @@ function realRunChecks(errors) {
   });
   if (result.length && result.filter(r => r.outcome === "ended").length) {
     const lastRun = result[result.length - 1];
-    if (lastRun.board && lastRun.board.endings.length !== 7) errors.push("real runs: board does not hold seven tiles");
+    if (lastRun.board && lastRun.board.endings.length !== 8) errors.push("real runs: board does not hold eight tiles");
   }
   return { ended, withDeaths, hardCalls, runs: result.length };
 }
@@ -570,7 +570,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     if (errors.length > 40) console.error(` - ... ${errors.length - 40} more`);
     process.exit(1);
   }
-  console.log(`PASS sun-playerflow-memory-board (absent from game/bars/cinematic/ending; ${boards} boards: 7 tiles, dim tiles empty, ` +
+  console.log(`PASS sun-playerflow-memory-board (absent from game/bars/cinematic/ending; ${boards} boards: 8 tiles, dim tiles empty, ` +
     `branches named only once taken, one marker per fork, This/Last run lit; Forget clears only ${KEY}; ` +
     `${real.ended}/${real.runs} seeded runs (${real.withDeaths} with deaths, ${real.hardCalls} with hard calls): ending and What Remains unchanged, no cause of death; ` +
     `Escape and focus return, confirm trap; browser: ${browser}; ${seconds}s)`);

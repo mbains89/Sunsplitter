@@ -641,7 +641,7 @@ Rules that bind every wave:
 1. **Text backlog (L-062).** A scrollable history of the run's scenes and choices, from the in-run Menu. Read-only; not a quest log.
 2. **Three save slots plus autosave (L-052).** Named slots on the title; slot 1 is the current save; legacy saves migrate without loss; export stays.
 3. **Gallery (L-054).** Plates unlock as they are seen, adult plates included; nothing unseen is shown.
-4. **Memory board (L-054).** After a run: the seven endings as silhouettes with the ones reached lit, and the five great forks (crisis path, vault, tether, the lethals, the final choice) showing the branch taken and a marker where something else was possible. No scene-level spoilers. Post-run only, so L-047 holds.
+4. **Memory board (L-054).** After a run: the eight endings as silhouettes with the ones reached lit, and the five great forks (crisis path, vault, tether, the lethals, the final choice) showing the branch taken and a marker where something else was possible. No scene-level spoilers. Post-run only, so L-047 holds.
 5. **The ship remembers (L-054).** On a later run, a handful of lines acknowledge earlier endings: the title, the tone screen, one line in the wake. Never inside an ending.
 6. **Reader settings.** Text size, line spacing and a dyslexia-friendly font, beside the existing high-contrast mode and the text-pace and cost-tag settings (L-058, L-059).
 
@@ -738,7 +738,7 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - **The map** opens from the Menu and shows the route since Earth, who came aboard where, and what was passed by. It is drawn from the run's own flags and names only what the player has seen. A mark that was never reached stays "Unknown contact". It is not a HUD (L-047): it is a page the player opens, and it holds no numbers.
 - **Which light first.** After the private hours, the player picks the green light astern or the fault in the attitude log. That puts either rescue first. The second one finds the first man aboard: Jiro can fly the annex in on half the water, and Tomas can argue the burn for Jiro.
 - **Fuel for one.** After each rescue the map offers two marks, described only by what a scope can see, with fuel for one, or the burn can go into easing the hull. Going somewhere starts what happens there.
-- **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. A hospital lighter and a sister ark's cargo section follow from the new-branches thread, and fill the second set of marks. Until then only the first rescue is followed by a choice of stops.
+- **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. SUN-COURSE-STOPS-01 adds two more in `src/scenes-75.js`: a hospital lighter with its beds counted down in paint on the side, and the cargo section of a twin of this ship, with fuel to bring back one crate. With four places, both rescues are followed by a choice of stops, and which pair comes first changes from run to run.
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
 

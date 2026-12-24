@@ -62,9 +62,11 @@ registerScenes({
           : `"Commander. Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw. I need to hear you say the rescued will not be treated as the cause."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
-        if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I have not stopped. The air is about to stop me."`;
+        if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night. Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. The air is about to stop me."`; // SUN-LEFT-BEHIND-01
+        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I have not stopped. The air is about to stop me."`;
       } else {
-        t += accusers
+        t += accusers && noLateArrivals() ? `The rumor is already moving. There are no late arrivals to point it at, so it is going round the rest of you by name. No one stands in front of it.` // SUN-LEFT-BEHIND-01
+          : accusers
           ? `The rumor is already moving: vent the late arrivals, save the filters. No one stands in front of it.`
           : `Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw, and no one is left to stand in front of it.`;
       }
@@ -86,7 +88,7 @@ registerScenes({
            `The crisis options still have to be prepped. None of them are clean.`];
       return [
         {
-          text: '"The rescued will not be treated as the cause. We find another way."',
+          text: noLateArrivals() ? '"Nobody aboard will be treated as the cause. We find another way."' : '"The rescued will not be treated as the cause. We find another way."',
           next,
           flag: { breath_word: "given" },
           reply: given

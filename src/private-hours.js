@@ -83,10 +83,11 @@ const PRIVATE_HOURS = {
   vess_item_two_logged: ["vess", "Item two"],
   cards_private: [() => state.flags.cards_private, "One more hand, for clothes"],
   drift_private: [() => driftPartner(), "Forty minutes without weight"],
-  landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"]
+  landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"],
+  turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"]
 };
 const PRIVATE_HOURS_PEOPLE = ["lena", "mira", "amara", "sela", "vess", "amara_tomas", "elias", "tomas", "jiro"];
-const PRIVATE_HOURS_ENDINGS = ["The Yellow Circle", "Landfall", "The Living Ship", "The Quiet Ship", "Still Burning", "Fracture", "The Long Dark"];
+const PRIVATE_HOURS_ENDINGS = ["The Yellow Circle", "Landfall", "The Living Ship", "The Quiet Ship", "Still Burning", "Fracture", "The Long Dark", "The Way Back"];
 
 let privateHoursSession = null;
 let privateHoursWriteFailed = false;

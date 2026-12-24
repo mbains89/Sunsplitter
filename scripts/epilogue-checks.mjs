@@ -119,7 +119,8 @@ export function epilogueChecks(runtime) {
         state.pursuit.amara = stage !== "early";
         state.flags.last_tx_spent = state.flags.vess_intimate;
         state.memories = ["Preserve this imported history."];
-        if (stage === "absent") { kill("vess", "saved death"); kill("tomas", "saved death"); }
+        // SUN-LEFT-BEHIND-01: Tomas dead and never recovered is a refused rescue now, so he dies here only once aboard.
+        if (stage === "absent") { kill("vess", "saved death"); if (recovered) kill("tomas", "saved death"); }
         display("debt_notice");
         const before = snapshot(), text = html(), saved = snapshotState();
         const next = recovered === 2 ? "act3_spine_next" : recovered === 1 ? "act3_reckoning_pattern" : "act2_tether_sighting";
