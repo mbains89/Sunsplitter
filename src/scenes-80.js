@@ -219,7 +219,7 @@ registerScenes({
     text: () => {
       const f = state.flags;
       if (livesTaken()) {
-        let t = `Elias is sitting on the floor outside medbay. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
+        let t = `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
 
 He doesn't get up. That is how you know something is wrong.
 
