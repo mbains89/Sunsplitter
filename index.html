@@ -454,6 +454,9 @@
       <div class="ending-text" id="what-remains-text"></div>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <div class="ending-text" id="what-remains-crew"></div>
+      <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
+      <img id="ending-card-preview" class="hidden" alt="" />
+      <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
       <p id="remains-report-chip" class="report-chip" role="status">Something wrong in this run? Copy a report to paste to whoever sent you the game</p>
       <button id="btn-report-remains" class="btn" type="button" onclick="copyProblemReport('remains-report-chip')" aria-describedby="remains-report-chip">Copy a problem report</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
@@ -616,6 +619,7 @@
 <script src="src/validate.js" data-crew-board-follow="src/crew-board-follow-clarity.js"></script>
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
+<script src="src/ending-card.js"></script>
 <script src="src/private-hours.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/audio.js"></script>

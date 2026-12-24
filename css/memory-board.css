@@ -173,3 +173,21 @@
 #btn-memory-board-remains {
   margin-bottom: 10px;
 }
+
+/* SUN-ENDING-CARD-01: the picture of the ending, on What Remains */
+#ending-card-preview {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: 0 auto 12px;
+  border: 1px solid var(--border);
+}
+
+#ending-card-preview.hidden {
+  display: none;
+}
+
+#btn-ending-card {
+  margin-bottom: 18px;
+}
