@@ -203,6 +203,7 @@ function buildYellowCircleText(vaultSac) {
   text += yellowCircleRouteLines();
   if (radioEndingLine()) text += `${radioEndingLine()}\n\n`; // SUN-NIGHT-RADIO-01, for the same reason
   if (courseEndingLine()) text += `${courseEndingLine()}\n\n`; // SUN-COURSE-MAP-01, for the same reason
+  if (stopsEndingLine()) text += `${stopsEndingLine()}\n\n`; // SUN-COURSE-STOPS-01, for the same reason
   if (secretEndingLine()) text += `${secretEndingLine()}\n\n`; // SUN-CREW-SECRET-01, for the same reason
   if (bookEndingLine()) text += `${bookEndingLine()}\n\n`; // SUN-THE-BOOK-01: this ending skips the footer
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
@@ -490,6 +491,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   if (title !== "The Quiet Ship" && fileEndingLine()) text += `\n\n${fileEndingLine()}`; // SUN-ELIAS-FILE-01 (L-066)
   if (title !== "The Quiet Ship" && dawnEndingLine()) text += `\n\n${dawnEndingLine()}`; // SUN-DAWNBREAK-01 (L-066)
   if (title !== "The Quiet Ship" && courseEndingLine()) text += `\n\n${courseEndingLine()}`; // SUN-COURSE-MAP-01 (L-068)
+  if (title !== "The Quiet Ship" && stopsEndingLine(title)) text += `\n\n${stopsEndingLine(title)}`; // SUN-COURSE-STOPS-01 (L-066)
   if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
   if (title !== "The Quiet Ship" && secretEndingLine()) text += `\n\n${secretEndingLine()}`; // SUN-CREW-SECRET-01 (L-067)
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;

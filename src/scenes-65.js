@@ -26,6 +26,16 @@ const COURSE_PLACES = {
     sight: `is no bigger than a stove, and blinks once a minute`,
     order: "Burn for the small one that blinks.", mark: "Small, blinking", name: "The mail buoy",
     note: () => ({ given: "Letters handed over", opened: "Letters read, then handed over", held: "One letter kept back", left: "Letters left aboard it" })[state.flags.relay]
+  },
+  lighter: {
+    sight: `is white, and has something painted down one side in red`,
+    order: "Burn for the white one.", mark: "White, red paint", name: "The hospital lighter",
+    note: () => ({ signed: "The book came home with you", shared: "Half left, and the lamp on", emptied: "Locker emptied", passed: "You didn't go in" })[state.flags.lighter]
+  },
+  barge: {
+    sight: `is gray, and cut off square at both ends, and comes up on the scope as you`,
+    order: "Burn for the gray one that comes up as you.", mark: "Gray, reads as you", name: "The twin's cargo section",
+    note: () => ({ vault: "Vault parts brought off", seed: "Seed and tins brought off", plate: "Hull plate brought off", boots: "One crate of small boots", passed: "You didn't go in" })[state.flags.barge]
   }
 };
 
@@ -158,7 +168,7 @@ function courseStations() {
     const place = COURSE_RESCUES[key], name = crew[place.who].first;
     if (isRecovered(place.who)) past.push({ kind: "reached", label: place.name, note: `${name} came aboard` });
     else if (state.dead.includes(place.who)) past.push({ kind: "missed", label: place.name, note: `${name} was left behind` });
-    else if (f.course) ahead.push({ kind: "light", label: i === done && !/^(course|stop|tender|relay)_/.test(state.scene) ? place.name : place.mark, astern: key === "annex" });
+    else if (f.course) ahead.push({ kind: "light", label: i === done && !/^(course|stop|tender|relay|lighter|barge)_/.test(state.scene) ? place.name : place.mark, astern: key === "annex" });
     else if (state.scene === "course_men") ahead.push({ kind: "light", label: place.mark, side: true, astern: key === "annex" });
     if (i < done) for (const mark of courseOffers(legs[i])) {
       const at = COURSE_PLACES[mark];
