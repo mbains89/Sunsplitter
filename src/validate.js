@@ -869,11 +869,13 @@ function handleModalDialogKeydown(event) {
 function readCommanderCreateDraft() {
   const callsignEl = document.getElementById("commander-callsign");
   const oathEl = document.getElementById("commander-oath");
+  const termsEl = document.getElementById("commander-terms");
   const sealEl = document.querySelector('input[name="commander-seal"]:checked');
   return {
     commanderCallsign: callsignEl && callsignEl.value ? String(callsignEl.value).slice(0, 32) : "Ash",
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
-    commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing."
+    commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
+    terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : ""
   };
 }
 function applyCommanderTokens(tokens) {
@@ -909,6 +911,7 @@ function commitNewRunWithCommander() {
   const started = beginFreshCampaign({ persist: true, slot });
   if (!started) return false;
   applyCommanderTokens(draft);
+  if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
   if (typeof persistSave === "function") persistSave({ silent: true, slot });
   const line = document.getElementById("intro-line-3");
   if (line && draft.commanderCallsign && line.setAttribute) {
