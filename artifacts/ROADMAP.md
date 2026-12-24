@@ -164,7 +164,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The setting is per-browser presentation, not save state.
 - Autosave/Continue discloses enough metadata to earn trust without exposing hidden consequence state.
 - Saves remain local and account-free through 1.0. Cloud saves are out. **L-052 (2026-11-05):** three named local slots plus the existing export; the current single slot becomes slot 1 and legacy saves migrate without loss.
-- **L-054 (2026-11-05), cross-run memory:** the ship may carry a small, named set of facts between runs (endings reached, crew lost, plates seen, the memory board, the great forks taken) in its own state namespace. Cross-run facts never change a scene's outcome; a second run is never easier because of a first. They surface only on the title, tone and wake screens, the post-run memory board and the gallery, never inside an ending. **L-055:** once a run has ended, the title may offer a start from Act 2 or Act 3 using that run's own state at the act boundary; it grants nothing a fresh run could not reach.
+- **L-054 (2026-11-05), cross-run memory:** the ship may carry a small, named set of facts between runs (endings reached, crew lost, plates seen, the memory board, the great forks taken) in its own state namespace. Cross-run facts never change a scene's outcome; a second run is never easier because of a first. They surface only on the title, tone and wake screens, the post-run memory board and the gallery, and as one line at a few named places in a later run (L-065, 2026-12-24), never inside an ending. **L-055:** once a run has ended, the title may offer a start from Act 2 or Act 3 using that run's own state at the act boundary; it grants nothing a fresh run could not reach.
 
 ### Art and presentation
 
@@ -698,6 +698,8 @@ A question for Manraj, because it changes the core design (L-046): shuffling the
 Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other cool things can we do with the game?" Claude chose these, for Manraj to reverse.
 
 1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
+2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
+3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
 
 ### Additions, 2026-12-24 (L-066): new branches
 
@@ -708,6 +710,16 @@ Branches leave from one existing choice and come back at one existing scene, eac
 3. **Aboard Dawnbreak.** With Vess, before her ship is cut loose.
 4. **Leaving someone behind.** A rescue can be refused.
 5. **Turning back for Earth.** An eighth ending.
+
+### The crew secret, 2026-12-24 (L-067)
+
+Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
+
+- The holder is one of the five people who are always aboard: Lena, Elias, Mira, Amara or Sela. They are drawn once a run, in `time_pass`, from whoever is alive, and the person who had it last run is passed over. Tomas, Jiro and Vess never hold it, because a run may never bring them aboard.
+- What the player sees first is the same every time: forty minutes missing from the power log. Which trunk it leaves by and what the breaker closet was left like fit one person between them. The player may ask one person, wait to see who comes, or leave it. Asking the wrong person costs that person's trust, and there is one guess.
+- Every run learns the truth once. A holder nobody asked owns up after the annex is brought in. A holder who has died is found out by what they left behind, and is never heard or pictured.
+- Then the player keeps it, tells the crew, or puts a stop to it. Each answer has its own small cost, its own reply, and a line in the endings and What Remains. None is graded.
+- Each secret is true only in the run that draws it. No other run asserts or denies it.
 
 ### 0.41 — External Review Pilot (was 0.37)
 

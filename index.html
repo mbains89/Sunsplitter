@@ -305,6 +305,15 @@
               <option value="Hold the ship until the work is done.">Hold the ship until the work is done.</option>
             </select>
           </label>
+          <label class="commander-field">How it starts <span class="commander-opt">(optional)</span>
+            <select id="commander-terms" aria-label="How it starts">
+              <option value="" selected>The usual way</option>
+              <option value="hull">Failing hull: it starts weak and keeps slipping</option>
+              <option value="stores">Short stores: little food, and less as you go</option>
+              <option value="all">Nobody else dies: you promise the whole crew</option>
+              <option value="every">All three at once</option>
+            </select>
+          </label>
           <div role="group" aria-label="Commander creation actions">
             <button id="commander-create-cancel" class="btn" type="button" onclick="cancelCommanderCreate()">Cancel</button>
             <button id="commander-create-ok" class="btn btn-primary" type="button" onclick="confirmCommanderCreate()">Begin run</button>
@@ -583,6 +592,7 @@
 <script src="src/scenes-61.js"></script>
 <script src="src/scenes-62.js"></script>
 <script src="src/scenes-63.js"></script>
+<script src="src/scenes-64.js"></script>
 <script src="src/scenes-70.js"></script>
 <script src="src/scenes-71.js"></script>
 <script src="src/scenes-72.js"></script>

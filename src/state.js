@@ -47,9 +47,15 @@ const VERSION = "0.36";
 // given to after the briefing. Read by the shared meal, offshift_amara, the closing image and What Remains.
 // SUN-CREW-ARCS-01 (L-064), src/scenes-63.js: jiro_gap ("marked" | "kept" | "watch") and vess_bunk ("granted" | "carried" |
 //   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
+// SUN-RUN-TERMS-01 (L-065), how a run starts, chosen in the Commander panel: terms ("hull" | "stores" | "all" | "every";
+//   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
+// SUN-CREW-SECRET-01 (L-067), src/scenes-64.js: secret (the crew key of whoever is hiding something; drawn in time_pass),
+//   secret_was (who it was last run, so the draw passes them over), secret_how ("left" | "asked" | "wrong" | "caught" |
+//   "came" | "found"), secret_asked (who you asked), secret_end ("kept" | "told" | "ended"). Read by that scene group,
+//   the stock-taking, the endings and What Remains.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -365,7 +371,100 @@ function kill(key, cause) {
     state.dead.push(key);
     state.survivors = Math.max(0, state.survivors - 1);
     if (cause) state.deathCause[key] = cause;
+    runTermsDeath(key); // SUN-RUN-TERMS-01
   }
+}
+
+// ─── SUN-RUN-TERMS-01 (L-065): how a run starts, chosen in the Commander panel ───
+// Four harder starts for a player who wants one. The usual run is untouched: with no terms, nothing
+// here does anything. "hull" and "stores" start lower and lose a little more at ten places that every
+// route passes, each with its own line, so a drop is never silent. "all" is a promise made to the
+// crew: they pull together for it, and take the first death after it harder. "every" is all three.
+// Nothing is graded; What Remains says what was started with and what came of it.
+const RUN_TERMS = {
+  hull: { start: { integrity: 46 }, slip: { integrity: -6 } },
+  stores: { start: { supplies: 46 }, slip: { supplies: -4 } },
+  all: { start: {}, slip: {}, promise: true },
+  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -5, supplies: -4 }, promise: true }
+};
+const RUN_TERMS_PROMISE = { made: 6, broken: -12 };
+const RUN_TERMS_HULL = {
+  time_pass: "Somewhere aft, a seam has opened by the width of a fingernail. Somebody has chalked it and put the date beside it. There is already a column of dates.",
+  past_leak: "The leak has moved. It does that now. The patch is where it was, doing its job on a piece of hull that no longer needs it.",
+  vault_voice: "The frames tick as they cool. They never used to.",
+  act2_tether_sighting: "The hull number on the board is lower than it was at breakfast. Nothing has hit you.",
+  act3_reckoning_pattern: "Two more frames have gone soft along the spine. The doors there have to be lifted a little before they will close.",
+  act3_vault_face: "You can hear the hull from down here. It sounds like somebody shifting their weight.",
+  vess_boarding: "The ring takes the new load, and loses a weld doing it.",
+  tomas_break: "The chalk marks on Deck 3 have met in the middle. Somebody has started again in a second color.",
+  aftermath_seal: "The outer skin flexes when you put a hand on it.",
+  offshift_open: "The hull lets go of one more plate, quietly, as if it did not want to interrupt."
+};
+const RUN_TERMS_STORES = {
+  time_pass: "The count is short again. The breach spoiled half of every crate, and the only way to learn which half is to open it.",
+  past_leak: "Another seal has gone in the dry store. What was behind it is gray now, and it comes off the list.",
+  vault_voice: "The bowls are smaller than they were. Nobody has said so.",
+  act2_tether_sighting: "The ration board has been wiped and written out again, with a smaller number at the bottom.",
+  act3_reckoning_pattern: "You have stopped being hungry at mealtimes. You are a little hungry the rest of the time instead.",
+  act3_vault_face: "A crate that was marked full is not. It was packed that way on Earth, by somebody in a hurry.",
+  vess_boarding: "One more bowl comes down off the shelf. The pot stays the same size.",
+  tomas_break: "The last of the salt went at breakfast. There was a short silence for it.",
+  aftermath_seal: "The shelves have been taken out of the dry store and put to other work. They were not holding anything.",
+  offshift_open: "The galley light went off early. There was nothing left to do in there."
+};
+let runTermsBreaking = false;
+
+function runTerms() {
+  return RUN_TERMS[state.flags.terms] || null;
+}
+
+function applyRunTerms(key) {
+  if (!Object.prototype.hasOwnProperty.call(RUN_TERMS, key)) return false;
+  state.flags.terms = key;
+  runTermsBreaking = false;
+  Object.assign(state, RUN_TERMS[key].start);
+  if (RUN_TERMS[key].promise) state.cohesion += RUN_TERMS_PROMISE.made;
+  return true;
+}
+
+function runTermsSlip(id) {
+  const terms = runTerms();
+  if (terms && Object.prototype.hasOwnProperty.call(RUN_TERMS_HULL, id)) updateStats(terms.slip);
+}
+
+function runTermsDeath(key) {
+  const terms = runTerms();
+  if (!terms || !terms.promise || key === "rourke" || state.flags.terms_broken) return;
+  state.flags.terms_broken = key;
+  runTermsBreaking = true;
+  updateStats({ cohesion: RUN_TERMS_PROMISE.broken });
+}
+
+// The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.
+function runTermsText(id, raw) {
+  const terms = runTerms();
+  if (!terms) return raw;
+  const lines = [String(raw)];
+  const slip = [];
+  if (terms.slip.integrity && RUN_TERMS_HULL[id]) slip.push(RUN_TERMS_HULL[id]);
+  if (terms.slip.supplies && RUN_TERMS_STORES[id]) slip.push(RUN_TERMS_STORES[id]);
+  if (slip.length) lines.push(slip.join(" "));
+  if (runTermsBreaking) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
+  runTermsBreaking = false;
+  return lines.join("\n\n");
+}
+
+// What Remains: one line on how the run started and what came of it.
+function whatRemainsTermsFact() {
+  const terms = runTerms();
+  if (!terms) return "";
+  const parts = [];
+  if (terms.slip.integrity) parts.push("You took the ship on with a hull that was already failing, and it never stopped.");
+  if (terms.slip.supplies) parts.push("You started with three weeks of food, and the count kept coming up short.");
+  if (terms.promise) parts.push(state.flags.terms_broken
+    ? `You ordered that nobody else would die. ${crew[state.flags.terms_broken].first} was the first.`
+    : "You ordered that nobody else would die, and nobody did.");
+  return parts.join(" ");
 }
 
 function addAffinity(who, amount) {
@@ -919,6 +1018,8 @@ function whatRemainsFacts() {
     split: "The recorded orders remained split between Future and Living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
+  const terms = whatRemainsTermsFact();
+  if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
   if (crisis) facts.push(crisis);
@@ -977,6 +1078,7 @@ function crewEpilogues() {
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    p += secretRemainsLine("lena");
     p += lastHour("lena", "hers");
     out.push(p);
   }
@@ -1001,6 +1103,7 @@ function crewEpilogues() {
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
     if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
     out.push(p);
   }
@@ -1028,6 +1131,7 @@ function crewEpilogues() {
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    p += secretRemainsLine("mira");
     p += lastHour("mira", "hers");
     out.push(p);
   }
@@ -1078,6 +1182,7 @@ function crewEpilogues() {
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    p += secretRemainsLine("amara");
     p += lastHour("amara", "hers");
     out.push(p);
   }
@@ -1133,6 +1238,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += secretRemainsLine("sela");
     p += lastHour("sela", "hers");
     out.push(p);
   }
