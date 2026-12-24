@@ -420,6 +420,9 @@ function validImportedSnapshot(data) {
     lighter: ["signed", "shared", "emptied", "passed"], barge: ["vault", "seed", "plate", "boots", "passed"],
     suite: ["bath", "bar", "night", "stripped"], suite_with: Object.keys(SUITE_NIGHTS), sail: ["told", "won", "asked", "silent"], // SUN-MORE-PLACES-01
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"],
+    // SUN-RESCUE-TROUBLE-01 (L-067)
+    ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
+      [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
