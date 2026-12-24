@@ -188,6 +188,7 @@
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela", "lighter", "barge",
+      "course_was", "suite", "suite_with", "sail", "customs", "knock",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
       "dawn_box", "dawn_door", "dawn_end",

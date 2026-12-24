@@ -83,6 +83,7 @@ const PRIVATE_HOURS = {
   vess_item_two_logged: ["vess", "Item two"],
   cards_private: [() => state.flags.cards_private, "One more hand, for clothes"],
   drift_private: [() => driftPartner(), "Forty minutes without weight"],
+  suite_night: [() => state.flags.suite_with, "The round bed"],
   landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"],
   turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"]
 };
