@@ -70,7 +70,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (/undefined|\\[object/.test(after)) errors.push("broken text at the end, seed " + seed);
   }
   start({ recovered: ["tomas", "jiro", "vess"] }); state.crisisPath = "breath"; state.flags.junctionChoice = "none"; r.none = scenes.faction_split.text + scenes.vess_signal.text() + leftStandingLine();
-  start(); ["tomas", "jiro", "vess"].forEach(leaveBehind); r.all = leftStandingLine(); r.rumor = [scenes.breath_onset.text(), scenes.breath_onset.choices[0].text, scenes.act3_vault_face.text()].join(" ");
+  start(); ["tomas", "jiro", "vess"].forEach(who => kill(who, LEFT_CAUSE[who])); r.all = leftStandingLine(); r.rumor = [scenes.breath_onset.text(), scenes.breath_onset.choices[0].text, scenes.act3_vault_face.text()].join(" ");
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 15), walks: Object.fromEntries(Object.entries(walks).map(([k, v]) => [k, [v.rescued, Object.keys(v).length - 1]])) });
 })())`, 300_000));
 

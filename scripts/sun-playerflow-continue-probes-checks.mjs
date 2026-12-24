@@ -66,7 +66,7 @@ const endings = new Set();
 // SUN-CREW-FRICTION-01: random/37001 stopped reaching a death aftermath once the pair scenes joined the
 // hub (its random stream shifted); random/37006 walks the Lena–Tomas pair, reached act3_lethal_tomas_end and ended in Fracture.
 // SUN-OUTSIDE-SHIFT-01: one more hub offer shifted it again; random/37005 reaches act3_lethal_lena_end and ends in Fracture.
-for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["pragmatic", 37006], ["random", 37005]]) {
+for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["random", 37002], ["random", 37005]]) {
   const route = simulateRun(root, { policy, seed });
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });
