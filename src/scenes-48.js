@@ -34,7 +34,7 @@ registerScenes({
       if (eligLena())  t += `The medbay channel clicks once. Lena, verdict first, as always: "Medbay. One hour. Bring nothing. That is the entire prescription."\n\n`;
       if (eligElias()) t += `Two knocks at your hatch, spaced like a countdown. You know whose knock keeps its own clock.\n\n`;
       if (eligMira())  t += `A message with a timestamp: "Deck two, junction seventeen. Nine minutes of your time. I've timed it."\n\n`;
-      if (eligTomas() && !state.flags.trays_dead) t += `From the grow deck: "The trays smell like rain tonight. Come eat something that grew."\n\n`;
+      if (eligTomas() && !state.flags.trays_dead) t += `Tomas, from the grow deck: "The trays smell like rain tonight. Come eat something that grew."\n\n`;
       if (eligTomas() && state.flags.trays_dead) t += `From the grow deck: "The paste is still the enemy. Come lose to it in company for once."\n\n`;
       if (eligAmara()) t += `No message from hydroponics. Just the light left on past cycle, the way she leaves it.\n\n`;
       if (eligJiro())  t += `From observation: "I have numbers that should be heard sitting down."\n\n`;

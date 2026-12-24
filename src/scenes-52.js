@@ -403,7 +403,7 @@ registerScenes({
       let t = "";
       if (!state.flags.trays_dead) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
-        t += `The first grown meal. Bowls that steam. Tomas serves everyone, then sets one portion on the soil bed, names attached`;
+        t += `The first grown meal. Bowls that steam. Tomas serves everyone, then sets one portion on the soil bed${deadNames.length ? `, names attached` : ``}`;
         if (deadNames.length) t += ` — ${deadNames.join(", ")}`;
         t += ` — "One for the soil. It's owed," and that's the whole ceremony.\n\n`;
       } else {

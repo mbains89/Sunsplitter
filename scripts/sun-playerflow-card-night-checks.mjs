@@ -86,7 +86,10 @@ for (const h of hands) {
   assert.equal(h.image, `images/${h.who}.jpg`, at); assert.ok(existsSync(resolve(ROOT, h.image)), `${at}: plate`);
   assert.equal(h.buttons.length, 3, `${at}: call, fold and one repeat`);
   assert.equal(h.againButtons.length, 2, `${at}: the repeat is spent`);
-  assert.ok(h.again.length > h.text.length + 20, `${at}: the repeat says something`);
+  // The repeat leaves out the deal (SUN-WHOLE-RUN-01). It keeps the claim to compare against, and then says something new.
+  const [claim, answer = ""] = h.again.split("You ask to hear that again."), said = answer.split("Yours are still")[0];
+  assert.ok(claim.trim().length > 20 && h.text.includes(claim.trim()), `${at}: the repeat keeps the claim`);
+  assert.ok(said.trim().length > 10 && !h.text.includes(said.trim()), `${at}: the repeat says something`);
   assert.equal(h.resumed, h.again, `${at}: Continue shows the same hand`);
   assert.equal(h.resumedVs, `${h.who}_${h.deal}`, at);
   if (HABITS[h.who]) assert.equal(HABITS[h.who].test(h.text), h.deal === "bluff", `${at}: the tell`);
