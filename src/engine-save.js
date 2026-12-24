@@ -413,6 +413,9 @@ function validImportedSnapshot(data) {
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
     // SUN-RUN-TERMS-01 (L-065)
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS,
+    // SUN-EVENT-ORDER-01 (L-067)
+    act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
+    calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-CREW-SECRET-01 (L-067)
     secret: SECRET_HOLDERS, secret_was: SECRET_HOLDERS, secret_asked: SECRET_HOLDERS,
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
