@@ -699,6 +699,7 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 
 1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
 2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
+3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
 
 ### 0.41 — External Review Pilot (was 0.37)
 

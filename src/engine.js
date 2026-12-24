@@ -803,6 +803,7 @@ function showScene(id, opts) {
       return;
     }
   }
+  if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
@@ -837,6 +838,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
+  raw = runTermsText(id, raw); // SUN-RUN-TERMS-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
