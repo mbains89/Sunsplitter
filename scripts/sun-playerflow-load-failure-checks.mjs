@@ -16,6 +16,14 @@ const watcher = html.indexOf("watchGameFiles");
 assert.ok(watcher > 0, "the watcher is in index.html");
 assert.ok(watcher < html.indexOf('rel="stylesheet"') && watcher < html.indexOf("<script src="), "it comes before every file it watches");
 
+// Cut in the middle of a function's head, past the halfway mark. Exactly half can land in a comment between two
+// functions, and that half still parses: the watcher can't see such a cut, and doesn't claim to.
+function cutInside(body) {
+  const at = body.indexOf("\nfunction ", Math.floor(body.length / 2));
+  assert.ok(at > 0, "there is a function past the halfway mark");
+  return body.subarray(0, body.indexOf("(", at) + 1);
+}
+
 async function loadChromium() {
   try {
     if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) return (await import(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href)).chromium;
@@ -36,7 +44,7 @@ if (!chromium) {
     if (fault && fault.path === path && fault.how === "502") return response.writeHead(502).end("bad gateway");
     let body;
     try { if (!file.startsWith(ROOT + sep)) throw new Error("outside"); body = readFileSync(file); } catch { return response.writeHead(404).end(); }
-    if (fault && fault.path === path && fault.how === "cut") body = body.subarray(0, Math.floor(body.length / 2));
+    if (fault && fault.path === path && fault.how === "cut") body = cutInside(body);
     response.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream", "cache-control": "no-store" }).end(body);
   });
   await new Promise(done => server.listen(0, "127.0.0.1", done));

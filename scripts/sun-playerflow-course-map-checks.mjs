@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
 
 const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
-const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
+const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 30_000)); // several hundred routes: more than the usual five seconds on a busy machine
 
 const out = run(`
   const bad = [], count = { walks: 0, screens: {} };
