@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-24`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-ENDING-CARD-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-READ-RUN-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -195,7 +195,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 678 | SUN-CREW-LIVES-01 | **L-069.** The crew have lives of their own (`src/scenes-80.js`, six scenes and a redirect). Lena and Elias get together, or he mends her coat and says nothing when the Commander is with her; split them up and he saves her without an order. After some deaths, one of the crew refuses to work with whoever they blame. Sela and Vess read Dawnbreak's dead aloud. Later calls, the endings and What Remains remember it. New runs only; existing plates. |
 | 680 | SUN-PACKS-ROUTE-01 | When Elias takes the sterile packs for Lena, the run no longer skips the course map. Before this, 117 of 480 random runs played that moment, and every one of them lost a stop on the map; 62 also lost the whole rescue of Tomas. The second time the map asks, the crew say something new, and one line in the spine corridor reads more cleanly. |
 | 681 | SUN-WHOLE-RUN-01 | Found by reading whole runs with everything in. The two work routes before the vault are rewritten where they were thinnest: the open quarrel is now about one thing you can see (a lock on the parts cage, a form nobody signed, a tray with nine named shoots) and each side answers, and the cold ring, the vault board and the sealed section have people in them. Same choices, prices and flags. Also: the private hours end once, instead of starting over when every door has been tried; asking to hear a card player again no longer deals the hand again; Tomas signs his invitation. Story calls 82 to 84 in the 2026-12-24 decisions file. |
-| this PR | SUN-ENDING-CARD-01 | A picture of your ending, to keep or to send. What Remains has a button that draws it on the device: the ending's art and name, the Commander, the last words of the ending, and who is aboard or lost. The second tap opens the phone's share sheet, or downloads it. Nothing is sent by the game, and it reads the run without changing it. New file `src/ending-card.js`; checked in both engines for all eight endings. It adds no screen to a run. Call 85 in the 2026-12-24 decisions file. |
+| 683 | SUN-ENDING-CARD-01 | A picture of your ending, to keep or to send. What Remains has a button that draws it on the device: the ending's art and name, the Commander, the last words of the ending, and who is aboard or lost. The second tap opens the phone's share sheet, or downloads it. Nothing is sent by the game, and it reads the run without changing it. New file `src/ending-card.js`; checked in both engines for all eight endings. It adds no screen to a run. Call 85 in the 2026-12-24 decisions file. |
+| this PR | SUN-READ-RUN-01 | Read the finished run back, from its first screen to its ending. What Remains opens it; it prints the run's own backlog and then the ending, on a page of its own (`src/run-log.js`). It keeps nothing new and goes with the save, and it is not offered inside a run or when no screens were kept. Checked over whole runs in both engines. Call 86 in the 2026-12-24 decisions file. |
 
 ## Open
 

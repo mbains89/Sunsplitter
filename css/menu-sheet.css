@@ -165,23 +165,40 @@
   margin-bottom: 14px;
 }
 
-#backlog-list {
+.backlog-list {
   list-style: none;
   margin: 0;
   padding: 0;
   overflow-wrap: break-word;
 }
 
-#backlog-list li + li {
+.backlog-list li + li {
   margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
-#backlog-list .backlog-order {
+.backlog-list .backlog-order {
   padding-left: 12px;
   border-left: 3px solid #f2c14e;
   color: #e0e0e0;
+}
+
+/* SUN-READ-RUN-01: the same list on its own screen, after an ending. */
+#run-log-screen {
+  width: 100%;
+  max-width: 34rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 16px 0 calc(16px + var(--safe-bottom, 0px));
+}
+
+#run-log-list {
+  margin: 20px 0;
+}
+
+#btn-run-log {
+  margin-bottom: 18px;
 }
 
 .backlog-order-label {
