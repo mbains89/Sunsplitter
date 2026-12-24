@@ -414,7 +414,7 @@ registerScenes({
         t += `\n\n`;
       }
       if (isAlive("lena"))  t += `Lena doses herself on the exact schedule, mid-meal, not mid-task, and tells the table: "Eat slower. You all metabolize like you're being chased."\n\n`;
-      if (isAlive("elias")) t += `Elias eats standing where he can see the hatch. He takes seconds. From him that's a toast.\n\n`;
+      if (isAlive("elias")) t += `Elias eats standing where he can see the hatch. He takes seconds. From him that's a toast.\n\n${livesMealLine()}`;
       if (isAlive("mira"))  t += `Mira: "Nutrient density up forty percent on the paste. Flavor: present. That's a measurement, not praise." She has thirds.\n\n`;
       if (isAlive("jiro"))  t += `Jiro: "${state.flags.trays_dead ? "Nothing on this ship has had a season since the breach." : "First thing with a season in it since the breach."} Logging it."\n\n`;
       if (isAlive("amara")) t += `Amara watches who passes dishes to whom, and pours for the one who poured for no one.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;

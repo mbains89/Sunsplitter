@@ -129,6 +129,12 @@ function eventHandoff(id) {
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
+// SUN-CREW-LIVES-01 (L-068), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
+//   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
+//   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
+//   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
+//   (the scene a moment is standing in front of, cleared by lives_back). Read by that group, time_pass, the Lena and
+//   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -1146,6 +1152,7 @@ function crewEpilogues() {
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena");
     p += lastHour("lena", "hers");
     out.push(p);
@@ -1171,6 +1178,7 @@ function crewEpilogues() {
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
     if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
     out.push(p);
@@ -1199,6 +1207,7 @@ function crewEpilogues() {
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("mira");
     p += lastHour("mira", "hers");
     out.push(p);
@@ -1228,6 +1237,7 @@ function crewEpilogues() {
     if (f.pair_triage === "count") p += ` Rourke went into his count by name.`;
     else if (f.pair_seal === "names") p += ` The Deck 4 feedstock went on his slate under names.`;
     else if (f.pair_grudge) p += ` He and Jiro settled the aft-trunk account without an apology.`;
+    p += livesRemainsLine("tomas"); // SUN-CREW-LIVES-01
     p += lastHour("tomas", "his");
     out.push(p);
   }
@@ -1327,6 +1337,7 @@ function crewEpilogues() {
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
+    p += livesRemainsLine("vess"); // SUN-CREW-LIVES-01
     p += lastHour("vess", "hers");
     out.push(p);
   }
@@ -1338,6 +1349,7 @@ function romanceOpen(who) {
   // Default-offer gate: held-only and declined both complete the first offer.
   if (!who || !ROMANCEABLE.includes(who)) return false;
   if (who === "amara" && state.romance.amara_tomas) return false;
+  if (who === "lena" && livesLove()) return false; // SUN-CREW-LIVES-01: she is with Elias
   return isAlive(who) && !state.romance[who] && !hasMark(who, "declined") && !hasMark(who, "held_only") && state.promises[who] !== "broken";
 }
 

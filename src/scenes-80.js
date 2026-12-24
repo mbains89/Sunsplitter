@@ -1,0 +1,433 @@
+// Sunsplitter — scenes-80.js
+// SUN-CREW-LIVES-01 (L-068): the crew have lives of their own, and your orders shape them.
+// Strict scene shape only: text | choices | onEnter | image
+
+// ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
+// SCENE_IDS: lamp_on, packs_gone, refuse_ring, refuse_line, refuse_door, names_up, lives_back
+// SPINE: none of these has a fixed place. livesHandoff(id), called by showScene after eventHandoff, looks at the
+//   scene a run is walking into, and when a moment is due it plays first. The scene it stood in front of waits in
+//   flags.lives_next, and lives_back sends the run on to it. No other scene's exits change.
+//   lamp_on       leaving debt_notice                   Lena and Elias
+//   packs_gone    instead of act3_lethal_lena_clock     Elias, for Lena, against an order
+//   refuse_*      before arc_future_2 / arc_living_2 / vess_signal / faction_split    one refusal a run
+//   names_up      before faction_split, after the crisis    Sela and Vess
+// PRECONDITIONS: a run started since SUN-EVENT-ORDER-01 (older saves are untouched) and LIVES_BEATS below.
+// STATE WRITES: flags lamp, packs, refusal, refusal_end, names_up, lives_next; declared integrity, cohesion and
+//   supplies; trust, affinity and one lean; elias_power when his keys are taken; packs_gone clears dying.lena, as
+//   act3_lethal_lena_sterile does, and costs the same eight supplies.
+// DEATH EXPOSURE: none.
+// DEAD SPEECH/APPEARANCE: LIVES_BEATS names the cast of each moment and every scene redirects without it; anyone
+//   else is read from isAlive.
+// CANON: Elias's guard over Mira stays what it was: one-sided, and not a romance. Dawnbreak's dead are never counted.
+// IMAGE: REUSE offshift_lena.jpg, quiet_elias.jpg, elias.jpg, mira.jpg, tomas.jpg, lena.jpg, sela_ritual.jpg.
+//   Wanted: Elias asleep on the second cot with his boots beside it; tape across the engineering deck; Sela and
+//   Vess painting circles along the spine.
+// ═════════════════════════════════════════════════════════════════
+
+// A crew member's own moment: who it needs, and when it is due in front of scene `id`.
+const LIVES_BEATS = {
+  lamp_on: { cast: ["lena", "elias"], due: () => state.scene === "debt_notice" && !state.flags.lamp },
+  packs_gone: { cast: ["lena", "elias"], back: "act3_vault_face", due: id => id === "act3_lethal_lena_clock" && state.flags.lamp === "apart" &&
+    !state.flags.packs && !!(state.dying && state.dying.lena) && state.supplies >= 8 &&
+    !(state.crisisPath == null && state.promises.lena === "made" && ["jiro", "vess"].some(isAlive)) },
+  refuse_ring: { cast: ["mira", "elias"], due: id => ["arc_future_2", "arc_living_2"].includes(id) && !state.flags.refusal &&
+    state.flags.crisis === "vent" },
+  refuse_line: { cast: ["tomas", "lena"], due: id => id === "vess_signal" && !state.flags.refusal &&
+    state.promises.lena === "broken" && state.flags.prom_line_other === "jiro" && state.dead.includes("jiro") },
+  refuse_door: { cast: ["lena", "mira"], due: id => id === "faction_split" && state.crisisPath == null && !state.flags.refusal &&
+    livesLove() && state.deathCause.elias === "held the line" },
+  names_up: { cast: ["sela", "vess"], due: id => id === "faction_split" && state.crisisPath != null && !state.flags.names_up &&
+    !state.flags.junctionChoice }
+};
+
+// Lena and Elias are together, if she never shared a bed or a night's company with the Commander.
+function livesLove() { return ["left", "watch", "apart"].includes(state.flags.lamp); }
+function livesJealous() { return ["asked", "carried", "told"].includes(state.flags.lamp); }
+function livesCast(beat) { return LIVES_BEATS[beat].cast.every(isAlive); }
+
+// Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
+function livesHandoff(id) {
+  if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
+  const beat = Object.keys(LIVES_BEATS).find(key => livesCast(key) && LIVES_BEATS[key].due(id));
+  if (!beat) return id;
+  state.flags.lives_next = LIVES_BEATS[beat].back || id;
+  return beat;
+}
+
+// ─── Lines in other people's scenes. Text only. ───
+
+// time_pass: two small signs, before anything has been said.
+function livesEarlyLine() {
+  if (!eventOrderDrawn("act1")) return "";
+  let t = "";
+  if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has asked for her thanks to be passed on to the laundry. The laundry says it wasn't them.`;
+  if (isAlive("sela") && isAlive("mira")) t += `\n\nSela has painted a yellow circle on the underside of Mira's console, where only Mira will ever see it. Mira has logged it as unauthorized and left it there.`;
+  return t;
+}
+
+// act3_lethal_lena_clock: he asks this time.
+function livesClockLine() {
+  if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
+  return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
+
+"I haven't opened it," he says. "I'm asking."
+
+You have never heard him ask for anything.`;
+}
+
+// act3_lethal_lena_end: his answer to her death, when it is his to give.
+function livesLenaEndReply() {
+  if (!isAlive("elias")) return null;
+  if (livesLove()) return { who: "elias", text: `Elias sits down on the second cot. He takes off his boots and puts them side by side on the floor, and he stays there until the watch changes. Then he puts them on again. "Medical's uncovered, Commander," he says. "I'll take nights."` };
+  if (livesJealous()) return { who: "elias", text: `Elias asks if he can have her coat. He mends the pocket, and then he hangs the coat back up on its hook. "It was torn," he says.` };
+  return null;
+}
+
+// act3_lethal_elias_order: who else is on the channel.
+function livesOrderLine() {
+  const f = state.flags;
+  let t = "";
+  if (livesLove()) t += isAlive("lena")
+    ? `\n\nThe medbay channel has been open since the alarm. Nobody is saying anything on it. You can hear her breathing.`
+    : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`;
+  if (f.refusal === "ring" && isAlive("mira")) t += f.refusal_end === "order"
+    ? `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`
+    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. It is the first thing she has said to him since the tape.`;
+  return t;
+}
+// He goes in without being ordered when there is nobody left for him to go home to.
+function livesEliasVolunteers() { return livesLove() && !isAlive("lena"); }
+function livesMiraTries() {
+  return state.flags.refusal === "ring" && ["mine", "apart"].includes(state.flags.refusal_end) && isAlive("mira") && isAlive("elias");
+}
+
+// act3_lethal_elias_end: Lena, if they were together.
+function livesEliasEndReply() {
+  if (!livesLove() || !isAlive("lena")) return null;
+  return { who: "lena", text: `Lena asks what time it was. You tell her, and she writes it down. "He did five hours on Tuesday," she says. "Straight through. I never told him. I was saving it up."` };
+}
+
+// warmth_meal, after Elias's line.
+function livesMealLine() {
+  return livesLove() && isAlive("lena") && isAlive("elias")
+    ? `Lena puts her bowl down on the shelf next to where he stands. She does it at every meal now. She has stopped pretending it was the nearest shelf.\n\n` : "";
+}
+
+// file_spent: Elias turns on the Commander in front of the woman he sleeps beside, or the one he doesn't.
+function livesFileLine() {
+  if (!isAlive("lena")) return "";
+  if (livesLove()) return `\n\nLena has moved her chair. She isn't sitting next to him, and she isn't sitting next to you. "I heard this at two in the morning," she says. "I told him it would keep until breakfast. It has kept for some time."`;
+  if (livesJealous()) return `\n\nHe looks at everybody in the room while he reads, one after another, the way he was trained to. He doesn't look at Lena.`;
+  return "";
+}
+
+// ─── The endings and What Remains. Text only. ───
+
+function livesPairEnding() {
+  const f = state.flags, lena = isAlive("lena"), elias = isAlive("elias");
+  if (livesLove()) {
+    if (lena && elias) return {
+      left: `There is a lamp on in medbay most nights. There is a pair of boots under it.`,
+      watch: `The roster still has a line on it that reads Kane, Voss, off. Nobody has ever asked for that night.`,
+      apart: `Lena has the days and Elias has the nights. They overlap for nine minutes. Nobody books anything in medbay for those nine minutes.`
+    }[f.lamp];
+    if (elias) return `Elias sleeps in medbay now, on the second cot. He says somebody should.`;
+    if (lena) return `Lena still does her charts at night. She has stopped turning the lamp away from the second cot.`;
+    return "";
+  }
+  if (livesJealous() && lena) return {
+    asked: elias ? `Elias still mends the pocket of Lena's coat. She leaves it out for him.` : `The pocket of Lena's coat has held. She checks it more often than she needs to.`,
+    carried: `Lena has learned to sew. She is bad at it. She does the pocket herself.`,
+    told: `The pocket of Lena's coat is still torn. She has started carrying things in the other one.`
+  }[f.lamp];
+  return "";
+}
+function livesRefusalEnding() {
+  const f = state.flags;
+  if (f.refusal === "ring" && isAlive("mira")) return {
+    mine: `There is a strip of yellow tape along the edge of Mira's desk. It is on your side.`,
+    apart: isAlive("elias") ? `The tape is still down in engineering. There is a gap in it now, about as wide as a man carrying a box.` : `The tape is still down in engineering. Mira steps over it.`,
+    order: isAlive("elias") ? `In engineering the tools still go from hand to hand, handle first. Nobody says what they are for.` : `Mira has kept the list of tools she handed him. She has never said what it is for.`
+  }[f.refusal_end];
+  if (f.refusal === "line" && isAlive("tomas") && isAlive("lena")) return {
+    mine: `Tomas goes to clinic on the hour. Lena does his eyes in four seconds, and they are both still angry with you.`,
+    apart: `You still do Tomas's eyes, twice a day. You have got it down to nine seconds.`,
+    order: `Tomas still calls Lena "Doctor". He is always on time.`
+  }[f.refusal_end];
+  if (f.refusal === "door" && isAlive("lena") && isAlive("mira")) return {
+    mine: `Lena and Mira eat at the same table again. They leave a space between them, and they both reach round it for the salt.`,
+    apart: `Lena and Mira eat at the same table again. They leave a space between them, and they both reach round it for the salt.`,
+    order: `Lena tells Mira everything a doctor is required to. Mira has kept the cards.`
+  }[f.refusal_end];
+  return "";
+}
+function livesNamesEnding() {
+  return {
+    helped: `The circles are still up along the spine. The last one isn't very round.`,
+    ours: `The circles are still up along the spine, theirs and yours. There is a space at the end of the row. Nobody has said what it is for.`,
+    scrubbed: `The wall along the spine has been scrubbed. In the right light you can still see them.`
+  }[state.flags.names_up] || "";
+}
+// At most two, so that an ending does not turn into a list.
+function livesEndingLine() {
+  return [livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 2).join("\n\n");
+}
+
+// What Remains: one sentence, on the one person it belongs to. Text only.
+function livesRemainsLine(who) {
+  const f = state.flags;
+  if (who === "lena" && livesLove()) return ` She and Elias kept a lamp on. She never found the form for it.`;
+  if (who === "elias" && f.packs) return ` He took eight sealed packs for her without an order, and signed for every one.`;
+  if (who === "elias" && livesJealous()) return ` He mended the same pocket every week and let the laundry have the credit.`;
+  if (who === "mira" && f.refusal === "ring") return ` She put a line of tape between herself and Elias, and measured what it cost him to go round.`;
+  if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
+  if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
+  if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
+  return "";
+}
+
+registerScenes({
+
+  // Where every moment ends: on to the scene it stood in front of.
+  // PRE: lives_next set by livesHandoff | WRITES: clears lives_next | DEATH: none | IMAGE: never rendered
+  lives_back: {
+    onEnter: () => {
+      const next = state.flags.lives_next;
+      delete state.flags.lives_next;
+      return next && scenes[next] && next !== "lives_back" ? next : "act3_spine_next";
+    },
+    text: `The watch goes on.`,
+    choices: [{ text: "Go on.", next: "act3_spine_next" }]
+  },
+
+  // PRE: leaving debt_notice, Lena and Elias living | WRITES: lamp by choice | DEATH: none
+  // Two versions: they are together, or the Commander is with her and he has been mending her coat.
+  // IMAGE: REUSE images/offshift_lena.jpg or images/quiet_elias.jpg
+  lamp_on: {
+    get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/offshift_lena.jpg"; },
+    onEnter: () => { if (!livesCast("lamp_on")) return "lives_back"; },
+    text: () => {
+      const f = state.flags;
+      if (livesTaken()) {
+        let t = `Elias is sitting on the floor outside medbay. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
+
+He doesn't get up. That is how you know something is wrong.
+
+"Hers," he says. "She tears the same pocket every week. She keeps an oxygen key in it." He pulls the thread through. "She thinks the laundry does it."\n\n`;
+        if (state.romance.lena) t += `"I'm on the doors at night, Commander. I know who goes through them, and I know when they come out." He bites off the thread. "I'm not reporting it. I'm saying I won't be reporting it."`;
+        else t += `"You sat with her. All that time," he says. "I was on the doors. She laughed. I'd never heard it." He bites off the thread. ${isAlive("mira") ? `"I had to ask Mira what the noise was."` : `"It took me a minute to place the noise."`}`;
+        t += `
+
+"Does she know?" you ask.
+
+"No." He looks at the coat. "I had a sentence ready. I've had it ready since the lower ring. It's not a good one. I was still working on it."
+
+He holds the coat out to you. The pocket is perfect.`;
+        return t;
+      }
+      let t = `On your way back you pass medbay. It is after two in the morning, and there is a lamp on.
+
+Elias Kane is asleep on the second cot. He is on his back with his mouth open and one arm hanging down. His boots are on the floor, side by side. You have never seen him with his boots off.
+
+Lena is in the chair next to him, in her coat and not much else. She is doing her charts, with the lamp turned away from him. She doesn't cover up, and she doesn't get up.
+
+"Keep your voice down," she says. "That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five."\n\n`;
+      t += {
+        self: `"It started when you were in that bed with your lungs," she says. "He had your ship, and nobody to hand it to. He came in every hour to look at your oxygen. Some time after midnight I told him the number would be the same if he sat down."`,
+        vent: `"It started after the lower ring," she says. "There were four people left aboard. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one."`,
+        cut: `"It started after you cut that wall," she says. "He came in at three in the morning to give me the hull figure. The next night he came in at three in the morning and gave me the same figure."`
+      }[f.crisis] || `"It started with him giving me the hull figure at three in the morning," she says. "The next night he gave me the same figure."`;
+      if (isAlive("mira")) t += `\n\nShe turns a page. "He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way."`;
+      if (hasMark("lena", "declined")) t += `\n\n"You were asked first," says Lena. "I want that noted, and then I want it never mentioned."`;
+      t += `
+
+She looks at the boots.
+
+"It isn't a secret. We hadn't found the form for it. I have months, and he knows the number. He asked me for it in writing. Then he took his boots off."
+
+It occurs to you that for the last four hours nobody on this ship has been counting exits.`;
+      return t;
+    },
+    get choices() {
+      if (livesTaken()) return [
+        { text: "\"Give it to her yourself. And say the sentence. She can decide what to do with it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
+          reply: [`He is in there for about a minute. He comes out without the coat.`, { who: "elias", text: `"She said thank you," says Elias. "She said she's known about the pocket since the second week. She said no." He thinks about it. "She was very decent. I'd sooner have been shot." He is on the doors at ten, the same as always.` }] },
+        { text: "Take the coat. \"I'll see that she gets it.\"", next: "lives_back", flag: { lamp: "carried" }, affinity: { lena: 4 }, trust: { elias: -4 },
+          reply: [{ who: "lena", text: `Lena puts it on. Her hand goes into the pocket and stops. "You didn't do this," she says. You tell her who did. She stands there for a while with her hand in the pocket. "Somebody ought to have told me," she says.` }] },
+        { text: "\"That's not your job. Leave her mending alone.\"", next: "lives_back", effects: { integrity: 1, cohesion: -2 }, flag: { lamp: "told" }, trust: { elias: -8 },
+          reply: [{ who: "elias", text: `"Understood, Commander," says Elias. He takes out every stitch. It takes him longer than putting them in. Then he hangs the coat on her hatch, with the pocket hanging open.` }] }
+      ];
+      return [
+        { text: "Turn the lamp down a little, and take the door watch yourself.", next: "lives_back", effects: { cohesion: 3 }, flag: { lamp: "left" }, trust: { elias: 4, lena: 4 },
+          reply: [`You count exits until six. It is harder than he makes it look.`, { who: "elias", text: `Elias finds you with his collar done up wrong. "How many?" he says. "Eleven," you say. "Twelve," says Elias. It is the nearest he will come to mentioning it.` }] },
+        { text: "\"Put it on the roster. Same nights off, both of you.\"", next: "lives_back", effects: { cohesion: 4, integrity: -2 }, flag: { lamp: "watch" }, affinity: { elias: 6, lena: 6 },
+          reply: [{ who: "lena", text: `"You want to schedule it," says Lena. She thinks about it. "Good. It'll stop him calling it a perimeter check."` }] },
+        { text: "\"Wake him up. I need the doors watched more than you need the company.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { lamp: "apart" }, lean: { future: 1 }, trust: { elias: -2, lena: -6 },
+          reply: [`Lena puts her hand flat on his chest, and he is awake and standing. He looks at you. He looks at his boots.`, { who: "elias", text: `"Commander," says Elias.` }, `He has the doors every night from then on, and she has the days. The lamp in medbay is out by ten. You checked.`] }
+      ];
+    }
+  },
+
+  // PRE: lamp "apart", Lena's clock running out, eight supplies aboard | WRITES: entry clears dying.lena; every
+  //   answer pays the eight supplies and writes packs | DEATH: none, this is the death he prevents
+  // IMAGE: REUSE images/elias.jpg
+  packs_gone: {
+    image: "images/elias.jpg",
+    onEnter: () => {
+      if (!livesCast("packs_gone")) return "lives_back";
+      delete state.dying.lena;
+    },
+    text: () => {
+      let t = `The alarm is in medbay. By the time you get there it has stopped.
+
+There are eight empty wrappers on the deck. They're from the sterile packs, the sealed ones, the ones that need your order. Lena is on the cot with a line in each arm. She is gray, and awake, and so angry that you can see it on her readings.
+
+"My blood went over the red line at noon," she says. "I posted that line. I was going to put it to you. There's a procedure. There are three options, and you pick one." She turns her head. "That was mine, Elias. That was my death, and I had it in order."
+
+Elias is standing at the foot of the cot. He still has the lid of the crate.
+
+"You put me on the doors, Commander," he says. "Stores is a door."
+
+Nobody says anything.
+
+"Eight packs," he says. "I signed for them. I'd sooner you had me up for it than ask you and hear no."`;
+      if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down. "I've said feed the future. I've said it in front of everybody. I know what I've said."`;
+      t += `\n\nOn the screen her trace has come back under the red line. It is staying there.`;
+      return t;
+    },
+    choices: [
+      { text: "\"It was the right call. Ask me next time.\"", next: "lives_back", effects: { supplies: -8, cohesion: 1 }, flag: { packs: "stood" }, trust: { elias: 8, lena: 4 },
+        reply: [{ who: "elias", text: `"No," says Elias. He has thought about it. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
+      { text: "\"You took eight packs that belong to everybody. Tell them so, at supper.\"", next: "lives_back", effects: { supplies: -8, cohesion: 3 }, flag: { packs: "table" }, trust: { elias: -2 },
+        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `For a while there is only the sound of spoons. Then somebody moves along the bench, and there is a gap, and Elias sits down in it. He only does it the once.`] },
+      { text: "\"Hand me your keys. You're off stores.\"", next: "lives_back", effects: { supplies: -8, cohesion: -2 }, flag: { packs: "keys", elias_power: "limited" }, trust: { elias: -6 },
+        reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out of her medbay. He gets as far as the other side of the door.` }] }
+    ]
+  },
+
+  // PRE: the lower ring was vented; Mira and Elias living | WRITES: refusal and refusal_end by choice | DEATH: none
+  // IMAGE: REUSE images/mira.jpg
+  refuse_ring: {
+    image: "images/mira.jpg",
+    onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
+    text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
+
+"He is not to cross that," says Mira. "I have measured it. He can do his rounds without it. It adds forty seconds."
+
+"She's had it down nine days," says Elias.
+
+"I was at the board when the ring vented," says Mira. "You gave the order. I have been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
+
+There is a yellow circle on the underside of her console. She has her hand flat over it.
+
+"I can't work with him," she says. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
+
+Elias puts the tray down on the deck. He pushes it across the tape with his foot, and keeps the foot on his own side.`,
+    choices: [
+      { text: "\"It was my order. Be angry at me.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "ring", refusal_end: "mine" }, affinity: { elias: 4 }, trust: { mira: -8 },
+        reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer."` }, `She peels up the tape. She doesn't throw it away. She sticks it down again along the edge of her own desk, on the side nearest the door you came in by.`] },
+      { text: "\"There are four of us to run this ship. You'll work with him. That's an order.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { refusal: "ring", refusal_end: "order" }, trust: { mira: -3 },
+        reply: [`Mira takes up the tape and works with him. She passes him tools handle first. She never tells him what any of them are for.`, { who: "elias", text: `"It's fine," says Elias, when you ask. He has started eating before he goes down there.` }] },
+      { text: "\"Keep the tape. I'll carry things across it.\"", next: "lives_back", effects: { cohesion: 1, integrity: -2 }, flag: { refusal: "ring", refusal_end: "apart" }, trust: { mira: 6 },
+        reply: [`You do it twice a day. On the fourth day Elias gives you a reel of thread and a needle to take over. There is a tear in her sleeve.`, { who: "mira", text: `"Return to sender," says Mira. You carry the thread back. It is some time before either of you notices that she has kept the needle.` }] }
+    ]
+  },
+
+  // PRE: Jiro died when the Commander moved the shared line to Lena; Tomas and Lena living | WRITES: refusal and
+  //   refusal_end by choice | DEATH: none
+  // IMAGE: REUSE images/tomas.jpg
+  refuse_line: {
+    image: "images/tomas.jpg",
+    onEnter: () => { if (!livesCast("refuse_line")) return "lives_back"; },
+    text: () => `Tomas is sitting on the floor of the growing bay with his head back, putting drops in his eyes. He misses. He tries again, and waters his ear.
+
+Lena is in the hatchway with her arms folded.
+
+"It takes me four seconds," she tells you. "I've told him that. He has two corneas like frosted glass, and he's watering his ear."
+
+"I'll manage," says Tomas.
+
+"You won't."
+
+"Then I'll not manage." He wipes his neck. "There was one line, Commander, and there were two of them on it. I know she never asked. But Jiro and I had a good long argument saved up, the kind you keep for a slow year. And I look at her, and all I can see is that she's here."
+
+"I didn't ask for it," says Lena. "I told the Commander not to. It's written down."
+
+"I know it is," says Tomas. "I had it read to me. It doesn't help."`,
+    choices: [
+      { text: "\"She didn't move the line. I did.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "line", refusal_end: "mine" }, affinity: { lena: 4 }, trust: { tomas: -8 },
+        reply: [{ who: "tomas", text: `"I know who moved it," says Tomas. "I was coming to you. I was working up to it." He holds the bottle out, to nobody in particular.` }, { who: "lena", text: `Lena takes it. It takes four seconds.` }] },
+      { text: "\"You need your eyes, and she's the doctor. Go to clinic.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "line", refusal_end: "order" }, trust: { tomas: -4 },
+        reply: [`Tomas goes to clinic. He is on time. He thanks her, and he calls her Doctor.`, { who: "lena", text: `"I've had patients spit at me," says Lena afterward. "It was friendlier."` }] },
+      { text: "\"Give me the bottle. I'll do it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "line", refusal_end: "apart" }, trust: { tomas: 5 },
+        reply: [`You do it twice a day. The first time takes you eleven minutes. The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. He looks for a long time. "She draws well," he says.` }] }
+    ]
+  },
+
+  // PRE: Lena and Elias were together and he died at Station B-four; Lena and Mira living | WRITES: refusal and
+  //   refusal_end by choice | DEATH: none
+  // IMAGE: REUSE images/lena.jpg
+  refuse_door: {
+    image: "images/lena.jpg",
+    onEnter: () => { if (!livesCast("refuse_door")) return "lives_back"; },
+    text: `Mira has burned her hand, and Lena is dressing it. She does it properly. She does it without a word.
+
+"She has not spoken to me for six days," says Mira. "She uses cards."
+
+There is a stack of them on the tray. The top one says OTHER HAND.
+
+"The door at B-four has a handle on each side," says Lena, to you. "He was on one side of it, and she was on the other."
+
+"You cannot open it until the pressure is flat," says Mira. "He said that. It was his rule. He was eleven minutes past the end of his feed when it went flat. I timed it. I had my hand on the handle."
+
+Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT.`,
+    choices: [
+      { text: "\"I sent him in there. She only kept his rule.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "door", refusal_end: "mine" }, affinity: { mira: 4 }, trust: { lena: -8 },
+        reply: [{ who: "lena", text: `"I know whose order it was," says Lena. "I'm not speaking to you either. You hadn't noticed. You're never ill." Then she drops the cards in the bin and takes hold of Mira's wrist. "Does that hurt?"` }, { who: "mira", text: `"Yes," says Mira. "Good," says Lena, and loosens it.` }] },
+      { text: "\"You're her doctor. Talk to her. That's an order.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "door", refusal_end: "order" }, trust: { lena: -3 },
+        reply: [{ who: "lena", text: `Lena tells Mira the dose, the interval and the side effects. She tells her all of them, in alphabetical order.` }, { who: "mira", text: `"I preferred the cards," says Mira.` }] },
+      { text: "Pick up the cards. \"I'll read them out.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "door", refusal_end: "apart" }, trust: { lena: 4, mira: 4 },
+        reply: [`KEEP IT DRY, you read. COME BACK THURSDAY. The last one has been in the stack for some time. The corners have gone soft. WAS HE FRIGHTENED.`, { who: "mira", text: `"No," says Mira. "He told me that I was standing in a draft."` }] }
+    ]
+  },
+
+  // PRE: after the crisis, Sela and Vess living | WRITES: names_up by choice | DEATH: none
+  // Dawnbreak's dead are not counted, and only their one fact each is printed, never a name.
+  // IMAGE: REUSE images/sela_ritual.jpg
+  names_up: {
+    image: "images/sela_ritual.jpg",
+    onEnter: () => { if (!livesCast("names_up")) return "lives_back"; },
+    text: () => {
+      const f = state.flags;
+      let t = `The all-ship speaker wakes you. It is Vess, reading a list.
+
+She reads a name, and then she says one thing about them. "Couldn't whistle," she says. "Took sugar. Owed me a pencil." After each one there is a gap, and in the gap there is a small wet scraping sound.\n\n`;
+      if (f.dawn_end) t += `You have heard this once before, with your hand on a cold lever. Nobody else has.\n\n`;
+      t += `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela is on her knees in front of her with a brush. There is a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
+
+"We filled in a form," says Sela. "The form asks who authorized it. We wrote, both of us."
+
+"I've logged the relay power," says Vess. "Under crew."
+
+"It is a great deal of yellow," says Sela. "I knew that before I began."
+
+Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."`;
+      if (state.romance.sela && state.romance.vess) t += `\n\n"We have also compared notes about you," says Sela.\n\n"It was very informative," says Vess.`;
+      t += ["measured", "carried", "waited"].includes(f.dawn_door)
+        ? `\n\nThere is one left. Vess presses the key. "My mother," she says. "Stand up straight." Sela puts that one a little higher than the rest.`
+        : `\n\nThere is one left. Vess presses the key. "My mother," she says, and then she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`;
+      return t;
+    },
+    choices: [
+      { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
+        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round. "It is recognizable," she says.` }] },
+      { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
+        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `"Noted," says Vess. "We could have used him."` }] },
+      { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },
+        reply: [`They scrub from opposite ends. When they meet in the middle they look at each other and start to laugh, and they can't stop. Neither of them will tell you why. The yellow doesn't all come off.`] }
+    ]
+  }
+});
+
+// The Commander is with Lena, or kept her company once: then Elias has only the coat.
+function livesTaken() { return !!state.romance.lena || hasMark("lena", "held_only"); }

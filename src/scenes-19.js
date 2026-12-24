@@ -48,7 +48,7 @@ She reads the trace again.
     t += `\n\nA sealed trauma circuit can be built from the remaining sterile packs and light stabilizer ampoules. It will keep her functional; it will not reverse the exposure. The other clean power source is the vault cradle bus. The vault's viability figure will lose ten in the transfer.
 
 Without either, Lena can finish the watch. The clock will finish with her.`;
-    return t;
+    return t + livesClockLine(); // SUN-CREW-LIVES-01
   },
   get choices() {
     if (!isAlive("lena")) {
