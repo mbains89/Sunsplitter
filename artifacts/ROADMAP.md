@@ -723,7 +723,7 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 
 ### Events in a different order, 2026-12-24 (L-067, reopening L-046)
 
-The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's.
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it.
 
 - Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
 - Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.

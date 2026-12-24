@@ -1,4 +1,5 @@
 // SUN-RESCUE-TROUBLE-01 (L-067): one thing goes wrong on the way to Tomas and one on the way to Jiro, drawn per run.
+// SUN-VESS-ARRIVAL-01: and one at the hatch before Vess opens it.
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. each trouble stands once in front of its rescue, every answer leads to that rescue, pays what it says, survives
 //      Continue and imports, and the man still comes aboard;
@@ -16,7 +17,7 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   let answers = 0, screens = 0;
-  const FROM = { annex: "act2_tether_vent", blister: "act3_reckoning_burn_stale" };
+  const FROM = { annex: "act2_tether_vent", blister: "act3_reckoning_burn_stale", collar: "vess_signal" };
   const start = (place, key, o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test");
     for (const w of o.late || []) state.recovered[w] = true; for (const w of o.dead || []) kill(w, "test");
     Object.assign(state, { integrity: 50, supplies: 30, cohesion: 40, embryos: 60 }, o.stats); state.scene = FROM[place];
@@ -36,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + at);
       const c = scenes[at].choices[n];
       if (c.flag[place + "_end"] !== ends[n]) errors.push(at + " answer " + n + " is not in RESCUE_TROUBLES");
-      for (const line of c.reply) for (const w of ALL) if (String(line).includes(crew[w].first)) errors.push(w + " is named in an open reply on " + at);
+      for (const line of c.reply) for (const w of ALL) if (w !== who && String(line).includes(crew[w].first)) errors.push(w + " is named in an open reply on " + at);
       const was = METERS.map(k => state[k]); if (Object.entries(c.effects || {}).some(([k, v]) => state[k] + v < 0)) continue;
       persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY), seen = text(); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
       if (!resumeGame() || state.scene !== at || text() !== seen) errors.push("Continue changed " + at);
@@ -73,7 +74,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return { errors: [...new Set(errors)].slice(0, 15), answers, screens, drawn: Object.keys(drawn).length, lines: new Set(lines).size };
 })())`, 60_000));
 assert.deepEqual(out.errors, []);
-assert.equal(out.drawn, 6, "forty runs draw every trouble");
-assert.equal(out.lines, 18, "eighteen answers, eighteen lines");
+assert.equal(out.drawn, 9, "forty runs draw every trouble");
+assert.equal(out.lines, 27, "twenty-seven answers, twenty-seven lines");
 assert.ok(out.answers > 100, `${out.answers} answers played`);
-console.log(`PASS sun-playerflow-rescue-trouble (${out.answers} answers, 6 troubles, 40 draws)`);
+console.log(`PASS sun-playerflow-rescue-trouble (${out.answers} answers, 9 troubles, 40 draws)`);
