@@ -52,19 +52,21 @@ const PRELUDE = `
 const stripReplies = html => html.replace(/<p class="choice-reply">[\s\S]*?<\/p>/g, "");
 
 // Reload as a browser does: a new page, the save in storage, Continue.
-function resume(raw) {
+function resume(raw, memory) {
   const reader = loadGame(ROOT, { includeValidator: false });
   return JSON.parse(reader.evaluate(`JSON.stringify((() => {
     ${PRELUDE}
     localStorage.clear();
     localStorage.setItem(SAVE_KEY, ${JSON.stringify(raw)});
+    // SUN-SHIP-ECHOES-01: the same browser, so the ship memory the live screen was printed from is still there.
+    ${memory ? `localStorage.setItem(SHIP_MEMORY_KEY, ${JSON.stringify(memory)});` : "localStorage.removeItem(SHIP_MEMORY_KEY);"}
     const ok = resumeGame();
     return Object.assign({ ok }, screen());
   })())`));
 }
 
-function compare(live, raw, where, drift) {
-  const back = resume(raw);
+function compare(live, raw, where, drift, memory) {
+  const back = resume(raw, memory);
   const same = back.ok && back.scene === live.scene && back.story === stripReplies(live.story) &&
     JSON.stringify(back.labels) === JSON.stringify(live.labels);
   if (!same) {
@@ -137,7 +139,7 @@ for (const picker of ["random", "cheapest"]) {
       for (let step = 0; step < ${MAX_STEPS}; step++) {
         const id = state.scene;
         if (id === "ending_check" || !scenes[id]) break;
-        if (id === ${JSON.stringify(HUB)} || sampleAt.has(step)) saves.push({ step, hub: id === ${JSON.stringify(HUB)}, live: screen(), raw: save(false) });
+        if (id === ${JSON.stringify(HUB)} || sampleAt.has(step)) saves.push({ step, hub: id === ${JSON.stringify(HUB)}, live: screen(), memory: localStorage.getItem(SHIP_MEMORY_KEY), raw: save(false) });
         const sc = scenes[id];
         const list = ((typeof sc.choices === "function" ? sc.choices() : sc.choices) || []).filter(enabled);
         if (!list.length) break;
@@ -153,7 +155,7 @@ for (const picker of ["random", "cheapest"]) {
       if (s.hub) sweep.hubSaves++; else sweep.otherSaves++;
       if (s.hub && s.live.story.includes(ALLUSION)) sweep.allusionSaves++;
       if (!s.hub) sweep.scenes.add(s.live.scene);
-      compare(s.live, s.raw, `${picker} picker (seed ${chunkSeed}) run ${r} step ${s.step}`, sweep.drift);
+      compare(s.live, s.raw, `${picker} picker (seed ${chunkSeed}) run ${r} step ${s.step}`, sweep.drift, s.memory);
     }
   });
 }

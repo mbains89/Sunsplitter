@@ -164,7 +164,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The setting is per-browser presentation, not save state.
 - Autosave/Continue discloses enough metadata to earn trust without exposing hidden consequence state.
 - Saves remain local and account-free through 1.0. Cloud saves are out. **L-052 (2026-11-05):** three named local slots plus the existing export; the current single slot becomes slot 1 and legacy saves migrate without loss.
-- **L-054 (2026-11-05), cross-run memory:** the ship may carry a small, named set of facts between runs (endings reached, crew lost, plates seen, the memory board, the great forks taken) in its own state namespace. Cross-run facts never change a scene's outcome; a second run is never easier because of a first. They surface only on the title, tone and wake screens, the post-run memory board and the gallery, never inside an ending. **L-055:** once a run has ended, the title may offer a start from Act 2 or Act 3 using that run's own state at the act boundary; it grants nothing a fresh run could not reach.
+- **L-054 (2026-11-05), cross-run memory:** the ship may carry a small, named set of facts between runs (endings reached, crew lost, plates seen, the memory board, the great forks taken) in its own state namespace. Cross-run facts never change a scene's outcome; a second run is never easier because of a first. They surface only on the title, tone and wake screens, the post-run memory board and the gallery, and as one line at a few named places in a later run (L-065, 2026-12-24), never inside an ending. **L-055:** once a run has ended, the title may offer a start from Act 2 or Act 3 using that run's own state at the act boundary; it grants nothing a fresh run could not reach.
 
 ### Art and presentation
 
@@ -698,6 +698,8 @@ A question for Manraj, because it changes the core design (L-046): shuffling the
 Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other cool things can we do with the game?" Claude chose these, for Manraj to reverse.
 
 1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
+2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
+3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
 
 ### Additions, 2026-12-24 (L-066): new branches
 
