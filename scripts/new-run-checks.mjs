@@ -65,6 +65,7 @@ export function newRunChecks(runtime) {
       for (const group of Object.values(EVENT_GROUPS)) {
         if (String(flags[group.left]).split("-").sort().join() === Object.keys(group.entries).sort().join()) delete flags[group.left];
       }
+      if (String(flags.course_marks).split("-").sort().join() === [...COURSE_MARKS].sort().join()) delete flags.course_marks; // SUN-COURSE-MAP-01
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));

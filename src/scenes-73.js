@@ -62,6 +62,7 @@ registerScenes({
 
 For a while it looks like nothing at all. The green light is still there, aft and a little below. Each time you look it is only slightly smaller.`;
       if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. She reads it out the way she reads everything. Then she leaves the board on that page.`;
+      if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
       t += `
 
 People come to the aft glass. They aren't on shift there, and nobody has sent for them. They stand for a bit, and go, and somebody else comes.

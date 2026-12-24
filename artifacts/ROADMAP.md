@@ -731,6 +731,17 @@ The same "Yes to each" approved the big events coming in a different order each 
 - A run that is short of hull, stores or Cohesion goes back to the written order, so that no event arrives when nothing on it can be paid for.
 - Scenes keep pointing at each other in the written order. `eventHandoff` in `src/state.js` sends the player to this run's next event, so a new scene needs to know nothing about it.
 
+### The course map, 2026-12-24 (L-068)
+
+Manraj asked "Would a sector map help in this game? Places to travel to etc?", and then "Yes they should be able to, we can trigger certain events when we go to a certain location." SUN-COURSE-MAP-01 builds it in `src/scenes-65.js`, with the first two places in `src/scenes-66.js`.
+
+- **The map** opens from the Menu and shows the route since Earth, who came aboard where, and what was passed by. It is drawn from the run's own flags and names only what the player has seen. A mark that was never reached stays "Unknown contact". It is not a HUD (L-047): it is a page the player opens, and it holds no numbers.
+- **Which light first.** After the private hours, the player picks the green light astern or the fault in the attitude log. That puts either rescue first. The second one finds the first man aboard: Jiro can fly the annex in on half the water, and Tomas can argue the burn for Jiro.
+- **Fuel for one.** After each rescue the map offers two marks, described only by what a scope can see, with fuel for one, or the burn can go into easing the hull. Going somewhere starts what happens there.
+- **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. A hospital lighter and a sister ark's cargo section follow from the new-branches thread, and fill the second set of marks. Until then only the first rescue is followed by a choice of stops.
+- The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
+- Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

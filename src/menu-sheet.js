@@ -130,6 +130,7 @@ function openMenuSheet() {
   syncMenuReturnTitleChip();
   setMenuSheetStatus("");
   showBacklogView(false);
+  showCourseView(false);
   menuSheetReturnFocus = document.getElementById("btn-menu");
   const app = document.getElementById("app");
   menuSheetBackground = Array.from((app && app.children) || [])
@@ -153,6 +154,7 @@ function closeMenuSheet(opts) {
   sheet.classList.add("hidden");
   sheet.classList.remove("visible");
   showBacklogView(false);
+  showCourseView(false);
   menuSheetBackground.forEach(([el, inert]) => { el.inert = inert; });
   menuSheetBackground = [];
   const returnFocus = menuSheetReturnFocus;
@@ -221,7 +223,36 @@ function openBacklogView() {
   return true;
 }
 
+// SUN-COURSE-MAP-01 (L-068): the course map is a third view in the same dialog, and shares the Backlog's
+// way back. src/scenes-65.js draws it from the run's flags; closing it drops its markup.
+function courseViewOpen() {
+  const view = document.getElementById("course-view");
+  return menuSheetOpen() && !!view && !view.classList.contains("hidden");
+}
+function showCourseView(on) {
+  const view = document.getElementById("course-view");
+  if (!view) return false;
+  view.innerHTML = on ? courseMapHtml() : "";
+  document.getElementById("menu-heading").textContent = on ? "Course" : "Menu";
+  view.classList.toggle("hidden", !on);
+  document.getElementById("backlog-back").classList.toggle("hidden", !on);
+  document.getElementById("menu-body").classList.toggle("hidden", on);
+  return true;
+}
+function openCourseView() {
+  if (!menuSheetOpen() || backlogViewOpen() || courseViewOpen() || !showCourseView(true)) return false;
+  document.getElementById("backlog-back").focus();
+  const sheet = document.getElementById(MENU_SHEET_ID), panel = sheet.querySelector ? sheet.querySelector(".menu-panel") : null;
+  if (panel) panel.scrollTop = 0;
+  return true;
+}
+
 function closeBacklogView() {
+  if (courseViewOpen()) {
+    showCourseView(false);
+    document.getElementById("menu-course-open").focus();
+    return true;
+  }
   if (!backlogViewOpen()) return false;
   showBacklogView(false);
   const sheet = document.getElementById(MENU_SHEET_ID);

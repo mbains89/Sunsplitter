@@ -63,21 +63,27 @@ const EVENT_GROUPS = {
 const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 
 // Every order any part of a group can be left in, for the import check.
+const orderedPicks = keys => keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
 function eventOrders(group) {
-  const walk = keys => keys.flatMap(key => [key, ...walk(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
-  return ["none", ...walk(Object.keys(EVENT_GROUPS[group].entries))];
+  return ["none", ...orderedPicks(Object.keys(EVENT_GROUPS[group].entries))];
 }
 
-// A new run draws both orders. Fisher-Yates over the written order.
-function drawEventOrder() {
-  for (const group of Object.values(EVENT_GROUPS)) {
-    const keys = Object.keys(group.entries);
-    for (let i = keys.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [keys[i], keys[j]] = [keys[j], keys[i]];
-    }
-    state.flags[group.left] = keys.join("-");
+// SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
+// leaves by course_back. A run draws an order; the first two are offered after the first rescue, the next two
+// after the second. src/scenes-65.js holds the rest.
+const COURSE_MARKS = ["tender", "relay"];
+
+// A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
+function drawnOrder(keys) {
+  for (let i = keys.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [keys[i], keys[j]] = [keys[j], keys[i]];
   }
+  return keys.join("-");
+}
+function drawEventOrder() {
+  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(Object.keys(group.entries));
+  state.flags.course_marks = drawnOrder([...COURSE_MARKS]);
 }
 
 function eventsLeft(group) {
@@ -131,6 +137,11 @@ function eventHandoff(id) {
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
 // L-066, aboard Dawnbreak in src/scenes-72.js: dawn_box ("filed" | "answered" | "kept"), dawn_door ("left" | "measured" |
 //   "carried" | "waited"), dawn_end ("hand" | "stripped" | "relieved"). Read by vess_offer, vess_bunk_night and the ending footer.
+// SUN-COURSE-MAP-01 (L-068), src/scenes-65.js: course_marks (this run's marks in the order they are offered, joined with
+//   "-"; drawn with the event order, and absent in a run that has no travel choice), course ("annex" | "blister"; which
+//   light the Commander went to first), course_leg ("first" | "second"; rescues behind the ship), course_seen
+//   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
+//   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |

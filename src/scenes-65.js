@@ -1,0 +1,206 @@
+// Sunsplitter — scenes-65.js
+// SUN-COURSE-MAP-01 (L-068): the course map, and the points in a run where the Commander picks the next stop.
+// Strict scene shape only: text | choices | onEnter | image
+
+// ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
+// SCENE_IDS: course_men, course_open, course_back
+// SPINE: courseHandoff() reads where a scene is sending the player, as eventHandoff() does. The first hand-off to
+//   the annex opens course_men (which light first). The end of each rescue opens course_open (two marks, fuel for
+//   one). course_back sends the player on. A run with no course_marks (a save from before) plays the written route.
+// STATE WRITES: flags course, course_leg, course_seen, course_spare; +2 integrity for keeping the burn.
+// DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every named line is gated on isAlive, which also covers a man not
+//   yet aboard. The marks are described by what a scope can see, and never by what is there.
+// IMAGE: none. The map is drawn in the picture's place.
+// CHRONOLOGY: VC-05, from the private hours to the vault face.
+// ═════════════════════════════════════════════════════════════════
+
+// sight: what the scope shows, after "One" or "The other". order: the choice. mark: the map before it is reached. name, note: the map after.
+// Add a place here, its key to COURSE_MARKS (src/state.js), and its scenes from stop_<key> to course_back.
+const COURSE_PLACES = {
+  tender: {
+    sight: `is heavy and cold, and shows no lamp at all`,
+    order: "Burn for the heavy one with no lamp.", mark: "Heavy, no lamp", name: "Fuel tender nine",
+    note: () => ({ signed: "Delivery signed for", rourke: "Signed for by M. Rourke", cut: "Lines cut" })[state.flags.tender]
+  },
+  relay: {
+    sight: `is no bigger than a stove, and blinks once a minute`,
+    order: "Burn for the small one that blinks.", mark: "Small, blinking", name: "The mail buoy",
+    note: () => ({ given: "Letters handed over", opened: "Letters read, then handed over", held: "One letter kept back", left: "Letters left aboard it" })[state.flags.relay]
+  }
+};
+
+const COURSE_RESCUES = {
+  annex: { who: "tomas", from: "act2_tether_sighting", name: "The agri-annex", mark: "A green light, astern" },
+  blister: { who: "jiro", from: "act3_reckoning_pattern", name: "The severed blister", mark: "A fault in the log" }
+};
+const COURSE_PICK = { annex: "blister", blister: "annex" };
+const COURSE_AFTER = "act3_vault_face";
+
+// Where the route goes on from here: the other rescue, then the vault.
+function courseNext() {
+  const f = state.flags;
+  if (!COURSE_RESCUES[f.course]) return "act3_spine_next";
+  return f.course_leg === "first" ? COURSE_RESCUES[COURSE_PICK[f.course]].from : COURSE_AFTER;
+}
+// The marks offered after a rescue, and the ones already reached.
+function courseOffers(leg) {
+  const marks = String(state.flags.course_marks || "").split("-").filter(key => COURSE_PLACES[key]);
+  return leg === "first" ? marks.slice(0, 2) : leg === "second" ? marks.slice(2, 4) : [];
+}
+function courseSeen() {
+  return String(state.flags.course_seen || "").split("-").filter(Boolean);
+}
+// The marks there is still fuel for: one stop after each rescue, and one more on the tender's fuel.
+function courseReach() {
+  const offers = courseOffers(state.flags.course_leg), seen = courseSeen();
+  const left = offers.filter(key => !seen.includes(key));
+  return left.length === offers.length || state.flags.course_spare === "yes" ? left : [];
+}
+
+// Called by showScene for every scene that is walked into, never on a resume.
+function courseHandoff(id) {
+  const f = state.flags;
+  if (!f.course_marks) return id;
+  if (!f.course) return id === "act2_tether_sighting" && !isRecovered("jiro") ? "course_men" : id;
+  if (id.startsWith("stop_")) {
+    const key = id.slice(5), seen = courseSeen();
+    if (!seen.includes(key)) {
+      if (courseOffers(f.course_leg).some(other => seen.includes(other))) f.course_spare = "used";
+      f.course_seen = [...seen, key].join("-");
+    }
+    return id;
+  }
+  // A rescue is over when the story moves on to what follows it, whether or not the man came aboard.
+  const other = COURSE_RESCUES[COURSE_PICK[f.course]].from;
+  const over = !f.course_leg ? (f.course === "annex" ? other : COURSE_AFTER)
+    : f.course_leg === "first" ? (f.course === "annex" ? COURSE_AFTER : COURSE_RESCUES[f.course].from) : null;
+  if (id !== over) return id;
+  f.course_leg = f.course_leg ? "second" : "first";
+  return "course_open";
+}
+
+registerScenes({
+
+  // PRE: private hours over, neither man aboard | WRITES: course, by choice | DEATH: none | IMAGE: the map
+  course_men: {
+    text: () => {
+      let t = `There are two marks on the board at the start of the watch.
+
+One is behind you. It is a light, very faint and very green, and it has been following the ship for longer than anybody likes to admit.
+
+The other isn't a light. It is a line in the attitude log. Something is nudging the ring, a very little, and then a while later it does it again.`;
+      if (isAlive("mira")) t += `\n\n"I have the hours to run down one of these today," says Mira. "The other gets whatever is left. I would like it to be you who picks."`;
+      else if (isAlive("elias")) t += `\n\n"Hands for one of these today," says Elias. "The other gets what's left. Your call, Commander."`;
+      else t += `\n\nThere are enough hands to chase one of them today. The other gets whatever is left.`;
+      return t;
+    },
+    choices: [
+      { text: "The green light first.", next: "act2_tether_sighting", flag: { course: "annex" } },
+      { text: "The fault in the log first.", next: "act3_reckoning_pattern", flag: { course: "blister" } }
+    ]
+  },
+
+  // PRE: a rescue is over | WRITES: none on entry; +2 integrity for keeping the burn | DEATH: none | IMAGE: the map
+  course_open: {
+    onEnter: () => { if (!courseReach().length) return courseNext(); },
+    text: () => {
+      const reach = courseReach(), second = state.flags.course_leg === "second";
+      if (reach.length === 1) {
+        return `The tender's fuel is sitting in the small tanks, and it is good for exactly one more stop.
+
+The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}.`;
+      }
+      let t = second
+        ? `The small tanks have filled again, the way they do, from the drips and ends of everything else. There is one short burn in them, out and back.`
+        : `There is a little left in the small tanks. It is no use for a rescue, or for a landing. It is good for one short burn, out and back.`;
+      t += `
+
+${second ? `There are two marks inside that reach, in opposite directions.` : `The mark you left for later is still on the board, and it needs more than that. But there are two others, close in, in opposite directions.`}
+
+${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
+      if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "I cannot tell you what they are. That is a different trade."`;
+      else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
+      if (isAlive("mira")) t += `\n\n"Or neither," Mira says. "I can always find a use for a burn. There are frames aft that would like to be leaned on."`;
+      return t;
+    },
+    get choices() {
+      const reach = courseReach(), opts = reach.map(key => ({ text: COURSE_PLACES[key].order, next: "stop_" + key }));
+      if (reach.length === 1) opts.push({ text: "Leave that one alone. Spend the burn on easing the hull.", next: courseNext(), flag: { course_spare: "used" }, effects: { integrity: 2 },
+        reply: [`The hull settles, all the way along, like somebody sitting down. The mark slides off the edge of the board during the night.`] });
+      else opts.push({ text: "Neither. Spend the burn on easing the hull.", next: courseNext(), effects: { integrity: 2 },
+        reply: [`The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
+      return opts;
+    }
+  },
+
+  // PRE: any stop's exit | Always a redirect; the text is only for a save that lands here | IMAGE: none
+  course_back: {
+    onEnter: () => (courseReach().length && state.flags.course_spare === "yes" ? "course_open" : courseNext()),
+    text: `The ship comes back to its heading.`,
+    get choices() { return [{ text: "Go on.", next: courseNext() }]; }
+  }
+
+});
+
+// ─── The map ─────────────────────────────────────────────────────
+// Drawn from the run's own flags each time it is opened, and kept nowhere. It names only what the player has
+// seen. A mark that was never reached stays "Unknown contact" for the rest of the run.
+
+// Two lists, each from Earth outward: behind the ship, and ahead of it.
+function courseStations() {
+  const f = state.flags, past = [{ kind: "start", label: "Earth", note: "Behind you" }], ahead = [];
+  if (f.signal === "chase") past.push(f.tug ? { kind: "reached", label: "The pad tug", note: f.tug === "shut" ? "Hatch left shut" : "You went aboard" } : { kind: "reached", label: "The looping signal" });
+  else if (f.signal) past.push({ kind: "missed", label: "The looping signal", note: "Never followed" });
+
+  const openMarks = state.scene === "course_open" ? courseReach() : [];
+  const legs = ["first", "second"], done = f.course_leg ? legs.indexOf(f.course_leg) + 1 : 0;
+  (f.course === "blister" ? ["blister", "annex"] : ["annex", "blister"]).forEach((key, i) => {
+    const place = COURSE_RESCUES[key], name = crew[place.who].first;
+    if (isRecovered(place.who)) past.push({ kind: "reached", label: place.name, note: `${name} came aboard` });
+    else if (state.dead.includes(place.who)) past.push({ kind: "missed", label: place.name, note: `${name} was left behind` });
+    else if (f.course) ahead.push({ kind: "light", label: i === done && !/^(course|stop|tender|relay)_/.test(state.scene) ? place.name : place.mark, astern: key === "annex" });
+    else if (state.scene === "course_men") ahead.push({ kind: "light", label: place.mark, side: true, astern: key === "annex" });
+    if (i < done) for (const mark of courseOffers(legs[i])) {
+      const at = COURSE_PLACES[mark];
+      if (courseSeen().includes(mark)) past.push({ kind: "reached", label: at.name, note: at.note() || "", side: true });
+      else if (openMarks.includes(mark)) ahead.unshift({ kind: "light", label: at.mark, side: true });
+      else past.push({ kind: "missed", label: "Unknown contact", note: "Never reached", side: true });
+    }
+  });
+  if (isRecovered("vess")) past.push({ kind: "reached", label: "Dawnbreak", note: "Vess came aboard" });
+  else if (state.dead.includes("vess")) past.push({ kind: "missed", label: "Dawnbreak", note: "Vess was left behind" });
+  if (f.planet || f.position_certain) ahead.push({ kind: "planet", label: "The rogue planet", note: f.planet === "committed" ? "Course set" : f.planet === "deferred" ? "Told to wait" : "No order given" });
+  else ahead.push({ kind: "none", label: "No course set" });
+  return { past, ahead };
+}
+
+// near: only the ship, the last place behind it and the marks in reach, for the screens where a stop is picked.
+function courseMapHtml(near) {
+  let { past, ahead } = courseStations();
+  if (near) { past = past.filter(at => at.kind !== "missed").slice(-1); ahead = ahead.filter(at => at.side); }
+  const rows = [...ahead].reverse().filter(at => !at.astern).concat({ kind: "here", label: "You are here" }, ahead.filter(at => at.astern), [...past].reverse());
+  const ROW = 52, BEND = [0, 13, 22, 13, 0, -11, -16, -9];
+  const points = rows.map((at, i) => ({ ...at, y: 30 + i * ROW, x: 44 + BEND[(rows.length - i) % BEND.length] }));
+  const line = points.slice(1).reduce((d, p, i) => {
+    const from = points[i], mid = (from.y + p.y) / 2;
+    return d + ` C${from.x} ${mid} ${p.x} ${mid} ${p.x} ${p.y}`;
+  }, `M${points[0].x} ${points[0].y}`);
+  const here = points.findIndex(at => at.kind === "here"), height = 60 + (rows.length - 1) * ROW;
+  const stars = Array.from({ length: rows.length * 5 }, (_, i) => `<circle class="course-star" cx="${(i * 97 + 31) % 332 + 4}" cy="${(i * 61 + 17) % height}" r="${i % 4 ? 0.7 : 1.2}"/>`).join("");
+  const marks = points.map(at => {
+    const x = at.side ? at.x + 38 : at.x, r = at.kind === "planet" ? 11 : at.kind === "start" ? 9 : 6;
+    return (at.side ? `<path class="course-spur" d="M${at.x} ${at.y + 14} L${x} ${at.y}"/>` : "") +
+      (at.kind === "here" ? `<circle class="course-ring" cx="${x}" cy="${at.y}" r="13"/>` : "") +
+      `<circle class="course-dot course-${at.kind}" cx="${x}" cy="${at.y}" r="${r}"/>` +
+      (at.kind === "missed" || at.kind === "light" ? `<text class="course-q" x="${x}" y="${at.y + 3.5}">?</text>` : "") +
+      `<text class="course-label course-label-${at.kind}" x="${x + 22}" y="${at.note ? at.y - 1 : at.y + 5}">${escapeHtml(at.label)}</text>` +
+      (at.note ? `<text class="course-note" x="${x + 22}" y="${at.y + 14}">${escapeHtml(at.note)}</text>` : "");
+  }).join("");
+  const said = [...past, { label: "you are here" }, ...ahead].map(at => at.label + (at.note ? ` (${at.note.toLowerCase()})` : "")).join(", ");
+  return `<svg class="course-map" viewBox="0 0 340 ${height}" role="img" aria-label="${escapeHtml(`Course map, from Earth outward: ${said}.`)}">${stars}` +
+    `<path class="course-line course-line-ahead" d="${line}"/><path class="course-line" d="${line}" pathLength="${rows.length - 1}" stroke-dasharray="0 ${here} ${rows.length}"/>${marks}</svg>`;
+}
+
+function courseSceneMapHtml(id) {
+  return id === "course_men" || id === "course_open" ? courseMapHtml(true) : "";
+}
