@@ -89,7 +89,7 @@ registerScenes({
         return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
       };
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
-      if (state.recovered && state.recovered.tomas) {
+      if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
         if (state.romance.vess && isAlive("vess")) {
           r += state.flags.vess_intimate
@@ -159,10 +159,11 @@ registerScenes({
     },
     get choices() {
       // 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
-      const next = state.recovered && state.recovered.tomas ? (state.recovered.jiro ? "act3_spine_next" : "act3_reckoning_pattern") : "act2_tether_sighting";
+      // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
+      const next = rescueSettled("tomas") ? (rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern") : "act2_tether_sighting";
       const eliasCool = typeof relationshipDebtors === "function" && relationshipDebtors().includes("elias");
       // SUN-PRIVATE-HOURS-01: same two exits on a later return (pinned); the replies are new.
-      if (state.recovered && state.recovered.tomas) {
+      if (rescueSettled("tomas")) {
         return [
           { text: "Take the temperature change as data. Move on.", next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
           { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }

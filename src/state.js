@@ -142,6 +142,8 @@ function eventHandoff(id) {
 //   light the Commander went to first), course_leg ("first" | "second"; rescues behind the ship), course_seen
 //   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
 //   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
+// L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
+//   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -920,6 +922,11 @@ function whatRemainsDeathClause(key, cause) {
       return `${name} died when the shared medical line moved to Lena`;
     case "vented breathing in the service pocket":
       return `${name} died breathing when the service pocket was vented`;
+    // SUN-LEFT-BEHIND-01: a rescue refused.
+    case "left on the annex":
+    case "left in the blister":
+    case "left on Dawnbreak":
+      return `${name} was ${cause}`;
     default:
       return `${name} died`;
   }
@@ -1219,7 +1226,7 @@ function crewEpilogues() {
 
   // Tomas — present habits.
   if (!isRecovered("tomas")) {
-    out.push(`Tomas was never brought aboard.`);
+    out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
     if (dead("tomas")) p = `${gone("tomas")} ${f.trays_dead ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
@@ -1270,7 +1277,7 @@ function crewEpilogues() {
 
   // Jiro — final position logged.
   if (!isRecovered("jiro")) {
-    out.push(`Jiro was never cut out of the blister.`);
+    out.push(leftBehind("jiro") ? leftEpilogue("jiro") : `Jiro was never cut out of the blister.`);
   } else {
     let p;
     if (dead("jiro")) p = `${gone("jiro")} His final position is logged.`;
@@ -1326,7 +1333,7 @@ function crewEpilogues() {
 
   // Vess — registry, order, one fact each.
   if (!isRecovered("vess")) {
-    out.push(`Vess was never brought aboard.`);
+    out.push(leftBehind("vess") ? leftEpilogue("vess") : `Vess was never brought aboard.`);
   } else {
     let p;
     if (dead("vess")) p = `${gone("vess")} The Dawnbreak registry has no one left to keep it in order.`;
@@ -1461,7 +1468,8 @@ const ATTRIBUTABLE_CAUSES = [
   "vented at twenty",
   "ordered to stop treatment",
   "finished the repair",
-  "would not leave the board"
+  "would not leave the board",
+  "left on the annex", "left in the blister", "left on Dawnbreak" // SUN-LEFT-BEHIND-01
 ];
 function attributableDeath(who) {
   const cause = state.deathCause && state.deathCause[who];
@@ -1493,7 +1501,7 @@ function firstAttributableDeath() {
 // Rourke (wake) and the lower-ring vent (crisis) precede act2_tether_dock; every other kill() is Act 3.
 function deadSinceTether() {
   const before = ["vented with the lower ring", "vented at twenty"];
-  return (state.dead || []).filter(k => k !== "rourke" && !before.includes(state.deathCause && state.deathCause[k]));
+  return (state.dead || []).filter(k => k !== "rourke" && !leftBehind(k) && !before.includes(state.deathCause && state.deathCause[k]));
 }
 
 function eligLena()  { return isAlive("lena"); }

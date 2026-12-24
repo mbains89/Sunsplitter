@@ -11,6 +11,8 @@ registerScenes({
         state.survivors = Math.min((state.survivors || 0) + 1, 20);
         if (state.affinity.vess === undefined) state.affinity.vess = 0;
         if (state.trust.vess === undefined) state.trust.vess = 35;
+        remember("Spent reaction mass on the docking burn to recover Vess from Dawnbreak.");
+        remember("Environmental bus runs degraded for her relay core.");
         remember("Recovered Vess, sole survivor of the Dawnbreak fragment.");
       }
     },

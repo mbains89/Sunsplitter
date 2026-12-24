@@ -190,6 +190,7 @@
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
       "dawn_box", "dawn_door", "dawn_end",
+      "left_tomas", "left_jiro", "left_vess",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

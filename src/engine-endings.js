@@ -169,6 +169,7 @@ function canYellowCircle() {
     state.cohesion >= 50 &&
     state.survivors >= 6 &&
     !hasMark("tomas", "broke") &&
+    !anyLeftBehind() && // SUN-LEFT-BEHIND-01: a refused rescue closes it, as the vent does
     state.flags.sela_attention !== "ignored" &&
     state.flags.sun_doctrine !== "scrubbed" &&
     (state.flags.sun_doctrine === "doctrine" || state.flags.sela_attention === "present" || state.romance.sela) &&
