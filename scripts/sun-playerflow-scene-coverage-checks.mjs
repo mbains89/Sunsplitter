@@ -16,6 +16,7 @@ const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfal
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   records_changeorders_after: "legacy save compatibility only (scenes-07 header)"
 };
 
@@ -42,6 +43,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
+      if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       showScene("wake");
       for (let step = 0; step < 700; step++) {
         const id = state.scene;
@@ -50,6 +52,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const scene = scenes[id];
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
+        document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
         try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
