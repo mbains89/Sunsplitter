@@ -36,6 +36,9 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
         reply: [{ who: "vess", text: `"Received," says Vess. She waits the full interval for the rest of the message, out of habit, and then works out that there isn't any more. "Received," she says again, differently.` }] },
       { text: "Ask what she needs first.", next: "vess_offer", alive: "vess", affinity: { vess: 3 },
         reply: [{ who: "vess", text: `"A door," says Vess, almost before you have finished. "With somebody on the other side of it." She looks past you, through the open hatch. "This one will do."` }] },
+      // SUN-DAWNBREAK-01 (L-066)
+      { text: "Ask to see her ship, before it has to be cut loose.", next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
+        reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It is tidy. It's very tidy. I don't know why I said that."` }] },
       { text: "Get her through the collar. Then talk.", next: "vess_offer" }
     ]
   },
@@ -46,7 +49,10 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       if (!isAlive("vess")) return "act3_spine_next";
     },
     text: () => {
-      let t = `Vess finds you in the observation blister before the first full watch is over. The suit is off; the underlayer is clean enough to show she cared about the first impression. She stands too close or too far — the distance is wrong in both directions.
+      let t = `Vess finds you in the observation blister before the first full watch is over. The suit is off; the underlayer is clean enough to show she cared about the first impression. She stands too close or too far — the distance is wrong in both directions.${{
+        relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
+        stripped: ` There is still a coil of good wire over her shoulder. She has forgotten it's there.`
+      }[state.flags.dawn_end] || ``}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
 "I have read the manuals on pair-bonding under isolation. The success rate is low. The failure mode is worse. I am offering the attempt. You may refuse. The refusal will be logged as a clean decision."`;
       // Informed / run-reading first offer — cites actual run state

@@ -135,9 +135,11 @@ function eventHandoff(id) {
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
+// L-066, aboard Dawnbreak in src/scenes-72.js: dawn_box ("filed" | "answered" | "kept"), dawn_door ("left" | "measured" |
+//   "carried" | "waited"), dawn_end ("hand" | "stripped" | "relieved"). Read by vess_offer, vess_bunk_night and the ending footer.
 // SUN-COURSE-MAP-01 (L-068), src/scenes-65.js: course_marks (this run's marks in the order they are offered, joined with
 //   "-"; drawn with the event order, and absent in a run that has no travel choice), course ("annex" | "blister"; which
-//   light the Commander went to first), course_leg ("first" | "second" | "done"; rescues behind the ship), course_seen
+//   light the Commander went to first), course_leg ("first" | "second"; rescues behind the ship), course_seen
 //   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
 //   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,

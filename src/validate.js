@@ -189,6 +189,7 @@
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
+      "dawn_box", "dawn_door", "dawn_end",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
