@@ -122,7 +122,7 @@
       <!-- SUN-BACKLOG-VIEW-01 (L-062): the Backlog, a second view inside this one dialog. Filled when it opens. -->
       <div id="backlog-view" class="hidden">
         <p id="backlog-note" class="menu-chip hidden"></p>
-        <ol id="backlog-list" class="scene-text" role="list"></ol>
+        <ol id="backlog-list" class="backlog-list scene-text" role="list"></ol>
       </div>
       <!-- SUN-COURSE-MAP-01 (L-068): the course map, a third view. Drawn when it opens. -->
       <div id="course-view" class="hidden"></div>
@@ -454,6 +454,7 @@
       <div class="ending-text" id="what-remains-text"></div>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <div class="ending-text" id="what-remains-crew"></div>
+      <button id="btn-run-log" class="btn hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
       <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
       <img id="ending-card-preview" class="hidden" alt="" />
       <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
@@ -497,6 +498,15 @@
         <div id="hours-page"></div>
         <button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button>
       </article>
+    </section>
+
+    <!-- SUN-READ-RUN-01 (L-062): the finished run, first screen to ending. Filled when it opens. -->
+    <section id="run-log-screen" class="hidden" aria-labelledby="run-log-heading">
+      <h1 class="ending-title" id="run-log-heading" tabindex="-1">This run</h1>
+      <button class="btn" type="button" onclick="closeRunLog()">Return to what remains</button>
+      <p id="run-log-note" class="ending-next-hint hidden"></p>
+      <ol id="run-log-list" class="backlog-list scene-text" role="list"></ol>
+      <button class="btn btn-primary" type="button" onclick="closeRunLog()">Return to what remains</button>
     </section>
 
     <section id="memory-screen" class="hidden" aria-labelledby="memory-heading">
@@ -623,6 +633,7 @@
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
+<script src="src/run-log.js"></script>
 <script src="src/private-hours.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/audio.js"></script>

@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `5dbf15c32cb9fc713653bf1f3be5b9a57d803521d433c52da6a7f55bc261eaeb`
+**Roadmap source SHA-256:** `b8244d9dfa2a0f3327882fc749ac9ae171ae9338d89383032cd53cda4244611d`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -132,7 +132,7 @@ Manraj ruled this on 2026-11-25 in the Orchestrator lead chat. Asked which batch
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-062 | LOCKED | Text backlog: a per-run, read-only record of the text shown and the orders given. It is kept beside its slot's save, in its own key, and bound to that save. Scenes, endings and saves never read it. Reply lines appear in it as history; L-057 still governs the live screen. It is cleared with the save and not exported. In-run only in Wave 2 | ROADMAP §14A Wave 2; §16 | 2026-11-25 | Manraj | `71c90450a68a914bea2047f22ffa5fe87f6f9b08` |
+| L-062 | LOCKED | Text backlog: a per-run, read-only record of the text shown and the orders given. It is kept beside its slot's save, in its own key, and bound to that save. Scenes, endings and saves never read it. Reply lines appear in it as history; L-057 still governs the live screen. It is cleared with the save and not exported. In-run only in Wave 2; since 2026-12-24 What Remains may also show the finished run back, read-only and keeping nothing new (SUN-READ-RUN-01) | ROADMAP §14A Wave 2; §16 | 2026-11-25; amended 2026-12-24 | Manraj ("Yes, add it", to "Let players read their whole run back after an ending?") | `71c90450a68a914bea2047f22ffa5fe87f6f9b08` |
 
 The same answer settles two readings of existing locks, recorded in ROADMAP §14A Wave 2 and not as new rows. L-052 covers exactly the slot storage keys listed there. L-054's namespace holds a per-run trail of hard-call scene ids, which feeds only the memory board.
 
