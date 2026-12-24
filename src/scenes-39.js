@@ -83,6 +83,9 @@ He studies you.
   status: {
     get text() {
       const n = visibleLivingCrewCount();
+      // SUN-RUN-TERMS-01: the report is the run's own, and the promise is made here.
+      const terms = runTerms();
+      const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
       let t = `You gather what remains of your people in the corridor outside medical.\n\n`;
       t += `${n} living besides you.`;
       if (!isAlive("rourke")) t += ` One body already cooling.`;
@@ -95,9 +98,9 @@ He studies you.
       if (isAlive("sela")) roll.push(`Sela, twenty, no posting, who paints yellow suns on the bulkheads.`);
       if (roll.length) t += `The roll is short. ${roll.join(" ")}\n\n`;
       if (isAlive("mira")) {
-        t += `Mira gives the report in a thin voice:\n\n"Primary drive offline. Auxiliary power only. Life support holding at sixty-two percent${state.flags.vault_priority === "living" ? ", and that is with the vault's share" : state.flags.vault_priority === "future" ? ". It would be higher if the vault were not ring-fenced" : ""}. Food and water: five weeks at hard ration. Hull breach on Deck 3 sealed but temporary. Navigation half-blind. No destination."\n\n`;
+        t += `Mira gives the report in a thin voice:\n\n"Primary drive offline. Auxiliary power only. Life support holding at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that is with the vault's share" : state.flags.vault_priority === "future" ? ". It would be higher if the vault were not ring-fenced" : ""}. Food and water: ${thin ? "three" : "five"} weeks at hard ration. Hull breach on Deck 3 ${weak ? "sealed, and opening again at the edges" : "sealed but temporary"}. Navigation half-blind. No destination."\n\n`;
       } else {
-        t += `The systems board gives the report without a voice: drive offline, life support at sixty-two percent.\n\n`;
+        t += `The systems board gives the report without a voice: drive offline, life support at ${weak ? "forty-six" : "sixty-two"} percent.\n\n`;
       }
       // SUN-OPENING-01: the two people you have just given orders to are already working to them. Text only.
       if (isAlive("elias")) {
@@ -110,6 +113,10 @@ He studies you.
       if (isAlive("lena") && state.flags.lena_authority === false) t += `The treatment list is in Lena's hand. The line for your signature is blank.\n\n`;
       if (isAlive("lena")) t += `Lena asks the question no one else will:\n\n"What are your orders, Commander?"`;
       else t += `Someone asks, without rank: "What are your orders?"`;
+      if (terms && terms.promise) {
+        t += `\n\nYou have the first one ready. "Nobody else dies."`;
+        if (isAlive("elias")) t += `\n\n"That isn't an order, Commander," Elias says. "It's a wish."\n\n"Then get it done," you say. It gets half a laugh out of somebody at the back, and people stand up a little straighter.`;
+      }
       return t;
     },
     choices: [

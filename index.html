@@ -305,6 +305,15 @@
               <option value="Hold the ship until the work is done.">Hold the ship until the work is done.</option>
             </select>
           </label>
+          <label class="commander-field">How it starts <span class="commander-opt">(optional)</span>
+            <select id="commander-terms" aria-label="How it starts">
+              <option value="" selected>The usual way</option>
+              <option value="hull">Failing hull: it starts weak and keeps slipping</option>
+              <option value="stores">Short stores: little food, and less as you go</option>
+              <option value="all">Nobody else dies: you promise the whole crew</option>
+              <option value="every">All three at once</option>
+            </select>
+          </label>
           <div role="group" aria-label="Commander creation actions">
             <button id="commander-create-cancel" class="btn" type="button" onclick="cancelCommanderCreate()">Cancel</button>
             <button id="commander-create-ok" class="btn btn-primary" type="button" onclick="confirmCommanderCreate()">Begin run</button>
@@ -449,6 +458,7 @@
 
     <section id="gallery-screen" class="hidden" aria-labelledby="gallery-heading">
       <h1 class="ending-title" id="gallery-heading" tabindex="-1">Gallery</h1>
+      <button id="gallery-hours" class="btn hidden" type="button" onclick="openPrivateHours()">Private hours and endings</button>
       <ul id="gallery-grid" class="gallery-grid" aria-labelledby="gallery-heading"></ul>
       <div class="gallery-pager" role="group" aria-label="Gallery pages">
         <button id="gallery-earlier" class="btn hidden" type="button" onclick="galleryPage(-1)">Earlier</button>
@@ -467,6 +477,20 @@
       </div>
     </section>
 
+    <section id="hours-screen" class="hidden" aria-labelledby="hours-heading">
+      <div id="hours-index">
+        <h1 class="ending-title" id="hours-heading" tabindex="-1">Private hours and endings</h1>
+        <p class="ending-next-hint">Kept as you played them, to read again.</p>
+        <div id="hours-list"></div>
+        <button id="hours-back" class="btn btn-primary" type="button" onclick="closePrivateHours()">Back to gallery</button>
+      </div>
+      <article id="hours-reader" class="hidden" aria-labelledby="hours-reader-title">
+        <h1 class="ending-title" id="hours-reader-title" tabindex="-1"></h1>
+        <div id="hours-page"></div>
+        <button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button>
+      </article>
+    </section>
+
     <section id="memory-screen" class="hidden" aria-labelledby="memory-heading">
       <h1 class="ending-title" id="memory-heading" tabindex="-1">Memory board</h1>
       <h2 class="ending-subheading" id="memory-endings-heading">Endings</h2>
@@ -480,7 +504,7 @@
         <button id="memory-forget" class="btn hidden" type="button" onclick="showMemoryForgetConfirm()">Forget this ship</button>
       </div>
       <div id="memory-forget-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="memory-forget-copy">
-        <p id="memory-forget-copy">Forget every ending, fork and picture this ship remembers? Saved runs and settings are kept.</p>
+        <p id="memory-forget-copy">Forget every ending, fork, picture and private hour this ship remembers? Saved runs and settings are kept.</p>
         <div role="group" aria-label="Forget this ship confirm">
           <button id="memory-forget-cancel" class="btn" type="button" onclick="cancelMemoryForget()">Cancel</button>
           <button id="memory-forget-ok" class="btn btn-primary" type="button" onclick="confirmMemoryForget()">Forget this ship</button>
@@ -568,6 +592,8 @@
 <script src="src/scenes-61.js"></script>
 <script src="src/scenes-62.js"></script>
 <script src="src/scenes-63.js"></script>
+<script src="src/scenes-64.js"></script>
+<script src="src/scenes-70.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>
@@ -577,6 +603,7 @@
 <script src="src/validate.js" data-crew-board-follow="src/crew-board-follow-clarity.js"></script>
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
+<script src="src/private-hours.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>

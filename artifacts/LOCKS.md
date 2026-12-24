@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `f9724cdaf5e6f59c70787868d0f448856c93bccd1ed7238ae6c40149080a7882`
+**Roadmap source SHA-256:** `780aee3ee390c27c914fafae0c7a2ce40fdd9bdd55dc15c3ae84102d0b2a8986`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -152,11 +152,21 @@ Manraj was asked whether he wants audio and answered "Yes to audio" in the proje
 |---|---|---|---|---|---|---|
 | L-063 | LOCKED | Audio: eight ambient beds by location and three music cues, made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23 | Manraj | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
 
-The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to him, and built them. He can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
+The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to them, and built them. They can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-064 | LOCKED | Optional evenings, once each per run, from the post-vault corridor or from the quiet stop after the crises, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight, and one private hour each with Jiro and with Vess, and Amara's last grow lamp. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
+| L-065 | LOCKED | Reasons to play again: the private hours and endings a player has reached are kept as printed, in their own key `sunsplitter_private_hours_v1`, to read again from the gallery. Nothing unreached is listed and nothing is counted. It is never in run state, saves or exports, and changes no outcome (L-054). A later run also shows an old command-log entry and at most one line at the places where the last finished run turned; it names nobody lost and grades no order. The Commander panel offers four harder starts beside the usual run (failing hull, short stores, nobody else dies, all three), kept in the flags `terms` and `terms_broken`; nothing is graded or unlocked | ROADMAP §14A, Reasons to play again | 2026-12-24 | Claude, delegated by Manraj | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
+| L-067 | LOCKED | The crew secret: one of Lena, Elias, Mira, Amara and Sela is hiding something, drawn once a run from the living, and never the person who had it last run. Two clues fit one person; the player has one guess. Every run learns the truth once: asked, caught, owned up to, or found among what the dead left. Kept, told or ended, each with its own small cost and none graded. Kept in the flags `secret`, `secret_was`, `secret_how`, `secret_asked` and `secret_end`. Each secret is true only in the run that draws it | ROADMAP §14A, The crew secret | 2026-12-24 | Manraj ("Yes to each"); the details by Claude, delegated | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
+
+## Ruled (2026-12-24): new branches
+
+Manraj wrote in the project chat: "Yes to each. Also explore new potential branching paths even if we don't have art for them yet". Claude ranked the branches, sent him the list, and asked about the two that change the story most; he chose "Both". The row mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-066 | LOCKED | New branches with the existing cast, built before their pictures exist and shown with people-free plates until then. Claude's own calls, reversible one by one: the chased signal leads to a tug; Elias spends the file; aboard Dawnbreak. Manraj's rulings: a rescue may be refused, so Tomas, Jiro or Vess can be left behind and die; and the ship may be turned back for Earth, an eighth ending that does not say what is left there. No new named crew, no meter, and nothing marks a branch as important | ROADMAP §14A, Additions | 2026-12-24 | Manraj | `12d15009bca3cacc3975573cea73018d580af515` |
 
 ## Held, deferred, rejected, and limited
 

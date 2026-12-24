@@ -114,6 +114,8 @@ function resolveEnding() {
   // SUN-MEMORY-STORE-01 (L-054): one record per finished run, after the ending text is set.
   // SUN-SECOND-TAB-GUARD-01: a run this tab no longer saves reads and clears the trail of no slot.
   if (typeof shipMemoryRecordRun === "function") shipMemoryRecordRun(title, runTrailSaveSlot());
+  // SUN-READ-AGAIN-01 (L-054): the ending as printed, to read again from the gallery.
+  if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, text, art);
 }
 
 function showWhatRemains() {
@@ -186,6 +188,7 @@ function buildYellowCircleText(vaultSac) {
   text += `\n\n`;
   text += yellowCircleRouteLines();
   if (radioEndingLine()) text += `${radioEndingLine()}\n\n`; // SUN-NIGHT-RADIO-01, for the same reason
+  if (secretEndingLine()) text += `${secretEndingLine()}\n\n`; // SUN-CREW-SECRET-01, for the same reason
   if (bookEndingLine()) text += `${bookEndingLine()}\n\n`; // SUN-THE-BOOK-01: this ending skips the footer
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
   if (state.flags.final === "hold") {
@@ -445,7 +448,9 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) text += `\n\nThe queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`;
   // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet.
+  if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-066)
   if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
+  if (title !== "The Quiet Ship" && secretEndingLine()) text += `\n\n${secretEndingLine()}`; // SUN-CREW-SECRET-01 (L-067)
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text;

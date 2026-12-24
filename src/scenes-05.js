@@ -13,7 +13,8 @@ registerScenes({
 
 Not an alarm. A voice. Soft, almost childlike, cycling through fragments of the original mission briefing and then, without warning, the names of the dead. ${state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela")
         ? `The list ends with Marcus Rourke, Amara Vale and Sela. No one aboard entered them.`
-        : `The last one is Marcus Rourke. No one aboard entered him.`}
+        : `The last one is Marcus Rourke. No one aboard entered him.`}${["berthed", "stripped", "answered"].includes(state.flags.tug) // SUN-TUG-BRANCH-01
+        ? ` Then there is a gap, about as long as a breath, and it reads two more: the names off the tug, each with its berth. You have not told it those, either.` : ``}
 
 `;
       if (isAlive("mira")) {

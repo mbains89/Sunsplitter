@@ -23,7 +23,9 @@ registerScenes({
       if (isAlive("mira")) {
         // SUN-SECOND-RUN-01: the second repeating signal is heard through what was done with the first.
         t = `${{
-          chase: `The last time something repeated, you turned the ship for it, and it thinned out to nothing. So Mira sits with the attitude log for an hour before she says it out loud.`,
+          chase: `${state.flags.tug === "shut" ? `The last time something repeated, it was a dead tug, still asking.` // SUN-TUG-BRANCH-01
+            : state.flags.tug ? `The last time something repeated, it was two people asking for their berths, and you were four days late.`
+            : `The last time something repeated, you turned the ship for it, and it thinned out to nothing.`} So Mira sits with the attitude log for an hour before she says it out loud.`,
           ignore: `The last time something repeated, you logged it and held course. So Mira sits with the attitude log for an hour, until she has something nobody can just log.`,
           study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
         }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}

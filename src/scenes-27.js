@@ -20,7 +20,7 @@ registerScenes({
       const orders = [
         { stayed: `You stayed with Rourke until the end.`, tried: `You spent supplies on Rourke, and he died anyway.` }[f.rourke],
         { living: `You put the living ahead of the vault.`, future: `You put the vault ahead of the living.` }[pri] || `You kept the vault and the living both on power.`,
-        { chase: `You went after the signal.`, ignore: `You let the signal go by.`, study: `You had the signal studied, and held your course.` }[f.signal],
+        { chase: { shut: `You went after the signal, and left its hatch shut.`, berthed: `You went after the signal, and brought two people to their berths.`, stripped: `You went after the signal, and stripped the tug that was sending it.`, answered: `You went after the signal, and answered it.` }[f.tug] || `You went after the signal.`, ignore: `You let the signal go by.`, study: `You had the signal studied, and held your course.` }[f.signal],
         { off: `You silenced the voice in the vault.`, on: `You let the voice in the vault go on talking.`, restricted: `You kept the voice in the vault behind two keys.` }[f.vault_voice],
         { present: `You sat with Sela at her circles.`, ignored: `You told Sela the ship runs on numbers, not pigment.` }[f.sela_attention],
         { opened: `You opened the sealed section.`, sealed: `You left the sealed section shut.`, scanned: `You scanned the sealed section, and left it shut.` }[f.abandoned],
@@ -60,6 +60,7 @@ registerScenes({
       else if (hasMark("tomas", "broke")) rest.push(`Tomas broke when you chose the future over him. That conversation is finished.`);
       else if (hasMark("tomas", "held") && isAlive("tomas")) rest.push(`Tomas is still holding after you asked him to.`);
       else if (hasMark("tomas", "warned") && isAlive("tomas")) rest.push(`Tomas warned you he was running out of something quieter than faith.`);
+      if (secretRecapLine()) rest.push(secretRecapLine()); // SUN-CREW-SECRET-01
       if (rest.length) t += `\nSome of it was never an order. ${rest.join(" ")}\n`;
       // SUN-RECAP-HONESTY-01: the newest private memory, never a logged order or public act.
       const privateMemory = lastPrivateMemory();

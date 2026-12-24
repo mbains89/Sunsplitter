@@ -8,7 +8,8 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..")
 // The exact browser load order of index.html; manifestChecks in verify.mjs pins it.
 export const EXPECTED_SCRIPTS = [
   "src/state.js",
-  ...Array.from({ length: 63 }, (_, index) => `src/scenes-${String(index + 1).padStart(2, "0")}.js`),
+  // 64 is the crew secret, and 65 to 69 are kept for the event order and the map; new branches start at 70.
+  ...[...Array.from({ length: 64 }, (_, index) => index + 1), 70].map(n => `src/scenes-${String(n).padStart(2, "0")}.js`),
   "src/ship-memory.js",
   "src/ship-gallery.js",
   "src/engine-backlog.js",
@@ -18,6 +19,7 @@ export const EXPECTED_SCRIPTS = [
   "src/validate.js",
   "src/menu-sheet.js",
   "src/memory-board.js",
+  "src/private-hours.js",
   "src/hitl-unshadow.js",
   "src/audio.js",
   "src/review-build-stamp.js"

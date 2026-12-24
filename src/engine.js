@@ -349,6 +349,9 @@ function refreshPictureCovers() {
   if (typeof galleryPictureElements === "function") {
     for (const img of galleryPictureElements()) syncPictureCover(img);
   }
+  if (typeof privateHoursPictures === "function") {
+    for (const img of privateHoursPictures()) syncPictureCover(img);
+  }
 }
 
 function setCoverNudity(on) {
@@ -472,6 +475,19 @@ function replaceRunState(next) {
   Object.assign(state, next);
 }
 
+// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: the run in memory, else the run
+// saved in the slot this one goes into. A slot that can't be read just means nobody is passed over.
+function lastSecretHolder(slot) {
+  const known = who => (Object.prototype.hasOwnProperty.call(SECRETS, who) ? who : null);
+  if (state.flags && known(state.flags.secret)) return state.flags.secret;
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveSlotKeys(slot).live));
+    return known(saved.flags.secret);
+  } catch (e) {
+    return null;
+  }
+}
+
 function beginFreshCampaign(opts) {
   opts = opts || {};
   // SUN-SAVE-SLOTS-CORE-01 (L-052): a persisted new run writes opts.slot, else the active slot,
@@ -495,7 +511,9 @@ function beginFreshCampaign(opts) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   resetRunState();
+  if (lastSecret) state.flags.secret_was = lastSecret;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -800,6 +818,7 @@ function showScene(id, opts) {
       return;
     }
   }
+  if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
@@ -834,6 +853,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
+  raw = runTermsText(id, raw); // SUN-RUN-TERMS-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -841,15 +861,23 @@ function showScene(id, opts) {
   let rememberedLine = "";
   if (id === "wake" && wakeRemembersArmed) {
     const line = typeof shipRemembersWakeLine === "function" ? shipRemembersWakeLine() : "";
-    if (line) html += rememberedLineHtml(line);
     rememberedLine = line || "";
+  } else if (id !== "wake") {
+    // SUN-SHIP-ECHOES-01 (L-065): the same, at the places where the last finished run turned. A resume
+    // prints it again, like the rest of the screen.
+    rememberedLine = typeof shipRemembersEchoLine === "function" ? shipRemembersEchoLine(id) : "";
   }
+  if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
   document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
-  if (!opts.resume && typeof backlogRecordScreen === "function") backlogRecordScreen(id, raw, replyLines, rememberedLine);
+  if (!opts.resume && typeof backlogRecordScreen === "function") {
+    backlogRecordScreen(id, raw, replyLines, rememberedLine);
+    // SUN-READ-AGAIN-01 (L-054): a private hour is also kept to read again from the gallery.
+    if (typeof privateHoursNoteScreen === "function") privateHoursNoteScreen(id, raw, replyLines, imgSrc, runBacklog.entries[runBacklog.entries.length - 2]);
+  }
 
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
