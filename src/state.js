@@ -63,21 +63,27 @@ const EVENT_GROUPS = {
 const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 
 // Every order any part of a group can be left in, for the import check.
+const orderedPicks = keys => keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
 function eventOrders(group) {
-  const walk = keys => keys.flatMap(key => [key, ...walk(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
-  return ["none", ...walk(Object.keys(EVENT_GROUPS[group].entries))];
+  return ["none", ...orderedPicks(Object.keys(EVENT_GROUPS[group].entries))];
 }
 
-// A new run draws both orders. Fisher-Yates over the written order.
-function drawEventOrder() {
-  for (const group of Object.values(EVENT_GROUPS)) {
-    const keys = Object.keys(group.entries);
-    for (let i = keys.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [keys[i], keys[j]] = [keys[j], keys[i]];
-    }
-    state.flags[group.left] = keys.join("-");
+// SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
+// leaves by course_back. A run draws an order; the first two are offered after the first rescue, the next two
+// after the second. src/scenes-65.js holds the rest.
+const COURSE_MARKS = ["tender", "relay"];
+
+// A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
+function drawnOrder(keys) {
+  for (let i = keys.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [keys[i], keys[j]] = [keys[j], keys[i]];
   }
+  return keys.join("-");
+}
+function drawEventOrder() {
+  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(Object.keys(group.entries));
+  state.flags.course_marks = drawnOrder([...COURSE_MARKS]);
 }
 
 function eventsLeft(group) {
@@ -129,6 +135,11 @@ function eventHandoff(id) {
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
+// SUN-COURSE-MAP-01 (L-068), src/scenes-65.js: course_marks (this run's marks in the order they are offered, joined with
+//   "-"; drawn with the event order, and absent in a run that has no travel choice), course ("annex" | "blister"; which
+//   light the Commander went to first), course_leg ("first" | "second" | "done"; rescues behind the ship), course_seen
+//   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
+//   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).

@@ -186,6 +186,7 @@
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
+      "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
       "manifest", "changeorders"

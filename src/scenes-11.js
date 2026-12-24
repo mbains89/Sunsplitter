@@ -92,8 +92,10 @@ The hatch opens on the smell of soil. Nobody aboard has smelled ${state.flags.tu
       } else {
         t += `He puts a hand on the nearest rack on his way out, the way other men touch a doorframe of a house they are leaving.`;
       }
+      // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
+      if (isAlive("jiro")) t += `\n\nJiro is standing at the hatch, with a chart in his hand that he has forgotten about. "Who did we lose?" Tomas asks him. "Rourke," says Jiro. "First." He is the one who looks away.`;
       t += `\n\nHis name is on the board before anyone finds him a bunk.`;
-      t += `\n\nHe looks at you before he looks at anyone else.\n\n"Count the trays before you thank me. Then decide whether you still want to."`;
+      t += `\n\n${isAlive("jiro") ? `"You went for the navigator before me," he says to you, after a moment. "Well. So would I."` : `He looks at you before he looks at anyone else.`}\n\n"Count the trays before you thank me. Then decide whether you still want to."`;
       return t;
     },
     // SUN-FIRST-WORDS-01: the player's first words to each person brought aboard. Affinity only; no flag.
