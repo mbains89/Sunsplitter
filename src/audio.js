@@ -46,7 +46,7 @@ const SOUND_SCENE_BEDS = {
     vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
     pair_fix_track pair_fix_after landfall_window landfall_night circle_log
     radio_desk radio_first radio_second radio_record radio_round radio_private drift_blister
-    jiro_gap jiro_gap_watch tug_lamps`,
+    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
@@ -64,10 +64,10 @@ const SOUND_SCENE_BEDS = {
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
-    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back`,
+    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back dawn_door dawn_room`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding landfall_ground
-    landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths`
+    landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths dawn_loose`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset

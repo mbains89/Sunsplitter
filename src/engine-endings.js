@@ -450,6 +450,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet.
   if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-066)
   if (title !== "The Quiet Ship" && fileEndingLine()) text += `\n\n${fileEndingLine()}`; // SUN-ELIAS-FILE-01 (L-066)
+  if (title !== "The Quiet Ship" && dawnEndingLine()) text += `\n\n${dawnEndingLine()}`; // SUN-DAWNBREAK-01 (L-066)
   if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
   if (title !== "The Quiet Ship" && secretEndingLine()) text += `\n\n${secretEndingLine()}`; // SUN-CREW-SECRET-01 (L-067)
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;

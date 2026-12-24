@@ -102,9 +102,9 @@ registerScenes({
       if (!isAlive("vess")) return `The berth row is dark. Nobody is standing in it.`;
       const a = state.flags.vess_bunk;
       let t = a === "carried"
-        ? `It takes one trip. There is the blanket, and the registry, and more spoons than one person needs. She puts them on the bunk in a row and looks at them.\n\n"Is that it?" says Vess.\n\nYou tell her that it's usual to complain about the mattress.\n\nShe presses it with one hand. "It's too soft," she says, carefully. And then, to you: "How was that?"`
+        ? `It takes one trip${state.flags.dawn_door === "carried" ? ", with the door between you for a tray" : ""}. There is the blanket, and the registry, and more spoons than one person needs. She puts them on the bunk in a row and looks at them.\n\n"Is that it?" says Vess.\n\nYou tell her that it's usual to complain about the mattress.\n\nShe presses it with one hand. "It's too soft," she says, carefully. And then, to you: "How was that?"`
         : a === "captain"
-          ? `"Negative." Her voice cracks on it. She looks down at the blanket until her voice is level again. "She's been on watch since she was sixteen. She's tired. I was trying to ask as somebody else."\n\nNeither of you says anything.\n\n"You're supposed to say 'granted,'" says Vess.\n\nYou say it.`
+          ? `"Negative." Her voice cracks on it. She looks down at the blanket until her voice is level again. "${state.flags.dawn_end === "relieved" ? "You relieved her. At the collar. I've got the time written down." : "She's been on watch since she was sixteen. She's tired."} I was trying to ask as somebody else."\n\nNeither of you says anything.\n\n"You're supposed to say 'granted,'" says Vess.\n\nYou say it.`
           : `"Received," says Vess, at once. Then she stays where she is.\n\n"Say again?" she says.\n\nYou say it again. She doesn't write it down. She puts the blanket on the bunk, and she smooths it flat, and she goes on smoothing it after it is flat.`;
       const who = vessBunkSleeper();
       t += `\n\nWhen the watch turns, you go back along the row. The lamp over fourteen is buzzing. `;
