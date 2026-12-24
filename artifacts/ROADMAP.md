@@ -650,7 +650,7 @@ Rules that bind every wave:
 **Design rulings (2026-11-25)**
 
 - **Save slots (L-052).** Each slot holds its own run and autosaves. Slots are named `Slot N · callsign`, with no typed names. New run defaults to the first empty slot, and has no default when all three are full. A slot can be deleted after a confirm. When storage is blocked, play is allowed without saving, behind a sticky notice and with no Continue. An in-run Menu holds a way back to the title, which saves first. L-052 covers exactly these storage keys: `sunsplitter_save_v3` (with `_staging` and `_backup`) and `sunsplitter_save_v2` (legacy, read-only) for slot 1; `sunsplitter_save_v3_slot2` and `sunsplitter_save_v3_slot3`, each with `_staging` and `_backup`; and the pointer `sunsplitter_save_current_v1`.
-- **Backlog and reader settings.** The backlog is L-062. On phones, Save and Load move from the bar into an in-run Menu; the bar keeps the save line, Text, Costs and Menu. The reading font is OpenDyslexic, named as such, with no claim that it helps. The backlog is in-run only in Wave 2. Today's text size stays the default, and the unused larger desktop size rule is deleted.
+- **Backlog and reader settings.** The backlog is L-062. On phones, Save and Load move from the bar into an in-run Menu; the bar keeps the save line, Text, Costs and Menu. The reading font is OpenDyslexic, named as such, with no claim that it helps. The backlog is in-run only in Wave 2. On 2026-12-24 Manraj opened it once more, after the ending: What Remains can show the finished run from its first screen (SUN-READ-RUN-01). Today's text size stays the default, and the unused larger desktop size rule is deleted.
 - **Gallery and memory board (L-054).** The board's crisis path is the Act 3 one, and its tether fork is the catch (slow or hard). A hard call's outcome reads "came back" or "did not come back". The gallery shows no count. It keeps plates of crew who died in a later run, and leaves out the ART-R2 people-free fallbacks. The export does not carry memory. The board offers "Forget this ship" from the title. It shows one unnamed marker per fork. A per-run list of hard-call scene ids (the trail) lives inside the L-054 namespace. The tone-screen line stays.
 
 **Exit (gate 2):** three to five strangers play; P0 findings closed and retested; P1s triaged. Recruiting is the first tools spend (D8).
@@ -723,7 +723,7 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 
 ### Events in a different order, 2026-12-24 (L-067, reopening L-046)
 
-The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it.
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's.
 
 - Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
 - Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.

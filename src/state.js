@@ -87,6 +87,7 @@ function drawEventOrder() {
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
+  drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
 }
 
 function eventsLeft(group) {
@@ -149,6 +150,10 @@ function eventHandoff(id) {
 //   SUN-MORE-PLACES-01: course_was (the marks on last run's map, so the draw passes them over). src/scenes-67.js: suite
 //   ("bath" | "bar" | "night" | "stripped"), suite_with (the partner who stayed), sail ("told" | "won" | "asked" | "silent").
 //   src/scenes-68.js: customs ("signed" | "all" | "cargo" | "passed"), knock ("stores" | "shut" | "open" | "left").
+// SUN-RESCUE-TROUBLE-01 (L-067), src/scenes-69.js: annex_trouble ("lamps" | "drums" | "refuse") and blister_trouble ("quiet" |
+//   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
+//   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
+//   spine_late and the endings.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
@@ -1416,7 +1421,7 @@ function showScreen(id) {
   if (main) main.classList.toggle("cinematic-active", id === "cinematic");
   if (id !== "cinematic" && typeof cancelCinematic === "function") cancelCinematic();
   if (typeof releaseInactiveArtForScreen === "function") releaseInactiveArtForScreen(id);
-  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "hours-screen", "memory-screen", "status", "meta", "crew-panel"].forEach(x => {
+  ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "hours-screen", "memory-screen", "run-log-screen", "status", "meta", "crew-panel"].forEach(x => {
     const el = document.getElementById(x);
     if (el) el.classList.add("hidden");
   });
@@ -1455,6 +1460,9 @@ function showScreen(id) {
   // SUN-MEMORY-BOARD-01 (L-054): the post-run memory board (src/memory-board.js).
   if (id === "memory") document.getElementById("memory-screen").classList.remove("hidden");
 
+  // SUN-READ-RUN-01 (L-062): the finished run, from What Remains only (src/run-log.js).
+  if (id === "run-log") document.getElementById("run-log-screen").classList.remove("hidden");
+
   const focusTargetId = {
     tone: "tone-heading",
     title: "title-heading",
@@ -1463,7 +1471,8 @@ function showScreen(id) {
     "what-remains": "what-remains-heading",
     gallery: "gallery-heading",
     hours: "hours-heading",
-    memory: "memory-heading"
+    memory: "memory-heading",
+    "run-log": "run-log-heading"
   }[id];
   const focusTarget = focusTargetId ? document.getElementById(focusTargetId) : null;
   if (focusTarget && typeof focusTarget.focus === "function") {
