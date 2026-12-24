@@ -139,7 +139,7 @@ for (const picker of ["random", "cheapest"]) {
       for (let step = 0; step < ${MAX_STEPS}; step++) {
         const id = state.scene;
         if (id === "ending_check" || !scenes[id]) break;
-        if (id === ${JSON.stringify(HUB)} || sampleAt.has(step)) saves.push({ step, hub: id === ${JSON.stringify(HUB)}, live: screen(), raw: save(false), memory: localStorage.getItem(SHIP_MEMORY_KEY) });
+        if (id === ${JSON.stringify(HUB)} || sampleAt.has(step)) saves.push({ step, hub: id === ${JSON.stringify(HUB)}, live: screen(), memory: localStorage.getItem(SHIP_MEMORY_KEY), raw: save(false) });
         const sc = scenes[id];
         const list = ((typeof sc.choices === "function" ? sc.choices() : sc.choices) || []).filter(enabled);
         if (!list.length) break;
