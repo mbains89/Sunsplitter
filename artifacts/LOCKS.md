@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `a0df847654a41b6e2496aee1fc338f47c7a2c3bddbd26342e9b10dd503ddfda4`
+**Roadmap source SHA-256:** `dbd24177a0f44bb30d17dd1da629e95ecd6a14910c8b3ebea3e280aec92edf8d`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -157,7 +157,7 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-064 | LOCKED | Optional evenings, once each per run, from the post-vault corridor or from the quiet stop after the crises, with the existing cast and existing pictures: card night, a shift outside, the Book, night radio, an hour without weight, and one private hour each with Jiro and with Vess, and Amara's last grow lamp. Their flags are listed in `src/state.js`. No meter, currency, tally or grade is kept or shown, nothing marks a bluff, and nobody's death is ever bet on | ROADMAP §14A, Additions | 2026-12-23 | Claude, delegated by Manraj | `02e1261b2d0522fb10be9515c623ef7f4827a37c` |
-| L-065 | LOCKED | Reasons to play again: the private hours and endings a player has reached are kept as printed, in their own key `sunsplitter_private_hours_v1`, to read again from the gallery. Nothing unreached is listed and nothing is counted. It is never in run state, saves or exports, and changes no outcome (L-054). A later run also shows an old command-log entry and at most one line at the places where the last finished run turned; it names nobody lost and grades no order | ROADMAP §14A, Reasons to play again | 2026-12-24 | Claude, delegated by Manraj | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
+| L-065 | LOCKED | Reasons to play again: the private hours and endings a player has reached are kept as printed, in their own key `sunsplitter_private_hours_v1`, to read again from the gallery. Nothing unreached is listed and nothing is counted. It is never in run state, saves or exports, and changes no outcome (L-054). A later run also shows an old command-log entry and at most one line at the places where the last finished run turned; it names nobody lost and grades no order. The Commander panel offers four harder starts beside the usual run (failing hull, short stores, nobody else dies, all three), kept in the flags `terms` and `terms_broken`; nothing is graded or unlocked | ROADMAP §14A, Reasons to play again | 2026-12-24 | Claude, delegated by Manraj | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
 
 ## Held, deferred, rejected, and limited
 
