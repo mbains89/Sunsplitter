@@ -24,6 +24,10 @@ const LEFT_CAUSE = { tomas: "left on the annex", jiro: "left in the blister", ve
 
 function leftBehind(who) { return (state.dead || []).includes(who) && !isRecovered(who); }
 
+function anyLeftBehind() { return Object.keys(LEFT_CAUSE).some(leftBehind); }
+// Every rescue of the run was refused: there is no late arrival aboard for a rumor to point at.
+function noLateArrivals() { return !Object.keys(LEFT_CAUSE).some(isRecovered); }
+
 // Vess was never in the count of survivors (vess_boarding adds her), so her death does not lower it.
 function leaveBehind(who) {
   if ((state.dead || []).includes(who)) return;

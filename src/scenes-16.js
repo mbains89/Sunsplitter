@@ -304,7 +304,7 @@ registerScenes({
       if (isAlive("elias")) {
         t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that is a gift or a problem after she is aboard."`;
       }
-      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${["tomas", "jiro"].some(leftBehind) ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
+      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${anyLeftBehind() ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
       return t;
     },
     choices: [
