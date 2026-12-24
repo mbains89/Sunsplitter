@@ -36,6 +36,27 @@ const COURSE_PLACES = {
     sight: `is gray, and cut off square at both ends, and comes up on the scope as you`,
     order: "Burn for the gray one that comes up as you.", mark: "Gray, reads as you", name: "The twin's cargo section",
     note: () => ({ vault: "Vault parts brought off", seed: "Seed and tins brought off", plate: "Hull plate brought off", boots: "One crate of small boots", passed: "You didn't go in" })[state.flags.barge]
+  },
+  // SUN-MORE-PLACES-01, src/scenes-67.js and 68
+  suite: {
+    sight: `is pink, as far as anybody can tell`,
+    order: "Burn for the pink one.", mark: "Pink", name: "The honeymoon suite",
+    note: () => ({ bath: "Everybody had a bath", bar: "Fridge emptied", night: "You stayed the night", stripped: "You didn't go in" })[state.flags.suite]
+  },
+  sail: {
+    sight: `is very bright, and very thin, and is coming the other way`,
+    order: "Burn for the bright one that's coming the other way.", mark: "Bright, inbound", name: "The boat with a sail",
+    note: () => ({ told: "You told her", won: "You told her she'd won", asked: "She'd rather not know yet", silent: "You didn't answer" })[state.flags.sail]
+  },
+  customs: {
+    sight: `has a red light on it, and appears to have a barrier`,
+    order: "Burn for the one with the red light.", mark: "Red light, barrier", name: "The customs post",
+    note: () => ({ signed: "You signed for them", all: "Everybody signed for them", cargo: "Declared as goods", passed: "Nothing to declare" })[state.flags.customs]
+  },
+  knock: {
+    sight: `is small and black, and doesn't show anything at all, except that it is there`,
+    order: "Burn for the small black one.", mark: "Small, black", name: "The door",
+    note: () => ({ stores: "Stores brought off", shut: "Welded shut again", open: "Left open, lamp on", left: "Never opened" })[state.flags.knock]
   }
 };
 
@@ -176,7 +197,7 @@ function courseStations() {
     const place = COURSE_RESCUES[key], name = crew[place.who].first;
     if (isRecovered(place.who)) past.push({ kind: "reached", label: place.name, note: `${name} came aboard` });
     else if (state.dead.includes(place.who)) past.push({ kind: "missed", label: place.name, note: `${name} was left behind` });
-    else if (f.course) ahead.push({ kind: "light", label: i === done && !/^(course|stop|tender|relay|lighter|barge)_/.test(state.scene) ? place.name : place.mark, astern: key === "annex" });
+    else if (f.course) ahead.push({ kind: "light", label: i === done && !["course", "stop", ...COURSE_MARKS].includes(state.scene.split("_")[0]) ? place.name : place.mark, astern: key === "annex" });
     else if (state.scene === "course_men") ahead.push({ kind: "light", label: place.mark, side: true, astern: key === "annex" });
     if (i < done) for (const mark of courseOffers(legs[i])) {
       const at = COURSE_PLACES[mark];

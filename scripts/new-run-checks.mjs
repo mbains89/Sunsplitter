@@ -65,7 +65,14 @@ export function newRunChecks(runtime) {
       for (const group of Object.values(EVENT_GROUPS)) {
         if (String(flags[group.left]).split("-").sort().join() === Object.keys(group.entries).sort().join()) delete flags[group.left];
       }
-      if (String(flags.course_marks).split("-").sort().join() === [...COURSE_MARKS].sort().join()) delete flags.course_marks; // SUN-COURSE-MAP-01
+      const marks = String(flags.course_marks).split("-"), was = String(flags.course_was || "").split("-");
+      if (marks.length === COURSE_DRAW && new Set(marks).size === COURSE_DRAW && marks.every(key => COURSE_MARKS.includes(key) && !was.includes(key))) { // SUN-COURSE-MAP-01, SUN-MORE-PLACES-01
+        delete flags.course_marks; delete flags.course_was;
+      }
+      for (const [place, { draws }] of Object.entries(RESCUE_TROUBLES)) { // SUN-RESCUE-TROUBLE-01
+        const drawn = flags[place + "_trouble"];
+        if (Object.keys(draws).includes(drawn) && drawn !== flags[place + "_was"]) { delete flags[place + "_trouble"]; delete flags[place + "_was"]; }
+      }
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));

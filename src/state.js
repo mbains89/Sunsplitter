@@ -63,15 +63,16 @@ const EVENT_GROUPS = {
 const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 
 // Every order any part of a group can be left in, for the import check.
-const orderedPicks = keys => keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
+const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
 function eventOrders(group) {
   return ["none", ...orderedPicks(Object.keys(EVENT_GROUPS[group].entries))];
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
-// leaves by course_back. A run draws an order; the first two are offered after the first rescue, the next two
+// leaves by course_back. A run draws four, in an order; the first two are offered after the first rescue, the next two
 // after the second. src/scenes-65.js holds the rest.
-const COURSE_MARKS = ["tender", "relay", "lighter", "barge"];
+const COURSE_MARKS = ["tender", "relay", "lighter", "barge", "suite", "sail", "customs", "knock"];
+const COURSE_DRAW = 4;
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
 function drawnOrder(keys) {
@@ -83,7 +84,10 @@ function drawnOrder(keys) {
 }
 function drawEventOrder() {
   for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(Object.keys(group.entries));
-  state.flags.course_marks = drawnOrder([...COURSE_MARKS]);
+  // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
+  const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
+  state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
+  drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
 }
 
 function eventsLeft(group) {
@@ -143,6 +147,13 @@ function eventHandoff(id) {
 //   (marks reached, joined with "-"), course_spare ("yes" | "used"; the tender's extra burn). src/scenes-66.js: tender
 //   ("signed" | "rourke" | "cut"), relay ("given" | "opened" | "held" | "left"), relay_sela ("owed").
 //   src/scenes-75.js (L-066): lighter ("signed" | "shared" | "emptied" | "passed"), barge ("vault" | "seed" | "plate" | "boots" | "passed").
+//   SUN-MORE-PLACES-01: course_was (the marks on last run's map, so the draw passes them over). src/scenes-67.js: suite
+//   ("bath" | "bar" | "night" | "stripped"), suite_with (the partner who stayed), sail ("told" | "won" | "asked" | "silent").
+//   src/scenes-68.js: customs ("signed" | "all" | "cargo" | "passed"), knock ("stores" | "shut" | "open" | "left").
+// SUN-RESCUE-TROUBLE-01 (L-067), src/scenes-69.js: annex_trouble ("lamps" | "drums" | "refuse") and blister_trouble ("quiet" |
+//   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
+//   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
+//   spine_late and the endings.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |

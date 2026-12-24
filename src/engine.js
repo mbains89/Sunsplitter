@@ -478,11 +478,21 @@ function replaceRunState(next) {
 // SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: the run in memory, else the run
 // saved in the slot this one goes into. A slot that can't be read just means nobody is passed over.
 function lastSecretHolder(slot) {
-  const known = who => (Object.prototype.hasOwnProperty.call(SECRETS, who) ? who : null);
-  if (state.flags && known(state.flags.secret)) return state.flags.secret;
+  return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
+}
+// SUN-MORE-PLACES-01 (L-068): the marks on that run's map, in the same way.
+function lastCourseMarks(slot) {
+  return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
+}
+// SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
+function lastTrouble(slot, place) {
+  return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
+}
+function lastRunFlag(slot, flag, known) {
+  if (state.flags && known(state.flags[flag])) return state.flags[flag];
   try {
     const saved = JSON.parse(localStorage.getItem(saveSlotKeys(slot).live));
-    return known(saved.flags.secret);
+    return known(saved.flags[flag]) ? saved.flags[flag] : null;
   } catch (e) {
     return null;
   }
@@ -512,8 +522,12 @@ function beginFreshCampaign(opts) {
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
+  const lastMarks = lastCourseMarks(slot);
+  const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   resetRunState();
+  for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastSecret) state.flags.secret_was = lastSecret;
+  if (lastMarks) state.flags.course_was = lastMarks;
   drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -795,7 +809,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(courseHandoff(eventHandoff(id)));
+  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id)))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
