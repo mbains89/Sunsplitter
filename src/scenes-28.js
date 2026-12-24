@@ -67,6 +67,7 @@ registerScenes({
   //                   optional cohesion -4 on the debted comfort path
   //   choice transmission: flag.final = "transmission" when last_tx_spent is not set
   //   choice endure: flag.final = "endure"
+  //   choice turn: flag.final = "turn" (SUN-TURN-BACK-01, src/scenes-74.js)
   // DEATH EXPOSURE: none
   // DEAD-SPEECH CHECK: none (crew names in debt list are living debtors)
   // IMAGE: images/final_choice.jpg via sceneImages map [EXISTS]
@@ -180,6 +181,8 @@ registerScenes({
       } else {
         opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 } });
       }
+      // SUN-TURN-BACK-01 (L-066): redirects to ending_check unless The Way Back is ahead.
+      opts.push({ text: "Turn the ship around. Take them back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
         opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "ending_check", flag: { final: "transmission" }, requires: { integrity: { min: 20 } } });
       }

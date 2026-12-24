@@ -452,12 +452,15 @@ function validImportedSnapshot(data) {
     dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     // SUN-LEFT-BEHIND-01 (L-066)
     left_tomas: ["watched", "logged", "shut"], left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
+    // SUN-TURN-BACK-01 (L-066)
+    turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
+    turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
     departure_truth: ["plural", "records", "living_only"], elias_power: ["high", "limited", "low"],
     embryo_ceiling: ["lowered"], feedstock: ["seal", "food", "thin"],
-    final: ["endure", "hold", "comfort", "transmission"], hydro: ["full", "minimal", "rebuild"],
+    final: ["endure", "hold", "comfort", "transmission", "turn"], hydro: ["full", "minimal", "rebuild"],
     interrupt_return: ["bond_mira", "bond_amara", "bond_sela", "bond_lena", null],
     junctionChoice: ["none", "lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"],
     leadership: ["together", "hard", "watch"], leadership_style: ["hard", "balanced", "soft"],

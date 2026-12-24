@@ -63,6 +63,12 @@ function resolveEnding() {
     art = "images/ending_landfall.jpg";
     text = buildLandfallText(shape, planet, final);
   }
+  // The Way Back — the ship was turned for Earth, and enough is left of it to arrive (SUN-TURN-BACK-01)
+  else if (wayBackAhead()) {
+    title = "The Way Back";
+    art = "images/ship_exterior_2.jpg";
+    text = buildWayBackText();
+  }
   // Living Ship — chose living at the hard vault moment (action-driven; embryos truth in text)
   else if (vaultSac === "living" && s >= 5 && c >= 30) {
     title = "The Living Ship";
@@ -158,6 +164,13 @@ function landfallGate() {
 // SUN-LANDFALL-ROUTE-01 (L-051): will this run end in Landfall? resolveEnding tries the Yellow Circle first.
 function landfallAhead() {
   return landfallGate() && !canYellowCircle();
+}
+
+// SUN-TURN-BACK-01 (L-066): will this run end in The Way Back? Any turn order does, short of the collapse that
+// The Quiet Ship tells. The route in src/scenes-74.js reads it on entry.
+function wayBackAhead() {
+  const s = state.survivors;
+  return state.flags.final === "turn" && s >= 5 && !(state.embryos < 25 && state.cohesion < 30) && !(state.integrity < 15 && s <= 5);
 }
 
 function canYellowCircle() {
@@ -270,7 +283,30 @@ function buildLandfallRouteText(shape, planet) {
   return text;
 }
 
+// SUN-TURN-BACK-01 (L-066): it cites the route's orders and stops at the glass. What is there is never said, here or
+// anywhere else; endingClosing keeps the last twenty minutes for the person beside you.
+function buildWayBackText() {
+  const f = state.flags, sent = f.turn_stop === "vault";
+  let text = `You turned the ship around.\n\n`;
+  text += f.turn_why === "look" ? `You told them that somebody ought to go and look. People have been saying it to each other ever since, over the washing-up, in your voice.\n\n`
+    : f.turn_why === "home" ? `You told them that you wanted to go home, and that you didn't have a better reason. In all this time nobody has come up with one.\n\n`
+    : `You told them that you didn't know what was there. You've been asked again since, most days. You have never once guessed.\n\n`;
+  text += f.turn_stop === "frame" ? `She stopped hard, and she has not been the same shape since. There are doors that you don't use.\n\n`
+    : f.turn_stop === "stores" ? `She stopped so softly that nobody could say which day it was. Everybody could tell you what they ate that month.\n\n`
+    : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
+  if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
+    : `The vault came back with you, every one of them asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
+  text += buildShipAfterText({ vault: !sent });
+  text += f.turn_watch === "listen" ? `There is a chair by the receiver with the arms worn pale. There was somebody in it every night of the way, and the first night it was you.`
+    : f.turn_watch === "walk" ? (sent ? `Once in a while you find somebody standing where the vault was, on that very clean piece of floor. You leave them to it.` : `You were not the only one who went down to tell the vault. There is a list on the hatch now, with times on it, so that people don't have to queue.`)
+    : f.turn_watch ? `For a good part of the way back, there was a lamp left on for you.` : `It took as long as it took.`;
+  return text;
+}
+
 function buildFinalOrderText(final) {
+  if (final === "turn") {
+    return `You ordered the ship turned around for Earth. There was not enough left of her to finish the turn.\n\n`;
+  }
   if (final === "hold") {
     return `The rogue-planet course remains on the board. You ordered it held when the final choice was yours.\n\n`;
   }
@@ -466,7 +502,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
 // ending is reached.
 
 // What two or three of the run's orders look like on an ordinary day afterward.
-function buildShipAfterText({ reckon = true } = {}) {
+function buildShipAfterText({ reckon = true, vault = true } = {}) {
   const f = state.flags;
   const lines = [
     reckon && {
@@ -476,7 +512,7 @@ function buildShipAfterText({ reckon = true } = {}) {
         : `The names of the dead hang where the whole ship passes, in other people's handwriting. Nobody has edited them.`,
       truth: `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
     }[f.reckon],
-    {
+    vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,
       off: `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
       restricted: `The vault still reports at night, on a channel with two keys. One of them is yours.`
@@ -565,6 +601,31 @@ const CLOSING_LANDFALL = {
   sela: `Sela brings the lamp to yellow, and her hands are not steady. She asks you to hold it with her. That has never been part of the ritual. It is now.`,
   vess: `Vess logs the landing: state, time, stop. Then she sits down beside you and leaves the channel open with nothing on it. For once there is nobody out there she has to listen for.`
 };
+// The last twenty minutes, at the forward glass (The Way Back). One line for the order you gave, one for the person
+// beside you, and then everyone looks. SUN-TURN-BACK-01: nothing here may say what they see.
+const CLOSING_BACK = {
+  lena: `Lena has thrown the blanket off and got out of the chair. She holds on to your arm to do it. "Don't tell me to sit down," she says, and you don't.`,
+  elias: `Elias's shoulder is against yours. "I'm not counting," he says. You hadn't asked. A little later he says it again, as if he were checking.`,
+  mira: `Mira has hold of your sleeve. She hasn't noticed. "I don't have a figure," she says, very quietly. "I don't have a figure for this at all."`,
+  tomas: `Tomas has washed his hands and put on a clean shirt, as if he were visiting. He says your name, and then he finds that he had nothing to put after it.`,
+  amara: `Amara has brought a plant up with her, a small one, so that it can see. She's holding the pot against her chest with one arm, and she's holding on to you with the other.`,
+  jiro: `Jiro has the plot in his hand, and he isn't looking at it. "Position confirmed," he says. His voice goes. He tries again. "We're exactly where I said."`,
+  sela: `Sela has let the lamp go out. "We will not need it for this," she says. Her hand finds yours without her looking down. "In either case."`,
+  vess: `Vess has her nose almost on the glass. "It's enormous," she says. "Nobody said. All those logs, and nobody ever said." She reaches back for you without turning round, and gets you by the collar.`
+};
+function wayBackClosing(near) {
+  const f = state.flags, dead = [...new Set(state.dead)].map(crewFirstName);
+  const order = {
+    call: `You say who you are on the old channel: the name of the ship, and then all of your names, one at a time. You say that you're sorry it took so long. Then you leave the channel open, and it hisses.`,
+    names: `${dead.length > 1 ? `You say the names. ${dead.join(". ")}. It doesn't take long, and nobody moves until you've finished.` : `You say one name. ${dead[0]}. Nobody moves until you've finished.`}`,
+    dark: `The lights go out all along the ship, one deck after another, and then the consoles, and then somebody puts a hand over the last green lamp. It's as dark in here as it is out there.`,
+    quiet: `You move over. People come up to the glass, and then more of them, until everyone who is left of you is standing in a space made for three.`
+  }[f.turn_last] || `Everyone who is left of you comes up to the glass.`;
+  const beside = !near ? `There is a little room on either side of you. You notice it, and so do they.`
+    : near.away ? `${crewFirstName(near.who)} is at the other end of the glass. You look at each other once, for about a second, and it's nearly all right.`
+    : CLOSING_BACK[near.who];
+  return `${order}\n\n${beside}\n\nThe bright edge gets thinner and thinner, and then it's gone. The dark comes up over the bottom of the window with all the stars going out behind it. It's very big. You had forgotten that.\n\n"There," somebody says.\n\nYou look.`;
+}
 const CLOSING_AMARA_SEED = {
   partner: `Amara has put a pot beside your bunk with nothing showing in it yet, and a card in the soil. "It needs water and company," she says. "I'm not saying which of you I mean."`,
   close: `Amara has given you an empty rack of your own, the worst one, by the cold wall. There is one seed in it. She hasn't said a word to you about it, and she has shown everyone else.`,
@@ -580,6 +641,7 @@ const CLOSING_VESS_BUNK = `When you call Vess on watch, she answers at once. Whe
 const CLOSING_TOMAS_WITHOUT_AMARA = `Tomas eats late now, so that you don't have to eat alone. He puts out two bowls and calls you by your name instead of your rank. There is a third bowl on the shelf. He leaves it there, and he does not say whose it is.`;
 function endingClosing(title) {
   const near = closestLiving();
+  if (title === "The Way Back") return wayBackClosing(near);
   if (!near) {
     return title === "The Quiet Ship" ? `Nobody reached for your hand in the dark. You did not reach for anyone's.`
       : title === "Landfall" ? `You stand a little way off from the others, on the ground you brought them to. Nobody comes over. You do not call to anyone.`

@@ -250,7 +250,7 @@ export function sunPlayerflowShipMemoryStoreChecks() {
     }
     expect(played && played.ended, "no seeded run reached an ending");
     const m = played.memory;
-    const endingIds = { "The Yellow Circle": "yellow_circle", "Landfall": "landfall", "The Living Ship": "living_ship", "The Quiet Ship": "quiet_ship", "Still Burning": "still_burning", "Fracture": "fracture", "The Long Dark": "long_dark" };
+    const endingIds = { "The Yellow Circle": "yellow_circle", "Landfall": "landfall", "The Living Ship": "living_ship", "The Quiet Ship": "quiet_ship", "Still Burning": "still_burning", "Fracture": "fracture", "The Long Dark": "long_dark", "The Way Back": "way_back" };
     const id = endingIds[played.title];
     expect(m.runs === 1 && m.endings[id] === 1 && m.last && m.last.ending === id, "run not recorded once: " + JSON.stringify(m));
     expect(m.prints.length === 1 && Object.keys(m.trail).length === 0, "print/trail wrong after the run: " + JSON.stringify(m));
@@ -287,7 +287,7 @@ export function sunPlayerflowShipMemoryStoreChecks() {
     expect(other.ok && other.title === played.title, "reload Continue did not reach the ending");
     expect(other.memory.runs === 1 && other.memory.endings[id] === 1, "reload Continue counted again: " + JSON.stringify(other.memory));
     // The ending art is a recorded plate.
-    const art = { yellow_circle: "sela", landfall: "ending_landfall", living_ship: "ending_ship", quiet_ship: "ending_ship", still_burning: "observation_bridge", fracture: "ending_fracture", long_dark: "ending_ship" }[id];
+    const art = { yellow_circle: "sela", landfall: "ending_landfall", living_ship: "ending_ship", quiet_ship: "ending_ship", still_burning: "observation_bridge", fracture: "ending_fracture", long_dark: "ending_ship", way_back: "ship_exterior_2" }[id];
     expect(m.plates.includes(art), "ending art " + art + " not recorded");
     return `${played.title} after ${played.path.length} screens, ${m.plates.length} plates`;
   });
