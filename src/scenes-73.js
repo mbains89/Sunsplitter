@@ -24,6 +24,8 @@ const LEFT_CAUSE = { tomas: "left on the annex", jiro: "left in the blister", ve
 
 function leftBehind(who) { return who in LEFT_CAUSE && (state.dead || []).includes(who) && !isRecovered(who); }
 
+// The rescue is over, one way or the other.
+function rescueSettled(who) { return isRecovered(who) || leftBehind(who); }
 function anyLeftBehind() { return Object.keys(LEFT_CAUSE).some(leftBehind); }
 // Every rescue of the run was refused: there is no late arrival aboard for a rumor to point at.
 function noLateArrivals() { return !Object.keys(LEFT_CAUSE).some(isRecovered); }
