@@ -154,6 +154,7 @@ function eventHandoff(id) {
 //   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
 //   spine_late and the endings.
+//   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
