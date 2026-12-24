@@ -693,6 +693,12 @@ The corridor shows six offers at a time, and the rest come up as those are taken
 
 A question for Manraj, because it changes the core design (L-046): shuffling the order of the big events between runs.
 
+### Reasons to play again, 2026-12-24 (L-065)
+
+Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other cool things can we do with the game?" Claude chose these, for Manraj to reverse.
+
+1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.
