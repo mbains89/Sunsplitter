@@ -30,10 +30,14 @@ const CHUNK = 20;
 const RELOAD_EVERY = 5;
 const MAX_STEPS = 700;
 const SEED = 54;
-const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine"];
+const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
 const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryClearTrail", "shipMemoryRecordRun"];
 // SUN-SHIP-REMEMBERS-01: the engine places the three lines; it calls each reader only behind a typeof guard.
-const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine"];
+const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
+// SUN-SHIP-ECHOES-01: the only other screens that may carry a line, one each, when the last run gives cause.
+const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "breath_onset", "custody_onset",
+  "act3_lethal_lena_clock", "act3_lethal_tomas_cost", "act3_lethal_elias_order", "act3_lethal_mira_board",
+  "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding"]);
 const REMEMBERS_RE = /<p class="ship-remembers">[^<]*<\/p>/g;
 // Functions that decide or print outcomes, or carry the run save: none may name the memory.
 const MUST_NOT_READ = ["snapshotState", "applySnapshot", "validImportedSnapshot", "buildSaveExport", "persistSave",
@@ -239,7 +243,7 @@ function playChunk(runtime, mode, chunk, runs) {
       const img = document.getElementById("scene-image");
       // SUN-SHIP-REMEMBERS-01: the wake line is lifted out and reported per screen, so the rest compares.
       const story = document.getElementById("story").innerHTML;
-      remembered.push((story.match(${REMEMBERS_RE}) || []).length);
+      remembered.push((story.match(${REMEMBERS_RE}) || []).length && state.scene !== "ending_check" ? state.scene : 0);
       return [state.scene, story.replace(${REMEMBERS_RE}, ""),
         img && typeof img.__ssManagedSource === "string" ? img.__ssManagedSource : "",
         Array.from(choicesEl.children).map(b => [b.innerHTML, !!b.disabled])];
@@ -314,10 +318,11 @@ export function shipMemoryIsolationDynamicChecks() {
     } else errors.push(`empty-store run ${i} (chunk ${run.chunk}, seed ${run.runSeed}) did not end: ${run.outcome}`);
     for (const mode of ["empty", "full", "corrupt"]) {
       const got = results[mode][i] && results[mode][i].remembered;
-      const want = mode === "full" ? 1 : 0;
+      const want = mode === "full" ? "wake" : 0;
       // The first screen is the fresh wake; every later screen follows a committed choice.
-      if (!got || got[0] !== want || got.slice(1).some(n => n !== 0)) {
-        errors.push(`run ${i} (seed ${run.runSeed}) with memory ${mode}: ship-remembers lines per screen ${JSON.stringify((got || []).slice(0, 4))}..., expected ${want} on the fresh wake and none after`);
+      if (!got || got[0] !== want || got.slice(1).some(id => id !== 0 && !(mode === "full" && ECHO_SCENES.has(id)))
+        || (mode === "full" && !got.includes("status"))) {
+        errors.push(`run ${i} (seed ${run.runSeed}) with memory ${mode}: ship-remembers lines per screen ${JSON.stringify((got || []).slice(0, 4))}..., expected ${want} on the fresh wake and then only the places the last run turned`);
       }
     }
     for (const mode of ["full", "corrupt"]) {
