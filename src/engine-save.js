@@ -436,6 +436,8 @@ function validImportedSnapshot(data) {
     tug: ["berthed", "stripped", "answered", "shut"], tug_with: ["elias", "mira", "lena", "amara", "sela"], tug_tree: ["bay", "table", "bunk"],
     // SUN-ELIAS-FILE-01 (L-066)
     file: ["yielded", "held", "outvoted"], file_call: ["stood", "corridor"], file_days: ["work", "table", "watch"], file_end: ["post", "keys", "back", "shared", "wall"],
+    // SUN-DAWNBREAK-01 (L-066)
+    dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
