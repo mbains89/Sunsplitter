@@ -492,6 +492,7 @@ function simulateRuntime(runtime, { policy = "pragmatic", seed = LOCKED_SEED, ma
   // Seed its own stream for reproducible simulation, separate from policy RNG.
   runtime.evaluate(`Math.random = (${mulberry32.toString()})(${(seed ^ 0x53554e) >>> 0});`);
   resetRuntime(runtime);
+  runtime.evaluate("drawEventOrder();"); // SUN-EVENT-ORDER-01: as a real New run does, from the same stream
   const economyInitial = economySnapshot(runtime);
   const economyChoices = [];
   const path = [];

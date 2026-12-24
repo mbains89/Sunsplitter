@@ -102,7 +102,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately.
 - Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
-- Fixed event order is an accepted pre-1.0 limitation, not an open replayability defect.
+- Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
 
 ### Causality and consequence truth
 
@@ -691,7 +691,7 @@ The corridor shows six offers at a time, and the rest come up as those are taken
 4. **Night radio.** Vess plays two of the three recordings she brought from Dawnbreak, and the player chooses what goes on the last blank one. The ending says what became of it, and never plays back anybody who has died.
 5. **An hour without weight.** The ship stops turning so that a bearing can be dressed. The crew races the length of the spine, and there is time for one other place.
 
-A question for Manraj, because it changes the core design (L-046): shuffling the order of the big events between runs.
+A question for Manraj, because it changes the core design (L-046): shuffling the order of the big events between runs. Answered yes on 2026-12-24 (L-067, below).
 
 ### Reasons to play again, 2026-12-24 (L-065)
 
@@ -720,6 +720,16 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 - Every run learns the truth once. A holder nobody asked owns up after the annex is brought in. A holder who has died is found out by what they left behind, and is never heard or pictured.
 - Then the player keeps it, tells the crew, or puts a stop to it. Each answer has its own small cost, its own reply, and a line in the endings and What Remains. None is graded.
 - Each secret is true only in the run that draws it. No other run asserts or denies it.
+
+### Events in a different order, 2026-12-24 (L-067, reopening L-046)
+
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it.
+
+- Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
+- Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.
+- What cannot move stays: the opening, the vault, the lower ring, the vault choice, Vess coming aboard, the last crisis, the Last Off-Shift and the final order.
+- A run that is short of hull, stores or Cohesion goes back to the written order, so that no event arrives when nothing on it can be paid for.
+- Scenes keep pointing at each other in the written order. `eventHandoff` in `src/state.js` sends the player to this run's next event, so a new scene needs to know nothing about it.
 
 ### 0.41 — External Review Pilot (was 0.37)
 

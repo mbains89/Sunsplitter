@@ -514,6 +514,7 @@ function beginFreshCampaign(opts) {
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   resetRunState();
   if (lastSecret) state.flags.secret_was = lastSecret;
+  drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -792,6 +793,7 @@ function rememberedLineHtml(line) {
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
   opts = opts || {};
+  if (!opts.resume && !opts.skipOnEnter) id = eventHandoff(id); // SUN-EVENT-ORDER-01: this run's order of events
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
