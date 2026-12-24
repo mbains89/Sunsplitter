@@ -402,7 +402,7 @@ function validImportedSnapshot(data) {
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
     "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
-    "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "tether_hand_elias",
+    "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "tether_jiro", "tether_hand_elias",
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
@@ -413,6 +413,10 @@ function validImportedSnapshot(data) {
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
     // SUN-RUN-TERMS-01 (L-065)
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS,
+    // SUN-COURSE-MAP-01 (L-068)
+    course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
+    course_marks: orderedPicks(COURSE_MARKS), course_seen: orderedPicks(COURSE_MARKS),
+    tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], relay_sela: ["owed"],
     // SUN-EVENT-ORDER-01 (L-067)
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
@@ -444,6 +448,8 @@ function validImportedSnapshot(data) {
     tug: ["berthed", "stripped", "answered", "shut"], tug_with: ["elias", "mira", "lena", "amara", "sela"], tug_tree: ["bay", "table", "bunk"],
     // SUN-ELIAS-FILE-01 (L-066)
     file: ["yielded", "held", "outvoted"], file_call: ["stood", "corridor"], file_days: ["work", "table", "watch"], file_end: ["post", "keys", "back", "shared", "wall"],
+    // SUN-DAWNBREAK-01 (L-066)
+    dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],

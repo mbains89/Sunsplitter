@@ -793,9 +793,9 @@ function rememberedLineHtml(line) {
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
   opts = opts || {};
-  // SUN-EVENT-ORDER-01: this run's order of events. SUN-CREW-LIVES-01: then a moment of the crew's own, if one is due.
-  // Leaving such a moment, the scene is already chosen, and choosing it twice would move the order on.
-  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(eventHandoff(id));
+  // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
+  // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
+  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(courseHandoff(eventHandoff(id)));
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
@@ -874,7 +874,7 @@ function showScene(id, opts) {
   if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume && typeof backlogRecordScreen === "function") {

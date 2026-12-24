@@ -63,6 +63,7 @@
 <link rel="stylesheet" href="css/paced-reveal.css">
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/menu-sheet.css">
+<link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/memory-board.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
@@ -123,10 +124,14 @@
         <p id="backlog-note" class="menu-chip hidden"></p>
         <ol id="backlog-list" class="scene-text" role="list"></ol>
       </div>
+      <!-- SUN-COURSE-MAP-01 (L-068): the course map, a third view. Drawn when it opens. -->
+      <div id="course-view" class="hidden"></div>
       <div id="menu-body" class="menu-body">
         <div id="menu-backlog" class="menu-group">
           <button id="menu-backlog-open" type="button" class="btn" onclick="openBacklogView()" aria-describedby="menu-backlog-chip">Backlog</button>
           <p id="menu-backlog-chip" class="menu-chip">Read back what was said and what you ordered this run</p>
+          <button id="menu-course-open" type="button" class="btn" onclick="openCourseView()" aria-describedby="menu-course-chip">Course map</button>
+          <p id="menu-course-chip" class="menu-chip">Where the ship has been, and what you passed by</p>
         </div>
         <div class="menu-group" role="group" aria-labelledby="menu-run-heading">
           <h3 id="menu-run-heading" class="menu-group-heading">This run</h3>
@@ -593,8 +598,11 @@
 <script src="src/scenes-62.js"></script>
 <script src="src/scenes-63.js"></script>
 <script src="src/scenes-64.js"></script>
+<script src="src/scenes-65.js"></script>
+<script src="src/scenes-66.js"></script>
 <script src="src/scenes-70.js"></script>
 <script src="src/scenes-71.js"></script>
+<script src="src/scenes-72.js"></script>
 <script src="src/scenes-80.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>

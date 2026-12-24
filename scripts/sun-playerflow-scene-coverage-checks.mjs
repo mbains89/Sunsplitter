@@ -16,6 +16,8 @@ const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfal
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  course_back: "redirect-only: onEnter always returns the next stage of the route",
+  lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of",
   records_changeorders_after: "legacy save compatibility only (scenes-07 header)"
 };
 
@@ -41,6 +43,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
+      drawEventOrder(); // SUN-CREW-LIVES-01: as startGame does, or the crew's moments and the map's stops never come up
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
       showScene("wake");
       for (let step = 0; step < 700; step++) {
@@ -50,6 +53,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const scene = scenes[id];
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
+        document.getElementById("choices").children = []; // the harness keeps every old button otherwise, and slows down
         try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }

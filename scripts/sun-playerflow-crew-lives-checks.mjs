@@ -22,7 +22,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (o.crisisPath) state.crisisPath = o.crisisPath; for (const [w, tag] of Object.entries(o.marks || {})) mark(w, tag);
     if (o.romance) state.romance[o.romance] = true; if (o.clock) state.dying.lena = "kept working until the clock ran out";
     for (const [w, cause] of Object.entries(o.dead || {})) kill(w, cause); state.scene = o.from || "act3_spine_next"; };
-  const text = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, "\\n");
+  const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");
   const show = id => { clear(); showScene(id); return state.scene; };
   const go = id => { clear(); makeChoice({ text: "On.", next: id }); return state.scene; }; // a real hand-off, which also saves
   const list = () => scenes[state.scene].choices;
@@ -33,6 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Each case: the run it needs, the scene it stands in front of, the moment, and where it lets go.
   const cases = {
     love: [{ from: "debt_notice" }, "act2_tether_sighting", "lamp_on"],
+    map: [{ from: "debt_notice", flags: { course_marks: "tender-relay" }, adrift: ["tomas", "jiro", "vess"] }, "act2_tether_sighting", "lamp_on", "course_men"], // before the first pick
     lent: [{ from: "debt_notice", romance: "lena" }, "act2_tether_sighting", "lamp_on"],
     held: [{ from: "debt_notice", marks: { lena: "held_only" } }, "act3_spine_next", "lamp_on"],
     packs: [{ clock: true, flags: { lamp: "apart" } }, "act3_lethal_lena_clock", "packs_gone", "act3_vault_face"],
@@ -77,6 +78,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // A free hand-off outside debt_notice does not trip the lamp; once they are together, Lena is not on offer.
   start(); r.elsewhere = show("act2_tether_sighting"); start({ flags: { lamp: "watch" } }); r.taken = romanceOpen("lena"); start({ flags: { lamp: "asked" } }); r.free = romanceOpen("lena");
 
+  // What Vess can say of her mother depends on what was said aboard Dawnbreak.
+  r.names = [{}, { dawn_end: "hand", dawn_door: "left" }, { dawn_end: "hand", dawn_door: "measured" }].map(flags => { start({ crisisPath: "breath", flags }); show("faction_split"); return [/once before/.test(text()), /Stand up straight/.test(text()), /can hear her not saying it/.test(text())]; });
+
   // The handle they share.
   const order = f => { start({ flags: { call_now: "elias", ...f } }); show("act3_lethal_elias_order"); return [text(), list().map(c => c.text)]; };
   r.order = { none: order({}), mine: order({ refusal: "ring", refusal_end: "mine" }), told: order({ refusal: "ring", refusal_end: "order" }), love: order({ lamp: "left" }) };
@@ -112,6 +116,7 @@ for (const [name, off] of Object.entries(out.off)) assert.ok(off.every(Boolean),
 for (const [beat, landed] of Object.entries(out.redirects)) assert.ok(landed.every(id => id === "status"), `${beat} without its cast went to ${landed}`);
 assert.deepEqual([out.short, out.promised, out.asks, out.quiet], ["act3_lethal_lena_clock", "prom_line", true, true]);
 assert.deepEqual([out.elsewhere, out.taken, out.free], ["act2_tether_sighting", false, true]);
+assert.deepEqual(out.names, [[false, false, true], [true, false, true], [true, true, false]]);
 const { none, mine, told, love } = out.order;
 assert.equal(none[1].length, 3); assert.equal(told[1].length, 3); assert.equal(mine[1].length, 4); assert.match(mine[1][2], /Let Mira try it/);
 assert.match(mine[0], /Six minutes ten/); assert.match(told[0], /She calls him Station B-four/); assert.match(love[0], /You can hear her breathing/);
