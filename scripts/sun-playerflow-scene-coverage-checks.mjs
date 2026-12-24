@@ -1,5 +1,5 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 900 until every live scene is
+// Seeded random play (at least 300 runs, continuing in chunks up to 2,000 until every live scene is
 // reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
@@ -10,7 +10,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 900;
+const MAX_RUNS = 2000; // was 900; a run is about 25 times quicker since the harness drops old buttons
 const CHUNK = 20;
 const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
