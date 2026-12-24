@@ -157,7 +157,8 @@ const real = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         if (shown && rnd() < 0.5) {
           res.taken++;
           const after = takeExitAndFinish(pick);
-          if (after.landed !== "faction_split" || after.jc !== "none") res.bad.push({ run: r, why: "exit did not land", landed: after.landed, jc: after.jc });
+          // SUN-ELIAS-FILE-01: a crew that has come apart is met by Elias first, on the way to the same screen.
+          if (!["faction_split", "file_spent"].includes(after.landed) || after.jc !== "none") res.bad.push({ run: r, why: "exit did not land", landed: after.landed, jc: after.jc });
           if (after.back.length) res.bad.push({ run: r, why: "looped back to the hour", back: after.back });
           if (!after.ended) res.bad.push({ run: r, why: "no ending after the exit" });
           else res.ended++;
