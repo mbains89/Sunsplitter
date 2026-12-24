@@ -664,7 +664,7 @@ function endingClosing(title) {
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && state.promises.amara === "broken" ? CLOSING_TOMAS_WITHOUT_AMARA
-    : (near.partner && CLOSING_PARTNER[near.who]) || CLOSING_CLOSE[near.who];
+    : (near.partner && CLOSING_PARTNER[near.who]) || livesClosingLine(near.who) || CLOSING_CLOSE[near.who];
   return title === "Fracture" ? `Not everyone has pulled away. ${closing}` : closing;
 }
 

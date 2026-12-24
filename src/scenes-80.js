@@ -173,6 +173,12 @@ function livesEndingLine() {
   return [livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 2).join("\n\n");
 }
 
+// The person you ended closest to, when that is Lena and she has somebody else as well.
+function livesClosingLine(who) {
+  return who === "lena" && livesLove() && isAlive("elias")
+    ? `Lena puts out three cups at the end of her shift now. One is hers. One is for Elias, who says he doesn't want it and then drinks it. One is yours. When you don't come, she notes it in your chart.` : "";
+}
+
 // What Remains: one sentence, on the one person it belongs to. Text only.
 function livesRemainsLine(who) {
   const f = state.flags;

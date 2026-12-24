@@ -91,6 +91,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const lamp of ["left", "watch", "apart", "asked", "carried", "told"]) for (const dead of [[], ["lena"], ["elias"], ["lena", "elias"]]) r.lines[[lamp, ...dead]] = later({ lamp }, Object.fromEntries(dead.map(w => [w, "test"])))[0];
   for (const [refusal, cast] of [["ring", ["mira", "elias"]], ["line", ["tomas", "lena"]], ["door", ["lena", "mira"]]]) for (const refusal_end of ["mine", "order", "apart"]) for (const dead of [[], [cast[0]], [cast[1]]]) r.lines[[refusal, refusal_end, ...dead]] = later({ refusal, refusal_end }, Object.fromEntries(dead.map(w => [w, "test"])))[0];
   for (const names_up of ["helped", "ours", "scrubbed"]) r.lines[names_up] = later({ names_up })[0];
+  r.cups = [["left", []], ["left", ["elias"]], ["asked", []]].map(([lamp, dead]) => { later({ lamp }, Object.fromEntries(dead.map(w => [w, "test"]))); return !!livesClosingLine("lena"); });
   r.most = later({ lamp: "left", refusal: "ring", refusal_end: "mine", names_up: "ours" })[0].split("\\n\\n").length;
   r.remains = later({ lamp: "apart", packs: "stood", refusal: "ring", refusal_end: "apart", names_up: "helped" })[1];
 
@@ -129,6 +130,7 @@ for (const [key, line] of Object.entries(out.lines)) {
   if (gone.includes("mira")) assert.doesNotMatch(line, /Mira (steps|has|eats)/, `${key}: ${line}`);
   if (!gone.length || key.split(",").length === 2 && !["lena", "elias"].includes(gone[0])) assert.ok(line, `${key} is forgotten`);
 }
+assert.deepEqual(out.cups, [true, false, false], "three cups only while Lena and Elias are together");
 assert.equal(out.most, 2, "an ending carries at most two of these lines");
 for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
 assert.equal(out.runs, 150);
