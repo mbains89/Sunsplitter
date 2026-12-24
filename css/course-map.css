@@ -1,0 +1,45 @@
+/* SUN-COURSE-MAP-01 (L-068): the course map, in the Menu and on the screens where a stop is picked.
+   An inline drawing, scaled to the column: 340 units wide, so its text is at least 13px from a 340px column. */
+.course-map {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+#story > .course-map {
+  margin-bottom: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+#course-view {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 14px calc(20px + var(--safe-bottom));
+}
+
+#menu-backlog .menu-chip + .btn { margin-top: 12px; }
+
+.course-star { fill: var(--dim); opacity: 0.45; }
+.course-line { fill: none; stroke: var(--text); stroke-width: 2; }
+.course-line-ahead { stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.course-spur { fill: none; stroke: var(--dim); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.course-dot { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.course-start { fill: #3a5a7a; }
+.course-here { fill: var(--focus); }
+.course-ring { fill: none; stroke: var(--focus); stroke-width: 1.5; }
+.course-missed,
+.course-light,
+.course-none { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
+.course-light { stroke: #7cc4d6; }
+.course-planet { fill: #20262e; stroke: var(--dim); stroke-width: 1.5; }
+.course-label,
+.course-note,
+.course-q { font-family: var(--font-mono); fill: var(--text); font-size: 14px; }
+.course-label-here { fill: var(--focus); }
+.course-label-missed,
+.course-label-none { fill: var(--dim); }
+.course-note { fill: var(--dim); font-size: 12px; }
+.course-q { font-size: 10px; text-anchor: middle; }

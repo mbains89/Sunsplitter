@@ -46,9 +46,10 @@ registerScenes({
       if (state.romance.vess && isAlive("vess")) rest.push(`Vess offered the attempt and you accepted. Power stayed hers.`);
       else if (state.romance.vess) rest.push(`Vess offered the attempt and you accepted. That fact outlived her.`);
       if (state.flags.pregnancy_risk === true) rest.push(`A living pregnancy is possible.`);
-      if (state.past_known && isAlive("elias")) rest.push(`Elias knows how you got your seat.`);
-      // SUN-BLEAK-ENDING-HONESTY-01: the file never leaks on screen. past_known is written only when
-      // Elias tells you he holds it (past_leak, history_elias), and no scene has him spend it.
+      if (fileReckonLine()) rest.push(fileReckonLine()); // SUN-ELIAS-FILE-01
+      else if (state.past_known && isAlive("elias")) rest.push(`Elias knows how you got your seat.`);
+      // SUN-BLEAK-ENDING-HONESTY-01: past_known is written only when Elias tells you he holds the file
+      // (past_leak, history_elias). Only file_spent has him spend it, and it sets flags.file.
       else if (state.past_known) rest.push(`Elias knew how you got your seat. He never spent it.`);
       if (isAlive("lena") && state.dying && state.dying.lena) rest.push(`Lena is on a clock.`);
       // Tomas memory only if the private conversation actually happened

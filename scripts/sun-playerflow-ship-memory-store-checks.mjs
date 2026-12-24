@@ -390,6 +390,7 @@ export function sunPlayerflowShipMemoryStoreChecks() {
       persistSave({ silent: true, slot: 1 });
       // Slot 2's run (started in this tab) faces Elias's call and ends it.
       beginFreshCampaign({ persist: true, slot: 2 });
+      delete state.flags.act1_left; delete state.flags.calls_left; delete state.flags.course_marks; // the written order (SUN-EVENT-ORDER-01): this jumps straight to a call
       const slot1AfterStart2 = trailOf("1");
       kill("lena", "slot 2 fixture");
       showScene("act3_lethal_elias_order");

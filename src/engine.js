@@ -514,6 +514,7 @@ function beginFreshCampaign(opts) {
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   resetRunState();
   if (lastSecret) state.flags.secret_was = lastSecret;
+  drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -792,6 +793,7 @@ function rememberedLineHtml(line) {
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
   opts = opts || {};
+  if (!opts.resume && !opts.skipOnEnter) id = courseHandoff(eventHandoff(id)); // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
@@ -870,7 +872,7 @@ function showScene(id, opts) {
   if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume && typeof backlogRecordScreen === "function") {
