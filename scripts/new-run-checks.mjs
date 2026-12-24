@@ -58,7 +58,16 @@ export function newRunChecks(runtime) {
       delete copy.commanderOath;
       return copy;
     };
-    const freshDigestOf = value => stableDigest(withoutCommander(value));
+    // SUN-EVENT-ORDER-01: a new run also holds its drawn order of events. A whole order is taken out before the
+    // comparison; a part order, or anything else, stays in and fails it.
+    const withoutOrder = value => {
+      const flags = { ...value.flags };
+      for (const group of Object.values(EVENT_GROUPS)) {
+        if (String(flags[group.left]).split("-").sort().join() === Object.keys(group.entries).sort().join()) delete flags[group.left];
+      }
+      return { ...value, flags };
+    };
+    const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));
     // SUN-NEW-RUN-SLOT-01 (O-3(A)): New run opens the slot picker on the first empty slot. The cases
     // below replace the run in slot 1, so they pick slot 1 explicitly, as a player would.
     const pickSlot = slot => {

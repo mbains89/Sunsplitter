@@ -47,11 +47,85 @@ const VERSION = "0.36";
 // given to after the briefing. Read by the shared meal, offshift_amara, the closing image and What Remains.
 // SUN-CREW-ARCS-01 (L-064), src/scenes-63.js: jiro_gap ("marked" | "kept" | "watch") and vess_bunk ("granted" | "carried" |
 //   "captain"); each is also the corridor's one-shot gate, and is read by the Last Off-Shift, the endings and What Remains.
+// SUN-EVENT-ORDER-01 (L-067): the big events come in a different order each run.
+// Two groups of events can trade places inside themselves. Scenes keep pointing at each other in the written order;
+// eventHandoff reads where a scene is sending the player and gives this run's next event instead. A run with no order
+// drawn (an older save, a test that sets its own state) plays the written order, untouched.
+const EVENT_GROUPS = {
+  // Before the lower ring fails: the power bus, the private stores, the coolant, the Deck 4 seal.
+  act1: { left: "act1_left", now: "act1_now", exit: "time_pass",
+    entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food" } },
+  // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
+  calls: { left: "calls_left", now: "call_now", exit: "faction_split",
+    entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
+};
+// Below this, the written order comes back: it takes the dear event first, while there is still something to pay with.
+const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
+
+// Every order any part of a group can be left in, for the import check.
+function eventOrders(group) {
+  const walk = keys => keys.flatMap(key => [key, ...walk(keys.filter(k => k !== key)).map(rest => `${key}-${rest}`)]);
+  return ["none", ...walk(Object.keys(EVENT_GROUPS[group].entries))];
+}
+
+// A new run draws both orders. Fisher-Yates over the written order.
+function drawEventOrder() {
+  for (const group of Object.values(EVENT_GROUPS)) {
+    const keys = Object.keys(group.entries);
+    for (let i = keys.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [keys[i], keys[j]] = [keys[j], keys[i]];
+    }
+    state.flags[group.left] = keys.join("-");
+  }
+}
+
+function eventsLeft(group) {
+  const left = state.flags[group.left];
+  return left && left !== "none" ? left.split("-") : [];
+}
+// The next event, read without moving on.
+function eventNext(name) {
+  const group = EVENT_GROUPS[name], left = eventsLeft(group);
+  const short = name === "act1" && Object.entries(EVENT_ORDER_FLOOR).some(([key, floor]) => state[key] < floor);
+  return short ? Object.keys(group.entries).find(key => left.includes(key)) : left[0];
+}
+// Is this run's order drawn for the group (even when none of it is left)?
+function eventOrderDrawn(name) {
+  return !!state.flags[EVENT_GROUPS[name].left];
+}
+
+// Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
+function eventHandoff(id) {
+  for (const [name, group] of Object.entries(EVENT_GROUPS)) {
+    if (!eventOrderDrawn(name)) continue;
+    const now = state.flags[group.now];
+    if (id === group.exit ? !now : !Object.values(group.entries).includes(id)) continue;
+    if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
+    const next = eventNext(name);
+    if (!next) {
+      delete state.flags[group.now];
+      return group.exit;
+    }
+    state.flags[group.left] = eventsLeft(group).filter(key => key !== next).join("-") || "none";
+    state.flags[group.now] = next;
+    return group.entries[next];
+  }
+  return id;
+}
+
 // SUN-RUN-TERMS-01 (L-065), how a run starts, chosen in the Commander panel: terms ("hull" | "stores" | "all" | "every";
 //   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
+// SUN-CREW-SECRET-01 (L-067), src/scenes-64.js: secret (the crew key of whoever is hiding something; drawn in time_pass),
+//   secret_was (who it was last run, so the draw passes them over), secret_how ("left" | "asked" | "wrong" | "caught" |
+//   "came" | "found"), secret_asked (who you asked), secret_end ("kept" | "told" | "ended"). Read by that scene group,
+//   the stock-taking, the endings and What Remains.
+// SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
+//   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
+//   call_now (the one being played). All four are absent in a run that plays the written order.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -1084,6 +1158,7 @@ function crewEpilogues() {
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    p += secretRemainsLine("lena");
     p += lastHour("lena", "hers");
     out.push(p);
   }
@@ -1108,6 +1183,7 @@ function crewEpilogues() {
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
     if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
     out.push(p);
   }
@@ -1135,6 +1211,7 @@ function crewEpilogues() {
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    p += secretRemainsLine("mira");
     p += lastHour("mira", "hers");
     out.push(p);
   }
@@ -1185,6 +1262,7 @@ function crewEpilogues() {
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    p += secretRemainsLine("amara");
     p += lastHour("amara", "hers");
     out.push(p);
   }
@@ -1240,6 +1318,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += secretRemainsLine("sela");
     p += lastHour("sela", "hers");
     out.push(p);
   }
