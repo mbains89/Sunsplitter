@@ -1250,7 +1250,7 @@ It isn't a question. He wriggles his toes, and he waits, as if there might be al
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
 
-Jiro is at the tracker board with a grease pencil, and he has marked one place on it. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
 
 "Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
 

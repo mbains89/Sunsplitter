@@ -438,6 +438,8 @@ function validImportedSnapshot(data) {
     shop: ["open", ...SHOP_ENDS], shop_limit: SHOP_LIMITS, shop_round: ["1", "2", "3", "4"], duct: ["in", ...DUCT_ENDS], duct_rule: DUCT_RULES, duct_step: ["1", "2", "3"], duct_wrong: ["0", "1"], // SUN-SMALL-GAMES-01
     chess: ["in", ...CHESS_ENDS], chess_who: Object.keys(CHESS_PLAYERS), chess_was: Object.keys(CHESS_PLAYERS), chess_asked: Object.keys(CHESS_PLAYERS), chess_notes: orderedPicks(Object.keys(CHESS_TESTS), 3), // SUN-CHESS-01
     wakeup: ["in", ...WAKEUP_ENDS], wakeup_fix: WAKEUP_FIXES, wakeup_say: WAKEUP_WAYS.flatMap(a => [a, ...WAKEUP_WAYS.flatMap(b => [`${a}-${b}`, ...WAKEUP_WAYS.map(c => `${a}-${b}-${c}`)])]), // SUN-WAKE-UP-CALL-01
+    lost_end: ["in", ...LOST_ENDS], lost_gave: LOST_OWNERS.flatMap(a => [a, ...LOST_OWNERS.flatMap(b => [`${a}-${b}`, ...LOST_OWNERS.map(c => `${a}-${b}-${c}`)])]), // SUN-LOST-PROPERTY-01
+    lost_bag: LOST_KEYS.flatMap(a => LOST_KEYS.flatMap(b => LOST_KEYS.filter(c => new Set([a, b, c].map(key => LOST_THINGS[key].who)).size === 3).map(c => `${a}-${b}-${c}`))),
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-CREW-SECRET-01 (L-067)
