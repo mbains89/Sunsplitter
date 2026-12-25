@@ -66,13 +66,15 @@ const endings = new Set();
 // Every new scene shifts the random stream, and the two random routes used to be pinned to seeds by hand each time.
 // SUN-CREW-LIVES-02: they are found instead: the first two random runs from 37001 that show a death aftermath and end apart.
 const deathAftermath = /^act3_lethal_(lena|tomas|elias|mira)_end$/;
+// SUN-CRISIS-BRANCHES-01: and apart from the three steady routes, which can all end the same way.
+const steady = [["living", 37001], ["future", 37001], ["pragmatic", 37001]].map(([policy, seed]) => simulateRun(root, { policy, seed }).ending?.title);
 const randomRoutes = [];
 for (let seed = 37001; randomRoutes.length < 2 && seed < 37041; seed++) {
   const run = simulateRun(root, { policy: "random", seed });
   if (!run.completed || !run.path.some(id => deathAftermath.test(id))) continue;
-  if (!randomRoutes.some(found => found.title === run.ending.title)) randomRoutes.push({ seed, title: run.ending.title });
+  if (!steady.includes(run.ending.title) && !randomRoutes.some(found => found.title === run.ending.title)) randomRoutes.push({ seed, title: run.ending.title });
 }
-assert.equal(randomRoutes.length, 2, "Two of forty random runs must show a death aftermath and end apart");
+assert.equal(randomRoutes.length, 2, "Two of forty random runs must show a death aftermath and end apart from each other and from the steady routes");
 for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ...randomRoutes.map(({ seed }) => ["random", seed])]) {
   const route = simulateRun(root, { policy, seed });
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
