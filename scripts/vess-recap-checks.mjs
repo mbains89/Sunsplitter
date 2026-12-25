@@ -87,6 +87,8 @@ function exerciseVessRecap(fixtures, mode) {
         }
         expect(!scenes.vess_offer.choices.some(c => c.next === "vess_transmission"), "used Vess offer reopened");
         const expected = JSON.parse(snapshot()); expected.scene = "debt_notice";
+        // SUN-ROMANCES-01: debt_notice keeps what it has said, so that it says it once.
+        expected.flags.close_told = f.phase === "declined" ? "/three" : "/vess-three";
         click("Close the private hours.");
         expect(snapshot() === JSON.stringify(expected), "free close changed state");
         if (f.phase !== "declined") expect(html().includes(f.phase === "complete" ? complete : accepted),

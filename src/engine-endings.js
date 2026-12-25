@@ -390,7 +390,10 @@ function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   let text = `You chose the people who were already breathing.\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, on the first day, at the airlock. Nobody has ever put the two together out loud.\n\n` : ""}It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.\n\n`;
   if (sideSaidLine()) text += `${sideSaidLine()}\n\n`;
   text += lastNightLine("The Living Ship") || `The number outside the vault says ${emb}%. It won't go up again. Somebody keeps the glass over it clean, all the same.`;
-  if (futureVoices.length) {
+  if (futureVoices.length && state.flags.last_night === "galley") { // it hangs where they eat now
+    text += futureVoices.length === 1 ? ` ${first(futureVoices)[0]} looks up at it every morning, and then sits down and has breakfast.`
+      : ` ${listed(first(futureVoices))} look up at it every morning, and then they sit down and have breakfast.`;
+  } else if (futureVoices.length) {
     text += futureVoices.length === 1 ? ` ${first(futureVoices)[0]} stops in front of it every morning on the way to breakfast, and then goes in and has breakfast.`
       : ` ${listed(first(futureVoices))} stop in front of it every morning on the way to breakfast, and then they go in and have breakfast.`;
   }

@@ -76,10 +76,10 @@ assert.deepEqual(routes, [["Landfall", "landfall_window"], ["The Way Back", "tur
 const form = run(`
   const r = {}; begin("Landfall", undefined); delete state.flags.sun_doctrine; r.table = scenes.faction_split.choices.map(c => c.flag.reckon + ">" + c.next);
   state.flags.reckon = "truth"; r.old = scenes.reckon_summary.choices.map(c => c.next); state.flags.sun_doctrine = "silent";
-  go("final_choice"); const orders = () => scenes.final_choice.choices.filter(c => c.flag && c.flag.final).map(c => c.text), first = orders(), offer = scenes.final_choice.choices.find(c => c.next === "reckon_summary");
+  state.flags.last_tx_spent = true; go("final_choice"); const orders = () => scenes.final_choice.choices.filter(c => c.flag && c.flag.final).map(c => c.text), first = orders(), offer = scenes.final_choice.choices.find(c => c.next === "reckon_summary");
   const was = JSON.stringify([state.integrity, state.supplies, state.cohesion, state.memories]); makeChoice(offer); r.at = state.scene; r.blank = screen().includes("it's blank");
   makeChoice(scenes.reckon_summary.choices[1]); r.back = state.scene; r.same = JSON.stringify(orders()) === JSON.stringify(first); r.free = was === JSON.stringify([state.integrity, state.supplies, state.cohesion, state.memories]);
-  r.once = !scenes.final_choice.choices.some(c => c.next === "reckon_summary"); r.short = !screen().includes("collects its debts") && screen().includes("What do you order?");
+  r.once = !scenes.final_choice.choices.some(c => c.next === "reckon_summary"); r.short = !/collects its debts|no destination|locked on the rogue planet|no final transmission left/.test(screen()) && screen().includes("What do you order?");
   return r;`);
 assert.deepEqual(form, { table: ["public>reckon_public", "suppress>reckon_suppress", "public>reckon_public", "public>reckon_public", "memory>reckon_memory", "truth>reckon_truth"],
   old: ["reckon_truth", "reckon_truth"], at: "reckon_summary", blank: true, back: "final_choice", same: true, free: true, once: true, short: true });
@@ -134,8 +134,9 @@ const honest = run(`
   r.vess = [{}, { vess_intimate: true }].map(f => /takes her boots off/.test(end("The Living Ship", "endure", f, vess)));
   r.hour = [{ landfall_night: "lena" }, { circle_evening: "lena" }, { turn_watch: "lena" }, { turn_watch: "listen" }, { turn_watch: "listen", junctionChoice: "mira" }].map(f => { begin("The Way Back", "turn", [], f); return lastPrivateHour(); });
   r.elias = [{}, { file_late: "read" }].map(f => /Elias used to look for you/.test(end("The Living Ship", "endure", f, () => { state.affinity.elias = 60; state.promises.elias = "broken"; })));
+  r.galley = ["lit", "galley"].map(last_night => /in front of it every morning/.test(end("The Living Ship", "endure", { last_night })));
   return r;`);
-assert.deepEqual(honest, { love: [false, true], hull: [true, true, true, true], whole: false, side: [true, false, true, false], vess: [false, true],
+assert.deepEqual(honest, { galley: [true, false], love: [false, true], hull: [true, true, true, true], whole: false, side: [true, false, true, false], vess: [false, true],
   hour: ["lena", "lena", "lena", null, "mira"], elias: [true, false] });
 
 console.log(`PASS sun-playerflow-endings-earned (${five.screens} last scenes of at most ${five.long} words, 14 crisis answers in 9 endings, the form, the other way, saves)`);

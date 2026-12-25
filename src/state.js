@@ -366,7 +366,8 @@ function eventHandoff(id) {
 // SUN-ROMANCES-01 (L-050), src/scenes-89.js, what goes on between the private hours: close (whose story it is), close_for
 //   (the late crew story that it stands in for), close_did (the first answer: signed, hers, torn; away, bearing, unknown;
 //   window, light, none; argued, owned, asked; line, knock, backs) and close_end (quiet, told; one, spare; held, kept; why,
-//   apart; nothing, small; or "cold" after a promise broken to her). Read by that file, livesHas and What Remains.
+//   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
+//   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).

@@ -75,6 +75,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ romance: [who] }); clear(); showScene("reckon_summary"); if (!/NEXT OF KIN/.test(text())) errors.push(who + ": not on the form");
     start(); const no = scenes[who === "vess" ? "vess_offer" : "pursuit_" + who].choices.at(-1); if (!no.reply || no.reply[0].who !== who) errors.push(who + ": says nothing to a no");
   }
+  // debt_notice says each line once a run, and Continue shows the same screen.
+  start({ old: true, romance: ["vess", "lena"], flags: { evening: 1, evening_with: "lena" } }); state.pursuit.lena = true; clear(); showScene("debt_notice"); persistSave(); const one = text(); reload("debt_notice");
+  state.romance.mira = true; Object.assign(state.flags, { evening: 2, evening_with: "mira" }); clear(); showScene("debt_notice"); persistSave(); const two = text(); reload("debt_notice again");
+  if (!/Vess says good morning/.test(one) || /Vess says good morning/.test(two) || !/know about Mira/.test(two)) errors.push("debt_notice repeats itself: " + one + two);
   start({ romance: [], flags: { vess_intimate: undefined } }); r.none = [closeWho(), closeTakes(), closeDeclareLine(), closeFormLines().length];
   return { errors, ...r };
 })())`, 240_000));

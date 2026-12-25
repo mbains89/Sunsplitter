@@ -97,9 +97,12 @@ registerScenes({
   debt_notice: {
     // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
     onEnter: (entry = {}) => {
-      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
-      if (state.flags.evening_seen && !closeSecond()) return "act3_spine_next"; // SUN-ROMANCES-01: once more, for a second partner
-      state.flags.evening_seen = true;
+      if (entry.resume) return;
+      if (state.flags.evening && rescueSettled("tomas") && rescueSettled("jiro")) {
+        if (state.flags.evening_seen && !closeSecond()) return "act3_spine_next"; // SUN-ROMANCES-01: once more, for a second partner
+        state.flags.evening_seen = true;
+      }
+      closeTell();
     },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
@@ -114,14 +117,8 @@ registerScenes({
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
-        const heard = closeLaterLines();
+        const heard = closeSaid();
         for (const line of heard) r += line + `\n\n`;
-        if (state.romance.vess && isAlive("vess")) {
-          r += closeVessLine() + `\n\n`;
-        }
-        if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-          r += closeThreeLine() + `\n\n`;
-        }
         const still = debt.filter(k => !["tomas", "jiro", "vess"].includes(k) && !(k === "amara" && hasMark("amara", "privacy_left")));
         r += still.length
           ? `The common corridor is no warmer than the last time you came back to it. ${joinNames(still)} ${still.length === 1 ? "gives" : "give"} you the work and nothing extra.`
@@ -138,15 +135,7 @@ registerScenes({
       let t = `The private hours are over. Somebody has already been round and turned the lights up.\n\n`;
 
       // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
-      for (const who of activeOriginals) t += closeMorningLine(who, joinNames(activeOriginals.filter(k => k !== who))) + `\n\n`;
-      if (closeRecordLine()) t += closeRecordLine() + `\n\n`;
-      if (closeDeclinedLine()) t += closeDeclinedLine() + `\n\n`;
-      if (state.romance.vess && isAlive("vess")) {
-        t += closeVessLine() + `\n\n`;
-      }
-      if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-        t += closeThreeLine() + `\n\n`;
-      }
+      for (const line of closeSaid()) t += line + `\n\n`;
       if (debt.length) {
         // SUN-FLAT-SCREENS-01: one plain thing each, that you can see or hear.
         t += `When you get back to the common corridor, it's a few degrees colder than you left it. There's nothing wrong with the heating.\n\n`;
