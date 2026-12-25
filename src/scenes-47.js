@@ -34,7 +34,7 @@ registerScenes({
         : `There is nothing at the bottom, where the names ought to be. On a ship this size, that's as good as a signature.`;
       let t = state.crisisPath === "breath" ? `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
-It says that the air is going, and that the racks in the vault have enough cold in them to buy some of it back. It says that one person has the keeping of those racks, and that she would let the rest of you choke before she opened one. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
+It says that the air is going, and that the racks in the vault have enough cold in them to buy some of it back. It says that one person has the keeping of those racks, and that she would let everybody else choke before she opened one. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
 
 ${signed}` : `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 

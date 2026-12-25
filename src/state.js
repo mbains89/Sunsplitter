@@ -1017,7 +1017,7 @@ function onlySatUp() {
 function ventShadow(who) {
   if (state.flags.crisis !== "vent") return "";
   return {
-    lena: `"There are two charts in that drawer with nothing to write in them," she says. "You gave that order. I'm not going to chart round it, and it's in here with us. All right. Now I've said it."\n\n`,
+    lena: `"There are two charts in my drawer with nothing to write in them," she says. "You gave that order. I'm not going to chart round it, and it's in here with us. All right. Now I've said it."\n\n`,
     mira: `"I have the airlock log open on the other screen," she says. "It's your order and it's my shift. I haven't forgiven it. I check every day. I'd still rather that you stayed."\n\n`
   }[who] || "";
 }
