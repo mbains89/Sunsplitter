@@ -69,8 +69,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`));
 
 assert.equal(out.ids.length, 55);
-assert.deepEqual(out.runs, ["a", "b", "a", "b"], "the telling alternates");
-assert.equal(out.kept, "b", "a save keeps its telling");
+assert.deepEqual(out.runs, ["b", "a", "b", "a"], "a first run is told the plainer way (SUN-NEW-PLAYER-01), and then they alternate");
+assert.equal(out.kept, "a", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
 assert.ok(out.back[0] === out.back[1] && out.back[0].length < 200, "arc_fork is short on the way back");
 

@@ -33,6 +33,9 @@ registerScenes({
       if (state.flags.margin_spent_extra) {
         t += ` The cycle we waited narrowed the corridor further. Still one pass. Thinner.`;
       }
+      // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
+      t += ` Going down burns ten from the stores. It asks for six of us, most of a hull and most of a vault. That's at the bottom of the sheet, so nobody has to find it out on the day.`;
+      if (state.flags.vault_sacrifice === "living") t += ` We don't have most of a vault. That's at the bottom as well.`;
       t += `"`;
       // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered
       // the ship through it, so final_choice's "no destination" and its rogue-planet option read true.

@@ -10,6 +10,9 @@ function act3SpineTomasAllusionDue() {
   return state.promises.tomas === "made" && isAlive("tomas") && !state.flags.prom_tomas_alluded;
 }
 
+// SUN-NEW-PLAYER-01: the way out of the corridor says that it is one.
+const SPINE_LEAVE = "No more visits. Get back to the work.";
+
 // How many of the hub's own offers this run has taken. One entry per offer, so it rises by one on every
 // return. SUN-THE-BOOK-01 moved it here so that the choices can read it as well as the text.
 function act3SpineSpent() {
@@ -104,7 +107,7 @@ function act3SpineOffers() {
     opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
   }
   if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
-    opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
+    opts.push({ text: "Play cards with Tomas for very small stakes, if he'll have you.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
   }
   // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
   if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
@@ -116,7 +119,7 @@ function act3SpineOffers() {
     opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
   }
   if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
-    opts.push({ text: "Join Jiro on a competence hang at the star tracker.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
+    opts.push({ text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
   }
   // 0.28: pair settle + warmth optional one-shots (gated)
   // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
@@ -276,7 +279,8 @@ registerScenes({
             : `\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`;
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
-        if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
+        if (onlySatUp()) t += again ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.` : `\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`;
+        else if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
         else t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
         if (act3SpineOffers().length > SPINE_SHOWN) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
       }
@@ -292,11 +296,11 @@ registerScenes({
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
       if (anyRomance && state.flags.pregnancy_risk === undefined) {
-        opts.push({ text: "Continue.", next: "pregnancy_check" });
+        opts.push({ text: SPINE_LEAVE, next: "pregnancy_check" });
       } else if (isAlive("tomas") && state.recovered && state.recovered.tomas) {
-        opts.push({ text: "Continue.", next: "tomas_break" });
+        opts.push({ text: SPINE_LEAVE, next: "tomas_break" });
       } else {
-        opts.push({ text: "Continue.", next: "act3_lethal_elias_order" });
+        opts.push({ text: SPINE_LEAVE, next: "act3_lethal_elias_order" });
       }
       // SUN-HUB-RESUME-01: leaving the visit that shows the allusion spends it, by whichever exit.
       if (act3SpineTomasAllusionDue()) opts.forEach(c => { c.flag = Object.assign({}, c.flag, { prom_tomas_alluded: true }); });
