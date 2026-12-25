@@ -187,7 +187,7 @@ registerScenes({
     },
     text: () => {
       let t = `The air loop steadies. The cost is already on the boards.\n\n`;
-      if (state.flags.breath_word === "given" && isAlive("tomas")) t += `Tomas's public word held. The rumor has less room to grow.\n\n`;
+      if (state.flags.breath_word === "given" && isAlive("tomas")) t += `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
       else if (state.flags.breath_word === "given") t += `The public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01

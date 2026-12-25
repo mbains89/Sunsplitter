@@ -14,11 +14,11 @@ registerScenes({
     onEnter: () => { state.flags.tether_hand_elias = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
-      let t = `Elias suits up the way he does everything: once, in order, no wasted motion. He checks the tether shackle three times because three is the number, not because he's afraid.`;
+      let t = `Elias suits up in the order that he always does it. He checks the shackle, and then he checks it again, and then he checks it again. He says that three is the number.`;
       if (isAlive("mira")) {
-        t += `\n\nMira stops him at the lock on a private channel. "The collar's failure modes are sequential, not simultaneous. If the primary shear ring binds, you have twelve seconds of secondary before the pressure wave. I gave the room the summary. This is for you." She does not wait for acknowledgment.`;
+        t += `\n\nMira catches him at the lock. "If the first ring jams, you've got twelve seconds before the second one goes," she says. "I told everybody else that the collar is safe. It is, for them." She does up a strap on his shoulder that was done up already.`;
       }
-      t += `\n\nOn the line, four kilometers of nothing under his boots, his comm stays flat. "On approach. Annex is bleeding light from the aft seam. ${rushed ? "Closing fast. This will bang." : "Closing slow. This will hold."} Ready."`;
+      t += `\n\nThen there are four kilometers of nothing under his boots, and you can't hear any difference in his voice. "There's light round the aft seam," he says. "${rushed ? "Coming in fast. It's going to bang." : "Coming in slow. It'll hold."} Ready."`;
       return t;
     },
     choices: [
@@ -31,9 +31,11 @@ registerScenes({
     onEnter: () => { state.flags.tether_hand_mira = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
-      return `"For the record," Mira says, sealing her helmet, "I'm the only person aboard who knows where that collar fails. So I'm the right one to send, and the wrong one to lose. I'd like both written down."
+      return `"I'm the only person who knows where that collar breaks," says Mira, through the last of the gap in her helmet. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
 
-On the line she narrates the whole ride in measurements — range, closure, seam temperature. Somewhere in the middle the range calls drop to single numbers, then stop. "${rushed ? "Fourteen millibars a second is what I said and fourteen is what we'll get. Ready." : "Two meters a second. The collar is rated for forty times that. Ready."}"`;
+She reads you numbers all the way out: how far, how fast, how cold the seam is. She hardly stops to breathe. Somewhere past halfway it's down to one number at a time, and then there aren't any. You can hear that she's looking at it.
+
+${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to be fourteen. I was hoping that I'd got it wrong. Ready."` : `"Two meters a second," says Mira. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. Ready."`}`;
     },
     choices: [
       { text: "Bring it home.", next: "act2_tether_dock" }
@@ -43,9 +45,9 @@ On the line she narrates the whole ride in measurements — range, closure, seam
   act2_tether_hand_sela: {
     image: "images/self_risk.jpg",
     onEnter: () => { state.flags.tether_hand_sela = true; },
-    text: () => `Sela puts the suit on without being shown twice. "I will go," she says. "I have caught falling things before. None were this large. The principle holds."
+    text: () => `Nobody has to show Sela twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
 
-On the line she does not fill the silence. Range calls only, exact, unhurried. At two hundred meters she says one thing that is not a number: "There is green light coming through the strip. It is the correct color. I wanted someone else to know that before the catch, in case I am busy afterward."`,
+On the line she gives you the range, and nothing else. At two hundred meters she says something that isn't a number. "There is green light coming through the strip," says Sela. "It is the correct color. I wanted somebody else to know that, in case I am busy afterward."`,
     choices: [
       { text: "Bring it home.", next: "act2_tether_dock" }
     ]

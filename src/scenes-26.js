@@ -75,7 +75,7 @@ registerScenes({
           : `You read the names, ${list}, and after each one you say something. Some of the things are very small. You write them all down.\n\nThen you put the page up on the wall, where the whole ship passes it. That's you.`;
       }
       if (state.flags.crisis === "vent") {
-        let t = `You give the remaining survivors the right to decide how the dead are remembered.\n\nThey keep Sela's last circle on the bulkhead. They keep Amara's key on a shelf in the common area.`;
+        let t = `You leave it to the people who are left.\n\nThey keep Sela's last circle on the bulkhead. They keep Amara's key on a shelf in the common area, where she could reach it.`;
         // SUN-DEATH-REACTIONS-01: every crew death, in order of death. Tomas knows the ones before his
         // recovery from the casualty board (pair_triage_chart: Rourke "goes in the count. A name, not an
         // entry."); the rest died after he came aboard.
@@ -84,10 +84,10 @@ registerScenes({
         const nameWord = `${words[named.length] || named.length} name${named.length === 1 ? "" : "s"}`;
         const list = whatRemainsJoinNames(named);
         t += isAlive("tomas")
-          ? ` Tomas speaks the ${nameWord} once, carefully — ${list} — and then does not speak them again.`
-          : ` The ${nameWord} are read off the manifest once — ${list} — by whoever is holding it, and then not again.`;
+          ? ` Tomas reads out the ${nameWord}, once: ${list}. He takes his time over it.`
+          : ` Somebody reads out the ${nameWord}, once: ${list}. Then the crew list goes back in its drawer.`;
         if (state.flags.ring === "fault") t += `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. You know everybody's handwriting by now. It isn't anybody's. They have each done a letter.`;
-        t += `\n\nAfter that, the ship feels slightly less like a place where people disappear without record.`;
+        t += `\n\nAfter that people say their names at meals, sometimes, in the ordinary way, about ordinary things.`;
         return t;
       }
       // Only when someone besides Rourke has died; the list itself is the whole count, Rourke first.
@@ -95,10 +95,10 @@ registerScenes({
       let dead = "";
       if (named.some(k => k !== "rourke")) {
         dead = isAlive("tomas")
-          ? ` Tomas speaks the names of the dead once — ${whatRemainsJoinNames(named)} — and then does not speak them again.`
-          : ` The names of the dead are read off the manifest once — ${whatRemainsJoinNames(named)} — and then not again.`;
+          ? ` Tomas reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. He takes his time over it.`
+          : ` Somebody reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. Then the crew list goes back in its drawer.`;
       }
-      return `You give the survivors the right to decide how the near-loss${dead ? " and the dead are" : " is"} remembered.\n\nThey do not make a ceremony. They simply refuse to pretend it did not happen.${dead} Sela's yellow circle stays where it is — a quiet adult mark that nobody has asked to take down yet.\n\nThe ship continues.`;
+      return `You leave it to them to say how ${dead ? "it's all" : "the near thing is"} going to be remembered.\n\nThey don't hold a ceremony. Nobody wants one. They'd only like it not to be a thing that people stop talking about when you come in.${dead}\n\nSela's yellow circle stays where it is. Nobody has asked for it to be taken down.`;
     },
     choices: [
       { text: "Let the memory stand.", get flag() { return nearlyAlone() ? {} : { said_room: "open" }; }, next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },

@@ -11,13 +11,13 @@ registerScenes({
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people standing in it. Each voice only while alive.
       let t = `The vault hatch is warm. You put your palm on it, and take it away again.\n\n`;
-      if (isAlive("mira")) t += `"The thermal spine is saturated," Mira says. "Vault's nine degrees over hold and climbing one a shift. Nothing in there will look different. They stop being viable, in order, from the outside in."\n\n`;
-      else t += `The thermal spine is saturated. The vault is nine degrees over hold and climbing. Nothing in there will look different. The embryos will stop being viable, in order, from the outside in.\n\n`;
-      t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
+      if (isAlive("mira")) t += `"It's the pipe that takes the heat away," says Mira. "It's full. The vault is nine degrees over, and it's climbing one a shift. You won't see anything. They'll just stop being any good, one row after another, starting from the outside."\n\n`;
+      else t += `The pipe that takes the heat away is full. The vault is nine degrees over, and it's climbing. You won't see anything. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
+      t += `The heat has to go somewhere. Every other pipe that could take it runs through a place where somebody sleeps, or back into the vault. It isn't a question for an engineer any more. It's about who has to live next to it, and who gets to say so.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
       // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
       if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. I put the lights out for you. It's warm anyway."`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\n"You put the berths in the dark to keep this cold," says Elias. "I put the lights out for you. It's warm anyway."`;
       return t;
     },
     choices: [

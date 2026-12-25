@@ -12,11 +12,11 @@ registerScenes({
       remember("Committed the correction burn on unverified blister telemetry.");
     },
     text: () => {
-      let t = `The burn goes at the top of the hour, on numbers eleven days old, written by a man breathing his own exhaust. Ninety seconds of thrust. The margin gauge falls and does not come back.
+      let t = `The burn goes at the top of the hour. The numbers for it are eleven days old, and the man who wrote them down had been breathing his own breath for a week. It lasts for ninety seconds. The needle for the last of the fuel goes down, and you wait, out of habit, for it to come up again.
 
-Nothing feels wrong. That is the honest description: nothing feels wrong.`;
+Nothing feels wrong. You notice that you're checking.`;
       if (isAlive("mira")) {
-        t += `\n\nMira finishes her verification anyway, after, because that's who she is. She reads the result once, closes the pane, and says two words to nobody in particular. "Solution archived." She doesn't offer it, and you don't ask.`;
+        t += `\n\nMira does the sums anyway, afterward. She gets to the end of them. She looks at the answer for a moment, and closes the page. "That's filed," she says. She gives you time to ask her. You don't.`;
       }
       return t;
     },
@@ -32,11 +32,11 @@ Nothing feels wrong. That is the honest description: nothing feels wrong.`;
       remember("Committed the verified correction burn; spent the insertion margin.");
     },
     text: () => {
-      let t = `Mira takes thirty-eight of her forty minutes.
+      let t = `Mira asked for forty minutes, and she takes thirty-eight.
 
-"Ninety-four percent confidence," she says. "The other six belongs to the universe, not to me." The heading goes on the log with her number beside it, and the burn goes at the top of the hour. Ninety seconds of thrust. The margin gauge falls and does not come back.`;
+"Ninety-four percent," she says. "I've looked for the other six, and I can't find them. They're just out there." She writes the heading in the log, and the ninety-four next to it, and puts her initials on both. The burn goes at the top of the hour. It lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`;
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\nTomas watches the gauge the whole time. "You heard me and you spent it anyway," he says afterward, without heat. "That's your job. Mine is remembering the price every time we sit down to eat, and I'm good at my job too."`;
+        t += `\n\nTomas watches the needle the whole way. "You heard what I said, and you spent it," he says, when it has stopped. He isn't angry. "That's your job, Commander. Mine is that I'll remember what it cost, every time we all sit down to eat. I'll try not to say so every time."`;
       }
       return t;
     },

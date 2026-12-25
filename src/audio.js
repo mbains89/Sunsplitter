@@ -181,7 +181,7 @@ const SOUND_TOUCHES = [
   ["The ship still makes the same metallic knock", "hull"],
   ["the tether singing once as it loads", "catch"],
   ["a long shudder through the deck", "burn"],
-  ["Ninety seconds of thrust", "burn"],
+  ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
   ["makes the whole cylinder complain", "complain"],
   ["a sound like a metal animal losing an argument", "complain"],

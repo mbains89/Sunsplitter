@@ -18,25 +18,25 @@ registerScenes({
       const v = state.flags.prom_line_other;
       if (!v || !crew[v] || !isAlive(v) || !isAlive("lena")) return `The med-loop passes its load test. The watch continues.`;
       const intro = v === "mira"
-        ? `The same fault drops Mira where she stands. The cold she carried out of the junction cut has been waiting for exactly this much slack.
+        ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to.
 
-"I measured the cut when I made it," she manages. "The cold ran past the margin early. Don't patch me with her line."`
+"I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to put me on it."`
         : v === "jiro"
-        ? `The fault arcs through the nav bay first. Jiro is carried in with burns already going gray at the edges.
+        ? `It went through the nav bay first. They carry Jiro in on a door, and the burns have already begun to go gray at the edges.
 
 ${state.promises.amara === "kept"
           ? `"Twice in one watch," he says. "Take the reading, Commander. It's worse than the last one."`
           : `"I've run out of margin twice before," he says. "Take the reading, Commander. Don't round it kindly."`}`
-        : `The fault takes the relay bench with it. Vess comes in walking wrong and insisting she isn't.
+        : `It went through the relay bench as well. Vess has walked here by herself. She isn't walking straight, and she says that she is.
 
-"Dawnbreak protocol for shared air was: youngest yields," she says, flat. "I never got to yield. Filed, in case it matters now."`;
-      return `The med-loop fails its load test mid-cycle. One sustained line survives the fault.
+"On Dawnbreak, when there wasn't enough to go round, the rule was that the youngest goes without," says Vess. "I was the youngest for six years, and it never came up." She looks at the floor, where Lena is. "I thought that I'd mention it."`;
+      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line. It won't run two.
 
-Lena is on the floor beside her own crash cart before the alarm finishes. ${state.crisisPath == null ? "The exposure on her chart is coming due." : "The exposure nothing aboard could reverse is finally collecting."}
+Lena is on the floor before the alarm has finished. ${state.crisisPath == null ? "It's what she got from the docking collar, and it has come early." : "It's what she got from the docking collar. It was always going to pick a day."}
 
 ${intro}
 
-Lena, half-conscious, finds enough voice for one line. "Two patients. One line." It costs her breath she does not have. "You know my orders. I wrote them on you."`;
+Lena gets one eye open. "Two patients," she says. "One line." She has to stop, and start again. "You know what I want. I made you say it."`;
     },
     get choices() {
       const v = state.flags.prom_line_other;
@@ -63,11 +63,11 @@ Lena, half-conscious, finds enough voice for one line. "Two patients. One line."
     get text() {
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "The other patient";
-      let t = `The line stays. ${name}'s trace steadies by degrees while Lena rides the crash on her own margin and loses a piece of it permanently.`;
+      let t = `You leave it where it is. In an hour ${v && crew[v] ? `${name} is` : "the other one is"} breathing without having to think about it. Lena does it by herself, on a cot across the room, and some of what it takes from her she doesn't get back.`;
       if (isAlive("lena")) {
-        t += `\n\nShe surfaces two days later, slower by a measurable fraction, and finds you before you find her.
+        t += `\n\nShe's up in two days. She walks more slowly than she did. She comes and finds you, before you can go and find her.
 
-"Casualty report: nobody. Cost report: some of me. You held. Charted." A beat. "Don't visit for a while. I'm bad company when I'm this grateful."`;
+"Nobody died," says Lena. "It cost some of me. I'm not complaining. I'm charting." She looks at you for a while. "You did what you said. Keep away from me for a bit. I'm horrible when I'm grateful."`;
       }
       return t;
     },
@@ -116,11 +116,11 @@ Across the bay, Lena's trace has come back under the red.`
       };
       let t = own[v] || `The line moves. Lena's trace comes back under the red.\n\n${name}'s does not.`;
       if (isAlive("lena")) {
-        t += `\n\nShe is awake within the day, and the first thing she reads is the board.
+        t += `\n\nShe's awake within the day, and the first thing that she reads is the board.
 
-"You said: I will never kill one of them to keep you." Chart-flat. "Correction filed. Update my allergies: your mercy."
+"You said, 'I will never kill one of them to keep you,'" says Lena. There's nothing in her voice at all. She holds out her own chart, and a pencil. "Put it under allergies. Put your name."
 
-Med-bay stays open after that. She does not.`;
+Medbay stays open after that. She doesn't.`;
       }
       return t;
     },

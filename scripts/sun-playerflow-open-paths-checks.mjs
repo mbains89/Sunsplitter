@@ -58,7 +58,7 @@ assert.deepEqual(out.errors.slice(0, 20), []);
 assert.equal(out.asked, 160);
 for (const telling of ["a", "b"]) assert.equal(new Set(["living", "future", "split"].map(sac => out.said[sac + telling])).size, 3, `telling ${telling}: the order at the fault is not said`);
 assert.ok(out.vault.living[0].includes("You took it off the vault to keep the ring warm.") && !out.vault.living[0].includes("in the dark to keep the vault cold"), "Elias quotes the wrong order");
-assert.ok(out.vault.future[0].includes("in the dark to keep the vault cold") && !out.vault.future[0].includes("You took it off the vault"), "Elias quotes the wrong order");
+assert.ok(out.vault.future[0].includes("in the dark to keep this cold") && !out.vault.future[0].includes("You took it off the vault"), "Elias quotes the wrong order");
 assert.ok(!/whole/.test(out.vault.living[1] + out.vault.living[2]) && /whole/.test(out.vault.future[1]) && /whole/.test(out.vault.future[2]), "the vault is whole in the wrong run");
 for (const [run, answers] of Object.entries(out.open)) assert.equal(answers, 6, `${run}: ${answers} answers open`);
 for (const text of out.promise) assert.ok(/Tomas/.test(text), "Tomas's promise is not felt at the question");
