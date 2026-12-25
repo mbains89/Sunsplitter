@@ -113,7 +113,7 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
         opts.push({ text: "Go after Tomas.", next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `He has stopped at the second hatch, with one hand flat on it. "I'll be civil by the briefing," says Tomas. "You can have that from me. Let me have the hour."` }] });
       }
-      opts.push({ text: "Briefing. One hour.", next: "act3_reckoning_briefing" });
+      opts.push({ text: "Briefing. One hour.", next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `"One hour is fine," says Jiro. "I am nineteen days early for it."` }] });
       return opts;
     }
   },

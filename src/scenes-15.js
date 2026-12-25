@@ -151,8 +151,8 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
       if (isAlive("sela") || isAlive("elias")) {
         opts.push({ text: "Read the next one.", next: "act3_vault_face_read" });
       }
-      opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts" });
-      opts.push({ text: "Leave the light on behind you.", next: "hold_bolts" });
+      opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts", reply: [`The line goes up off the top of the screen, and the next one comes, and the name on it is blank. You wait until that one has gone by as well.`] });
+      opts.push({ text: "Leave the light on behind you.", next: "hold_bolts", reply: [`The board has logged it before you're ten steps away. VAULT LIGHT, ON. NO REASON GIVEN. Nobody goes back to turn it off.`] });
       return opts;
     }
   },

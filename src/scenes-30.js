@@ -29,8 +29,8 @@ registerScenes({
       if (!isAlive("mira")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Stay. Give her the honest hour.", next: "romance_mira_1", affinity: { mira: 10 }, trust: { mira: 6 } },
-        { text: "Tell her you care — and that sex would complicate the chain of command tonight.", next: "intimacy_window", affinity: { mira: 8 }, trust: { mira: 8 }, mark: { mira: "held_only" }, effects: { cohesion: 2 } },
-        { text: "Step back. Not her. Not like this.", next: "intimacy_window", mark: { mira: "declined" } }
+        { text: "Tell her you care — and that sex would complicate the chain of command tonight.", next: "intimacy_window", affinity: { mira: 8 }, trust: { mira: 8 }, mark: { mira: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "mira", text: `She nods, twice, as if you'd read her out a figure. "That is an answer," says Mira. "It is better than the one that I had ready for you." She pushes the mug across to your side. It's stone cold, and you drink some of it.` }] },
+        { text: "Step back. Not her. Not like this.", next: "intimacy_window", mark: { mira: "declined" }, reply: [{ who: "mira", text: `"Good," says Mira. "You said so before." She turns back to the schematic. It's some time before she picks up the pen.` }] }
       ];
     },
     image: "images/quiet_mira.jpg"
@@ -48,7 +48,7 @@ registerScenes({
     get choices() {
       const opts = [
         { text: "Tell her you want more of this, whatever the public cost.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { mira: 8 }, lean: { living: 1 }, reply: [{ who: "mira", text: `"The public cost is not zero," Mira says. "I ran that number before I kissed you. I am still here."` }] },
-        { text: "Hold her. Make no promise the crew can overhear.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 } }
+        { text: "Hold her. Make no promise the crew can overhear.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"Good," says Mira, into your shoulder. "A promise has a failure rate."` }] }
       ];
       // 0.22.1 optional one-shot shower linger
       if (isAlive("mira") && !state.flags.mira_shower_done) {
@@ -84,8 +84,8 @@ registerScenes({
       if (!isAlive("amara")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Tell her yes. Mean it.", next: "romance_amara_1", affinity: { amara: 10 }, trust: { amara: 8 } },
-        { text: "Tell her you want her company without sex tonight.", next: "intimacy_window", affinity: { amara: 8 }, trust: { amara: 6 }, mark: { amara: "held_only" }, effects: { cohesion: 2 } },
-        { text: "Tell her no. Keep the line clean.", next: "intimacy_window", affinity: { amara: 2 }, trust: { amara: 2 }, mark: { amara: "declined" } }
+        { text: "Tell her you want her company without sex tonight.", next: "intimacy_window", affinity: { amara: 8 }, trust: { amara: 6 }, mark: { amara: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "amara", text: `"Well, sit, then," says Amara. "There's beans want shelling." You do about a bowl of them between you, and she tells you who on this ship snores.` }] },
+        { text: "Tell her no. Keep the line clean.", next: "intimacy_window", affinity: { amara: 2 }, trust: { amara: 2 }, mark: { amara: "declined" }, reply: [{ who: "amara", text: `"Right so," says Amara. "That's clean. I can work with clean." She hangs the key back round her neck, and then she hands you a tray to carry, since you're going that way.` }] }
       ];
     }
   },
@@ -99,8 +99,8 @@ registerScenes({
     text: `She locks the bay hatch. Not dramatic — practical.\n\nWhat follows is unhurried and explicit. Amara is vocal about what she likes and what she does not. She pulls you down among the warm trays, skin against skin, the smell of wet earth and her mouth at your ear. She does not perform vulnerability; she chooses it. When she finishes she laughs once, quiet, then goes still with her forehead against your shoulder.\n\n"The crew will smell the bay," she says. "Let them. I am done pretending only the vault gets a future."`,
     get choices() {
       const opts = [
-        { text: "Stay until the next duty cycle forces you out.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { amara: 8 }, lean: { living: 2 } },
-        { text: "Dress. Kiss her once. Return to the corridor before you are missed.", next: "pursuit_window", effects: { cohesion: 1 }, affinity: { amara: 5 } }
+        { text: "Stay until the next duty cycle forces you out.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { amara: 8 }, lean: { living: 2 }, reply: [{ who: "amara", text: `When the bell goes, Amara swears at it in two languages. She does your shirt up for you, and she gets the buttons wrong, and you're at the far end of the corridor before you notice.` }] },
+        { text: "Dress. Kiss her once. Return to the corridor before you are missed.", next: "pursuit_window", effects: { cohesion: 1 }, affinity: { amara: 5 }, reply: [{ who: "amara", text: `"Go left, and then left again," says Amara. "There's nobody on that way at this hour." She has given it some thought.` }] }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("amara") && !state.flags.amara_rear_done) {
@@ -136,8 +136,8 @@ registerScenes({
       if (!isAlive("sela")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Tell her the true version: you want her, not the symbol.", next: "romance_sela_1", affinity: { sela: 12 }, trust: { sela: 8 } },
-        { text: "Sit with the ritual only. No further claim.", next: "intimacy_window", affinity: { sela: 8 }, trust: { sela: 6 }, mark: { sela: "held_only" }, effects: { cohesion: 2 }, lean: { living: 1 } },
-        { text: "Leave the plate alone. You will not take this further.", next: "intimacy_window", affinity: { sela: 2 }, mark: { sela: "declined" } }
+        { text: "Sit with the ritual only. No further claim.", next: "intimacy_window", affinity: { sela: 8 }, trust: { sela: 6 }, mark: { sela: "held_only" }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "sela", text: `She moves the plate, so that it's between you and not in front of her. "Then be quiet with me," says Sela. You are. It takes her forty minutes to do the one circle.` }] },
+        { text: "Leave the plate alone. You will not take this further.", next: "intimacy_window", affinity: { sela: 2 }, mark: { sela: "declined" }, reply: [{ who: "sela", text: `"Thank you for saying it in here," says Sela. "People mostly say it in the corridor, by walking faster."` }] }
       ];
     }
   },
@@ -146,8 +146,8 @@ registerScenes({
     text: `She sets the pigment down.\n\nWhat happens is slower than the ship usually allows. Sela is exact about boundaries and exact about desire — she tells you where to touch and when to stop and when not to stop. The sex is quiet, intense, deliberate; she does not perform for an audience that is not there. Afterward she draws one small yellow mark on the inside of your wrist with a fingertip, then rubs it away before it can dry.\n\n"That was not a claim on the crew's time," she says. "It was mine. If they notice, that is their measurement, not ours."`,
     get choices() {
       const opts = [
-        { text: "Tell her you will protect what this was.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { sela: 10 }, lean: { living: 2 } },
-        { text: "Match her silence. Let the mark be enough.", next: "pursuit_window", affinity: { sela: 8 } }
+        { text: "Tell her you will protect what this was.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { sela: 10 }, lean: { living: 2 }, reply: [{ who: "sela", text: `"You cannot," says Sela. "You can remember it correctly. Very few people do."` }] },
+        { text: "Match her silence. Let the mark be enough.", next: "pursuit_window", affinity: { sela: 8 }, reply: [{ who: "sela", text: `She looks at your wrist, and then at you. "Yes," says Sela.` }] }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("sela") && !state.flags.sela_rear_done) {

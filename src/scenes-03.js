@@ -158,8 +158,8 @@ registerScenes({
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       return [
         { text: "Cross the line. Meet her without pity.", next: "romance_lena_sex", effects: { cohesion: 3 }, affinity: { lena: 10 }, trust: { lena: 8 } },
-        { text: "Hold her hand only. Stay present without sex.", next: "past_leak", effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" } },
-        { text: "Step back. You will not take this from her fear.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" } }
+        { text: "Hold her hand only. Stay present without sex.", next: "past_leak", effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `Her fingers are cold, and after a while they aren't. "You'll be missed," says Lena. Neither of you does anything about it.` }] },
+        { text: "Step back. You will not take this from her fear.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
       ];
     },
     image: "images/romance_lena_1.jpg"

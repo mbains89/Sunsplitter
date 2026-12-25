@@ -108,7 +108,7 @@ The hatch opens on the smell of soil. Nobody aboard has smelled ${state.flags.tu
           reply: [{ who: "tomas", text: state.flags.trays_dead
             ? `"One," you say. "One," Tomas agrees, after a while. "That's what there is, then. I wanted somebody else to have counted it."`
             : `You lose your place at forty and start again. Tomas does not help. When you give him your number, he corrects it by three. "But you stopped for it," he says. "I'll remember that."` }] },
-        { text: "Get him to medbay.", next: "act2_tether_manifest" }
+        { text: "Get him to medbay.", next: "act2_tether_manifest", reply: [`He goes where he's pointed. He keeps looking back over his shoulder at the trays.`, { who: "lena", text: `"They'll still be there," says Lena. "Sit."` }] }
       ];
     }
   },
