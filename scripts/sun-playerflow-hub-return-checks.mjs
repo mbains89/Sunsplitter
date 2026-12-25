@@ -86,7 +86,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const v = [];
   showScene("act3_spine_next"); v.push(visit());
   choose("Follow the smell of green"); choose("Take yours and go."); v.push(visit());
-  choose("Sit a low-stakes game with Tomas"); choose("Play until the deck runs out");
+  choose("Play cards with Tomas for very small stakes"); choose("Play until the deck runs out");
   choose('"If the vault'); choose("Leave him to the trays."); v.push(visit());
   choose("Share a quiet hour with Elias"); choose("Leave the bulb untouched"); v.push(visit());
   return v;
@@ -146,7 +146,7 @@ for (const [i, row] of loop.entries()) {
   assert.equal(row.shown.length, Math.min(6, row.choices.length - 1) + 1, `visit ${i + 1} shows six offers while it has six`);
   assert.deepEqual(row.shown, row.choices.map(c => c.next).filter(n => row.shown.includes(n)), `visit ${i + 1} shows its offers in order`);
 }
-assert.equal(first.choices.at(-1).text, "Continue.", "the hub keeps its Continue exit last");
+assert.equal(first.choices.at(-1).text, "No more visits. Get back to the work.", "the hub keeps its way out last (SUN-NEW-PLAYER-01)");
 for (const row of later) assert.deepEqual(row.choices.at(-1), first.choices.at(-1), "the Continue exit is unchanged on a return");
 
 // 2. Keys a run can spend before the hub (opening walk, private hours, earlier scenes) leave a

@@ -14,7 +14,8 @@ import { createHash } from "node:crypto";
 // SUN-ENDINGS-01: the closest person speaks before the last order (text of 120 of 480 rows) and every ending closes on
 // a person (ending text of all 162 outcome rows); state, choices, images, titles and What Remains unchanged.
 // SUN-ENDING-SHAPE-01: the five oldest endings and the last-order line are rewritten (ending text only; state, titles and What Remains of all 162 rows unchanged).
-const BASELINE_MATRIX = "7aad625e383e44fa2fcb756c8e7a76242879fcdd2dd65717c27c51b981023e5e";
+// SUN-NEW-PLAYER-01: final_choice says whether setting the course can end on the ground, and why (one paragraph more in all 480 rows; nothing else moved, outcomes unchanged).
+const BASELINE_MATRIX = "6a1821c80a935fd3133dc82c5ebf8eb6a5e5e6da66b50b11d48313cd5d107bc8";
 const BASELINE_OUTCOMES = "28f0d96c5ee4e4879df4c29205e52ee8bc9f691dbc563df8894ffc17d48cabde";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];

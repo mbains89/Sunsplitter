@@ -51,6 +51,10 @@
 // save slots, never in a snapshot or an export; only "Forget this ship" clears it (private-hours.js).
 //   sunsplitter_private_hours_v1
 //
+// Marks of the paragraphs already shown (L-065; SUN-READ-BEFORE-01, read-before.js). One key per browser, never in a snapshot or
+// an export. A save that needs the room takes it, and "Forget this ship" clears it.
+//   sunsplitter_read_before_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
@@ -1165,8 +1169,14 @@ function putSaveBytes(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch (e) {
-    if (typeof privateHoursMakeRoom !== "function" || !privateHoursMakeRoom()) throw e;
-    localStorage.setItem(key, value);
+    // SUN-READ-BEFORE-01: the marks of what has been read go first. They're worth less than the hours.
+    const spare = [typeof readBeforeMakeRoom === "function" && readBeforeMakeRoom, typeof privateHoursMakeRoom === "function" && privateHoursMakeRoom].filter(Boolean);
+    let last = e;
+    for (const makeRoom of spare) {
+      if (!makeRoom()) continue;
+      try { localStorage.setItem(key, value); return; } catch (again) { last = again; }
+    }
+    throw last;
   }
 }
 

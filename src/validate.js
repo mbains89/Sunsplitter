@@ -712,11 +712,21 @@ function offerLastShip() {
     pick.appendChild(option);
   }
 }
+// SUN-NEW-PLAYER-01: a first run is asked who you are and nothing else. The harder starts and the choice of ship come
+// once there has been a run to compare them with.
+function offerRunChoices() {
+  const known = !!lastShip(pendingNewRunSlot || activeSaveSlot) || !!shipRemembersToneLine();
+  for (const id of ["commander-terms", "commander-ship"]) {
+    const field = document.getElementById(id), label = field && typeof field.closest === "function" ? field.closest("label") : null;
+    if (label) label.classList.toggle("hidden", !known);
+  }
+}
 function showCommanderCreate() {
   const panel = document.getElementById("commander-create");
   if (!panel) return false;
   hideNewRunConfirm();
   offerLastShip();
+  offerRunChoices();
   panel.classList.remove("hidden");
   panel.classList.add("visible");
   armTitleDialog(panel);
