@@ -32,7 +32,7 @@ You look round for Elias. The board has him down as on duty, and it says where. 
 
 You ask him why he didn't wait for you.
 
-"It takes you four minutes to get here," says Elias. "It'd have been in the bunks in six. I didn't care for what was left."
+"It takes you four minutes to get here," says Elias. "It'd have been in the bunks in six minutes. I didn't care for what was left."
 
 You do the sum that he's already done. It'll be twenty minutes before the pressure's flat. There are nine in the suit.
 
