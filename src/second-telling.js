@@ -462,7 +462,7 @@ One hundred and eighty-one is up on the board behind her, quite large. Nobody do
     let t = `There's a program that does nothing all day but throw noise away. Tonight there's something that it won't throw away.${isAlive("mira") ? ` Mira goes to have a word with it, and she comes back for her headphones.` : ``}
 
 It's a voice. It has been there underneath everything else for eleven months, and that's longer than the ship has had a crew.${{
-      chase: f.tug ? ` It isn't the tug. The tug has been quiet for a long time.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
+      chase: f.tug ? ` It isn't the tug. The tug is a long way behind you.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
       ignore: ` It isn't the one that you logged and left. That one only said the same thing over and over. This one stops, to give you a chance to answer.`,
       study: ` It isn't the one that you got forty percent of. This one gives its whole name.`
     }[f.signal] || ``}
