@@ -23,8 +23,8 @@ const SMALL_ANSWERS = {
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
     four: `"If it's the planet, I'd like those four days at the helm," says Jiro. "You asked me what I needed. I'm only reminding you."` } },
-  side: { at: ["final_choice"], place: "last", lines: { // faction_split
-    people: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
+  side: { at: ["final_choice"], place: "last", value: () => state.flags.side || "", lines: { // faction_split
+    room: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
     vault: { who: ["lena"], text: `Nobody has sat next to you since that supper. "You've told us who you'd choose," says Lena. "So nobody in here is holding their breath. Go on."` } } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
@@ -159,8 +159,8 @@ const SMALL_ANSWERS = {
     hand: { who: ["mira"], text: `Mira puts two fingers on the back of your hand as she goes past, and waits, and takes them away. "I'm checking it against a known source," she says.` },
     medical: { who: ["mira"], text: `"Medical says that the hand won't come back," says Mira. "It's in the log, with the time. I've started picking up hot cups with the other one."` } } }
 };
-// Two more questions are answered in the ending: `room` in buildShipAfterText, and `form` below.
-const SMALL_ENDINGS = { room: ["held", "ended", "stands", "named", "open", "closed", "enough", "asked"], form: ["clear", "read"] };
+// One more question is answered in the ending: `room`, in buildShipAfterText.
+const SMALL_ENDINGS = { room: ["held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };
 const SMALL_IDS = Object.keys(SMALL_ANSWERS);
 // Every flag and what it may hold, for src/engine-save.js and src/validate.js. Those with a `value` read a flag that is listed there already.
 const SMALL_DOMAINS = Object.fromEntries([
@@ -190,7 +190,7 @@ function smallAnswersText(sceneId, raw, resumed) {
   const flags = state.flags, given = SMALL_IDS.filter(smallGiven);
   if (!resumed) {
     const said = smallList(flags.said_back);
-    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() < 2) && !(sceneId === "final_choice" && flags.patch === "aborted");
+    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const now = room && given.find(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId));
     delete flags.said_now;
     if (now) { flags.said_now = now; flags.said_back = smallJoin([...said, now]); }
@@ -208,19 +208,19 @@ function smallAnswersText(sceneId, raw, resumed) {
   return paragraphs.join("\n\n");
 }
 
-// The ending. The form from reckon_summary had one line left blank, for the last order.
+// What Remains. The form that final_choice offers (reckon_summary) has one line left blank, for the last order.
 function smallAnswersEndingLine() {
   const last = { hold: "THE PLANET", comfort: "KEEP WARM", transmission: "ONE MORE MESSAGE", turn: "EARTH", endure: "TOMORROW" }[state.flags.final];
-  if (!last || !state.flags.said_form) return "";
+  if (!last || !state.flags.form) return "";
   return `The Commander's form is in the log, signed. The blank line at the bottom isn't blank anymore. ${last}, it says.${
-    state.flags.said_form === "read" ? ` There's a thumb mark next to each of the dead, where somebody went down it twice.` : ` You'd cleared the board, so somebody wrote the rest out again from memory. They got nearly all of it right.`}`;
+    state.flags.form === "aloud" ? ` You'd read it out loud. In the margin next to the dead, somebody else has written HEARD.` : ` There's a thumb mark next to each of the dead, where somebody went down the list with a finger.`}`;
 }
 // What the ship looks like after reckon_public, and the others, when the answer there makes a difference. Read by buildShipAfterText.
 function smallRoomLine() {
-  return {
-    people: `The benches in the common area still face the table where you said that it would be them. Nobody has turned them back.`,
+  return !sideSaidLine() && {
+    room: `The benches in the common area still face the table where you said that it would be them. Nobody has turned them back.`,
     vault: `Nobody moves up for you at supper anymore. There's plenty of room. You told them who you'd choose, and they took you at your word.`
-  }[state.flags.said_side] || {
+  }[state.flags.side] || {
     ended: `The benches in the common area went back into rows within the hour, after you read out the costs. One of them is still the wrong way round. People walk around it.`,
     named: `Nobody speaks of the crisis, except for the one cost that you named yourself, at supper. People bring that one up quite often. It's the only one they've got.`,
     closed: `What people put up for the dead is still where the whole ship passes. Nothing has been added to it since you closed it, and nothing has been taken down.`,

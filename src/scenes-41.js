@@ -127,7 +127,7 @@ Drive systems specialist. The patch on her suit is the only clean thing on the w
 
 "I can chase the drive, or I can patch the things that keep people breathing. I've tried both. I fell asleep holding a cable. I'd like somebody to tell me which one I'm allowed to put down."
 
-She waits. Not soft. Hungry for an answer that will let her work.`,
+She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [
       { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"Life support first. The drive gets the remainder," Mira says, already re-sorting the fault queue. "That's a priority order. I can work a priority order."` }] },
       { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"Drive and structure first. Life support at minimum spec," Mira says. "Minimum spec is a number, not a mood. I'll hold it to the decimal."` }] },

@@ -53,7 +53,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const says = {}, answersOf = { mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together"], birthday: ["cake", "answered"], hum: ["kept", "tuned"] };
   for (const [flag, ways] of Object.entries(answersOf)) for (const way of ways) { start("seal"); state.flags[flag] = way; const line = earlyEventsText().trim(); if (!line) errors.push("nothing said for " + flag + " " + way);
     show("time_pass"); if (!flat().includes(line)) errors.push("time_pass leaves out " + flag + " " + way); says[line] = 1;
-    const end = earlyEventsEndingLine("Still Burning"); if (end && !buildEndingFooter([], "Still Burning", "lena").includes(end)) errors.push("the ending leaves out " + flag + " " + way); }
+    const end = earlyEventsEndingLine("Still Burning"); if (end && !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(end)) errors.push("the ending leaves out " + flag + " " + way); }
   for (const who of Object.keys(COLD_BESIDE)) { start("seal"); Object.assign(state.flags, { cold: "together", cold_by: who }); if (!earlyEventsEndingLine().includes(crew[who].first)) errors.push("the ending forgets " + who);
     kill(who, "test"); if (earlyEventsEndingLine().includes(crew[who].first)) errors.push("the ending names the dead: " + who); }
   start("seal"); if (earlyEventsText() || earlyEventsEndingLine("Landfall")) errors.push("something remembered in a run that had none");

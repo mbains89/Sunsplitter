@@ -26,7 +26,7 @@ const MATTERS = {
 const MATTER_PLACES = {
   one: ["transmission"],
   two: ["act3_reckoning_pattern", "observation_nightshift", "act2_spine_next"],
-  three: ["reckon_summary", "sun_payoff"]
+  three: ["reckon_public", "reckon_suppress", "reckon_memory", "reckon_truth", "sun_payoff"]
 };
 function matterDue(part, id) {
   const f = state.flags;

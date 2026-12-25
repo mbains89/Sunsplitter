@@ -5,7 +5,7 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: turn_count, turn_over, turn_watch, turn_watch_hour, turn_light
 // SPINE: the "turn" order in final_choice goes to turn_count. A run that would not end in The Way Back is
-//   redirected on entry to ending_check, before anything renders, and gets the ending it would have had.
+//   redirected on entry to the last scene of the ending that is ahead (lastScene, src/scenes-115.js), before anything renders, and gets the ending it would have had.
 // SUN-LONG-FALL-01: turn_over goes on to turn_cost in src/scenes-79.js, and turn_watch and its hour to turn_who there.
 // PRECONDITIONS: wayBackAhead() in src/engine-endings.js, the ending's own gate. No order here can leave it: hull is
 //   spent only where the order needs 24, and no order writes survivors, embryos or a cohesion loss.
@@ -82,7 +82,7 @@ registerScenes({
   // IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
   turn_count: {
     image: "images/observation_reckon_3.jpg",
-    onEnter: () => { if (!wayBackAhead()) return "ending_check"; },
+    onEnter: () => { if (!wayBackAhead()) return lastScene(); },
     text: () => {
       let t = `You say it on the open channel, so that nobody has to hear it from somebody else. We're turning around. We're going back to Earth.
 
@@ -105,7 +105,7 @@ For a while there is only the sound of the fans. Then people start to come up to
             : [`It's a small enough thing to be asked. You can see people pick it up and find that they can carry it.`] },
         { text: `"I want to go home. I don't have a better reason."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "home" },
           reply: isAlive("tomas") ? [`Somebody at the back sits down on the deck and puts a sleeve across their face.`, { who: "tomas", text: `"There isn't a better one," says Tomas.` }]
-            : [`Nobody has used the word aboard since the breach. Somebody at the back sits down on the deck and puts a sleeve across their face.`] },
+            : [`Somebody at the back sits down on the deck and puts a sleeve across their face.`] },
         { text: `"I don't know what's there. I won't guess, and I won't let you think I'm not guessing."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "unknown" },
           reply: isAlive("jiro") ? [{ who: "jiro", text: `"Insufficient data," says Jiro. It is the kindest that you have ever heard him sound. "Thank you, Commander. I was going to have to say it if you didn't."` }]
             : [`It isn't what they came up here for. All the same, nobody goes back down until you do.`] }

@@ -88,7 +88,7 @@ const kept = run(`
       if (at(spot, flags, [who])) wrong.push(id + "/" + value + ": said with " + who + " dead");
     }
   }
-  if (at("final_choice", { said_side: "people", patch: "aborted" })) wrong.push("the last order is asked for twice with a line");
+  if (at("final_choice", { side: "room", patch: "aborted" })) wrong.push("the last order is asked for twice with a line");
   if (at("vault_sacrifice", { said_months: "matter", vault_sacrifice: "living" })) wrong.push("after the vault order");
   if (at("spine_late", { said_count: "told", manifest_exposed: true })) wrong.push("the sum is out already");
   at("spine_late", {}); if (Object.keys(state.flags).some(key => key.startsWith("said"))) wrong.push("an older save is written to");
@@ -106,10 +106,10 @@ const ends = run(`
   for (const [reckon, answers] of Object.entries(rooms)) for (const room of answers) {
     resetRunState(); kill("rourke", "x"); Object.assign(state.flags, { reckon, said_room: room }); const text = buildShipAfterText({ vault: false }); if (!text) wrong.push(room); texts.add(text);
   }
-  for (const side of ["people", "vault"]) { resetRunState(); Object.assign(state.flags, { reckon: "public", said_room: "held", said_side: side }); texts.add(buildShipAfterText({ vault: false })); }
+  for (const side of ["room", "vault"]) { resetRunState(); Object.assign(state.flags, { reckon: "public", said_room: "held", side }); texts.add(buildShipAfterText({ vault: false })); }
   if (texts.size !== 10) wrong.push("two rooms read the same: " + texts.size);
   const forms = new Set();
-  for (const final of ["hold", "comfort", "transmission", "turn", "endure"]) for (const form of ["clear", "read"]) { Object.assign(state.flags, { final, said_form: form }); forms.add(smallAnswersEndingLine()); }
+  for (const final of ["hold", "comfort", "transmission", "turn", "endure"]) for (const form of ["read", "aloud"]) { Object.assign(state.flags, { final, form }); forms.add(smallAnswersEndingLine()); }
   if (forms.size !== 10 || forms.has("")) wrong.push("the form");
   resetRunState(); if (smallAnswersEndingLine() || smallRoomLine()) wrong.push("an older save");
   return wrong;`);

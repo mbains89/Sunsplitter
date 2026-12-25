@@ -29,9 +29,7 @@ registerScenes({
       const again = Object.values(state.pursuit).some(Boolean);
       let t = again ? `There is a little of the night left, and not much.\n\n` : `There's about an hour left of the night that doesn't belong to anybody.\n\n`;
       if (state.romance.vess && isAlive("vess")) {
-        t += state.flags.vess_intimate
-          ? `Shared the last long-range window and a private hour with Vess.\n\n`
-          : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
+        t += `Vess has the night watch. She has left your channel open, and you can hear her not saying anything on it.\n\n`;
       }
       if (open.length) {
         t += again ? `${open.length > 1 ? `${open.slice(0, -1).join(", ")} and ${open.at(-1)}` : open[0]} may still come looking.\n\n` : `Someone you have already had sex with may still come looking: ${open.join(", ")}. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
@@ -78,7 +76,8 @@ registerScenes({
     choices: [
       { text: "Authorize full disclosure. Stay. Let the record go public.", next: "pursuit_mira_sex", effects: { cohesion: -5, integrity: -1 }, lean: { future: 2 }, affinity: { mira: 12, tomas: -3, elias: -3 }, trust: { mira: 7 }, flag: { pursuit_mira_cost: "disclosed", mira_memory_public: true } },
       { text: "Negotiate: disclose the vault talk, keep the intimate retention sealed.", next: "pursuit_mira_sex", effects: { cohesion: -2 }, lean: { future: 1 }, affinity: { mira: 8 }, trust: { mira: 3 }, flag: { pursuit_mira_cost: "partial" } },
-      { text: "Refuse the price. One crossing was enough.", next: "debt_notice", affinity: { mira: 2 }, trust: { mira: 1 }, mark: { mira: "pursuit_declined" } }
+      { text: "Refuse the price. One crossing was enough.", next: "debt_notice", affinity: { mira: 2 }, trust: { mira: 1 }, mark: { mira: "pursuit_declined" },
+        reply: [{ who: "mira", text: `"Refused," says Mira. She does her suit up, from the bottom, in order. "I priced it so that you could. I'd have thought less of a yes that you hadn't read."` }] }
     ],
     onEnter: () => { if (!isAlive("mira")) return "pursuit_window"; },
     image: "images/lingerie_mira.jpg"
