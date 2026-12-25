@@ -39,7 +39,7 @@ const SOUND_SCENE_BEDS = {
     act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela circle_count
     circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
-    sunlamp sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left request_late`,
+    sunlamp sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
     records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
@@ -55,7 +55,7 @@ const SOUND_SCENE_BEDS = {
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line
     poppies poppies_left poppies_spent eaten_row
-    hive_wall hive_telling`,
+    hive_wall hive_telling spoon_left spoon_late phrases_left`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared
@@ -67,7 +67,7 @@ const SOUND_SCENE_BEDS = {
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring
-    half_second half_left dose`,
+    half_second half_left dose spoon`,
   berths: `cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour circle_evening_hour
@@ -86,7 +86,7 @@ const SOUND_SCENE_BEDS = {
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike
     noise noise_late noise_left
-    stop_probe probe_page probe_answer`
+    stop_probe probe_page probe_answer phrases phrases_late`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset

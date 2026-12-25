@@ -79,6 +79,23 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     ...Object.fromEntries(["back", "taps", "told"].flatMap(noise => [["noiseLate " + noise, [{ flags: { noise } }, "offshift_open", "noise_late"]], ["noiseLeft " + noise, [{ flags: { noise }, dead: { mira: "finished the repair" } }, "offshift_open", "noise_left"]]])),
     ...Object.fromEntries(["told", "marked", "kept"].flatMap(bearing => [["bearingLate " + bearing, [{ flags: { bearing } }, "offshift_open", "bearing_late"]], ["bearingLeft " + bearing, [{ flags: { bearing }, dead: { jiro: "test" } }, "offshift_open", "bearing_left"]]])),
     ...Object.fromEntries(["signed", "waved", "denied"].flatMap(request => [["requestLate " + request, [{ flags: { request } }, "offshift_open", "request_late"]], ["requestLeft " + request, [{ flags: { request }, dead: { vess: "test" } }, "offshift_open", "request_left"]]])),
+    // The hour without its yellow light, in the stories that lean on it.
+    ...Object.fromEntries([["bearing", "bearing_late", {}], ["bearing", "bearing_left", { jiro: "test" }], ["request", "request_late", {}]].map(([key, beat, dead]) => ["white " + beat, [{ flags: { sunlamp: "stopped", sunlamp_end: "dark", [key]: key === "bearing" ? "told" : "signed" }, dead }, "offshift_open", beat]])),
+    // SUN-CREW-LIVES-04
+    stripe: [{ flags: { lives_draw: "stripe-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "stripe"],
+    spoon: [{ flags: { lives_draw: "spoon-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "spoon"],
+    ...Object.fromEntries([["stripe", ["shapes", "doors", "tin"], "sela"], ["spoon", ["told", "stay", "stopped"], "amara"]].flatMap(([key, values, who]) => values.flatMap(v => [
+      [key + "Left " + v, [{ flags: { [key]: v }, dead: { [who]: "vented with the lower ring" }, adrift: ["tomas", "jiro", "vess"] }, "vault_sacrifice", key + "_left"]],
+      [key + "Late " + v, [{ flags: { [key]: v, course: "annex", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["jiro", "vess"] }, "course_open", key + "_late"]]]))),
+    phrases: [{ flags: { lives_draw: "poppies-half-phrases", call_now: "mira" } }, "act3_lethal_mira_board", "phrases"],
+    sill: [{ flags: { lives_draw: "poppies-half-sill", half: "one" }, adrift: ["vess"] }, "vess_signal", "sill"],
+    sillSettled: [{ flags: { lives_draw: "poppies-half-sill", pair_grudge: true, call_now: "mira" } }, "act3_lethal_mira_board", "sill"],
+    minutes: [{ flags: { lives_draw: "poppies-half-minutes", call_now: "mira" } }, "act3_lethal_mira_board", "minutes"],
+    minutesOne: [{ flags: { lives_draw: "poppies-half-minutes", call_now: "mira" }, adrift: ["tomas"] }, "act3_lethal_mira_board", "minutes"],
+    ...Object.fromEntries(["played", "told", "stopped"].flatMap(phrases => [["phrasesLate " + phrases, [{ flags: { phrases } }, "offshift_open", "phrases_late"]], ["phrasesLeft " + phrases, [{ flags: { phrases }, dead: { amara: "test" } }, "offshift_open", "phrases_left"]]])),
+    ...Object.fromEntries(["closed", "knock", "berth"].flatMap(sill => [["sillLate " + sill, [{ flags: { sill } }, "offshift_open", "sill_late"]], ["sillTomas " + sill, [{ flags: { sill }, dead: { jiro: "test" } }, "offshift_open", "sill_left"]], ["sillJiro " + sill, [{ flags: { sill }, dead: { tomas: "test" } }, "offshift_open", "sill_left"]]])),
+    ...Object.fromEntries([[], ["tomas"], ["jiro"], ["tomas", "jiro"]].map(dead => ["minutesLate " + dead, [{ flags: { minutes: "left" }, dead: Object.fromEntries(dead.map(w => [w, "test"])) }, "offshift_open", "minutes_late"]])),
+    minutesAlone: [{ flags: { minutes: "joined" }, dead: { jiro: "test" }, adrift: ["tomas"] }, "offshift_open", "minutes_late"],
     halfJiro: [{ flags: { half: "told" }, dead: { mira: "finished the repair" } }, "offshift_open", "half_left"],
     halfMira: [{ flags: { half: "signed" }, dead: { jiro: "test" } }, "offshift_open", "half_left"]
   };
@@ -140,8 +157,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     eaten: ["read", "owed", "torn"], eaten_row: ["crossed", "added", "food", undefined], rounds: ["half", "bed", "asked"], rounds_end: ["gap", "own", "hers", undefined], half: ["signed", "told", "one"], half_end: ["slept", "woke", "logged", "mended", "third", "set", "knew", "signed", "sat", undefined],
     plate: ["ordered", "asked", "let"], plate_end: ["eaten", "said", "standing", "paid", "kept", "closed", undefined], dose: ["asked", "slept", "nights"], dose_end: ["bed", "worked", "chair", undefined], dose_left: ["took", "sat", "kept", undefined],
     noise: ["back", "taps", "told"], noise_end: ["gave", "fair", "swap", "whole", "drive", "shut", undefined], bearing: ["told", "marked", "kept"], bearing_end: ["named", "error", "taught", "last", "carried", "lifted", undefined],
-    request: ["signed", "waved", "denied"], request_end: ["started", "quiet", "joined", "closed", "open", "hand", undefined] };
-  for (const [first, second] of [["poppies", "poppies_end"], ["sunlamp", "sunlamp_end"], ["eaten", "eaten_row"], ["rounds", "rounds_end"], ["half", "half_end"], ["plate", "plate_end"], ["dose", "dose_end"], ["dose", "dose_left"], ["noise", "noise_end"], ["bearing", "bearing_end"], ["request", "request_end"]])
+    request: ["signed", "waved", "denied"], request_end: ["started", "quiet", "joined", "closed", "open", "hand", undefined],
+    stripe: ["shapes", "doors", "tin"], stripe_end: ["both", "steel", "his", "held", "again", "fade", undefined], spoon: ["told", "stay", "stopped"], spoon_end: ["quiet", "cough", "sign", "beans", "spoon", "closed", undefined],
+    phrases: ["played", "told", "stopped"], phrases_end: ["pipe", "outed", "lesson", "said", "card", "spread", undefined], sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut", undefined],
+    minutes: ["left", "joined", "moved"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley", undefined] };
+  for (const [first, second] of [["poppies", "poppies_end"], ["sunlamp", "sunlamp_end"], ["eaten", "eaten_row"], ["rounds", "rounds_end"], ["half", "half_end"], ["plate", "plate_end"], ["dose", "dose_end"], ["dose", "dose_left"], ["noise", "noise_end"], ["bearing", "bearing_end"], ["request", "request_end"], ...["stripe", "spoon", "phrases", "sill", "minutes"].map(key => [key, key + "_end"])])
     for (const a of answers[first]) for (const b of answers[second]) for (const dead of [[], ...ALL.map(w => [w])]) {
       const [line, remains] = later(Object.fromEntries([[first, a], [second, b]].filter(x => x[1])), Object.fromEntries(dead.map(w => [w, "test"])));
       if (/undefined/.test(line + remains)) errors.push([first, a, b, dead] + ": broken line"); r.stories.push([[first, a, b || "", ...dead].join(), line]);
@@ -152,8 +172,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.pair = [[{}, {}, "sela"], [{}, {}, "vess"], [{ request: "denied" }, {}, "sela"], [{ request: "signed" }, {}, "vess"], [{ request: "signed" }, { vess: "test" }, "sela"]].map(([flags, dead, who]) => { start({ flags, dead }); return romanceOpen(who); });
   start({ flags: { lives_draw: "poppies-eaten-half" }, romance: "mira" }); r.miraTaken = show("vess_signal") === "half_second";
   // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
-  // Sixty spellings: 300 draws missed one about one time in three, 1500 never should.
-  const shown = {}; for (let n = 0; n < 1500; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
+  const shown = {}; for (let n = 0; n < 3000; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
     if (!livesDraws().includes(now)) errors.push("unknown draw " + now);
     for (const [kind, { take, of }] of Object.entries(LIVES_STORIES)) { const mine = of.filter(k => now.split("-").includes(k)), again = mine.filter(k => was.split("-").includes(k)); if (mine.length !== take || again.length > Math.max(0, 2 * take - of.length)) errors.push(kind + " draw " + now + " after " + was); } }
   r.draws = [Object.keys(shown).length, livesDraws().length];
@@ -164,7 +183,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     let s = 41 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
-      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request" }[state.scene.split("_")[0]]; if (story && !livesHas(story)) errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
+      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes" }[state.scene.split("_")[0]]; if (story && !livesHas(story)) errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
       const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
