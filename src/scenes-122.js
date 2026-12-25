@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-122.js
-// SUN-REBUILD-SHIP-01 (proposal, not a lock): what an opened room does when somebody is about to die, and in the crisis.
+// SUN-REBUILD-SHIP-01 (L-073): what an opened room does when somebody is about to die, and in the crisis.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

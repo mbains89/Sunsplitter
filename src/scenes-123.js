@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-123.js
-// SUN-REBUILD-SHIP-01 (proposal, not a lock): evenings in the rooms that were opened, and two more ways to end the last supper.
+// SUN-REBUILD-SHIP-01 (L-073): evenings in the rooms that were opened, and two more ways to end the last supper.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

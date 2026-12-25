@@ -23,7 +23,7 @@ registerScenes({
     },
     get text() {
       if (!isAlive("mira")) return `Engineering is empty.`;
-      return `Mira is alone with the drive schematic and a cooling mug she has not touched.\n\n"I keep fixing things that will break again," she says without looking up. "I need something that is not a system. If that is not you, say so before I make a fool of both of us."\n\nShe finally turns. Grease on her wrist. Tired eyes. No performance.\n\n"One honest hour, off the board. I cannot verify what it does to either of us. I am asking anyway."`;
+      return `Mira is alone with the drive schematic and a cooling mug she has not touched.\n\n"I keep fixing things that will break again," she says without looking up. "I need something that is not a system. If that is not you, say so before I make a fool of both of us."\n\nShe finally turns. Grease on her wrist. Tired eyes. No performance.\n\n${ventShadow("mira")}${spoonTogether() ? `"Amara knows I'm down here asking you. I told her this morning. She said good, and then she said to wash my hands first."\n\n` : ``}"One honest hour, off the board. I cannot verify what it does to either of us. I am asking anyway."`;
     },
     get choices() {
       if (!isAlive("mira")) return [{ text: "Leave.", next: "intimacy_window" }];
@@ -78,7 +78,7 @@ registerScenes({
     },
     get text() {
       if (!isAlive("amara")) return `The trays are unattended.`;
-      return `Amara is alone in the hydroponics bay. The house key from Lagos turns once between her fingers, then stills.\n\n"Listening and deciding are not the same job."\n\nShe looks at you directly — grounded, not coy.\n\n"I am not offering a three-person negotiation. I am asking if you want me. If the answer is no, I will keep growing food and we will still work. If the answer is yes, I need you to mean it when the crew starts counting who gets your private time."`;
+      return `Amara is alone in the hydroponics bay. The house key from Lagos turns once between her fingers, then stills.\n\n${state.flags.trays_dead ? `"There's nothing to see but dirt," she says. "I've the next lot in already. They want the lamps on and nobody shouting." She doesn't turn the lamps down.\n\n` : ``}"Half this ship comes in here to be listened to," she says. "I'd like one person to come in for something else."\n\nShe looks at you directly — grounded, not coy.\n\n${spoonTogether() ? `"Mira knows I'm asking you. I told her myself, and she wanted to know what time, so that she could put it in the log. So it's behind nobody's back, love. ` : hasMark("amara", "privacy_left") && isAlive("tomas") ? `"You left me and Tomas the bay, and you shut the hatch quietly. He knows I'm asking. He said it was about time. ` : `"I'll not ask you who else there is. `}I'm asking if you want me. If the answer is no, I will keep growing food and we will still work. If the answer is yes, I need you to mean it when the crew starts counting who gets your private time."`;
     },
     get choices() {
       if (!isAlive("amara")) return [{ text: "Leave.", next: "intimacy_window" }];

@@ -30,6 +30,7 @@ function crisisHeads() { return ["One", "Two", "Three", "Four", "Five", "Six", "
 function leftFirst() { return ["tomas", "jiro", "vess"].find(leftBehind) || ""; }
 
 const CRISIS_WAYS = {
+  get before() { return BEFORE_WAY; }, // SUN-COMMANDER-PAST-01: who the Commander was, offered first (src/scenes-110.js, loaded after this)
   // SUN-REBUILD-SHIP-01, src/scenes-122.js: read when asked, since that file loads after this one.
   baths: { due: () => ROOMS_CRISIS_WAY.due(), get breath() { return ROOMS_CRISIS_WAY.breath; }, get custody() { return ROOMS_CRISIS_WAY.custody; } },
   left: {
@@ -71,12 +72,14 @@ const CRISIS_WAY_AFTER = {
   shares: { custody: `The hatch is cool. Every wall in the ship is still a little warm. It won't last the week, and until it goes people lean on them while they talk.` }
 };
 function crisisWayAfter(path) {
-  const line = (CRISIS_WAY_AFTER[state.flags[path + "_answer"]] || {})[path];
+  const answer = state.flags[path + "_answer"], own = before() && before()[path];
+  const line = own && own.answer === answer ? own.after : (CRISIS_WAY_AFTER[answer] || {})[path]; // SUN-COMMANDER-PAST-01
   return line ? `${line}\n\n` : "";
 }
 
 // The promise to Tomas on the breath path: these three send nobody into the trunks in anybody's place.
-const BREATH_WAYS = ["alone", "oneroom", "bled", "bath"];
+// SUN-COMMANDER-PAST-01: nor do the four of src/scenes-111.js to 114. "hearing" sends everybody, and nobody for long.
+const BREATH_WAYS = ["alone", "oneroom", "bled", "bath", "hearing", "sitdown", "doors", "window"];
 
 registerScenes({
 

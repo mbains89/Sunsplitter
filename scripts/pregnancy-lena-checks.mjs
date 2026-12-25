@@ -34,7 +34,7 @@ export function pregnancyLenaChecks(runtime) {
       // offers medical without inventing a Lena encounter.
       Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
       if (!joined) state.romance.amara = true;
-      state.memories = []; display("act3_spine_next"); click("Continue.");
+      state.memories = []; display("act3_spine_next"); click("No more visits.");
       expect(state.scene === "pregnancy_check", "medical route lost");
       expect(html().includes(joined ? participant : generic), "opening ignores actual participation");
       expect(!html().includes(joined ? generic : participant), "wrong opening also rendered");

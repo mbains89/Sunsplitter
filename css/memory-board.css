@@ -209,3 +209,53 @@
   border-bottom-color: var(--border-hot);
   color: #f2f2f2;
 }
+
+/* SUN-FIRST-NIGHT-01: what runs found out about the first night, one question, and what the ship has to say to the answer. */
+.memory-night ul {
+  list-style: none;
+}
+
+.memory-night li {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.memory-night h3 {
+  margin: 18px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #f2f2f2;
+}
+
+#memory-night-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#memory-night-answers .btn {
+  width: 100%;
+  text-align: left;
+}
+
+#memory-night-answers .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: #f2f2f2;
+}
+
+#memory-night-verdict p {
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+#memory-night-verdict img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+}

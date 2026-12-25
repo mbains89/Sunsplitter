@@ -94,6 +94,12 @@ registerScenes({
   // ═════════════════════════════════════════════════════════════════
 
   debt_notice: {
+    // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
+    onEnter: (entry = {}) => {
+      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
+      if (state.flags.evening_seen) return "act3_spine_next";
+      state.flags.evening_seen = true;
+    },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
       const activeOriginals = ["lena", "mira", "amara", "sela"]
@@ -177,7 +183,7 @@ registerScenes({
         if (debt.includes("sela") && !state.romance.sela) t += `Sela is still painting her circles. She does not look up when you pass, and she always has.\n`;
         t += `\nNobody would call it anything, if you asked. You're getting exactly what you're owed.`;
       } else {
-        t += `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
+        t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
       }
       return t;
     },

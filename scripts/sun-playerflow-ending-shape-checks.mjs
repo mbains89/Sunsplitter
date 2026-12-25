@@ -25,7 +25,7 @@ assert.ok(text.indexOf("Elias has a pencil") < text.indexOf("The long duct"), "a
 assert.ok(paragraphs.length < 6, `${paragraphs.length} paragraphs for eight lines`);
 assert.equal(run(`return endingLaterText([]);`), "");
 
-const FEATURES = ["tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
+const FEATURES = ["beforeEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
   "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "roomsEndingLine", "asideEndingLine", "bookEndingLine"];
 const played = { lost: [], sizes: [], titles: {} };
 for (let from = 1; from <= 60; from += 10) {
@@ -56,8 +56,8 @@ for (let from = 1; from <= 60; from += 10) {
 assert.deepEqual(played.lost, []);
 assert.equal(played.sizes.length, 60);
 const middle = [...played.sizes].sort((a, b) => a - b)[30];
-// SUN-REBUILD-SHIP-01: 25, for the paragraph about the rooms.
-assert.ok(middle <= 18 && Math.max(...played.sizes) <= 25, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
+// SUN-REBUILD-SHIP-01: 19 and 25, one more each for the paragraph about the rooms.
+assert.ok(middle <= 19 && Math.max(...played.sizes) <= 25, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
 assert.ok(Object.keys(played.titles).length >= 4, `only ${Object.keys(played.titles)}`);
 
 const told = run(`

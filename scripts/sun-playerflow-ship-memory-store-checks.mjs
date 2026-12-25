@@ -121,6 +121,7 @@ export function sunPlayerflowShipMemoryStoreChecks() {
       prints: ["9f3a1c2e", "nothex!!", 5],
       trail: ["act3_lethal_lena_clock", "wake", "act3_lethal_lena_clock"],
       kept: ["tag", 7, "sword", "tag", "letter"], // SUN-SHELF-01
+      night: { found: ["light", "key", "map", 7, "light"], answer: "elves" }, // SUN-FIRST-NIGHT-01
       extra: { anything: true }
     };
     const out = rt.evaluate(`(() => {
@@ -137,7 +138,8 @@ export function sunPlayerflowShipMemoryStoreChecks() {
       prints: ["9f3a1c2e"],
       // A trail stored as a plain list (before save slots) was slot 1's run: it reads as slot 1's trail.
       trail: { "1": ["act3_lethal_lena_clock"] },
-      kept: ["tag", "letter"]
+      kept: ["tag", "letter"],
+      night: { found: ["light", "key"], answer: "" }
     };
     expect(JSON.stringify(out) === JSON.stringify(want), "salvage mismatch:\n got  " + JSON.stringify(out) + "\n want " + JSON.stringify(want));
     // Non-object JSON reads as empty.

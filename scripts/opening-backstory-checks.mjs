@@ -44,6 +44,8 @@ const INTRO_SLIDE_ART = [
 ];
 // SUN-CONTINUITY-01: the head count lives in the title prologue; wake keeps the official story only.
 const EXISTING_WAKE_OFFICIAL = "The official story is that the cascade gave you hours, maybe two days.";
+// SUN-NEW-PLAYER-01: a first run is told the second telling, which says the same of the cascade.
+const TOLD_AGAIN_OFFICIAL = "They'll tell you that it was the cascade, and that it gave you hours, or two days at the most.";
 const PROLOGUE_HEAD_COUNT = "Nine of you cleared the hatch.";
 const INVENTED_OPENING = [
   "standoff operation",
@@ -151,7 +153,7 @@ function openingPathErrors(runtime) {
     finishCinematic();
     if (currentCinematic || state.scene !== "wake" || JSON.stringify(state) !== live) return false;
     const wake = typeof scenes.wake.text === "function" ? scenes.wake.text() : scenes.wake.text;
-    if (!String(wake).includes(${JSON.stringify(EXISTING_WAKE_OFFICIAL)})) return false;
+    if (!String(wake).includes(state.flags.telling === "b" ? ${JSON.stringify(TOLD_AGAIN_OFFICIAL)} : ${JSON.stringify(EXISTING_WAKE_OFFICIAL)})) return false;
     if (invented.some(phrase => String(wake).includes(phrase))) return false;
     return true;
   })()`);

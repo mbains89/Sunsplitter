@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-120.js
-// SUN-REBUILD-SHIP-01 (proposal, not a lock): the shut rooms. The Commander chooses which of them the ship gets back.
+// SUN-REBUILD-SHIP-01 (L-073): the shut rooms. The Commander chooses which of them the ship gets back.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

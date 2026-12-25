@@ -10,13 +10,20 @@ function act3SpineTomasAllusionDue() {
   return state.promises.tomas === "made" && isAlive("tomas") && !state.flags.prom_tomas_alluded;
 }
 
+// SUN-NEW-PLAYER-01: the way out of the corridor says that it is one.
+const SPINE_LEAVE = "No more visits. Get back to the work.";
+
 // How many of the hub's own offers this run has taken. One entry per offer, so it rises by one on every
 // return. SUN-THE-BOOK-01 moved it here so that the choices can read it as well as the text.
+// SUN-ONE-EVENING-01: a private evening is one of them; act3SpineHours is the rest.
 function act3SpineSpent() {
+  return act3SpineHours() + (state.flags.evening || 0);
+}
+function act3SpineHours() {
   const f = state.flags;
   return [f.warmth_meal, f.warmth_laughter, f.warmth_music, f.pair_favor, f.pair_grudge,
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
-    state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
+    !eveningCounted() && (state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted")),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
     hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
 }
@@ -36,7 +43,7 @@ function spinePlate() {
 // a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
 // act3SpineOffers() below is the whole list, and every offer on it gets its turn.
 const SPINE_KINDS = {
-  romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
+  intimacy_window: "private", romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
@@ -44,6 +51,12 @@ const SPINE_KINDS = {
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 6;
+// SUN-ONE-EVENING-01: a first run sees four doors at a time, and the corridor goes quiet after seven of them, and after
+// ten in all with the second stop. The evenings (the cards, the hull, the Book, the radio) wait for that second stop.
+// Nothing is cut: the doors not opened are there on the next run. A private hour is never counted.
+const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
+const FIRST_SHOWN = 4, FIRST_HOURS = 7, FIRST_HOURS_ALL = 10;
+function firstRun() { return !!state.flags.first; }
 
 // One line for each return to the corridor (SUN-REPEAT-LINES-01). None names anybody, or a place just left.
 const SPINE_RETURNS = [
@@ -89,14 +102,29 @@ const SPINE_RETURNS_AGAIN = [
 ];
 
 function act3SpineShown(offers) {
-  const room = Object.assign({}, SPINE_ROOM);
+  const room = Object.assign({}, firstRun() ? FIRST_ROOM : SPINE_ROOM);
   const shown = new Set(offers.filter(c => room[SPINE_KINDS[c.next]]-- > 0));
-  for (const c of offers) if (shown.size < SPINE_SHOWN) shown.add(c);
+  for (const c of offers) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN)) shown.add(c);
   return offers.filter(c => shown.has(c));
+}
+
+// SUN-ONE-EVENING-01: the evenings after the first. A door opens again once something else in the corridor has filled
+// the time between, or once there is nothing else left. Every evening either uses up a door or turns the lamp off.
+function privateEvening(othersLeft) {
+  const f = state.flags;
+  if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || eveningWalkIn())) return [];
+  if (f.evening && othersLeft && act3SpineHours() <= f.evening_at) return [];
+  return [{ text: f.evening ? "It's a quiet night again. Go and see whose lamp is on." : "It's a quiet night. Go and see whose lamp is on.", next: "intimacy_window", tag: "private",
+    flag: { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() } }];
 }
 
 // Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
 function act3SpineOffers() {
+  const opts = firstRun() && act3SpineHours() >= FIRST_HOURS ? [] : act3SpineDoors();
+  return [...privateEvening(opts.length > 0), ...opts];
+}
+
+function act3SpineDoors() {
   const opts = [];
   // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
   // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
@@ -104,7 +132,7 @@ function act3SpineOffers() {
     opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
   }
   if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
-    opts.push({ text: "Sit a low-stakes game with Tomas if he will play.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
+    opts.push({ text: "Play cards with Tomas for very small stakes, if he'll have you.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
   }
   // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
   if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
@@ -112,11 +140,12 @@ function act3SpineOffers() {
   }
   // 0.28.1b: Amara+Tomas private — closed by shared encounter OR privacy leave (not a fabricated relationship)
   // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
-  if (isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full") {
+  // SUN-ONE-EVENING-01: in a run that counts its evenings, it is one of the evening's doors instead.
+  if (!eveningCounted() && eveningWalkIn()) {
     opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
   }
   if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
-    opts.push({ text: "Join Jiro on a competence hang at the star tracker.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
+    opts.push({ text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
   }
   // 0.28: pair settle + warmth optional one-shots (gated)
   // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
@@ -182,7 +211,8 @@ function eveningOffers() {
 
 // SUN-CORRIDOR-PACE-01: the second stop, after the crises. SUN-NO-WEIGHT-01's hour waits for it.
 function lateSpineOffers() {
-  const opts = eveningOffers();
+  const opts = firstRun() && act3SpineHours() >= FIRST_HOURS_ALL ? [] : eveningOffers();
+  opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
   }
@@ -259,7 +289,8 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (!offersLeft) t = toldAgain() ? `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.` : `Every door along the spine has had its hour. What is left is the work.`;
+        if (!offersLeft && act3SpineDoors().length) t = `Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`; // SUN-ONE-EVENING-01
+        else if (!offersLeft) t = toldAgain() ? `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.` : `Every door along the spine has had its hour. What is left is the work.`;
         else if (spent === 1) t = toldAgain() ? `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.` : `The vault light is still on. The work order under it hasn't gotten any shorter.`;
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = (toldAgain() ? SPINE_RETURNS_AGAIN : SPINE_RETURNS)[(spent - 2) % SPINE_RETURNS.length];
@@ -276,9 +307,10 @@ registerScenes({
             : `\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`;
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
-        if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
+        if (onlySatUp()) t += again ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.` : `\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`;
+        else if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
         else t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
-        if (act3SpineOffers().length > SPINE_SHOWN) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
+        if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {
@@ -292,11 +324,11 @@ registerScenes({
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
       if (anyRomance && state.flags.pregnancy_risk === undefined) {
-        opts.push({ text: "Continue.", next: "pregnancy_check" });
+        opts.push({ text: SPINE_LEAVE, next: "pregnancy_check" });
       } else if (isAlive("tomas") && state.recovered && state.recovered.tomas) {
-        opts.push({ text: "Continue.", next: "tomas_break" });
+        opts.push({ text: SPINE_LEAVE, next: "tomas_break" });
       } else {
-        opts.push({ text: "Continue.", next: "act3_lethal_elias_order" });
+        opts.push({ text: SPINE_LEAVE, next: "act3_lethal_elias_order" });
       }
       // SUN-HUB-RESUME-01: leaving the visit that shows the allusion spends it, by whichever exit.
       if (act3SpineTomasAllusionDue()) opts.forEach(c => { c.flag = Object.assign({}, c.flag, { prom_tomas_alluded: true }); });

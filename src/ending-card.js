@@ -23,7 +23,7 @@ function endingCardFacts() {
   const callsign = String(state.commanderCallsign || "").trim();
   return {
     title: text("ending-title"),
-    commander: callsign ? `Commander ${callsign}` : "",
+    commander: callsign ? `Commander ${callsign}${before() ? `, ${before().card}` : ""}` : "", // SUN-COMMANDER-PAST-01
     day: runDayWords(state.flags.day), // SUN-DAYS-RUN-01
     closing: paragraphs[paragraphs.length - 1] || "",
     aboard: Object.keys(crew).filter(isAlive).map(crewFirstName),

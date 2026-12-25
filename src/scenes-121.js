@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-121.js
-// SUN-REBUILD-SHIP-01 (proposal, not a lock): the seven rooms, each on the day that it's opened. src/scenes-120.js has the plan.
+// SUN-REBUILD-SHIP-01 (L-073): the seven rooms, each on the day that it's opened. src/scenes-120.js has the plan.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

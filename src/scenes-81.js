@@ -33,6 +33,7 @@ const LIVES_WITH_SELA = ["eaten", "bearing", "request", "phrases"];
 function livesShut(key) { return (!isAlive("sela") && LIVES_WITH_SELA.includes(key)) || (key === "half" && !state.flags.half && spoonTogether()); }
 function livesHas(story) {
   const drawn = String(state.flags.lives_draw || "").split("-");
+  if (before()) drawn.splice(state.flags.telling === "b" ? -1 : -2, 1); // SUN-COMMANDER-PAST-01: before_late has the place of one of the two late ones
   if (drawn.includes(story)) return true;
   const spare = LIVES_STORIES.late.of.filter(key => !livesShut(key) && !drawn.includes(key));
   return spare.slice(0, drawn.filter(livesShut).length).includes(story);

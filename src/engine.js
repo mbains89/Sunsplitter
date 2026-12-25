@@ -82,7 +82,7 @@ function showCinematic(kind) {
   // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
-    ? INTRO_SLIDE_TEXT.slice()
+    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   currentCinematic = { kind, frames, index: 0, paused: reduced };
@@ -546,7 +546,7 @@ function beginFreshCampaign(opts) {
   const lastStories = lastLives(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
-  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
+  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"));
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
@@ -554,6 +554,7 @@ function beginFreshCampaign(opts) {
   const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -579,6 +580,8 @@ function beginFreshCampaign(opts) {
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   state.flags.telling = telling;
+  drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -631,8 +634,9 @@ function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  const { commanderCallsign, commanderSeal, commanderOath } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true })) return;
+  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
   if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -859,8 +863,9 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
+  if (typeof commanderToSign === "function" && commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
 
@@ -921,7 +926,8 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -950,7 +956,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
+  const choiceList = nightChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []));
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1050,7 +1056,7 @@ function syncTextPaceControls() {
   const chip = document.getElementById("text-pace-chip");
   if (chip) {
     chip.textContent = paced
-      ? "Paced · tap for each paragraph"
+      ? "Paced · tap for each new paragraph"
       : "Instant · the whole scene at once";
   }
 }
@@ -1255,18 +1261,34 @@ function clearSceneReveal() {
   if (choicesEl) choicesEl.classList.remove("reveal-fade");
 }
 
+// SUN-READ-BEFORE-01 (src/read-before.js): a tap shows the next paragraph, and goes on through the ones after it that
+// this browser has shown before, up to the next one that is new. A screen that starts on something read before opens
+// on everything up to its first new paragraph. That one waits for a tap, which scrolls to it. from: how many show already, counting the next.
+function sceneRevealThrough(blocks, from) {
+  const known = block => typeof hasReadBefore === "function" && hasReadBefore(block.textContent);
+  let shown = from;
+  while (shown < blocks.length && known(blocks[shown])) shown++;
+  return shown;
+}
+function noteBlocksRead(blocks) {
+  if (blocks.length && typeof noteRead === "function") noteRead(blocks.map(block => block.textContent));
+}
+
 function beginSceneReveal(opts) {
   opts = opts || {};
   clearSceneReveal();
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
-  if (rerender || readTextPace() !== "paced") return false;
-  const blocks = sceneRevealBlocks();
-  if (blocks.length < 2 || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) return false;
+  const blocks = rerender ? [] : sceneRevealBlocks();
+  const shown = sceneRevealThrough(blocks, 1);
+  if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+    noteBlocksRead(blocks);
+    return false;
+  }
   blocks.forEach((p, index) => {
     p.classList.remove("reveal-fade");
-    if (index > 0) p.classList.add("reveal-hidden");
+    if (index >= shown) p.classList.add("reveal-hidden");
   });
-  sceneReveal = { blocks, shown: 1 };
+  sceneReveal = { blocks, shown };
   setSceneRevealChrome(true);
   return true;
 }
@@ -1368,8 +1390,9 @@ function advanceSceneReveal(source) {
   if (!reveal) return false;
   const block = reveal.blocks[reveal.shown];
   if (block) {
-    showRevealBlock(block);
-    reveal.shown += 1;
+    const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
+    reveal.blocks.slice(reveal.shown, shown).forEach(showRevealBlock);
+    reveal.shown = shown;
   }
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
@@ -1388,6 +1411,7 @@ function finishSceneReveal(source) {
   if (!reveal) return false;
   reveal.blocks.slice(reveal.shown).forEach(showRevealBlock);
   reveal.shown = reveal.blocks.length;
+  noteBlocksRead(reveal.blocks);
   const active = document.activeElement;
   const controls = document.getElementById("reveal-controls");
   const focusWasOnControls = !!(active && controls && typeof controls.contains === "function" && controls.contains(active));

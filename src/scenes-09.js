@@ -181,7 +181,7 @@ registerScenes({
     get choices() {
       const hat = state.flags.vault_sacrifice;
       if (hat === "living" || hat === "future" || hat === "split") {
-        return [{ text: "Continue.", next: "intimacy_window" }];
+        return [{ text: "Continue.", next: "intimacy_window", flag: { evening_from: privateHours() } }]; // SUN-ONE-EVENING-01
       }
       const routes = [
         { text: "Divert everything to the vault. Protect the embryos and the restart package.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },

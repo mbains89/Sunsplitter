@@ -41,7 +41,7 @@ registerScenes({
       if (eligJiro())  t += `From observation: "I have numbers that should be heard sitting down."\n\n`;
       if (eligSela())  t += `A written note, complete sentences: "I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before."\n\n`;
       if (eligVess())  t += `The relay bay pings, log-flat: "Query, non-urgent. One item held for review. It will keep until it won't."\n\n`;
-      t += `One hour. One door.`;
+      t += lateHourToCome() ? `One hour, and one door to open first. There'll be a light on under another one for a good while after that.` : `One hour. One door.`;
       return t;
     },
     get choices() {
@@ -58,8 +58,7 @@ registerScenes({
       // zero-door route above (junctionChoice "none", an existing value, then faction_split). "none"
       // opens no late hour, so the exit shows only when no living partner has one still to come
       // (LATE_HOURS gates, as afterHour reads them): decision 12 as widened on 2026-11-08 holds.
-      const partnerHourToCome = Object.keys(LATE_HOURS).some(w => isAlive(w) && LATE_HOURS[w].open() && !LATE_HOURS[w].done());
-      if (!partnerHourToCome) c.push({ text: "Go back to the watch.", next: "faction_split", flag: { junctionChoice: "none" } });
+      if (!lateHourToCome()) c.push({ text: "Go back to the watch.", next: "faction_split", flag: { junctionChoice: "none" } });
       return c;
     }
   },
