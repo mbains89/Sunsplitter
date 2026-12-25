@@ -604,6 +604,7 @@ function aboardFeatureLines(title) {
     matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
+    bareShipEndingLine(), // SUN-BARE-SHIP-01 (L-067)
     smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
   ].filter(Boolean);
 }
