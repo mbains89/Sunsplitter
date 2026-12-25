@@ -12,13 +12,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const PAIRS = [
   { id: "triage", scene: "pair_triage_chart", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",
-    offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "The count is open.", fact: "" },
+    offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "Neither of them has moved.", fact: "" },
   { id: "seal", scene: "pair_seal_ledger", flag: "pair_seal", cast: ["elias", "tomas"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the Deck 4 dog.", answers: ["bulkhead", "names", "both"], needle: "Tomas has the chalk out.", fact: "state.flags.ship_memory = 'proper_seal'; state.flags.feedstock = 'seal';" },
   { id: "burn", scene: "pair_burn_archive", flag: "pair_burn", cast: ["mira", "jiro"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the records bay.", answers: ["finding", "width", "both"], needle: "It goes in the log tonight", fact: "state.flags.margin_committed = true; state.flags.burn_unverified = true;" },
   { id: "fix", scene: "pair_fix_track", flag: "pair_fix", cast: ["jiro", "vess"], host: "act3_spine_next", exit: "act3_spine_next",
-    offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one does the ship fly?", fact: "state.flags.position_certain = true;" }
+    offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one are we flying?", fact: "state.flags.position_certain = true;" }
 ];
 
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
@@ -110,10 +110,10 @@ for (const p of PAIRS) {
   assert.ok(row.retired, `${p.id}: the old answer screen is not retired to ${p.exit}`);
 }
 const t = out.text;
-assert.ok(t.rourkeStopped.includes("Treatment stopped. By order.") && t.rourkeStopped.includes("The order moved the time of death"), "triage: stopped branch missing");
+assert.ok(t.rourkeStopped.includes("Treatment stopped, by order.") && t.rourkeStopped.includes("The order changed what time it was"), "triage: stopped branch missing");
 assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.includes("minute one"), "triage: tried branch missing");
-assert.ok(t.rourkeStayed.includes("Died with company") && t.rourkeStayed.includes("I don't chart the room"), "triage: stayed branch missing");
-assert.ok(t.rourkeNone.includes("getting itself a Commander") && !t.rourkeNone.includes("By order"), "triage: no-order branch wrong");
+assert.ok(t.rourkeStayed.includes("somebody sat with him") && t.rourkeStayed.includes("it isn't medical"), "triage: stayed branch missing");
+assert.ok(t.rourkeNone.includes("sorting out who was in charge") && !t.rourkeNone.includes("by order"), "triage: no-order branch wrong");
 assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("I've checked it twice today."), "seal: proper branch missing");
 assert.ok(t.sealWound.includes("ate the ten days") && t.sealWound.includes("I don't say things twice"), "seal: open-wound branch missing");
 assert.ok(t.sealThin.includes("half a patch") && t.sealThin.includes("Somebody pays for the halves"), "seal: jury-rig branch missing");
