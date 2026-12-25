@@ -1255,11 +1255,11 @@ function clearSceneReveal() {
 
 // SUN-READ-BEFORE-01 (src/read-before.js): a tap shows the next paragraph, and goes on through the ones after it that
 // this browser has shown before, up to the next one that is new. A screen that starts on something read before opens
-// on everything up to its first new paragraph, and that one as well. from: how many show already, counting the next.
+// on everything up to its first new paragraph. That one waits for a tap, which scrolls to it. from: how many show already, counting the next.
 function sceneRevealThrough(blocks, from) {
   const known = block => typeof hasReadBefore === "function" && hasReadBefore(block.textContent);
   let shown = from;
-  while (shown < blocks.length && (known(blocks[shown]) || blocks.slice(0, shown).every(known))) shown++;
+  while (shown < blocks.length && known(blocks[shown])) shown++;
   return shown;
 }
 function noteBlocksRead(blocks) {
