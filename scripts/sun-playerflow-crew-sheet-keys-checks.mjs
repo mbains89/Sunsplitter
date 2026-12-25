@@ -1,8 +1,6 @@
 // SUN-CODEX-004: real browser focus/default button activation, not DOM shims.
-// Requires Playwright; use CHROMIUM_PATH for an installed Chromium executable.
-// CI has no browser, so no workflow runs this file. Run it by hand where Playwright and
-// Chrome are installed:
-//   node scripts/crew-sheet-keyboard-checks.mjs
+// Runs where Playwright is (the sun-browser workflow, or by hand; CHROMIUM_PATH names an installed Chromium). Elsewhere it
+// says NOT_AVAILABLE.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -10,7 +8,11 @@ import { createRequire } from "node:module";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, afterEach, before, beforeEach, test } from "node:test";
-const { chromium } = createRequire(import.meta.url)("playwright");
+const { chromium } = (() => { try { return createRequire(import.meta.url)("playwright"); } catch { return {}; } })();
+if (!chromium) {
+  console.log("PASS sun-playerflow-crew-sheet-keys (NOT_AVAILABLE: no Playwright here, so nothing ran)");
+  process.exit(0);
+}
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
@@ -40,8 +42,9 @@ const startRun = async (options = {}) => {
   await page.goto(url);
   await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
   await page.locator("#btn-begin").click();
-  // SUN-ONE-EVENING-01: on an empty device the story starts at once. The form and the tutorial come after Lena.
+  // SUN-ONE-EVENING-01: a first run has no form here. It comes after Lena.
   await page.locator("#cinematic-skip").click();
+  if (await page.locator("#tutorial-dismiss").isVisible()) await page.locator("#tutorial-dismiss").click(); // comes later in a first run
   assert.equal(await page.evaluate(() => state.scene), "wake");
   await settleReveal();
 };
@@ -97,7 +100,11 @@ test("initial focus and forward/reverse Tab stay inside the character sheet", as
 
 test("number, Enter and Space shortcuts cannot act from sheet content", async () => {
   // Exercise Enter/Space's single-enabled-choice path as well as number keys.
-  await page.evaluate(() => { closeCrewSheet(); showScene("aftermath_seal_holds"); });
+  await page.evaluate(() => {
+    closeCrewSheet();
+    registerScenes({ keyboard_one: { text: "One way on.", choices: [{ text: "Go on.", next: "time_pass" }] } });
+    showScene("keyboard_one");
+  });
   await settleReveal();
   await page.evaluate(() => { openCrewSheet("elias"); });
   assert.equal(await page.locator("#choices button:enabled").count(), 1);

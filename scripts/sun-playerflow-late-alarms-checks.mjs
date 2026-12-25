@@ -1,0 +1,79 @@
+// SUN-LATE-ALARMS-01: the first of the three late calls breaks into the corridor, and the corridor goes on afterward.
+// Checks, through the real engine:
+//   1. it comes once enough doors have been opened, never before, never without its person, never twice, and never in a run
+//      without a drawn order; the other two calls still wait for the way out;
+//   2. coming back has its own line once, in both tellings, and a save made then can be brought in again;
+//   3. a later run's corridor goes quiet after its limit, and a private evening is still offered then;
+//   4. the four deaths: nobody dead speaks in them, and each names what it leaves behind;
+//   5. seeded whole runs all end, and every drawn call is played at most once.
+import assert from "node:assert/strict";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
+
+const out = run(`
+  const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix", "quiet_tomas_done", "cards_night", "outside_with", "book", "radio", "drift"];
+  const start = (order, doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
+    Object.assign(state.flags, { vault_sacrifice: "future", act1_left: "none", calls_left: order, telling: "a", lives_draw: "poppies-eaten-half", matter_two: "none", matter_end: "none", evening_from: privateHours(), evening: 0 }, more);
+    delete state.flags.first; delete state.flags.act1_now; for (const key of DOORS.slice(0, doors)) state.flags[key] = key === "drift" ? "none" : "done"; };
+  const go = id => { state.scene = "warmth_meal"; showScene(id); return state.scene; };
+  const text = () => document.getElementById("story").textContent;
+  start("elias-mira-tomas", CALL_AFTER - 1); r.early = go("act3_spine_next");
+  start("elias-mira-tomas", CALL_AFTER); r.comes = [go("act3_spine_next"), state.flags.call_back, state.flags.call_now, state.flags.calls_left];
+  showScene("act3_lethal_mira_board"); r.back = [state.scene, state.flags.call_back === act3SpineSpent(), state.flags.call_now === undefined, state.flags.calls_left];
+  r.line = scenes.act3_spine_next.text(); state.flags.telling = "b"; r.lineAgain = scenes.act3_spine_next.text(); state.flags.telling = "a";
+  r.once = go("act3_spine_next"); r.then = go("tomas_break"); showScene("act3_lethal_elias_order"); r.last = state.scene; showScene("faction_split"); r.after = state.scene !== "act3_spine_next";
+  start("mira-elias-tomas", CALL_AFTER); kill("mira", "test"); r.dead = go("act3_spine_next");
+  start("elias-mira-tomas", CALL_AFTER); delete state.flags.calls_left; r.older = go("act3_spine_next");
+  start("elias-mira-tomas", CALL_AFTER); state.crisisPath = "breath"; r.crisis = go("act3_spine_next") !== "act3_lethal_elias_order";
+  r.saves = [4, "out", -1, "3", "x"].map(value => { beginFreshCampaign({}); state.flags.call_back = value; return validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState()))); });
+  // 3
+  start("none", LATER_HOURS); r.quiet = act3SpineOffers().map(c => c.next); r.doors = act3SpineDoors().length;
+  start("none", LATER_HOURS - 1); r.open = act3SpineOffers().length;
+  // 4
+  r.deaths = {};
+  for (const [who, id, set] of [["lena", "act3_lethal_lena_end", () => { state.dying.lena = "x"; }], ["lena", "act3_lethal_lena_end", () => { state.dying.lena = "x"; state.flags.vault_sacrifice = "living"; }], ["elias", "act3_lethal_elias_end", () => {}],
+    ["mira", "act3_lethal_mira_end", () => {}], ["tomas", "act3_lethal_tomas_end", () => { state.flags.tomas = "future"; }], ["tomas", "act3_lethal_tomas_end", () => { state.flags.vault_sacrifice = "living"; }]]) {
+    start("none", 0); set(); state.scene = "wake"; scenes[id].onEnter({}); const t = String(typeof scenes[id].text === "function" ? scenes[id].text() : scenes[id].text);
+    r.deaths[id + " " + state.deathCause[who]] = [!isAlive(who), t.split(/\\s+/).length, /["\\u201c]/.test(t), t]; }
+  return r;`);
+assert.equal(out.early, "act3_spine_next");
+assert.deepEqual(out.comes, ["act3_lethal_elias_order", "out", "elias", "mira-tomas"]);
+assert.deepEqual(out.back, ["act3_spine_next", true, true, "mira-tomas"]);
+assert.ok(/count each other/.test(out.line) && /half dressed/.test(out.lineAgain));
+assert.deepEqual(out.saves, [true, true, false, false, false]);
+assert.equal(out.once, "act3_spine_next", "one call only");
+assert.equal(out.then, "act3_lethal_mira_board", "the way out goes on with the calls that are left");
+assert.equal(out.last, "tomas_break");
+assert.equal(out.after, true);
+assert.deepEqual([out.dead, out.older, out.crisis], ["act3_spine_next", "act3_spine_next", true]);
+assert.deepEqual(out.quiet, ["intimacy_window"], "a quiet corridor still has its private evening");
+assert.ok(out.doors > 0 && out.open > 1);
+assert.equal(Object.keys(out.deaths).length, 6);
+for (const [id, [dead, words, speech]] of Object.entries(out.deaths)) assert.ok(dead && words >= 45 && words <= 110 && !speech, `${id}: ${words} words`);
+
+const part = from => run(`
+  let seed = 0; Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const problems = [], CALLS = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"]; let broke = 0;
+  for (let r = ${from}; r < ${from} + 12; r++) {
+    seed = 7300 + r * 131; beginFreshCampaign({}); const met = []; let steps = 0;
+    for (; steps < 500 && state.scene !== "ending_check"; steps++) {
+      if (CALLS.includes(state.scene)) met.push(state.scene);
+      const at = scenes[state.scene], open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(c => !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+      if (!open.length) { problems.push("stuck at " + state.scene); break; }
+      makeChoice(open[Math.floor(Math.random() * open.length)]);
+    }
+    if (steps === 500) problems.push("run " + r + " never ends");
+    if (new Set(met).size !== met.length) problems.push("run " + r + " repeats a call: " + met);
+    if (state.flags.call_back === "out") problems.push("run " + r + " never came back");
+    if (state.flags.call_back !== undefined) broke++;
+  }
+  return { problems, broke };`);
+const parts = [0, 12, 24].map(part);
+assert.deepEqual(parts.flatMap(p => p.problems), []);
+const broke = parts.reduce((sum, p) => sum + p.broke, 0);
+assert.ok(broke >= 8, `the first call breaks into ${broke} of 36 corridors`);
+console.log(`PASS sun-playerflow-late-alarms: the first call breaks into the corridor in ${broke} of 36 runs and the corridor goes on; the limit keeps the private evening; four deaths, nobody dead speaks`);

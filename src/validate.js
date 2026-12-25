@@ -169,7 +169,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "evening_with", "evening_seen", "evening_off",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "call_back", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",
@@ -183,7 +183,7 @@
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
-      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
+      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "side", "last_night",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
@@ -206,6 +206,7 @@
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
       "way_lena", "way_tomas", "way_elias", "way_mira", "cat", "cat_end", "ifme", "ifme_end",
+      "close", "close_for", "close_did", "close_end",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
