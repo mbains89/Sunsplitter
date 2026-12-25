@@ -80,7 +80,7 @@ const part = from => run(`
     if (steps === 500) problems.push("run " + r + " never ends");
   }
   return { problems, met: [...met], spans };`);
-const parts = [0, 12, 24, 36, 48].map(part), met = new Set(parts.flatMap(p => p.met));
+const parts = [0, 12, 24, 36, 48, 60, 72].map(part), met = new Set(parts.flatMap(p => p.met));
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");

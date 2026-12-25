@@ -245,7 +245,7 @@ function buildYellowCircleText(vaultSac) {
   }
   text += `\n\n`;
   text += yellowCircleRouteLines();
-  const later = endingFeatureLines("The Yellow Circle"); // this ending skips the footer
+  const later = [...endingFeatureLines("The Yellow Circle"), bareShipEndingLine()].filter(Boolean); // this ending skips the footer
   if (later.length) text += `${endingLaterText(later).trim()}\n\n`;
   const crisis = crisisAfterLine();
   if (crisis) text += `${crisis}\n\n`;
@@ -588,7 +588,7 @@ function endingFeatureLines(title) {
     dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
     ringEndingLine(), // SUN-WEAK-SCENES-01
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
-    beforeEndingLine(), // SUN-COMMANDER-PAST-01
+    beforeEndingLine(title), // SUN-COMMANDER-PAST-01
     roomsEndingLine(title), // SUN-REBUILD-SHIP-01
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
   ].filter(Boolean);
@@ -605,6 +605,7 @@ function aboardFeatureLines(title) {
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     bareShipEndingLine(), // SUN-BARE-SHIP-01 (L-067)
+    greenEndingLine(), // SUN-SECOND-READING-01 (L-067)
     smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
   ].filter(Boolean);
 }

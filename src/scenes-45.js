@@ -100,9 +100,20 @@ The pocket re-fouls the margin it was going to buy. The boards show it without c
     get text() {
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "The suit tag";
-      let t = `The pocket vents. The margin holds.
+      // SUN-SECOND-READING-01: told as somebody dying, like the other deaths. It was two lines about a suit tag.
+      const own = {
+        jiro: `You turn the vent valve yourself. It's a quarter turn, and it's stiff.
 
-${name}'s suit tag stops before the pressure does.`;
+"That's changed," says Jiro, over the panel channel. He's only reading you the needle. "That's fast." Then there's a gap, and you can hear him working out why it would be. "Oh," he says. "All right. Point four. Point three."
+
+You wait for the next one, with the pen on the paper. Up on the board, the margin is the best that anybody has seen it all week.`,
+        vess: `You turn the vent valve yourself. It's a quarter turn, and it's stiff.
+
+"Pressure's going," says Vess, over the panel channel, as though she were reading it off somebody else's board. Then she stops. "That's you," she says. It isn't quite a question. "All right. On Dawnbreak it was youngest yields."
+
+She doesn't close the channel. She kept one open for six years, in case anybody came. The margin holds, and the channel goes on being open, and there's nobody on it.`
+      };
+      let t = own[v] || `The pocket vents. The margin holds.\n\n${name}'s suit tag stops before the pressure does.`;
       if (isAlive("amara")) {
         t += `\n\nAmara takes her hand off the panel like it burned her.
 

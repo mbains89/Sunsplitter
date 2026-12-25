@@ -119,7 +119,7 @@ It's said quite kindly. It's a good question. In all these weeks nobody has ment
         { text: "\"I don't know. I've never been.\"", next: "later_back", effects: { cohesion: 3 }, flag: { matter_two: "honest" }, ...trust,
           reply: `"No," says ${name}. "I thought not." There's a pause. "I haven't told the others. I'll tell them that you like the kitchen." After that somebody brings you a cup of tea every night at eight, on their way to bed, as you would for a person who has to stay and mind the shop.` },
         { text: "\"On the left.\"", next: "later_back", effects: { cohesion: 3 }, flag: { matter_two: "guess" },
-          reply: `${name} thinks about it for much too long. "On the left," they say. "That's right." They pat you on the shoulder and go to bed. It's three days before you see the drawing that somebody's done in the back of the log. The stairs go straight up the middle.` }
+          reply: `${name} thinks about it for much too long. "On the left. That's right." You get a pat on the shoulder, and that seems to be that. It's three days before you see the drawing that somebody's done in the back of the log. The stairs go straight up the middle.` }
       ];
     }
   },

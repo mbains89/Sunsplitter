@@ -311,6 +311,7 @@ registerScenes({
       delete state.flags.evening_with; // SUN-ONE-EVENING-02: back in the corridor, that evening is over
       // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
       if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";
+      if (state.flags.lull) return "act3_crisis_router"; // SUN-SECOND-READING-01: the evening before the crisis; the calls are over
       // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.
       if ((!state.recovered || !state.recovered.vess) && !state.dead.includes("vess")) return "vess_signal";
     },

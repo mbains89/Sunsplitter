@@ -98,7 +98,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const past = BEFORE_KEYS[seed % 4]; cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false, before: past });
     let i = 0; for (; i < 700 && state.scene !== "ending_check"; i++) { if (/^before|event_before/.test(state.scene)) met[state.scene] = (met[state.scene] || 0) + 1; if (broken(text().replace(/\\u2014/g, ""))) errors.push(seed + ": broken text in " + state.scene); const c = list(state.scene).filter(en); if (!c.length) { errors.push(seed + ": no way out of " + state.scene); break; } const own = c.find(x => /^before/.test(x.next || "")); pick(own && rnd() < 0.6 ? own : c[Math.floor(rnd() * c.length)]); }
     const title = document.getElementById("ending-title").textContent, end = document.getElementById("ending-text").textContent; titles[title] = 1; if (!title || i >= 700) { errors.push(seed + ": no ending"); continue; }
-    const line = title === "The Quiet Ship" ? beforeQuietLine() : beforeEndingLine(); if (line) { lines++; if (!end.includes(line)) errors.push(seed + ": " + title + " does not say who you were"); } }
+    const line = title === "The Quiet Ship" ? beforeQuietLine() : beforeEndingLine(title); if (line) { lines++; if (!end.includes(line)) errors.push(seed + ": " + title + " does not say who you were"); } }
   Math.random = real; for (const id of ["before_wake", "event_before", "before_breath", "before_custody", "before_late"]) if (!met[id]) errors.push(id + ": met by no run");
 
   // A line never comes between a colon and what the colon leads to.

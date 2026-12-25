@@ -88,9 +88,33 @@ Lena, half-conscious, finds enough voice for one line. "Two patients. One line."
     get text() {
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "The other trace";
-      let t = `The line moves. Lena's trace comes back under the red.
+      // SUN-SECOND-READING-01: told as somebody dying, like the other deaths. It was two lines about two traces.
+      const own = {
+        jiro: `You move the line yourself. It's two clips and a tap. It takes less time than doing up a button.
 
-${name}'s does not.`;
+Jiro has seen what you're doing. He has two fingers on his own neck and his eye on the wall clock. "Ninety-four," he says. A while later he says, "Seventy." It's the voice that he uses for bearings, so that somebody will write them down. You look for a pen.
+
+"Don't round it," says Jiro.
+
+You wait for the next one. His fingers are still on his neck.
+
+Across the bay, Lena's trace has come back under the red. It's quite steady.`,
+        vess: `You move the line yourself. It's two clips and a tap. It takes less time than doing up a button.
+
+"Line transferred," says Vess, for the log. She always says it for the log. She looks round for a clock, and she can't see one from there, so you tell her the time.
+
+"Patient comfortable," she says. Then, after a bit, "Don't put that. It isn't true." She asks you to open a channel. It doesn't matter which. She doesn't say anything on it. She only wants to hear it being open.
+
+You don't like to be the one to close it. Across the bay, Lena's trace has come back under the red.`,
+        mira: `You move the line yourself. It's two clips and a tap. It takes less time than doing up a button.
+
+"Left one first," says Mira, "or it'll drip." You do the left one first. It doesn't drip.
+
+She nods. She's looking past you at the pump. "It's running rough," she says. "That bearing. It'll see Lena through. Then somebody ought to turn it." She moves two fingers, to show you which way it turns. They go round once, and halfway round again.
+
+Across the bay, Lena's trace has come back under the red.`
+      };
+      let t = own[v] || `The line moves. Lena's trace comes back under the red.\n\n${name}'s does not.`;
       if (isAlive("lena")) {
         t += `\n\nShe is awake within the day, and the first thing she reads is the board.
 
