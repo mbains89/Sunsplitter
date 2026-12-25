@@ -61,6 +61,29 @@ function factionStanding() {
   return t.trimEnd();
 }
 
+// SUN-STORY-BIBLE-01: the same supper when there is one person left to have it with, or none.
+function lastTableText() {
+  const sac = state.flags.vault_sacrifice, name = lastOneName();
+  const cold = name ? `You've both got your coats on, because the power went to the vault.` : `You've got your coat on, because the power went to the vault.`;
+  let t = name ? `There's one kettle on in the galley, and there are two cups. ${name} has put them on the same table.\n\nAll the other chairs are still out. It would take ten minutes to stack them. Neither of you has said so.\n\n`
+    : `There's one kettle in the galley, and one cup. You still look round before you sit down.\n\nAll the other chairs are out. It would take ten minutes to stack them.\n\n`;
+  if (sac === "future") t += `${cold}\n\n`;
+  else if (sac === "living") t += `It's warm in here. You took that from the vault, for the people who used to fill the room.\n\n`;
+  return t + (name ? `${name} looks at you over the top of a cup. Whatever you say next, that's the whole crew that is going to hear it.` : `Whatever you say next, nobody is going to hear it. You find that you want to get it right all the same.`);
+}
+// The three orders that never needed a crowd, at the same prices.
+function lastTableOrders() {
+  const name = lastOneName();
+  return [
+    { text: "Keep the work moving. Don't talk about the rest of it.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" },
+      reply: [name ? `You write out the rota. It has two names on it, and they take turns. All of the work gets done on time.` : `You write out the rota. It has one name on it, all the way down. The work gets done on time.`] },
+    { text: "Read out the names of the dead. Say something about each of them.", next: "reckon_memory", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 },
+      reply: [name ? `It takes most of the evening. For some of them you both start talking at once.` : `It takes most of the evening. You say it aloud, because it seems rude not to.`] },
+    { text: name ? `Tell ${name} what you've been carrying: the planet, the odds, and what's left.` : "Say out loud what you've been carrying: the planet, the odds, and what's left.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 },
+      reply: [`You spend a shift writing it down first, so that nothing gets rounded off in the telling.`] }
+  ];
+}
+
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════
@@ -86,8 +109,8 @@ registerScenes({
       return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`;
     },
     choices: [
-      { text: "Whose order was it?", next: "aftermath_seal_order", alive: "elias" },
-      { text: "The seal held.", next: "aftermath_seal_holds", alive: "elias" }
+      { text: "Whose order was it?", flag: { said_order: "asked" }, next: "aftermath_seal_order", alive: "elias" },
+      { text: "The seal held.", flag: { said_order: "holds" }, next: "aftermath_seal_holds", alive: "elias" }
     ]
   },
 
@@ -95,14 +118,14 @@ registerScenes({
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     text: `"Flagged station command. Station command had been dead an hour by the debris log. So whose order did I follow."\n\nHe sets the wheel.\n\n"Standing question."`,
-    choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
+    choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
-    choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
+    choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   // SUN-V035-PLAYTEST-JOIN-TYPO-01: paragraph boundary only; no prose/mechanics changes.
@@ -123,6 +146,7 @@ registerScenes({
     // SUN-LAST-TABLE-01: told as one supper at two tables. It used to be a list of what the run had recorded, a line for
     // each; the same facts are here, as things that somebody says or does.
     get text() {
+      if (nearlyAlone()) return lastTableText(); // SUN-STORY-BIBLE-01
       if (toldAgain()) return TOLD_AGAIN.faction_split(); // SUN-SECOND-TELLING-04
       const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
       let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
@@ -132,6 +156,8 @@ registerScenes({
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
       if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
       else if (f.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the shelf between them, squared off. Nobody has dealt.\n\n`;
+
+      t += livesCupLine(); // SUN-EMPTY-PLACE-01
 
       // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
       const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
@@ -200,7 +226,7 @@ registerScenes({
       if (isAlive("elias")) t += f.file ? `Elias checks the seals at the same hours as before.\n\n` : `Elias has started to keep a list. He doesn't say what it's a list of.\n\n`;
       return t + factionStanding();
     },
-    get choices() { return [
+    get choices() { return nearlyAlone() ? lastTableOrders() : [
       { text: "Call them together and force the fracture into the open.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "Even this one's a crowd, Commander," he says. "Sit near the hatch."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
       // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.

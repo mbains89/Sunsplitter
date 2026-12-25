@@ -163,11 +163,11 @@ It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. 
       return t;
     },
     choices: [
-      { text: "Blink the running lights. Four, a pause, four more.", next: "act3_lethal_lena_clock", effects: { cohesion: 2 },
+      { text: "Blink the running lights. Four, a pause, four more.", flag: { said_ring: "blink" }, next: "act3_lethal_lena_clock", effects: { cohesion: 2 },
         reply: `The lights go off and come back. There is nobody out there to see it. You do the second four as well.` },
-      { text: "Log his last position. Deck, degree and hour.", next: "act3_lethal_lena_clock", trust: { mira: 4, sela: 3 },
+      { text: "Log his last position. Deck, degree and hour.", flag: { said_ring: "log" }, next: "act3_lethal_lena_clock", trust: { mira: 4, sela: 3 },
         reply: `You write it the way he would have wanted it written, with the error at the end. The error is very small.` },
-      { text: "Say nothing about it. There's a heading to hold.", next: "act3_lethal_lena_clock", effects: { integrity: 1 },
+      { text: "Say nothing about it. There's a heading to hold.", flag: { said_ring: "nothing" }, next: "act3_lethal_lena_clock", effects: { integrity: 1 },
         reply: `Nobody says anything back. For days afterward people look up, every six hours, and then carry on with what they were doing.` }
     ]
   },
@@ -225,11 +225,11 @@ On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
       return t;
     },
     choices: [
-      { text: "Read the names yourself. You know them by now.", next: "act3_spine_next", effects: { cohesion: 2 },
+      { text: "Read the names yourself. You know them by now.", flag: { said_relay: "read" }, next: "act3_spine_next", effects: { cohesion: 2 },
         reply: `You give each one its fact. When you get to the end there is one more. You say that she kept a ship going by herself for six years, and that you heard her.` },
-      { text: "Log it. What she asked for, and what you decided.", next: "act3_spine_next", trust: { elias: 3, mira: 3 },
+      { text: "Log it. What she asked for, and what you decided.", flag: { said_relay: "log" }, next: "act3_spine_next", trust: { elias: 3, mira: 3 },
         reply: `It comes to four lines. You put her name in the first one. She had only given it as a signature, at the bottom of the request, in case anybody wanted it.` },
-      { text: "Take the relay off the night watch.", next: "act3_spine_next", effects: { integrity: 1 },
+      { text: "Take the relay off the night watch.", flag: { said_relay: "off" }, next: "act3_spine_next", effects: { integrity: 1 },
         reply: `Nobody mentions it. At 0250 you wake up anyway.` }
     ]
   }

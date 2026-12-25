@@ -58,7 +58,7 @@ Elias keeps one finger on B-four.
     const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
     const opts = [
       {
-        text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.",
+        text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.", flag: { said_elias: "sealant" },
         next: "act3_lethal_elias_sealant",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -66,7 +66,7 @@ Elias keeps one finger on B-four.
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the brace result is the reply; act3_lethal_elias_brace retired.
       {
-        text: "Blow the exterior brace. Stop the pressure front and let the hull pay.",
+        text: "Blow the exterior brace. Stop the pressure front and let the hull pay.", flag: { said_elias: "brace" },
         next: "act3_lethal_mira_board",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },

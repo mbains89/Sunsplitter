@@ -28,7 +28,7 @@ ${{
         living: `Four kilometers. You have ${isAlive("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm, and all that time there was one more, back there, keeping his own lamps lit.`
       }[state.flags.vault_sacrifice] || `Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has ${isAlive("jiro") ? `fallen behind while you went for somebody else` : `been falling while nobody was looking back`}.`}`;
       if (isAlive("mira")) {
-        t += `\n\nMira reads the drift twice before she says it out loud. "Relative velocity is decaying — eleven meters a second and widening. In nine hours it starts to tumble, and nothing catches a tumble. We can match it by venting reserve water as reaction mass. Eleven hundred liters. That's the number. It doesn't get smaller by waiting."`;
+        t += `\n\nMira reads the drift twice before she says it out loud. "It's falling behind us at eleven meters a second, and the figure is getting worse. In nine hours it starts to tumble, and nothing catches a tumble. We can match it by venting reserve water as reaction mass. Eleven hundred liters. That's the number. It doesn't get smaller by waiting."`;
       } else {
         t += `\n\nThe drift solution comes off the boards the same way either way: nine hours until the annex starts to tumble. Matching it means venting eleven hundred liters of reserve water as reaction mass. The number does not get smaller by waiting.`;
       }

@@ -63,8 +63,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       return t;
     },
     choices: [
-      { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", next: "observation_nightshift" },
-      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I can't," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we'd find out. I have not been able to say that about anything for some time."`] },
+      { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", flag: { said_brief: "rest" }, next: "observation_nightshift" },
+      { text: "Ask him what is down there.", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I can't," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we'd find out. I have not been able to say that about anything for some time."`] },
       { text: "Go after Amara.", next: "amara_rows", alive: "amara" }
     ]
   },
@@ -81,8 +81,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       return t;
     },
     choices: [
-      { text: "Then ask. Out loud. Now.", next: "observation_nightshift_ask", alive: "jiro" },
-      { text: "Let it lie.", next: "observation_nightshift_leave", alive: "jiro" }
+      { text: "Then ask. Out loud. Now.", flag: { said_june: "ask" }, next: "observation_nightshift_ask", alive: "jiro" },
+      { text: "Let it lie.", flag: { said_june: "lie" }, next: "observation_nightshift_leave", alive: "jiro" }
     ]
   },
 
@@ -133,7 +133,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
 
 "E-6103. Female. Donor pair deceased, Jakarta arcology. Name field completed at deposit: Noor."
 
-She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
+She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. I did not begin at the first. I began a little way before her, because she has a name. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
       } else if (isAlive("elias")) {
         t += `\n\nElias is at the manifest terminal. He doesn't startle, because he heard you thirty meters ago.
 
@@ -188,9 +188,9 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
     }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody had to sign for it, and it was me."`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
-      { text: "You'd sign it again?", next: "act3_spine_next", alive: "tomas",
+      { text: "You'd sign it again?", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
         reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."` }] },
-      { text: "Say nothing.", next: "act3_spine_next", alive: "tomas",
+      { text: "Say nothing.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
         reply: [{ who: "tomas", text: `"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."` }] }
     ]
   },

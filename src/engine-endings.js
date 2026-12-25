@@ -308,8 +308,8 @@ function buildLandfallRouteText(shape, planet) {
   const f = state.flags;
   let text = `The Sunsplitter is down.\n\n`;
   if (planet === "committed") text += `You locked the course early and held it when the ship tried to argue. `;
-  text += f.landfall_pass === "centre" ? `She came down the centre of the corridor, and the frame carried it. It will not carry anything again, and it does not have to.\n\n`
-    : f.landfall_pass === "stores" ? `She came down the centre of the corridor on stores you will miss. There is only one season here, and it is already winter.\n\n`
+  text += f.landfall_pass === "centre" ? `She came down the center of the corridor, and the frame carried it. It will not carry anything again, and it does not have to.\n\n`
+    : f.landfall_pass === "stores" ? `She came down the center of the corridor on stores you will miss. There is only one season here, and it is already winter.\n\n`
     : `She came in by the shallow edge, and the planet chose the ground.\n\n`;
   text += f.landfall_site === "basin" ? `There is heat under the ice, and maybe water. The drill has not reached anything yet. Someone is always standing beside it.\n\n`
     : `The rock holds. It offers nothing else, and it never said it would. The ice has to be hauled.\n\n`;
@@ -372,6 +372,8 @@ const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has 
 function endingLastWords(title) {
   const f = state.flags, aboard = visibleLivingCrewCount();
   if (title === "The Living Ship") return `You were given a hundred and forty thousand people to look after. You looked after the ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][aboard] || aboard} who could answer back. Some nights that seems like a great many, and some nights it doesn't.`;
+  if (title === "The Quiet Ship" && nearlyAlone()) return `In the end you're ${lastOneName() ? "both " : ""}in the observation blister, with the blankets. The stars don't do anything. You don't expect them to.${lastNightLine(title) && `\n\n${lastNightLine(title)}`}\n\n${
+    lastOneName() ? `When the last fan stops, neither of you mentions it. You both go on listening for a while.` : `When the last fan stops, you go on listening for a while.`}\n\nThis is how the last light goes out.`;
   if (title === "The Quiet Ship") return `In the end you're all in the observation blister, with the blankets. The stars don't do anything. Nobody expects them to.${lastNightLine(title) && `\n\n${lastNightLine(title)}`}\n\nWhen the last fan stops, nobody mentions it. You all go on listening for a while.\n\nThis is how the last light goes out.`;
   if (title === "Still Burning") return `When you walk down the corridor, people look up. Some of them say good morning. It isn't hope, exactly. Each of them would like to see what the others do next.`;
   if (title === "Fracture") return fractureObeys() ? `You are still Commander, and no one disputes it. No one brings you anything, either: not the small faults, and not the bad news.\n\nThe ship can run like this. It is not the same as holding together.`
@@ -428,6 +430,7 @@ function buildQuietShipText(deadNames, shape, final) {
   const fewLeft = state.survivors <= 4 || (state.integrity < 15 && state.survivors <= 5);
   const vaultThin = state.embryos < 25;
   let text = fewLeft && vaultThin ? `There aren't enough of you left to run her, and there isn't enough left in the vault to run her for.\n\n`
+    : fewLeft && nearlyAlone() ? (lastOneName() ? `There are two of you left. She was built for thousands.\n\n` : `There's only you left. She was built for thousands.\n\n`)
     : fewLeft ? `There aren't enough of you left to run her.\n\n`
     : `There isn't enough left in the vault to run her for. Nobody says so. They've all seen the number.\n\n`;
   if (deadNames.length) text += `The dead: ${deadNames.join("; ")}.\n\n`;
@@ -438,7 +441,7 @@ function buildQuietShipText(deadNames, shape, final) {
   if (f.breath_answer) text += `You got her through the bad air. It's good air now. There's more of it than you'll need.\n\n`;
   else if (f.custody_answer) text += `You got her through the heat. It's strange to think that there was ever too much of it.\n\n`;
   text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
-  text += `The Sunsplitter drifts. Things stop, one at a time. After each one, somebody goes round and turns off its light, so that it won't look broken.`;
+  text += `The Sunsplitter drifts. Things stop, one at a time. After each one, ${!nearlyAlone() ? "somebody goes round and turns" : lastOneName() ? "one of you goes round and turns" : "you go round and turn"} off its light, so that it won't look broken.`;
   return text;
 }
 
@@ -600,7 +603,8 @@ function aboardFeatureLines(title) {
     fartherPlacesEndingLine(title), // SUN-MORE-PLACES-02 (L-068)
     matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
-    asideEndingLine() // SUN-SMALL-GAMES-01 (L-067)
+    asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
+    smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
   ].filter(Boolean);
 }
 // The Quiet Ship takes none of them, and never did.
@@ -635,13 +639,13 @@ function endingLaterText(later) {
 function buildShipAfterText({ reckon = true, vault = true } = {}) {
   const f = state.flags;
   const lines = [
-    reckon && {
+    reckon && (smallRoomLine() || {
       public: `The benches in the common area still face the way they did when you read out the costs. Nobody has turned them back.`,
       suppress: `Nobody speaks of the crisis. That was your order, and it has outlasted the reason for it.`,
       memory: new Set(state.dead).size === 1 ? `${crewFirstName(state.dead[0])}'s name hangs where the whole ship passes, in somebody else's handwriting. Nobody has edited it.`
         : `The names of the dead hang where the whole ship passes, in other people's handwriting. Nobody has edited them.`,
       truth: `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
-    }[f.reckon],
+    }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,
       off: `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
@@ -680,7 +684,8 @@ function crisisAfterLine(ground) {
     blacksleep: `Some of them never got those nine hours back. They'll stop in the middle of a sentence to work out what day it is.`,
     alone: `You still cough in the mornings, from the three days in the trunks. When they hear it, somebody puts the kettle on.`,
     oneroom: `People still drag a blanket into the galley and sleep there, now and then. The air has been good everywhere for a long time.`,
-    bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`
+    bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`,
+    bath: `When people can't sleep, they still go and lie down on the tiles in the baths, with their faces to the painted sea. That's where the air was good first.`
   }[f.breath_answer] || {
     possession: `You sent the heat through the ring where they slept. The paint has never stuck there since, and nobody goes barefoot.`,
     thawed: `The outer racks are empty, where the heat went. Somebody dusts them.`,
@@ -688,6 +693,7 @@ function crisisAfterLine(ground) {
     shared: sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,
     alone: `You can't feel two of the fingers on your left hand. You left that on the outside of the ship, with the junction.`,
     steam: ground ? `You boiled off two-thirds of the water to save her. There's ice here as far as you can see. People keep laughing about it.` : `You boiled off most of the water to save her. Everybody washes on Sundays now, in an order, and there's a draw for who goes first.`,
+    bath: `You ran the vault's heat off into the baths, and they went up to forty-one. The water has cooled down since. Somebody has stuck the needle, so that it still says forty-one.`,
     shares: `There's a time chalked up beside the valve in every room, from when you shared the heat out by hand. Nobody has rubbed them off.`
   }[f.custody_answer] || "";
 }
@@ -811,7 +817,8 @@ function endingClosing(title) {
   const near = closestLiving();
   if (title === "The Way Back") return wayBackClosing(near);
   if (!near) {
-    return title === "The Quiet Ship" ? `Nobody reached for your hand in the dark. You did not reach for anyone's.`
+    return title === "The Quiet Ship" && !lastOneName() ? `There wasn't another hand in the dark. You felt about for one all the same.`
+      : title === "The Quiet Ship" ? `Nobody reached for your hand in the dark. You did not reach for anyone's.`
       : title === "Landfall" ? `You stand a little way off from the others, on the ground you brought them to. Nobody comes over. You do not call to anyone.`
       : `Nobody waits for you at the end of the watch. They would tell you that you did the job. You would have to ask them.`;
   }

@@ -1048,6 +1048,7 @@ function showScene(id, opts) {
   }
   raw = tightText(id, raw); // SUN-TIGHT-RUN-01
   raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
@@ -1077,7 +1078,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []));
+  const choiceList = nightChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.

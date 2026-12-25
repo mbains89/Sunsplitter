@@ -55,7 +55,7 @@ function beforeRoll(lines) {
 // scene's own words where this past would contradict them.
 function beforeText(id, raw) {
   const said = (before() || { says: {} }).says[id];
-  if (!said || raw === ABSENT_CAST_TEXT) return raw;
+  if (!said || raw === ABSENT_CAST_TEXT || (id === "faction_split" && nearlyAlone())) return raw;
   const text = said.fix ? said.fix(String(raw)) : String(raw), line = said.line ? said.line() : "";
   if (!line) return text;
   const paragraphs = text.trimEnd().split("\n\n");

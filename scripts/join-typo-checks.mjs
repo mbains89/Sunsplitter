@@ -11,7 +11,9 @@ import { createHash } from "node:crypto";
 // SUN-WEAK-SCENES-01: "Pick a side" is two orders, one for each side (choices of all 188 rows; text, image and state
 // unchanged).
 // SUN-LAST-TABLE-01: the screen is one supper at two tables (text of all 188 rows; choices, image and state unchanged).
-const BASELINE_FINGERPRINT = "98673b6016ac60bd79b3901065c78bc85f61029852137d6f78cf7cc264d39e38";
+// SUN-STORY-BIBLE-01: moved for the two rosters with nobody left; every other row is unchanged.
+// SUN-EMPTY-PLACE-01: one sentence about the cup of anybody who has died (text only; without it the digest is the one before).
+const BASELINE_FINGERPRINT = "f61e46f9fa6c9645454777939ce1b7b9b74e30b6c33cee4c844e11b8aa8aaf37";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
@@ -73,7 +75,9 @@ function runJoinFixtures(fixtures, mode) {
     const tail = raw.split("The next order will not be answered the same way by everyone.")[1];
     const paragraphs = [...rendered.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1]);
     const failures = [];
-    if (tail === undefined || (tail && !tail.startsWith("\n\n"))) failures.push("missing paragraph separator");
+    // SUN-STORY-BIBLE-01: with one person left, or nobody, the supper is another text and hasn't got the join.
+    if (nearlyAlone()) { if (tail !== undefined) failures.push("the crowd's line is in a supper for one"); }
+    else if (tail === undefined || (tail && !tail.startsWith("\n\n"))) failures.push("missing paragraph separator");
     if (/everyone\.[^\s<]/.test(rendered)) failures.push("glued rendered join");
     if (!paragraphs.length || paragraphs.some(p => !p.replace(/<[^>]+>/g, "").trim()))
       failures.push("empty rendered paragraph");

@@ -1,0 +1,273 @@
+# Sunsplitter — Story Bible
+
+`READ AGAINST 10ba68d5 · every scene in src/scenes-01.js to 123.js, both tellings, src/small-answers.js, the endings and the memory board · 2026-12-25`
+
+What is true in this story, in one place, for anyone who writes a line of it. It records what the game already says. It
+rules nothing. If the game and this file disagree, the game is right until somebody changes it on purpose, and then this
+file changes in the same pull request.
+
+Read these for their own subjects. They are not repeated here:
+
+| For | Read |
+|---|---|
+| Who each person is inside | `artifacts/CHARACTER_BIBLE.md` |
+| How each person talks | `artifacts/VOICE_CARDS.md`, and §9 below |
+| Durations and order, scene by scene | `artifacts/VOYAGE_CHRONOLOGY.md` |
+| What is locked | `artifacts/LOCKS.md`, `artifacts/ROADMAP.md` §2 |
+| Words that must stay as they are | `artifacts/MINTED_PHRASES.md` |
+| The first night, with its clues | `src/first-night.js`, L-070 |
+
+Three words used below:
+
+- **Always**: true in every run.
+- **Drawn**: true only in a run whose draw or whose player's choice makes it so. Another run must not assert it or deny it.
+- **Unsaid**: left open on purpose. See §8. Do not close it by accident.
+
+---
+
+## 1. The spine, in ten lines
+
+1. Earth failed in a cascade measured in hours, two days at the most. Nobody aboard agrees on why.
+2. The *Sunsplitter* was a colony ship built for thousands. It left early, from Tube 3, sealed at 04:19:07.
+3. Nine people got through the hatch: the Commander, Lena, Elias, Mira, Tomas, Amara, Jiro, Sela and Marcus Rourke.
+4. That first night something tore the docking ring open. This is **the breach**, and it is day one.
+5. The breach carried off the growing annex with Tomas in it, and shut Jiro into the severed navigation blister.
+6. The Commander wakes in medical. Rourke dies on the next table within the hour. Six people are left aboard.
+7. The vault holds 140,006 embryos. Heat, power, food and air cannot be given to them and to the living at once.
+8. The Commander can bring back Tomas, Jiro, and Vess, the last of another ship called Dawnbreak. Each can be left to die.
+9. There is a world with no sun on the course. It can be reached once, on days 181 to 184.
+10. The run ends with the Commander's last order, and one of eight endings.
+
+## 2. The clock
+
+Days are counted from the breach. No line gives a date. People do say Tuesday and Thursday, and always have, so no line may
+say that they don't.
+
+| When | What | Where |
+|---|---|---|
+| Eight years before | The directives that Mira distrusts were written | scenes-44, 46 |
+| Six years before | Dawnbreak is lost. Vess, sixteen, is alone from then on: 2,191 days | scenes-16 to 18, 72, 86 |
+| Eleven months before Vess comes aboard | She starts to log this ship's hull number. Its receivers have carried her signal as long. This began before the voyage | chronology §1A |
+| Nine weeks before | Jiro's escape burn was worked out ("June") | scenes-15 |
+| The last hours | Tube 3 seals at 04:19:07 | everywhere |
+| First night | The late boat, the breach. Lena goes into the docking collar for Rourke with no suit, before anyone wakes the Commander | first-night.js, scenes-03 |
+| Day one | Wake, Rourke, Lena, Elias, the vault. Food for five weeks at hard ration | scenes-01, 02 |
+| Day six | Tomas, alone in the annex, eats the Hokkaidō rice | scenes-11 |
+| Days pass, once the first orders are given | The lower ring fails | scenes-01, 02 |
+| Day fourteen | Jiro sleeps through his 0400 fix | scenes-63 |
+| Day nineteen | Jiro is cut out, if you come for him | scenes-14 |
+| Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
+| Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
+| Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
+
+**What a run is made of, in order:** wake, Rourke, Lena, Elias, the vault, the roll call, the first order, hydroponics,
+the walk, how you will lead. Then four early events and one small game. Then days pass, the lower ring fails, and what
+comes after it. Elias brings the file. A signal: the tug. The voice in the vault, the choice of arc, the vault order, the
+first private hours, the debt. Then Tomas and Jiro in either order, with places on the course map between them. Jiro's
+briefing, the night watch, Lena's danger, the vault at night, Vess. The corridor, with whatever the run still owes. Tomas's, Elias's
+and Mira's dangers, in any order. The late crisis, air or heat. The hour without weight, the last private hour, the
+supper at two tables, the stock-taking, the last order, and the way to the ending.
+
+Never assume that Tomas came aboard before Jiro, or either before the other, until the vault at night.
+
+## 3. The people
+
+Nine named people, and no more, ever. The Commander has no face and no gender, and the name is never printed.
+
+| Person | Always true | Drawn, or true only later |
+|---|---|---|
+| **The Commander** | Woken in medical. Came aboard with nothing. Taps the frame twice before going through a hatch. Two people in ring hydroponics were struck off the list so that the Commander's name could clear | Who they were before: a judge, a strike leader, a captain, or nobody (§7) |
+| **Dr. Lena Voss**, medical | Trauma surgeon from the orbital hospitals who lost her whole staff. Dying of what she took in the docking collar. The Commander is told in `aftermath`, not before. Has one bottle of whiskey left. Gives a number where others would give comfort. Uses the Commander's name only in private | The list, in pen, of who to treat first (secret) |
+| **Elias Kane**, security | Checked names against the list on the pad side. Sealed the tube at 80 seconds and not 90, with four faces that he knew on the other side. Holds the Commander's file. Walks rounds at 0400, logs twelve exits, and the thirteenth is Vess's collar. Mends jackets. Wanted to be a tailor, like an uncle who had a shop. Eats standing up | The spare suit (secret). Takes command for six days, or fails to |
+| **Mira Solis**, engineer | Drives. Never jokes, and is funny anyway. Mended a music box when she was nine. Has a name for the ship, and won't say what it is. Ran the main cable past Jiro's blister on the first night and didn't know that anyone was in there | The weld tested once and signed for twice (secret) |
+| **Amara Vale**, hydroponics | Irish. A childhood field that ran down to the water. A green door in Lagos, and the key to it round her neck. Freckled. Carries the boarding list and a ledger of who owes whom. Grew food for three habitats | Six days of dried food put by (secret) |
+| **Sela**, twenty | One name, no post. Came aboard as the hand-off for a crate from her congregation. Paints yellow circles. Reads the vault's list aloud, one entry a day, beginning near E-6103, because that one has a name. Whistles badly. Never shortens a word | The lost tray, 188 of them (secret) |
+| **Brother Tomas**, grower | Hospital chaplain first, grower after. Both, never one. Alone in the annex from the breach. Ate a third of the seed stock, 31 kinds. Deals the cards. No rank, no console | — |
+| **Jiro Okada**, navigation | Alone in the blister for nineteen days. A fix every four hours by hand, and a correction against the ring every six. Reads as a man with no opinion, and has one. A library book very overdue | — |
+| **Vess**, twenty-two | Born on a ship, never on Earth. Tall, all elbows, long hair nearly white. Read Dawnbreak's dead aloud every night. Two logs, one for the ship and one for what she heard. Her mother's "Stand up straight" | — |
+| **Marcus Rourke**, docking | Dies in the first hour in every run. Couldn't keep a number in his head, and wrote them on his arm. Whistled in the docking tube, and drove everyone mad. Opened door six (§6). Tomas and Jiro differ over whether he could have been saved, until the Commander settles it | What was in locker sixteen: a bent pin, a bottle and a list, or eleven parcels for Junie |
+
+**Who is aboard when.** At the start: Lena, Elias, Mira, Amara, Sela. Tomas, Jiro and Vess count as absent until they are
+brought in, and must not speak, appear, vote or be named as present. Jiro's gate names him as missing, not as dead.
+
+**How each can die.** Amara and Sela, in the lower ring, if you vent it or the cut runs. Tomas, Jiro and Vess, by being left.
+Tomas, in the late danger with his suit. Lena, at her red limit. Elias, at Station B-four. Mira, at the phase board. A
+player can lose nobody but Rourke.
+
+**The dead** stay in the story as things and habits: a mug, a folded page, a card tied to a weld. They never speak again.
+
+## 4. The ship
+
+- A spinning cylinder, about half a kilometer long. Down is outward. Rooms and corridors are square and straight.
+- Nine pressure doors between the berths and the bow. The last straight of the spine, up to the vault door, is ninety meters.
+- **Deck one:** the aft lock and its suits. **Deck two:** the berth rows, A to D. Row C, 31 and 32, are the two berths that
+  belonged to the pair in the tug. Junction seventeen has a weld at sixty percent. **Deck three:** the breach, sealed; empty bunks and a chess
+  set. **Deck four:** the seal that you choose to fix, patch or leave.
+- **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
+- **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
+- **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
+- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta.
+  E-6104 has no name.
+- **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
+- **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
+  It speaks in capitals.
+- The shop on the habitation deck opens at ten. The wake-up call is at 0630. The inventory asks for the missing at six.
+
+### The shut rooms (L-073)
+
+You live in about a third of the ship. The rest was shut on the first day, to keep the heat in. Of these seven rooms, five are
+real in any one run and two are only doors with a painted wall behind them. The Commander can open three at most. Drawn: never
+assert one that this run hasn't opened (`roomFixed(key)`).
+
+| Room | What is in it |
+|---|---|
+| The operating room | Never used. The instruments are left-handed, and so is Lena. She had told nobody |
+| The baths | A twenty-meter bath, eleven showers, a beach painted from a postcard. Four hundred tons of the ship's own water |
+| The big kitchen | One table for 214. A jar of sourdough that says FEED ME |
+| The cinema | Forty seats. One film, *The Lighthouse Keeper's Daughter*, eleven cans of twelve. Nobody aboard knows the end |
+| The machine shop | Aldo's. He went for a sandwich when they brought the launch forward. His half-cut gear is for the phase board |
+| The suit room | An hour of air in each. Names of people on the list who never came: OKAFOR, LINDQVIST, R. DAS, M. DAS |
+| The records room | The ship as sold, and the ship as built. The cascade papers are here in a run that opens it |
+
+The suits that everybody wears outside are the old ones: on the ship's hose as long as you like, and nine minutes off it.
+
+### The two numbers
+
+- **214** is how many berths were confirmed on the boarding list. Amara carries it. The list on the twin section is the same one, comma for comma.
+- **341** is how many people the ship's own inventory is still waiting for. The simplest
+  reading, which no line says: 350 crew numbers were given out, and nine people came. After the tug's two are laid in their berths it asks for 339.
+- "Built for thousands" is the size of the hull. It is not a list.
+
+## 5. Things with a history
+
+| Thing | What to know |
+|---|---|
+| The yellow circles | Sela's. 37 in the full route, and a small 38th. |
+| The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
+| The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
+| The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
+| The complaints box | Vess's crew's, 206 slips. The next is number 207 |
+| The relay chair | Vess has worn one arm of it pale. That took six years, so it was hers on Dawnbreak |
+| The beacon | Ark band, forty-one cycles old when Vess reports it. A machine saying its own name. Nobody learns whose |
+| The one long-range window | One last burst with the high gain. After that the ship can still talk to things close by |
+| The old probe | Sent out 130 years ago. A page every nine hours, each waiting for a thank-you. That makes about 126,600 pages. You come in at 126,204 |
+| The pepper, the poppies, the barley | Amara's |
+| The queen with the missing corner | From Tomas's deck |
+| Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
+| The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more. It is not the house that everybody dreams about, which has nineteen |
+
+**Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
+Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
+Sela puts down an argument for nineteen hundred. Vess talks to you by radio from eleven meters away.
+
+**The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
+hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that
+knocks; the beehives; the all-night diner with 41 names; the old probe; the mirror, four seconds late. One comes back later
+in the run, and the way back to Earth passes one again. The machines out there are kind and out of date. No living person is ever
+met there but the woman in the sail boat, and she sails on.
+
+## 6. The first night (L-070)
+
+True in every run, whether or not the player finds it out.
+
+Twelve people were still outside when the tube shut. They took an orange yard boat and came after the ship. They rang, and the
+ship put them on hold. Rourke noticed. He lit the lamp, opened door six and threw them a line, and they caught it. They had
+nothing left to stop with. The boat came in at a running pace and leaned on the ring until the ring let go. The log says DOOR 6. 12.,
+and everyone took it for the twelfth strike.
+
+- What Rourke was trying to say before he died is never told.
+- The twelve are never named.
+- Nobody aboard works it out in a run. Only the player does, on the memory board, across runs.
+- The two in the tug are not among the twelve. They left on their own, and arrived days later.
+
+## 7. Who the Commander was (L-071)
+
+Picked by the player, or not at all. A line that touches it must stay out of a run without it, and no two may be true at once.
+
+| Past | What happened |
+|---|---|
+| **A judge** (`bench`) | Heard 611 appeals for a berth in a school gym, four minutes each, with a bell. Granted three. One was Sela, number 212. The two growers were 406 and 407 |
+| **A strike leader** (`yard`) | Shut the yard that built the ship for eleven weeks, 4,000 people, over air filters. Settled it for the Commander's chair. The two growers brought soup on Thursdays |
+| **A captain** (`boat`) | The *Patience*, 31 aboard. Six were behind a door that had to be shut. Brought 25 home. The two growers wrote to ask if they'd be safe |
+| **Nobody** (`coat`) | Drove the pad bus for nineteen years. The Commander got off, and left a jacket. There's a disc in its pocket that says BISCUIT. Elias knew at the gate |
+| **Not said** | The usual run. "You came aboard with nothing," and no one finds out why it was you |
+
+## 8. Who knows what, and when
+
+| Fact | Known by | From |
+|---|---|---|
+| The Commander's berth cost two people theirs | Elias, always. The Commander, from `past_leak`. The crew, only if it is told or taken | After the lower ring |
+| The two in the tug are those two | The Commander and whoever crossed over, and Elias | The tug |
+| Lena is dying, and of what | Lena, from the first hour. The Commander, and then the crew, from `aftermath` | After the lower ring |
+| Tomas ate the seed stock | Tomas and the Commander, at the manifest. Amara, two days later if the Commander lies | Tomas aboard |
+| Rourke could perhaps have been saved | Lena, Tomas and Jiro each hold a different part | The pair scenes |
+| Jiro missed one fix | Jiro, and then the Commander | `jiro_gap` |
+| The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
+| The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
+| What tore the ring | Nobody aboard | §6 |
+
+**Left unsaid, on purpose.** Do not answer these in passing. An answer to any of them is Manraj's to give.
+
+- What caused the cascade. There are several accounts, and the official one is only the first.
+- What is left on Earth. The Way Back ends as they look, and before anyone says what they see.
+- Why there were two ships and one list. What the codes beside some of the names meant. (Amara chose not to decide.)
+- What Rourke was trying to say. Who Junie is. The names of the twelve, and of the two in the tug.
+- What happened to Dawnbreak. How many died. Whose machine the beacon is.
+- What is behind the door that knocks. Why it has the same number on it, 7-4, as the ship's own ground-side hatch.
+- Where the lifeboat's child went. Who the 41 at the diner were to it, and what became of them. The name of the woman in the sail boat.
+- Mira's name for the ship. The person whose coat Jiro was holding.
+- The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
+- Whether there is a cat.
+
+## 9. Rules that keep lines true
+
+1. **Two tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts. A new fact goes in both.
+2. **Sela never shortens a word.** "I will not", always. Exceptions: her bluff at cards, words quoted back, and the adult scenes.
+3. **Lena** gives the verdict first. **Elias** gives short facts. **Mira** never says "probably" without a figure. **Tomas** speaks plainly and at more
+   length, and has no sayings. **Amara** teases, and says "love". **Jiro** gives numbers and draws no conclusion. **Vess** talks like a log, and her joke comes half a beat late.
+4. **"The breach"** is the ring tearing open. **"The cascade"** is Earth. **"The crisis"** is the late one, air or heat. The lower ring failing is none of them.
+5. **The ration order is about food and water.** It does not touch the air.
+6. **The vault order and the late crisis are separate.** Any pair of the two can happen in a run.
+7. **Dreams, circles and machines** may be strange. No line confirms anything supernatural.
+8. **Count who is left.** A run can lose everybody but one, or everybody. Before "everybody", "they" or "somebody" in a late scene, ask
+   `nearlyAlone()` (`src/state.js`).
+9. **No sun.** The planet has none. Nothing rises there, and light is what they brought.
+10. **Numbers that must not drift:** 04:19:07 · Tube 3 · 214 · 341 · 140,006 · E-6103 Noor, Jakarta · nine through the hatch · nineteen
+   days · 181 to 184 · 90 to 120 cycles · six years · change orders 4417 and 4491 · 61, 19 and 42 systems · 11 strikes and door six.
+11. **Endings cite only this run.** Nothing about what another choice would have done.
+
+## 10. The eight endings
+
+| Ending | What it is |
+|---|---|
+| The Yellow Circle | The crew hold on to Sela's marks, and to each other. Needs Sela heard, no venting, a crew that leans to the living |
+| Landfall | On the ground, in the dark. Needs the course held, the window, and enough of everything left |
+| The Way Back | Turned for Earth, and arrived. They look |
+| The Living Ship | Warm and loud, and the vault paid for it |
+| The Quiet Ship | The last light goes out |
+| Still Burning | They hold |
+| Fracture | Two suppers, or one crew that has stopped answering back |
+| The Long Dark | Alive. One day at a time |
+
+The exact conditions are in `endingAhead` in `src/engine-endings.js`.
+
+Every ending has a last stretch between the order and the end. Landfall, The Yellow Circle and The Way Back have a route of
+several screens (`src/scenes-56.js`, `57`, `74` and `79`). The other five have one last scene each (`src/scenes-115.js`). Its
+three answers cost nothing, and the ending says which was given:
+
+| Ending | The last scene |
+|---|---|
+| The Living Ship | The lit number outside the vault takes four watts, and the galley wants the bulb |
+| Still Burning | Your name has been ruled off the watch rota for one night, by all of them. Elias thought of the ruler |
+| The Quiet Ship | Power until morning for one thing more: the heater, the radio, or the little speaker with three songs on it. The vault and the fans are still running |
+| Fracture | Two suppers in one galley, with a plate for you at both. If they still obey, one supper, and nobody talks |
+| The Long Dark | The printed calendar runs out |
+
+The Quiet Ship can be reached with one person left, or with nobody. It is told to two people, or to one, and nobody in it is
+"all of you".
+
+## 11. How to keep this file
+
+- A pull request that adds a fact to the story adds it here, in the right table, marked drawn if it isn't always true.
+- If a new line would answer something in §8, stop, and ask Manraj.
+- Before you change a line, search `scripts/` for a few of its words. Many are pinned by a check.

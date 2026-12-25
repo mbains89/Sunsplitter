@@ -187,7 +187,7 @@ He doesn't answer.
 
 "I'd ask again," says Elias.
 
-"I know that you would. I'm not painting it at you."
+"I know that you would. I am not painting it at you."
 
 Elias looks at the circle. He looks at it the way he looks at a lock.
 
@@ -211,7 +211,7 @@ Elias looks at the circle. He looks at it the way he looks at a lock.
     onEnter: () => { if (!livesCast("spoon")) return "lives_back"; },
     text: `"I'd like a second opinion on a fault," says Mira.
 
-She has a list. It's the warming cabinet in the growing bay. The fan stops. Amara calls it in, Mira goes, and the fan is running again within four minutes. This has happened eleven times in sixteen days.
+She has a list. It's the warming cabinet in the growing bay. The fan stops. Amara calls it in, Mira goes, and the fan is running again within four minutes. This has happened eleven times in nine days.
 
 "I can't reproduce it," says Mira. "It only stops when I'm not there. I've stayed for an hour, to watch it. It ran perfectly. I've stayed for two hours."
 
@@ -253,8 +253,8 @@ She doesn't get up. There are two cups on the bench, and she has turned one of t
 You tell her that she came to you for a second opinion.
 
 "Yes," says Mira. "I didn't know what I was supposed to do about it. I thought you might tell me." She looks at the fan. "${{
-      told: `And you did tell me. I'm glad that you did. I had nine days of it. I've logged them as maintenance.`,
-      stay: `And you told me to stay all night. So I had nine days of it. I've logged them as maintenance.`,
+      told: `And you did tell me. I'm glad that you did. I had all the days after that. I've logged them as maintenance.`,
+      stay: `And you told me to stay all night. So I had all the days after that. I've logged them as maintenance.`,
       stopped: `And you took the spoon away, and she didn't call again. I kept waiting for it to break. I could have gone down there with nothing wrong. I didn't think of that until now.`
     }[state.flags.spoon] || `I should have said something on the third call.`}"
 

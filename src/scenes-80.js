@@ -57,6 +57,28 @@ function livesHandoff(id) {
 
 // ─── Lines in other people's scenes. Text only. ───
 
+// SUN-EMPTY-PLACE-01: the crew who have died this run, oldest loss first. Rourke has lines of his own. `aboard` leaves out
+// anybody who never got here.
+function livesLost(aboard) { return state.dead.filter(who => who !== "rourke" && crew[who] && (!aboard || !["tomas", "jiro", "vess"].includes(who) || isRecovered(who))); }
+// faction_split: the supper goes on, and somebody isn't at it.
+function livesCupLine() {
+  const lost = livesLost(true).map(who => crew[who].first);
+  if (!lost.length) return "";
+  const many = ["Three", "Four", "Five", "Six", "Seven", "Eight"][lost.length - 3];
+  if (toldAgain()) return lost.length === 1 ? `There's a cup on the rack that nobody takes down. It's ${lost[0]}'s. Somebody has washed it.\n\n`
+    : `There are cups on the rack that nobody takes down. ${lost.length === 2 ? `One was ${lost[0]}'s, and one was ${lost[1]}'s.` : `${many} of them.`} Somebody has washed them.\n\n`;
+  return lost.length === 1 ? `${lost[0]}'s cup is on its hook. Everybody reaches round it.\n\n`
+    : `${lost.length === 2 ? `${lost[0]}'s cup is on its hook, and so is ${lost[1]}'s` : `${many} of the cups are still on their hooks`}. Everybody reaches round them.\n\n`;
+}
+// names_up: whoever this ship has lost has a circle already, on the other wall.
+function livesOwnCircle() {
+  const lost = livesLost().map(who => crew[who].first);
+  if (!lost.length) return "";
+  const names = whatRemainsJoinNames(lost), one = lost.length === 1;
+  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking. "${one ? `That is` : `Those are`} ${names}," says Sela. "${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end."`
+    : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry. "That is ${names}," says Sela. "Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did."`;
+}
+
 // time_pass: two small signs, before anything has been said.
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
@@ -434,6 +456,7 @@ She reads a name, and then she says one thing about them. "Couldn't whistle," sh
 "It is a great deal of yellow," says Sela. "I knew that before I began."
 
 Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."`;
+      t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
       if (state.romance.sela && state.romance.vess) t += `\n\n"We have also compared notes about you," says Sela.\n\n"It was very informative," says Vess.`;
       t += ["measured", "carried", "waited"].includes(f.dawn_door)
         ? `\n\nThere is one left. Vess presses the key. "My mother," she says. "Stand up straight." Sela puts that one a little higher than the rest.`

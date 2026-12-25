@@ -330,6 +330,9 @@ function eventHandoff(id) {
 // SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
 //   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
 //   an older save, which shows nothing. They change no outcome. src/first-night.js.
+// SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
+//   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
+//   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -1054,6 +1057,14 @@ function visibleLivingCrewCountFrom(dead, recovered) {
 function visibleLivingCrewCount() {
   // HUD Crew number: living names the player can actually tap, not state.survivors.
   return visibleLivingCrewCountFrom(state.dead, state.recovered);
+}
+
+// SUN-STORY-BIBLE-01: a run can lose everybody but one, or everybody. The scenes that take a crowd for granted ask
+// here first. lastOneName is empty when nobody is left.
+function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
+function lastOneName() {
+  const who = LIVING_CREW_KEYS.find(isAlive);
+  return who ? crewFirstName(who) : "";
 }
 
 

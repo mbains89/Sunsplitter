@@ -17,6 +17,13 @@ function debtNoticeAnswer(who) {
   }[who];
 }
 
+// 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
+// SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
+// SUN-FIRST-NIGHT-03: what there is to notice here (the warm bunks, src/first-night.js) leaves by the same way.
+function debtNoticeNext() {
+  return !rescueSettled("tomas") ? "act2_tether_sighting" : rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern";
+}
+
 registerScenes({
 
   pursuit_lena: {
@@ -153,22 +160,20 @@ registerScenes({
       return t;
     },
     get choices() {
-      // 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
-      // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
-      const next = rescueSettled("tomas") ? (rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern") : "act2_tether_sighting";
+      const next = debtNoticeNext();
       const eliasCool = typeof relationshipDebtors === "function" && relationshipDebtors().includes("elias");
       // SUN-PRIVATE-HOURS-01: same two exits on a later return (pinned); the replies are new.
       if (rescueSettled("tomas")) {
         return [
-          { text: "Take the temperature change as data. Move on.", next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
-          { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
+          { text: "Take the temperature change as data. Move on.", flag: { said_door: "data" }, next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
+          { text: "Spend one public hour fixing something with your own hands.", next, flag: { said_door: "door" }, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
         ];
       }
       const meant = privateHourTaken() ? null : debtNoticeMeant();
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
-        { text: "Take the temperature change as data. Move on.", next, reply: [`You note who looks up when you pass and who does not, and keep walking. By the next watch the ship reads the same: a degree cooler, wherever you go.`] },
-        { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, cover off, sleeves pushed back, where anyone can see. Nobody says anything about it.`, { who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }] }
+        { text: "Take the temperature change as data. Move on.", flag: { said_door: "data" }, next, reply: [`You note who looks up when you pass and who does not, and keep walking. By the next watch the ship reads the same: a degree cooler, wherever you go.`] },
+        { text: "Spend one public hour fixing something with your own hands.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, cover off, sleeves pushed back, where anyone can see. Nobody says anything about it.`, { who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }] }
       ];
     }
   },

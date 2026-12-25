@@ -156,7 +156,7 @@ Nobody moves the note. People work around it.`;
     text: () => {
       let t = `There are glass cases down both sides of the room, and each of them has got its own light. There's somebody standing in every one. It takes you a moment to see that it's only suits.
 
-They're the good ones. What you've been going outside in was meant for crossing the dock. These have an hour of air in them, and proper knees. They were made to measure, for people who were on the list, and they've each got a name across the chest. OKAFOR. LINDQVIST. R. DAS. M. DAS.`;
+They're the good ones. What you've been going outside in was meant for crossing the dock. Take it off the ship's hose and it's good for nine minutes. These have an hour of air in them, and proper knees. They were made to measure, for people who were on the list, and they've each got a name across the chest. OKAFOR. LINDQVIST. R. DAS. M. DAS.`;
       if (isAlive("elias")) t += `
 
 Elias goes down the row, and stops at every one of them, and reads it. He gets to the end, and he comes back up the other side.

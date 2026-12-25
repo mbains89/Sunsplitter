@@ -27,7 +27,7 @@ assert.ok(paragraphs.length < 6, `${paragraphs.length} paragraphs for eight line
 assert.equal(run(`return endingLaterText([]);`), "");
 
 const FEATURES = ["beforeEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
-  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "roomsEndingLine", "asideEndingLine", "bookEndingLine", "beforeEndingLine"];
+  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "roomsEndingLine", "asideEndingLine", "smallAnswersEndingLine", "bookEndingLine", "beforeEndingLine"];
 const played = { lost: [], sizes: [], titles: {} };
 for (let from = 1; from <= 60; from += 10) {
   const part = run(`
