@@ -55,7 +55,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
     vess_boarding: { at: "end", line: () => `"Who decides if I can stay?" she asks. They all look at you. It takes you about a second. You'd had no idea that it could be so quick.` },
     faction_split: { at: "last", line: () => `Each table has kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
     file_spent: { at: "last", line: () => `You had heard both names before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
-    final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You can take as long as you like. You had always thought that it would be easier that way.` }
+    final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You had always thought that it would be easier that way.` }
   },
 
   event: {

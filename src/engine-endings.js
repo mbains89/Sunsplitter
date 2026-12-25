@@ -662,6 +662,7 @@ function endingShares(title) {
 }
 function aboardFeatureLines(title) {
   return [
+    daysLeftEndingLine(title), // SUN-DAYS-LEFT-01
     courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
     stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
     earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
