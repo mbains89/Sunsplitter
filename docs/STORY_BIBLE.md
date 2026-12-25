@@ -106,7 +106,7 @@ player can lose nobody but Rourke.
 - **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
 - **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
 - **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
-- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
+- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off; in the first telling it also asks, once an hour, whether we have arrived. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
 - **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
