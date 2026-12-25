@@ -9,7 +9,7 @@
 //   close_<name>_late   on a late watch, once the air or the heat has been answered
 // LENGTH: these take the place of one of the run's two late crew stories (closeTakes), so no run gets longer.
 // PRECONDITIONS: a romance recorded this run, and its partner living. With more than one, closeWho picks.
-// STATE WRITES: flags close (whose it is), close_for (the crew story it stands in for), close_did, close_end; affinity and trust.
+// STATE WRITES: flags close (whose it is), close_told (what debt_notice has said), close_for (the crew story it stands in for), close_did, close_end; affinity and trust.
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: the partner is the cast of both moments; anyone else is read from isAlive.
 // CANON: no private hour is shown, changed or added here. A promise broken to a partner is answered in the late moment.
@@ -78,7 +78,7 @@ function closeRemainsLine(who) {
     unknown: ` She never found out why she slept better. It's the one fault she left open on purpose.`,
     window: ` You had the side by the window, in a house that you never saw.`,
     light: ` You were going to mend the light on her stairs.`,
-    none: ` You told her that there wasn't a house. She knew. She'd had the key in her hand.`,
+    none: ` You told her that there wasn't a house. She knew. She'd had the key round her neck.`,
     argued: ` You had your first argument by appointment, at nineteen hundred, and she kept the notes.`,
     owned: ` She once read you three pages about something that you'd already said sorry for.`,
     asked: ` You learned to ask her whether she was cold.`,
@@ -125,12 +125,39 @@ function closeTonight() {
   return state.flags.evening && CLOSE_PARTNERS.includes(who) && state.romance[who] && !state.pursuit[who] && isAlive(who) ? who : null;
 }
 function closeSecond() { return !!closeTonight() && [1, 2].includes(closeOthers(closeTonight()).filter(who => who !== "vess").length) || !!closeRecordLine(); }
-function closeLaterLines() {
-  const tonight = closeTonight(), record = closeRecordLine();
-  if (!tonight) return record && state.flags.evening ? [record] : [];
-  const before = closeOthers(tonight).filter(who => who !== "vess" && !closeCold(who)).slice(0, 2);
-  if (before.length === 2) return [closeMorningLine(tonight, ""), closePairLine(...before)];
-  return [closeMorningLine(tonight, ""), ...before.map(who => closeMorningLine(who, crew[tonight].first))];
+// Everything that debt_notice has to say about them on this visit, as [key, line].
+function closeNotices() {
+  const lines = [], add = (key, line) => { if (line) lines.push([key, line]); };
+  if (rescueSettled("tomas")) {
+    const tonight = closeTonight();
+    if (tonight) {
+      const before = closeOthers(tonight).filter(who => who !== "vess" && !closeCold(who)).slice(0, 2);
+      add(`${tonight}1`, closeMorningLine(tonight, ""));
+      if (before.length === 2) add("pair", closePairLine(...before));
+      else for (const who of before) add(`${who}2`, closeMorningLine(who, crew[tonight].first));
+    } else if (state.flags.evening) add("record", closeRecordLine());
+  } else {
+    const all = CLOSE_PARTNERS.filter(who => who !== "vess" && state.romance[who] && isAlive(who));
+    for (const who of all) {
+      const others = all.filter(key => key !== who);
+      add(who + (others.length ? 2 : 1), closeMorningLine(who, whatRemainsJoinNames(others)));
+    }
+    add("record", closeRecordLine());
+    add("declined", closeDeclinedLine());
+  }
+  if (state.romance.vess && isAlive("vess")) add("vess", closeVessLine());
+  if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) add("three", closeThreeLine());
+  return lines;
+}
+// A line is said once a run. close_told is what the visits before this one said, then "/", then what this one says, so that
+// Continue shows the same screen again.
+function closeTell() {
+  const keys = closeNotices().map(([key]) => key);
+  if (keys.length) state.flags.close_told = `${String(state.flags.close_told || "").split(/[/-]/).filter(Boolean).join("-")}/${keys.join("-")}`;
+}
+function closeSaid() {
+  const before = String(state.flags.close_told || "").split("/")[0].split("-");
+  return closeNotices().filter(([key]) => !before.includes(key)).map(([, line]) => line);
 }
 // With a third partner, the two who were there before her have found each other.
 function closePairLine(a, b) {
@@ -340,7 +367,7 @@ She rolls the graph up again, quite tight.
       const others = closeOthers("amara");
       let t = `Amara has both hands in the dirt, so she has you hold the key. It's the first time that you've had it in your hand. It's a big, stupid key, for a big, old door.
 
-"Twenty-two stairs," says Amara. "And the light on them never worked, so you'd have broken your neck. You'd have met Mrs. Adeyemi on the first landing. She'd have had your whole life out of you by the second."
+"Twenty-two stairs," says Amara. "And the light on them never worked, so you'd have broken your neck. You'd have met Mrs. Bankole on the first landing. She'd have had your whole life out of you by the second."
 
 She takes you through it. There's a blue kitchen. There's a tap that you have to talk to. People keep coming in for their trays, and stopping, and nobody pretends that they aren't listening.\n\n`;
       if (isAlive("elias")) t += `"How many doors?" says Elias.\n\n"Two, and a roof," says Amara. He nods. He seems to think that it'll do.\n\n`;
@@ -356,7 +383,7 @@ She takes you through it. There's a blue kitchen. There's a tap that you have to
       { text: "\"I'd mend the light on the stairs.\"", next: "lives_back", flag: { close_did: "light" }, trust: { amara: 6 },
         reply: [{ who: "amara", text: `Amara stops digging. "Eleven years, I lived there," she says. "I'd a brother, and a landlord, and three different fellas say they'd do that." She doesn't say anything else for a bit. She takes the key back with her teeth, because of the dirt.` }] },
       { text: "\"Amara. There isn't a house.\"", next: "lives_back", flag: { close_did: "none" }, trust: { amara: 2 }, affinity: { amara: -4 },
-        reply: [{ who: "amara", text: `The people in the doorway find that they have things to do. "I know there isn't, love," says Amara. "I'd the key in my hand when there stopped being." She goes back to the beans. "You could've just picked a side of the bed."` }] }
+        reply: [{ who: "amara", text: `The people in the doorway find that they have things to do. "I know there isn't, love," says Amara. "I'd the key round my neck when there stopped being." She goes back to the beans. "You could've just picked a side of the bed."` }] }
     ]
   },
 
