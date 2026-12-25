@@ -37,6 +37,33 @@ function eveningText() {
   return t;
 }
 
+// Every door that would open tonight. The corridor reads it too, for an evening with only one (SUN-WARM-MIDDLE-01).
+function eveningDoors() {
+  const opts = [];
+  const first = {
+    mira: { text: "Find Mira in engineering.", next: "bond_mira" },
+    amara: { text: "Find Amara alone among the trays.", next: "bond_amara" },
+    sela: { text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela" },
+    lena: { text: "Return to Lena while there is still time.", next: "bond_lena" }
+  };
+  const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
+  for (const who of EVENING_WHO) {
+    if (eveningFirst(who)) opts.push({ ...first[who], alive: who, tag: "private", ...tonight(who) });
+    else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
+  }
+  if (eveningWalkIn()) {
+    opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
+  }
+  return opts;
+}
+
+// SUN-WARM-MIDDLE-01: on the corridor's evenings a door that closes ends the evening. The rest of them are not tried one
+// after another; whoever else had a lamp on has it on another night.
+function eveningAnswered() {
+  const who = state.flags.evening_with;
+  return !!who && !!state.flags.evening && eventOrderDrawn("act1") && (who === "amara_tomas" ? hasMark("amara", "interrupted") : hasMark(who, "declined"));
+}
+
 registerScenes({
 
   // SUN-PRIVATE-HOURS-01: from a bond_* entry the alarm comes before the moment has begun
@@ -132,7 +159,10 @@ registerScenes({
   // IMAGE: REUSE images/observation_bridge_alt.jpg; no new art request
   // SUN-ONE-EVENING-01: one hour an evening. Whoever isn't chosen tonight is still there on the corridor's later evenings.
   intimacy_window: {
-    onEnter: () => { if (eveningSpent()) return "debt_notice"; },
+    onEnter: () => {
+      if (eveningSpent()) return "debt_notice";
+      if (eveningAnswered()) return "act3_spine_next"; // SUN-WARM-MIDDLE-01
+    },
     get text() {
       const avail = [];
       if (romanceOpen("mira")) avail.push("Mira");
@@ -168,21 +198,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = [];
-      const first = {
-        mira: { text: "Find Mira in engineering.", next: "bond_mira" },
-        amara: { text: "Find Amara alone among the trays.", next: "bond_amara" },
-        sela: { text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela" },
-        lena: { text: "Return to Lena while there is still time.", next: "bond_lena" }
-      };
-      const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
-      for (const who of EVENING_WHO) {
-        if (eveningFirst(who)) opts.push({ ...first[who], alive: who, tag: "private", ...tonight(who) });
-        else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
-      }
-      if (eveningWalkIn()) {
-        opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
-      }
+      const opts = eveningDoors();
       // On one of the corridor's evenings the way out is the corridor. It pays nothing, and it is said once.
       if (state.flags.evening) return [...opts, { text: "Walk on. Ask whoever it is to leave the lamp off from now on.", next: "act3_spine_next", flag: { evening_off: true } }];
       opts.push({ text: "Keep the private hours for work. Move on.", next: "debt_notice", effects: { integrity: 1 } });
