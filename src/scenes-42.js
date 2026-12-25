@@ -6,6 +6,37 @@ function act1CallText() {
   return !eventOrderDrawn("act1") || eventNext("act1") === "power" ? "Answer the call from engineering." : "Go and see what needs you first.";
 }
 
+// SUN-WEAK-SCENES-01: the two who kept food back. There are five people aboard at this point, so the scene names them:
+// the two of these four that the Commander's orders have cost most. Kept in flags.stores_who, so a reload agrees.
+const STORES_KEPT = {
+  lena: { has: `Lena has a tin of mints in the drawer with the death certificates.`, item: `Lena's mints`, gift: `One morning there's a mint on top of your duty sheet.` },
+  mira: { has: `Mira has nine ration bars taped up under her console, each with a date on it, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
+  amara: { has: `Amara has a jar of chilis in oil. It came through the tube inside her coat.`, item: `Amara's chilis`, gift: `One evening your paste tastes of chili, and nobody will say why.` },
+  sela: { has: `Sela has a tin of boiled sweets. They were for the children on the congregation's list.`, item: `Sela's tin of sweets`, gift: `One night there's a boiled sweet on your pillow, wrapped twice.` }
+};
+const STORES_FIRST = { stayed: ["sela", "amara", "mira", "lena"], stopped: ["mira", "amara", "lena", "sela"], tried: ["amara", "sela", "lena", "mira"] };
+
+function drawStoresKeepers() {
+  const order = STORES_FIRST[state.flags.rourke] || ["lena", "mira", "sela", "amara"];
+  const base = { lena: 40, mira: 45, amara: 40, sela: 30 };
+  const warmth = who => (state.trust[who] || 0) - base[who] + (state.affinity[who] || 0);
+  const two = order.filter(isAlive).sort((a, b) => warmth(a) - warmth(b)).slice(0, 2);
+  if (two.length === 2) state.flags.stores_who = two.join("-");
+}
+// The living ones. Empty in a run that never had the scene, or that had it before they were named.
+function storesKeepers() {
+  return String(state.flags.stores_who || "").split("-").filter(who => STORES_KEPT[who] && isAlive(who));
+}
+// time_pass: what became of it.
+function storesPassedText() {
+  const who = storesKeepers();
+  if (who.length < 2) return "";
+  const items = who.map(k => STORES_KEPT[k].item).join(" and ");
+  if (state.flags.stores === "seize") return `${items} are in a locked cabinet. ${isAlive("elias") ? "Elias" : "Someone"} checks it twice a cycle. Nobody has asked for them back.`;
+  if (state.flags.stores === "ignore") return `${items} are where they were. ${STORES_KEPT[who[0]].gift}`;
+  return `${items} are on the galley shelf now, with everything else. People ask before they take one, though nobody has told them to.`;
+}
+
 registerScenes({
 
   // SUN-V035-PLAYTEST-MALE-CREW-01: accepted bond now includes a zero-write follow-through.
@@ -115,7 +146,20 @@ registerScenes({
       if (hat === "hard") return "lead_hard";
       if (hat === "watch") return isAlive("elias") ? "lead_watch" : "power_crisis";
     },
-    get text() { return `You say it loud enough for anyone nearby to hear.\n\n${isAlive("elias") ? `Elias studies you, then nods once. Not agreement — acknowledgment.` : ""}\n\n${isAlive("amara") ? `Amara catches your eye from the far hatch and does not look away.` : ""} The empty chairs stay empty.\n\nThe ship does not become kinder. But the air feels less sharp.`; },
+    get text() {
+      if (!isAlive("elias") || !isAlive("amara")) return `You say it at supper, loud enough to carry. The empty chairs stay empty.`;
+      return `You say it at supper, loud enough to carry. It has to carry a long way. The table was built for forty, and people have been sitting as far apart as they can get.
+
+Nobody claps. You hadn't expected anybody to.
+
+"Together," says Elias. "Is that an order?"
+
+You tell him that it is.
+
+He picks up his plate and his cup, and he moves down three places. It isn't next to anyone. It's only nearer.
+
+"Mind yourself," says Amara. "You'll do somebody an injury, going at it like that." But she has moved her elbow, to make room.`;
+    },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis" },
       { text: "Spend one more cycle with the crew before the next crisis.", next: "competence_watch", effects: { cohesion: 3, supplies: -2 } }
@@ -127,10 +171,21 @@ registerScenes({
       if (hat === "together") return "lead_together";
       if (hat === "watch") return isAlive("elias") ? "lead_watch" : "power_crisis";
     },
-    get text() { return `You draft the rules and post them.\n\nRations enforced. Work mandatory. Disobedience punished by reduced shares.\n\n${isAlive("elias") ? `Elias smiles with half his mouth.` : ""} ${isAlive("mira") ? `Mira looks at the list and says nothing.` : ""}\n\nTwo survivors stop speaking when you pass.\n\nOrder returns. Trust does not.`; },
+    get text() {
+      return `You write out the rules and put them up by the galley. There are six. There were going to be ten, but you ran out of things that you could actually take away from anybody.
+
+Rations enforced. Work mandatory. After that they get shorter.${isAlive("elias") ? `
+
+Elias reads them with half a smile. "Number four," he says. "I'd have put that first."` : ``}${isAlive("mira") ? `
+
+Mira asks what you mean in number five by "willful." She isn't being funny. She wants to know the tolerance.` : ``}
+
+By the next shift the rules are being kept, all six of them, and it's very quiet at meals. Somebody has added a seventh, at the bottom, in pencil. It says PLEASE.`;
+    },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis", effects: { integrity: 1 } },
-      { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it is real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] }
+      { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it is real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] },
+      { text: "Leave the seventh one up.", next: "power_crisis", effects: { cohesion: 2 }, flag: { rules: "please" }, lean: { living: 1 }, reply: [`Nobody mentions it, and nobody rubs it out.`, { who: "elias", text: `"I can find out whose writing that is," Elias says. You tell him that you'd rather he didn't. He looks relieved.` }] }
     ]
   },
   lead_watch: {
@@ -140,10 +195,24 @@ registerScenes({
       if (hat === "hard") return "lead_hard";
       if (!isAlive("elias")) return "power_crisis";
     },
-    get text() { return `${isAlive("elias") ? `Elias gives you three names without hesitation.` : ""}\n\nYou do not act on them yet. The names stay where Elias put them.\n\nWord spreads that you asked. The corridors grow quieter when you walk them.\n\nYou have drawn a line. People are already deciding which side of it they stand on.`; },
+    get text() {
+      if (!["lena", "mira", "amara", "sela"].every(isAlive)) return `Elias gives you the names without hesitation. By the end of the watch everybody knows that you asked.`;
+      return `"Lena," says Elias. "She'd say it to your face. Amara. Sela, though you'd have to ask her."
+
+He stops. You wait. There are only four people it could be.
+
+"That's three," says Elias.
+
+"There's Mira."
+
+"Mira's busy," he says. He has turned to look at something on the wall. It's the first time that you've known him to leave a name off a list.
+
+By the end of the watch, everybody knows that you asked. Nobody knows which three. So all four of them go about as if it was them, and the corridors get quieter wherever you walk.`;
+    },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis" },
-      { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] }
+      { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, flag: { elias_list: "watched" }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] },
+      { text: "Tell him to write down the fourth one as well.", aliveAll: ["elias", "mira"], next: "power_crisis", flag: { elias_list: "four" }, trust: { elias: -2, mira: -2 }, reply: [{ who: "elias", text: `Elias gets out a pencil. He looks at the paper for some time. "How are you spelling that, Commander?" he says. It has four letters.` }] }
     ]
   },
   // PRE: existing engineering call; capacitor label only, no entry change
@@ -178,20 +247,33 @@ registerScenes({
           (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
         if (coolantAvailable && Math.random() < 0.5) return "coolant_trade";
       }
+      if (!entry.resume && !state.flags.stores_who) drawStoresKeepers();
     },
-    get text() { return `${isAlive("elias") ? `Elias reports a problem he has been watching.` : ""}\n\n${state.flags.priority === "ration"
-      ? `You wrote the notice yourself: no private stores. Two of the remaining survivors have kept small ones anyway. Not enough to change the math of the ship. Enough to show that they read your notice and made up their own minds.`
-      : state.flags.planet === "committed"
-        ? `Two of the remaining survivors have been putting a little food aside, for when you get there. Not enough to change the math of the ship. Enough to show which two do not believe in fourteen months of sharing.`
-        : `Two of the remaining survivors have been holding back small private food stores. Not enough to change the math of the ship — enough to create a line between those who share and those who do not.`}\n\n${isAlive("elias") ? `"${state.flags.elias_power === "high" ? "You gave me security. This is what it is for. " : state.flags.elias_power === "limited" ? "You said no freelancing, so I am asking first. " : ""}I can seize the food and make an example. Or we can pretend we did not notice. Or you can address it yourself in front of everyone."` : ""}\n\n${{
-      together: `The food is almost irrelevant. You said this crew would hold together, and two of them have made other arrangements. Cohesion will notice either way.`,
-      hard: `The food is almost irrelevant. The rules on the wall have your name under them. Cohesion will notice either way.`,
-      watch: `The food is almost irrelevant. One of the two is also one of the three names Elias gave you. Cohesion will notice either way.`
-    }[state.flags.leadership] || `The food is almost irrelevant. What it represents is not. Cohesion will notice either way.`}`; },
-    choices: [
-      { text: "Seize the stores and make the rule clear: no private reserves.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, reply: [{ who: "elias", text: `Elias does it at the evening meal, in front of everyone, without raising his voice: two tins, a bag of dried fruit, a tin of sweets someone carried through the cascade. He sets them on the common table. "Ship's stores," he says. Nobody touches them for an hour.` }] },
-      { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, reply: [{ who: "elias", text: `"Understood," Elias says, in the tone he keeps for things he will remember. The stores stay where they are. So does the line between the people who have them and the people who know.` }] },
-      { text: "Call everyone together and put the question to them. Let the group decide the rule.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`You put it to them in the common room. It takes forty minutes and gets louder than you expected: rations by need, rations by work, rations by nobody's business. The vote carries for one common store. One hand stays down, and nobody looks to see whose.`] }
-    ]
+    get text() {
+      const f = state.flags, who = storesKeepers();
+      let t = isAlive("elias") ? `Elias reports a problem that he has been watching. When he has said it out loud he looks as if he'd like it to have been a bigger one.\n\n` : ``;
+      t += who.length === 2
+        ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}\n\n${f.priority === "ration"
+          ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
+          : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.` : `It wouldn't feed the ship for a morning. But everybody knows about it, and nobody has said so.`}`
+        : `Two people have been holding back a little food. It wouldn't feed the ship for a morning. But everybody knows about it, and nobody has said so.`;
+      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
+      const last = {
+        together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,
+        hard: `There are six rules on the wall, and your name is under them.`,
+        watch: who.some(k => k !== "mira") ? `One of the two was on his list already. He hasn't said so. He has only waited a moment, in case you do.` : ``
+      }[f.leadership];
+      return last ? `${t}\n\n${last}` : t;
+    },
+    get choices() {
+      const who = storesKeepers();
+      const each = n => Object.fromEntries(who.map(k => [k, n]));
+      const items = who.map(k => STORES_KEPT[k].item).join(", and ");
+      return [
+        { text: "Seize the stores and make the rule clear: no private reserves.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone, and nobody raises their voice.`, ...(items ? [`${items}. They look very small on the big table. "Ship's stores," says ${isAlive("elias") ? "Elias" : "somebody"}. Nobody touches them for an hour.`] : [])] },
+        { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. He's a very bad actor. You hadn't known that about him.` }] },
+        { text: "Call everyone together and put the question to them. Let the group decide the rule.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes and gets louder than you'd expected: rations by need, rations by work, rations by nobody's business. The vote is for one common store. One hand stays down, and nobody looks to see whose.`] }
+      ];
+    }
   }
 });

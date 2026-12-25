@@ -51,7 +51,7 @@ She is explicit in what she wants and does not ask you to be careful. The sex is
 
 ${{
       together: `He has waited until the corridor is empty, which takes longer now that people sit together.`,
-      watch: `He gave you three names when you asked for them. He has been holding a fourth.`
+      watch: `He gave you a list when you asked him for one. It turns out that there was a page he didn't mention.`
     }[state.flags.leadership] || `He does not raise his voice. He never needs to.`}
 
 "I know what you did to get your place on this ship. The people who should have been in your seat are not here because of a decision you made on the ground. I have the records. I have kept them quiet because a ship without a commander is worse than a ship with a compromised one.${{
