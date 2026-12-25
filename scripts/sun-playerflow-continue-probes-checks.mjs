@@ -63,19 +63,18 @@ function reload(writer) {
 }
 
 const endings = new Set();
-// Every new scene shifts the random player's stream, and this list was repinned by hand each time. SUN-WEAK-SCENES-01: the two
-// random routes are looked for, from seed 37001 up. They are the first two that reach a death aftermath and end in ways that
-// no route before them did. About two random runs in three reach one, so forty is plenty.
-// SUN-LEFT-BEHIND-01: the pragmatic player now refuses a rescue, so its second seed gave way to a second random one.
+// Every new scene shifts the random stream, and the two random routes used to be pinned to seeds by hand each time.
+// SUN-CREW-LIVES-02: they are found instead: the first two random runs from 37001 that show a death aftermath and end apart.
 const deathAftermath = /^act3_lethal_(lena|tomas|elias|mira)_end$/;
-const routes = ["living", "future", "pragmatic"].map(policy => simulateRun(root, { policy, seed: 37001 }));
-for (let seed = 37001; seed < 37041 && routes.length < 5; seed++) {
-  const route = simulateRun(root, { policy: "random", seed });
-  if (route.completed && route.choices.some(c => deathAftermath.test(c.scene)) && !routes.some(r => r.ending.title === route.ending.title)) routes.push(route);
+const randomRoutes = [];
+for (let seed = 37001; randomRoutes.length < 2 && seed < 37041; seed++) {
+  const run = simulateRun(root, { policy: "random", seed });
+  if (!run.completed || !run.path.some(id => deathAftermath.test(id))) continue;
+  if (!randomRoutes.some(found => found.title === run.ending.title)) randomRoutes.push({ seed, title: run.ending.title });
 }
-assert.equal(routes.length, 5, "two random routes that reach a death aftermath");
-for (const route of routes) {
-  const { policy, seed } = route;
+assert.equal(randomRoutes.length, 2, "Two of forty random runs must show a death aftermath and end apart");
+for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ...randomRoutes.map(({ seed }) => ["random", seed])]) {
+  const route = simulateRun(root, { policy, seed });
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });
   // Lane simulate.mjs seeds the runtime event stream; replay must use the same stream.

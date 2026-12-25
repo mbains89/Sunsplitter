@@ -75,8 +75,11 @@ function eventOrders(group) {
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
 // leaves by course_back. A run draws four, in an order; the first two are offered after the first rescue, the next two
 // after the second. src/scenes-65.js holds the rest.
-const COURSE_MARKS = ["tender", "relay", "lighter", "barge", "suite", "sail", "customs", "knock"];
+const COURSE_MARKS = ["tender", "relay", "lighter", "barge", "suite", "sail", "customs", "knock", "hive", "diner", "probe", "mirror"];
 const COURSE_DRAW = 4;
+// Every list of marks a save can hold, for the import check. Twelve places make thirteen thousand of them, so they are worked out once.
+let courseListsMade = null;
+const courseLists = () => courseListsMade || (courseListsMade = orderedPicks(COURSE_MARKS, COURSE_DRAW));
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
 function drawnOrder(keys) {
@@ -188,6 +191,9 @@ function eventHandoff(id) {
 //   SUN-MORE-PLACES-01: course_was (the marks on last run's map, so the draw passes them over). src/scenes-67.js: suite
 //   ("bath" | "bar" | "night" | "stripped"), suite_with (the partner who stayed), sail ("told" | "won" | "asked" | "silent").
 //   src/scenes-68.js: customs ("signed" | "all" | "cargo" | "passed"), knock ("stores" | "shut" | "open" | "left").
+//   SUN-MORE-PLACES-02, src/scenes-95.js: hive ("aboard" | "honey" | "told" | "passed"), hive_told ("dead" | "going" | "quiet"), diner ("pie" |
+//   "tab" | "beans" | "passed"), diner_end ("closed" | "open" | "truth"). src/scenes-96.js: probe ("company" | "names" | "battery" |
+//   "stripped" | "passed"), mirror ("lit" | "hull" | "home" | "cut").
 // SUN-RESCUE-TROUBLE-01 (L-067), src/scenes-69.js: annex_trouble ("lamps" | "drums" | "refuse") and blister_trouble ("quiet" |
 //   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
@@ -566,7 +572,7 @@ const RUN_TERMS_STORES = {
   act3_reckoning_pattern: "You have stopped being hungry at mealtimes. You are a little hungry the rest of the time instead.",
   act3_vault_face: "A crate that was marked full is not. It was packed that way on Earth, by somebody in a hurry.",
   vess_boarding: "One more bowl comes down off the shelf. The pot stays the same size.",
-  tomas_break: "The last of the coffee went at breakfast. There was a short silence for it.",
+  tomas_break: "The last of the pepper went at breakfast. There was a short silence for it.",
   aftermath_seal: "The shelves have been taken out of the dry store and put to other work. They were not holding anything.",
   offshift_open: "The galley light went off early. There was nothing left to do in there."
 };

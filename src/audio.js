@@ -54,7 +54,8 @@ const SOUND_SCENE_BEDS = {
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line
-    poppies poppies_left poppies_spent eaten_row`,
+    poppies poppies_left poppies_spent eaten_row
+    hive_wall hive_telling`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared
@@ -73,16 +74,19 @@ const SOUND_SCENE_BEDS = {
     cards_table cards_hand cards_show cards_private vess_bunk vess_bunk_night file_back turn_watch
     turn_watch_hour suite_rooms suite_night`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
-    landfall_ground outside_cycle stop_barge stop_suite stop_customs`,
+    landfall_ground outside_cycle stop_barge stop_suite stop_customs
+    stop_mirror mirror_lights`,
   suit: `outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
     knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela`,
   derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch
-    dawn_box dawn_door dawn_room dawn_loose`,
+    dawn_box dawn_door dawn_room dawn_loose
+    stop_hive stop_diner diner_counter diner_close`,
   adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over`,
   relay: `transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike
-    noise noise_late noise_left`
+    noise noise_late noise_left
+    stop_probe probe_page probe_answer`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
@@ -98,11 +102,11 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
 // The company tune: people in one room with nothing on fire. Only while there is still company to keep.
 const SOUND_COMPANY_SCENES = new Set(`warmth_meal warmth_laughter warmth_music cards_table cards_hand cards_show
   circle_table circle_evening circle_log book_slate book_pinned book_bet radio_round drift_race drift_garden
-  customs_table suite_rooms tug_tree`.trim().split(/\s+/));
+  customs_table suite_rooms tug_tree hive_telling diner_counter`.trim().split(/\s+/));
 const SOUND_COMPANY_LEAST = 3;
 // The far cue: the ship stopped beside something that is not the ship.
 const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sail sail_talk sail_tin stop_suite
-  stop_customs stop_tender course_men course_open landfall_window landfall_ground turn_over
+  stop_customs stop_tender stop_mirror stop_probe course_men course_open landfall_window landfall_ground turn_over
   turn_light`.trim().split(/\s+/));
 // The strain cue: an order is wanted and every answer costs somebody. It is on the asking, never on
 // what came of it, so it says nothing about who will live.
