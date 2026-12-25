@@ -36,7 +36,7 @@ const SOUND_SCENE_BEDS = {
     book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
-    arc_living_2 names_up lives_back later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row`,
+    arc_living_2 names_up lives_back later_back tug_row tug_radio dawn_marks dawn_hum left_sign diner_counter diner_close file_small file_page file_row`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch transmission
     arc_fork arc_future_3 records_changeorders records_changeorders_after act2_tether_truth
     act2_tether_lie act3_reckoning_pattern act3_reckoning_heading act3_reckoning_delay
@@ -49,11 +49,11 @@ const SOUND_SCENE_BEDS = {
     jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read stop_sail sail_talk sail_tin
     left_tomas
     left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light stop_lighter tug_trunks tug_tape dawn_slips dawn_leave left_crate left_heading left_fact file_second file_drawer`,
+    turn_count turn_light stop_lighter tug_trunks tug_tape dawn_slips dawn_leave left_crate left_heading left_fact stop_probe probe_page probe_answer mirror_lights file_second file_drawer`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
-    pair_favor_confront warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line`,
+    pair_favor_confront warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line hive_wall hive_telling`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read
     hold_bolts prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub
     custody_possession custody_thaw custody_severed custody_shared customs_minors knock_open`,
@@ -71,7 +71,7 @@ const SOUND_SCENE_BEDS = {
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
     act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding trouble_beacon landfall_ground
     landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose
-    turn_over trouble_lamps trouble_drums trouble_refuse stop_barge stop_suite stop_customs stop_knock knock_answer`
+    turn_over trouble_lamps trouble_drums trouble_refuse stop_barge stop_suite stop_customs stop_knock knock_answer stop_hive stop_diner stop_mirror`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset

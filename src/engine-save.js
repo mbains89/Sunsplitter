@@ -415,11 +415,13 @@ function validImportedSnapshot(data) {
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS,
     // SUN-COURSE-MAP-01 (L-068)
     course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
-    course_marks: orderedPicks(COURSE_MARKS, COURSE_DRAW), course_seen: orderedPicks(COURSE_MARKS, COURSE_DRAW), course_was: orderedPicks(COURSE_MARKS, COURSE_DRAW),
+    course_marks: courseLists(), course_seen: courseLists(), course_was: courseLists(),
     tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], relay_sela: ["owed"],
     lighter: ["signed", "shared", "emptied", "passed"], barge: ["vault", "seed", "plate", "boots", "passed"],
     suite: ["bath", "bar", "night", "stripped"], suite_with: Object.keys(SUITE_NIGHTS), sail: ["told", "won", "asked", "silent"], // SUN-MORE-PLACES-01
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"],
+    hive: ["aboard", "honey", "told", "passed"], hive_told: ["dead", "going", "quiet"], diner: ["pie", "tab", "beans", "passed"], diner_end: ["closed", "open", "truth"],
+    probe: ["company", "names", "battery", "stripped", "passed"], mirror: ["lit", "hull", "home", "cut"], // SUN-MORE-PLACES-02
     // SUN-RESCUE-TROUBLE-01 (L-067)
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),

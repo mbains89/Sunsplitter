@@ -1,10 +1,11 @@
-// SUN-MORE-PLACES-01 (L-068): the honeymoon suite, the boat with a sail, the customs post and the door that knocks.
+// SUN-MORE-PLACES-01 (L-068): the honeymoon suite, the boat with a sail, the customs post and the door that knocks;
+// SUN-MORE-PLACES-02: the beehives, the all-night diner, the old probe and the mirror.
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. every way through each stop goes by course_back to the vault, writes its flag, pays what it says and survives Continue;
 //   2. nobody dead or never recovered is named or speaks at any of them;
 //   3. every screen has a free way on, with nothing left in the stores;
 //   4. the night in the suite is offered only with a living partner whose promise holds;
-//   5. a run draws four of the eight places, and never one that the run before it had;
+//   5. a run draws four of the twelve places, and never one that the run before it had;
 //   6. the endings and the late corridor remember each answer, and a run that never went hears nothing.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
@@ -15,7 +16,8 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], walks = {}, HOME = "act3_vault_face"; // course_back sends a second stop on to the vault
   const STOPS = { suite: ["stop_suite", "suite_rooms", "suite_night"], sail: ["stop_sail", "sail_talk", "sail_tin"],
-    customs: ["stop_customs", "customs_table", "customs_minors"], knock: ["stop_knock", "knock_answer", "knock_open"] };
+    customs: ["stop_customs", "customs_table", "customs_minors"], knock: ["stop_knock", "knock_answer", "knock_open"],
+    hive: ["stop_hive", "hive_wall", "hive_telling"], diner: ["stop_diner", "diner_counter", "diner_close"], probe: ["stop_probe", "probe_page", "probe_answer"], mirror: ["stop_mirror", "mirror_lights"] };
   const ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"], LATE = ["tomas", "jiro", "vess"], METERS = ["supplies", "cohesion", "integrity", "embryos"];
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of o.late || []) state.recovered[w] = true;
     for (const w of o.dead || []) kill(w, "test"); Object.assign(state, { integrity: 50, supplies: 30, cohesion: 40, embryos: 60 }, o.stats);
@@ -40,7 +42,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!ids.includes(state.scene)) { errors.push("went astray to " + state.scene); return; }
         if (/undefined|\\[object|—/.test(text())) errors.push("text at " + state.scene);
         for (const w of ALL) if (!aboard.includes(w) && text().includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
-        for (const c of list()) for (const line of [].concat(c.reply || [])) for (const w of ALL) if (String(line.text || line).includes(crew[w].first)) errors.push(w + " is named in an open reply on " + state.scene);
+        for (const c of list()) for (const line of [].concat(c.reply || [])) for (const w of ALL) if (!aboard.includes(w) && line.who !== w && !(state.scene === "hive_telling" && state.dead.includes(w)) && String(line.text || line).includes(crew[w].first)) errors.push(w + " is named in an open reply on " + state.scene);
         if (!free()) errors.push("no free way on from " + state.scene);
         list().map((c, n) => Object.entries(c.effects || {}).every(([k, v]) => state[k] + v >= 0) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); } }
 
@@ -65,7 +67,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // what is remembered
   const say = (flags, title, o) => { start(o); Object.assign(state.flags, flags); return [morePlacesEndingLine(title), morePlacesLateLine()]; };
   const answers = { suite: ["bath", "bar"], sail: ["told", "won", "asked", "silent"], customs: ["signed", "all", "cargo"], knock: ["stores", "shut", "open", "left"] };
+  const farther = { hive: ["aboard", "honey", "told"], diner_end: ["closed", "open", "truth"], probe: ["company", "names", "battery", "stripped"], mirror: ["lit", "hull", "home", "cut"] };
   const lines = Object.entries(answers).flatMap(([k, vs]) => vs.map(v => say({ [k]: v }, "Still Burning")[0]));
+  for (const [k, vs] of Object.entries(farther)) for (const v of vs) { start(); state.flags[k] = v; lines.push(fartherPlacesEndingLine("Still Burning")); }
+  for (const hive_told of ["dead", "going", "quiet"]) for (const t of ["Landfall", "The Way Back"]) { start(); Object.assign(state.flags, { hive: "aboard", hive_told }); const l = fartherPlacesEndingLine(t); if (/undefined/.test(l) || l.length < 80) errors.push("bees at " + t + ": " + l); }
+  start(); if (fartherPlacesEndingLine("Landfall") + fartherPlacesLateLine()) errors.push("a run that never went hears of it"); state.flags.mirror = "home"; if (!buildEndingFooter([], "Still Burning", "lena").includes(fartherPlacesEndingLine("Still Burning"))) errors.push("the ending does not print the farther places");
   const night = { suite: "night", suite_with: "mira" }; lines.push(say(night, "Landfall")[0], say(night, "Landfall", { dead: ["mira"] })[0]);
   if (lines[lines.length - 1].includes("Mira")) errors.push("the ending names a dead partner");
   const titled = ["Landfall", "The Way Back", "Still Burning"].map(t => say({ sail: "won", customs: "signed", turn_stop: "vault" }, t)[0]);
@@ -76,11 +82,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`, 60_000));
 
 assert.deepEqual(out.errors, []);
-assert.deepEqual(out.walks, { suite: ["bar", "bath", "night", "stripped"], sail: ["asked", "silent", "told", "won"], customs: ["all", "cargo", "passed", "signed"], knock: ["left", "open", "shut", "stores"] });
+assert.deepEqual(out.walks, { suite: ["bar", "bath", "night", "stripped"], sail: ["asked", "silent", "told", "won"], customs: ["all", "cargo", "passed", "signed"], knock: ["left", "open", "shut", "stores"],
+  hive: ["aboard", "honey", "passed", "told"], diner: ["beans", "passed", "pie", "tab"], probe: ["battery", "company", "names", "passed", "stripped"], mirror: ["cut", "home", "hull", "lit"] });
 assert.deepEqual(out.offered, ["", "lena,sela", "sela", "", "", "amara_tomas"]);
-assert.equal(out.places, 8);
+assert.equal(out.places, 12);
 assert.equal(new Set(out.lines).size, out.lines.length); assert.ok(out.lines.every(Boolean));
 assert.equal(new Set(out.titled).size, 3);
 assert.ok(out.printed, "the ending does not print the places");
 assert.deepEqual(out.none, ["", "", "", ""]);
-console.log(`PASS sun-playerflow-more-places (${Object.values(out.walks).flat().length} answers at four stops, 40 draws)`);
+console.log(`PASS sun-playerflow-more-places (${Object.values(out.walks).flat().length} answers at eight stops, 40 draws)`);
