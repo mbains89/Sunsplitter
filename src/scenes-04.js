@@ -85,7 +85,8 @@ She is explicit in what she wants and does not ask you to be careful. The sex is
     // ring (crisis), and how he ends follows the powers you gave him or kept (elias_power). Text only.
     get text() {
       if (before()) return before().leak.text(); // SUN-COMMANDER-PAST-01: src/scenes-111.js to 114
-      if (toldAgain()) return TOLD_AGAIN.past_leak(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("past_leak"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
+      if (told) return told;
       return `Elias is waiting when you leave the blister.
 
 ${{
@@ -120,7 +121,7 @@ He lets that sit.
   // it prints one short line instead of the briefing and offers the same signal choices, less the detour.
   transmission: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.transmission(); // SUN-SECOND-TELLING-01
+      if (toldAgain()) return toldOtherwise("transmission"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (signalSpoons()) return signalSpoonsText(); // SUN-OTHER-QUESTIONS-01
       if (state.past_known_by && state.past_known_by.elias) {
         return `The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.`;

@@ -99,7 +99,7 @@ registerScenes({
   // meets you differently for it. Text only; the facts and the choices are the same on every route.
   intro_lena: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.intro_lena(); // SUN-SECOND-TELLING-03
+      if (toldAgain()) return toldOtherwise("intro_lena"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-04
       if (opensOtherwise()) return cabinetText(); // SUN-OTHER-OPENING-01
       const seen = {
         stayed: `She finishes sealing the body bag. On the tag, after the time of death, she has written one extra word: attended. She washes her hands twice, then faces you.`,
@@ -130,7 +130,7 @@ There is a chart on the counter with everyone's name on it. She has you down as 
   },
   intro_elias: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.intro_elias(); // SUN-SECOND-TELLING-01
+      if (toldAgain()) return toldOtherwise("intro_elias"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (opensOtherwise()) return rosterText(); // SUN-OTHER-OPENING-01
       const verdict = {
         stayed: `You gave Rourke twelve minutes. He was always going to die. I'm not saying it was wrong. There'll be another one, on a shift that needs those twelve minutes.`,

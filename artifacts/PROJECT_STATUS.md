@@ -309,6 +309,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 805 | SUN-NOTEBOOK-01 | After an ending, two of the living have left their notebooks on the galley table: whoever is closest to the Commander, and whoever trusts the Commander least. One can be read, and it tells the run as that person saw it. `src/notebooks.js`, flag `notebook`, decision call 281 |
 | 806 | SUN-THIRD-RUN-03 | a third telling for fifteen scenes of the second half of the story, from finding Jiro to the last order, and for the corridor that a run walks back through most; they are in src/third-telling.js |
 | 807 | SUN-NOTEBOOK-02 | A notebook read after an ending is kept in the gallery to read again, the last one from each person. `src/private-hours.js`, decision call 282 |
+| 808 | SUN-THIRD-RUN-04 | a third telling for fifteen scenes of the first half, from Lena's first hour to finding Tomas; a third run by the same player is 43% known text, and it was 70% before 806 |
 | this PR | SUN-NOTEBOOK-03 | the notebooks of 40 whole runs, read: everybody who was lost aboard is named (only the three who come late were), Tomas tells an answer from a broken promise, and there are 21 more entries, most of them for Tomas, Jiro and Vess |
 
 ## Open
