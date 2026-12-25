@@ -688,12 +688,6 @@ function restorePresentationImages() {
   }
 }
 
-// Boot: tone once → title (with Continue if save exists)
-whenPageReady(function bootScreens() {
-  if (hasAcknowledgedTone()) showTitleScreen();
-  else showScreen("tone");
-});
-
 // SUN-034-PLATE-PREFETCH-01: warm the next plate after choices render.
 // Read-only. Does not call onEnter, write state, or touch #scene-image.
 const warmedPlates = [];

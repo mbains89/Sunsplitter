@@ -605,3 +605,10 @@ function handleTitleChromeKeydown(event) {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", handleTitleChromeKeydown);
 })();
+
+// Boot: tone once → title (with Continue if save exists). It waits for this file, because painting the title closes the
+// New run dialogs above.
+whenPageReady(function bootScreens() {
+  if (hasAcknowledgedTone()) showTitleScreen();
+  else showScreen("tone");
+});
