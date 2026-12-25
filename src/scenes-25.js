@@ -4,38 +4,53 @@
 // The end of faction_split, for both of its tellings.
 function factionStanding() {
   const f = state.flags, shape = ideologyShape();
-  const say = (first, second) => toldAgain() ? second : first;
+  const say = inTelling;
   let t = "";
   // SUN-ENDINGS-01: what
   // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
   const standing = [];
   if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
   if (f.cascade_truth === "open") standing.push(say(`The cascade records are pinned up by the door. People read them with their backs to you.`,
-    `There's always somebody standing at the door with a cup, reading the cascade records. They step in front of the page when you go by.`));
+    `There's always somebody standing at the door with a cup, reading the cascade records. They step in front of the page when you go by.`,
+    `You'd had the cascade records put up on the wall, for anybody to read. Somebody has underlined a bit of them. It's a different bit every night.`));
   else if (f.cascade_truth === "sealed") standing.push(say(`Somebody asks when they'll be allowed to see the cascade records. You're the one who sealed them, so they're asking you.`,
-    `"What's in the cascade records?" says somebody. They say it every night, in the same voice, and then they wait for you to change the subject.`));
+    `"What's in the cascade records?" says somebody. They say it every night, in the same voice, and then they wait for you to change the subject.`,
+    `There's a gap on the shelf where the cascade records used to be, before you had them sealed. People stand their cups in the gap, and look at you.`));
   if (hasMark("conflict", "held")) standing.push(say(`You held the line when it came to a quarrel in the corridor. Nobody has quarreled there since. They wait until you've gone.`,
-    `There was a fight in the corridor once, and you wouldn't be moved. They have their fights in here now, and they stop when they hear you.`));
+    `There was a fight in the corridor once, and you wouldn't be moved. They have their fights in here now, and they stop when they hear you.`,
+    `People remember the time that you stood in the corridor and wouldn't give way. It worked very well. They've stopped telling you when they fall out.`));
   else if (hasMark("conflict", "backed")) {
     standing.push(say(`You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly.`,
-      `There was a fight in the corridor once, and you let them have it. They'll still make room for you on the bench.`) + (isAlive("elias") ? say(` Elias remembers it.`, ` Elias won't.`) : ``));
+      `There was a fight in the corridor once, and you let them have it. They'll still make room for you on the bench.`,
+      `People remember the time that you gave way in the corridor. One or two of them have been nice to you ever since. You'd rather that they stopped.`) + (isAlive("elias") ? say(` Elias remembers it.`, ` Elias won't.`, ` Elias isn't one of them.`) : ``));
   }
   if (f.elias_power === "high") {
     standing.push(isAlive("elias")
-      ? say(`Elias still has the keys that you gave him. He puts them on the table when he sits down.`, `You can hear Elias coming, because of the keys. You gave him those. By the time he's through the hatch, people have finished what they were saying.`)
-      : say(`Elias's keys are on the hook by the door. Nobody has picked them up, and nobody has broken one of his rules.`, `Somebody has hung Elias's keys up by the door. They all still wipe their feet.`));
+      ? say(`Elias still has the keys that you gave him. He puts them on the table when he sits down.`, `You can hear Elias coming, because of the keys. You gave him those. By the time he's through the hatch, people have finished what they were saying.`,
+        `Elias wears the keys that you gave him on a ring at his belt. He's the only one in the room who doesn't seem to hear them.`)
+      : say(`Elias's keys are on the hook by the door. Nobody has picked them up, and nobody has broken one of his rules.`, `Somebody has hung Elias's keys up by the door. They all still wipe their feet.`,
+        `The keys that you gave Elias are on a nail beside the stove. People hang their coats a bit further along, so as not to cover them.`));
   }
   if (f.file) { /* SUN-ELIAS-FILE-01: the whole ship has heard the file; the top of this screen says so */ }
   else if (f.past === "owned") {
     standing.push(isAlive("elias")
-      ? `You told Elias what you did to get here, to his face. He has never brought it up again. You've noticed him not bringing it up.`
-      : `You told Elias what you did to get here, to his face. There's nobody left who could use it.`);
+      ? say(`You told Elias what you did to get here, to his face. He has never brought it up again. You've noticed him not bringing it up.`,
+        `Elias has known what you did to get here ever since you told him. He passes you the salt the same way as he does for everybody.`,
+        `You'd told Elias what you did to get here. He looks up when you come in, and he looks down again. That's all that he's ever done about it.`)
+      : say(`You told Elias what you did to get here, to his face. There's nobody left who could use it.`,
+        `You'd told Elias what you did to get here. He never repeated it, and now he can't.`, `You'd told Elias what you did to get here, and it went with him.`));
   } else if (f.past === "deflected" || f.past === "denied") {
     standing.push(isAlive("elias")
-      ? `Elias still has your file, and he hasn't used it. Tonight he has brought it to supper.`
-      : `Your file is still on the ship somewhere. Elias was the only one who knew where.`);
+      ? say(`Elias still has your file, and he hasn't used it. Tonight he has brought it to supper.`,
+        `There's a folder under Elias's plate. It's your file. He's using it as a mat.`,
+        `Elias has your file with him. He hasn't opened it, and he has put it where you can see that he hasn't.`)
+      : say(`Your file is still on the ship somewhere. Elias was the only one who knew where.`,
+        `Nobody has come across the place where Elias kept your file. You still open drawers quite carefully.`,
+        `Elias had put your file away somewhere safe. He was good at that. You haven't found it.`));
   } else if (f.past === "threatened" && isAlive("elias")) {
-    standing.push(`Elias hasn't used your file. He hasn't forgotten what you said to him about it, either.`);
+    standing.push(say(`Elias hasn't used your file. He hasn't forgotten what you said to him about it, either.`,
+      `You'd told Elias what would happen to him if he ever used your file. He moves his chair back a bit when you sit down.`,
+      `Elias says good evening to you. He says it as if he were signing for something. He has done it that way since you threatened him about the file.`));
   }
   if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`When there's nobody else about, Elias answers you before you've finished. In here he waits.`);
   if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas moves up on the bench when you come in. He doesn't look round to see who it is.`);
@@ -45,21 +60,25 @@ function factionStanding() {
     standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
   }
   if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
-  if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : say(`Elias asks you before he does anything. He makes sure that everybody hears him ask.`, `"Permission to sit down, Commander," says Elias. He has been like that since you cut his powers. He says it quite pleasantly.`));
+  if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : say(`Elias asks you before he does anything. He makes sure that everybody hears him ask.`, `"Permission to sit down, Commander," says Elias. He has been like that since you cut his powers. He says it quite pleasantly.`, `Elias puts up his hand before he speaks. He has done it since the day that you cut his powers, and he keeps it up until you've nodded.`));
   if (f.mid_arc === shape) { /* same lean as above */ }
   else if (f.mid_arc === "future") standing.push(say(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`,
-    `"It was the drive and the vault you went to see to," somebody says, "when there was a choice." They've been saving it.`));
+    `"It was the drive and the vault you went to see to," somebody says, "when there was a choice." They've been saving it.`,
+    `"I noticed what got seen to, that time that we couldn't do it all," says somebody from the warm end. "It was the drive, and it was the vault." They're talking to their cup.`));
   else if (f.mid_arc === "living") standing.push(say(`The work that you chose, back in the middle, was all for the warm end of the ship. The people from the cold end still bring it up.`,
-    `"It was the ring you went to see to," somebody says, "when there was a choice." They've been saving it.`));
+    `"It was the ring you went to see to," somebody says, "when there was a choice." They've been saving it.`,
+    `"I noticed what got seen to, that time that we couldn't do it all," says somebody from the cold end. "It was the ring." They're talking to their cup.`));
   if (standing.length) t += `${standing.slice(0, 4).join("\n\n")}\n\n`;
   if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
   else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
   if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
   else if (state.supplies <= 8 && !closeSupper()) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
-  if (closeSupper()) return `${t}${toldAgain() ? `It has gone quiet, all the way along. They like each other, and they like you, and tomorrow they'll still want two different things. Somebody has to say so. They've all agreed that it's you.`
-    : `They've gone quiet, and they're looking at you. They'd do nearly anything for each other. It hasn't made them agree. They'd like you to say something now, while it's still a good evening.`}`;
-  t += toldAgain() ? `The talk has stopped, at both ends of the room, and both of the kettles are off. Whatever you say next, half of them are going to hear it wrong.`
-    : `They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`;
+  if (closeSupper()) return t + say(`They've gone quiet, and they're looking at you. They'd do nearly anything for each other. It hasn't made them agree. They'd like you to say something now, while it's still a good evening.`,
+    `It has gone quiet, all the way along. They like each other, and they like you, and tomorrow they'll still want two different things. Somebody has to say so. They've all agreed that it's you.`,
+    `They've run out of other things to talk about, and they've all turned round on the benches. Nobody's angry. They'd only like to know which of them you're going to have to say sorry to.`);
+  t += say(`They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`,
+    `The talk has stopped, at both ends of the room, and both of the kettles are off. Whatever you say next, half of them are going to hear it wrong.`,
+    `Somebody turns off the light over the stove, and after that there's nobody talking. They've each got an idea of what you ought to say. It isn't the same idea.`);
   return t.trimEnd();
 }
 
@@ -149,7 +168,8 @@ registerScenes({
     // each; the same facts are here, as things that somebody says or does.
     get text() {
       if (nearlyAlone()) return lastTableText(); // SUN-STORY-BIBLE-01
-      if (toldAgain()) return TOLD_AGAIN.faction_split(); // SUN-SECOND-TELLING-04
+      const told = toldOtherwise("faction_split"); // SUN-SECOND-TELLING-04, SUN-THIRD-RUN-03
+      if (told) return told;
       const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
       const near = closeSupper(); // SUN-SECOND-READING-01
       let t = near ? `One kettle isn't enough for all of you anymore, so there are two, one at each end. Everybody's at the same table. It's loud. Somebody is telling a story with a ladle.\n\n${voicesFor("future").length && voicesFor("living").length ? `It takes you a while to hear that there are two conversations.` : `It takes you a while to hear that it's one long conversation, and that nobody has mentioned the other side of it.`}\n\n`

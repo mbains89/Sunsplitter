@@ -20,7 +20,8 @@ registerScenes({
 
   sun_payoff: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.sun_payoff(); // SUN-SECOND-TELLING-03
+      const told = toldOtherwise("sun_payoff"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
+      if (told) return told;
       // SUN-FLAT-SCREENS-01: what the marks are used for, and who has brought the paint. Same three answers.
       let t = ``;
       if (isAlive("sela")) {
@@ -111,7 +112,8 @@ registerScenes({
       // debts were already collected then, so the preamble does not print twice.
       // SUN-ENDINGS-EARNED-01: back from the form. What the ship owes, the course and the spent window were read a minute ago.
       const formRead = !!state.flags.form && state.flags.patch !== "aborted";
-      if (toldAgain()) return TOLD_AGAIN.final_choice(); // SUN-LAST-ORDERS-01
+      const told = toldOtherwise("final_choice"); // SUN-LAST-ORDERS-01, SUN-THIRD-RUN-03
+      if (told) return told;
       if (formRead) {
         t += `The form is on the desk, with one line of it blank. ${!nearlyAlone() ? `Everybody has found something to do that's near enough to hear you.` : lastOneName() ? `${lastOneName()} has found something to do that's near enough to hear you.` : `There's nobody near enough to hear you.`}\n\n`;
       } else if (state.flags.patch !== "aborted") {

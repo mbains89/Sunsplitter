@@ -30,8 +30,6 @@ const SMALL_ANSWERS = {
     first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she stands there for a second longer, as if there ought to be another half.` },
     told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
     night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
-  // SUN-LAST-SUPPER-01: the list by the galley door, src/scenes-116.js. Read back at the supper, and answered by the last order.
-  where: { at: ["corridor", "offshift_open"], value: () => whereToListUp() ? "up" : "", lines: { get up() { return whereToList(); } } },
   // ── kept for one place ──
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
@@ -191,7 +189,10 @@ const SMALL_ANSWERS = {
     bare: `Tomas still calls everybody to supper at the usual time, and people still come. There's a jug of hot water in the middle of the table. "It was never only the food I was calling them for," he says.` } },
   doors: { who: ["elias"], at: ["course_open", "corridor"], value: smallHull, lines: {
     torn: `Elias has hung an air bottle and a patch kit on every third frame along the spine. "You're never more than nine meters from one," he says. "I paced it."`,
-    zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } }
+    zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } },
+  // SUN-LAST-SUPPER-01: the list by the galley door, src/scenes-116.js. Read back at the supper, and answered by the last order.
+  // Last in the table, so that it never takes the place of something that was said to somebody.
+  where: { at: ["corridor", "offshift_open"], value: () => whereToListUp() ? "up" : "", lines: { get up() { return whereToList(); } } }
 };
 const SMALL_FIRST = [["shelves", "supper"], ["plates", "doors"]];
 // One more question is answered in the ending: `room`, in buildShipAfterText.
@@ -240,7 +241,7 @@ function smallAnswersText(sceneId, raw, resumed) {
   const line = flags.said_now && smallLine(flags.said_now);
   if (!line || raw === ABSENT_CAST_TEXT) return raw;
   const paragraphs = String(raw).trimEnd().split("\n\n");
-  if (sceneId === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN].includes(paragraphs[0])) return [line.text, ...paragraphs.slice(1)].join("\n\n");
+  if (sceneId === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN, ...SPINE_RETURNS_THIRD].includes(paragraphs[0])) return [line.text, ...paragraphs.slice(1)].join("\n\n");
   const place = SMALL_ANSWERS[flags.said_now].place;
   if (!place) return [line.text, ...paragraphs].join("\n\n");
   let at = place === "end" ? paragraphs.length : paragraphs.length - 1;

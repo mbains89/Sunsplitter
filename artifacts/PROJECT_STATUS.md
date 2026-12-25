@@ -307,6 +307,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 802 | SUN-SEND-A-SHIP-02 | four notes from the play in WebKit: a damaged link is let go when a run starts, a full stop after a link is ignored, the crew answers follow the reader settings, and a name on the crew board opens on one tap each time |
 | 803 | SUN-FIRST-WINTER-01 | a run that lands plays on for forty days, in four scenes: what to build, what to call the place, the snow, and Noor; the Landfall ending is told from them (L-074, Manraj chose it 2026-12-25) |
 | 805 | SUN-NOTEBOOK-01 | After an ending, two of the living have left their notebooks on the galley table: whoever is closest to the Commander, and whoever trusts the Commander least. One can be read, and it tells the run as that person saw it. `src/notebooks.js`, flag `notebook`, decision call 281 |
+| 806 | SUN-THIRD-RUN-03 | a third telling for fifteen scenes of the second half of the story, from finding Jiro to the last order, and for the corridor that a run walks back through most; they are in src/third-telling.js |
 | this PR | SUN-LAST-SUPPER-01 | once Jiro has told everybody about the planet, the Commander's truth at the last supper is whose berth the Commander has (or, if that is out, a round of the table about where to go); a list by the galley door says where each of them would take the ship; somebody who asked for something else answers the last order. No screen is added and no ending moves |
 
 ## Open

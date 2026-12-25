@@ -19,7 +19,8 @@ registerScenes({
       if (act3ReckoningAllusionsOnEntry.sela) state.flags.prom_sela_alluded = true;
     },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act3_reckoning_pattern(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("act3_reckoning_pattern"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
+      if (told) return told;
       let t;
       if (isAlive("mira")) {
         // SUN-SECOND-RUN-01: the second repeating signal is heard through what was done with the first.
@@ -78,7 +79,8 @@ registerScenes({
     image: "images/observation_bridge.jpg",
     onEnter: () => {},
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act3_reckoning_heading(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
+      if (told) return told;
       let t = `The geometry is unforgiving. The blister rides a buckled spine section that can't be flown to twice — reaching it takes a correction burn, and the burn spends most of the propellant margin held back for orbital insertion at the end of everything. Arrival stops being a landing and becomes a threading problem.
 
 Worse: the heading has to be committed now, publicly, logged — before Jiro's hand-run data is in anyone's hands. ${state.flags.planet === "committed"

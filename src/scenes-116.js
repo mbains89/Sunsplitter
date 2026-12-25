@@ -96,7 +96,7 @@ const WHERE_ORDER = Object.keys(WHERE_TO);
 function whereToListUp() { return supperBriefed() && !!state.flags.vault_sacrifice && WHERE_ORDER.filter(isAlive).length >= 3; }
 function whereToList() {
   const put = ["jiro", "tomas", "amara", "elias", "lena", "vess", "sela", "mira"].filter(isAlive).map(who => WHERE_TO[who].put); // Elias's leans on Amara's
-  return `There's a list of suggestions by the galley door, for where the ship ought to go. ${put.join(" ")} There's a space left at the bottom, and a pen on a string.`;
+  return `There's a list by the galley door, for where the ship ought to go. ${put.join(" ")} There's a space at the bottom, and a pen on a string.`;
 }
 
 // final_choice: whoever is nearest to the Commander, of the people who asked for something else, answers the order. The one

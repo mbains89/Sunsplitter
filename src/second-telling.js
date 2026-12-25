@@ -1687,7 +1687,11 @@ She lines up the edge of the chart with the edge of the window. "It can't be und
   }
 };
 // The words for a scene that has more than one telling, or null when this run has the ones in the scene itself.
+// True in every third run, whichever of the two the run before was told.
+function toldThird() { return state.flags.round === "3"; }
+// One line that has a wording for each telling.
+function inTelling(first, second, third) { return toldThird() ? third : toldAgain() ? second : first; }
 function toldOtherwise(id) {
-  if (state.flags.round === "3" && TOLD_THIRD[id]) return TOLD_THIRD[id]();
+  if (toldThird() && TOLD_THIRD[id]) return TOLD_THIRD[id]();
   return toldAgain() ? TOLD_AGAIN[id]() : null;
 }

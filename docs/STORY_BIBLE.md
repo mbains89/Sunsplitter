@@ -235,7 +235,7 @@ gave him the order to seal. Lena: warm, anywhere. Vess: anywhere that answers a 
 
 ## 9. Rules that keep lines true
 
-1. **Two tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts. A new fact goes in both.
+1. **Two or three tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts, and one listed in `TOLD_THIRD` (there, and in `src/third-telling.js`) has a third, for every third run. A new fact goes in all of them.
 2. **Sela never shortens a word.** "I will not", always. Exceptions: her bluff at cards, words quoted back, and the adult scenes.
 3. **Lena** gives the verdict first. **Elias** gives short facts. **Mira** never says "probably" without a figure. **Tomas** speaks plainly and at more
    length, and has no sayings. **Amara** teases, and says "love". **Jiro** gives numbers and draws no conclusion. **Vess** talks like a log, and her joke comes half a beat late.
