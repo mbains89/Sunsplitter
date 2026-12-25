@@ -114,8 +114,8 @@ assert.ok(t.rourkeStopped.includes("Treatment stopped. By order.") && t.rourkeSt
 assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.includes("minute one"), "triage: tried branch missing");
 assert.ok(t.rourkeStayed.includes("Died with company") && t.rourkeStayed.includes("I don't chart the room"), "triage: stayed branch missing");
 assert.ok(t.rourkeNone.includes("getting itself a Commander") && !t.rourkeNone.includes("By order"), "triage: no-order branch wrong");
-assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("The seal holds. That's the account."), "seal: proper branch missing");
-assert.ok(t.sealWound.includes("Eaten.") && t.sealWound.includes("I don't hold it twice"), "seal: open-wound branch missing");
+assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("The seal holds. I've checked it twice today."), "seal: proper branch missing");
+assert.ok(t.sealWound.includes("Eaten.") && t.sealWound.includes("I don't have them twice"), "seal: open-wound branch missing");
 assert.ok(t.sealThin.includes("paid in halves") && t.sealThin.includes("Somebody eats the halves"), "seal: jury-rig branch missing");
 assert.ok(t.sealDeferred.includes("Somebody answered late") && !t.sealProper.includes("Somebody answered late"), "seal: deferred interrupt line gated wrong");
 assert.ok(t.burnStale.includes("The solution is archived") && t.burnStale.includes("I log where"), "burn: stale branch missing");

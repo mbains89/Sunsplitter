@@ -159,7 +159,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
 "Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden. I've got my hand on it. You'd be pulling half the weight, if you left me off. You'd have all the green, and nobody eating it."`;
       t += `\n\n${{
         elias: `Elias has stopped on the line. "Commander," he says, "he's serious."`,
-        mira: `"His figures are right," says Mira, on the line. She sounds furious about it. "I would like that not to be the only thing anybody says."`,
+        mira: `"His figures are right," says Mira, on the line. She sounds furious about it. "I'd like that not to be the only thing anybody says."`,
         sela: `"He is asking us to be sensible," says Sela, on the line. "I do not think that we should be."`
       }[rider] || `You're on the line, with one glove round it, and he's talking in your ear. He doesn't know how close you are.`}`;
       if (isAlive("lena")) t += `\n\n${rider ? `Lena puts her hand over the microphone.` : `Lena has cut across him, on the other channel.`} "Hungry people get very reasonable," she says. "It's a symptom. Don't argue with it."`;

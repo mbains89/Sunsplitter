@@ -22,7 +22,7 @@ const CUSTOMS_DECLARED = {
   amara: [`Amara goes back to the ship, and is gone for a while, and comes back dragging her mattress. It's full of earth. It's eleven kilos of her own front garden. She has been sleeping on it since the pad.`, `PROHIBITED. SOIL MAY NOT LEAVE EARTH`, `"Well," says Amara, "it has." She sits down on it.`],
   sela: [`Sela puts down one yellow crayon, worn to a stub. "I stole it from a school," she says. "I was seven. I have always meant to say."`, `UNDER THE LIMIT`],
   tomas: [`"One bottle of altar wine," says Tomas. There's nothing in his hands. "I drank it. The first night. I'd like it written down somewhere."`, `CONSUMED IN TRANSIT`],
-  jiro: [`Jiro puts down a library book. He squares it up to the edge of the table. "It is overdue," he says.`, `PLEASE RETURN PROMPTLY`]
+  jiro: [`Jiro puts down a library book. He squares it up to the edge of the table. "It's overdue," he says.`, `PLEASE RETURN PROMPTLY`]
 };
 const KNOCK_COUNT = ["no times", "once", "twice", "three times", "four times", "five times", "six times", "seven times", "eight times", "nine times", "ten times"];
 const knockAboard = () => Object.keys(crew).filter(isAlive).length + 1;
@@ -79,7 +79,7 @@ W LCOME, it says. PLE SE H VE YOUR B GS READY.
 
 You could just go round the barrier. There's nothing but space on both sides of it. All the same, you've stopped at the line.`;
       if (isAlive("elias")) t += `\n\n"Habit," says Elias. He has stopped at the line too, and got his papers out.`;
-      if (isAlive("jiro")) t += `\n\n"It is still a border," says Jiro. "Nobody has told it otherwise."`;
+      if (isAlive("jiro")) t += `\n\n"It's still a border," says Jiro. "Nobody has told it otherwise."`;
       t += `\n\nThere are two doors. One has a green lamp over it, and it says NOTHING TO DECLARE. The other one is red.`;
       return t;
     },
@@ -126,7 +126,7 @@ It's an old form. It was meant for a child of nine or so, being put on a shuttle
 At the bottom it says: "I am the responsible adult. I will meet the above at the other end, and see them home." There is a line to sign on.`;
       if (isAlive("lena")) t += `\n\nLena reads it over your shoulder. "They were never on anybody's list as children," she says. "Not even mine. I've had them down as a percentage."`;
       if (state.flags.vault_sacrifice === "living") t += `\n\nThere are fewer of them now than it says on the manifest. You were the one who decided that. The sign doesn't know, and it isn't asking.`;
-      if (isAlive("mira")) t += `\n\n"There is another box," says Mira. "If they are goods, and not people, nobody has to meet them. It gives back the duty, too." She says it to the table. "I read all of it. I always read all of it."`;
+      if (isAlive("mira")) t += `\n\n"There's another box," says Mira. "If they're goods, and not people, nobody has to meet them. It gives back the duty, too." She says it to the table. "I read all of it. I always read all of it."`;
       else t += `\n\nThere's a smaller box underneath, for goods. Goods don't have to be met by anyone. You'd even get the duty back.`;
       return t;
     },

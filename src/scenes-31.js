@@ -23,8 +23,8 @@ She does not soften the prognosis. She softens nothing. The offer is presence â€
       if (!isAlive("lena")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Sit down. Cross the line without pity.", next: "romance_lena_sex", affinity: { lena: 10 }, trust: { lena: 6 } },
-        { text: "Sit with her. No further.", next: "intimacy_window", affinity: { lena: 8 }, trust: { lena: 6 }, mark: { lena: "held_only" } },
-        { text: "Leave before this becomes something you cannot schedule.", next: "intimacy_window", mark: { lena: "declined" } }
+        { text: "Sit with her. No further.", next: "intimacy_window", affinity: { lena: 8 }, trust: { lena: 6 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `You sit. She goes on putting things in the cabinet, and when there's nothing left to put in it, she sits down as well. "Ten minutes," says Lena. It's longer than that.` }] },
+        { text: "Leave before this becomes something you cannot schedule.", next: "intimacy_window", mark: { lena: "declined" }, reply: [{ who: "lena", text: `Lena doesn't look round. When you're at the hatch, she says, "You could have sent a note."` }] }
       ];
     }
   },

@@ -48,7 +48,7 @@ There is a number painted on the side, as tall as a person. It says 22, and it h
 They are the beds. Every time the number changed, somebody put on a suit and went out with a pot of red paint, so that whoever came would know how many stretchers to bring.
 
 The last number is a 1. That is crossed out too. Beneath it, in the same paint and the same neat hand, it says: WARD CLOSED. PLEASE KNOCK.`;
-      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That is one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
+      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That's one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
       else t += `\n\nIt is the same hand all the way down. That is one person doing that.`;
       return t;
     },
@@ -124,9 +124,9 @@ The locker is more than half full.`;
       let t = `On the scope it looks like a mistake. It has your own hull number on it.
 
 Close up, the last digit is different. That's all that is. It's the cargo section of a ship, sheared off clean at both ends, and it has your gray paint and your yellow stripe. It has the same dent beside the loading door that yours has. That isn't a dent, then. It must be how they were made.`;
-      if (isAlive("mira")) t += `\n\n"There were two cradles at the yard," Mira says. "I was told the other one was for tooling." She looks at it for some time. "It has my welds. I did not do those."`;
+      if (isAlive("mira")) t += `\n\n"There were two cradles at the yard," Mira says. "I was told the other one was for tooling." She looks at it for some time. "It has my welds. I didn't do those."`;
       else t += `\n\nThere was a second cradle at the yard. Everyone who asked was told that it was for tooling.`;
-      if (isAlive("jiro")) t += `\n\n"The arm has fuel for one lift," says Jiro. "One crate, there and back. I have checked it twice, because I know you will ask."`;
+      if (isAlive("jiro")) t += `\n\n"The arm has fuel for one lift," says Jiro. "One crate, there and back. I've checked it twice, because I know you'll ask."`;
       else t += `\n\nThe loading arm has fuel for one lift. One crate, there and back.`;
       return t;
     },

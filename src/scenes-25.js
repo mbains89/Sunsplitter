@@ -1,6 +1,66 @@
 // Sunsplitter — scenes-25.js
 // 0.29 Cascade Allusive: Elias post-crisis seal + faction_split
 // Strict scene shape only: text | choices | onEnter | image
+// The end of faction_split, for both of its tellings.
+function factionStanding() {
+  const f = state.flags, shape = ideologyShape();
+  const say = (first, second) => toldAgain() ? second : first;
+  let t = "";
+  // SUN-ENDINGS-01: this screen is followed at once by the stock-taking in reckon_summary, so what
+  // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
+  const standing = [];
+  if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
+  if (f.cascade_truth === "open") standing.push(say(`The cascade records are pinned up by the door. People read them with their backs to you.`,
+    `There's always somebody standing at the door with a cup, reading the cascade records. They step in front of the page when you go by.`));
+  else if (f.cascade_truth === "sealed") standing.push(say(`Somebody asks when they'll be allowed to see the cascade records. You're the one who sealed them, so they're asking you.`,
+    `"What's in the cascade records?" says somebody. They say it every night, in the same voice, and then they wait for you to change the subject.`));
+  if (hasMark("conflict", "held")) standing.push(say(`You held the line when it came to a quarrel in the corridor. Nobody has quarreled there since. They wait until you've gone.`,
+    `There was a fight in the corridor once, and you wouldn't be moved. They have their fights in here now, and they stop when they hear you.`));
+  else if (hasMark("conflict", "backed")) {
+    standing.push(say(`You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly.`,
+      `There was a fight in the corridor once, and you let them have it. They'll still make room for you on the bench.`) + (isAlive("elias") ? say(` Elias remembers it.`, ` Elias won't.`) : ``));
+  }
+  if (f.elias_power === "high") {
+    standing.push(isAlive("elias")
+      ? say(`Elias still has the keys that you gave him. He puts them on the table when he sits down.`, `You can hear Elias coming, because of the keys. You gave him those. By the time he's through the hatch, people have finished what they were saying.`)
+      : say(`Elias's keys are on the hook by the door. Nobody has picked them up, and nobody has broken one of his rules.`, `Somebody has hung Elias's keys up by the door. They all still wipe their feet.`));
+  }
+  if (f.file) { /* SUN-ELIAS-FILE-01: the whole ship has heard the file; the top of this screen says so */ }
+  else if (f.past === "owned") {
+    standing.push(isAlive("elias")
+      ? `You told Elias what you did to get here, to his face. He has never brought it up again. You've noticed him not bringing it up.`
+      : `You told Elias what you did to get here, to his face. There's nobody left who could use it.`);
+  } else if (f.past === "deflected" || f.past === "denied") {
+    standing.push(isAlive("elias")
+      ? `Elias still has your file, and he hasn't used it. Tonight he has brought it to supper.`
+      : `Your file is still on the ship somewhere. Elias was the only one who knew where.`);
+  } else if (f.past === "threatened" && isAlive("elias")) {
+    standing.push(`Elias hasn't used your file. He hasn't forgotten what you said to him about it, either.`);
+  }
+  if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`When there's nobody else about, Elias answers you before you've finished. In here he waits.`);
+  if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas moves up on the bench when you come in. He doesn't look round to see who it is.`);
+  if (hasMark("jiro", "bonded") && isAlive("jiro")) standing.push(`Jiro's reports have begun to say good morning.`);
+  // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending, not here and at final_choice too.
+  if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
+    standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
+  }
+  if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
+  if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : say(`Elias asks you before he does anything. He makes sure that everybody hears him ask.`, `"Permission to sit down, Commander," says Elias. He has been like that since you cut his powers. He says it quite pleasantly.`));
+  if (f.mid_arc === shape) { /* same lean as above */ }
+  else if (f.mid_arc === "future") standing.push(say(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`,
+    `"It was the drive and the vault you went to see to," somebody says, "when there was a choice." They've been saving it.`));
+  else if (f.mid_arc === "living") standing.push(say(`The work that you chose, back in the middle, was all for the warm end of the ship. The people from the cold end still bring it up.`,
+    `"It was the ring you went to see to," somebody says, "when there was a choice." They've been saving it.`));
+  if (standing.length) t += `${standing.slice(0, 4).join("\n\n")}\n\n`;
+  if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
+  else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
+  if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
+  else if (state.supplies <= 8) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
+  t += toldAgain() ? `The talk has stopped, at both ends of the room, and both of the kettles are off. Whatever you say next, half of them are going to hear it wrong.`
+    : `They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`;
+  return t.trimEnd();
+}
+
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════
@@ -23,7 +83,7 @@ registerScenes({
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
-      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That is the whole report."`;
+      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`;
     },
     choices: [
       { text: "Whose order was it?", next: "aftermath_seal_order", alive: "elias" },
@@ -41,7 +101,7 @@ registerScenes({
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"The seal held. That is what I am for."\n\nHe moves to the next seal that does not need him.`,
+    text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
     choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
   },
 
@@ -63,6 +123,7 @@ registerScenes({
     // SUN-LAST-TABLE-01: told as one supper at two tables. It used to be a list of what the run had recorded, a line for
     // each; the same facts are here, as things that somebody says or does.
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.faction_split(); // SUN-SECOND-TELLING-04
       const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
       let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
         : `There are two kettles in the galley now. Nobody decided it.\n\n`;
@@ -136,58 +197,10 @@ registerScenes({
         t += f.ring === "carried" ? `The lower ring has been open since the night that you went in. People still walk the long way round.\n\n` : `The lower ring is still shut. Nobody has asked you to open it.\n\n`;
       }
       if (isAlive("elias")) t += f.file ? `Elias checks the seals at the same hours as before.\n\n` : `Elias has started to keep a list. He doesn't say what it's a list of.\n\n`;
-      // SUN-ENDINGS-01: this screen is followed at once by the stock-taking in reckon_summary, so what
-      // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
-      const standing = [];
-      if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
-      if (f.cascade_truth === "open") standing.push(`The cascade records are pinned up by the door. People read them with their backs to you.`);
-      else if (f.cascade_truth === "sealed") standing.push(`Somebody asks when they'll be allowed to see the cascade records. You're the one who sealed them, so they're asking you.`);
-      if (hasMark("conflict", "held")) standing.push(`You held the line when it came to a quarrel in the corridor. Nobody has quarreled there since. They wait until you've gone.`);
-      else if (hasMark("conflict", "backed")) {
-        standing.push(isAlive("elias")
-          ? `You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly. Elias remembers it.`
-          : `You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly.`);
-      }
-      if (f.elias_power === "high") {
-        standing.push(isAlive("elias")
-          ? `Elias still has the keys that you gave him. He puts them on the table when he sits down.`
-          : `Elias's keys are on the hook by the door. Nobody has picked them up, and nobody has broken one of his rules.`);
-      }
-      if (f.file) { /* SUN-ELIAS-FILE-01: the whole ship has heard the file; the top of this screen says so */ }
-      else if (f.past === "owned") {
-        standing.push(isAlive("elias")
-          ? `You told Elias what you did to get here, to his face. He has never brought it up again. You've noticed him not bringing it up.`
-          : `You told Elias what you did to get here, to his face. There's nobody left who could use it.`);
-      } else if (f.past === "deflected" || f.past === "denied") {
-        standing.push(isAlive("elias")
-          ? `Elias still has your file, and he hasn't used it. Tonight he has brought it to supper.`
-          : `Your file is still on the ship somewhere. Elias was the only one who knew where.`);
-      } else if (f.past === "threatened" && isAlive("elias")) {
-        standing.push(`Elias hasn't used your file. He hasn't forgotten what you said to him about it, either.`);
-      }
-      if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`When there's nobody else about, Elias answers you before you've finished. In here he waits.`);
-      if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas moves up on the bench when you come in. He doesn't look round to see who it is.`);
-      if (hasMark("jiro", "bonded") && isAlive("jiro")) standing.push(`Jiro's reports have begun to say good morning.`);
-      // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending, not here and at final_choice too.
-      if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
-        standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
-      }
-      if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
-      if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : `Elias asks you before he does anything. He makes sure that everybody hears him ask.`);
-      if (f.mid_arc === shape) { /* same lean as above */ }
-      else if (f.mid_arc === "future") standing.push(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`);
-      else if (f.mid_arc === "living") standing.push(`The work that you chose, back in the middle, was all for the warm end of the ship. The people from the cold end still bring it up.`);
-      if (standing.length) t += `${standing.slice(0, 4).join("\n\n")}\n\n`;
-      if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
-      else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
-      if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
-      else if (state.supplies <= 8) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
-      t += `They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`;
-
-      return t.trimEnd();
+      return t + factionStanding();
     },
     choices: [
-      { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "A crowd is a threat, Commander," he says. "Even this one."` }] },
+      { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "Even this one's a crowd, Commander," he says. "Sit near the hatch."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
       // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.
       { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal: if it comes to it again, it will be whoever is at this table. You say that it isn't up for a vote. A few people put down their forks.`, { who: "jiro", text: `"Then I'd like it minuted how many aren't at the table," says Jiro. He knows the number. He says it, and then he passes the salt.` }, { who: "elias", text: `"Then say what we're carrying them for, Commander," says Elias. He waits for a moment, in case you know.` }] },

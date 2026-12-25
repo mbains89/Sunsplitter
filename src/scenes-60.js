@@ -87,6 +87,7 @@ registerScenes({
     image: "images/bond_jiro_close.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04
       if (state.flags.book_pin) return `Jiro is still in the hatchway. The page is pinned again. Neither of you is going to discuss it.\n\nThe slate is still in your hand, with your rank across the top and two lines open at the bottom.`;
       let t = `The galley heater has been rattling for a week. You reach behind it to find out why, and what comes out is a slate.\n\nAcross the top, in capitals, it says THE COMMANDER. Under that is a list of orders. Beside each order there are odds.\n\n`;
       t += `"Ah," says Jiro, from the hatch. He doesn't come in and he doesn't leave. "I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace."\n\n`;
@@ -137,7 +138,7 @@ registerScenes({
     get choices() {
       const opts = [{ text: "Fold it. Pin it. Say nothing, ever.", next: "book_slate" }];
       if (ROMANCEABLE.some(who => state.romance[who] && isAlive(who))) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
-        reply: [{ who: "jiro", text: `Jiro looks at the correction for some time. "That will move the market," he says.` }] });
+        reply: [{ who: "jiro", text: `Jiro looks at the correction for some time. "That'll move the market," he says.` }] });
       return opts;
     }
   },

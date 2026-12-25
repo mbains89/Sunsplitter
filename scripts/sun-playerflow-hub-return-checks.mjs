@@ -306,6 +306,27 @@ assert.deepEqual(sweep.lineTwice, [], "a return line must not come round twice i
 assert.deepEqual(sweep.sameLineTwice, [], "two returns in a row must not print the same line");
 assert.ok(sweep.returns > 0, "seeded play never returned to the hub");
 
+// SUN-SPINE-LINES-01: a run told the second way walks the same corridor in other words, under the same rules.
+const again = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+  resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.flags.vault_sacrifice = "living";
+  const visits = telling => {
+    state.flags.telling = telling; for (const key of SPENT) delete state.flags[key];
+    return SPENT.map(key => { const now = scenes.act3_spine_next.text(); state.flags[key] = true; return now; });
+  };
+  const late = telling => { state.flags.telling = telling; state.flags.spine_late = "open"; for (const key of SPENT) delete state.flags[key];
+    return SPENT.slice(0, 6).map(key => { const now = scenes.spine_late.text(); state.flags[key] = true; return now; }); };
+  const lone = () => { state.recovered = {}; return visits("b")[0]; };
+  return { lists: [SPINE_RETURNS, SPINE_RETURNS_AGAIN, LATE_RETURNS, LATE_RETURNS_AGAIN], visits: ["a", "b"].map(visits), late: ["a", "b"].map(late), lone: lone() };
+})())`.replaceAll("SPENT", '["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix"]')));
+const [usual, second, late, lateSecond] = again.lists;
+assert.equal(second.length, usual.length); assert.equal(lateSecond.length, late.length);
+assert.equal(new Set(again.lists.flat()).size, usual.length * 2 + late.length * 2, "a corridor line is used twice");
+for (const line of [...second, ...lateSecond]) for (const name of CREW_NAMES) assert.ok(!line.includes(name), `a return line must name no one (${name}): ${line}`);
+const said = text => text.split(/(?<=[.!?])\s+/);
+for (const [a, b] of [again.visits, again.late]) assert.deepEqual(b.flatMap(said).filter(line => a.flatMap(said).includes(line)), [], "the two walks share a line");
+for (const name of ["Tomas", "Jiro", "Vess"]) assert.ok(!again.lone.includes(name));
+assert.ok(!again.lone.includes("Two men"), "nobody is back yet");
+
 console.log(`PASS sun-playerflow-hub-return: paragraph on first visit, return line after, allusion kept; ` +
   `choices equal less spent offers; pre-hub keys stay first; text pure; ` +
   `${sweep.runs} seeded runs, ${sweep.visits} hub visits, ${sweep.returns} returns, ${sweep.repeats} repeats, ` +

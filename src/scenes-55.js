@@ -16,8 +16,8 @@ registerScenes({
       t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
       // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
-      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. That was the order. This is the receipt."`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. That was the order. This is the receipt."`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. I put the lights out for you. It's warm anyway."`;
       return t;
     },
     choices: [
@@ -167,7 +167,7 @@ registerScenes({
     text: () => {
       let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key. She closes her hand round it and waits until it is as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
-      t += `"No unilateral triage after this," she says. "If the future is to be spent, it is spent with both names on the order."\n\n`;
+      t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
       if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
       t += `Command retains power. It no longer owns the vault alone.`;

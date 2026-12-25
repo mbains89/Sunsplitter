@@ -19,7 +19,7 @@
 const MIRROR_WINDOWS = {
   lena: `Lena's is the medbay, and the lamp in it is on. "I look busy," she says.`,
   elias: `Elias finds every hatch before he finds a window.`,
-  mira: `Mira is looking at the drive bell. "She's not straight," says Mira. "I have known it for months. It's quite another thing to see it."`,
+  mira: `Mira is looking at the drive bell. "She's not straight," says Mira. "I've known it for months. It's quite another thing to see it."`,
   amara: `Amara's is a long green smear low down on the side. "Would you look at that," she says. "We're growing."`,
   sela: `Sela can see one of her circles, through the glass of the second gallery. It's very small, and it's the only yellow thing there is.`,
   tomas: `Tomas has found the galley. Somebody has left a cloth hanging out of a drawer. "I'll be told about that," he says.`,
@@ -72,7 +72,7 @@ registerScenes({
 There's a dish on it, and three thin legs that were never for standing on. It has a gold plate bolted to one side. You all know what it is. It was on the wall in every school. It's the first one. People made it and sent it up a hundred and thirty years ago, to see what was out here, and it never came back, because it was never meant to.
 
 It's still talking. That's what you've been picking up. It is saying one thing, very quietly, over and over.`;
-      if (isAlive("jiro")) t += `\n\n"We are overtaking it," says Jiro. He has gone pink. "I had a poster."`;
+      if (isAlive("jiro")) t += `\n\n"We're overtaking it," says Jiro. He has gone pink. "I had a poster."`;
       else t += `\n\nYou're overtaking it. Nobody seems to think that it's very polite.`;
       if (isAlive("mira")) t += `\n\nMira has come up close to it with her hands behind her back, so as not to touch. "They used real screws," she says.`;
       return t;
@@ -179,7 +179,7 @@ There is an enormous amount of nothing all round it. You had known that. You had
         { text: "Turn on every light we've got. Every window.", next: "course_back", effects: { supplies: -2, cohesion: 8 }, flag: { mirror: "lit" }, lean: { living: 1 }, affinity: { sela: 4, amara: 3 },
           reply: [`People run. You can hear them going down the corridors, hitting switches with the flat of the hand. For four seconds it's only a wreck with its lights on inside. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, `Nobody says anything for a while. "That's us," says somebody at last.`] },
         { text: "Look at the hull. Draw every mark on it, while we can see them all.", next: "course_back", effects: { integrity: 7 }, flag: { mirror: "hull" }, trust: { mira: 6, elias: 3 },
-          reply: isAlive("mira") ? [`It takes six hours. Nobody has ever been able to look at all of it at once.`, { who: "mira", text: `"There," says Mira, with her finger on a place that has been making a noise since the breach. "And there. That is the same noise. That is one noise." She's almost singing.` }]
+          reply: isAlive("mira") ? [`It takes six hours. Nobody has ever been able to look at all of it at once.`, { who: "mira", text: `"There," says Mira, with her finger on a place that has been making a noise since the breach. "And there. That's the same noise. That's one noise." She's almost singing.` }]
             : [`It takes six hours. Nobody has ever been able to look at all of it at once. There are two places that have been making a noise since the breach, and from here you can see that they're the same crack.`] },
         { text: "Turn the mirror round to face home. Then go.", next: "course_back", effects: { cohesion: 5 }, flag: { mirror: "home" }, trust: { jiro: 3, tomas: 3, lena: 3 },
           reply: [`It only wants a push at one corner. It swings as slowly as a gate. Your own ship slides off the edge of it, and then there's a long stretch of dark, and then something very bright that makes everybody cover their eyes.`, `If anyone's there, they've got an extra star tonight. If there's nobody, it's there anyway.`] }

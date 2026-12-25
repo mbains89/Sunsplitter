@@ -89,7 +89,7 @@ registerScenes({
 For a while there is only the sound of the fans. Then people start to come up to the bridge. Nobody has called them.\n\n`;
       t += isAlive("jiro") ? `"I have the heading," Jiro says. "I've had it since the blister. I run it every night, after the real one, and I don't log it." He puts it on the board. "First she has to stop. Then she has to fall. It's longer back than it was out, and I can't give you a date that I'd sign."\n\n`
         : `The heading isn't hard. It's the one you came out on, read backwards. First she has to stop, and then she has to fall. It's longer back than it was out, and there is nobody aboard who could sign you a date.\n\n`;
-      if (isAlive("mira")) t += `"The drive has one burn in it that is long enough to stop us," says Mira. "One. I want everyone to have heard me say the number."\n\n`;
+      if (isAlive("mira")) t += `"The drive has one burn in it that's long enough to stop us," says Mira. "One. I want everyone to have heard me say the number."\n\n`;
       if (isAlive("lena")) t += `"It's longer than I've got, probably," Lena says. She says it to the whole room, in the voice that she uses for other people's results. "That isn't a vote. I just don't want anybody to find it out by doing the sum. I'd still like to be pointed at it."\n\n`;
       if (isAlive("tomas")) t += `"There might be soil," says Tomas. "There might not. I've planted on worse odds than that. So has everybody who ever planted."\n\n`;
       if (isAlive("amara")) t += `"There's a whole hydroponics cohort that never left the pad," Amara says. "I've had their trays for company all this time. If there's one of them sat there yet with a bag, I'd like to say sorry about the wait."\n\n`;
