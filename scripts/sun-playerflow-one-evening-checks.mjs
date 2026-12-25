@@ -27,7 +27,7 @@ for (let seed = 1; seed <= 60; seed++) {
     board.children = []; showScene("wake");
     const evenings = [], hub = []; let tonight = null, steps = 0, stuck = "";
     for (; steps < 500 && document.getElementById("ending-title").textContent === ""; steps++) {
-      const scene = scenes[state.scene], list = typeof scene.choices === "function" ? scene.choices() : scene.choices;
+      const scene = scenes[state.scene], list = orderedChoices(state.scene, typeof scene.choices === "function" ? scene.choices() : scene.choices); // as the buttons are (SUN-BUTTON-ORDER-01)
       const buttons = gameplayChoiceButtons();
       if (!buttons.some(b => !b.disabled)) { stuck = state.scene; break; }
       if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: false });
