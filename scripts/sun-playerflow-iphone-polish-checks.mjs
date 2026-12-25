@@ -62,11 +62,18 @@ for (const engine of ["chromium", "webkit"]) {
       await page.tap("#btn-begin");
       const form = await page.evaluate(() => {
         const main = document.getElementById("main").getBoundingClientRect();
-        return { top: document.getElementById("commander-create-title").getBoundingClientRect().top - main.top,
-          small: [...document.querySelectorAll("#commander-create select, #commander-seal-group label")].filter(el => el.getBoundingClientRect().height < 44).length };
+        // SUN-NEW-PLAYER-01: a first run is not offered the harder starts or the choice of ship. They are measured all the same.
+        const later = ["commander-terms", "commander-ship"].map(id => document.getElementById(id).closest("label"));
+        const first = later.every(label => label.getBoundingClientRect().height === 0);
+        for (const label of later) label.classList.remove("hidden");
+        return { first, top: document.getElementById("commander-create-title").getBoundingClientRect().top - main.top,
+          small: [...document.querySelectorAll("#commander-create select, #commander-seal-group label")].filter(el => el.getBoundingClientRect().height < 44).length,
+          own: [...document.querySelectorAll("#commander-create select")].filter(el => getComputedStyle(el).appearance !== "none").length };
       });
       assert.ok(form.top >= 0 && form.top < 160, `${at}: the Commander form did not open at its top (${form.top})`);
+      assert.ok(form.first, `${at}: a first run is asked for terms and a ship`);
       assert.equal(form.small, 0, `${at}: a field in the Commander form is under 44px`);
+      assert.equal(form.own, 0, `${at}: a list in the Commander form is left to the engine to paint, which can be pale text on white`);
       await page.tap("#commander-create-ok");
       await page.tap("#cinematic-skip");
 
@@ -78,20 +85,28 @@ for (const engine of ["chromium", "webkit"]) {
         const edge = document.getElementById("main").getBoundingClientRect();
         const last = [...document.querySelectorAll("#story .scene-text > p")].pop().getBoundingClientRect();
         const choices = gameplayChoiceButtons().map(b => b.getBoundingClientRect());
-        return { fits: choices.filter(b => b.bottom - last.top <= edge.height).length, shown: choices.filter(b => b.bottom <= edge.bottom + 2).length,
-          half: choices.filter(b => b.top + b.height / 2 <= edge.bottom).length, all: choices.length, cue: !document.getElementById("choices-more").classList.contains("hidden") };
+        const all = choices.every(b => b.bottom - last.top <= edge.height), room = edge.height - (all ? 0 : choicesCueRoom());
+        return { fits: choices.filter(b => b.bottom - last.top <= room).length, shown: choices.filter(b => b.bottom <= edge.bottom + 2).length,
+          below: choicesBelow().below, all: choices.length, cue: !document.getElementById("choices-more").classList.contains("hidden") };
       });
       assert.ok(seen.shown >= seen.fits && seen.shown >= 1, `${at}: ${seen.shown} of the ${seen.fits} choices that fit are on screen`);
-      assert.equal(seen.cue, seen.half > 0 && seen.half < seen.all, `${at}: the cue for choices below is wrong (${seen.shown} of ${seen.all} shown)`);
+      assert.equal(seen.cue, seen.below > 0 && seen.below < seen.all, `${at}: the cue for choices below is wrong (${seen.shown} of ${seen.all} shown)`);
 
       // Text that arrives whole: no cue over it while the choices are all below. With one choice in, the cue counts
       // the other two and brings them in.
       await page.evaluate(() => { document.getElementById("main").scrollTop = 0; });
       await page.waitForTimeout(400);
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
-      await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom; });
+      await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
       await page.waitForFunction(() => !document.getElementById("choices-more").classList.contains("hidden"));
       assert.equal(await page.textContent("#choices-more-btn"), "2 more below", `${at}: the cue does not count the choices`);
+      // SUN-IPHONE-POLISH-02: it is a bar the width of the choices, so it never sits on part of a line of one.
+      const bar = await page.evaluate(() => {
+        const cue = document.getElementById("choices-more-btn").getBoundingClientRect(), edge = document.getElementById("main").getBoundingClientRect().bottom;
+        const shown = gameplayChoiceButtons().map(b => b.getBoundingClientRect()).filter(b => b.top + b.height / 2 <= edge - choicesCueRoom());
+        return { side: Math.max(...shown.map(b => Math.max(cue.left - b.left, b.right - cue.right))), foot: Math.abs(cue.bottom - edge), height: cue.height - choicesCueRoom(), over: Math.max(...shown.map(b => b.bottom - cue.top)) };
+      });
+      assert.ok(bar.side <= 1 && bar.foot <= 1 && Math.abs(bar.height) <= 1 && bar.over <= 1, `${at}: the cue covers part of a choice (${JSON.stringify(bar)})`);
       for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(700); }
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue never brought the last choice in`);
 
