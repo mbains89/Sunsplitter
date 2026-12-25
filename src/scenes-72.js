@@ -44,7 +44,7 @@ registerScenes({
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I would not go to sleep in there."`
+      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`
         : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 

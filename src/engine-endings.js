@@ -608,7 +608,7 @@ const BEFORE_LAST_ORDER = {
   mira: `Mira gets to you before you give the order. "I can give you load figures for every order on that board," she says. "I can't give you one for after. I want there to be an after. That's not a finding. I'm just telling you."`,
   tomas: `Tomas gets to you before you give the order, with a bowl. "Eat," he says. "Then decide. Nobody ever chose well for other people on an empty stomach." He stays until the bowl is empty, and he does not ask what you will say.`,
   amara: `Amara gets to you before you give the order. "You'll pick, and some of us will hate it, and the beans will still want water," she says. "Don't choose so they'll love you. Choose so you can look at them."`,
-  jiro: `Jiro gets to you before you give the order. "I have a fix, an error bar, and no opinion," he says. He does not leave. "Correction. I have one. You have been awake for thirty-one hours. Decide, and then go to sleep."`,
+  jiro: `Jiro gets to you before you give the order. "I have a fix, an error bar, and no opinion," he says. He does not leave. "Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep."`,
   sela: `Sela gets to you before you give the order. "When it is done, come and sit with me at yellow," she says. "You do not have to tell me why you chose it. I will ask only whether you have eaten."`,
   vess: `Vess gets to you before you give the order. "When you've decided, tell me before you log it," she says. A half beat. "I've had enough last orders arrive as text."`
 };

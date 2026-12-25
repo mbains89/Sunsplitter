@@ -83,7 +83,7 @@ registerScenes({
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
-      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That is the whole report."`;
+      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`;
     },
     choices: [
       { text: "Whose order was it?", next: "aftermath_seal_order", alive: "elias" },
@@ -101,7 +101,7 @@ registerScenes({
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"The seal held. That is what I am for."\n\nHe moves to the next seal that does not need him.`,
+    text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
     choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
   },
 
@@ -200,7 +200,7 @@ registerScenes({
       return t + factionStanding();
     },
     choices: [
-      { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "A crowd is a threat, Commander," he says. "Even this one."` }] },
+      { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "Even this one's a crowd, Commander," he says. "Sit near the hatch."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
       // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.
       { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal: if it comes to it again, it will be whoever is at this table. You say that it isn't up for a vote. A few people put down their forks.`, { who: "jiro", text: `"Then I'd like it minuted how many aren't at the table," says Jiro. He knows the number. He says it, and then he passes the salt.` }, { who: "elias", text: `"Then say what we're carrying them for, Commander," says Elias. He waits for a moment, in case you know.` }] },

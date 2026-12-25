@@ -108,7 +108,7 @@ The pen has been chewed.`;
   left_crate: {
     image: "images/debris_field_3.jpg",
     text: () => {
-      let t = `Something small has been catching up with you for five weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It is on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
+      let t = `Something small has been catching up with you for five weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
 
 It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. A person could have shoved it out of a hatch by hand, if they had thought about which way the hatch was facing, and waited for the moment, before the annex began to tumble.
 
@@ -144,14 +144,14 @@ ${mira ? `"I went to find out when it started," says Mira. "It started when you 
 
 It has kept a list. The ring refused every correction that came in from the blister, and it saved every one that it refused, with the time. There are a hundred and twenty-eight of them. They're in fours.
 
-${mira ? `"They were right," Mira says. "I have checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she will come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
+${mira ? `"They were right," Mira says. "I've checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she'll come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
       return `At the top of the sixth hour, the ring moves. Four, a pause, four.
 
 It hasn't done that since the fifth day after you left him there. All along the row people sit up in their bunks. By the time you have your boots on, there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it.
 
 It isn't him.
 
-${mira ? `"It is the autopilot," says Mira. "It watched him do it for twenty-three days. It has decided that this is how a ship is flown." She checks the plot. She checks it again. "It is not a bad pupil. It's inside a fifth of a degree."` : `It is the autopilot. It watched him do it for twenty-three days, and it has decided that this is how a ship is flown. It isn't as good as he was. It's better than you are.`}
+${mira ? `"It's the autopilot," says Mira. "It watched him do it for twenty-three days. It's decided that this is how a ship is flown." She checks the plot. She checks it again. "It isn't a bad pupil. It's inside a fifth of a degree."` : `It is the autopilot. It watched him do it for twenty-three days, and it has decided that this is how a ship is flown. It isn't as good as he was. It's better than you are.`}
 
 It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," says Sela. "I did not know that they could. I do not know if I am pleased."` : ``}`;
     },
@@ -325,7 +325,7 @@ You picked it, so you sleep in it. The first night there's ice on the inside of 
 
 On the third night there's somebody in the next bunk.`;
       const feet = {
-        mira: `It's Mira. "Two bodies in a closed row raise it by three degrees," she says, with her eyes shut. "I am here as a heater."`,
+        mira: `It's Mira. "Two bodies in a closed row raise it by three degrees," she says, with her eyes shut. "I'm here as a heater."`,
         amara: `It's Amara, in a hat. "I'm not here for you," she says. "It's lovely and quiet, that's all, and I can hear myself shiver."`,
         tomas: `It's Tomas. He has brought a hot stone wrapped in a towel, and he pushes it across to your side with his foot without saying a word.`,
         sela: `It's Sela. "I was told that this was the cold row," she says. "I thought that I would come and see who was in it."`,

@@ -169,7 +169,7 @@ Vess stops it there.
   bearing: {
     image: "images/jiro.jpg",
     onEnter: () => { if (!livesCast("bearing")) return "lives_back"; },
-    text: () => `"I have found an error," says Jiro. "I don't know who to report it to."
+    text: () => `"I've found an error," says Jiro. "I don't know who to report it to."
 
 He has asked you to come to the end of the corridor. You're standing where Sela stands every day, in front of the bulkhead with the yellow paint on it. He has a protractor.
 

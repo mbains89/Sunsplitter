@@ -332,3 +332,42 @@
 #menu-report {
   width: 100%;
 }
+
+/* SUN-WHERE-YOU-WERE-01: the last few orders, over the first screen after some time away. */
+.where-you-were {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #d5d5d5;
+  font-size: 0.94em;
+  overflow-wrap: break-word;
+}
+
+.where-you-were h2 {
+  margin: 0 0 4px;
+  font-size: 1.05em;
+}
+
+.where-you-were p {
+  margin: 0;
+  color: var(--dim);
+}
+
+.where-you-were ul {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+
+.where-you-were li + li {
+  margin-top: 14px;
+}
+
+.where-you-were-order {
+  display: block;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 3px solid #f2c14e;
+  color: #e0e0e0;
+}

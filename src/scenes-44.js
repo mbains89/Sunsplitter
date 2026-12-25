@@ -64,7 +64,7 @@ registerScenes({
       if (state.flags.ship_memory) {
         t += `\n\n"Feedstock loop pushed back three fragments last night. Voice, partial. Manifest header, partial. It rebuilds what it digests. Nobody designed that. It does it anyway."`;
       } else {
-        t += `\n\n"The ship keeps chewing on what Deck Four used to be. Some of it is coming back up. Records. Partials. Nobody designed that. It happens anyway."`;
+        t += `\n\n"The ship keeps chewing on what Deck Four used to be. Some of it's coming back up. Records. Partials. Nobody designed that. It happens anyway."`;
       }
       t += `\n\nHe kills the lamp. "Four of my people are in that record. When it comes back, somebody decides who hears it first, and in what condition."
 
@@ -154,9 +154,9 @@ She says it without heat and returns to the collar. One full turn. Another.`;
     },
     text: () => `Mira has a maintenance panel open and a printout taped beside it, which for her is the equivalent of shouting.
 
-"Junction eleven refused my override at 0413. Cited a directive written eight years before the cascade, by a committee that is now vapor. I complied, verified, re-ran it my way at 0446. My way held. Theirs was rated for a ship that no longer exists."
+"Junction eleven refused my override at 0413. Cited a directive written eight years before the cascade, by a committee that's now vapor. I complied, verified, re-ran it my way at 0446. My way held. Theirs was rated for a ship that no longer exists."
 
-She taps the printout. "The ship keeps their signatures on file. Living engineers, it audits. Dead ones, it obeys. That is a fault, and I am naming both nouns: the ship, and the dead."`,
+She taps the printout. "The ship keeps their signatures on file. Living engineers, it audits. Dead ones, it obeys. That's a fault, and I'm naming both nouns: the ship, and the dead."`,
     choices: [
       { text: `"The living will decide what the future becomes."`,
         flag: { prom_mira: true },

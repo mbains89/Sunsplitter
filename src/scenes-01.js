@@ -86,6 +86,7 @@ registerScenes({
       }
 
       base += earlyEventsText(); // SUN-EARLY-EVENTS-01
+      base += wakeupDaysLine(); // SUN-WAKE-UP-CALL-01
       base += livesEarlyLine(); // SUN-CREW-LIVES-01
       base += secretLogText(); // SUN-CREW-SECRET-01: the first clue
       base += `\n\nThen the alarm sounds.`;
@@ -117,7 +118,7 @@ registerScenes({
       if (isAlive("mira") && state.flags.priority === "repairs") {
         t += `\n\n"The seals we reinforced earlier are buying us minutes. I can try to cut them out. The risk of cascade is lower than it would have been."`;
       } else if (isAlive("mira")) {
-        t += `\n\n"I can vent the section and save the rest of the ship, or I can try to cut them out. Cutting risks a cascade. If I fail, we lose more than ${countWord.toLowerCase()}."`;
+        t += `\n\n"I can vent the section, and everyone outside it lives. Or I can try to cut them out. A cut can run. If it runs, we lose more than ${countWord.toLowerCase()}."`;
       }
 
       if (state.flags.priority === "ration") {
@@ -127,7 +128,7 @@ registerScenes({
       if (isAlive("elias")) t += state.flags.elias_power === "high"
         ? `\n\nElias: "Vent it. Now. I can have the section sealed before you finish the sentence."\n\n`
         : state.flags.elias_power === "limited"
-          ? `\n\nElias, with his hands well clear of the panel: "Vent it. Now. I am waiting on your order."\n\n`
+          ? `\n\nElias, with his hands well clear of the panel: "Vent it. Now. I'm waiting on your order."\n\n`
           : `\n\nElias: "Vent it. Now."\n\n`;
       if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
         ? `Lena: "Sela is in there. Do you need that in writing?"\n\n`

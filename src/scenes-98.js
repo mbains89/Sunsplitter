@@ -15,7 +15,7 @@
 const DREAM_HOUSE = {
   lena: `"There's a kettle that's only just boiled," says Lena. "Somebody's been in the room a second ago. I always think that I've missed them on the stairs."`,
   elias: `"Back door won't lock," says Elias. "I've been round and checked it every night for a week."`,
-  mira: `"Nineteen stairs," says Mira. "The ninth is loose. I have started bringing a screwdriver, but I never have it when I get there."`,
+  mira: `"Nineteen stairs," says Mira. "The ninth is loose. I've started bringing a screwdriver, but I never have it when I get there."`,
   amara: `"There's washing out," says Amara, "and it's going to rain, and I can never find the basket."`,
   sela: `"The curtain on the landing is yellow," says Sela. "It is not the yellow that I would have chosen. I have been getting used to it."`
 };

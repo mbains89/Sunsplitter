@@ -47,7 +47,7 @@ const LOCKER_CLUES = {
     note: fits => fits ? "Elias: it starts with 1, 2 or 3." : "Elias: it doesn't start with 1, 2 or 3." },
   sela: { ask: "Ask Sela. He talked to her while she painted.", fits: code => code.includes("0"),
     yes: `"He liked my circles," says Sela. "He told me that there was one in his number, too. He was pleased about it. I thought that he meant a house."`,
-    no: `"He liked my circles," says Sela. "He told me that he was sorry there wasn't one in his number. I thought that he meant a house."`,
+    no: `"He liked my circles," says Sela. "He told me that he was sorry there was not one in his number. I thought that he meant a house."`,
     note: fits => fits ? "Sela: there's a zero in it." : "Sela: there's no zero in it." }
 };
 

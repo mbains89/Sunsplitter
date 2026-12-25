@@ -32,7 +32,7 @@ registerScenes({
 On the door it says POLLINATION. There's a timetable next to it, in a frame, like the one for a bread van. Mondays, ring hydroponics. Tuesdays, the hospital garden. Wednesdays, the school. Under the timetable there is a notice: PLEASE DO NOT SLAM.
 
 It has been without power since the first day. The reading from inside is thirty-four degrees.`;
-      if (isAlive("mira")) t += `\n\n"There is no heater," says Mira. She checks again. "Something in there is thirty-four degrees on purpose."`;
+      if (isAlive("mira")) t += `\n\n"There's no heater," says Mira. She checks again. "Something in there is thirty-four degrees on purpose."`;
       if (isAlive("amara")) t += `\n\nAmara hasn't said anything. She has put her glove flat on the door. You put yours beside it, and you can feel it too. It's humming.`;
       else t += `\n\nYou put your glove flat on the door. You can feel it in your wrist. It's humming.`;
       return t;

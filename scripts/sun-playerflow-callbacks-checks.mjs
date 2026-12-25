@@ -10,16 +10,16 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 // [name, scene, speaker, needle, setup that makes the fact true]
 const CASES = [
-  ["tether vent / Elias / vented ring", "act2_tether_vent", "elias", "The last thing this ship vented had people in it", "state.flags.crisis = 'vent';"],
+  ["tether vent / Elias / vented ring", "act2_tether_vent", "elias", "The last thing we vented had people in it", "state.flags.crisis = 'vent';"],
   ["nightshift / Jiro / final position", "observation_nightshift", "jiro", "final position logged", "kill('lena', 'resources diverted to the vault');"],
-  ["briefing / Lena / Rourke's chart", "act3_reckoning_briefing", "lena", "I have not amended it", "state.flags.rourke = 'stopped';"],
+  ["briefing / Lena / Rourke's chart", "act3_reckoning_briefing", "lena", "I haven't amended it", "state.flags.rourke = 'stopped';"],
   ["tomas break / Tomas / plates for the ring", "tomas_break", "tomas", "a plate for Amara and one for Sela", "state.flags.crisis = 'vent'; mark('tomas', 'warned');"],
   ["tomas cost / Tomas / stores seized", "act3_lethal_tomas_cost", "tomas", "before I came aboard", "state.flags.stores = 'seize';"],
-  ["tomas cost / Tomas / stores voted", "act3_lethal_tomas_cost", "tomas", "did not get a vote", "state.flags.stores = 'vote';"],
+  ["tomas cost / Tomas / stores voted", "act3_lethal_tomas_cost", "tomas", "didn't get a vote", "state.flags.stores = 'vote';"],
   ["mira board / Mira / drive first", "act3_lethal_mira_board", "mira", "Still on the board. Apply it", "mark('mira', 'drive_first');"],
-  ["mira board / Mira / people first", "act3_lethal_mira_board", "mira", "I am a person. I am also the repair", "mark('mira', 'people_first');"],
+  ["mira board / Mira / people first", "act3_lethal_mira_board", "mira", "I'm a person. I'm also the repair", "mark('mira', 'people_first');"],
   ["breath onset / Tomas / share in the count", "breath_onset", "tomas", "when I count the mouths", "kill('lena', 'resources diverted to the vault');"],
-  ["custody onset / Elias / vault kept cold", "custody_onset", "elias", "This is the receipt", "state.flags.vault_sacrifice = 'future';"],
+  ["custody onset / Elias / vault kept cold", "custody_onset", "elias", "I put the lights out for you", "state.flags.vault_sacrifice = 'future';"],
   ["reckon public / Mira / binding refused", "reckon_public", "mira", "The living kept the vote", "state.promises.mira = 'kept';"],
   ["reckon public / Mira / binding accepted", "reckon_public", "mira", "One of them is bearing more", "state.promises.mira = 'broken';"],
   ["reckon public / Amara's plate / vented pocket", "reckon_public", "tomas", "has not set a plate for you", "state.promises.amara = 'broken';"],

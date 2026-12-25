@@ -66,7 +66,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "We're going to get him.", next: "act3_reckoning_heading" },
+      { text: "We're going to get him.", next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `"Good," says Mira. "I'd already started."` }] },
       { text: "Answer him first. Blink the running lights: four, a pause, four more.", next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for nine minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `"That isn't navigation," Mira says. She has her hand flat on the console. "That's hello."` }] }
     ]
   },
@@ -97,7 +97,7 @@ Worse: the heading has to be committed now, publicly, logged — before Jiro's h
               : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
       }
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += state.flags.trays_dead ? `\n\nTomas puts it on the record, by your rank, in front of everyone. "Commander, that margin is the difference between setting down in soil and starving in orbit above it. You have already broken one garden to bring a man home. I was the man, so I may say it: the stars will keep, and the food will not, and I have counted the mouths at every table on this ship including his."` : `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food will not, and I have counted the mouths at every table on this ship including his."`;
+        t += state.flags.trays_dead ? `\n\nTomas puts it on the record, by your rank, in front of everyone. "Commander, that margin is the difference between setting down in soil and starving in orbit above it. You've already broken one garden to bring a man home. I was the man, so I may say it: the stars will keep, and the food won't, and I've counted the mouths at every table on this ship including his."` : `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food won't, and I've counted the mouths at every table on this ship including his."`;
       }
       return t;
     },
