@@ -88,7 +88,7 @@ Under that there's a small square, blinking, where an answer goes.
             `THANK YOU, says the panel. I'LL KNOW NEXT TIME.`]
             : [`I SEE, says the panel. The square blinks for some time. HOW MUCH LONGER?`, `That one you know. You type TEN SECONDS.`, `THANK YOU, says the panel. I'LL KNOW NEXT TIME.`] },
         here ? { text: "Stand aside. It's his to answer.", next: "lives_back", flag: { order_by: "kane" }, trust: { elias: 8 }, affinity: { elias: 3 },
-          reply: [{ who: "elias", text: `It takes him a long time. Most of what he types he takes out again. You don't read it. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
+          reply: [{ who: "elias", text: `It takes Elias a long time. Most of what he types he takes out again. You don't read it. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
             `YOU WERE BUSY, says the panel. SHALL I KEEP IT SHUT?`, { who: "elias", text: `"Yes," says Elias, out loud, to a wall. "Keep it shut." Then he puts his hand flat on the hatch, and he doesn't push.` }] }
           : { text: "Sign for it. E. KANE. RECEIVED.", next: "lives_back", effects: { cohesion: 2 }, flag: { order_by: "kane" },
             reply: [`THANK YOU, E. KANE, says the panel. YOU HAVEN'T BEEN AT ANY OF YOUR DOORS. ARE YOU FEELING BETTER?`, `The square blinks. You stand there with your finger over the Y.`] },
