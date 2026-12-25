@@ -92,7 +92,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     sillSettled: [{ flags: { lives_draw: "poppies-half-sill", pair_grudge: true, call_now: "mira" } }, "act3_lethal_mira_board", "sill"],
     minutes: [{ flags: { lives_draw: "poppies-half-minutes", call_now: "mira" } }, "act3_lethal_mira_board", "minutes"],
     minutesOne: [{ flags: { lives_draw: "poppies-half-minutes", call_now: "mira" }, adrift: ["tomas"] }, "act3_lethal_mira_board", "minutes"],
-    ...Object.fromEntries(["played", "told", "stopped"].flatMap(phrases => [["phrasesLate " + phrases, [{ flags: { phrases } }, "offshift_open", "phrases_late"]], ["phrasesLeft " + phrases, [{ flags: { phrases }, dead: { amara: "test" } }, "offshift_open", "phrases_left"]]])),
+    ...Object.fromEntries(["played", "told", "stopped"].flatMap(phrases => [["phrasesLate " + phrases, [{ flags: { phrases } }, "offshift_open", "phrases_late"]], ["phrasesLeft " + phrases, [{ flags: { phrases }, dead: { vess: "test" } }, "offshift_open", "phrases_left"]]])),
     ...Object.fromEntries(["closed", "knock", "berth"].flatMap(sill => [["sillLate " + sill, [{ flags: { sill } }, "offshift_open", "sill_late"]], ["sillTomas " + sill, [{ flags: { sill }, dead: { jiro: "test" } }, "offshift_open", "sill_left"]], ["sillJiro " + sill, [{ flags: { sill }, dead: { tomas: "test" } }, "offshift_open", "sill_left"]]])),
     ...Object.fromEntries([[], ["tomas"], ["jiro"], ["tomas", "jiro"]].map(dead => ["minutesLate " + dead, [{ flags: { minutes: "left" }, dead: Object.fromEntries(dead.map(w => [w, "test"])) }, "offshift_open", "minutes_late"]])),
     minutesAlone: [{ flags: { minutes: "joined" }, dead: { jiro: "test" }, adrift: ["tomas"] }, "offshift_open", "minutes_late"],

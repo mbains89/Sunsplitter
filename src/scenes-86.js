@@ -8,7 +8,7 @@
 Object.assign(LIVES_BEATS, {
   phrases: { cast: ["amara", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("phrases") && isRecovered("vess") && !state.flags.phrases },
   phrases_late: { cast: ["amara", "vess"], due: id => LATE_WATCH.includes(id) && !!state.flags.phrases && !state.flags.phrases_end },
-  phrases_left: { cast: ["vess"], due: id => LATE_WATCH.includes(id) && !!state.flags.phrases && !state.flags.phrases_end && !isAlive("amara") },
+  phrases_left: { cast: ["amara"], due: id => LATE_WATCH.includes(id) && !!state.flags.phrases && !state.flags.phrases_end && !isAlive("vess") },
   sill: { cast: ["tomas", "jiro"], due: id => ["vess_signal", ...CALL_SCENES].includes(id) && livesHas("sill") && isRecovered("tomas") && isRecovered("jiro") && !state.flags.sill },
   sill_late: { cast: ["tomas", "jiro"], due: id => LATE_WATCH.includes(id) && !!state.flags.sill && !state.flags.sill_end },
   sill_left: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.sill && !state.flags.sill_end && !!sillLeft() },
@@ -28,16 +28,16 @@ function clubMembers() { return ["tomas", "jiro"].filter(isRecovered); }
 
 function livesPhrasesEnding() {
   const f = state.flags;
-  if (!f.phrases || !isAlive("vess")) return "";
-  if (isAlive("amara")) return {
+  if (!f.phrases || !isAlive("amara")) return "";
+  if (isAlive("vess")) return {
     pipe: `Last thing at night there are eleven short messages on the pipes. They're all about jam.`,
     outed: `Vess greets you every morning at the top of her voice, in the words that Amara taught her. She knows exactly what she's saying.`,
     lesson: `You know eleven ways to say good morning now. You couldn't use any of them in front of a child.`
   }[f.phrases_end] || "";
   return {
-    said: `Every night Vess puts her head into the growing bay and tells it to feck off. Then she waits a moment, and turns out the light.`,
-    card: `There is a card in the back of the ship's log, in Amara's handwriting. It is filed under PROTOCOL.`,
-    spread: `Everybody on this ship says good morning the way Amara taught it to Vess. It would make a priest faint.`
+    said: `Every night Amara goes to the relay bay hatch and tells it to feck off. Then she waits a moment, and turns out the light.`,
+    card: `There is a card in the back of the ship's log, in two different hands. It is filed under PROTOCOL.`,
+    spread: `Last thing at night somebody taps on the pipes. It says that Amara steals the jam. She does it herself.`
   }[f.phrases_end] || "";
 }
 
@@ -145,35 +145,35 @@ There is a tap on the pipe over her head. It wishes you both a good night, and m
     ]
   },
 
-  // PRE: phrases, Amara dead, Vess living, late | WRITES: phrases_end by choice | DEATH: none
-  // IMAGE: REUSE images/hydroponics.jpg (people-free)
+  // PRE: phrases, Vess dead, Amara living, late | WRITES: phrases_end by choice | DEATH: none
+  // Vess is quoted only from her own notebook. IMAGE: REUSE images/quiet_amara.jpg
   phrases_left: {
-    image: "images/hydroponics.jpg",
-    onEnter: () => { if (!livesCast("phrases_left") || isAlive("amara")) return "lives_back"; },
-    text: () => `At the end of her watch Vess goes the long way round, by the growing bay. Tonight you happen to be sitting in it, behind the beans, with the lamp off.
+    image: "images/quiet_amara.jpg",
+    onEnter: () => { if (!livesCast("phrases_left") || isAlive("vess")) return "lives_back"; },
+    text: () => `Amara is sitting in the relay bay, in Vess's chair. She has a notebook open on her knee, and she's making a noise. You think that she's crying, and then you think that she isn't, and then you see that it's both.
 
-She puts her head in. She doesn't see you.
+${state.promises.amara === "broken" ? `"I'm still not speaking to you," she says. "But I've nobody else to show."` : `"Come here to me," she says. "Come and look what she's done."`}
 
-"Would you ever feck off," says Vess, politely, to the dark.
+It's in square capitals. It has been ruled into columns.
 
-She waits for exactly as long as it would take somebody to answer. Then she sees your boots.
+OPERATION: JAM. TARGET: AMARA. REASON: SHE WENT TO SO MUCH TROUBLE.
 
-"Status," she says, very fast. "I know what it means. I looked it up on the first day. It's in the ship's dictionary." ${{
-      played: `She has gone red, and she isn't running away. "You said one back to me. I thought, the Commander knows as well. We're all doing it for her."`,
-      told: `"She was so upset when you made her tell me. I didn't like to say that I already knew."`,
-      stopped: `"You took the card off me. She wrote me another one. She pushed it under my door that night. It had twelve on it."`
-    }[state.flags.phrases] || ``}
+There are nine stages. Stage one is to forgive her. Stage two is to offer to teach her how to say good night in hull code. Stage three is what the code will really say. It's I STEAL THE JAM.
 
-She looks at the bench where there's usually somebody.
+Amara turns back a page, to the front. There is a list there of eleven greetings, copied out neatly, and next to each of them Vess has put what it means. The date at the top is her first day aboard. ${{
+      played: `Under it she has written: DO NOT TELL AMARA. COMMANDER KNOWS AND SAID ONE BACK. IT IS THE BEST THING HERE.`,
+      told: `Under it she has written: AMARA EXPLAINED ALL ELEVEN TODAY. LOOKED SURPRISED FOR HER. MUST PRACTICE SURPRISED.`,
+      stopped: `Under it she has written: CARD TAKEN BY COMMANDER. NO IMPACT. KNOW THEM BY HEART.`
+    }[state.flags.phrases] || `Under it she has written: DO NOT TELL AMARA.`}
 
-"She thought she was playing a trick on me," says Vess. "She was so happy. I never told her. I was going to, when I'd thought of something good enough to do back." She's holding the edge of the hatch. "I had it planned. It was about jam."`,
+"She knew," says Amara. "By lunch on the first day. There was me behind the glass with my fist in my mouth, thinking I was the funniest woman in space." She wipes her face with the end of her sleeve. "She'd got as far as stage one," she says. "She forgave me on Thursday. I thought it was a bit sudden."`,
     choices: [
-      { text: "\"The state of you, Vess.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { phrases_end: "said" }, affinity: { vess: 4 },
-        reply: [{ who: "vess", text: `It's a while before she can answer. "You're some gobshite, Commander," says Vess. She says it perfectly. She has even got the accent.` }] },
-      { text: "\"Put the card in the log. It's protocol. It ought to be kept.\"", next: "lives_back", effects: { integrity: 1, cohesion: 1 }, flag: { phrases_end: "card" }, trust: { vess: 5 },
-        reply: [{ who: "vess", text: `She takes it out of her top pocket. It has been folded so often that it's coming apart at number six. "Author?" says Vess, with her pencil ready, although she knows. You tell her. She writes it at the top, with the title: Head of Protocol.` }] },
-      { text: "\"What was the plan? With the jam?\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { vess: 3 },
-        reply: [{ who: "vess", text: `She tells you. It has nine stages, and a pipe. You laugh so much that people come to see what's the matter, and she has to tell them as well. By the end of the week the whole ship is saying good morning wrong.` }] }
+      { text: "\"The state of you, Amara.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { phrases_end: "said" }, affinity: { amara: 4 },
+        reply: [{ who: "amara", text: `"Would you ever feck off," says Amara. It takes her two goes. She looks round at the console as she says it, to see how it has gone down.` }] },
+      { text: "\"Write the twelfth one under it. Then it goes in the log.\"", next: "lives_back", effects: { integrity: 1, cohesion: 1 }, flag: { phrases_end: "card" }, trust: { amara: 5 },
+        reply: [{ who: "amara", text: `She thinks for a long time about the twelfth one. She writes it very small, and puts her hand over it so that you can't see. "That's between ourselves," says Amara. She means her and the notebook.` }] },
+      { text: "Give her the spanner. \"Stage two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { amara: 3 },
+        reply: [`It takes her an hour to learn it off the page. At lights out she goes round the whole ship.`, { who: "amara", text: `I STEAL THE JAM, say the pipes, slowly, with a great many mistakes. When you come past she's sitting on the deck with her cheek against the metal. "Go on," Amara is telling it. "Stage four, you brat. What's stage four?"` }] }
     ]
   },
 
