@@ -133,7 +133,19 @@ registerScenes({
       if (hat === "hard") return "lead_hard";
       if (hat === "watch") return isAlive("elias") ? "lead_watch" : "power_crisis";
     },
-    get text() { return !isAlive("elias") ? ABSENT_CAST_TEXT : `${isAlive("elias") ? `Elias finds you in the observation blister.\n\n"They're choosing sides. Some say you hesitate too much. Some say not enough. Name what kind of ship this is. Today."` : ""}`; },
+    // SUN-FLAT-SCREENS-01: he reports what the four of them say, and what they say is the first order given.
+    get text() {
+      if (!isAlive("elias")) return ABSENT_CAST_TEXT;
+      const all = ["lena", "mira", "amara", "sela"].every(isAlive);
+      const first = {
+        repairs: `One of them says that you'd sooner talk to the hull.`,
+        ration: `One of them says that you count well. It wasn't a compliment.`,
+        planet: `One of them says that you gave them a planet when they'd asked about the air.`
+      }[state.flags.priority] || `One of them says that you listen. She made it sound like a symptom.`;
+      return `Elias finds you in the observation blister. He stands with his back to the stars, because they don't line up.
+
+"${all ? `There are four of them, and I've heard five opinions of you.` : `I've been round everybody. I've got more opinions of you than I have people.`} ${first}" He looks at his boots, and then at you. "They're choosing sides, Commander, and they don't know what the sides are. So tell me what kind of ship this is. Today, if you can."`;
+    },
     choices: [
       { text: "I will not rule by fear. We hold together or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
       { text: "Hard rules. Clear consequences. No debate.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
