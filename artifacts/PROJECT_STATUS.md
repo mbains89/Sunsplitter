@@ -315,6 +315,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 811 | SUN-FAREWELL-01 | in a run where somebody besides Rourke has died aboard, the ship is stopped once, late, and they are let go from the aft lock: with their names, with a lamp each (four supplies), or without their coats. The endings remember it. `src/scenes-117.js`, decision calls 325 to 327 |
 | 812 | SUN-WHOSE-ORDER-01 | the ship answers who gave the order to seal Tube 3: it did, by mistake (L-075). One late scene, to Elias, or to the Commander if he is dead; the endings and the last supper know. `src/scenes-118.js`, decision calls 328 and 329 |
 | 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
+| 814 | SUN-SHORT-ENDINGS-01 | an ending has about 130 words of what the run left behind, one line from each part of it first; the rest is on What Remains, under "Also aboard". `endingShares` in `src/engine-endings.js`, decision calls 450 and 451 |
 | this PR | SUN-OLDER-NIGHTS-01 | the older first and second nights, each told so that it could only be hers: Lena, Mira, Amara and Sela, the asks before the second nights and the quiet minute after. The asks now fit their pictures. Same pictures, choices, prices and effects; nothing removed or toned down (Manraj read Mira's first and chose the rest, 2026-12-25) |
 
 ## Open
