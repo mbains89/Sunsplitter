@@ -948,7 +948,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
     else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
-    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
     return t;
   },
 

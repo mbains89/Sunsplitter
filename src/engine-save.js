@@ -512,6 +512,9 @@ function validImportedSnapshot(data) {
     way_lena: ["mira", "amara"], way_tomas: ["jiro", "sela"], way_elias: ["vess", "amara"], way_mira: ["jiro", "amara", "sela"], // SUN-CREW-LIVES-05
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
+    close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
+    close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares"],

@@ -31,7 +31,8 @@ registerScenes({
     choices: [
       { text: "Authorize the last regenerative for her. Stay. Accept the public cost.", next: "pursuit_lena_sex", effects: { supplies: -4, cohesion: -4 }, affinity: { lena: 12, elias: -3, mira: -2 }, trust: { lena: 8 }, flag: { pursuit_lena_cost: "regen", lena_regen: true }, lean: { living: 2 } },
       { text: "Negotiate: authorize it, but record that the private history is not invisible.", next: "pursuit_lena_sex", effects: { supplies: -3, cohesion: -2 }, affinity: { lena: 9 }, trust: { lena: 5 }, flag: { pursuit_lena_cost: "honest_regen", lena_regen: true } },
-      { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" } }
+      { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" },
+        reply: [{ who: "lena", text: `Lena shuts the drawer. "Good," she says. "It's what I'd have told you to do, if you'd been a patient's family." She does up the coat. It takes her two goes to find the first buttonhole.` }] }
     ],
     onEnter: () => { if (!isAlive("lena")) return "pursuit_window"; },
     image: "images/lingerie_lena.jpg"
@@ -108,12 +109,10 @@ registerScenes({
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
         if (state.romance.vess && isAlive("vess")) {
-          r += state.flags.vess_intimate
-            ? `Shared the last long-range window and a private hour with Vess.\n\n`
-            : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
+          r += closeVessLine() + `\n\n`;
         }
         if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-          r += `You shared the hydroponics bay with Amara and Tomas.\n\n`;
+          r += closeThreeLine() + `\n\n`;
         }
         const still = debt.filter(k => !["tomas", "jiro", "vess"].includes(k) && !(k === "amara" && hasMark("amara", "privacy_left")));
         r += still.length
@@ -130,40 +129,14 @@ registerScenes({
       }
       let t = `The private hours are over. Somebody has already been round and turned the lights up.\n\n`;
 
-      if (state.romance.lena && isAlive("lena")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "lena"));
-        t += others
-          ? `Lena's first report after the private hours is verdict-first. "No acute injury. I know about ${others}. Nobody gets rounded off. Now give me the ship."\n\n`
-          : `Lena's first report after the private hours is verdict-first. "No acute injury. Personal chart closed. Now give me the ship."\n\n`;
-      }
-
-      if (state.romance.mira && isAlive("mira")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "mira"));
-        t += others
-          ? `Mira opens the next watch without preamble. "Private interval logged. ${others} ${activeOriginals.length > 2 ? "remain known conditions, not faults" : "remains a known condition, not a fault"}. Drive load unchanged."\n\n`
-          : `Mira opens the next watch without preamble. "Private interval logged. Drive load unchanged."\n\n`;
-      }
-
-      if (state.romance.amara && isAlive("amara")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "amara"));
-        t += others
-          ? `Amara sends the next yield sheet with one dry line. "I know who else gets your quiet hours: ${others}. I'll not make them smaller. The crop ledger still carries everyone."\n\n`
-          : `Amara sends the next yield sheet with one dry line. "Private hour's over. The crop ledger still carries everyone."\n\n`;
-      }
-
-      if (state.romance.sela && isAlive("sela")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "sela"));
-        t += others
-          ? `Sela returns to the vault count. "I know about ${others}. I will not pretend otherwise. The private mark is not a claim on the next watch."\n\n`
-          : `Sela returns to the vault count. "The private mark is not a claim on the next watch."\n\n`;
-      }
+      // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
+      for (const who of activeOriginals) t += closeMorningLine(who, joinNames(activeOriginals.filter(k => k !== who))) + `\n\n`;
+      if (closeDeclinedLine()) t += closeDeclinedLine() + `\n\n`;
       if (state.romance.vess && isAlive("vess")) {
-        t += state.flags.vess_intimate
-          ? `Shared the last long-range window and a private hour with Vess.\n\n`
-          : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
+        t += closeVessLine() + `\n\n`;
       }
       if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-        t += `You shared the hydroponics bay with Amara and Tomas.\n\n`;
+        t += closeThreeLine() + `\n\n`;
       }
       if (debt.length) {
         // SUN-FLAT-SCREENS-01: one plain thing each, that you can see or hear.

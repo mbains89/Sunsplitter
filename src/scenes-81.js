@@ -33,9 +33,10 @@ const LIVES_WITH_SELA = ["eaten", "bearing", "request", "phrases"];
 function livesShut(key) { return (!isAlive("sela") && LIVES_WITH_SELA.includes(key)) || (key === "half" && !state.flags.half && spoonTogether()); }
 function livesHas(story) {
   const drawn = String(state.flags.lives_draw || "").split("-");
-  if (drawn.includes(story)) return true;
+  const takes = closeTakes(); // SUN-ROMANCES-01: a romance has its own late moments, and takes the place of one of these
+  if (drawn.includes(story)) return story !== takes;
   const spare = LIVES_STORIES.late.of.filter(key => !livesShut(key) && !drawn.includes(key));
-  return spare.slice(0, drawn.filter(livesShut).length).includes(story);
+  return spare.slice(0, drawn.filter(key => key !== takes && livesShut(key)).length).includes(story);
 }
 
 // The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.

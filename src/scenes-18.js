@@ -24,7 +24,8 @@ That burst would be the last time this ship speaks outward.`;
     },
     choices: [
       { text: "Give her the window. Last outward voice.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
-      { text: "Keep the window for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 } }
+      { text: "Keep the window for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 },
+        reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting," she says. "They've got very good at it." She stays, though. She'd only asked for the window because she didn't know what else to ask for.` }] }
     ]
   },
 

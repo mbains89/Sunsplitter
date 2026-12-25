@@ -15,7 +15,8 @@ registerScenes({
     choices: [
       { text: "Delay the vent and claim it publicly. Stay.", next: "pursuit_amara_sex", effects: { supplies: -4, integrity: -2, cohesion: -3 }, lean: { living: 3 }, affinity: { amara: 12, elias: -4, jiro: -3 }, trust: { amara: 6 }, flag: { pursuit_amara_cost: "vent_delay", amara_vent_delayed: true } },
       { text: "Negotiate: delay half a cycle, still claim it, still stay.", next: "pursuit_amara_sex", effects: { supplies: -2, cohesion: -1 }, lean: { living: 1 }, affinity: { amara: 8 }, flag: { pursuit_amara_cost: "half" } },
-      { text: "Refuse. Let the compartment vent. You will not stack a public Living cost and a second claim the same night.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" } }
+      { text: "Refuse. Let the compartment vent. You will not stack a public Living cost and a second claim the same night.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
+        reply: [{ who: "amara", text: `"That's fair," says Amara. She does up her collar, and lets the compartment go, and stands there listening to it. "Somebody ought to say good night to the lettuce," she says. "You can stay for that."` }] }
     ],
     onEnter: () => { if (!isAlive("amara")) return "pursuit_window"; },
     image: "images/lingerie_amara.jpg"
@@ -71,7 +72,8 @@ registerScenes({
     choices: [
       { text: "Speak the vow. Let the ship log it. Stay.", next: "pursuit_sela_sex", effects: { cohesion: 1 }, lean: { living: 2 }, affinity: { sela: 14, jiro: -2, elias: -2 }, trust: { sela: 9 }, flag: { pursuit_sela_cost: "vow", sela_vault_vow: "accepted" } },
       { text: "Negotiate: private vow between the two of you only, still stay.", next: "pursuit_sela_sex", lean: { living: 1 }, affinity: { sela: 10 }, trust: { sela: 5 }, flag: { pursuit_sela_cost: "private_vow", sela_vault_vow: "accepted" } },
-      { text: "Refuse the vow. One measurement was the honest limit. Leave the plate.", next: "debt_notice", affinity: { sela: 3 }, mark: { sela: "pursuit_declined" }, flag: { sela_vault_vow: "refused" } }
+      { text: "Refuse the vow. One measurement was the honest limit. Leave the plate.", next: "debt_notice", affinity: { sela: 3 }, mark: { sela: "pursuit_declined" }, flag: { sela_vault_vow: "refused" },
+        reply: [{ who: "sela", text: `"Then it was one," says Sela. She moves the plate back to her own side. "Thank you for not saying the vow and hoping. I would have believed you, and that would have been worse."` }] }
     ],
     onEnter: () => { if (!isAlive("sela")) return "pursuit_window"; },
     image: "images/lingerie_sela.jpg"
