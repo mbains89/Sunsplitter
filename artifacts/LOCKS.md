@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `3c08402a54e37196d2439693b45db0eba5427deb13f4b95e02f5d1145b20da52`
+**Roadmap source SHA-256:** `d7cc63893ecaf65c4c989278be6192ceb71572dfc5c48d7291dc97335b9e6bd7`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -42,7 +42,7 @@ The owner-approved 2026-08-30 tiered-CI amendment is recorded under existing sta
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-025 | LOCKED | Commander identity, Option B | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
+| L-025 | LOCKED | Commander identity, Option B. Manraj opened a past for the Commander on 2026-12-25 (L-070); the rest stands | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-026 | LOCKED | Last Off-Shift zero/one defensive save-recovery guards | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-027 | LOCKED | `vess_course_lost` and downstream-course promise retirement | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-028 | DEFERRED | Ticket 2 new-crew indicator, default-retire evidence gate | ROADMAP §14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
@@ -169,6 +169,14 @@ Manraj wrote in the project chat: "Yes to each. Also explore new potential branc
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-066 | LOCKED | New branches with the existing cast, built before their pictures exist and shown with people-free plates until then. Claude's own calls, reversible one by one: the chased signal leads to a tug; Elias spends the file; aboard Dawnbreak. Manraj's rulings: a rescue may be refused, so Tomas, Jiro or Vess can be left behind and die; and the ship may be turned back for Earth, an eighth ending that does not say what is left there. No new named crew, no meter, and nothing marks a branch as important | ROADMAP §14A, Additions | 2026-12-24 | Manraj | `12d15009bca3cacc3975573cea73018d580af515` |
+
+## Ruled (2026-12-25): the Commander's past
+
+Manraj was shown a playable draft and asked "Should your commander have a past that you pick?", and chose "Yes, add all four". The row mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-070 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
 
 ## Held, deferred, rejected, and limited
 

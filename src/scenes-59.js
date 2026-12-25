@@ -150,6 +150,7 @@ registerScenes({
   outside_lock: {
     image: "images/corridor_variant_3.jpg",
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `The work order has been on the board since the week of the breach. Nine plates, outer skin, frame twenty to frame twenty-eight. It has never once been the most urgent thing on the list, so it has never been done, and every hard hour since then has gone through that piece of hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
       t += `Two suits. One rail. A crate of plate, and a torch that works if you are polite to it. Nobody goes out alone.\n\nSomebody has to be on the other end of your line.`;

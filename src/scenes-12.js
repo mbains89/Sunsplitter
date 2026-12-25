@@ -83,6 +83,7 @@ registerScenes({
       remember("Logged the germplasm shortfall as breach loss.");
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.act2_tether_lie(); // SUN-SECOND-TELLING-05
       let t = `You write it yourself: GERMPLASM SHORTFALL — BREACH LOSS, ATTRIB. STRUCTURAL. Four words that cost nothing to type.`;
       if (isAlive("tomas")) {
         t += `\n\nTomas watches you file it. He uses your name — quietly, for the first time since the dock — and says nothing else about it, which is its own kind of weight handed across a table.`;
@@ -95,7 +96,7 @@ registerScenes({
     get choices() {
       if (!isAlive("amara")) return [{ text: "Continue.", next: "act2_spine_next" }];
       return [
-        { text: "Tell her that she counted right.", next: "act2_spine_next", reply: [`"I know I did, love," Amara says. "I wanted to see would you say it." She puts the tablet under her arm. The report stays as you wrote it.`] },
+        { text: "Tell her that she counted right.", next: "act2_spine_next", reply: [`"I know I did, love," Amara says. "I wanted to see would you say it." She shifts the tablet under her arm. The report stays as you wrote it.`] },
         { text: "Say nothing. She has not asked.", next: "act2_spine_next", reply: [`She waits a breath longer than she needs to. "Right so," says Amara, and she goes back to her trays.`] }
       ];
     }

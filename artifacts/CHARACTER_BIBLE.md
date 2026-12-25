@@ -5,7 +5,7 @@
 
 Tone: grimdark × cyberpunk. Humor is dry, black, procedural, or deadpan — never slapstick. Dead characters never speak. Intelligence shows in method under pressure.
 
-**Commander framing (L-025).** The Commander is a player-shaped second-person protagonist. Character voice may use rank or an earned private name, but never assigns the Commander a gender, face, portrait, or identity system.
+**Commander framing (L-025).** The Commander is a player-shaped second-person protagonist. Character voice may use rank or an earned private name, but never assigns the Commander a gender, face, portrait, or identity system. The player may pick what the Commander did before the ship (L-070); crew may speak of it only in a run that has it.
 
 ---
 

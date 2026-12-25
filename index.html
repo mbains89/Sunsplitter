@@ -485,7 +485,7 @@
       <div class="ending-text" id="what-remains-crew"></div>
       <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
         <label for="log-line-text">Leave a line in the log</label>
-        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" aria-describedby="log-line-chip" />
+        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
         <button class="btn" type="submit">Write it down</button>
         <p id="log-line-chip" class="report-chip" role="status"></p>
       </form>
@@ -686,6 +686,7 @@
 <script src="src/scenes-100.js"></script>
 <script src="src/scenes-101.js"></script>
 <script src="src/scenes-102.js"></script>
+<script src="src/scenes-103.js"></script>
 <script src="src/scenes-110.js"></script>
 <script src="src/scenes-111.js"></script>
 <script src="src/scenes-112.js"></script>
