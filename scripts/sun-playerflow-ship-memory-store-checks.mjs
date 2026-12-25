@@ -27,10 +27,7 @@ const RUNNER = `
       choicesEl.__clearsOnInnerHTML = true;
     }
   };
-  globalThis.__smEnabled = c => c && (!c.alive || isAlive(c.alive)) &&
-    (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-    (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
-    (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  globalThis.__smEnabled = c => c && choiceIsOpen(c);
   // Title "New run" as a player does it: startGame, then the in-page confirm and the commander form.
   // SUN-NEW-RUN-SLOT-01: the confirm is the slot picker; slot names the row to pick (else its default).
   globalThis.__smNewRun = slot => {

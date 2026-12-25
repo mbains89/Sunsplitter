@@ -41,18 +41,13 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
   if (chunk && chunk % 5 === 0) runtime = loadGame(ROOT); // fresh realm keeps the run fast
   const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     persistSave = () => true;
-    let seed = ${SEED * 1000 + chunk};
-    // mulberry32. The generator here before multiplied past 2^53, lost its low digits and fell into a loop, so later runs repeated.
-    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const rnd = seededRandom(${SEED * 1000 + chunk});
     Math.random = rnd;
     const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
     const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
     const drawn = () => [state.flags.lives_draw, state.flags.course_marks].join("-").split("-");
-    const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-      (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
-      (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+    const enabled = c => c && choiceIsOpen(c);
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;

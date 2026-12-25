@@ -176,8 +176,7 @@ const real = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   let seed = 85081;
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   Math.random = rnd;
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-    (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   const TARGETS = ["lena", "mira", "amara", "sela", "vess"];
   const LAST = { lena: "lena_last_hour", mira: "mira_root_cause", amara: "amara_page", sela: "sela_past_amber", vess: "vess_item_two" };
   const ARC = { lena: /^(bond_lena|romance_lena|pursuit_lena|lena_|prom_make_lena|offshift_lena)/, mira: /^(bond_mira|romance_mira|pursuit_mira|favor_mira|mira_|offshift_mira|act3_lethal_mira_reserve)/,

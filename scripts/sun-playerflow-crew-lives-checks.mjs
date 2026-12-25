@@ -223,11 +223,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const seen = {}; let runs = 0, begun = 0;
   // 150, and more only while one of these has not been met: dose_left comes about once in seventy runs (SUN-REBUILD-SHIP-01).
   for (let run = 0; run < 150 || (run < 450 && ${JSON.stringify(MET)}.some(beat => !seen[beat])); run++) { begun++;
-    let s = 41 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    Math.random = seededRandom(41 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes", cat: "cat", ifme: "ifme" }[state.scene.split("_")[0]]; if (story && !livesHas(story) && !state.flags[story]) /* one that has begun is finished, whoever it stood in for */ errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
-      const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+      const open = list().filter(choiceIsOpen);
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
     if (state.scene === "ending_check") runs++; if (new Set(mine).size !== mine.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);

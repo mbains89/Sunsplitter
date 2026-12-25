@@ -19,8 +19,7 @@ assert.match(select, /<option value="" selected>/);
 
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random;
-  const seeded = seed => { let v = seed >>> 0; return () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }; };
-  const start = (seed, day) => { cancelCinematic(); Math.random = seeded(seed); if (!beginFreshCampaign({ persist: true, slot: 1, day })) wrong.push("did not start"); cancelCinematic(); };
+  const start = (seed, day) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, day })) wrong.push("did not start"); cancelCinematic(); };
   // Everything that was drawn: the flags of a new run, but for which telling it is, and then the secret.
   const ship = () => { const flags = { ...state.flags }; delete flags.telling; drawSecret(); flags.secret = state.flags.secret; return JSON.stringify(flags, Object.keys(flags).sort()); };
   const days = Array.from({ length: 30 }, (_, i) => runDay(new Date(2026, 11, 25 + i)));
@@ -47,7 +46,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // D.
   const ends = {};
   for (let seed = 1; seed <= 24; seed++) {
-    start(seed, days[seed % 30]); const rnd = seeded(seed * 77);
+    start(seed, days[seed % 30]); const rnd = seededRandom(seed * 77);
     document.getElementById("ending-title").textContent = "";
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       const open = document.getElementById("choices").children.filter(b => !b.disabled && typeof b.onclick === "function");

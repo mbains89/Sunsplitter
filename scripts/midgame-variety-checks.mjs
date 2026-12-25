@@ -19,9 +19,7 @@ export function midgameVarietyChecks(runtime) {
         for (let step = 0; step < 100 && state.scene !== "time_pass"; step++) {
           const scene = scenes[state.scene];
           const choices = typeof scene.choices === "function" ? scene.choices() : scene.choices;
-          const choice = choices.find(c => (!c.alive || isAlive(c.alive)) &&
-            (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-            (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+          const choice = choices.find(choiceIsOpen);
           if (!choice) throw new Error("no legal exit at " + state.scene);
           path.push(state.scene);
           makeChoice(choice);

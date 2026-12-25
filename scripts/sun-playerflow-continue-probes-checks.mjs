@@ -7,16 +7,6 @@ import { loadGame, simulateRun } from "./simulate.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const guardsOnly = process.argv.includes("--guards-only");
 const saveKey = "sunsplitter_save_v3";
-function mulberry32(seed) {
-  let value = seed >>> 0;
-  return () => {
-    value += 0x6D2B79F5;
-    let next = value;
-    next = Math.imul(next ^ (next >>> 15), next | 1);
-    next ^= next + Math.imul(next ^ (next >>> 7), next | 61);
-    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
-  };
-}
 let passed = 0;
 let failed = 0;
 
@@ -37,13 +27,7 @@ function snapshot(runtime) {
     delete saved.savedAt;
     const scene = scenes[state.scene];
     const list = scene ? (typeof scene.choices === "function" ? scene.choices() : scene.choices || []) : [];
-    const choices = list.filter(c =>
-      (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(isAlive)) &&
-      (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-      (!c.requires || meetsRequirements(c.requires)) &&
-      (!c.effects || canAffordEffects(c.effects))
-    ).map(c => [c.text, c.next]);
+    const choices = list.filter(choiceIsOpen).map(c => [c.text, c.next]);
     const screens = ["game", "ending", "what-remains"].filter(id =>
       !document.getElementById(id + "-screen").classList.contains("hidden"));
     return { saved, choices, screens };
@@ -80,7 +64,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });
   // Lane simulate.mjs seeds the runtime event stream; replay must use the same stream.
-  writer.evaluate(`Math.random = (${mulberry32.toString()})(${(seed ^ 0x53554e) >>> 0});`);
+  writer.evaluate(`Math.random = seededRandom(${(seed ^ 0x53554e) >>> 0});`);
   // Begun as simulateRun begins it, without the first run's form; the intro is finished like the player would.
   writer.evaluate("beginFreshCampaign({ persist: true }); showCinematic(\"intro\"); finishCinematic();");
   writer.evaluate("delete state.flags.telling; persistSave();"); // SUN-TEN-MINUTES-01, SUN-TWO-ALARMS-01: the lane has no telling, and each telling has scenes and answers of its own

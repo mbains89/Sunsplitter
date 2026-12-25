@@ -204,6 +204,9 @@ export function loadGame(rootDir, { includeValidator = true } = {}) {
     }
   }
   context.__currentScript = null;
+  // SUN-CLEAN-CHECK-HELPERS-01: for the code that a check runs inside the game. seededRandom(seed) is a Math.random that
+  // gives the same numbers every time. Which answers can be picked is the game's own choiceIsOpen (src/engine.js).
+  context.seededRandom = mulberry32;
   const evaluate = (source, timeout = 5_000) => vm.runInContext(source, context, { timeout });
   const scenes = evaluate("scenes");
   const registrations = [...(context.__sceneRegistrations || [])];

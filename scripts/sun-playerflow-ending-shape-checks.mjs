@@ -33,8 +33,7 @@ for (let from = 1; from <= 60; from += 10) {
   const part = run(`
     const r = { lost: [], sizes: [], titles: {} };
     for (let seed = ${from}; seed < ${from} + 10; seed++) {
-      let v = seed * 6113 >>> 0;
-      const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+      const rnd = seededRandom(seed * 6113);
       cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
       Math.random = rnd; beginFreshCampaign({ persist: false });
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {

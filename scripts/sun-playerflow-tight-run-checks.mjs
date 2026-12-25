@@ -63,7 +63,7 @@ assert.equal(told.noLena, false);
 assert.equal(told.vault, "vault_sacrifice", "the vault order itself is a screen");
 
 const runs = run(`
-  let seed = 0; const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let rnd;
   Math.random = rnd;
   const fold = foldScreen, seen = {}, problems = [], lengths = []; let folds = 0;
   foldScreen = (id, exit) => {
@@ -73,13 +73,13 @@ const runs = run(`
     fold(id, exit);
   };
   for (let r = 0; r < 40; r++) {
-    seed = 5150 + r; beginFreshCampaign({}); let steps = 0;
+    rnd = seededRandom(5150 + r); beginFreshCampaign({}); let steps = 0;
     for (; steps < 500; steps++) {
       if (state.scene === "ending_check") break;
       const at = scenes[state.scene];
       if (!at) { problems.push("missing " + state.scene); break; }
       if (foldedExit(state.scene)) problems.push("left standing: " + state.scene);
-      const open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(c => !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+      const open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(choiceIsOpen);
       if (!open.length) { problems.push("stuck at " + state.scene); break; }
       makeChoice(open[Math.floor(rnd() * open.length)]);
     }

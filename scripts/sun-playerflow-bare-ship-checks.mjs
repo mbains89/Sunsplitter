@@ -69,8 +69,7 @@ assert.doesNotMatch(out.said, /\w'(t|s|m|d|ll|re|ve)\b/, "Sela shortens a word")
 const played = run(`
   const met = { stores_bare: 0, hull_spent: 0 }, wrong = [];
   for (const [stat, runs] of [["supplies", 12], ["integrity", 24]]) for (let seed = 1; seed <= runs; seed++) {
-    let v = seed * 7927 >>> 0;
-    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom(seed * 7927);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); cancelCinematic();
     const here = {};
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
