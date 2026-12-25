@@ -171,7 +171,7 @@ const SMALL_ANSWERS = {
   plates: { who: ["mira"], at: ["course_open", "corridor"], value: smallHull, lines: {
     torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is eleven degrees colder than it was," says Mira. "Don't lean on it."`,
     zero: `"Zero doesn't mean that the hull's gone," says Mira. "It means there's nothing spare. I've got no more to take off it. The next thing that hits us, hits us."` } },
-  supper: { who: ["tomas"], at: ["course_open", "corridor"], value: smallStores, lines: {
+  supper: { who: ["tomas"], at: ["course_open", "corridor"], when: () => !nearlyAlone(), value: smallStores, lines: {
     thin: `Tomas still lays the table for everybody. He has started putting out the smaller plates. "It looks like more on these," he says. "It doesn't fool me, and I'm the one who did it."`,
     bare: `Tomas still calls everybody to supper at the usual time, and people still come. There's a jug of hot water in the middle of the table. "It was never only the food I was calling them for," he says.` } },
   doors: { who: ["elias"], at: ["course_open", "corridor"], value: smallHull, lines: {

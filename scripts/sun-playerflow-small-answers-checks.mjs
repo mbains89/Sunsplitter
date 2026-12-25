@@ -109,7 +109,7 @@ const thin = run(`
     Object.assign(state, { supplies, integrity }); for (const who of dead) kill(who, "x"); if (back) state.flags.said_back = back;
     smallAnswered = [...SMALL_IDS]; showScene("spine_late", { skipOnEnter: true }); return state.flags.said_now || "";
   };
-  const want = [[60, 60, [], "", ""], [7, 21, [], "", ""], [6, 60, [], "", "shelves"], [0, 60, [], "", "shelves"], [0, 60, ["amara"], "", "supper"], [0, 60, ["amara", "tomas"], "", ""], [3, 60, [], "shelves", "supper"], [3, 60, [], "shelves-supper", ""],
+  const want = [[60, 60, [], "", ""], [7, 21, [], "", ""], [6, 60, [], "", "shelves"], [0, 60, [], "", "shelves"], [0, 60, ["amara"], "", "supper"], [0, 60, ["amara", "tomas"], "", ""], [0, 60, ["amara", "mira", "elias", "sela", "jiro", "vess", "lena"], "", ""], [3, 60, [], "shelves", "supper"], [3, 60, [], "shelves-supper", ""],
     [60, 20, [], "", "plates"], [60, 0, [], "", "plates"], [60, 0, ["mira"], "", "doors"], [60, 0, ["mira", "elias"], "", ""], [0, 0, [], "shelves", "plates"]];
   for (const [supplies, integrity, dead, back, id] of want) { const got = at(supplies, integrity, dead, back); if (got !== id) wrong.push([supplies, integrity, dead, back, "wanted " + id, "got " + got].join(" ")); }
   at(0, 60, [], ""); if (!document.getElementById("story").innerHTML.includes("wiped down") || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) wrong.push("the line or the save");
