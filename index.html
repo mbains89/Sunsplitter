@@ -518,6 +518,13 @@
       <div class="ending-text hidden" id="what-remains-ship"></div>
       <h2 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h2>
       <div class="ending-text hidden" id="what-remains-road"></div>
+      <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
+        <h2 class="ending-subheading" id="notebooks-heading" tabindex="-1">Left on the table</h2>
+        <div class="ending-text hidden" id="notebook-page"></div>
+        <p id="notebook-chip" class="report-chip" role="status"></p>
+        <button id="btn-notebook-1" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+        <button id="btn-notebook-2" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+      </section>
       <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
         <label for="log-line-text">Leave a line in the log</label>
         <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
@@ -785,6 +792,7 @@ function acknowledgeTone() {
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
 <script src="src/ship-link.js"></script>
+<script src="src/notebooks.js"></script>
 <script src="src/run-log.js"></script>
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>

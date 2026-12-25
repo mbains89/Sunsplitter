@@ -193,6 +193,20 @@
   margin-bottom: 18px;
 }
 
+/* SUN-NOTEBOOK-01: the notebooks on the table, on What Remains */
+#notebooks {
+  margin-bottom: 18px;
+}
+
+#notebooks .btn {
+  margin-bottom: 10px;
+}
+
+#notebook-page {
+  padding-left: 14px;
+  border-left: 2px solid var(--border-hot);
+}
+
 /* SUN-SHELF-01: the shelf. One line to an object, standing on a rule; this run's are lit. */
 .memory-shelf {
   list-style: none;
