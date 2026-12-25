@@ -112,6 +112,7 @@ act3_lethal_lena_sterile: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The expenditure remains on the board.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_sterile(); // SUN-AFTER-THE-RING-01
     return `The stores board drops by eight as sealed packs come open.
 
 The circuit takes two attempts to hold pressure. On the third, Lena's blood trace comes back under the red line and stays there.

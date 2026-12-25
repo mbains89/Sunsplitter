@@ -10,6 +10,7 @@ act3_lethal_lena_power: {
   },
   get text() {
     if (!isAlive("lena")) return `The vault transfer remains in the power log. Medical is empty.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_power(); // SUN-AFTER-THE-RING-01
     return `The outer cradle pumps go dark in sequence. The vault's viability figure falls by ten before the medical isolator reaches full current.
 
 Lena's trace falls below the red line. The vault trace does not recover.
@@ -65,6 +66,7 @@ act3_lethal_lena_end: {
   },
   get text() {
     const keptVault = state.dying && state.dying.lena === "resources diverted to the vault";
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_end(keptVault); // SUN-AFTER-THE-RING-01
     return keptVault
       ? `The power stays with the vault, so medical stays on the small lamps.
 
