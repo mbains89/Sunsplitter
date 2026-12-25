@@ -234,6 +234,7 @@ function readNotebook(who) {
   if (state.flags.notebook || !notebooksOut().includes(who)) return;
   state.flags.notebook = who;
   renderNotebooks();
+  privateHoursNoteNotebook(who, document.getElementById("notebook-page").textContent); // SUN-NOTEBOOK-02: to read again from the gallery
   const heading = document.getElementById("notebooks-heading");
   if (typeof heading.focus === "function") heading.focus();
 }

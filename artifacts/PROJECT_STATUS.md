@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-NOTEBOOK-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-NOTEBOOK-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -306,7 +306,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 800 | SUN-SEND-A-SHIP-01 | What Remains can send the ship that the player had to somebody else, as a link; whoever opens it is offered that ship for their next new run |
 | 802 | SUN-SEND-A-SHIP-02 | four notes from the play in WebKit: a damaged link is let go when a run starts, a full stop after a link is ignored, the crew answers follow the reader settings, and a name on the crew board opens on one tap each time |
 | 803 | SUN-FIRST-WINTER-01 | a run that lands plays on for forty days, in four scenes: what to build, what to call the place, the snow, and Noor; the Landfall ending is told from them (L-074, Manraj chose it 2026-12-25) |
-| this PR | SUN-NOTEBOOK-01 | After an ending, two of the living have left their notebooks on the galley table: whoever is closest to the Commander, and whoever trusts the Commander least. One can be read, and it tells the run as that person saw it. `src/notebooks.js`, flag `notebook`, decision call 281 |
+| 805 | SUN-NOTEBOOK-01 | After an ending, two of the living have left their notebooks on the galley table: whoever is closest to the Commander, and whoever trusts the Commander least. One can be read, and it tells the run as that person saw it. `src/notebooks.js`, flag `notebook`, decision call 281 |
+| this PR | SUN-NOTEBOOK-02 | A notebook read after an ending is kept in the gallery to read again, the last one from each person. `src/private-hours.js`, decision call 282 |
 
 ## Open
 
