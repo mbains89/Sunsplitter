@@ -69,9 +69,10 @@ const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 
 // Every order any part of a group can be left in, for the import check.
 const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
+const eventOrdersMade = {}; // worked out once for each group
 function eventOrders(group) {
   const { entries, draw } = EVENT_GROUPS[group];
-  return ["none", ...orderedPicks(Object.keys(entries), draw)];
+  return eventOrdersMade[group] || (eventOrdersMade[group] = ["none", ...orderedPicks(Object.keys(entries), draw)]);
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and

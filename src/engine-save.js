@@ -415,7 +415,8 @@ function validImportedSnapshot(data) {
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
-  const flagDomains = Object.fromEntries(Object.entries({
+  // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
+  const flagDomains = {
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
@@ -547,14 +548,14 @@ function validImportedSnapshot(data) {
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
-  }).map(([key, values]) => [key, new Set(values)]));
+  };
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
     if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
-    if (flagDomains[key]) return flagDomains[key].has(value);
+    if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);
     return value === null || typeof value === "boolean" || typeof value === "string" ||
       (typeof value === "number" && Number.isFinite(value));
   };
