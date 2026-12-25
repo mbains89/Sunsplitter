@@ -15,7 +15,7 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   // The late arrivals who are aboard when a scene is reached.
-  const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
+  const ABOARD = { final_choice: ["tomas", "jiro", "vess"], vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
     act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
     act3_lethal_lena_clock: ["tomas", "jiro"], act3_crisis_declare: ["tomas", "jiro", "vess"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
     offshift_open: ["tomas", "jiro", "vess"], sun_payoff: ["tomas", "jiro", "vess"], tomas_break: ["tomas", "jiro", "vess"], warmth_meal: ["tomas", "jiro", "vess"], prom_make_tomas: ["tomas", "jiro"], aftermath_seal: ["tomas", "jiro", "vess"],
@@ -65,11 +65,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const raw = JSON.parse(JSON.stringify(snapshotState())); resetRunState(); r.kept = importSaveText(JSON.stringify(raw)) && resumeGame() && state.flags.telling;
   resetRunState(); localStorage.clear(); state.flags.priority = "ration"; beginFreshCampaign({}); r.old = state.flags.telling;
   // Coming back from the breaker closet, neither telling describes the two jobs again.
+  read("final_choice", "b"); const order = holdOrder(); r.figures = landfallSaid(order.cost, order.need) + " " + beforeLastOrderLine(); // worked out from the run, and said by the same people in both
   r.back = ["a", "b"].map(t => read("arc_fork", t, () => { state.flags.secret_how = "left"; }));
   return r;
 })())`));
 
-assert.equal(out.ids.length, 70);
+assert.equal(out.ids.length, 71);
 assert.deepEqual(out.runs, ["b", "a", "b", "a"], "a first run is told the plainer way (SUN-NEW-PLAYER-01), and then they alternate");
 assert.equal(out.kept, "a", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
@@ -78,7 +79,7 @@ assert.ok(out.back[0] === out.back[1] && out.back[0].length < 200, "arc_fork is 
 const sentences = t => t.split(/(?<=[.!?"”])\s+|\n+/).map(s => s.trim()).filter(s => s.split(" ").length > 3);
 for (const [id, [a, b]] of Object.entries(out.plain)) {
   assert.notEqual(a, b, `${id}: one telling`);
-  const first = new Set(sentences(a));
+  const first = new Set(sentences(id === "final_choice" ? sentences(out.figures).reduce((text, said) => text.replace(said, ""), a) : a));
   assert.deepEqual(sentences(b).filter(s => first.has(s) && s !== "Then the alarm sounds."), [], `${id}: the two tellings share a sentence`);
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
 }

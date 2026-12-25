@@ -1202,6 +1202,49 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
 
 "Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, I've been in worse, love. I've sung in worse."`,
 
+  // SUN-LAST-ORDERS-01: the log, open at a clean page. What is owed, the course and the price are the ones of the first telling.
+  final_choice: () => {
+    const f = state.flags, again = f.patch === "aborted", breached = !isGameVersionBefore(loadedGameVersion, "0.25"), window = !!f.position_certain;
+    const parts = [];
+    if (again) parts.push(`You're back where you were. The page in the log is still clean.`);
+    else {
+      parts.push(roomsFinalLine().trim()); // on the way there
+      parts.push(nearlyAlone() ? `The log is open at a clean page. You've found the pen that works.`
+        : `Everybody has found a reason to be on the bridge. Somebody has brought the log, and it's open at a clean page, with the pen that works lying across it. They haven't said who it's for.`);
+      const hull = [{
+        jury_rig: breached ? `You can hear Deck 4 from here. The thin patch has let go once already, at B-four. If you turn her hard, you'll be asking it again.`
+          : `You can hear Deck 4 from here. The thin patch has been humming for days. If you turn her hard, you'll be asking it for more than it was made of.`,
+        open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${f.alarm_elias === "out" ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
+          : `Deck 4 never got its seal. It's holding on luck and a valve. A long burn would find it.`,
+        proper_seal: `Deck 4 is quiet. You paid for that seal in food. ${nearlyAlone() ? `It still seems like a lot of food.` : `People still mention the food, and nobody has ever mentioned the seal.`}`
+      }[f.ship_memory] || `For once nothing in the hull is making a noise.`];
+      if (f.mira_fault_known) hull.push(isAlive("mira") ? `Junction seventeen is holding as well. Sixty percent, Mira told you, ten either side. You still know which panel comes off in one move.`
+        : `Junction seventeen is holding as well, on a weld that was done in the dark. You still know which panel comes off in one move.`);
+      hull.push({ nine: `The nine good plates outside don't tick.`, four: `The four plates of scrap outside are still on. Nobody can tell you why.`,
+        lockers: `Two of the plates outside are new. The other seven were forty tins of fish.` }[f.outside_weld]);
+      parts.push(hull.filter(Boolean).join(" "));
+      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle next to the hatch. ${nearlyAlone() ? `You turned left at it on the way here, and didn't notice.` : `Everybody turned left at it on the way here, and nobody noticed.`}`);
+      else if (f.sun_doctrine === "scrubbed") parts.push(`There's a patch of newer gray next to the hatch. It's round.`);
+      parts.push(bookMarksLine().trim());
+      if (f.departure_truth === "plural") parts.push(`There's still more than one story about who got aboard, and how. ${nearlyAlone() ? `There's nobody left to tell the others.` : `People pass the salt across it.`}`);
+      else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The records still say who got aboard, and how. There's nobody left to read them out to.` : `When somebody wants to end an argument about who got aboard, they still say what the records say.`);
+      parts.push(`There's one more order to write down. You turn back a page, to look at the others. It's the same handwriting all the way down.`);
+    }
+    parts.push(again ? (f.planet === "committed" ? `She's still pointed at the planet. You've tried the hard burn once, and Deck 4 won't carry another.`
+      : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard burn for it once, and Deck 4 won't carry another.`
+        : `She isn't pointed at anything. You've tried the hard burn for the planet once, and Deck 4 won't carry another.`)
+      : f.planet === "committed" ? `She's pointed at the planet, where you put her. You can leave her that way, or turn her, or let it go by.`
+        : window ? `She isn't pointed at anything. Jiro's window is on the board: one corridor, one pass, at a planet that hasn't got a star. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`
+          : f.planet === "deferred" ? `She isn't pointed at anything. The planet from the first sweep is still on the chart. You told it to wait, and it's good at that. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`
+            : `She isn't pointed at anything. There's one thing on the chart that she could be pointed at, and nobody has ever given the order: a planet that hasn't got a star, ice over rock. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`);
+    if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
+    if (f.last_tx_spent) parts.push(!f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
+      : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
+    if (!again) parts.push(beforeLastOrderLine().trim());
+    parts.push(`So what do you write?`);
+    return parts.filter(Boolean).join("\n\n");
+  },
+
   lead_prompt: () => {
     const all = ["lena", "mira", "amara", "sela"].every(isAlive);
     const first = {
