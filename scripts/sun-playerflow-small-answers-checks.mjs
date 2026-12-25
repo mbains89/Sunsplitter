@@ -38,11 +38,11 @@ for (const { id, value, text, who, at } of table.lines) {
 // B.
 const played = run(`
   const wrong = [], count = { answered: 0, said: 0, runs: 0 }, seen = {};
-  for (let seed = 1; seed <= 40; seed++) {
+  for (let seed = 1; seed <= 80; seed++) {
     let v = seed * 7927 >>> 0;
     const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd;
-    beginFreshCampaign({ persist: false }); cancelCinematic();
+    beginFreshCampaign({ persist: false }); if (seed % 2) state.flags.telling = "a"; cancelCinematic(); // both tellings: some answers belong to one of them
     const said = [], since = {}; let answered = new Set(), here = [];
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       if (typeof commanderSigning !== "undefined" && commanderSigning) confirmCommanderCreate();

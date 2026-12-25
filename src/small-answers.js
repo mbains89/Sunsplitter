@@ -125,6 +125,9 @@ const SMALL_ANSWERS = {
     answer: `"Received," says Vess, to somebody who has passed her a cup. "Received," she says, to a door that opens. She sees you listening. "I'm trying it on everything," she says.`,
     door: `The hatch of the relay bay is wedged open with a boot. "I like to be able to hear that there's a corridor," says Vess, from inside.`,
     collar: `"You said to get through the collar first, and then we'd talk," says Vess. "I've been through the collar for some time, Commander." Half a beat. "That's a joke. It's also true."` } },
+  mass: { who: ["vess"], at: ["corridor", "offshift_open", "sun_payoff", "final_choice"], lines: { // vess_signal, SUN-OTHER-MIDDLE-01
+    fine: `"You said it was nothing that you'd miss," says Vess. "The reaction mass. I've read your tables now. Correction for the log: you'd miss it." She gets as far as the hatch. "I've left your entry in as well," she says.`,
+    much: `"You said that I cost more than you'd got," says Vess. "It's the first thing you ever told me. I logged it." There's half a beat. "I'm trying to get it down."` } },
   relay: { at: ["corridor"], lines: { // left_vess_night
     read: `You wake at 0250. Somebody is in the relay bay, reading out names, very quietly, with one fact for each. They've learned them from you. They get to the last one, the one that you added.`,
     log: `Somebody has written a fifth line under your four in the log. "0250," it says. "Nothing heard." There's another for the next night, and for the night after that.`,

@@ -42,6 +42,26 @@ function spinePlate() {
 // SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
 // a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
 // act3SpineOffers() below is the whole list, and every offer on it gets its turn.
+// SUN-OTHER-MIDDLE-01 (L-067): in a run told the first way, Vess asks what she costs, before anybody can answer her.
+// The burn, the seal and the refusal are the same three; what you tell her comes back (`mass`, src/small-answers.js).
+function costText() {
+  const f = state.flags, mira = isAlive("mira");
+  let t = `The long-range board lights up. ${mira ? `"There's a voice in this," says Mira. She has been taking noise away from it, a layer at a time, since the start of the watch.` : `The filters have been taking noise away, a layer at a time, since the start of the watch, and there's a voice at the bottom.`} It has been there for eleven months, and that's longer than the ship has had a crew.${{
+    chase: f.tug ? ` It isn't the tug. The tug went quiet behind you a long time ago.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
+    ignore: ` It isn't the one that you logged and left. That one only repeated itself.`,
+    study: ` It isn't the one that you had forty percent of. This one gives you all of it.`
+  }[f.signal] || ``}
+
+"Authentication request. Protocol three. Dawnbreak fragment. Sole survivor. Request docking on your aft collar." It's a woman's voice, quite flat, and it gives the time after every line. Then, before anybody has touched the switch: "Correction. Don't acknowledge yet. I've been working out your mass from your drift. State what I'd cost you."
+
+`;
+  t += mira
+    ? `Mira has already drawn it. "We can meet her once, on this heading," she says. "It takes all the reaction mass we'd kept spare, and that doesn't come back. Her relay would run off our bus, so ${f.power === "cut" ? `the lights that you cut would stay cut` : `the outer ring would get dimmer`}, and the air would go round more slowly." She looks at the board. "She'll have most of that already. She wants to hear if we'll say it."`
+    : `The board has already drawn it. You can meet her once, on this heading. It takes all the reaction mass that you'd kept spare, and that doesn't come back. Her relay would run off your bus, so ${f.power === "cut" ? `the lights that you cut would stay cut` : `the outer ring would get dimmer`}, and the air would go round more slowly.`;
+  if (isAlive("elias")) t += `\n\n"She's listened to us for eleven months, and now she wants to know what we're short of," says Elias. "Bring her in, or don't. But think about what you tell her."`;
+  return `${t}\n\n${anyLeftBehind() ? `Nobody in the room mentions the last person that you worked this out for.` : `The channel's open.`} She has left you the full interval to answer in.`;
+}
+
 const SPINE_KINDS = {
   intimacy_window: "private", romance_amara_tomas: "private", bond_mira: "private", bond_amara: "private", bond_sela: "private", bond_lena: "private",
   pursuit_mira: "private", pursuit_amara: "private", pursuit_sela: "private", pursuit_lena: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
@@ -402,6 +422,7 @@ registerScenes({
     image: "images/transmission.jpg",
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.vess_signal(); // SUN-SECOND-TELLING-01
+      if (opensOtherwise()) return costText(); // SUN-OTHER-MIDDLE-01
       let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
       if (isAlive("mira")) {
         t += `Mira's filters finally pull a clean string.`;
@@ -428,12 +449,16 @@ registerScenes({
       t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${anyLeftBehind() ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
       return t;
     },
-    choices: [
+    get choices() { return saidOtherwise([
       { text: "Dock the fragment.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
       { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I'll check it at oh-four-hundred."` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't acknowledge. Hold course.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
-    ]
+    ], [
+      { text: "\"Nothing that we'll miss.\" Burn, and dock her properly.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "fine" } },
+      { text: "\"More than we've got. Come in anyway.\" Dock on dead systems, and accept a rough seal.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" } },
+      { text: "Don't answer her. Hold course." }
+    ]); }
   },
 
 });
