@@ -70,7 +70,14 @@ function drawLocker() {
 function lockerEndingLine() {
   const f = state.flags;
   if (f.locker === "jammed" || f.locker === "left") return `Locker sixteen has never been opened. People still touch the door as they go by.`;
-  return {
+  const cut = f.locker === "cut" && { // SUN-LOCKER-CUT-01: the torch got to it first, so the end of the letter, the number and the wrapping are gone
+    red: `Clamp four is painted red. Everybody aboard could tell you who bent it, and they all say it kindly.`,
+    supper: `Clamp four runs true. Half of his letter is on the galley wall. Somebody has written SORRY at the bottom, where it's burned, in case that was it.`,
+    kept: `The bottle is still in locker sixteen. The door leans in front of it, and it's never once been moved.`,
+    berth: `Once a year, on a date they've had to guess, somebody reads one of Junie's labels out loud.`,
+    rations: `The stores list has one item under CONFECTIONERY. It weighs two kilos. Nobody has ever drawn it.`
+  }[f.locker_end];
+  return cut || {
     straight: `Clamp four on the docking ring runs true. There's a name scratched beside it, and it's his.`,
     red: `Clamp four is painted red. Everybody aboard could tell you why, and what day of the week he was going to mend it.`,
     supper: `Clamp four runs true. His letter is on the galley wall, with a thumbprint in one corner that isn't anybody's.`,
@@ -183,11 +190,13 @@ There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18. He got be
       const next = asideExit(), cut = state.flags.locker === "cut";
       if (state.flags.locker_holds === "pin") return [
         { text: "Go and straighten the pin, now.", next, effects: { integrity: cut ? 3 : 6 }, flag: { locker_end: "straight" }, lean: { future: 1 },
-          reply: [`It takes a hammer and an hour. When you've finished, you find that you've scratched something into the metal beside it. It says ROURKE, and the day. It's a Tuesday.`] },
+          reply: [cut ? `It takes a hammer and an hour. When you've finished, you find that you've scratched something into the metal beside it. It says ROURKE.`
+            : `It takes a hammer and an hour. When you've finished, you find that you've scratched something into the metal beside it. It says ROURKE, and the day. It's a Tuesday.`] },
         { text: "Paint clamp four red. Nobody uses it.", next, effects: { integrity: cut ? 2 : 3, cohesion: 1 }, flag: { locker_end: "red" },
           reply: [`It's bright red, and it has a sign on it. The sign says NOT THIS ONE. ASK ABOUT MARCUS.`] },
         { text: "Read it out at supper. Then mend it.", next, effects: { cohesion: 5, integrity: cut ? 1 : 3, supplies: -2 }, flag: { locker_end: "supper" }, lean: { living: 1 },
-          reply: [`When you get to "and not tell anybody," somebody laughs, and then so does everyone. It goes on for a good while. Then six people go and mend a pin.`] }
+          reply: [cut ? `You get as far as "it was me that," and you have to stop, because the paper does. "Go on," somebody says. Then they all tell you how it ended, and none of them agree. Then everybody goes and mends a pin.`
+            : `When you get to "and not tell anybody," somebody laughs, and then so does everyone. It goes on for a good while. Then everybody goes and mends a pin.`] }
       ];
       if (state.flags.locker_holds === "bottle") return [
         { text: "Pour it. Pay everybody what he owed.", next, effects: { cohesion: cut ? 4 : 7, integrity: -1 }, flag: { locker_end: "poured" }, lean: { living: 1 },
@@ -195,17 +204,20 @@ There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18. He got be
             : `It tastes like paint. You go down the list, name by name, and cross them off. Yours is the last. Somebody says your name out loud, because he'd meant to ask it.`] },
         { text: "Put it in the medical stores. It'll clean a wound.", next, effects: { supplies: cut ? 1 : 5, cohesion: -1 }, flag: { locker_end: "medical" }, lean: { future: 1 },
           reply: [`It'll clean almost anything. It takes the ink off the label while you're carrying it. You write his name back on.`] },
-        { text: "Put it back, and write the number on the door.", next, effects: { cohesion: 3 }, flag: { locker_end: "kept" },
-          reply: [`You write it large. Under it somebody adds ONE EACH, and under that, in different writing, WE KNOW HOW MANY THERE ARE.`] }
+        { text: cut ? "Put it back, and lean the door against it." : "Put it back, and write the number on the door.", next, effects: { cohesion: 3 }, flag: { locker_end: "kept" },
+          reply: [cut ? `By the morning somebody has chalked ONE EACH on the door, and under that, in different writing, THERE ISN'T ONE EACH.`
+            : `You write it large. Under it somebody adds ONE EACH, and under that, in different writing, WE KNOW HOW MANY THERE ARE.`] }
       ];
       return [
-        { text: "Share them out. No one's going to come for them.", next, effects: { cohesion: cut ? 4 : 5, supplies: 2 }, flag: { locker_end: "shared" }, lean: { living: 1 },
+        { text: cut ? "Share it out. No one's going to come for it." : "Share them out. No one's going to come for them.", next, effects: { cohesion: cut ? 4 : 5, supplies: 2 }, flag: { locker_end: "shared" }, lean: { living: 1 },
           reply: [cut ? `You break it with a hammer. It's the best thing that anybody has eaten in weeks. Nobody can look at the labels.`
             : `You all have one, and then you all have another. It's the best thing that anybody has eaten in weeks. That leaves eighteen, and nobody will open eighteen.`] },
-        { text: "Give her a berth, and put them on it.", next, effects: { cohesion: 4, supplies: -1 }, flag: { locker_end: "berth" },
-          reply: [`You find an empty one, with a window. Somebody writes JUNIE on the card. The parcels go along the shelf in order, with room at the end.`] },
-        { text: "Enter them in the stores. Sugar is sugar.", next, effects: { supplies: cut ? 4 : 6, cohesion: -3 }, flag: { locker_end: "rations" }, lean: { future: 1 },
-          reply: [`You put them down as CONFECTIONERY, 11. The system asks if the item is a gift. You look at that for a time, and then you press YES.`] }
+        { text: cut ? "Give her a berth, and put it on the shelf there." : "Give her a berth, and put them on it.", next, effects: { cohesion: 4, supplies: -1 }, flag: { locker_end: "berth" },
+          reply: [cut ? `You find an empty one, with a window. Somebody writes JUNIE on the card. It goes on the shelf in one piece, and the eleven labels go along in front of it, in order.`
+            : `You find an empty one, with a window. Somebody writes JUNIE on the card. The parcels go along the shelf in order, with room at the end.`] },
+        { text: cut ? "Enter it in the stores. Sugar is sugar." : "Enter them in the stores. Sugar is sugar.", next, effects: { supplies: cut ? 4 : 6, cohesion: -3 }, flag: { locker_end: "rations" }, lean: { future: 1 },
+          reply: [cut ? `You put it down as CONFECTIONERY, 1. The system asks if the item is a gift. You look at that for a time, and then you press YES.`
+            : `You put them down as CONFECTIONERY, 11. The system asks if the item is a gift. You look at that for a time, and then you press YES.`] }
       ];
     }
   },

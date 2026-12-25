@@ -191,7 +191,7 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
 
 It says it at breakfast, on every speaker, and it plays four bars of a tune. There's nobody aboard called Daniel. There's a berth with his name on it. It's got a folded towel at one end, and a small wrapped soap.
 
-There were two hundred and fourteen people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
+There were hundreds of people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
       if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It is one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
       if (isAlive("lena")) t += `\n\n"There's another one tomorrow," says Lena, reading over her cup. "There are two on Thursday. Thursday's twins."`;
       if (isAlive("amara")) t += `\n\n"I had them all on my list," Amara says. "I only had the berths. I never had the birthdays."`;

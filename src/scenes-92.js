@@ -73,7 +73,7 @@ You'd all thought that it was a wall.
 
 HELLO! says the till. WELCOME TO THE SHOP! WE ARE OPEN! IS ANYBODY THERE?
 
-It was meant to open on the first night out, for two hundred and fourteen people. It has been waiting for somebody to walk past.`;
+It was meant to open on the first night out, for a whole ship full of people. It has been waiting for somebody to walk past.`;
       if (isAlive("elias")) t += `\n\n"What does it take?" says Elias. "We've got no money. Nobody's got any money." He has turned out his pockets, to make sure.`;
       if (isAlive("mira")) t += `\n\n"It wants to be liked," says Mira. She has read the first page of its manual, on the inside of the shutter. "It will give things away while it is happy. Then it adds up. I would listen to how it says things, and not to what it says."`;
       else t += `\n\nThe manual is on the inside of the shutter. IT WANTS TO BE LIKED, it says. IT WILL GIVE THINGS AWAY WHILE IT IS HAPPY. THEN IT ADDS UP. LISTEN TO HOW IT SAYS THINGS.`;

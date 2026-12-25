@@ -16,8 +16,8 @@ Object.assign(LIVES_BEATS, {
 
 // What each of them has written down, in case. In the order it went up.
 const IFME_LINES = {
-  lena: `NO SPEECHES. IF AMARA SINGS, LEAVE.`,
-  elias: `COUNT THE HATCHES. THERE ARE TWELVE. SAY THEM OUT LOUD.`,
+  get lena() { return isAlive("amara") ? `NO SPEECHES. IF AMARA SINGS, LEAVE.` : `NO SPEECHES. NO SINGING.`; },
+  get elias() { return `COUNT THE HATCHES. THERE ARE ${ifmeCount().toUpperCase()}. SAY THEM OUT LOUD.`; },
   mira: `PUMP THREE IS NOT BROKEN. IT SOUNDS LIKE THAT.`,
   amara: `WATER THE BEANS BEFORE YOU CRY ON THEM. SALT.`,
   sela: `PLEASE DO NOT KEEP MY PLACE AT THE WALL. STAND IN IT.`,
@@ -25,6 +25,8 @@ const IFME_LINES = {
   jiro: `BOOTS ARE SIZE 44. THEY ARE GOOD BOOTS. NOT TO BE KEPT.`,
   vess: `SOMEBODY PLEASE SAY "RECEIVED."`
 };
+// Elias has always logged twelve. In a run where Vess walks the rounds with him, she has shown him the thirteenth.
+function ifmeCount() { return state.flags.rounds ? "thirteen" : "twelve"; }
 // Who the sheet was needed for: the first of them to die at one of the calls, or for a promise, after it went up.
 const IFME_CAUSES = ["held the line", "would not leave the board", "finished the repair", "went back for the living and did not return",
   "refused the order and paid for it", "vented breathing in the service pocket", "lost the shared medical line to Lena"];
@@ -36,20 +38,21 @@ function livesCatEnding() {
   const f = state.flags;
   if (!f.cat || livesOthers("").length < 2) return "";
   return {
-    kept: `There is a cat on this ship. It's gray, and it has been vaccinated. Nobody has ever seen it, and its saucer is empty every morning.`,
+    kept: `There is a cat on this ship. It's gray${isAlive("lena") ? `, and it has been vaccinated` : ``}. Nobody has ever seen it, and its saucer is empty every morning.`,
     seen: `Everybody aboard has seen the cat by now. They all agree that it's gray.`,
-    read: `There is no cat. It has a blanket, and a place on the cleaning rota, and people step over it.`
+    read: `There is no cat. It has ${isAlive("sela") ? `a blanket, and ` : ``}a place on the cleaning rota, and people step over it.`
   }[f.cat_end] || "";
 }
 function livesIfmeEnding() {
   const f = state.flags;
   if (!f.ifme || livesOthers("").length < 2) return "";
+  const down = f.ifme === "down", still = `The sheet is still ${down ? `inside the cupboard where the cups are` : `up on the galley wall`}.`;
   return {
-    done: `The sheet is still up on the galley wall. One line on it has a tick against it, in pencil. Everybody claims that somebody else did it.`,
-    slow: `The sheet is still up on the galley wall. One line on it is taking longer than the others would, and nobody has asked for it to be hurried.`,
-    burned: `There is a clean square on the galley wall, where a sheet of paper was. People put their hands on it as they go past.`,
-    turned: `There is a list on the galley wall, headed IF IT ISN'T. It has a swim on it, and a dog, and a door that opens outward.`,
-    stayed: `The sheet is still up on the galley wall. It has gone to three pages. Most of it is about the washing-up.`
+    done: `${still} One line on it has a tick against it, in pencil. Everybody claims that somebody else did it.`,
+    slow: `${still} One line on it is taking longer than the others would, and nobody has asked for it to be hurried.`,
+    burned: down ? `There is a clean square on the inside of the cupboard where the cups are. People put their hands on it before they take one.` : `There is a clean square on the galley wall, where a sheet of paper was. People put their hands on it as they go past.`,
+    turned: `There is a list ${down ? `inside the cupboard where the cups are` : `on the galley wall`}, headed IF IT ISN'T. It has a swim on it, and a dog, and a door that opens outward.`,
+    stayed: `${still} It has gone to three pages. Most of it is about the washing-up.`
   }[f.ifme_end] || "";
 }
 
@@ -109,14 +112,14 @@ You look at the saucer. It was full last night. You know that it was, because yo
         ? `\n\nIt comes to you, behind your crate, that all of them know there isn't a cat. All of them but one.`
         : `\n\nIt comes to you, behind your crate, that every one of them knows there isn't a cat. Each of them thinks that the others don't.`);
     },
-    choices: [
-      { text: "Wait until they've all gone. Then empty the saucer yourself.", next: "lives_back", effects: { cohesion: 3 }, flag: { cat_end: "kept" },
-        reply: [`It's horrible. It has been on the deck for hours, and there's a hair in it.`, `At breakfast they all ask each other how the cat was. You say that you didn't hear a thing.`] },
+    get choices() { const dry = isAlive("elias") && !isAlive("amara"); return [
+      { text: `Wait until they've all gone. Then ${dry ? "fill" : "empty"} the saucer yourself.`, next: "lives_back", effects: { cohesion: 3 }, flag: { cat_end: "kept" },
+        reply: [dry ? `You use your own milk. You're the last one there, and you're quite sure of it. When you go by at six, it's empty.` : `It's horrible. It has been on the deck for hours${isAlive("mira") ? `, and there's a hair in it` : ``}.`, `At breakfast they all ask each other how the cat was. You say that you didn't hear a thing.`] },
       { text: "Tell them at breakfast. \"I saw it last night.\"", next: "lives_back", effects: { cohesion: 4, supplies: -1 }, flag: { cat_end: "seen" },
         reply: [`Every spoon at the table stops. "What color was it?" somebody asks you, carefully.`, `"Gray," you say.`, `They all nod. Then each of them looks round at the others, very kindly, like the one grown-up in a room full of children.`] },
       { text: "Read them the times, at breakfast. All of them.", next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { cat_end: "read" },
-        reply: [`Nobody can look at anybody. Then somebody snorts, and that's the end of breakfast. People have to be helped out of their chairs.`, `It's only when it's quiet again that somebody says, "So who's been sleeping on the console?"`, `They go round the table. It wasn't any of them.`] }
-    ]
+        reply: [`Nobody can look at anybody. Then somebody snorts, and that's the end of breakfast. People have to be helped out of their chairs.`, `It's only when it's quiet again that somebody says, ${isAlive("mira") ? `"So who's been sleeping on the console?"` : `"So whose tail was it?"`}`, `They go round the table. It wasn't any of them.`] }
+    ]; }
   },
 
   // ═══ If it's me ═══════════════════════════════════════════════════
@@ -176,7 +179,7 @@ You hear the handle tried. Then there are feet on a ladder.
 
 "Three," from somewhere else. There aren't enough people for one each, so they have to run. You can hear them passing each other. They're doing it in the right order. They all know the order. They must have been listening to him do it every night for months, lying in the dark, pretending that they weren't.
 
-"Eleven," says ${b}, out of breath, one deck below you.
+"${state.flags.rounds ? "Twelve" : "Eleven"}," says ${b}, out of breath, one deck below you.
 
 Then nothing. It goes on being nothing for some time. You turn round and look at the outer lock. It's got a number on it.`,
         mira: `At ten past two, pump three starts up. There's a knock, and then a groan, and then a much longer knock. You've heard it every night since launch. There was always somebody swearing at it.
@@ -225,10 +228,10 @@ The microphone is next to your hand.`
       return t;
     },
     get choices() {
-      const who = ifmeFor(), here = livesOthers(""), a = here[0] ? crew[here[0]].first : "Somebody";
+      const who = ifmeFor(), here = livesOthers(""), a = here[0] ? crew[here[0]].first : "Somebody", last = state.flags.rounds ? "Thirteen" : "Twelve";
       const [first, second] = {
-        elias: [["\"Twelve.\"", [`You can hear the whole ship let its breath go.`, `"Clear," says ${a}, a long way down. Then the doors close, one after another, and people go to bed.`]],
-          ["Try the handle first, both ways. Then say it.", [`It takes a while. He'd have taken a while.`, `"Twelve," you say. "And locked." There's a noise from the deck below you. "That's him," says ${a}. "That's exactly him."`]]],
+        elias: [[`"${last}."`, [`You can hear the whole ship let its breath go.`, `"Clear," says ${a}, a long way down. Then the doors close, one after another, and people go to bed.`]],
+          ["Try the handle first, both ways. Then say it.", [`It takes a while. He'd have taken a while.`, `"${last}," you say. "And locked." There's a noise from the deck below you. "That's him," says ${a}. "That's exactly him."`]]],
         mira: [["\"Put down the wrench. Go to bed.\"", [`It knocks all night. You lie and listen to it, and you know that everybody else is lying there listening to it too.`, `You haven't slept so well for a week.`]],
           ["Swear at it, the way that she did.", [`You do your best. You get the first half right. ${a} supplies the second half, in a very small voice, and it's filthy.`, `Knock, says the pump.`]]],
         tomas: [["Hold out your bowl.", [`${a} looks at you, and picks up the ladle. It goes round. It's stone cold, and it was never very good.`, `They finish it. When it's all gone, ${a} runs a finger round the inside of the pot.`]],
@@ -254,7 +257,7 @@ The microphone is next to your hand.`
     onEnter: () => { if (ifmeFor() || livesOthers("").length < 3) return "lives_back"; },
     text: () => {
       const more = {
-        lena: `NO SPEECHES ABOUT THIS SHEET EITHER.`, elias: `THIRTEEN. I MISSED ONE.`, mira: `IT IS BROKEN NOW. SORRY.`,
+        lena: `NO SPEECHES ABOUT THIS SHEET EITHER.`, elias: state.flags.rounds ? `STILL THIRTEEN. I LOOKED.` : `THIRTEEN. I MISSED ONE.`, mira: `IT IS BROKEN NOW. SORRY.`,
         amara: `WHO HAS BEEN CRYING ON THE BEANS?`, sela: isAlive("amara") ? `IT WAS I.` : `NOBODY HAS STOOD IN IT. IT IS NOT HAUNTED.`,
         tomas: `WHO HAD THIRDS?`, jiro: `BOOTS NOW APPEAR TO BE SIZE 43. CAUSE UNKNOWN.`, vess: `RECEIVED. RECEIVED. RECEIVED. THANK YOU. THAT'S ENOUGH.`
       };

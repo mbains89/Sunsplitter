@@ -199,6 +199,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.mira = [[{}, {}], [{ half: "told" }, {}], [{ half: "told" }, { jiro: "test" }], [{ half: "one" }, {}]].map(([flags, dead]) => { start({ flags, dead }); return romanceOpen("mira"); });
   r.pair = [[{}, {}, "sela"], [{}, {}, "vess"], [{ request: "denied" }, {}, "sela"], [{ request: "signed" }, {}, "vess"], [{ request: "signed" }, { vess: "test" }, "sela"]].map(([flags, dead, who]) => { start({ flags, dead }); return romanceOpen(who); });
   start({ flags: { lives_draw: "poppies-eaten-half" }, romance: "mira" }); r.miraTaken = show("vess_signal") === "half_second";
+  // What a second reader found (SUN-CREW-LIVES-05): two stories in one run may not contradict each other.
+  start({ flags: { lives_draw: "spoon-eaten-half", spoon: "told" } }); r.half = [show("vess_signal") === "half_second", livesHas("rounds"), livesHas("noise")];
+  start({ flags: { lives_draw: "spoon-eaten-half", spoon: "told" }, dead: { amara: "test" } }); r.half.push(!!LIVES_BEATS.half_second.due("vess_signal"));
+  start({ flags: { minutes: "left", minutes_with: "jiro" }, dead: { tomas: "test" } }); show("minutes_late"); r.club = text().includes("Apologies for absence");
+  r.scrubbed = later({ stripe: "shapes", stripe_end: "both", sun_doctrine: "scrubbed" }, {})[0]; r.cupboard = ["done", "slow", "burned", "turned", "stayed"].filter(end => /galley wall/.test(later({ ifme: "down", ifme_end: end }, {})[0]));
+  start({ flags: { ifme: "left", rounds: "half" }, dead: { elias: "held the line" } }); show("ifme_read"); r.count = /TWELVE/.test(text()) || !/THIRTEEN/.test(text()) || !list().some(c => /Thirteen/.test(c.text));
   // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
   const shown = {}; for (let n = 0; n < 8000; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
     if (!livesDraws().includes(now)) errors.push("unknown draw " + now);
@@ -250,6 +256,8 @@ assert.ok(out.stories.filter(([key]) => key.split(",").length === 3 && key.split
 assert.equal(out.never2, ""); assert.deepEqual(out.mira, [true, false, true, true]); assert.equal(out.miraTaken, false); assert.deepEqual(out.pair, [true, true, false, false, true], "Sela and Vess are not on offer while they are together"); assert.equal(out.draws[0], out.draws[1], "a draw that never comes up");
 for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
 assert.equal(Object.keys(out.waysOut).length, 9); assert.equal(out.fed, false, "told to eat, he weighs what they think he weighs");
+assert.deepEqual(out.half, [false, true, false, true], "Mira is with Amara, and falls asleep on Jiro"); assert.equal(out.club, false, "a man who died before the club met is on its rota");
+assert.match(out.scrubbed, /was scrubbed/); assert.deepEqual(out.cupboard, [], "the sheet is in the cupboard"); assert.equal(out.count, false, "twelve exits after she showed him thirteen");
 assert.equal(out.runs, 150);
 for (const beat of ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"]) assert.ok(out.seen[beat], `${beat} never plays in 150 random runs`);
 console.log(`PASS sun-playerflow-crew-lives (${out.ways} answers, 150 runs: ${Object.entries(out.seen).map(([k, v]) => `${k} ${v}`).join(", ")})`);

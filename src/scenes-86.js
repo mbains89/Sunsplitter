@@ -23,6 +23,8 @@ function sillLeft() {
 }
 // The club, besides Vess: the men who were brought back.
 function clubMembers() { return ["tomas", "jiro"].filter(isRecovered); }
+// The ones who were at the first meeting and have died since. A save from before minutes_with counts everybody.
+function clubGone() { return (state.flags.minutes_with ? state.flags.minutes_with.split("_") : clubMembers()).filter(who => !isAlive(who)); }
 
 // ─── The endings. Text only. ───
 
@@ -51,7 +53,7 @@ function livesSillEnding() {
   }[f.sill_end] || "";
   if (jiro) return {
     kept: `Jiro steps over a piece of empty deck every morning. It's one meter eighty-four long.`,
-    lay: `Jiro's report about the obstruction has never been closed. He has changed the word "obstruction" to "Tomas".`,
+    lay: `Jiro's report about the obstruction ${f.sill === "closed" ? `is open again` : `has never been closed`}. He has changed the word "obstruction" to "Tomas".`,
     shut: `Jiro's bunk is back against the far wall. He turns over every forty minutes. He listens, and then he goes back to sleep.`
   }[f.sill_end] || "";
   if (tomas) return {
@@ -69,7 +71,7 @@ function livesMinutesEnding() {
     rota: `If you wake at three, there's always somebody going past your door. They drop something. They say sorry. It's a different person every night.`,
     served: `You're on the rota for Wednesdays. You walk past people's doors at three in the morning and drop a spoon.`,
     off: `You told the club to leave you off the rota. Every night at three, somebody drops a spoon outside your door.`,
-    quorum: `The club meets on Thursdays, in the outer lock. There are two members. One of them is only there because of a technicality.`,
+    quorum: `The club meets on Thursdays, in the ${f.minutes === "moved" ? "galley" : "outer lock"}. There are two members. One of them is only there because of a technicality.`,
     read: `The club's minutes are kept with the ship's log. Vess reads out the apologies for absence first, and she takes her time.`,
     galley: `The club meets in the galley now. Everybody comes. Nobody has been asked if they qualify.`
   }[f.minutes_end] || "";
@@ -122,7 +124,7 @@ Behind her, on the other side of the hatch glass, is Amara. She has both hands o
 
 So for eleven nights Amara has gone round the ship with a spanner, at lights out, and tapped it on every pipe. Her eyes fill up when she does it. She says it makes her feel that they're all still there, somehow, the poor souls.
 
-You did code, once. Tonight you're lying in the dark, and you follow it through for the first time.
+You did code, once. Tonight you're lying in the dark, and you follow it through${state.flags.request === "denied" && state.flags.request_end ? "" : " for the first time"}.
 
 I STEAL THE JAM.
 
@@ -166,7 +168,7 @@ Amara turns back a page, to the front. There is a list there of eleven greetings
       stopped: `Under it she has written: CARD TAKEN BY COMMANDER. NO IMPACT. KNOW THEM BY HEART.`
     }[state.flags.phrases] || `Under it she has written: DO NOT TELL AMARA.`}
 
-"She knew," says Amara. "By lunch on the first day. There was me behind the glass with my fist in my mouth, thinking I was the funniest woman in space." She wipes her face with the end of her sleeve. "She'd got as far as stage one," she says. "She forgave me on Thursday. I thought it was a bit sudden."`,
+"She knew," says Amara. "By lunch on the first day. There was me behind the glass with my fist in my mouth, thinking I was the funniest woman in space." She wipes her face with the end of her sleeve. "She'd got as far as stage one," she says. "She forgave me on Thursday. ${state.flags.phrases === "played" ? "I asked her what for, and she said that it would come to me." : "I thought it was a bit sudden."}"`,
     choices: [
       { text: "\"The state of you, Amara.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { phrases_end: "said" }, affinity: { amara: 4 },
         reply: [{ who: "amara", text: `"Would you ever feck off," says Amara. It takes her two goes. She looks round at the console as she says it, to see how it has gone down.` }] },
@@ -271,9 +273,9 @@ ${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes
     get image() { return isAlive("jiro") ? "images/jiro.jpg" : "images/tomas.jpg"; },
     onEnter: () => { if (!sillLeft()) return "lives_back"; },
     text: () => isAlive("jiro")
-      ? `Jiro has come to amend a report.
+      ? `Jiro has come to amend a report.${state.flags.sill === "closed" ? ` It's one that you closed.` : ``}
 
-"It's the obstruction," he says. He puts the sheet down on your desk, and lines it up. "I open it at 23:00 every night, and I close it at 05:00. I've got it down as absent for six nights. It isn't accurate." He takes out his pencil. "An obstruction is a thing that stops you getting out. I can get out. I open the door, and I can walk straight out."
+"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}He puts the sheet down on your desk, and lines it up. "I open it at 23:00 every night, and I close it at 05:00. I've got it down as absent for six nights. It isn't accurate." He takes out his pencil. "An obstruction is a thing that stops you getting out. I can get out. I open the door, and I can walk straight out."
 
 You wait.
 
@@ -299,7 +301,7 @@ You did. You didn't say so.`,
         { text: jiro ? "\"Keep stepping over it.\"" : "\"I thought he'd tell you himself.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { sill_end: "kept" }, affinity: jiro ? { jiro: 4 } : { tomas: 3 },
           reply: [jiro ? { who: "jiro", text: `"Is that an order?" says Jiro. You tell him that it can be. He writes it down. "Thank you," he says. "I was going to do it in any case. I prefer to have it in writing."` }
             : { who: "tomas", text: `"He was working up to it," says Tomas. "Eleven centimeters at a time." He starts to laugh, and it goes wrong halfway, and he puts the blanket over his face until it's finished.` }] },
-        { text: jiro ? "\"Don't close it. Change the word.\"" : "\"Get off the deck, Tomas. Have the bunk.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill_end: "lay" }, trust: jiro ? { jiro: 5 } : { tomas: 4 },
+        { text: jiro ? "\"Leave it open. Change the word.\"" : "\"Get off the deck, Tomas. Have the bunk.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill_end: "lay" }, trust: jiro ? { jiro: 5 } : { tomas: 4 },
           reply: [jiro ? { who: "jiro", text: `He looks at the word for a long time. He rubs it out, and he blows the dust off the page. Then he writes in the right one. It fits the space exactly. "Tomas," Jiro reads, "absent." He nods. "That's accurate."` }
             : { who: "tomas", text: `He gets onto it carefully, a bit at a time. It's too short for him. He turns on his side, with his back to the door. "He's worn a dip in it," says Tomas. "It's in the wrong place." He stays where he is.` }] },
         { text: jiro ? "\"Close the report, Jiro. Put your bunk back.\"" : "Help him move the bunk back to the wall.", next: "lives_back", effects: { integrity: 2 }, flag: { sill_end: "shut" },
@@ -338,14 +340,14 @@ You ask her what it's a club for.
 "Mostly we just sit here," says Vess. "It's quiet, and there's somebody in it. You can't get that anywhere else on the ship." She looks you over, and she isn't being rude. She has a form to fill in. "Have you ever been by yourself, Commander? Seven days, consecutive?"`;
       return t;
     },
-    choices: [
-      { text: "\"No. I'll leave you to it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes: "left" }, trust: { vess: 4 },
+    get choices() { const minutes_with = clubMembers().filter(isAlive).join("_"); return [
+      { text: "\"No. I'll leave you to it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes: "left", minutes_with }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `"That's the right answer," says Vess. "Most people say that we're all alone, really. We've got a stamp for that." She shows you the stamp. It says NO. The door closes, and just before it does she says, "Thank you for knocking."` }] },
-      { text: "\"Most nights. At about three.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes: "joined" }, affinity: { vess: 4 },
+      { text: "\"Most nights. At about three.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes: "joined", minutes_with }, affinity: { vess: 4 },
         reply: [{ who: "vess", text: `"That isn't consecutive," says Vess. She looks round at the others, and then the door closes, and you stand there in the corridor for four minutes while they vote on you.` }, `It opens again. There's a crate. Nobody asks if you're all right. You hadn't known how tired you were of being asked.`] },
-      { text: "\"That's an airlock, Vess. Hold it in the galley.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { minutes: "moved" }, trust: { vess: -3 },
+      { text: "\"That's an airlock, Vess. Hold it in the galley.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { minutes: "moved", minutes_with }, trust: { vess: -3 },
         reply: [{ who: "vess", text: `"Acknowledged," says Vess. On Thursday there's a table in the galley where nobody says anything. People keep going over to ask if they're all right.` }] }
-    ]
+    ]; }
   },
 
   // PRE: minutes, Vess living, late | WRITES: minutes_end by choice | DEATH: none
@@ -354,12 +356,14 @@ You ask her what it's a club for.
     image: "images/vess.jpg",
     onEnter: () => { if (!livesCast("minutes_late")) return "lives_back"; },
     text: () => {
-      const here = clubMembers().filter(isAlive), gone = clubMembers().filter(who => !isAlive(who)).map(crewFirstName);
-      if (!here.length) return `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
+      const here = clubMembers().filter(isAlive), gone = clubGone().map(crewFirstName), f = state.flags;
+      if (!here.length) return `${f.minutes === "moved" ? `It's Thursday. The paper is up on the end table in the galley, where you sent them. MEETING IN PROGRESS.
 
-You knock, and nobody comes, so you open it. The lamp is on. There are the crates, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.
+The lamp is on. There are the chairs, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself. People go round her with their cups, on tiptoe.` : `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
 
-"Apologies for absence," says Vess. She reads out ${gone.length > 1 ? `two names` : `one name`}. She doesn't look up. "It needs two for a quorum. It's in the rules. So this isn't a meeting. I'm just sitting here." She turns over a page. "I've been not having a meeting for some time."
+${f.minutes === "joined" ? `You're late. She has left it off the latch for you.` : `You knock, and nobody comes, so you open it.`} The lamp is on. There are the crates, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.`}
+
+"Apologies for absence," says Vess. She reads out ${gone.length > 1 ? `two names` : `one name`}. She doesn't look up. "${f.minutes === "joined" ? `It needs three for a quorum. It's in the rules. So even with you it isn't a meeting.` : `It needs two for a quorum. It's in the rules. So this isn't a meeting.`} I'm just sitting here." She turns over a page. "I've been not having a meeting for some time."
 
 It's very quiet. It's the kind that has nobody in it.
 
@@ -381,13 +385,14 @@ Under it there's a rota. It covers every door on the ship. ${gone.length ? `It h
 Your name is on the list, at the top. There's a note beside it. It says, "Always awake."`;
     },
     get choices() {
+      const { minutes } = state.flags;
       if (!clubMembers().some(isAlive)) return [
-        { text: "Sit down on a crate. \"That makes two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "quorum" }, affinity: { vess: 5 },
-          reply: [{ who: "vess", text: `She looks up the rule. She takes a good while over it. "You're provisional," says Vess. Her voice is all over the place. "Meeting opens at 21:14. Item one." You both listen, and there isn't a sound, and there are two of you hearing it.` }] },
+        { text: minutes === "joined" ? "Sit down on your crate. \"Then change the rules.\"" : minutes === "moved" ? "Sit down in the ring. \"That makes two.\"" : "Sit down on a crate. \"That makes two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "quorum" }, affinity: { vess: 5 },
+          reply: [{ who: "vess", text: `${minutes === "joined" ? `"That takes a vote," says Vess. You put your hand up. She looks at it, and she puts up hers. "Carried," she says.` : `She looks up the rule. She takes a good while over it. "You're provisional," says Vess.`} Her voice is all over the place. "Meeting opens at 21:14. Item one." You both listen, and there isn't a sound, and there are two of you hearing it.` }] },
         { text: "\"Read me the minutes. From the start.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes_end: "read" }, trust: { vess: 5 },
           reply: [{ who: "vess", text: `She reads them the way she reads names, with one fact for each. By the third meeting you're both laughing. There is a motion about the pump. It was very close.` }] },
-        { text: "\"Bring your notebook. We're going to the galley.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes_end: "galley" }, affinity: { vess: 3 },
-          reply: [`You put the lamp in the middle of the table. People come in for water and sit down. Nobody asks what it's for.`, { who: "vess", text: `Vess counts heads. "We're quorate," she says. She writes it down, and underlines it.` }] }
+        { text: minutes === "moved" ? "Stop the next person who tiptoes past. \"Sit down. Don't say anything.\"" : "\"Bring your notebook. We're going to the galley.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes_end: "galley" }, affinity: { vess: 3 },
+          reply: [`${minutes === "moved" ? `They sit down. So does the one after that.` : `You put the lamp in the middle of the table. People come in for water and sit down.`} Nobody asks what it's for.`, { who: "vess", text: `Vess counts heads. "We're quorate," she says. She writes it down, and underlines it.` }] }
       ];
       return [
         { text: "\"So that was you. Every night.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "rota" }, affinity: { vess: 4 },
