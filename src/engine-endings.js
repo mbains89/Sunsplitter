@@ -165,6 +165,7 @@ function showWhatRemains() {
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
+  if (typeof renderShipLink === "function") renderShipLink(); // SUN-SEND-A-SHIP-01
   if (typeof showLogLineForm === "function") showLogLineForm(); // SUN-LOG-LINE-01
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");

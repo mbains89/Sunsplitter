@@ -396,7 +396,8 @@ function lastRuns(slot) {
 }
 
 // SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
-// differently. Null when no run is left that drew anything.
+// differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
+// (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
   "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
 function lastShip(slot) {
@@ -445,7 +446,7 @@ function beginFreshCampaign(opts) {
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
-  const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
+  const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
   const day = again ? again.day : isRunDay(opts.day) ? opts.day : "";
@@ -469,6 +470,7 @@ function beginFreshCampaign(opts) {
     Object.assign(state.flags, again.flags);
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
+  if (opts.ship && (day || state.flags.again)) state.flags.ship_sent = true;
   state.flags.telling = telling; state.flags.round = round;
   drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
@@ -2260,7 +2262,7 @@ function paintCrewPanel(selectedKey) {
   el.querySelectorAll(".crew-chip[data-crew]").forEach(btn => {
     btn.onclick = () => {
       const key = btn.getAttribute("data-crew");
-      renderCrewPanel(pickedKey === key ? null : key);
+      renderCrewPanel(key); // also the name that is still picked: the player has come back to ask something else
       if (typeof el.querySelector === "function") {
         const replacement = el.querySelector(`[data-crew="${key}"]`);
         if (replacement && typeof replacement.focus === "function") replacement.focus();
