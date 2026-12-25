@@ -468,6 +468,11 @@ function validImportedSnapshot(data) {
     sunlamp: ["secret", "told", "stopped"], sunlamp_end: ["mine", "came", "drift", "learned", "watched", "torch", "set", "dark", "stood", "off", "turns"],
     eaten: ["read", "owed", "torn"], eaten_row: ["crossed", "added", "food"], rounds: ["half", "bed", "asked"], rounds_end: ["gap", "own", "hers"],
     half: ["signed", "told", "one"], half_end: ["slept", "woke", "logged", "mended", "third", "set", "knew", "signed", "sat"],
+    plate: ["ordered", "asked", "let"], plate_end: ["eaten", "said", "standing", "paid", "kept", "closed"], // SUN-CREW-LIVES-03
+    dose: ["asked", "slept", "nights"], dose_end: ["bed", "worked", "chair"], dose_left: ["took", "sat", "kept"],
+    noise: ["back", "taps", "told"], noise_end: ["gave", "fair", "swap", "whole", "drive", "shut"],
+    bearing: ["told", "marked", "kept"], bearing_end: ["named", "error", "taught", "last", "carried", "lifted"],
+    request: ["signed", "waved", "denied"], request_end: ["started", "quiet", "joined", "closed", "open", "hand"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],

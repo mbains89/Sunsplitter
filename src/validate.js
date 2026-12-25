@@ -196,6 +196,7 @@
       "left_tomas", "left_jiro", "left_vess",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
       "lives_draw", "lives_was", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
+      "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

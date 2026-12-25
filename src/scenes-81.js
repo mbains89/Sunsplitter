@@ -26,8 +26,14 @@
 // ═════════════════════════════════════════════════════════════════
 
 // Is this one of the stories this run has?
+// SUN-CREW-LIVES-03: when Sela is dead, a late story that needs her gives its place to one that doesn't.
+const LIVES_WITH_SELA = ["eaten", "bearing", "request"];
 function livesHas(story) {
-  return String(state.flags.lives_draw || "").split("-").includes(story);
+  const drawn = String(state.flags.lives_draw || "").split("-");
+  if (drawn.includes(story)) return true;
+  if (isAlive("sela")) return false;
+  const spare = LIVES_STORIES.late.of.filter(key => !LIVES_WITH_SELA.includes(key) && !drawn.includes(key));
+  return spare.slice(0, drawn.filter(key => LIVES_WITH_SELA.includes(key)).length).includes(story);
 }
 
 const LATE_WATCH = ["aftermath_seal", "offshift_open", "faction_split"];
@@ -92,7 +98,8 @@ function livesSunlampEnding() {
 }
 
 function livesStoryEndings() {
-  return [livesPoppiesEnding(), livesSunlampEnding(), livesEatenEnding(), livesRoundsEnding(), livesHalfEnding()];
+  return [livesPoppiesEnding(), livesSunlampEnding(), livesPlateEnding(), livesDoseEnding(), livesEatenEnding(), livesRoundsEnding(), livesHalfEnding(),
+    livesNoiseEnding(), livesBearingEnding(), livesRequestEnding()];
 }
 
 // What Remains: one sentence on the person it belongs to. Text only.
@@ -109,7 +116,7 @@ function livesStoryRemains(who) {
   if (who === "tomas" && f.eaten) return ` He wrote down all thirty-one kinds of seed that he ate, in very big letters.`;
   if (who === "elias" && f.rounds) return ` He logged twelve exits every night until Vess came in through the wall.`;
   if (who === "vess" && f.rounds) return ` She walked the night rounds four paces behind Elias.`;
-  return "";
+  return livesMoreRemains(who); // SUN-CREW-LIVES-03
 }
 
 registerScenes({

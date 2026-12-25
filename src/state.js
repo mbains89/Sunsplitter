@@ -94,8 +94,8 @@ function drawEventOrder() {
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.
 const LIVES_STORIES = {
-  early: { take: 1, of: ["poppies", "sunlamp"] },
-  late: { take: 2, of: ["eaten", "rounds", "half"] }
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose"] },
+  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request"] }
 };
 function drawLives() {
   const was = String(state.flags.lives_was || "").split("-");
@@ -191,7 +191,10 @@ function eventHandoff(id) {
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
 //   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;
 //   eaten ("read" | "owed" | "torn") and eaten_row; rounds ("half" | "bed" | "asked") and rounds_end; half ("signed" |
-//   "told" | "one") and half_end. src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
+//   "told" | "one") and half_end. SUN-CREW-LIVES-03, src/scenes-83.js and 84: plate ("ordered" | "asked" | "let") and
+//   plate_end; dose ("asked" | "slept" | "nights"), dose_end and dose_left; noise ("back" | "taps" | "told") and noise_end;
+//   bearing ("told" | "marked" | "kept") and bearing_end; request ("signed" | "waved" | "denied") and request_end.
+//   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
@@ -1417,6 +1420,7 @@ function romanceOpen(who) {
   if (who === "amara" && state.romance.amara_tomas) return false;
   if (who === "lena" && livesLove()) return false; // SUN-CREW-LIVES-01: she is with Elias
   if (who === "mira" && livesPaired() && isAlive("jiro")) return false; // SUN-CREW-LIVES-02: she is with Jiro
+  if (["sela", "vess"].includes(who) && livesSelaVess()) return false; // SUN-CREW-LIVES-03: they are with each other
   return isAlive(who) && !state.romance[who] && !hasMark(who, "declined") && !hasMark(who, "held_only") && state.promises[who] !== "broken";
 }
 

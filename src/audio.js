@@ -25,7 +25,7 @@ const SOUND_SCENE_BEDS = {
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
-    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door lighter_ward lighter_book`,
+    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door lighter_ward lighter_book dose_late dose_left`,
   corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift customs_table trouble_quiet trouble_live trouble_page trouble_word trouble_mike
     time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
@@ -36,7 +36,7 @@ const SOUND_SCENE_BEDS = {
     book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
-    arc_living_2 names_up lives_back sunlamp sunlamp_empty sunlamp_late rounds rounds_alone`,
+    arc_living_2 names_up lives_back sunlamp sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left request_late`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch transmission
     arc_fork arc_future_3 records_changeorders records_changeorders_after act2_tether_truth
     act2_tether_lie act3_reckoning_pattern act3_reckoning_heading act3_reckoning_delay
@@ -49,7 +49,7 @@ const SOUND_SCENE_BEDS = {
     jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read stop_sail sail_talk sail_tin
     left_tomas
     left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light stop_lighter half_after`,
+    turn_count turn_light stop_lighter half_after plate_left noise noise_late noise_left request request_left`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
@@ -63,7 +63,7 @@ const SOUND_SCENE_BEDS = {
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep
     prom_vent_break prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub
-    breath_trunks refuse_ring half_second half_left`,
+    breath_trunks refuse_ring half_second half_left dose`,
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
