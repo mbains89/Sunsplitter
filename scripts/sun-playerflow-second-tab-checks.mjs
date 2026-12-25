@@ -92,6 +92,7 @@ const TAB_HELPERS = seed => `(() => {
     const list = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
     if (!list.length) return "stuck:" + state.scene;
     makeChoice(list[Math.floor(rnd() * list.length)]);
+    if (commanderSigning) confirmCommanderCreate(); // SUN-ONE-EVENING-01: a first run signs the form after its opening
     return state.scene;
   };
   globalThis.__tabBar = () => {
@@ -570,8 +571,6 @@ async function browserChecks(requireBrowser) {
     // A starts a run from the title (Begin, commander, Skip); B's title gets Continue without a reload.
     expect(await B.locator("#btn-resume").isHidden(), `${label}: B shows Continue before any save`);
     await A.click("#btn-begin");
-    await A.waitForSelector("#commander-create-ok", { state: "visible" });
-    await A.click("#commander-create-ok");
     await A.waitForSelector("#cinematic-skip", { state: "visible" });
     await A.click("#cinematic-skip");
     await A.waitForSelector("#game-screen", { state: "visible" });

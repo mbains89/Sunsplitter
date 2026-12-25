@@ -192,7 +192,7 @@ registerScenes({
       if (state.promises.tomas === "broken" && state.flags.breath_answer === "trunks" && isAlive("tomas"))
         t += `Tomas has the trunk roster in his hand, every name on it. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
-        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
+        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
         : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;

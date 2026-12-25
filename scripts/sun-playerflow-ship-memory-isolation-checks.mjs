@@ -37,7 +37,8 @@ const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "s
 // SUN-SHIP-ECHOES-01: the only other screens that may carry a line, one each, when the last run gives cause.
 const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "act3_crisis_declare", "breath_onset", "custody_onset",
   "act3_lethal_lena_clock", "act3_lethal_tomas_cost", "act3_lethal_elias_order", "act3_lethal_mira_board",
-  "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding"]);
+  "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding",
+  "dying"]); // SUN-FIRST-NIGHT-01: once the player has worked out what tore the ring
 const REMEMBERS_RE = /<p class="ship-remembers">[^<]*<\/p>/g;
 // Functions that decide or print outcomes, or carry the run save: none may name the memory.
 const MUST_NOT_READ = ["snapshotState", "applySnapshot", "validImportedSnapshot", "buildSaveExport", "persistSave",

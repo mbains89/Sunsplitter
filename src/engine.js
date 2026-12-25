@@ -82,7 +82,7 @@ function showCinematic(kind) {
   // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
-    ? INTRO_SLIDE_TEXT.slice()
+    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   currentCinematic = { kind, frames, index: 0, paused: reduced };
@@ -553,6 +553,7 @@ function beginFreshCampaign(opts) {
   const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -577,6 +578,8 @@ function beginFreshCampaign(opts) {
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   state.flags.telling = telling;
+  drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -629,8 +632,9 @@ function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  const { commanderCallsign, commanderSeal, commanderOath } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true })) return;
+  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
   if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -841,7 +845,7 @@ function choiceReplyHtml(lines) {
 // ever, so its writes, its place in the trail and every hand-off after it are the same. It still opens as a screen of its
 // own when it has a real choice to offer, in an older run, and from a save that was made on it. So does a crisis that
 // broke the promise to Tomas, and a corridor where he is about to be quoted (its way out spends that line). A screen
-// with a picture that no other scene shows is never on the list, and neither is a scene between two people.
+// with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody.
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
   observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
   act3_lethal_lena_sterile act3_lethal_lena_power act3_lethal_elias_sealant breath_after custody_after pregnancy_check`.split(/\s+/));
@@ -850,7 +854,7 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
   if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = (typeof list === "function" ? list() : list).filter(c =>
+  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(c =>
     !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)));
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
@@ -860,7 +864,7 @@ function foldedExit(id) {
 
 function foldScreen(id, exit) {
   if (FOLDED_SCREENS.has(id)) {
-    const text = scenes[id].text, told = String(typeof text === "function" ? text() : text || "");
+    const text = scenes[id].text, told = beforeText(id, String(typeof text === "function" ? text() : text || ""));
     pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(told.split(/\n\n+/))];
   }
   if (exit.flag) Object.assign(state.flags, exit.flag);
@@ -911,8 +915,9 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
+  if (typeof commanderToSign === "function" && commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
 
@@ -978,7 +983,8 @@ function showScene(id, opts) {
     renderingSavedScene = false;
   }
   raw = tightText(id, raw); // SUN-TIGHT-RUN-01
-  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -1007,7 +1013,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
+  const choiceList = nightChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []));
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
