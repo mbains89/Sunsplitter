@@ -274,6 +274,7 @@ function eventHandoff(id) {
 //   Commander panel and absent when nobody said), before_did (the answer in event_before), before_told ("elias"; the bus driver told
 //   him), before_end (the answer in before_late) and before_with (who it was given to). Read by that group, the crises and the endings.
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
+// SUN-NOTEBOOK-01: notebook (whose notebook was read after the ending, src/notebooks.js; it changes nothing).
 // SUN-SEND-A-SHIP-01: ship_sent (true: a run that flies a ship that somebody sent, src/ship-link.js; again is set with it).
 // SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
