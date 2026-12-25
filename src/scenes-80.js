@@ -86,6 +86,11 @@ function livesOwnCircle() {
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
   let t = "";
+  if (toldThird()) {
+    if (isAlive("lena") && isAlive("elias")) t += `\n\nLena put her hand into the torn pocket of her coat this morning, and it stopped where a pocket ought to stop. Somebody has sewn it up. She has asked the laundry, and it wasn't the laundry.`;
+    if (isAlive("sela") && isAlive("mira")) t += `\n\nMira dropped a screw, and went under her console after it, and she was gone for some time. Somebody has painted a yellow circle on the underside. Sela must have lain on her back to do it. "It isn't authorized," says Mira. She hasn't touched it.`;
+    return t;
+  }
   if (toldAgain()) { // SUN-SECOND-TELLING-01
     if (isAlive("lena") && isAlive("elias")) t += `\n\nThe pocket of Lena's coat has been torn since the launch. This morning it isn't. She has written THANK YOU on the laundry door, and the laundry has written underneath it, WHAT FOR?`;
     if (isAlive("sela") && isAlive("mira")) t += `\n\nMira has found a yellow circle on the underside of her console, where nobody but Mira would ever look. She has logged it as a fault. Under ACTION she has written NONE.`;

@@ -136,7 +136,8 @@ registerScenes({
   // PRE: private hours over, neither man aboard | WRITES: course, by choice | DEATH: none | IMAGE: the map
   course_men: {
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.course_men(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("course_men"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
+      if (told) return told;
       let t = `There are two marks on the board at the start of the watch.
 
 One is behind you. It is a light, very faint and very green, and it has been following the ship for longer than anybody likes to admit.

@@ -84,7 +84,8 @@ registerScenes({
   seal_or_food: {
     onEnter: () => { if (!state.flags.stores && !eventOrderDrawn("act1")) return "private_stores"; },
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.seal_or_food(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("seal_or_food"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
+      if (told) return told;
       const f = state.flags;
       let t = `There's one drum of feedstock left. It could be a patch, and the patch would hold the Deck 4 seal for months. Or it could be paste, and that would feed everybody for another ten days.`;
       if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door. It's Elias's. "The board says it's fine," he says. "I sleep here. If it goes, I'll hear it, and I'll shut the next one." The next door is the one that you came in by. He'd be on the wrong side of it.`;

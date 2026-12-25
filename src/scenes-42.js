@@ -159,7 +159,7 @@ registerScenes({
     // SUN-FLAT-SCREENS-01: he reports what the four of them say, and what they say is the first order given.
     get text() {
       if (!isAlive("elias")) return ABSENT_CAST_TEXT;
-      if (toldAgain()) return TOLD_AGAIN.lead_prompt(); // SUN-SECOND-TELLING-05
+      if (toldAgain()) return toldOtherwise("lead_prompt"); // SUN-SECOND-TELLING-05, SUN-THIRD-RUN-04
       if (opensOtherwise()) return windowText(); // SUN-OTHER-MIDDLE-01
       const all = ["lena", "mira", "amara", "sela"].every(isAlive);
       const first = {
