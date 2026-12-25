@@ -100,7 +100,7 @@ check("0.25 runs still enter the Elias encounter after refresh", () => {
 
 check("new run resets the compatibility version to the current runtime", () => {
   const runtime = resume(legacyRaw, legacyKey);
-  assert.equal(runtime.evaluate("startGame()"), true);
+  assert.equal(runtime.evaluate("startGame(); selectNewRunSlot(1); confirmNewRun() || advancePastCommanderCreate()"), true);
   runtime.evaluate("finishCinematic()");
   const currentVersion = runtime.evaluate("VERSION");
   assert.equal(runtime.evaluate("loadedGameVersion"), currentVersion);
