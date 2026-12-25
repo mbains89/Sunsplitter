@@ -44,11 +44,20 @@ registerScenes({
   // DEATH: none | DEAD SPEECH/APPEARANCE: dead Lena redirects before text/image/choices
   // IMAGE: REUSE images/afterglow_lena.jpg; earned aftermath, Commander absent; L-025 audited
   romance_lena_sex: {
-    text: `What happens next is not gentle and not slow. Clothes are pushed aside against the cold bulkhead of the observation blister. Her mouth is hungry, almost angry. Your hands find the places she has kept armored.
+    get text() {
+      // The late way in is bond_lena, in medical. The night itself is always up in the blister.
+      return `${state.past_known ? `"Not in here," says Lena. "I work in here." She has you by the sleeve, and she doesn't let go of it until you're both in the observation blister with the hatch shut.\n\n` : ""}What happens next is not gentle and not slow. She kisses you like somebody who's been told to give it up. She has your shirt open in about four seconds. She's had the practice, she says, though the others were mostly unconscious.
 
-She is explicit in what she wants and does not ask you to be careful. The sex is hard, close, desperate — the kind that leaves marks and does not pretend it is about the future. When it is over she rests her forehead against yours for three long breaths, then straightens her clothes as if the moment can be sealed back into the wall.
+You put your hand on her ribs, lightly, on the side where it hurts her, and she takes hold of your wrist. "No," says Lena. "Everybody on this ship touches me as if I'd come in a box. Don't you start."
 
-"That does not change the math," she says. "But I am glad it happened. Do not make it cheap by lying about what it costs the crew if they notice."`,
+So you don't. She kicks off the last of her clothes and puts her bare back against the window, and swears at the cold of it, and pulls you in hard after her. She wants your mouth on her throat, and then on her breasts, and she says so. She wants your hand between her legs, and she puts it there herself. Then she gets one leg up round your hip and has all of you, with nothing behind her but the glass, and nothing behind that. It's close and rough and it isn't at all polite. She gets her nails into your back. Each time that you slow down to see whether she's all right, she tells you what she'll do to you if you slow down again.
+
+She comes with her head back against the stars and her mouth open, looking furious, as though somebody had got something past her. She holds on until you have as well. Then she puts her forehead on yours for three long breaths. You know that it's three, because she counts them.
+
+"Turn round," says Lena. She has found a swab somewhere. She does the scratches on your back, one at a time, sitting on the bench behind you with nothing on, and she's a good deal gentler about it than she was about making them.
+
+"That doesn't change the math," she says to your shoulder blade. "I'm glad, though. If anybody asks you, don't be noble about it. Say that it was very good, and that it's none of their business."`;
+    },
     get choices() {
       // Context-aware exit: early path → past_leak; mid path (after past already known) → pursuit_window
       const next = state.past_known ? "pursuit_window" : "past_leak";
