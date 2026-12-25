@@ -5,14 +5,14 @@ registerScenes({
 
   aftermath: {
     get text() {
-      let t = `What remains is the cost.\n\n`;
+      let t = `The cost is what's left.\n\n`;
       const livingN = (typeof visibleLivingCrewCount === "function")
         ? visibleLivingCrewCount()
         : null;
       if (livingN == null) {
         t += `The living remain.\n\n`;
       } else {
-        t += `${livingN} still living.\n\n`;
+        t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
       }
 
       if (state.flags.crisis === "vent") {

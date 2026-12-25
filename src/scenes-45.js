@@ -55,6 +55,7 @@ She doesn't look at you when she adds, lower: "You held a vent on my asking once
           remember: `You kept the promise to Amara. ${name} came out of the pocket breathing.` },
         { text: "Vent the pocket now. The margin holds.",
           next: "prom_vent_break",
+          ...(state.promises.amara === "made" && v ? leavingCosts() : {}), // SUN-LEFT-WEIGHT-01
           remember: `You broke the promise to Amara. ${name} was vented breathing.` }
       ];
     }
@@ -92,16 +93,27 @@ The pocket re-fouls the margin it was going to buy. The boards show it without c
       if (state.promises.amara === "made") {
         state.promises.amara = "broken";
         if (state.flags.prom_line_other) {
-          kill(state.flags.prom_line_other, "vented breathing in the service pocket");
+          kill(state.flags.prom_line_other, VENTED_CAUSE);
         }
       }
     },
     get text() {
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "The suit tag";
-      let t = `The pocket vents. The margin holds.
+      // SUN-SECOND-READING-01: told as somebody dying, like the other deaths. It was two lines about a suit tag.
+      const own = {
+        jiro: `You turn the vent valve yourself. It's a quarter turn, and it's stiff.
 
-${name}'s suit tag stops before the pressure does.`;
+"That's changed," says Jiro, over the panel channel. He's only reading you the needle. "That's fast." Then there's a gap, and you can hear him working out why it would be. "Oh," he says. "All right. Point four. Point three."
+
+You wait for the next one, with the pen on the paper. Up on the board, the margin is the best that anybody has seen it all week.`,
+        vess: `You turn the vent valve yourself. It's a quarter turn, and it's stiff.
+
+"Pressure's going," says Vess, over the panel channel, as though she were reading it off somebody else's board. Then she stops. "That's you," she says. It isn't quite a question. "All right. On Dawnbreak it was youngest yields."
+
+She doesn't close the channel. She kept one open for six years, in case anybody came. The margin holds, and the channel goes on being open, and there's nobody on it.`
+      };
+      let t = own[v] || `The pocket vents. The margin holds.\n\n${name}'s suit tag stops before the pressure does.`;
       if (isAlive("amara")) {
         t += `\n\nAmara takes her hand off the panel like it burned her.
 
@@ -109,6 +121,7 @@ ${name}'s suit tag stops before the pressure does.`;
 
 She logs the vent herself, every field, exact. "The next time you say 'living' to me, I'll show you that page." She does not stay near you after.`;
       }
+      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. People move their chairs in a little, away from yours.`;
       return t;
     },
     choices: [ { text: "Close the log. Continue.", next: "prom_deck4" } ]

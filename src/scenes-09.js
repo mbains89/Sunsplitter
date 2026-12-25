@@ -22,7 +22,7 @@ function livingQuarrel() {
     back: "Back down a step. The lock comes off, and Mira signs once the pump is running.",
     backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Hold the line. She signs first, like anybody.",
-    held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes eleven minutes. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
+    held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes a quarter of an hour. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
   };
   return null;
 }

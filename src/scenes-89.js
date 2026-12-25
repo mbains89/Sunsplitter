@@ -82,8 +82,8 @@ function closeRemainsLine(who) {
     argued: ` You had your first argument by appointment, at nineteen hundred, and she kept the notes.`,
     owned: ` She once read you three pages about something that you'd already said sorry for.`,
     asked: ` You learned to ask her whether she was cold.`,
-    line: ` She told you most of it over the radio, from eleven meters away.`,
-    knock: ` You walked eleven meters and knocked, and she said hello to you over the radio.`,
+    line: ` She told you most of it over the radio, from ten meters away.`,
+    knock: ` You walked ten meters and knocked, and she said hello to you over the radio.`,
     backs: ` You sat back to back with a hatch between you, until she didn't need the hatch.`
   }[f.close_did] || "";
 }
@@ -501,7 +501,7 @@ Afterward she stays where she is.
     }
   },
 
-  // ─── Vess: eleven meters ───
+  // ─── Vess: ten meters ───
   // PRE: romance.vess, Vess living | WRITES: close, close_for on entry; close_did by choice | DEATH: none
   // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
   close_vess: {
@@ -513,7 +513,7 @@ Afterward she stays where she is.
 
 "Commander, Dawnbreak," says Vess. "Radio check."
 
-You say that you can hear her. You can also see her. She's at the other end of the corridor, on the far side of the hatch, about eleven meters away, with her back against the window.
+You say that you can hear her. You can also see her. She's at the other end of the corridor, on the far side of the hatch, about ten meters away, with her back against the window.
 
 "It goes better like this," says the radio. "I did all of my talking like this. When you're in the room, your face does things, and I lose my place." There's a gap. "I had a manual, up to ${state.flags.vess_intimate ? "the first night" : "where you say yes"}. It doesn't say what people do after that. I've looked in the index."
 
@@ -544,7 +544,7 @@ You tell her what it's called.
     onEnter: () => { if (!isAlive("vess")) return "lives_back"; },
     text: () => {
       const did = state.flags.close_did;
-      let t = `While ${closeCrisis()} was bad, Vess ran the channel for nineteen hours. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
+      let t = `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
 
 Tonight she has come to where you are. `;
       t += {

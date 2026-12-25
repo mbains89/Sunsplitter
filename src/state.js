@@ -333,6 +333,14 @@ function eventHandoff(id) {
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
+// SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
+//   the crew got by when there was nothing left. Read by What Remains and faction_split.
+// SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
+//   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
+// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
+//   B-four without asking; alarm_mira ("both"), when you went in with her. Read by scenes-23.js and What Remains.
+// SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
+//   minutes left; ten_end ("cut" | "kept"), what became of the voice. Read by What Remains.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -663,11 +671,24 @@ const STAT_CAPS = {
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
+// SUN-LEFT-WEIGHT-01: the crew never wholly comes back from some orders. Each person left behind (src/scenes-73.js), and the
+// one vented while still breathing (prom_vent_break), takes LEFT_WEIGHT off how high cohesion can go for the rest of the run.
+// A run that is above that already, from an older save, keeps what it has.
+const LEFT_WEIGHT = 12;
+const VENTED_CAUSE = "vented breathing in the service pocket";
+function leftWeights() { return Object.keys(crew).filter(who => leftBehind(who) || (state.dead.includes(who) && state.deathCause[who] === VENTED_CAUSE)).length; }
+function cohesionRoom() { return STAT_CAPS.cohesion.max - LEFT_WEIGHT * leftWeights(); }
+// The price of the order that leaves one more, for its button: what the crew has now above the new room. Spread into the choice.
+function leavingCosts(effects = {}) {
+  const over = state.cohesion - (cohesionRoom() - LEFT_WEIGHT);
+  return { effects: over > 0 ? { ...effects, cohesion: -over } : effects };
+}
+
 function updateStats(changes = {}) {
   for (const k of ["survivors", "integrity", "cohesion", "supplies", "embryos"]) {
     if (changes[k] !== undefined) {
       const cap = STAT_CAPS[k];
-      state[k] = clamp(state[k] + changes[k], cap.min, cap.max);
+      state[k] = clamp(state[k] + changes[k], cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
     }
   }
   renderStatus();
@@ -1062,10 +1083,8 @@ function visibleLivingCrewCount() {
 // SUN-STORY-BIBLE-01: a run can lose everybody but one, or everybody. The scenes that take a crowd for granted ask
 // here first. lastOneName is empty when nobody is left.
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
-function lastOneName() {
-  const who = LIVING_CREW_KEYS.find(isAlive);
-  return who ? crewFirstName(who) : "";
-}
+function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
+function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 
 
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the

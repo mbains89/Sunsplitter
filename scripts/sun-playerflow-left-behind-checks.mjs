@@ -75,6 +75,24 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 15), walks: Object.fromEntries(Object.entries(walks).map(([k, v]) => [k, [v.rescued, Object.keys(v).length - 1]])) });
 })())`, 300_000));
 
+// SUN-LEFT-WEIGHT-01: each of them, and the one vented while still breathing, lowers how far cohesion can come back.
+// The button that gives the order carries the price.
+const weight = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const line = "careful with you too, and that part doesn't", again = "nobody asks you about it", r = {};
+  const story = () => document.getElementById("story").innerHTML;
+  const leave = (from, to) => { showScene(from, { resume: true, skipOnEnter: true }); cancelCinematic(); const all = scenes[from].choices.filter(c => c.next === to); const c = all.at(-1); r.prices.push(all.map(x => x.effects?.cohesion || 0)); makeChoice(c); cancelCinematic(); if (state.scene !== to) showScene(to); cancelCinematic(); return story(); };
+  const fresh = () => { cancelCinematic(); resetRunState(); kill("rourke", "x"); state.cohesion = 95; };
+  r.prices = [];
+  fresh(); updateStats({ cohesion: 20 }); r.nobody = state.cohesion;
+  fresh(); r.first = leave("left_tomas", "left_tomas_dark").includes(line); r.one = state.cohesion; updateStats({ cohesion: 20 }); r.stays = state.cohesion;
+  r.tag = formatEffectsHtml({ cohesion: 5 }); r.second = leave("left_jiro", "left_jiro_quiet").includes(again); r.two = state.cohesion; leave("left_vess", "left_vess_night"); r.three = state.cohesion;
+  fresh(); state.cohesion = 40; leave("left_tomas", "left_tomas_dark"); r.low = state.cohesion;
+  fresh(); state.recovered.jiro = true; state.crisisPath = "breath"; state.promises.amara = "made"; state.flags.prom_line_other = "jiro"; r.vent = leave("prom_vent", "prom_vent_break").includes("Jiro's place for supper"); r.vented = state.cohesion;
+  fresh(); kill("tomas", "left on the annex"); updateStats({ cohesion: 2 }); r.older = state.cohesion;
+  return r;
+})())`, 30_000));
+assert.deepEqual(weight, { prices: [[-7], [-12, -12], [-12, -12], [0], [-7]], nobody: 100, first: true, one: 88, stays: 88, tag: weight.tag, second: true, two: 76, three: 64, low: 40, vent: true, vented: 88, older: 95 });
+assert.match(weight.tag, /Cohesion already at ceiling/);
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.walks, { tomas: [true, 3], jiro: [true, 6], vess: [true, 6] });
 assert.ok(out.left >= out.runs, `only ${out.left} people left behind in ${out.runs} runs`);

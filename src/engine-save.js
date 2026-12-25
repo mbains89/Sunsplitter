@@ -497,6 +497,9 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
+    stores_end: ["gel", "lockers", "box", "cabinet"], hull_end: ["jacket", "cabin", "seams"], // SUN-BARE-SHIP-01, src/scenes-104.js
+    lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
+    ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
     file_late: ["his", "both", "tie", "hats", "badges", "shut", "sheet", "said", "yours", "read", "burned", "passed", "moved", "stayed", "fixed"],
     // SUN-TURN-BACK-01 (L-066)
@@ -520,7 +523,8 @@ function validImportedSnapshot(data) {
     phrases: ["played", "told", "stopped"], phrases_end: ["pipe", "outed", "lesson", "said", "card", "spread"],
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
-    way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"], // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+    way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
+    alarm_elias: ["sealant", "brace", "out", "stayed"], alarm_mira: ["both"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01

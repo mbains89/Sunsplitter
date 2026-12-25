@@ -177,7 +177,7 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.offshift_vess(); // SUN-SECOND-TELLING-04
       let t = lateHour("vess") ? `${lateHourOpener("vess")}, the relay bay light is still on when you pass. The bay pings once, log-flat: "Query, non-urgent, still open. The item kept."\n\n` : ``;
       t += `The relay bay runs on console light, cyan off the racks, and she sits with all her weight on one elbow, the way she sat for six years in another chair. She gives you the other seat.${state.flags.vess_bunk ? ` She doesn't sleep in hers anymore. The blanket has gone to berth fourteen.` : ``} The hour smells of cold solder and old plastic — the smell of equipment kept alive past its design life by somebody who had to.\n\n`;
-      t += `"Item one. Logged receipt forty-one cycles ago, oh-two-hundred. Automated. Ark-band handshake, station-keeping power signature. Verified eleven times."\n\n`;
+      t += `"Item one. Logged receipt forty-one cycles ago, oh-two-hundred. Automated. Ark-band handshake, station-keeping power signature. Verified six times."\n\n`;
       t += `She plays it. A preamble tone. A ship designator, repeating, patient as a metronome. Then the gap where an answer would go, and the preamble again.\n\n`;
       t += `"Crews don't maintain station-keeping beacons," she says, and for once she answers slowly, at human tempo — from her, slow is a gift. "Orphans do. Somewhere out there a ship is saying its own name to nobody, on schedule. I did that for six years. I know the accent." A beat, half a beat late, checking the joke is still allowed: "It's good work. Whoever's not alive over there is doing good work."\n\n`;
       // SUN-ROMANCE-ARC-03: the Captain reflex, seeded once here; vess_item_two_logged lets it stand.

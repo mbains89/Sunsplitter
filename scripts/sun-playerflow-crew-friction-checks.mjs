@@ -14,9 +14,9 @@ const PAIRS = [
   { id: "triage", scene: "pair_triage_chart", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",
     offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "The count is open.", fact: "" },
   { id: "seal", scene: "pair_seal_ledger", flag: "pair_seal", cast: ["elias", "tomas"], host: "act3_spine_next", exit: "act3_spine_next",
-    offer: "Go to the Deck 4 dog.", answers: ["bulkhead", "names", "both"], needle: "The slate is full.", fact: "state.flags.ship_memory = 'proper_seal'; state.flags.feedstock = 'seal';" },
+    offer: "Go to the Deck 4 dog.", answers: ["bulkhead", "names", "both"], needle: "Tomas has the chalk out.", fact: "state.flags.ship_memory = 'proper_seal'; state.flags.feedstock = 'seal';" },
   { id: "burn", scene: "pair_burn_archive", flag: "pair_burn", cast: ["mira", "jiro"], host: "act3_spine_next", exit: "act3_spine_next",
-    offer: "Go to the records bay.", answers: ["finding", "width", "both"], needle: "which log it goes in", fact: "state.flags.margin_committed = true; state.flags.burn_unverified = true;" },
+    offer: "Go to the records bay.", answers: ["finding", "width", "both"], needle: "It goes in the log tonight", fact: "state.flags.margin_committed = true; state.flags.burn_unverified = true;" },
   { id: "fix", scene: "pair_fix_track", flag: "pair_fix", cast: ["jiro", "vess"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one does the ship fly?", fact: "state.flags.position_certain = true;" }
 ];
@@ -114,12 +114,12 @@ assert.ok(t.rourkeStopped.includes("Treatment stopped. By order.") && t.rourkeSt
 assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.includes("minute one"), "triage: tried branch missing");
 assert.ok(t.rourkeStayed.includes("Died with company") && t.rourkeStayed.includes("I don't chart the room"), "triage: stayed branch missing");
 assert.ok(t.rourkeNone.includes("getting itself a Commander") && !t.rourkeNone.includes("By order"), "triage: no-order branch wrong");
-assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("The seal holds. I've checked it twice today."), "seal: proper branch missing");
-assert.ok(t.sealWound.includes("Eaten.") && t.sealWound.includes("I don't have them twice"), "seal: open-wound branch missing");
-assert.ok(t.sealThin.includes("paid in halves") && t.sealThin.includes("Somebody eats the halves"), "seal: jury-rig branch missing");
-assert.ok(t.sealDeferred.includes("Somebody answered late") && !t.sealProper.includes("Somebody answered late"), "seal: deferred interrupt line gated wrong");
-assert.ok(t.burnStale.includes("The solution is archived") && t.burnStale.includes("I log where"), "burn: stale branch missing");
-assert.ok(t.burnVerified.includes("Six is a width") && !t.burnVerified.includes("archived"), "burn: verified branch wrong");
-assert.ok(t.burnDelay.includes("Eight corrections by hand") && t.burnDelay.includes("Two line items"), "burn: delay branch missing");
+assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("I've checked it twice today."), "seal: proper branch missing");
+assert.ok(t.sealWound.includes("ate the ten days") && t.sealWound.includes("I don't say things twice"), "seal: open-wound branch missing");
+assert.ok(t.sealThin.includes("half a patch") && t.sealThin.includes("Somebody pays for the halves"), "seal: jury-rig branch missing");
+assert.ok(t.sealDeferred.includes("Somebody was late answering") && !t.sealProper.includes("Somebody was late answering"), "seal: deferred interrupt line gated wrong");
+assert.ok(t.burnStale.includes("finished after we'd flown it") && t.burnStale.includes("I need to know how far"), "burn: stale branch missing");
+assert.ok(t.burnVerified.includes("I can't steer by a percent") && !t.burnVerified.includes("eleven days old"), "burn: verified branch wrong");
+assert.ok(t.burnDelay.includes("Eight corrections") && t.burnDelay.includes("arguing before it would burn"), "burn: delay branch missing");
 assert.ok(!out.sealScapegoated, "seal: offered to a scapegoated Tomas");
 console.log("PASS sun-playerflow-crew-friction: four pair scenes offered only with both alive and the run fact; three answers each, one flag, no resources; replies render; hosts keep their exits; dead or unrecovered never render; branches follow run facts");

@@ -94,7 +94,7 @@ function livesPhaseChoice(next) {
     { who: "mira", text: `Mira looks at the two traces for some time. "They're half a second apart," she says. "So are we."` },
     { who: "jiro", text: `"I've got the other half," says Jiro, over the channel. "I've had it all along. Say when."` },
     `She says when. He moves the nav clock, and the phase lies down flat on both boards, with nobody in the bay at all. It takes a bearing out of the drive. The two clocks agree for a day and a half. Then one of them is wrong again, and nobody reports it.`] }];
-  if (way === "amara") return [{ ...base, text: state.flags.spoon === "stopped" ? "Get the wooden spoon out of your desk." : "Send to the growing bay for the wooden spoon.", reply: [
+  if (way === "amara") return [{ ...base, text: state.flags.spoon === "stopped" ? "Get the wooden spoon out of your desk. It'll cost us some deck." : "Send to the growing bay for the wooden spoon. It'll cost us some deck.", reply: [
     { who: "amara", text: `"It's wood, love," says Amara. She has run the whole way. "It won't carry a current. I'd know. I've had it in that fan often enough."` },
     { who: "mira", text: `Mira turns it over. You can see her running figures on it. "From outside the door," she says. "It'll need a longer handle."` },
     `You lash it to a broom. At the third blow it lets go, with a crack like a plate breaking, and both traces lie down flat. There's a hole burned in the bay floor, and the spoon is charcoal as far as the bowl. "I'll be wanting that back," says Amara.`] }];
@@ -113,7 +113,7 @@ function livesWayRemains(who) {
     tomas: { jiro: ` He came back from the annex collar with nine seconds of air, because somebody was reading to him.`, sela: ` He came back from the annex collar on thirty-one breaths, said over and over.` },
     elias: { vess: ` He came out of Station B-four with one mask between two people, and logged it as two exits.`, amara: ` He came out of Station B-four because Amara had weighed the beans.` },
     mira: { jiro: ` She let the two clocks agree, once, and it kept her out of the bay.`, amara: ` She mended a drive with a wooden spoon.`, sela: ` She burst every light on the ship so as not to go into one room.` }
-  }[who]?.[way] || ROOMS_WAY_REMAINS[who]?.[way] || ""; // SUN-REBUILD-SHIP-01
+  }[who]?.[way] || ROOMS_WAY_REMAINS[who]?.[way] || alarmRemains(who); // SUN-REBUILD-SHIP-01, SUN-TWO-ALARMS-01
 }
 
 registerScenes({

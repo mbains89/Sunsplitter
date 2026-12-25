@@ -47,7 +47,8 @@ registerScenes({
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
         opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
-          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
+          : !visibleLivingCrewCount() ? `There's nobody to tell. On the next watch you put up a new one yourself, at the blind corner by the galley. It isn't very round.`
+          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. ${nearlyAlone() ? `${lastOneName()} won't say who did it.` : `Nobody will say who did it.`}`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
       opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
       opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. ${nearlyAlone() ? `Nobody asks what you meant by it.` : `By evening everybody has worked out what you meant by it. There are four versions.`}`] });
@@ -64,7 +65,7 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring${!nearlyAlone() ? ` and a crew that watched the schematic predict this` : lastOneName() ? `, and you both watched the schematic predict this` : `, and you watched the schematic predict this`}.`,
     choices: [
       { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
@@ -111,7 +112,7 @@ registerScenes({
       // SUN-ENDINGS-EARNED-01: back from the form. What the ship owes, the course and the spent window were read a minute ago.
       const formRead = !!state.flags.form && state.flags.patch !== "aborted";
       if (formRead) {
-        t += `The form is on the desk, with one line of it blank. Everybody has found something to do that's near enough to hear you.\n\n`;
+        t += `The form is on the desk, with one line of it blank. ${!nearlyAlone() ? `Everybody has found something to do that's near enough to hear you.` : lastOneName() ? `${lastOneName()} has found something to do that's near enough to hear you.` : `There's nobody near enough to hear you.`}\n\n`;
       } else if (state.flags.patch !== "aborted") {
         const mem = state.flags.ship_memory;
         t += `Before the last orders, the ship collects its debts.\n\n`;
@@ -124,7 +125,7 @@ registerScenes({
             : `Deck 4's thin patch has been humming at the edge of tolerance for days. Any hard course change or full burn will ask it to hold under stress it was never given material for.\n\n`;
         } else if (mem === "open_wound") {
           t += breached
-            ? `Deck 4 has already opened once along the underfunded seam. B-four is closed now, not sealed. A destination burn will find the soft place.\n\n`
+            ? `Deck 4 has already opened once along the underfunded seam. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A destination burn will find the soft place.\n\n`
             : `Deck 4 never got its seal. The section is living on pressure luck and remote valves. A destination burn will find the soft place.\n\n`;
         } else if (mem === "proper_seal") {
           t += `Deck 4's proper seal still holds. That feedstock is gone from the galley math — but the bulkhead does not argue when the drive spins up.\n\n`;
@@ -140,11 +141,11 @@ registerScenes({
         if (state.flags.outside_weld === "nine") t += `Between frame twenty and frame twenty-eight there are nine good plates, and nothing behind them ticks.\n\n`;
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
-        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
+        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. ${nearlyAlone() ? `You go by them without thinking about it.` : `People orient by them without being told to.`}\n\n`;
         else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         t += roomsFinalLine(); // SUN-REBUILD-SHIP-01
-        if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
+        if (state.flags.departure_truth === "plural") t += `No single boarding story won. ${nearlyAlone() ? `Nobody argues about it anymore.` : `The crew lives with the friction.`}\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
         t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;
       } else {

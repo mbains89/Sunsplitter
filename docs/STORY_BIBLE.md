@@ -1,6 +1,6 @@
 # Sunsplitter — Story Bible
 
-`READ AGAINST 10ba68d5 · every scene in src/scenes-01.js to 123.js, both tellings, src/small-answers.js, the endings and the memory board · 2026-12-25`
+`READ AGAINST 2ad3b878 · every scene in src/scenes-01.js to 123.js, both tellings, src/small-answers.js, the endings and the memory board · 2026-12-25`
 
 What is true in this story, in one place, for anyone who writes a line of it. It records what the game already says. It
 rules nothing. If the game and this file disagree, the game is right until somebody changes it on purpose, and then this
@@ -106,8 +106,9 @@ player can lose nobody but Rourke.
 - **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
 - **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
 - **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
-- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta.
-  E-6104 has no name.
+- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
+- **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).
+- **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
   It speaks in capitals.
@@ -154,11 +155,11 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The pepper, the poppies, the barley | Amara's |
 | The queen with the missing corner | From Tomas's deck |
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
-| The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more. It is not the house that everybody dreams about, which has nineteen |
+| The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 
 **Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
-Sela puts down an argument for nineteen hundred. Vess talks to you by radio from eleven meters away.
+Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that

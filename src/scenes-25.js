@@ -55,7 +55,9 @@ function factionStanding() {
   if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
   else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
   if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
-  else if (state.supplies <= 8) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
+  else if (state.supplies <= 8 && !closeSupper()) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
+  if (closeSupper()) return `${t}${toldAgain() ? `It has gone quiet, all the way along. They like each other, and they like you, and tomorrow they'll still want two different things. Somebody has to say so. They've all agreed that it's you.`
+    : `They've gone quiet, and they're looking at you. They'd do nearly anything for each other. It hasn't made them agree. They'd like you to say something now, while it's still a good evening.`}`;
   t += toldAgain() ? `The talk has stopped, at both ends of the room, and both of the kettles are off. Whatever you say next, half of them are going to hear it wrong.`
     : `They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`;
   return t.trimEnd();
@@ -149,15 +151,19 @@ registerScenes({
       if (nearlyAlone()) return lastTableText(); // SUN-STORY-BIBLE-01
       if (toldAgain()) return TOLD_AGAIN.faction_split(); // SUN-SECOND-TELLING-04
       const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
-      let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
+      const near = closeSupper(); // SUN-SECOND-READING-01
+      let t = near ? `One kettle isn't enough for all of you anymore, so there are two, one at each end. Everybody's at the same table. It's loud. Somebody is telling a story with a ladle.\n\n${voicesFor("future").length && voicesFor("living").length ? `It takes you a while to hear that there are two conversations.` : `It takes you a while to hear that it's one long conversation, and that nobody has mentioned the other side of it.`}\n\n`
+        : visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
         : `There are two kettles in the galley now. Nobody decided it.\n\n`;
       t += fileFactionLine(); // SUN-ELIAS-FILE-01
-      if (roomFixed("kitchen")) t += `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`; // SUN-REBUILD-SHIP-01
+      if (roomFixed("kitchen")) t += near ? `There's bread up from the big kitchen, in two baskets, and one of them has gone round twice.\n\n` : `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`; // SUN-REBUILD-SHIP-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
-      if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
+      if (near) { /* they're still at it */ }
+      else if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
       else if (f.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the shelf between them, squared off. Nobody has dealt.\n\n`;
 
       t += livesCupLine(); // SUN-EMPTY-PLACE-01
+      t += bareSupperLine(); // SUN-SECOND-READING-01
 
       // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
       const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
@@ -165,9 +171,9 @@ registerScenes({
       const future = seated("future"), living = seated("living");
       if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and how long they'd last, and what it has cost to bring them this far.\n\n`;
       if (living.length) t += `${listed(living)} by the ${future.length ? "other" : "warm"} one. ${living.length === 1 ? `The talk there is` : `They talk`} about who isn't sleeping${isAlive("amara") || isAlive("tomas") ? `, and what has come up in the trays` : ``}.\n\n`;
-      if (!future.length !== !living.length) t += `Nobody sits by the other one. Somebody still fills it.\n\n`;
+      if (!near && !future.length !== !living.length) t += `Nobody sits by the other one. Somebody still fills it.\n\n`;
       if (!future.length && !living.length) t += `Nobody sits by either of them for long enough to argue. The ship is mostly quiet.\n\n`;
-      if (isAlive("mira")) t += `Mira takes hers from whichever is hot, and goes back to engineering with it.\n\n`;
+      if (isAlive("mira") && !near) t += `Mira takes hers from whichever is hot, and goes back to engineering with it.\n\n`;
 
       // SUN-RECAP-HONESTY-01: a vault choice says which way the ship went, so the lean is not said as well.
       if (sac === "future") t += `The power went to the vault, and people come in here in their coats.\n\n`;

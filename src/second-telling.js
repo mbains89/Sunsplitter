@@ -849,7 +849,8 @@ She looks at the racks where people are meant to lie down and get better. There'
       if (state.promises.sela === "kept") t += `"You stood up at the petition," she says. "I had my back to the wall, and there is a circle on that wall. I had not planned it. I am telling you so that you know which one is yours."\n\n`;
       else if (state.promises.sela === "broken") t += `"You did not stand up at the petition," she says. "I have been past that wall since. I have not put one there. You may have noticed the gap."\n\n`;
     } else {
-      t += `Somebody has put a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. Nobody aboard knows how she mixed the right one.\n\n`;
+      t += visibleLivingCrewCount() ? `Somebody has put a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. Nobody aboard knows how she mixed the right one.\n\n`
+        : `There's a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. You did it yourself. You don't know how she mixed the right one.\n\n`;
     }
     if (isAlive("jiro")) t += `"I've started giving headings by them," says Jiro. "Left at the second circle. It isn't in any manual. I'd point out that nobody has been late."\n\n`;
     if (isAlive("elias")) t += `Elias is there too, with a roller and a tin of gray. ${{
@@ -956,20 +957,23 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
   // SUN-SECOND-TELLING-04
   faction_split: () => {
     const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
-    let t = `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
+    const near = closeSupper(); // SUN-SECOND-READING-01
+    let t = near ? `You hear them from the corridor. There are two kettles going, because one was never enough, and everybody's talking at once.\n\nYou stand outside for a minute with your hand on the hatch. It sounds like one supper.${voicesFor("future").length && voicesFor("living").length ? ` If you listen for longer, it's two.` : ``}\n\n` : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
     t += fileFactionLine();
-    if (roomFixed("kitchen")) t += `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
-    if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
+    if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
+    if (near) { /* they're still at it */ }
+    else if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
     else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;
     t += livesCupLine(); // SUN-EMPTY-PLACE-01
+    t += bareSupperLine();
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
     const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
     const future = seated("future"), living = seated("living");
     if (future.length) t += `At the one by the hatch you've got ${listed(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
     if (living.length) t += `At the one by the sink you've got ${listed(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
-    if (!future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
+    if (!near && !future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
     if (!future.length && !living.length) t += `No one stops at either for longer than it takes to fill a cup. There's hardly any talk at all.\n\n`;
-    if (isAlive("mira")) t += `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`;
+    if (isAlive("mira") && !near) t += `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`;
     t += (sac === "future" ? `You can see everybody's breath. The heat has gone to the vault, and you're the one who sent it.`
       : sac === "living" ? `You could take your coat off in here. The vault paid for that. The figure is chalked on the wall${isAlive("jiro") ? `, and Jiro has picked the one seat that can't see it` : ``}.`
       : shape === "future" ? `They've kept a place for you on the vault's side, and they haven't asked. The corridors are colder than they were, and people can add.`
@@ -1006,7 +1010,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     const late = lateHour("vess");
     let t = late ? `${lateHourOpener("vess")}, there's a blue light under one hatch along the row, and it's the relay bay's. Something pings as you come level with it. The little screen by the hatch says: STILL OPEN. NOT URGENT. I WAITED.\n\n` : ``;
     t += `Vess has turned the lamps off and left the racks on, so everything in the relay bay is blue, and so are her hands. She's in the chair, tipped over onto one elbow. It's how you'd sit if you'd had six years of a chair with one good arm. There's a crate for you, and she has wiped it.${state.flags.vess_bunk ? ` There's no blanket on the chair now. It lives in berth fourteen, and so does she.` : ``} It smells of solder and old plastic.\n\n`;
-    t += `"One item," she says. "It came in forty-one cycles back, at oh-two-hundred. It's on the ark band. I've checked it eleven times, so you don't have to. It's a machine."\n\n`;
+    t += `"One item," she says. "It came in forty-one cycles back, at oh-two-hundred. It's on the ark band. I've checked it six times, so you don't have to. It's a machine."\n\n`;
     t += `She turns it up. There's a tone, and a ship's name in numbers, and then a space that's just as long as an answer would be. Then it starts again. It has very good manners.\n\n`;
     t += `"If they had a crew, somebody would have turned that off," says Vess. She has slowed down to say it. She doesn't do that for everybody. "You only keep a beacon going if you're what's left. I kept ours for six years. I'd know that sound anywhere." Half a beat. "Whoever set that one is dead, I think, and hasn't missed a night. I'd have hired them."\n\n`;
     t += `"So it goes where you say, Captain." She stops. "Commander. I've given it a page to itself. That part isn't up to you."`;
@@ -1226,7 +1230,7 @@ He puts the lid on when he sees you.
 You say good night. He says it too, a little late.`;
     return `"One more thing," says Elias, and he lifts a biscuit tin down from the shelf. There are no biscuits in it. It's all thread.
 
-He has somebody's work jacket, and one of the cuffs has come away. You hold it flat for him. It takes eleven minutes, and he doesn't talk while he's sewing. Your thumb gets stitched to the jacket once, very lightly. He says that it happens.
+He has somebody's work jacket, and one of the cuffs has come away. You hold it flat for him. It takes a quarter of an hour, and he doesn't talk while he's sewing. Your thumb gets stitched to the jacket once, very lightly. He says that it happens.
 
 "Whose is it?" you ask him.
 
@@ -1312,9 +1316,9 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
 
   patch_fails: () => `The drive leans on the ship, the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
-${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, where everybody can see it, the figure for the hull starts to change.
+${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-The heading is still good. You can have it, if you want it, and the ring will pay the rest. They've all seen the drawing with this in it. Several of them have seen it twice.`,
+The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it. Several of them have seen it twice.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   outside_lock: () => {
     let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;

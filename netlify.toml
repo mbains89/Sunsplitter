@@ -4,3 +4,14 @@
 [build]
   publish = "."
   ignore = "exit 0"
+
+# SUN-OFFLINE-01: the browser must always ask for the newest sw.js, or a player could be held on an old copy of the game.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/app.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

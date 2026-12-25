@@ -98,7 +98,7 @@ It should take four people a shift. It takes you three days. You come out to sle
       t += {
         tomas: `\n\nOn the second day your lamp goes, and you lie in the dark and wait for the spare. It's a long time to look at nothing. You think about one light by a hatch, coming round, and going away, and coming round.`,
         jiro: `\n\nOn the second day you start doing it in fours. Four strokes, and a pause, and four more. You don't notice until you've been at it for an hour. After that you can't stop.`,
-        vess: `\n\nOn the second day you ask the channel for the time, and nobody answers. It's only a dead spot in the trunk. It lasts eleven minutes. You ask again, politely, and leave the full interval, and listen to nothing at all.`
+        vess: `\n\nOn the second day you ask the channel for the time, and nobody answers. It's only a dead spot in the trunk. It lasts six minutes. You ask again, politely, and leave the full interval, and listen to nothing at all.`
       }[who] || "";
       if (isAlive("lena")) t += `\n\n"You've got the lungs of somebody who used to smoke wallpaper," says Lena, the third time you come out. "I can't send you back in there. I can't stop you, either. Breathe out for me. All of it."`;
       if (isAlive("elias")) t += `\n\nElias is sitting on the deck by the grille with a line in his hands. The other end is on your harness. He has been there for three days as well, and he has not said a word about it.`;

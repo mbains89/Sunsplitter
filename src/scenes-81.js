@@ -307,7 +307,7 @@ It is a good yellow. You never really looked at it before.`,
       { text: "\"Turn it off, Mira.\"", next: "lives_back", effects: { integrity: 2, cohesion: -1 }, flag: { sunlamp_end: "off" },
         reply: [{ who: "mira", text: `Mira turns it off, and the corridor goes white. She writes it up standing. Fault closed. Cause known.` }] },
       { text: "\"Show me how it's set. We'll take turns.\"", next: "lives_back", effects: { cohesion: 1, integrity: -1 }, flag: { sunlamp_end: "turns" }, trust: { mira: 6 },
-        reply: [`There is a button, and you press it. She shows you twice.`, { who: "mira", text: `"You were eleven hundredths late," says Mira. She thinks about it. "She would have waited."` }] }
+        reply: [`There is a button, and you press it. She shows you twice.`, { who: "mira", text: `"You were seven hundredths late," says Mira. She thinks about it. "She would have waited."` }] }
     ]
   },
 

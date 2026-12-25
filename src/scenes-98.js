@@ -24,6 +24,13 @@ const DREAM_KITCHEN = {
   tomas: `Tomas is cutting bread.`, jiro: `Jiro is winding the clock.`, sela: `Sela has moved her chair so that she can see the garden.`, vess: `Vess is sitting on the counter, eating jam out of the jar.`
 };
 
+// The morning after the last dream. SUN-EMPTY-SHIP-01: with one person at the table, or none.
+function dreamBreakfast() {
+  const name = lastOneName();
+  if (!nearlyAlone()) return `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`;
+  return name ? `You wake up. At breakfast ${name} doesn't ask. ${name} looks at you, and then moves up.` : `You wake up. At breakfast you sit at the end of the bench, so that there's room.`;
+}
+
 registerScenes({
 
   // PRE: matter "dream", in front of transmission | WRITES: matter_one by choice | DEATH: none
@@ -112,7 +119,7 @@ It's said quite kindly. It's a good question. In all these weeks nobody has ment
         { text: "\"I don't know. I've never been.\"", next: "later_back", effects: { cohesion: 3 }, flag: { matter_two: "honest" }, ...trust,
           reply: `"No," says ${name}. "I thought not." There's a pause. "I haven't told the others. I'll tell them that you like the kitchen." After that somebody brings you a cup of tea every night at eight, on their way to bed, as you would for a person who has to stay and mind the shop.` },
         { text: "\"On the left.\"", next: "later_back", effects: { cohesion: 3 }, flag: { matter_two: "guess" },
-          reply: `${name} thinks about it for much too long. "On the left," they say. "That's right." They pat you on the shoulder and go to bed. It's three days before you see the drawing that somebody's done in the back of the log. The stairs go straight up the middle.` }
+          reply: `${name} thinks about it for much too long. "On the left. That's right." You get a pat on the shoulder, and that seems to be that. It's three days before you see the drawing that somebody's done in the back of the log. The stairs go straight up the middle.` }
       ];
     }
   },
@@ -141,11 +148,11 @@ You've got a feeling that you've only a minute. It's quite a nice feeling. It's 
       const there = Object.keys(DREAM_KITCHEN).filter(isAlive).slice(0, 4).map(who => DREAM_KITCHEN[who]);
       return [
         { text: "Knock.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "knocked" },
-          reply: [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] },
+          reply: [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, dreamBreakfast()] },
         { text: "Open it.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "opened" },
-          reply: [`It's a bedroom. It isn't big. The lamp's on. The bed has been made up, with the corners done properly, and there's a folded towel at one end, and a small wrapped soap.`, `You look round for whoever it belongs to. It takes you a while.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] },
+          reply: [`It's a bedroom. It isn't big. The lamp's on. The bed has been made up, with the corners done properly, and there's a folded towel at one end, and a small wrapped soap.`, `You look round for whoever it belongs to. It takes you a while.`, dreamBreakfast()] },
         { text: "Go down to the others.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "kitchen" },
-          reply: [`The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] }
+          reply: [there.length ? `The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.` : `The door can wait. You go down. The arguing stops just before you get there. The kettle's on. All the chairs are out from the table, and all of them are still warm.`, dreamBreakfast()] }
       ];
     }
   }

@@ -32,9 +32,13 @@ registerScenes({
       if (rows === "table") t += spent ? `One dried pepper hangs on a thread above the kettle. It is what is left of the plant.\n\n` : `Three small red peppers sit in a saucer between the cups, like something in a shrine. "Look with your eyes," says Amara.\n\n`;
       else if (rows === "arrival") t += spent ? `There is a twist of paper beside the cups. "Forty grains of barley," says Amara. "I never sow the whole packet."\n\n` : `Behind her the barley has come up knee-high under your lamp, and very even.\n\n`;
       else if (rows === "both") t += spent ? `One dried pepper hangs on a thread above the kettle, and beside the cups is a twist of paper with the barley she never sowed.\n\n` : `The barley and the pepper have both grown thin, and they are leaning in toward the one lamp from opposite sides.\n\n`;
+      // SUN-SECOND-READING-01: she and Mira were lovers (spoon_late), and she says so in the only way that she would.
+      const hers = !isAlive("mira") && ["quiet", "cough", "sign"].includes(state.flags.spoon_end);
+      if (hers) t += `There's a pair of socks on the warming cabinet, folded one on top of the other. They're too small for Amara. She sees you see them. "I keep them warm," she says. "I know. But I do."\n\n`;
       // No death to absolve (a partner's late hour only): the kettle and the stay, nothing else.
       if (!first) return t + `"Sit. The kettle's honest even when the company isn't."`;
-      t += `"You'll have come about ${whoName}," she says, no cruelty in it, no cushion either. "Sit. The kettle's honest even when the company isn't."\n\n`;
+      if (hers && first.who === "mira") t += `"You'll have come about Mira," says Amara. She has to put the kettle down to say it. "Sit. I'll not make it easy for you, and I'll not put you out."\n\n`;
+      else t += `"You'll have come about ${whoName}," she says, no cruelty in it, no cushion either. "Sit. The kettle's honest even when the company isn't."\n\n`;
       t += `She lets you get all the way to the bottom of the first cup before she says the rest. "I'll not tell you it wasn't your doing. I'll tell you I'm still here. Mind the difference."\n\n`;
       // Granted vs withheld from favoritism / debt read
       const granted = stillFavoring("amara") || (state.affinity.amara || 0) >= 20;

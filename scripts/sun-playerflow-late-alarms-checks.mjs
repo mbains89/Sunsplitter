@@ -31,8 +31,8 @@ const out = run(`
   start("elias-mira-tomas", CALL_AFTER); state.crisisPath = "breath"; r.crisis = go("act3_spine_next") !== "act3_lethal_elias_order";
   r.saves = [4, "out", -1, "3", "x"].map(value => { beginFreshCampaign({}); state.flags.call_back = value; return validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState()))); });
   // 3
-  start("none", LATER_HOURS); r.quiet = act3SpineOffers().map(c => c.next); r.doors = act3SpineDoors().length;
-  start("none", LATER_HOURS - 1); r.open = act3SpineOffers().length;
+  start("none", SPINE_HOURS); r.quiet = act3SpineOffers().map(c => c.next); r.doors = act3SpineDoors().length;
+  start("none", SPINE_HOURS - 1); r.open = act3SpineOffers().length;
   // 4
   r.deaths = {};
   for (const [who, id, set] of [["lena", "act3_lethal_lena_end", () => { state.dying.lena = "x"; }], ["lena", "act3_lethal_lena_end", () => { state.dying.lena = "x"; state.flags.vault_sacrifice = "living"; }], ["elias", "act3_lethal_elias_end", () => {}],

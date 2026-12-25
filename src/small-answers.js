@@ -18,7 +18,8 @@
 // DEATH: none. DEAD SPEECH: `who`. CANON: nobody says who asked for the June file, or what is under the ice (ROADMAP §2).
 
 // SUN-THIN-SHIP-01: how the ship itself is doing, when it's bad enough for people to say so.
-function smallStores() { return state.supplies <= 0 ? "bare" : state.supplies <= 6 ? "thin" : ""; }
+// The first supper with nothing on it is a scene of its own (stores_bare, src/scenes-104.js), so "bare" waits for that.
+function smallStores() { return state.supplies <= 0 ? (state.flags.stores_end || nearlyAlone() || !eventOrderDrawn("act1") ? "bare" : "") : state.supplies <= 6 ? "thin" : ""; }
 function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <= 20 ? "torn" : ""; }
 
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
@@ -169,7 +170,7 @@ const SMALL_ANSWERS = {
     thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,
     bare: `The shelves in the stores have been wiped down. You can only do that when there's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },
   plates: { who: ["mira"], at: ["course_open", "corridor"], value: smallHull, lines: {
-    torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is eleven degrees colder than it was," says Mira. "Don't lean on it."`,
+    torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is twelve degrees colder than it was," says Mira. "Don't lean on it."`,
     zero: `"Zero doesn't mean that the hull's gone," says Mira. "It means there's nothing spare. I've got no more to take off it. The next thing that hits us, hits us."` } },
   supper: { who: ["tomas"], at: ["course_open", "corridor"], when: () => !nearlyAlone(), value: smallStores, lines: {
     thin: `Tomas still lays the table for everybody. He has started putting out the smaller plates. "It looks like more on these," he says. "It doesn't fool me, and I'm the one who did it."`,
@@ -234,7 +235,7 @@ function smallAnswersEndingLine() {
   const last = { hold: "THE PLANET", comfort: "KEEP WARM", transmission: "ONE MORE MESSAGE", turn: "EARTH", endure: "TOMORROW" }[state.flags.final];
   if (!last || !state.flags.form) return "";
   return `The Commander's form is in the log, signed. The blank line at the bottom isn't blank anymore. ${last}, it says.${
-    state.flags.form === "aloud" ? ` You'd read it out loud. In the margin next to the dead, somebody else has written HEARD.` : ` There's a thumb mark next to each of the dead, where somebody went down the list with a finger.`}`;
+    state.flags.form === "aloud" ? ` You'd read it out loud. ${visibleLivingCrewCount() ? `In the margin next to the dead, ${nearlyAlone() ? lastOneName() : "somebody else"} has written HEARD.` : `In the margin next to the dead you've written HEARD, since somebody ought to.`}` : ` There's a thumb mark next to each of the dead, where ${!nearlyAlone() ? "somebody" : lastOneName() || "you"} went down the list with a finger.`}`;
 }
 // What the ship looks like after reckon_public, and the others, when the answer there makes a difference. Read by buildShipAfterText.
 function smallRoomLine() {
