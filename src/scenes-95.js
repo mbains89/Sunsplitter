@@ -18,7 +18,6 @@
 // ═════════════════════════════════════════════════════════════════
 
 const theDeadNamed = () => [...new Set(state.dead)].filter(who => crew[who]).map(crewFirstName);
-const inWords = names => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "";
 
 registerScenes({
 

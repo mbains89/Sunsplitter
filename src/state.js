@@ -1139,6 +1139,11 @@ function relationshipDebtors() {
 // IMAGE: REUSE resolved ending image/background; NO ART_REQUEST
 // ═════════════════════════════════════════════════════════════════
 
+// "a", "a and b", "a, b and c".
+function inWords(list) {
+  return list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0] || "";
+}
+
 function whatRemainsJoinNames(keys) {
   const names = keys.map(key => crew[key] ? crew[key].first : key);
   if (names.length < 2) return names[0] || "";

@@ -3,6 +3,13 @@
 // Strict scene shape only: text | choices | onEnter | image
 let act2TetherAllusionsOnEntry = { elias: false, amara: false };
 
+// Who can go out on the line: any of the three who know how, or the Commander when none of them is left.
+function tetherRiders() {
+  const riders = ["elias", "mira", "sela"].filter(isAlive);
+  if (!riders.length) return [{ text: "You ride it yourself.", next: "act2_tether_dock" }];
+  return riders.map(who => ({ text: `${crew[who].first} rides the tether.`, next: "act2_tether_hand_" + who }));
+}
+
 registerScenes({
 
   // PRE: tether sighting, living speaker, made unalluded promise | WRITES: consumes Elias/Amara allusion flags on entry
@@ -104,16 +111,7 @@ ${{
       t += `\n\nThe catch needs a hand on the line. Someone goes out.`;
       return t;
     },
-    get choices() {
-      const opts = [];
-      if (isAlive("elias")) opts.push({ text: "Elias rides the tether.", next: "act2_tether_hand_elias" });
-      if (isAlive("mira")) opts.push({ text: "Mira rides the tether.", next: "act2_tether_hand_mira" });
-      if (isAlive("sela")) opts.push({ text: "Sela rides the tether.", next: "act2_tether_hand_sela" });
-      if (!isAlive("elias") && !isAlive("mira") && !isAlive("sela")) {
-        opts.push({ text: "You ride it yourself.", next: "act2_tether_dock" });
-      }
-      return opts;
-    }
+    get choices() { return tetherRiders(); }
   },
 
   act2_tether_rush: {
@@ -138,16 +136,7 @@ ${{
       t += `\n\nThe catch still needs a hand on the line.`;
       return t;
     },
-    get choices() {
-      const opts = [];
-      if (isAlive("elias")) opts.push({ text: "Elias rides the tether.", next: "act2_tether_hand_elias" });
-      if (isAlive("mira")) opts.push({ text: "Mira rides the tether.", next: "act2_tether_hand_mira" });
-      if (isAlive("sela")) opts.push({ text: "Sela rides the tether.", next: "act2_tether_hand_sela" });
-      if (!isAlive("elias") && !isAlive("mira") && !isAlive("sela")) {
-        opts.push({ text: "You ride it yourself.", next: "act2_tether_dock" });
-      }
-      return opts;
-    }
+    get choices() { return tetherRiders(); }
   },
 
 });

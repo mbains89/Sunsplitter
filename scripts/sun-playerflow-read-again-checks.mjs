@@ -28,8 +28,7 @@ assert.deepEqual(lists, { missing: [], unlisted: [], titles: [], endings: true }
 const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], seen = new Set(), endings = new Set();
   for (let seed = 1; seed <= 60; seed++) {
-    let v = seed * 7919 >>> 0;
-    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom(seed * 7919);
     cancelCinematic(); localStorage.clear(); resetRunState(); privateHoursSession = null;
     document.getElementById("ending-title").textContent = "";
     Math.random = rnd; showScreen("game"); showScene("wake");

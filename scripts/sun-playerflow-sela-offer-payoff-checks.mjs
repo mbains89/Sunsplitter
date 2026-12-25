@@ -52,8 +52,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   const story = () => document.getElementById("story").innerHTML;
   const choicesOf = id => { const s = scenes[id]; return (typeof s.choices === "function" ? s.choices() : s.choices) || []; };
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-    (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   const snap = () => JSON.stringify({ f: state.flags, p: state.promises, r: state.romance, d: state.dead, m: state.memories,
     res: [state.survivors, state.integrity, state.cohesion, state.supplies, state.embryos], ideology: state.ideology });
   const row = {};
@@ -172,8 +171,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   Math.random = rnd;
   const story = () => document.getElementById("story").innerHTML;
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-    (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   const HUB = ["custody_possession", "custody_thaw", "custody_severed", "custody_shared"];
   const rows = [];
   for (let r = 0; r < ${RUNS}; r++) {

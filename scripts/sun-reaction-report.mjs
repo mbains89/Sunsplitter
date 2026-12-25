@@ -104,10 +104,7 @@ function playChunk(runtime, { chunkSeed, runs, measure, scenes, bindings }) {
     const MEASURE = ${measure};
     const ONLY = ${JSON.stringify(scenes)};
     const only = ONLY ? new Set(ONLY) : null;
-    const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-      (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
-      (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+    const enabled = c => c && choiceIsOpen(c);
     const enabledAt = id => {
       const scene = scenes[id];
       return ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);

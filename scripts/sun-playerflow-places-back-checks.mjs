@@ -38,10 +38,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   const quiet = (name, flags) => { start({ flags }); show("offshift_open"); if (state.scene === "place_back") errors.push("it came to a run " + name); };
   quiet("that stopped nowhere", {}); quiet("with a tug already back", { course_seen: "hive", hive: "aboard", tug_end: "kept" }); quiet("that went past", { course_seen: "hive", hive: "passed" }); quiet("with Dawnbreak already back", { course_seen: "relay", relay: "given", dawn_late: "nine" });
-  let met = 0, runs = 0; for (let run = 0; run < 60; run++) { let s = 1977 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let met = 0, runs = 0; for (let run = 0; run < 60; run++) { Math.random = seededRandom(1977 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); showScene("wake"); runs++;
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) { if (state.scene === "place_back") met++;
-      const open = scenes[state.scene].choices.filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+      const open = scenes[state.scene].choices.filter(choiceIsOpen);
       const kind = open.filter(c => !Object.keys(c.flag || {}).some(k => /^left_/.test(k)) && !/^left_/.test(c.next)); // a player who leaves nobody behind
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } const pick = kind.length ? kind : open; document.getElementById("choices").children = []; makeChoice(pick[Math.floor(Math.random() * pick.length)]); } }
   return { errors: [...new Set(errors)].slice(0, 20), answers, seen: Object.fromEntries(Object.entries(seen).map(([k, v]) => [k, Object.keys(v).length])), marks: [...COURSE_MARKS].sort(), keys: Object.keys(PLACES_BACK).sort(), met, runs };

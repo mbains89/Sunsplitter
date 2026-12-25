@@ -426,7 +426,6 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
   // SUN-SECOND-TELLING-02: the same offer, on a form.
   vess_offer: () => {
     const f = state.flags;
-    const list = keys => { const n = keys.map(k => crew[k].first || k); return n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")}, and ${n.at(-1)}`; };
     let t = `Vess has filled in a form. She holds it out to you in the observation blister, at the full length of her arm, and looks out of the window while you read it. REQUEST, it says, and after that, in block capitals, ONE (1) ATTEMPT. There are three lines under REASON. All three have been crossed out.
 
 She has got out of the suit, and into a clean underlayer, and her hair is still wet.${{
@@ -438,10 +437,10 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
-    if (lost.length) t += `\n\n"And I saw who isn't here. ${list(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
+    if (lost.length) t += `\n\n"And I saw who isn't here. ${whatRemainsJoinNames(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
     const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
     t += warm.length
-      ? `\n\n"I know about ${list(warm)}," she says. "I could pick that channel up from outside the ship. You ought to have it looked at. I'm not asking you to hang up on anybody. I'm asking whether there's another line."`
+      ? `\n\n"I know about ${whatRemainsJoinNames(warm)}," she says. "I could pick that channel up from outside the ship. You ought to have it looked at. I'm not asking you to hang up on anybody. I'm asking whether there's another line."`
       : `\n\n"I talked for eleven months, and then somebody answered," she says. "It might only be that. I want you to know that it might only be that. I've checked, and I don't think it is."`;
     return t + `\n\nShe goes to put her hands in her pockets, and finds that she hasn't got any. She waits.`;
   },
@@ -969,10 +968,9 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     t += livesCupLine(); // SUN-EMPTY-PLACE-01
     t += bareSupperLine();
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
-    const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
     const future = seated("future"), living = seated("living");
-    if (future.length) t += `At the one by the hatch you've got ${listed(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
-    if (living.length) t += `At the one by the sink you've got ${listed(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
+    if (future.length) t += `At the one by the hatch you've got ${inWords(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
+    if (living.length) t += `At the one by the sink you've got ${inWords(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
     if (!near && !future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
     if (!future.length && !living.length) t += `No one stops at either for longer than it takes to fill a cup. There's hardly any talk at all.\n\n`;
     if (isAlive("mira") && !near) t += `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`;

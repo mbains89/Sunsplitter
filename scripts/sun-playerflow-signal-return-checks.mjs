@@ -50,10 +50,7 @@ const PRELUDE = `
   }
   const story = () => document.getElementById("story").innerHTML;
   const listOf = id => { const sc = scenes[id]; return (typeof sc.choices === "function" ? sc.choices() : sc.choices) || []; };
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
-    (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-    (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
-    (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   const screen = () => ({ scene: state.scene, story: story(), signal: state.flags.signal || null,
     labels: choicesEl.children.map(b => b.__ssChoiceLabelHtml || b.innerHTML),
     choices: JSON.parse(JSON.stringify(listOf(state.scene))) });
