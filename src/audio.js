@@ -24,58 +24,69 @@ const SOUND_SCENE_BEDS = {
   medbay: `wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
-    act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line
-    prom_line_keep prom_line_break offshift_lena lena_last_hour breath_blacksleep drift_medbay lamp_on packs_gone refuse_door lighter_ward lighter_book`,
-  corridor: `silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named relay_given relay_sela barge_aisle barge_lift customs_table trouble_quiet trouble_live trouble_page trouble_word trouble_mike
-    time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
+    act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
+    prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door
+    dose_late dose_left`,
+  corridor: `event_mouse event_course course_test event_birthday event_hum event_cold silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores
+    dark_circuit dark_wrong dark_named relay_given relay_sela trouble_quiet trouble_live trouble_page
+    trouble_word time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
-    faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice
-    favor_mira coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias
-    bond_elias_mending prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break
-    pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock
-    book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
-    warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
-    prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
-    arc_living_2 names_up lives_back`,
-  bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch transmission
-    arc_fork arc_future_3 records_changeorders records_changeorders_after act2_tether_truth
-    act2_tether_lie act3_reckoning_pattern act3_reckoning_heading act3_reckoning_delay
-    act3_reckoning_briefing observation_nightshift observation_nightshift_ask observation_nightshift_leave
-    vess_signal vess_offer vess_transmission reckon_truth reckon_summary reckon_suppress final_choice
-    ending_check intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro offshift_vess
-    vess_item_two vess_item_two_logged pair_grudge_settle pair_burn_archive pair_burn_after
-    pair_fix_track pair_fix_after landfall_window landfall_night circle_log
-    radio_desk radio_first radio_second radio_record radio_round radio_private drift_blister
-    jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read stop_sail sail_talk sail_tin
-    left_tomas
-    left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light stop_lighter`,
+    faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice favor_mira
+    coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias bond_elias_mending
+    prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart
+    pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock book_slate book_pinned
+    book_bet file_spent file_count file_watch drift_bell spine_late warmth_music act3_crisis_router
+    act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela circle_count
+    circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
+    later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
+    sunlamp sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left request_late`,
+  bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
+    records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
+    act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
+    observation_nightshift_ask observation_nightshift_leave vess_offer reckon_truth reckon_summary
+    reckon_suppress final_choice ending_check intimacy_window bond_elias bond_jiro bond_jiro_distance
+    offshift_jiro pair_grudge_settle pair_burn_archive pair_burn_after pair_fix_track pair_fix_after
+    landfall_window landfall_night circle_log jiro_gap jiro_gap_watch tug_lamps course_men course_open
+    course_back left_tomas left_tomas_dark left_jiro left_jiro_quiet turn_count turn_light stop_lighter
+    tug_trunks tug_tape dawn_slips dawn_leave left_crate left_heading left_fact file_second file_drawer
+    half_after plate_left request request_left`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
-    romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
-    prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
-    pair_favor_confront warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line`,
-  vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read
-    hold_bolts prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub
-    custody_possession custody_thaw custody_severed custody_shared customs_minors knock_open`,
+    romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
+    prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
+    warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line
+    poppies poppies_left poppies_spent eaten_row`,
+  vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
+    prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
+    custody_thaw custody_severed custody_shared
+    eaten`,
   engine: `crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
-    ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep
-    prom_vent_break prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub
-    breath_trunks refuse_ring`,
-  berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
+    ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
+    prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
+    refuse_ring
+    half_second half_left dose`,
+  berths: `cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
-    offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour
-    circle_evening_hour cards_table cards_hand cards_show cards_private drift_private vess_bunk vess_bunk_night file_back dawn_door dawn_room turn_watch turn_watch_hour suite_rooms suite_night`,
-  outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_hand_elias
-    act2_tether_hand_mira act2_tether_hand_sela act2_tether_dock vess_boarding trouble_beacon landfall_ground
-    landfall_threshold outside_hull outside_dark outside_cycle tug_cabin tug_berths stop_tender tender_sign tender_done dawn_loose
-    turn_over trouble_lamps trouble_drums trouble_refuse stop_barge stop_suite stop_customs stop_knock knock_answer`
+    offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour circle_evening_hour
+    cards_table cards_hand cards_show cards_private vess_bunk vess_bunk_night file_back turn_watch
+    turn_watch_hour suite_rooms suite_night`,
+  outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
+    landfall_ground outside_cycle stop_barge stop_suite stop_customs`,
+  suit: `outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
+    knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela`,
+  derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch
+    dawn_box dawn_door dawn_room dawn_loose`,
+  adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over`,
+  relay: `transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
+    radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
+    sail_tin left_vess left_vess_night trouble_refuse trouble_mike
+    noise noise_late noise_left`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
-  act3_lethal_mira_board act3_lethal_elias_order`.trim().split(/\s+/));
+  act3_lethal_mira_board act3_lethal_elias_order act3_lethal_lena_clock packs_gone`.trim().split(/\s+/));
 // The close cue: private hours that have begun.
 const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira_1 romance_amara_1
   romance_sela_1 romance_amara_tomas romance_amara_tomas_sex pursuit_mira pursuit_mira_sex pursuit_amara
@@ -83,6 +94,70 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
   landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night`.trim().split(/\s+/));
+
+// The company tune: people in one room with nothing on fire. Only while there is still company to keep.
+const SOUND_COMPANY_SCENES = new Set(`warmth_meal warmth_laughter warmth_music cards_table cards_hand cards_show
+  circle_table circle_evening circle_log book_slate book_pinned book_bet radio_round drift_race drift_garden
+  customs_table suite_rooms tug_tree`.trim().split(/\s+/));
+const SOUND_COMPANY_LEAST = 3;
+// The far cue: the ship stopped beside something that is not the ship.
+const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sail sail_talk sail_tin stop_suite
+  stop_customs stop_tender course_men course_open landfall_window landfall_ground turn_over
+  turn_light`.trim().split(/\s+/));
+// The strain cue: an order is wanted and every answer costs somebody. It is on the asking, never on
+// what came of it, so it says nothing about who will live.
+const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub faction_split
+  file_spent file_count act3_crisis_declare ship_interrupt act3_lethal_lena_clock act3_lethal_mira_board
+  act3_lethal_tomas_cost act3_lethal_elias_order trouble_live`.trim().split(/\s+/));
+
+// Short sounds the text names. Each waits until its own words are on the screen and there has been
+// time to read as far as them, so it can never come first. Words that a scene does not print this run
+// make no sound. The words may be in a reply.
+const SOUND_TOUCHES = [
+  ["recurring metallic knock", "hull"],
+  ["The ship still makes the same metallic knock", "hull"],
+  ["the tether singing once as it loads", "catch"],
+  ["a long shudder through the deck", "burn"],
+  ["Ninety seconds of thrust", "burn"],
+  ["The ship comes back to its heading", "burn"],
+  ["makes the whole cylinder complain", "complain"],
+  ["a sound like a metal animal losing an argument", "complain"],
+  ["Four adjustments, a pause, four more", "fourfour"],
+  ["the ring twitches: four, a pause, four more", "fourfour"],
+  ["the ring twitches four times, and pauses", "four"],
+  ["the ring moves. Four, a pause, four", "fourfour"],
+  ["every speaker on the ship clicks", "click"],
+  ["They go one rack at a time", "switches"],
+  ["It goes from one end of the strip to the other", "switches"],
+  ["radio clicks on by itself", "click"],
+  ["a click on the radio", "click"],
+  ["The medbay channel clicks once", "click"],
+  ["The all-ship speaker wakes you", "click"],
+  ["a small wet scraping sound", "brush"],
+  ["a scrape, a stop", "scrape"],
+  ["The tender hums while it works", "pump"],
+  ["Then two together. Then a gap, and a tick", "pipe"],
+  ["three notes going down", "callsign"],
+  ["she gives your hull ID", "callsign"],
+  ["A ship designator, repeating", "designator"],
+  ["There's a gap, and then there's one more", "three"],
+  ["Three, and then one", "three"],
+  ["three and then one, quite patiently", "three"],
+  ["That's one for every person on your ship", "count"], // as many as the page says: soundKnocks
+  ["every speaker on the ship comes on at once", "beacon"],
+  ["The collar's holding", "lock"],
+  ["The drive winds down", "winddown"],
+  ["runs down the scale and goes out", "winddown"],
+  ["The ship begins to turn again", "windup"],
+  ["Then the lamp cuts out", "lampout"],
+  ["They come out of the printer warm", "printer"],
+  ["On the sixth night he knocks", "door"],
+  ["Elias knocks on your door", "door"],
+  ["bumps against your chest", "bump"],
+  ["Mind the third plate", "plate"],
+  ["Condensation ticks off the", "drip"],
+  ["The thermal spine ticks as it cools", "cooling"]
+];
 
 const SOUND_BED_BY_SCENE = (() => {
   const map = Object.create(null);
@@ -92,33 +167,58 @@ const SOUND_BED_BY_SCENE = (() => {
   return map;
 })();
 
-// What a screen should sound like: { bed, music, alarm }. Pure, so the checks can read it.
+// How many times the page has just said it knocks (src/scenes-68.js).
+function soundKnocks(text) {
+  const said = /It knocks (no times|once|twice|\w+ times)\./.exec(text);
+  return said && typeof KNOCK_COUNT === "object" ? Math.max(0, KNOCK_COUNT.indexOf(said[1])) : 0;
+}
+
+// Below this the hull is heard to be going: the same number the reader can see.
+const SOUND_WORN_AT = 30;
+const SOUND_SHIP_BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "relay"];
+
+// What a screen should sound like: { bed, music, tint, alarm, worn }. Pure, so the checks can read it.
 function soundPlanForScreen(screen, sceneId) {
-  if (screen !== "game") return { bed: "outside", music: "theme", alarm: false };
+  if (screen !== "game") return { bed: "outside", music: "theme", tint: "", alarm: false, worn: false };
   // An unlisted scene still sounds like the ship.
-  const plan = { bed: SOUND_BED_BY_SCENE[sceneId] || "corridor", music: null, alarm: SOUND_ALARM_SCENES.has(sceneId) };
-  if (SOUND_CLOSE_SCENES.has(sceneId) && soundCloseCastPresent(sceneId)) plan.music = "close";
+  const plan = { bed: SOUND_BED_BY_SCENE[sceneId] || "corridor", music: null, tint: "", alarm: SOUND_ALARM_SCENES.has(sceneId), worn: false };
+  plan.worn = SOUND_SHIP_BEDS.includes(plan.bed) && typeof state === "object" && !!state && state.integrity <= SOUND_WORN_AT;
+  if (SOUND_CLOSE_SCENES.has(sceneId)) {
+    if (soundCloseCastPresent(sceneId)) {
+      plan.music = "close";
+      plan.tint = soundPartner(sceneId);
+    }
+  } else if (SOUND_STRAIN_SCENES.has(sceneId)) plan.music = "strain";
+  else if (SOUND_FAR_SCENES.has(sceneId)) plan.music = "far";
+  else if (SOUND_COMPANY_SCENES.has(sceneId) && soundCompanyPresent()) {
+    plan.music = "company";
+    if (sceneId === "warmth_music") plan.tint = "speaker"; // the tune is in the scene, on a small speaker
+  }
   return plan;
 }
 
-// The absent-cast fallbacks ("The berth is empty.") get the room and no music. The late hours name
-// their partner in state rather than in the cast table.
-function soundCloseCastPresent(id) {
-  if (typeof livingCastPresent === "function" && !livingCastPresent(id)) return false;
-  const named = /(?:^|_)(lena|mira|amara|sela|vess|tomas)(?=_|$)/g;
-  if (typeof isAlive !== "function") return true;
-  for (const match of id.matchAll(named)) if (!isAlive(match[1])) return false;
-  if (id === "landfall_night_hour" || id === "circle_evening_hour" || id === "cards_private") return soundLateHourPartnerPresent();
-  // The lock names its companion in state too.
-  if (id === "outside_cycle") return !!outsideCompanion();
-  if (id === "radio_private") return isAlive("vess");
-  if (id === "drift_private") return !!driftPartner();
-  return true;
+// Who a private hour is with, from the gallery's own table (src/private-hours.js), or "".
+function soundPartner(id) {
+  return (typeof privateHoursKnown === "function" && privateHoursKnown(id) && privateHoursWho(id)) || "";
 }
 
-function soundLateHourPartnerPresent() {
-  const story = typeof document !== "undefined" ? document.getElementById("story") : null;
-  return !(story && /The berth is empty\./.test(story.textContent || ""));
+// The absent-cast fallbacks ("The berth is empty.") get the room and no music. Some hours name their
+// partner in state rather than in the cast table.
+function soundCloseCastPresent(id) {
+  if (typeof livingCastPresent === "function" && !livingCastPresent(id)) return false;
+  if (typeof isAlive !== "function") return true;
+  const named = /(?:^|_)(lena|mira|amara|sela|vess|tomas)(?=_|$)/g;
+  for (const match of id.matchAll(named)) if (!isAlive(match[1])) return false;
+  // The lock names its companion in state too.
+  if (id === "outside_cycle") return !!outsideCompanion();
+  if (typeof privateHoursKnown !== "function" || !privateHoursKnown(id)) return true;
+  const who = soundPartner(id);
+  return !!who && who.split("_").every(isAlive);
+}
+
+function soundCompanyPresent() {
+  if (typeof isAlive !== "function") return true;
+  return ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length >= SOUND_COMPANY_LEAST;
 }
 
 // ---------- The synthesizer ----------
@@ -126,9 +226,9 @@ function soundLateHourPartnerPresent() {
 // the same code that plays in the game can be rendered to a file and measured.
 const shipSound = (() => {
   const FADE = 1.1; // time constant of a bed or music change, in seconds
-  const N = { D1: 36.71, G1: 49, A1: 55, Bb1: 58.27, C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98, A2: 110, Bb2: 116.54,
+  const N = { D1: 36.71, F1: 43.65, G1: 49, A1: 55, Bb1: 58.27, C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98, A2: 110, Bb2: 116.54,
     C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196, A3: 220, Bb3: 233.08, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63,
-    F4: 349.23, G4: 392, A4: 440, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880 };
+    Eb3: 155.56, Eb4: 311.13, Fs4: 369.99, F4: 349.23, G4: 392, A4: 440, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880 };
 
   function randomFrom(seed) {
     let a = seed >>> 0;
@@ -162,30 +262,34 @@ const shipSound = (() => {
     return buffer;
   }
 
-  // A long steel room: four echoes that keep feeding each other and lose their top as they go. A tenth
-  // of the work of a convolution reverb, which was most of the cost of the whole mix on a phone.
+  // A long steel room: four echoes in a ring, each handing on to the next and losing its top as it goes.
+  // The sound enters and leaves at every one. A tenth of the work of a convolution reverb, which was most
+  // of the cost of the whole mix on a phone. There is only one way round the ring: browsers differ in
+  // where they break a loop, and with crossed paths that changed how loud some notes came back.
   function steelRoom(ctx, output) {
-    // Deep notes stay out of the room: a loop this short would ring on some of them and swallow others.
+    // Deep notes stay out of the room, where they would only be mud.
     const input = ctx.createBiquadFilter();
     input.type = "highpass";
     input.frequency.value = 260;
-    const shared = ctx.createGain(); // every echo hears the others: x - (a + b + c + d) / 2
-    shared.gain.value = -0.5;
-    [0.0791, 0.0967, 0.1129, 0.1373].forEach((seconds, i) => {
+    const walls = [0.0791, 0.0967, 0.1129, 0.1373].map((seconds, i) => {
       const echo = ctx.createDelay(0.2), dull = ctx.createBiquadFilter(), hold = ctx.createGain(), send = ctx.createGain();
       echo.delayTime.value = seconds;
+      // Each wall leans in and out by a hair, so there is no one note that the room likes best.
+      const lean = ctx.createOscillator(), little = ctx.createGain();
+      lean.frequency.value = [0.31, 0.43, 0.27, 0.53][i];
+      little.gain.value = 0.0008;
+      lean.connect(little);
+      little.connect(echo.delayTime);
+      lean.start();
       dull.type = "lowpass";
       dull.frequency.value = 2100;
-      dull.Q.value = -3; // no bump at the corner, so the loop can never build
+      dull.Q.value = -3; // no bump at the corner, so the ring can never build
       hold.gain.value = 0.8;
       send.gain.value = i % 2 ? -0.5 : 0.5;
       input.connect(send);
       send.connect(echo);
       echo.connect(dull);
       dull.connect(hold);
-      hold.connect(echo);
-      hold.connect(shared);
-      shared.connect(echo);
       let out = hold;
       if (typeof ctx.createStereoPanner === "function") {
         out = ctx.createStereoPanner();
@@ -193,7 +297,9 @@ const shipSound = (() => {
         hold.connect(out);
       }
       out.connect(output);
+      return { echo, hold };
     });
+    walls.forEach((wall, i) => wall.hold.connect(walls[(i + 1) % walls.length].echo));
     return input;
   }
 
@@ -395,9 +501,21 @@ const shipSound = (() => {
       tone(p, at, freq, gain, 0.008, 0.12, { hold: length, pan });
     }
 
+    // A handful of small dry clicks, about `gap` seconds apart and never quite even.
+    function ticks(p, at, count, gap, pitch, gain, pan) {
+      let when = at;
+      for (let i = 0; i < count; i++) {
+        const g = gain * between(0.5, 1);
+        tone(p, when, pitch * between(0.94, 1.06), g, 0.002, 0.07, { pan });
+        puff(p, when, "bandpass", pitch * 1.9, 1.2, g * 1.6, 0.002, 0.04, { pan });
+        when += gap * between(0.6, 1.4);
+      }
+    }
+
     // ---------- Beds ----------
     // Set by measurement so every bed sits at the same loudness, well under the cues (docs/AUDIO.md).
-    const BED_LEVELS = { medbay: 0.38, corridor: 0.27, bridge: 0.32, garden: 0.42, vault: 0.28, engine: 0.28, berths: 0.29, outside: 0.26 };
+    const BED_LEVELS = { medbay: 0.38, corridor: 0.27, bridge: 0.32, garden: 0.42, vault: 0.28, engine: 0.28, berths: 0.29, outside: 0.26,
+      suit: 0.42, derelict: 0.42, adrift: 0.54, relay: 0.42 };
     const BEDS = {
       // Vent air, a transformer, and one monitor still counting.
       medbay(p) {
@@ -420,6 +538,13 @@ const shipSound = (() => {
         air(p, "bandpass", 780, 1.2, 0.055, { rate: 0.9, drift: 0.06, pan: -0.35 });
         p.every(7, 13, 31, at => { knock(p, at, between(0.07, 0.15), between(150, 230), between(-0.8, 0.8)); });
         p.every(18, 28, 60, at => { groan(p, at, between(0.07, 0.12), between(-0.7, 0.7)); });
+        // A duct flexing as the air changes, and a door a long way off that somebody has closed.
+        p.every(11, 16, 38, at => { ticks(p, at, 3 + Math.floor(rand() * 4), between(0.1, 0.24), between(700, 1150), 0.05, between(-0.8, 0.8)); });
+        p.every(26, 38, 80, at => {
+          const pan = between(-0.9, 0.9);
+          puff(p, at, "bandpass", 760, 1, 0.05, 0.7, 0.5, { glide: 0.7, pan });
+          knock(p, at + 0.9, 0.1, 96, pan);
+        });
       },
       // Glass, screens, and a lot of nothing outside.
       bridge(p) {
@@ -485,6 +610,12 @@ const shipSound = (() => {
         air(p, "bandpass", 330, 0.35, 0.2, { rate: 0.65, drift: 0.13, depth: 0.35 });
         air(p, "bandpass", 640, 1, 0.03, { rate: 0.9, drift: 0.07, pan: 0.25 });
         p.every(14, 26, 58, at => { knock(p, at, between(0.035, 0.07), between(120, 170), between(-0.6, 0.6)); });
+        // The heater pipe warming and cooling, and water running somewhere behind the panel.
+        p.every(5, 9, 24, at => { ticks(p, at, 2 + Math.floor(rand() * 5), between(0.16, 0.5), between(1100, 1500), 0.055, -0.45); });
+        p.every(17, 30, 64, at => {
+          puff(p, at, "bandpass", 1150, 1.6, 0.05, 1.4, 3.6, { glide: 0.82, pan: 0.5 });
+          puff(p, at + 0.4, "bandpass", 520, 2, 0.06, 1.2, 3.2, { pan: 0.4 });
+        });
       },
       // No air to carry anything: what you hear comes through the suit and the hull.
       outside(p) {
@@ -495,8 +626,81 @@ const shipSound = (() => {
         air(p, "bandpass", 210, 0.35, 0.24, { rate: 0.5, drift: 0.05, sweep: 0.023 });
         air(p, "bandpass", 540, 2.2, 0.032, { rate: 0.7, drift: 0.045, sweep: 0.037, sweepDepth: 0.4, pan: 0.3 });
         p.every(10, 19, 41, at => { groan(p, at, between(0.07, 0.12), between(-0.8, 0.8)); });
+      },
+      // Inside a helmet: your own breath, a small fan, and whatever the hull says through your gloves.
+      suit(p) {
+        hum(p, 36.7, 0.042, { drift: 0.04 });
+        hum(p, 236, 0.011, { type: "triangle", drift: 0.09, pan: 0.3 });
+        hum(p, 473, 0.006, { drift: 0.13, pan: 0.3 });
+        air(p, "bandpass", 1700, 0.8, 0.02, { rate: 1.1, drift: 0.06, pan: 0.3 });
+        p.every(1.2, 0, 0, at => {
+          const pull = between(0.9, 1.1), length = between(4.7, 5.9);
+          puff(p, at, "bandpass", 1050, 1.1, 0.28 * pull, 1.15, 0.5, { glide: 1.35 });
+          tone(p, at + 1.62, 1900, 0.008, 0.002, 0.05);
+          puff(p, at + 1.95, "bandpass", 760, 0.9, 0.32 * pull, 0.5, 2.1, { glide: 0.62 });
+          return length;
+        });
+        p.every(14, 24, 50, at => { groan(p, at, between(0.06, 0.1), between(-0.8, 0.8)); });
+      },
+      // Somebody else's ship, and nobody running it. No idle under the floor; the cold is what moves.
+      derelict(p) {
+        air(p, "bandpass", 176, 3, 0.3, { rate: 0.5, drift: 0.05, sweep: 0.027, sweepDepth: 0.12 });
+        air(p, "bandpass", 418, 9, 0.26, { rate: 0.6, drift: 0.043, depth: 0.8, sweep: 0.019, sweepDepth: 0.06, pan: -0.4 });
+        air(p, "bandpass", 627, 11, 0.15, { rate: 0.7, drift: 0.031, depth: 0.9, sweep: 0.023, sweepDepth: 0.05, pan: 0.45 });
+        // Frost letting go of the walls.
+        p.every(1.5, 1.2, 6.5, at => { ticks(p, at, 1 + Math.floor(rand() * 4), between(0.05, 0.3), between(1900, 3100), 0.028, between(-0.9, 0.9)); });
+        // Something left loose, that the docking has set moving. It takes a while to stop.
+        p.every(9, 19, 40, at => {
+          const pan = between(-0.8, 0.8), pitch = between(300, 420);
+          let when = at, gap = between(0.5, 0.72);
+          for (let i = 0; i < 6; i++) { knock(p, when, 0.075 * Math.pow(0.74, i), pitch, pan); when += gap; gap *= 0.8; }
+        });
+        p.every(13, 18, 38, at => { groan(p, at, between(0.08, 0.14), between(-0.8, 0.8)); });
+      },
+      // The turning has stopped and the hum with it. Soft things meet soft things.
+      adrift(p) {
+        air(p, "bandpass", 430, 0.5, 0.13, { rate: 0.6, drift: 0.05, sweep: 0.021, pan: -0.2 });
+        air(p, "bandpass", 1300, 1, 0.03, { rate: 0.8, drift: 0.037, depth: 0.7, pan: 0.35 });
+        hum(p, 146.8, 0.012, { drift: 0.031, depth: 0.9, pan: -0.3 });
+        hum(p, 220.4, 0.01, { drift: 0.023, depth: 0.95, pan: 0.3 });
+        p.every(3, 4, 13, at => {
+          const pan = between(-0.9, 0.9);
+          puff(p, at, "lowpass", 520, 0.6, 0.12, 0.012, 0.22, { pan });
+          tone(p, at, between(150, 260), 0.05, 0.006, 0.22, { glide: 0.8, pan });
+        });
+        // A spoon, a pen, a bolt: something small turning over until it finds a wall.
+        p.every(6, 8, 22, at => { glass(p, at, between(1500, 2500), 0.013, 0.9, between(-0.9, 0.9)); });
+        p.every(9, 16, 34, at => { puff(p, at, "bandpass", 900, 0.7, 0.05, 0.8, 1.4, { glide: 1.3, pan: between(-0.6, 0.6) }); });
+      },
+      // The long-range board, turned up: hiss, a carrier that comes and goes, and nobody in it.
+      relay(p) {
+        hum(p, 60, 0.022, { drift: 0.06 });
+        hum(p, 180.3, 0.014, { drift: 0.08, pan: -0.3 });
+        air(p, "bandpass", 340, 0.4, 0.13, { rate: 0.6, drift: 0.04 });
+        air(p, "bandpass", 2100, 0.7, 0.05, { rate: 1.1, drift: 0.071, depth: 0.55, sweep: 0.047, sweepDepth: 0.3, pan: 0.15 });
+        air(p, "bandpass", 1180, 7, 0.06, { rate: 1.3, drift: 0.11, depth: 0.9, sweep: 0.029, sweepDepth: 0.2, pan: -0.25 });
+        hum(p, 1034, 0.0035, { drift: 0.043, depth: 0.95, pan: 0.2 });
+        p.every(2, 0.6, 5.5, at => { ticks(p, at, 1 + Math.floor(rand() * 3), between(0.02, 0.09), between(1600, 3000), 0.02, between(-0.4, 0.5)); });
+        // The dial passing something that was sent a long time ago. It never spells anything.
+        p.every(10, 17, 36, at => {
+          const f = between(620, 900), count = 4 + Math.floor(rand() * 5);
+          let when = at;
+          for (let i = 0; i < count; i++) {
+            const long = rand() < 0.35;
+            tone(p, when, f, 0.012 * (1 - i / (count + 2)), 0.01, 0.06, { hold: long ? 0.2 : 0.06, pan: 0.25 });
+            when += (long ? 0.2 : 0.06) + 0.13;
+          }
+        });
       }
     };
+
+    // A hull that is nearly spent, on top of any bed in it: panels that rattle, a leak that whistles,
+    // and metal that has started to answer back.
+    function worn(p) {
+      air(p, "bandpass", 1480, 14, 0.09, { rate: 0.9, drift: 0.067, depth: 0.95, sweep: 0.05, sweepDepth: 0.05, pan: -0.55 });
+      p.every(3, 7, 18, at => { ticks(p, at, 6 + Math.floor(rand() * 7), 0.045, between(500, 800), 0.032, between(-0.8, 0.8)); });
+      p.every(6, 11, 24, at => { groan(p, at, between(0.035, 0.055), between(-0.7, 0.7)); });
+    }
 
     // Two notes down a corridor. It is somebody else's alarm until it is yours.
     // After half a minute it stops insisting and only reminds.
@@ -549,9 +753,20 @@ const shipSound = (() => {
       tone(p, at, f * 4, gain * 0.05, 0.002, 0.25, { pan });
     }
 
+    // A plucked string on something homemade.
+    function pluck(p, at, f, gain, decay, pan) {
+      tone(p, at, f, gain, 0.004, decay, { type: "triangle", cut: f * 5, pan });
+      tone(p, at, f * 2.004, gain * 0.35, 0.003, decay * 0.5, { pan });
+      puff(p, at, "bandpass", Math.min(3200, f * 6), 1.5, gain * 0.35, 0.002, 0.05, { pan });
+    }
+
+    const VOICES = { keys, glass, pluck };
+
     // ---------- Cues ----------
-    // The three cues share one figure: A, D, E, a small rise that wants a fourth note. The theme gives
-    // it one, the loss cue stops short of it, and the close cue settles it a step lower.
+    // The cues share one figure: A, D, E, a small rise that wants a fourth note. The theme gives it
+    // one, the loss cue stops short of it, and the close cue settles it a step lower. In company it
+    // gets home every time, the far cue leaves it open, and under strain the last step falls flat.
+    // Heard from outside, the ship's own call is the same three notes going down.
     const THEME = [
       [[N.D2, N.A2, N.F3, N.C4], [[1.2, N.A4], [3.4, N.D5], [5.6, N.E5]]],
       [[N.Bb1, N.F2, N.D3, N.A3], [[2.2, N.F5], [6.4, N.D5]]],
@@ -570,7 +785,62 @@ const shipSound = (() => {
       [[N.D2, N.F3, N.A3, N.C4, N.E4], [[1, N.A4], [2, N.D5], [3, N.E5]]],
       [[N.Bb1, N.F3, N.A3, N.C4, N.D4], [[2.5, N.F5]]],
       [[N.F2, N.E3, N.A3, N.C4, N.G4], [[1.5, N.E5], [3, N.C5]]],
-      [[N.E2, N.D3, N.G3, N.B3, N.E4], []]
+      [[N.E2, N.D3, N.G3, N.B3, N.E4], []],
+      [[N.Bb1, N.D3, N.F3, N.A3, N.C4], [[1, N.D5], [2.5, N.F5]]],
+      [[N.C2, N.E3, N.G3, N.B3, N.D4], [[1.5, N.E5], [3, N.D5]]],
+      [[N.A1, N.C3, N.E3, N.G3, N.C4], [[1, N.C5], [2.5, N.A4]]],
+      [[N.D2, N.F3, N.A3, N.C4, N.E4], []],
+      [[N.G1, N.D3, N.F3, N.Bb3, N.A4], [[1, N.Bb4], [2, N.A4], [3, N.G4]]],
+      [[N.C2, N.E3, N.G3, N.Bb3, N.D4], [[2, N.E5]]],
+      [[N.F2, N.A3, N.C4, N.E4], [[1, N.G5], [2.5, N.E5], [3.5, N.C5]]],
+      [[N.E2, N.D3, N.G3, N.B3, N.E4], [[2, N.B3 * 2]]]
+    ];
+    // The same hour is not the same with everybody: how fast, how high, and what carries the tune.
+    // Vess comes in half a beat late.
+    const CLOSE_WITH = {
+      lena: { beat: 1.16, step: 0, lead: "keys", heart: 1.15 },
+      mira: { beat: 0.98, step: -2, lead: "pluck", heart: 0.9, even: true },
+      amara: { beat: 1.08, step: 3, lead: "keys", heart: 0.9 },
+      amara_tomas: { beat: 1.06, step: 3, lead: "keys", heart: 0.95, under: true },
+      sela: { beat: 1.26, step: 2, lead: "glass", heart: 0.8 },
+      vess: { beat: 1.2, step: -3, lead: "glass", heart: 0.95, late: 0.5 }
+    };
+    const COMPANY = [
+      [[N.F2, N.C3, N.A3, N.D4], [[0, N.A4], [1, N.D5], [2, N.E5], [2.66, N.F5]]],
+      [[N.F2, N.C3, N.A3, N.D4], [[0, N.C5], [2, N.A4]]],
+      [[N.D2, N.C3, N.F3, N.A3], [[0, N.A4], [1, N.D5], [2, N.E5], [2.66, N.F5]]],
+      [[N.D2, N.C3, N.F3, N.A3], [[0, N.E5], [1.66, N.D5]]],
+      [[N.G2, N.D3, N.F3, N.Bb3], [[0, N.Bb4], [1, N.D5], [2, N.F5], [2.66, N.D5]]],
+      [[N.C2, N.E3, N.G3, N.Bb3], [[0, N.E5], [1, N.C5], [2, N.Bb4], [2.66, N.G4]]],
+      [[N.F2, N.C3, N.E3, N.A3], [[0, N.A4], [0.66, N.C5], [2, N.A4]]],
+      [[N.C2, N.E3, N.G3, N.Bb3], [[2, N.G4], [2.66, N.G4]]],
+      [[N.F2, N.C3, N.A3, N.D4], [[0, N.A4], [1, N.D5], [2, N.E5], [2.66, N.F5]]],
+      [[N.A1, N.C3, N.F3, N.A3], [[0, N.A5], [1.66, N.F5], [2.66, N.C5]]],
+      [[N.Bb1, N.D3, N.F3, N.Bb3], [[0, N.D5], [1, N.F5], [2, N.D5], [2.66, N.Bb4]]],
+      [[N.Bb1, N.D3, N.F3, N.G3], [[0, N.D5], [1.66, N.Bb4]]],
+      [[N.C2, N.C3, N.F3, N.A3], [[0, N.C5], [1, N.A4], [2, N.F4], [2.66, N.A4]]],
+      [[N.C2, N.E3, N.G3, N.Bb3], [[0, N.G4], [1, N.Bb4], [2, N.E5]]],
+      [[N.F2, N.C3, N.A3, N.D4], [[0, N.F5]]],
+      [[N.F2, N.C3, N.A3, N.C4], []]
+    ];
+    const FAR = [
+      [[N.D2, N.A2, N.E3, N.A3], [[1, N.A4], [3.6, N.D5], [6.2, N.E5]]],
+      [[N.G2, N.D3, N.B3, N.Fs4], [[4, N.B4]]],
+      [[N.D2, N.A2, N.Fs4, N.A4], [[1.4, N.A5], [5, N.Fs5]]],
+      [[N.A1, N.E3, N.B3, N.D4], []],
+      [[N.G2, N.D3, N.A3, N.E4], [[1, N.A4], [3.6, N.D5], [6.2, N.E5]]],
+      [[N.D2, N.A2, N.E3, N.B3], [[4.4, N.A5]]]
+    ];
+    // Eight bars of pulse. The number is how hard the bar leans.
+    const STRAIN = [
+      [0.55, [N.D3], []],
+      [0.65, [N.D3, N.Eb3], []],
+      [0.75, [N.D3], [[0, N.A3], [2, N.D4], [4, N.Eb4]]],
+      [0.85, [N.D3, N.Eb3, N.Bb3], []],
+      [1, [N.D3, N.G3], [[0, N.A3], [2, N.D4], [4, N.Eb4]]],
+      [1, [N.D3, N.Eb3, N.A3], [[3, N.D4]]],
+      [0.8, [N.D3, N.Eb3], []],
+      [0.6, [N.D3], []]
     ];
 
     const CUES = {
@@ -579,34 +849,94 @@ const shipSound = (() => {
         p.every(0.6, 0, 0, at => {
           const [chord, melody] = THEME[bar % THEME.length];
           pad(p, at, chord, 0.036, 8.6);
-          for (const [when, f] of melody) glass(p, at + when + between(-0.04, 0.04), f, 0.08, 4.2, between(-0.35, 0.35));
+          // Every other pass a worn piano has the tune, an octave down, and the glass only finishes it.
+          const second = Math.floor(bar / THEME.length) % 2 === 1;
+          melody.forEach(([when, f], i) => {
+            const then = at + when + between(-0.04, 0.04), pan = between(-0.35, 0.35);
+            if (second) keys(p, then, f / 2, 0.06, 4.6, pan);
+            if (!second || i === melody.length - 1) glass(p, then, f, second ? 0.045 : 0.08, 4.2, pan);
+          });
           bar++;
           // After each pass it leaves the room to the hull for a while.
           return bar % THEME.length === 0 ? 24 : 8.6;
         });
       } },
-      close: { level: 0.72, wet: 0.4, play(p) {
-        const beat = 1.08;
+      close: { level: 0.72, wet: 0.4, play(p, tint) {
+        const who = CLOSE_WITH[tint] || CLOSE_WITH.amara, beat = who.beat;
+        const lead = VOICES[who.lead], up = Math.pow(2, who.step / 12), loud = who.lead === "keys" ? 0.055 : 0.062;
         let bar = 0;
         p.every(1.2, 0, 0, at => {
           const [chord, melody] = CLOSE[bar % CLOSE.length];
-          const [root, ...upper] = chord;
+          const [root, ...upper] = chord.map(f => f * up);
           // A slow double pulse under everything, like something heard with an ear against it.
-          for (const b of [0, 2]) {
-            tone(p, at + b * beat, root, 0.085, 0.03, 1.5, { cut: 400 });
-            tone(p, at + b * beat, root * 2, 0.04, 0.03, 1.1, { cut: 500 });
-            tone(p, at + (b + 0.32) * beat, root, 0.045, 0.03, 0.9, { cut: 400 });
+          for (const b of who.even ? [0, 1, 2, 3] : [0, 2]) {
+            const g = who.heart * (b % 2 ? 0.55 : 1);
+            tone(p, at + b * beat, root, 0.085 * g, 0.03, 1.5, { cut: 400 });
+            tone(p, at + b * beat, root * 2, 0.04 * g, 0.03, 1.1, { cut: 500 });
+            if (!who.even) tone(p, at + (b + 0.32) * beat, root, 0.045 * g, 0.03, 0.9, { cut: 400 });
           }
           upper.forEach((f, i) => keys(p, at + i * between(0.018, 0.05), f, 0.06, 4.4, i * 0.24 - 0.36));
           if (bar % 2) upper.slice(1).forEach((f, i) => keys(p, at + 2.5 * beat + i * 0.03, f, 0.03, 2.6, i * 0.24 - 0.24));
-          // The first pass is chords only; the tune comes in once you have stayed.
-          if (bar >= 4) for (const [when, f] of melody) keys(p, at + when * beat + between(0, 0.05), f, 0.055, 3.4, between(-0.2, 0.3));
+          // The first four bars are chords only; the tune comes in once you have stayed.
+          if (bar >= 4) for (const [when, f] of melody) {
+            const then = at + (when + (who.late || 0)) * beat + between(0, 0.05), pan = between(-0.2, 0.3);
+            lead(p, then, f * up, loud, 3.4, pan);
+            if (who.under) keys(p, then + 0.06, f * up / 2, 0.04, 3.4, -pan);
+          }
           bar++;
           return 4 * beat;
         });
       } },
+      // Three beats and a swing: a tune for a table, played by whoever is nearest.
+      company: { level: 0.68, wet: 0.3, play(p) {
+        const beat = 0.62;
+        let bar = 0;
+        p.every(1, 0, 0, at => {
+          const n = bar % COMPANY.length, [chord, melody] = COMPANY[n], pass = Math.floor(bar / COMPANY.length);
+          const [root, ...upper] = chord;
+          pluck(p, at, root * 2, 0.11, 1.3, -0.1);
+          for (const b of [1, 2]) upper.forEach((f, i) => pluck(p, at + b * beat + i * 0.018, f, b === 1 ? 0.045 : 0.032, 0.6, i * 0.3 - 0.45));
+          // The first four bars are somebody finding the chords.
+          if (bar >= 4) for (const [when, f] of melody) (pass % 2 ? pluck : keys)(p, at + when * beat + between(0, 0.03), f, 0.075, 1.5, between(0, 0.3));
+          bar++;
+          return bar % COMPANY.length === 0 ? 3 * beat + 16 : 3 * beat;
+        });
+      } },
+      // A very long way across. Most of it is the space between the notes.
+      far: { level: 0.33, wet: 0.95, play(p) {
+        let bar = 0;
+        p.every(1.4, 0, 0, at => {
+          const [chord, melody] = FAR[bar % FAR.length];
+          pad(p, at, chord, 0.034, 10);
+          for (const [when, f] of melody) {
+            const pan = between(-0.6, 0.6);
+            glass(p, at + when, f, 0.075, 5, pan);
+            glass(p, at + when + 0.9, f, 0.026, 4, -pan);
+          }
+          bar++;
+          return bar % FAR.length === 0 ? 24 : 10.4;
+        });
+      } },
+      // A pulse that will not settle, and two notes too close together.
+      strain: { level: 0.9, wet: 0.5, play(p) {
+        const beat = 0.92;
+        let bar = 0;
+        p.every(0.5, 0, 0, at => {
+          const [lean, swell, line] = STRAIN[bar % STRAIN.length];
+          for (let b = 0; b < 6; b++) {
+            const g = 0.075 * lean * (b % 3 ? 0.55 : 1);
+            tone(p, at + b * beat, N.D2, g, 0.012, 0.75, { type: "triangle", cut: 520 });
+            tone(p, at + b * beat, N.D3, g * 0.5, 0.012, 0.5, { type: "triangle", cut: 700 });
+            if (lean > 0.8) tone(p, at + (b + 0.5) * beat, N.D2, g * 0.4, 0.012, 0.4, { type: "triangle", cut: 420 });
+          }
+          pad(p, at, swell.map(f => f * 2), 0.02 * lean, 6 * beat);
+          for (const [when, f] of line) tone(p, at + when * beat, f, 0.05 * lean, 0.25, 2.4, { type: "sawtooth", cut: 900, hold: 0.8, pan: between(-0.3, 0.3) });
+          bar++;
+          return bar % STRAIN.length === 0 ? 6 * beat + 7 : 6 * beat;
+        });
+      } },
       // One pass, about eighteen seconds: the figure, unfinished, over a floor that drops away.
-      loss: { level: 0.62, wet: 0.8, once: 19, play(p) {
+      loss: { level: 0.62, wet: 0.65, once: 19, play(p) {
         let done = false;
         p.every(0.15, 1e9, 1e9, at => {
           if (done) return 1e9;
@@ -621,8 +951,138 @@ const shipSound = (() => {
       } }
     };
 
+    // ---------- Touches ----------
+    // One short sound each, for something the text has just named. [seconds, wet, level, play(part, at)].
+    const strike = (p, at, gain, pitch, pan) => {
+      knock(p, at, gain, pitch, pan);
+      ticks(p, at, 1, 0.1, pitch * 4, gain * 0.25, pan);
+    };
+    const adjust = (p, at) => { // an attitude jet, a long way round the ring
+      puff(p, at, "bandpass", 640, 0.8, 0.16, 0.03, 0.3, { glide: 0.6, pan: -0.5 });
+      knock(p, at + 0.03, 0.09, 132, -0.5);
+    };
+    const slide = (p, at, from, to, length, rise) => {
+      for (const [ratio, level] of [[1, 1], [2.01, 0.5], [3.02, 0.22]]) {
+        tone(p, at, from * ratio, 0.075 * level, rise ? length * 0.7 : 0.4, length * (rise ? 0.8 : 1.6), { type: "triangle", cut: 900, glide: to / from, glideTime: length });
+      }
+      puff(p, at, "bandpass", rise ? 380 : 620, 0.7, 0.14, rise ? length * 0.8 : 0.3, length, { glide: rise ? 1.7 : 0.35 });
+    };
+    const TOUCHES = {
+      hull: [4, 0.8, 0.38, (p, at) => { for (const [t, g] of [[0, 0.2], [0.9, 0.15], [1.8, 0.19]]) strike(p, at + t, g, 176, 0.5); }],
+      catch: [7, 0.8, 0.3, (p, at) => {
+        for (const [f, g, pan] of [[410, 0.045, -0.4], [617, 0.03, 0.4], [1236, 0.012, 0.1]]) tone(p, at, f, g, 1.6, 3, { glide: 1.12, glideTime: 3.4, pan });
+        strike(p, at + 3.6, 0.2, 104, 0);
+        puff(p, at + 3.9, "bandpass", 1900, 0.7, 0.07, 0.06, 1.8, { glide: 0.5 });
+      }],
+      burn: [9, 0.5, 0.46, (p, at) => {
+        puff(p, at, "bandpass", 210, 0.5, 0.3, 1.6, 6, { glide: 0.8 });
+        puff(p, at, "bandpass", 520, 0.6, 0.13, 2, 5.4, { glide: 0.7, pan: 0.2 });
+        tone(p, at, 58, 0.09, 1.4, 5.5, { type: "sawtooth", cut: 300, hold: 1.5 });
+        ticks(p, at + 1.4, 14, 0.2, 620, 0.035, -0.4);
+      }],
+      complain: [6, 0.9, 0.38, (p, at) => { groan(p, at, 0.14, -0.3); groan(p, at + 0.9, 0.11, 0.4); strike(p, at + 2.7, 0.15, 120, 0.1); }],
+      fourfour: [6, 0.7, 0.56, (p, at) => { for (let i = 0; i < 8; i++) adjust(p, at + i * 0.46 + (i > 3 ? 1.3 : 0)); }],
+      four: [4, 0.7, 0.56, (p, at) => { for (let i = 0; i < 4; i++) adjust(p, at + i * 0.5); }],
+      switches: [7, 0.7, 0.5, (p, at) => {
+        for (let i = 0; i < 7; i++) {
+          strike(p, at + i * 0.8, 0.075 * (1 - i * 0.07), 330, -0.8 + i * 0.26);
+          tone(p, at + i * 0.8, 240, 0.02, 0.01, 0.6, { glide: 0.6, pan: -0.8 + i * 0.26 });
+        }
+      }],
+      click: [2, 0.2, 2.8, (p, at) => {
+        ticks(p, at, 1, 0.1, 1500, 0.11, 0.1);
+        puff(p, at + 0.02, "bandpass", 2300, 0.7, 0.07, 0.01, 1.1, { pan: 0.1 });
+      }],
+      brush: [6, 0.3, 4, (p, at) => { for (const t of [0, 0.7, 1.5, 2.9, 3.6]) puff(p, at + t, "bandpass", between(1500, 1900), 1.3, 0.09, 0.16, 0.34, { glide: 1.3, pan: -0.2 }); }],
+      scrape: [6, 0.8, 1.4, (p, at) => {
+        for (const t of [0, 2.7]) {
+          puff(p, at + t, "bandpass", 1150, 3, 0.18, 0.5, 0.6, { glide: 1.25, pan: 0.4 });
+          tone(p, at + t, 226, 0.03, 0.4, 0.6, { type: "sawtooth", cut: 800, glide: 1.1, pan: 0.4 });
+        }
+      }],
+      pump: [9, 0.5, 0.6, (p, at) => {
+        for (let i = 0; i < 10; i++) {
+          tone(p, at + i * 0.72, i % 2 ? 147 : 131, 0.07, 0.12, 0.5, { type: "triangle", cut: 620, hold: 0.2 });
+          puff(p, at + i * 0.72, "bandpass", 620, 1.2, 0.22, 0.14, 0.4, { pan: 0.2 });
+        }
+      }],
+      // A tick. Then two together. Then a gap, and a tick.
+      pipe: [5, 0.6, 0.36, (p, at) => { for (const t of [0, 1, 1.22, 3]) strike(p, at + t, 0.09, 540, 0.15); }],
+      callsign: [6, 0.6, 0.68, (p, at) => {
+        puff(p, at, "bandpass", 2200, 0.7, 0.06, 0.5, 4.6, {});
+        [N.E5, N.D5, N.A4].forEach((f, i) => tone(p, at + 0.9 + i * 0.62, f, 0.03, 0.03, 0.4, { hold: 0.34, pan: 0.1 }));
+      }],
+      // A preamble, the name, and the gap where an answer would go. Then the preamble again.
+      designator: [10, 0.4, 1.5, (p, at) => {
+        for (const t of [0, 5.4]) {
+          tone(p, at + t, 880, 0.028, 0.02, 0.1, { hold: 0.7, pan: 0.2 });
+          if (t === 0) [N.G5, N.D5, N.G5, N.C5].forEach((f, i) => tone(p, at + 1.1 + i * 0.3, f, 0.026, 0.01, 0.1, { hold: 0.18, pan: 0.2 }));
+        }
+        puff(p, at, "bandpass", 2300, 0.7, 0.04, 0.4, 8, {});
+      }],
+      three: [5, 0.7, 0.34, (p, at) => { for (const t of [0, 0.62, 1.24, 2.9]) strike(p, at + t, 0.19, 158, 0); }],
+      count: [16, 0.7, 0.34, (p, at, count) => {
+        // One for each of you, evenly. Then once more.
+        for (let i = 0; i <= count; i++) strike(p, at + i * 1.05 + (i === count ? 1.9 : 0), 0.17, 158, 0);
+      }],
+      // A loudspeaker through a hull: the length of the words, and none of the words.
+      beacon: [9, 0.9, 0.7, (p, at) => {
+        const say = [[0, 0.3, 1.1], [0.36, 0.42, 1], [1.3, 0.16, 0.95], [1.5, 0.3, 1.12], [1.84, 0.2, 1], [2.2, 0.14, 0.95], [2.38, 0.26, 1.08], [2.68, 0.36, 0.86]];
+        for (const start of [0, 4.2]) for (const [t, length, pitch] of say) {
+          for (const [formant, level] of [[520, 0.07], [1150, 0.045]]) {
+            tone(p, at + start + t, 118 * pitch, level, 0.03, 0.12, { type: "sawtooth", cut: formant, hold: length * 0.7, glide: 0.95, glideTime: length });
+            puff(p, at + start + t, "bandpass", formant, 5, level * 0.5, 0.02, length, {});
+          }
+        }
+      }],
+      lock: [5, 0.6, 0.5, (p, at) => {
+        strike(p, at, 0.17, 112, -0.2);
+        puff(p, at + 0.3, "bandpass", 2400, 0.7, 0.09, 0.15, 2.6, { glide: 0.45, pan: 0.2 });
+        strike(p, at + 2.9, 0.12, 140, 0.2);
+      }],
+      winddown: [8, 0.6, 0.55, (p, at) => { slide(p, at, 193, 48, 5.5, false); }],
+      windup: [10, 0.6, 0.48, (p, at) => {
+        slide(p, at, 48, 144, 5, true);
+        // Everything that nobody tied down, all along the ship.
+        for (let i = 0; i < 16; i++) {
+          const t = at + 4.6 + between(0, 1) * between(0, 4), pan = between(-0.9, 0.9);
+          if (i % 3) strike(p, t, between(0.03, 0.09), between(180, 420), pan);
+          else glass(p, t, between(1300, 2300), between(0.01, 0.02), 0.6, pan);
+        }
+      }],
+      lampout: [3, 0.3, 1.4, (p, at) => {
+        ticks(p, at, 1, 0.1, 1200, 0.12, 0.2);
+        tone(p, at + 0.02, 780, 0.05, 0.01, 1.1, { glide: 0.2, glideTime: 0.8, pan: 0.2 });
+      }],
+      printer: [5, 0.3, 3.6, (p, at) => {
+        for (let i = 0; i < 9; i++) {
+          puff(p, at + i * 0.42, "bandpass", 1500, 1.6, 0.08, 0.02, 0.26, { pan: 0.35 });
+          tone(p, at + i * 0.42, i % 3 ? 392 : 349, 0.014, 0.01, 0.12, { type: "sawtooth", cut: 1400, hold: 0.14, pan: 0.35 });
+        }
+      }],
+      door: [3, 0.4, 1.1, (p, at) => {
+        for (const t of [0, 0.3, 0.62]) {
+          tone(p, at + t, 210, 0.13, 0.003, 0.16, { glide: 0.75 });
+          puff(p, at + t, "bandpass", 760, 0.8, 0.4, 0.002, 0.09, {});
+        }
+      }],
+      bump: [2, 0.1, 1.1, (p, at) => {
+        tone(p, at, 170, 0.16, 0.004, 0.24, { glide: 0.6 });
+        puff(p, at, "bandpass", 760, 0.7, 0.4, 0.004, 0.14, {});
+      }],
+      plate: [3, 0.6, 0.4, (p, at) => { strike(p, at, 0.14, 236, -0.3); strike(p, at + 0.21, 0.09, 262, -0.25); strike(p, at + 1.4, 0.05, 236, -0.3); }],
+      drip: [7, 0.7, 1.6, (p, at) => {
+        for (const t of [0, 1.1, 2.6, 3.4, 5.2]) tone(p, at + t, between(950, 1300), 0.05, 0.003, 0.2, { glide: 1.5, glideTime: 0.09, pan: between(-0.5, 0.5) });
+      }],
+      cooling: [7, 0.7, 1.1, (p, at) => {
+        let gap = 0.22, when = at;
+        for (let i = 0; i < 12; i++) { ticks(p, when, 1, 0.1, 1280 - i * 22, 0.1, 0.3); when += gap; gap *= 1.17; }
+      }]
+    };
+
     // ---------- The mixer ----------
-    let bed = null, bedName = "", music = null, musicName = "", bell = null, loss = null, lossEnds = 0;
+    let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0;
+    let shot = null, shotEnds = 0;
     const leaving = [];
 
     function leave(p, constant) {
@@ -637,6 +1097,18 @@ const shipSound = (() => {
       }
     }
 
+    // Everything below a cheap little speaker's range gone, and most of what is above it.
+    function smallSpeaker() {
+      const low = ctx.createBiquadFilter(), high = ctx.createBiquadFilter(), loud = ctx.createGain();
+      low.type = "highpass"; low.frequency.value = 480; low.Q.value = 1.5;
+      high.type = "lowpass"; high.frequency.value = 2400;
+      loud.gain.value = 1.05;
+      low.connect(high);
+      high.connect(loud);
+      loud.connect(master);
+      return low;
+    }
+
     function duck() {
       const now = ctx.currentTime;
       const quiet = loss ? 0.35 : musicName ? 0.6 : 1;
@@ -647,9 +1119,12 @@ const shipSound = (() => {
     const mixer = {
       get bed() { return bedName; },
       get music() { return musicName; },
+      get tint() { return musicTint; },
       get alarm() { return !!bell; },
+      get worn() { return !!wear; },
+      get touch() { return !!shot; },
       get loss() { return !!loss; },
-      get parts() { return (bed ? 1 : 0) + (music ? 1 : 0) + (bell ? 1 : 0) + (loss ? 1 : 0) + leaving.length; },
+      get parts() { return (bed ? 1 : 0) + (music ? 1 : 0) + (bell ? 1 : 0) + (wear ? 1 : 0) + (loss ? 1 : 0) + (shot ? 1 : 0) + leaving.length; },
       setLevel(gain, constant) { master.gain.setTargetAtTime(gain, ctx.currentTime, constant || 0.25); },
       play(plan) {
         const now = ctx.currentTime;
@@ -663,15 +1138,20 @@ const shipSound = (() => {
           if (bell) { leave(bell, 0.5); bell = null; }
           else { bell = part(1, bedBus, 0.9); alarm(bell); bell.fadeTo(1, now, 0.6); }
         }
-        const wanted = plan.music && CUES[plan.music] ? plan.music : "";
-        if (wanted !== musicName) {
+        if (!!plan.worn !== !!wear) {
+          if (wear) { leave(wear); wear = null; }
+          else { wear = part(1, bedBus, 0.5); worn(wear); wear.fadeTo(1, now, 3); }
+        }
+        const wanted = plan.music && CUES[plan.music] ? plan.music : "", tint = wanted && plan.tint || "";
+        if (wanted !== musicName || tint !== musicTint) {
           leave(music, 1.4);
           musicName = wanted;
+          musicTint = tint;
           music = null;
           if (wanted) {
             const cue = CUES[wanted];
-            music = part(cue.level, master, cue.wet);
-            cue.play(music);
+            music = part(cue.level, tint === "speaker" ? smallSpeaker() : master, tint === "speaker" ? 0.12 : cue.wet);
+            cue.play(music, tint);
           }
         }
         duck();
@@ -687,6 +1167,21 @@ const shipSound = (() => {
         duck();
         mixer.pump(1.6);
       },
+      // One at a time. False while another is still sounding, so the caller can hold it.
+      playTouch(name, count) {
+        if (shot || !TOUCHES[name]) return !TOUCHES[name];
+        const [seconds, wet, level, play] = TOUCHES[name];
+        shot = part(level, master, wet);
+        play(shot, ctx.currentTime + 0.05, count === undefined ? 10 : count);
+        shot.fadeTo(level, ctx.currentTime, 0.005);
+        shotEnds = ctx.currentTime + seconds;
+        return true;
+      },
+      dropTouch() {
+        if (!shot) return;
+        leave(shot, 0.5);
+        shot = null;
+      },
       // Leaving the run ends a loss cue early; the next screen has its own music.
       dropLoss() {
         if (!loss) return;
@@ -697,8 +1192,9 @@ const shipSound = (() => {
       // Books the next `ahead` seconds of timed sounds and clears away what has faded out.
       pump(ahead) {
         const now = ctx.currentTime, until = now + ahead;
-        for (const p of [bed, bell, music, loss]) if (p) p.schedule(now, until);
+        for (const p of [bed, bell, wear, music, loss]) if (p) p.schedule(now, until);
         if (loss && now > lossEnds) { leave(loss, 0.6); loss = null; duck(); }
+        if (shot && now > shotEnds) mixer.dropTouch();
         for (let i = leaving.length - 1; i >= 0; i--) {
           if (now >= leaving[i].at) { leaving[i].p.end(); leaving.splice(i, 1); }
         }
@@ -707,7 +1203,8 @@ const shipSound = (() => {
     return mixer;
   }
 
-  return { create, beds: Object.keys(SOUND_SCENE_BEDS), cues: ["theme", "close", "loss"] };
+  return { create, beds: Object.keys(SOUND_SCENE_BEDS), cues: ["theme", "close", "company", "far", "strain", "loss"],
+    touches: [...new Set(SOUND_TOUCHES.map(([, touch]) => touch))] };
 })();
 
 // ---------- The Sound setting ----------
@@ -757,10 +1254,13 @@ function cycleSound() {
 // ---------- The player ----------
 // Browsers allow sound only after a tap or a key, so nothing is created until the first one, and
 // nothing at all while the setting is off. Leaving the tab suspends the audio clock.
+const SOUND_READING_PACE = 4.5; // words a second
+const SOUND_READING_MOST = 14; // seconds, however long the page is
 const shipSoundPlayer = (() => {
   const Context = typeof window !== "undefined" ? (window.AudioContext || window.webkitAudioContext) : null;
   let ctx = null, mixer = null, timer = null, resting = null, broken = !Context;
   let screen = "", level = "", lossWaiting = false;
+  let listening = false, read = 0, touches = []; // named sounds this scene still owes
 
   function wanted() { return readSound() !== "off"; }
   function hidden() { return document.visibilityState === "hidden"; }
@@ -809,8 +1309,34 @@ const shipSoundPlayer = (() => {
     if (mixer && screen && wanted() && !hidden()) mixer.play(soundPlanForScreen(screen, currentScene()));
   }
 
+  // The story text that is on the screen now, replies included: all of it, or as far as "Read on" has got.
+  function shownText() {
+    const story = document.getElementById("story");
+    if (!story || typeof story.querySelectorAll !== "function") return "";
+    return Array.from(story.querySelectorAll(".scene-text > p"))
+      .filter(p => !p.classList.contains("reveal-hidden")).map(p => p.textContent || "").join("\n");
+  }
+
+  // Finds named sounds in whatever text is new, and plays each once there has been time to read to it.
+  function listen() {
+    if (!listening) return;
+    const text = shownText(), now = ctx.currentTime;
+    if (text.length > read) {
+      for (const [words, touch] of SOUND_TOUCHES) {
+        const at = text.indexOf(words, Math.max(0, read - words.length));
+        if (at < 0) continue;
+        const before = text.slice(read, at + words.length).split(/\s+/).length;
+        touches.push({ touch, count: touch === "count" ? soundKnocks(text) : undefined, due: now + Math.min(SOUND_READING_MOST, before / SOUND_READING_PACE) });
+      }
+      touches.sort((a, b) => a.due - b.due);
+      read = text.length;
+    }
+    while (touches.length && now >= touches[0].due && mixer.playTouch(touches[0].touch, touches[0].count)) touches.shift();
+  }
+
   function tick() {
     if (!mixer || ctx.state !== "running") return;
+    listen();
     // The death is told before it is scored: wait for the scene's last paragraph (paced reveal).
     if (lossWaiting && !(typeof sceneReveal !== "undefined" && sceneReveal)) {
       lossWaiting = false;
@@ -824,16 +1350,21 @@ const shipSoundPlayer = (() => {
     wake,
     screenShown(id) {
       screen = id;
-      if (id !== "game") { lossWaiting = false; if (mixer) mixer.dropLoss(); }
+      if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
     },
-    sceneShown(deathTold) {
+    // `fresh`: walked into just now, not a resume or a redraw. Only a fresh scene owes its named sounds.
+    sceneShown(deathTold, fresh) {
       lossWaiting = !!deathTold && !!mixer && wanted();
+      listening = !!fresh && !!mixer && wanted();
+      read = 0;
+      touches = [];
+      if (mixer) mixer.dropTouch();
       follow();
     },
     settingChanged() {
       if (wanted()) wake(true);
-      else { lossWaiting = false; rest(0.12); }
+      else { lossWaiting = listening = false; touches = []; rest(0.12); }
     },
     visibilityChanged() {
       if (hidden()) rest(0.08);
@@ -842,6 +1373,7 @@ const shipSoundPlayer = (() => {
     // For the browser checks.
     report() {
       return { context: ctx ? ctx.state : "none", bed: mixer ? mixer.bed : "", music: mixer ? mixer.music : "",
+        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), touches: touches.map(t => t.touch),
         alarm: !!(mixer && mixer.alarm), loss: !!(mixer && mixer.loss), lossWaiting, parts: mixer ? mixer.parts : 0 };
     }
   };
@@ -866,7 +1398,8 @@ const shipSoundPlayer = (() => {
     showScene = function(id, opts) {
       const deadBefore = state.dead.length;
       const result = previousShowScene.apply(this, arguments);
-      shipSoundPlayer.sceneShown(!(opts && opts.resume) && state.dead.length > deadBefore);
+      const o = opts || {};
+      shipSoundPlayer.sceneShown(!o.resume && state.dead.length > deadBefore, !(o.resume || o.skipOnEnter) || !!o.firstView);
       return result;
     };
   }

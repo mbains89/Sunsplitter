@@ -27,6 +27,8 @@ Two pumps begin driving against each other. The remote cutout reports OPEN. Temp
       t += `\n\nThe earlier tank bought three weeks and a clean maintenance window. Both are spent. The welded contactor is a new failure on the same old line.`;
     } else if (state.flags.coolant === "medical") {
       t += `\n\nThe tank went to the sterile field. The transfer loop has no reserve left to drown the cross-feed.`;
+    } else if (!state.flags.coolant) { // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
+      t += `\n\nThere was never a tank to spare for this loop. It has run on its own margin since the pad, and the margin is gone.`;
     } else {
       t += `\n\nThe tank was split. Both systems lasted longer. Neither has enough margin now.`;
     }
@@ -58,7 +60,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
     if (hasMark("mira", "drive_first")) t += `\n\n"You told me once the ship comes first. On the board then. Still on the board. Apply it."`;
     else if (hasMark("mira", "people_first")) t += `\n\n"You told me once the people come first. I am a person. I am also the repair. Both readings are on the board."`;
-    return t;
+    return t + livesBoardLine(); // SUN-CREW-LIVES-02
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -88,6 +90,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
           { who: "mira", text: `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."` }
         ]
       },
+      ...(tugTanksAboard() ? [tugTanksOrder(state.romance.mira ? "mira_root_cause" : "faction_split")] : []), // SUN-BRANCHES-LATER-01
       {
         text: volunteer
           ? "Accept her decision. Seal the bay behind her."
@@ -278,7 +281,9 @@ The access door remains above safe-open temperature longer than the suit feed la
     // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
     // Elias answers it himself in pair_shield_cold, so that route carries no reply.
     if (next === "pair_shield_cold") return [{ text: "Leave the completed trace on the board. Continue.", next }];
-    const reply = isAlive("jiro")
+    const reply = isAlive("jiro") && livesPaired() // SUN-CREW-LIVES-02
+      ? { who: "jiro", text: `"Mira Solis," says Jiro. "Cross-feed bay, local station. Final position." He writes down the time. It is half a second out. He looks at it, and he leaves it.` }
+      : isAlive("jiro")
       ? { who: "jiro", text: `Jiro logs it in the nav record the moment the suit feed stops. "Mira Solis. Cross-feed bay, local station. Final position."` }
       : isAlive("tomas")
         ? { who: "tomas", text: `Tomas stands at the bay door until it is cool enough to touch. "She kept the drive turning and never once called it a kindness."` }

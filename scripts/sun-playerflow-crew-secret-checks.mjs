@@ -129,6 +129,7 @@ const again = run(`
     if (fromSlot) { persistSave({ silent: true, slot: 1, newRun: true }); resetRunState(); }
     if (!beginFreshCampaign({ persist: true, slot: 1 })) { out.push("no run"); continue; }
     if (state.flags.secret_was !== who) out.push(who + " forgotten " + fromSlot);
+    delete state.flags.lives_draw; // a story of the crew's own may stand in front of time_pass (SUN-CREW-LIVES-02)
     Math.random = () => (i + 0.5) / 40; showScene("time_pass");
     if (!state.flags.secret || state.flags.secret === who) out.push(who + " again");
   }

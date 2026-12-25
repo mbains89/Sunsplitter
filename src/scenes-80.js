@@ -173,9 +173,9 @@ function livesNamesEnding() {
     scrubbed: `The wall along the spine has been scrubbed. In the right light you can still see them.`
   }[state.flags.names_up] || "";
 }
-// At most two, so that an ending does not turn into a list.
+// At most three, so that an ending does not turn into a list. The run's own stories (SUN-CREW-LIVES-02) go first.
 function livesEndingLine() {
-  return [livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 2).join("\n\n");
+  return [...livesStoryEndings(), livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 3).join("\n\n");
 }
 
 // The person you ended closest to, when that is Lena and she has somebody else as well.
@@ -194,7 +194,7 @@ function livesRemainsLine(who) {
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
-  return "";
+  return livesStoryRemains(who); // SUN-CREW-LIVES-02
 }
 
 registerScenes({
@@ -208,7 +208,8 @@ registerScenes({
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
       // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
       // see it, or the stop after this rescue, and any rescue still to come, are lost.
-      return Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      const on = Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      return laterHandoff(on); // SUN-CREW-LIVES-02: what a branch still owes, which this moment may have stood in front of
     },
     text: `The watch goes on.`,
     choices: [{ text: "Go on.", next: "act3_spine_next" }]

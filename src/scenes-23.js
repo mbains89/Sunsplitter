@@ -47,7 +47,7 @@ A manual hold takes longer than the station suit feed.
 Elias keeps one finger on B-four.
 
 "No retrieval until pressure is flat."`;
-    return t + livesOrderLine(); // SUN-CREW-LIVES-01
+    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine(); // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02
   },
   get choices() {
     if (!isAlive("elias")) {
@@ -97,6 +97,7 @@ Elias keeps one finger on B-four.
         { who: "mira", text: `Her sleeve is torn to the elbow. Elias looks at it. "It can wait until Thursday," says Mira.` }
       ]
     });
+    if (wireAboard()) opts.splice(2, 0, dawnWireOrder()); // SUN-BRANCHES-LATER-01
     return opts;
   },
   image: "images/act3_lethal_elias_order.jpg"
