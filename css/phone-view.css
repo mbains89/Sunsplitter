@@ -51,6 +51,15 @@
   border-radius: 1px;
   background-color: var(--panel-2);
   color: var(--text);
+  /* SUN-IPHONE-POLISH-02: the engine's own box can stay white under the pale text, so the arrow is drawn here. */
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c8ccd2' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
 }
 
 #title-screen #commander-create [role="group"] .btn {
@@ -133,13 +142,16 @@
 }
 
 #choices-more-btn {
+  /* SUN-IPHONE-POLISH-02: a bar across the bottom. As a box in the corner it hid the end of the choice behind it. */
   position: absolute;
+  left: 0;
   right: 0;
-  bottom: 6px;
-  min-height: 44px;
+  bottom: 0;
+  height: 44px;
   padding: 8px 14px;
-  border: 1px solid var(--focus);
-  border-radius: 1px;
+  border: 0;
+  border-top: 1px solid var(--focus);
+  border-radius: 0;
   background: var(--panel);
   color: var(--text);
   font-family: var(--font-mono);
