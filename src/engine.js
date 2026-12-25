@@ -1264,8 +1264,8 @@ function scrollRevealedIntoView(block, keepChoice) {
     let lastFit = choiceBox;
     if (choiceBox) {
       for (const btn of gameplayChoiceButtons()) {
-        const b = btn.getBoundingClientRect();
-        if (b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
+        const b = typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null;
+        if (b && b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
       }
     }
     // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
