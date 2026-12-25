@@ -836,6 +836,11 @@ function sceneTextHtml(raw) {
 function rememberedLineHtml(line) {
   return `<p class="ship-remembers">${escapeHtml(line)}</p>`;
 }
+// A screen's words with that paragraph. SUN-COLD-READ-01: a screen that ends by asking the player something keeps the question last.
+function rememberedTextHtml(raw, line) {
+  const html = sceneTextHtml(raw), at = /\?\s*$/.test(raw) ? html.lastIndexOf("<p>") : html.length;
+  return line ? html.slice(0, at) + rememberedLineHtml(line) + html.slice(at) : html;
+}
 
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
@@ -926,7 +931,7 @@ function showScene(id, opts) {
     // prints it again, like the rest of the screen.
     rememberedLine = typeof shipRemembersEchoLine === "function" ? shipRemembersEchoLine(id) : "";
   }
-  if (rememberedLine) html += rememberedLineHtml(rememberedLine);
+  if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
   document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
