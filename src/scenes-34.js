@@ -94,6 +94,12 @@ registerScenes({
   // ═════════════════════════════════════════════════════════════════
 
   debt_notice: {
+    // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
+    onEnter: (entry = {}) => {
+      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
+      if (state.flags.evening_seen) return "act3_spine_next";
+      state.flags.evening_seen = true;
+    },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
       const activeOriginals = ["lena", "mira", "amara", "sela"]

@@ -52,7 +52,7 @@ const PRELUDE = `
     const opened = startGame();
     const before = picker();
     if (slot) selectNewRunSlot(slot);
-    const started = confirmNewRun() || advancePastCommanderCreate();
+    const started = opened === true || confirmNewRun() || /* SUN-ONE-EVENING-01: a first run has begun already */ advancePastCommanderCreate();
     if (typeof currentCinematic !== "undefined" && currentCinematic) finishCinematic();
     return { opened, before, started };
   };
@@ -74,7 +74,7 @@ const results = [];
 const ok = label => results.push(label);
 
 // 1. O-3(A): the default is the first slot that holds nothing, for every mix of filled slots. With
-//    nothing saved anywhere Begin goes straight to the Commander panel and the run lands in slot 1.
+//    nothing saved anywhere Begin goes straight into the run, in slot 1.
 //    Unreadable bytes and a legacy v2 save count as a run (they are never a default).
 {
   const r = run(`
@@ -87,7 +87,7 @@ const ok = label => results.push(label);
       const opened = startGame();
       out.fills[fill.join("") || "none"] = {
         opened, picker: isOpen("new-run-confirm"), commander: isOpen("commander-create"),
-        selected: newRunSelectedSlot(), def: newRunDefaultSlot(), pending: pendingNewRunSlot, okDisabled: document.getElementById("new-run-ok").disabled === true
+        selected: newRunSelectedSlot(), def: newRunDefaultSlot(), pending: pendingNewRunSlot, scene: liveScene(1), okDisabled: document.getElementById("new-run-ok").disabled === true
       };
       cancelNewRun(); cancelCommanderCreate();
     }
@@ -117,8 +117,8 @@ const ok = label => results.push(label);
     const row = r.fills[fill];
     if (fill === "none") {
       assert.equal(row.picker, false, "nothing saved: no picker");
-      assert.equal(row.commander, true, "nothing saved: Begin opens the Commander panel");
-      assert.equal(row.pending, 1, "nothing saved: the run goes to slot 1");
+      // SUN-ONE-EVENING-01: a first run asks nothing before the opening.
+      assert.deepEqual([row.opened, row.commander, row.pending, row.scene], [true, false, null, "wake"], "nothing saved: Begin starts the run in slot 1 with no Commander panel");
       continue;
     }
     assert.equal(row.opened, false);
@@ -481,6 +481,7 @@ const ok = label => results.push(label);
     // c. Nothing saved: Begin goes straight to the Commander panel for slot 1; another tab starts a run there.
     localStorage.clear(); activeSaveSlot = 1;
     title();
+    state.flags.act1_drawn = "seal"; // somebody who has played in this tab still gets the Commander panel (SUN-ONE-EVENING-01)
     startGame();
     localStorage.setItem(SAVE_KEY, other);
     out.c = { begun: advancePastCommanderCreate(), status: status(), slot1Other: localStorage.getItem(SAVE_KEY) === other, pointer: localStorage.getItem(SAVE_POINTER_KEY) };

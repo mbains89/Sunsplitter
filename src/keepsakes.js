@@ -14,6 +14,11 @@ const KEEPSAKES = [
   ["screws", f => f.course_done === "broken", "Two screws from a door that wouldn't open."],
   ["fuse", f => f.birthday === "cake", "A birthday candle. It's really a fuse."],
   ["pipe", f => f.hum === "kept", "A length of pipe that plays one note."],
+  // SUN-COMMANDER-PAST-01, src/scenes-111.js to 114
+  ["bell", f => f.before === "bench" && !!f.before_did && f.before_did !== "none", "A bell off a galley timer, on a folded cloth."],
+  ["flask", f => f.before === "yard" && !!f.before_did, "A flask with a dent in it, about the size of a forehead."],
+  ["stopwatch", f => f.before === "boat" && !!f.before_did, "A stopwatch. It smells of the middle of the night."],
+  ["biscuit", f => f.before === "coat" && !!f.before_did, "A brass disc off a collar. It says BISCUIT."],
   // SUN-SMALL-GAMES-01, src/scenes-91.js to 94
   ["tag", f => ["straight", "red"].includes(f.locker_end) || (f.locker === "cut" && ["supper", "berth", "shared"].includes(f.locker_end)), "A steel locker tag, number 16."],
   ["letter", f => f.locker_end === "supper" && f.locker !== "cut", "A letter that starts COMMANDER and ends SORRY."],
