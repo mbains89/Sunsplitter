@@ -540,7 +540,7 @@ const RUN_TERMS_STORES = {
   act3_reckoning_pattern: "You have stopped being hungry at mealtimes. You are a little hungry the rest of the time instead.",
   act3_vault_face: "A crate that was marked full is not. It was packed that way on Earth, by somebody in a hurry.",
   vess_boarding: "One more bowl comes down off the shelf. The pot stays the same size.",
-  tomas_break: "The last of the coffee went at breakfast. There was a short silence for it.",
+  tomas_break: "The last of the pepper went at breakfast. There was a short silence for it.",
   aftermath_seal: "The shelves have been taken out of the dry store and put to other work. They were not holding anything.",
   offshift_open: "The galley light went off early. There was nothing left to do in there."
 };
