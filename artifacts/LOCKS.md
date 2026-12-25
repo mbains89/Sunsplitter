@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `58fcf550b1ec3e0af8bf792f1bab425b5b5b0cf9dae114fa61270b6f7ef4a24e`
+**Roadmap source SHA-256:** `54303384904641cf08f4f6c7f77d3715cf9ecb6b879b55ccab9ba237323c8df7`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -150,7 +150,7 @@ Manraj was asked whether he wants audio and answered "Yes to audio" in the proje
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-063 | LOCKED | Audio: ambient beds by location, music cues and short sounds for things the text names (fifteen beds and seven cues since 2026-12-25; eight and three at first), made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23; extended 2026-12-25 | Manraj ("Yes to audio"); the extension is Claude's call under Manraj's standing rule to make small design calls and list them, and they can reverse it | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
+| L-063 | LOCKED | Audio: ambient beds by location, music cues and short sounds for things the text names (seventeen beds and eight cues since 2026-12-25; eight and three at first), made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23; extended 2026-12-25 | Manraj ("Yes to audio"); the extension is Claude's call under Manraj's standing rule to make small design calls and list them, and they can reverse it | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
 
 The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to them, and built them. They can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
 
@@ -179,6 +179,14 @@ Manraj was shown a playable draft and asked "Should your commander have a past t
 |---|---|---|---|---|---|---|
 | L-071 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
 | L-072 | LOCKED | One private hour each evening. The first quiet night has time for one person, and the corridor after the vault has an evening for each of the others, with something else in between; no scene is cut or changed. On a player's first run the Commander form comes after Rourke and Lena, the past (L-071) isn't asked, and the corridor shows four doors at a time and goes quiet after seven hours, ten with the second stop. Saving the living at the vault still rules out a landing | ROADMAP §14A, One evening at a time | 2026-12-25 | Manraj (chose "Yes, build all four"); the numbers and wording by Claude, delegated | `a0942be0c10c7b86b60636f96d97190f5f63b6a7` |
+
+## Ruled (2026-12-25): rebuilding the ship
+
+Manraj was shown a playable draft and asked "Put the ship's shut rooms into the game?" The answer was "Yes, put it in".
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-073 | LOCKED | Rebuilding the ship. A new run has five of seven shut rooms, and parts to open three, chosen on a drawing of the ship. There are never enough for all of them, and one is lost if the second repair passes it over. It stands in the place of the two kinds of work (`arc_fork` and the screens behind it), which only older saves still play. An opened room may add a way out of a deadly order or a crisis, or an evening; it never takes one away. Every ending says what was opened and what stayed shut, and none of it is graded. No meter, no inventory of parts and no new crew: the people who left things in the rooms never boarded. Kept in the flags `rooms_*` and `room_*` (`src/state.js`) | ROADMAP §14A, Rebuilding the ship | 2026-12-25 | Manraj (chose "Yes, put it in"); the rooms and details by Claude, delegated | `62b20fe8e9074cca6ec36e55734aad07bc24fd29` |
 
 ## Held, deferred, rejected, and limited
 

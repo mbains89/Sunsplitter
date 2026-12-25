@@ -24,7 +24,11 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 | galley | Meals, cards, the common table | The warm room: a heater with something loose in it, a cold cupboard, a tap |
 | duct | Inside the air ducts and trunks | Tin that gives under a knee, a fan a long way down |
 | counter | The ship's shop, the diner | Neon, a cooler, a motor with nothing to do |
+| baths | The ship's swimming bath | Tiles, water slapping the side, one shower that hasn't been turned off properly |
+| cinema | The film | Curtains, and a projector behind the wall |
 | relay | Radio scenes and voices from outside | Hiss, a carrier that comes and goes, fragments that spell nothing |
+
+A Commander's past can move one of its own scenes to another place (`SOUND_PAST_BEDS`): the strike turns the pumps off, and the bus driver opens a window at each end.
 
 Ten emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
 
@@ -34,15 +38,16 @@ The cues share one figure (A, D, E).
 
 | Cue | When |
 |---|---|
-| theme | Title, intro, every ending, What Remains, gallery, memory board |
+| theme | Title, intro, every ending, What Remains, gallery, the memory board until the first night is shown |
 | close | Private hours, while the partner is alive and aboard. Tempo, pitch and lead instrument depend on who it is |
 | company | The crew in one room with nothing on fire, while at least three of them are left. Through a small speaker in `warmth_music` |
-| far | Stopped beside something that is not the ship, or looking a very long way |
+| far | Stopped beside something that is not the ship, or looking a very long way. On the memory board, once the first night has been shown. In the cinema it is the film's own music, through a small speaker |
+| past | Only in a run where the Commander was given a past: the early event, Elias and his file, the late scene. A judge has a bell, a strike leader a squeezebox, a captain a swell with a knock in it, and the bus driver an engine ticking over |
 | play | A puzzle, a joke or a small mystery, with nobody in danger from it: the small games, the cat |
 | strain | An order is wanted and every answer costs somebody. On the asking, never on the result |
 | loss | Once, after a scene in which someone dies, when its last paragraph is on screen |
 
-A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
+A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PAST_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
 
 ## Named sounds
 

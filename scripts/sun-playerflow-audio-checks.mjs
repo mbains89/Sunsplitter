@@ -20,7 +20,8 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_sound_v1";
-const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay", "galley", "duct", "counter"];
+const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay", "galley", "duct", "counter", "baths", "cinema"];
+const PASTS = ["bench", "yard", "boat", "coat"];
 const PARTNERS = ["lena", "mira", "amara", "amara_tomas", "sela", "vess"];
 
 function tableChecks(errors, summary) {
@@ -28,7 +29,7 @@ function tableChecks(errors, summary) {
   const tables = JSON.parse(game.evaluate(`JSON.stringify({
     beds: Object.fromEntries(Object.entries(SOUND_SCENE_BEDS).map(([bed, ids]) => [bed, ids.trim().split(/\\s+/)])),
     alarm: [...SOUND_ALARM_SCENES], close: [...SOUND_CLOSE_SCENES], company: [...SOUND_COMPANY_SCENES],
-    far: [...SOUND_FAR_SCENES], strain: [...SOUND_STRAIN_SCENES], play: [...SOUND_PLAY_SCENES], synth: shipSound.touches, touches: SOUND_TOUCHES, private: Object.keys(PRIVATE_HOURS) })`));
+    far: [...SOUND_FAR_SCENES], strain: [...SOUND_STRAIN_SCENES], play: [...SOUND_PLAY_SCENES], past: [...SOUND_PAST_SCENES], pastBeds: SOUND_PAST_BEDS, pasts: BEFORE_KEYS, synth: shipSound.touches, touches: SOUND_TOUCHES, private: Object.keys(PRIVATE_HOURS) })`));
   if (Object.keys(tables.beds).join() !== BEDS.join()) errors.push(`A: the beds are ${Object.keys(tables.beds).join()}; expected ${BEDS.join()}`);
   const live = new Set(game.sceneIds);
   const seen = new Map();
@@ -38,12 +39,16 @@ function tableChecks(errors, summary) {
     if (!live.has(id)) errors.push(`A: ${bed} names ${id}, which is not a live scene`);
   }
   for (const id of live) if (!seen.has(id)) errors.push(`A: ${id} has no bed; add it to SOUND_SCENE_BEDS in src/audio.js`);
-  const music = [...tables.close, ...tables.company, ...tables.far, ...tables.strain, ...tables.play];
+  const music = [...tables.close, ...tables.company, ...tables.far, ...tables.strain, ...tables.play, ...tables.past];
   for (const id of new Set(music.filter((id, i) => music.indexOf(id) !== i))) errors.push(`A: ${id} is in two music tables`);
   for (const id of tables.close) if (!tables.private.includes(id)) errors.push(`A: ${id} has the close cue but no row in PRIVATE_HOURS (src/private-hours.js)`);
-  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^(scenes-\d+|second-telling)\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
+  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^(scenes-\d+|second-telling|first-night)\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
   for (const [words, touch] of tables.touches) if (!story.includes(words)) errors.push(`A: no scene says "${words}" any more; fix or drop its ${touch} sound in SOUND_TOUCHES (src/audio.js)`);
   for (const id of [...tables.alarm, ...music]) if (!live.has(id)) errors.push(`A: a cue table names ${id}, which is not a live scene`);
+
+  for (const [id, moved] of Object.entries(tables.pastBeds)) for (const [past, bed] of Object.entries(moved)) {
+    if (!live.has(id) || !tables.pasts.includes(past) || !BEDS.includes(bed)) errors.push(`A: SOUND_PAST_BEDS moves ${id} to ${bed} for ${past}, and one of those does not exist`);
+  }
 
   // Each partner's private hours lose their music when that partner is dead, and only then.
   const wrong = JSON.parse(game.evaluate(`(() => {
@@ -61,7 +66,7 @@ function tableChecks(errors, summary) {
     }
     // Hours that keep their partner in state: nobody chosen, then somebody who has died since.
     const kept = { landfall_night_hour: "landfall_night", circle_evening_hour: "circle_evening", cards_private: "cards_private",
-      outside_cycle: "outside_with", turn_watch_hour: "turn_watch", suite_night: "suite_with", drift_private: "drift_place" };
+      outside_cycle: "outside_with", turn_watch_hour: "turn_watch", suite_night: "suite_with", baths_hour: "baths_night", drift_private: "drift_place" };
     for (const [id, flag] of Object.entries(kept)) {
       if (soundPlanForScreen("game", id).music) out.push(id + " with nobody chosen");
       state.flags[flag] = "lena"; state.romance.lena = true;
@@ -71,6 +76,8 @@ function tableChecks(errors, summary) {
       if (soundPlanForScreen("game", id).music) out.push(id + " with Lena dead");
       state.dead = []; delete state.flags[flag];
     }
+    const film = soundPlanForScreen("game", "cinema_evening");
+    if (film.bed !== "cinema" || film.music !== "far" || film.tint !== "speaker") out.push("the film has lost its music");
     if (soundPlanForScreen("game", "cards_table").music !== "company") out.push("no company tune at a full table");
     state.dead = ["lena", "elias", "mira", "tomas", "amara", "jiro"];
     if (soundPlanForScreen("game", "cards_table").music) out.push("the company tune with two people left");
@@ -79,6 +86,23 @@ function tableChecks(errors, summary) {
     if (!soundPlanForScreen("game", "status").worn || soundPlanForScreen("game", "barge_aisle").worn) out.push("a spent hull must be heard aboard this ship and on no other");
     state.integrity = 31;
     if (soundPlanForScreen("game", "status").worn) out.push("a hull above 30 must not rattle");
+    // The Commander's past has its own tune and places, and a run without one has neither.
+    for (const id of SOUND_PAST_SCENES) if (soundPlanForScreen("game", id).music) out.push(id + " with no past chosen");
+    if (soundPlanForScreen("game", "before_custody").bed !== "vault") out.push("before_custody with no past chosen has left the vault");
+    for (const key of BEFORE_KEYS) {
+      state.flags.before = key;
+      for (const id of SOUND_PAST_SCENES) { const plan = soundPlanForScreen("game", id); if (plan.music !== "past" || plan.tint !== key) out.push(id + " as " + key); }
+    }
+    state.flags.before = "yard";
+    if (soundPlanForScreen("game", "before_custody").bed !== "duct") out.push("the tea run is not heard from inside");
+    delete state.flags.before;
+    // The memory board sounds like the title until the first night has been shown.
+    const night = { found: NIGHT_IDS.slice(), known: [], answer: "wreck" }, current = shipMemoryCurrent;
+    shipMemoryCurrent = () => ({ night });
+    if (soundPlanForScreen("memory", "").music !== "theme") out.push("a wrong answer about the first night changed the music");
+    night.answer = NIGHT_TRUTH;
+    if (soundPlanForScreen("memory", "").music !== "far" || soundPlanForScreen("title", "").music !== "theme") out.push("the first night, once shown, must have the far cue on the memory board and nowhere else");
+    shipMemoryCurrent = current;
     return JSON.stringify(out);
   })()`));
   for (const line of wrong) errors.push(`A: music that does not fit the room: ${line}`);
@@ -86,7 +110,7 @@ function tableChecks(errors, summary) {
   if (knocks.some((n, i) => n !== i)) errors.push(`A: the counted knocks do not match the page: ${knocks.join()}`);
   const plans = JSON.parse(game.evaluate(`JSON.stringify(["title", "tone", "cinematic", "ending", "what-remains", "gallery", "memory"].map(s => JSON.stringify(soundPlanForScreen(s, "wake"))))`));
   if (new Set(plans).size !== 1) errors.push("A: every screen outside the run, endings included, must sound the same");
-  summary.push(`A: ${live.size} live scenes, one bed each (${BEDS.map(b => `${b} ${(tables.beds[b] || []).length}`).join(", ")}); ${tables.close.length} private-hour scenes, none scored once the partner is gone; ${tables.company.length} company, ${tables.far.length} far, ${tables.strain.length} strain and ${tables.play.length} play scenes; ${tables.touches.length} named sounds, every one still in the story`);
+  summary.push(`A: ${live.size} live scenes, one bed each (${BEDS.map(b => `${b} ${(tables.beds[b] || []).length}`).join(", ")}); ${tables.close.length} private-hour scenes, none scored once the partner is gone; ${tables.company.length} company, ${tables.far.length} far, ${tables.strain.length} strain, ${tables.play.length} play and ${tables.past.length} past scenes; ${tables.touches.length} named sounds, every one still in the story`);
 }
 
 function settingChecks(errors, summary) {
@@ -244,8 +268,8 @@ async function levelChecks(browser, base, errors, summary) {
   await first.goto(base);
   const touches = await first.evaluate(() => shipSound.touches);
   const plans = [...BEDS.map(bed => [bed, { bed }, 12]), ["worn", { bed: "corridor", worn: true }, 12],
-    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20],
-    ...PARTNERS.map(tint => [`close ${tint}`, { bed: "", music: "close", tint }, 20]), ["loss", { bed: "" }, 16], ...touches.map(touch => [`(${touch})`, { bed: "", touch }, 8])];
+    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20], ["film", { bed: "", music: "far", tint: "speaker" }, 20],
+    ...PARTNERS.map(tint => [`close ${tint}`, { bed: "", music: "close", tint }, 20]), ...PASTS.map(tint => [`past ${tint}`, { bed: "", music: "past", tint }, 20]), ["loss", { bed: "" }, 16], ...touches.map(touch => [`(${touch})`, { bed: "", touch }, 8])];
   const lines = [];
   await Promise.all([0, 1, 2].map(async lane => {
    const page = lane ? await browser.newPage() : first;

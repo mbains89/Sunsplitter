@@ -285,7 +285,7 @@ function courseViewOpen() {
 function showCourseView(on) {
   const view = document.getElementById("course-view");
   if (!view) return false;
-  view.innerHTML = on ? courseMapHtml() : "";
+  view.innerHTML = on ? courseMapHtml() + roomsPlanHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
   document.getElementById("menu-heading").textContent = on ? "Course" : "Menu";
   view.classList.toggle("hidden", !on);
   document.getElementById("backlog-back").classList.toggle("hidden", !on);
@@ -376,73 +376,6 @@ function menuReturnToTitle() {
   closeMenuSheet({ returnFocus: false });
   showTitleScreen();
   return true;
-}
-
-// SUN-TESTER-READY-01: a plain-text report the player copies and pastes wherever they like. The game
-// sends nothing: no request, no storage key, and no name. It says where the run is, the last orders,
-// any script error this page has seen, and the browser. If copying is refused, the text is shown.
-const problemErrors = [];
-function noteProblemError(message) {
-  const text = String(message || "").slice(0, 200);
-  if (text && problemErrors[problemErrors.length - 1] !== text) problemErrors.push(text);
-  if (problemErrors.length > 3) problemErrors.shift();
-}
-
-function buildProblemReport() {
-  const shown = id => { const el = document.getElementById(id); return !!el && !el.classList.contains("hidden"); };
-  const screen = ["title", "ending", "what-remains", "game"].find(name => shown(name + "-screen")) || "other";
-  const inRun = screen !== "title" || (runBacklog.entries || []).length > 0;
-  const lines = ["SUNSPLITTER PROBLEM REPORT", "What went wrong: ", "", "What you expected instead: ", "", "---",
-    `Version: ${loadedGameVersion || "unknown"}, ${Object.keys(scenes).length} scenes`, `Screen: ${screen}`];
-  if (inRun) {
-    const ending = document.getElementById("ending-title");
-    lines.push(`Scene: ${state.scene}`,
-      `Ship: crew ${state.survivors}, hull ${state.integrity}, cohesion ${state.cohesion}, supplies ${state.supplies}, embryos ${state.embryos}`,
-      `Dead: ${(state.dead || []).join(", ") || "none"}`);
-    if ((screen === "ending" || screen === "what-remains") && ending && ending.textContent) lines.push(`Ending: ${ending.textContent}`);
-    const orders = runBacklog.entries.filter(entry => entry.c).slice(-6);
-    if (orders.length) lines.push("Last orders:", ...orders.map(entry => `- ${entry.s}: ${entry.c}`));
-  }
-  if (menuSavingOff()) lines.push("Saving: off in this browser");
-  lines.push(`Errors: ${problemErrors.join(" | ") || "none"}`,
-    `Browser: ${(typeof navigator !== "undefined" && navigator.userAgent) || "unknown"}`,
-    `Window: ${window.innerWidth} x ${window.innerHeight}`);
-  return lines.join("\n");
-}
-
-const REPORT_COPIED = "Copied. Paste it into a message, and say what went wrong at the top.";
-const REPORT_BY_HAND = "Your browser would not copy it. Select the text below and copy it by hand.";
-function copyProblemReport(chipId) {
-  const chip = document.getElementById(chipId);
-  const text = buildProblemReport();
-  const old = document.getElementById("report-text");
-  if (old) old.remove();
-  const done = () => { if (chip) chip.textContent = REPORT_COPIED; };
-  const byHand = () => {
-    if (!chip) return;
-    chip.textContent = REPORT_BY_HAND;
-    const box = document.createElement("textarea");
-    box.id = "report-text";
-    box.className = "report-text";
-    box.readOnly = true;
-    box.rows = 8;
-    box.setAttribute("aria-label", "Problem report");
-    box.value = text;
-    chip.after(box);
-    box.focus();
-    box.select();
-  };
-  try {
-    return navigator.clipboard.writeText(text).then(done, byHand);
-  } catch (e) {
-    byHand();
-    return Promise.resolve();
-  }
-}
-
-if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-  window.addEventListener("error", event => { if (event && event.message) noteProblemError(`${event.message} (${String(event.filename || "").split("/").pop()}:${event.lineno || 0})`); });
-  window.addEventListener("unhandledrejection", event => { const why = event && event.reason; noteProblemError(why && why.message ? why.message : why); });
 }
 
 (function registerMenuSheetDialog() {
