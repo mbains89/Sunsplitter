@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-AUDIO-ROOMS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-ROOMS-AGAIN-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -255,7 +255,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 742 | SUN-AUDIO-PASTS-01 | **L-063.** Sound for the Commander's past (L-071) and for the first night (L-070). One tune with four players, one for each past, heard in that past's early event, with Elias and his file, and in its late scene. The strike is heard with the pumps off, the tea run from inside, and the open windows as wind. 21 more lines carry a short sound (12 new sounds). When the first night has been shown on the memory board, the music there changes. No scene text, state or save changes. |
 | 739 | SUN-REBUILD-SHIP-01 | **L-073 (story and design calls 300 to 318).** Manraj chose "Yes, put it in". A new run has five of seven shut rooms, and parts to open three, chosen on a drawing of the ship. It stands in the place of `arc_fork` and the screens behind it. An opened room gives one more way out of a deadly order or a crisis, or an evening, and every ending says what was opened and what stayed shut. Six private hours in the baths, with the two shower pictures that were never shown. Fifteen scenes (`src/scenes-120.js` to 123, 487 in all). A save from before plays the written work. New check: `scripts/sun-playerflow-rebuild-ship-checks.mjs`. |
 | 747 | SUN-ONE-EVENING-02 | Turned down at one door, or turning somebody down, the player came back to the corridor with the hour still to give, and the whole evening opened again word for word. It now says that the hour is still there, and whose doors are. The next evening opens as before. |
-| this PR | SUN-AUDIO-ROOMS-01 | **L-063.** Sound for the shut rooms (L-073). The baths and the cinema have places of their own, and the film has its music, on a small speaker. The big kitchen sounds like the galley. 11 more lines carry a short sound (11 new sounds): the baths filling, the lathe, every fork at a long table, Elias humming a waltz and getting the middle wrong. No scene text, state or save changes. |
+| 749 | SUN-AUDIO-ROOMS-01 | **L-063.** Sound for the shut rooms (L-073). The baths and the cinema have places of their own, and the film has its music, on a small speaker. The big kitchen sounds like the galley. 11 more lines carry a short sound (11 new sounds): the baths filling, the lathe, every fork at a long table, Elias humming a waltz and getting the middle wrong. No scene text, state or save changes. |
+| this PR | SUN-ROOMS-AGAIN-01 | At the second repair of the shut rooms, a player who looked in the breaker closet came back to the whole screen again, word for word. It now says that there is still enough for one room, and that the frost has not waited. The first repair already did this. |
 
 ## Open
 
