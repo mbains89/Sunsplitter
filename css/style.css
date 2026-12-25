@@ -809,6 +809,55 @@ body::before {
   padding: 0 4px;
 }
 
+/* SUN-REMAINS-PAGE-01: one line for each person; a tap opens the rest. */
+.remains-folds {
+  white-space: normal;
+}
+
+.remains-folds > p,
+.remains-folds > details {
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.remains-folds > p,
+.remains-folds summary {
+  padding: 10px 4px 10px 26px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.remains-folds summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+
+.remains-folds summary::-webkit-details-marker {
+  display: none;
+}
+
+.remains-folds summary::before {
+  content: "+";
+  position: absolute;
+  left: 6px;
+  color: #bdbdbd;
+}
+
+.remains-folds details[open] > summary::before {
+  content: "\2212";
+}
+
+.remains-folds summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.remains-folds details > div {
+  white-space: pre-wrap;
+  padding: 0 4px 14px 26px;
+}
+
 .hidden { display: none !important; }
 
 #meta {

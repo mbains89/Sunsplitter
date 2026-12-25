@@ -4,7 +4,8 @@
 //   B. In chromium and in webkit, at 390x664 and 320x568: the title opens with the settings away, and Settings opens
 //      and closes them; the Commander form opens at its top with 44px fields; after the last Read on every choice
 //      that fits under the paragraph is on screen, and the cue counts the rest and brings them in; a tap on the picture shows it whole and
-//      Back returns to the same place; "Cover nudity" covers it there too; the ending's buttons do not touch.
+//      Back returns to the same place; "Cover nudity" covers it there too; the ending's buttons do not touch;
+//      What Remains shows a line for each person and opens the rest at a tap, with every word still there.
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -139,6 +140,20 @@ for (const engine of ["chromium", "webkit"]) {
         return rows.slice(1).map((b, i) => Math.round(b.top - rows[i].bottom));
       });
       assert.ok(gaps.length >= 3 && Math.min(...gaps) >= 8, `${at}: buttons on What Remains touch (${gaps})`);
+      // SUN-REMAINS-PAGE-01: one line each, the rest a tap away, and every word of it still there.
+      const folds = await page.evaluate(() => {
+        for (const who of ["lena", "elias", "mira", "amara"]) state.promises[who] = "kept";
+        Object.assign(state.flags, { junctionChoice: "lena", lena_notes: "kept" }); state.romance.lena = true; showWhatRemains();
+        const box = document.getElementById("what-remains-crew"), flat = text => text.replace(/\s+/g, " ").trim(), heads = [...box.querySelectorAll("summary")];
+        return { whole: flat(box.textContent) === flat(crewEpilogues().join(" ")), open: [...box.querySelectorAll("details[open] > summary")].map(h => h.textContent.split(" ")[0]), count: heads.length,
+          low: Math.min(...heads.map(h => h.getBoundingClientRect().height)), label: document.getElementById("btn-remains-folds").textContent };
+      });
+      assert.ok(folds.whole && folds.count >= 3 && folds.low >= 44, `${at}: What Remains lost words, or its lines are too small (${JSON.stringify(folds)})`);
+      assert.deepEqual([folds.open, folds.label], [["Lena"], "Open all of it"], `${at}: who is open on What Remains`);
+      await page.tap("#btn-remains-folds");
+      assert.deepEqual(await page.evaluate(() => [remainsFolds().every(f => f.open), document.getElementById("btn-remains-folds").textContent]), [true, "Fold it up again"], `${at}: Open all of it`);
+      await page.tap("#what-remains-crew summary");
+      await page.waitForFunction(() => remainsFolds().some(f => !f.open) && document.getElementById("btn-remains-folds").textContent === "Open all of it");
       const wide = await page.evaluate(() => document.getElementById("main").scrollWidth - document.getElementById("main").clientWidth);
       assert.ok(wide <= 0, `${at}: What Remains runs off the side`);
       assert.deepEqual(errors, [], `${at}: page errors`);
