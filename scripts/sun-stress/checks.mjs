@@ -66,10 +66,10 @@ export function endingFailures(state, ending, facts, cast = {}) {
     if (dead && (ending.text.includes(`${person.name} still looks for you`) || ending.text.includes(`corridors: ${person.name}.`) || ending.text.includes(`still speaks through ${person.name}`))) failures.push({ rule: "dead_crew_in_living_ending_role", crew: key });
   }
   const numbered = [
-    [/embryo counts are permanently lower \((\d+)%\)/i, "embryos"],
-    [/restart package is wounded \((\d+)%\)/i, "embryos"],
-    [/Hull is a daily argument \((\d+)%\)/, "integrity"],
-    [/Supplies are a shorter argument \((\d+)%\)/, "supplies"]
+    // SUN-ENDING-SHAPE-01: the same three numbers, as The Living Ship and The Long Dark say them now
+    [/number outside the vault says (\d+)%/, "embryos"],
+    [/The hull is at (\d+)%/, "integrity"],
+    [/The stores are at (\d+)%/, "supplies"]
   ];
   for (const [pattern, key] of numbered) {
     const match = ending.text.match(pattern);

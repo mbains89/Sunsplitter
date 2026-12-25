@@ -81,33 +81,31 @@ She turns the key once between her fingers.
   },
   crew_walk: {
     // SUN-SECOND-RUN-01: the walk shows what the first orders did (priority, hydro, vault_priority). Text only.
-    get text() { return `You move through the ship.
-
-${{
-      ration: `Deck 2 berths: one of your ration notices, taken down, folded very small, and pushed into a locker vent.`,
-      planet: `Deck 2 berths: someone has drawn a circle on a locker door and left it empty. No star beside it. It takes you a moment to see that it is the candidate.`
-    }[state.flags.priority] || `Deck 2 berths: a house key on a locker lip, in a size no one on this crew wears.`}
-
-${isAlive("mira") ? `Engineering: Mira is asleep at her console${{
-      repairs: `, sealant to the elbows, face lit by warning lights`,
-      ration: `, half a portion going cold beside her, face lit by warning lights`,
-      planet: ` over a burn calculation that does not close, face lit by warning lights`
-    }[state.flags.priority] || `, face lit by warning lights`}. One is a drive fault she has not yet reported. Her hands, even asleep, rest near the manual overrides.` : ""}
-
-${isAlive("amara") ? `Common area: ${{
-      full: `Amara sits with nutrient salt dried white on both sleeves and has not brushed it off.`,
-      minimal: `Amara sits alone with a cold cup and her back to the hydroponics hatch.`,
-      rebuild: `Amara sits alone with a cold cup, sorting salvaged couplings by size.`
-    }[state.flags.hydro] || `Amara sits alone with a cold cup.`} Two names from the boarding list have not answered a muster since the breach.` : ""}
-
-Observation blister: ${{
-      living: `the heat is back on, with power that was the vault's until you moved it. Stars drift at an uneven rate.`,
-      future: `your breath shows. The vault is keeping this heat. Stars drift at an uneven rate.`
-    }[state.flags.vault_priority] || `stars drift at an uneven rate. Daylight panels still cycle an obsolete Earth sunrise over empty rows.`} The star tracker console is dark.
-
-${isAlive("tomas") && isAlive("jiro") && !state.flags.pair_grudge && !state.flags.tomas_scapegoated ? `A trunk hatch is open. Two recovered men are working the same seam and not sharing the tool.` : ""}
-
-${isAlive("elias") ? `Before Elias finds you, there is a moment — small, private — that no one else needs to see.` : ""}`; },
+    // SUN-FLAT-SCREENS-01: the same five places and facts, walked through instead of listed.
+    get text() {
+      const walk = [`You go round the ship with nothing in your hands. Everybody looks up to see what you've come about.`];
+      walk.push({
+        ration: `In the berths, somebody has taken down one of your ration notices, folded it very small, and used it to stop a locker from rattling.`,
+        planet: `In the berths, somebody has drawn the planet on a locker door. It's a circle with nothing in it. Nobody knows yet what to put.`
+      }[state.flags.priority] || `There's a house key on the edge of a locker in the berths. It's a very long way from the house.`);
+      if (isAlive("mira")) walk.push(`Mira is asleep at her console${{
+        repairs: `, with sealant up to her elbows and one hand on the override`,
+        ration: `, between half a portion that she was saving and the manual override`,
+        planet: `, on top of a burn calculation that doesn't close, with one hand on the override`
+      }[state.flags.priority] || `, with one hand on the override`}. One of the lights on her face is a drive fault that she hasn't told you about.`);
+      if (isAlive("amara")) walk.push(`${{
+        full: `Amara is in the common area with nutrient salt dried white on both sleeves.`,
+        minimal: `Amara is in the common area with a cold cup. She has picked the seat that faces away from hydroponics.`,
+        rebuild: `Amara is in the common area with a cold cup, sorting old couplings into sizes.`
+      }[state.flags.hydro] || `Amara is in the common area with a cold cup.`} Two of the names on her boarding list haven't answered since the breach, and she looks up whenever the hatch goes.`);
+      walk.push(`${{
+        living: `The observation blister is warm again, on power that was the vault's until you moved it.`,
+        future: `In the observation blister you can see your breath. The vault has the heat.`
+      }[state.flags.vault_priority] || `In the observation blister, the daylight panels are putting on a sunrise for rows of empty seats.`} The star tracker is dark.`);
+      if (isAlive("tomas") && isAlive("jiro") && !state.flags.pair_grudge && !state.flags.tomas_scapegoated) walk.push(`One of the trunk hatches is open. Tomas and Jiro are inside, mending the same seam. They've got one tool between them, and neither of them is going to ask for it.`);
+      if (isAlive("elias")) walk.push(`Elias wants you for something. You've time to stop once before he finds you.`);
+      return walk.join("\n\n");
+    },
     get choices() {
       const opts = [
         { text: "Stop by Sela. She is at the bulkhead again.", next: "quiet_sela", effects: { cohesion: 2 }, affinity: { sela: 12 }, alive: "sela" },

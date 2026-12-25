@@ -15,10 +15,10 @@ const KEEPSAKES = [
   ["fuse", f => f.birthday === "cake", "A birthday candle. It's really a fuse."],
   ["pipe", f => f.hum === "kept", "A length of pipe that plays one note."],
   // SUN-SMALL-GAMES-01, src/scenes-91.js to 94
-  ["tag", f => f.locker_end === "straight" || f.locker_end === "red", "A steel locker tag, number 16."],
-  ["letter", f => f.locker_end === "supper", "A letter that starts COMMANDER and ends SORRY."],
+  ["tag", f => ["straight", "red"].includes(f.locker_end) || (f.locker === "cut" && ["supper", "berth", "shared"].includes(f.locker_end)), "A steel locker tag, number 16."],
+  ["letter", f => f.locker_end === "supper" && f.locker !== "cut", "A letter that starts COMMANDER and ends SORRY."],
   ["bottle", f => f.locker_end === "poured", "An empty bottle. The skull on the label is smiling."],
-  ["parcel", f => f.locker_end === "berth" || f.locker_end === "shared", "A very small parcel, in paper with stars on it. It says JUNIE, 18."],
+  ["parcel", f => ["berth", "shared"].includes(f.locker_end) && f.locker !== "cut", "A very small parcel, in paper with stars on it. It says JUNIE, 18."],
   ["flag", f => ["one", "early", "last"].includes(f.shop), "The flag off a crate of beans."],
   ["badge", f => f.shop === "worked", "A badge that says HELLO! I'M NEW HERE!"],
   ["bill", f => f.shop === "owed", "A bill for four hundred and eleven dollars and sixty cents."],
@@ -57,7 +57,7 @@ const KEEPSAKES = [
   ["spoon", f => f.place_back === "knock", "A teaspoon. It's very clean."],
   ["tin", f => f.place_back === "diner", "A pie tin, as big as a hatch cover."],
   // SUN-SMALL-MATTERS-01, src/scenes-97.js to 99
-  ["roll", f => f.matter === "roll" && f.matter_end === "here", "A list of three hundred and forty-one names. Somebody has said \"Here\" next to all of them."],
+  ["roll", f => f.matter === "roll" && f.matter_end === "here", "A very long list of names. Somebody has said \"Here\" next to all of them."],
   ["house", f => f.matter === "dream" && f.matter_one === "drawn" && !!f.matter_end, "Some old charts that fit together into a house. There's one gap."],
   ["tooth", f => f.matter === "tooth" && !!f.matter_end, "A tooth in a jar. The label says COMMAND."],
   // SUN-CRISIS-BRANCHES-01, src/scenes-101.js

@@ -25,7 +25,7 @@ You pass berth tags still waiting for check-in: families, specialists, a whole h
 
 In the laundry nook, uniforms hang in sizes that will not be filled. The ship's inventory system still politely requests biometric updates for three hundred and forty-one missing crew IDs.
 
-This is not a mystery. It is a design that assumed a different launch day. The Sunsplitter did not become empty by accident. It launched incomplete.`;
+There's no mystery about it. The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
       if (!state.flags.manifest && isAlive("amara")) {
         t += `\n\nAmara is at the far end of the berth rows, tablet face-down against her thigh. She does not ask why you are here. Nobody asks that, here.\n\n"The manifest was in my hands when the alarm sounded," she says. "I was on the station's secondary ring, working the boarding list, and I came through the tube still holding it. That is the whole story of how I boarded."\n\nShe turns the tablet face-up. She does not offer it. She does not withdraw it.`;
       }

@@ -5,10 +5,12 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MONTHS_HOLD = "Fourteen months. No guarantee.";
-const MONTHS_TRUTH = "Fourteen months is a long time for a damaged ship and a small group of people who have already begun to break.";
-const COMFORT = "You abandoned the destination for warmth and slightly less hunger.";
-const TRANSMISSION = "A final transmission went out. The ship went quieter afterward.";
-const NO_DESTINATION = "There is no grand destination. Only the work of the next cycle.";
+// SUN-FLAT-SCREENS-01: the same fourteen months, in the words the screen uses now.
+const MONTHS_TRUTH = "It's fourteen months away, and the ship has to last that long in one piece.";
+// SUN-ENDING-SHAPE-01: the five oldest endings are told in the game's voice; the facts pinned here are the same.
+const COMFORT = "You gave up on getting there, and spent the difference on heat and supper.";
+const TRANSMISSION = "One last message went out. For a few days everybody listened for an answer.";
+const NO_DESTINATION = "There's nowhere in particular that you're going. There's a rota.";
 const LOCKED = "The course remains locked";
 
 function citesCorridor(text) {
@@ -116,7 +118,7 @@ export function stillBurningCorridorChecks(runtime) {
   if (!briefed.texts.comfort.includes(COMFORT)) errors.push("comfort sentence changed");
   if (!briefed.texts.transmission.includes(TRANSMISSION)) errors.push("transmission sentence changed");
   if (!briefed.texts.endure.includes(NO_DESTINATION)) errors.push("no-destination sentence changed");
-  if (!briefed.texts.livingHold.includes("The embryo counts are wounded. The room is not.")) {
+  if (!briefed.texts.livingHold.includes("The number outside the vault is lower than it was. The galley is a good deal louder.")) {
     errors.push("living hold dropped the existing embryo sentence");
   }
   if (!briefed.rendered.includes("181") || !briefed.rendered.includes("184") || briefed.rendered.includes("Fourteen months")) {

@@ -29,12 +29,13 @@
 // SUN-CREW-LIVES-03: when Sela is dead, a late story that needs her gives its place to one that doesn't.
 // SUN-CREW-LIVES-04: so does the one that needs Amara, who was behind the same wall.
 const LIVES_WITH_SELA = ["eaten", "bearing", "request", "phrases"];
+// SUN-CREW-LIVES-05: and so does Mira and Jiro's, when Mira is with Amara.
+function livesShut(key) { return (!isAlive("sela") && LIVES_WITH_SELA.includes(key)) || (key === "half" && !state.flags.half && spoonTogether()); }
 function livesHas(story) {
   const drawn = String(state.flags.lives_draw || "").split("-");
   if (drawn.includes(story)) return true;
-  if (isAlive("sela")) return false;
-  const spare = LIVES_STORIES.late.of.filter(key => !LIVES_WITH_SELA.includes(key) && !drawn.includes(key));
-  return spare.slice(0, drawn.filter(key => LIVES_WITH_SELA.includes(key)).length).includes(story);
+  const spare = LIVES_STORIES.late.of.filter(key => !livesShut(key) && !drawn.includes(key));
+  return spare.slice(0, drawn.filter(livesShut).length).includes(story);
 }
 
 // The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.

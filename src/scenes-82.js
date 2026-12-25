@@ -10,7 +10,7 @@ const CALL_SCENES = Object.values(EVENT_GROUPS.calls.entries);
 Object.assign(LIVES_BEATS, {
   eaten: { cast: ["tomas", "sela"], due: id => ["act3_vault_face", "vess_signal"].includes(id) && livesHas("eaten") && isRecovered("tomas") && !state.flags.eaten },
   eaten_row: { cast: ["tomas", "sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.eaten && !state.flags.eaten_row },
-  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira },
+  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira && !spoonTogether() },
   half_after: { cast: ["mira", "jiro"], due: id => LATE_WATCH.includes(id) && !!state.flags.half && !state.flags.half_end && !state.romance.mira },
   half_left: { cast: [], due: id => LATE_WATCH.includes(id) && ["signed", "told"].includes(state.flags.half) && !state.flags.half_end && !!halfLeft() },
   rounds: { cast: ["elias", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("rounds") && isRecovered("vess") && !state.flags.rounds },

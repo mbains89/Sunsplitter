@@ -610,7 +610,7 @@ export function commanderIdentityChecks(runtime) {
     ["Lena promise", fixture.lenaPromise, "kind of man who reaches", "you reach for the scalpel that saves what you love"],
     ["Tomas manifest", fixture.tomasManifest, "asking the man who shares my books", "asking the one who shares my books"],
     ["Tomas declined", fixture.tomasDeclined, "difference between a man who won't answer and a man who hasn't yet", "difference between refusing an answer and not having one yet"],
-    ["Debt notice", fixture.debtNotice, "commander who has already rationed his attention", "what they give you after you have already rationed your attention"]
+    ["Debt notice", fixture.debtNotice, "commander who has already rationed his attention", "You're getting exactly what you're owed"]
   ];
   for (const [label, text, forbidden, required] of cases) {
     if (text.includes(forbidden)) errors.push(`${label} still genders the Commander: ${forbidden}`);

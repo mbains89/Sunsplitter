@@ -268,7 +268,7 @@ function eventHandoff(id) {
 //   bearing ("told" | "marked" | "kept") and bearing_end; request ("signed" | "waved" | "denied") and request_end.
 //   SUN-CREW-LIVES-04, src/scenes-85.js and 86: stripe ("shapes" | "doors" | "tin") and stripe_end; spoon ("told" | "stay" |
 //   "stopped") and spoon_end; phrases ("played" | "told" | "stopped") and phrases_end; sill ("closed" | "knock" | "berth")
-//   and sill_end; minutes ("left" | "joined" | "moved") and minutes_end.
+//   and sill_end; minutes ("left" | "joined" | "moved"), minutes_with (who was at that meeting, besides Vess) and minutes_end.
 //   SUN-CREW-LIVES-05, src/scenes-87.js and 88: way_lena, way_tomas, way_elias, way_mira (who found another way out of the
 //   order that would have killed them); cat ("fed" | "hunted" | "denied") and cat_end;
 //   ifme ("wrote" | "left" | "down") and ifme_end.
