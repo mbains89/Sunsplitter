@@ -26,7 +26,7 @@ assert.ok(text.indexOf("Elias has a pencil") < text.indexOf("The long duct"), "a
 assert.ok(paragraphs.length < 6, `${paragraphs.length} paragraphs for eight lines`);
 assert.equal(run(`return endingLaterText([]);`), "");
 
-const FEATURES = ["beforeEndingLine", "greenEndingLine", "bareShipEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
+const FEATURES = ["beforeEndingLine", "greenEndingLine", "tenEndingLine", "bareShipEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
   "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "roomsEndingLine", "asideEndingLine", "smallAnswersEndingLine", "bookEndingLine", "beforeEndingLine"];
 const played = { lost: [], sizes: [], titles: {} };
 for (let from = 1; from <= 60; from += 10) {

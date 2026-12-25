@@ -83,6 +83,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   writer.evaluate(`Math.random = (${mulberry32.toString()})(${(seed ^ 0x53554e) >>> 0});`);
   // Lane startGame opens the intro cinematic first; finish it like the player would.
   writer.evaluate("startGame(); if (typeof finishCinematic === \"function\") finishCinematic();");
+  writer.evaluate("state.flags.telling = \"a\"; persistSave();"); // SUN-TEN-MINUTES-01: the lane is told the first way, and the two now have a scene of their own
   let deathBeats = 0;
   for (const [step, choice] of route.choices.entries()) {
     const before = snapshot(writer);

@@ -20,8 +20,9 @@
 const LONG_CALM = 6; // evenings taken in all, before a calm counts as long
 LATER_SCENES.lull = { due: id => id === "faction_split" && state.crisisPath == null && !state.flags.lull && !nearlyAlone() &&
   (state.scene !== "lives_back" || eveningOffers().length > 2) };
-LATER_SCENES.still_green = { due: id => id === "offshift_open" && state.crisisPath != null && state.flags.spine_late === "done" && !state.flags.green_end &&
-  act3SpineSpent() >= LONG_CALM && state.embryos > 0 && state.supplies > 4 && visibleLivingCrewCount() >= 4 };
+function longCalm() { return state.crisisPath != null && state.flags.spine_late === "done" && act3SpineSpent() >= LONG_CALM && visibleLivingCrewCount() >= 4; }
+// SUN-TEN-MINUTES-01: a run told the second way has ten_minutes there instead (src/scenes-106.js).
+LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && longCalm() && !state.flags.green_end && state.embryos > 0 && state.supplies > 4 };
 
 // What Remains, under "About the ship".
 function greenEndingLine() {
