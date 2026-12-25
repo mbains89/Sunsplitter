@@ -626,13 +626,13 @@ function endingArcLines() {
 // The first of them are the first to be told in the ending (endingShares).
 function endingFeatureLines(title) {
   return [
+    beforeEndingLine(title), // SUN-COMMANDER-PAST-01
     childEndingLine(title), // SUN-THIRD-READING-01
     ringEndingLine(), // SUN-WEAK-SCENES-01
     replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     farewellEndingLine(), // SUN-FAREWELL-01
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
-    beforeEndingLine(title), // SUN-COMMANDER-PAST-01
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     roomsEndingLine(title), // SUN-REBUILD-SHIP-01
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
