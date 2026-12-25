@@ -2,8 +2,8 @@
 // The board opens with Lena's facts painted (crewOverviewChecks in verify.mjs requires that
 // paint), or the first living member's when Lena is dead (SUN-ART-RULINGS-01). It is a default, not the player's pick, so a tap on Lena must open her sheet as it does
 // for every other name. It used to toggle her off, so only the second tap opened her sheet.
-// A chip the player picked still toggles off on the next tap, and opens again on the one after.
-// The ticket kept that as the current design, so it is asserted here for Lena and for Mira.
+// A chip that the player picked used to toggle off on the next tap. Since the crew can be asked things, a player comes
+// back to the same person, so a tap on a name always opens its sheet (SUN-SEND-A-SHIP-02).
 //
 // CI has no browser, and the headless DOM has no selectors, so there the chips never get their
 // onclick. This check gives #crew-panel a querySelectorAll that returns one object per painted
@@ -69,6 +69,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     leave[how]();
     row.left = view();
     row.second = tap(key);
+    leave[how]();
     row.third = tap(key);
     return row;
   };
@@ -114,7 +115,6 @@ const shape = (row, step) => {
 };
 const OPENED = { board: true, selected: ["self"], pressed: ["self"], sheet: "self" };
 const PICKED = { board: true, selected: ["self"], pressed: ["self"], sheet: null };
-const NOBODY = { board: true, selected: [], pressed: [], sheet: null };
 const assertFirstTap = (row, where) => {
   assert.ok(!row.first.missing, `${where}: ${row.key} has no chip to tap`);
   assert.equal(row.opened.sheet, null, `${where}: opening Crew put a sheet over the board`);
@@ -132,8 +132,8 @@ for (const how of ["back", "escape"]) {
     const row = out.sequences[`${how}:${key}`];
     assertFirstTap(row, how);
     assert.deepEqual(shape(row, "left"), PICKED, `${how} from the ${key} sheet did not return to the board with ${key} still picked`);
-    assert.deepEqual(shape(row, "second"), NOBODY, `after ${how}, a tap on the picked ${key} chip did not toggle it off`);
-    assert.deepEqual(shape(row, "third"), OPENED, `after ${how}, the tap after the toggle-off did not open the ${key} sheet again`);
+    assert.deepEqual(shape(row, "second"), OPENED, `after ${how}, a tap on the picked ${key} chip did not open the sheet again`);
+    assert.deepEqual(shape(row, "third"), OPENED, `after ${how} twice, a tap on the ${key} chip did not open the sheet`);
   }
 }
 assert.deepEqual(out.repainted.opened.selected, [], "a status repaint should leave the board with nobody selected");
@@ -160,5 +160,5 @@ assert.equal(/Condition: Dead/.test(deadLena.first.facts || ""), /Condition: Dea
 const painted = out.wakeOpen.selected[0] || "nobody";
 console.log(`PASS sun-playerflow-crew-chip-first-tap: board opens with ${painted} painted; the first tap opens the sheet for ` +
   `${out.wake.length} of ${out.wake.length} names at wake and ${out.aboard.length} of ${out.aboard.length} with everyone aboard; ` +
-  "after Back and Escape a picked chip toggles off, then opens again, for Lena and for Mira; " +
+  "after Back and Escape the same name opens again on one tap, for Lena and for Mira; " +
   `with Lena dead the board opens on ${firstLiving}; dead Lena matches dead Rourke`);

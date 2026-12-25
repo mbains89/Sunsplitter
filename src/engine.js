@@ -2262,7 +2262,7 @@ function paintCrewPanel(selectedKey) {
   el.querySelectorAll(".crew-chip[data-crew]").forEach(btn => {
     btn.onclick = () => {
       const key = btn.getAttribute("data-crew");
-      renderCrewPanel(pickedKey === key ? null : key);
+      renderCrewPanel(key); // also the name that is still picked: the player has come back to ask something else
       if (typeof el.querySelector === "function") {
         const replacement = el.querySelector(`[data-crew="${key}"]`);
         if (replacement && typeof replacement.focus === "function") replacement.focus();

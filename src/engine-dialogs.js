@@ -461,7 +461,7 @@ function commitNewRunWithCommander(opts) {
   const ship = opts && opts.sign === "later" ? sentShip : draft.ship; // a first run isn't asked: it has the ship that was sent
   const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, ship, before: opts && opts.sign === "later" ? "" : draft.before });
   if (!started) return false;
-  if (ship) forgetSentShip();
+  if (ship || !sentShip) forgetSentShip(); // a damaged link has no ship in it, and is done with too
   if (opts && opts.sign === "later") {
     state.flags.first = "unsigned";
     if (typeof persistSave === "function") persistSave({ silent: true, slot });
