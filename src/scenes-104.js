@@ -24,7 +24,7 @@ function bareCabinet() { return state.flags.secret === "amara" && ["kept", "told
 // Elias knows of nine days of food for one person, when the secret was his.
 function bareSuit() { return state.flags.secret === "elias" ? { kept: `"I've been through them twice. There's salt." He looks at you while he says it.`, told: `"I've been through them twice. There's salt, and there's nine days for one person."` }[state.flags.secret_end] : ""; }
 
-// What Remains, under "About the ship". True of a full ship and of an empty one.
+// What Remains, under "Also aboard". True of a full ship and of an empty one.
 function bareShipEndingLine() {
   return [{
     gel: `There's a mug in the galley that nobody uses, with a pink ring round the inside of it.`,
