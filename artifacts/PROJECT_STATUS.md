@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-COMMANDER-PAST-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-FIRST-NIGHT-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -248,7 +248,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 738 | SUN-READ-BEFORE-01 | **L-065, extended (design call 242).** With the text on "paced", a paragraph that this browser has shown before no longer waits for a tap, so on a second run the taps go to what is new. Every paragraph still prints, in its place. Only a five-character mark for each paragraph is kept, on the device (`sunsplitter_read_before_v1`, `src/read-before.js`); a save that needs the room takes it and "Forget this ship" clears it. |
 | 740 | SUN-READ-BEFORE-02 | A new paragraph under ones already read now waits for its own tap, which scrolls to it. It could come up below the edge of a phone screen without the player seeing it. |
 | 731 | SUN-FIRST-NIGHT-01 | **L-070.** A mystery that takes several runs: what tore the docking ring open on the first night. Up to three things to notice in a run, ten in all, each with one free order to look closer (`src/first-night.js`). The memory board keeps what was found, asks the question and answers back, and prints the whole account once it has been shown, after three or four runs. No new scenes, no added screens, an existing picture. |
-| this PR | SUN-COMMANDER-PAST-01 | **L-071, opening part of L-025 (story calls 330 to 349).** The Commander panel asks who you were before the ship: a judge, a strike leader, a captain who lost a ship, or nobody. Each past has its own opening, first order, early event, way through each failure at the vault, file with Elias, late talk, ending line and object for the shelf. Picking none is the default. Five scenes (`src/scenes-110.js`, 472 in all; the words are in 111 to 114), each in the place of something else, so a run is no longer. |
+| 736 | SUN-COMMANDER-PAST-01 | **L-071, opening part of L-025 (story calls 330 to 349).** The Commander panel asks who you were before the ship: a judge, a strike leader, a captain who lost a ship, or nobody. Each past has its own opening, first order, early event, way through each failure at the vault, file with Elias, late talk, ending line and object for the shelf. Picking none is the default. Five scenes (`src/scenes-110.js`, 472 in all; the words are in 111 to 114), each in the place of something else, so a run is no longer. |
+| this PR | SUN-FIRST-NIGHT-02 | A player who never took Vess aboard could not show the answer to the mystery: her clue is the first of its list, so they were given it in every run and never the two after it. A clue that the last run was given and did not find now lets the others in its list go first. |
 
 ## Open
 
