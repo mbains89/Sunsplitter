@@ -11,6 +11,7 @@ registerScenes({
       }
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.prom_make_tomas(); // SUN-SECOND-TELLING-03
       let t = `Tomas is thinning sprouts into a tin he'll eat from later, because nothing green dies twice on his watch.
 
 "I did the arithmetic in the annex every day," he says. "Vault on one side, me on the other. I know exactly what I decided, because I'm standing here and a third of the germplasm isn't."`;

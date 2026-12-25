@@ -30,6 +30,7 @@ registerScenes({
       // ≥2: render asks
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.offshift_open(); // SUN-SECOND-TELLING-03
       let t = `The ship is quiet the way it never is: on purpose. You have an hour that belongs to no alarm. Then the hour starts asking for itself.\n\n`;
       if (eligLena())  t += `The medbay channel clicks once. Lena, verdict first, as always: "Medbay. One hour. Bring nothing. That's the entire prescription."\n\n`;
       if (eligElias()) t += `Two knocks at your hatch, spaced like a countdown. You know whose knock keeps its own clock.\n\n`;

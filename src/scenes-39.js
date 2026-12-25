@@ -7,6 +7,7 @@ registerScenes({
   // meets you differently for it. Text only; the facts and the choices are the same on every route.
   intro_lena: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.intro_lena(); // SUN-SECOND-TELLING-03
       const seen = {
         stayed: `She finishes sealing the body bag. On the tag, after the time of death, she has written one extra word: attended. She washes her hands twice, then faces you.`,
         stopped: `She seals the body bag herself and lets no one help. There are two lines on the tag, under cause. The second one is your order. She washes her hands twice, then faces you.`,

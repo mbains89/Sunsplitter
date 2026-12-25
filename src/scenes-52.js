@@ -400,6 +400,7 @@ registerScenes({
       state.flags.warmth_meal = true;
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.warmth_meal(); // SUN-SECOND-TELLING-03
       let t = "";
       if (!state.flags.trays_dead) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);

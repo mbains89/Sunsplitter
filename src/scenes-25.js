@@ -21,7 +21,10 @@ registerScenes({
   aftermath_seal: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`,
+    get text() {
+      if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
+      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`;
+    },
     choices: [
       { text: "Whose order was it?", next: "aftermath_seal_order", alive: "elias" },
       { text: "The seal held.", next: "aftermath_seal_holds", alive: "elias" }

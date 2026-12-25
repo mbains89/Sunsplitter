@@ -21,6 +21,7 @@ registerScenes({
   arc_future_3: {
     onEnter: () => doctrinePackRedirect("future"),
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_future_3(); // SUN-SECOND-TELLING-03
       let t = `The cascade records were not supposed to open without a dual command key.\n\n`;
       if (isAlive("mira")) {
         t += `Mira finds a bypass in a maintenance layer. What comes up is not engineering data.\n\n`;

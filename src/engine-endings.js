@@ -140,6 +140,9 @@ function showWhatRemains() {
     crewEl.classList.toggle("hidden", !paragraphs.length);
     if (crewHeading) crewHeading.classList.toggle("hidden", !paragraphs.length);
   }
+  // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
+  const same = document.getElementById("btn-same-ship");
+  if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
   if (heading && typeof heading.focus === "function") {
