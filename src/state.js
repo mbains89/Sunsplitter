@@ -663,11 +663,21 @@ const STAT_CAPS = {
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
+// SUN-LEFT-WEIGHT-01: the crew never wholly comes back from some orders. Each person left behind (src/scenes-73.js), and the
+// one vented while still breathing (prom_vent_break), takes LEFT_WEIGHT off how high cohesion can go for the rest of the run.
+// A run that is above that already, from an older save, keeps what it has.
+const LEFT_WEIGHT = 12;
+const VENTED_CAUSE = "vented breathing in the service pocket";
+function leftWeights() { return Object.keys(crew).filter(who => leftBehind(who) || (state.dead.includes(who) && state.deathCause[who] === VENTED_CAUSE)).length; }
+function cohesionRoom() { return STAT_CAPS.cohesion.max - LEFT_WEIGHT * leftWeights(); }
+// Called once the person is dead. It is felt at once.
+function leftWeighs() { state.cohesion = Math.min(state.cohesion, cohesionRoom()); }
+
 function updateStats(changes = {}) {
   for (const k of ["survivors", "integrity", "cohesion", "supplies", "embryos"]) {
     if (changes[k] !== undefined) {
       const cap = STAT_CAPS[k];
-      state[k] = clamp(state[k] + changes[k], cap.min, cap.max);
+      state[k] = clamp(state[k] + changes[k], cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
     }
   }
   renderStatus();
