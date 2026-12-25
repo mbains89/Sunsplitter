@@ -21,7 +21,7 @@ const WAKEUP_ENDS = ["kept", "plain", "knock", "quiet", "old"];
 const WAKEUP_FIXES = ["sponsor", "cheer", "clapping"];
 const WAKEUP_WAYS = ["kind", "brisk", "odd"];
 const WAKEUP_PARTS = [
-  { kind: `Good morning. It's six o'clock, and you're all still here.`, brisk: `Six o'clock. Feet on the deck.`, odd: `Good morning. I've been standing here with my hand on a button for twenty minutes.` },
+  { kind: `Good morning. It's half past six, and you're all still here.`, brisk: `Half past six. Feet on the deck.`, odd: `Good morning. I've been standing here with my hand on a button for twenty minutes.` },
   { kind: `There's something hot in the galley, and nobody's counting.`, brisk: `The duty list's on the wall, and your name's on it.`, odd: `The weather today is dark, with some more dark later on.` },
   { kind: `Look in on whoever's next to you.`, brisk: `That's all. Go.`, odd: `If you find a left boot, it's mine.` }
 ];
@@ -52,18 +52,18 @@ function drawWakeup() { state.flags.wakeup_fix = WAKEUP_FIXES[Math.floor(chance(
 // time_pass, while your own voice is on the wall. Text only.
 function wakeupDaysLine() {
   if (!["kept", "plain"].includes(state.flags.wakeup) || wakeupSaid().length < 3) return "";
-  return `\n\nAt six every morning your own voice comes out of the wall. "${wakeupWords()[1]}" By the third day, somebody down the corridor is saying it along with you.`;
+  return `\n\nAt half past six every morning your own voice comes out of the wall. "${wakeupWords()[1]}" By the third day, somebody down the corridor is saying it along with you.`;
 }
 
 // One line in the ending. Text only.
 function wakeupEndingLine() {
-  const words = wakeupWords();
+  const words = wakeupWords(), since = namedDead().some(who => !/Rourke/.test(who)) ? ` Nobody has asked you to change it.` : ``;
   return {
-    kept: `At six every morning, the speakers on Deck 2 still say it, and whatever the box thought of adding. "${words[0]}"`,
-    plain: `At six every morning, the speakers on Deck 2 still say it. "${words[0]} ${words[2]}"`,
-    knock: `The wake-up box on Deck 2 has a sock over it. At six somebody goes along the row and knocks.`,
-    quiet: `The speakers on Deck 2 don't say anything at six. People have started waking up to listen to them not doing it.`,
-    old: `At six every morning, a man on a worn-out tape wishes the pioneers good morning. He's just as pleased about it every time.`
+    kept: `At half past six every morning, the speakers on the habitation deck still say it, and whatever the box thought of adding. "${words[0]}"${since}`,
+    plain: `At half past six every morning, the speakers on the habitation deck still say it. "${words[0]} ${words[2]}"${since}`,
+    knock: `The wake-up box on the habitation deck has a sock over it. Somebody goes along the row in the mornings and knocks.`,
+    quiet: `The speakers on the habitation deck don't say anything at half past six. People have started waking up to listen to them not doing it.`,
+    old: `At half past six every morning, a man on a worn-out tape wishes the pioneers good morning. He's just as pleased about it every time.`
   }[state.flags.wakeup] || "";
 }
 
@@ -72,7 +72,7 @@ registerScenes({
   // PRE: asideHandoff | WRITES: wakeup_say, or wakeup = "old", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   wakeup_box: {
     image: "images/corridor_pressure_3.jpg",
-    text: () => `Every morning at six, a man says GOOD MORNING, PIONEERS out of the wall on Deck 2. He was recorded on Earth, and he was having a wonderful day. The tape's been wearing out. This morning he said it for eleven minutes, very slowly, in the voice of a dying cow.
+    text: () => `Every morning at half past six, a man says GOOD MORNING, PIONEERS out of the wall on the habitation deck. He was recorded on Earth, and he was having a wonderful day. The tape's been wearing out. This morning he said it for eleven minutes, very slowly, in the voice of a dying cow.
 
 There's a box on the wall under the speaker, with a red button on it, and a label.
 
@@ -126,7 +126,7 @@ IMPROVED! says the box.`,
         { text: "Take the back off the box, and find the part that does the improving.", next: "wakeup_morning", effects: { ...pays, cohesion: (pays.cohesion || 0) + 2, supplies: (pays.supplies || 0) - 2 }, flag: { wakeup: "plain" },
           reply: [`It's a small green board, about as big as a stamp. It takes four screws and an hour. When you pull it out, the box says THANK YOU, in a completely different voice.`] },
         { text: "Wipe it. Let them wake up by themselves.", next: asideExit(), effects: { cohesion: 2 }, flag: { wakeup: "quiet" },
-          reply: [`ARE YOU SURE? says the box. You are. At six the next morning there isn't a sound. At a minute past, all along the row, people begin to ask each other what's wrong.`] }
+          reply: [`ARE YOU SURE? says the box. You are. At half past six the next morning there isn't a sound. A minute later, all along the row, people begin to ask each other what's wrong.`] }
       ];
     }
   },
@@ -136,21 +136,21 @@ IMPROVED! says the box.`,
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const tone = wakeupTone(), says = {
-        kind: [["amara", `"Was that you?" says Amara. "I thought I'd died, and somebody was being nice about it."`], ["lena", `Lena has written down the time. "Four people got up without being told to," she says. "I'd like to keep it on prescription."`],
+        kind: [["amara", `"Was that you?" says Amara. "I thought I'd died, and somebody was being nice about it."`], ["lena", `Lena has written down the time. "Four people got up the first time," she says. "I'd like to keep it on prescription."`],
           ["elias", `"It doesn't say what happens if they don't get up," says Elias. He's up.`]],
         brisk: [["elias", `Elias had his boots laced before it got to the end. He's very nearly smiling.`], ["mira", `"It's clear," says Mira. "There's hardly anything in it that could break."`],
           ["amara", `"I'll get up when I'm asked nicely," says Amara, from under a blanket. She's got her shoes on. She only wants it known.`]],
-        odd: [["mira", `Somebody's laughing in the engine room, and it goes on for a good while. It turns out to be Mira.`], ["sela", `"I like it," says Sela. "It does not want anything from me."`],
+        odd: [["mira", `Somebody's laughing in the engine room, and it goes on for a good while. It turns out to be Mira.`], ["sela", `"I like it," says Sela. "It does not sound as if it has been approved."`],
           ["elias", `"They'll think we aren't serious," says Elias. Behind him, somebody's already doing your voice.`]],
         mixed: [["lena", `"I couldn't tell if I was being looked after or told off," says Lena. "It's like having my mother on the wall."`], ["sela", `"There were three of you in it," says Sela. "I liked the second one."`],
           ["mira", `Mira wants to know which part was the message.`]]
       }[tone].filter(([who]) => isAlive(who)).map(([, line]) => line);
-      return `At six in the morning it goes off for the first time. You lie there and listen to yourself come out of the wall, all the way along the deck.\n\n${says.join("\n\n") || `Nobody says anything about it. But you can hear feet.`}`;
+      return `At half past six it goes off for the first time. You lie there and listen to yourself come out of the wall, all the way along the deck.\n\n${says.join("\n\n") || `Nobody says anything about it. But you can hear feet.`}`;
     },
     get choices() {
       return [
         { text: "Leave it on. It'll do for tomorrow, too.", next: asideExit(),
-          reply: [`It does for tomorrow. After a week, you stop hearing it. Somebody tells you that you say it in your sleep.`] },
+          reply: [`It does for tomorrow. After a while, you stop hearing it. Somebody tells you that you say it in your sleep.`] },
         { text: "Put a sock over the speaker, and go round and knock on the doors yourself.", next: asideExit(), effects: { cohesion: 3, supplies: -1 }, flag: { wakeup: "knock" },
           reply: [`It takes you twenty minutes. By the end of the week you know how everybody sounds before they've had time to think about it. You'd never have found that out from a wall.`] }
       ];
