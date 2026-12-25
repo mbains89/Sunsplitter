@@ -104,10 +104,45 @@ function resolveEnding() {
   if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, [text, endingLeftAboard(title)].filter(Boolean).join("\n\n"), art);
 }
 
+// SUN-REMAINS-PAGE-01: What Remains had grown to some seven hundred words in one column. Each paragraph shows its first
+// sentence or two, and a tap opens the rest of it; one button opens or shuts all of them. Nothing is dropped, and the text of the
+// element is the same text as before. Whoever had the last private hour is open already.
+function foldRemains(box, paragraphs, isOpen) {
+  if (!box || typeof box.replaceChildren !== "function" || typeof box.append !== "function") return; // no document to fold: the plain text stays
+  box.classList.add("remains-folds");
+  box.replaceChildren(...paragraphs.flatMap((text, n) => {
+    const said = text.match(/[^]*?[.!?]["”]?(?=\s|$)/g) || [text]; // sentence by sentence
+    const first = said[0] + (/ was (alive|dead) when the run ended\.$/.test(said[0]) && said[1] || ""), rest = text.slice(first.length); // that alone says nothing of anybody
+    const line = document.createElement(rest.trim() ? "details" : "p");
+    if (rest.trim()) {
+      const head = document.createElement("summary"), body = document.createElement("div");
+      head.textContent = first;
+      body.textContent = rest.replace(/^ +/, "");
+      line.append(head, " ", body);
+      line.open = !!isOpen(first);
+      line.addEventListener("toggle", remainsFoldLabel);
+    } else line.textContent = text;
+    return n ? ["\n\n", line] : [line];
+  }));
+}
+function remainsFolds() { return Array.from(document.querySelectorAll(".remains-folds details")); }
+function remainsFoldLabel() {
+  const button = document.getElementById("btn-remains-folds"), folds = remainsFolds();
+  if (!button) return;
+  button.classList.toggle("hidden", !folds.length);
+  button.textContent = folds.some(fold => !fold.open) ? "Open all of it" : "Fold it up again";
+}
+function toggleRemainsFolds() {
+  const folds = remainsFolds(), open = folds.some(fold => !fold.open);
+  folds.forEach(fold => { fold.open = open; });
+  remainsFoldLabel();
+}
+
 // A part of What Remains with a heading of its own. Both are hidden when there is nothing to put there.
 function remainsPart(id, text) {
   const box = document.getElementById(id), head = document.getElementById(id + "-heading");
   if (box) { box.textContent = text; box.classList.toggle("hidden", !text); }
+  if (id === "what-remains-ship") foldRemains(box, text ? [text] : [], () => false);
   if (head) head.classList.toggle("hidden", !text);
 }
 
@@ -123,12 +158,15 @@ function showWhatRemains() {
   if (crewEl) {
     const paragraphs = typeof crewEpilogues === "function" ? crewEpilogues() : [];
     crewEl.textContent = paragraphs.join("\n\n");
+    const last = lastPrivateHour();
+    foldRemains(crewEl, paragraphs, first => !!last && last.split("_").some(who => first.startsWith(crewFirstName(who) + " ")));
     crewEl.classList.toggle("hidden", !paragraphs.length);
     if (crewHeading) crewHeading.classList.toggle("hidden", !paragraphs.length);
   }
   // SUN-ENDINGS-EARNED-01: the small things that the run left about, which were in the middle of the ending. The line about
   // another way, under them, is written by src/memory-board.js, which may read what this device has seen.
   remainsPart("what-remains-ship", endingLeftAboard(document.getElementById("ending-title").textContent));
+  if (typeof document.querySelectorAll === "function") remainsFoldLabel();
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
