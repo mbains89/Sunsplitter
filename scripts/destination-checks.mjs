@@ -17,8 +17,9 @@ import { createHash } from "node:crypto";
 // SUN-NEW-PLAYER-01: final_choice says whether setting the course can end on the ground, and why (one paragraph more in all 480 rows; nothing else moved, outcomes unchanged).
 // SUN-ENDINGS-EARNED-01: an order that ends in one of the five endings with no route meets one last scene first, and every ending
 // is told anew (ending text, flags.last_night and the crisis line of the outcome rows; titles, resources and What Remains unchanged).
+// SUN-LAST-ORDER-01: the order is carried out first (order_out), and the ending says how: flags.last_order and one paragraph of each row; titles, resources and What Remains unchanged.
 const BASELINE_MATRIX = "6a1821c80a935fd3133dc82c5ebf8eb6a5e5e6da66b50b11d48313cd5d107bc8";
-const BASELINE_OUTCOMES = "3744f40e69948a5af134bf0701fdc20f8ac432879b5a4d56a90a90a456352cdb";
+const BASELINE_OUTCOMES = "8822f83beb6624f78e457c80ce9ad8bdfa444a0c6f95807c09adf84dc8d16d74";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
 const memories = ["quiet", "proper_seal", "jury_rig", "open_wound"];
@@ -171,6 +172,7 @@ function exerciseDestination(fixtures, mode) {
             click("Keep them alive one day at a time.");
           }
         }
+        if (state.scene === "order_out") makeChoice(scenes.order_out.choices[0]); // SUN-LAST-ORDER-01
         if (/^last_/.test(state.scene)) click(scenes[state.scene].choices[0].text); // SUN-ENDINGS-EARNED-01
         expect(state.scene === "ending_check" && state.flags.planet === originalPlanet,
           "destination outcome changed early commitment");

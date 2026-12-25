@@ -31,7 +31,7 @@ const VERSION = "0.36";
 //   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"),
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
-//   that have no route, one of LAST_NIGHTS), read by the ending. form ("read" | "aloud"): the form was read at final_choice.
+//   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
 // L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
 //   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
