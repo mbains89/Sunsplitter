@@ -46,6 +46,7 @@ The clock over the door says ten.
 "If you shut it, I'm going through," says Tomas. "I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise."`;
     }
 
+    if (tomasSaysNo()) return tomasSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     // SUN-CALLBACKS-01: the stores decision, cited by the man who keeps the ledger of mouths. Text only.
     const stores = state.flags.stores === "seize"
       ? `\n\n"You took the private stores off two people, before I came aboard," he says. "They told me about it. So there's two who've paid once already. I'm only saying it so that it's been said."`
@@ -114,6 +115,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
     if (state.flags.trays_dead) {
       return [{ text: "The recovered stock is already dead. Continue.", next: "act3_lethal_elias_order" }];
     }
+    if (tomasSaysNo()) return tomasSaysNoChoices(); // SUN-TWO-REFUSALS-01
 
     return [
       {

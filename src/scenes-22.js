@@ -57,6 +57,7 @@ One person comes back through, on hands and knees, and is alive. There were two.
 It will go down in one report as a disobeyed order, and in another as exposure. Neither of the forms has a box for what it was.`;
     }
 
+    if (state.flags.alarm_tomas === "ordered") return tomasOrderedText(); // SUN-TWO-REFUSALS-01
     return `The collar goes home. You hear it all along the hull, like a cork going back into a bottle. The annex is still there, with everything green in it, and the ship hasn't paid for it with anything on the board.
 
 It had to be pushed the last part of the way, by hand, from the outside. That took twelve minutes, and there were nine in the suit.
