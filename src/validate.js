@@ -427,6 +427,7 @@ function retreatCinematic() {
       const img = document.getElementById("cinematic-image");
       setManagedImageSource(img, introSlideArt(currentCinematic.index));
       if (img) img.alt = (before() ? before().slides[currentCinematic.index].alt : INTRO_SLIDE_ALT[currentCinematic.index]) || "";
+      if (currentCinematic.index < INTRO_SLIDE_ART.length - 1 && typeof warmPicture === "function") warmPicture(introSlideArt(currentCinematic.index + 1));
     }
   };
   const previousShow = showCinematic;

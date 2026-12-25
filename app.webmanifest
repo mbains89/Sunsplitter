@@ -1,0 +1,14 @@
+{
+  "name": "Sunsplitter",
+  "short_name": "Sunsplitter",
+  "description": "Grim narrative survival. You are the Commander of the last ship out.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "icons": [
+    { "src": "icons/app_icon_180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/app_icon_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

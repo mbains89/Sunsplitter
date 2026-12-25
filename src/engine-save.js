@@ -456,7 +456,7 @@ function validImportedSnapshot(data) {
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-REBUILD-SHIP-01, src/scenes-120.js to 123
     rooms_draw: roomLists(ROOMS_DRAWN), rooms_was: roomLists(ROOMS_DRAWN), rooms_frail: ROOM_KEYS, rooms_stop: ["1", "2", "3"], rooms_fixed: [1, 2, 3].flatMap(roomLists),
-    rooms_last: ["none", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
+    rooms_last: ["none", "closet", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
     room_kitchen: ["table", "stores"], room_cinema: ["fridays", "seats"], room_lathe: ["hers", "mending"], room_suits: ["names", "ours"],
     baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
     // SUN-CREW-SECRET-01 (L-067)

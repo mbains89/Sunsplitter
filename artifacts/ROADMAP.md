@@ -794,6 +794,12 @@ The game was played through as five new players. Four questions went to Manraj w
 - **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
 - **Kept as it was:** saving the living at the vault still rules out a landing.
 
+### Without a connection, 2026-12-25 (design call 243)
+
+- **SUN-OFFLINE-01.** A phone that loses its signal in the middle of a run used to lose its pictures, and a reload lost the game. The page now keeps one whole copy of itself, plus each picture once it has been shown. The site always comes first, and a copy is used only when every file in it has arrived. This is a file the browser runs, not a backend or an account: no save is read, written or sent.
+- A picture that can't be had closes its space instead of leaving a broken frame.
+- Added to an iPhone's Home Screen, the game has an icon and opens without Safari's bars. An iPhone keeps that copy's saves apart from Safari's, so the title says how to bring a run across with Export and Import.
+
 ### Eight endings worth reaching, 2026-12-25
 
 What an ending means and what it takes to reach it are unchanged. No new ending.

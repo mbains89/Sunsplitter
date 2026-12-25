@@ -108,7 +108,7 @@
 }
 
 /* ---- Intro and ending slides: the filled button is the one that goes on, not the one that skips. ---- */
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
   .cinematic-actions #cinematic-next {
     background: var(--accent-dim);
     border-color: var(--accent-dim);
@@ -298,4 +298,157 @@
     margin-top: 16px;
     max-width: 340px;
   }
+}
+
+/* SUN-LIGHT-LOAD-01: a picture still on its way. The one it replaces stays for a moment, so that a quick
+   change does not blink, and then goes dark: the last scene's people never stand beside this scene's words. */
+.picture-waiting {
+  opacity: 0;
+  transition: opacity 0.12s linear 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture-waiting {
+    transition: opacity 0s linear 0.25s;
+  }
+}
+
+/* ---- SUN-PHONE-READABLE-01: small print a phone can be read at. ---- */
+@media (max-width: 799px), (orientation: landscape) and (max-height: 500px) {
+  .menu-chip,
+  .menu-group-heading,
+  .crew-count,
+  #crew-panel .crew-chip,
+  #crew-panel .crew-detail,
+  #title-save-chip,
+  #resume-meta,
+  #commander-create-chip,
+  .commander-req,
+  .commander-opt {
+    font-size: 13px;
+  }
+
+  /* A person's page is read, not glanced at: the story's typeface, and it follows the Size setting. */
+  #crew-sheet-role,
+  #crew-sheet-facts,
+  #crew-sheet-bio {
+    font-family: var(--font-ui);
+    font-size: calc(1rem * var(--reader-size, 1));
+    line-height: 1.55;
+  }
+}
+
+/* ---- Safari's own zoom (the "Aa" menu, 125% to 200%) makes the page as narrow as 195px. Nothing may be
+   cut off there, and Menu must stay on the screen: it also holds the settings this bar leaves out. ---- */
+@media (max-width: 319px) {
+  .menu-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  #menu-close {
+    flex: 1 1 100%;
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  #title-screen #commander-create #commander-seal-group {
+    grid-template-columns: 1fr;
+  }
+
+  #title-screen #commander-create [role="group"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #title-screen #commander-create [role="group"] .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stat {
+    padding-inline: 2px;
+  }
+
+  .stat-label,
+  .stat-value {
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 249px) {
+  #title-screen .game-title,
+  #cinematic-heading {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+
+  #meta-text-pace,
+  #btn-show-costs-meta {
+    display: none;
+  }
+
+  #crew-panel .crew-chip {
+    padding-inline: 2px;
+    letter-spacing: 0;
+  }
+}
+
+/* ---- A phone held sideways. ---- */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  /* A person's picture beside their words, not a stamp above them. */
+  #crew-sheet.visible {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 20px;
+    padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
+  }
+
+  #crew-sheet-close {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  #crew-sheet-portrait-wrap.visible {
+    height: calc(100dvh - 92px);
+    width: calc((100dvh - 92px) * 784 / 1168);
+    max-height: none;
+    margin: 0;
+    position: sticky;
+    top: 0;
+  }
+
+  #crew-sheet-body {
+    margin: 0;
+  }
+
+  /* The title: the words on the left, the buttons on the right, so that Continue and New run are there at once. */
+  #title-screen:not(:has(#commander-create.visible)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
+    column-gap: 20px;
+  }
+
+  #title-screen.hidden {
+    display: none;
+  }
+
+  #title-screen:not(:has(#commander-create.visible)) > * {
+    grid-column: 1;
+  }
+
+  #title-screen:not(:has(#commander-create.visible)) > .title-actions {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: start;
+  }
+}
+
+/* A paragraph takes the reading cursor when "Read on" or "Show all" brings it in. It is not a control. */
+#story [tabindex="-1"]:focus {
+  outline: none;
 }
