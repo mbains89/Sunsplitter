@@ -1505,9 +1505,9 @@ function crewEpilogues() {
       p = gone("mira");
       if (cause("mira") === "finished the repair") p += ` The repair outlasted her.`;
       else if (cause("mira") === "would not leave the board") p += ` The board was still hers when the bay sealed.`;
-      else p += f.patch === "failed" ? ` Deck 4 did not hold the final burn.` : ` What she rebuilt was still holding.`;
+      else p += f.patch === "failed" ? ` Deck 4 did not hold in the last turn.` : ` What she rebuilt was still holding.`;
     } else {
-      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold the final burn" : ", and what she rebuilt was still holding"}.`;
+      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold in the last turn" : ", and what she rebuilt was still holding"}.`;
     }
     if (f.custody_answer === "severed") p += ` She cut the fused junction in the unpressurized skin and carried the cold after.`;
     else if (f.changeorders === "logged") p += ` The change orders went in the log with the justification field blank.`;

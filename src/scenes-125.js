@@ -131,7 +131,7 @@ There's a key behind the pilot's seat, about as long as your finger. It's the on
       const alone = nearlyAlone(), name = lastOneName();
       let t = `The planet goes by on a Thursday.
 
-First there's a thin grey edge in the window. Then there's a piece of the sky with no stars in it. It takes about forty minutes to go past. If you'd lit the drive, you'd be on your way down to it by now.\n\n`;
+First there's a thin gray edge in the window. Then there's a piece of the sky with no stars in it. It takes about forty minutes to go past. If you'd lit the drive, you'd be on your way down to it by now.\n\n`;
       t += !alone ? (orderApart() ? `Nobody was told to come and look. They're all here, and nobody's standing very near to anybody.` : `Nobody was told to come and look. They're all here.`)
         : name ? `You didn't tell ${name} that you were coming to look at it, and ${name} didn't tell you.` : `You've brought a blanket. It's a good window.`;
       const said = lastVoices({

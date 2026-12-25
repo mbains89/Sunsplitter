@@ -163,7 +163,7 @@ function exerciseDestination(fixtures, mode) {
         click(choice.text);
         if (state.scene === "patch_fails") {
           expect(f.pick === "hold", "non-course action entered patch");
-          click(f.abort ? "Abort the hard burn." : "Hold course anyway.");
+          click(f.abort ? "Stop the turn." : "Hold course anyway.");
           if (f.abort) {
             expect(state.scene === "final_choice" && state.flags.planet === originalPlanet,
               "aborted burn lost destination history");
@@ -186,7 +186,7 @@ function exerciseDestination(fixtures, mode) {
         if (f.aborted) {
           display("final_choice"); click(scenes.final_choice.choices.find(c => c.flag && c.flag.final === "hold").text);
           expect(state.scene === "patch_fails", "save fixture missed patch");
-          click("Abort the hard burn."); expect(state.scene === "final_choice", "save fixture missed return");
+          click("Stop the turn."); expect(state.scene === "final_choice", "save fixture missed return");
         } else display("final_choice");
         checkLabels();
         const before = snapshot(), text = html(), save = snapshotState();
