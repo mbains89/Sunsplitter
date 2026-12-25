@@ -338,6 +338,81 @@ ${{
     return t;
   },
 
+  // SUN-SECOND-TELLING-02: Tomas hands over the list, where the first telling has him say it to the ceiling.
+  act2_tether_manifest: () => {
+    const f = state.flags, lena = isAlive("lena");
+    let t = `They've turned the lights in medbay down for his eyes. ${lena
+      ? `Lena has given him a drip, a blanket and a spoon, and told him that he isn't to use the spoon until tomorrow.`
+      : `He has a drip in his arm and a blanket up to his chin, and he's holding on to a spoon.`}`;
+    if (f.tether_hand_elias && isAlive("elias")) t += ` Elias is still in decon. You can hear him timing the rinse.`;
+    else if (f.tether_hand_mira && isAlive("mira")) t += ` Mira is still in decon. She has asked twice what the third rinse is for.`;
+    else if (f.tether_hand_sela && isAlive("sela")) t += ` Sela is still in decon, and it's very quiet in there.`;
+    t += `
+
+There's a notebook on the blanket. He waits until the hatch has shut, and then he pushes it across to you.
+
+"You'll have to read it for yourself," says Tomas. "I can't see my own writing yet, and I'd as soon not hear it in my own voice."
+
+It's in pencil, in columns. There's a date, and a name, and a weight. The first date is the sixth day. The first name is Hokkaidō cold-line rice.
+
+"${lena && f.vault_sacrifice === "future"
+      ? `Your doctor tells me that you left the corridors cold sooner than touch the vault. So you'll know what I was supposed to do.`
+      : lena && f.vault_sacrifice === "living"
+        ? `Your doctor tells me that you took from the vault yourself, so that people could breathe. So I'm not the first. I'm only the first who chewed.`
+        : `You'd have had it from the stock count by Friday, and I wanted to get in ahead of the stock count.`} That's a third of the seed vault, near enough. I sprouted it in the trays, and I ate it. The rice was meant for the first field that anybody plowed, and it was the cleanest protein I had, and it didn't taste of anything at all. I told myself that I'd stop there. Then I told myself that I'd write every one of them down, which is what a man does when he isn't going to stop."
+
+You turn the page, and there's another page. At the bottom of each one there's a line in smaller writing. It's the same line every time. It says WITH THANKS.
+
+"I'd like them to be told," says Tomas. "That's only what I'd like. You've a ship to run, and you'll put down whatever you think it can stand to hear. But that's the true one, and I'd ask you not to lose it."`;
+    // SUN-WEAK-SCENES-01: how the lower ring was written up
+    if (f.ring === "fault") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names, pressure failure. I was a chaplain for a long time, Commander. Nobody lowers their voice for a pressure failure."`;
+    else if (f.ring === "named" || f.ring === "carried") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to."`;
+    return t;
+  },
+
+  // SUN-SECOND-TELLING-02: the boots first, or the needle first.
+  lamp_on: () => {
+    const f = state.flags, mira = isAlive("mira");
+    if (livesTaken()) return `Somebody is swearing outside medbay, very quietly, at two in the morning.
+
+It's Elias. He's cross-legged on the deck with his back against the hatch, trying to thread a needle by the light of the exit sign. There's a doctor's coat in his lap, with one of the pockets pulled inside out.
+
+"Hold that," he says, and he gives you the end of the thread. So you hold it.
+
+"It's always this pocket. She keeps an oxygen key in it, and the corner goes through." He gets the needle threaded, and takes his end back. "She thinks it's the laundry. She left them a note."
+
+${state.romance.lena
+      ? `He does four stitches before he says the rest. "I've got the doors at night. So I know which ones you go in at, Commander, and what time you come out. There isn't a report. I thought that I'd tell you there isn't."`
+      : `He does four stitches before he says the rest. "The night you sat up with her, I had the doors. I heard something, and I went for my sidearm. It was her, laughing." He pulls the thread tight. ${mira ? `"Mira told me to put it away."` : `"I put it away again. Nobody saw."`}`}
+
+"Have you ever told her?"
+
+"It's one sentence," says Elias. "I started on it after the lower ring. I've had the verb in three different places."
+
+He turns the pocket the right way out, and puts his whole fist in it, to see if it holds. Then he lifts the coat up to you by the shoulders, as if there were somebody in it.`;
+    let t = `You see the boots first. They're under the second cot in medbay, with the toes in line and the laces tucked in. It's after two in the morning, and somebody has left a lamp on.
+
+Elias Kane is in the cot. His feet stick out at the end of the blanket, in one gray sock and one blue one, and he's snoring. You'd have said that he didn't know how.
+
+Lena has the chair, and she has her bare feet up on the edge of his mattress. She's wearing her doctor's coat, and nothing that you can see under it. She's writing up somebody's blood pressure. She notices you looking, and she finishes the line.
+
+"If you wake him I'll have you arrested," says Lena, "and he'd have to do it. He's been asleep since ten."\n\n`;
+    t += {
+      self: `"It was when you were in that bed," she says. "I couldn't get him out of the room. He'd been carrying your ship about all day, and he didn't know where to put it down. I said that he could put it down there."`,
+      vent: `"It was the lower ring," she says. "Mira wouldn't eat with him, and she wouldn't eat with me. You weren't eating. He put his tray down across from mine, and said that somebody had to. He didn't say what."`,
+      cut: `"It was after the wall," she says. "He brought me the hull figure, at three in the morning. I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`
+    }[f.crisis] || `"He brought me the hull figure one night, at three in the morning," she says. "I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`;
+    if (mira) t += `\n\nShe caps her pen. "He stops outside engineering first. He does it every night. He waits there until he hears Mira drop something, and then he comes along here. I've decided that I like it."`;
+    if (hasMark("lena", "declined")) t += `\n\n"I did ask you before I asked him," says Lena. "You'll remember. I'd like us both to go on not talking about it."`;
+    return t + `
+
+She looks along the blanket at the socks.
+
+"We're not hiding. Nobody asked. He wanted to know how many months I've got, and he wanted it on paper, so I wrote it on paper. He read it. He folded it up, and put it in his boot, and then he took the boot off."
+
+Behind you the corridor goes all the way down into the dark, with a door every few meters. Nobody has tried one of the handles since ten o'clock.`;
+  },
+
   course_men: () => {
     let t = `It's a slow watch, and you read back through the log, because there isn't anything else to read.
 

@@ -227,6 +227,7 @@ registerScenes({
     get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/offshift_lena.jpg"; },
     onEnter: () => { if (!livesCast("lamp_on")) return "lives_back"; },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.lamp_on(); // SUN-SECOND-TELLING-02
       const f = state.flags;
       if (livesTaken()) {
         let t = `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
