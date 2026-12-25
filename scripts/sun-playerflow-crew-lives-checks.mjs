@@ -24,7 +24,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.adrift || []).includes(w)) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none" });
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); Object.assign(state.flags, o.flags); Object.assign(state.promises, o.promises);
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.both = "sit_let"; Object.assign(state.flags, o.flags); Object.assign(state.promises, o.promises);
     if (o.crisisPath) state.crisisPath = o.crisisPath; for (const [w, tag] of Object.entries(o.marks || {})) mark(w, tag);
     if (o.romance) state.romance[o.romance] = true; if (o.clock) state.dying.lena = "kept working until the clock ran out";
     for (const [w, cause] of Object.entries(o.dead || {})) kill(w, cause); state.scene = o.from || "act3_spine_next"; };
