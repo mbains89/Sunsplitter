@@ -204,7 +204,8 @@ registerScenes({
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
       // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
       // see it, or the stop after this rescue, and any rescue still to come, are lost.
-      return Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      const on = Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      return laterHandoff(on); // SUN-CREW-LIVES-02: what a branch still owes, which this moment may have stood in front of
     },
     text: `The watch goes on.`,
     choices: [{ text: "Go on.", next: "act3_spine_next" }]

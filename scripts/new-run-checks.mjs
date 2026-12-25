@@ -63,7 +63,13 @@ export function newRunChecks(runtime) {
     const withoutOrder = value => {
       const flags = { ...value.flags };
       for (const group of Object.values(EVENT_GROUPS)) {
-        if (String(flags[group.left]).split("-").sort().join() === Object.keys(group.entries).sort().join()) delete flags[group.left];
+        const drawn = String(flags[group.left]).split("-"), keys = Object.keys(group.entries);
+        if (group.draw) { // SUN-EARLY-EVENTS-01: some of them, always the seal, and otherwise none that last run had
+          const was = String(flags.act1_was || "").split("-");
+          if (drawn.length !== group.draw || new Set(drawn).size !== group.draw || !group.always.every(key => drawn.includes(key)) || flags.act1_drawn !== flags[group.left]
+            || !drawn.every(key => keys.includes(key) && (group.always.includes(key) || !was.includes(key)))) continue;
+          delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
+        } else if (drawn.sort().join() === keys.sort().join()) delete flags[group.left];
       }
       const marks = String(flags.course_marks).split("-"), was = String(flags.course_was || "").split("-");
       if (marks.length === COURSE_DRAW && new Set(marks).size === COURSE_DRAW && marks.every(key => COURSE_MARKS.includes(key) && !was.includes(key))) { // SUN-COURSE-MAP-01, SUN-MORE-PLACES-01

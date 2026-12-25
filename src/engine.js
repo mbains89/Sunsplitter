@@ -528,8 +528,10 @@ function beginFreshCampaign(opts) {
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
+  const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   resetRunState();
+  if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
@@ -815,7 +817,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id)))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue
+  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();

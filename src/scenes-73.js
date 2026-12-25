@@ -44,10 +44,10 @@ function leftEpilogue(who) {
   const f = state.flags;
   if (who === "tomas") return `Tomas was left on the annex. ` + ({
     logged: `The log has the time, and your name under it.`, shut: `The aft shutters are still down.`
-  }[f.left_tomas] || `You stayed at the glass until you couldn't find it.`);
+  }[f.left_tomas] || `You stayed at the glass until you couldn't find it.`) + leftLaterLine(who); // SUN-BRANCHES-LATER-01
   if (who === "jiro") return `Jiro was left in the blister. ` + (f.left_jiro === "locked"
-    ? `The ring was locked. He went on asking for four days.` : `He flew the ship from there for four more days, and it has never held a truer line.`);
-  return `Vess was left on Dawnbreak. ` + (f.left_vess === "silent" ? `She had your hull ID down among the dead.` : `Somebody had answered her, once.`);
+    ? `The ring was locked. He went on asking for four days.` : `He flew the ship from there for four more days, and it has never held a truer line.`) + leftLaterLine(who);
+  return `Vess was left on Dawnbreak. ` + (f.left_vess === "silent" ? `She had your hull ID down among the dead.` : `Somebody had answered her, once.`) + leftLaterLine(who);
 }
 
 registerScenes({
