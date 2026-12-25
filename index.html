@@ -279,6 +279,7 @@
         Choices have weight. The Future and the Living will both ask for blood.
       </p>
       <p id="title-remembers" class="ship-remembers hidden"></p>
+      <p id="title-sent" class="ship-remembers hidden" role="status"></p>
       <div class="title-actions">
         <p id="review-build-stamp" class="review-build-stamp hidden" role="status">Private review build</p>
         <button id="btn-resume" class="btn btn-primary hidden" type="button" onclick="resumeGame()">Continue</button>
@@ -527,6 +528,8 @@
       <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
       <img id="ending-card-preview" class="hidden" alt="" />
       <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
+      <p id="ship-link-chip" class="report-chip" role="status"></p>
+      <button id="btn-ship-link" class="btn" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
       <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
       <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
@@ -780,6 +783,7 @@ function acknowledgeTone() {
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
+<script src="src/ship-link.js"></script>
 <script src="src/run-log.js"></script>
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>

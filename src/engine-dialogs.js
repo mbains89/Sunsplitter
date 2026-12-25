@@ -191,6 +191,19 @@ function offerLastShip() {
     option.textContent = "The last one, over again";
     pick.appendChild(option);
   }
+  // SUN-SEND-A-SHIP-01: the ship in the link that opened the game stands on the list, and is chosen, until it's flown.
+  const sent = document.getElementById("commander-ship-sent");
+  if (sent && !sentShip && typeof sent.remove === "function") {
+    if (pick.value === "sent") pick.value = "";
+    sent.remove();
+  } else if (sentShip) {
+    const option = sent || document.createElement("option");
+    option.id = "commander-ship-sent";
+    option.value = "sent";
+    option.textContent = "The one that you were sent";
+    if (!sent) pick.appendChild(option);
+    pick.value = "sent";
+  }
 }
 // SUN-NEW-PLAYER-01: a first run is asked who you are and nothing else. The harder starts and the choice of ship come
 // once there has been a run to compare them with.
@@ -411,7 +424,8 @@ function readCommanderCreateDraft() {
     before: beforeEl && BEFORE_KEYS.includes(beforeEl.value) ? beforeEl.value : "", // SUN-COMMANDER-PAST-01
     terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
     day: shipEl && shipEl.value === "today" ? runDay() : "", // SUN-DAYS-RUN-01
-    again: !!shipEl && shipEl.value === "again" // SUN-SAME-SHIP-01
+    again: !!shipEl && shipEl.value === "again", // SUN-SAME-SHIP-01
+    ship: !!shipEl && shipEl.value === "sent" ? sentShip : null // SUN-SEND-A-SHIP-01
   };
 }
 function applyCommanderTokens(tokens) {
@@ -444,8 +458,10 @@ function commitNewRunWithCommander(opts) {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, before: opts && opts.sign === "later" ? "" : draft.before });
+  const ship = opts && opts.sign === "later" ? sentShip : draft.ship; // a first run isn't asked: it has the ship that was sent
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, ship, before: opts && opts.sign === "later" ? "" : draft.before });
   if (!started) return false;
+  if (ship) forgetSentShip();
   if (opts && opts.sign === "later") {
     state.flags.first = "unsigned";
     if (typeof persistSave === "function") persistSave({ silent: true, slot });
