@@ -90,7 +90,7 @@ registerScenes({
 
 It is a list of everything he ate.
 
-"Thirty-one kinds," he says. "The rye went first, because it looked like food. Then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I know because I read the card. I read every card before I did it. I thought that somebody ought to."\n\n`;
+"Thirty-one kinds," he says. "The rice went first. You know about the rice. Then the rye, because it looked like food, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I know because I read the card. I read every card before I did it. I thought that somebody ought to."\n\n`;
       if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "A third of the seed vault. They know how much. Nobody has asked me what it was."\n\n`;
       else if (state.flags.manifest_lie) t += `Sela reads down to the bottom of the last sheet. "The log says that these were lost in the breach," she says. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
       t += `Sela squares the four sheets against the edge of the rack.
@@ -120,7 +120,7 @@ Sela has never been asked that by a grown man. She looks at you.`;
 
 "It was in the seam of my coat," he says. "The one from the annex. I was unpicking it for patches, and there was one grain. I've gone back over it and over it, and I can't work out if I dropped it or if I hid it." He bends down until his nose is nearly in the cup. "I'd like it if I hid it."
 
-"It is the rye," says Sela. "It is the first one on the list."
+"It is the rye," says Sela. "It is the second one on the list."
 
 She has the four sheets with her, and a ruler, and a pen with the cap off.${state.flags.eaten === "torn" ? ` You told her to tear those up. She sees you remember it, and she doesn't apologize.` : ``}
 
