@@ -98,7 +98,7 @@ registerScenes({
         elias: `\n\n"The light on that takes four watts," says Elias. "It's been on the essential list since the yard. The galley wants it." He waits. "I was told to ask you, Commander. I wasn't told to like it."`,
         mira: `\n\n"The light on that takes four watts," says Mira. "The galley wants it for a second lamp. I told them that it isn't an engineering question. They said that was why they'd sent me."`
       }[who] || "";
-      t += `\n\nBehind you, in the galley, somebody gets to the end of a story, and they all go off at once.${who ? ` ${crewFirstName(who)} looks round at the noise, and then back at the number.` : ""} It's about eleven steps from here to there.`;
+      t += `\n\nBehind you, in the galley, somebody gets to the end of a story, and they all go off at once.${who ? ` ${crewFirstName(who)} looks round at the noise, and then back at the number.` : ""} It's about a dozen steps from here to there.`;
       return t;
     },
     choices: [

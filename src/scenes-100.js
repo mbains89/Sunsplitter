@@ -256,7 +256,7 @@ ${isAlive("jiro") ? `"Eleven minutes," says Jiro. "Then not again. I'm sorry. I 
           : `They walk along with it. That's all that they do. They take off their boots, and keep pace with it, in a crowd, with their faces down, right along the ship from one end to the other. At the aft bulkhead it goes up the wall, and it gets thin, and everybody puts a hand on it.` },
       { text: () => state.flags.mirror === "cut" ? "Let them. Pick it from both sides." : "Get the seed trays under it. Run.", effects: { supplies: 6 }, affinity: { amara: 4 },
         reply: () => state.flags.mirror === "cut" ? `It's twice the crop, or it looks like it. You get into the way of picking one and seeing a hand come up and take the other. Somebody has been caught saying "after you."`
-          : `You've never seen people run like it. They pass the trays along over their heads and set them down in front of it, one after another, and snatch them up again behind. It's eleven minutes. Every seed in those trays comes up, and they come up a fortnight early, and they're all facing the same way.` }
+          : `You've never seen people run like it. They pass the trays along over their heads and set them down in front of it, one after another, and snatch them up again behind. It's nine minutes. Every seed in those trays comes up, and they come up a fortnight early, and they're all facing the same way.` }
     ]
   }
 };

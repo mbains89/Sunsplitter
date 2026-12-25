@@ -98,7 +98,7 @@ She says it very pleasantly. She waits.
 
 You ask her how it's going.
 
-"Very well," says Vess. "People are pleased to see me. ${isAlive("lena") ? `I used number four on Lena, and she had to hold on to the wall.` : `People laugh. They come back later, to hear another one.`}${isAlive("elias") ? ` I said number seven to Elias. He looked at me for eleven seconds. Then he said it back.` : ``}" She does up the pocket. "On Dawnbreak I only had 'Received,' and I had to say it to myself. This is much better."
+"Very well," says Vess. "People are pleased to see me. ${isAlive("lena") ? `I used number four on Lena, and she had to hold on to the wall.` : `People laugh. They come back later, to hear another one.`}${isAlive("elias") ? ` I said number seven to Elias. He looked at me for nine seconds. Then he said it back.` : ``}" She does up the pocket. "On Dawnbreak I only had 'Received,' and I had to say it to myself. This is much better."
 
 Behind her, on the other side of the hatch glass, is Amara. She has both hands over her mouth, and there are tears running down over them. She shakes her head at you. Then she puts her palms together and begs.`,
     choices: [

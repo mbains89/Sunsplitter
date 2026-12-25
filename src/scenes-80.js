@@ -403,7 +403,7 @@ Lena is in the hatchway with her arms folded.
       { text: "\"You need your eyes, and she's the doctor. Go to clinic.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "line", refusal_end: "order" }, trust: { tomas: -4 },
         reply: [`Tomas goes to clinic. He is on time. He thanks her, and he calls her Doctor.`, { who: "lena", text: `"I've had patients spit at me," says Lena afterward. "It was friendlier."` }] },
       { text: "\"Give me the bottle. I'll do it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "line", refusal_end: "apart" }, trust: { tomas: 5 },
-        reply: [`You do it twice a day. The first time takes you eleven minutes. The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. He looks for a long time. "She draws well," he says.` }] }
+        reply: [`You do it twice a day. The first time takes you half an hour. The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. He looks for a long time. "She draws well," he says.` }] }
     ]
   },
 

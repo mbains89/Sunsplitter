@@ -72,7 +72,7 @@ registerScenes({
   // PRE: asideHandoff | WRITES: wakeup_say, or wakeup = "old", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   wakeup_box: {
     image: "images/corridor_pressure_3.jpg",
-    text: () => `Every morning at half past six, a man says GOOD MORNING, PIONEERS out of the wall on the habitation deck. He was recorded on Earth, and he was having a wonderful day. The tape's been wearing out. This morning he said it for eleven minutes, very slowly, in the voice of a dying cow.
+    text: () => `Every morning at half past six, a man says GOOD MORNING, PIONEERS out of the wall on the habitation deck. He was recorded on Earth, and he was having a wonderful day. The tape's been wearing out. This morning he said it for twenty minutes, very slowly, in the voice of a dying cow.
 
 There's a box on the wall under the speaker, with a red button on it, and a label.
 
