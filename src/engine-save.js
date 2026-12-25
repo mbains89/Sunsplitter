@@ -466,6 +466,7 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],

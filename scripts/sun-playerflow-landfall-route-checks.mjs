@@ -16,13 +16,18 @@ import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "landfall_threshold"];
+const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "landfall_threshold",
+  "winter_first", "winter_name", "winter_cold", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
   landfall_window: "images/rogue_planet.jpg",
   landfall_ground: "images/observation_reckon_2.jpg",
   landfall_night: "images/observation_bridge_alt_3.jpg",
   landfall_night_hour: "images/art_r2_empty_berths.jpg",
-  landfall_threshold: "images/abandoned_sealed.jpg"
+  landfall_threshold: "images/abandoned_sealed.jpg",
+  winter_first: "images/observation_bridge_alt_2.jpg",
+  winter_name: "images/observation_reckon_3.jpg",
+  winter_cold: "images/observation_reckon_2.jpg",
+  winter_cradle: "images/vault.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
 
@@ -52,7 +57,7 @@ function vmSetup(cast) {
 
 const rt = loadGame(ROOT);
 rt.evaluate(`(${vmSetup})(${JSON.stringify(CAST)})`);
-const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
+const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 180_000));
 
 // 1. Runs that are not landing.
 const others = run((route) => {
@@ -102,8 +107,8 @@ for (const [k, next] of Object.entries(gates)) {
 // 2, 3. Every path, for every cast of dead, and separately of never recovered. The cost-bearing paths
 // are open only in the richer start; the floor start proves there is always a way through.
 const paths = run((route, plates) => {
-  const L = globalThis.__lf, errors = [], sites = new Set(), firsts = new Set(), passes = new Set(), nights = new Set();
-  let count = 0, screens = 0;
+  const L = globalThis.__lf, errors = [], sites = new Set(), firsts = new Set(), passes = new Set(), nights = new Set(), winter = new Set();
+  let arrivals = 0, count = 0, screens = 0;
   const NAME = { lena: "Lena", mira: "Mira", jiro: "Jiro", elias: "Elias", amara: "Amara", tomas: "Tomas", sela: "Sela", vess: "Vess" };
   // The lines where an absent person may be named: a possession, and the roll of the dead.
   const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|\d+ times) and say [^.]*\./g];
@@ -111,6 +116,10 @@ const paths = run((route, plates) => {
     let t = html; for (const re of allowed) t = t.replace(re, "");
     for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);
   };
+  // SUN-FIRST-WINTER-01: one landing in forty-one plays the winter. The others go past it, as a run with nobody first out of
+  // the hatch does, before its screen is drawn: drawing it nine thousand times took longer than everything else here.
+  const winterEnter = scenes.winter_first.onEnter;
+  scenes.winter_first.onEnter = () => arrivals++ % 41 ? "ending_check" : winterEnter();
   const walk = (label, gone) => {
     const here = state.scene;
     if (here === "ending_check") {
@@ -119,6 +128,8 @@ const paths = run((route, plates) => {
       const text = L.endingText();
       if (!text.includes("The Sunsplitter is down.")) errors.push(`${label}: ending does not cite the route`);
       if (/undefined|null|\[object/.test(text)) errors.push(`${label}: broken ending text`);
+      if (state.flags.winter_cradle && !text.includes("It has been forty days.")) errors.push(`${label}: the ending forgets the winter`);
+      if (state.flags.winter_cradle) absent(text.split("It has been forty days.")[1].split("This run lost")[0].split("\n\n").slice(0, 4).join(" "), `${label}/ending, winter`, gone);
       sites.add(state.flags.landfall_site); firsts.add(state.flags.landfall_first); passes.add(state.flags.landfall_pass); nights.add(state.flags.landfall_night);
       return;
     }
@@ -140,7 +151,10 @@ const paths = run((route, plates) => {
       if (["survivors", "embryos"].some(k => c.effects && k in c.effects) || c.lean) errors.push(`${here}: an order touches the ending's gate`);
     }
     const saved = JSON.stringify(snapshotState());
-    open.forEach(c => {
+    // The winter has no costs, so each way in takes one way through it, a different one each time.
+    const ways = /^winter_/.test(here) ? [open[screens % open.length]] : open;
+    if (/^winter_/.test(here)) open.forEach(c => winter.add(c.flag[here === "winter_first" ? "winter_built" : here] + (here === "winter_cold" && c.flag.winter_cold === "built" ? " " + state.flags.winter_built : "")));
+    ways.forEach(c => {
       const save = JSON.parse(saved);
       Object.assign(state, JSON.parse(saved));
       state.flags = save.flags;
@@ -160,13 +174,16 @@ const paths = run((route, plates) => {
       walk(`${kind}:${gone.join("+") || "none"}`, gone);
     }
   }
-  return { count, screens, errors: [...new Set(errors)].slice(0, 20), sites: [...sites], firsts: [...firsts], passes: [...passes], nights: [...nights] };
+  scenes.winter_first.onEnter = winterEnter;
+  return { count, screens, errors: [...new Set(errors)].slice(0, 20), sites: [...sites], firsts: [...firsts], passes: [...passes], nights: [...nights], winter: [...winter] };
 }, ROUTE, PLATES);
 assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
 assert.deepEqual(paths.sites.sort(), ["basin", "shelf"]);
 assert.deepEqual(paths.passes.sort(), ["centre", "edge", "stores"]);
 assert.deepEqual(paths.firsts.sort(), ["dead", "lamp", "noor", "walk"]);
 assert.deepEqual(paths.nights.sort(), ["amara", "lena", "mira", "sela", "vess", "walk", "watch"]);
+
+assert.deepEqual(paths.winter.sort(), ["amara", "asked", "built garden", "built hall", "built porch", "dig", "elias", "garden", "hall", "jiro", "lena", "mira", "none", "noor", "porch", "sela", "tomas", "vess", "wait"]);
 
 // 4. Partners.
 const partners = run(() => {
@@ -207,7 +224,7 @@ assert.equal(partners.stranger, "landfall_threshold");
 const saves = run((route) => {
   const L = globalThis.__lf, out = [];
   for (const stop of route) {
-    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", landfall_pass: "edge", landfall_site: "shelf" } });
+    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday" } });
     showScene(stop);
     if (!persistSave()) { out.push([stop, "not saved"]); continue; }
     const before = JSON.stringify(state), html = L.text();

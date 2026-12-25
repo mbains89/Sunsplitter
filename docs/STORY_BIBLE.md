@@ -58,6 +58,7 @@ say that they don't.
 | Day nineteen | Jiro is cut out, if you come for him | scenes-14 |
 | Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
+| Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
 | Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
 
 **What a run is made of, in order:** wake, Rourke, Lena, Elias, the vault, the roll call, the first order, hydroponics,
@@ -225,6 +226,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.
+- Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
 
 ## 9. Rules that keep lines true
 
@@ -259,7 +261,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 The exact conditions are in `endingAhead` in `src/engine-endings.js`.
 
 Every ending has a last stretch between the order and the end. Landfall, The Yellow Circle and The Way Back have a route of
-several screens (`src/scenes-56.js`, `57`, `74` and `79`). The other five have one last scene each (`src/scenes-115.js`). Its
+several screens (`src/scenes-56.js`, `57`, `74` and `79`), and Landfall goes on for its first forty days (`src/scenes-109.js`). The other five have one last scene each (`src/scenes-115.js`). Its
 three answers cost nothing, and the ending says which was given:
 
 | Ending | The last scene |

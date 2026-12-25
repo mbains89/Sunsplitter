@@ -46,7 +46,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const q of ASK) for (const [, t] of CREW_WORDS.sela[q]) for (const said of t.match(/"[^"]*"/g)) if (/[a-z]'(t|s|re|ve|ll|d|m)\\b/i.test(said)) errors.add("Sela shortens a word: " + said);
   for (const t of words) if (/undefined|null|\\u2014/.test(t)) errors.add("broken text: " + t);
   return { errors: [...errors].slice(0, 30), never: words.filter(t => !got.has(t)), count: words.length };
-})())`));
+})())`, 110_000));
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.never, [], "an answer that nobody can get");
 console.log(`PASS sun-playerflow-crew-word: ${out.count} answers, every one can be got`);

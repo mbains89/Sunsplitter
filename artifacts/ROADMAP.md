@@ -857,6 +857,18 @@ Manraj saw a playable draft and chose "Yes, put it in".
 - **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
 - No meter and no parts to collect. Nothing says which rooms were the right ones.
 
+### The first winter, 2026-12-25 (L-074)
+
+Manraj chose "The first winter after Landfall" from three ideas for the next big thing.
+
+- **A run that lands plays on for forty days** (SUN-FIRST-WINTER-01, `src/scenes-109.js`): four short scenes between the hatch and the ending. A run that ends any other way never sees them.
+- **One building.** There is plate and gas for two doors, a garden or a room. What was built gives another way through the cold, and stands in the ending.
+- **A name.** Three of whoever is alive have each chalked a word for the place on the wall. The Commander writes one of them in the log, or none.
+- **The cold.** The top of the sky freezes, and snows on the pipe that the ship breathes through. Every answer gets everybody through. Good suits, the cinema and the big kitchen each change how.
+- **Noor.** The book that came with the vault says to begin with one. The Commander begins with her, or leaves it to the crew, or waits. She isn't born in the game.
+- **The ending changes with it:** what was built, the name, the cold and the vault, and a new last picture of the person the Commander is closest to.
+- No order there has a price, and nobody can die, so a landing can't be lost once it's made. The old Landfall text stays for saves that ended before this.
+
 ---
 
 ## 15. Wait for playtest — do not pre-slice

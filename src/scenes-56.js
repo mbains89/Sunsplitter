@@ -231,10 +231,10 @@ registerScenes({
     },
     get choices() {
       const opts = [];
-      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "ending_check", alive: "sela", flag: { landfall_first: "lamp" } });
-      opts.push({ text: "One name from the manifest. Noor.", next: "ending_check", flag: { landfall_first: "noor" } });
-      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anyone's boots.", next: "ending_check", flag: { landfall_first: "dead" } });
-      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "ending_check", flag: { landfall_first: "walk" } });
+      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" } });
+      opts.push({ text: "One name from the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" } });
+      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anyone's boots.", next: "winter_first", flag: { landfall_first: "dead" } });
+      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" } });
       return opts;
     }
   }
