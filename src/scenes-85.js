@@ -18,7 +18,7 @@
 // CANON: Elias asks for the lower ring to be vented in every run (crisis). Amara and Mira are adults, and what they have
 //   shuts nobody out: romanceOpen is not touched. Tomas holds Rourke's death against Jiro until pair_grudge_settle.
 // IMAGE: REUSE elias.jpg, corridor_variant_2.jpg, hydroponics.jpg, mira.jpg.
-//   Wanted: Elias on his knees at a bulkhead with a hazard tin and a very small brush; a drying cabinet in the growing
+//   Wanted: Elias on his knees at a bulkhead with a hazard tin and a very small brush; a warming cabinet in the growing
 //   bay with two pairs of boots outside it; a wooden spoon stuck through a fan guard.
 // ═════════════════════════════════════════════════════════════════
 
@@ -36,6 +36,11 @@ Object.assign(LIVES_BEATS, {
 function livesStripeEnding() {
   const f = state.flags, elias = isAlive("elias"), sela = isAlive("sela");
   if (!f.stripe) return "";
+  // sun_payoff, the last order about the circles, took these down as well.
+  if (f.sun_doctrine === "scrubbed" && elias && ["both", "his", "held", "again"].includes(f.stripe_end)) return {
+    both: `The door to the lower ring has a stripe across it. The circle round the stripe was scrubbed with the rest. In the right light you can still see it.`,
+    his: `The circle on the lower ring door was scrubbed with the rest. It wasn't quite round. Elias won't talk about it. Sela has asked him for another one, somewhere that nobody will look.`
+  }[f.stripe_end] || `There was a yellow circle at the end of the corridor. It was scrubbed with the rest. Every so often there's wet paint there at six in the morning. Elias says that it's maintenance.`;
   if (elias && sela) return {
     both: `The door to the lower ring has a stripe across it and a circle round the stripe. Nobody has ever opened it, and nobody walks past it quickly.`,
     steel: `There is one bare steel door on the ship. Two people touch it when they go by. They have never discussed it with each other.`,
@@ -54,9 +59,9 @@ function livesSpoonEnding() {
   const f = state.flags, amara = isAlive("amara"), mira = isAlive("mira");
   if (!f.spoon) return "";
   if (amara && mira) return {
-    quiet: `The drying cabinet in the growing bay has had thirty-one service calls. Mira logs every one. Under "cause" she has started to write "spoon".`,
+    quiet: `The warming cabinet in the growing bay has had thirty-one service calls. Mira logs every one. Under "cause" she has started to write "spoon".`,
     cough: `There is a bell on the hatch of the growing bay. Nobody admits to putting it there. Everybody rings it.`,
-    sign: `There is a sign that hangs on the drying cabinet some evenings. It says DO NOT OPEN, HOT WORK. Mira made it. She doesn't see why it's funny.`
+    sign: `There is a sign that hangs on the warming cabinet some evenings. It says DO NOT OPEN, HOT WORK. Mira made it. She doesn't see why it's funny.`
   }[f.spoon_end] || "";
   if (mira) return {
     beans: `Mira eats her lunch in the growing bay. She has never said why, and the fan runs beautifully.`,
@@ -65,6 +70,12 @@ function livesSpoonEnding() {
   }[f.spoon_end] || "";
   if (amara) return `The fan in the growing bay still has a dent in it, from a spoon. Amara won't have it changed.`;
   return "";
+}
+
+// Amara and Mira are together: half_second (src/scenes-82.js) leaves Mira alone then, and livesHas draws another story for it.
+function spoonTogether() {
+  const f = state.flags;
+  return isAlive("amara") && isAlive("mira") && (["told", "stay"].includes(f.spoon) || ["quiet", "cough", "sign"].includes(f.spoon_end));
 }
 
 // What Remains: one sentence on the person it belongs to. Text only.
@@ -200,7 +211,7 @@ Elias looks at the circle. He looks at it the way he looks at a lock.
     onEnter: () => { if (!livesCast("spoon")) return "lives_back"; },
     text: `"I would like a second opinion on a fault," says Mira.
 
-She has a list. It's the drying cabinet in the growing bay. The fan stops. Amara calls it in, Mira goes, and the fan is running again within four minutes. This has happened eleven times in sixteen days.
+She has a list. It's the warming cabinet in the growing bay. The fan stops. Amara calls it in, Mira goes, and the fan is running again within four minutes. This has happened eleven times in sixteen days.
 
 "I can't reproduce it," says Mira. "It only stops when I'm not there. I've stayed for an hour, to watch it. It ran perfectly. I've stayed for two hours."
 
@@ -229,7 +240,7 @@ There is a wooden spoon sticking out of her apron pocket. The end of it has been
   spoon_left: {
     image: "images/hydroponics.jpg",
     onEnter: () => { if (!livesCast("spoon_left") || isAlive("amara")) return "lives_back"; },
-    text: () => `There is a service call on the board, from the growing bay. The drying cabinet. The fan has stopped.
+    text: () => `There is a service call on the board, from the growing bay. The warming cabinet. The fan has stopped.
 
 It's the panel that sent it, not a person. The panel does that after an hour. You go down anyway, and Mira has got there first. She's sitting on the bench. The fan is running.
 
@@ -248,14 +259,14 @@ You tell her that she came to you for a second opinion.
     }[state.flags.spoon] || `I should have said something on the third call.`}"
 
 The fan turns. It doesn't make any noise at all.`,
-    choices: [
+    get choices() { return [
       { text: "Turn the other cup up. Sit down with her.", next: "lives_back", effects: { cohesion: 2 }, flag: { spoon_end: "beans" }, affinity: { mira: 4 },
         reply: [{ who: "mira", text: `You drink your tea among the beans. "She'd ask me something now," says Mira. You ask her if she's warm enough. "Yes," she says. She has to put the cup down. "Thank you. That was the one."` }] },
-      { text: "\"The spoon's still in that apron. Put it back in the fan.\"", next: "lives_back", effects: { cohesion: 1, integrity: -1 }, flag: { spoon_end: "spoon" }, trust: { mira: 5 },
-        reply: [{ who: "mira", text: `"That would be deliberate damage," says Mira. She goes and gets it out of the pocket. She knows just where it goes. The fan stops with a clunk that you feel in your teeth, and for the first time in days her shoulders come down.` }] },
+      { text: state.flags.spoon === "stopped" ? "\"The spoon's in my desk. Put it back in the fan.\"" : "\"The spoon's still in that apron. Put it back in the fan.\"", next: "lives_back", effects: { cohesion: 1, integrity: -1 }, flag: { spoon_end: "spoon" }, trust: { mira: 5 },
+        reply: [{ who: "mira", text: `"That would be deliberate damage," says Mira. She goes and gets it. She knows just where it goes. The fan stops with a clunk that you feel in your teeth, and for the first time in days her shoulders come down.` }] },
       { text: "\"Close the call, Mira.\"", next: "lives_back", effects: { integrity: 2 }, flag: { spoon_end: "closed" },
         reply: [{ who: "mira", text: `She closes it. She reads out what she's writing. "Cause: wear. Time on site." She looks at the clock. She has been there since four in the morning. "Four minutes," says Mira.` }] }
-    ]
+    ]; }
   },
 
   // PRE: both living, after the first rescue, neither with the Commander | WRITES: spoon_end by choice | DEATH: none
@@ -265,7 +276,7 @@ The fan turns. It doesn't make any noise at all.`,
     onEnter: () => { if (!livesCast("spoon_late")) return "lives_back"; },
     text: () => `There has been a noise complaint about the growing bay. "Rhythmic," it says. "Possibly a pump."
 
-${state.flags.spoon === "stopped" ? `You took away the spoon. It seems that they've found something else to use.\n\n` : ``}The lights are down to night level, and it's hot. The drying cabinet has been left running with its door open. Outside it are two pairs of boots. One pair has been kicked off. The other has been put side by side, with the socks folded on top.
+${state.flags.spoon === "stopped" ? `You took away the spoon. It seems that they've found something else to use.\n\n` : ``}The lights are down to night level, and it's hot. The warming cabinet has been left running with its door open. Outside it are two pairs of boots. One pair has been kicked off. The other has been put side by side, with the socks folded on top.
 
 You've come too far round the beans before you understand what you're hearing.
 

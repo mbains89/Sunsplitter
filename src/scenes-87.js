@@ -25,8 +25,8 @@
 const LIVES_WAYS = {
   lena: { mira: f => !!f.dose, amara: f => !!f.poppies && f.poppies !== "pulled" },
   tomas: { jiro: f => !!f.sill, sela: f => !!f.eaten },
-  // Told to eat, he has put the weight back on, and there is nothing in Amara's ledger to save him with.
-  elias: { vess: f => !!f.rounds, amara: f => !!f.plate && f.plate !== "ordered" },
+  // Told to eat, or eating at the table with her, he has put the weight back on, and there is nothing in Amara's ledger to save him with.
+  elias: { vess: f => !!f.rounds, amara: f => !!f.plate && f.plate !== "ordered" && f.plate_end !== "eaten" },
   mira: { jiro: () => livesPaired(), amara: f => !!f.spoon, sela: f => !!f.sunlamp && f.sunlamp !== "stopped" && !sunWhite() }
 };
 function livesOthers(who) { return ["lena", "elias", "mira", "amara", "sela", "tomas", "jiro", "vess"].filter(key => key !== who && isAlive(key)); }
@@ -79,7 +79,7 @@ function livesHandleChoice() {
   if (way === "vess") return [{ ...base, text: "Send Vess in with him, and all the bottles we've got.", reply: [
     { who: "vess", text: `"Two people, turn about," says Vess. "One holds, and one breathes. It's in Dawnbreak's manual. There's a diagram."` },
     { who: "elias", text: `"No," says Elias. He looks at the gauge, and then he looks at her. "Four paces behind me," he says.` },
-    `It takes eleven minutes and most of the locker. You hear them over the channel, counting each other in and out. When the dog goes home they come out with one mask between them. Elias logs it as two exits.`] }];
+    `It takes eleven minutes and most of the locker. You hear them over the channel, counting each other in and out. When the door drops shut they come out with one mask between them. Elias logs it as two exits.`] }];
   if (way === "amara") return [{ ...base, text: "Do the air again, with the weight in Amara's ledger.", reply: [
     { who: "amara", text: `"That feed's worked out for a man of ninety kilos," says Amara. She has the ledger under her arm. "He's seventy-eight. I've the weight of every bean he ever put back. Do your sum again."` },
     `You do it again. It comes out four minutes longer. Elias goes in and sits on the handle, breathing like a smaller man, and the gauge goes flat with fifty seconds left.`,
@@ -97,7 +97,7 @@ function livesPhaseChoice(next) {
   if (way === "amara") return [{ ...base, text: state.flags.spoon === "stopped" ? "Get the wooden spoon out of your desk." : "Send to the growing bay for the wooden spoon.", reply: [
     { who: "amara", text: `"It's wood, love," says Amara. She has run the whole way. "It won't carry a current. I'd know. I've had it in that fan often enough."` },
     { who: "mira", text: `Mira turns it over. You can see her running figures on it. "From outside the door," she says. "It'll need a longer handle."` },
-    `You lash it to a broom. At the third blow the contactor lets go, with a crack like a plate breaking, and both traces lie down flat. There's a hole burned in the bay floor, and the spoon is charcoal as far as the bowl. "I'll be wanting that back," says Amara.`] }];
+    `You lash it to a broom. At the third blow it lets go, with a crack like a plate breaking, and both traces lie down flat. There's a hole burned in the bay floor, and the spoon is charcoal as far as the bowl. "I'll be wanting that back," says Amara.`] }];
   if (way === "sela") return [{ ...base, text: "Send the load down the line to Sela's yellow lights.", reply: [
     { who: "mira", text: `"There's a line from here to the deck lights," says Mira. "It isn't on the drawings. I put it in. It's how I do the yellow." She already has her hand on it.` },
     `Every light on the ship goes yellow, and then a color you haven't got a name for. Then they burst, one after another, all the way down the corridor. In the bay, the heat stops climbing. It takes a week to put new ones in.`,
