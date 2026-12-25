@@ -89,7 +89,7 @@ for (const who of ["lena", "elias", "mira"]) out[who].forEach((r, i) => {
   expect(r.back === lethal, `${who}[${i}]: outcome returned to ${r.back}, not ${lethal}`);
   expect(r.opening.startsWith(seam), `${who}[${i}]: ${lethal} does not open on its seam: ${r.opening}`);
 });
-for (const [key, text] of [["plainClock", "The treatment-bay alarm"], ["plainOrder", "Deck 4"], ["plainBoard", "The secondary transfer loop"]]) {
+for (const [key, text] of [["plainClock", "An alarm goes off in medbay"], ["plainOrder", "Deck 4"], ["plainBoard", "The second loop in the drive"]]) {
   expect(out[key].startsWith(text), `${key} opens with a seam without a test: ${out[key]}`);
 }
 expect(out.ladder[0] === "prom_line" && out.ladder[1] === "prom_direct" && !/^act3_lethal/.test(out.ladder[2]),

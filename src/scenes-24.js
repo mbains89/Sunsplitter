@@ -19,49 +19,43 @@ act3_lethal_mira_board: {
     if (toldAgain()) return toldOtherwise("act3_lethal_mira_board"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
-    const seam = state.promises.mira === "kept" ? `"Ours" includes the next fault.\n\n`
-      : state.promises.mira === "broken" ? `Eleven percent less often is not never.\n\n` : ``;
-    let t = seam + `The secondary transfer loop loses phase during a routine load shift.
+    const seam = state.promises.mira === "kept" ? `It's all yours now, and so is the next thing that breaks.\n\n`
+      : state.promises.mira === "broken" ? `The hull fails eleven percent less often now. That isn't the same as never.\n\n` : ``;
+    let t = seam + `The second loop in the drive has got two pumps, and they've started to push against each other. You can feel it in the handrail.
 
-Two pumps begin driving against each other. The remote cutout reports OPEN. Temperature says it is lying. Every correction adds heat to the same sealed bay.`;
+There's a cutoff between them. The board says that it's OPEN. The bay's getting hotter by the minute, so it isn't, and anything you do from here only makes it hotter.`;
 
     if (state.flags.coolant === "loop") {
-      t += `\n\nThe earlier tank bought three weeks and a clean maintenance window. Both are spent. The welded contactor is a new failure on the same old line.`;
+      t += `\n\nYou gave this loop the tank, once. That bought it three weeks, and they've gone. This is something new that has broken on the same old line.`;
     } else if (state.flags.coolant === "medical") {
       t += `\n\nThe tank went to Lena, for Mira's arm. All that's left behind the loop is the sealed reserve, and that only works once.`;
     } else if (!state.flags.coolant) { // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
       t += `\n\nThere was never a tank to spare for this loop. There's only the sealed reserve, and that works once.`;
     } else {
-      t += `\n\nThe tank was split. Both systems lasted longer. Neither has enough margin now.`;
+      t += `\n\nYou split the tank, so both of them lasted longer. Neither of them has any left.`;
     }
 
-    t += `\n\nMira asks the question she trusts.
+    t += `\n\n"What's broken?" says Mira. She says it to the trace, because that's who'd know.
 
-"What's broken?"
+"The contactor has welded itself shut," she says, "and the motor that's meant to open it has stripped. ${{
+      burn: `The capacitors would have thrown it clear, and we burned the capacitors. `,
+      risk: `It carried all that load for us, for as long as it could. `
+    }[state.flags.power] || ``}Twelve minutes. Then the heat gets to the wall."
 
-She answers from the trace.
+You could let the sealed reserve into the bay, all of it at once, and that would knock the contactor open. You could cut the transfer collar off, and a piece of the drive would go with it for good. Or somebody could mend it. You'd stand at the phase board in there, and bring the two lines together by hand, with the door sealed behind you to keep the heat in.
 
-"Cross-feed contactor welded. Remote drive stripped. ${{
-      burn: `The capacitors would have thrown the contactor clear, and we burned the capacitors. `,
-      risk: `The contactor carried the cross-tie's load for as long as it could. `
-    }[state.flags.power] || ``}Twelve minutes until heat reaches the pressure envelope."
-
-The sealed reserve can flood the bay and force the contactor open. The transfer collar can be cut loose, taking a permanent piece of the drive with it. The clean repair is local: one person at the phase board until both traces lie flat, with the access door sealed against the heat.`;
-
-    t += `\n\nThe phase cannot flatten before the bay exceeds suit tolerance.`;
+It takes longer to bring them together than a suit will last.`;
 
     if (state.romance.mira && state.pursuit.mira) {
-      t += `\n\nMira removes her command key and places it in your palm.
+      t += `\n\nMira takes off her command key, and puts it in your hand.
 
-"I'm taking local. You can overrule me with coolant or with the collar. Don't confuse what was private with a veto."`;
+"I'm going in," she says. "You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto."`;
     } else {
-      t += `\n\nMira points once at the local station.
-
-"I can flatten phase before the envelope fails. No one else can. You still have to authorize local."`;
+      t += `\n\nMira points through the window at the phase board. "I can do it before the wall goes," she says. "Nobody else can. I can't send myself, though. You'd have to say it."`;
     }
     // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
-    if (hasMark("mira", "drive_first")) t += `\n\n"You told me once the ship comes first. On the board then. Still on the board. Apply it."`;
-    else if (hasMark("mira", "people_first")) t += `\n\n"You told me once the people come first. I'm a person. I'm also the repair. Both readings are on the board."`;
+    if (hasMark("mira", "drive_first")) t += `\n\n"You told me once that the ship comes first," she says. "I wrote it down. I'm only pointing out that it's written down."`;
+    else if (hasMark("mira", "people_first")) t += `\n\n"You told me once that the people come first," she says. "I'm a person. I'm also the repair. I've done that sum twice, and it comes out different."`;
     return t + livesBoardLine() + roomsWayLine("mira"); // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
@@ -89,9 +83,9 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
         requires: { integrity: { min: 18 } },
         alive: "mira",
         reply: [
-          `The collar separates on the third charge. A section of transfer hardware turns slowly beyond the observation strip, still glowing at the cut.`,
-          `The cross-feed vanishes because half the system no longer exists. The drive returns inside a smaller envelope.`,
-          { who: "mira", text: `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."` }
+          `It takes three charges. A long piece of the drive goes past the window, turning over, with the cut end still red.`,
+          `The two pumps have stopped fighting, because there's only one of them now. When the drive comes back it's quieter, and it isn't as strong.`,
+          { who: "mira", text: `Mira reads the new limit, and then she reads it again. "That's the most she'll do, from now on," she says. "I'll put it on the board. I'd sooner put that than the other thing."` }
         ]
       },
       ...livesPhaseChoice(state.romance.mira ? "mira_root_cause" : "faction_split"),
@@ -290,8 +284,8 @@ The door to the bay is too hot to open, and it goes on being too hot for longer 
       : isAlive("jiro")
       ? { who: "jiro", text: `Jiro logs it in the nav record the moment the suit feed stops. "Mira Solis. Cross-feed bay, local station. Final position."` }
       : isAlive("tomas")
-        ? { who: "tomas", text: `Tomas stands at the bay door until it is cool enough to touch. "She kept the drive turning and never once called it a kindness."` }
-        : `The drive board shows the corrected phase. Nobody signs for it.`;
+        ? { who: "tomas", text: `Tomas waits at the door of the bay until it's cool enough to touch. "She kept that drive going," he says, "and she never once told us that it was for us."` }
+        : `The board says that the two lines match. There's a box next to it for who did that. Nobody fills it in.`;
     return [
       { text: "Leave the completed trace on the board. Continue.", next, reply: [reply] }
     ];

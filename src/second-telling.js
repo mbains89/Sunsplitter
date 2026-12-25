@@ -761,7 +761,7 @@ There are three ways to shut it. The last of the good sealant would do it, from 
 
   act3_lethal_mira_board: () => {
     const f = state.flags;
-    let t = state.promises.mira === "kept" ? `"Ours" includes the next fault.\n\n` : state.promises.mira === "broken" ? `Eleven percent less often is not never.\n\n` : ``;
+    let t = state.promises.mira === "kept" ? `It's all yours now, and so is the next thing that breaks.\n\n` : state.promises.mira === "broken" ? `The hull fails eleven percent less often now. That isn't the same as never.\n\n` : ``;
     t += `First it's a shudder in the deck. Then it's a beat. Then it's in your teeth.
 
 Two pumps in the drive loop have started to push against each other, and the heat has nowhere to go. There's a switch between them. The board says that it's OPEN, and it isn't.${{
