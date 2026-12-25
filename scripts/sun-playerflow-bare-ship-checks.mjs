@@ -47,11 +47,22 @@ const out = run(`
       Object.assign(state, stats); if (go("act3_spine_next") === scene) errors.push(scene + ": twice");
     }
   }
+  // Amara's cabinet, Elias's suit, Sela's tin, a cabin that has gone already, and two people.
+  for (const [end, dead, offered] of [["kept", [], true], ["told", ["amara"], true], ["ended", [], false]]) {
+    start({ stats: { supplies: 0 }, dead, flags: { secret: "amara", secret_end: end } }); go("spine_late"); const c = scenes.stores_bare.choices;
+    if ((c.length === 4) !== offered) errors.push("the cabinet, " + end); if (dead.length && !html().includes("Amara's cabinet is still shut")) errors.push("the cabinet of the dead");
+    if (offered) { makeChoice(c[3]); cancelCinematic(); if (state.supplies !== 9 || state.flags.stores_end !== "cabinet" || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("the cabinet pays"); lines.push(bareShipEndingLine()); }
+  }
+  start({ stats: { supplies: 0 }, flags: { secret: "elias", secret_end: "told" } }); go("spine_late"); if (!html().includes("nine days for one person")) errors.push("Elias's nine days");
+  start({ stats: { supplies: 0 }, dead: ["sela"], flags: { stores: "ignore", stores_who: "sela-jiro" } }); if (!scenes.stores_bare.choices[1].reply[0].includes("fourteen sweets")) errors.push("Sela's tin");
+  start({ stats: { supplies: 0 }, flags: { hull_end: "cabin" } }); if (/Start with mine/.test(scenes.stores_bare.choices[1].text)) errors.push("a locker that is on the hull");
+  start({ stats: { supplies: 0 }, dead: ALL.slice(2) }); if (go("spine_late") !== "stores_bare" || !scenes.stores_bare.choices[2].reply[0].includes("only two people")) errors.push("two people");
+  start({ stats: { supplies: 0 } }); if (smallStores()) errors.push("the bare shelves before the bare supper"); state.flags.stores_end = "box"; if (smallStores() !== "bare") errors.push("the bare shelves after it");
   start(); if (bareShipEndingLine()) errors.push("a line for a ship that never ran out");
   const said = JSON.stringify([scenes.stores_bare, scenes.hull_spent].flatMap(s => s.choices.flatMap(c => c.reply)).filter(r => r.who === "sela"));
   return { errors, lines, said };`);
 assert.deepEqual(out.errors, []);
-assert.equal(new Set(out.lines).size, 6);
+assert.equal(new Set(out.lines).size, 7);
 assert.doesNotMatch(out.said, /\w'(t|s|m|d|ll|re|ve)\b/, "Sela shortens a word");
 
 // A wasteful player: always the button that costs the most stores, or the most hull.
@@ -75,4 +86,4 @@ const played = run(`
   return { met, wrong };`);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.met.stores_bare >= 6 && played.met.hull_spent >= 1, JSON.stringify(played.met));
-console.log(`SUN-BARE-SHIP-01 PASS — six answers, each with its line; 36 wasteful runs met the empty stores ${played.met.stores_bare} times and the bare hull ${played.met.hull_spent} times, never twice in a run.`);
+console.log(`SUN-BARE-SHIP-01 PASS — seven answers, each with its line; 36 wasteful runs met the empty stores ${played.met.stores_bare} times and the bare hull ${played.met.hull_spent} times, never twice in a run.`);
