@@ -4,7 +4,7 @@
 // the audited list is covered wherever a picture can appear, and stays covered while the next
 // picture is still loading. It is presentation only: the same seeds walk the same path to the
 // same state with it on or off, the text is identical, and it never enters the save.
-import { execFileSync } from "node:child_process";
+import { pictureTree } from "./verify/shared.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -52,7 +52,7 @@ function listChecks(errors, summary) {
     const extra = listed.filter(name => !audited.includes(name));
     errors.push(`A: NUDITY_PICTURES differs from the audited list (missing: ${missing.join(", ") || "none"}; not audited: ${extra.join(", ") || "none"})`);
   }
-  const files = readdirSync(resolve(ROOT, "images"));
+  const files = readdirSync(resolve(ROOT, "images")).filter(name => name.endsWith(".jpg")); // light/ holds copies of these same pictures (SUN-LIGHT-LOAD-01)
   for (const name of [...AUDITED, ...AUDITED_CLOTHED_BORDERLINE, ...CLOTHED_SAMPLE]) {
     if (!existsSync(resolve(ROOT, "images", name))) errors.push(`A: images/${name} is named here but does not exist`);
   }
@@ -61,7 +61,7 @@ function listChecks(errors, summary) {
   }
   if (files.length !== AUDITED_IMAGE_COUNT) errors.push(`A: images/ holds ${files.length} files, the audit covered ${AUDITED_IMAGE_COUNT}; look at the new or missing picture and classify it`);
   try {
-    const tree = execFileSync("git", ["rev-parse", "HEAD:images"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } }).trim();
+    const tree = pictureTree(ROOT);
     if (tree !== AUDITED_IMAGES_TREE) errors.push(`A: images tree is ${tree}, the audit covered ${AUDITED_IMAGES_TREE}; a picture changed, so look at it, list it or leave it off, then move the pin`);
   } catch (error) {
     errors.push(`A: images tree unavailable: ${String(error && error.message).slice(0, 120)}`);

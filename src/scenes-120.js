@@ -213,6 +213,10 @@ function roomsVoices() {
 function roomsPlanText() {
   // Back from the breaker closet, before the first repair: the drawing was described on the way there.
   if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you. There's still one heater, and one motor, and five doors.`;
+  if (state.flags.rooms_last === "closet") {
+    const frail = state.flags.rooms_frail, cold = roomsOffered().includes(frail);
+    return `You come back to the drawing. Nobody has touched it. There's still enough for one room.${cold ? `\n\nThe frost hasn't waited. There's more of it on the wall of ${ROOMS[frail].name}. It's now, or not at all.` : ``}`;
+  }
   const stop = roomsStop(), told = ROOMS_TOLD[["first", "second", "third"][stop]] || ROOMS_TOLD.third;
   let t = told[toldAgain() ? "b" : "a"]();
   const frail = state.flags.rooms_frail;
@@ -240,7 +244,8 @@ function roomsPlanChoices() {
   opts.push({ text: "None of them. Put the parts into the hull.", next: "rooms_on", effects: { integrity: 5 }, flag: settled(null), lean: { future: 1 }, affinity: { elias: 2 },
     reply: [stop === 2 ? `The hull has all of it by morning. The doors stay as they are. In a while people stop slowing down when they pass them.`
       : `The hull has it by the end of the watch. ${isAlive("elias") ? `"Sensible," says Elias. He has a look at the drawing as he goes by. He looks at it for longer than he needs to.` : `Nobody says that it isn't sensible.`}`] });
-  if (stop < 2) opts.push(...secretForkChoices());
+  // SUN-ROOMS-AGAIN-01: at the second repair too, coming back from the breaker closet does not tell it all again.
+  if (stop < 2) opts.push(...secretForkChoices().map(choice => stop === 1 ? { ...choice, flag: { ...choice.flag, rooms_last: "closet" } } : choice));
   return opts;
 }
 

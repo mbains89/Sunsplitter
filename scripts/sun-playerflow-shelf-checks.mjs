@@ -35,7 +35,7 @@ const fixed = run(`
 assert.deepEqual(fixed.errors, []);
 
 const found = {}; let ended = 0;
-for (let from = 1; from <= 270; from += 30) {
+for (let from = 1; from <= 360; from += 30) {
   const part = run(`
     const t = { found: {}, ended: 0 };
     for (let seed = ${from}; seed < ${from} + 30; seed++) {
@@ -54,7 +54,7 @@ for (let from = 1; from <= 270; from += 30) {
     return t;`, playing);
   ended += part.ended; for (const [id, n] of Object.entries(part.found)) found[id] = (found[id] || 0) + n;
 }
-assert.equal(ended, 270);
+assert.equal(ended, 360);
 const missing = fixed.ids.filter(id => !found[id]);
-assert.ok(missing.length <= 3, `keepsakes that 270 runs never left: ${missing}`);
-console.log(`PASS sun-playerflow-shelf (${fixed.ids.length} keepsakes; 270 runs left ${Object.values(found).reduce((a, b) => a + b, 0)}, never ${missing.join(", ") || "none"})`);
+assert.ok(missing.length <= 3, `keepsakes that 360 runs never left: ${missing}`);
+console.log(`PASS sun-playerflow-shelf (${fixed.ids.length} keepsakes; 360 runs left ${Object.values(found).reduce((a, b) => a + b, 0)}, never ${missing.join(", ") || "none"})`);

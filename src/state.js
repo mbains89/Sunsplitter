@@ -250,7 +250,7 @@ function eventHandoff(id) {
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
 // SUN-REBUILD-SHIP-01 (L-073), src/scenes-120.js to 123: rooms_draw (the five shut rooms this run has, joined with "-") and rooms_frail (the one
 //   that the frost takes at the second repair), both drawn at a new run and absent in an older save; rooms_was (last run's); rooms_stop ("1" |
-//   "2" | "3"; repairs settled), rooms_fixed (what was opened, joined), rooms_last (the last one opened, or "none") and rooms_gone (lost, or
+//   "2" | "3"; repairs settled), rooms_fixed (what was opened, joined), rooms_last (the last one opened, "none", or "closet": back from the breaker) and rooms_gone (lost, or
 //   "none"). One flag for each room when it's opened: room_surgery ("hers" | "taught" | "kept"), room_baths ("swim" | "reserve"), room_kitchen
 //   ("table" | "stores"), room_cinema ("fridays" | "seats"), room_lathe ("hers" | "mending"), room_suits ("names" | "ours"); the records room
 //   writes cascade_truth. Later: way_lena "surgery", way_tomas "suits", way_elias "archive" | "suits", way_mira "lathe", breath_answer and

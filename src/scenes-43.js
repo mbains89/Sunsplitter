@@ -37,10 +37,10 @@ registerScenes({
     get text() {
       if (!isAlive("amara")) return `The trays keep their own count.`;
       return state.promises.amara === "made"
-        ? `"Entered," she says, the way other people close a door gently. "Witnessed by me, and I keep that ledger in a hand nobody else reads. Don't ask after your balance. You'll know when it's called in."
+        ? `"Entered," Amara says, the way other people close a door gently. "Witnessed by me, and I keep that ledger in a hand nobody else reads. Don't ask after your balance. You'll know when it's called in."
 
 She goes back to the trays. The misters tick.`
-        : `"An honest blank, then. Better than false credit." She firms the next seedling without hurry. "Mind that you chose it."`;
+        : `"An honest blank, then. Better than false credit." Amara firms the next seedling without hurry. "Mind that you chose it."`;
     },
     choices: [ { text: "Leave her to the trays.", next: "lead_prompt" } ]
   },
@@ -113,10 +113,10 @@ She kills the display. "Notice we're alone and I'm not calling you Commander. Th
     get text() {
       if (!isAlive("lena")) return `Medical keeps its own hours.`;
       return state.promises.lena === "made"
-        ? `Something in her posture discharges, like an alarm silenced. "Good. Charted." She doesn't look at you when she says it, which tells you what looking would have.
+        ? `Something in Lena's posture discharges, like an alarm silenced. "Good. Charted." She doesn't look at you when she says it, which tells you what looking would have.
 
 "Contraindications include loving me stupidly. Read the label twice."`
-        : `"Honest. Bad medicine, but honest." Her voice goes back on duty, the visit over inside it. "For the record, the correct dose of me is: not at that price. I'd rather you'd said it. I've charted worse."`;
+        : `"Honest. Bad medicine, but honest." Lena's voice goes back on duty, the visit over inside it. "For the record, the correct dose of me is: not at that price. I'd rather you'd said it. I've charted worse."`;
     },
     choices: [ { text: "Leave her to the charts.", next: "past_leak" } ]
   },

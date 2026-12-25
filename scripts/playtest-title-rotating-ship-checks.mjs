@@ -15,7 +15,7 @@ export function playtestTitleRotatingShipChecks(runtime) {
   if (!html.includes('id="title-ship-bg"') || !html.includes('id="title-ship-image"')) {
     errors.push("title rotating-ship background markup missing");
   }
-  if (!html.includes('src="images/ship_exterior_2.jpg"')) {
+  if (!html.includes('src="images/light/ship_exterior_2.webp"')) {
     errors.push("title ship background is not the in-tree exterior plate");
   }
   if (!startCss.includes("#title-ship-image") || !startCss.includes("@keyframes title-ship-rotate")) {
