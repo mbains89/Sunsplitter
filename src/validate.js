@@ -169,7 +169,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "first", "evening", "evening_at", "evening_from", "evening_with", "evening_seen", "evening_off",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",

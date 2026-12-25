@@ -292,6 +292,9 @@ function eventHandoff(id) {
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
 // SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
 //   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
+// SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
+//   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
+//   an older save, which shows nothing. They change no outcome. src/first-night.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -333,7 +336,7 @@ function eventHandoff(id) {
 // L-054 (2026-11-05; rulings 2026-11-25 D1(a) D2(a) D5(a) D6(a) D7(a) D10), cross-run ship memory:
 //   localStorage "sunsplitter_ship_memory_v1", owned by src/ship-memory.js. Its own namespace, one
 //   per browser: { v, runs, endings, lost, plates, forks { crisis, vault, tether, lethal, final },
-//   last, prints, trail } (trail = each save slot's in-progress hard-call scene ids, keyed "1"-"3";
+//   last, prints, trail, kept, night { found, answer } } (trail = each save slot's in-progress hard-call scene ids, keyed "1"-"3";
 //   SUN-SAVED-RUNS-01). Not run state: never in `state`,
 //   snapshotState, saves or the export, and no scene or rule reads it. Not `state.memories`.
 
