@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SPINE-PLATES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-ELIAS-SPENDS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -226,7 +226,9 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 712 | SUN-CREW-LIVES-06 | **L-069.** Sixteen places where the crew stories of sets four and five disagreed with an earlier order, with each other or with who is alive, found by a second reader. Mira no longer falls asleep on Jiro in a run where she is with Amara (another story takes the slot). The club's rota only names people who were at its first meeting (`minutes_with`). The sheet stays in the cupboard if you took it off the wall. Circles that were scrubbed stay scrubbed. No new scenes. |
 | 715 | SUN-SECOND-TELLING-02 | Eight more scenes are told a second way on every other run: `act2_tether_dock`, `act2_tether_manifest`, `act3_reckoning_cut`, `lamp_on`, `act3_vault_face`, `act3_lethal_lena_clock`, `vess_offer` and `names_up`, thirty in all now. Facts, choices, prices, conditions and pictures are the same in both. Over 24 pairs of scripted runs, a second run repeats 10.4% of its words from the first (14.5% before). Call 140 in the 2026-12-25 weak-scenes decisions file. |
 | 716 | SUN-DAYS-RUN-01 | **L-065, extended.** The Commander panel offers today's ship. Everything that a new run draws then comes from the date, so everybody who starts it that day has the same events, places, crew stories, small game and secret, and two people can compare what they made of it. No connection, no streak, no score. What Remains and the ending picture say which day it was. The usual run is the default and draws by chance as before |
-| this PR | SUN-SPINE-PLATES-01 | **More of the pictures on screen.** A run comes back to the spine about fifteen times, and each time showed the same corridor. Each return now shows the next stretch of it, and a badly hurt hull shows its damage. Eight pictures already in the tree and never shown now have scenes: five crew portraits locked on 2026-08-25, Vess's two signal plates (her night radio) and the vault floor. No picture is new, changed or removed, and no words changed. |
+| 717 | SUN-SPINE-PLATES-01 | **More of the pictures on screen.** A run comes back to the spine about fifteen times, and each time showed the same corridor. Each return now shows the next stretch of it, and a badly hurt hull shows its damage. Eight pictures already in the tree and never shown now have scenes: five crew portraits locked on 2026-08-25, Vess's two signal plates (her night radio) and the vault floor. No picture is new, changed or removed, and no words changed. |
+| 718 | SUN-SAME-SHIP-01 | **L-065, extended.** The same ship can be flown again, to choose differently: from What Remains, or in the Commander panel. A new run also finds the last one wherever it was saved. Before, a player who came back later and took the empty slot that the game offers could meet the same events, places and wording again. |
+| this PR | SUN-ELIAS-SPENDS-01 | **L-066, opened up.** Elias takes command in about one random run in five. It was one in fifty, because it waited for a cohesion of 30. Now it also comes of a cohesion of 45, a threat over the file, or a trust below where he starts, and he says which. A commander who treats him well still rarely meets it. |
 
 ## Open
 
