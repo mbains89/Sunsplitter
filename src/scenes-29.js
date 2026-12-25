@@ -112,7 +112,7 @@ registerScenes({
         ? `Somebody else spent the time on the patch, and it isn't a tidy one. The private hour is still ahead of you.\n\n`
         : `Somebody else spent the time on the patch, and it isn't a tidy one. You kept the hour. A good part of it went on listening.\n\n`;
       else t += `The lockout is holding, for now. It's the kind of mend that somebody has to go back to.\n\n`;
-      t += `Nobody aboard is ever off duty. The ship keeps finding new ways to say so.`;
+      t += `Nobody aboard is ever off duty.`;
       return t;
     },
     get choices() {

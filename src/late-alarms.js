@@ -59,12 +59,12 @@ function eliasInsideChoices() {
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "elias", reply: [
         { who: "elias", text: `"There's going to be a bang," you say. "Hold on to something." "I am," says Elias.` },
         `The brace goes. The whole outside of the frame turns away into the dark, and the wall drops into its groove as though it had only been waiting to be asked. The gauge goes flat. The hull starts to make a noise that you've never heard before.`,
-        { who: "elias", text: `When the door opens his hands are still curled up. He can't get them straight. "That was a lot of ship," he says.` }] },
+        { who: "elias", text: `When the door opens his hands are still curled up. He can't get them straight.` }] },
     ...(alarmTrusts("elias") ? [{ text: "\"That's an order, Elias. Come out.\" Lose the corridor.", flag: { alarm_elias: "out" }, next,
       effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "elias", trust: { elias: 4 }, reply: [
         { who: "elias", text: `"There are blankets in that corridor," says Elias. "Most of the spare lamps." You say that you know what's in it. There's a silence. "Copy," he says.` },
         `He's through the door in four seconds. The wind comes with him. It takes the blankets, and a boot, and somebody's mug, and the two of you go up the ladder with it pulling at your legs, and lean on the hatch until it shuts.`,
-        { who: "elias", text: `Elias sits down on the deck. It's some time before he has the breath for it. "I'd got comfortable," he says.` }] }] : []),
+        { who: "elias", text: `Elias sits down on the deck. It's some time before he gets his breath.` }] }] : []),
     // SUN-REBUILD-SHIP-01: the handle in the old drawings, from this side.
     ...(roomsWay("elias") === "archive" ? [{ text: "Get out the drawings of the ship as she was built.", flag: { way_elias: "archive" }, next,
       effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, alive: "elias", reply: [
@@ -139,7 +139,7 @@ function miraLeftOneOutChoices() {
     { text: "The second one. Cut the collar.", flag: { said_mira: "collar" }, next,
       effects: { integrity: -8 }, requires: { integrity: { min: 18 } }, alive: "mira", reply: [
         `The collar goes on the third charge. A piece of the drive as long as a bus turns over slowly outside the window, with one end of it still glowing.`,
-        { who: "mira", text: `The knocking has stopped. Mira watches the piece until it's too small to see. "I'd only just painted that," she says.` }] },
+        { who: "mira", text: `The knocking has stopped. Mira watches the piece until it's too small to see.` }] },
     ...(alarmTrusts("mira") ? [{ text: "Go in with her. Two at the board, and half the time.", flag: { alarm_mira: "both" }, next: "faction_split",
       effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "mira", affinity: { mira: 4 }, trust: { mira: 4 }, reply: [
         { who: "mira", text: `"You don't know how," says Mira. You say that you can hold a thing where you're told to. She thinks about it. "That's most of it," she says.` },

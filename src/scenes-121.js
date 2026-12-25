@@ -69,10 +69,10 @@ Sela is standing with her nose almost against the painted sand. "They have not p
     get choices() { return [
       { text: "When it's full, let them swim.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_baths: "swim" }, affinity: { amara: 3, lena: 2 }, lean: { living: 1 },
         reply: [`Nobody has got anything to swim in. It takes them about four minutes to stop minding.`,
-          { who: "elias", text: `Elias does forty lengths, in a dead straight line, without a splash. Then he gets out, and folds his arms, and says that the deep end's secure.` }] },
+          { who: "elias", text: `Elias does forty lengths, in a dead straight line, without a splash. Then he gets out, and folds his arms, and stands looking at it. Then he gets back in.` }] },
       { text: "That's the reserve. Put a cover on it, and a lock on the door.", next: "rooms_on", effects: { supplies: 8, cohesion: -1 }, flag: { room_baths: "reserve" }, trust: { elias: 4 }, lean: { future: 1 },
         reply: isAlive("elias")
-          ? [{ who: "elias", text: `Elias hangs the lock himself. Then he puts the key on a hook next to it, where anybody could reach. "It's so they know that they're not supposed to," he says.` }]
+          ? [{ who: "elias", text: `Elias hangs the lock himself. Then he puts the key on a hook next to it, where anybody could reach.` }]
           : [`The lock goes on, and the key goes on a hook beside it. Everybody knows where the key is. Nobody has touched it, and every morning it's hanging the other way round.`] }
     ]; }
   },
@@ -98,7 +98,7 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
         reply: [`The first night, you sit down at one end, and they all sit down at the other. There are nineteen meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you, and sits. Then there's another one. It takes about ten minutes, and nobody ever says a word about it.`] },
       { text: "Bake for the stores, until the flour's gone.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
         reply: [`The ovens take a night to get hot, and the flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
-          { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one, and she's looking at the place where she bit it. "I'd expect them to."` }] }
+          { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one. She wraps up the other half, and puts it in her good pocket.` }] }
     ]; }
   },
 
@@ -195,7 +195,7 @@ It's full of dates. There are boarding windows in it, and lists of who mattered,
     },
     get choices() { return [
       { text: "Put it back in the box. Nobody's ready to read that.", next: "records_changeorders", effects: { cohesion: 2, integrity: 2 }, flag: { cascade_truth: "sealed" }, lean: { future: 2 }, affinity: { elias: 5 },
-        reply: [`You put it back, and you put the box back, and you push the cabinet up against it. ${isAlive("elias") ? `Elias helps you to push. "I'll say that it's drains," he says.` : `It's a good heavy cabinet. You can hear the box in there all the way back to the bridge.`}`] },
+        reply: [`You put it back, and you put the box back, and you push the cabinet up against it. ${isAlive("elias") ? `Elias helps you to push. He doesn't ask what he's to say if anybody wants to know.` : `It's a good heavy cabinet. You can hear the box in there all the way back to the bridge.`}`] },
       { text: "Tell the officers, with the door shut.", next: "records_changeorders", effects: { cohesion: -2 }, flag: { cascade_truth: "senior" }, lean: { living: 1 }, affinity: { lena: 4, jiro: 3 },
         reply: [`You read it out to them, and it takes eleven minutes.`, { who: "lena", text: `"I signed eighty death certificates in the week before we left," says Lena. "I put 'unforeseen.'" She holds out her hand for the page. She'd like to see the date again.` }] },
       { text: "Pin it up by the galley door, all of it.", next: "records_changeorders", effects: { cohesion: -7 }, flag: { cascade_truth: "open" }, lean: { living: 3 }, affinity: { tomas: 6, amara: 3, elias: -4 }, trust: { elias: -5, tomas: 6 },
