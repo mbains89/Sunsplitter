@@ -607,7 +607,7 @@ export function commanderIdentityChecks(runtime) {
 
   const cases = [
     ["Amara afterglow", fixture.amaraAfterglow, "men make speeches", "you're meant to make a speech"],
-    ["Lena promise", fixture.lenaPromise, "kind of man who reaches", "you reach for the scalpel that saves what you love"],
+    ["Lena promise", fixture.lenaPromise, "kind of man who reaches", "one of the numbers is somebody you like"],
     ["Tomas manifest", fixture.tomasManifest, "asking the man who shares my books", "asking the one who shares my books"],
     ["Tomas declined", fixture.tomasDeclined, "difference between a man who won't answer and a man who hasn't yet", "difference between refusing an answer and not having one yet"],
     ["Debt notice", fixture.debtNotice, "commander who has already rationed his attention", "You're getting exactly what you're owed"]

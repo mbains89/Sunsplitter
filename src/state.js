@@ -1590,7 +1590,7 @@ function crewEpilogues() {
     if (dead("jiro")) p = `${gone("jiro")} His final position is logged.`;
     else p = `Jiro saw the run end with the ship where he said it was, inside his bar.`;
     if (f.burn_unverified) p += ` There is a burn in the ship's history he never got to verify; it lives in the error bars.`;
-    if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He had shown you the dead database he argued with and won by default.` : ` He showed you the dead database he argues with and wins by default.`;
+    if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He used to argue with a dead star catalog, and win.` : ` He still argues with a dead star catalog, and still wins.`;
     if (f.pair_burn === "width") p += ` The reckoning burn is logged as his width, nothing under it.`;
     if (f.pair_fix === "fix") p += ` The tracker board carries his fix alone.`;
     if (f.jiro_gap === "marked") p += ` One fix in his log is marked "estimated," in his own hand.`;

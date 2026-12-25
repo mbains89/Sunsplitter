@@ -186,9 +186,9 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The air loop steadies. The cost is already on the boards.\n\n`;
-      if (state.flags.breath_word === "given" && isAlive("tomas")) t += `Tomas's public word held. The rumor has less room to grow.\n\n`;
-      else if (state.flags.breath_word === "given") t += `The public word held. The rumor has less room to grow.\n\n`;
+      let t = `The air is clean. You notice it when you wake up, and you haven't got a headache.\n\n`;
+      if (state.flags.breath_word === "given" && isAlive("tomas")) t += `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
+      else if (state.flags.breath_word === "given") t += `You said it out loud, and it has held. Nobody talks about who came aboard last.\n\n`;
       else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on

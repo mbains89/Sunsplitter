@@ -9,13 +9,13 @@ registerScenes({
       if (!isAlive("amara") || state.promises.amara) return "lead_prompt";
     },
     get text() {
-      let t = `Amara has the misters down to a whisper and is counting seedlings the way other people count exits.
+      let t = `Amara has the misters turned right down, and she's counting seedlings under her breath. She holds up a finger until she gets to the end of the row.
 
-"Every vent on this ship opens outward," she says, not looking up. "That's the design. Air, heat, spores, people. The ship doesn't distinguish. It isn't cruel. It just keeps one kind of book." She pots on a seedling, firms the medium with two fingers. "I keep the other kind."`;
+"Sixty-one," she says. "Do you know what I've never liked about this ship, love? Every vent on it opens outward. It doesn't mind what's on the inside. Bad air, or heat, or greenfly, or you and me. It's all the one lever." She pots a seedling on, and firms it in with two fingers. "The ship keeps a book, and there's only the one column in it. I keep another."`;
       if (state.flags.amara_vent_delayed) {
-        t += `\n\n"You bought the roots a watch once and put your name on it out loud. That's the only entry on your page that's in credit."`;
+        t += `\n\n"You gave my roots a bit of time once, and you said so out loud, with your own name on it," she says. "I've that written down. It's the only thing on your page that's in credit."`;
       }
-      t += `\n\n"I'm not asking you for anything, love. I'm telling you which book you write in."`;
+      t += `\n\n"I'm not asking you for anything," says Amara. "I'm only telling you that it gets written down."`;
       return t;
     },
     choices: [
@@ -37,10 +37,12 @@ registerScenes({
     get text() {
       if (!isAlive("amara")) return `The trays keep their own count.`;
       return state.promises.amara === "made"
-        ? `"Entered," Amara says, the way other people close a door gently. "Witnessed by me, and I keep that ledger in a hand nobody else reads. Don't ask after your balance. You'll know when it's called in."
+        ? `"Right so," says Amara. She wipes her hands. She gets a small book out of her apron, and writes in it, with the date. She lets you see that she's writing it, and she doesn't let you see the rest of the page.
 
-She goes back to the trays. The misters tick.`
-        : `"An honest blank, then. Better than false credit." Amara firms the next seedling without hurry. "Mind that you chose it."`;
+"Don't be asking me what it comes to," she says. "You'll know when I call it in."
+
+She goes back to the trays. The next row has fifty-eight.`
+        : `"Well, I'd sooner have a gap than a lie," says Amara. She gets a small book out of her apron, and leaves one line of it empty, and shows you. "That's you, love. Mind that you chose it."`;
     },
     choices: [ { text: "Leave her to the trays.", next: "lead_prompt" } ]
   },
@@ -89,11 +91,13 @@ She settles back against you. Neither of you performs sleep.`
     onEnter: () => {
       if (!isAlive("lena") || state.promises.lena) return "past_leak";
     },
-    text: () => `Lena doesn't dismiss you with the diagnosis. She pulls the med-loop schematic instead, one sustained line highlighted like a vein.
+    text: () => `Lena takes you back to medbay, because there's something on the wall that she wants you to see. It's a clear tube, about as thick as a finger. It goes from a pump to a bed.
 
-"Teaching moment. This is the only line that can hold a crashing patient longer than an hour. Singular. The ship was built with four."
+"That's the med-loop," she says. "When somebody's going, and nothing else will hold them for longer than an hour, that will. The ship was built with four. This is the one that still works." She taps it, and a bubble goes along. "It does one person. People always think that I could put a join in it."
 
-She kills the display. "Notice we're alone and I'm not calling you Commander. That's the dosage information for what comes next. Someday I crash with somebody else on that line. And you reach for the scalpel that saves what you love. I've watched you do the math with your face."`,
+She turns off the light over the bed. She hasn't called you Commander since the blister.
+
+"One day somebody's going to be on that, and I'm going to fall over," says Lena. "You'll be standing about where you are now. I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and you'd give it to me."`,
     choices: [
       { text: `"I will never kill one of them to keep you."`,
         flag: { prom_lena: true },
@@ -113,10 +117,10 @@ She kills the display. "Notice we're alone and I'm not calling you Commander. Th
     get text() {
       if (!isAlive("lena")) return `Medical keeps its own hours.`;
       return state.promises.lena === "made"
-        ? `Something in Lena's posture discharges, like an alarm silenced. "Good. Charted." She doesn't look at you when she says it, which tells you what looking would have.
+        ? `"Good," says Lena. She writes it down. You watch her look for the right box on the chart, and there isn't one, so she puts it under ALLERGIES.
 
-"Contraindications include loving me stupidly. Read the label twice."`
-        : `"Honest. Bad medicine, but honest." Lena's voice goes back on duty, the visit over inside it. "For the record, the correct dose of me is: not at that price. I'd rather you'd said it. I've charted worse."`;
+She keeps her back to you for rather longer than it takes to write. "You'll want to break that," she says. "You'll have a very good reason. Go and be the Commander somewhere."`
+        : `"That's honest," says Lena. "It's bad medicine, but it's honest." She puts the light on again. "Then I'll tell you what I'd want, and you can forget it until you need it. Not at that price. There. Now nobody can say that I didn't say."`;
     },
     choices: [ { text: "Leave her to the charts.", next: "past_leak" } ]
   },

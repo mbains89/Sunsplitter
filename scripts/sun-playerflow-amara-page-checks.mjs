@@ -88,7 +88,7 @@ assert.notEqual(out.notPartner.scene, "amara_page", "non-partner rendered the pa
 assert.notEqual(out.sharedOnly.scene, "amara_page", "shared-bay-only run rendered the page");
 assert.notEqual(out.replyWithoutAnswer.scene, "amara_page_reply", "reply rendered without an answer");
 assert.equal(out.vent.debt.scene, "prom_vent", "prom_vent did not render");
-assert.ok(out.vent.debt.text.includes("Don't mix the books") && !out.vent.partnerOnly.text.includes("Don't mix the books") && !out.vent.other.text.includes("Don't mix the books"), "prom_vent debt line gated wrong");
+assert.ok(out.vent.debt.text.includes("That was roots, love") && !out.vent.partnerOnly.text.includes("That was roots, love") && !out.vent.other.text.includes("That was roots, love"), "prom_vent debt line gated wrong");
 assert.deepEqual(out.vent.debt.choices, out.vent.other.choices, "prom_vent choices changed");
 assert.ok(out.garden.debt.includes("roots paying it back") && out.garden.partnerOnly.includes("Stand there breathing") && !out.garden.other.includes("love"), "breath_garden partner lines gated wrong");
 assert.ok(out.footer.open.includes("left it open") && out.footer.closed.includes("Closed, not forgiven") && out.footer.hers.includes("showed you hers"), "footer: answer not cited");
