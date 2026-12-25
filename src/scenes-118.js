@@ -15,7 +15,7 @@
 //   dead. It took the silence for a yes, and it put the order on station command's form, because it isn't allowed to give an
 //   order to a person. With the door shut, it left. It never meant to leave anybody. Nothing here says what caused the
 //   cascade, who had the burn worked out in June, or why the schedule was brought forward.
-// IMAGE: REUSE images/corridor_variant_3.jpg (people-free). Wanted: a small panel beside a round hatch, one square of it lit.
+// IMAGE: REUSE images/aftermath_seal_holds.jpg while Elias lives, images/corridor_variant_3.jpg (people-free) after. Wanted: a small panel beside a round hatch, one square of it lit.
 // ═════════════════════════════════════════════════════════════════
 
 Object.assign(LIVES_BEATS, {
@@ -54,9 +54,9 @@ function replyEndingLine() {
 registerScenes({
 
   // PRE: before spine_late or faction_split, after the late crisis | WRITES: order_by by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/aftermath_seal_holds.jpg (Elias beside the shut hatch), or images/corridor_variant_3.jpg (people-free)
   reply_ready: {
-    image: "images/corridor_variant_3.jpg",
+    get image() { return isAlive("elias") ? "images/aftermath_seal_holds.jpg" : "images/corridor_variant_3.jpg"; },
     get text() {
       if (!isAlive("elias")) return `${toldAgain() ? `EXCUSE ME, says the wall. I HAVE A REPLY FOR E. KANE. IS HE THERE?\n\nIt's the panel by the hatch where Tube 3 used to be, the one for reporting faults.`
         : `There's a light on, by the hatch where Tube 3 used to be. It's the panel for reporting faults. It has a reply for E. KANE, it says, and it'll wait.`}

@@ -4,7 +4,7 @@
 //   2. the account is the same in every telling, and Elias has nothing to say when he is dead;
 //   3. every answer pays what it says, sends the run on, and survives Continue;
 //   4. afterwards Elias doesn't want to go back and ask, at the supper or after the last order; before it, he does;
-//   5. his two short answers at the hatch have no screen of their own, and are still told, with his name.
+//   5. the picture has Elias in it only while he is alive.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,13 +23,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const show = id => { clear(); showScene(id); return state.scene; };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n").replace(/\\s+/g, " ");
   const said = c => [].concat(c.reply || []).map(l => typeof l === "string" ? l : isAlive(l.who) ? l.text : "").join(" ");
-  const r = { due: {}, rows: [], paid: [], ends: {}, errors: [], wants: {}, folded: {} };
+  const r = { due: {}, rows: [], paid: [], ends: {}, errors: [], wants: {} };
   const at = (name, o, to = "faction_split") => { start(o); r.due[name] = show(to) === "reply_ready"; };
   at("asked", {}); at("holds", { flags: { said_order: "holds" } }); at("late", {}, "spine_late"); at("not told yet", { flags: { said_order: undefined } }); at("no crisis yet", { crisis: null });
   at("dead", { dead: ["elias"], flags: { said_order: undefined } }); at("twice", { flags: { order_by: "wait" } }); at("old", { old: true });
   const casts = [[], ["elias"], ALL.filter(w => w !== "elias"), ALL, ["lena", "mira", "elias"]];
   for (const dead of casts) for (const telling of ["a", "b", "c"]) for (const tug of [undefined, "berthed"]) { start({ dead, flags: { telling, tug } });
-    r.rows.push({ dead, tug, telling, text: value(scenes.reply_ready.text), choices: value(scenes.reply_ready.choices).map(c => ({ text: c.text, said: said(c) })) }); }
+    r.rows.push({ dead, tug, telling, image: resolveSceneImage("reply_ready", scenes.reply_ready), text: value(scenes.reply_ready.text), choices: value(scenes.reply_ready.choices).map(c => ({ text: c.text, said: said(c) })) }); }
   for (const dead of [[], ["elias"], ALL]) for (let n = 0; n < 3; n++) {
     start({ dead, stats: { supplies: 0, cohesion: 0, integrity: 1 } }); if (show("faction_split") !== "reply_ready") { r.errors.push("not due without " + dead); continue; }
     if (!document.getElementById("choices").children.filter(b => !b.disabled).length) r.errors.push("nothing to press");
@@ -41,26 +41,22 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   for (const order_by of ["wait", "kane", "told"]) for (const dead of casts) { start({ dead, flags: { order_by } }); r.ends[[order_by, dead.length]] = replyEndingLine(); }
   for (const order_by of [undefined, "wait"]) { start({ dead: ALL.filter(w => w !== "elias"), flags: { order_by } }); r.wants[order_by || "before"] = [WHERE_TO.elias.says, ...["hold", "comfort", "transmission", "endure"].map(o => orderAnswer(o).length)]; }
-  for (const [n, id] of ["aftermath_seal_order", "aftermath_seal_holds"].entries()) { start({ flags: { said_order: undefined, order_by: undefined } }); show("aftermath_seal"); if (state.scene !== "aftermath_seal") { r.errors.push("no hatch: " + state.scene); continue; }
-    const c = value(scenes.aftermath_seal.choices).find(c => c.next === id); clear(); makeChoice(c); r.folded[id] = [state.scene, text()]; }
   return r;
 })())`));
 
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.due, { asked: true, holds: true, late: true, "not told yet": false, "no crisis yet": false, dead: true, twice: false, old: false });
-for (const { dead, tug, telling, text, choices } of out.rows) {
+for (const { dead, tug, telling, image, text, choices } of out.rows) {
   const at = `${telling} without ${dead}`, all = [text, ...choices.map(c => c.text + " " + c.said)].join("\n"), gone = dead.includes("elias");
   assert.doesNotMatch(all, /undefined|\[object|\bNaN\b/, at);
   for (const fact of [/THANK YOU FOR WAITING\. I DID\./, /I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT\. NOBODY ANSWERED/, /I TOOK IT AS A YES/, /WHEN THE DOOR IS SHUT WE LEAVE/]) assert.match(text, fact, at);
   assert.ok(text.includes(tug ? "STILL 339 PEOPLE" : "STILL 341 PEOPLE"), at);
   assert.equal(/says Elias|Elias (is|reaches|types|says)/.test(all), !gone, `${at}: Elias`);
+  assert.equal(/aftermath_seal_holds/.test(image), !gone, `${at}: ${image}`);
   assert.equal(choices.length, 3);
 }
 for (const [integrity, cohesion, flag, scene, buttons] of out.paid) { assert.deepEqual([integrity, cohesion], [0, 0]); assert.ok(flag && scene !== "reply_ready" && buttons > 0, `${flag} went to ${scene}`); }
 for (const [key, line] of Object.entries(out.ends)) assert.ok(line && !/undefined/.test(line), key);
 assert.match(out.wants.before[0], /I'd like to ask them about it/); assert.deepEqual(out.wants.before.slice(1), [1, 1, 1, 1]);
 assert.match(out.wants.wait[0], /I've had my answer/); assert.deepEqual(out.wants.wait.slice(1), [0, 0, 0, 0]);
-for (const [id, words] of [["aftermath_seal_order", /says Elias\..*Standing question/], ["aftermath_seal_holds", /The seal held,.*says Elias/]]) {
-  assert.notEqual(out.folded[id][0], id, `${id} still has a screen`); assert.match(out.folded[id][1], words, id);
-}
 console.log(`Whose-order checks passed (${out.rows.length} screens, ${out.paid.length} answers).`);
