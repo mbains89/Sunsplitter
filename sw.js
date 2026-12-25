@@ -37,8 +37,14 @@ let keeping = null;
 async function keepCopy(urls) {
   const wanted = [...new Set(urls)].filter(url => new URL(url).origin === self.location.origin);
   if (!wanted.length) return false;
-  const answers = await Promise.all(wanted.map(async url => [url, await fetch(url, { cache: "force-cache" })]));
+  // The files are the ones that this page has just been given. The page itself is asked for again: opened under another address
+  // (index.html, or with a ? on the end), the browser can still hold an older one here. It has to want the same files.
+  const home = new URL("./", self.location).href;
+  const answers = await Promise.all(wanted.map(async url => [url, await fetch(url, { cache: url === home ? "no-cache" : "force-cache" })]));
   if (answers.some(([, answer]) => !answer.ok)) return false;
+  const page = answers.find(([url]) => url === home);
+  const asks = page ? [...(await page[1].clone().text()).matchAll(/ (?:src|href)="((?:src|css)\/[^"]+)"/g)].map(match => new URL(match[1], home).href) : [];
+  if (asks.some(url => !wanted.includes(url))) return false;
   const [last] = await copies(), old = last && await caches.open(last);
   if (old && (await old.keys()).length === wanted.length + 1) {
     const same = await Promise.all(answers.map(async ([url, answer]) => { const mark = stamp(answer); return mark && mark === stamp(await old.match(url)); }));

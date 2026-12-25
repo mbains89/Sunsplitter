@@ -70,6 +70,9 @@ network = "off"; assert.equal(await page("p6"), "page 1");
 network = "ok"; await new Promise(done => setTimeout(done, 5)); assert.equal(await keep(FILES), true); assert.equal(cores().length, 1); assert.notEqual(cores()[0], first);
 network = "off"; assert.equal(await page("p7"), "page 2"); assert.equal(await ask("src/a.js", { client: "p7" }), "src/a.js 2");
 
+// The page that comes back wants a file that isn't in the list: a new version went up in between, and half of each is no copy.
+network = "ok"; const now = cores()[0]; site[SITE] = `page 3 <script src="src/new.js"></script>`; assert.equal(await keep(FILES), false); assert.deepEqual(cores(), [now]);
+
 asked = [];
 assert.equal(await ask("https://elsewhere.test/a.js"), "left alone"); assert.equal(await ask("src/a.js", { method: "POST" }), "left alone"); assert.equal(await ask("notes.txt"), "left alone");
 assert.deepEqual(asked, []);
