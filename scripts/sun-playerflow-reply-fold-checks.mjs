@@ -27,6 +27,7 @@ const RETIRED = {
   act3_lethal_elias_brace: "act3_lethal_mira_board", act3_lethal_mira_collar: "faction_split|mira_root_cause",
   // SUN-DIET-MEMORY-FOLD-01 (C04): the memory pass-through's text is final_choice's first-arrival preamble.
   ship_memory_payoff: "final_choice",
+  pair_triage_after: "act3_reckoning_pattern", pair_seal_after: "act3_spine_next", pair_burn_after: "act3_spine_next", pair_fix_after: "act3_spine_next", // SUN-OPEN-PATHS-01; the folds are pinned in crew-friction
   vess_cost: "vess_signal" // SUN-DIET-VESS-MERGE-01: merged, not folded; the exit is the merged screen itself
 };
 const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });";
@@ -64,7 +65,7 @@ const FOLDS = [
   ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Cut the transfer collar", "mira_root_cause",
     [`The collar separates on the third charge. A section of transfer hardware turns slowly beyond the observation strip, still glowing at the cut.`, `The cross-feed vanishes because half the system no longer exists. The drive returns inside a smaller envelope.`, `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."`], {}],
   // Not a partner: faction_split's entry routes on (here to the open crisis); the reply rides the redirect.
-  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Cut the transfer collar", "breath_onset",
+  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Cut the transfer collar", "act3_crisis_declare",
     [`The collar separates on the third charge. A section of transfer hardware turns slowly beyond the observation strip, still glowing at the cut.`, `The cross-feed vanishes because half the system no longer exists. The drive returns inside a smaller envelope.`, `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."`], {}]
 ];
 

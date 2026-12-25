@@ -85,7 +85,7 @@ You could just go round the barrier. There's nothing but space on both sides of 
     },
     choices: [
       { text: "The red door. Everybody brings one thing.", next: "customs_table" },
-      { text: "The green door. Take the lamps off the barrier on the way out.", next: "course_back", effects: { integrity: 3, supplies: 1 }, flag: { customs: "passed" },
+      { text: "The green door. Take the lamps off the barrier on the way out.", next: "course_back", effects: { integrity: 2, supplies: 1 }, flag: { customs: "passed" },
         reply: [`TH NK YOU FOR YOUR HON STY, says the sign, as you go by with the barrier under one arm. It's a good solid barrier. You keep your eyes in front of you until you're well away.`] }
     ]
   },

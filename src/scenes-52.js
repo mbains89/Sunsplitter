@@ -117,41 +117,24 @@ registerScenes({
       t += `Neither of them looks at you. The pen is capped. The count is open.`;
       return t;
     },
-    choices: [
-      { text: "The chart stands. That line is for prognoses.", next: "pair_triage_after", flag: { pair_triage: "chart" }, affinity: { lena: 2, tomas: -1 } },
-      { text: "Count him. Names go on the list, the dead included.", next: "pair_triage_after", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 } },
-      { text: "Leave them both their lists.", next: "pair_triage_after", flag: { pair_triage: "open" } }
-    ]
-  },
-
-  // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-  // SCENE_ID: pair_triage_after          TICKET: SUN-CREW-FRICTION-01
-  // PRE: Lena and Tomas living; flags.pair_triage set by pair_triage_chart.
-  // WRITES: one memory keyed on the answer (dedupes). No flag or resource change.
-  // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects when either is dead or no answer exists.
-  // IMAGE: REUSE images/corridor_pressure_2.jpg, as above.
-  // ═════════════════════════════════════════════════════════════════
-  pair_triage_after: {
-    image: "images/corridor_pressure_2.jpg",
-    onEnter: () => {
-      if (!isAlive("lena") || !isAlive("tomas") || !state.flags.pair_triage) return "act3_reckoning_pattern";
-      const a = state.flags.pair_triage;
-      remember(a === "chart" ? "ruled Rourke a prognosis, not a name, with Tomas at the hatch"
-        : a === "count" ? "put Rourke in Tomas's count by name, in Lena's margin"
-        : "left Lena's chart and Tomas's count to disagree about Rourke");
-    },
-    get text() {
-      if (!isAlive("lena") || !isAlive("tomas")) return `The medbay hatch is shut. The boards keep working.`;
-      const a = state.flags.pair_triage;
-      if (a === "chart") {
-        return `Tomas straightens up off the frame carefully, the way a man straightens who has been half-blind for a while. "Then the count's mine," he says. "I'll keep it where it doesn't need a line on her board." He uses the rank on the way down the corridor.${state.flags.tomas_scapegoated ? "" : " At the manifest it was your name."}\n\nLena turns the board face up and does not amend it. "Prognosis stands," she says, to the board. "It did before he came out."`;
-      }
-      if (a === "count") {
-        return `Lena writes it. Not on the line; beside it, in the margin where she keeps the things that are true and not medical. A name, the cause, nothing softer. "That's a margin note," she says. "It doesn't change the prognosis. Nothing does."\n\nTomas reads it upside down through the hatch and nods once, the way he nods at a tray that came up full. "That's the count," he says. "${state.dead.length > 1 ? "It was never only him" : "It isn't a long one yet"}. ${state.flags.tomas_scapegoated ? `Thank you, Commander." The rank, still. The thanks is new.` : `Thank you." He uses your name for it, the way he did at the manifest.`}`;
-      }
-      return `Nobody rules. Tomas takes the count with him when he goes, and uses the rank at the bend in the corridor.${state.flags.tomas_scapegoated ? "" : " At the manifest it was your name."} Lena turns the board face up and leaves the line as it was.\n\n"It'll come up again," she says. "It presents that way."`;
-    },
-    choices: [ { text: "Back to the work.", next: "act3_reckoning_pattern" } ]
+    // SUN-OPEN-PATHS-01 (L-057): the answer is the reply; its own screen, which had one button, is retired.
+    get choices() {
+      const own = !state.flags.tomas_scapegoated;
+      return [
+        { text: "The chart stands. That line is for prognoses.", next: "act3_reckoning_pattern", flag: { pair_triage: "chart" }, affinity: { lena: 2, tomas: -1 },
+          remember: "ruled Rourke a prognosis, not a name, with Tomas at the hatch",
+          reply: [`Tomas straightens up off the frame carefully, the way a man straightens who has been half-blind for a while. "Then the count's mine," he says. "I'll keep it where it doesn't need a line on her board." He uses the rank on the way down the corridor.${own ? " At the manifest it was your name." : ""}`,
+            `Lena turns the board face up and does not amend it. "Prognosis stands," she says, to the board. "It did before he came out."`] },
+        { text: "Count him. Names go on the list, the dead included.", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
+          remember: "put Rourke in Tomas's count by name, in Lena's margin",
+          reply: [`Lena writes it. Not on the line; beside it, in the margin where she keeps the things that are true and not medical. A name, the cause, nothing softer. "That's a margin note," she says. "It doesn't change the prognosis. Nothing does."`,
+            `Tomas reads it upside down through the hatch and nods once, the way he nods at a tray that came up full. "That's the count," he says. "${state.dead.length > 1 ? "It was never only him" : "It isn't a long one yet"}. ${own ? `Thank you." He uses your name for it, the way he did at the manifest.` : `Thank you, Commander." The rank, still. The thanks is new.`}`] },
+        { text: "Leave them both their lists.", next: "act3_reckoning_pattern", flag: { pair_triage: "open" },
+          remember: "left Lena's chart and Tomas's count to disagree about Rourke",
+          reply: [`Nobody rules. Tomas takes the count with him when he goes, and uses the rank at the bend in the corridor.${own ? " At the manifest it was your name." : ""} Lena turns the board face up and leaves the line as it was.`,
+            `"It'll come up again," she says. "It presents that way."`] }
+      ];
+    }
   },
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
@@ -196,41 +179,21 @@ registerScenes({
     get choices() {
       const spend = state.flags.ship_memory === "jury_rig" ? "the halves" : "the ten days";
       return [
-        { text: "The bulkhead is the line. Keep the slate to the living.", next: "pair_seal_after", flag: { pair_seal: "bulkhead" }, affinity: { elias: 2, tomas: -1 } },
-        { text: `Put ${spend} under names. Tomas keeps the slate.`, next: "pair_seal_after", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 } },
-        { text: "Keep both accounts. The section will present one of them.", next: "pair_seal_after", flag: { pair_seal: "both" } }
+        { text: "The bulkhead is the line. Keep the slate to the living.", next: "act3_spine_next", flag: { pair_seal: "bulkhead" }, affinity: { elias: 2, tomas: -1 },
+          remember: "ruled the Deck 4 feedstock a bulkhead line, not a name",
+          reply: [`Elias takes his hand off the dog. "Bulkhead," he says, and that is the whole acknowledgment.`,
+            `Tomas writes it on the slate under the last name. One word, underlined nothing. "It's on the slate, Commander. I'll count what it eats when it eats it."`] },
+        { text: `Put ${spend} under names. Tomas keeps the slate.`, next: "act3_spine_next", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 },
+          remember: "put the Deck 4 feedstock on Tomas's slate under names",
+          reply: [`Tomas writes them. Not the paste; the mouths, by name, down the slate, with the days beside them. Elias watches him do it with his hand still on the dog.`,
+            `"Names on a slate don't hold pressure," Elias says. "The dog does. Check it every watch." He goes.`,
+            `Tomas finishes the column. "I'll check the dog too," he says. "A name's no good to me with the air gone."`] },
+        { text: "Keep both accounts. The section will present one of them.", next: "act3_spine_next", flag: { pair_seal: "both" },
+          remember: "left Elias's dog and Tomas's slate both open on Deck 4",
+          reply: [`Neither account closes. Elias checks the dog on his way out, the way he checks it every watch. Tomas keeps the slate under his arm, the way he keeps the count.`,
+            `The section says nothing yet.`] }
       ];
     }
-  },
-
-  // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-  // SCENE_ID: pair_seal_after            TICKET: SUN-CREW-FRICTION-01
-  // PRE: Elias and Tomas living; flags.pair_seal set by pair_seal_ledger.
-  // WRITES: one memory keyed on the answer (dedupes). No flag or resource change.
-  // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects when either is dead or no answer exists.
-  // IMAGE: REUSE images/arc_living_3.jpg, as above.
-  // ═════════════════════════════════════════════════════════════════
-  pair_seal_after: {
-    image: "images/arc_living_3.jpg",
-    onEnter: () => {
-      if (!isAlive("elias") || !isAlive("tomas") || !state.flags.pair_seal) return "act3_spine_next";
-      const a = state.flags.pair_seal;
-      remember(a === "bulkhead" ? "ruled the Deck 4 feedstock a bulkhead line, not a name"
-        : a === "names" ? "put the Deck 4 feedstock on Tomas's slate under names"
-        : "left Elias's dog and Tomas's slate both open on Deck 4");
-    },
-    get text() {
-      if (!isAlive("elias") || !isAlive("tomas")) return `Deck 4 is quiet. The boards keep working.`;
-      const a = state.flags.pair_seal;
-      if (a === "bulkhead") {
-        return `Elias takes his hand off the dog. "Bulkhead," he says, and that is the whole acknowledgment.\n\nTomas writes it on the slate under the last name. One word, underlined nothing. "It's on the slate, Commander. I'll count what it eats when it eats it."`;
-      }
-      if (a === "names") {
-        return `Tomas writes them. Not the paste; the mouths, by name, down the slate, with the days beside them. Elias watches him do it with his hand still on the dog.\n\n"Names on a slate don't hold pressure," Elias says. "The dog does. Check it every watch." He goes.\n\nTomas finishes the column. "I'll check the dog too," he says. "A name's no good to me with the air gone."`;
-      }
-      return `Neither account closes. Elias checks the dog on his way out, the way he checks it every watch. Tomas keeps the slate under his arm, the way he keeps the count.\n\nThe section says nothing yet.`;
-    },
-    choices: [ { text: "Back to the corridor.", next: "act3_spine_next" } ]
   },
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
@@ -280,47 +243,23 @@ registerScenes({
     get choices() {
       const rootCause = state.flags.burn_unverified || state.flags.margin_spent_extra;
       return [
-        { text: rootCause ? "Log Mira's finding, with its root cause." : "Log Mira's finding. Ninety-four, nothing under it.", next: "pair_burn_after", flag: { pair_burn: "finding" }, affinity: { mira: 2, jiro: -1 } },
-        { text: "Log Jiro's width, to the meter. Nothing under it.", next: "pair_burn_after", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 } },
-        { text: "Log both, and let the record disagree.", next: "pair_burn_after", flag: { pair_burn: "both" } }
+        { text: rootCause ? "Log Mira's finding, with its root cause." : "Log Mira's finding. Ninety-four, nothing under it.", next: "act3_spine_next", flag: { pair_burn: "finding" }, affinity: { mira: 2, jiro: -1 },
+          remember: rootCause ? "logged the burn as Mira's fault report, root cause and figure" : "logged the burn as Mira's finding, ninety-four and nothing under it",
+          reply: [rootCause ? `Mira opens the pane. The figure is there, and the sentence under it, in her hand, with the time.` : `Mira opens the pane. The figure is there, in her hand, with the time, and nothing under it.`,
+            `Jiro reads it once and does not read it twice. "Width noted," he says. "I'll fly it.${rootCause ? ` The cause is yours.` : ``}" He logs the width in his own pane${rootCause ? ` without the sentence` : ``}. The two entries carry the same timestamp.`] },
+        { text: "Log Jiro's width, to the meter. Nothing under it.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
+          remember: "logged the burn as Jiro's width, nothing under it",
+          reply: [`Jiro logs the width. To the meter, with the bar, and nothing under it.`,
+            rootCause ? `Mira watches the entry close. "Fault report stays archived," she says. "Root cause unlogged, by order. Those five words are in my log, with a time on them." She closes her pane.`
+              : `Mira watches the entry close. "The finding stays as given," she says. "Ninety-four. I have logged that the width was ordered beside it, with the time." She closes her pane.`,
+            `He does not look up. "Where we are hasn't changed," he says. "It's the only thing on this console that hasn't."`] },
+        { text: "Log both, and let the record disagree.", next: "act3_spine_next", flag: { pair_burn: "both" },
+          remember: "let the burn stand in two logs that disagree",
+          reply: [(rootCause ? `Two entries, one timestamp. Hers: finding, root cause, figure. His: width, to the meter, no cause.` : `Two entries, one timestamp. Hers: finding, ninety-four. His: width, to the meter.`) + ` They do not reconcile them, and nobody asks them to.`,
+            `Mira closes her pane first. "The record disagrees with itself," she says. "That's accurate. So do we."`,
+            `"Position unchanged," Jiro says. It is the closest the two of them come to agreeing, and it is close.`] }
       ];
     }
-  },
-
-  // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-  // SCENE_ID: pair_burn_after            TICKET: SUN-CREW-FRICTION-01
-  // PRE: Mira and Jiro living; flags.pair_burn set by pair_burn_archive.
-  // WRITES: one memory keyed on the answer (dedupes). No flag or resource change.
-  // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects when either is dead or no answer exists.
-  // IMAGE: REUSE images/arc_future_3.jpg, as above.
-  // ═════════════════════════════════════════════════════════════════
-  pair_burn_after: {
-    image: "images/arc_future_3.jpg",
-    onEnter: () => {
-      if (!isAlive("mira") || !isAlive("jiro") || !state.flags.pair_burn) return "act3_spine_next";
-      const a = state.flags.pair_burn;
-      remember(a === "finding" ? ((state.flags.burn_unverified || state.flags.margin_spent_extra) ? "logged the burn as Mira's fault report, root cause and figure" : "logged the burn as Mira's finding, ninety-four and nothing under it")
-        : a === "width" ? "logged the burn as Jiro's width, nothing under it"
-        : "let the burn stand in two logs that disagree");
-    },
-    get text() {
-      if (!isAlive("mira") || !isAlive("jiro")) return `The records bay is dark. The boards keep working.`;
-      const a = state.flags.pair_burn;
-      const rootCause = state.flags.burn_unverified || state.flags.margin_spent_extra;
-      if (a === "finding") {
-        return (rootCause ? `Mira opens the pane. The figure is there, and the sentence under it, in her hand, with the time.` : `Mira opens the pane. The figure is there, in her hand, with the time, and nothing under it.`)
-          + `\n\nJiro reads it once and does not read it twice. "Width noted," he says. "I'll fly it.${rootCause ? ` The cause is yours.` : ``}" He logs the width in his own pane${rootCause ? ` without the sentence` : ``}. The two entries carry the same timestamp.`;
-      }
-      if (a === "width") {
-        return `Jiro logs the width. To the meter, with the bar, and nothing under it.\n\n`
-          + (rootCause ? `Mira watches the entry close. "Fault report stays archived," she says. "Root cause unlogged, by order. Those five words are in my log, with a time on them." She closes her pane.`
-            : `Mira watches the entry close. "The finding stays as given," she says. "Ninety-four. I have logged that the width was ordered beside it, with the time." She closes her pane.`)
-          + `\n\nHe does not look up. "Where we are hasn't changed," he says. "It's the only thing on this console that hasn't."`;
-      }
-      return (rootCause ? `Two entries, one timestamp. Hers: finding, root cause, figure. His: width, to the meter, no cause.` : `Two entries, one timestamp. Hers: finding, ninety-four. His: width, to the meter.`)
-        + ` They do not reconcile them, and nobody asks them to.\n\nMira closes her pane first. "The record disagrees with itself," she says. "That's accurate. So do we."\n\n"Position unchanged," Jiro says. It is the closest the two of them come to agreeing, and it is close.`;
-    },
-    choices: [ { text: "Back to the corridor.", next: "act3_spine_next" } ]
   },
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
@@ -353,40 +292,21 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "The fix is the ship's. One log.", next: "pair_fix_after", flag: { pair_fix: "fix" }, affinity: { jiro: 2, vess: -1 } },
-      { text: "Vess's track goes on the board. The ears have the longer record.", next: "pair_fix_after", flag: { pair_fix: "track" }, affinity: { vess: 2, jiro: -1 } },
-      { text: "Both logs on the board. Reconcile them, now, together.", next: "pair_fix_after", flag: { pair_fix: "both" }, affinity: { jiro: 1, vess: 1 } }
+      { text: "The fix is the ship's. One log.", next: "act3_spine_next", flag: { pair_fix: "fix" }, affinity: { jiro: 2, vess: -1 },
+        remember: "flew Jiro's fix as the ship's one column",
+        reply: [`Jiro leaves the one line on the board. Vess closes the night log.`, `"Confirmed," she says. "Ears stand down. Say again if the board changes."`,
+          `"It will, inside the bar," he says, and gives her the number under it, to the meter, with a timestamp, the way she keeps hers.`] },
+      { text: "Vess's track goes on the board. The ears have the longer record.", next: "act3_spine_next", flag: { pair_fix: "track" }, affinity: { vess: 2, jiro: -1 },
+        remember: "put Vess's eleven-month track on the board beside Jiro's fix",
+        reply: [`Jiro puts her track on the board under his line and does not take his line down. The two run close and not together.`,
+          `"The ears have eleven months," he says. "The board has one bar. I'll hold both until one of them is wrong."`,
+          `"Negative on wrong," Vess says. "One of them is coarser." It is the first thing she has corrected him on, and she does it in the register she keeps for her dead: exact, in order, nothing rounded.`] },
+      { text: "Both logs on the board. Reconcile them, now, together.", next: "act3_spine_next", flag: { pair_fix: "both" }, affinity: { jiro: 1, vess: 1 },
+        remember: "Jiro and Vess reconciled the board, and the ship took it as gospel",
+        reply: [`They put the two logs on the board together and run them against each other, out loud, for most of an hour. Bearing against position. Rate against bar. Timestamp against timestamp.`,
+          `The ears and the nav agree to inside his bar. Neither of them says so. Jiro changes nothing on the board. Vess closes the log. "Confirmed," she says. "Position holds," he says.`,
+          `By the next watch the whole ship has it: the two of them agreed, so the board is where the ship is, and nobody asks again.`] }
     ]
-  },
-
-  // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-  // SCENE_ID: pair_fix_after             TICKET: SUN-CREW-FRICTION-01
-  // PRE: Jiro and Vess living; flags.pair_fix set by pair_fix_track.
-  // WRITES: one memory keyed on the answer (dedupes). No flag or resource change.
-  // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects when either is dead or no answer exists.
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg, as above.
-  // ═════════════════════════════════════════════════════════════════
-  pair_fix_after: {
-    image: "images/observation_bridge_alt_2.jpg",
-    onEnter: () => {
-      if (!isAlive("jiro") || !isAlive("vess") || !state.flags.pair_fix) return "act3_spine_next";
-      const a = state.flags.pair_fix;
-      remember(a === "fix" ? "flew Jiro's fix as the ship's one column"
-        : a === "track" ? "put Vess's eleven-month track on the board beside Jiro's fix"
-        : "Jiro and Vess reconciled the board, and the ship took it as gospel");
-    },
-    get text() {
-      if (!isAlive("jiro") || !isAlive("vess")) return `The tracker board is dark. The boards keep working.`;
-      const a = state.flags.pair_fix;
-      if (a === "fix") {
-        return `Jiro leaves the one line on the board. Vess closes the night log.\n\n"Confirmed," she says. "Ears stand down. Say again if the board changes."\n\n"It will, inside the bar," he says, and gives her the number under it, to the meter, with a timestamp, the way she keeps hers.`;
-      }
-      if (a === "track") {
-        return `Jiro puts her track on the board under his line and does not take his line down. The two run close and not together.\n\n"The ears have eleven months," he says. "The board has one bar. I'll hold both until one of them is wrong."\n\n"Negative on wrong," Vess says. "One of them is coarser." It is the first thing she has corrected him on, and she does it in the register she keeps for her dead: exact, in order, nothing rounded.`;
-      }
-      return `They put the two logs on the board together and run them against each other, out loud, for most of an hour. Bearing against position. Rate against bar. Timestamp against timestamp.\n\nThe ears and the nav agree to inside his bar. Neither of them says so. Jiro changes nothing on the board. Vess closes the log. "Confirmed," she says. "Position holds," he says.\n\nBy the next watch the whole ship has it: the two of them agreed, so the board is where the ship is, and nobody asks again.`;
-    },
-    choices: [ { text: "Back to the corridor.", next: "act3_spine_next" } ]
   },
 
   // ═══════════════════════════════════════════════════════════════

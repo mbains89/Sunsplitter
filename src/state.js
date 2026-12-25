@@ -1138,7 +1138,9 @@ function whatRemainsCrisisFact() {
     bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
   };
   const custodyClauses = {
-    possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
+    possession: state.flags.vault_sacrifice === "living" // SUN-OPEN-PATHS-01
+      ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
+      : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
     shared: "the thermal-spine overload ended with Sela holding the second physical key",

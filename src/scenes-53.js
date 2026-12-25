@@ -3,19 +3,11 @@
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
+  // SUN-OPEN-PATHS-01: the ship's two failures arrive together, and the Commander says which one is fixed and which one is
+  // fought by hand. The order given at the vault fault used to settle it unseen, so almost nobody met the heat.
+  // PRE: crisisPath null. WRITES: none here; each onset records its own path. DEATH: none. DEAD SPEECH: every voice is living-gated.
   act3_crisis_router: {
-    onEnter: () => {
-      const shape = ideologyShape();
-      if (shape === "living") {
-        state.crisisPath = "breath";
-        return "breath_onset";
-      }
-      if (shape === "future") {
-        state.crisisPath = "custody";
-        return "custody_onset";
-      }
-      return "act3_crisis_declare";
-    },
+    onEnter: () => "act3_crisis_declare",
     text: () => "",
     choices: []
   },
@@ -23,20 +15,26 @@ registerScenes({
   act3_crisis_declare: {
     image: "images/corridor_pressure_1.jpg",
     text: () => {
-      let t = `The margins are gone.\n\n`;
-      t += `Every soft lean, every deferred cost, every time you refused to choose has brought the ship to the same knife. The air loop and the vault thermal spine will not both hold the next cascade.\n\n`;
-      t += `You must declare a final priority. The declaration itself costs nothing. The path it opens will.`;
+      const sac = state.flags.vault_sacrifice;
+      let t = `Two alarms go off inside the same hour, at opposite ends of the ship.\n\n`;
+      t += `One is the air. Something is growing in the scrubber trunks, and it's eating the filters. The other is the vault. The spine that carries the heat away from it is full, and the hatch is getting warm.\n\n`;
+      if (sac === "living") t += `The vault has gone short since the fault, because you gave its power to the corridors. Nobody is surprised about the hatch.\n\n`;
+      else if (sac === "future") t += `The corridors have gone short since the fault, because you gave their power to the vault. The scrubbers are on the same line. Nobody is surprised about the air.\n\n`;
+      else t += `They were both hurt in the fault, and neither of them was ever put right.\n\n`;
+      t += isAlive("mira") ? `Mira has carried the last spare pump up from engineering, and now she's sitting on it. "It goes on the scrubbers or it goes on the spine," she says. "Whichever one gets it is fixed. I'll sign that. The other one we do by hand, and I won't sign anything."\n\n`
+        : `There's one spare pump left in engineering. It will go on the scrubbers, or it will go on the spine. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
+      if (isAlive("lena") && isAlive("jiro")) t += `"People can't hold their breath while you think about it," says Lena.\n\n"Nor can the others," says Jiro. He means the vault.\n\n`;
+      else if (isAlive("lena")) t += `"People can't hold their breath while you think about it," says Lena.\n\n`;
+      else if (isAlive("jiro")) t += `"The hatch goes up a degree while you think about it," says Jiro. "I'm only telling you the rate."\n\n`;
+      if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.`;
+      else t += `Everybody has stopped talking, so that you can.`;
       return t;
     },
     choices: [
-      {
-        text: "Prioritize the living. The vault will weather the cost.",
-        next: "breath_onset"
-      },
-      {
-        text: "Prioritize the vault. The living will bear the burden.",
-        next: "custody_onset"
-      }
+      { text: "Put the pump on the vault. We'll fight for the air by hand.", next: "breath_onset",
+        reply: [{ who: "mira", text: `"On the vault," says Mira, and picks it up. "Then tell everybody to breathe slowly. I mean it. It helps."` }] },
+      { text: "Put the pump on the air. We'll save the vault by hand.", next: "custody_onset",
+        reply: [{ who: "mira", text: `"On the air," says Mira, and picks it up. An hour later the corridors smell of nothing at all, and she's back. "That's the easy one done. Bring gloves."` }] }
     ]
   },
 
@@ -53,6 +51,7 @@ registerScenes({
       // SUN-DEATH-REACTIONS-01: the load line and the rumor are true only while their people exist.
       let t = deadSinceTether().length
         ? `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load anyway. The empty berths have bought them no slack.\n\n`
+        : state.flags.vault_sacrifice === "future" ? `A corrosive biofilm has bloomed through the primary air loop. The scrubbers have run slow since the vault took their power, and now they're choking.\n\n` // SUN-OPEN-PATHS-01
         : `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load of every body you insisted on keeping alive.\n\n`;
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       if (isAlive("tomas")) {

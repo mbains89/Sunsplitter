@@ -35,7 +35,7 @@ const SOUND_SCENE_BEDS = {
     faction_split reckon_public reckon_memory sun_payoff boarding_stories pursuit_window debt_notice favor_mira
     coolant_trade seal_or_food history_elias tomas_break offshift_open offshift_elias bond_elias_mending
     prom_make_elias prom_r_elias prom_deck4 prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart
-    pair_triage_after pair_seal_ledger pair_seal_after warmth_laughter outside_lock book_slate book_pinned
+    pair_seal_ledger warmth_laughter outside_lock book_slate book_pinned
     book_bet file_spent file_count file_watch drift_bell spine_late warmth_music act3_crisis_router
     act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela circle_count
     circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
@@ -47,7 +47,7 @@ const SOUND_SCENE_BEDS = {
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
     observation_nightshift_ask observation_nightshift_leave vess_offer reckon_truth reckon_summary
     reckon_suppress final_choice ending_check intimacy_window bond_elias bond_jiro bond_jiro_distance
-    offshift_jiro pair_grudge_settle pair_burn_archive pair_burn_after pair_fix_track pair_fix_after
+    offshift_jiro pair_grudge_settle pair_burn_archive pair_fix_track
     landfall_window landfall_night circle_log jiro_gap jiro_gap_watch tug_lamps course_men course_open
     course_back left_tomas left_tomas_dark left_jiro left_jiro_quiet turn_count turn_light stop_lighter
     tug_trunks tug_tape dawn_slips dawn_leave left_crate left_heading left_fact file_second file_drawer

@@ -55,7 +55,7 @@ The last number is a 1. That is crossed out too. Beneath it, in the same paint a
     choices: [
       { text: "Knock.", next: "lighter_ward",
         reply: [`You knock on the hatch with a wrench, three times. You feel a bit foolish. You wait for what seems a decent interval, and then you let yourselves in.`] },
-      { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 4 }, flag: { lighter: "passed" },
+      { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 3 }, flag: { lighter: "passed" },
         reply: [`The racks are on the outside, and they come away easily. The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
     ]
   },
@@ -132,7 +132,7 @@ Close up, the last digit is different. That's all that is. It's the cargo sectio
     },
     choices: [
       { text: "Go aboard, and see what's in it.", next: "barge_aisle" },
-      { text: "Don't go in. Cut the plate off the outside with the arm.", next: "course_back", effects: { integrity: 5 }, flag: { barge: "passed" },
+      { text: "Don't go in. Cut the plate off the outside with the arm.", next: "course_back", effects: { integrity: 3 }, flag: { barge: "passed" },
         reply: [`It fits. There is no trimming and no filing. Every bolt hole lines up with one of yours, as if it had been waiting for you to need it.`] }
     ]
   },
