@@ -33,7 +33,10 @@ const CORRIDOR_LINES = [
   "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it."
 ];
 const CLOSING_LINE = "Every door along the spine has had its hour. What is left is the work.";
-const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE];
+// SUN-ONE-EVENING-01, SUN-LATE-ALARMS-01: the corridor gone quiet with doors still shut, and the return from the first late call.
+const QUIET_LINE = "Most of the hatches are shut now, and the lamps are down.";
+const CALL_LINE = "Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.";
+const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE, QUIET_LINE, CALL_LINE];
 const PARAGRAPH = [
   "At the far end of the spine, the vault light stays on.",
   "The ship has two men back who were written off, and a list of names that is no longer only numbers.",

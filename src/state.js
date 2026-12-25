@@ -210,13 +210,33 @@ function eventOrderDrawn(name) {
   return !!state.flags[EVENT_GROUPS[name].left];
 }
 
+// SUN-LATE-ALARMS-01: three calls and a crisis used to come one straight after another, behind a long quiet stretch. The first
+// call now breaks in once CALL_AFTER doors of the corridor have been opened, if there are more to open afterward and if
+// whoever it is about is there to be called. Nothing is added: the other two still wait for the way out.
+const CALL_AFTER = 3;
+function firstCallDue() {
+  const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
+  if (state.crisisPath != null || f.call_back !== undefined || f[group.now] || left.length < Object.keys(group.entries).length) return false;
+  return act3SpineHours() >= CALL_AFTER && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+}
+
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function eventHandoff(id) {
+  // SUN-LATE-ALARMS-01: the first of the three calls comes while there are still doors open in the corridor.
+  if (id === "act3_spine_next" && firstCallDue()) {
+    state.flags.call_back = "out";
+    id = EVENT_GROUPS.calls.entries[eventNext("calls")];
+  }
   for (const [name, group] of Object.entries(EVENT_GROUPS)) {
     if (!eventOrderDrawn(name)) continue;
     const now = state.flags[group.now];
     if (id === group.exit ? !now : !Object.values(group.entries).includes(id)) continue;
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
+    if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
+      delete state.flags[group.now];
+      state.flags.call_back = act3SpineSpent();
+      return "act3_spine_next";
+    }
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
@@ -242,6 +262,8 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
+//   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
+//   been spent when the player came back to it). Read by act3_spine_next.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
