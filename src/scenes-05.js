@@ -9,6 +9,7 @@ registerScenes({
   // IMAGE: REUSE images/vault_voice.jpg; no new art request
   vault_voice: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.vault_voice(); // SUN-SECOND-TELLING-01
       let t = `The vault monitoring panel has begun speaking.
 
 Not an alarm. A voice. Soft, almost childlike, cycling through fragments of the original mission briefing and then, without warning, the names of the dead. ${state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela")

@@ -529,6 +529,8 @@ function beginFreshCampaign(opts) {
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
+  // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
+  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
@@ -542,6 +544,7 @@ function beginFreshCampaign(opts) {
   if (lastMarks) state.flags.course_was = lastMarks;
   if (lastStories) state.flags.lives_was = lastStories;
   drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
+  state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,

@@ -71,6 +71,7 @@ export function newRunChecks(runtime) {
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
         } else if (drawn.sort().join() === keys.sort().join()) delete flags[group.left];
       }
+      if (["a", "b"].includes(flags.telling)) delete flags.telling; // SUN-SECOND-TELLING-01
       const marks = String(flags.course_marks).split("-"), was = String(flags.course_was || "").split("-");
       if (marks.length === COURSE_DRAW && new Set(marks).size === COURSE_DRAW && marks.every(key => COURSE_MARKS.includes(key) && !was.includes(key))) { // SUN-COURSE-MAP-01, SUN-MORE-PLACES-01
         delete flags.course_marks; delete flags.course_was;

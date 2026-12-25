@@ -231,6 +231,8 @@ function eventHandoff(id) {
 // SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
 //   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
+// SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
+//   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
