@@ -59,7 +59,7 @@ const FIRST_SHOWN = 4, FIRST_HOURS = 7, FIRST_HOURS_ALL = 10;
 // SUN-LATE-ALARMS-01: a later run goes quiet too, further on. Some runs were opening twenty doors in a row.
 const LATER_HOURS = 10, LATER_HOURS_ALL = 14;
 function firstRun() { return !!state.flags.first; }
-function spineQuiet(first, later) { return firstRun() ? act3SpineHours() >= first : eveningCounted() && act3SpineHours() >= later; }
+function spineQuiet(first, later) { return firstRun() ? act3SpineHours() >= first : eventOrderDrawn("act1") && eveningCounted() && act3SpineHours() >= later; }
 
 // One line for each return to the corridor (SUN-REPEAT-LINES-01). None names anybody, or a place just left.
 const SPINE_RETURNS = [
