@@ -22,7 +22,7 @@ Claude-compatible repository clients also load [`CLAUDE.md`](CLAUDE.md), which i
 - `src/state.js` — state model and runtime helpers
 - `src/engine.js` — scene engine, rendering, and persistence
 - `src/scenes-01.js` through `src/scenes-55.js` — numbered scene registry
-- `src/validate.js` — in-browser scene validation
+- `src/validate.js` — in-browser scene validation (`?validate=1`)
 - `images/` — runtime image assets
 - `artifacts/` — authority, specialist, audit, and release artifacts
 - `VERSION.md` — release label surface

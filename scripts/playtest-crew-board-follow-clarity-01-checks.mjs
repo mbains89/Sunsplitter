@@ -9,10 +9,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export function playtestCrewBoardFollowClarity01Checks(runtime) {
   const errors = [];
   const engine = readEngineSource(ROOT);
-  const validate = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
-  // index.html only names this file in a data attribute; the live hook is in validate.js.
-  let overlay = "";
-  try { overlay = readFileSync(resolve(ROOT, "src/crew-board-follow-clarity.js"), "utf8"); } catch (_) {}
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   if (!html.includes('id="btn-crew"') || !html.includes('id="crew-panel"') || !html.includes('id="crew-sheet"')) {
     errors.push("Crew board markup tokens missing");
@@ -21,12 +17,8 @@ export function playtestCrewBoardFollowClarity01Checks(runtime) {
   if (!engine.includes('renderCrewPanel(crewPanelDefaultKey())')) {
     errors.push("toggleCrewPanel lost the default panel paint required by crewOverviewChecks");
   }
-  if (!(html.includes("src/crew-board-follow-clarity.js") || validate.includes("crewBoardOpenPass"))) {
-    errors.push("index.html does not load crew-board-follow-clarity.js after validate.js");
-  }
-  if (!(validate.includes("crewBoardOpenPass") || overlay.includes("crewBoardOpenPass")) ||
-      !(validate.includes("closeCrewSheet()") || overlay.includes("closeCrewSheet()"))) {
-    errors.push("first-open sheet hold missing crewBoardOpenPass / closeCrewSheet");
+  if (!engine.includes("!crewPanelDefaultPaint) openCrewSheet(selectedKey)") || !engine.includes("closeCrewSheet()")) {
+    errors.push("first-open sheet hold missing crewPanelDefaultPaint / closeCrewSheet");
   }
   if (typeof runtime === "undefined" || !runtime || typeof runtime.evaluate !== "function") return errors;
   try {

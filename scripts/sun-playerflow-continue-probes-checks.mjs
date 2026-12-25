@@ -81,8 +81,8 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   const writer = loadGame(root, { includeValidator: false });
   // Lane simulate.mjs seeds the runtime event stream; replay must use the same stream.
   writer.evaluate(`Math.random = (${mulberry32.toString()})(${(seed ^ 0x53554e) >>> 0});`);
-  // Lane startGame opens the intro cinematic first; finish it like the player would.
-  writer.evaluate("startGame(); if (typeof finishCinematic === \"function\") finishCinematic();");
+  // Begun as simulateRun begins it, without the first run's form; the intro is finished like the player would.
+  writer.evaluate("beginFreshCampaign({ persist: true }); showCinematic(\"intro\"); finishCinematic();");
   writer.evaluate("delete state.flags.telling; persistSave();"); // SUN-TEN-MINUTES-01, SUN-TWO-ALARMS-01: the lane has no telling, and each telling has scenes and answers of its own
   let deathBeats = 0;
   for (const [step, choice] of route.choices.entries()) {
@@ -127,11 +127,9 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
     reader.evaluate("showWhatRemains();");
     assert.deepEqual(snapshot(reload(reader)), completed);
     const oldSlot = reader.browser.localStorage.getItem(saveKey);
-    reader.browser.window.confirm = () => false;
     reader.evaluate("showTitleScreen(); startGame();");
     assert.equal(reader.browser.localStorage.getItem(saveKey), oldSlot);
-    reader.browser.window.confirm = () => true;
-    reader.evaluate("startGame(); if (typeof finishCinematic === \"function\") finishCinematic();");
+    reader.evaluate("selectNewRunSlot(1); confirmNewRun(); advancePastCommanderCreate(); finishCinematic();");
     assert.equal(reader.evaluate("state.scene"), "wake");
     assert.deepEqual(snapshot(reload(reader)), snapshot(reader));
     reader.evaluate("makeChoice(scenes[state.scene].choices[0]);");

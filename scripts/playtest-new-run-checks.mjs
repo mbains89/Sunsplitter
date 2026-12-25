@@ -9,9 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export function playtestNewRunChecks(runtime) {
   const errors = [];
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  const engine = readEngineSource(ROOT);
-  const validate = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
-  const runtimeSrc = engine + "\n" + validate;
+  const runtimeSrc = readEngineSource(ROOT);
 
   if (!html.includes('id="btn-begin"') || !html.includes('onclick="startGame()"')) {
     errors.push("title Begin/New run lost startGame wiring");
@@ -22,7 +20,7 @@ export function playtestNewRunChecks(runtime) {
   if (!html.includes('id="commander-create"') || !html.includes("confirmCommanderCreate()") || !html.includes("cancelCommanderCreate()")) {
     errors.push("commander creation markup missing");
   }
-  if (!engine.includes("function startGame") || !engine.includes("beginFreshCampaign({ persist: true })")) {
+  if (!runtimeSrc.includes("function startGame") || !runtimeSrc.includes("beginFreshCampaign({ persist: true, slot,")) {
     errors.push("engine lost persist-true new run");
   }
   if (!runtimeSrc.includes("function confirmNewRun") || !runtimeSrc.includes("function cancelNewRun") || !runtimeSrc.includes("function commitNewRun")) {
