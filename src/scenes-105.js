@@ -89,7 +89,7 @@ You can be at one of them soon enough.`;
           { who: "sela", text: `"They would not have called out," says Sela. She has been holding the lamp for you. "They do not know how to yet."` }] },
       { text: "The plate. The rest of it's no good without a ship round it.", next: "later_back", effects: { embryos: -3, supplies: -4 }, flag: { green_end: "plate" }, trust: { elias: 4 },
         reply: [`You get there with two bolts left out of nine. It's enough. When you come up again, there's a warm row in the vault, and a smell from the stores.`,
-          { who: "elias", text: `"Two bolts," says Elias. He has gone down to count them. "I walked past that plate yesterday. I said good evening to it."` }] },
+          { who: "elias", text: `"Two bolts," says Elias. He has gone down to count them. "I walked past that plate yesterday."` }] },
       { text: "The food. We've been hungry before.", next: "later_back", effects: { integrity: -4, embryos: -3 }, flag: { green_end: "store" }, lean: { living: 1 }, trust: { tomas: 4 },
         reply: [`You carry the cold store out into the corridor, and stack it up against the outside wall, where it's colder than any machine. It keeps. The other two didn't wait for you.`,
           { who: "tomas", text: `"It'd have been the beans first," says Tomas, with his arms full of them. "They'd never have said a word."` }] },

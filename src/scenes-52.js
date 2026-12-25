@@ -153,7 +153,7 @@ They're both very polite about it. Neither of them has moved.`;
         { text: "The chart stands. That line is for prognoses.", next: "act3_reckoning_pattern", flag: { pair_triage: "chart" }, affinity: { lena: 2, tomas: -1 },
           remember: "ruled Rourke a prognosis, not a name, with Tomas at the hatch",
           reply: [`"Then I'll keep mine in my pocket," says Tomas. "Good night, Commander." ${own ? "He'd been calling you by your name." : "He goes off along the corridor with one hand on the wall."}`,
-            `Lena turns the board round again. She looks at the line for a bit. "It's a good straight line," she says. "I used a ruler."`] },
+            `Lena turns the board round again. She looks at the line for a bit, and runs her thumb along it, from one end to the other.`] },
         { text: "Count him. Names go on the list, the dead included.", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
           remember: "put Rourke in Tomas's count by name, in Lena's margin",
           reply: [`Lena turns the board back, and writes it in the margin: Marcus Rourke. She has to write it quite small. "It won't do him any good," she says.`,
