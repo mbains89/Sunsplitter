@@ -63,8 +63,6 @@ assert.equal(told.noLena, false);
 assert.equal(told.vault, "vault_sacrifice", "the vault order itself is a screen");
 
 const runs = run(`
-  let rnd;
-  Math.random = rnd;
   const fold = foldScreen, seen = {}, problems = [], lengths = []; let folds = 0;
   foldScreen = (id, exit) => {
     seen[id] = (seen[id] || 0) + 1; folds++;
@@ -73,7 +71,7 @@ const runs = run(`
     fold(id, exit);
   };
   for (let r = 0; r < 40; r++) {
-    rnd = seededRandom(5150 + r); beginFreshCampaign({}); let steps = 0;
+    const rnd = Math.random = seededRandom(5150 + r); beginFreshCampaign({}); let steps = 0;
     for (; steps < 500; steps++) {
       if (state.scene === "ending_check") break;
       const at = scenes[state.scene];
