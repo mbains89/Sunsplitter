@@ -195,6 +195,7 @@
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "left_jiro", "left_vess",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
+      "lives_draw", "lives_was", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

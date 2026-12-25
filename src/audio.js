@@ -36,7 +36,7 @@ const SOUND_SCENE_BEDS = {
     book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
-    arc_living_2 names_up lives_back`,
+    arc_living_2 names_up lives_back sunlamp sunlamp_empty sunlamp_late rounds rounds_alone`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch transmission
     arc_fork arc_future_3 records_changeorders records_changeorders_after act2_tether_truth
     act2_tether_lie act3_reckoning_pattern act3_reckoning_heading act3_reckoning_delay
@@ -49,21 +49,21 @@ const SOUND_SCENE_BEDS = {
     jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read stop_sail sail_talk sail_tin
     left_tomas
     left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light stop_lighter`,
+    turn_count turn_light stop_lighter half_after`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply
-    pair_favor_confront warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line`,
+    pair_favor_confront warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent eaten_row`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read
     hold_bolts prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub
-    custody_possession custody_thaw custody_severed custody_shared customs_minors knock_open`,
+    custody_possession custody_thaw custody_severed custody_shared customs_minors knock_open eaten`,
   engine: `crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep
     prom_vent_break prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub
-    breath_trunks refuse_ring`,
+    breath_trunks refuse_ring half_second half_left`,
   berths: `empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour

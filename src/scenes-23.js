@@ -47,7 +47,7 @@ A manual hold takes longer than the station suit feed.
 Elias keeps one finger on B-four.
 
 "No retrieval until pressure is flat."`;
-    return t + livesOrderLine(); // SUN-CREW-LIVES-01
+    return t + livesOrderLine() + livesRoundsOrderLine(); // SUN-CREW-LIVES-01 and 02
   },
   get choices() {
     if (!isAlive("elias")) {

@@ -744,11 +744,12 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 
 ### Crew with lives of their own, 2026-12-24 (L-069)
 
-Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It starts with a few pairs, and more follow only after Manraj has played. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`.
+Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It started with a few pairs. On 2026-12-25 Manraj asked for full speed, so more followed without waiting for a playthrough. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`, and SUN-CREW-LIVES-02 the second in `src/scenes-81.js` and 82.
 
 - **Lena and Elias** are together in a run where the Commander never shared a bed or a night's company with her. Otherwise he has been mending the pocket of her coat, and says nothing. Split them up, and when her clock runs out he spends the sterile packs without an order, at the price the order would have cost.
 - **One refusal a run**, over a death: Mira and Elias after the lower ring is vented, Tomas and Lena when Jiro died for the shared line, Lena and Mira when Elias died at Station B-four. The Commander can take the blame, give the order, or carry things between them.
 - **Sela and Vess**, after the last crisis, read Dawnbreak's dead aloud over the ship and paint a circle for each. The text gives no names and no number.
+- **Five stories, three to a run** (SUN-CREW-LIVES-02): Lena and Amara (a tray of poppies), Mira and Sela (the yellow light), Tomas and Sela (the list of what he ate), Elias and Vess (the night rounds), Mira and Jiro (two clocks half a second apart, and a romance if they are let). A run draws one early story and two late ones, last run's only when there are no others. Each opens on an order and is answered later, and a different scene plays when one of the two has died.
 - Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
