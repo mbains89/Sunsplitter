@@ -339,7 +339,7 @@ function buildContentNotice({ commit, tree, root }) {
     {
       path: "src/scenes-30.js",
       supports: ["explicit-sexual-content-nudity-and-sexualized-imagery", "command-hierarchy-consent-and-favoritism"],
-      requiredStatements: ["the chain of command tonight", "The sex is intense", "What follows is unhurried and explicit.", "The sex is quiet, intense, deliberate"]
+      requiredStatements: ["the chain of command tonight", "naked and slippery and nearly angry", "What follows is unhurried and explicit.", "The sex is quiet, intense, deliberate"]
     },
     {
       path: "src/scenes-31.js",
