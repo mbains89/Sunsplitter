@@ -317,7 +317,8 @@ async function packageChecks(errors, summary) {
       if (file.sha256 && sha256(data) !== file.sha256) errors.push(`D: the packaged ${file.path} is not the recorded bytes`);
       if (payload.get(file.path)?.mime !== mime) errors.push(`D: the manifest records ${file.path} as ${payload.get(file.path)?.mime}, want ${mime}`);
     }
-    if (JSON.stringify(manifest.inventory.trackedFontFiles) !== JSON.stringify([FONT.path])) errors.push(`D: the inventory's font files are ${JSON.stringify(manifest.inventory.trackedFontFiles)}`);
+    if (JSON.stringify(manifest.inventory.trackedFontFiles) !== JSON.stringify([FONT.path, ...[...GAME_FONTS.keys()].filter(name => name.endsWith(".woff2")).map(name => `fonts/${name}`)])) errors.push(`D: the inventory's font files are ${JSON.stringify(manifest.inventory.trackedFontFiles)}`);
+    for (const name of GAME_FONTS.keys()) if (!payload.has(`fonts/${name}`)) errors.push(`D: the package leaves out fonts/${name}`);
     if (!manifest.inventory.trackedLicenseFiles.includes(LICENSE.path)) errors.push("D: the inventory does not record the font's licence");
     if (manifest.privateDrafts.sourceScan.inspectedTextPaths.includes(LICENSE.path)) errors.push("D: the licence is evidence, not runtime code; the network scan does not read it");
     const inventory = entries.get("PRIVATE_PACKAGE_INVENTORY.md").toString("utf8");
