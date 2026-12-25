@@ -86,8 +86,8 @@ There's no mystery about it. The ship was built for one launch day, and left on 
     },
     choices: [
       // Forward only — must not re-enter lead_prompt declaration (0.20.2)
-      { text: "Let them work. Do not turn competence into another speech.", next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
-      { text: "Log the gains. Quiet success still has to be counted.", next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
+      { text: "Let them work. Do not turn competence into another speech.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
+      { text: "Log the gains. Quiet success still has to be counted.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
     ]
   },
 
@@ -147,8 +147,8 @@ Still no rank, still no console. On this ship he grows food, and he keeps the hu
 
 He does not ask for a promise. He waits to see whether you can sit without filling the silence with orders.`,
     choices: [
-      { text: "Tell him you heard him.", next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll keep bringing them," Tomas says. "Not every day. On the days the numbers get loud." After that the silence is easier to sit in, for both of you.` }] },
-      { text: "Leave the silence unbroken.", next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you fills it. When Tomas finally stands, he says, "You can sit. That's rarer on this ship than you'd think." Then he goes back to work.` }] }
+      { text: "Tell him you heard him.", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll keep bringing them," Tomas says. "Not every day. On the days the numbers get loud." After that the silence is easier to sit in, for both of you.` }] },
+      { text: "Leave the silence unbroken.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you fills it. When Tomas finally stands, he says, "You can sit. That's rarer on this ship than you'd think." Then he goes back to work.` }] }
     ]
   },
 

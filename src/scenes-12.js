@@ -96,8 +96,8 @@ registerScenes({
     get choices() {
       if (!isAlive("amara")) return [{ text: "Continue.", next: "act2_spine_next" }];
       return [
-        { text: "Tell her that she counted right.", next: "act2_spine_next", reply: [`"I know I did, love," Amara says. "I wanted to see would you say it." She shifts the tablet under her arm. The report stays as you wrote it.`] },
-        { text: "Say nothing. She has not asked.", next: "act2_spine_next", reply: [`She waits a breath longer than she needs to. "Right so," says Amara, and she goes back to her trays.`] }
+        { text: "Tell her that she counted right.", flag: { said_count: "told" }, next: "act2_spine_next", reply: [`"I know I did, love," Amara says. "I wanted to see would you say it." She shifts the tablet under her arm. The report stays as you wrote it.`] },
+        { text: "Say nothing. She has not asked.", flag: { said_count: "silent" }, next: "act2_spine_next", reply: [`She waits a breath longer than she needs to. "Right so," says Amara, and she goes back to her trays.`] }
       ];
     }
   },

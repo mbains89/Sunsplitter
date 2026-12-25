@@ -345,8 +345,8 @@ registerScenes({
       return t.trim();
     },
     choices: [
-      { text: "Stay for the second pot.", next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again without asking. "Seconds are a vote," he says. "I count those too."` }] },
-      { text: "Take yours and go.", next: "act3_spine_next", reply: [`You take your bowl and go.`, { who: "tomas", text: `"Bring the bowl back," Tomas calls after you. "And yourself, some night. The table keeps a count."` }] }
+      { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again without asking. "Seconds are a vote," he says. "I count those too."` }] },
+      { text: "Take yours and go.", flag: { said_meal: "go" }, next: "act3_spine_next", reply: [`You take your bowl and go.`, { who: "tomas", text: `"Bring the bowl back," Tomas calls after you. "And yourself, some night. The table keeps a count."` }] }
     ]
   },
 
@@ -371,8 +371,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Listen one more minute from the dark.", next: "act3_spine_next", reply: [`You give it the minute. There is a second joke, worse than the first, and it gets a laugh too. When you walk on, you take the long way round, so they never learn they had an audience.`] },
-      { text: "Move on.", next: "act3_spine_next", reply: [`You go back the way you came. The laugh follows you a few hatches down the corridor, then drops below hearing, which is not the same as stopping.`] }
+      { text: "Listen one more minute from the dark.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There is a second joke, worse than the first, and it gets a laugh too. When you walk on, you take the long way round, so they never learn they had an audience.`] },
+      { text: "Move on.", flag: { said_joke: "moved" }, next: "act3_spine_next", reply: [`You go back the way you came. The laugh follows you a few hatches down the corridor, then drops below hearing, which is not the same as stopping.`] }
     ]
   },
 
@@ -396,8 +396,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Stay until the track ends.", next: "act3_spine_next", reply: [`You stay until the track ends. It ends on a held note the little speaker cannot quite carry, and then the next one starts, and nobody moves to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, a half-beat late. "Logged. Not as a complaint."` }] },
-      { text: "Go.", next: "act3_spine_next", reply: [`You go. Behind you the music keeps playing to the empty berths at the same half volume, as if it expected nothing else.`] }
+      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until the track ends. It ends on a held note the little speaker cannot quite carry, and then the next one starts, and nobody moves to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, a half-beat late. "Logged. Not as a complaint."` }] },
+      { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you the music keeps playing to the empty berths at the same half volume, as if it expected nothing else.`] }
     ]
   }
 });

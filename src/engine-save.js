@@ -423,6 +423,7 @@ function validImportedSnapshot(data) {
     // SUN-RUN-TERMS-01 (L-065)
     again: ["same", ...SECRET_HOLDERS], // SUN-SAME-SHIP-01
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
+    ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
     before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
     before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
@@ -545,6 +546,7 @@ function validImportedSnapshot(data) {
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
     if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
+    if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (flagDomains[key]) return flagDomains[key].has(value);
     return value === null || typeof value === "boolean" || typeof value === "string" ||

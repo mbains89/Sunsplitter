@@ -7,7 +7,7 @@ registerScenes({
     text: `Mira listens to the request without looking up from the board.\n\n"You want me to free sealed maintenance stock that's inventory-locked to a department that doesn't exist on this voyage. That's a favor, not a work order."\n\nShe finally meets your eyes.\n\n"I'll do it once. After that, the next time you need a miracle, the answer is the board."`,
     choices: [
       { text: "Take the favor. Accept that she will remember the debt the other way.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
-      { text: "Withdraw the ask. You will not spend her goodwill on parts.", next: "prom_make_mira", trust: { mira: 2 } }
+      { text: "Withdraw the ask. You will not spend her goodwill on parts.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }
     ],
     onEnter: () => {
       if (!isAlive("mira")) return "pursuit_window";

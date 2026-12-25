@@ -925,6 +925,7 @@ function showScene(id, opts) {
     renderingSavedScene = false;
   }
   raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers

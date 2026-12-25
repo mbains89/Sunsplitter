@@ -582,6 +582,7 @@ function endingFeatureLines(title) {
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
+    smallAnswersEndingLine(), // SUN-SMALL-ANSWERS-01
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
   ].filter(Boolean);
 }
@@ -615,13 +616,13 @@ function endingLaterText(later) {
 function buildShipAfterText({ reckon = true, vault = true } = {}) {
   const f = state.flags;
   const lines = [
-    reckon && {
+    reckon && (smallRoomLine() || {
       public: `The benches in the common area still face the way they did when you read out the costs. Nobody has turned them back.`,
       suppress: `Nobody speaks of the crisis. That was your order, and it has outlasted the reason for it.`,
       memory: new Set(state.dead).size === 1 ? `${crewFirstName(state.dead[0])}'s name hangs where the whole ship passes, in somebody else's handwriting. Nobody has edited it.`
         : `The names of the dead hang where the whole ship passes, in other people's handwriting. Nobody has edited them.`,
       truth: `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
-    }[f.reckon],
+    }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,
       off: `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,

@@ -130,9 +130,9 @@ registerScenes({
     },
     get choices() {
       const own = isAlive("sela") && isAlive("amara")
-        ? { text: "Ask where the water should go.", next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
+        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
-      return [own, { text: "Accept the reduced count.", next: "custody_after" }];
+      return [own, { text: "Accept the reduced count.", flag: { said_work: "bucket" }, next: "custody_after" }];
     }
   },
 
@@ -153,8 +153,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Take her hand and warm it.", next: "custody_after", reply: [`You put her hand between yours. "That won't change the reading," Mira says. She leaves it there for as long as it takes to be sure.`] },
-      { text: "Get her to medical. Log the cut.", next: "custody_after" }
+      { text: "Take her hand and warm it.", flag: { said_work: "hand" }, next: "custody_after", reply: [`You put her hand between yours. "That won't change the reading," Mira says. She leaves it there for as long as it takes to be sure.`] },
+      { text: "Get her to medical. Log the cut.", flag: { said_work: "medical" }, next: "custody_after" }
     ]
   },
 

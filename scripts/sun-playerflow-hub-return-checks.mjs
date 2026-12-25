@@ -83,6 +83,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   resetRunState();
   state.recovered.tomas = true; state.recovered.jiro = true; state.recovered.vess = true;
   state.flags.vault_sacrifice = "living";
+  state.flags.said_back = SMALL_IDS.join("-"); // SUN-SMALL-ANSWERS-01 stands in these lines' place; it has its own check
   const v = [];
   showScene("act3_spine_next"); v.push(visit());
   choose("Follow the smell of green"); choose("Take yours and go."); v.push(visit());
@@ -242,6 +243,7 @@ for (const picker of ["random", "cheapest"]) {
       const runs = [];
       for (let r = 0; r < 20; r++) {
         resetRunState();
+        state.flags.said_back = SMALL_IDS.join("-"); // as above
         showScene("wake");
         const path = [], visits = [];
         for (let step = 0; step < 700; step++) {

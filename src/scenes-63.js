@@ -115,8 +115,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Reach up and stop the lamp buzzing.", next: "act3_spine_next", reply: [{ who: "vess", text: `"Leave it," says Vess. "That's how I'll know which one's mine." She shuts her eyes, and then she opens one of them, to see whether you're still there. You are.` }] },
-      { text: "\"Same number tomorrow. Go to sleep.\"", next: "act3_spine_next", reply: [{ who: "vess", text: `"That's not a figure you can give me," Vess says. She thinks it over. "I'll take it anyway." She is asleep before you reach the end of the row, still lying at attention.` }] }
+      { text: "Reach up and stop the lamp buzzing.", flag: { said_lamp: "lamp" }, next: "act3_spine_next", reply: [{ who: "vess", text: `"Leave it," says Vess. "That's how I'll know which one's mine." She shuts her eyes, and then she opens one of them, to see whether you're still there. You are.` }] },
+      { text: "\"Same number tomorrow. Go to sleep.\"", flag: { said_lamp: "number" }, next: "act3_spine_next", reply: [{ who: "vess", text: `"That's not a figure you can give me," Vess says. She thinks it over. "I'll take it anyway." She is asleep before you reach the end of the row, still lying at attention.` }] }
     ]
   },
 

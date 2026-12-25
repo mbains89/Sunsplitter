@@ -20,6 +20,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const seeded = seed => { let v = seed >>> 0; return () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }; };
   const start = (seed, opts) => { cancelCinematic(); Math.random = seeded(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
   const free = c => !c.effects && !c.requires;
+  const flags = c => Object.fromEntries(Object.entries(c.flag || {}).filter(([key]) => !key.startsWith("said_"))); // SUN-SMALL-ANSWERS-01: what was said, and no more
   const night = () => shipMemoryRead().night;
 
   // A.
@@ -39,8 +40,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!clue) { open[Math.floor(rnd() * open.length)].onclick(); cancelCinematic(); continue; }
         const scene = scenes[state.scene], own = typeof scene.choices === "function" ? scene.choices() : scene.choices;
         // The night shift's own two exits are free, and each is one screen from there: this one skips it.
-        const exit = own.find(c => c.next === clue.next && free(c)) || own.find(c => free(c) && !c.flag && scenes[c.next].choices.some(on => on.next === clue.next && free(on)));
-        if (!exit || JSON.stringify(exit.flag || {}) !== JSON.stringify(clue.flag || {})) wrong.push(clue.id + ": the scene has no such free exit of its own");
+        const exit = own.find(c => c.next === clue.next && free(c)) || own.find(c => free(c) && !Object.keys(flags(c)).length && scenes[c.next].choices.some(on => on.next === clue.next && free(on)));
+        if (!exit || JSON.stringify(flags(exit)) !== JSON.stringify(clue.flag || {})) wrong.push(clue.id + ": the scene has no such free exit of its own");
         const see = typeof clue.see === "function" ? clue.see() : clue.see;
         if (!document.getElementById("story").innerHTML.includes(sceneTextHtml(see))) wrong.push(clue.id + ": not on the screen");
         const stats = JSON.stringify([state.integrity, state.supplies, state.cohesion, state.embryos]);

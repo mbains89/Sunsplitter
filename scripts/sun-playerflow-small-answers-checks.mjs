@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// SUN-SMALL-ANSWERS-01: the small answers that a run remembers later (src/small-answers.js).
+//   A. the table: every value is written by one choice at least, and every value that a choice writes has its line; a line names nobody
+//      living without needing them; Sela never shortens a word; the text has no long dashes;
+//   B. played through: a line is on the screen that kept it, once a run, never on the screen after the answer; a resume prints the same
+//      screen; the run imports; the corridor is no longer for it; and most answers are remembered before the end;
+//   C. nobody dead or left behind says one; an older save and a wrong import are left as they were;
+//   D. the ending says how the form and the room were left, in every way that they can be.
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createStressRuntime } from "./sun-stress/runtime.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const rt = createStressRuntime(ROOT);
+const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 120_000));
+
+// A.
+const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_ANSWERS).flatMap(([id, one]) => Object.entries(one.lines).map(([value, line]) =>
+  ({ id, value, text: line.text || line, who: [...(one.who || []), ...(line.who || [])], at: one.at }))), names: Object.fromEntries(Object.keys(crew).map(k => [k, crewFirstName(k)])), scenes: Object.keys(scenes) };`);
+const written = {};
+for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+\.js$/.test(name)))
+  for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
+assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
+  Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
+const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"] }; // the dead, spoken of as dead
+for (const { id, value, text, who, at } of table.lines) {
+  const at_ = `${id}/${value}`;
+  for (const [key, name] of Object.entries(table.names)) if (new RegExp(`\\b${name}\\b`).test(text)) assert.ok(who.includes(key) || (spokenOf[id] || []).includes(key), `${at_} names ${name}, and doesn't need them`);
+  assert.doesNotMatch(text, /—/, at_);
+  assert.ok(text.split(/\s+/).length <= 50, `${at_} is too long`);
+  for (const spot of at) assert.ok(spot === "corridor" || table.scenes.includes(spot), `${at_}: ${spot}`);
+  if (/says Sela|Sela says|she says/.test(text) && who.includes("sela")) for (const [quote] of text.matchAll(/"[^"]*"/g)) assert.doesNotMatch(quote, /\w'(t|s|m|d|ll|re|ve)\b/, `${at_}: Sela shortens a word`);
+}
+
+// B.
+const played = run(`
+  const wrong = [], count = { answered: 0, said: 0, runs: 0 }, seen = {};
+  for (let seed = 1; seed <= 40; seed++) {
+    let v = seed * 7927 >>> 0;
+    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd;
+    beginFreshCampaign({ persist: false }); cancelCinematic();
+    const said = [], since = {}; let answered = new Set(), here = [];
+    for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
+      if (typeof commanderSigning !== "undefined" && commanderSigning) confirmCommanderCreate();
+      const now = state.flags.said_now, html = () => document.getElementById("story").innerHTML;
+      for (const id of SMALL_IDS) if (smallGiven(id) && !(id in since)) { since[id] = i; answered.add(id); }
+      if (now) {
+        const where = seed + " " + state.scene + " " + now, line = smallLine(now);
+        if (said.includes(now)) wrong.push(where + ": twice"); said.push(now); seen[now] = 1;
+        if (!line || !html().includes(sceneTextHtml(line.text))) wrong.push(where + ": not on the screen");
+        if (!(since[now] < i)) wrong.push(where + ": straight after the answer");
+        if (state.scene === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN].some(text => html().includes(text))) wrong.push(where + ": the corridor is longer for it");
+        const kept = JSON.stringify(state.flags), before = html().replace(/<p class="choice-reply">.*?<\\/p>/g, "");
+        showScene(state.scene, { resume: true, skipOnEnter: true });
+        if (JSON.stringify(state.flags) !== kept) wrong.push(where + ": a resume writes");
+        if (html().replace(/<p class="choice-reply">.*?<\\/p>/g, "") !== before) wrong.push(where + ": a resume prints something else");
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) wrong.push(where + ": does not import");
+      }
+      const open = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
+      if (!open.length) { wrong.push(seed + " stuck at " + state.scene); break; }
+      open[Math.floor(rnd() * open.length)].onclick(); cancelCinematic();
+    }
+    count.runs++; count.answered += answered.size; count.said += said.length;
+  }
+  return { wrong, count, seen: Object.keys(seen).length, all: SMALL_IDS.length };`);
+assert.deepEqual(played.wrong, []);
+assert.ok(played.count.said / played.count.answered > .7, `only ${played.count.said} of ${played.count.answered} answers were remembered`);
+assert.ok(played.seen >= played.all - 6, `only ${played.seen} of ${played.all} questions came up`);
+
+// C.
+const kept = run(`
+  const wrong = [];
+  const at = (id, flags, dead) => {
+    cancelCinematic(); resetRunState(); kill("rourke", "x"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
+    Object.assign(state.flags, flags); for (const who of dead || []) kill(who, "x");
+    smallAnswered = [...SMALL_IDS]; showScene(id, { skipOnEnter: true });
+    return state.flags.said_now || "";
+  };
+  for (const [id, one] of Object.entries(SMALL_ANSWERS)) for (const [value, line] of Object.entries(one.lines)) {
+    if (one.value) continue;
+    const spot = one.at[0] === "corridor" ? "spine_late" : one.at.includes("corridor") ? "spine_late" : one.at[0], flags = { ["said_" + id]: value };
+    if (at(spot, flags) !== id) wrong.push(id + "/" + value + ": is not said at " + spot);
+    for (const who of new Set([...(one.who || []), ...(line.who || [])])) {
+      if (spot === "act3_lethal_lena_clock" || spot === "tomas_break" || spot === "act3_reckoning_cut") continue; // that person's own scene
+      if (at(spot, flags, [who])) wrong.push(id + "/" + value + ": said with " + who + " dead");
+    }
+  }
+  if (at("final_choice", { said_side: "people", patch: "aborted" })) wrong.push("the last order is asked for twice with a line");
+  if (at("vault_sacrifice", { said_months: "matter", vault_sacrifice: "living" })) wrong.push("after the vault order");
+  if (at("spine_late", { said_count: "told", manifest_exposed: true })) wrong.push("the sum is out already");
+  at("spine_late", {}); if (Object.keys(state.flags).some(key => key.startsWith("said"))) wrong.push("an older save is written to");
+  const base = () => { at("spine_late", { said_vess: "door" }); return JSON.parse(JSON.stringify(snapshotState())); };
+  for (const [flags, good] of [[{}, true], [{ said_vess: "window" }, false], [{ said_now: "nobody" }, false], [{ said_back: "vess-bay" }, false], [{ said_back: "bay-vess" }, true]]) {
+    const snap = base(); Object.assign((snap.state || snap).flags, flags);
+    if (!!validImportedSnapshot(snap) !== good) wrong.push("import " + JSON.stringify(flags));
+  }
+  return wrong;`);
+assert.deepEqual(kept, []);
+
+// D.
+const ends = run(`
+  const wrong = [], rooms = { public: ["held", "ended"], suppress: ["stands", "named"], memory: ["open", "closed"], truth: ["enough", "asked"] }, texts = new Set();
+  for (const [reckon, answers] of Object.entries(rooms)) for (const room of answers) {
+    resetRunState(); kill("rourke", "x"); Object.assign(state.flags, { reckon, said_room: room }); const text = buildShipAfterText({ vault: false }); if (!text) wrong.push(room); texts.add(text);
+  }
+  for (const side of ["people", "vault"]) { resetRunState(); Object.assign(state.flags, { reckon: "public", said_room: "held", said_side: side }); texts.add(buildShipAfterText({ vault: false })); }
+  if (texts.size !== 10) wrong.push("two rooms read the same: " + texts.size);
+  const forms = new Set();
+  for (const final of ["hold", "comfort", "transmission", "turn", "endure"]) for (const form of ["clear", "read"]) { Object.assign(state.flags, { final, said_form: form }); forms.add(smallAnswersEndingLine()); }
+  if (forms.size !== 10 || forms.has("")) wrong.push("the form");
+  resetRunState(); if (smallAnswersEndingLine() || smallRoomLine()) wrong.push("an older save");
+  return wrong;`);
+assert.deepEqual(ends, []);
+
+console.log(`SUN-SMALL-ANSWERS-01 PASS — ${table.lines.length} lines for ${played.all} questions; in ${played.count.runs} played runs ${played.count.said} of ${played.count.answered} answers came back (${(played.count.said / played.count.runs).toFixed(1)} a run), once each, never on the next screen, with nobody dead speaking.`);
