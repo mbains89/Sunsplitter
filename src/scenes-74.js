@@ -6,6 +6,7 @@
 // SCENE_IDS: turn_count, turn_over, turn_watch, turn_watch_hour, turn_light
 // SPINE: the "turn" order in final_choice goes to turn_count. A run that would not end in The Way Back is
 //   redirected on entry to ending_check, before anything renders, and gets the ending it would have had.
+// SUN-LONG-FALL-01: turn_over goes on to turn_cost in src/scenes-79.js, and turn_watch and its hour to turn_who there.
 // PRECONDITIONS: wayBackAhead() in src/engine-endings.js, the ending's own gate. No order here can leave it: hull is
 //   spent only where the order needs 24, and no order writes survivors, embryos or a cohesion loss.
 // RULING: Manraj, 2026-12-24, chose "Both" on the card that offered this. The ending does not say what is left there.
@@ -132,20 +133,20 @@ Turning her was free. She is still going the other way, tail first, as fast as s
     },
     get choices() {
       return [
-        { text: "Hard. Let the frame pay for it.", next: "turn_watch", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
+        { text: "Hard. Let the frame pay for it.", next: "turn_cost", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
           reply: isAlive("mira") ? [`It lasts eleven hours. In the ninth, something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
             : [`It lasts eleven hours. In the ninth, something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
-        { text: "Soft. We'll eat less, and take longer.", next: "turn_watch", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
+        { text: "Soft. We'll eat less, and take longer.", next: "turn_cost", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
           reply: isAlive("tomas") ? [{ who: "tomas", text: `"I've fed people on less," says Tomas. "Not nicer people." He takes the chalk, and he changes the board himself, so that nobody has to watch you do it.` }]
             : [`The board in the galley is changed that night. The burn is so soft that a cup of water on the table hardly leans.`] },
-        { text: "Cut the vault loose. Let it go on without us.", next: "turn_watch", flag: { turn_stop: "vault" },
+        { text: "Cut the vault loose. Let it go on without us.", next: "turn_cost", flag: { turn_stop: "vault" },
           reply: isAlive("sela") ? [`Sela asks to close it herself. She is in there for an hour. When she comes out, there is yellow on her fingers.`, { who: "sela", text: `"I have left them one," she says. "On the inside, where they will see it first."`}, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`]
             : [`It takes four hours to unbolt. Somebody has written on the outer hatch, in grease pencil: GO ON, WE FORGOT SOMETHING.`, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`] }
       ];
     }
   },
 
-  // PRE: turn_over | WRITES: turn_watch by choice; declared cohesion | DEATH: none
+  // PRE: turn_over, by way of src/scenes-79.js | WRITES: turn_watch by choice; declared cohesion | DEATH: none
   // IMAGE: REUSE images/time_pass.jpg (people-free: cases on a dim deck)
   turn_watch: {
     image: "images/time_pass.jpg",
@@ -165,12 +166,12 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     get choices() {
       const names = { amara_tomas: "Amara and Tomas" }, vault = state.flags.turn_stop === "vault";
       const opts = landfallPartners().map(who => ({ text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "turn_watch_hour", tag: "private", flag: { turn_watch: who } }));
-      opts.push({ text: "Sit up with the hiss, so that somebody is.", next: "turn_light", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
+      opts.push({ text: "Sit up with the hiss, so that somebody is.", next: "turn_who", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
         reply: isAlive("elias") ? [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone.`, { who: "elias", text: `"I get that too," Elias says, from the hatch. "About three."` }]
           : [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone. In the log you find that everybody who sits here gets that, at about three.`] });
-      opts.push(vault ? { text: "Go down and stand where the vault was.", next: "turn_light", flag: { turn_watch: "walk" },
+      opts.push(vault ? { text: "Go down and stand where the vault was.", next: "turn_who", flag: { turn_watch: "walk" },
         reply: [`There are eight bolt holes and a very clean piece of floor. It's still colder there than anywhere else. You work out how far they've got by now, and you wish them a good night.`] }
-        : { text: "Go down to the vault and tell them.", next: "turn_light", flag: { turn_watch: "walk" },
+        : { text: "Go down to the vault and tell them.", next: "turn_who", flag: { turn_watch: "walk" },
           reply: [`You feel stupid for about a minute. Then you tell them where you're going, and that it's a change of plan, and that you'll wake them when you know. It takes longer than you meant it to.`] });
       return opts;
     }
@@ -183,19 +184,19 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.turn_watch;
-      if (!landfallPartners().includes(who)) return "turn_light";
+      if (!landfallPartners().includes(who)) return "turn_who";
       remember(`Spent a night with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
     },
     text: () => landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
     choices: [
-      { text: "Stay until morning.", next: "turn_light",
+      { text: "Stay until morning.", next: "turn_who",
         reply: `There has been no morning on this ship in all the time that you've had her. There is something a little like one now, about the width of a finger, on the wall by the hatch.` },
-      { text: "Lie awake, and listen to the ship going the right way.", next: "turn_light",
+      { text: "Lie awake, and listen to the ship going the right way.", next: "turn_who",
         reply: `She sounds exactly as she did before. You lie there for a long time, trying to hear the difference.` }
     ]
   },
 
-  // PRE: turn_watch or turn_watch_hour | WRITES: turn_last by choice | DEATH: none
+  // PRE: turn_who (src/scenes-79.js) | WRITES: turn_last by choice | DEATH: none
   // IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
   turn_light: {
     image: "images/observation_bridge_alt_3.jpg",

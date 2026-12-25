@@ -47,10 +47,10 @@ const relayReaders = () => Object.keys(RELAY_LETTERS).filter(isAlive);
 // SUN-COURSE-MAP-01: what the ending says about the two stops. Text only.
 function courseEndingLine() {
   const f = state.flags, lines = [];
-  if (f.tender === "signed" || f.tender === "rourke") lines.push(`Somewhere behind you, a tender with nothing left to deliver is on its way back to a depot, on time.`);
+  if (!turnMet("tender") && (f.tender === "signed" || f.tender === "rourke")) lines.push(`Somewhere ${f.turn_stop ? "in front of" : "behind"} you, a tender with nothing left to deliver is on its way back to a depot, on time.`);
   if (isAlive("lena") && (f.relay === "given" || f.relay === "opened")) lines.push(`There has never been a day on this ship when it mattered that it was Thursday. Lena covers it anyway.`);
   else if (f.relay === "held") lines.push(isAlive("lena") ? `There is a letter for Lena in your desk. You have moved it twice, to other drawers.` : `There is a letter for Lena in your desk. You never found the day for it.`);
-  else if (f.relay === "left") lines.push(`The buoy will have stopped blinking a long time ago. It still has everybody's mail in it.`);
+  else if (f.relay === "left" && !turnMet("relay")) lines.push(`The buoy will have stopped blinking a long time ago. It still has everybody's mail in it.`);
   if (f.relay_sela && isAlive("sela")) lines.push(`Sela has a letter. It is from you, and it is one page long. She has never said what she thinks of it, and she has read it until the folds are soft.`);
   return lines.join(" ");
 }

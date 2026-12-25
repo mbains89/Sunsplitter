@@ -39,7 +39,23 @@ const KEEPSAKES = [
   ["comb", f => f.hive === "aboard", "A piece of wax with nothing in it. Every hole has six sides."],
   ["jar", f => f.hive === "honey", "A honey jar, washed. It still smells of honey."],
   ["cup", f => f.diner_end === "open", "A paper cup from an all-night diner."],
-  ["mirror", f => f.mirror === "cut", "A piece of mirror, no thicker than a hair."]
+  ["mirror", f => f.mirror === "cut", "A piece of mirror, no thicker than a hair."],
+  // SUN-PLACES-BACK-01, src/scenes-100.js: a place that came back
+  ["survey", f => f.place_back === "tender" && f.place_did === "first", "A customer survey, filled in. Everything is a five."],
+  ["kettle", f => f.place_back === "relay", "A note that says the kettle is off."],
+  ["spoon", f => f.place_back === "knock", "A teaspoon. It's very clean."],
+  ["tin", f => f.place_back === "diner", "A pie tin, as big as a hatch cover."],
+  // SUN-SMALL-MATTERS-01, src/scenes-97.js to 99
+  ["roll", f => f.matter === "roll" && f.matter_end === "here", "A list of three hundred and forty-one names. Somebody has said \"Here\" next to all of them."],
+  ["house", f => f.matter === "dream" && f.matter_one === "drawn" && !!f.matter_end, "Some old charts that fit together into a house. There's one gap."],
+  ["tooth", f => f.matter === "tooth" && !!f.matter_end, "A tooth in a jar. The label says COMMAND."],
+  // SUN-CRISIS-BRANCHES-01, src/scenes-101.js
+  ["scraper", f => f.breath_answer === "alone", "A scraper made out of a tray rail. It's worn down on one side."],
+  ["rules", f => f.breath_answer === "oneroom", "A strip of tape. It says ONE LAMP. NO RUNNING."],
+  ["rota", f => f.breath_answer === "bled", "A rota for six days, with every hour ticked."],
+  ["glove", f => f.custody_answer === "alone", "A left-hand glove, burned white at the fingertips."],
+  ["line", f => f.custody_answer === "steam", "A cup with a line drawn on it, a long way down."],
+  ["warm", f => f.custody_answer === "shares", "A door sign that says 39 degrees."]
 ];
 const KEEPSAKE_IDS = KEEPSAKES.map(([id]) => id);
 const KEEPSAKE_WORDS = Object.fromEntries(KEEPSAKES.map(([id, , words]) => [id, words]));

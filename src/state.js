@@ -124,6 +124,7 @@ function drawEventOrder() {
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
   drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
+  drawMatter(); // SUN-SMALL-MATTERS-01
   drawAside(); // SUN-SMALL-GAMES-01
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
 }
@@ -131,8 +132,8 @@ function drawEventOrder() {
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.
 const LIVES_STORIES = {
-  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose"] },
-  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request"] }
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon"] },
+  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes"] }
 };
 function drawLives() {
   const was = String(state.flags.lives_was || "").split("-");
@@ -223,10 +224,15 @@ function eventHandoff(id) {
 //   SUN-MORE-PLACES-02, src/scenes-95.js: hive ("aboard" | "honey" | "told" | "passed"), hive_told ("dead" | "going" | "quiet"), diner ("pie" |
 //   "tab" | "beans" | "passed"), diner_end ("closed" | "open" | "truth"). src/scenes-96.js: probe ("company" | "names" | "battery" |
 //   "stripped" | "passed"), mirror ("lit" | "hull" | "home" | "cut").
+//   SUN-PLACES-BACK-01, src/scenes-100.js: place_back (the place that comes back late in the run, a key of PLACES_BACK) and place_did
+//   ("first" | "second").
 // SUN-RESCUE-TROUBLE-01 (L-067), src/scenes-69.js: annex_trouble ("lamps" | "drums" | "refuse") and blister_trouble ("quiet" |
 //   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
 //   spine_late and the endings.
+// SUN-SMALL-MATTERS-01 (L-067), src/scenes-97.js to 99: matter ("roll" | "dream" | "tooth"), drawn with the event order and absent in an
+//   older save; matter_was (last run's); matter_one, matter_two and matter_end (MATTERS lists the answers). Read by that
+//   group and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
 //   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
@@ -240,7 +246,8 @@ function eventHandoff(id) {
 //   file_late (the answer given in each; the two scene files list the values). Read by the endings and What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
 //   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
-//   Read by The Way Back.
+//   SUN-LONG-FALL-01 (src/scenes-79.js) adds turn_cost (what the stop still costs), turn_place (a key of TURN_AGAIN), turn_did
+//   ("first" | "second") and turn_first ("walk" | "sleep" | "knock"). Read by The Way Back.
 // SUN-CREW-LIVES-01 (L-069), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
@@ -254,6 +261,9 @@ function eventHandoff(id) {
 //   "told" | "one") and half_end. SUN-CREW-LIVES-03, src/scenes-83.js and 84: plate ("ordered" | "asked" | "let") and
 //   plate_end; dose ("asked" | "slept" | "nights"), dose_end and dose_left; noise ("back" | "taps" | "told") and noise_end;
 //   bearing ("told" | "marked" | "kept") and bearing_end; request ("signed" | "waved" | "denied") and request_end.
+//   SUN-CREW-LIVES-04, src/scenes-85.js and 86: stripe ("shapes" | "doors" | "tin") and stripe_end; spoon ("told" | "stay" |
+//   "stopped") and spoon_end; phrases ("played" | "told" | "stopped") and phrases_end; sill ("closed" | "knock" | "berth")
+//   and sill_end; minutes ("left" | "joined" | "moved") and minutes_end.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
@@ -1083,13 +1093,19 @@ function whatRemainsCrisisFact() {
     racks: "the biofilm ended with sterile filters and outer embryo racks stripped into the air loop",
     trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
     garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
-    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake"
+    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
+    alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
+    oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
+    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
   };
   const custodyClauses = {
     possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
-    shared: "the thermal-spine overload ended with Sela holding the second physical key"
+    shared: "the thermal-spine overload ended with Sela holding the second physical key",
+    alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
+    steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
+    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];

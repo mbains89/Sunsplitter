@@ -535,7 +535,9 @@ function beginFreshCampaign(opts) {
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
+  const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   resetRunState();
+  if (lastMatter) state.flags.matter_was = lastMatter;
   if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastAside) state.flags.aside_was = lastAside;
