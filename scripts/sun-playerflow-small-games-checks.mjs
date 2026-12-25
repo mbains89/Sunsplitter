@@ -138,7 +138,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).filter(n => !dead.length || n < 1 || !["wakeup_more", "wakeup_last"].includes(state.scene)).forEach(n => go([...trail, n])); }; go([]); }
   // 10. the crate: every thing to everybody, saved and continued at every step, and shut when an owner is dead
   const crate = {}, asks = {};
-  for (const bag of ["sweets-laces-ruler", "seeds-pencils-list", "whistle-spoon-debts", "letter-sweets-laces"]) {
+  for (const bag of ["stars-laces-ruler", "seeds-pencils-list", "whistle-spoon-debts", "letter-stars-laces"]) {
     const go = trail => { start("hum"); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: bag, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "lost_crate") { errors.push("no crate, at " + state.scene); return; }
       let right = 0; for (const n of trail) { const c = list()[n], step = lostAsked().length, owner = c.alive && LOST_THINGS[lostDrawn()[step]].who; if (c.alive) { asks[lostDrawn()[step] + c.alive] = 1; if (c.alive === owner) right++; if ((c.reply[0].text === LOST_THINGS[lostDrawn()[step]].yes) !== (c.alive === owner)) errors.push("the wrong answer from " + c.alive); } pick(c); visits++; }
@@ -150,7 +150,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       if (state.scene !== "lost_bottom" && !text.includes(LOST_THINGS[lostDrawn()[lostAsked().length]].text)) errors.push("the wrong thing on " + state.scene);
       const thing = LOST_THINGS[lostDrawn()[lostAsked().length]], first = trail.every(n => n === 0); list().map((c, n) => first || !thing || c.alive === thing.who ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
-  start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: "sweets-laces-ruler", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a crate with a dead owner's things in it");
+  start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: "stars-laces-ruler", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a crate with a dead owner's things in it");
   start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { chess_who: "mira", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a chess set without its player");
   start("hum"); delete state.flags.locker_code; if (asideHandoff("seal_or_food") !== "seal_or_food" || shopHandoff("transmission") !== "transmission") errors.push("an older save meets the locker");
   start("hum"); if (lockerEndingLine()) errors.push("a line for a locker that was never seen");

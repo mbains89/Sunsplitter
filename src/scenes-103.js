@@ -20,34 +20,34 @@ const LOST_OWNERS = ["lena", "elias", "mira", "amara", "sela"];
 const LOST_ENDS = ["pinned", "pocket", "swap", "left"];
 // who lost it, what it is, and what they say.
 const LOST_THINGS = {
-  sweets: { who: "lena", text: `It's a tin of boiled sweets. On the lid, somebody has written ONE EACH, AFTER. NOT BEFORE. There are a good many gone.`,
-    yes: `"Mine," says Lena, before you've got it all the way out of your pocket. "For people who've had stitches." She takes one. "After what?" you ask her. "Today," says Lena.` },
+  stars: { who: "lena", text: `It's a roll of gold star stickers. On the back, somebody has written ONE EACH, AFTER. NOT BEFORE. There are a good many gone.`,
+    yes: `"Mine," says Lena, before you've got it all the way out of your pocket. "For people who've had stitches." She sticks one on her own collar. "After what?" you ask her. "Today," says Lena.` },
   list: { who: "lena", text: `It's a glasses case. There aren't any glasses in it. There's a list, in very small writing. ASK ABOUT THE KNEE. DON'T ASK ABOUT THE WIFE. HE'LL SAY HE STOPPED. HE HASN'T.`,
-    yes: `"That's my Tuesdays," says Lena. She runs her thumb down the list, and stops, and folds it up again. "I'd been doing them from memory. I asked a man about his wife."` },
+    yes: `"That's my last clinic," says Lena. She runs her thumb down the list, and stops, and folds it up again. "I left it in my coat, and did them from memory. I asked a man about his wife."` },
   laces: { who: "elias", text: `It's a pair of bootlaces, and they've been ironed. There's a tag on them that says SPARE. There's a second pair rolled up inside the first, and that has a tag, too. It says SPARE.`,
-    yes: `Elias takes them, and counts them, and puts them in his top pocket. He buttons it. "I was down to one pair," he says. "Nine days." It's the most that he has ever told you about how he's been feeling.` },
+    yes: `Elias takes them, and counts them, and puts them in his top pocket. He buttons it. "I was down to one pair," he says. "I didn't sleep." It's the most that he has ever told you about how he's been feeling.` },
   whistle: { who: "elias", text: `It's a tin whistle on a piece of string. The tag says USED ONCE. On the back it says WORKED.`,
     yes: `"Fire drill," says Elias. "Two hundred people. They were all out in four minutes." You ask him what was on fire. "Nothing," he says. "It was a drill." He hangs it round his neck, inside his collar.` },
   ruler: { who: "mira", text: `It's a wooden ruler. It says thirty centimeters on it, and somebody has crossed that out in pencil, and written 29.7. DO NOT TRUST.`,
     yes: `"You found it," says Mira. "It's three millimeters short. I filed a shim off the end of it in my second year." She holds it up to the light, and looks along it. "It's the only thing aboard that I know exactly what's wrong with."` },
-  spoon: { who: "mira", text: `It's a teaspoon. Scratched along the handle, there's a number: 23.41 g. Under that there's a second one, with a date after it: 23.40 g.`,
-    yes: `"I need that," says Mira. "I check the scales with it." You ask her about the hundredth of a gram. "Eleven years of tea," she says. "It's on a curve. I've got the curve, if you want to see it." You see the curve.` },
+  spoon: { who: "mira", text: `It's a soup spoon. Scratched along the handle, there's a number: 41.23 g. Under that there's a second one, with a date after it: 41.22 g.`,
+    yes: `"I need that," says Mira. "I check the scales with it." You ask her about the hundredth of a gram. "Nine years of soup," she says. "It's on a curve. I've got the curve, if you want to see it." You see the curve.` },
   seeds: { who: "amara", text: `It's an envelope with nine seeds in it. On the front it says THEY SAID THESE WOULDN'T TAKE IN A CAN. Under that, it says FOR SPITE.`,
     yes: `"There you are, my darlings," says Amara. She isn't talking to you. "A man in a tie told me I'd never raise those off the ground. I've had two lots out of them, love. This lot are only for showing him."` },
   debts: { who: "amara", text: `It's a notebook, about as big as a matchbox. Every page has a set of initials on it, and what they owe. A LEMON. A HAIRCUT. ONE APOLOGY, WITH THE HAT OFF.`,
     yes: `"Did you read it?" says Amara. You say that you had to, to see whose it was. She licks her pencil, and turns to a clean page, and writes for a while. "You owe me for the reading, then," she says. "I'll think what."` },
-  pencils: { who: "sela", text: `It's a tin of colored pencils. There are eleven of them, and they've never been sharpened. The twelfth one is about as long as a tooth. It's the yellow.`,
+  pencils: { who: "sela", text: `It's a tin of colored pencils. The yellow one is about as long as a tooth. The others have never been sharpened.`,
     yes: `Sela opens the tin, and she touches the yellow one with a fingertip, to see that it's still there. "Thank you," she says. "I had been managing with mustard."` },
   letter: { who: "sela", text: `It's a letter, and it isn't addressed to anybody. "I have read the safety card," it says. "I have several questions. I do not think that they are the ones you are expecting." There's another page and a half.`,
-    yes: `"They did not write back," says Sela. "I did not think that they would. I would have liked to be told so." She turns it over, and she offers you the pencil. "You could answer the third one. It is about the doors."` }
+    yes: `"I did not send it," says Sela. "I could not find out who should have it." She turns it over, and she offers you a pencil. "You could answer the third one. It is about the doors."` }
 };
 const LOST_KEYS = Object.keys(LOST_THINGS);
 
 // Anybody else who's asked. The second line is for asking the same person again.
 const LOST_WRONG = {
   lena: [`"It isn't mine," says Lena. She has a good look at it, with her head on one side. "It isn't catching, either. That's as far as I can take it."`, `Lena sees what you're carrying. "Still no," she says. "You can come in and sit down, if that's what this is about."`],
-  elias: [`"No," says Elias. He looks at the back of it, in case. "They'll know it's gone. They won't ask. People don't."`, `"No," says Elias. "That's two." He's only counting. He'd tell you if he minded.`],
-  mira: [`"I've never owned one of these," says Mira. She doesn't let go of it while she's telling you that. When you get it back, she has cleaned it.`, `"That isn't mine either," says Mira. "I labeled everything I brought. There were thirty-one things."`],
+  elias: [`"No," says Elias. He looks at the back of it, in case. "They'll know it's gone. They won't ask. People don't."`, `"No," says Elias. He's keeping count. He'd tell you if he minded.`],
+  mira: [`"That isn't mine," says Mira. She doesn't let go of it while she's telling you that. You have to ask for it back.`, `"That isn't mine either," says Mira. "There's a fault in your method. I'd look for that first."`],
   amara: [`"It's never mine, love," says Amara. "But if nobody's come for it by Sunday, it might be."`, `"Are you clearing out the whole ship onto me?" says Amara. "Not mine, love. Go on. Try somebody with a bigger bunk."`],
   sela: [`"It is not mine," says Sela. "I would say yes if I could. You look as if you have carried it a long way."`, `"Nor is that," says Sela. "I have very little, and I know where it is." She thinks. "I knew where most of it was."`]
 };
@@ -96,14 +96,14 @@ registerScenes({
   // PRE: asideHandoff, lostOpen | WRITES: lost_gave, or lost_end = "left", by choice; affinity, integrity, supplies, cohesion | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   lost_crate: {
     image: "images/corridor_variant_2.jpg",
-    text: () => `There's a crate behind the laundry with LOST PROPERTY on the lid. Under that, somebody has added a form. It says that any item not collected in ninety days will be DISTRIBUTED AT THE DISCRETION OF THE COMMANDER. The ninety days were up this morning.
+    text: () => `There's a crate behind the laundry with LOST PROPERTY on the lid. Under that, somebody has added a form. It says that any item not collected in THREE DAYS will be DISTRIBUTED AT THE DISCRETION OF THE COMMANDER. The three days were up this morning.
 
 Most of it is single gloves. There are three things that somebody must be missing.
 
 The first one's on top. ${lostThing(0)}`,
     get choices() {
       return [...lostAsk(0, "lost_second"), { text: "Put the lid back on. If they want it, they'll come for it.", next: asideExit(), effects: { cohesion: 1 }, flag: { lost_end: "left" },
-        reply: [`You put the lid back on. You're halfway up the corridor when you go back, and turn it so that the writing faces out.`] }];
+        reply: [`You're halfway up the corridor when you go back, and wipe the dust off the lid, so that people can read it.`] }];
     }
   },
 
@@ -112,8 +112,8 @@ The first one's on top. ${lostThing(0)}`,
     image: "images/corridor_variant_2.jpg",
     text: () => `${lostRight() === 1 ? `That's one. You go back to the crate a little faster than you came.` : `You put it back, on the left, where you'll remember that you've tried it.`}
 
-You have to move eleven gloves to get to the next one. ${lostThing(1)}`,
-    get choices() { return lostAsk(1, "lost_third"); }
+You have to move a whole layer of gloves to get to the next one. ${lostThing(1)}`,
+    get choices() { const asks = lostAsk(1, "lost_third"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_third" }]; }
   },
 
   // PRE: two things taken round | WRITES: lost_gave, by choice; as above | DEATH: none | IMAGE: as above
@@ -122,7 +122,7 @@ You have to move eleven gloves to get to the next one. ${lostThing(1)}`,
     text: () => `By now, people have noticed you going up and down with things in your hands. A door opens as you go by, and shuts again.
 
 The last one has got itself inside a hat. ${lostThing(2)}`,
-    get choices() { return lostAsk(2, "lost_bottom"); }
+    get choices() { const asks = lostAsk(2, "lost_bottom"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_bottom" }]; }
   },
 
   // PRE: three things taken round | WRITES: lost_end, by choice; declared supplies and cohesion | DEATH: none | IMAGE: as above

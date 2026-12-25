@@ -17,7 +17,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The late arrivals who are aboard when a scene is reached.
   const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
     act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
-    act3_lethal_lena_clock: ["tomas", "jiro"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
+    act3_lethal_lena_clock: ["tomas", "jiro"], act3_crisis_declare: ["tomas", "jiro", "vess"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
     offshift_open: ["tomas", "jiro", "vess"], sun_payoff: ["tomas", "jiro", "vess"], tomas_break: ["tomas", "jiro", "vess"], warmth_meal: ["tomas", "jiro", "vess"], prom_make_tomas: ["tomas", "jiro"], aftermath_seal: ["tomas", "jiro", "vess"],
     faction_split: ["tomas", "jiro", "vess"], offshift_vess: ["tomas", "jiro", "vess"], cards_table: ["tomas", "jiro", "vess"], arc_future_1: ["tomas"], arc_future_2: ["tomas"], arc_future_4: ["tomas"], arc_living_1: ["tomas"], arc_living_2: ["tomas", "jiro"], arc_living_4: ["tomas"],
     warmth_music: ["tomas", "jiro", "vess"], bond_tomas: ["tomas", "jiro"], quiet_tomas: ["tomas", "jiro"], pair_fix_track: ["tomas", "jiro", "vess"], radio_desk: ["tomas", "jiro", "vess"], radio_record: ["tomas", "jiro", "vess"], act2_tether_lie: ["tomas", "jiro"],
@@ -69,7 +69,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`));
 
-assert.equal(out.ids.length, 69);
+assert.equal(out.ids.length, 70);
 assert.deepEqual(out.runs, ["a", "b", "a", "b"], "the telling alternates");
 assert.equal(out.kept, "b", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");

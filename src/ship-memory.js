@@ -525,13 +525,17 @@ const SHIP_ECHO_TETHER = {
   hard: "You have watched a green light come in on this line before. Your knees remember the deck when it hit."
 };
 const SHIP_ECHO_CRISIS = {
+  act3_crisis_declare: { // SUN-OPEN-PATHS-01: both failures are on the board, and the pump goes to one of them
+    breath: "You have given this pump away before. The last time it went on the vault, and you counted breaths.",
+    custody: "You have given this pump away before. The last time it went on the air, and your palm learned how warm that hatch can be."
+  },
   breath_onset: {
     breath: "You have counted air on this ship before. You find that you are already doing it.",
-    custody: "You came up here braced for a warm hatch. It is the air this time."
+    custody: "The last time, it was the hatch. You had thought that air would be easier."
   },
   custody_onset: {
     custody: "Your palm knew how warm it would be. It has been on this hatch before.",
-    breath: "You had been counting breaths. It is heat this time."
+    breath: "The last time, it was the air. You had thought that a door would be easier."
   }
 };
 const SHIP_ECHO_CALL = {

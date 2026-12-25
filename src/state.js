@@ -1150,7 +1150,9 @@ function whatRemainsCrisisFact() {
     bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
   };
   const custodyClauses = {
-    possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
+    possession: state.flags.vault_sacrifice === "living" // SUN-OPEN-PATHS-01
+      ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
+      : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
     shared: "the thermal-spine overload ended with Sela holding the second physical key",
@@ -1378,7 +1380,7 @@ function crewEpilogues() {
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was warm anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias");
     p += lastHour("elias", "his");

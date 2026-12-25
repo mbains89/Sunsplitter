@@ -237,7 +237,12 @@ const RETIRED_SCENE_EXITS = {
   // SUN-DIET-VESS-MERGE-01: the cost screen is merged into the signal screen, which now carries its
   // docking choices and its entry writes (idempotent: flags re-set, memories deduped by remember()).
   // A save parked on vess_cost resumes on the merged screen with the same two choices it had.
-  vess_cost: "vess_signal"
+  vess_cost: "vess_signal",
+  // SUN-OPEN-PATHS-01: the four pair arguments' answers. Their memory was written on entry, so a parked save has it.
+  pair_triage_after: "act3_reckoning_pattern",
+  pair_seal_after: "act3_spine_next",
+  pair_burn_after: "act3_spine_next",
+  pair_fix_after: "act3_spine_next"
 };
 function retiredSceneExit(id) {
   if (!Object.prototype.hasOwnProperty.call(RETIRED_SCENE_EXITS, id)) return null;
