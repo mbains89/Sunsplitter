@@ -902,6 +902,61 @@ function choiceReplyHtml(lines) {
   return (lines || []).map(text => `<p class="choice-reply">${String(text).replace(/\n/g, "<br>")}</p>`).join("");
 }
 
+// SUN-TIGHT-RUN-01: screens that only finish what the last order started, with one button to leave by. On a run begun
+// since event order was drawn they take no screen of their own. FOLDED_SCREENS are told at the top of the next screen, as
+// the answer to the order (L-057); PASSED_SCREENS had nothing left to say, and are walked through. Each is entered as
+// ever, so its writes, its place in the trail and every hand-off after it are the same. It still opens as a screen of its
+// own when it has a real choice to offer, in an older run, and from a save that was made on it. So does a crisis that
+// broke the promise to Tomas, and a corridor where he is about to be quoted (its way out spends that line). A screen
+// with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody.
+const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
+  observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
+  act3_lethal_lena_sterile act3_lethal_lena_power act3_lethal_elias_sealant breath_after custody_after pregnancy_check`.split(/\s+/));
+const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late"]);
+
+// The one plain way out of a folded screen, or null when the screen has to be shown.
+function foldedExit(id) {
+  if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
+  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(c =>
+    !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)));
+  const only = open.length === 1 && open[0];
+  if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
+  if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
+  if (only && only.flag && !["spine_late", "vault_sacrifice"].includes(id)) return null;
+  return only && Object.keys(only).every(key => ["text", "next", "flag"].includes(key)) ? only : null;
+}
+
+function foldScreen(id, exit) {
+  if (FOLDED_SCREENS.has(id)) {
+    const text = scenes[id].text, told = beforeText(id, String(typeof text === "function" ? text() : text || ""));
+    pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(told.split(/\n\n+/))];
+  }
+  if (exit.flag) Object.assign(state.flags, exit.flag);
+  showScene(exit.next);
+}
+
+// SUN-TIGHT-RUN-01: three screens gain a paragraph for nearly everything a run has done, and grew past four hundred words.
+// Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
+// another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
+const SPARE_PARAGRAPHS = {
+  time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
+    "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works."]],
+  faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
+    "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two"]],
+  act2_tether_sighting: [260, ["The annex was built to carry seeds", "It was built to keep the seeds alive"]]
+};
+
+function tightText(id, raw) {
+  if (!Object.prototype.hasOwnProperty.call(SPARE_PARAGRAPHS, id) || !eventOrderDrawn("act1")) return raw;
+  const [limit, spare] = SPARE_PARAGRAPHS[id];
+  let kept = String(raw).split(/\n\n+/);
+  for (const words of spare) {
+    if (kept.join(" ").split(/\s+/).length <= limit) break;
+    kept = kept.filter(paragraph => !paragraph.includes(words));
+  }
+  return kept.join("\n\n");
+}
+
 // SUN-EMPTY-PARAGRAPHS-01: a blank paragraph (a leading or trailing "\n\n", or one around a
 // conditional line that printed nothing) is dropped here, so paced reveal never spends a
 // "Read on" tap on nothing. Paced, instant and resume all render from this one markup, and the
@@ -957,6 +1012,10 @@ function showScene(id, opts) {
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
 
+  // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
+  const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
+  if (folded) { foldScreen(id, folded); return; }
+
   // Scene illustration
   const imgWrap = document.getElementById("scene-image-wrap");
   const img = document.getElementById("scene-image");
@@ -987,6 +1046,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
+  raw = tightText(id, raw); // SUN-TIGHT-RUN-01
   raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
