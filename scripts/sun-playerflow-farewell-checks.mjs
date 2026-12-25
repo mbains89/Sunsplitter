@@ -18,7 +18,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!adrift.includes(w)) state.recovered[w] = true;
     for (const [w, cause] of Object.entries(dead)) kill(w, cause);
     if (!old) Object.assign(state.flags, { act1_left: "none", calls_left: "none" });
-    Object.assign(state, { crisisPath: "breath", integrity: 50, supplies: 40, cohesion: 60, scene: "act3_spine_next" }, stats); Object.assign(state.flags, { telling: "a", names_up: "done" }, flags);
+    Object.assign(state, { crisisPath: "breath", integrity: 50, supplies: 40, cohesion: 60, scene: "act3_spine_next" }, stats); Object.assign(state.flags, { telling: "a", names_up: "done", order_by: "wait" }, flags);
   };
   const show = id => { clear(); showScene(id); return state.scene; };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n").replace(/\\s+/g, " ");

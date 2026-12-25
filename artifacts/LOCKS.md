@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `eb7ae5da2f327c5b76529aa3057713cbf82821dc9e9e700bf776f40ccd4bd31b`
+**Roadmap source SHA-256:** `5b8aca2042a46a08f45a3399408cd4b1bae2199c1ea49dcbcf4ca67ea749a0b4`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -188,6 +188,14 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 |---|---|---|---|---|---|---|
 | L-073 | LOCKED | Rebuilding the ship. A new run has five of seven shut rooms, and parts to open three, chosen on a drawing of the ship. There are never enough for all of them, and one is lost if the second repair passes it over. It stands in the place of the two kinds of work (`arc_fork` and the screens behind it), which only older saves still play. An opened room may add a way out of a deadly order or a crisis, or an evening; it never takes one away. Every ending says what was opened and what stayed shut, and none of it is graded. No meter, no inventory of parts and no new crew: the people who left things in the rooms never boarded. Kept in the flags `rooms_*` and `room_*` (`src/state.js`) | ROADMAP §14A, Rebuilding the ship | 2026-12-25 | Manraj (chose "Yes, put it in"); the rooms and details by Claude, delegated | `62b20fe8e9074cca6ec36e55734aad07bc24fd29` |
 | L-074 | LOCKED | The first winter. A run that lands plays on for forty days, in four short scenes between the hatch and the Landfall ending: what to build, what to call the place, the day that the sky snows on the pipe the ship breathes through, and whether to wake the first of the vault, Noor. No order there has a price and nobody can die in it, so a landing can't be lost. The ending is told from what was chosen. Noor isn't born in the game, and whether there is water under the ice isn't answered. Kept in the flags `winter_*` (`src/state.js`). The conditions for landing don't change | ROADMAP §14A, The first winter | 2026-12-25 | Manraj (chose "The first winter after Landfall"); the scenes and wording by Claude, delegated | `0db39e59c0c868c950f648af844afeed4ad09672` |
+
+## Ruled (2026-12-25): who ordered the launch
+
+Manraj was asked "Should the game finally answer who ordered the launch?" and chose "Yes: the ship did, by mistake" ("Late in the game Elias learns that the ship asked permission, nobody answered, and it took silence as a yes").
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-075 | LOCKED | The ship gave the order to seal Tube 3, by mistake. It asked station command if it could shut the door for a moment, because of a draft. Everybody there was dead. It took the silence for a yes, and sent the order to Elias on station command's form. With the door shut, it left. It meant no harm, and it's still waiting for the others. It is true in every run, and is told once, late, at the hatch where Tube 3 was: to Elias, or to the Commander if Elias is dead. This answers whose order Elias followed and nothing else in the five accounts (ROADMAP §2): what caused the cascade, the burn worked out in June, the shortened schedule and the codes on the list stay open. Kept in the flag `order_by` | ROADMAP §14A, Who ordered the launch | 2026-12-25 | Manraj (chose "Yes: the ship did, by mistake"); the scene and wording by Claude, delegated | `7300f32d89437f856bdca2641bc89c1e2fd32f63` |
 
 ## Held, deferred, rejected, and limited
 

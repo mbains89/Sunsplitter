@@ -117,7 +117,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
-- **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
+- **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
   It speaks in capitals.
 - The shop on the habitation deck opens at ten. The wake-up call is at 0630. The inventory asks for the missing at six.
 
@@ -216,11 +216,12 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | Jiro missed one fix | Jiro, and then the Commander | `jiro_gap` |
 | The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
+| Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
 | What tore the ring | Nobody aboard | §6 |
 
 **Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
 something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who
-gave him the order to seal. Lena: warm, anywhere. Vess: anywhere that answers a call. Sela: here. Mira: nowhere that the ship has to be cut up for.
+gave him the order to seal, until the ship tells him. Then it is anywhere with a door that opens from the outside. Lena: warm, anywhere. Vess: anywhere that answers a call. Sela: here. Mira: nowhere that the ship has to be cut up for.
 
 **Left unsaid, on purpose.** Do not answer these in passing. An answer to any of them is Manraj's to give.
 

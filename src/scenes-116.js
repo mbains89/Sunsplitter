@@ -67,14 +67,15 @@ const WHERE_TO = {
       hold: `"Then I will have to learn another place," says Sela. "I have only just learned this one." She puts her palm flat on the wall. "I am not refusing. I am starting to say goodbye to it now, so that I will not be hurried."`,
       comfort: `"I had asked for here," says Sela. "This is here, and it is warmer, and it will not last as long." She thinks about that. "I would have chosen the longer one. I will sit by the heater with you all the same."`,
       transmission: `"Now somebody else may know where we are," says Sela. "I had liked it that only we knew." She looks at the lamp on the set until it goes out. "If they come, I will put out a cup. I would have liked to be asked."` } },
-  elias: { order: "turn",
+  elias: { get order() { return state.flags.order_by ? "" : "turn"; }, // SUN-WHOSE-ORDER-01: he has asked
     get put() { return isAlive("amara") ? `Elias has put his initials next to it.` : `Elias's says BACK.`; },
-    says: `"Somebody gave me an order, and I'd like to ask them about it," says Elias. "They'd be behind us, if they're anywhere." He folds his arms. "That's not a reason to turn a ship. You asked what I'd want."`,
-    other: {
+    get says() { return state.flags.order_by ? `"Mine said back," says Elias. "I'd a question for somebody. I've had my answer." He thinks about it. "Anywhere, then. As long as the door opens from the outside."`
+      : `"Somebody gave me an order, and I'd like to ask them about it," says Elias. "They'd be behind us, if they're anywhere." He folds his arms. "That's not a reason to turn a ship. You asked what I'd want."`; },
+    get other() { return state.flags.order_by ? {} : {
       hold: `"Understood," says Elias. He'd wanted the other direction. He logs your order word for word. Then he goes and shuts the cover on the aft window, and dogs it down. "No sense in looking at it," he says.`,
       comfort: `"I can carry that out," says Elias. "I don't have to like where it goes. It doesn't go anywhere." He reads the order back to you, so that you can hear it.`,
       transmission: `"I'd a question for them, at home," says Elias. "I'd have liked to put it in." The lamp on the set is already out. "It'll keep," he says. "It's kept this long."`,
-      endure: `"I'd a question for somebody, and they're all behind us," says Elias. "So that's that." He asks you what time you want the watch changed. His voice is quite steady.` } },
+      endure: `"I'd a question for somebody, and they're all behind us," says Elias. "So that's that." He asks you what time you want the watch changed. His voice is quite steady.` }; } },
   tomas: { order: "hold",
     put: `Tomas's says GROUND, ANY SORT.`,
     says: `"I'd like to put my hand flat on something, and for it to be the ground," says Tomas. "I don't mind how cold it is. You can bring cold ground round. It takes about a hundred years, and somebody has to have the first go at it."`,

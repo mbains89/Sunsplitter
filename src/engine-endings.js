@@ -626,6 +626,7 @@ function endingFeatureLines(title) {
     tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     farewellEndingLine(), // SUN-FAREWELL-01
+    replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
