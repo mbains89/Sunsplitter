@@ -320,8 +320,8 @@ She looks back down the spine, the way that they've come.
     t += bareSupperLine();
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
     const future = seated("future"), living = seated("living");
-    if (future.length) t += `Round the dented one it's ${inWords(future)}. They've got the vault down on a piece of paper: how many there are, and how long there is, and what it's come to so far.\n\n`;
-    if (living.length) t += `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}. It's all about who's got a cough, and who's up and walking about at four in the morning${isAlive("amara") || isAlive("tomas") ? `, and what's come through in the trays` : ``}.\n\n`;
+    if (future.length) t += `Round the dented one it's ${inWords(future)}, with the vault down on a piece of paper: how many there are, and how long there is, and what it's come to so far.\n\n`;
+    if (living.length) t += `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}, with a list of who's got a cough, and who's been up and walking about at four in the morning${isAlive("amara") || isAlive("tomas") ? `, and what's come through in the trays` : ``}.\n\n`;
     if (!near && !future.length !== !living.length) t += `The other kettle boils, and there's nobody next to it. Somebody gets up, and sees to it, and goes back to where they were.\n\n`;
     if (!future.length && !living.length) t += `Nobody's sitting at either. People come in for hot water, and take it away with them.\n\n`;
     if (isAlive("mira") && !near) t += `Mira has brought her own stool. She has put it down in the hatch, so you have to step over her.\n\n`;
@@ -350,7 +350,7 @@ She looks back down the spine, the way that they've come.
       ? `"Yes," says Tomas. It's only the one word, and he has to put his spoon down after it.`
       : isAlive("amara") ? `Amara looks at you over the kettle. She goes on doing it for some time.` : `You agree that it was. It gets easier.`}\n\n`;
     const fav = favoritism();
-    if (fav && crew[fav.favored] && isAlive(fav.favored)) t += `They've left a space on the bench next to ${crew[fav.favored].name}. Nobody arranged it. It's only that everybody knows where you'll want to be.\n\n`;
+    if (fav && crew[fav.favored] && isAlive(fav.favored)) t += `Nobody has sat down next to ${crew[fav.favored].first}. It wasn't arranged. It's only that everybody knows where you'll want to be.\n\n`;
     if (hasMark("sela", "spoken") && isAlive("sela")) t += `Sela has given each of the kettles a yellow circle. She did them with a cup, so that they'd be the same size.\n\n`;
     if (f.crisis === "vent") t += f.ring === "carried" ? `You opened up the lower ring yourself, the same night. It's still open. When people have to go through it, they hold their breath, and they don't know that they do.\n\n` : `They've all come the long way round to supper. It's on account of the lower ring. Nobody says so.\n\n`;
     if (isAlive("elias")) t += f.file ? `Elias gets up in the middle of it to do the seals, on the minute, and he comes back for the rest of his soup.\n\n` : `Elias has a small notebook out. He looks at each of them, and he looks at who's next to them, and he puts something down.\n\n`;
