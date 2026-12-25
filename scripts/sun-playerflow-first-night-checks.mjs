@@ -126,7 +126,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`, 110_000));
 assert.deepEqual(out.wrong, []);
 assert.equal(out.seen, 10);
-assert.ok(out.atRun.every(run => run >= 3 && run <= 4), `shown after runs ${out.atRun}`);
+// Three or four runs for nearly everybody, and five for a player who lost somebody with a clue in two of them.
+assert.ok(out.atRun.filter(run => run === 5).length <= 1 && out.atRun.every(run => run >= 3 && run <= 5), `shown after runs ${out.atRun}`);
 assert.ok(existsSync(resolve(ROOT, out.image)), "the picture is in the tree");
 // The breach only: nothing here settles the cascade, the berths or the Commander's boarding (ROADMAP §2).
 for (const line of out.words) assert.doesNotMatch(line, /cascade|manifest|selection|projection|Commander/i);
