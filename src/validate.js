@@ -206,7 +206,7 @@
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
       "way_lena", "way_tomas", "way_elias", "way_mira", "cat", "cat_end", "ifme", "ifme_end",
-      "close", "close_for", "close_did", "close_end",
+      "close", "close_for", "close_did", "close_end", "close_told",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
