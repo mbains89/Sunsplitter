@@ -1202,6 +1202,61 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
 
 "Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, I've been in worse, love. I've sung in worse."`,
 
+  // SUN-AFTER-THE-RING-01: the first quiet hour. What was done in the ring is told by the helpers that both tellings have.
+  aftermath: () => {
+    const f = state.flags, n = visibleLivingCrewCount(), vented = Object.values(state.deathCause || {}).filter(cause => /vented/i.test(cause)).length;
+    let t = `The lights in the corridor come back one at a time. You use them to count people by. ${n ? `It comes to ${numberWord(n)}, and you.` : `It comes to you.`}\n\n`;
+    if (f.crisis === "vent") {
+      t += `${vented === 1 ? `One of the bunks is made. Nobody had the heart to strip it.` : `${numberWord(vented).replace(/^./, c => c.toUpperCase())} of the bunks are made. Nobody had the heart to strip them.`} The air tastes of coins.${isAlive("lena") ? ` "I've tested it twice," says Lena. "There's nothing in it."` : ``}\n\n`;
+      t += ringVentedText();
+      if (isAlive("tomas")) t += `Tomas is on the floor of the common area, with his cross in his hands. People step round him, and they say sorry.\n\n`;
+      if (isAlive("mira")) t += `Mira has taken the lower ring off the intercom. She took the whole panel. There's a square hole in the wall, with tape across it.${isAlive("elias") ? ` "I'd do it again," says Elias. Nobody had asked him.` : ``}\n\n`;
+      else if (isAlive("elias")) t += `"I'd do it again," says Elias. Nobody had asked him.\n\n`;
+    } else if (ringReturnText()) t += ringReturnText();
+    else {
+      if (isAlive("amara")) t += `Amara's on the deck, with her back to a wall and her boots off. She hasn't said a word for an hour. Nobody aboard has ever known that to happen.\n\n`;
+      if (isAlive("jiro") && isAlive("sela")) t += `Sela has gone to sleep against Jiro's arm. He's been holding it at the same angle for some time.\n\n`;
+      else if (isAlive("sela")) t += `Sela has her pigment stick in her hand. She hasn't taken the cap off.\n\n`;
+      else if (isAlive("jiro")) t += `Jiro's standing in front of the sealed bulkhead. You ask him something, and he looks at you as if you were a long way off.\n\n`;
+      if (isAlive("mira")) t += `Mira's still in engineering. You can hear the knock in the hull from here, and you can hear her walk over to it.\n\n`;
+      if (f.crisis === "cut" && isAlive("amara")) t += `"Commander," says Amara, in the end. She says it as if she were trying a light switch.\n\n`;
+      if (f.crisis !== "cut") t += `There's a taste at the back of your throat, and water doesn't shift it.${isAlive("lena") ? ` Lena has put the clip on your finger twice. She hasn't told you what it said.` : ``}\n\n`;
+    }
+    if (n) {
+      if (f.leadership === "together") t += `They come and find you, one after another. They've each got a reason, and none of the reasons is any good. They want to know what's next.`;
+      else if (f.leadership === "hard") t += `Nobody comes to you. They stand where you can see them, and they wait to be told.${isAlive("elias") ? ` "They're doing as they're asked," says Elias. "Two of them have stopped finishing their supper. I didn't ask for that."` : ``}`;
+      else t += `Whenever you look round, somebody has just stopped looking at you.${f.elias_list === "four" && isAlive("elias") && isAlive("mira") ? ` Mira has been shown Elias's list, with her own name on it. "That isn't alphabetical," she told him, and gave it back.`
+        : isAlive("elias") ? ` There were some names, once, and you'd asked for them. Everybody knows about the names, and everybody knows who asked.` : ``}`;
+      t += `\n\n`;
+    }
+    const fav = favoritism();
+    if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") t += `When the last light came on, you'd looked for ${crewFirstName(fav.favored)} first. Elias had been watching to see who it would be.\n\n`;
+    if (!isAlive("lena")) return `${t}Nobody comes to tell you how long anybody has got. There's a stool in medical for whoever would, and it has been pushed in under the bench.`;
+    return `${t}Lena catches up with you in the observation blister. She has all the charts under one arm.
+
+"That's everybody up to date," she says. She doesn't go. There's one more chart, at the bottom, and it has her own name on it. "${f.lena_authority === true ? `You said that I needn't ask you, so I didn't. I ran mine.` : f.lena_authority === false ? `You said that you'd want to sign for anything major. I don't think there's a line for this one.` : `I ran mine.`}"
+
+She squares the pile up against the rail. "That first hour, before anybody woke you, Rourke was in the docking collar. There was a suit on the hook. It takes four minutes to put on. I thought that he hadn't got four minutes." She looks at the stars, because they're there. "So it's months. It isn't years. It doesn't go back, and if we have many more days like this one, it's fewer months."`;
+  },
+  act3_lethal_lena_sterile: () => `Eight packs. She opens them herself, because you'd only tear them, and it takes her two goes to find the corner of the first.
+
+The circuit leaks. She swears at it, quietly, and for some time. The second time it leaks less. The third time, the trace on the wall comes down under the red line, and Lena watches it for a whole minute, in case it's lying.
+
+"That'll do," she says. "I'm not better. I'm working." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
+  act3_lethal_lena_power: () => `You can hear the outer pumps stopping, one after another, all the way down in the vault. The number there drops by ten. It won't be coming back up.
+
+In medical the lamps get brighter. Lena's trace comes down under the red line, and it holds. She doesn't look at it. She's reading the other one.
+
+"I'd have liked to do it the other way round," she says. "I don't know what the other way round would be." She writes both numbers on the slate, and hangs it where you'll see it from the hatch. "There. That's two patients. Don't let me lose either."`,
+  act3_lethal_lena_end: keptVault => `${keptVault ? `The number for the vault holds, all through the watch. In medical there are only the small lamps.
+
+Everything has been left where the next person would look for it. The packs are on the tray, with the seals still on, because you'd said that they weren't for this. There's a time on the board next to every name. The last one is 03:17, and it's next to Lena's.`
+    : `${visibleLivingCrewCount() > 1 ? `Lena saw everybody. They came in with a cough, or a thumb, and some of them hadn't got anything, and she saw those as well.
+
+The last one was a burn. She put a dressing on it, and said to come back on Thursday, and wrote THURSDAY on the board.` : `There was hardly anybody to see, so Lena saw you. She looked at your hands, and said to come back on Thursday, and wrote THURSDAY on the board.`} There's one more line under that, and it's her own. It has a time on it, 03:17, and nothing else.`}
+
+Afterward she'd lain down on the first cot, and pulled the sheet up herself, so that nobody would have to. She had hung up her coat first.`,
+
   // SUN-LAST-ORDERS-01: the log, open at a clean page. What is owed, the course and the price are the ones of the first telling.
   final_choice: () => {
     const f = state.flags, again = f.patch === "aborted", breached = !isGameVersionBefore(loadedGameVersion, "0.25"), window = !!f.position_certain;
