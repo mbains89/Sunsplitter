@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-116.js
-// SUN-LAST-SUPPER-01 (L-075): what the Commander has really been carrying, and where everybody else would like to go.
+// SUN-LAST-SUPPER-01: what the Commander has really been carrying, and where everybody else would like to go.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
@@ -19,6 +19,8 @@
 // CHRONOLOGY: VC-11, the supper after the late crisis.
 // ═════════════════════════════════════════════════════════════════
 
+// The one person left, by first name. lastOneName() alone also names somebody when there are more.
+const supperOne = () => nearlyAlone() ? lastOneName() : "";
 const supperBriefed = () => !!state.flags.position_certain;
 // The berth is still a secret: the Commander knows that Elias has the file, nobody has read it out, and there's somebody here
 // who hasn't heard.
@@ -108,7 +110,7 @@ function orderAnswer(order) {
 // The answer in faction_split and lastTableOrders that used to be about the planet, once everybody knows about the planet.
 function supperTruthOrder(old) {
   if (!supperBriefed()) return old;
-  const name = lastOneName();
+  const name = supperOne();
   if (berthUntold()) return { ...old, text: name ? `Tell ${name} whose berth you've got.` : "Tell them what you've really been carrying: whose berth you've got.", next: "reckon_confess", effects: {},
     trust: { elias: 6, tomas: 3, amara: 3 },
     reply: name ? [`You ask ${name} to stay for a minute after supper. There's nowhere else to go, so it comes out sounding like a joke.`]
@@ -157,7 +159,7 @@ function berthHeard() {
 
 // What the ship looks like afterward, in place of the line about the odds on the wall (buildShipAfterText, src/engine-endings.js).
 function supperTruthEndingLine() {
-  const f = state.flags, name = lastOneName(), alone = nearlyAlone();
+  const f = state.flags, name = supperOne(), alone = nearlyAlone();
   if (f.berth_told && alone) return name ? `${name} knows whose berth you've got. It hasn't been mentioned since, and it hasn't been forgotten either.` : `You said out loud whose berth you've got, while there was somebody to hear it.`;
   if (alone) return "";
   return {
@@ -178,7 +180,7 @@ registerScenes({
   reckon_confess: {
     image: "images/observation_reckon.jpg",
     text: () => {
-      const f = state.flags, name = lastOneName(), heard = berthHeard(), elias = isAlive("elias");
+      const f = state.flags, name = supperOne(), heard = berthHeard(), elias = isAlive("elias");
       let t = f.rooms_supper === "film" ? `"There's one more thing," you say.` : `You wait until the plates have gone, and then you stand up. You'd written it on a card. You don't look at the card.`;
       t += `\n\n"Two people had berths on this ship, and they were struck off, so that the Commander could have one," you say. "I've got it. I've known that for a long time. ${name ? "You never asked me" : "None of you ever asked me"}. I noticed that, and I let it go by."\n\nIt takes about ten seconds. You'd thought that it would be longer.`;
       if (["berthed", "answered"].includes(f.tug) || (f.tug === "stripped" && f.tug_end)) t += name ? `\n\n"The two in the tug," says ${name}. It isn't a question.` : `\n\n"The two in the tug," says somebody. It isn't a question.`;
@@ -190,7 +192,7 @@ registerScenes({
       return t + (name ? `\n\nNeither of you gets up.` : `\n\nNobody tells you to sit down. Nobody tells you to go, either.`);
     },
     get choices() {
-      const elias = isAlive("elias"), name = lastOneName();
+      const elias = isAlive("elias"), name = supperOne();
       return [
         { text: "\"I'd like their names read out at supper, with the others.\"", next: "sun_payoff", effects: { cohesion: 3 }, flag: { berth_told: "names" }, lean: { living: 1 },
           reply: [elias ? `Elias reads them out himself, off the page. He goes slowly, and he looks up after each one, in case.` : `The page is in Elias's locker, under his spare laces. ${name ? `${name} goes` : "Somebody goes"} and gets it, and you read the two names out yourself.`] },

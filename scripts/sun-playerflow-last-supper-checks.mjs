@@ -1,4 +1,4 @@
-// SUN-LAST-SUPPER-01 (L-075) — what the Commander confesses, and where everybody else would go. Drives the real scripts
+// SUN-LAST-SUPPER-01 — what the Commander confesses, and where everybody else would go. Drives the real scripts
 // through simulate.loadGame. Checks that:
 //   1. the last answer at the supper is about the planet only while the planet is news; after Jiro's fix it is about the berth,
 //      and about the list by the galley door once the berth is out;
@@ -53,7 +53,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
 const next = Object.fromEntries(Object.entries(out.next).map(([k, v]) => [k, v.split(" | ")[0]]));
 assert.deepEqual(next, { news: "reckon_truth", berth: "reckon_confess", file: "reckon_course", untold: "reckon_course", two: "reckon_confess", "two, file": "reckon_truth", alone: "reckon_truth", Elias: "reckon_truth" });
-assert.match(out.next.two, /Tell Sela whose berth/);
+assert.match(out.next.two, /Tell Sela whose berth/); assert.match(out.next.berth, /Tell them what/);
 
 const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 const SPEAKS = who => new RegExp(`(says|adds) ${NAMES[who]}\\b|\\b${NAMES[who]} (says|gets|has|knew|nods|moves|wipes|goes|reads|have)\\b`);
@@ -63,6 +63,7 @@ for (const { id, dead, text, choices } of out.rows) {
   assert.doesNotMatch(all, /undefined|null|\[object|\bNaN\b|\n\n\n/, at);
   for (const who of dead) assert.doesNotMatch(all, SPEAKS(who), `${at}: ${who} is dead`);
   assert.ok(choices.every(c => c.open && c.next === "sun_payoff" && c.reply), `${at}: a button that can't be pressed, or says nothing`);
+  if (id === "reckon_confess" && dead.length <= 5) assert.match(text, /None of you ever asked me[^]*Nobody tells you to sit down/, `${at}: several people are left, and the scene reads as if there were one`);
   if (dead.length === 7) assert.doesNotMatch(text + choices.map(c => c.reply).join(" "), CROWD, `${at}: there is still a crowd in it\n${text}`);
 }
 // The bus driver never says "I had them struck off".
