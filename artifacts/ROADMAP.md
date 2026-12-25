@@ -99,7 +99,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Sunsplitter is a short, grim narrative-survival browser game. The player commands a damaged colonization ark after Earth's sudden cascade.
 - The ship is a full O'Neill cylinder. Interior art uses rectangular rooms, bays, and straight corridors; no curved-ring interior architecture.
 - Named non-player cast is exactly nine: Lena, Elias, Mira, Tomas, Amara, Jiro, Sela, Rourke, and Vess. Rourke dies early; Vess arrives later. No permanent character may be added. **L-051 (2026-11-05):** Story growth II widens the existing Landfall and Yellow Circle endings into full routes with this cast; a new post-ending act with its own cast is rejected.
-- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-070, §14A). Face, portrait, gender and name stay out.
+- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-071, §14A). Face, portrait, gender and name stay out.
 - Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
 - Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
@@ -186,7 +186,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
 - Rourke's missing account remains load-bearing absence. Do not author it after death.
-- The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-070, §14A).
+- The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
 - Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
 
@@ -765,7 +765,7 @@ Manraj picked this from three offers for the next feature area. Friendships, gru
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
 
-### Who the Commander was, 2026-12-25 (L-070, opening part of L-025)
+### Who the Commander was, 2026-12-25 (L-071, opening part of L-025)
 
 Manraj saw a playable draft and chose "Yes, add all four". The Commander panel asks who you were before the ship. "You'd rather not say" is the default, and plays the game without a past.
 

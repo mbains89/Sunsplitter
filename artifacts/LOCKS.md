@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `88ec866fb8eda90ab09f8da66e5224c622d94fadcf1d3876bba362faee7005a7`
+**Roadmap source SHA-256:** `d6d8f1cd55aa985fa028eaf2db2f6c199945556c4c104f1bc412a4d9ac7727ed`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -42,7 +42,7 @@ The owner-approved 2026-08-30 tiered-CI amendment is recorded under existing sta
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-025 | LOCKED | Commander identity, Option B. Manraj opened a past for the Commander on 2026-12-25 (L-070); the rest stands | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
+| L-025 | LOCKED | Commander identity, Option B. Manraj opened a past for the Commander on 2026-12-25 (L-071); the rest stands | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-026 | LOCKED | Last Off-Shift zero/one defensive save-recovery guards | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-027 | LOCKED | `vess_course_lost` and downstream-course promise retirement | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-028 | DEFERRED | Ticket 2 new-crew indicator, default-retire evidence gate | ROADMAP §14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
@@ -176,7 +176,7 @@ Manraj was shown a playable draft and asked "Should your commander have a past t
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-070 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
+| L-071 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
 
 ## Held, deferred, rejected, and limited
 

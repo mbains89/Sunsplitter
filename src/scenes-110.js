@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-110.js
-// SUN-COMMANDER-PAST-01 (L-070): who the Commander was before the ship.
+// SUN-COMMANDER-PAST-01 (L-071): who the Commander was before the ship.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

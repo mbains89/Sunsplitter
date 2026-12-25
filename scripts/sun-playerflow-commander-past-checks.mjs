@@ -6,7 +6,8 @@
 //   3. every answer goes on, costs only what the hub or the event says, and can be paid or passed by; a save made inside
 //      each scene is accepted and survives Continue;
 //   4. nobody dead or never aboard is named, with any one of the crew gone, in both tellings;
-//   5. Play Again keeps the past; a hundred and sixty whole runs reach an ending with the past in it.
+//   5. Play Again keeps the past; a hundred and sixty whole runs reach an ending with the past in it;
+//   6. the last ship over again is the same ship, whoever the Commander was that time and whoever they are now.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -99,6 +100,18 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const title = document.getElementById("ending-title").textContent, end = document.getElementById("ending-text").textContent; titles[title] = 1; if (!title || i >= 700) { errors.push(seed + ": no ending"); continue; }
     const line = title === "The Quiet Ship" ? beforeQuietLine() : beforeEndingLine(); if (line) { lines++; if (!end.includes(line)) errors.push(seed + ": " + title + " does not say who you were"); } }
   Math.random = real; for (const id of ["before_wake", "event_before", "before_breath", "before_custody", "before_late"]) if (!met[id]) errors.push(id + ": met by no run");
+
+  // 6. the last ship over again (SUN-SAME-SHIP-01)
+  const ship = () => JSON.stringify(SHIP_DRAWS.map(key => state.flags[key])), early = flags => flags.act1_drawn.split("-");
+  for (const was of ["", ...BEFORE_KEYS]) for (const is of ["", ...BEFORE_KEYS]) for (const reload of [false, true]) {
+    const at = (was || "none") + " then " + (is || "none") + (reload ? " after a reload" : ""); cancelCinematic(); localStorage.clear(); resetRunState();
+    beginFreshCampaign({ persist: true, slot: 1, before: was }); cancelCinematic(); const first = ship();
+    makeChoice(list("wake").find(en)); persistSave({ silent: true }); if (reload) resetRunState();
+    beginFreshCampaign({ persist: true, slot: 1, before: is, again: true }); cancelCinematic(); const f = state.flags, left = f.act1_left.split("-");
+    if (ship() !== first || !f.again) errors.push(at + ": another ship"); if ((f.before || "") !== is) errors.push(at + ": the wrong past, " + f.before);
+    if (left.length !== early(f).length || left.includes("before") !== !!is || left.filter(e => !early(f).includes(e)).join() !== (is ? "before" : "")) errors.push(at + ": early events " + f.act1_left);
+    if (Object.keys(f).some(key => /^before_/.test(key))) errors.push(at + ": remembers the last past's answers"); if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(at + ": does not import");
+  }
   return { errors: [...new Set(errors)].slice(0, 25), count: new Set(errors).size, answers, screens, titles: Object.keys(titles).length, lines, form: BEFORE_KEYS.map(k => [k, BEFORE[k].name, BEFORE[k].about]), art: [...new Set(BEFORE_KEYS.flatMap(k => { const P = BEFORE[k]; return [...P.slides.map(s => s.art), P.wake.image, P.event.image, P.breath.image, P.custody.image, P.late.image]; }))], faced: Object.keys(typeof PLATE_FACES === "undefined" ? {} : PLATE_FACES) };
 })())`, 300_000));
 assert.deepEqual(out.errors, [], `${out.count} in all`);
