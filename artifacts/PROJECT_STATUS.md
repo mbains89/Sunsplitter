@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SPINE-LINES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-AUDIO-TELLINGS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -231,7 +231,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 718 | SUN-SAME-SHIP-01 | **L-065, extended.** The same ship can be flown again, to choose differently: from What Remains, or in the Commander panel. A new run also finds the last one wherever it was saved. Before, a player who came back later and took the empty slot that the game offers could meet the same events, places and wording again. |
 | 719 | SUN-ELIAS-SPENDS-01 | **L-066, opened up.** Elias takes command in about one random run in five. It was one in fifty, because it waited for a cohesion of 30. Now it also comes of a cohesion of 45, a threat over the file, or a trust below where he starts, and he says which. A commander who treats him well still rarely meets it. |
 | 721 | SUN-SECOND-TELLING-03 | **A second run reads more differently.** Ten more scenes that nearly every run meets are told a second way: meeting Lena, the walk round the ship, the hour with everybody asking for it, the yellow circles, Tomas at the end of his patience, the first grown meal, Elias's cup, the cascade records, the seal that he keeps checking, and Tomas's question. Forty now. Same facts, same choices, same length. |
-| this PR | SUN-SPINE-LINES-01 | **The spine corridor has a second set of lines.** Its return lines were the most repeated words in the game, about 315 a run. A run told the second way now walks it in other words: the first visit, eighteen return lines, six late ones, and the line under them. Same choices, same rules. |
+| 723 | SUN-SPINE-LINES-01 | **The spine corridor has a second set of lines.** Its return lines were the most repeated words in the game, about 315 a run. A run told the second way now walks it in other words: the first visit, eighteen return lines, six late ones, and the line under them. Same choices, same rules. |
+| this PR | SUN-AUDIO-TELLINGS-01 | **L-063.** The sound follows SUN-SECOND-TELLING-03 and SUN-SPINE-LINES-01, which landed beside SUN-AUDIO-03. Five more lines carry a short sound, among them Elias at a seal that was already shut (one new sound). Tomas at the washing-up is heard in the galley. No scene text, state or save changes. |
 
 ## Open
 

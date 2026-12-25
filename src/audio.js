@@ -33,7 +33,7 @@ const SOUND_SCENE_BEDS = {
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
     act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds reckon_public reckon_memory
     sun_payoff boarding_stories pursuit_window debt_notice favor_mira coolant_trade seal_or_food history_elias
-    tomas_break offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
+    offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
     prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger
     pair_seal_after warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music
     act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela
@@ -86,7 +86,7 @@ const SOUND_SCENE_BEDS = {
   galley: `faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips`,
+    file_count dawn_slips tomas_break`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`
 };
@@ -143,6 +143,7 @@ const SOUND_TOUCHES = [
   ["radio clicks on by itself", "click"],
   ["a click on the radio", "click"],
   ["The medbay channel clicks once", "click"],
+  ["The medbay channel opens", "click"],
   ["The all-ship speaker wakes you", "click"],
   ["a small wet scraping sound", "brush"],
   ["a scrape, a stop", "scrape"],
@@ -168,6 +169,8 @@ const SOUND_TOUCHES = [
   ["Mind the third plate", "plate"],
   ["Condensation ticks off the", "drip"],
   ["in the dark part of the ship knocks", "hull"],
+  ["Somewhere under the deck the hull knocks twice", "hull"],
+  ["like somebody putting down a suitcase", "hull"],
   ["like somebody putting down a cup", "kiss"],
   ["Four taps, and a rest, and four taps", "taps"],
   ["a groan that goes from one end to the other", "complain"],
@@ -218,6 +221,8 @@ const SOUND_TOUCHES = [
   ["\"She tapped,\" says Vess", "pencil"],
   ["give each valve a quarter turn", "valve"],
   ["gives each of them a quarter turn", "valve"],
+  ["The wheel takes a quarter turn it did not have to give", "wheel"],
+  ["He gets another quarter turn out of it", "wheel"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
   ["The thermal spine ticks as it cools", "cooling"]
@@ -1344,6 +1349,12 @@ const shipSound = (() => {
           strike(p, at + t + 0.62, 0.08, 240, -0.2);
         }
         puff(p, at + 0.7, "bandpass", 1900, 0.8, 0.07, 0.3, 7, { pan: 0.1 });
+      }],
+      // A seal that was shut already, and Elias leaning on it.
+      wheel: [4, 0.6, 0.45, (p, at) => {
+        tone(p, at, 190, 0.05, 0.5, 0.5, { type: "sawtooth", cut: 1300, hold: 0.7, glide: 0.88, glideTime: 1.4, pan: 0.15 });
+        tone(p, at + 0.2, 612, 0.02, 0.4, 0.4, { type: "sawtooth", cut: 2100, hold: 0.6, glide: 0.93, glideTime: 1.2, pan: 0.15 });
+        strike(p, at + 1.9, 0.12, 210, 0.15);
       }],
       // Wait for it to scream first.
       scream: [9, 0.6, 0.5, (p, at) => {
