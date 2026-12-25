@@ -65,7 +65,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         // Half the time, an answer that leads somewhere no run has been yet: the rare private rooms are met sooner.
         const fresh = choices.filter(c => typeof c.next === "string" && ((!visits[c.next] && !before.has(c.next)) || c.next.split("_").some(key => wanted.includes(key))));
         const near = close ? choices.filter(c => (c.affinity && c.affinity[close] > 0) || (c.trust && c.trust[close] > 0) || (c.tag === "private")) : [];
-        const pick = fresh.length && rnd() < 0.5 ? fresh : near.length && rnd() < 0.7 ? near : choices;
+        const pick = fresh.length && rnd() < (wanted.length ? 0.85 : 0.5) ? fresh : near.length && rnd() < 0.7 ? near : choices;
         try { makeChoice(pick[Math.floor(rnd() * pick.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
