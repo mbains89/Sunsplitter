@@ -78,7 +78,8 @@ function shipMemoryEmpty() {
     forks: { crisis: {}, vault: {}, tether: {}, lethal: {}, final: {} },
     last: null,
     prints: [],
-    trail: {}
+    trail: {},
+    kept: [] // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
   };
 }
 
@@ -160,8 +161,11 @@ function shipMemorySanitize(parsed) {
       lost: shipMemoryUniqueList(parsed.last.lost, key => SHIP_MEMORY_CREW.includes(key)),
       forks: shipMemoryLastForks(parsed.last.forks)
     };
+    const left = shipMemoryKept(parsed.last.kept);
+    if (left.length) clean.last.kept = left;
   }
   clean.prints = shipMemoryUniqueList(parsed.prints, print => SHIP_MEMORY_PRINT_RE.test(print), SHIP_MEMORY_MAX_PRINTS);
+  clean.kept = shipMemoryKept(parsed.kept);
   if (Array.isArray(parsed.trail)) {
     const list = shipMemoryTrailList(parsed.trail);
     if (list.length) clean.trail["1"] = list;
@@ -172,6 +176,11 @@ function shipMemorySanitize(parsed) {
     }
   }
   return clean;
+}
+
+// SUN-SHELF-01: ids that src/keepsakes.js knows, each once.
+function shipMemoryKept(source) {
+  return shipMemoryUniqueList(source, id => typeof KEEPSAKE_IDS !== "undefined" && KEEPSAKE_IDS.includes(id));
 }
 
 function shipMemoryTrailList(source) {
@@ -384,6 +393,9 @@ function shipMemoryRecordRun(title, slot) {
       counts[outcome] = Math.min((counts[outcome] || 0) + 1, SHIP_MEMORY_MAX_COUNT);
     }
     memory.last = { ending, lost, forks };
+    const left = typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [];
+    if (left.length) memory.last.kept = left;
+    memory.kept = shipMemoryKept([...memory.kept, ...left]);
     memory.prints = memory.prints.concat(print).slice(-SHIP_MEMORY_MAX_PRINTS);
     if (key) delete memory.trail[key];
     return true;
