@@ -26,7 +26,8 @@ function dawnLater() {
   const f = state.flags;
   return f.dawn_box === "kept" ? "dawn_slips" : f.dawn_door === "carried" ? "dawn_marks" : f.dawn_end === "stripped" ? "dawn_hum" : "dawn_leave";
 }
-const quietAfterCrisis = id => ["aftermath_seal", "offshift_open"].includes(id);
+const quietAfterCrisis = id => ["aftermath_seal", "offshift_open"].includes(id)
+  || id === "faction_split" && state.crisisPath != null && !!state.flags.junctionChoice && !fileDue();
 
 // The two disasters that something brought home from a branch can answer. Offered in act3_lethal_elias_order and
 // act3_lethal_mira_board, where every other way out costs the stores, the hull or the person.
@@ -176,7 +177,9 @@ You took the sender off the tug because it had a good battery.`;
 
 The ship believes it. The ship thinks that somebody is outside, asking to come in, and it is holding the channel open for them until they get a reply.
 
-Hatches are opening all down the row. ${isAlive("lena") && state.flags.tug_with !== "lena" ? `"Who is that?" says Lena.` : `"Who is that?" somebody says.`} Only two people went across to that tug, and you are one of them. What you told the others about was the tanks.
+Hatches are opening all down the row. ${isAlive("lena") && state.flags.tug_with !== "lena" ? `"Who is that?" says Lena.` : `"Who is that?" somebody says.`} Only two people went across to that tug, and you are one of them. What you told the others about was the tanks.${isAlive("elias") && state.flags.tug_with !== "elias" ? `
+
+Elias is standing in his own hatch with his boots on. He heard it over the radio at the time. He struck those two off the list himself, and he has known their names for longer than you have. He doesn't answer the question. He looks along the row at you, to see if you're going to.` : ``}
 
 The speakers click. It asks again.`;
       return t;
