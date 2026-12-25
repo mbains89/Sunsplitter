@@ -1205,14 +1205,16 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
   // SUN-AFTER-THE-RING-01: the first quiet hour. What was done in the ring is told by the helpers that both tellings have.
   aftermath: () => {
     const f = state.flags, n = visibleLivingCrewCount(), vented = Object.values(state.deathCause || {}).filter(cause => /vented/i.test(cause)).length;
-    let t = `The lights in the corridor come back one at a time. You use them to count people by. ${n ? `It comes to ${numberWord(n)}, and you.` : `It comes to you.`}\n\n`;
+    // After a day in medbay, the lights come after it.
+    let t = /^mask_/.test(f.ring || "") ? ringReturnText() : ``;
+    t += `The lights in the corridor come back one at a time. You use them to count people by. ${n ? `It comes to ${numberWord(n)}, and you.` : `It comes to you.`}\n\n`;
     if (f.crisis === "vent") {
       t += `${vented === 1 ? `One of the bunks is made. Nobody had the heart to strip it.` : `${numberWord(vented).replace(/^./, c => c.toUpperCase())} of the bunks are made. Nobody had the heart to strip them.`} The air tastes of coins.${isAlive("lena") ? ` "I've tested it twice," says Lena. "There's nothing in it."` : ``}\n\n`;
       t += ringVentedText();
       if (isAlive("tomas")) t += `Tomas is on the floor of the common area, with his cross in his hands. People step round him, and they say sorry.\n\n`;
-      if (isAlive("mira")) t += `Mira has taken the lower ring off the intercom. She took the whole panel. There's a square hole in the wall, with tape across it.${isAlive("elias") ? ` "I'd do it again," says Elias. Nobody had asked him.` : ``}\n\n`;
-      else if (isAlive("elias")) t += `"I'd do it again," says Elias. Nobody had asked him.\n\n`;
-    } else if (ringReturnText()) t += ringReturnText();
+      if (isAlive("mira")) t += `Mira has taken the lower ring off the intercom. She took the whole panel. There's a square hole in the wall, with tape across it.${isAlive("elias") ? `\n\n"It had to be the whole ring," says Elias. Nobody had asked him.` : ``}\n\n`;
+      else if (isAlive("elias")) t += `"It had to be the whole ring," says Elias. Nobody had asked him.\n\n`;
+    } else if (ringReturnText()) t += /^mask_/.test(f.ring) ? `` : ringReturnText();
     else {
       if (isAlive("amara")) t += `Amara's on the deck, with her back to a wall and her boots off. She hasn't said a word for an hour. Nobody aboard has ever known that to happen.\n\n`;
       if (isAlive("jiro") && isAlive("sela")) t += `Sela has gone to sleep against Jiro's arm. He's been holding it at the same angle for some time.\n\n`;
@@ -1224,7 +1226,7 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
     }
     if (n) {
       if (f.leadership === "together") t += `They come and find you, one after another. They've each got a reason, and none of the reasons is any good. They want to know what's next.`;
-      else if (f.leadership === "hard") t += `Nobody comes to you. They stand where you can see them, and they wait to be told.${isAlive("elias") ? ` "They're doing as they're asked," says Elias. "Two of them have stopped finishing their supper. I didn't ask for that."` : ``}`;
+      else if (f.leadership === "hard") t += `Out here nobody comes up to you. They stand where you can see them, and they wait to be told.${isAlive("elias") ? ` "They're doing as they're asked," says Elias. "Two of them have stopped finishing their supper. I didn't ask for that."` : ``}`;
       else t += `Whenever you look round, somebody has just stopped looking at you.${f.elias_list === "four" && isAlive("elias") && isAlive("mira") ? ` Mira has been shown Elias's list, with her own name on it. "That isn't alphabetical," she told him, and gave it back.`
         : isAlive("elias") ? ` There were some names, once, and you'd asked for them. Everybody knows about the names, and everybody knows who asked.` : ``}`;
       t += `\n\n`;
@@ -1236,7 +1238,7 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
 
 "That's everybody up to date," she says. She doesn't go. There's one more chart, at the bottom, and it has her own name on it. "${f.lena_authority === true ? `You said that I needn't ask you, so I didn't. I ran mine.` : f.lena_authority === false ? `You said that you'd want to sign for anything major. I don't think there's a line for this one.` : `I ran mine.`}"
 
-She squares the pile up against the rail. "That first hour, before anybody woke you, Rourke was in the docking collar. There was a suit on the hook. It takes four minutes to put on. I thought that he hadn't got four minutes." She looks at the stars, because they're there. "So it's months. It isn't years. It doesn't go back, and if we have many more days like this one, it's fewer months."`;
+She squares the pile up against the rail. "That first hour, before anybody woke you, Rourke was in the docking collar. There was a suit on the hook. It takes four minutes to put on. I thought that he hadn't got four minutes, so I went in without it." She looks at the stars, because they're there. "So it's months. It isn't years. It doesn't go back, and if we have many more days like this one, it's fewer months."`;
   },
   act3_lethal_lena_sterile: () => `Eight packs. She opens them herself, because you'd only tear them, and it takes her two goes to find the corner of the first.
 
@@ -1250,7 +1252,7 @@ In medical the lamps get brighter. Lena's trace comes down under the red line, a
 "I'd have liked to do it the other way round," she says. "I don't know what the other way round would be." She writes both numbers on the slate, and hangs it where you'll see it from the hatch. "There. That's two patients. Don't let me lose either."`,
   act3_lethal_lena_end: keptVault => `${keptVault ? `The number for the vault holds, all through the watch. In medical there are only the small lamps.
 
-Everything has been left where the next person would look for it. The packs are on the tray, with the seals still on, because you'd said that they weren't for this. There's a time on the board next to every name. The last one is 03:17, and it's next to Lena's.`
+Everything has been left where the next person would look for it. The packs are on the tray, with the seals still on. She could have asked you again, and she didn't. There's a time on the board next to every name. The last one is 03:17, and it's next to Lena's.`
     : `${visibleLivingCrewCount() > 1 ? `Lena saw everybody. They came in with a cough, or a thumb, and some of them hadn't got anything, and she saw those as well.
 
 The last one was a burn. She put a dressing on it, and said to come back on Thursday, and wrote THURSDAY on the board.` : `There was hardly anybody to see, so Lena saw you. She looked at your hands, and said to come back on Thursday, and wrote THURSDAY on the board.`} There's one more line under that, and it's her own. It has a time on it, 03:17, and nothing else.`}
@@ -1259,9 +1261,12 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
 
   // SUN-LAST-ORDERS-01: the log, open at a clean page. What is owed, the course and the price are the ones of the first telling.
   final_choice: () => {
-    const f = state.flags, again = f.patch === "aborted", breached = !isGameVersionBefore(loadedGameVersion, "0.25"), window = !!f.position_certain;
+    const f = state.flags, again = f.patch === "aborted";
+    // Back from the form (reckon_summary): what the ship owes, the course and the price were read a minute ago.
+    if (f.form && !again) return `You put the form down next to the log. There's one blank line in each of them.${nearlyAlone() ? `` : ` Everybody's still on the bridge, and they've all found something to look at.`}\n\nSo what do you write?`;
+    const breached = !isGameVersionBefore(loadedGameVersion, "0.25"), window = !!f.position_certain;
     const parts = [];
-    if (again) parts.push(`You're back where you were. The page in the log is still clean.`);
+    if (again) parts.push(`You're back where you were. There's one line on the page in the log, and you've put another line through it.`);
     else {
       parts.push(roomsFinalLine().trim()); // on the way there
       parts.push(nearlyAlone() ? `The log is open at a clean page. You've found the pen that works.`
@@ -1271,12 +1276,12 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
           : `You can hear Deck 4 from here. The thin patch has been humming for days. If you turn her hard, you'll be asking it for more than it was made of.`,
         open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${f.alarm_elias === "out" ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
           : `Deck 4 never got its seal. It's holding on luck and a valve. A long burn would find it.`,
-        proper_seal: `Deck 4 is quiet. You paid for that seal in food. ${nearlyAlone() ? `It still seems like a lot of food.` : `People still mention the food, and nobody has ever mentioned the seal.`}`
+        proper_seal: `Deck 4 is quiet. You paid for that seal in food, and it has held.${breached ? ` It was the wall next to it that let go.` : ``}`
       }[f.ship_memory] || `For once nothing in the hull is making a noise.`];
       if (f.mira_fault_known) hull.push(isAlive("mira") ? `Junction seventeen is holding as well. Sixty percent, Mira told you, ten either side. You still know which panel comes off in one move.`
         : `Junction seventeen is holding as well, on a weld that was done in the dark. You still know which panel comes off in one move.`);
       hull.push({ nine: `The nine good plates outside don't tick.`, four: `The four plates of scrap outside are still on. Nobody can tell you why.`,
-        lockers: `Two of the plates outside are new. The other seven were forty tins of fish.` }[f.outside_weld]);
+        lockers: `Two of the plates outside are new. The other seven were traded for forty tins of fish.` }[f.outside_weld]);
       parts.push(hull.filter(Boolean).join(" "));
       if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle next to the hatch. ${nearlyAlone() ? `You turned left at it on the way here, and didn't notice.` : `Everybody turned left at it on the way here, and nobody noticed.`}`);
       else if (f.sun_doctrine === "scrubbed") parts.push(`There's a patch of newer gray next to the hatch. It's round.`);

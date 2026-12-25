@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-AFTER-THE-RING-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-COLD-READ-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -297,7 +297,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 790 | SUN-THIRD-READING-01 | What a close reading of 25 whole runs asked for: hunger and a torn hull are mentioned first, a run remembers the last one in two places at most, a possible pregnancy is not forgotten, two sentences no longer come twice, the long calm is broken for three people as well, and the key and the roster are still there after the opening. Calls 265 to 268. |
 | 792 | SUN-REPLAY-NOTES-01 | The last points of the third reading: Vess answers when she is told what she costs, the two people who mention hunger take turns, the long calm is broken after four evenings, two lines in the bad-air scene no longer disagree, no soup in a hungry ending, and the Quiet Ship remembers what the medbay was stocked for. Calls 269 and 270. |
 | 793 | SUN-LAST-ORDERS-01 | The last order of the game has a second telling: the log, open at a clean page. Same facts, prices and orders. Call 271. |
-| this PR | SUN-AFTER-THE-RING-01 | The hour after the lower ring, and the three ways that the emergency of Lena herself can end, have a second telling. Same facts, prices, deaths and orders. Call 272. |
+| 794 | SUN-AFTER-THE-RING-01 | The hour after the lower ring, and the three ways that the emergency of Lena herself can end, have a second telling. Same facts, prices, deaths and orders. Call 272. |
+| this PR | SUN-COLD-READ-01 | nine notes from a cold reading of the second tellings: a short last order after the Commander form, the question stays last on a screen that remembers the run before, and seven lines in final_choice, aftermath and course_open |
 
 ## Open
 

@@ -54,7 +54,7 @@ function vmSetup(keys) {
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
     story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, ""),
     // An entry rendered with the engine's own helpers, as showScene writes #story.
-    view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${sceneTextHtml(entry.t)}${entry.m ? rememberedLineHtml(entry.m) : ""}</div>`,
+    view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.
     printedReplies: () => [...document.getElementById("story").innerHTML.matchAll(/<p class="choice-reply">([\s\S]*?)<\/p>/g)]
       .map(m => m[1].replace(/<br>/g, "\n")),
