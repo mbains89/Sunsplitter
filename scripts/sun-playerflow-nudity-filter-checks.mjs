@@ -4,7 +4,7 @@
 // the audited list is covered wherever a picture can appear, and stays covered while the next
 // picture is still loading. It is presentation only: the same seeds walk the same path to the
 // same state with it on or off, the text is identical, and it never enters the save.
-import { execFileSync } from "node:child_process";
+import { pictureTree } from "./verify/shared.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -61,9 +61,7 @@ function listChecks(errors, summary) {
   }
   if (files.length !== AUDITED_IMAGE_COUNT) errors.push(`A: images/ holds ${files.length} files, the audit covered ${AUDITED_IMAGE_COUNT}; look at the new or missing picture and classify it`);
   try {
-    const git = (args, input) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", input, env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-    // The pictures alone: scripts/sun-playerflow-light-load-checks.mjs ties each light copy to its picture.
-    const tree = git(["mktree"], git(["ls-tree", "HEAD:images"]).split("\n").filter(row => row.endsWith(".jpg")).map(row => `${row}\n`).join("")).trim();
+    const tree = pictureTree(ROOT);
     if (tree !== AUDITED_IMAGES_TREE) errors.push(`A: images tree is ${tree}, the audit covered ${AUDITED_IMAGES_TREE}; a picture changed, so look at it, list it or leave it off, then move the pin`);
   } catch (error) {
     errors.push(`A: images tree unavailable: ${String(error && error.message).slice(0, 120)}`);
