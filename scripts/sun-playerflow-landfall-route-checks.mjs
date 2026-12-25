@@ -116,8 +116,11 @@ const paths = run((route, plates) => {
     let t = html; for (const re of allowed) t = t.replace(re, "");
     for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);
   };
+  // SUN-FIRST-WINTER-01: one landing in forty-one plays the winter. The others go past it, as a run with nobody first out of
+  // the hatch does, before its screen is drawn: drawing it nine thousand times took longer than everything else here.
+  const winterEnter = scenes.winter_first.onEnter;
+  scenes.winter_first.onEnter = () => arrivals++ % 41 ? "ending_check" : winterEnter();
   const walk = (label, gone) => {
-    if (state.scene === "winter_first" && arrivals++ % 41) showScene("ending_check"); // SUN-FIRST-WINTER-01: one landing in forty-one plays the winter
     const here = state.scene;
     if (here === "ending_check") {
       count++;
@@ -171,6 +174,7 @@ const paths = run((route, plates) => {
       walk(`${kind}:${gone.join("+") || "none"}`, gone);
     }
   }
+  scenes.winter_first.onEnter = winterEnter;
   return { count, screens, errors: [...new Set(errors)].slice(0, 20), sites: [...sites], firsts: [...firsts], passes: [...passes], nights: [...nights], winter: [...winter] };
 }, ROUTE, PLATES);
 assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
