@@ -210,6 +210,7 @@ function buildYellowCircleText(vaultSac) {
   if (troubleEndingLine()) text += `${troubleEndingLine()}\n\n`; // SUN-RESCUE-TROUBLE-01, for the same reason
   if (morePlacesEndingLine()) text += `${morePlacesEndingLine()}\n\n`; // SUN-MORE-PLACES-01, for the same reason
   if (fartherPlacesEndingLine()) text += `${fartherPlacesEndingLine()}\n\n`; // SUN-MORE-PLACES-02, for the same reason
+  if (matterEndingLine()) text += `${matterEndingLine()}\n\n`; // SUN-SMALL-MATTERS-01, for the same reason
   if (livesEndingLine()) text += `${livesEndingLine()}\n\n`; // SUN-CREW-LIVES-01, for the same reason
   if (secretEndingLine()) text += `${secretEndingLine()}\n\n`; // SUN-CREW-SECRET-01, for the same reason
   if (bookEndingLine()) text += `${bookEndingLine()}\n\n`; // SUN-THE-BOOK-01: this ending skips the footer
@@ -304,6 +305,8 @@ function buildWayBackText() {
     : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
   if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
     : `The vault came back with you, every one of them asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
+  const fall = longFallLines();
+  if (fall) text += `${fall}\n\n`;
   text += buildShipAfterText({ vault: !sent });
   text += f.turn_watch === "listen" ? `There is a chair by the receiver with the arms worn pale. There was somebody in it every night of the way, and the first night it was you.`
     : f.turn_watch === "walk" ? (sent ? `Once in a while you find somebody standing where the vault was, on that very clean piece of floor. You leave them to it.` : `You were not the only one who went down to tell the vault. There is a list on the hatch now, with times on it, so that people don't have to queue.`)
@@ -507,6 +510,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   if (title !== "The Quiet Ship" && troubleEndingLine()) text += `\n\n${troubleEndingLine()}`; // SUN-RESCUE-TROUBLE-01 (L-067)
   if (title !== "The Quiet Ship" && morePlacesEndingLine(title)) text += `\n\n${morePlacesEndingLine(title)}`; // SUN-MORE-PLACES-01 (L-068)
   if (title !== "The Quiet Ship" && fartherPlacesEndingLine(title)) text += `\n\n${fartherPlacesEndingLine(title)}`; // SUN-MORE-PLACES-02 (L-068)
+  if (title !== "The Quiet Ship" && matterEndingLine(title)) text += `\n\n${matterEndingLine(title)}`; // SUN-SMALL-MATTERS-01 (L-067)
   if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
   if (title !== "The Quiet Ship" && secretEndingLine()) text += `\n\n${secretEndingLine()}`; // SUN-CREW-SECRET-01 (L-067)
   if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;

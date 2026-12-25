@@ -181,7 +181,7 @@
       "junctionChoice", "lena_notes", "lena_last_hour", "mira_root_cause", "vess_item_two", "amara_page", "sela_amber", "mira_fault_known", "course_briefed",
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
-      "turn_why", "turn_stop", "turn_watch", "turn_last",
+      "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
@@ -192,6 +192,7 @@
       "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
       "act1_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
+      "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",
       "annex_trouble", "annex_was", "annex_end", "blister_trouble", "blister_was", "blister_end", "collar_trouble", "collar_was", "collar_end",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
@@ -200,6 +201,8 @@
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
       "lives_draw", "lives_was", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
+      "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_end",
+      "way_lena", "way_tomas", "way_elias", "way_mira", "cat", "cat_end", "ifme", "ifme_end",
       "manifest", "changeorders"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
@@ -464,7 +467,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
+  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these five numbers. When one runs low, some choices close.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -699,6 +702,8 @@ function showCommanderCreate() {
   panel.classList.add("visible");
   armTitleDialog(panel);
   focusModalDialog("commander-create");
+  // SUN-IPHONE-POLISH-01: "Begin run" takes the focus and is last, so a phone opened the panel at its end.
+  if (typeof showPanelFromTop === "function") showPanelFromTop(panel);
   return true;
 }
 
