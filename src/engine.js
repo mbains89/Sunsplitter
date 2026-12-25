@@ -808,7 +808,8 @@ const SPARE_PARAGRAPHS = {
   time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
     "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works."]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
-    "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two"]],
+    "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
+    "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
   act2_tether_sighting: [260, ["The annex was built to carry seeds", "It was built to keep the seeds alive"]]
 };
 

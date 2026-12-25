@@ -285,7 +285,17 @@ const SOUND_TOUCHES = [
   ["It's one note, very quiet, and it never stops for breath", "note"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
-  ["The thermal spine ticks as it cools", "cooling"]
+  ["The thermal spine ticks as it cools", "cooling"],
+  // the third tellings (src/third-telling.js), and the corridor on a third run
+  ["There are two knocks. You open the hatch", "door"],
+  ["Something over the bench has started to ring", "monitor"],
+  ["and you can hear a brush", "brush"],
+  ["one button, and then all of them", "spoons"],
+  ["shoving against the other as hard as it can go", "pumps"],
+  ["Clang: the sealed reserve", "clank"],
+  ["The other kettle boils, and there's nobody next to it", "kettles"],
+  ["You let the hatch close by itself", "hatch"],
+  ["The spine creaks, from one end right to the other", "complain"]
 ];
 
 const SOUND_BED_BY_SCENE = (() => {
