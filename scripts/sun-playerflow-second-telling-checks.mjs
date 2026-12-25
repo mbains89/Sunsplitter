@@ -119,7 +119,7 @@ const FIGURES = {
   act3_reckoning_pattern: [/nineteen days/i, /every six hours/i, /four/i], act3_reckoning_heading: [/forty minutes/i], act3_reckoning_briefing: [/one hundred (and )?eighty-one/i, /one hundred (and )?eighty-four/i, /forty kilometers/i],
   act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i],
   intro_lena: [/CO₂/, /surgical kit/i], arc_future_3: [/two days/i, /key/], aftermath_seal: [/ninety/i, /four/i], bond_elias: [/Rourke/, /bulb/], prom_make_tomas: [/a third/i, /tin/],
-  arc_future_2: [/\d+%/, /conservation/i], offshift_vess: [/forty-one cycles/, /eleven/, /six years/], vess_bunk: [/berth fourteen/i, /blanket/], jiro_gap: [/fourteen/, /nineteen/, /every four hours/], book_slate: [/four in ten/i, /pin/], arc_living_1: [/nine seconds/],
+  arc_future_2: [/\d+%/, /conservation/i], offshift_vess: [/forty-one cycles/, /six times/, /six years/], vess_bunk: [/berth fourteen/i, /blanket/], jiro_gap: [/fourteen/, /nineteen/, /every four hours/], book_slate: [/four in ten/i, /pin/], arc_living_1: [/nine seconds/],
   records_changeorders: [/4417/, /4491/, /empty/], pair_fix_track: [/eleven months/i, /forty kilometers/i], radio_desk: [/two/, /six years/i], outside_lock: [/nine plates/i, /two suits/i], act2_tether_lie: [/two days/i, /breach loss/i],
   warmth_music: [/two hundred (and )?fourteen/], competence_watch: [/nine hours/, /eleven seedlings/, /four hundred/], cards_table: [/three hands|do three/i, /fold/]
 };

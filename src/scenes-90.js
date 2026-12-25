@@ -19,7 +19,7 @@
 
 const COLD_BESIDE = {
   lena: `Lena's feet are like two pieces of the hull, and she puts them on you without asking. "Circulation," she says into the dark. "It's a medical opinion." In a while she stops shivering. Neither of you mentions that you've stopped too.`,
-  mira: `Mira lies as straight as a ruler. "You're thirty-six point nine," she says. "I'm thirty-six point one. It'll take about eleven minutes." It takes about eleven minutes. She doesn't move away when it's done.`,
+  mira: `Mira lies as straight as a ruler. "You're thirty-six point nine," she says. "I'm thirty-six point one. It'll take about ten minutes." It takes about ten minutes. She doesn't move away when it's done.`,
   amara: `"Budge up," says Amara, and puts half a blanket over you that smells of tomatoes. She talks, very quietly, about nothing at all, about a dog that she had. You don't hear the end of it. You never do find out about the dog.`,
   sela: `Sela asks first. "May I?" she says. Then she puts her back against yours, carefully, like somebody setting down a glass. You can feel her breathing. At some point in the night she says a name, and it isn't yours, and you don't tell her.`,
   elias: `Elias is on the outside, facing the door, with his boots on. "Somebody's got to be the wall," he says. He's as warm as an oven. It turns out that he snores, and that nobody aboard is brave enough to tell him.`

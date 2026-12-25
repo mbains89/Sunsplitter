@@ -170,7 +170,7 @@ const SMALL_ANSWERS = {
     thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,
     bare: `The shelves in the stores have been wiped down. You can only do that when there's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },
   plates: { who: ["mira"], at: ["course_open", "corridor"], value: smallHull, lines: {
-    torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is eleven degrees colder than it was," says Mira. "Don't lean on it."`,
+    torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is twelve degrees colder than it was," says Mira. "Don't lean on it."`,
     zero: `"Zero doesn't mean that the hull's gone," says Mira. "It means there's nothing spare. I've got no more to take off it. The next thing that hits us, hits us."` } },
   supper: { who: ["tomas"], at: ["course_open", "corridor"], when: () => !nearlyAlone(), value: smallStores, lines: {
     thin: `Tomas still lays the table for everybody. He has started putting out the smaller plates. "It looks like more on these," he says. "It doesn't fool me, and I'm the one who did it."`,
