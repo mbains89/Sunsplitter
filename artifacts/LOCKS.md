@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `d09c83fef21ac6303870c6c1e938c997ea1354653928a2e7530c584097e64dbf`
+**Roadmap source SHA-256:** `01a19835e5e9d6ef6219b435e34daa73d54f855e40b655720201083881e3bb5d`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -187,6 +187,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-073 | LOCKED | Rebuilding the ship. A new run has five of seven shut rooms, and parts to open three, chosen on a drawing of the ship. There are never enough for all of them, and one is lost if the second repair passes it over. It stands in the place of the two kinds of work (`arc_fork` and the screens behind it), which only older saves still play. An opened room may add a way out of a deadly order or a crisis, or an evening; it never takes one away. Every ending says what was opened and what stayed shut, and none of it is graded. No meter, no inventory of parts and no new crew: the people who left things in the rooms never boarded. Kept in the flags `rooms_*` and `room_*` (`src/state.js`) | ROADMAP §14A, Rebuilding the ship | 2026-12-25 | Manraj (chose "Yes, put it in"); the rooms and details by Claude, delegated | `62b20fe8e9074cca6ec36e55734aad07bc24fd29` |
+| L-074 | LOCKED | The first winter. A run that lands plays on for forty days, in four short scenes between the hatch and the Landfall ending: what to build, what to call the place, the day that the sky snows on the pipe the ship breathes through, and whether to wake the first of the vault, Noor. No order there has a price and nobody can die in it, so a landing can't be lost. The ending is told from what was chosen. Noor isn't born in the game, and whether there is water under the ice isn't answered. Kept in the flags `winter_*` (`src/state.js`). The conditions for landing don't change | ROADMAP §14A, The first winter | 2026-12-25 | Manraj (chose "The first winter after Landfall"); the scenes and wording by Claude, delegated | `0db39e59c0c868c950f648af844afeed4ad09672` |
 
 ## Held, deferred, rejected, and limited
 
