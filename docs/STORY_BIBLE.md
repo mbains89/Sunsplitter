@@ -215,7 +215,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | What tore the ring | Nobody aboard | §6 |
 
-**Where each of them would take the ship** (scenes-116). It's on a list by the galley door after Jiro's briefing, and whoever asked for
+**Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
 something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who
 gave him the order to seal. Lena: warm, anywhere. Vess: anywhere that answers a call. Sela: here. Mira: nowhere that the ship has to be cut up for.
 

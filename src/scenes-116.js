@@ -8,7 +8,7 @@
 //   posted his fix (flags.position_certain) the planet and the odds are no secret, so the answer is about something that is:
 //   the berth (reckon_confess), or, when that is out already, the list by the galley door (reckon_course). A run without the
 //   fix keeps reckon_truth. No run is longer.
-// ALSO HERE: the list itself (whereToList, one line in src/small-answers.js), and what somebody who wanted another course says
+// ALSO HERE: the list itself (whereToList, read on the way to observation_nightshift, src/scenes-15.js), and what somebody who wanted another course says
 //   to the last order (orderAnswer, a reply on the orders of final_choice in src/scenes-28.js). Turning back has turn_count.
 // STATE WRITES: flags berth_told ("names" | "chair" | "said"), course_heard ("again" | "plain" | "own"); declared cohesion and trust.
 // DEATH EXPOSURE: none.
@@ -92,11 +92,11 @@ const WHERE_TO = {
 };
 const WHERE_ORDER = Object.keys(WHERE_TO);
 
-// One paragraph, once, on a corridor screen that the run shows anyway (src/small-answers.js).
-function whereToListUp() { return supperBriefed() && !!state.flags.vault_sacrifice && WHERE_ORDER.filter(isAlive).length >= 3; }
+// observation_nightshift (src/scenes-15.js), the night after Jiro's briefing: one paragraph on the way up to him.
 function whereToList() {
+  if (!supperBriefed() || WHERE_ORDER.filter(isAlive).length < 3) return "";
   const put = ["jiro", "tomas", "amara", "elias", "lena", "vess", "sela", "mira"].filter(isAlive).map(who => WHERE_TO[who].put); // Elias's leans on Amara's
-  return `There's a list by the galley door, for where the ship ought to go. ${put.join(" ")} There's a space at the bottom, and a pen on a string.`;
+  return `You go past the galley on your way up. By now there's a list by the door, for where the ship ought to go. ${put.join(" ")} There's a space at the bottom, and a pen on a string.\n\n`;
 }
 
 // final_choice: whoever is nearest to the Commander, of the people who asked for something else, answers the order. The one

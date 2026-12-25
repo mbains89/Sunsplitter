@@ -39,8 +39,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const dead of casts) for (const order of ["hold", "comfort", "transmission", "endure", "turn"]) { start({ dead }); state.affinity.sela = 40; r.orders.push({ dead, order, said: orderAnswer(order), wants: Object.fromEntries(ALL.map(w => [w, WHERE_TO[w].order])) }); }
   start(); r.buttons = value(scenes.final_choice.choices).filter(c => c.flag && c.flag.final).map(c => [c.flag.final, choiceReplyLines(c.reply).length]);
 
-  start(); r.up = [whereToListUp(), whereToList()]; start({ flags: { position_certain: undefined } }); r.down = whereToListUp();
-  start({ dead: ["amara"], adrift: ["vess"] }); r.some = whereToList(); start({ dead: ALL.slice(0, 6) }); r.few = whereToListUp();
+  start(); r.up = [value(scenes.observation_nightshift.text).startsWith(whereToList()) && !!whereToList(), whereToList()]; start({ flags: { position_certain: undefined } }); r.down = whereToList();
+  start({ dead: ["amara"], adrift: ["vess"] }); r.some = whereToList(); start({ dead: ALL.slice(0, 6) }); r.few = whereToList();
   for (const flags of [{ berth_told: "names" }, { berth_told: "chair" }, { berth_told: "said" }, { course_heard: "again" }, { course_heard: "plain" }, { course_heard: "own" }, {}]) {
     start({ flags: { reckon: "truth", ...flags } }); const line = buildShipAfterText({});
     r.ends[Object.values(flags)[0] || "news"] = line;
@@ -79,9 +79,9 @@ for (const { dead, order, said, wants } of out.orders) {
 assert.ok(out.buttons.length >= 4 && out.buttons.every(([order, lines]) => lines === (order === "turn" ? 0 : 1)), JSON.stringify(out.buttons));
 
 assert.equal(out.up[0], true); for (const name of Object.values(NAMES)) assert.match(out.up[1], new RegExp(name));
-assert.equal(out.down, false); assert.equal(out.few, false);
+assert.deepEqual([out.down, out.few], ["", ""]);
 assert.doesNotMatch(out.some, /Amara|Vess/); assert.match(out.some, /Elias's says BACK/);
-assert.ok(out.up[1].split(/\s+/).length <= 75, "the list is too long for a line in the corridor"); assert.match(out.up[1], /Amara's says BACK\. Elias has put his initials next to it/);
+assert.ok(out.up[1].split(/\s+/).length <= 80, "the list is too long to walk past"); assert.match(out.up[1], /Amara's says BACK\. Elias has put his initials next to it/);
 
 assert.deepEqual(out.saves, [], "a save lost what was said at the supper");
 assert.equal(new Set(Object.values(out.ends)).size, 7, "two answers leave the same line in the ending");

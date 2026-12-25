@@ -189,10 +189,7 @@ const SMALL_ANSWERS = {
     bare: `Tomas still calls everybody to supper at the usual time, and people still come. There's a jug of hot water in the middle of the table. "It was never only the food I was calling them for," he says.` } },
   doors: { who: ["elias"], at: ["course_open", "corridor"], value: smallHull, lines: {
     torn: `Elias has hung an air bottle and a patch kit on every third frame along the spine. "You're never more than nine meters from one," he says. "I paced it."`,
-    zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } },
-  // SUN-LAST-SUPPER-01: the list by the galley door, src/scenes-116.js. Read back at the supper, and answered by the last order.
-  // Last in the table, so that it never takes the place of something that was said to somebody.
-  where: { at: ["corridor", "offshift_open"], value: () => whereToListUp() ? "up" : "", lines: { get up() { return whereToList(); } } }
+    zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } }
 };
 const SMALL_FIRST = [["shelves", "supper"], ["plates", "doors"]];
 // One more question is answered in the ending: `room`, in buildShipAfterText.
