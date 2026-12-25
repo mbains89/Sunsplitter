@@ -17,7 +17,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The late arrivals who are aboard when a scene is reached.
   const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
     act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
-    act3_lethal_lena_clock: ["tomas", "jiro"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
+    act3_lethal_lena_clock: ["tomas", "jiro"], act3_crisis_declare: ["tomas", "jiro", "vess"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
     offshift_open: ["tomas", "jiro", "vess"], sun_payoff: ["tomas", "jiro", "vess"], tomas_break: ["tomas", "jiro", "vess"], warmth_meal: ["tomas", "jiro", "vess"], prom_make_tomas: ["tomas", "jiro"], aftermath_seal: ["tomas", "jiro", "vess"] };
   const ids = Object.keys(TOLD_AGAIN);
   const read = (id, telling, set) => {
@@ -64,7 +64,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`));
 
-assert.equal(out.ids.length, 40);
+assert.equal(out.ids.length, 41);
 assert.deepEqual(out.runs, ["a", "b", "a", "b"], "the telling alternates");
 assert.equal(out.kept, "b", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
