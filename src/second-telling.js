@@ -817,7 +817,7 @@ She looks at the racks where people are meant to lie down and get better. There'
     walk.push(`${{
       living: `Somebody has left a cardigan in the observation blister, because it's warm enough now to take one off. That was the vault's power, until you moved it.`,
       future: `There's frost on the inside of the observation blister. All that heat is in the vault, where you sent it.`
-    }[f.vault_priority] || `The lights in the observation blister think it's seven in the morning. They're doing pink. There are forty seats, and nobody is in them.`} Someone has put a cloth over the star tracker, the way you would with a parrot.`);
+    }[f.vault_priority] || `The lights in the observation blister think it's seven in the morning. They're doing pink, for rows of seats with nobody in them.`} Someone has put a cloth over the star tracker, the way you would with a parrot.`);
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`There are two pairs of boots sticking out of a trunk hatch. They're Tomas's and Jiro's. There's one seam in there, and one wrench, and a great deal of politeness.`);
     if (isAlive("elias")) walk.push(`Elias has been one corridor behind you since you started. He's waiting for you to finish. You could look in on somebody first.`);
     return walk.join("\n\n");
