@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-OLD-SCENES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-OLD-SCENES-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -317,7 +317,9 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
 | 814 | SUN-SHORT-ENDINGS-01 | an ending has about 130 words of what the run left behind, one line from each part of it first; the rest is on What Remains, under "Also aboard". `endingShares` in `src/engine-endings.js`, decision calls 450 and 451 |
 | 817 | SUN-DAYS-LEFT-01 | the days until the window are chalked on the galley door on three late screens (44, 16, 5) and in What Remains. Text only: `DAYS_LEFT` in `src/scenes-116.js`, check `scripts/sun-playerflow-days-left-checks.mjs`, decision calls 452 and 453 |
-| this PR | SUN-OLD-SCENES-01 | Twenty-three of the oldest scenes are told in plain words: the planet, Lena's months, five promises, the annex, the burn, and the start of both late crises. Same choices, prices and facts. |
+| 816 | SUN-OLDER-NIGHTS-01 | the older first and second nights, each told so that it could only be hers: Lena, Mira, Amara and Sela, the asks before the second nights and the quiet minute after. The asks now fit their pictures. Same pictures, choices, prices and effects; nothing removed or toned down (Manraj read Mira's first and chose the rest, 2026-12-25) |
+| 818 | SUN-OLD-SCENES-01 | Twenty-three of the oldest scenes are told in plain words: the planet, Lena's months, five promises, the annex, the burn, and the start of both late crises. Same choices, prices and facts. |
+| this PR | SUN-OLD-SCENES-02 | The scenes where a promise is kept or broken are told in plain words, with the call about Tomas and the annex, and the hour after each late crisis. Same choices, prices and facts. |
 
 ## Open
 

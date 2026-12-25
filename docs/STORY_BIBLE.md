@@ -176,6 +176,12 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
+**The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
+and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
+the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and
+planted carrots in the shape of the two of you; the second time you had to confirm the delay to the panel by voice. Sela tells one true thing for each
+thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night.
+
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that
 knocks; the beehives; the all-night diner with 41 names; the old probe; the mirror, four seconds late. One comes back later

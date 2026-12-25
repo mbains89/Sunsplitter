@@ -45,7 +45,7 @@ registerScenes({
   //   romance_mira_1.jpg (face-revealing Commander; wet bunks, not console).
   //   Later rinse stays on mira_shower / shower_mira.jpg.
   romance_mira_1: {
-    get text() { return `She does not wait for a speech. She steps into your space, pulls your mouth to hers, and the kiss is immediate and hungry.\n\nClothes come off against the console. She is explicit about what she wants — your hands, your mouth, the weight of you. The sex is intense, almost angry with need, her legs locked around you as the ship vibrates under both of you. When she comes she bites down on a sound so the rest of the crew will not hear. Afterward she stays against you longer than the work schedule allows.\n\n"That was not a mistake," she says quietly. "Do not treat it like one.${isAlive("elias") ? " And do not pretend Elias will not notice who you left engineering smelling like." : ""}"`; },
+    get text() { return `She takes off her watch first. She puts it face down on the console, next to the mug. "So that I don't time it," says Mira.\n\nThen she stops being careful, all at once. She has you by the front of the jacket, and her mouth is on yours, hard and hungry and slightly off center, and she corrects it. There's grease on her hands. By the time she has got your shirt open there's a good deal of it on you.\n\nShe gets out of her suit the way she'd strip a panel. She sits on the edge of the console with nothing on and pulls you in between her knees, and tells you what she wants, in order. Your hands. Your mouth. "Lower," says Mira. "There. Harder than that. I won't break. I'd tell you." Then she wants the rest of you, and when she gets it, whatever she was going to say next doesn't get said.\n\nThe drive is running underneath her. You can both feel it, coming up through the metal. She finds the beat of it and moves to that, naked and slippery and nearly angry, with her heels locked in the small of your back, as if she'd been owed this for years. Behind her an amber light comes on. She knows without looking. She reaches back and puts the flat of her hand over it, and keeps it there.\n\n"It's a filter," she says, into your mouth. "It can wait. Don't you dare wait."\n\nWhen she comes she gets her teeth into your shoulder, so that the crew won't hear. All of her shakes, except for that one hand.\n\nYou end up on the deck with your backs against the console. She puts her ear to your chest. You think that she's counting, and then you find that she's asleep. It lasts for eleven minutes, and she wakes up furious.\n\n"That wasn't a mistake," says Mira. She has the print of your collarbone on her cheek. "I'd know. I find them for a living." She turns the watch over, and looks at it, and doesn't get up.${isAlive("elias") ? ` "Elias is going to smell drive grease on you from the end of the corridor. Don't tell him that you walked into something. He'll want to see the something."` : ""}`; },
     get choices() {
       const opts = [
         { text: "Tell her you want more of this, whatever the public cost.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { mira: 8 }, lean: { living: 1 }, reply: [{ who: "mira", text: `"The public cost is not zero," Mira says. "I ran that number before I kissed you. I am still here."` }] },
@@ -91,7 +91,19 @@ registerScenes({
   // IMAGE: REUSE images/hydroponics.jpg; person-free grow trays, Commander absent.
   //   Later linger stays on amara_rear / rear_amara.jpg. Shower/rinse is not this beat.
   romance_amara_1: {
-    text: `She locks the bay hatch. Not dramatic — practical.\n\nWhat follows is unhurried and explicit. Amara is vocal about what she likes and what she does not. She pulls you down among the warm trays, skin against skin, the smell of wet earth and her mouth at your ear. She does not perform vulnerability; she chooses it. When she finishes she laughs once, quiet, then goes still with her forehead against your shoulder.\n\n"The crew will smell the bay," she says. "Let them. I am done pretending only the vault gets a future."`,
+    text: `Amara locks the bay hatch, and then she hangs a bucket on the handle. "So we'll hear them," she says.
+
+There's one long bed at the back, among the warm trays, with nothing planted in it. It's a yard deep in black soil, and she has been keeping it raked. "There's only the one decent bed on this ship, love," says Amara, "and I made it. Get in."
+
+She undresses you like a woman with the whole evening, and tells you what she thinks of each part as she comes to it. She pulls her own shirt off over her head, key and all, and the key drops back down between her breasts. Then she lies down in the dirt, and gets you by the hips, and brings you down on top of her.
+
+Nobody has ever been plainer about it. She likes that. She doesn't like that. She'd like your mouth lower, and she'd like it to stay there until she says. She says it a good while later, at the top of her voice, with her heels digging two trenches. Then she rolls you over on your back and gets astride you and takes you in, and stops there, with her eyes shut and her muddy hands flat on your chest, and gets the good of it before she'll move. When she does move she's slow, and very strong, from all the digging, and she talks the whole time, low down, in your ear. It's filthy. Some of it's in Irish. The key swings and hits you on the chin, and neither of you does a thing about it.
+
+When she finishes she laughs, once, right out. Then she goes quite still, with her forehead on your shoulder.
+
+"They'll smell this bay on you for a week," says Amara, after a time. "Let them. I'm done pretending that it's only the vault gets a future." She sits up. There's soil in her hair, and all down the both of you, and in the bed there's the shape of two people, very clear, with knees. She has a good look at it. She reaches up to the shelf for a jar of seed.
+
+"I'll put carrots in that," she says.`,
     get choices() {
       const opts = [
         { text: "Stay until the next duty cycle forces you out.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { amara: 8 }, lean: { living: 2 }, reply: [{ who: "amara", text: `When the bell goes, Amara swears at it in two languages. She does your shirt up for you, and she gets the buttons wrong, and you're at the far end of the corridor before you notice.` }] },
@@ -132,7 +144,17 @@ registerScenes({
   },
 
   romance_sela_1: {
-    text: `She sets the pigment down.\n\nWhat happens is slower than the ship usually allows. Sela is exact about boundaries and exact about desire — she tells you where to touch and when to stop and when not to stop. The sex is quiet, intense, deliberate; she does not perform for an audience that is not there. Afterward she draws one small yellow mark on the inside of your wrist with a fingertip, then rubs it away before it can dry.\n\n"That was not a claim on the crew's time," she says. "It was mine. If they notice, that is their measurement, not ours."`,
+    text: `Sela puts the lid on the pigment. She moves the plate to the far side of the room, so that nobody can say afterward that it was involved.
+
+"I would like to do this truthfully," she says. "One true thing, for each thing that we take off. I will begin." She undoes her collar. "On Thursday I lost my place in a prayer. I was thinking about your hands."
+
+You take off your boots, and you tell her something. She looks at you until she's sure that it's true. It gets harder as it goes on, and it gets quicker. "I am told that I seem calm," says Sela, and her shirt goes. "I am not at all calm." At the end she's sitting on the bunk with nothing left to take off, and she still has one to say. "I want you now," says Sela. "That one was easy."
+
+She takes your hand and shows you where, and how slowly. She tells you "there," and she tells you "not yet," and later on, very distinctly, she tells you, "Do not stop." You don't. Her back comes up off the bunk. She pulls you up to her by the hair, and draws you into her with both her hands, and holds you still there until she's had time to know what it's like. Then she isn't slow. She's strong, and she's soaked, and her hair's stuck to her neck, and she says one word, over and over, and it's "yes." She means it every time. She comes nearly without a sound, holding your face between her hands so that you'll have to see it.
+
+There was yellow on her fingers after all. It's on your shoulders, and your hips, and other places. "I had washed them," says Sela. "I believed that to be true." So she takes you under the shower, and stands there with the water running down her back, and gets all of it off you, mark by mark. When the water's off she finds a last bit under her thumbnail. She draws one small circle on the inside of your wrist. She looks at it, and she rubs it away before it can dry.
+
+"I only wanted to see how it looked," says Sela. "If they notice something, that is their measurement. This one was mine."`,
     get choices() {
       const opts = [
         { text: "Tell her you will protect what this was.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { sela: 10 }, lean: { living: 2 }, reply: [{ who: "sela", text: `"You cannot," says Sela. "You can remember it correctly. Very few people do."` }] },
