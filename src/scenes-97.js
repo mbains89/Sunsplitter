@@ -79,7 +79,7 @@ Today it has sent you a note. It's sorry to bother you, it says, but you're down
       if (f.birthday === "off") t += `\n\nIt used to wish them a happy birthday, it says. It was asked to stop. It would quite understand if that was the reason.`;
       else if (f.birthday === "cake") t += `\n\nIt does have one attendance, for a Daniel. The entry just says CAKE.`;
       else if (f.birthday === "answered") t += `\n\nIt does have one attendance, for a Daniel. It says that Daniel is always very polite.`;
-      t += isAlive("mira") ? `\n\n"It is not keeping anything warm," says Mira. "It is a number. It takes it off ours every morning and puts it back at night." She looks at the screen for longer. "It doesn't put all of it back."` : `\n\nThere isn't any breakfast. It's a number, and it comes off yours every morning, and goes back at night. It doesn't all go back.`;
+      t += isAlive("mira") ? `\n\n"It isn't keeping anything warm," says Mira. "It's a number. It takes it off ours every morning and puts it back at night." She looks at the screen for longer. "It doesn't put all of it back."` : `\n\nThere isn't any breakfast. It's a number, and it comes off yours every morning, and goes back at night. It doesn't all go back.`;
       t += `\n\nThere's a box at the bottom for your answer.`;
       return t;
     },
@@ -125,7 +125,7 @@ They're on the galley table, in a stack as high as a loaf. Nobody has moved them
 You find it out by accident, going past the lock on deck two in the middle of the night. The lamp's on. It's as warm as a kitchen in there. There's a voice, turned down very low. THIS IS THE FINAL CALL, it says. It waits. A minute later it says it again.
 
 It hasn't let the drive go above ninety-eight percent since you told it. It can't leave properly while there are passengers still boarding.`;
-      t += isAlive("mira") ? `\n\n"I knew," says Mira. "It is two percent. I didn't write it down. I wanted to see if anybody would ask me to mend it."` : `\n\nIt has been costing you two percent, all this time. It says so in the log. It has put it down as COURTESY.`;
+      t += isAlive("mira") ? `\n\n"I knew," says Mira. "It's two percent. I didn't write it down. I wanted to see if anybody would ask me to mend it."` : `\n\nIt has been costing you two percent, all this time. It says so in the log. It has put it down as COURTESY.`;
       return t;
     },
     get choices() {

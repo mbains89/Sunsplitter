@@ -25,7 +25,7 @@ import { loadGame } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RETURN_LINE = "The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.";
 const DETOUR_LABEL = "Before the signal — hear Elias out on the ground-side file.";
-const BRIEFING = ["There is a signal. Faint. Repeating.", "A repeating carrier wave surfaces on the passive array."];
+const BRIEFING = ["There's a signal. Faint. Repeating.", "There's a signal. It's faint, and it repeats.", "A repeating carrier wave surfaces on the passive array."];
 const SIGNALS = { chase: "Change course enough to investigate.", ignore: "Log it and hold course.", study: "Have Mira try to decode more" };
 const DETOUR = ["history_elias", "prom_make_elias", "prom_r_elias"];
 const RUNS = 400;

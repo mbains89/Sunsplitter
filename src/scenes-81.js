@@ -265,10 +265,10 @@ Mira presses the button. All the way down the corridor, everything goes yellow.
 
 You can see Sela from here. She has her back to you, and one hand flat on the wall. She starts exactly on time.
 
-"It costs three-tenths of a percent," says Mira. "I have logged it. I've logged it as a fault."`,
+"It costs three-tenths of a percent," says Mira. "I've logged it. I've logged it as a fault."`,
     choices: [
       { text: "\"Leave it logged as a fault.\"", next: "lives_back", effects: { cohesion: 2, integrity: -1 }, flag: { sunlamp: "secret" }, trust: { mira: 4 },
-        reply: [{ who: "mira", text: `"It is a fault," says Mira. "I haven't said whose."` }] },
+        reply: [{ who: "mira", text: `"It's a fault," says Mira. "I haven't said whose."` }] },
       { text: "\"You should tell her.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { sunlamp: "told" }, affinity: { mira: 2, sela: 2 },
         reply: [`Mira walks down the corridor and tells her. It takes eleven words.`, { who: "sela", text: `"I know," says Sela. "The lights make a small sound before they change. After the sixth day there was also the sound of somebody breathing." She considers it. "I did not mention it. I thought that you might stop."` }] },
       { text: "\"We can't spare the power. Let it drift.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { sunlamp: "stopped" }, trust: { mira: -2 },

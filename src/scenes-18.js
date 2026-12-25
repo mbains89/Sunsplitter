@@ -14,7 +14,7 @@ registerScenes({
     text: () => {
       let t = `Vess does not celebrate the yes. She opens a second request the same way she opened the first — as procedure.
 
-"There is one long-range window left on this bus before the degradation takes the high-gain permanently. I want it. One directed burst toward the Dawnbreak debris field, or the residual Earth noise if the geometry still favors it. After that the external contact lane is closed. The logs I kept for six years can live in your memory instead of only mine."
+"There's one long-range window left on this bus before the high-gain goes for good. I want it. One burst, at the Dawnbreak debris field, or at Earth, if the geometry's still there. After that the lane's closed. I've got six years of logs, and I'm the only one who's read them. I'd like there to be two."
 
 That burst would be the last time this ship speaks outward.`;
       if (isAlive("mira")) {

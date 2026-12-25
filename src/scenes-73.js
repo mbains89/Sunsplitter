@@ -119,7 +119,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
       t += `
 
 Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour the ring twitches: four, a pause, four more. He is trimming the ship from the wrong side of a buckled spine, the way he has for nineteen days, and he is doing it well.`;
-      t += isAlive("mira") ? `\n\n"He has us inside a tenth of a degree," says Mira. "I cannot do that from here with every instrument I own." She doesn't turn round. "I can lock him out of the ring. Then there is one helm. Or I leave it open, and we fly his numbers for as long as he sends them."`
+      t += isAlive("mira") ? `\n\n"He has us inside a tenth of a degree," says Mira. "I can't do that from here with every instrument I own." She doesn't turn round. "I can lock him out of the ring. Then there's one helm. Or I leave it open, and we fly his numbers for as long as he sends them."`
         : `\n\nThe board offers you a lockout. One key, one helm. Or you can leave the ring open, and fly his numbers for as long as he sends them.`;
       if (isAlive("elias")) t += `\n\n"He'll know," Elias says. "First time the ring doesn't answer him. He'll know."`;
       return t;
@@ -157,7 +157,7 @@ On the fifth day, in the small hours, the ring twitches four times, and pauses.
 
 You wait. So does everybody else who is awake.
 
-It is a long pause.${mira ? `\n\n"That is the whole fix," Mira says, in the end. "The second four is only the check." She writes it up as complete. She has to do it twice.` : ``}`;
+It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. "The second four is only the check." She writes it up as complete. She has to do it twice.` : ``}`;
       if (isAlive("lena")) t += `\n\n"It would have been the air," says Lena. "It's like falling asleep over a chart. I'm not telling you that to be kind. If it was bad, I'd tell you."`;
       if (isAlive("tomas")) t += `\n\nTomas had things to say to Jiro. He says them that night to the locked hatch at the end of the spine, with nobody there, and it takes him a while.`;
       return t;

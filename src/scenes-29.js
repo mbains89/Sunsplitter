@@ -73,10 +73,10 @@ registerScenes({
         t += `The maintenance-layer records: atmospheric projections dated before public alerts. The people who wrote the manifests had longer than the people on the pads were told.\n\n`;
       }
       if (isAlive("amara")) {
-        t += `Amara: "I was on the station's secondary ring with the manifest in my hands. Security closed the tube behind me while the line was still moving. That was not physics. That was a decision with a badge."\n\n`;
+        t += `Amara: "I was on the station's secondary ring with the manifest in my hands. There was still a line, love, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge."\n\n`;
       }
       if (isAlive("tomas")) {
-        t += `Tomas will not call anyone evil. He will say: "More than one true thing can be true at once. That does not make them the same story."\n\n`;
+        t += `Tomas will not call anyone evil. "I've sat with families," he says. "There'd be three stories of the one night, and nobody lying."\n\n`;
       }
       t += `No one can give you a single clean official truth. The ship launched incomplete. Why, exactly, depends on who is allowed to finish the sentence.`;
       return t;

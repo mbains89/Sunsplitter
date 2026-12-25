@@ -35,7 +35,7 @@ She reads the trace again.
     if (state.flags.lena_authority === true) {
       t += `\n\nShe signs the line herself. You gave her that on the first day, without question, and she does not look up to see whether you still mean it.`;
     } else if (state.flags.lena_authority === false) {
-      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"You wanted your name on every major intervention. If it were anyone else bleeding, I would not wait for it. This one is me. Sign."`;
+      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"You wanted your name on every major intervention. If it were anyone else bleeding, I wouldn't wait for it. This one is me. Sign."`;
     }
 
     if (state.flags.lena_regen) {
@@ -43,7 +43,7 @@ She reads the trace again.
     }
     // SUN-ROMANCE-ARC-01 (L-050): the private debt lands inside the hard decision. Text only.
     if (state.romance.lena) {
-      t += `\n\nShe lowers her voice for two sentences, the way she does when they are for you and not for the board. "Do not put the ${state.pursuit.lena ? "nights" : "night"} on this chart. The packs are for a physician the ship still needs, or they are for nobody."`;
+      t += `\n\nShe lowers her voice for two sentences, the way she does when they are for you and not for the board. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. The packs are for a physician the ship still needs, or they're for nobody."`;
     }
 
     t += `\n\nA sealed trauma circuit can be built from the remaining sterile packs and light stabilizer ampoules. It will keep her functional; it will not reverse the exposure. The other clean power source is the vault cradle bus. The vault's viability figure will lose ten in the transfer.

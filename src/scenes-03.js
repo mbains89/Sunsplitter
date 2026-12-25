@@ -103,7 +103,7 @@ registerScenes({
 
       // Lena's confession only if alive
       if (isAlive("lena")) {
-        t += `Lena finds you in the observation blister.\n\n"I can keep the remaining bodies alive for a while. I cannot keep their promises."\n\nShe hesitates, then adds quietly: "And there is something else. ${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The exposure from the earlier work is not reversible. I have months, not years. Maybe less if we keep taking risks."`;
+        t += `Lena finds you in the observation blister.\n\n"I've brought everyone's chart up to date," she says. "I left one out."\n\nShe hesitates, then adds quietly: "${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The exposure from the earlier work isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
       } else {
         t += `There is no medical officer left to translate the cost into months. The ship simply continues, thinner than it was.`;
       }
@@ -129,7 +129,7 @@ registerScenes({
   lena_dying: {
     get text() {
       if (!isAlive("lena")) return `Medical is empty. The conversation you meant to have has nowhere to go.`;
-      return `You stay.\n\nLena sits on the edge of the observation blister${state.flags.power === "cut" ? ". The printed photograph is still taped over the dead panel, and she is watching the strip of real stars beside it." : ", looking at the drifting stars."} For the first time since the launch she looks younger and older at the same time.\n\n"I already used the last of the heavy stabilizers on Rourke. Nothing I would sign out to myself will change the timeline. I can work until I can't. That is the only useful version of this."\n\nHer hand is close to yours. The ship is quiet around you.`;
+      return `You stay.\n\nLena sits on the edge of the observation blister${state.flags.power === "cut" ? ". The printed photograph is still taped over the dead panel, and she is watching the strip of real stars beside it." : ", looking at the drifting stars."} For the first time since the launch she looks younger and older at the same time.\n\n"I already used the last of the heavy stabilizers on Rourke. Nothing I'd sign out to myself will change the timeline. I can work until I can't. That's the only useful version of this."\n\nHer hand is close to yours. The ship is quiet around you.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
