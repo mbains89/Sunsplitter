@@ -18,7 +18,7 @@ function act3SpineSpent() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted"),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
 }
 
 // SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.
@@ -40,7 +40,7 @@ const SPINE_KINDS = {
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
-  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening"
+  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 6;
@@ -122,7 +122,7 @@ function act3SpineOffers() {
   if (isAlive("tomas") && !state.flags.warmth_meal) {
     opts.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
-  if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter) {
+  if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
     opts.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
   }
   if (!state.flags.warmth_music) {
@@ -134,7 +134,7 @@ function act3SpineOffers() {
 
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
-  const f = state.flags, opts = [];
+  const f = state.flags, opts = roomsEvenings(); // SUN-REBUILD-SHIP-01
   if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
     opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }

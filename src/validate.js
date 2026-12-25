@@ -194,6 +194,8 @@
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
       "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",
       "annex_trouble", "annex_was", "annex_end", "blister_trouble", "blister_was", "blister_end", "collar_trouble", "collar_was", "collar_end",
+      "rooms_draw", "rooms_was", "rooms_frail", "rooms_stop", "rooms_fixed", "rooms_last", "rooms_gone", "room_surgery", "room_baths", "room_kitchen",
+      "room_cinema", "room_lathe", "room_suits", "baths_night", "cinema_end", "rooms_supper",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
       "dawn_box", "dawn_door", "dawn_end",

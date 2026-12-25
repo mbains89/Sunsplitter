@@ -463,7 +463,7 @@ She feeds the sample in, and an alarm goes off. She reaches up and stops it with
 She tells you the rest the way she'd tell anybody's family. There are enough sterile packs left, and enough stabilizer, to build a sealed trauma circuit. It wouldn't cure her. It would keep her on her feet. Or there's the power line to the vault cradles, which is clean enough to do it without the packs. The vault's viability would drop by ten while you borrowed it.
 
 "Or neither," says Lena. "Then I finish the watch, and that's what I finish. It's a perfectly good watch."`;
-    return t + livesClockLine() + livesBloodLine(); // SUN-CREW-LIVES-01 and 05
+    return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
   },
 
   // SUN-SECOND-TELLING-02: found by the paint, where the first telling has the speaker wake you.
@@ -742,7 +742,7 @@ The frame has folded in round Station B-four, and the door there has jammed with
 There are three ways to shut it. The last of the good sealant would do it, from this side. You could blow the brace off the outside of the hull, and it would drop shut, and the ship would never be as strong again. Or somebody could go in and lean on the lever until it was over. That takes longer than there's air in the station suit.
 
 "Nobody goes in after," says Elias. "Not until the gauge is flat. Whoever it is. I want that understood first."`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine();
+    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias");
   },
 
   act3_lethal_mira_board: () => {
@@ -771,7 +771,7 @@ She gives you the ways out in order. You can flood the bay with the sealed reser
       : `\n\n"It has to be me," she says. "I am not being brave. Nobody else knows which of the two pumps is lying. But it has to be your order."`;
     if (hasMark("mira", "drive_first")) t += `\n\n"You told me that the ship comes first," she says. "It is still written up on the board. I would like to hear you read it out."`;
     else if (hasMark("mira", "people_first")) t += `\n\n"You told me that the people come first," she says. "I am one. I am also the spare part. I have been trying to work out which line to put it on."`;
-    return t + livesBoardLine();
+    return t + livesBoardLine() + roomsWayLine("mira");
   },
 
   // SUN-SECOND-TELLING-03: ten more, the longest that nearly every run still met in the same words.

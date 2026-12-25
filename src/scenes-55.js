@@ -212,7 +212,7 @@ registerScenes({
       // SUN-PROMISE-BREATH-01: prom_price_keep also keeps the promise on Breath, where the offer is
       // gated off and this scene is never reached.
       if (state.romance.sela && state.promises.sela === "kept" && isAlive("sela") &&
-          ["possession", "thawed", "severed", "alone", "steam", "shares"].includes(state.flags.custody_answer))
+          ["possession", "thawed", "severed", "alone", "steam", "shares", "bath"].includes(state.flags.custody_answer))
         t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
         t += `Tomas reads the exposure log once. "You said: if the vault and the living need the same mercy, the living get it. The ring paid. Noted, Commander."\n\n`;

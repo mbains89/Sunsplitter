@@ -61,7 +61,7 @@ function tableChecks(errors, summary) {
     }
     // Hours that keep their partner in state: nobody chosen, then somebody who has died since.
     const kept = { landfall_night_hour: "landfall_night", circle_evening_hour: "circle_evening", cards_private: "cards_private",
-      outside_cycle: "outside_with", turn_watch_hour: "turn_watch", suite_night: "suite_with", drift_private: "drift_place" };
+      outside_cycle: "outside_with", turn_watch_hour: "turn_watch", suite_night: "suite_with", baths_hour: "baths_night", drift_private: "drift_place" };
     for (const [id, flag] of Object.entries(kept)) {
       if (soundPlanForScreen("game", id).music) out.push(id + " with nobody chosen");
       state.flags[flag] = "lena"; state.romance.lena = true;

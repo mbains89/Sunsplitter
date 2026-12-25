@@ -160,6 +160,7 @@ function drawEventOrder() {
   drawMatter(); // SUN-SMALL-MATTERS-01
   drawAside(); // SUN-SMALL-GAMES-01
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
+  drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
 }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
@@ -236,6 +237,14 @@ function eventHandoff(id) {
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
 // SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
+// SUN-REBUILD-SHIP-01 (proposal), src/scenes-120.js to 123: rooms_draw (the five shut rooms this run has, joined with "-") and rooms_frail (the one
+//   that the frost takes at the second repair), both drawn at a new run and absent in an older save; rooms_was (last run's); rooms_stop ("1" |
+//   "2" | "3"; repairs settled), rooms_fixed (what was opened, joined), rooms_last (the last one opened, or "none") and rooms_gone (lost, or
+//   "none"). One flag for each room when it's opened: room_surgery ("hers" | "taught" | "kept"), room_baths ("swim" | "reserve"), room_kitchen
+//   ("table" | "stores"), room_cinema ("fridays" | "seats"), room_lathe ("hers" | "mending"), room_suits ("names" | "ours"); the records room
+//   writes cascade_truth. Later: way_lena "surgery", way_tomas "suits", way_elias "archive" | "suits", way_mira "lathe", breath_answer and
+//   custody_answer "bath", baths_night (a partner's key | "all" | "alone"), cinema_end ("rows" | "light" | "stopped"), rooms_supper ("table" |
+//   "film"). Read by those scenes, the corridor, the endings and What Remains.
 // SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess"; this run's small game, absent in an older save) and aside_was (last run's).
 //   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
 //   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
@@ -1135,6 +1144,7 @@ function whatRemainsCrisisFact() {
     trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
     garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
     blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
+    bath: "the biofilm ended with all the ship's air bubbled through the baths", // SUN-REBUILD-SHIP-01
     alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
     oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
     bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
@@ -1144,6 +1154,7 @@ function whatRemainsCrisisFact() {
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
     shared: "the thermal-spine overload ended with Sela holding the second physical key",
+    bath: "the thermal-spine overload ended with the vault's heat run off into the baths", // SUN-REBUILD-SHIP-01
     alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
     steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
     shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room"
@@ -1283,7 +1294,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.again && "You flew the same ship as the run before.", whatRemainsTermsFact()].filter(Boolean).join(" ");
+    state.flags.again && "You flew the same ship as the run before.", whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

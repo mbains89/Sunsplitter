@@ -68,7 +68,7 @@ The manual reseat takes twelve minutes. The suit has nine at the present leak ra
 
 "It's the annex sum again. Stock on one side, me on the other. You told me once what kind of answer you are. I'm listening."` : ``}
 
-He sets the helmet down long enough to leave the decision with you.`;
+He sets the helmet down long enough to leave the decision with you.${roomsWayLine("tomas")}`;
   },
   get choices() {
     if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -148,7 +148,7 @@ He sets the helmet down long enough to leave the decision with you.`;
           { who: "tomas", text: `Tomas reads the new fracture line, then the green strip. "Seven from the spine," he says. He keeps the annex pressure trace beside the new fracture line.` }
         ]
       },
-      ...livesAnnexChoice(), // SUN-CREW-LIVES-05
+      ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
       {
         text: "Preserve the stock and the hull. Let Tomas enter with nine minutes of feed for a twelve-minute reseat.",
         next: "act3_lethal_tomas_end",

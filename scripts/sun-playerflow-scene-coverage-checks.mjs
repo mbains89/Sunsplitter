@@ -16,6 +16,7 @@ const SEED = 12; // 12, 13 and 14 all pass (SUN-CREW-LIVES-02)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",
   later_back: "redirect-only: onEnter always returns the scene a branch's later scene stood in front of (SUN-BRANCHES-LATER-01)",

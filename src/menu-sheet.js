@@ -232,7 +232,7 @@ function courseViewOpen() {
 function showCourseView(on) {
   const view = document.getElementById("course-view");
   if (!view) return false;
-  view.innerHTML = on ? courseMapHtml() : "";
+  view.innerHTML = on ? courseMapHtml() + roomsPlanHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
   document.getElementById("menu-heading").textContent = on ? "Course" : "Menu";
   view.classList.toggle("hidden", !on);
   document.getElementById("backlog-back").classList.toggle("hidden", !on);
