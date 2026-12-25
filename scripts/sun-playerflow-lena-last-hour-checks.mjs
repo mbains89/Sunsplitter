@@ -49,7 +49,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   row.dead = { scene: state.scene, flag: !!state.flags.lena_last_hour, html: document.getElementById("story").innerHTML };
   // The lethal clock carries the private debt for a partner only.
   const clock = (partner, pursued) => { fresh(); state.dying.lena = "kept working until the clock ran out"; if (partner) state.romance.lena = true; if (pursued) state.pursuit.lena = true; showScene("act3_lethal_lena_clock"); return document.getElementById("story").innerHTML; };
-  row.clock = { one: clock(true, false).includes("Do not put the night on this chart"), many: clock(true, true).includes("Do not put the nights on this chart"), other: clock(false, false).includes("on this chart") };
+  row.clock = { one: clock(true, false).includes("Don't put the night on this chart"), many: clock(true, true).includes("Don't put the nights on this chart"), other: clock(false, false).includes("on this chart") };
   // Ending footer cites the end state from run facts.
   const footer = (setup) => { fresh(); setup(); state.integrity = 70; state.cohesion = 50; state.supplies = 50; resolveEnding(); if (typeof finishCinematic === "function" && currentCinematic) finishCinematic(); return document.getElementById("ending-text").textContent; };
   row.footer = {

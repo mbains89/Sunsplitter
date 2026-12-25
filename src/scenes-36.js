@@ -39,7 +39,7 @@ He does not open a tablet. He does not need to.
         : "If you've been with anyone, we need to talk about the medical reality.";
       return `Lena stops you in the corridor. Her expression is clinical and something else underneath.
 
-"${opening} This ship isn't stocked for a pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats."
+"${opening} This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats."
 
 She waits.
 
