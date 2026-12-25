@@ -148,6 +148,7 @@ He sets the helmet down long enough to leave the decision with you.`;
           { who: "tomas", text: `Tomas reads the new fracture line, then the green strip. "Seven from the spine," he says. He keeps the annex pressure trace beside the new fracture line.` }
         ]
       },
+      ...livesAnnexChoice(), // SUN-CREW-LIVES-05
       {
         text: "Preserve the stock and the hull. Let Tomas enter with nine minutes of feed for a twelve-minute reseat.",
         next: "act3_lethal_tomas_end",

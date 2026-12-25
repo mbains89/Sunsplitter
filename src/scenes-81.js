@@ -104,12 +104,14 @@ function livesSunlampEnding() {
 function livesStoryEndings() {
   return [livesPoppiesEnding(), livesSunlampEnding(), livesPlateEnding(), livesDoseEnding(), livesEatenEnding(), livesRoundsEnding(), livesHalfEnding(),
     livesNoiseEnding(), livesBearingEnding(), livesRequestEnding(),
-    livesStripeEnding(), livesSpoonEnding(), livesPhrasesEnding(), livesSillEnding(), livesMinutesEnding()];
+    livesStripeEnding(), livesSpoonEnding(), livesPhrasesEnding(), livesSillEnding(), livesMinutesEnding(),
+    livesCatEnding(), livesIfmeEnding()];
 }
 
 // What Remains: one sentence on the person it belongs to. Text only.
 function livesStoryRemains(who) {
-  const f = state.flags;
+  const f = state.flags, way = livesWayRemains(who); // SUN-CREW-LIVES-05
+  if (way) return way;
   if (who === "lena" && ["hers", "spent", "sat"].includes(f.poppies_end)) return ` Amara grew poppies for her, and she gave the first crop away.`;
   if (who === "lena" && ["helped", "dry", "talked"].includes(f.poppies_end) && f.poppies !== "pulled") return ` She drowned seven of Amara's poppies, at the same time every day.`;
   if (who === "amara" && f.poppies) return f.poppies === "pulled" ? ` She pulled up eleven poppies when she was told to, and she kept the seed.` : ` She grew poppies for one person, and kept them behind the beans.`;

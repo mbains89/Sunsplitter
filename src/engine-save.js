@@ -491,6 +491,9 @@ function validImportedSnapshot(data) {
     phrases: ["played", "told", "stopped"], phrases_end: ["pipe", "outed", "lesson", "said", "card", "spread"],
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
+    way_lena: ["mira", "amara"], way_tomas: ["jiro", "sela"], way_elias: ["vess", "amara"], way_mira: ["jiro", "amara", "sela"], // SUN-CREW-LIVES-05
+    cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
+    ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared"],
