@@ -7,8 +7,8 @@
 // SPINE: faction_split.onEnter sends a run here once, after the Last Off-Shift, when fileDue(); every way out
 //   goes back to faction_split.
 // WHY: in past_leak Elias says "If cohesion keeps falling, I will spend it", and no run ever saw him do it.
-// PRECONDITIONS: fileDue() — Elias living, the Commander told about the file (past_known), cohesion 30 or lower,
-//   three or more others aboard, and flags.file unset.
+// PRECONDITIONS: fileDue() — Elias living, the Commander told about the file (past_known), three or more others
+//   aboard, flags.file unset, and either the crew come apart or Elias done with the Commander.
 // STATE WRITES: flags file ("yielded" | "held" | "outvoted"), file_call ("stood" | "corridor"),
 //   file_days ("work" | "table" | "watch"), file_end ("post" | "keys" | "back" | "shared" | "wall");
 //   elias_power = "limited" when his keys are taken; declared supplies, integrity and cohesion; trust and affinity.
@@ -69,8 +69,13 @@ const FILE_LAUNDRY = {
 function fileOthers() { return FILE_CREW.filter(isAlive); }
 
 // Whether faction_split should send this run to the common area first.
+// SUN-ELIAS-SPENDS-01: it used to wait for a cohesion of 30, which one random run in forty reached and no careful one, so
+// hardly anybody met it. He starts at a trust of 35, so below it the Commander has lost some.
+function fileCrewApart() { return state.cohesion <= 45; }
 function fileDue() {
-  return !state.flags.file && !!state.past_known && isAlive("elias") && state.cohesion <= 30 && fileOthers().length >= 3;
+  if (state.flags.file || !state.past_known || !isAlive("elias") || fileOthers().length < 3) return false;
+  const trust = state.trust.elias || 0;
+  return fileCrewApart() || trust <= 20 || (state.cohesion <= 70 && (trust < 35 || state.flags.past === "threatened"));
 }
 
 // Asked to their faces, people answer for your orders (trust). Asked behind a shut hatch, they answer for you
@@ -144,7 +149,9 @@ At 1900 everybody is there.`
         : `You find out there is a meeting the way you find out most things now, which is last. The common area is full. You didn't call anybody.`;
       t += ` Elias is standing at the end of the table with one sheet of paper. He has put out chairs. He has put one out for you, and it is not the one you usually have.
 
-"I told you what I'd do if this got worse, Commander," he says. "It's worse."
+${fileCrewApart() ? `"I told you what I'd do if this got worse, Commander," he says. "It's worse."`
+    : f.past === "threatened" ? `"You told me to be ready for what comes after, Commander," he says. "I told you I'd spend it when it bought something. Tonight it buys them a say."`
+    : `"I kept this quiet because I thought a bad commander was better than none," he says. "I've stopped thinking so. They can tell me if I'm wrong."`}
 
 He reads it out. It takes less than a minute. Two people from ring hydroponics had berths on this ship. Their names were struck on the ground, so that one name could clear. He reads the two names. Then he reads yours.
 
@@ -155,11 +162,11 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       else if (isAlive("amara")) t += `\n\nAmara has put her cup down. "I know who they were," she says. "I'd a shelf cleared for them."`;
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
       if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
-      else if (f.past === "threatened") t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
+      else if (f.past === "threatened" && fileCrewApart()) t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} This ship can't agree on what time to eat. It can agree on this."
+"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}"
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;

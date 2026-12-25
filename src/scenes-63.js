@@ -31,6 +31,7 @@ registerScenes({
     image: "images/observation_nightshift_ask.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.jiro_gap(); // SUN-SECOND-TELLING-04
       if (!isAlive("jiro")) return `The charts are rolled and strapped. Nobody is at the table.`;
       let t = `Jiro has the nineteen days out on the table under the glass, one sheet over another, in order. The tracker has done this job without him since he came back. He still gets up every four hours to check it.\n\n`;
       t += `He turns the stack to day fourteen and puts one finger beside a line of figures.\n\n`;
@@ -75,6 +76,7 @@ registerScenes({
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.vess_bunk(); // SUN-SECOND-TELLING-04
       if (!isAlive("vess")) return `The berth row is dark. Nobody is standing in it.`;
       let t = `Vess is next to a bunk in the middle of the row, with a folded blanket over one arm. From the look of it she has been there for some time.\n\n`;
       t += `"Request," she says. "Berth fourteen. It's got a bad lamp, and there's nobody's name on it. I've been sleeping in the relay chair. I'd like to stop."\n\n`;

@@ -189,7 +189,7 @@
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela", "lighter", "barge",
       "course_was", "suite", "suite_with", "sail", "customs", "knock",
-      "day", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
+      "day", "again", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
       "act1_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
       "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",
@@ -694,10 +694,29 @@ function hideCommanderCreate() {
   panel.classList.remove("visible");
   restoreModalDialogFocus("commander-create");
 }
+// SUN-SAME-SHIP-01: the last run's ship is on the list only when there was one. Safari shows a hidden option, so it is
+// put in and taken out.
+function offerLastShip() {
+  const pick = document.getElementById("commander-ship");
+  if (!pick || typeof pick.appendChild !== "function" || typeof document.createElement !== "function") return;
+  const old = document.getElementById("commander-ship-again");
+  const have = !!lastShip(pendingNewRunSlot || activeSaveSlot);
+  if (old && !have && typeof old.remove === "function") {
+    if (pick.value === "again") pick.value = "";
+    old.remove();
+  } else if (!old && have) {
+    const option = document.createElement("option");
+    option.id = "commander-ship-again";
+    option.value = "again";
+    option.textContent = "The last one, over again";
+    pick.appendChild(option);
+  }
+}
 function showCommanderCreate() {
   const panel = document.getElementById("commander-create");
   if (!panel) return false;
   hideNewRunConfirm();
+  offerLastShip();
   panel.classList.remove("hidden");
   panel.classList.add("visible");
   armTitleDialog(panel);
@@ -897,7 +916,8 @@ function readCommanderCreateDraft() {
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
     commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
     terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
-    day: shipEl && shipEl.value === "today" ? runDay() : "" // SUN-DAYS-RUN-01
+    day: shipEl && shipEl.value === "today" ? runDay() : "", // SUN-DAYS-RUN-01
+    again: !!shipEl && shipEl.value === "again" // SUN-SAME-SHIP-01
   };
 }
 function applyCommanderTokens(tokens) {
@@ -930,7 +950,7 @@ function commitNewRunWithCommander() {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day });
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again });
   if (!started) return false;
   applyCommanderTokens(draft);
   if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01

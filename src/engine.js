@@ -475,8 +475,8 @@ function replaceRunState(next) {
   Object.assign(state, next);
 }
 
-// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: the run in memory, else the run
-// saved in the slot this one goes into. A slot that can't be read just means nobody is passed over.
+// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: lastRuns below
+// says which that is. A slot that can't be read just means nobody is passed over.
 function lastSecretHolder(slot) {
   return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
 }
@@ -493,13 +493,29 @@ function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
 }
 function lastRunFlag(slot, flag, known) {
-  if (state.flags && known(state.flags[flag])) return state.flags[flag];
-  try {
-    const saved = JSON.parse(localStorage.getItem(saveSlotKeys(slot).live));
-    return known(saved.flags[flag]) ? saved.flags[flag] : null;
-  } catch (e) {
-    return null;
-  }
+  const last = lastRuns(slot).find(flags => known(flags[flag]));
+  return last ? last[flag] : null;
+}
+// SUN-SAME-SHIP-01: the runs that may be the last one, likeliest first: the one in memory, the one Continue would open,
+// and the one in the slot this run goes into. After a reload a new run is offered an empty slot first, so without the
+// middle one it forgot what the last run had, and could repeat it.
+function lastRuns(slot) {
+  const saved = [continueSlot(), slot].map(from => {
+    try { return JSON.parse(localStorage.getItem(saveSlotKeys(from).live)).flags; } catch (e) { return null; }
+  });
+  return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
+}
+
+// SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
+// differently. Null when no run is left that drew anything.
+const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who"];
+function lastShip(slot) {
+  const flags = lastRuns(slot).find(run => run.act1_drawn);
+  if (!flags) return null;
+  const ship = Object.fromEntries(SHIP_DRAWS.filter(key => flags[key] !== undefined).map(key => [key, flags[key]]));
+  const again = [flags.secret, flags.again].find(who => SECRET_HOLDERS.includes(who)) || "same";
+  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, act1_left: ship.act1_drawn, again } };
 }
 
 function beginFreshCampaign(opts) {
@@ -537,9 +553,10 @@ function beginFreshCampaign(opts) {
   const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
-  const day = isRunDay(opts.day) ? opts.day : "";
+  const day = again ? again.day : isRunDay(opts.day) ? opts.day : "";
   if (day) state.flags.day = day;
   else {
     if (lastMatter) state.flags.matter_was = lastMatter;
@@ -553,6 +570,12 @@ function beginFreshCampaign(opts) {
     if (lastStories) state.flags.lives_was = lastStories;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
+  if (again && !day) {
+    const drawn = { ...state.flags };
+    for (const key of Object.keys(state.flags)) if (SHIP_DRAWS.includes(key) || /_was$/.test(key)) delete state.flags[key];
+    Object.assign(state.flags, again.flags);
+    if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
+  }
   state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -602,12 +625,12 @@ function startGame() {
   return started;
 }
 
-function playAgain() {
+function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
   const { commanderCallsign, commanderSeal, commanderOath } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true })) return;
   if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }

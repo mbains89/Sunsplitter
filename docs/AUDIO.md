@@ -16,14 +16,17 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 | garden | Hydroponics | Pumps, warm lamps, water |
 | vault | The embryo vault | A slow compressor, a hiss, a cold chord |
 | engine | Drive, Deck 4, breaches | A turning pulse, pressure letting go |
-| berths | Quarters, the card table | Small rooms, the ship through a wall |
+| berths | Quarters | Small rooms, the ship through a wall |
 | outside | Tether, hull, landing, and every screen outside a run | The hull from outside, no air |
 | suit | Out on a line, at a valve, in a cabin with no air | Your own breath, a small fan, the hull through your gloves |
 | derelict | Dawnbreak, the barge, the hospital lighter, the customs post | No idle under the floor. Frost ticking, a hollow draft, something loose |
 | adrift | The hour without weight, and any hour with the drive shut down | The hum is gone. Soft bumps, small things turning over |
+| galley | Meals, cards, the common table | The warm room: a heater with something loose in it, a cold cupboard, a tap |
+| duct | Inside the air ducts and trunks | Tin that gives under a knee, a fan a long way down |
+| counter | The ship's shop, the diner | Neon, a cooler, a motor with nothing to do |
 | relay | Radio scenes and voices from outside | Hiss, a carrier that comes and goes, fragments that spell nothing |
 
-Nine emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
+Ten emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
 
 ## Music
 
@@ -35,16 +38,17 @@ The cues share one figure (A, D, E).
 | close | Private hours, while the partner is alive and aboard. Tempo, pitch and lead instrument depend on who it is |
 | company | The crew in one room with nothing on fire, while at least three of them are left. Through a small speaker in `warmth_music` |
 | far | Stopped beside something that is not the ship, or looking a very long way |
+| play | A puzzle, a joke or a small mystery, with nobody in danger from it: the small games, the cat |
 | strain | An order is wanted and every answer costs somebody. On the asking, never on the result |
 | loss | Once, after a scene in which someone dies, when its last paragraph is on screen |
 
-A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
+A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
 
 ## Named sounds
 
 `SOUND_TOUCHES` pairs a few words of story text with one short sound: a knock, a radio clicking on, the drive winding down. The sound waits until those words are on the screen and there has been time to read as far as them. It plays once, not on a resume, and one at a time. Words that a run does not print make no sound, and the words may be in a reply.
 
-If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them.
+If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them. A scene told two ways (`src/second-telling.js`) needs a row for each telling that names a sound.
 
 ## Rules
 

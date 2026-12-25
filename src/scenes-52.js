@@ -400,6 +400,7 @@ registerScenes({
       state.flags.warmth_meal = true;
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.warmth_meal(); // SUN-SECOND-TELLING-03
       let t = "";
       if (!state.flags.trays_dead) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
@@ -434,6 +435,7 @@ registerScenes({
       state.flags.warmth_laughter = true;
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.warmth_laughter(); // SUN-SECOND-TELLING-04
       const living = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
       let t = `You stop short of the bend and don't round it. `;
       if (isAlive("vess")) {
@@ -459,6 +461,7 @@ registerScenes({
       state.flags.warmth_music = true;
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.warmth_music(); // SUN-SECOND-TELLING-04
       let t = `A small speaker, rigged low on a stanchion, cycling somebody's dead playlist down the berth rows at half volume — music from a world that doesn't exist, playing to two hundred fourteen berths that were never filled.\n\n`;
       if (isAlive("vess")) {
         t += `Vess is sitting against the row's end, not hiding, not performing. "Somebody should hear music in them," she says. "I used to read the manifest to the dark. This is better. Fewer names, same job."\n\n`;

@@ -66,6 +66,27 @@ const SPINE_RETURNS = [
   `One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.`,
   `The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it.`
 ];
+// SUN-SPINE-LINES-01: the same walk in a run told the second way. These were the most repeated words in the game.
+const SPINE_RETURNS_AGAIN = [
+  `You come back along the spine with one hand on the rail, out of habit. The deck hasn't so much as twitched all day.`,
+  `Somebody has gone past here with soup. You can follow it for eleven meters.`,
+  `The third hatch says PUSH. Everybody pulls it. You pull it.`,
+  `There's a sock on the ventilator grille, drying. It has been there long enough to have a side that people hang things on.`,
+  `The spine makes a noise like somebody putting down a suitcase. You wait to see if they pick it up again.`,
+  `Someone has written MIND YOUR HEAD on the low beam, and someone else has written which head.`,
+  `You meet your own reflection in a dead screen. It looks as though it was about to ask you something.`,
+  `One lamp in the row is a different white from the rest. It came out of a cabin. Nobody has said whose.`,
+  `There's a draft along the deck here, at ankle height, and then a meter later there isn't.`,
+  `The clock at the bend is four minutes fast. People have started being four minutes early to things.`,
+  `You find a screw on the deck, and look up for where it came from. You put it in your pocket with the others.`,
+  `Somebody has oiled the noisy hatch. You hadn't known that you were listening for it.`,
+  `Two mugs are standing on the pipe, side by side. One of them has been washed.`,
+  `There's a handprint on the cold wall, melting. You're only just behind somebody.`,
+  `The deck plates ring in order as you walk on them. The ninth one is flat, and it always has been.`,
+  `Somebody has turned the emergency chair round to face the wall. You sit down in it. It's a good bit of wall.`,
+  `The fans drop to their night speed all together, and for a second it's as if the ship had sat down.`,
+  `You've stopped counting the steps along here. Your feet haven't. They slow down by themselves at the end.`
+];
 
 function act3SpineShown(offers) {
   const room = Object.assign({}, SPINE_ROOM);
@@ -181,6 +202,14 @@ const LATE_RETURNS = [
   `Two of the boards have been wiped clean. For once it is because the work on them was done.`,
   `You stand still and listen. You can hear the fans, and under the fans, nothing.`
 ];
+const LATE_RETURNS_AGAIN = [
+  `It's quiet enough to hear the lamps. You hadn't known that they made a noise.`,
+  `You go and look at the alarm panel, and it's green. You look again on the way back, as if it might have been waiting for you to go.`,
+  `Behind one of the hatches somebody is snoring, and somebody else is telling them so.`,
+  `Someone has turned down the lamps on this side, so that the light doesn't get in under the doors.`,
+  `There's a blanket folded on the bottom step, in case anybody sits down there. People do.`,
+  `Nothing is dripping. You stand there for a while and enjoy it.`
+];
 
 registerScenes({
 
@@ -194,7 +223,7 @@ registerScenes({
     text: () => {
       if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
-      return LATE_RETURNS[act3SpineSpent() % LATE_RETURNS.length];
+      return (toldAgain() ? LATE_RETURNS_AGAIN : LATE_RETURNS)[act3SpineSpent() % LATE_RETURNS.length];
     },
     get choices() {
       return [...lateSpineOffers(), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
@@ -230,23 +259,26 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (!offersLeft) t = `Every door along the spine has had its hour. What is left is the work.`;
-        else if (spent === 1) t = `The vault light is still on. The work order under it hasn't gotten any shorter.`;
+        if (!offersLeft) t = toldAgain() ? `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.` : `Every door along the spine has had its hour. What is left is the work.`;
+        else if (spent === 1) t = toldAgain() ? `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.` : `The vault light is still on. The work order under it hasn't gotten any shorter.`;
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
-        else t = SPINE_RETURNS[(spent - 2) % SPINE_RETURNS.length];
+        else t = (toldAgain() ? SPINE_RETURNS_AGAIN : SPINE_RETURNS)[(spent - 2) % SPINE_RETURNS.length];
       } else {
         // SUN-HUB-REPEAT-01: the first visit follows Vess's arrival, not the vault, so the light is
         // placed down the corridor rather than behind the player.
-        t = `At the far end of the spine, the vault light stays on.`;
-        if (isAlive("tomas") && isAlive("jiro")) t += ` The ship has two men back who were written off, and a list of names that is no longer only numbers.`;
+        const again = toldAgain();
+        t = again ? `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.` : `At the far end of the spine, the vault light stays on.`;
+        if (isAlive("tomas") && isAlive("jiro")) t += again ? ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.` : ` The ship has two men back who were written off, and a list of names that is no longer only numbers.`;
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;
-          t += `\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`;
+          t += again ? `\n\nVess is the ${["first", "second", "third"][back]} new name on the board, in chalk. She goes along the spine knocking on the walls, to find out which ones have somebody behind them.`
+            : `\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`;
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
-        t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
-        if (act3SpineOffers().length > SPINE_SHOWN) t += ` There are more hatches open along here than you can look into at once.`;
+        if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
+        else t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
+        if (act3SpineOffers().length > SPINE_SHOWN) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {

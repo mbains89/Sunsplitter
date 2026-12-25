@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: twelve beds, six cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: fifteen beds, seven cues, and short sounds for things the text names.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -701,6 +701,7 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
 3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
 4. **Today's ship.** The Commander panel also offers today's ship: everything that a new run draws comes from the date, so everybody who starts it that day gets the same events, places, stories, small game and secret. It may repeat something from the player's own last run. It works without a connection, keeps no streak and no score, and What Remains and the ending picture say which day it was. The usual run is the default (SUN-DAYS-RUN-01, 2026-12-25).
+5. **The last ship, over again.** After a run, the player can fly the same ship again and choose differently: the same early events, places, troubles, stories, small game and secret, told the other way. The Commander panel lists it when there is a last run, and What Remains has a button for it. Nothing is compared or scored (SUN-SAME-SHIP-01, 2026-12-25).
 
 ### Additions, 2026-12-24 (L-066): new branches
 

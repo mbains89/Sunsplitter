@@ -15,7 +15,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], walks = new Set(), ALL = ["lena", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.adrift || []).includes(w)) state.recovered[w] = true;
     state.past_known = true; state.crisisPath = "breath"; Object.assign(state.flags, { junctionChoice: "none", spine_late: "done", vault_sacrifice: "split" }, o.flags);
-    for (const w of ALL) { state.trust[w] = o.trust == null ? 60 : o.trust; state.affinity[w] = o.affinity || 0; } for (const w of o.dead || []) kill(w, "test");
+    for (const w of ALL) { state.trust[w] = o.trust == null ? 60 : o.trust; state.affinity[w] = o.affinity || 0; } state.trust.elias = 60; for (const w of o.dead || []) kill(w, "test");
     Object.assign(state, { integrity: 50, supplies: 30, cohesion: 20 }, o.stats); };
   const text = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, "\\n");
   const show = id => { document.getElementById("choices").children = []; showScene(id); };
@@ -27,8 +27,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (!resumeGame()) errors.push(at + ": Continue failed"); if (!seen.includes(text().replace(/\\s+/g, " ").trim())) errors.push(at + ": Continue changed " + state.scene); };
   const r = {};
   const enters = o => { start(o); show("faction_split"); return state.scene; };
-  r.due = enters(); r.floor = enters({ stats: { cohesion: 0 } }); r.edge = enters({ stats: { cohesion: 30 } });
-  r.calm = enters({ stats: { cohesion: 31 } }); r.noElias = enters({ dead: ["elias"] }); r.few = enters({ dead: ["lena", "mira", "tomas", "amara", "jiro"] }); r.done = enters({ flags: { file: "held", file_end: "post" } });
+  r.due = enters(); r.floor = enters({ stats: { cohesion: 0 } }); r.edge = enters({ stats: { cohesion: 45 } });
+  r.calm = enters({ stats: { cohesion: 46 } }); r.noElias = enters({ dead: ["elias"] }); r.few = enters({ dead: ["lena", "mira", "tomas", "amara", "jiro"] }); r.done = enters({ flags: { file: "held", file_end: "post" } });
+  // SUN-ELIAS-SPENDS-01: with the crew holding together, it takes him being done with you, and he says so.
+  const him = (trust, cohesion, past) => { start({ stats: { cohesion }, flags: { past } }); state.trust.elias = trust; show("faction_split"); return state.scene === "file_spent" ? text() : ""; };
+  r.him = [him(34, 70, "denied"), him(60, 70, "threatened"), him(20, 95, "owned")]; r.notHim = [him(35, 70, "denied"), him(34, 71, "denied"), him(60, 71, "threatened"), him(21, 95, "owned")];
   start(); state.past_known = false; show("faction_split"); r.untold = state.scene;
   const ways = (o, at) => { const go = trail => {
       start(o); show("faction_split"); for (const n of trail) { const from = state.scene; pick(list()[n]); if (state.scene === from) { errors.push(at + ": stuck on " + from); return; } reload(at); }
@@ -59,6 +62,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 assert.deepEqual([out.due, out.floor, out.edge], ["file_spent", "file_spent", "file_spent"]);
 assert.deepEqual([out.calm, out.noElias, out.few, out.done, out.untold], Array(5).fill("faction_split"));
+assert.deepEqual(out.notHim, ["", "", "", ""]);
+for (const said of out.him) { assert.match(said, /He folds the page in half/); assert.match(said, /Either way, they say it knowing/); assert.doesNotMatch(said, /It's worse|can't agree on what time/); }
+assert.match(out.him[1], /it buys them a say/); assert.doesNotMatch(out.him[1], /I'm ready/); assert.match(out.him[0], /I've stopped thinking so/);
 assert.equal(out.walks.length, 9 + 6 + 18, `yielded, held and outvoted: ${out.walks.join(" ")}`);
 assert.deepEqual(out.lover, ["mira"], "someone who shared your bed stands with you at a trust of 35");
 assert.deepEqual(out.redirects, Array(4).fill("faction_split"));
