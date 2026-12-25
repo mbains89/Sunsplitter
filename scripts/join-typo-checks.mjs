@@ -79,6 +79,11 @@ function runJoinFixtures(fixtures, mode) {
       failures.push("empty rendered paragraph");
     return failures;
   };
+  // The reply is prose, and said_side only notes the answer for a later line (SUN-SMALL-ANSWERS-01).
+  const pinned = ({ reply, ...choice }) => {
+    const { said_side, ...flag } = choice.flag || {};
+    return choice.flag ? { ...choice, flag } : choice;
+  };
   for (const f of fixtures) {
     try {
       fixture(f);
@@ -95,7 +100,7 @@ function runJoinFixtures(fixtures, mode) {
         const before = snapshot(), raw = scenes.faction_split.text;
         expect(state.scene === "faction_split", "fixture redirected");
         // SUN-REPLY-BEATS-ACT3: L-057 replies are presentation, not descriptor; the predecessor fingerprint excludes them.
-        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => choice),
+        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(pinned),
           resolveSceneImage("faction_split", scenes.faction_split), before]);
         expect(snapshot() === before, "render wrote state");
         expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
@@ -111,9 +116,9 @@ function runJoinFixtures(fixtures, mode) {
           { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
           { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
-        expect(JSON.stringify(scenes.faction_split.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(original), "choice descriptor changed");
+        expect(JSON.stringify(scenes.faction_split.choices.map(pinned)) === JSON.stringify(original), "choice descriptor changed");
         const choice = original[f.pick], expected = JSON.parse(snapshot());
-        expected.scene = choice.next; Object.assign(expected.flags, choice.flag);
+        expected.scene = choice.next; Object.assign(expected.flags, scenes.faction_split.choices[f.pick].flag);
         for (const [key, value] of Object.entries(choice.effects)) expected[key] += value;
         for (const [key, value] of Object.entries(choice.lean || {})) expected.ideology[key] += value;
         click(choice.text);

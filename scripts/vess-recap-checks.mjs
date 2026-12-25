@@ -92,7 +92,7 @@ function exerciseVessRecap(fixtures, mode) {
         expect(snapshot() === JSON.stringify(expected), "free close changed state");
         if (f.phase !== "declined") expect(html().includes(f.phase === "complete" ? complete : accepted),
           "existing epilogue Vess record lost");
-        expected.scene = "act3_spine_next"; click("Take the temperature change");
+        expected.flags.said_door = "data"; expected.scene = "act3_spine_next"; click("Take the temperature change");
         expect(snapshot() === JSON.stringify(expected), "free onward route changed state");
       } else if (mode === "new_window") {
         display("pursuit_window"); const before = snapshot();
