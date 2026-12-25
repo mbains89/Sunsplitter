@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-ANSWERED-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-WHERE-YOU-WERE-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -233,7 +233,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 721 | SUN-SECOND-TELLING-03 | **A second run reads more differently.** Ten more scenes that nearly every run meets are told a second way: meeting Lena, the walk round the ship, the hour with everybody asking for it, the yellow circles, Tomas at the end of his patience, the first grown meal, Elias's cup, the cascade records, the seal that he keeps checking, and Tomas's question. Forty now. Same facts, same choices, same length. |
 | 723 | SUN-SPINE-LINES-01 | **The spine corridor has a second set of lines.** Its return lines were the most repeated words in the game, about 315 a run. A run told the second way now walks it in other words: the first visit, eighteen return lines, six late ones, and the line under them. Same choices, same rules. |
 | 724 | SUN-SECOND-TELLING-04 | **A second run reads more differently.** Fifteen more scenes are told a second way: the two kettles, the hour with Vess, the card table, the chapters on the drive and on the ring, the music in the empty berths, the joke round the corner, Jiro's missing fix, Vess and berth fourteen, the quiet nine hours, and the Book. Fifty-five now. Same facts, same choices. |
-| this PR | SUN-ANSWERED-01 | **Orders that nobody answered are answered.** Twenty-eight choices went by without a word. Now somebody says something, or something happens: every no and every not tonight to Mira, Amara, Sela and Lena, the order to stop treating Rourke, the boarding stories, the yellow circles, and the light left on in the vault. New check: `sun-playerflow-answered-checks.mjs`. |
+| 725 | SUN-ANSWERED-01 | **Orders that nobody answered are answered.** Twenty-eight choices went by without a word. Now somebody says something, or something happens: every no and every not tonight to Mira, Amara, Sela and Lena, the order to stop treating Rourke, the boarding stories, the yellow circles, and the light left on in the vault. New check: `sun-playerflow-answered-checks.mjs`. |
+| this PR | SUN-WHERE-YOU-WERE-01 | **"Where you left off."** A run is long, and a phone gets put down in the middle of one. Coming back after three hours or more, the first screen opens under your last three orders and where each was given. It says only what you have already read, goes away at a button, and saves nothing (`src/menu-sheet.js`). |
 
 ## Open
 

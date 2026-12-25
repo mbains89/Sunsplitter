@@ -1386,6 +1386,7 @@ function loadGame() {
   writeCurrentSlotPointer(slot);
   updateMetaSaveHint();
   flashSaveStatus("Resumed");
+  if (typeof showWhereYouWere === "function") showWhereYouWere(data.savedAt); // SUN-WHERE-YOU-WERE-01
   return true;
 }
 
