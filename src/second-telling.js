@@ -1228,7 +1228,7 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
       parts.push(bookMarksLine().trim());
       if (f.departure_truth === "plural") parts.push(`There's still more than one story about who got aboard, and how. ${nearlyAlone() ? `There's nobody left to tell the others.` : `People pass the salt across it.`}`);
       else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The records still say who got aboard, and how. There's nobody left to read them out to.` : `When somebody wants to end an argument about who got aboard, they still say what the records say.`);
-      parts.push(`There's one more order to write down. You turn back a page, to look at the others. They're all in the same handwriting.`);
+      parts.push(`There's one more order to write down. You turn back a page, to look at the others. It's the same handwriting all the way down.`);
     }
     parts.push(again ? (f.planet === "committed" ? `She's still pointed at the planet. You've tried the hard burn once, and Deck 4 won't carry another.`
       : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard burn for it once, and Deck 4 won't carry another.`
