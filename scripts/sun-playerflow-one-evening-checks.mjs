@@ -3,7 +3,7 @@
 //      asks can still have been with all four, and the corridor's evenings end (each uses up a door or turns the lamp off);
 //   B. a run saved before this keeps its old night, with time for everybody;
 //   C. on a first run the corridor shows four doors at most and goes quiet after seven hours, ten with the second stop;
-//      from the second run it is as it was;
+//      from the second run it shows more of them, and has the same limit, evenings included (SUN-WARM-MIDDLE-01);
 //   D. on a first run Begin asks nothing, the Commander form comes between Lena and Elias, a reload in the middle of it
 //      comes back to it, and Escape signs what is on it. From the second run the form comes first, as before.
 import assert from "node:assert/strict";
@@ -25,17 +25,19 @@ for (let seed = 1; seed <= 60; seed++) {
     beginFreshCampaign({ persist: true }); showScreen("game");
     const first = ${seed % 2 === 0}; if (first) state.flags.first = "signed";
     board.children = []; showScene("wake");
-    const evenings = [], hub = []; let tonight = null, steps = 0, stuck = "";
+    const evenings = [], hub = []; let tonight = null, nights = 0, steps = 0, stuck = "";
     for (; steps < 500 && document.getElementById("ending-title").textContent === ""; steps++) {
       const scene = scenes[state.scene], list = orderedChoices(state.scene, typeof scene.choices === "function" ? scene.choices() : scene.choices); // as on the screen (SUN-BUTTON-ORDER-01)
       const buttons = gameplayChoiceButtons();
       if (!buttons.some(b => !b.disabled)) { stuck = state.scene; break; }
-      if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: false });
-      if (state.scene === "spine_late") hub.push({ doors: list.filter(c => !["baths_evening", "cinema_evening"].includes(c.next)).length - 1, /* a room that was opened stays open (SUN-LATE-ALARMS-01) */ hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: true });
+      if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: false });
+      if (state.scene === "spine_late") hub.push({ doors: list.filter(c => !["baths_evening", "cinema_evening"].includes(c.next)).length - 1, /* a room that was opened stays open (SUN-LATE-ALARMS-01) */ hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: true });
       if (state.scene === "intimacy_window" && !tonight) evenings.push(tonight = []);
+      if ((state.flags.evening || 0) > nights) { nights = state.flags.evening; if (state.scene !== "intimacy_window") evenings.push(tonight = []); } // one lamp on: the corridor's button is the door (SUN-WARM-MIDDLE-01)
       if (["debt_notice", "act3_spine_next", "spine_late"].includes(state.scene)) tonight = null;
       const door = way => list.findIndex((c, i) => way.test(c.next) && buttons[i] && !buttons[i].disabled);
-      let at = [/^(bond_(mira|amara|sela|lena)|romance_)/, /^(intimacy_window|pursuit_(mira|amara|sela|lena))$/].map(door).find(i => i >= 0) ?? -1;
+      let at = /^(act3_spine_next|spine_late)$/.test(state.scene) ? list.findIndex((c, i) => c.tag === "private" && buttons[i] && !buttons[i].disabled) : -1;
+      if (at < 0) at = [/^(bond_(mira|amara|sela|lena)|romance_)/, /^(intimacy_window|pursuit_(mira|amara|sela|lena))$/].map(door).find(i => i >= 0) ?? -1;
       const stay = /^(act3_spine_next|spine_late)$/.test(state.scene) && buttons.length > 1 ? 1 : 0; // the way out is last
       if (at < 0) { do at = Math.floor(Math.random() * (buttons.length - stay)); while (buttons[at].disabled); }
       const before = privateHours();
@@ -51,7 +53,7 @@ assert.ok(runs.some(r => r.evenings.length >= 4), "no run had four evenings");
 const firsts = runs.filter(r => r.first).flatMap(r => r.hub), laters = runs.filter(r => !r.first).flatMap(r => r.hub);
 assert.ok(firsts.filter(h => !h.late).every(h => h.doors <= 4), "a first run is shown more than four doors at once");
 assert.ok(firsts.every(h => h.hours < (h.late ? 10 : 7) || h.doors <= (h.lit ? 1 : 0) + (h.late ? 1 : 0)), "a first run's corridor does not go quiet");
-assert.ok(laters.some(h => h.doors > 4) && laters.some(h => h.hours > 7), "the corridor of a later run has shrunk too");
+assert.ok(laters.some(h => h.doors > 4), "a later run is shown no more doors than a first one");
 
 // A, by hand: who is asked for, and who is not.
 const hand = vm(`

@@ -912,7 +912,7 @@ function choiceReplyHtml(lines) {
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
   observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
   act3_lethal_lena_sterile act3_lethal_lena_power act3_lethal_elias_sealant breath_after custody_after pregnancy_check`.split(/\s+/));
-const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late"]);
+const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late", "pursuit_window"]);
 
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {

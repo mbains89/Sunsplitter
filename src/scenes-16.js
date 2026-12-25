@@ -43,7 +43,8 @@ function spinePlate() {
 // a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
 // act3SpineOffers() below is the whole list, and every offer on it gets its turn.
 const SPINE_KINDS = {
-  intimacy_window: "private", romance_amara_tomas: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
+  intimacy_window: "private", romance_amara_tomas: "private", bond_mira: "private", bond_amara: "private", bond_sela: "private", bond_lena: "private",
+  pursuit_mira: "private", pursuit_amara: "private", pursuit_sela: "private", pursuit_lena: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
@@ -51,15 +52,26 @@ const SPINE_KINDS = {
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 6;
-// SUN-ONE-EVENING-01: a first run sees four doors at a time, and the corridor goes quiet after seven of them, and after
-// ten in all with the second stop. The evenings (the cards, the hull, the Book, the radio) wait for that second stop.
-// Nothing is cut: the doors not opened are there on the next run. A private hour is never counted.
+// SUN-ONE-EVENING-01: a first run sees four doors at a time, and its evenings (the cards, the hull, the Book, the radio)
+// wait for the second stop.
 const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
-const FIRST_SHOWN = 4, FIRST_HOURS = 7, FIRST_HOURS_ALL = 10;
-// SUN-LATE-ALARMS-01: a later run goes quiet too, further on. Some runs were opening twenty doors in a row.
-const LATER_HOURS = 10, LATER_HOURS_ALL = 14;
+const FIRST_SHOWN = 4;
+// The corridor goes quiet after seven doors, and after ten in all with the second stop. Nothing is cut: the doors not
+// opened are there on the next run. SUN-WARM-MIDDLE-01: it is one limit for every run, and an evening behind somebody's
+// own door takes the place of one of the others. A player close to several people used to get all of both, one after
+// another. The private evenings themselves are never turned off.
+const SPINE_HOURS = 7, SPINE_HOURS_ALL = 10;
 function firstRun() { return !!state.flags.first; }
-function spineQuiet(first, later) { return firstRun() ? act3SpineHours() >= first : eventOrderDrawn("act1") && eveningCounted() && act3SpineHours() >= later; }
+function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
+function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() >= most; }
+
+// SUN-WARM-MIDDLE-01: a run no longer has room for every door, so each run has an order of its own for them, and what one
+// run had no time for comes first in another. Read from what the run drew, so a reload shows the same doors.
+function spineTurn(list) {
+  if (!spinePaced()) return list;
+  const place = c => [...`${state.flags.lives_draw || ""}${state.flags.course_marks || ""}${c.next}`].reduce((n, letter) => (n * 31 + letter.charCodeAt(0)) % 9973, 7);
+  return [...list].sort((a, b) => place(a) - place(b));
+}
 
 // One line for each return to the corridor (SUN-REPEAT-LINES-01). None names anybody, or a place just left.
 const SPINE_RETURNS = [
@@ -116,14 +128,28 @@ function act3SpineShown(offers) {
 function privateEvening(othersLeft) {
   const f = state.flags;
   if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || eveningWalkIn())) return [];
-  if (f.evening && othersLeft && act3SpineHours() <= f.evening_at) return [];
-  return [{ text: f.evening ? "It's a quiet night again. Go and see whose lamp is on." : "It's a quiet night. Go and see whose lamp is on.", next: "intimacy_window", tag: "private",
-    flag: { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() } }];
+  const since = act3SpineHours() - f.evening_at;
+  // SUN-WARM-MIDDLE-01: two other doors between one evening and the next, and never two evenings running before the crisis.
+  // Whoever is still waiting then has the second stop, where there is always time.
+  if (f.evening && spinePaced() && state.crisisPath == null && since < (othersLeft ? 2 : 1)) return [];
+  if (f.evening && othersLeft && since < 1 && !(spinePaced() && !f.spine_late)) return []; // the crisis has been the time between
+  const flag = { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() }, only = eveningOnly();
+  if (only) return [{ ...only, tag: "private", flag: { ...flag, ...only.flag } }];
+  return [{ text: f.evening ? "It's a quiet night again. Go and see whose lamp is on." : "It's a quiet night. Go and see whose lamp is on.", next: "intimacy_window", tag: "private", flag }];
+}
+// SUN-WARM-MIDDLE-01: with one lamp on there's nothing to choose between at the turn of the corridor, so the door is on
+// the button. Going past it leaves the lamp on.
+function eveningOnly() {
+  if (!spinePaced()) return null;
+  const doors = eveningDoors();
+  if (doors.length !== 1) return null;
+  const [door] = doors, who = door.alive;
+  return { ...door, text: who ? `It's a quiet night, and ${crew[who].first} has left a lamp on. Go and knock.` : `It's a quiet night, and there's a lamp on in the hydroponics bay. Go and see.` };
 }
 
 // Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
 function act3SpineOffers() {
-  const opts = spineQuiet(FIRST_HOURS, LATER_HOURS) ? [] : act3SpineDoors();
+  const opts = spineQuiet(SPINE_HOURS) ? [] : act3SpineDoors();
   return [...privateEvening(opts.length > 0), ...opts];
 }
 
@@ -134,11 +160,13 @@ function act3SpineDoors() {
   if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
     opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
   }
-  if (isAlive("tomas") && !hasMark("tomas", "bonded") && !hasMark("tomas", "bond_skipped")) {
+  // SUN-WARM-MIDDLE-01: an hour with Tomas over the cards, or one that says nothing at all. Either stands in for the other.
+  const oneTomas = spinePaced(), tomasDealt = hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped");
+  if (isAlive("tomas") && !tomasDealt && !(oneTomas && state.flags.quiet_tomas_done)) {
     opts.push({ text: "Play cards with Tomas for very small stakes, if he'll have you.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" });
   }
   // 0.28.1b: quiet_tomas was early-only while Tomas starts unrecovered — offer once post-recovery
-  if (isAlive("tomas") && !state.flags.quiet_tomas_done) {
+  if (isAlive("tomas") && !state.flags.quiet_tomas_done && !(oneTomas && tomasDealt)) {
     opts.push({ text: "Sit with Tomas without asking for anything.", next: "quiet_tomas", effects: { cohesion: 3 }, affinity: { tomas: 10 }, alive: "tomas", tag: "bond" });
   }
   // 0.28.1b: Amara+Tomas private — closed by shared encounter OR privacy leave (not a fabricated relationship)
@@ -155,40 +183,46 @@ function act3SpineDoors() {
   if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
     opts.push({ text: "Elias is still at the board after Mira. The argument is not finished.", next: "pair_shield_cold" });
   }
-  if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
-    opts.push({ text: "Go to the trunk, where Tomas and Jiro are working and not speaking.", next: "pair_grudge_settle" });
-  }
   if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
     opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
+  }
+  const rows = [];
+  if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
+    rows.push({ text: "Go to the trunk, where Tomas and Jiro are working and not speaking.", next: "pair_grudge_settle" });
   }
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
   if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
-    opts.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
+    rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
   if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
-    opts.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
+    rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
-    opts.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
+    rows.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
   }
+  // SUN-WARM-MIDDLE-01: two people who won't look at each other over a set of figures. One such quarrel to a run.
+  if (!spinePaced()) opts.push(...rows);
+  else if (![state.flags.pair_grudge, state.flags.pair_seal, state.flags.pair_burn, state.flags.pair_fix].some(Boolean)) opts.push(...spineTurn(rows).slice(0, 1));
+  const life = [];
   if (isAlive("tomas") && !state.flags.warmth_meal) {
-    opts.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
+    life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
-    opts.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
+    life.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
   }
   if (!state.flags.warmth_music) {
-    opts.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
+    life.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
   }
+  opts.push(...spineTurn(life));
   opts.push(...eveningOffers());
   return opts;
 }
 
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
-  const f = state.flags, opts = roomsEvenings(); // SUN-REBUILD-SHIP-01
-  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
+  const f = state.flags, opts = [];
+  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
     opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
@@ -209,12 +243,12 @@ function eveningOffers() {
   if (isAlive("vess") && !f.vess_bunk && act3SpineSpent() >= 2) {
     opts.push({ text: "Somebody is standing in the berth row, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
   }
-  return opts;
+  return [...roomsEvenings(), ...spineTurn(opts)]; // SUN-REBUILD-SHIP-01: the rooms that you opened come first
 }
 
 // SUN-CORRIDOR-PACE-01: the second stop, after the crises. SUN-NO-WEIGHT-01's hour waits for it.
 function lateSpineOffers() {
-  const opts = spineQuiet(FIRST_HOURS_ALL, LATER_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
+  const opts = spineQuiet(SPINE_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
