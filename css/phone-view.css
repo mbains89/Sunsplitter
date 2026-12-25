@@ -1,0 +1,289 @@
+/* SUN-IPHONE-POLISH-01 — how the game sits on a phone. Loaded after every other sheet but
+   css/reader-settings.css, which stays last. src/phone-view.js does the moving parts. */
+
+/* ---- Title ---- */
+/* Continue is the one filled button. The rule in css/style.css looked for New run right after the
+   save line, and the save chip now stands between them, so both were filled. */
+.title-actions #btn-resume:not(.hidden) ~ #btn-begin {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+#title-settings {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 12px 4px;
+  border: 1px solid var(--border);
+  background: rgba(8, 9, 11, 0.72);
+}
+
+/* Each line of explanation sits against the button it explains, with the space after the button. */
+#title-settings > div {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+#title-settings p {
+  flex: none;
+  margin: 0 0 4px;
+  font: 400 13px/1.4 var(--font-ui);
+  color: #d8e4f0;
+  text-align: center;
+}
+
+#title-settings .btn {
+  flex: none;
+  margin-bottom: 16px;
+}
+
+#btn-title-settings[aria-expanded="true"] {
+  border-color: var(--text);
+}
+
+#title-screen #commander-create select {
+  min-height: var(--touch);
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  background-color: var(--panel-2);
+  color: var(--text);
+}
+
+#title-screen #commander-create [role="group"] .btn {
+  padding-inline: 10px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 799px) {
+  /* While the Commander is being made, only that is on the title. */
+  #title-screen:has(#commander-create.visible) :is(.prologue, .title-contract, .ship-remembers, .game-subtitle,
+    #btn-resume, #resume-meta, #title-save-chip, #title-save-note, #btn-memory-board, #btn-saved-runs,
+    #btn-title-settings, #title-settings, #title-save-status, [aria-label="Problem report"]) {
+    display: none !important;
+  }
+
+  #title-screen #commander-create {
+    margin-top: 0;
+  }
+
+  /* The four seals in two columns of finger-sized rows. */
+  #title-screen #commander-create #commander-seal-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+
+  #title-screen #commander-create #commander-seal-group legend {
+    grid-column: 1 / -1;
+  }
+
+  #title-screen #commander-create #commander-seal-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #commander-seal-group input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--accent);
+  }
+}
+
+/* ---- Intro and ending slides: the filled button is the one that goes on, not the one that skips. ---- */
+@media (max-width: 480px) {
+  .cinematic-actions #cinematic-next {
+    background: var(--accent-dim);
+    border-color: var(--accent-dim);
+    color: #fff;
+    order: 4;
+  }
+
+  .cinematic-actions #cinematic-skip {
+    background: rgba(8, 9, 11, 0.78);
+    border-color: #d7dde4;
+    color: #f4f6f8;
+    order: 3;
+  }
+}
+
+/* ---- The bars at the top and bottom of a scene: small print a little larger. ---- */
+@media (max-width: 480px) {
+  .stat-label { font-size: 0.72rem; }
+  .stat-value { font-size: 1rem; }
+  #meta button { font-size: 0.8rem; padding-inline: 6px; color: var(--text); }
+  #meta .save-hint { font-size: 0.7rem; }
+}
+
+/* ---- Choices below the edge of the screen ---- */
+#choices-more {
+  position: sticky;
+  bottom: -20px; /* #main's bottom padding: the cue sits on the bar, not above a gap */
+  z-index: 2;
+  height: 0;
+  pointer-events: none;
+}
+
+#choices-more-btn {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--focus);
+  border-radius: 1px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#choices-more-btn::before {
+  content: "▾ ";
+  color: var(--focus);
+}
+
+@media (min-width: 1024px) {
+  #choices-more { display: none; }
+}
+
+/* ---- The picture, full screen ---- */
+#scene-image-wrap {
+  position: relative;
+}
+
+#plate-open {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#plate-open svg {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  background: rgba(8, 9, 11, 0.62);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+#scene-image-wrap.minimized #plate-open svg {
+  display: none; /* it would cover a face at that size; the tap still works */
+}
+
+#plate-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--safe-top) 0 calc(8px + var(--safe-bottom));
+  background: #040507;
+}
+
+#plate-viewer-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#plate-viewer-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#plate-viewer-frame.picture-covered::after {
+  content: "Picture covered · Cover nudity is on";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+#plate-viewer-close {
+  flex: none;
+  align-self: center;
+  width: calc(100% - 24px);
+  max-width: 320px;
+}
+
+/* ---- Endings and What Remains ---- */
+.ending-text {
+  color: #d0d4d8; /* the story's own colour: this is the last page of it */
+}
+
+@media (max-width: 1023px) {
+  #ending-screen {
+    padding: 12px 4px 20px;
+  }
+
+  /* The picture at a scene's size, in a frame its own shape. */
+  #ending-image-wrap.visible,
+  #what-remains-image-wrap.visible {
+    width: min(100%, calc(min(56vh, 460px) * 784 / 1168));
+    aspect-ratio: 784 / 1168;
+  }
+
+  #ending-image,
+  #what-remains-image {
+    height: 100%;
+    max-height: none;
+  }
+
+  #ending-screen > .btn,
+  #what-remains-screen > .btn {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 12px;
+    padding-inline: 10px;
+  }
+
+  #what-remains-screen > .ending-title,
+  #what-remains-screen > .ending-subheading,
+  #what-remains-screen > .report-chip {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #what-remains-screen > .report-chip {
+    margin-top: 16px;
+    max-width: 340px;
+  }
+}

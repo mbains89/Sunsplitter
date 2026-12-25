@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="css/menu-sheet.css">
 <link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/memory-board.css">
+<link rel="stylesheet" href="css/phone-view.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
 <body>
@@ -179,16 +180,22 @@
     </div>
   </section>
 
+  <!-- SUN-IPHONE-POLISH-01: the scene's or ending's picture, over the whole screen. src/phone-view.js -->
+  <section id="plate-viewer" class="hidden" role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <div id="plate-viewer-frame" onclick="closePlateViewer()"><img id="plate-viewer-image" alt="" decoding="async" /></div>
+    <button id="plate-viewer-close" class="btn btn-primary" type="button" onclick="closePlateViewer()">Back</button>
+  </section>
+
   <section id="tutorial-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading">
     <div class="tutorial-panel">
       <h2 id="tutorial-heading">Top bar</h2>
-      <p id="tutorial-copy">Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.</p>
+      <p id="tutorial-copy">Your first order has already moved one of these five numbers. When one runs low, some choices close.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — living complement. Open the roster from this cell.</li>
-        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — integrity. Damage closes routes.</li>
-        <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion. The living stop taking orders when this drops.</li>
-        <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Rations and repairs spend this.</li>
-        <li id="tutorial-field-emb"><span class="tutorial-field-label">Emb</span> — embryos. The Future ledger.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it to see them.</li>
+        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
+        <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion: how well the crew holds together, and whether they still follow you.</li>
+        <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Food and repairs both use them.</li>
+        <li id="tutorial-field-emb"><span class="tutorial-field-label">Emb</span> — embryos alive in the vault. The future.</li>
       </ul>
       <div class="tutorial-actions" role="group" aria-label="Tutorial controls">
         <button id="tutorial-skip" class="btn" type="button" onclick="skipTutorial()">Skip</button>
@@ -199,6 +206,7 @@
 
   <div id="scene-image-wrap">
     <img id="scene-image" alt="" decoding="async" />
+    <button id="plate-open" type="button" onclick="openPlateViewer(event)" aria-label="See this picture full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
   </div>
 
   <main id="main">
@@ -373,6 +381,9 @@
             <p id="saved-runs-status" class="title-save-status saved-runs-status" aria-live="polite"></p>
           </div>
         </div>
+        <button id="btn-title-settings" class="btn" type="button" onclick="toggleTitleSettings()" aria-expanded="false" aria-controls="title-settings">Settings</button>
+        <!-- SUN-IPHONE-POLISH-01: every title setting, behind one button. -->
+        <div id="title-settings" class="hidden">
         <div class="reader-setting-actions" role="group" aria-label="Reader setting">
           <p id="show-costs-chip" class="show-costs-chip">Off · choices show no costs · locked choices still say why</p>
           <button id="btn-show-costs" class="btn" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-describedby="show-costs-chip">Show costs on choices</button>
@@ -398,6 +409,7 @@
         <div class="reader-settings-actions" role="group" aria-label="Picture setting">
           <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
           <button id="btn-cover-nudity" class="btn" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip">Cover nudity in pictures</button>
+        </div>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Problem report">
           <p id="title-report-chip" class="report-chip" role="status">Something wrong? Copy a report to paste to whoever sent you the game</p>
@@ -433,6 +445,7 @@
         <button id="reveal-all" type="button" onclick="showAllFromControl(event)" aria-label="Show all of this scene and its choices">Show all</button>
       </div>
       <div id="choices" role="group" aria-label="Choices"></div>
+      <div id="choices-more" class="hidden" aria-hidden="true"><button id="choices-more-btn" type="button" tabindex="-1" onclick="showMoreChoices()"></button></div>
     </div>
 
     <div id="ending-screen" class="hidden">
@@ -653,6 +666,7 @@
 <script src="src/private-hours.js"></script>
 <script src="src/second-telling.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/phone-view.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
