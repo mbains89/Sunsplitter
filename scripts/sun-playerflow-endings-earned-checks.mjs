@@ -139,4 +139,24 @@ const honest = run(`
 assert.deepEqual(honest, { galley: [true, false], love: [false, true], hull: [true, true, true, true], whole: false, side: [true, false, true, false], vess: [false, true],
   hour: ["lena", "lena", "lena", null, "mira"], elias: [true, false] });
 
+// 9. The Quiet Ship with one person left, and with nobody: no crowd in the last scene or in the ending, whichever way it goes.
+const alone = run(`
+  const r = { crowd: [], unnamed: [], broken: [], seen: 0 }, CROWD = /You've all|you're all|You all|you all|[Ss]omebody|all of us|Nobody expects|enough of you left|round it/;
+  for (const left of [null, ...WHO]) for (const final of ["comfort", "endure", "transmission", "hold", "turn"]) for (const way of [0, 1, 2]) {
+    begin("The Quiet Ship", final, WHO.filter(k => k !== left)); state.survivors = left ? 2 : 1; if (go("last_fan") !== "last_fan") { r.broken.push([left, state.scene]); continue; }
+    const scene = screen().replace("better with somebody to ask", ""); makeChoice(scenes.last_fan.choices[way]); const text = told("ending-text"), at = [left, final, way].join(); r.seen++;
+    for (const t of [scene, text]) { if (CROWD.test(t)) r.crowd.push([at, t.match(CROWD)[0]]); if (/undefined|null|\\[object/.test(t)) r.broken.push(at); if (left && !t.includes(crewFirstName(left))) r.unnamed.push([at, t === scene]); }
+  }
+  begin("The Quiet Ship", "endure", ["lena"]); state.survivors = 4; go("last_fan"); r.many = CROWD.test(screen());
+  return r;`);
+assert.deepEqual([alone.crowd, alone.broken, alone.many], [[], [], true]); assert.ok(alone.unnamed.every(([, scene]) => !scene), "the last scene for two doesn't say who the other one is"); assert.equal(alone.seen, 135);
+
+// 10. The baths: the ending says so when they carried the air or the heat, and they aren't full after the water was boiled off.
+const baths = run(`
+  const r = {}, start = f => { localStorage.clear(); begin("The Long Dark", "endure", [], { rooms_draw: "surgery-baths-kitchen-cinema-lathe", rooms_stop: "3", rooms_fixed: "baths", ...f }); go("ending_check"); return told("ending-text"); };
+  r.breath = start({ breath_answer: "bath" }).includes("faces to the painted sea"); r.heat = start({ custody_answer: "bath" }).includes("still says forty-one");
+  r.steam = [{ custody_answer: "steam" }, {}].map(f => start(f).includes("The baths are a third full")); start({ custody_answer: "steam" }); r.quiet = roomsQuietLine().includes("a third full");
+  return r;`);
+assert.deepEqual(baths, { breath: true, heat: true, steam: [true, false], quiet: true });
+
 console.log(`PASS sun-playerflow-endings-earned (${five.screens} last scenes of at most ${five.long} words, 14 crisis answers in 9 endings, the form, the other way, saves)`);
