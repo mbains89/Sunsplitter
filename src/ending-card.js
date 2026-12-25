@@ -179,12 +179,5 @@ function endingCardButton() {
   return endingCard ? sendEndingCard() : makeEndingCard();
 }
 
-(function registerEndingCard() {
-  if (typeof showScreen !== "function") return;
-  const previousShow = showScreen;
-  // The picture is let go as soon as What Remains is left, so it can never belong to another run.
-  showScreen = function(id) {
-    if (id !== "what-remains") clearEndingCard();
-    return previousShow.apply(this, arguments);
-  };
-})();
+// The picture is let go as soon as What Remains is left, so it can never belong to another run.
+onScreenChange({ before(id) { if (id !== "what-remains") clearEndingCard(); } });

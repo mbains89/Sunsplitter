@@ -154,6 +154,5 @@ function showMoreChoices() {
     sizes.observe(main);
     sizes.observe(game);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();

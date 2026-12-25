@@ -46,18 +46,14 @@ function closeRunLog() {
 }
 
 (function registerRunLog() {
-  if (typeof showScreen !== "function") return;
-  const previousShow = showScreen;
-  showScreen = function(id) {
-    const shown = previousShow.apply(this, arguments);
+  onScreenChange({ after(id) {
     if (id !== "run-log") renderRunLog(false);
     // Offered when there is a run to read: a save whose backlog was lost has none.
     if (id === "what-remains") {
       const button = document.getElementById("btn-run-log");
       if (button) button.classList.toggle("hidden", !runLogEntries().length);
     }
-    return shown;
-  };
+  } });
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", event => {
     if (!event || event.key !== "Escape" || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;

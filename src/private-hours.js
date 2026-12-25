@@ -389,17 +389,13 @@ function closePrivateHours() {
 }
 
 (function wirePrivateHours() {
-  if (typeof showScreen === "function") {
-    const previousShow = showScreen;
-    showScreen = function(id) {
-      if (id !== "hours") privateHoursClearReader();
-      previousShow(id);
-      if (id === "gallery") {
-        const entry = document.getElementById("gallery-hours");
-        if (entry) entry.classList.toggle("hidden", !privateHoursHas(privateHoursRead()));
-      }
-    };
-  }
+  onScreenChange({
+    before(id) { if (id !== "hours") privateHoursClearReader(); },
+    after(id) {
+      const entry = id === "gallery" && document.getElementById("gallery-hours");
+      if (entry) entry.classList.toggle("hidden", !privateHoursHas(privateHoursRead()));
+    }
+  });
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", event => {
     if (!event || event.key !== "Escape" || event.defaultPrevented || event.repeat || !privateHoursOpen()) return;
