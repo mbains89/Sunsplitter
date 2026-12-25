@@ -342,6 +342,7 @@ registerScenes({
     },
     get text() {
       if (!isAlive("jiro") || !isAlive("vess")) return `The tracker board is dark. The boards keep working.`;
+      if (toldAgain()) return TOLD_AGAIN.pair_fix_track(); // SUN-SECOND-TELLING-05
       let t = `Jiro has the fix on the tracker board: one line, one bar, the number under it to the meter. Vess has her night log on a slate beside it, eleven months long, and she has set the two down next to each other without being asked to.\n\n`;
       t += `"Eleven months of your hull ID," she says. "Every night. Bearing and strength, timestamped. It walked across my sky at a rate. The rate has a number. I'm not rounding it."\n\n`;
       t += `"A bearing is a direction with a time on it." Jiro says it to the board. "A fix is where. Your log says where you were when you heard us. It doesn't say where we were."\n\n`;

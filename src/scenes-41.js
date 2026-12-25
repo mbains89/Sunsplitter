@@ -141,7 +141,7 @@ She waits. Not soft. Hungry for an answer that will let her work.`,
   // DEATH: none | DEAD SPEECH: entry gates require living, recovered Tomas | IMAGE: REUSE quiet_tomas.jpg
   quiet_tomas: {
     onEnter: () => { state.flags.quiet_tomas_done = true; },
-    text: `Tomas sits where the common area still has a shadow that feels intentional.
+    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas sits where the common area still has a shadow that feels intentional.
 
 Still no rank, still no console. On this ship he grows food, and he keeps the human cost on the ledger when everyone else is trying to close it.
 
