@@ -93,7 +93,7 @@ assert.ok(walks.seen > 500);
 
 const batch = from => run(`
   const out = { bad: [], who: {}, how: {}, end: {}, ended: 0 };
-  for (let seed = ${from}; seed < ${from} + 40; seed++) {
+  for (let seed = ${from}; seed < ${from} + 10; seed++) {
     let v = seed * 7919 >>> 0;
     const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
@@ -113,7 +113,7 @@ const batch = from => run(`
   }
   return out;`);
 const played = { bad: [], who: {}, how: {}, end: {}, ended: 0 };
-for (let from = 1; from <= 200; from += 40) { // five batches: one script call may run for five seconds
+for (let from = 1; from <= 200; from += 10) { // ten at a time: one script call may run for five seconds
   const part = batch(from);
   played.bad.push(...part.bad); played.ended += part.ended;
   for (const k of ["who", "how", "end"]) for (const [x, n] of Object.entries(part[k])) played[k][x] = (played[k][x] || 0) + n;
