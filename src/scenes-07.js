@@ -32,7 +32,7 @@ registerScenes({
       if (isAlive("jiro")) t += `Jiro reads without blinking. "They knew enough to choose who the ark was for. We weren't a rescue. We were a sample."\n\n`;
       if (isAlive("elias")) t += `Elias: "Then the empty bunks weren't bad luck. Somebody counted them first."\n\n`;
       if (isAlive("lena")) t += `Lena's voice is flat. "They had the diagnosis, and they left us in the waiting room."\n\n`;
-      t += `The vault framing suddenly looks less like hope and more like the reason the ship existed at all.`;
+      t += `The vault is on the other side of that wall. You notice that none of you is looking at it.`;
       return t;
     },
     choices: [

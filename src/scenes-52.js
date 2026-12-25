@@ -10,7 +10,18 @@ registerScenes({
       remember("Tomas and Jiro settled the aft-trunk account");
     },
     get text() {
-      return `They're inventorying the trunk spares together, and it's the together that stops you at the hatch. Tomas hands tools before they're asked for. Jiro gives the schedule back in Tomas's own units: "Water the third rack in forty minutes; we're twenty from done, error of five." No apology has been said. You can hear that none is coming. Tomas, at the last crate: "I stopped needing to know where you were. Costs less." Jiro seals the lid. "Insufficient data was the true answer the whole time. Both columns." That's the entire treaty. They ratify it by carrying the crate together, badly, arguing about the weight.`;
+      // SUN-PAIR-WORDS-01
+      return `They're counting spares in the trunk. There's one of them at each end of it, and there's a lot of trunk in the middle.
+
+Tomas puts out his hand without turning round, and Jiro puts a wrench in it. "The third rack wants water in forty minutes," says Jiro. The racks are nothing to do with him. He has just started to keep track of them.
+
+Nobody's going to say sorry. You can tell that from the hatch.
+
+"I used to lie there and work out where you'd got to," says Tomas. He says it to a crate. "Every night. I've stopped now. I sleep better."
+
+Jiro thinks about that. "I'd have told you," he says. "I didn't know either."
+
+Then there's only one crate left, and it takes two. They pick it up. They aren't the same height. They come out sideways, arguing about which of them has the heavy end.`;
     },
     choices: [
       { text: "Leave them to it.", flag: { said_corner: "left" }, next: "act3_spine_next", reply: [`You leave them to it. From the far end of the corridor you can still hear the argument about the weight. Neither of them is winning, and neither of them wants to.`] },
@@ -25,11 +36,14 @@ registerScenes({
       state.flags.pair_favor = true;
     },
     get text() {
-      let t = `She waits until the pumps cycle loud enough to cover a conversation, which tells you she's rehearsed having it quietly. "You water one bed, love. I keep the books; I'm allowed to say it. Every ration of your attention that lands on Sela, the rest of the garden grows in her shade — and she hasn't noticed yet. She thinks it's the sun. When she does notice, it'll cost her the whole crew, and I'm not having that for her."\n\n`;
+      // SUN-PAIR-WORDS-01
+      let t = `Amara waits for the pumps to come on before she says it, so that nobody else can hear.
+
+"You've a favorite, love," she says. "It's Sela. No, don't tell me. I do the watering in here. I know what it looks like when one bed's getting all of it."\n\n`;
       if (!state.romance.amara && !state.romance.sela) {
-        t += `Her thumb moves once along the spine of a small cloth-bound book on the bench — the one Sela reads to her at yellow. She doesn't explain it and doesn't hide it.\n\n`;
+        t += `There's a small cloth-bound book on the bench. It's the one that Sela reads to her at yellow. Amara has put her hand on it. She doesn't move the hand, and she doesn't say anything about it.\n\n`;
       }
-      t += `"So. Stop isolating the girl. Not less care. Less ceremony about where it lands."`;
+      t += `"She hasn't noticed. She thinks that everybody gets talked to like that. And one day somebody's going to tell her that they don't, and they won't be nice about it, and she'll still have to sit down to supper with the lot of them. So mind her by all means. Only go and sit with somebody else now and again, where people can see you do it."`;
       return t;
     },
     choices: [
@@ -65,9 +79,20 @@ registerScenes({
       if (!isAlive("elias") || isAlive("mira") || !miraDiedByCommanderCall()) {
         return `The watch report remains in the command log. There is no private accounting to add. The ship moves on.`;
       }
-      return `Elias gives the watch report in full sentences with nothing in them. When it's done he doesn't leave. "You never asked what the job was for. She was what the job was for." He says it at the bulkhead, not at you, and it is the only time he will ever say it. "You did the math. I'm not arguing the math. Live in it like I have to." After that, "Commander" is the warmest word you get. On his table, from then on: a torn jacket, kit closed beside it, unmended on purpose.`;
+      // SUN-PAIR-WORDS-01: the words in L-020's register are kept.
+      return `Elias gives the watch report in whole sentences. He never does that. There's nothing in any of them. When he has finished, he doesn't go.
+
+"You never asked what the job was for," he says. "She was what the job was for."
+
+He says it to the bulkhead, and he only says it the once.
+
+"You did the math. I'm not arguing the math. Live in it like I have to."
+
+He squares up the report with the edge of the desk. After that it's "Commander," and nothing on either side of it.
+
+His hatch is open when you go by that night. There's a jacket on the table, torn at the shoulder, with his sewing kit next to it. The kit's shut.`;
     },
-    choices: [ { text: "Continue.", next: "faction_split" } ]
+    choices: [ { text: "Go on past.", next: "faction_split" } ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -157,23 +182,25 @@ registerScenes({
       if (!isAlive("elias") || !isAlive("tomas")) return `Deck 4 is quiet. The boards keep working.`;
       const mem = state.flags.ship_memory;
       const spend = mem === "jury_rig" ? "the halves" : "the ten days";
-      let t = `Elias has his hand flat on the Deck 4 manual dog, the way he checks it every watch, and Tomas has the galley slate, and neither of them says the word that started it. You hear the end.\n\n`;
+      // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
+      let t = `Elias is on his round. He has got as far as the Deck 4 door, and he has his hand flat on the dog, the way he does every watch. Tomas has caught up with him there. He has brought the slate from the galley.\n\n`;
       if (mem === "open_wound") {
-        t += `"Ten days of paste fed this ship," Tomas says. "I've counted it on the ledger since I came aboard. That's the kind of debt I like. Eaten."\n\n`;
-        t += `"There's a hole in there where a seal should be." Elias's hand stays on the dog. "We had this argument once, in this corridor. I don't have them twice."\n\n`;
+        t += `"The ship ate the ten days," says Tomas. "I'd have done the same. It still has to go down as eaten."\n\n`;
+        t += `"There's a hole behind this where a seal ought to be," says Elias. "I said so when it was decided. I don't say things twice."\n\n`;
       } else if (mem === "jury_rig") {
-        t += `"Half-rations and a thin patch," Tomas says. "This ship paid in halves. I count halves as whole mouths by the end of the month, because that's what they come to."\n\n`;
-        t += `"That patch will go. Thin ones do." Elias's hand stays on the dog. "It won't be on your slate first. I'll tell you which section."\n\n`;
+        t += `"Half the paste, and half a patch," says Tomas. "So people are hungry, and they aren't safe either."\n\n`;
+        t += `"It's a thin patch. It'll go," says Elias. "You'll hear about it from me, and I'll tell you which section."\n\n`;
       } else {
-        t += `"Ten days of paste is what went into that patch instead," Tomas says. "Ten days is thirty meals a mouth. I wasn't aboard to be asked. I'm asking now who paid, because it's paid."\n\n`;
-        t += `"The seal." Elias doesn't take his hand off the dog. "It went on the seal. The seal holds. I've checked it twice today."\n\n`;
+        t += `"Ten days of paste went into that patch," says Tomas. "That's thirty meals for every one of us. I'm not saying that it was wrong. I'm asking who I write it down to."\n\n`;
+        t += `"The seal holds," says Elias. "I've checked it twice today."\n\n`;
       }
       if (state.flags.ship_interrupt === "deferred") {
-        t += `"It talked back, last flex," Elias adds. "Somebody answered late. The schematic has that too."\n\n`;
+        t += `He thinks of something else. "It talked back, the last time it moved," he says. "Somebody was late answering. That's written down too."\n\n`;
       }
-      t += `"Somebody eats ${spend}," Tomas says. "I want them on the slate under names. Not under 'bulkhead.'"\n\n`;
-      t += `Elias looks at the dog, not at either of you. "Put 'bulkhead' on the slate. A bulkhead won't mind. People mind."\n\n`;
-      t += `Both of them wait. The dog is cold under his hand. The slate is full.`;
+      t += `"Somebody pays for ${spend} in the end," says Tomas. "There's a column on here for every person aboard. I'd like to put it under their names."\n\n`;
+      t += `"Put 'bulkhead,'" says Elias. "A bulkhead won't mind. People mind."\n\n`;
+      t += `"That's why," says Tomas.\n\n`;
+      t += `Then they both look at you. Tomas has the chalk out.`;
       return t;
     },
     get choices() {
@@ -181,17 +208,17 @@ registerScenes({
       return [
         { text: "The bulkhead is the line. Keep the slate to the living.", next: "act3_spine_next", flag: { pair_seal: "bulkhead" }, affinity: { elias: 2, tomas: -1 },
           remember: "ruled the Deck 4 feedstock a bulkhead line, not a name",
-          reply: [`Elias takes his hand off the dog. "Bulkhead," he says, and that is the whole acknowledgment.`,
-            `Tomas writes it on the slate under the last name. One word, underlined nothing. "It's on the slate, Commander. I'll count what it eats when it eats it."`] },
+          reply: [`"Bulkhead," says Elias. He takes his hand off the door, and he goes on with his round.`,
+            `Tomas writes it at the bottom, under the last name. It's the shortest thing on the slate. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
         { text: `Put ${spend} under names. Tomas keeps the slate.`, next: "act3_spine_next", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 },
           remember: "put the Deck 4 feedstock on Tomas's slate under names",
-          reply: [`Tomas writes them. Not the paste; the mouths, by name, down the slate, with the days beside them. Elias watches him do it with his hand still on the dog.`,
-            `"Names on a slate don't hold pressure," Elias says. "The dog does. Check it every watch." He goes.`,
-            `Tomas finishes the column. "I'll check the dog too," he says. "A name's no good to me with the air gone."`] },
+          reply: [`Tomas writes it down name by name, with the days next to each one. It takes him some time. Elias stands and watches him do it.`,
+            `"That slate doesn't hold any air in," says Elias. "This does. Look at it when you go by." He goes on with his round.`,
+            `Tomas gets to the end of the column. Then he puts his own hand flat on the door, to see what it is that Elias does. "It's cold," he says.`] },
         { text: "Keep both accounts. The section will present one of them.", next: "act3_spine_next", flag: { pair_seal: "both" },
           remember: "left Elias's dog and Tomas's slate both open on Deck 4",
-          reply: [`Neither account closes. Elias checks the dog on his way out, the way he checks it every watch. Tomas keeps the slate under his arm, the way he keeps the count.`,
-            `The section says nothing yet.`] }
+          reply: [`So it's written down in two places, in two different ways. Tomas goes off with the slate under his arm. Elias gives the dog a quarter turn that it doesn't need.`,
+            `Nobody has won, and they've both missed supper.`] }
       ];
     }
   },
@@ -214,30 +241,28 @@ registerScenes({
     },
     get text() {
       if (!isAlive("mira") || !isAlive("jiro")) return `The records bay is dark. The boards keep working.`;
-      let t = `They're at the nav console in the records bay, and the pane between them is closed. Jiro has asked for something. Mira has not opened it.\n\n`;
+      // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
+      let t = `They're both at the console in the records bay, with their elbows touching, because there's only the one screen. There's a file on it, and it's shut. Mira has her finger on the key that opens it. She isn't pressing it.\n\n`;
       if (state.flags.burn_unverified) {
-        t += `"The solution is archived," Mira says. "Archived means I finished it after the burn. It changes nothing a burn can still change."\n\n`;
-        t += `"It changes the width of the bar I live in." Jiro doesn't look up from the pane. "I flew nineteen days inside that bar. I'd like its edges. To the meter if you have it, to the kilometer if you don't."\n\n`;
-        t += `"The edges are a fault report. Root cause: a burn ordered on eleven-day-old numbers I hadn't checked yet. If I open it, that sentence goes in the log with a figure under it."\n\n`;
-        t += `"Then it's in the log. A position doesn't care what caused it. I log where."\n\n`;
-        t += `"And the next reader of that log trusts the width, and the cause that made it wide isn't under it." She has not raised her voice. The pane is still closed.\n\n`;
+        t += `"I did finish checking the burn," says Mira. "I finished after we'd flown it. So it doesn't help anybody."\n\n`;
+        t += `"It helps me," says Jiro. "I've been steering by a number with a question mark after it. I'd like to know how big the question mark is. In meters, if you've got it."\n\n`;
+        t += `"It's big because the burn was ordered on numbers that were eleven days old, and I hadn't checked them. If I give you the one, I'm writing down the other."\n\n`;
+        t += `"I don't need to know why," says Jiro. "I need to know how far."\n\n`;
+        t += `"Then whoever opens this log next will see how far, and there'll be no reason next to it, and it's got my name at the top."\n\n`;
       } else if (state.flags.margin_spent_extra) {
-        t += `"The solution was verified," Mira says. "The figure is in the archive. The cycle the ship spent arguing cost margin. It didn't cost confidence. Two line items."\n\n`;
-        t += `"One item." Jiro doesn't look up from the pane. "Eight corrections by hand at six-hour intervals while the ship argued it properly, and a width I can give you to the meter. The margin went where the width went, Commander. One column. Mine."\n\n`;
-        t += `"Your column has the symptom. The gauge fell further than the solution required. Root cause: the cycle, not the solution. Log the width without the cause and the solution takes the blame from whoever reads it next."\n\n`;
-        t += `"Day one hundred eighty-one, one corridor, one pass. We make it or we don't. Nobody who needs that log will be reading it."\n\n`;
+        t += `"It was checked," says Mira. "It was right. We lost margin because the ship spent a whole cycle arguing before it would burn. There was nothing wrong with the figures."\n\n`;
+        t += `"I flew that cycle by hand," says Jiro. "Eight corrections, six hours apart. I can tell you to the meter what it cost. It's one number, and I'd like to write it down."\n\n`;
+        t += `"If you write it down without the reason, whoever reads it next is going to blame the figures."\n\n`;
+        t += `"There's one pass, on day one hundred and eighty-one," says Jiro. "After that I don't think that anybody's going to read it."\n\n`;
       } else {
-        t += `"Ninety-four," Mira says. "The other six belongs to the universe. That's the finding. It hasn't changed since I gave it."\n\n`;
-        t += `"Six is a width." Jiro doesn't look up from the pane. "Percent is a confidence. I fly a width."\n\n`;
-        t += `"Width is derived. The confidence is the finding."\n\n`;
-        t += `"Thirty-eight minutes of my air loop went into the finding, Commander. I was breathing them. I'd like the width to the meter, so I know what they bought."\n\n`;
-        t += `"They bought ninety-four." She says it exactly as she said it the first time, because it has not changed.\n\n`;
+        t += `"Ninety-four percent," says Mira. "I told you that before the burn. It hasn't changed."\n\n`;
+        t += `"What's the other six?" says Jiro.\n\n`;
+        t += `"Everything that I don't control."\n\n`;
+        t += `"I meant in kilometers," says Jiro. "I can't steer by a percent."\n\n`;
+        t += `"I can work out the kilometers from the ninety-four. But the ninety-four's the answer. The rest is only arithmetic."\n\n`;
+        t += `"It took thirty-eight minutes of my air to get that answer," says Jiro. "I was counting them. I'd like to have what I paid for in something that I can measure."\n\n`;
       }
-      t += state.flags.burn_unverified ? `"What broke is the order of operations," Mira says. "That's the finding."\n\n`
-        : state.flags.margin_spent_extra ? `"The cycle broke the margin. The solution held," Mira says. "That's the finding."\n\n`
-        : `"Nothing broke," Mira says.\n\n`;
-      t += `"Where we are is inside forty kilometers," Jiro says. "That's the fix."\n\n`;
-      t += `Neither of them has moved off the sentence they came in with. The pane stays closed until somebody says which log it goes in.`;
+      t += `Mira looks round, and sees you. Her finger's still on the key. "It goes in the log tonight," she says. "Somebody had better say how."`;
       return t;
     },
     get choices() {
@@ -245,19 +270,20 @@ registerScenes({
       return [
         { text: rootCause ? "Log Mira's finding, with its root cause." : "Log Mira's finding. Ninety-four, nothing under it.", next: "act3_spine_next", flag: { pair_burn: "finding" }, affinity: { mira: 2, jiro: -1 },
           remember: rootCause ? "logged the burn as Mira's fault report, root cause and figure" : "logged the burn as Mira's finding, ninety-four and nothing under it",
-          reply: [rootCause ? `Mira opens the pane. The figure is there, and the sentence under it, in her hand, with the time.` : `Mira opens the pane. The figure is there, in her hand, with the time, and nothing under it.`,
-            `Jiro reads it once and does not read it twice. "Width noted," he says. "I'll fly it.${rootCause ? ` The cause is yours.` : ``}" He logs the width in his own pane${rootCause ? ` without the sentence` : ``}. The two entries carry the same timestamp.`] },
+          reply: [rootCause ? `Mira presses the key. There's the figure, and there's the reason under it, in her own words, with the time.` : `Mira presses the key. There's the figure, with the time, and there's nothing under it.`,
+            rootCause ? `Jiro reads it once. "The reason's yours," he says. "I'm only going to use the top line." He copies the top line onto the back of his hand.`
+              : `Jiro reads it once. "I'll do the kilometers myself, then," he says. He does them on the back of his hand. It takes him about a minute, and Mira checks it upside down.`] },
         { text: "Log Jiro's width, to the meter. Nothing under it.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
           remember: "logged the burn as Jiro's width, nothing under it",
-          reply: [`Jiro logs the width. To the meter, with the bar, and nothing under it.`,
-            rootCause ? `Mira watches the entry close. "Fault report stays archived," she says. "Root cause unlogged, by order. Those five words are in my log, with a time on them." She closes her pane.`
-              : `Mira watches the entry close. "The finding stays as given," she says. "Ninety-four. I've logged that the width was ordered beside it, with the time." She closes her pane.`,
-            `He does not look up. "Where we are hasn't changed," he says. "It's the only thing on this console that hasn't."`] },
+          reply: [`Mira reads it out, and Jiro types it in, to the meter. He looks at it for a while. It's a good deal smaller than he'd been afraid of.`,
+            rootCause ? `"I've put in my own log that I was told to leave the reason out," says Mira. "It has a time on it." She isn't angry. She'd want somebody to tell her.`
+              : `"It's still ninety-four," says Mira. She shuts the file.`,
+            `"We're in the same place that we were before," says Jiro. "I only know it better."`] },
         { text: "Log both, and let the record disagree.", next: "act3_spine_next", flag: { pair_burn: "both" },
           remember: "let the burn stand in two logs that disagree",
-          reply: [(rootCause ? `Two entries, one timestamp. Hers: finding, root cause, figure. His: width, to the meter, no cause.` : `Two entries, one timestamp. Hers: finding, ninety-four. His: width, to the meter.`) + ` They do not reconcile them, and nobody asks them to.`,
-            `Mira closes her pane first. "The record disagrees with itself," she says. "That's accurate. So do we."`,
-            `"Position unchanged," Jiro says. It is the closest the two of them come to agreeing, and it is close.`] }
+          reply: [`So there are two entries, at the same minute. Hers has ${rootCause ? "a figure and a reason" : "a percentage"}. His has a distance.`,
+            `"The log disagrees with itself now," says Mira. "That's accurate." She moves up, so that he can get at the keys.`,
+            `Jiro types with two fingers. "Ask us again on day one hundred and eighty-one," he says.`] }
       ];
     }
   },

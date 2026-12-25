@@ -130,19 +130,16 @@ act3_lethal_mira_reserve: {
   },
   get text() {
     if (!isAlive("mira")) return `The reserve reads empty. Engineering has no living witness.`;
-    return `The reserve opens into the hot bay.
+    // SUN-PAIR-WORDS-01
+    return `The reserve goes into the hot bay all at once, with a noise like a train. The window turns white.
 
-Coolant turns to white vapor against the contactor housing. The false OPEN signal flickers, disappears, and returns true. Both phase traces settle on the same line.
+Mira doesn't need the window. She's watching two lines on a screen. They come down, and they come together, and they stay there. She makes you wait for a full minute, to be sure.
 
-The sealed reserve reads empty.
-
-Mira watches the line remain flat for a full minute.
-
-"Remote is true. Keep the reserve marked empty."`;
+"That was all of it," she says. "There isn't any more. If that happens again, somebody has to go in." She hears how it sounded. "I'm not complaining. I'm in favor of not having been in there. I only want you to know what it cost."`;
   },
   get choices() {
     // SUN-ROMANCE-ARC-02 (L-050): a partner is asked for the root cause before the watch resumes.
-    return [{ text: "Log the empty reserve. Continue.", next: state.romance.mira ? "mira_root_cause" : "faction_split" }];
+    return [{ text: "Write EMPTY on the reserve.", next: state.romance.mira ? "mira_root_cause" : "faction_split" }];
   },
   image: "images/quiet_mira.jpg"
 },
