@@ -42,7 +42,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return { rows, form: { none: form([]), one: form(["elias"]), three: form(["lena", "mira", "jiro"]) }, lateCrowd: lateRows(["lena", "mira", "jiro"]), rooms: { none: rooms([]), one: rooms(["elias"]), three: rooms(["lena", "mira", "jiro"]) }, crowd: ids.map(id => read(id, ["lena", "mira", "jiro"], "a")) };
 })())`));
 
-const CROWD = /two kettles|everybody|each table|both of the kettles|They go in|survivors|You tell them|other people standing|Nobody has gone back|a few people|two people a whole shift|People say|all of them\.|They're all|They've all|They've had it all|brought the blanket|nobody else will ever|people get out of your way|At breakfast nobody asks|heads out to listen|somebody else says it|a crew that watched|Somebody was going|Everybody has found|People orient|The crew lives|Nobody will say who/i;
+const CROWD = /two kettles|everybody|each table|both of the kettles|They go in|survivors|You tell them|other people standing|Nobody has gone back|a few people|two people a whole shift|People say|all of them\.|They're all|They've all|They've had it all|brought the blanket|nobody else will ever|people get out of your way|At breakfast nobody asks|heads out to listen|somebody else says it|a crew that watched|Somebody who was going|Everybody has found|People orient|The crew lives|Nobody will say who/i;
 for (const { id, left, text, choices } of out.rows) {
   const at = `${id}, ${left[0] || "nobody"} left`, all = [text, ...choices.flatMap(c => [c.text, c.reply])].join("\n").replace(/it gets everybody's name right|Survivors: \d/g, "");
   assert.ok(!/undefined|null|\[object/.test(all), `${at}: ${all}`);
