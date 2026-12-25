@@ -4,30 +4,24 @@
 registerScenes({
 
   priority_repairs: {
-    get text() { return `${isAlive("mira") && isAlive("amara") ? `You put Mira and Amara on the hull and life support.` : ""} The nav station stays dark. Jiro cleared the hatch with the rest of you; no one has heard from him since the breach.
-
-They work through the next cycle without sleep. Temporary seals hold. Hull climbs.
-
-${isAlive("elias") ? `Elias watches with narrowed eyes. "That'll hold a month," he says. "Then what?"` : ""}
-
-${isAlive("amara") ? `Amara answers without looking up: "Then we've had a month, love. Hold the torch."` : ""}
-
-${isAlive("mira") ? `Mira gains something like confidence.` : ""} The ship feels marginally less like it is actively trying to kill you.`; },
+    get text() {
+      let t = isAlive("mira") && isAlive("amara") ? `You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull. By the second night they've stopped telling each other so.\n\n` : ``;
+      if (isAlive("elias")) t += `Elias comes to look at it. "That'll hold a month," he says. "Then what?"\n\n`;
+      if (isAlive("amara")) t += `"Then we've had a month, love," says Amara. "Hold the torch."\n\n${isAlive("elias") ? `He holds it for four hours.\n\n` : ``}`;
+      return t + `The nav station stays dark. Jiro cleared the hatch with the rest of you, and nobody has heard from him since the breach.`;
+    },
     choices: [
       { text: "Check the hydroponics bay. Food is the next crisis.", next: "hydroponics", effects: { integrity: 2 } },
       { text: "Walk the ship first. See how the crew is holding.", next: "crew_walk", effects: { cohesion: 2 } }
     ]
   },
   priority_ration: {
-    get text() { return `You announce the rationing schedule yourself.
-
-Half portions. Water measured. No private stores.
-
-${isAlive("mira") ? `Mira accepts it without complaint.` : ""} ${isAlive("elias") ? `Elias looks almost pleased.` : ""} ${isAlive("lena") ? `Lena simply nods — she already knew the math.` : ""}
-
-${isAlive("amara") ? `Amara exchanges a look with no one in particular.` : ""} ${isAlive("sela") ? `Sela asks if the paste is supposed to taste like nothing. No one answers her.` : ""}
-
-Hunger will make them honest soon enough.`; },
+    get text() {
+      let t = `You read out the rations yourself, standing up. It's half portions, and the water is measured, and nobody keeps anything back.`;
+      if (isAlive("lena")) t += `\n\n"It's right," says Lena. "I'd have said it this morning, if you hadn't."`;
+      if (isAlive("sela")) t += `\n\nSela asks whether the paste is meant to taste of nothing.${isAlive("amara") ? ` "It is, love," says Amara. "It's when it tastes of something that you want to tell me."` : ` Nobody answers her.`}`;
+      return t + `\n\nAt supper you're served last. ${isAlive("elias") ? `Elias looks into your bowl, and he doesn't hide it. ` : `Everybody looks into your bowl. `}It's half full, like the others. After that, people start to eat.`;
+    },
     choices: [
       { text: "Check the hydroponics bay. Food is the next crisis.", next: "hydroponics", effects: { supplies: 2 } },
       { text: "Walk the ship first. See how the crew is holding.", next: "crew_walk", effects: { cohesion: 1 } }
@@ -64,19 +58,23 @@ It will not last. But for a few hours, no one argues.`,
     ]
   },
   hydroponics: {
-    get text() { return `The hydroponics bay is half-dead.
+    // SUN-EARLY-ALARMS-01: the plants ask you to choose which ones, in front of the person who planted them.
+    get text() {
+      if (!isAlive("amara")) return `The hydroponics bay is half dead. The lamps went when the power did.`;
+      return `The hydroponics bay is half dead. The lamps went when the power did.
 
-${isAlive("amara") ? `Amara Vale — the woman with the house key from Lagos on a cord at her throat — stands among the trays with a tablet and quiet fury. This is the first time you have heard her report in full.
+Amara Vale is going along the rows with a torch. She has the key to a house in Lagos on a cord round her neck, and it swings when she leans over to look.
 
-"The lamps went when the power did, and half of this went with them. I can light the whole bay again, but it comes off life support. Or I keep one small crop on low, and it's paste for longer."
+"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. There's six of us, and I've already caught two of you in here just standing."
 
-She turns the key once between her fingers.
+She holds the torch out to you.
 
-"I fed three habitats, before. This bay was built to feed hundreds, and there's six of us, and I've already caught two of you in here just standing. So don't tell me they're only plants, love."` : ""}`; },
+"If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose."`;
+    },
     choices: [
-      { text: "Full power to hydroponics. Real food and something living.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
-      { text: "Minimal power only. Protect life support first.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `Amara powers the trays down to a single row. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
-      { text: "Strip failed racks for parts. Seed a smaller, efficient system.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, Commander. You may as well be useful."` }] }
+      { text: "Light the whole bay. Real food, and something living.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
+      { text: "Take the torch, and pick one row.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `You put the light on the nearest row. It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
+      { text: "Strip the dead racks, and build her something smaller.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, Commander. You may as well be useful."` }] }
     ]
   },
   crew_walk: {
