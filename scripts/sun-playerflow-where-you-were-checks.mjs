@@ -47,5 +47,6 @@ assert.match(r.shown, /<button type="button" class="btn" id="where-you-were-clos
 assert.deepEqual(r.away, ["a few hours", "a day", "2 days", "3 weeks", "a long time"]);
 assert.ok(r.pure, "reading it changed something");
 assert.ok(r.resumed && r.calls, "Continue asks for it once, with the save's own time");
+assert.match(readFileSync(resolve(ROOT, "src/menu-sheet.js"), "utf8"), /where-you-were-close[\s\S]{0,400}main\.scrollTop = 0/, "Carry on opens the screen at its start");
 assert.match(readFileSync(resolve(ROOT, "css/menu-sheet.css"), "utf8"), /\.where-you-were \{/);
 console.log("PASS sun-playerflow-where-you-were: three orders after three hours, nothing before; only what was read; nothing changed");

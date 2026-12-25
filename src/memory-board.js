@@ -303,3 +303,23 @@ function handleMemoryBoardKeydown(event) {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", handleMemoryBoardKeydown);
 })();
+
+// SUN-LOG-LINE-01 (L-054): one line in the log, in the player's own words, for whoever commands the ship next. The next
+// run finds it where the command log is read (shipRemembersEchoLine). Hidden when no finished run is on record.
+function showLogLineForm() {
+  const form = document.getElementById("log-line"), input = document.getElementById("log-line-text"), chip = document.getElementById("log-line-chip");
+  if (!form || !input || !chip) return;
+  const last = shipMemoryRead().last;
+  form.classList.toggle("hidden", !last);
+  input.value = (last && last.line) || "";
+  chip.textContent = "Whoever commands this ship next will find it. It stays on this device";
+}
+function writeLogLine() {
+  const input = document.getElementById("log-line-text"), chip = document.getElementById("log-line-chip");
+  if (!input || !chip) return false;
+  const kept = shipMemoryWriteLogLine(input.value), line = shipMemoryLogLine(input.value);
+  input.value = line;
+  chip.textContent = !kept ? "The log can't be written to just now" : line ? "It's in the log" : "The page is blank again";
+  if (typeof input.blur === "function") input.blur();
+  return false;
+}
