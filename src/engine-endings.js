@@ -637,6 +637,7 @@ function aboardFeatureLines(title) {
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     bareShipEndingLine(), // SUN-BARE-SHIP-01 (L-067)
+    voiceEndingLine(title), // SUN-OTHER-QUESTIONS-01 (L-067)
     newsEndingLine(), // SUN-GOOD-NEWS-01 (L-067)
     tenEndingLine(), // SUN-TEN-MINUTES-01 (L-067)
     greenEndingLine(), // SUN-SECOND-READING-01 (L-067)
@@ -684,7 +685,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
     }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,
-      off: `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
+      off: voiceAsks() ? voiceToldLine() : `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
       restricted: `The vault still reports at night, on a channel with two keys. One of them is yours.`
     }[f.vault_voice],
     {
