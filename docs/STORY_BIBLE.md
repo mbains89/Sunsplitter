@@ -204,7 +204,8 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 
 | Fact | Known by | From |
 |---|---|---|
-| The Commander's berth cost two people theirs | Elias, always. The Commander, from `past_leak`. The crew, only if it is told or taken | After the lower ring |
+| The Commander's berth cost two people theirs | Elias, always. The Commander, from `past_leak`. The crew, only if it is told or taken: Elias reads it out (scenes-71), or the Commander says it at the last supper (`reckon_confess`, scenes-116) | After the lower ring |
+| What is on the planet, and the odds | Everybody, from Jiro's briefing, once he's cut out. It isn't a secret after that | scenes-14 |
 | The two in the tug are those two | The Commander and whoever crossed over, and Elias | The tug |
 | Lena is dying, and of what | Lena, from the first hour. The Commander, and then the crew, from `aftermath` | After the lower ring |
 | Tomas ate the seed stock | Tomas and the Commander, at the manifest. Amara, two days later if the Commander lies | Tomas aboard |
@@ -213,6 +214,10 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | What tore the ring | Nobody aboard | §6 |
+
+**Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
+something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who
+gave him the order to seal. Lena: warm, anywhere. Vess: anywhere that answers a call. Sela: here. Mira: nowhere that the ship has to be cut up for.
 
 **Left unsaid, on purpose.** Do not answer these in passing. An answer to any of them is Manraj's to give.
 

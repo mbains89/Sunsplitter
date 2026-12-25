@@ -692,7 +692,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
       suppress: `Nobody speaks of the crisis. That was your order, and it has outlasted the reason for it.`,
       memory: new Set(state.dead).size === 1 ? `${crewFirstName(state.dead[0])}'s name hangs where the whole ship passes, in somebody else's handwriting. Nobody has edited it.`
         : `The names of the dead hang where the whole ship passes, in other people's handwriting. Nobody has edited them.`,
-      truth: `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
+      truth: supperTruthEndingLine() || `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
     }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,

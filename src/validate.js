@@ -164,7 +164,7 @@
     }
     const deadWrites = [...writtenFlags].filter(f => !readFlags.has(f) && !f.startsWith("mark:"));
     const engineFlags = new Set([
-      "crisis", "vault_sacrifice", "mid_arc", "final", "planet", "leadership", "reckon",
+      "crisis", "vault_sacrifice", "mid_arc", "final", "planet", "leadership", "reckon", "berth_told", "course_heard",
       "hydro", "power", "stores", "signal", "past", "cascade_truth", "ship_memory",
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
