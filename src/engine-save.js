@@ -526,7 +526,7 @@ function validImportedSnapshot(data) {
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
-    alarm_elias: ["sealant", "brace", "out", "stayed"], alarm_mira: ["both"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+    alarm_elias: ["sealant", "brace", "out", "stayed"], alarm_mira: ["both"], alarm_lena: ["ordered", "vault", "taught", "hers"], alarm_tomas: ["loose", "hull", "line", "ordered"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01

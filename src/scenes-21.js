@@ -50,6 +50,7 @@ The seal timer reaches ten seconds.
 "Confirm it and I go through. I open the throat from the vented side. You can call that refusal before or after."`;
     }
 
+    if (tomasSaysNo()) return tomasSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     // SUN-CALLBACKS-01: the stores decision, cited by the man who keeps the ledger of mouths. Text only.
     const stores = state.flags.stores === "seize"
       ? `\n\n"You seized the private stores before I came aboard; I heard it from the two who kept them. They paid then. The mouths pay now. I'm only saying it so that it's been said."`
@@ -118,6 +119,7 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
     if (state.flags.trays_dead) {
       return [{ text: "The recovered stock is already dead. Continue.", next: "act3_lethal_elias_order" }];
     }
+    if (tomasSaysNo()) return tomasSaysNoChoices(); // SUN-TWO-REFUSALS-01
 
     return [
       {
