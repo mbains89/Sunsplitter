@@ -45,7 +45,7 @@ const ROOMS = {
       `There's a list on the door of the baths, by the hour. Somebody has put themselves down four times, in four different handwritings.`],
     // SUN-SECOND-READING-01: locked as the reserve, and never opened since.
     after: () => state.flags.room_baths === "reserve" && !state.flags.baths_night && state.flags.custody_answer !== "steam" && state.flags.breath_answer !== "bath" ? `The baths still have the lock on them, and the cover. The key's on its hook. Every morning it's hanging the other way round.` : `${state.flags.custody_answer === "steam" ? `The baths are a third full, and there's a line on the tiles where the water used to be. They're lit until midnight all the same.` : `The baths are lit until midnight.`} Somebody has painted a second ship on the wall, on the sea, going the other way.`,
-    land: `The beach on the wall of the baths was the only sea that most of you had ever looked at. There's one here, under a mile of ice, and nobody has seen it yet. They say that they'll know it by the stamp.`,
+    land: `The beach on the wall of the baths was the only sea that most of you had ever looked at. There may be one here, under a mile of ice. Nobody has seen it. They say that they'll know it by the stamp.`,
     quiet: () => `The baths are ${state.flags.custody_answer === "steam" ? "a third" : "still"} full. The water is so flat that it has the whole ceiling in it.`,
     shut: () => `Behind one of the shut doors there's supposed to be a swimming bath. Some nights people say that they can hear it.`
   },

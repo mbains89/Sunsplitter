@@ -25,9 +25,9 @@ const WINTER_WORDS = {
   sela: { word: "Morning", says: `"There is not going to be one," says Sela, "so nobody else is using the word. I would like it to be used." Hers says MORNING.` },
   vess: { word: "Dawnbreak", says: `Vess has written DAWNBREAK, very neatly, with a question mark. She has tried to rub out the question mark.` }
 };
-// Three of whoever is left, not the same three in the next run.
+// Three of whoever is left, and not the same three in any two of the three rounds.
 function winterWords() {
-  const here = Object.keys(WINTER_WORDS).filter(isAlive), from = runRound() * 3 % (here.length || 1);
+  const here = Object.keys(WINTER_WORDS).filter(isAlive), from = (runRound() - 1) * (here.length > 6 ? 3 : 2) % (here.length || 1);
   return [...here.slice(from), ...here.slice(0, from)].slice(0, 3);
 }
 function winterPlace() { const one = WINTER_WORDS[state.flags.winter_name]; return one ? one.word : ""; }
@@ -48,11 +48,14 @@ The hatch opens straight onto the cold. Whenever anybody goes out, the ship brea
 There's plate, off the decks that you won't need again. There's gas for the torches. It comes to one building, and then the gas is gone. People have drawn what they'd like on the wall beside the hatch.`;
       const said = [];
       if (isAlive("elias")) said.push(`Elias has drawn two doors, with a space between them. "That's all," he says. "You shut one before you open the other."`);
+      else said.push(`One of them is two doors, with a space between them, and an arrow through both. Whoever drew it has written ONE AT A TIME.`);
       if (isAlive("amara")) said.push(`Amara's is a garden, built onto the side of the ship. "It'd be the only green thing for a very long way, in any direction," she says. "I'd like to be able to say that."`);
       else if (isAlive("tomas")) said.push(`Tomas has drawn a garden. He's put himself in it, about as tall as the beans.`);
+      else said.push(`One is a garden, built onto the side of the ship. All of the leaves have been colored in, and nothing else has.`);
       if (isAlive("sela")) said.push(`Sela has drawn a room with nothing in it. "It is for being in," she says. "We have not had one that was not part of a ship."`);
       else if (isAlive("lena")) said.push(`Lena's is an empty room. "People keep standing in my doorway," she says. "I'd like them to have another doorway."`);
-      return said.length ? `${t}\n\n${said.join("\n\n")}` : t;
+      else said.push(`One is a room, with nothing in it. It's quite a big drawing, for a room with nothing in it.`);
+      return `${t}\n\n${said.join("\n\n")}`;
     },
     get choices() { return [
       { text: "The two doors. Nobody loses any more air going out to look at it.", next: "winter_name", flag: { winter_built: "porch" },
@@ -73,7 +76,7 @@ Nobody had meant to hold a vote. But on the ninth day somebody chalks a word on 
 
 ${winterWords().map(who => WINTER_WORDS[who].says).join("\n\n")}
 
-The box goes on flashing. It says that it can wait.`,
+The box says that it can wait.`,
     get choices() {
       return [...winterWords().map(who => ({ text: `Call it ${WINTER_WORDS[who].word}.`, next: "winter_cold", alive: who, flag: { winter_name: who }, affinity: { [who]: 2 },
         reply: [`The box stops flashing. THANK YOU, says the log. ${WINTER_WORDS[who].word.toUpperCase()} IS A LOVELY NAME.`, `${crewFirstName(who)} doesn't say anything about it at supper. The word has been washed off the wall, though, and put up again, in paint.`] })),
@@ -127,7 +130,7 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
 
 A ROOF. WATER. AIR THAT STAYS IN. SOMEWHERE WARM TO PUT THEM DOWN. On the fortieth day somebody has been through it with a pencil, and has ticked every line but one. The last line says SOMEBODY WHO WANTS TO.
 
-You wouldn't have to wake them all. The book says to begin with one. It gives a number, and after the number there's a name: Noor, Jakarta.`;
+You wouldn't have to wake them all. The book says to begin with one. ${state.flags.landfall_first === "noor" ? `It gives a number, and it's one that you know. You said her name when the hatch opened: Noor, Jakarta.` : `It gives a number, and after the number there's a name: Noor, Jakarta.`}`;
       if (isAlive("lena")) t += `\n\n"It takes nine months," says Lena. "It's no quicker in there than it is anywhere else. I can't promise to be here at the end of it." She has put on a clean coat. "I'd like to have been here for the start."`;
       if (isAlive("sela")) t += `\n\n"I have read her name aloud every day that I could," says Sela. "I do not know what I will do if she answers."`;
       else if (isAlive("tomas")) t += `\n\n"I've been making a list of what I'd have to explain," says Tomas. "I've got as far as spoons."`;
@@ -162,14 +165,14 @@ function winterEndingText() {
   t += `\n\n${{
     noor: `In the vault there's one light that's a different color from the others. People stop beside it on their way past. They can't think of what to say to it, so they tell it what's for supper.`,
     asked: `The last line of the list has a tick beside it. It has been gone over so many times, in so many hands, that it has nearly come through the paper. In the vault there's one light that's a different color from the others.`,
-    wait: `The last line of the list is still empty. Nobody argued with you. The next day there was a chair in front of the rack, turned to face it, and there has been somebody in it ever since.`
+    wait: `The last line of the list is still empty. Nobody argued with you. Somebody has put a chair in front of the rack, though, turned to face it, and there's nearly always somebody in it.`
   }[f.winter_cradle]}`;
   return t;
 }
 const WINTER_CLOSING = {
   lena: `Lena brings a stool and sets it down against yours, in the way of the door. "I had a date in my head, for me," she says. "It was last Tuesday. I haven't told anybody." She puts half of her blanket over your knees. "I'm telling you."`,
   elias: `There are two chairs by the door that fold flat against the wall. Elias takes them both down when he sees you coming. He sits in one of them, with his supper on his knee. You've never seen him sit down to eat before.`,
-  mira: `Mira sleeps through the quiet now. "I've got a baseline for zero," she tells you. "It has you breathing in it. I couldn't get a reading without."`,
+  mira: `Mira sleeps through the quiet now. "I've got a baseline for zero," she tells you. "It has all of us breathing in it. I couldn't get a reading without."`,
   tomas: `Every week Tomas puts a little of the ground on his tongue, and thinks about it. "No," he says. Then he looks at you sideways. "It's a better no than last week."`,
   amara: `There's a leaf on the plant that Amara keeps by the hatch. It has stopped looking for a sun, and it's leaning toward the lamp. Amara turns the pot round, a little at a time, until it's leaning toward you.`,
   jiro: `Jiro still writes down the position every four hours. It hasn't changed for forty days. Tonight he writes it down, and he gives you the pencil, and he goes to bed.`,
