@@ -40,7 +40,7 @@ It'll wait for as long as you like. It plays you a tune.${isAlive("elias") ? `\n
   },
   relay: {
     when: () => !!state.flags.relay, image: "images/observation_bridge_alt_3.jpg",
-    text: () => `The mail buoy has caught up with you. It isn't here, but it has sent something on. It says REDIRECTED on it, four times, in four different kinds of stamp.
+    text: () => `The mail buoy has sent something on. It must have been the last thing it did before the lamp went. It says REDIRECTED on it, four times, in four different kinds of stamp.
 
 It was posted on the day after you left. It isn't to anybody by name. It's to THE SHIP.
 
@@ -76,7 +76,7 @@ They've looked at the others. It's on every one.${isAlive("lena") ? `\n\nLena tu
     when: () => ["vault", "seed", "plate", "boots"].includes(state.flags.barge), image: "images/art_r2_vault_racks.jpg",
     text: () => `There was a false bottom in the crate from the twin. It's where the shippers put the paperwork.
 
-It's a cargo log. It was meant to copy itself from the bridge, every hour, in case they ever lost the front of the ship. So it's their bridge log too, up to the hour when they lost the front of the ship.
+It's a cargo log. It was meant to copy itself from the bridge, every hour, in case they ever lost the front of the ship. So it's their bridge log too, up to the hour when they lost the front of the ship. Nobody had ever come back here to read it. The hold wasn't to be opened until they arrived.
 
 They had the same first morning as you. It has the same alarms, at the same minutes. Somebody sat in a chair like yours and gave the same orders. You go down it with your finger. It's the same. It's the same. It's the same.
 
@@ -91,7 +91,7 @@ You've got your thumb over the line.${isAlive("jiro") ? `\n\n"I should like to k
     ]
   },
   suite: {
-    when: () => ["bath", "bar", "night", "stripped"].includes(state.flags.suite), image: "images/corridor_variant_3.jpg",
+    when: () => ["bath", "bar", "night"].includes(state.flags.suite), image: "images/corridor_variant_3.jpg",
     text: () => `"Good morning! It's seven o'clock, and it's your special day."
 
 You're on your feet with your boots in your hand before you know that you're awake. There's nobody there. It's the intercom.
@@ -112,7 +112,7 @@ On Thursday it's: "Good morning. It's seven. I've met someone, actually."`,
     when: () => !!state.flags.sail, image: "images/observation_bridge_alt_3.jpg",
     text: () => {
       const s = state.flags.sail;
-      return `${s === "silent" ? `"I don't know if you're there," says the radio. "I thought I had somebody on this channel once. It'll be my set. I'll say it anyway."` : `"Are you still there?" says the radio. It's very faint, and it has a spoon in it. "I hoped you might be. You've been so good. Listen, I shan't be long."`}
+      return `${s === "silent" ? `"I don't know if you're there," says the radio. "I thought I had somebody on this channel once. It'll be my set. I'll say it anyway."` : `"I can't hear you, dear," says the radio. It's very faint, and it has a spoon in it. "It's this set. But I thought you might still be able to hear me. Listen, I shan't be long."`}
 
 It's the woman with the sail. She's a long way behind you, and she's looking the other way.
 
@@ -122,14 +122,14 @@ There's nothing on your own board at all. There won't be until it's here.${isAli
     },
     choices: [
       { text: "Everything off. Everybody in the middle.", effects: { integrity: 5, cohesion: 3 },
-        reply: () => `It goes over you a little before supper. There isn't a sound. Every dial on the ship lies down flat, and after a bit, one by one, they get up. ${state.flags.sail === "silent" ? `When it's gone you find that you've got the handset in your hand. "It wasn't your set," you say. There's a very long pause. "Oh, good," she says.` : `"Still there?" says the radio, at about eight. "Still here," everybody says.`}` },
+        reply: () => `It goes over you a little before supper. There isn't a sound. Every dial on the ship lies down flat, and after a bit, one by one, they get up. ${state.flags.sail === "silent" ? `When it's gone you find that you've got the handset in your hand. "It wasn't your set," you tell her. She can't hear you from here. You tell her twice more.` : `"Well, I'm still here," says the radio, at about eight. "So are we," everybody says, though she can't hear it.`}` },
       { text: "Turn the vault away from it first. Then us.", effects: { cohesion: 4, integrity: 2 }, trust: { sela: 5, elias: 3 },
-        reply: `It takes five of the six hours to bring her round, and you spend it with your back against the vault door, because there isn't time to get to anywhere better. It goes over. Afterward you ask her how she did. "I lost my kettle," she says. "It's all right. We weren't speaking."` }
+        reply: `It takes five of the six hours to bring her round, and you spend it with your back against the vault door, because there isn't time to get to anywhere better. It goes over. Afterward the radio comes on by itself. "I lost my kettle," she says, to nobody in particular. "It's all right. We weren't speaking."` }
     ]
   },
   customs: {
     when: () => ["signed", "all", "cargo", "passed"].includes(state.flags.customs), image: "images/art_r2_vault_racks.jpg",
-    text: () => `A small pod has come alongside, and it's very sure that it has the right address. It has a stamp on it from the customs post. ${state.flags.customs === "passed" ? `It must have counted you as you went by.` : `It goes with your form.`}
+    text: () => `A small pod has come alongside, and it's very sure that it has the right address. It has a stamp on it from the customs post. ${state.flags.customs === "passed" ? `It must have counted you as you went by.` : state.flags.customs === "cargo" ? `You had put them all down as goods. Something has read the form through again, and thought about it.` : `It goes with your form.`}
 
 FOR THE JOURNEY, it says. ONE EACH.
 
@@ -167,7 +167,7 @@ They've come all the way up from hydroponics, by the main spine, in a cloud, kee
 
 They hang off the headrest in one lump about the size of a head and shoulders. It's moving slightly. From behind it looks exactly like somebody sitting there, thinking.
 
-${isAlive("amara") ? `"They've picked a new house," says Amara, at the hatch. She doesn't come any nearer. "It's a compliment, that. They'll have sent somebody round to look at it first."` : `It's in the leaflet. They've picked a new house. They'll have sent somebody round to look at it first.`} The board says that there's a course correction in nine minutes.`
+${isAlive("amara") ? `"They've picked a new house," says Amara, at the hatch. She doesn't come any nearer. "It's a compliment, that. They'll have sent somebody round to look at it first."` : `It's on the back of the keeper's card. They've picked a new house. They'll have sent somebody round to look at it first.`} The board says that there's a course correction in nine minutes.`
       : `There's a bee.
 
 There's just the one. She must have come aboard on somebody's sleeve${state.flags.hive === "honey" ? `, or on the jar` : ``}. She has been living in the galley, behind the clock, and nobody has said anything to you about it, because they each thought that they were the only one who knew.
@@ -201,7 +201,7 @@ ORDER UP, it says on the lid.
 
 It's a pie. It's as big as a hatch cover, and it's cherry, or somebody's idea of cherry, and there's one fork for each of you. It's still hot in the middle. ${isAlive("mira") ? `Mira has walked round it twice. "It has been in vacuum for sixteen days," she says. "I want to know what is in that pie." She thinks. "I don't want to know what is in that pie."` : `It has been out there for sixteen days. Nobody can explain it, and nobody wants to be the one to try.`}
 
-There's a slip tucked in at the edge. "You didn't stay for dessert, hon."`,
+There's a slip tucked in at the edge. ${state.flags.diner === "pie" ? `"You only had a forkful, hon."` : `"You didn't stay for dessert, hon."`}`,
     choices: [
       { text: () => state.flags.diner_end === "closed" ? "Hang it by the outer hatch. We'll use it." : "Now. All of it. Before it gets cold.", effects: { cohesion: 6 },
         reply: () => state.flags.diner_end === "closed" ? `Nobody goes out now without writing it down, and nobody comes in without somebody saying "In," and doing the space. It saves a life in the second week. It's only that somebody looked at the page, and saw a gap, and went to see.`
@@ -213,27 +213,27 @@ There's a slip tucked in at the edge. "You didn't stay for dessert, hon."`,
   },
   probe: {
     when: () => ["company", "names", "battery", "stripped"].includes(state.flags.probe), image: "images/observation_reckon_3.jpg",
-    text: () => state.flags.probe === "stripped" ? `Every nine hours the bridge goes quiet.
+    text: () => state.flags.probe === "stripped" ? `There's writing on the lamp.
 
-It isn't anything. It's only that there was a page due, for a hundred and thirty years, and there isn't now. You hadn't told anybody when it used to come. But they look up. They stop with a cup halfway, at the same time, all over the ship, and wait, and then they go on.
+It's the one on the bridge, the one that burns so steadily, and never needs seeing to. You've got the back off it to wipe the glass. There's the gray cylinder that you took out of the old probe, and round the inside of the collar, where nobody could see it unless they had taken the thing to pieces, somebody has written in ink.
 
-The lamp on the bridge burns very steadily. It's a good lamp.
+"Hello! If you're reading this, you've caught up with it. Well done. Please say thank you to it from all of us. It won't know what you mean. Lab 4."
 
-It's nine hours since the last one.`
-      : `There's a page in from the old probe. It's a thick one.
+There are eleven signatures. One of them has drawn a small cat.`
+      : `There's a page in from the old probe, and it has an extra line.
 
-It has turned its camera round. Nobody asked it to. There's a line in its instructions, from a hundred and thirty years ago, that says it may look back once, if it has power to spare, and if there's anything to see. It has been saving that up.
+It has never had an extra line. There's a space for one, right at the bottom, after the temperature. It's for anything that they hadn't thought of. In a hundred and thirty years, and sixty-one thousand pages, it has never found anything to put there.
 
-It has sent you the picture. It's black, from one edge to the other. In the middle there's one gray dot. It takes you some time to be sure that it isn't dust.
+PAGE 61,377, it says. TEMPERATURE MINUS 270. ALL SYSTEMS WORKING.
 
-It's you. PAGE 61,377, it says underneath. ALL SYSTEMS WORKING. OBJECTS IN VIEW: 1.`,
+OTHER OBSERVATIONS: THERE WAS SOMEBODY.`,
     choices: [
-      { text: () => state.flags.probe === "stripped" ? "Say it anyway. \"Received. Thank you.\"" : "Pin it up. Everybody finds themselves on it.", effects: { cohesion: 5 },
-        reply: () => state.flags.probe === "stripped" ? `You feel ridiculous. You say it to a lamp. Nine hours after that you're asleep, and somebody else says it. It never gets to be a joke. After a while you'd no more miss it than you'd walk past somebody without a word.`
-          : `They do, too. "That's my bunk," somebody says, with great confidence, pointing to a part of the dot. There's an argument about who's in front of whom. In a week it has got so many fingerprints on it that you can't see the ship.` },
-      { text: () => state.flags.probe === "stripped" ? "Put the lamp out for a minute. Every nine hours." : "Use it. It's the first good fix we've had.", effects: { integrity: 5 }, trust: { jiro: 5, mira: 3 },
-        reply: () => state.flags.probe === "stripped" ? `It's dark for sixty seconds, six times in every two days. The first time, somebody hears a thing in it that they'd never hear with the lights on: a very small whistle, low down, by the third frame. You find the hole with a wet finger.`
-          : `One dot, from one place, at one time. It's all that anybody has ever needed to say where a ship is. You were out by a good deal more than you'd thought. You put it right that night, by the light of the oldest camera there is.` }
+      { text: () => state.flags.probe === "stripped" ? "Say it. To the lamp." : "Pin it up.", effects: { cohesion: 5 },
+        reply: () => state.flags.probe === "stripped" ? `You feel ridiculous. "Thank you," you say, "from Lab 4," to a lamp. You put the back on, and screw it down. After that people say it when they switch it on, and when they switch it off, and they've no idea where it comes from.`
+          : `It goes up by the galley, between the rota and the list of who owes what. People read it with their cups in their hands. A week later there's another page. OTHER OBSERVATIONS: NONE, it says. That goes up as well. You'd all been getting a bit above yourselves.` },
+      { text: () => state.flags.probe === "stripped" ? "Look at how they made it. Do ours like that." : "Ask it for the hour and the bearing. It'll have both.", effects: { integrity: 5 }, trust: { jiro: 5, mira: 3 },
+        reply: () => state.flags.probe === "stripped" ? `It's a very good weld. Somebody did it by hand, on the inside, for a thing that no one would ever see again. People take turns to look. The next patch to go on this ship takes four times as long as it should. It has a name scratched on the back of it, and a cat, and it doesn't leak.`
+          : `It has them to a tenth of a second, because it's that kind of probe. It's the first time in the whole voyage that anyone else has said where you were. You'd been out by a good deal more than you'd thought. You put it right that night.` }
     ]
   },
   mirror: {

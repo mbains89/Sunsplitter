@@ -63,9 +63,9 @@ function fartherPlacesEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: probe = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field.jpg (people-free)
+  // IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
   stop_probe: {
-    image: "images/debris_field.jpg",
+    image: "images/observation_reckon_3.jpg",
     text: () => {
       let t = `It is about as big as a kitchen table, and it was made by hand. You can see the marks.
 

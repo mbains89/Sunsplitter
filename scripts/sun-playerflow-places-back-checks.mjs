@@ -15,7 +15,7 @@ const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), 
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], seen = {}; let answers = 0;
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = ["tomas", "jiro", "vess"];
-  const LEFT = { tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], lighter: ["signed", "shared", "emptied"], barge: ["vault", "seed", "plate", "boots"], suite: ["bath", "bar", "night", "stripped"], sail: ["told", "won", "asked", "silent"],
+  const LEFT = { tender: ["signed", "rourke", "cut"], relay: ["given", "opened", "held", "left"], lighter: ["signed", "shared", "emptied"], barge: ["vault", "seed", "plate", "boots"], suite: ["bath", "bar", "night"], sail: ["told", "won", "asked", "silent"],
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"], hive: ["aboard", "honey", "told"], diner: ["closed", "open", "truth"], probe: ["company", "names", "battery", "stripped"], mirror: ["lit", "hull", "cut"] };
   const FLAG = { diner: "diner_end" };
   const text = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, "\\n");

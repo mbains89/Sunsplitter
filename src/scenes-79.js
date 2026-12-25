@@ -267,7 +267,7 @@ The little book is by the till. It has forty-one names in it, with the time that
   probe: {
     when: () => ["company", "names", "battery"].includes(state.flags.probe),
     sight: `the old probe, still talking`, order: "Go by the old probe.",
-    image: "images/debris_field.jpg",
+    image: "images/observation_reckon_3.jpg",
     text: () => `PAGE 61,388, says the probe. ALL SYSTEMS WORKING. PLEASE ACKNOWLEDGE.
 
 You're going the other way this time. For a hundred and thirty years everything it sent went back along this road, and now so are you. In a few hours you'll be farther along it than its voice is good for.
@@ -418,7 +418,7 @@ There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.le
   // PRE: turn_pass, a place chosen | WRITES: turn_did by choice; declared supplies, hull and cohesion | DEATH: none
   // IMAGE: REUSE of people-free plates, by place
   turn_again: {
-    get image() { return (TURN_AGAIN[state.flags.turn_place] || {}).image || "images/debris_field.jpg"; },
+    get image() { return (TURN_AGAIN[state.flags.turn_place] || {}).image || "images/observation_reckon_3.jpg"; },
     onEnter: () => { if (!turnPlaces().includes(state.flags.turn_place)) return "turn_watch"; },
     text: () => TURN_AGAIN[state.flags.turn_place] ? TURN_AGAIN[state.flags.turn_place].text() : `It goes by, a long way off.`,
     get choices() {
