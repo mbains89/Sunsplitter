@@ -145,7 +145,15 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const taken = list.find(c => c && String(c.text) === label);
         const replyAll = choiceReplyLines(taken && taken.reply);
         const before = runBacklog.entries.length;
+        // SUN-TIGHT-RUN-01: a screen told on the next one puts its words after the choice's reply.
+        const toldNext = [], reallyFold = foldScreen;
+        foldScreen = (id, exit) => {
+          const words = scenes[id].text;
+          if (FOLDED_SCREENS.has(id)) toldNext.push(...String(typeof words === "function" ? words() : words).split(/\n\n+/).filter(part => part.trim()));
+          reallyFold(id, exit);
+        };
         B.click(btn);
+        foldScreen = reallyFold;
         const closed = runBacklog.entries[before - 1];
         if (state.scene === id && runBacklog.entries.length === before && (!closed || closed.c === null)) {
           fail(step, id, "the click did not commit"); outcome = "threw"; break;
@@ -156,7 +164,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         } else {
           screens += 1;
           const fresh = runBacklog.entries[runBacklog.entries.length - 1];
-          const expected = replyAll.filter(line => !line.who || isAlive(line.who)).map(line => line.text);
+          const expected = replyAll.filter(line => !line.who || isAlive(line.who)).map(line => line.text).concat(toldNext);
           const dropped = replyAll.filter(line => line.who && !isAlive(line.who)).map(line => line.text);
           printedReplyLines += expected.length;
           droppedReplyLines += dropped.length;

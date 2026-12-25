@@ -4,7 +4,7 @@
 registerScenes({
 
   prom_make_tomas: {
-    image: "images/quiet_tomas.jpg",
+    image: "images/quiet_tomas_2.jpg", // SUN-TIGHT-RUN-01: his answer (prom_r_tomas) is told on the next screen, so the plate is here
     onEnter: () => {
       if (!isAlive("tomas") || state.promises.tomas) {
         return state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
@@ -40,10 +40,10 @@ registerScenes({
     get text() {
       if (!isAlive("tomas")) return `The tin stays where he left it.`;
       return state.promises.tomas === "made"
-        ? `He takes the sprouts up again, slower, like the work got lighter and he doesn't trust it.
+        ? `Tomas takes the sprouts up again, slower, like the work got lighter and he doesn't trust it.
 
 "Then I'll hold the vault to it too. It's outlived every promise anyone made near it. Not this one. I'll see to that."`
-        : `He nods at the tin, not at you. "Fair. The annex taught me the difference between refusing an answer and not having one yet. I'll wait. The vault's patient. Hunger isn't."`;
+        : `Tomas nods at the tin, not at you. "Fair. The annex taught me the difference between refusing an answer and not having one yet. I'll wait. The vault's patient. Hunger isn't."`;
     },
     get choices() {
       const back = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
@@ -89,12 +89,12 @@ He looks at you once. That is the whole request.`;
     get text() {
       if (!isAlive("elias")) return `The seal keeps its own watch.`;
       return state.promises.elias === "made"
-        ? `"Noted." He re-shoulders the lamp. At the corridor junction he stops, not turning.
+        ? `"Noted." Elias re-shoulders the lamp. At the corridor junction he stops, not turning.
 
 "First. Not first among the officers. First."
 
 Then he's gone, at patrol pace, exactly.`
-        : `"Understood." The lamp comes back on. He starts the seal check over from the top plate, which is not a thing the seal needs. You leave him to it.`;
+        : `"Understood." The lamp comes back on. Elias starts the seal check over from the top plate, which is not a thing the seal needs. You leave him to it.`;
     },
     get choices() {
       return [ { text: "Leave him the corridor.", next: state.flags.signal ? "vault_voice" : "transmission" } ];
@@ -136,12 +136,12 @@ Then he's gone, at patrol pace, exactly.`
     get text() {
       if (!isAlive("sela")) return `The lamp finishes its cycle alone.`;
       return state.promises.sela === "made"
-        ? `For a moment she is twenty years old and has nowhere to put her hands. Then the moment is filed.
+        ? `For a moment Sela is twenty years old and has nowhere to put her hands. Then the moment is filed.
 
 "I keep very few sentences. That one will be stored at temperature, with the seeds. I will know exactly where it is."`
         : `"I see. Thank you for the accurate forecast. I will pack accordingly."
 
-She says it without heat and returns to the collar. One full turn. Another.`;
+Sela says it without heat and returns to the collar. One full turn. Another.`;
     },
     choices: [ { text: "Leave her the lamp's hour.", next: "lead_prompt" } ]
   },
@@ -176,10 +176,10 @@ She taps the printout. "The ship keeps their signatures on file. Living engineer
     get text() {
       if (!isAlive("mira")) return `The panel closes on schedule.`;
       return state.promises.mira === "made"
-        ? `She unpins the printout, folds it once, precisely, and files it in her breast pocket like evidence.
+        ? `Mira unpins the printout, folds it once, precisely, and files it in her breast pocket like evidence.
 
 "Logged. Time-stamped. I'll hold you to tolerance on that. Plus nothing, minus nothing. The dead get a memorial. They don't get a console."`
-        : `"A vote." She weighs it like a part of unknown provenance. "Then I'll log the constituency: the living we can count on one console, and several billion dead. Noted for when the count matters."`;
+        : `"A vote." Mira weighs it like a part of unknown provenance. "Then I'll log the constituency: the living we can count on one console, and several billion dead. Noted for when the count matters."`;
     },
     choices: [ { text: "Leave her the panel.", next: "pursuit_window" } ]
   },
