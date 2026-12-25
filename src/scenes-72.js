@@ -31,7 +31,8 @@ function dawnEndingLine() {
       : `There is a gray jumper, short in the arms, folded on a bunk that nobody else has asked for.`
   }[f.dawn_door];
   if (door) lines.push(door);
-  if (f.dawn_box === "kept") lines.push(`There is a complaints box on the wall by the galley. Every one gets an answer. The latest says that the soup is the same.`);
+  if (dawnLaterLine()) lines.push(dawnLaterLine()); // SUN-BRANCHES-LATER-01
+  else if (f.dawn_box === "kept") lines.push(`There is a complaints box on the wall by the galley. Every one gets an answer. The latest says that the soup is the same.`);
   return lines.join(" ");
 }
 

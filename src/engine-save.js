@@ -461,6 +461,11 @@ function validImportedSnapshot(data) {
     dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     // SUN-LEFT-BEHIND-01 (L-066)
     left_tomas: ["watched", "logged", "shut"], left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
+    // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
+    later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
+    dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
+    left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
+    file_late: ["his", "both", "tie", "hats", "badges", "shut", "sheet", "said", "yours", "read", "burned", "passed", "moved", "stayed", "fixed"],
     // SUN-TURN-BACK-01 (L-066)
     turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
     turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],

@@ -174,6 +174,9 @@ function eventHandoff(id) {
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
+// SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
+//   standing in front of, cleared by later_back); tug_end, dawn_late, left_sign, left_crate, left_heading, left_fact and
+//   file_late (the answer given in each; the two scene files list the values). Read by the endings and What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
 //   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
 //   Read by The Way Back.
