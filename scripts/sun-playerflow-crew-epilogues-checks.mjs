@@ -142,7 +142,7 @@ expectOrder(out.dense, "dense");
 assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was warm anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("occupied sections"), "Elias custody receipt: wrong word, or a dead Elias still counts");
 for (const label of ["selaNotAttended", "selaNoHour"]) assert.ok(!out[label][ORDER.indexOf("sela")].includes("at yellow"), `${label}: yellow line printed without her lamp hour`);
 const dense = out.dense.join("\n");
-for (const needle of ["treatment stopped, by order", "you were the one who stayed", "Rourke went into his count by name", "until you had the seal mended properly", "He approved the vent", "justification field blank", "the ship first", "fault report, root cause under it", "eats the paste in company", "the living come first, and he held", "living things matter", "who you keep close", "error bars", "argues with and wins", "took it as gospel", "spoke once, at yellow", "neither of you secures the other a place", "second physical key", "relay core online", "one directed burst", "power stayed hers", "last private hour of the run was hers", "counted who in the habitation ring paid for it", "succession notes are in your keeping", "said in your voice beside her"]) {
+for (const needle of ["treatment stopped, by order", "you were the one who stayed", "Rourke went into his count by name", "until you had the seal mended properly", "He approved the vent", "justification field blank", "the ship first", "fault report, root cause under it", "eats the paste in company", "the living come first, and he held", "living things matter", "who you keep close", "error bars", "still argues with a dead star catalog", "took it as gospel", "spoke once, at yellow", "neither of you secures the other a place", "second physical key", "relay core online", "one directed burst", "power stayed hers", "last private hour of the run was hers", "counted who in the habitation ring paid for it", "succession notes are in your keeping", "said in your voice beside her"]) {
   assert.ok(dense.includes(needle), `dense: missing "${needle}"`);
 }
 for (const [needle, owner] of [["Rourke went into his count", "tomas"], ["fault report", "mira"], ["took it as gospel", "vess"], ["who you keep close", "amara"], ["succession notes", "lena"], ["vault manifest", "sela"]]) {
@@ -150,7 +150,7 @@ for (const [needle, owner] of [["Rourke went into his count", "tomas"], ["fault 
   assert.ok(out.dense[ORDER.indexOf(owner)].includes(needle), `dense: "${needle}" should sit in ${owner}'s paragraph`);
 }
 for (const [i, p] of out.dense.entries()) assert.ok(p.split(/(?<=[.!?])\s+(?=[A-Z])/).length <= 6, `dense: ${ORDER[i]} runs past six sentences: ${p}`);
-assert.ok(out.denseDead[ORDER.indexOf("jiro")].includes("argued with and won") && !creditRe.test(out.denseDead[ORDER.indexOf("jiro")]) && !creditRe.test(out.denseDead[ORDER.indexOf("amara")]), "dense dead: present-tense credit survived");
+assert.ok(out.denseDead[ORDER.indexOf("jiro")].includes("used to argue with a dead star catalog") && !creditRe.test(out.denseDead[ORDER.indexOf("jiro")]) && !creditRe.test(out.denseDead[ORDER.indexOf("amara")]), "dense dead: present-tense credit survived");
 assert.ok(out.pure, "crewEpilogues wrote state or differed on a second call");
 assert.equal(out.render.text, out.render.facts, "the reflection element no longer equals whatRemainsFacts()");
 assert.equal(out.render.crew, out.render.joined, "the crew element does not carry the epilogues");

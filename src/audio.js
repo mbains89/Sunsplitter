@@ -181,7 +181,7 @@ const SOUND_TOUCHES = [
   ["The ship still makes the same metallic knock", "hull"],
   ["the tether singing once as it loads", "catch"],
   ["a long shudder through the deck", "burn"],
-  ["Ninety seconds of thrust", "burn"],
+  ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
   ["makes the whole cylinder complain", "complain"],
   ["a sound like a metal animal losing an argument", "complain"],
@@ -285,7 +285,7 @@ const SOUND_TOUCHES = [
   ["It's one note, very quiet, and it never stops for breath", "note"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
-  ["The thermal spine ticks as it cools", "cooling"],
+  ["The pipes tick all night", "cooling"],
   // the third tellings (src/third-telling.js), and the corridor on a third run
   ["There are two knocks. You open the hatch", "door"],
   ["Something over the bench has started to ring", "monitor"],

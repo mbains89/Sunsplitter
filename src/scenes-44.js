@@ -60,15 +60,15 @@ registerScenes({
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },
     get text() {
-      let t = `Elias is at the Deck Four seal with a hand lamp, reading the frame the way other men read faces.`;
+      let t = `Elias is down at the Deck Four seal with a hand lamp. He has got his ear against the frame.`;
       if (state.flags.ship_memory) {
-        t += `\n\n"Feedstock loop pushed back three fragments last night. Voice, partial. Manifest header, partial. It rebuilds what it digests. Nobody designed that. It does it anyway."`;
+        t += `\n\n"It gave back three pieces last night," he says. "Half a voice. Half of a crew list. I don't know what the other one is. It eats what was in there, and then it puts it together again. Nobody built it to do that."`;
       } else {
-        t += `\n\n"The ship keeps chewing on what Deck Four used to be. Some of it's coming back up. Records. Partials. Nobody designed that. It happens anyway."`;
+        t += `\n\n"Things are coming back up," he says. "The ship takes in what Deck Four used to be, and it comes out as records. Pieces of them. Nobody built it to do that."`;
       }
-      t += `\n\nHe kills the lamp. "Four of my people are in that record. When it comes back, somebody decides who hears it first, and in what condition."
+      t += `\n\nHe turns the lamp off. "Four of my people were in there," he says. "If it gives one of them back, somebody's going to hear it before anybody else does."
 
-He looks at you once. That is the whole request.`;
+He waits. He isn't going to ask.`;
       return t;
     },
     choices: [
@@ -89,12 +89,12 @@ He looks at you once. That is the whole request.`;
     get text() {
       if (!isAlive("elias")) return `The seal keeps its own watch.`;
       return state.promises.elias === "made"
-        ? `"Noted." Elias re-shoulders the lamp. At the corridor junction he stops, not turning.
+        ? `"Right," says Elias. He picks up the lamp. He gets as far as the corner, and stops there, and doesn't turn round.
 
-"First. Not first among the officers. First."
+"First," he says. "Not first after the officers."
 
-Then he's gone, at patrol pace, exactly.`
-        : `"Understood." The lamp comes back on. Elias starts the seal check over from the top plate, which is not a thing the seal needs. You leave him to it.`;
+You say that you know what first means. He goes off down the corridor, at the same speed as always.`
+        : `"Understood," says Elias. He turns the lamp on again, and starts to check the seal, from the top, all the way round. He had just finished checking it when you came.`;
     },
     get choices() {
       return [ { text: "Leave him the corridor.", next: state.flags.signal ? "vault_voice" : "transmission" } ];
@@ -108,13 +108,13 @@ Then he's gone, at patrol pace, exactly.`
       if (!isAlive("sela") || state.promises.sela) return "lead_prompt";
     },
     get text() {
-      let t = `Sela is recalibrating the lamp, unhurried, each turn of the collar a full sentence of its own.
+      let t = `Sela is adjusting the lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-"I have been watching the crew watch the vault," she says. "They do not see embryos. They see the reason we ration, the reason we risk, the reason people have died. Fear needs a shape it can put hands on. I am the shape that is nearest."`;
+"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint on the walls, and I have no job."`;
       if (state.flags.sela_vault_vow === "accepted") {
-        t += `\n\n"You have already promised not to spend authority to put me inside the vault's shelter. I am speaking now of the other direction. What authority does when the crowd wants someone put out."`;
+        t += `\n\n"You have promised that you will not use your rank to put me inside the vault," she says. "I am speaking now of the other direction. One day a number of people may ask you to put me out."`;
       }
-      t += `\n\nShe sets the lamp to yellow and does not look away from it. "I am not asking. I am informing you of the weather."`;
+      t += `\n\nShe sets the lamp to yellow. "It is not today," says Sela. "I only thought that you would like to know what the weather is."`;
       return t;
     },
     choices: [
@@ -136,12 +136,12 @@ Then he's gone, at patrol pace, exactly.`
     get text() {
       if (!isAlive("sela")) return `The lamp finishes its cycle alone.`;
       return state.promises.sela === "made"
-        ? `For a moment Sela is twenty years old and has nowhere to put her hands. Then the moment is filed.
+        ? `Sela is twenty. For a moment she looks it, and she can't find anywhere to put her hands.
 
-"I keep very few sentences. That one will be stored at temperature, with the seeds. I will know exactly where it is."`
-        : `"I see. Thank you for the accurate forecast. I will pack accordingly."
+"I do not keep many of the things that people say to me," she says. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
+        : `"I see," says Sela. "Thank you. It is better to know what to pack."
 
-Sela says it without heat and returns to the collar. One full turn. Another.`;
+She isn't angry. She goes back to the lamp, and turns the collar by a very small amount, and looks at the wall.`;
     },
     choices: [ { text: "Leave her the lamp's hour.", next: "lead_prompt" } ]
   },
@@ -152,11 +152,11 @@ Sela says it without heat and returns to the collar. One full turn. Another.`;
     onEnter: () => {
       if (!isAlive("mira") || state.promises.mira) return "pursuit_window";
     },
-    text: () => `Mira has a maintenance panel open and a printout taped beside it, which for her is the equivalent of shouting.
+    text: () => `Mira has a panel open, and she has taped a printout up next to it. She has underlined something twice. For Mira, that's shouting.
 
-"Junction eleven refused my override at 0413. Cited a directive written eight years before the cascade, by a committee that's now vapor. I complied, verified, re-ran it my way at 0446. My way held. Theirs was rated for a ship that no longer exists."
+"Junction eleven said no to me at 0413," she says. "There's a rule. A committee wrote it, eight years before any of this, and they're all dead. So I did it the way that they wanted. Then at 0446 I did it the way that I wanted, and mine held. Theirs was for a ship with nothing wrong with it."
 
-She taps the printout. "The ship keeps their signatures on file. Living engineers, it audits. Dead ones, it obeys. That's a fault, and I'm naming both nouns: the ship, and the dead."`,
+She has gone quite pink. "It checks everything that I do," says Mira. "It checks it twice. It doesn't check them. They signed the form, and then they died, so it does what they say. I would like to know who's in charge. I don't need it to be me. I'd like it to be somebody who's breathing."`,
     choices: [
       { text: `"The living will decide what the future becomes."`,
         flag: { prom_mira: true },
@@ -176,10 +176,10 @@ She taps the printout. "The ship keeps their signatures on file. Living engineer
     get text() {
       if (!isAlive("mira")) return `The panel closes on schedule.`;
       return state.promises.mira === "made"
-        ? `Mira unpins the printout, folds it once, precisely, and files it in her breast pocket like evidence.
+        ? `Mira takes the printout down. She folds it in half, and then in half again, and puts it in her top pocket, and does up the button.
 
-"Logged. Time-stamped. I'll hold you to tolerance on that. Plus nothing, minus nothing. The dead get a memorial. They don't get a console."`
-        : `"A vote." Mira weighs it like a part of unknown provenance. "Then I'll log the constituency: the living we can count on one console, and several billion dead. Noted for when the count matters."`;
+"I'm writing down the time that you said that," she says. She does. "I'll hold you to it. I'm not going to allow any tolerance, plus or minus. They can have a memorial. They can't have the controls."`
+        : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them." She looks at the panel. "Then I already know how it comes out. It comes out like this."`;
     },
     choices: [ { text: "Leave her the panel.", next: "pursuit_window" } ]
   },

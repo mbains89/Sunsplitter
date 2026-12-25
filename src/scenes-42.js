@@ -98,13 +98,13 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_jiro.jpg. CHRONOLOGY: VC-09, same quiet interval; recovery ledger applies.
   bond_jiro: {
-    text: `Jiro is recalibrating the star tracker against a catalog that no longer matches the sky.\n\nHe does not look up when you enter. After a stretch of clean silence he slides a second stool an inch with his foot — invitation without performance.\n\n"I trained for a longer mission with a full nav section," he says. "Eight people. We had arguments about proper motion that lasted weeks. Now I argue with a dead database and win by default."\n\nHe shows you a fix that is almost elegant. Competence as company.`,
+    text: `Jiro is trying to get the star tracker to agree with the sky. The catalog in it was made for a ship that was going somewhere else.\n\nHe doesn't look up. After a while he hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "We trained together. There was an argument about one star that went on for three weeks. It had moved, or it hadn't." He writes down a number. "I argue with the catalog now. It's dead, so I win. It's very quiet."\n\nHe turns the page round, to let you see the fix. It's right to within the width of his pencil.`,
     get choices() {
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
-        { text: "Sit the stool. Help with the dull part of the calibration.", next: "bond_jiro_distance", affinity: { jiro: 12 }, trust: { jiro: 10 }, effects: { integrity: 2, cohesion: 2 }, mark: { jiro: "bonded" }, remember: "Jiro let you into the dull half of a star fix. He trained for a crew of eight." },
-        { text: "Ask what heading he would choose if the commander were silent.", next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "Jiro said if command went silent he would still hold a usable fix — not a destination, a refusal to be lost." },
-        { text: "Leave him the work. You are not nav.", next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" } }
+        { text: "Sit down, and help him with the dull part.", next: "bond_jiro_distance", affinity: { jiro: 12 }, trust: { jiro: 10 }, effects: { integrity: 2, cohesion: 2 }, mark: { jiro: "bonded" }, remember: "Jiro let you into the dull half of a star fix. He trained for a crew of eight." },
+        { text: "Ask what heading he would choose if you never gave him one.", next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "Jiro said if command went silent he would still hold a usable fix — not a destination, a refusal to be lost." },
+        { text: "Leave him to it. You're no navigator.", next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" } }
       ];
     },
     image: "images/bond_jiro.jpg"
@@ -142,7 +142,7 @@ registerScenes({
     get image() { return isAlive("jiro") ? "images/jiro.jpg" : "images/onboarding_background.jpg"; },
     text: () => {
       if (!isAlive("jiro")) return "The second stool is empty. The chart stays where it was left. There is no conversation to finish.";
-      return `As you get up, you ask Jiro how far it is to the common area.\n\n"Forty seconds. Fifty if the hatch sticks."\n\nYou repeat the estimate. He looks up from the chart.\n\n"Most people ask for meters."\n\n"You don't."\n\nHis thumb trembles against the paper. He presses it flat without comment.\n\n"Meters don't tell you whether someone will still be there."\n\nYou leave the second stool pulled out. He reaches to put it away, then stops.\n\n"Forty seconds back," he says. "The hatch only sticks on the way out."\n\nIt is the first route he has given you with the return journey included without being asked.`;
+      return `As you get up, you ask Jiro how far it is to the common area.\n\n"Forty seconds. Fifty if the hatch sticks."\n\nYou repeat the estimate. He looks up from the chart.\n\n"Most people ask for meters."\n\n"You don't."\n\nHis thumb trembles against the paper. He presses it flat without comment.\n\n"Meters don't tell you whether someone will still be there."\n\nYou leave the second stool pulled out. He reaches to put it away, then stops.\n\n"Forty seconds back," he says. "The hatch only sticks on the way out."\n\nIt's the first time that he has told you the way back as well, without being asked.`;
     },
     get choices() {
       return [{ text: "Leave the second stool out. Return to duty.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];

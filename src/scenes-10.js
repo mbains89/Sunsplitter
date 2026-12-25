@@ -122,19 +122,19 @@ ${{
       remember("Ordered a hard intercept of the agri-annex to preserve the water reserve.");
     },
     text: () => {
-      let t = `The water stays in the tanks. The closing rate stays at eleven meters a second.`;
+      let t = `The water stays in the tanks, and you come in at eleven meters a second.`;
       if (isAlive("mira")) {
-        t += `\n\n"A hard catch puts fourteen millibars a second across that collar," Mira says. "The seals hold. I can't give you a number for anything soft inside, and I'm not allowed to dress that up."`;
+        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. There ought to be a number for anything soft on the other side of them. I've looked, and nobody wrote one down."`;
       }
       if (isAlive("amara")) {
-        t += `\n\n"You're saving water by shaking a greenhouse," Amara says, quietly, so it lands. "Say that back to yourself once before you give the order."`;
+        t += `\n\n"It's a greenhouse, love," says Amara. She doesn't raise her voice. "You're going to catch a greenhouse by running into it. I only want you to have heard somebody say so."`;
       }
       if (isAlive("elias")) {
-        t += `\n\n"Fast is fast," Elias says. "Line launches in ten."`;
+        t += `\n\n"Quick is quick," says Elias. "The line goes in ten minutes."`;
       } else {
-        t += `\n\nThe order stands. Line launches in ten.`;
+        t += `\n\nThe order stands. The line goes in ten minutes.`;
       }
-      t += `\n\nThe catch still needs a hand on the line.`;
+      t += `\n\nSomebody still has to go out on the end of it.`;
       return t;
     },
     get choices() { return tetherRiders(); }

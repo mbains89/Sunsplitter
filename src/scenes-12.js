@@ -45,30 +45,30 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `You tell them in the mess, plainly, with Tomas standing where everyone can see him. A third of the vault, eaten to stay alive. His list of names goes on the board next to the ration ceiling.`;
+      let t = `You tell them in the mess, with Tomas standing where they can all see him. He was starving, and he ate a third of the seed vault, and he wrote down every one. You put his list up on the board, next to the rations.`;
       if (state.flags.trays_dead) {
-        t += `\n\nThe silence after has teeth in it. A third eaten in the dark, and the rest dead at the dock — the room does the sum its own way.`;
+        t += `\n\nNobody says anything. They've all seen what came out over the sill of that hatch. A third of it he ate, and the rest of it is mud, and you can watch people adding the two together.`;
         if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"Vault's dead," Elias says. "He was inside it." Facts, laid side by side.`;
+          t += `\n\n"So that's the whole vault," says Elias. "And he was in there with it." He doesn't mean anything by it. They're the two things that he knows.`;
         }
         if (isAlive("mira") && !state.flags.tether_hand_mira) {
-          t += `\n\n"Pressure shock killed the trays," Mira says. "Fourteen millibars a second at the collar — exactly what I called before the order. The eating is a separate line item." She says it to the room. The room hears what it wants.`;
+          t += `\n\n"He didn't kill the trays," says Mira. "That was fourteen millibars a second, at the collar. I gave you the number before we did it. What he ate goes on a different line." She says it to the whole room. Nobody is looking at her.`;
         }
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"It was two things," Sela says, quietly, to no one. "They will tell it as one."`;
+          t += `\n\n"It was two things," says Sela. Nobody has asked her. "They will remember it as one."`;
         }
-        t += `\n\nTomas takes it standing. When he finally speaks, it's one word, to you, and it's your rank.`;
+        t += `\n\nTomas stands there until they've finished looking. Then he says one word to you. It's "Commander."`;
       } else {
         if (isAlive("amara")) {
-          t += `\n\nAmara breaks the silence first. "A third gone and two-thirds green in the racks. I've balanced worse books than that, and with less honest arithmetic."`;
+          t += `\n\nAmara gets in first. "A third of it's gone, and two-thirds of it's green," she says. "I've had worse than that off people who'd nothing to be sorry for."`;
         }
         if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"He's alive. The list is short one column." Elias nods once at the board. "Noted."`;
+          t += `\n\n"He's alive," says Elias. "We're a column short." He nods at the board, once, and that's him finished with it.`;
         }
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"He ate the seeds so that a man could carry the rest home," Sela says. "I believe the vault would approve of the trade. It cannot say so. I am saying it for it."`;
+          t += `\n\n"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I think that the seeds would have agreed to it. They cannot say so. I am saying it for them."`;
         }
-        t += `\n\nTomas watches the room not turn on him, and something in his shoulders lets go a centimeter. He uses your name when he thanks you, quietly, once.`;
+        t += `\n\nTomas had got himself ready for something else. You can see him not knowing what to do with it. He thanks you afterward, by the sink, and he calls you by your name.`;
       }
       return t;
     },
@@ -107,7 +107,7 @@ registerScenes({
   act2_spine_next: {
     image: "images/corridor.jpg",
     onEnter: () => { if (secretComesDue()) return "dark_named"; }, // SUN-CREW-SECRET-01: nobody asked in time
-    text: () => `${isAlive("tomas") ? "The annex is secured. Tomas is aboard. The ship has one more green thing and one more mouth.\n\n" : ""}The boards keep working. So do you.`,
+    text: () => `${isAlive("tomas") ? "Somebody has found Tomas a berth, and a cup, and a pair of boots that nearly match.\n\n" : ""}It's the middle of a shift. There's a list of things to mend, and nobody has crossed anything off it yet.`,
     get choices() {
       const opts = [ { text: "Back to the work.", next: "act3_reckoning_pattern" } ];
       // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): Lena and Tomas on Rourke, once ("ration it").

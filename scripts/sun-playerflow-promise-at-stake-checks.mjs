@@ -17,8 +17,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LINES = {
   amara: { scene: "crisis", marker: "Both books are open at this page" },
   sela: { scene: "crisis", marker: "has found its nearest shape" },
-  tomas_annex: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "the annex sum again" },
-  tomas_throat: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "I said I'd hold the vault to that" }
+  tomas_annex: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "It's the annex again" },
+  tomas_throat: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "I said that I'd hold the vault to it" }
 };
 const failures = [];
 const expect = (ok, message) => { if (!ok) failures.push(message); };

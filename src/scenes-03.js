@@ -146,13 +146,13 @@ registerScenes({
   lena_dying: {
     get text() {
       if (!isAlive("lena")) return `Medical is empty. The conversation you meant to have has nowhere to go.`;
-      return `You stay.\n\nLena sits on the edge of the observation blister${state.flags.power === "cut" ? ". The printed photograph is still taped over the dead panel, and she is watching the strip of real stars beside it." : ", looking at the drifting stars."} For the first time since the launch she looks younger and older at the same time.\n\n"I already used the last of the heavy stabilizers on Rourke. Nothing I'd sign out to myself will change the timeline. I can work until I can't. That's the only useful version of this."\n\nHer hand is close to yours. The ship is quiet around you.`;
+      return `You stay.\n\nLena sits down on the edge of the observation blister. It isn't meant to be sat on. ${state.flags.power === "cut" ? "The printed photograph is still taped over the dead panel, and she looks at the strip of real stars beside it." : "The stars go by behind her, not very fast."}\n\n"This is where I tell the family that they can ask me anything," she says. "Go on, then."\n\nYou ask her whether there's something that she could take for it.\n\n"There was," says Lena. "I used the last of the heavy stabilizers on Rourke. I'd do it again, so we needn't have that conversation." She holds both of her hands out in front of her, flat, and looks at them. They're quite steady. "I can work until these go. You'll hear it from me when they do. You won't have to watch me and wonder."\n\nShe puts one of them down on the rail, next to yours.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       const opts = [
-        { text: "Promise her the work will matter. Then go deal with the crew.", flag: { said_months: "matter" }, next: "prom_make_lena", effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
-        { text: "Ask her whether the vault should outrank her own remaining time.", flag: { said_months: "outrank" }, next: "prom_make_lena", effects: { cohesion: -2 }, lean: { future: 2 } }
+        { text: "Promise her the work will matter. Then go deal with the crew.", flag: { said_months: "matter" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"It had better," says Lena. "I'm not doing it for the food."` }], effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
+        { text: "Ask her whether the vault should outrank her own remaining time.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"I'd be a poor sort of doctor if I said no," says Lena. "And I'm not going to say yes. You'll have to be the one who says it. I'm sorry about that."` }], effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
         opts.unshift({ text: "Take her hand. Stay longer than duty requires.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
