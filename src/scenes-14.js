@@ -77,6 +77,7 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
       }
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.act3_reckoning_cut(); // SUN-SECOND-TELLING-02
       let t = `The cut is a one-way decision made of six hours of torch work. Buckled spine doesn't reseal; what opens stays open. `;
       if (isAlive("elias")) {
         t += state.flags.elias_power === "limited"

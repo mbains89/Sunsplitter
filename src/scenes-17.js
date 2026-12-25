@@ -53,6 +53,7 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       if (!isAlive("vess")) return "act3_spine_next";
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.vess_offer(); // SUN-SECOND-TELLING-02
       let t = `Vess finds you in the observation blister before the first full watch is over. The suit is off; the underlayer is clean enough to show she cared about the first impression. She stands too close or too far — the distance is wrong in both directions.${{
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
         stripped: ` There is still a coil of good wire over her shoulder. She has forgotten it's there.`

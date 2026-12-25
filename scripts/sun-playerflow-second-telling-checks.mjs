@@ -16,7 +16,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   // The late arrivals who are aboard when a scene is reached.
   const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
-    act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"] };
+    act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
+    act3_lethal_lena_clock: ["tomas", "jiro"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"] };
   const ids = Object.keys(TOLD_AGAIN);
   const read = (id, telling, set) => {
     resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
@@ -25,7 +26,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     set && set(); state.flags.telling = telling;
     const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text;
   };
-  const r = { ids, plain: {}, dead: [], orders: [], runs: [], kept: null, back: null };
+  const r = { ids, plain: {}, dead: [], orders: [], runs: [], lamp: [], kept: null, back: null };
   for (const id of ids) {
     r.plain[id] = [read(id, "a"), read(id, "b")];
     for (const who of WHO) {
@@ -37,13 +38,17 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const [flag, values] of Object.entries({ rourke: ["stayed", "stopped", "tried"], elias_power: ["high", "limited"], lena_authority: [true, false], vault_priority: ["living", "future"],
       leadership: ["together", "hard", "watch"], priority: ["ration"], hydro: ["full", "minimal", "rebuild"], power: ["cut", "burn", "risk"], coolant: ["loop", "medical", "split"], stores: ["seize", "ignore", "vote"],
       planet: ["committed", "deferred"], crisis: ["cut", "self"], signal: ["chase", "ignore", "study"], vault_sacrifice: ["living", "future", "split"], embryo_ceiling: ["lowered"], margin_spent_extra: [true],
-      tether_rushed: [true], water_vented: [true], trays_dead: [true], ship_memory: ["proper_seal", "open_wound", "jury_rig"] })) {
+      tether_rushed: [true], water_vented: [true], trays_dead: [true], ship_memory: ["proper_seal", "open_wound", "jury_rig"], ring: ["fault", "named", "carried"], tether_hand_elias: [true], tether_hand_mira: [true], tether_hand_sela: [true],
+      burn_unverified: [true], lena_regen: [true], tug_tree: ["bay"], dawn_end: ["hand", "stripped", "relieved"], dawn_door: ["left", "measured", "carried", "waited"], position_certain: [true] })) {
       for (const v of values) {
         const [a, b] = ["a", "b"].map(t => read(id, t, () => { state.flags[flag] = v; }) !== read(id, t));
         if (a !== b) r.orders.push([id, flag + "=" + v, a, b]);
       }
     }
   }
+  // The lamp in medbay is a different scene when Lena has kept company with the Commander.
+  for (const [how, set] of [["shared", () => { state.romance.lena = true; }], ["held", () => mark("lena", "held_only")], ["asked first", () => mark("lena", "declined")]])
+    r.lamp.push([how, ...["a", "b"].map(t => read("lamp_on", t, set))]);
   resetRunState(); localStorage.clear();
   for (let i = 0; i < 4; i++) { beginFreshCampaign({ persist: true }); r.runs.push(state.flags.telling); }
   const raw = JSON.parse(JSON.stringify(snapshotState())); resetRunState(); r.kept = importSaveText(JSON.stringify(raw)) && resumeGame() && state.flags.telling;
@@ -53,7 +58,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`));
 
-assert.equal(out.ids.length, 22);
+assert.equal(out.ids.length, 30);
 assert.deepEqual(out.runs, ["a", "b", "a", "b"], "the telling alternates");
 assert.equal(out.kept, "b", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
@@ -67,11 +72,19 @@ for (const [id, [a, b]] of Object.entries(out.plain)) {
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
 }
 
+for (const [how, a, b] of out.lamp) {
+  const first = new Set(sentences(a));
+  assert.deepEqual(sentences(b).filter(s => first.has(s)), [], `lamp_on, ${how}: the two tellings share a sentence`);
+  assert.ok(a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
+}
+
 const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 for (const [id, who, a, b] of out.dead) {
   const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b`);
   // Vess is who the hatch opens on; vault_reveal and past_leak only open on a living Mira and Elias.
-  if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro")) continue;
+  if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro") ||
+    (["act2_tether_manifest", "act2_tether_dock"].includes(id) && who === "tomas") || (id === "act3_reckoning_cut" && who === "jiro") ||
+    (id === "vess_offer" && who === "vess") || (id === "names_up" && ["sela", "vess"].includes(who)) || (id === "lamp_on" && ["lena", "elias"].includes(who))) continue; // neither is reached without them
   if (name.test(b) && !name.test(a)) assert.fail(`${id}: ${who} is dead, and only the second telling names them`);
   assert.ok(!speaks.test(b), `${id}: ${who} is dead and is still in it`);
 }
@@ -79,6 +92,8 @@ assert.deepEqual(out.orders.filter(([, , first]) => first), [], "an order is ans
 
 const FIGURES = {
   status: [/sixty-two/, /five/i], seal_or_food: [/ten days/, /months/], act2_tether_sighting: [/four kilometers/i, /nine hours/i, /eleven hundred liters/i],
+  act2_tether_manifest: [/a third/i, /Hokkaidō/], lamp_on: [/two in the morning/i], act2_tether_dock: [/eight minutes/, /count the trays/i],
+  act3_reckoning_cut: [/six hours/i, /nineteen days/, /every four hours/], act3_vault_face: [/E-6103/, /Noor/i, /one hundred forty thousand and six/i], act3_lethal_lena_clock: [/ten/, /sterile packs/],
   act3_reckoning_pattern: [/nineteen days/i, /every six hours/i, /four/i], act3_reckoning_heading: [/forty minutes/i], act3_reckoning_briefing: [/one hundred (and )?eighty-one/i, /one hundred (and )?eighty-four/i, /forty kilometers/i],
   act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i]
 };
