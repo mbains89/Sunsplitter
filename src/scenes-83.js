@@ -129,9 +129,9 @@ He is still holding the plate. You can see from here that there's too much on it
 
 "Hers," he says. "The ledger. It was in the growing bay. I was clearing the bay."
 
-He has found his page. ${state.flags.plate === "let" ? `You remember her ruling the lines for it.` : `You didn't know that he had one.`}
+He has found his page. ${state.flags.plate === "let" ? `You remember her ruling the lines for it. She has gone back since then and filled in the days before.` : `You didn't know that he had one.`}
 
-It isn't a list of what he owes. It has the date down one side, every day since launch. Next to each date is a weight, to the gram, and it's what he put back in the pot. Under it is what she hid on his plate the same night. The second number is always a little bigger than the first.
+It isn't a list of what he owes. It has the date down one side, every day since he started. Next to each date is a weight, to the gram, and it's what he put back in the pot. Under it is what she hid on his plate the same night. The second number is always a little bigger than the first.
 
 The last line has only the first number.
 
@@ -158,7 +158,7 @@ You wait.
 
 Tonight Amara has followed him. You find them in the corridor outside stores. He has his back against a door, because it's the only way he'll stand, and she's in front of him with a second plate.
 
-"You think I don't know why," says Amara. "The intercom was open, Elias. It was open the whole time. I was behind that wall with Sela's head in my lap, and I heard you. 'Vent it. Now.' You've a very clear voice."
+"You think I don't know why," says Amara. "The intercom was open, Elias. It was open the whole time. I was behind that wall with Sela's head in my lap, and I heard you. 'Vent it.' You've a very clear voice."
 
 "Yes," says Elias.
 
@@ -170,7 +170,7 @@ Tonight Amara has followed him. You find them in the corridor outside stores. He
 
 "Then I don't know what you want me to say."
 
-"I want you to eat your dinner!" says Amara. It goes all the way down the corridor and comes back. She looks as surprised as he does. "I've been putting it under the beans," she says, "every night, since the night you said it. I'm not a saint. I'm raging with you. It's that I can't stop."`,
+"I want you to eat your dinner!" says Amara. It goes all the way down the corridor and comes back. She looks as surprised as he does. "I've put it under the beans every night," she says. "The night you said it, I'd put it there already, and I went and did it again the night after. I'm not a saint. I'm raging with you. It's that I can't stop."`,
     choices: [
       { text: "\"There are two seats at the end of the table. Go and sit in them.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { plate_end: "eaten" }, affinity: { elias: 2, amara: 2 },
         reply: [{ who: "elias", text: `Elias sits down. He sits the way other people stand on a ledge. He eats all of it, and then he says, "It was very clear thinking, with the cup."` }, { who: "amara", text: `"I was proud of the cup," says Amara. She doesn't look at him. She passes him the salt.` }] },

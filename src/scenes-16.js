@@ -181,7 +181,7 @@ registerScenes({
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split"; },
     text: () => {
-      if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01, SUN-RESCUE-TROUBLE-01
+      if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
       return LATE_RETURNS[act3SpineSpent() % LATE_RETURNS.length];
     },
