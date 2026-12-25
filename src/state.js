@@ -174,6 +174,8 @@ function eventHandoff(id) {
 //   SUN-MORE-PLACES-02, src/scenes-95.js: hive ("aboard" | "honey" | "told" | "passed"), hive_told ("dead" | "going" | "quiet"), diner ("pie" |
 //   "tab" | "beans" | "passed"), diner_end ("closed" | "open" | "truth"). src/scenes-96.js: probe ("company" | "names" | "battery" |
 //   "stripped" | "passed"), mirror ("lit" | "hull" | "home" | "cut").
+//   SUN-PLACES-BACK-01, src/scenes-100.js: place_back (the place that comes back late in the run, a key of PLACES_BACK) and place_did
+//   ("first" | "second").
 // SUN-RESCUE-TROUBLE-01 (L-067), src/scenes-69.js: annex_trouble ("lamps" | "drums" | "refuse") and blister_trouble ("quiet" |
 //   "live" | "page"), drawn with the event order and absent in an older save; annex_was and blister_was (last run's, so the
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,

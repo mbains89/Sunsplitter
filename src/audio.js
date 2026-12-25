@@ -40,7 +40,8 @@ const SOUND_SCENE_BEDS = {
     circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
     turn_cost
-    roll_two roll_three dream_two tooth_one tooth_two`,
+    roll_two roll_three dream_two tooth_one tooth_two
+    place_back`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
     records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
