@@ -51,6 +51,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const w of ALL) if (!(ALL.indexOf(w) < 5 && !(o.dead || []).includes(w)) && text.includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
       list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  // SUN-LOCKER-CUT-01: a locker that was cut open never quotes what the torch burned, in its answers, its ending or on the shelf
+  for (const holds of LOCKER_HOLDS) { start("hum", { flags: { locker_holds: holds, locker: "cut" } });
+    for (const c of scenes.locker_open.choices) { Object.assign(state.flags, c.flag); const all = [c.text, ...c.reply, lockerEndingLine(), ...keepsakesOf(state.flags).map(id => KEEPSAKE_WORDS[id])].join(" ");
+      if (/Tuesday|day of the week|not tell anybody|ends SORRY|The number|parcel|CONFECTIONERY, 11/i.test(all)) errors.push("a cut locker says: " + all); if (!lockerEndingLine()) errors.push("no ending for a cut " + state.flags.locker_end); } }
   // 4. the draw
   const drawn = {}, PLAYER_KEYS = Object.keys(CHESS_PLAYERS); let was = null, game = null, partner = null; localStorage.clear(); resetRunState();
   for (let i = 0; i < 160; i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
