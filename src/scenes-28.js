@@ -5,6 +5,7 @@ registerScenes({
 
   sun_payoff: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.sun_payoff(); // SUN-SECOND-TELLING-03
       // SUN-FLAT-SCREENS-01: what the marks are used for, and who has brought the paint. Same three answers.
       let t = ``;
       if (isAlive("sela")) {

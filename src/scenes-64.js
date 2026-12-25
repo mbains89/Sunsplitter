@@ -198,6 +198,10 @@ function drawSecret() {
     if (who) state.flags.secret = who;
     return;
   }
+  if (SECRET_HOLDERS.includes(state.flags.again) && isAlive(state.flags.again)) { // SUN-SAME-SHIP-01
+    state.flags.secret = state.flags.again;
+    return;
+  }
   const living = SECRET_HOLDERS.filter(isAlive);
   const fresh = living.filter(who => who !== state.flags.secret_was);
   const pool = fresh.length ? fresh : living;

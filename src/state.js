@@ -234,6 +234,8 @@ function eventHandoff(id) {
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
 //   time_pass and the endings.
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
+// SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
+//   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
 // SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess"; this run's small game, absent in an older save) and aside_was (last run's).
 //   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
 //   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
@@ -1282,7 +1284,8 @@ function whatRemainsFacts() {
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
-  const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`, whatRemainsTermsFact()].filter(Boolean).join(" ");
+  const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
+    state.flags.again && "You flew the same ship as the run before.", whatRemainsTermsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
