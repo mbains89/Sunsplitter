@@ -22,7 +22,7 @@ function exerciseJiroVoice(fixtures, mode) {
   const phrase = " even without Jiro's full voice";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
-  const html = () => document.getElementById("story").innerHTML;
+  const html = () => document.getElementById("story").innerHTML.replace(/<p class="choice-reply">[^]*?<[/]p>/g, ""); // a reply opens a screen once and is never saved (L-057)
   const display = id => { document.getElementById("choices").children = []; showScene(id); };
   const click = label => {
     const button = gameplayChoiceButtons().find(b => b.innerHTML.includes(label));
