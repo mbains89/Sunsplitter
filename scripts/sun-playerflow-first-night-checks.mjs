@@ -24,7 +24,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // A.
   const seen = {}; let looks = 0, atRun = [];
-  for (let player = 1; player <= 8; player++) {
+  for (let player = 1; player <= 12; player++) { // enough of them that every clue is met by somebody
     localStorage.clear(); shipMemoryForget(); resetRunState();
     let run = 0;
     while (run++ < 6) {
@@ -131,4 +131,4 @@ assert.ok(existsSync(resolve(ROOT, out.image)), "the picture is in the tree");
 // The breach only: nothing here settles the cascade, the berths or the Commander's boarding (ROADMAP §2).
 for (const line of out.words) assert.doesNotMatch(line, /cascade|manifest|selection|projection|Commander/i);
 assert.doesNotMatch(readFileSync(resolve(ROOT, "src/first-night.js"), "utf8"), /Math\s*\.\s*random|shipMemory\w*\(/);
-console.log(`PASS sun-playerflow-first-night (10 clues, ${out.looks} looked at in play; 8 players could show the answer after runs ${out.atRun.join(", ")})`);
+console.log(`PASS sun-playerflow-first-night (10 clues, ${out.looks} looked at in play; ${out.atRun.length} players could show the answer after runs ${out.atRun.join(", ")})`);
