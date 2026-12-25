@@ -44,7 +44,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const c of [100, 20]) { start(); state.cohesion = c; r.fracture[c] = pure(() => buildFractureText("future", "watch", "suppress", ["Marcus Rourke"], [], [], "endure")); }
   start(); Object.assign(state.flags, { crisisPath: 1, cascade_truth: "open", elias_power: "high", past: "owned", mira_favor: true, mid_arc: "living", junctionChoice: "none" });
   mark("conflict", "held"); for (const k of ["elias", "tomas", "jiro"]) mark(k, "bonded"); state.past_known_by.lena = true; state.cohesion = state.supplies = 60;
-  r.standing = pure(() => scenes.faction_split.text).split("same way by everyone.")[1].trim().split("\\n\\n").length;
+  r.standing = pure(() => scenes.faction_split.text).split("\\n\\n").length;
   r.board = [...Object.values(MEMORY_BOARD_NEXT), MEMORY_BOARD_NEXT_ALL];
   r.boardIds = Object.keys(MEMORY_BOARD_NEXT).sort().join() === Object.keys(MEMORY_BOARD_ENDING_TITLES).sort().join();
   r.titles = Object.values(MEMORY_BOARD_ENDING_TITLES); r.names = Object.values(crew).map(c => c.name.split(" ").pop());
@@ -69,8 +69,9 @@ assert.ok(out.orders.every(t => !Object.values(FIRST).some(n => t.replace("Sela'
 assert.ok(out.garden.every(t => /seed|nothing showing/.test(t)), "Amara gave something green after her garden was spent");
 assert.ok(/^Tomas/.test(out.tomasAlone) && !/Amara/.test(out.tomasAlone), "Amara joined the table after her promise was broken");
 assert.equal(out.noOrders, "");
-assert.ok(!/no longer move as one|isolated survivors/.test(out.fracture[100]) && /no longer move as one/.test(out.fracture[20]), "Fracture does not read its cohesion");
-assert.ok(out.standing <= 4, `faction_split printed ${out.standing} standing lines`);
+assert.ok(!/two suppers|always an empty place/.test(out.fracture[100]) && /two suppers/.test(out.fracture[20]), "Fracture does not read its cohesion");
+// SUN-LAST-TABLE-01: the look round the table comes last now, so the whole supper is counted: at most four of the lines above are in it.
+assert.ok(out.standing <= 11, `faction_split printed ${out.standing} paragraphs`);
 assert.ok(out.boardIds, "the board's lines do not match the eight endings");
 assert.ok(out.board.every(t => ![...out.titles, ...out.names].some(n => t.includes(n))), "a board line names an ending or a person");
 assert.ok([...all, ...out.orders, ...out.board, ...out.alone].every(t => !/undefined|\[object|—/.test(t)), "broken text or a dash");

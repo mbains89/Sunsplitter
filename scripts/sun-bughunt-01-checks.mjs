@@ -63,7 +63,8 @@ assert.match(walk, /house key/);
 
 const prose = readEngineSource(ROOT);
 assert.equal(prose.includes("But the habitation ring is warmer."), false, "BH-02 Living Ship ending must not call the cylinder a habitation ring");
-assert.match(prose, /But the habitation decks are warmer\./);
+// SUN-ENDING-SHAPE-01: the ending says who is warm, and names no part of the ship at all
+assert.match(prose, /It's warm\. You notice it when you come off watch\./);
 assert.match(prose, /visibleLivingCrewCount\(\)/);
 const boarding = readFileSync(resolve(ROOT, "src/scenes-17.js"), "utf8");
 assert.equal(boarding.includes("whole ring complain"), false, "BH-03 Vess boarding must not call the cylinder a ring");
