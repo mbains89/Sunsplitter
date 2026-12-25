@@ -238,7 +238,7 @@ function smallAnswersText(sceneId, raw, resumed) {
   const line = flags.said_now && smallLine(flags.said_now);
   if (!line || raw === ABSENT_CAST_TEXT) return raw;
   const paragraphs = String(raw).trimEnd().split("\n\n");
-  if (sceneId === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN].includes(paragraphs[0])) return [line.text, ...paragraphs.slice(1)].join("\n\n");
+  if (sceneId === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN, ...SPINE_RETURNS_THIRD].includes(paragraphs[0])) return [line.text, ...paragraphs.slice(1)].join("\n\n");
   const place = SMALL_ANSWERS[flags.said_now].place;
   if (!place) return [line.text, ...paragraphs].join("\n\n");
   let at = place === "end" ? paragraphs.length : paragraphs.length - 1;

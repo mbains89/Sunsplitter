@@ -312,23 +312,30 @@ assert.ok(sweep.returns > 0, "seeded play never returned to the hub");
 // SUN-SPINE-LINES-01: a run told the second way walks the same corridor in other words, under the same rules.
 const again = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.flags.vault_sacrifice = "living";
+  const tell = telling => { state.flags.telling = telling === "third" ? "b" : telling; state.flags.round = telling === "third" ? "3" : "1"; };
   const visits = telling => {
-    state.flags.telling = telling; for (const key of SPENT) delete state.flags[key];
+    tell(telling); for (const key of SPENT) delete state.flags[key];
     return SPENT.map(key => { const now = scenes.act3_spine_next.text(); state.flags[key] = true; return now; });
   };
-  const late = telling => { state.flags.telling = telling; state.flags.spine_late = "open"; for (const key of SPENT) delete state.flags[key];
+  const late = telling => { tell(telling); state.flags.spine_late = "open"; for (const key of SPENT) delete state.flags[key];
     return SPENT.slice(0, 6).map(key => { const now = scenes.spine_late.text(); state.flags[key] = true; return now; }); };
-  const lone = () => { state.recovered = {}; return visits("b")[0]; };
-  return { lists: [SPINE_RETURNS, SPINE_RETURNS_AGAIN, LATE_RETURNS, LATE_RETURNS_AGAIN], visits: ["a", "b"].map(visits), late: ["a", "b"].map(late), lone: lone() };
+  const lone = telling => { state.recovered = {}; return visits(telling)[0]; };
+  const opening = telling => { tell(telling); delete state.flags.spine_late; return scenes.spine_late.text(); };
+  return { lists: [SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD, LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD], visits: ["a", "b", "third"].map(visits), late: ["a", "b", "third"].map(late),
+    opening: ["a", "b", "third"].map(t => [opening(t)]), lone: ["b", "third"].map(t => { state.recovered = { tomas: true, jiro: true, vess: true }; tell(t); return lone(t); }) };
 })())`.replaceAll("SPENT", '["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix"]')));
-const [usual, second, late, lateSecond] = again.lists;
-assert.equal(second.length, usual.length); assert.equal(lateSecond.length, late.length);
-assert.equal(new Set(again.lists.flat()).size, usual.length * 2 + late.length * 2, "a corridor line is used twice");
-for (const line of [...second, ...lateSecond]) for (const name of CREW_NAMES) assert.ok(!line.includes(name), `a return line must name no one (${name}): ${line}`);
+const [usual, second, third, late, lateSecond, lateThird] = again.lists;
+for (const list of [second, third]) assert.equal(list.length, usual.length);
+for (const list of [lateSecond, lateThird]) assert.equal(list.length, late.length);
+assert.equal(new Set(again.lists.flat()).size, usual.length * 3 + late.length * 3, "a corridor line is used twice");
+for (const line of [...second, ...third, ...lateSecond, ...lateThird]) for (const name of CREW_NAMES) assert.ok(!line.includes(name), `a return line must name no one (${name}): ${line}`);
 const said = text => text.split(/(?<=[.!?])\s+/);
-for (const [a, b] of [again.visits, again.late]) assert.deepEqual(b.flatMap(said).filter(line => a.flatMap(said).includes(line)), [], "the two walks share a line");
-for (const name of ["Tomas", "Jiro", "Vess"]) assert.ok(!again.lone.includes(name));
-assert.ok(!again.lone.includes("Two men"), "nobody is back yet");
+for (const walks of [again.visits, again.late, again.opening]) for (const [a, b] of [[0, 1], [0, 2], [1, 2]])
+  assert.deepEqual(walks[b].flatMap(said).filter(line => walks[a].flatMap(said).includes(line)), [], "two of the walks share a line");
+for (const lone of again.lone) {
+  for (const name of ["Tomas", "Jiro", "Vess"]) assert.ok(!lone.includes(name));
+  assert.ok(!lone.includes("Two men"), "nobody is back yet");
+}
 
 console.log(`PASS sun-playerflow-hub-return: paragraph on first visit, return line after, allusion kept; ` +
   `choices equal less spent offers; pre-hub keys stay first; text pure; ` +

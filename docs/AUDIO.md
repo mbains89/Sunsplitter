@@ -53,7 +53,7 @@ A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCEN
 
 `SOUND_TOUCHES` pairs a few words of story text with one short sound: a knock, a radio clicking on, the drive winding down. The sound waits until those words are on the screen and there has been time to read as far as them. It plays once, not on a resume, and one at a time. Words that a run does not print make no sound, and the words may be in a reply.
 
-If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them. A scene told two ways (`src/second-telling.js`) needs a row for each telling that names a sound.
+If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them. A scene told two or three ways (`src/second-telling.js`, `src/third-telling.js`) needs a row for each telling that names a sound.
 
 ## Rules
 
