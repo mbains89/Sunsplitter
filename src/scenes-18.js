@@ -16,7 +16,7 @@ registerScenes({
 
 "There's one long-range window left on this bus before the high-gain goes for good. I want it. One burst, at the Dawnbreak debris field, or at Earth, if the geometry's still there. After that the lane's closed. I've got six years of logs, and I'm the only one who's read them. I'd like there to be two."
 
-That burst would be the last time this ship speaks outward.`;
+That burst would be the last that anybody so far away ever hears from this ship.`;
       if (isAlive("mira")) {
         t += `\n\nMira, if she is listening on the secondary, does not interrupt. The board already shows the window count.`;
       }

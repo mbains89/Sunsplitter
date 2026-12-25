@@ -139,6 +139,7 @@ registerScenes({
 
       // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
       for (const who of activeOriginals) t += closeMorningLine(who, joinNames(activeOriginals.filter(k => k !== who))) + `\n\n`;
+      if (closeRecordLine()) t += closeRecordLine() + `\n\n`;
       if (closeDeclinedLine()) t += closeDeclinedLine() + `\n\n`;
       if (state.romance.vess && isAlive("vess")) {
         t += closeVessLine() + `\n\n`;

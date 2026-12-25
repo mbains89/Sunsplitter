@@ -15,7 +15,7 @@ registerScenes({
     choices: [
       { text: "Delay the vent and claim it publicly. Stay.", next: "pursuit_amara_sex", effects: { supplies: -4, integrity: -2, cohesion: -3 }, lean: { living: 3 }, affinity: { amara: 12, elias: -4, jiro: -3 }, trust: { amara: 6 }, flag: { pursuit_amara_cost: "vent_delay", amara_vent_delayed: true } },
       { text: "Negotiate: delay half a cycle, still claim it, still stay.", next: "pursuit_amara_sex", effects: { supplies: -2, cohesion: -1 }, lean: { living: 1 }, affinity: { amara: 8 }, flag: { pursuit_amara_cost: "half" } },
-      { text: "Refuse. Let the compartment vent. You will not stack a public Living cost and a second claim the same night.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
+      { text: "Refuse. Let the compartment vent. You won't have the garden pay for your evening.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
         reply: [{ who: "amara", text: `"That's fair," says Amara. She does up her collar, and lets the compartment go, and stands there listening to it. "Somebody ought to say good night to the lettuce," she says. "You can stay for that."` }] }
     ],
     onEnter: () => { if (!isAlive("amara")) return "pursuit_window"; },

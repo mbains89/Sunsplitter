@@ -13,7 +13,7 @@
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: the partner is the cast of both moments; anyone else is read from isAlive.
 // CANON: no private hour is shown, changed or added here. A promise broken to a partner is answered in the late moment.
-// IMAGE: REUSE lena.jpg, offshift_lena.jpg, mira.jpg, quiet_mira.jpg, hydroponics.jpg, amara.jpg, sela.jpg, quiet_sela.jpg, vess_signal.jpg, vess.jpg.
+// IMAGE: REUSE lena.jpg, offshift_lena.jpg, mira.jpg, quiet_mira.jpg, hydroponics.jpg, amara.jpg, sela.jpg, quiet_sela.jpg, corridor_pressure_4.jpg, vess.jpg.
 //   Wanted: a floor plan drawn on a seed packet and pinned to a rack; Vess on the far side of a hatch window, with her
 //   back to it and a headset on.
 // ═════════════════════════════════════════════════════════════════
@@ -124,12 +124,32 @@ function closeTonight() {
   const who = state.flags.evening_with;
   return state.flags.evening && CLOSE_PARTNERS.includes(who) && state.romance[who] && !state.pursuit[who] && isAlive(who) ? who : null;
 }
-function closeSecond() { return !!closeTonight() && closeOthers(closeTonight()).filter(who => who !== "vess").length === 1; }
+function closeSecond() { return !!closeTonight() && [1, 2].includes(closeOthers(closeTonight()).filter(who => who !== "vess").length) || !!closeRecordLine(); }
 function closeLaterLines() {
-  const tonight = closeTonight();
-  if (!tonight) return [];
+  const tonight = closeTonight(), record = closeRecordLine();
+  if (!tonight) return record && state.flags.evening ? [record] : [];
   const before = closeOthers(tonight).filter(who => who !== "vess" && !closeCold(who)).slice(0, 2);
+  if (before.length === 2) return [closeMorningLine(tonight, ""), closePairLine(...before)];
   return [closeMorningLine(tonight, ""), ...before.map(who => closeMorningLine(who, crew[tonight].first))];
+}
+// With a third partner, the two who were there before her have found each other.
+function closePairLine(a, b) {
+  return `${crew[a].first} and ${crew[b].first} are at the same end of the table. They're talking about you, and they don't stop when you come in.\n\n${{
+    lena: `"Grinds their teeth," says Lena. "All night. I've put it in the file."`,
+    mira: `"They count in their sleep," says Mira. "They skip fourteen."`,
+    amara: `"Feet like two fish," says Amara. "I've said it to their face."`
+  }[a]}\n\n${{
+    mira: `"I have a figure for that," says Mira, and she gives it.`,
+    amara: `"Isn't it terrible," says Amara. She's having a lovely time.`,
+    sela: `"I had thought that it was only with me," says Sela.`
+  }[b]}\n\nThen they both look at you, and they move up, so that there's somewhere to sit.`;
+}
+// Mira's price for a second night (pursuit_mira) was the recording, on the board, for everybody. Somebody has to have played it.
+function closeRecordLine() {
+  const f = state.flags;
+  if (f.pursuit_mira_cost !== "disclosed" || !isAlive("mira") || f.evening && f.evening_with !== "mira") return "";
+  const heard = [isAlive("elias") && `"Elias played the part about the vault, and stopped it there, and signed for where he'd stopped," she says.`, isAlive("amara") && `"Amara didn't stop."`].filter(Boolean).join(" ");
+  return `The recording is on the status board, where you said it could go. Mira has the log of who has opened it. ${heard || `"Nobody has," she says. "I've checked more often than I'd like."`}`;
 }
 function closeVessLine() {
   return state.flags.vess_intimate ? `Vess says good morning to you over the ship's channel. She's standing next to you.`
@@ -456,9 +476,9 @@ Afterward she stays where she is.
 
   // ─── Vess: eleven meters ───
   // PRE: romance.vess, Vess living | WRITES: close, close_for on entry; close_did by choice | DEATH: none
-  // IMAGE: REUSE images/vess_signal.jpg
+  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
   close_vess: {
-    image: "images/vess_signal.jpg",
+    image: "images/corridor_pressure_4.jpg",
     onEnter: () => closeEnter("vess"),
     text: () => {
       const laughed = closeOthers("vess")[0] || closeFirst("amara", "lena", "mira", "jiro", "tomas", "sela", "elias");
