@@ -18,7 +18,7 @@ const out = run(`
   const errors = [], lines = [];
   const start = ({ stats = {}, dead = [], old = false, flags = {} } = {}) => {
     cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
-    if (!old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lamp: "left" });
+    if (!old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lamp: "left", lull: "sat" });
     Object.assign(state, { integrity: 50, supplies: 50, cohesion: 50, embryos: 60 }, stats); Object.assign(state.flags, flags); for (const who of dead) kill(who, "test"); state.scene = "vess_offer";
   };
   const go = id => { showScene(id); cancelCinematic(); return state.scene; };

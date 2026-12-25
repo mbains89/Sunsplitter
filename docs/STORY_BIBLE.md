@@ -107,6 +107,7 @@ player can lose nobody but Rourke.
 - **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
 - **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
 - **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
+- **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).
   E-6104 has no name.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.

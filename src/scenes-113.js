@@ -226,7 +226,7 @@ He's looking at the paper, and not at you.
   quiet: `There isn't a door left to shut, and you're all on the same side of it. You count, once more. Then you find that you can stop.`,
   ends: {
     heard: () => `Somebody else knows how long the knocking went on for. It hasn't made it any shorter. It has made it quieter.`,
-    watch: () => `Somebody walks the doors with you at night. It's a different one each time, and they all say that they just happened to be up.`,
+    watch: (alive, split) => `Somebody walks the doors with you at night. It's a different one each time, ${split ? `and they don't talk. They count out loud, so that nobody can argue about it in the morning` : `and they all say that they just happened to be up`}.`,
     none: () => `You still walk the doors at night, and count. It comes out right. You go round again, in case.`
   }
 };

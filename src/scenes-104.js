@@ -38,6 +38,18 @@ function bareShipEndingLine() {
   }[state.flags.hull_end]].filter(Boolean).join(" ");
 }
 
+// SUN-SECOND-READING-01. faction_split: the supper after there wasn't one, or a ship that lets the sound in.
+function bareSupperLine() {
+  const { stores_end: stores, hull_end: hull } = state.flags;
+  if (stores) return toldAgain() ? `They all wipe out the bowl with a finger, and they don't look to see who's watching. It's been like that since the night there was nothing in it.\n\n`
+    : `Everybody scrapes the bowl. They've done it ever since the night that there wasn't anything in it.\n\n`;
+  if (hull && hull !== "jacket") return toldAgain() ? `Something ticks along the outside of the wall. The talk stops until it has gone by, and then it picks up in the middle of the same word.\n\n`
+    : `Now and then there's some dust against the plates outside. Every spoon in the room stops halfway, and then they all go on.\n\n`;
+  return "";
+}
+// A crew that is close: they still want two things, but they don't sit at two tables. Only on a run that draws its events.
+function closeSupper() { return eventOrderDrawn("act1") && state.cohesion >= 85 && visibleLivingCrewCount() > 4; }
+
 registerScenes({
 
   // PRE: supplies 0, in front of a corridor, two people or more | WRITES: stores_end by choice | DEATH: none

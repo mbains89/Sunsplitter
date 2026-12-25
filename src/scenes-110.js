@@ -108,11 +108,11 @@ function beforeHolder() {
 LATER_SCENES.before_late = { due: id => quietAfterCrisis(id) && !state.flags.before_end && !!beforeHolder() };
 
 // One line in the ending, and one fact in What Remains. Text only.
-function beforeEndingLine() {
+function beforeEndingLine(title) {
   const past = before();
   if (!past) return "";
   const { before_end: end, before_with: who } = state.flags;
-  return (past.ends[end] || past.ends.none)(!!who && isAlive(who));
+  return (past.ends[end] || past.ends.none)(!!who && isAlive(who), title === "Fracture"); // SUN-SECOND-READING-01: a split crew
 }
 // The Quiet Ship has none of the other lines, and it still ought to know who you were.
 function beforeQuietLine() { return before() && crisisOthers().length ? before().quiet : ""; }

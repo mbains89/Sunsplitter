@@ -97,9 +97,9 @@ registerScenes({
           text: '"I make no promises. Survival is hard math."',
           next,
           flag: { breath_word: "refused" },
-          reply: [`The refusal lands.`,
+          reply: [accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
             { who: "tomas", text: `Tomas does not argue. "Understood, Commander. The math is yours."` },
-            accusers ? `The rumor does not die. It only goes quieter.` : `Nobody is left to say it aloud. The line stays drawn anyway.`]
+            accusers ? `The rumor does not die. It only goes quieter.` : `Nobody says anything else. It's not a hard sum.`]
         }
       ];
     }

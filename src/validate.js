@@ -207,7 +207,7 @@
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
       "way_lena", "way_tomas", "way_elias", "way_mira", "cat", "cat_end", "ifme", "ifme_end",
       "close", "close_for", "close_did", "close_end", "close_told",
-      "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end"
+      "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });
     const reachable = new Set();

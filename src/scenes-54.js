@@ -189,7 +189,7 @@ registerScenes({
       let t = `The air loop steadies. The cost is already on the boards.\n\n`;
       if (state.flags.breath_word === "given" && isAlive("tomas")) t += `Tomas's public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "given") t += `The public word held. The rumor has less room to grow.\n\n`;
-      else if (state.flags.breath_word === "refused") t += `The refused word is still walking the corridors.\n\n`;
+      else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).

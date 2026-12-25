@@ -27,10 +27,12 @@ export function ventBunksChecks(runtime) {
       errors.push("unrecovered Jiro aftermath still says Three empty bunks");
     }
     const livingTwo = visibleLivingCrewCount();
-    if (two.includes(state.survivors + " still living") && state.survivors !== livingTwo) {
+    // SUN-SECOND-READING-01: said in words.
+    const says = n => numberWord(n).replace(/^./, c => c.toUpperCase()) + " of the crew " + (n === 1 ? "is" : "are") + " still alive";
+    if (two.includes(says(state.survivors)) && state.survivors !== livingTwo) {
       errors.push("aftermath living line still uses state.survivors against HUD");
     }
-    if (!two.includes(livingTwo + " still living")) {
+    if (!two.includes(says(livingTwo))) {
       errors.push("aftermath living line does not match HUD visible living count " + livingTwo);
     }
 
