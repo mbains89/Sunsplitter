@@ -152,7 +152,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.pair = [[{}, {}, "sela"], [{}, {}, "vess"], [{ request: "denied" }, {}, "sela"], [{ request: "signed" }, {}, "vess"], [{ request: "signed" }, { vess: "test" }, "sela"]].map(([flags, dead, who]) => { start({ flags, dead }); return romanceOpen(who); });
   start({ flags: { lives_draw: "poppies-eaten-half" }, romance: "mira" }); r.miraTaken = show("vess_signal") === "half_second";
   // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
-  const shown = {}; for (let n = 0; n < 300; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
+  // Sixty spellings: 300 draws missed one about one time in three, 1500 never should.
+  const shown = {}; for (let n = 0; n < 1500; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
     if (!livesDraws().includes(now)) errors.push("unknown draw " + now);
     for (const [kind, { take, of }] of Object.entries(LIVES_STORIES)) { const mine = of.filter(k => now.split("-").includes(k)), again = mine.filter(k => was.split("-").includes(k)); if (mine.length !== take || again.length > Math.max(0, 2 * take - of.length)) errors.push(kind + " draw " + now + " after " + was); } }
   r.draws = [Object.keys(shown).length, livesDraws().length];
