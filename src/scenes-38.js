@@ -26,7 +26,7 @@ Whatever you say next, it'll have been all round the ship by supper.`;
     ]
   },
   dying: {
-    get text() { return `The man on the table is Marcus Rourke. Docking crew. You barely knew him. He couldn't keep a number in his head, so there are numbers all the way up the inside of his arm, in pen. Somebody has washed round them.
+    get text() { return `The man on the table is Marcus Rourke. Docking crew. You barely knew him. He couldn't keep a number in his head, so there are numbers all the way up the inside of one arm, in pen, under the blood.
 
 ${isAlive("lena") ? `Lena doesn't look up. "Chest full of shrapnel, from the ring," she says. "If I open him, he dies. If I don't, he dies slower. I've used the last of the stabilizers."` : ""}
 
