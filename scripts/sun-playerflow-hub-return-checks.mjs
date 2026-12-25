@@ -45,7 +45,7 @@ const PARAGRAPH = [
   // (checked below), so the paragraph is matched on its common opening, as its own paragraph.
   "<p>There is still work."
 ];
-const FRACTURE = "There is still the fracture the private hours left in the corridor.";
+const FRACTURE = "People have noticed whose hatch you were behind.";
 const ALLUSION = "Names first, then numbers.";
 const CREW_NAMES = ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela", "Vess", "Rourke"];
 

@@ -11,6 +11,8 @@ function holdOrder() {
   return { by, deck4, need: by === "rough" ? 12 : 10,
     cost: { integrity: (by === "rough" ? 4 : 0) + (deck4 ? 12 : 0), cohesion: (by === "rough" ? 3 : 0) + (deck4 ? 4 : 0) } };
 }
+// SUN-STORY-BIBLE-01: who is looking at the paint when there is no crowd to look at it.
+function paintAloneLine() { return lastOneName() ? `It's only paint. You've both stopped to look at it.` : `It's only paint. You've stopped to look at it.`; }
 // Going hungry for the landing: what it takes out of a crew, and the orders that offer it.
 const HUNGRY_COHESION = 12;
 
@@ -38,7 +40,7 @@ registerScenes({
         his: `"I'm bound to offer," he says. He hasn't taken the lid off.`,
         both: `"I'm bound to offer," he says. He hasn't taken the lid off.`
       }[state.flags.stripe_end] || `"A sign's an order," he says. "I didn't give those. Nor did you."`}\n\n`;
-      t += `It's only paint. Nobody has gone back to work.`;
+      t += nearlyAlone() ? paintAloneLine() : `It's only paint. Nobody has gone back to work.`;
       return t;
     },
     get choices() {
@@ -47,8 +49,8 @@ registerScenes({
         opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
           : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes two people a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
-      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. By evening everybody has worked out what you meant by it. There are four versions.`] });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
+      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. ${nearlyAlone() ? `Nobody asks what you meant by it.` : `By evening everybody has worked out what you meant by it. There are four versions.`}`] });
       return opts;
     },
     get image() {

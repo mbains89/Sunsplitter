@@ -308,8 +308,8 @@ function buildLandfallRouteText(shape, planet) {
   const f = state.flags;
   let text = `The Sunsplitter is down.\n\n`;
   if (planet === "committed") text += `You locked the course early and held it when the ship tried to argue. `;
-  text += f.landfall_pass === "centre" ? `She came down the centre of the corridor, and the frame carried it. It will not carry anything again, and it does not have to.\n\n`
-    : f.landfall_pass === "stores" ? `She came down the centre of the corridor on stores you will miss. There is only one season here, and it is already winter.\n\n`
+  text += f.landfall_pass === "centre" ? `She came down the center of the corridor, and the frame carried it. It will not carry anything again, and it does not have to.\n\n`
+    : f.landfall_pass === "stores" ? `She came down the center of the corridor on stores you will miss. There is only one season here, and it is already winter.\n\n`
     : `She came in by the shallow edge, and the planet chose the ground.\n\n`;
   text += f.landfall_site === "basin" ? `There is heat under the ice, and maybe water. The drill has not reached anything yet. Someone is always standing beside it.\n\n`
     : `The rock holds. It offers nothing else, and it never said it would. The ice has to be hauled.\n\n`;

@@ -85,7 +85,7 @@ const SMALL_ANSWERS = {
     table: `Somebody cuts a notch in the edge of the long table for every supper that everyone was at. Somebody else goes round after them with sandpaper, so that nobody catches a sleeve.`,
     stores: { who: ["elias"], text: `There's a cupboard that smells of bread, and it's locked, and Elias has the key. People find reasons to stand near it.` } } },
   cinema: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_cinema || "", lines: { // room_cinema
-    fridays: `People have begun to say "before Friday" and "after Friday." Nobody had called a day by its name aboard since the breach.`,
+    fridays: `People have begun to say "before Friday" and "after Friday." Some of them have started saving things up for it.`,
     seats: `Some of the new steel in the aft frames is red on one side. If you lie down and look up, you can still read a bit of it. ROW F, it says.` } },
   lathe: { who: ["mira"], at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_lathe || "", lines: { // room_lathe
     hers: `There's a new handle on the galley hatch, and a new hook next to it, and a lid that fits. None of it was on the work order. "I had a list," says Mira.`,
@@ -195,7 +195,9 @@ function smallLine(id) {
   const one = SMALL_ANSWERS[id], line = one && one.lines[smallGiven(id)];
   if (!line) return null;
   const { who = [], text } = typeof line === "string" ? { text: line } : line;
-  return [...(one.who || []), ...who].every(isAlive) ? { text } : null;
+  const needs = [...(one.who || []), ...who];
+  if (!needs.length && nearlyAlone()) return null; // SUN-STORY-BIBLE-01: "somebody" and "everybody" want people to be them
+  return needs.every(isAlive) ? { text } : null;
 }
 function smallDue(id, sceneId) {
   const one = SMALL_ANSWERS[id], corridor = SMALL_CORRIDOR.includes(sceneId);

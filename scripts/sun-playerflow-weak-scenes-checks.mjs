@@ -97,5 +97,5 @@ const there = who => new RegExp(`\\b${who} (and \\w+ )?(sits?|has|says|takes|loo
 for (const who of ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela"]) assert.match(out.table.full, there(who), `${who} is at the table`);
 for (const [who, text] of out.table.gone) assert.doesNotMatch(text, there(who), `${who} is dead and at the table`);
 for (const [pair, text] of out.table.pairs) for (const who of pair) assert.doesNotMatch(text, there(who), `${pair.join(" and ")} are dead: ${who} is at the table`);
-assert.match(out.table.none, /Nobody sits by either of them/);
+assert.match(out.table.none, /nobody is going to hear it/);
 console.log("PASS sun-playerflow-weak-scenes: nine answers in the lower ring, each remembered to the ending; the hoarders have names; a side is a side");

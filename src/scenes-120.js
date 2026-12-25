@@ -336,7 +336,8 @@ if (typeof document !== "undefined" && document.addEventListener) document.addEv
 
 function roomsEndingLine(title) {
   if (!roomsOn() || !roomsStop()) return "";
-  const lines = roomsFixed().map(key => roomText(ROOMS[key][title === "Landfall" ? "land" : "after"]));
+  // SUN-STORY-BIBLE-01: "everybody has a place at it" is for a ship with people on it.
+  const lines = roomsFixed().map(key => roomText(ROOMS[key][title === "Landfall" ? "land" : nearlyAlone() ? "quiet" : "after"]));
   if (title !== "Landfall") {
     const shut = roomsShut();
     const owed = shut.find(key => ({ surgery: "lena", lathe: "mira", suits: "tomas" })[key] && state.dead.includes({ surgery: "lena", lathe: "mira", suits: "tomas" }[key]));
