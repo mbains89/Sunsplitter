@@ -136,7 +136,8 @@ registerScenes({
       if (hat === "future" || hat === "split") return "images/vault_sacrifice.jpg";
     },
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.vault_sacrifice(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("vault_sacrifice"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
+      if (told) return told;
       const hat = state.flags.vault_sacrifice;
       if (hat === "living") {
         return `The habitation ring holds. Vault viability will not recover the points this divert spent. The board still shows the package. The air does not.`;

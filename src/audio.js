@@ -295,6 +295,9 @@ const SOUND_TOUCHES = [
   ["Clang: the sealed reserve", "clank"],
   ["The other kettle boils, and there's nobody next to it", "kettles"],
   ["You let the hatch close by itself", "hatch"],
+  ["some nights, in the dark part of the ship", "hull"],
+  ["two notes, and the second is lower than the first", "chime"],
+  ["with a bang that you can feel in your teeth", "bang"],
   ["The spine creaks, from one end right to the other", "complain"]
 ];
 
