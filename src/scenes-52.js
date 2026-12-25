@@ -123,7 +123,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
     get text() {
       if (!isAlive("lena") || !isAlive("tomas")) return `The medbay hatch is shut. The boards keep working.`;
       // SUN-PAIR-WORDS-02
-      let t = `Lena has let Tomas out of the chair, and she's writing him up on the board by the hatch. "Burned eyes, both. Hungry," she says. "Fixable." Tomas is out in the corridor, reading it upside down. He has read past his own name. There's a line drawn across the board, and he's looking at what's under it.\n\n`;
+      let t = `Lena has let Tomas out of the chair, and she's writing him up on the board on her knee. "Burned eyes, both. Hungry," she says. "Fixable." Tomas has got as far as the hatch, and he's reading it upside down. He has read past his own name. There's a line drawn across the board, and he's looking at what's under it.\n\n`;
       t += {
         stopped: `"Rourke," he says. "Treatment stopped, by order. I wasn't here to be asked about that. I'm here now, and I keep a list as well. He goes on it. By name."
 
@@ -141,7 +141,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
 
 "I count everybody who was ever on the ship," says Tomas. "If you leave out the dead, it isn't a count. It's a menu."
 
-"Mine's for people I can do something about," says Lena. She turns the board round to face the wall. "There's nobody under that line I can help. So I don't go down there."
+"Mine's for people I can do something about," says Lena. She turns the board face down. "There's nobody under that line I can help. So I don't go down there."
 
 They're both very polite about it. Neither of them has moved.`;
       return t;
@@ -323,7 +323,7 @@ They're both very polite about it. Neither of them has moved.`;
 
 "What did you do when they didn't agree?"
 
-"We went with whichever one was still alive," says Vess.
+"We went with whichever one still had somebody to keep it," says Vess.
 
 Jiro looks at his line for a while.
 
@@ -336,12 +336,12 @@ Jiro looks at his line for a while.
       { text: "The fix is the ship's. One log.", next: "act3_spine_next", flag: { pair_fix: "fix" }, affinity: { jiro: 2, vess: -1 },
         remember: "flew Jiro's fix as the ship's one column",
         reply: [`"Copied," says Vess. She shuts the log. "Ears standing down." She doesn't seem to know what to do with her hands.`,
-          `Jiro reads her out the position, to the meter, and then the time. He does it slowly. After a moment she opens the log again, and writes it in.`] },
+          `Jiro reads her out the position, and then the time. He does it slowly. After a moment she opens the log again, and writes it in.`] },
       { text: "Vess's track goes on the board. The ears have the longer record.", next: "act3_spine_next", flag: { pair_fix: "track" }, affinity: { vess: 2, jiro: -1 },
         remember: "put Vess's eleven-month track on the board beside Jiro's fix",
         reply: [`Jiro draws it in, under his own. He takes a lot of trouble over it. The two lines go along side by side, and they don't quite touch.`,
           `"I'll leave them both up until one of them's wrong," he says.`,
-          `"Yours is thinner," says Vess. "That's all I can see." She hangs her slate on the corner of the board, where he keeps his pencils.`] },
+          `"Yours is thinner," says Vess. "That's all I can see." She hangs her log on the corner of the board, where he keeps his pencils.`] },
       { text: "Both logs on the board. Reconcile them, now, together.", next: "act3_spine_next", flag: { pair_fix: "both" }, affinity: { jiro: 1, vess: 1 },
         remember: "Jiro and Vess reconciled the board, and the ship took it as gospel",
         reply: [`It takes them most of an hour. She reads one out, and he finds it on the board and says "Yes," and she reads out the next. They do all eleven months.`,

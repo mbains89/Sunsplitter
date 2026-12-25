@@ -25,6 +25,7 @@ console.log(`SUN-BUTTON-ORDER-01 PASS — ${out.table.length} scenes reordered. 
 
 function check() {
   persistSave = () => true;
+  beginFreshCampaign({ persist: false }); // SUN-RING-VOICES-01: crisis has its fourth order only in a run
   const table = Object.entries(BUTTON_ORDER).map(([id, order]) => ({ id, order, texts: Array.isArray(scenes[id]?.choices) ? scenes[id].choices.map(c => c.text) : null }));
   // How kind an order reads: what it does to the crew's trust, and which way it leans.
   const sum = who => Object.values(who || {}).reduce((a, b) => a + b, 0);
