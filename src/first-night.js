@@ -63,11 +63,11 @@ const NIGHT_CLUES = {
     board: `There was a lamp behind the ship that night. It was catching up, and it was flashing.`,
     not: { wreck: `Wreckage doesn't flash its lights.`, ship: `Then what was the light?`, crew: `Then what was the light?` } },
   push: { at: "act3_reckoning_pattern", next: "act3_reckoning_heading", shows: "outside",
-    see: () => isAlive("mira") ? `Mira has scrolled back past all of it, to the first night. "There's this as well," she says. "I logged it as the breach. I have never liked it."`
+    see: () => isAlive("mira") ? `Mira has scrolled back past all of it, to the first night. "There's this as well," she says. "I logged it as the breach. I've never liked it."`
       : `Further back in the same log is the first night. Somebody has written BREACH against it. It's the wrong shape.`,
     get look() { return isAlive("mira") ? "\"What's wrong with it?\"" : "Look at the shape of it."; },
     get reply() {
-      return isAlive("mira") ? [{ who: "mira", text: `"A strike goes straight through. It is over before the needle moves," says Mira. "This leaned on us. Something heavy came up against door six at four meters a second, and it went on leaning until the ring let go."` },
+      return isAlive("mira") ? [{ who: "mira", text: `"A strike goes straight through. It's over before the needle moves," says Mira. "This leaned on us. Something heavy came up against door six at four meters a second, and it went on leaning until the ring let go."` },
         { who: "mira", text: `She shuts the log. "I don't know what does that," she says. "I wrote BREACH because there was a box."` }]
         : [`A strike goes straight through, and it's over before the needle moves. This leaned. Something heavy came up against door six at four meters a second, and it went on leaning until the ring let go.`];
     },
@@ -90,8 +90,8 @@ const NIGHT_CLUES = {
   lamp: { at: "observation_nightshift", next: "act3_lethal_lena_clock", who: "jiro", shows: "door",
     see: `There's a sighting tube clamped to the rail beside him. It isn't pointed at a star. It's pointed back along the ship.`,
     look: "Ask him what that one's for.",
-    reply: [{ who: "jiro", text: `"Door six," says Jiro. "There is a lamp outside it. I could see it from the blister. I measured from it for nineteen days, because it was the one thing out there that I could be sure was us."` },
-      { who: "jiro", text: `He gives the tube a quarter turn. "It can only be lit from inside, by hand," he says. "I have been meaning to thank somebody."` }],
+    reply: [{ who: "jiro", text: `"Door six," says Jiro. "There's a lamp outside it. I could see it from the blister. I measured from it for nineteen days, because it was the one thing out there that I could be sure was us."` },
+      { who: "jiro", text: `He gives the tube a quarter turn. "It can only be lit from inside, by hand," he says. "I've been meaning to thank somebody."` }],
     board: `The lamp outside door six is lit. It can only be lit by hand, from inside.`,
     not: { wreck: `Nobody lights a lamp for wreckage.`, ship: `Then who lit the lamp?`, crew: `Somebody aboard lit a lamp. That isn't the same thing.` } }
 };
