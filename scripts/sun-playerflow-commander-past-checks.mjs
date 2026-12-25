@@ -101,6 +101,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const line = title === "The Quiet Ship" ? beforeQuietLine() : beforeEndingLine(); if (line) { lines++; if (!end.includes(line)) errors.push(seed + ": " + title + " does not say who you were"); } }
   Math.random = real; for (const id of ["before_wake", "event_before", "before_breath", "before_custody", "before_late"]) if (!met[id]) errors.push(id + ": met by no run");
 
+  // A line never comes between a colon and what the colon leads to.
+  for (const past of BEFORE_KEYS) for (const id of Object.keys(BEFORE[past].says)) for (const telling of ["a", "b"]) {
+    start(past, { telling, scene: id }); const line = BEFORE[past].says[id].line && BEFORE[past].says[id].line(); if (!line) continue; const t = scenes[id].text;
+    if (/:\\s*$/.test(beforeText(id, typeof t === "function" ? t() : t).split(line)[0])) errors.push(past + " " + id + telling + ": the line follows a colon");
+  }
+
   // 6. the last ship over again (SUN-SAME-SHIP-01)
   const ship = () => JSON.stringify(SHIP_DRAWS.map(key => state.flags[key])), early = flags => flags.act1_drawn.split("-");
   for (const was of ["", ...BEFORE_KEYS]) for (const is of ["", ...BEFORE_KEYS]) for (const reload of [false, true]) {

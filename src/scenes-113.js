@@ -69,7 +69,7 @@ There are nine pressure doors between the berths and the bow. You want every one
       lena: `Lena comes out with a bag in each hand and one boot on. She takes one look at you. "Oh, you utter swine," she says, and keeps running.`,
       mira: `Mira does door four and door five on her own. She's asleep. You can tell, because she says thank you to them.`,
       elias: `Elias was already up. He'd been expecting it. He'd been expecting it every night since the launch.`,
-      amara: `Amara gets as far as door six, and goes back for something. It shuts behind her. She looks out at you through the little window, with a tray of seedlings in her arms.`
+      amara: `Amara gets as far as door seven, and goes back for something. It shuts behind her. She looks out at you through the little window, with a tray of seedlings in her arms.`
     })}
 
 It takes them four minutes and ten seconds.
@@ -124,7 +124,7 @@ He takes a sheet out of the folder. You can see that it's a transcript. There's 
 
 It works like this. Everybody goes forward one room, and the door shuts, and the room behind them is opened to space. When it's been cold for long enough you let the air back in, and nothing's growing in it. Then you all go on to the next one. It takes three days. They carry their mattresses.
 
-At door six the count comes out one short.
+At door seven the count comes out one short.
 
 There's a clock on the wall, and it has forty seconds on it. Your hand's on the wheel. You've gone very cold, and everything has got extremely clear. You say the names again. There's one that doesn't answer.
 

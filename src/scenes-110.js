@@ -59,7 +59,9 @@ function beforeText(id, raw) {
   const text = said.fix ? said.fix(String(raw)) : String(raw), line = said.line ? said.line() : "";
   if (!line) return text;
   const paragraphs = text.trimEnd().split("\n\n");
-  paragraphs.splice(said.at === "last" ? paragraphs.length - 1 : paragraphs.length, 0, line);
+  let at = said.at === "last" ? paragraphs.length - 1 : paragraphs.length;
+  while (at > 1 && /:$/.test(paragraphs[at - 1])) at--; // a colon keeps the paragraph that it leads to
+  paragraphs.splice(at, 0, line);
   return paragraphs.join("\n\n");
 }
 
