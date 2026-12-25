@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`).
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: twelve beds, six cues, and short sounds for things the text names.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -711,6 +711,8 @@ Branches leave from one existing choice and come back at one existing scene, eac
 4. **Leaving someone behind.** A rescue can be refused.
 5. **Turning back for Earth.** An eighth ending.
 
+SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branches come back: each owes the run one more scene, picked by what was done there, and what was stripped from the tug and from Dawnbreak is a way out of the two disasters that kill Mira and Elias.
+
 ### The crew secret, 2026-12-24 (L-067)
 
 Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
@@ -723,7 +725,7 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 
 ### Events in a different order, 2026-12-24 (L-067, reopening L-046)
 
-The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it.
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it. SUN-EARLY-EVENTS-01 (`src/scenes-90.js`) adds five events to the group before the lower ring fails; a run draws the Deck 4 seal and three of the other eight, never last run's three.
 
 - Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
 - Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.
@@ -744,11 +746,12 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 
 ### Crew with lives of their own, 2026-12-24 (L-069)
 
-Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It starts with a few pairs, and more follow only after Manraj has played. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`.
+Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It started with a few pairs. On 2026-12-25 Manraj asked for full speed, so more followed without waiting for a playthrough. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`, and SUN-CREW-LIVES-02 and 03 the rest in `src/scenes-81.js` to 84.
 
 - **Lena and Elias** are together in a run where the Commander never shared a bed or a night's company with her. Otherwise he has been mending the pocket of her coat, and says nothing. Split them up, and when her clock runs out he spends the sterile packs without an order, at the price the order would have cost.
 - **One refusal a run**, over a death: Mira and Elias after the lower ring is vented, Tomas and Lena when Jiro died for the shared line, Lena and Mira when Elias died at Station B-four. The Commander can take the blame, give the order, or carry things between them.
 - **Sela and Vess**, after the last crisis, read Dawnbreak's dead aloud over the ship and paint a circle for each. The text gives no names and no number.
+- **Ten stories, three to a run** (SUN-CREW-LIVES-02 and 03): Lena and Amara (a tray of poppies), Mira and Sela (the yellow light), Tomas and Sela (the list of what he ate), Elias and Vess (the night rounds), Mira and Jiro (two clocks half a second apart, and a romance if they are let), Elias and Amara (the food he puts back, and what she heard him say on the intercom), Lena and Mira (a night's sleep that nobody asked for), Mira and Vess (a recording cleaned of the wrong noise), Jiro and Sela (which way the sun is), Sela and Vess (a form, and a romance). A run draws one early story and two late ones, never last run's. In a run where Sela is dead, a late story that needs her gives its place to one that does not. Each opens on an order and is answered later, and a different scene plays when one of the two has died.
 - Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.

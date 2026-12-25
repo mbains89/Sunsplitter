@@ -54,7 +54,10 @@ const VERSION = "0.36";
 const EVENT_GROUPS = {
   // Before the lower ring fails: the power bus, the private stores, the coolant, the Deck 4 seal.
   act1: { left: "act1_left", now: "act1_now", exit: "time_pass",
-    entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food" } },
+    entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food",
+      // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
+      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum" },
+    always: ["seal"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -65,7 +68,8 @@ const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 // Every order any part of a group can be left in, for the import check.
 const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
 function eventOrders(group) {
-  return ["none", ...orderedPicks(Object.keys(EVENT_GROUPS[group].entries))];
+  const { entries, draw } = EVENT_GROUPS[group];
+  return ["none", ...orderedPicks(Object.keys(entries), draw)];
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
@@ -82,12 +86,41 @@ function drawnOrder(keys) {
   }
   return keys.join("-");
 }
+// SUN-EARLY-EVENTS-01: which events of a group this run has. act1_was holds last run's, which are passed over.
+function eventsDrawn(group) {
+  const keys = Object.keys(group.entries);
+  if (!group.draw) return keys;
+  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !was.includes(key));
+  return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
+}
 function drawEventOrder() {
-  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(Object.keys(group.entries));
+  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(eventsDrawn(group));
+  if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
   drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
+  state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
+}
+
+// SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
+// the ones last run did not have (lives_was) before any that it did.
+const LIVES_STORIES = {
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose"] },
+  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request"] }
+};
+function drawLives() {
+  const was = String(state.flags.lives_was || "").split("-");
+  return Object.values(LIVES_STORIES).flatMap(({ take, of }) => {
+    const drawn = drawnOrder([...of]).split("-");
+    const picked = [...drawn.filter(key => !was.includes(key)), ...drawn.filter(key => was.includes(key))].slice(0, take);
+    return of.filter(key => picked.includes(key)); // written order, so that a draw has one spelling
+  }).join("-");
+}
+// Every draw there can be, for the save reader.
+function livesDraws() {
+  const some = (keys, n) => n < 1 ? [[]] : keys.flatMap((key, i) => some(keys.slice(i + 1), n - 1).map(rest => [key, ...rest]));
+  return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => some(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
 }
 
 function eventsLeft(group) {
@@ -125,7 +158,8 @@ function eventHandoff(id) {
 }
 
 // SUN-RUN-TERMS-01 (L-065), how a run starts, chosen in the Commander panel: terms ("hull" | "stores" | "all" | "every";
-//   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
+//   absent in a usual run), terms_broken (the crew key of the first death after the promise) and terms_broken_at (the scene
+//   that said so, so a resume there says it again). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
@@ -136,6 +170,10 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
+//   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
+//   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
+//   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
+//   time_pass and the endings.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -162,6 +200,9 @@ function eventHandoff(id) {
 //   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
+// SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
+//   standing in front of, cleared by later_back); tug_end, dawn_late, left_sign, left_crate, left_heading, left_fact and
+//   file_late (the answer given in each; the two scene files list the values). Read by the endings and What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
 //   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
 //   Read by The Way Back.
@@ -171,6 +212,15 @@ function eventHandoff(id) {
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
 //   (the scene a moment is standing in front of, cleared by lives_back). Read by that group, time_pass, the Lena and
 //   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
+// SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
+//   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
+//   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;
+//   eaten ("read" | "owed" | "torn") and eaten_row; rounds ("half" | "bed" | "asked") and rounds_end; half ("signed" |
+//   "told" | "one") and half_end. SUN-CREW-LIVES-03, src/scenes-83.js and 84: plate ("ordered" | "asked" | "let") and
+//   plate_end; dose ("asked" | "slept" | "nights"), dose_end and dose_left; noise ("back" | "taps" | "told") and noise_end;
+//   bearing ("told" | "marked" | "kept") and bearing_end; request ("signed" | "waved" | "denied") and request_end.
+//   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
+//   medical and call scenes, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -518,7 +568,7 @@ const RUN_TERMS_STORES = {
   act3_reckoning_pattern: "You have stopped being hungry at mealtimes. You are a little hungry the rest of the time instead.",
   act3_vault_face: "A crate that was marked full is not. It was packed that way on Earth, by somebody in a hurry.",
   vess_boarding: "One more bowl comes down off the shelf. The pot stays the same size.",
-  tomas_break: "The last of the salt went at breakfast. There was a short silence for it.",
+  tomas_break: "The last of the coffee went at breakfast. There was a short silence for it.",
   aftermath_seal: "The shelves have been taken out of the dry store and put to other work. They were not holding anything.",
   offshift_open: "The galley light went off early. There was nothing left to do in there."
 };
@@ -551,7 +601,7 @@ function runTermsDeath(key) {
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.
-function runTermsText(id, raw) {
+function runTermsText(id, raw, resumed) {
   const terms = runTerms();
   if (!terms) return raw;
   const lines = [String(raw)];
@@ -559,7 +609,8 @@ function runTermsText(id, raw) {
   if (terms.slip.integrity && RUN_TERMS_HULL[id]) slip.push(RUN_TERMS_HULL[id]);
   if (terms.slip.supplies && RUN_TERMS_STORES[id]) slip.push(RUN_TERMS_STORES[id]);
   if (slip.length) lines.push(slip.join(" "));
-  if (runTermsBreaking) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
+  if (runTermsBreaking) state.flags.terms_broken_at = id;
+  if (runTermsBreaking || (resumed && state.flags.terms_broken_at === id)) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
   runTermsBreaking = false;
   return lines.join("\n\n");
 }
@@ -635,7 +686,10 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Mira told you about the weld", "Amara offered absolution", "Amara withheld absolution",
   "You took the course numbers privately", "You attended the ritual performed for one person",
   "You heard the beacon Vess was holding", "Vess brought you the beacon alone", "You kept the orphan beacon between the two of you",
-  "Elias said she was what the job was for", "Spent the last night before landing with", "Spent an ordinary night with"
+  "Elias said she was what the job was for", "Spent the last night before landing with", "Spent an ordinary night with",
+  // SUN-NEW-CODE-REVIEW-01: the private hours added since, so they are kept and cited like the others.
+  "Spent a night with", "Played one more hand with", "Nine minutes in the outer lock with", "One spool with Vess",
+  "Forty minutes with", "Jiro showed you the one fix he never took"
 ];
 function isPrivateMemory(text) {
   const t = String(text || "");
@@ -1303,6 +1357,7 @@ function crewEpilogues() {
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("amara");
     p += lastHour("amara", "hers");
     out.push(p);
@@ -1322,6 +1377,7 @@ function crewEpilogues() {
     if (f.jiro_gap === "marked") p += ` One fix in his log is marked "estimated," in his own hand.`;
     else if (f.jiro_gap === "kept") p += ` He told you about the one fix he never took, and it went no further.`;
     else if (f.jiro_gap === "watch") p += ` You ran the four o'clock fix, badly, so that he could sleep.`;
+    p += livesRemainsLine("jiro"); // SUN-CREW-LIVES-02
     p += lastHour("jiro", "his");
     out.push(p);
   }
@@ -1359,6 +1415,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela");
     p += lastHour("sela", "hers");
     out.push(p);
@@ -1393,6 +1450,8 @@ function romanceOpen(who) {
   if (!who || !ROMANCEABLE.includes(who)) return false;
   if (who === "amara" && state.romance.amara_tomas) return false;
   if (who === "lena" && livesLove()) return false; // SUN-CREW-LIVES-01: she is with Elias
+  if (who === "mira" && livesPaired() && isAlive("jiro")) return false; // SUN-CREW-LIVES-02: she is with Jiro
+  if (["sela", "vess"].includes(who) && livesSelaVess()) return false; // SUN-CREW-LIVES-03: they are with each other
   return isAlive(who) && !state.romance[who] && !hasMark(who, "declined") && !hasMark(who, "held_only") && state.promises[who] !== "broken";
 }
 

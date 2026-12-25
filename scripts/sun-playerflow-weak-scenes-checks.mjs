@@ -48,6 +48,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const who = storesKeepers(), kept = read("private_stores");
     r.stores.push({ gone, who, named: who.every(k => kept.includes(name(k))), later: ["seize", "ignore", "vote"].map(f => { state.flags.stores = f; return storesPassedText(); }) });
   }
+  // The tin is Sela's own only when nothing was done about it; after a vote it is on the galley shelf, and after a search it is locked up.
+  r.tin = ["ignore", "vote", "seize", undefined].map(stores => [["cut_out", "sela"], ["vent", "fault"]].map(([id, ring]) => {
+    start(id); if (id === "vent") scenes.vent.onEnter();
+    Object.assign(state.flags, { ring, crisis: id, stores_who: "sela-jiro", stores }); return (read("aftermath").match(/[^\\n]*tin of sweets[^\\n]*/) || [""])[0];
+  }));
   resetRunState(); r.hours.none = privateHourTaken();
   state.flags.ship_interrupt_fired = true; r.hours.after = privateHourTaken();
   state.flags.interrupt_return = "bond_mira"; r.hours.before = privateHourTaken();
@@ -83,6 +88,8 @@ for (const s of out.stores) {
   assert.equal(new Set(s.later).size, 3, "the days after read the same whatever was decided");
 }
 assert.ok(new Set(out.stores.map(s => s.who.join())).size > 3, "the same two people keep food back every time");
+assert.match(out.tin[0][0], /decided to be flexible/); assert.match(out.tin[0][1], /still in her locker/);
+assert.match(out.tin[1][0], /from the galley shelf/); assert.equal(out.tin[1][1], ""); assert.deepEqual(out.tin.slice(2), [["", ""], ["", ""]]);
 assert.deepEqual(out.hours, { none: false, after: true, before: false });
 assert.equal(out.sides.length, 2, "choosing a side is two orders");
 assert.ok(out.sides[0].lean.living > 0 && out.sides[1].lean.future > 0, "each side leans its own way");

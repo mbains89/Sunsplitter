@@ -31,7 +31,7 @@ registerScenes({
           fault: `The log says PRESSURE FAILURE, LOWER RING. Nobody who was in the room has opened it since.\n\n`,
           carried: `You have put them in the cold section, next to Rourke. Somebody has been in there since, and found Sela's pigment stick, and put it in her pocket.\n\n`
         }[state.flags.ring] || ``;
-        if (state.flags.stores !== "seize" && storesKeepers().includes("sela")) t += `Sela's tin of sweets is still in her locker. There are fourteen left in it. Nobody has moved it, and everybody has counted.\n\n`;
+        if (state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela")) t += `Sela's tin of sweets is still in her locker. There are fourteen left in it. Nobody has moved it, and everybody has counted.\n\n`;
         if (!isAlive("amara")) t += state.flags.ring === "carried"
           ? `Amara's house key from Lagos is on the deck by the lower hatch in the morning. It must have come off the cord when you carried her. No one picks it up for a long time.\n\n`
           : `Amara's house key from Lagos is found on the deck outside the sealed section. No one picks it up for a long time.\n\n`;
@@ -46,7 +46,10 @@ registerScenes({
           amara: `Amara won't sit down. She's standing behind Sela's chair, with both hands on the back of it. "You'd a girl of twenty in there," she says to you, "and you took me." She isn't thanking you.\n\n"It was fifty-one seconds," says Sela. "It is not a large number. I would like her to sit."`,
           both: `They're on one cot, because neither of them will be moved to the other. They have each got a burn across the shoulder, one on the left and one on the right, like two halves of something. Lena does them both with the same piece of gauze.`
         }[state.flags.ring].replaceAll("Lena", isAlive("lena") ? "Lena" : "somebody") + `\n\n`;
-        if (state.flags.stores !== "seize" && storesKeepers().includes("sela")) t += `The tin of sweets goes round. Sela says that it was for the children on the list. She says that she has decided to be flexible.\n\n`;
+        if (storesKeepers().includes("sela")) t += {
+          ignore: `The tin of sweets goes round. Sela says that it was for the children on the list. She says that she has decided to be flexible.\n\n`,
+          vote: `Somebody has brought the tin of sweets from the galley shelf. It goes round, and it comes back to Sela last, with one in it. Nobody says anything about that.\n\n`
+        }[state.flags.stores] || ``;
         t += state.flags.priority === "repairs"
           ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
           : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big, and there was nobody in it. You'll be walking round that part of the ship for the rest of the voyage.\n\n`;
