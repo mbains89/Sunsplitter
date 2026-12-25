@@ -304,9 +304,9 @@ It occurs to you that for the last four hours nobody on this ship has been count
         { text: "Turn the lamp down a little, and take the door watch yourself.", next: "lives_back", effects: { cohesion: 3 }, flag: { lamp: "left" }, trust: { elias: 4, lena: 4 },
           reply: [`You count exits until six. It is harder than he makes it look.`, { who: "elias", text: `Elias finds you with his collar done up wrong. "How many?" he says. "Eleven," you say. "Twelve," says Elias. It is the nearest he will come to mentioning it.` }] },
         { text: "\"Put it on the roster. Same nights off, both of you.\"", next: "lives_back", effects: { cohesion: 4, integrity: -2 }, flag: { lamp: "watch" }, affinity: { elias: 6, lena: 6 },
-          reply: [{ who: "lena", text: `"You want to schedule it," says Lena. She thinks about it. "Good. It'll stop him calling it a perimeter check."` }] },
+          reply: [{ who: "lena", text: `"You want to schedule it," says Lena. She thinks about it, and while she's thinking she puts his boots together, side by side, where he'll find them. "Good," she says.` }] },
         { text: "\"Wake him up. I need the doors watched more than you need the company.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { lamp: "apart" }, lean: { future: 1 }, trust: { elias: -2, lena: -6 },
-          reply: [`Lena puts her hand flat on his chest, and he is awake and standing. He looks at you. He looks at his boots.`, { who: "elias", text: `"Commander," says Elias.` }, `He has the doors every night from then on, and she has the days. The lamp in medbay is out by ten. You checked.`] }
+          reply: [`Lena puts her hand flat on his chest, and he is awake and standing. He looks at you. He looks at his boots.`, { who: "elias", text: `"Commander," says Elias.` }, `He has the doors every night from then on, and she has the days. The lamp in medbay is out by ten.`] }
       ];
     }
   },
@@ -467,7 +467,7 @@ Vess lets go of the handset key. "I used to do this by myself," she says. "It ta
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
         reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round. "It is recognizable," she says.` }] },
       { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
-        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `"Noted," says Vess. "We could have used him."` }] },
+        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `"Noted," says Vess. She presses the key and reads his name again, with that after it.` }] },
       { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },
         reply: [`They scrub from opposite ends. When they meet in the middle they look at each other and start to laugh, and they can't stop. Neither of them will tell you why. The yellow doesn't all come off.`] }
     ]

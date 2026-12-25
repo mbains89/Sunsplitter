@@ -410,7 +410,7 @@ There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.le
     get choices() {
       const opts = turnPlaces().map(key => ({ text: TURN_AGAIN[key].order, next: "turn_again", flag: { turn_place: key } }));
       opts.push({ text: "Don't stop. Wave at all of them.", next: "turn_watch", effects: { integrity: 1 },
-        reply: `Every light aboard goes on and off, twice, each time that something goes by. Nobody can remember who began it. You're all rather strict about it.` });
+        reply: `Every light aboard goes on and off, twice, each time that something goes by. Nobody can remember who began it.` });
       return opts;
     }
   },
