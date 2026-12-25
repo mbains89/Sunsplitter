@@ -10,7 +10,8 @@ import { createHash } from "node:crypto";
 // (text of 16 of 188 rows; choices, image and state unchanged).
 // SUN-WEAK-SCENES-01: "Pick a side" is two orders, one for each side (choices of all 188 rows; text, image and state
 // unchanged).
-const BASELINE_FINGERPRINT = "846925514bd944ea51395c5d1fe10576e8e3921a8647649492f96cfaf016dbe6";
+// SUN-LAST-TABLE-01: the screen is one supper at two tables (text of all 188 rows; choices, image and state unchanged).
+const BASELINE_FINGERPRINT = "98673b6016ac60bd79b3901065c78bc85f61029852137d6f78cf7cc264d39e38";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
