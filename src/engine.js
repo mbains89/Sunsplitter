@@ -285,7 +285,7 @@ const NUDITY_PICTURES = new Set([
   "sela_rear.jpg", "shower_amara.jpg", "shower_vess.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
-const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image"];
+const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image", "plate-viewer-image"];
 // Once the reader toggles it this session, that value wins over storage, so a blocked or full
 // localStorage still leaves a working toggle.
 let coverNuditySessionValue = null;
@@ -484,6 +484,10 @@ function lastSecretHolder(slot) {
 function lastCourseMarks(slot) {
   return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
 }
+// SUN-CREW-LIVES-02 (L-069): which of the crew's own stories that run had.
+function lastLives(slot) {
+  return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
+}
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
@@ -523,12 +527,28 @@ function beginFreshCampaign(opts) {
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
+  const lastStories = lastLives(slot);
+  const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
+  // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
+  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
+  // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
+  const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
+  const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
+  const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
+  const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   resetRunState();
+  if (lastMatter) state.flags.matter_was = lastMatter;
+  if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
+  if (lastAside) state.flags.aside_was = lastAside;
+  if (lastLocker) state.flags.locker_was = lastLocker;
+  if (lastChess) state.flags.chess_was = lastChess;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
+  if (lastStories) state.flags.lives_was = lastStories;
   drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
+  state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -809,7 +829,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id)))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue
+  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
@@ -871,7 +891,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = runTermsText(id, raw); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -1257,6 +1277,15 @@ function scrollRevealedIntoView(block, keepChoice) {
     // the first one along with the last paragraph when both fit, as the in-flow bar comes along.
     const firstChoice = !pending && typeof document.querySelector === "function" ? document.querySelector("#choices:not(.reveal-pending) button") : null;
     const choiceBox = firstChoice && typeof firstChoice.getClientRects === "function" && firstChoice.getClientRects().length ? firstChoice.getBoundingClientRect() : null;
+    // SUN-IPHONE-POLISH-01: and with it as many of the choices as fit under the whole paragraph. On a phone
+    // only the first used to show, flush with the bar, and read as the only one.
+    let lastFit = choiceBox;
+    if (choiceBox) {
+      for (const btn of gameplayChoiceButtons()) {
+        const b = typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null;
+        if (b && b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
+      }
+    }
     // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
     // paragraph and it do not both fit.
     if (keepChoice && choiceBox && choiceBox.bottom - box.top > main.clientHeight) return;
@@ -1267,7 +1296,7 @@ function scrollRevealedIntoView(block, keepChoice) {
       top: box.top + offset,
       bottom: box.bottom + offset,
       reserve: sticky ? bar.height + padBottom : 0,
-      follow: pending && !sticky ? bar.bottom + offset : (choiceBox ? choiceBox.bottom + offset : 0)
+      follow: pending && !sticky ? bar.bottom + offset : (lastFit ? lastFit.bottom + offset : 0)
     });
     if (target == null || target === Math.round(main.scrollTop)) return;
     const behavior = revealPrefersReducedMotion() ? "auto" : "smooth";

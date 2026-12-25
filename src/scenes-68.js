@@ -59,7 +59,7 @@ function morePlacesEndingLine(title) {
   } else if (f.customs === "cargo") lines.push(`The vault is down on a customs form as cargo. You got a very good rate.`);
   if (f.knock === "stores") lines.push(`There's still a knock now and then, from the inside of the store. Three, and then one. It's the pipes.`);
   else if (f.knock === "shut") lines.push(`You put the weld back on that door just as you'd found it. No one aboard has ever asked why.`);
-  else if (f.knock === "open") lines.push(`There's a door behind you that's standing open with a lamp in it. Nobody has knocked since. You have all noticed that you listen for it.`);
+  else if (f.knock === "open" && !turnMet("knock")) lines.push(`There's a door behind you that's standing open with a lamp in it. Nobody has knocked since. You have all noticed that you listen for it.`);
   else if (f.knock === "left") lines.push(`People on this ship knock before they open a door now, three and then one. Nobody ever decided to.`);
   return lines.join(" ");
 }

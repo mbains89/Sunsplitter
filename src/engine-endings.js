@@ -110,6 +110,7 @@ function resolveEnding() {
     const names = debt.map(k => crew[k] ? crew[k].name : k);
     text += "\n\nSome of the living never stopped measuring who got your private hours: " + names.join(", ") + ".";
   }
+  if (endingLastWords(title)) text += `\n\n${endingLastWords(title)}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle places its own.
   if (title !== "The Yellow Circle") text += `\n\n${endingClosing(title)}`;
 
@@ -201,14 +202,8 @@ function buildYellowCircleText(vaultSac) {
   }
   text += `\n\n`;
   text += yellowCircleRouteLines();
-  if (radioEndingLine()) text += `${radioEndingLine()}\n\n`; // SUN-NIGHT-RADIO-01, for the same reason
-  if (courseEndingLine()) text += `${courseEndingLine()}\n\n`; // SUN-COURSE-MAP-01, for the same reason
-  if (stopsEndingLine()) text += `${stopsEndingLine()}\n\n`; // SUN-COURSE-STOPS-01, for the same reason
-  if (troubleEndingLine()) text += `${troubleEndingLine()}\n\n`; // SUN-RESCUE-TROUBLE-01, for the same reason
-  if (morePlacesEndingLine()) text += `${morePlacesEndingLine()}\n\n`; // SUN-MORE-PLACES-01, for the same reason
-  if (livesEndingLine()) text += `${livesEndingLine()}\n\n`; // SUN-CREW-LIVES-01, for the same reason
-  if (secretEndingLine()) text += `${secretEndingLine()}\n\n`; // SUN-CREW-SECRET-01, for the same reason
-  if (bookEndingLine()) text += `${bookEndingLine()}\n\n`; // SUN-THE-BOOK-01: this ending skips the footer
+  const later = endingFeatureLines("The Yellow Circle"); // this ending skips the footer
+  if (later.length) text += `${endingLaterText(later).trim()}\n\n`;
   if (vaultSac === "living") text += `When the grids failed, you chose the living. The embryo counts remember. So do the people who are still warm.\n\n`;
   if (state.flags.final === "hold") {
     text += `The rogue planet may still be ahead. The course is a fact on the board. The yellow circles are a fact on the bulkheads.\n\n`;
@@ -259,7 +254,7 @@ function buildLandfallText(shape, planet, final) {
   text += `The vault is still viable. The living are still breathing. That combination was never guaranteed.\n\n`;
   if (shape === "future") text += `You kept the future intact when it cost you. The numbers people will remember that the package arrived.\n\n`;
   else if (shape === "split") text += `You tried to hold both sides of the argument. Arrival does not resolve it. It only changes the room in which it continues.\n\n`;
-  text += `You do not know if the subsurface ocean is real. You know only that the people who are left still look at one another, and that the restart package survived the journey with them.\n\nArrival and salvation were never the same thing.\n\nYou land anyway.`;
+  text += `You do not know if the subsurface ocean is real. You know only that the people who are left still look at one another, and that the restart package survived the journey with them.`;
   return text;
 }
 
@@ -282,9 +277,7 @@ function buildLandfallRouteText(shape, planet) {
   text += `The vault is still viable. The living are still breathing. That combination was never guaranteed.\n\n`;
   if (shape === "future") text += `You kept the future intact when it cost you. The numbers people will remember that the package arrived.\n\n`;
   else if (shape === "split") text += `You tried to hold both sides of the argument. Arrival does not resolve it. It only changes the room in which it continues.\n\n`;
-  text += `Arrival and salvation were never the same thing.\n\n`;
-  text += f.sun_doctrine === "scrubbed" ? `No sun is going to rise. You go out anyway, and start.` : `No sun is going to rise. By the second day there is one on the hatch, in yellow, about the size of a hand.`;
-  return text;
+  return text.trimEnd();
 }
 
 // SUN-TURN-BACK-01 (L-066): it cites the route's orders and stops at the glass. What is there is never said, here or
@@ -300,6 +293,8 @@ function buildWayBackText() {
     : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
   if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
     : `The vault came back with you, every one of them asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
+  const fall = longFallLines();
+  if (fall) text += `${fall}\n\n`;
   text += buildShipAfterText({ vault: !sent });
   text += f.turn_watch === "listen" ? `There is a chair by the receiver with the arms worn pale. There was somebody in it every night of the way, and the first night it was you.`
     : f.turn_watch === "walk" ? (sent ? `Once in a while you find somebody standing where the vault was, on that very clean piece of floor. You leave them to it.` : `You were not the only one who went down to tell the vault. There is a list on the hatch now, with times on it, so that people don't have to queue.`)
@@ -308,35 +303,57 @@ function buildWayBackText() {
 }
 
 function buildFinalOrderText(final) {
-  if (final === "turn") {
-    return `You ordered the ship turned around for Earth. There was not enough left of her to finish the turn.\n\n`;
-  }
-  if (final === "hold") {
-    return `The rogue-planet course remains on the board. You ordered it held when the final choice was yours.\n\n`;
-  }
-  if (final === "comfort") {
-    return `You traded the destination for speed and comfort. The remaining margin went to the people already aboard.\n\n`;
-  }
-  if (final === "transmission") {
-    return `You sent a final transmission into the dark. The ship went quiet afterward.\n\n`;
-  }
-  if (final === "endure") {
-    return `You refused a grand purpose. The order was the next day, then the next.\n\n`;
-  }
-  return "";
+  return {
+    turn: `You ordered the ship turned around for Earth. There was not enough left of her to finish the turn.\n\n`,
+    hold: `The course for the rogue planet is still up on the board. You gave the order, and nobody has taken it down.\n\n`,
+    comfort: `You gave up on getting anywhere, and shared out what that saved. It came to a second blanket each, and hot water on Sundays.\n\n`,
+    transmission: `You sent one last message into the dark. Then you turned off the lamp over the radio, and it has been quiet since.\n\n`,
+    endure: `You didn't give them anything grand to do. The order was to get up tomorrow, and then to do it again.\n\n`
+  }[final] || "";
 }
 
+// SUN-ENDING-SHAPE-01: which way the ship went when it was close. SUN-RECAP-HONESTY-01: when the vault choice set the
+// shape against the recorded orders What Remains cites, it says it was that one choice, so the two screens agree.
+function endingLeanLine(shape) {
+  return shape !== whatRemainsIdeologyShape() ? `When there was power for only one of them, you gave it to the ${shape === "future" ? "vault" : "people"}.`
+    : `All the way out, whenever it was close, you gave it to the ${shape === "future" ? "vault" : "people"}.`;
+}
+const endingFirstName = name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0];
+const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has said so out loud yet, but the medbay has been tidied twice.`;
+
+// SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
+// went on for a page after "This is how the last light goes out." Now it comes after them, just before the person.
+function endingLastWords(title) {
+  const f = state.flags, aboard = visibleLivingCrewCount();
+  if (title === "The Living Ship") return `You were given a hundred and forty thousand people to look after. You looked after the ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][aboard] || aboard} who could answer back. Some nights that seems like a great many, and some nights it doesn't.`;
+  if (title === "The Quiet Ship") return `In the end you're all in the observation blister, with the blankets. The stars don't do anything. Nobody expects them to.\n\nWhen the last fan stops, nobody mentions it. You all go on listening for a while.\n\nThis is how the last light goes out.`;
+  if (title === "Still Burning") return `When you walk down the corridor, people look up. Some of them say good morning. It isn't hope, exactly. Each of them would like to see what the others do next.`;
+  if (title === "Fracture") return fractureObeys() ? `You are still Commander, and no one disputes it. No one brings you anything, either: not the small faults, not the bad news, not the jokes.\n\nThe ship can run like this. It is not the same as holding together.`
+    : `You're still the Commander. There is always an empty place beside you at the table, however full the table is.\n\nNothing out there is trying to kill you. It has never had to.`;
+  if (title === "The Long Dark") return `The Sunsplitter goes on through the black. You get up. There's a filter to change, and a rota to argue about, and somebody has used all the hot water.\n\nOne more day, then the next, then the next.`;
+  if (title !== "Landfall") return "";
+  if (!f.landfall_first) return `Arrival and salvation were never the same thing.\n\nYou land anyway.`;
+  return `Arrival and salvation were never the same thing.\n\n${f.sun_doctrine === "scrubbed" ? `No sun is going to rise. You go out anyway, and start.` : `No sun is going to rise. By the second day there is one on the hatch, in yellow, about the size of a hand.`}`;
+}
+// SUN-ENDINGS-01: Fracture is also reached with cohesion high, by the orders that taught people to stop talking.
+const fractureObeys = () => state.cohesion >= 48;
+
 function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
-  let text = `You chose the people who were already breathing.\n\nThe embryo counts are permanently lower (${emb}%). The vault remembers the cost.`;
-  if (futureVoices.length) text += ` ${futureVoices.join(" and ")} ${futureVoices.length === 1 ? "calls" : "call"} it a failure of nerve.\n\n`;
-  else text += `\n\n`;
-  text += `But the habitation decks are warmer. The remaining crew still argues, eats, and now and then reaches for one another.\n\n`;
-  if (preg === true) text += `A living pregnancy is possible. That fact sits in the medical bay like a second vault.\n\n`;
-  if (livingVoices.length) text += `The living side of the argument — ${livingVoices.join(", ")} — still has a place to stand.\n\n`;
+  const first = names => names.map(endingFirstName);
+  const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  let text = `You chose the people who were already breathing.\n\nIt's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.\n\n`;
+  text += `The number outside the vault says ${emb}%. It won't go up again. Somebody keeps the glass over it clean, all the same.`;
+  if (futureVoices.length) {
+    text += futureVoices.length === 1 ? ` ${first(futureVoices)[0]} stops in front of it every morning on the way to breakfast, and then goes in and has breakfast.`
+      : ` ${listed(first(futureVoices))} stop in front of it every morning on the way to breakfast, and then they go in and have breakfast.`;
+  }
+  text += `\n\n`;
+  if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
+  else if (livingVoices.length) text += `${listed(first(livingVoices))} have an argument going, about soup. It's in its third week. You could settle it, and you've been asked not to.\n\n`;
+  if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
-  text += `You did not deliver the future intact. You delivered a smaller, warmer present.\n\nWhether that is enough is no longer a command decision.`;
-  return text;
+  return text.trimEnd();
 }
 
 // SUN-BLEAK-ENDING-HONESTY-01: deaths that came at one of the Commander's orders or refusals. The
@@ -358,82 +375,75 @@ function buildQuietShipText(deadNames, shape, final) {
   // SUN-BLEAK-ENDING-HONESTY-01: say which collapse this is (the gate's own terms), not both as a hedge.
   const fewLeft = state.survivors <= 4 || (state.integrity < 15 && state.survivors <= 5);
   const vaultThin = state.embryos < 25;
-  let text = fewLeft && vaultThin ? `Only a few of you remain, and what remains of the restart package is too thin to matter.\n\n`
-    : fewLeft ? `Only a few of you remain.\n\n`
-    : `What remains of the restart package is too thin to matter.\n\n`;
+  let text = fewLeft && vaultThin ? `There aren't enough of you left to run her, and there isn't enough left in the vault to run her for.\n\n`
+    : fewLeft ? `There aren't enough of you left to run her.\n\n`
+    : `There isn't enough left in the vault to run her for. Nobody says so. They've all seen the number.\n\n`;
   if (deadNames.length) text += `The dead: ${deadNames.join("; ")}.\n\n`;
-  if (shape === "future") text += `You protected the vault when you could. It did not save the room.\n\n`;
+  if (shape === "future") text += `You kept the vault going whenever you could. It's still drawing power now. It'll be one of the last things to stop.\n\n`;
   // SUN-BLEAK-ENDING-HONESTY-01: not after crew died at the Commander's order or refusal.
-  if (shape === "living" && !deathByOrder()) text += `You protected the living when you could. There were not enough left to matter.\n\n`;
+  if (shape === "living" && !deathByOrder()) text += `You looked after the people whenever you could. There just weren't enough of them to go round.\n\n`;
   text += buildFinalOrderText(final);
-  text += `The Sunsplitter drifts. Systems fail one by one. There is no longer any pretense of a future.\n\nYou sit with the last of them in the observation blister and watch the stars that do not care.\n\nWhen the final systems go dark, no one speaks.\n\nThis is how the last light goes out.`;
+  text += `The Sunsplitter drifts. Things stop, one at a time. After each one, somebody goes round and turns off its light, so that it won't look broken.`;
   return text;
 }
 
 function buildStillBurningText(crisis, shape, final, planet) {
-  let text = `Against every reasonable expectation, the group holds.\n\n`;
-  if (crisis === "vent") text += `The cost is permanent. Names are not spoken lightly.\n\n`;
-  // SUN-RECAP-HONESTY-01: when the vault choice set the shape against the recorded orders What Remains
-  // cites, say it was the vault choice, so the two screens do not disagree about the lean.
-  const byVault = shape !== whatRemainsIdeologyShape();
-  if (shape === "future") text += byVault ? `At the vault fault you kept the vault and the mission. The living remember the cold — but they are still here.\n\n` : `You leaned toward the vault and the mission. The living remember the cold — but they are still here.\n\n`;
-  else if (shape === "living") text += byVault ? `At the vault fault you chose the breathing. The embryo counts are wounded. The room is not.\n\n` : `You leaned toward the breathing. The embryo counts are wounded. The room is not.\n\n`;
-  else text += `You refused to let either side of the argument own the ship completely.\n\n`;
+  let text = isAlive("mira") ? `The ship holds. Mira has been over the figures, and she says that it shouldn't.\n\n` : `The ship holds. Nobody can tell you why.\n\n`;
+  if (crisis === "vent") text += `There are names that people still lower their voices for.\n\n`;
+  if (shape === "future") text += `${endingLeanLine(shape)} People remember how cold it was. They've begun to tell it to each other like a story about bad weather.\n\n`;
+  else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. The galley is a good deal louder.\n\n`;
+  else text += `You never did say which side you were on. People have given up asking. Some of them think that it was both.\n\n`;
   text += buildShipAfterText();
   if (final === "hold") {
     text += state.flags.course_briefed || state.flags.position_certain
-      ? `The course remains locked on the rogue planet. Verified corridor: day 181 through day 184. One pass.\n\n`
-      : `The course remains locked on the rogue planet. Fourteen months. No guarantee.\n\n`;
+      ? `The course remains locked on the rogue planet. The window is day 181 through day 184, and there's one pass at it. People have started to say "after the window," as if it were a holiday.\n\n`
+      : `The course remains locked on the rogue planet. Fourteen months. No guarantee. Somebody has begun to cross them off.\n\n`;
   }
-  else if (final === "comfort") text += `You abandoned the destination for warmth and slightly less hunger.\n\n`;
-  else if (final === "transmission") text += `A final transmission went out. The ship went quieter afterward.\n\n`;
-  else text += `There is no grand destination. Only the work of the next cycle.\n\n`;
-  text += `When you walk the corridors, people still meet your eyes. It is not hope. It is the refusal to die on the same day.`;
-  return text;
+  else if (final === "comfort") text += `You gave up on getting there, and spent the difference on heat and supper. Nobody has complained about supper.\n\n`;
+  else if (final === "transmission") text += `One last message went out. For a few days everybody listened for an answer. Then somebody needed the headset for something else.\n\n`;
+  else text += `There's nowhere in particular that you're going. There's a rota.\n\n`;
+  return text.trimEnd();
 }
 
 function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final) {
   // SUN-ENDINGS-01: this ending is also reached with cohesion high, by the orders that taught people to
   // stop talking. Then it says so, rather than calling a crew that still obeys together a scattered one.
-  const obeys = state.cohesion >= 48;
+  const obeys = fractureObeys();
   let text = obeys ? `Everyone on this ship does what you say. They have stopped saying anything back.\n\n`
-    : `The people under your command no longer move as one.\n\n`;
-  if (shape === "future") text += `Protecting the vault cost you the room. The living side of the crew will not forgive the cold.\n\n`;
-  if (shape === "living") text += `Protecting the living cost you the mission faction. The numbers people have gone quiet or hard.\n\n`;
+    : `There are two suppers now, and two sets of watches, and two names for most things.\n\n`;
+  if (shape === "future") text += `You kept the vault going, and you kept the ship cold to do it. There are people who still don't take their gloves off when you come into the room.\n\n`;
+  if (shape === "living") text += `You kept the people warm. The ones who used to count the vault for you still count it. They've stopped telling you the number.\n\n`;
   if (leadership === "watch") text += `Early on, you asked Elias who was talking against you. It got around that you had asked. `;
   if (reckon === "suppress") text += `You ordered that nobody speak of the crisis, and the order has held. `;
-  if (leadership === "watch" || reckon === "suppress") text += `Compliance is high. Trust is not.\n\n`;
+  if (leadership === "watch" || reckon === "suppress") text += `People do as they're told. They look round first, to see who's there.\n\n`;
   text += buildShipAfterText({ reckon: false });
-  if (deadNames.length > 1) text += `The dead are not equally mourned.\n\n`;
+  if (deadNames.length > 1) text += `There are two lists of the dead, and they aren't in the same order.\n\n`;
   if (futureVoices.length && livingVoices.length) {
-    text += `Future still speaks through ${futureVoices[0]}. Living still speaks through ${livingVoices[0]}. They no longer share a language.\n\n`;
+    const [one, other] = [futureVoices[0], livingVoices[0]].map(endingFirstName);
+    text += `${one} and ${other} send each other notes now. Their doors are six meters apart.\n\n`;
   }
   text += buildFinalOrderText(final);
-  if (obeys) {
-    text += `You are still Commander, and no one disputes it. No one brings you anything, either: not the small faults, not the bad news, not the jokes.\n\nThe ship can run like this. It is not the same as holding together.`;
-    return text;
-  }
-  text += `You remain Commander in name. In practice the Sunsplitter is a collection of isolated survivors sharing a dying hull.\n\nThe void does not need to kill you. You are doing it yourselves.`;
-  return text;
+  return text.trimEnd();
 }
 
 function buildLongDarkText(final, planet, emb, preg, shape, integ, sup) {
   let text = `You keep them alive. Not all of them. Not with dignity every day. But alive.\n\n`;
-  if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. The course is held.\n\n`;
-  else if (final === "hold") text += `You ordered the course held. Whether the planet is real enough is no longer the only question.\n\n`;
-  else if (final === "transmission") text += `A final transmission was sent into the dark. No reply is expected.\n\n`;
-  else if (final === "comfort") text += `You spent fuel on comfort. The horizon is closer and emptier.\n\n`;
-  else text += `There is no destination that feels real.\n\n`;
-  if (emb < 60) text += `The restart package is wounded (${emb}%). The numbers will not recover.\n\n`;
-  if (integ < 40) text += `Hull is a daily argument (${integ}%).\n\n`;
-  if (sup < 30) text += `Supplies are a shorter argument (${sup}%).\n\n`;
-  if (preg === true) text += `A living child may still be possible. That fact competes with every frozen future in the vault.\n\n`;
-  const byVault = shape !== whatRemainsIdeologyShape(); // SUN-RECAP-HONESTY-01, as in Still Burning
-  if (shape === "future") text += byVault ? `At the vault fault you chose Future. The vault still has a claim on the ship.\n\n` : `Your run leaned toward Future. The vault still has a claim on the ship.\n\n`;
-  else if (shape === "living") text += byVault ? `At the vault fault you chose Living. The warmth has a cost the numbers will not forget.\n\n` : `Your run leaned toward Living. The warmth has a cost the numbers will not forget.\n\n`;
+  if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
+  else if (final === "hold") text += `You ordered the course held. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
+  else if (final === "transmission") text += `You sent one last message into the dark. Nobody expects an answer. Somebody keeps the headset charged anyway.\n\n`;
+  else if (final === "comfort") text += `You spent the fuel on being warm, and it was. You can't see as far ahead as you used to.\n\n`;
+  else text += `There's nowhere that you're going. It's surprising how long it takes for people to stop asking when you'll be there.\n\n`;
+  const worn = [
+    emb < 60 && `The number outside the vault says ${emb}%. It won't go up again.`,
+    integ < 40 && `The hull is at ${integ}%. Everybody knows which doors to shut, and in what order.`,
+    sup < 30 && `The stores are at ${sup}%. Supper gets a little earlier every week, so that there's less of the day to wait through.`
+  ].filter(Boolean);
+  if (worn.length) text += `${worn.join(" ")}\n\n`;
+  if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (shape === "future") text += `${endingLeanLine(shape)} People still wear their coats to supper. Some of them still go down afterward and say good night to it.\n\n`;
+  else if (shape === "living") text += `${endingLeanLine(shape)} They know what it cost. They know it to the decimal place.\n\n`;
   text += buildShipAfterText();
-  text += `The Sunsplitter pushes on through the black.\n\nYou do the work anyway.\n\nOne more day, then the next, then the next.`;
-  return text;
+  return text.trimEnd();
 }
 
 function buildEndingFooter(deadNames, title, fav, shape) {
@@ -449,60 +459,96 @@ function buildEndingFooter(deadNames, title, fav, shape) {
     // SUN-ENDINGS-01: how that person is with you now is the closing (endingClosing), not a line here.
     text += `\n\nThe others noticed how often you turned toward ${crew[fav.favored].name}. Not everyone is glad of it.`;
   }
+  // SUN-ENDING-SHAPE-01: what else the run left behind. Each line is still its own feature's; they are read out by person.
+  const later = [];
   // SUN-ROMANCE-ARC-01 (L-050): the arc's end state is cited from run facts only. lena_last_hour
   // is written after her only death site, so it always describes a living Lena.
-  if (state.flags.lena_last_hour && hasMark("lena", "dying_held") && isAlive("lena")) text += `\n\nLena's remaining time was spent with someone who stayed. One hour of it went to the cabinet count: awake, standing, variance zero.`;
-  else if (state.flags.lena_last_hour && isAlive("lena")) text += `\n\nLena asked for presence without the rest, and had it. One hour of it went to the cabinet count: awake, standing, variance zero.`;
-  else if (hasMark("lena", "dying_held") && isAlive("lena")) text += `\n\nLena's remaining time was spent with someone who stayed.`;
-  else if (hasMark("lena", "dying_held")) text += `\n\nLena's remaining time was spent with someone who stayed. That fact outlived her.`;
-  else if (hasMark("lena", "held_only") && isAlive("lena")) text += `\n\nLena asked for presence without the rest, and had it.`;
-  else if (hasMark("lena", "held_only")) text += `\n\nLena asked for presence without the rest, and had it. That fact outlived her.`;
+  if (state.flags.lena_last_hour && hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena's remaining time was spent with someone who stayed. One hour of it went to the cabinet count: awake, standing, variance zero.`);
+  else if (state.flags.lena_last_hour && isAlive("lena")) later.push(`Lena asked for presence without the rest, and had it. One hour of it went to the cabinet count: awake, standing, variance zero.`);
+  else if (hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena's remaining time was spent with someone who stayed.`);
+  else if (hasMark("lena", "dying_held")) later.push(`Lena's remaining time was spent with someone who stayed. That fact outlived her.`);
+  else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked for presence without the rest, and had it.`);
+  else if (hasMark("lena", "held_only")) later.push(`Lena asked for presence without the rest, and had it. That fact outlived her.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) text += `\n\nYou told Tomas the future is what justifies this. He took it like a ration cut, and did not argue. That fact does not leave the ship.`;
-  else if (hasMark("tomas", "held") && isAlive("tomas")) text += `\n\nTomas is still holding. He told you he might not.`;
+  if (hasMark("tomas", "broke")) later.push(`You told Tomas the future is what justifies this. He took it like a ration cut, and did not argue. That fact does not leave the ship.`);
+  else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
     const amber = state.flags.sela_amber === "meaning" ? `You asked what it meant for one person; she told you it was the whole of it.`
       : state.flags.sela_amber === "sentence" ? `You asked for the sentence she keeps unfinished; she kept it, and let you stand near it.`
       : `You said nothing, which she counted as the correct amount.`;
-    text += `\n\nSela performed the ritual for one person once, and you stayed past amber. ${amber}${isAlive("sela") ? "" : " That fact outlived her."}`;
+    later.push(`Sela performed the ritual for one person once, and you stayed past amber. ${amber}${isAlive("sela") ? "" : " That fact outlived her."}`);
   }
   // SUN-ROMANCE-ARC-04 (L-050): Amara's end state, cited from the answer the run gave.
   if (state.flags.amara_page) {
     const page = state.flags.amara_page === "open" ? `Amara read you your page in her ledger and left it open. Interest runs; she had not charged it.`
       : state.flags.amara_page === "closed" ? `Amara read you your page in her ledger and closed it at your asking. Closed, not forgiven; she said you'd learn the difference.`
       : `Amara read you your page in her ledger, then showed you hers: the long one, every name on it dead and none of them paid.`;
-    text += `\n\n${page}${isAlive("amara") ? "" : " That fact outlived her."}`;
+    later.push(`${page}${isAlive("amara") ? "" : " That fact outlived her."}`);
   }
   // SUN-ROMANCE-ARC-03 (L-050): Vess's end state, cited from the answer the run gave.
   if (state.flags.vess_item_two) {
     const chair = state.flags.vess_item_two === "chair" ? `Vess kept her chair and let you share it. Rated for one, occupancy two, confirmed.` : `Vess kept her chair and you took the deck beside it. Occupancy one, company present, confirmed.`;
-    text += `\n\n${chair} That night she said "Captain" once and let it stand.${isAlive("vess") ? "" : " That fact outlived her."}`;
+    later.push(`${chair} That night she said "Captain" once and let it stand.${isAlive("vess") ? "" : " That fact outlived her."}`);
   }
   // SUN-ROMANCE-ARC-02 (L-050): her arc's end state, cited from the answer the run gave.
   if (state.flags.mira_root_cause) {
     const asked = state.flags.mira_root_cause === "drive" ? `Mira asked why you kept her out of the sealed bay, and you said the drive. She logged it: root cause, drive, confidence sixty percent.`
       : state.flags.mira_root_cause === "you" ? `Mira asked why you kept her out of the sealed bay, and you said it was her. She filed a fault against herself and kept the console.`
       : `Mira asked why you kept her out of the sealed bay, and you gave her both. She is running the drive under the variance.`;
-    text += `\n\n${asked}${isAlive("mira") ? "" : " That fact outlived her."}`;
+    later.push(`${asked}${isAlive("mira") ? "" : " That fact outlived her."}`);
   }
-  if (hasMark("mira", "drive_first") && isAlive("mira")) text += `\n\nMira still believes the drive can be saved because you once let her try.`;
+  if (hasMark("mira", "drive_first") && isAlive("mira")) later.push(`Mira still believes the drive can be saved because you once let her try.`);
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
-  if (cardsWon() === 3) text += `\n\nThe queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`;
-  // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet.
-  if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-066)
-  if (title !== "The Quiet Ship" && livesEndingLine()) text += `\n\n${livesEndingLine()}`; // SUN-CREW-LIVES-01 (L-069)
-  if (title !== "The Quiet Ship" && fileEndingLine()) text += `\n\n${fileEndingLine()}`; // SUN-ELIAS-FILE-01 (L-066)
-  if (title !== "The Quiet Ship" && dawnEndingLine()) text += `\n\n${dawnEndingLine()}`; // SUN-DAWNBREAK-01 (L-066)
-  if (title !== "The Quiet Ship" && courseEndingLine()) text += `\n\n${courseEndingLine()}`; // SUN-COURSE-MAP-01 (L-068)
-  if (title !== "The Quiet Ship" && stopsEndingLine(title)) text += `\n\n${stopsEndingLine(title)}`; // SUN-COURSE-STOPS-01 (L-066)
-  if (title !== "The Quiet Ship" && troubleEndingLine()) text += `\n\n${troubleEndingLine()}`; // SUN-RESCUE-TROUBLE-01 (L-067)
-  if (title !== "The Quiet Ship" && morePlacesEndingLine(title)) text += `\n\n${morePlacesEndingLine(title)}`; // SUN-MORE-PLACES-01 (L-068)
-  if (title !== "The Quiet Ship" && radioEndingLine(title)) text += `\n\n${radioEndingLine(title)}`;
-  if (title !== "The Quiet Ship" && secretEndingLine()) text += `\n\n${secretEndingLine()}`; // SUN-CREW-SECRET-01 (L-067)
-  if (title !== "The Quiet Ship" && bookEndingLine(title)) text += `\n\n${bookEndingLine(title)}`;
+  if (cardsWon() === 3) later.push(`The queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`);
+  if (title !== "The Quiet Ship") later.push(...endingFeatureLines(title));
   // No raw ideology debug dump in player-facing text (0.20.2)
-  return text;
+  return text + endingLaterText(later);
+}
+
+// What each part of the game says about the way it was left. A new part adds one line here, and every ending but The
+// Quiet Ship has it.
+function endingFeatureLines(title) {
+  return [
+    tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
+    livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
+    fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
+    leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
+    dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
+    courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
+    stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
+    earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
+    ringEndingLine(), // SUN-WEAK-SCENES-01
+    troubleEndingLine(), // SUN-RESCUE-TROUBLE-01 (L-067)
+    morePlacesEndingLine(title), // SUN-MORE-PLACES-01 (L-068)
+    fartherPlacesEndingLine(title), // SUN-MORE-PLACES-02 (L-068)
+    matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
+    radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
+    secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
+    asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
+    bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
+  ].filter(Boolean);
+}
+
+// SUN-ENDING-SHAPE-01: a long run earns fifteen or twenty of these lines, and each was a paragraph alone. They are put
+// together by whoever each one names first, the ones about the ship at the end, in paragraphs of about fifty words. No
+// line is dropped or changed, and none is cut in two.
+const ENDING_PARAGRAPH = { enough: 35, most: 70 };
+function endingLaterText(later) {
+  const lines = later.flatMap(line => line.split("\n\n")).map(line => line.trim()).filter(Boolean);
+  const names = Object.keys(crew).map(crewFirstName);
+  const about = line => names.map(name => ({ name, at: line.search(new RegExp(`\\b${name}\\b`)) }))
+    .filter(found => found.at >= 0).sort((a, b) => a.at - b.at).map(found => found.name)[0] || "";
+  const words = line => line.split(/\s+/).length;
+  const order = [...new Set(lines.map(about))].sort((a, b) => !a - !b);
+  const paragraphs = [];
+  let open = null;
+  for (const who of order) for (const line of lines.filter(l => about(l) === who)) {
+    const fits = open && open.words + words(line) <= ENDING_PARAGRAPH.most && (open.who === who || open.words < ENDING_PARAGRAPH.enough);
+    if (fits) { open.text += ` ${line}`; open.words += words(line); open.who = who; }
+    else paragraphs.push(open = { who, text: line, words: words(line) });
+  }
+  return paragraphs.map(p => `\n\n${p.text}`).join("");
 }
 
 // ─── SUN-ENDINGS-01: the ship the run leaves behind, and the person it leaves beside you ───

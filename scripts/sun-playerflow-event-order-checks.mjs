@@ -17,7 +17,13 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })()
 
 const out = run(`
   const bad = [];
-  const orders = name => eventOrders(name).filter(o => o.split("-").length === Object.keys(EVENT_GROUPS[name].entries).length);
+  const orders = name => {
+    const { entries, always, draw } = EVENT_GROUPS[name];
+    if (!draw) return eventOrders(name).filter(o => o.split("-").length === Object.keys(entries).length);
+    // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifteenth of them, and all that hold only the first four
+    return eventOrders(name).filter(o => o.split("-").length === draw && always.every(k => o.split("-").includes(k)))
+      .filter((o, i) => i % 15 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));
+  };
   const pay = c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
   const fresh = () => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90 }); };
   // Walk from one entry to the group's exit. Never an answer that kills: those have their own checks.
@@ -26,7 +32,7 @@ const out = run(`
     showScene(from);
     for (let i = 0; i < 40; i++) {
       if (ids.includes(state.scene) && seen[seen.length - 1] !== state.scene) seen.push(state.scene);
-      if (!ids.includes(state.scene) && !/^(act3_lethal|prom_|mira_root)/.test(state.scene)) return [seen, state.scene];
+      if (!ids.includes(state.scene) && !/^(act3_lethal|prom_|mira_root|course_test|cold_night)/.test(state.scene)) return [seen, state.scene];
       const c = scenes[state.scene].choices.filter(pay).find(x => !/_end$/.test(x.next));
       if (!c) { bad.push("no way on from " + state.scene); return [seen, state.scene]; }
       makeChoice(c);
@@ -37,7 +43,7 @@ const out = run(`
   const calls = extra => { fresh(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; Object.assign(state.flags, { vault_sacrifice: "living", ship_memory: "jury_rig", coolant: "split" }, extra || {}); };
   // A. the written order, with nothing drawn
   fresh(); Math.random = () => 0.99;
-  let written = walk("act1", "power_crisis"); if (written[0].join() !== Object.values(EVENT_GROUPS.act1.entries).join() || written[1] !== "time_pass") bad.push("written act1 " + written);
+  let written = walk("act1", "power_crisis"); if (written[0].join() !== "power_crisis,private_stores,coolant_trade,seal_or_food" || written[1] !== "time_pass") bad.push("written act1 " + written);
   if (state.flags.act1_left || state.flags.act1_now) bad.push("the written order writes flags");
   calls(); written = walk("calls", "tomas_break"); const after = written[1];
   if (written[0].join() !== Object.values(EVENT_GROUPS.calls.entries).join()) bad.push("written calls " + written);
@@ -85,10 +91,10 @@ const out = run(`
 assert.deepEqual(out.bad, []);
 
 const total = { ended: 0, bad: [], act1: {}, calls: {} };
-for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 300; from += 30) {
+for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 300; from += 10) { // ten at a time: thirty ran over the five seconds one call may take
   const part = run(`
     const t = { ended: 0, bad: [], act1: {}, calls: {} };
-    for (let seed = ${from}; seed < ${from} + 30; seed++) {
+    for (let seed = ${from}; seed < ${from} + 10; seed++) {
       let v = seed * 7919 >>> 0;
       const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
       cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
@@ -103,7 +109,7 @@ for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 30
       for (const [name, group] of Object.entries(EVENT_GROUPS)) {
         const ids = Object.values(group.entries), seen = runBacklog.entries.map(e => e.s).filter(s => ids.includes(s));
         if (new Set(seen).size !== seen.length) t.bad.push("${terms} " + seed + " plays twice: " + seen);
-        if (name === "act1" ? seen.length !== ids.length : ["elias", "mira"].some(k => isAlive(k) && !seen.includes(group.entries[k]))) t.bad.push("${terms} " + seed + " misses one: " + seen);
+        if (name === "act1" ? seen.length !== group.draw || !seen.includes("seal_or_food") : ["elias", "mira"].some(k => isAlive(k) && !seen.includes(group.entries[k]))) t.bad.push("${terms} " + seed + " misses one: " + seen);
         t[name][seen.join()] = 1;
       }
     }
@@ -112,5 +118,6 @@ for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 30
 }
 assert.deepEqual(total.bad, []);
 assert.equal(total.ended, 1200);
-assert.equal(Object.keys(total.act1).length, 24, "every first-act order comes up");
+assert.ok(Object.keys(total.act1).length > 200, "the first act keeps changing");
+assert.equal(new Set(Object.keys(total.act1).join().split(",")).size, 9, "every first-act event comes up");
 console.log(`PASS sun-playerflow-event-order: ${out.walked} orders walked; ${total.ended} runs end; ${Object.keys(total.act1).length} first-act and ${Object.keys(total.calls).length} late orders seen`);

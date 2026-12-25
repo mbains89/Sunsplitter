@@ -22,6 +22,7 @@ act3_lethal_elias_order: {
   },
   get text() {
     if (!isAlive("elias")) return `Security is a set of permissions with no living holder.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_elias_order(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
     let t = (state.promises.elias === "kept" || state.promises.elias === "broken")
@@ -47,7 +48,7 @@ A manual hold takes longer than the station suit feed.
 Elias keeps one finger on B-four.
 
 "No retrieval until pressure is flat."`;
-    return t + livesOrderLine(); // SUN-CREW-LIVES-01
+    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine(); // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02
   },
   get choices() {
     if (!isAlive("elias")) {
@@ -97,6 +98,8 @@ Elias keeps one finger on B-four.
         { who: "mira", text: `Her sleeve is torn to the elbow. Elias looks at it. "It can wait until Thursday," says Mira.` }
       ]
     });
+    opts.splice(2, 0, ...livesHandleChoice()); // SUN-CREW-LIVES-05
+    if (wireAboard()) opts.splice(2, 0, dawnWireOrder()); // SUN-BRANCHES-LATER-01
     return opts;
   },
   image: "images/act3_lethal_elias_order.jpg"

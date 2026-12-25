@@ -99,7 +99,7 @@ function playChunk(runtime, { chunkSeed, runs, measure, scenes, bindings }) {
       choicesEl.__clearsOnInnerHTML = true;
     }
     let seed = ${chunkSeed};
-    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;
     const MEASURE = ${measure};
     const ONLY = ${JSON.stringify(scenes)};
@@ -113,8 +113,9 @@ function playChunk(runtime, { chunkSeed, runs, measure, scenes, bindings }) {
       return ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
     };
     // A choice's reply (proposed L-057) opens the next screen once and is consumed by that
-    // render, so a re-render after restore cannot show it. Compare the screen without it.
-    const withoutReply = html => String(html || "").replace(/<p class="choice-reply">[\\s\\S]*?<\\/p>/g, "");
+    // render, so a re-render after restore cannot show it. Compare the screen without it, and without what the ship
+    // remembers of an earlier run: the tool plays several, and a restore leaves that memory where the last one put it.
+    const withoutReply = html => String(html || "").replace(/<p class="(?:choice-reply|ship-remembers)">[\\s\\S]*?<\\/p>/g, "");
     const screenNow = () => withoutReply(document.getElementById("story").innerHTML) + "\u0000" +
       Array.from(choicesEl.children).map(button => button.innerHTML + (button.disabled ? "[disabled]" : "")).join("\u0000");
     const norm = html => String(html || "").replace(/<[^>]+>/g, " ").replace(/\\d+/g, "#").replace(/\\s+/g, " ").trim();

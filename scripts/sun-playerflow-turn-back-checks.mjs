@@ -5,6 +5,8 @@
 //   3. every way through pays what it says, always has a free way on, survives Continue, and cannot leave the ending's gate;
 //   4. nobody dead or never aboard is named as there, and private hours are offered only where they would be welcome;
 //   5. no line anywhere says what is left on Earth: the ending stops at the glass;
+//   7. SUN-LONG-FALL-01: the stop is paid for again in the way it was paid for; only a place this run stopped at can be met on
+//      the way back, every one of them can, both answers there work, and the ending says what was done;
 //   6. the memory store, the board, the ship's echoes and the read-again list all know the ending.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
@@ -31,11 +33,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "mira", "amara", "sela", "vess", "amara_tomas"];
   const CASES = { whole: { romance: ALL }, three: { romance: ["amara_tomas"] }, few: { dead: ["lena", "mira", "jiro", "amara"], cause: "vented with the lower ring", stats: { survivors: 5 } }, late: { dead: ["elias", "tomas", "sela"], romance: ["mira"], promises: { mira: "broken" } },
     left: { away: LATE, dead: LATE, romance: ["amara_tomas"] }, thin: { stats: { integrity: 24, supplies: 0, cohesion: 0, survivors: 5 }, flags: { vault_sacrifice: "living" } } };
-  for (const [name, o] of Object.entries(CASES)) { let ends = 0;
+  for (const [name, o] of Object.entries(CASES)) { let ends = 0; const dealt = {};
     const go = trail => { start(o); show("final_choice"); if (!pick(turn(), name)) return;
       for (const n of trail) if (!pick(list()[n], name)) return;
       if (state.scene === "ending_check") { ends++; if (title() !== "The Way Back" || !ending().trim().endsWith("You look.")) errors.push(name + ": ended in " + title()); texts.add(ending());
-        if (/undefined|null|\\[object/.test(ending())) errors.push(name + ": broken ending text"); for (const k of ["turn_why", "turn_stop", "turn_watch", "turn_last"]) (seen[k] ||= {})[state.flags[k]] = 1; return; }
+        if (/undefined|null|\\[object/.test(ending())) errors.push(name + ": broken ending text"); for (const k of ["turn_why", "turn_stop", "turn_cost", "turn_watch", "turn_first", "turn_last"]) (seen[k] ||= {})[state.flags[k]] = 1; return; }
       if (!state.scene.startsWith("turn_")) { errors.push(name + ": went astray to " + state.scene); return; }
       if (trail.length < 3) reload(name); const t = text(); texts.add(t);
       if (/undefined|null|\\[object/.test(t)) errors.push(name + ": broken text on " + state.scene);
@@ -43,10 +45,27 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const w of CREW) if (!isAlive(w) && new RegExp(crew[w].first + " (says|has|asks|logs|tells|thinks|is (?!still out|still on))|(says|asks) " + crew[w].first).test(t)) errors.push(name + ": " + w + " is there on " + state.scene);
       if (!list().some(c => !c.requires && !Object.values(c.effects || {}).some(v => v < 0))) errors.push(name + ": no free way on from " + state.scene);
       const open = list().map((c, n) => n).filter(n => meetsRequirements(list()[n].requires || {}) && canAffordEffects(list()[n].effects || {}));
-      for (const n of open) go([...trail, n]); };
-    go([]); walks[name] = ends; }
+      // The first three orders are walked in full. After those, each scene deals out its orders in turn, over several passes.
+      for (const n of trail.length < 3 ? open : [open[(dealt[state.scene] = (dealt[state.scene] || 0) + 1) % open.length]]) go([...trail, n]); };
+    for (let pass = 0; pass < 4; pass++) go([]); walks[name] = ends; }
   const hours = o => { start(o); state.flags.final = "turn"; show("turn_watch"); return list().filter(c => c.next === "turn_watch_hour").map(c => c.flag.turn_watch); };
   const r = { hours: [hours({ romance: ALL }), hours({ romance: ["mira", "lena"], promises: { mira: "broken" }, dead: ["lena"] }), hours({})] };
+  // The places: each of them, for every way it was left, alone on the board and then met from the other side.
+  const LEFT = { tug: ["stripped", "answered"], tender: ["signed", "rourke"], relay: ["given", "opened", "held", "left"], lighter: ["signed", "shared", "emptied"], barge: ["vault", "seed", "plate", "boots"], suite: ["bath", "bar", "night"], sail: ["told", "won", "asked", "silent"],
+    customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"], hive: ["honey", "told", "passed"], diner_end: ["open", "truth"], probe: ["company", "names", "battery"], mirror: ["lit", "hull", "home"] };
+  r.met = []; r.never = [];
+  for (const [flag, values] of Object.entries(LEFT)) for (const value of values) for (const who of [{}, { dead: ["lena", "elias", "mira", "amara", "sela"], away: ["jiro"], stats: { survivors: 5 } }]) for (const stop of ["frame", "vault"]) for (const n of [0, 1]) {
+    const at = flag + " " + value; start({ ...who, flags: { [flag]: value, turn_stop: stop, final: "turn" } }); show("turn_cost"); pick(list()[0], at);
+    if (list().length !== 2) { errors.push(at + ": " + list().length + " ways on from turn_pass"); continue; }
+    texts.add(text()); reload(at); if (!pick(list()[0], at)) continue; const t = text(); texts.add(t); r.met.push(state.flags.turn_place); reload(at);
+    if (state.scene !== "turn_again" || list().length !== 2 || /undefined|null|\\[object/.test(t)) errors.push(at + ": broken on " + state.scene);
+    for (const w of CREW) if (!isAlive(w) && t.includes(crew[w].first)) errors.push(at + ": " + w + " is there");
+    const c = list()[n], reply = [].concat(c.reply).join(" "); texts.add(reply); if (!reply || /undefined|null|\\[object/.test(reply)) errors.push(at + ": broken reply");
+    if (!pick(c, at)) continue; if (!TURN_AGAIN[state.flags.turn_place]) { errors.push(at + ": lost the place " + state.flags.turn_place + " " + state.scene); continue; } const line = TURN_AGAIN[state.flags.turn_place].choices[n].line, said = typeof line === "function" ? line() : line; if (!said || !buildWayBackText().includes(said)) errors.push(at + ": the ending does not say it"); texts.add(buildWayBackText()); }
+  r.met = [...new Set(r.met)].sort(); r.all = Object.keys(TURN_AGAIN).sort();
+  start({ flags: { turn_stop: "stores", final: "turn", tug: "berthed", tender: "passed", hive: "aboard", mirror: "cut", diner_end: "closed", probe: "stripped" } }); show("turn_pass"); r.none = state.scene;
+  for (const stop of ["frame", "stores", "vault"]) for (const dead of [[], ["mira", "sela", "vess", "elias", "amara", "tomas"]]) { start({ dead, stats: { survivors: 5 }, flags: { turn_stop: stop, final: "turn" } }); show("turn_cost"); const t = text(); texts.add(t); r.costs = (r.costs || []).concat(list().map(c => c.flag.turn_cost));
+    for (const w of dead) if (t.includes(crew[w].first)) errors.push("turn_cost: " + w + " is there"); }
   // Too far gone to arrive: the order is honored by the ending the run already had.
   r.lost = [{ survivors: 4 }, { embryos: 20, cohesion: 20 }].map(stats => { start({ stats }); show("final_choice"); pick(turn(), "lost"); return [state.scene, title(), ending().includes("There was not enough left of her to finish the turn.")]; });
   start({ stats: { integrity: 23 } }); show("final_choice"); r.shut = meetsRequirements(turn().requires); r.exits = list().some(c => !c.requires && !c.effects);
@@ -61,7 +80,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 for (const [name, n] of Object.entries(out.walks)) assert.ok(n >= 36, `${name}: only ${n} ways through`);
 assert.deepEqual(out.seen, { turn_why: ["home", "look", "unknown"], turn_stop: ["frame", "stores", "vault"],
+  turn_cost: ["ate", "back", "beans", "plate", "room", "sorry", "stores", "weighed", "who"], turn_first: ["knock", "sleep", "walk"],
   turn_watch: ["amara", "amara_tomas", "lena", "listen", "mira", "sela", "vess", "walk"], turn_last: ["call", "dark", "names", "quiet"] });
+assert.deepEqual(out.met, out.all); assert.equal(out.all.length, 13); assert.equal(out.none, "turn_watch"); assert.equal(new Set(out.costs).size, 9);
 assert.deepEqual(out.hours, [["lena", "mira", "amara", "sela", "vess"], [], []]);
 for (const [scene, title, cited] of out.lost) assert.deepEqual([scene, title, cited], ["ending_check", "The Quiet Ship", true]);
 assert.equal(out.shut, false); assert.equal(out.exits, true);

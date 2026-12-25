@@ -61,6 +61,11 @@ function livesHandoff(id) {
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
   let t = "";
+  if (toldAgain()) { // SUN-SECOND-TELLING-01
+    if (isAlive("lena") && isAlive("elias")) t += `\n\nThe pocket of Lena's coat has been torn since the launch. This morning it isn't. She has written THANK YOU on the laundry door, and the laundry has written underneath it, WHAT FOR?`;
+    if (isAlive("sela") && isAlive("mira")) t += `\n\nMira has found a yellow circle on the underside of her console, where nobody but Mira would ever look. She has logged it as a fault. Under ACTION she has written NONE.`;
+    return t;
+  }
   if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has asked for her thanks to be passed on to the laundry. The laundry says it wasn't them.`;
   if (isAlive("sela") && isAlive("mira")) t += `\n\nSela has painted a yellow circle on the underside of Mira's console, where only Mira will ever see it. Mira has logged it as unauthorized and left it there.`;
   return t;
@@ -163,15 +168,19 @@ function livesRefusalEnding() {
   return "";
 }
 function livesNamesEnding() {
+  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one
+  if (state.flags.sun_doctrine === "scrubbed" && ["helped", "ours"].includes(state.flags.names_up)) return isAlive("vess")
+    ? `The circles along the spine came down with the rest. Vess still walks it at the same hour, and says the names to the paint.`
+    : `The circles along the spine came down with the rest. In the right light you can still see them.`;
   return {
     helped: `The circles are still up along the spine. The last one isn't very round.`,
     ours: `The circles are still up along the spine, theirs and yours. There is a space at the end of the row. Nobody has said what it is for.`,
     scrubbed: `The wall along the spine has been scrubbed. In the right light you can still see them.`
   }[state.flags.names_up] || "";
 }
-// At most two, so that an ending does not turn into a list.
+// At most three, so that an ending does not turn into a list. The run's own stories (SUN-CREW-LIVES-02) go first.
 function livesEndingLine() {
-  return [livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 2).join("\n\n");
+  return [...livesStoryEndings(), livesPairEnding(), livesRefusalEnding(), livesNamesEnding()].filter(Boolean).slice(0, 3).join("\n\n");
 }
 
 // The person you ended closest to, when that is Lena and she has somebody else as well.
@@ -190,7 +199,7 @@ function livesRemainsLine(who) {
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
-  return "";
+  return livesStoryRemains(who); // SUN-CREW-LIVES-02
 }
 
 registerScenes({
@@ -204,7 +213,8 @@ registerScenes({
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
       // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
       // see it, or the stop after this rescue, and any rescue still to come, are lost.
-      return Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      const on = Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
+      return laterHandoff(on); // SUN-CREW-LIVES-02: what a branch still owes, which this moment may have stood in front of
     },
     text: `The watch goes on.`,
     choices: [{ text: "Go on.", next: "act3_spine_next" }]

@@ -78,7 +78,8 @@ function shipMemoryEmpty() {
     forks: { crisis: {}, vault: {}, tether: {}, lethal: {}, final: {} },
     last: null,
     prints: [],
-    trail: {}
+    trail: {},
+    kept: [] // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
   };
 }
 
@@ -160,8 +161,11 @@ function shipMemorySanitize(parsed) {
       lost: shipMemoryUniqueList(parsed.last.lost, key => SHIP_MEMORY_CREW.includes(key)),
       forks: shipMemoryLastForks(parsed.last.forks)
     };
+    const left = shipMemoryKept(parsed.last.kept);
+    if (left.length) clean.last.kept = left;
   }
   clean.prints = shipMemoryUniqueList(parsed.prints, print => SHIP_MEMORY_PRINT_RE.test(print), SHIP_MEMORY_MAX_PRINTS);
+  clean.kept = shipMemoryKept(parsed.kept);
   if (Array.isArray(parsed.trail)) {
     const list = shipMemoryTrailList(parsed.trail);
     if (list.length) clean.trail["1"] = list;
@@ -172,6 +176,11 @@ function shipMemorySanitize(parsed) {
     }
   }
   return clean;
+}
+
+// SUN-SHELF-01: ids that src/keepsakes.js knows, each once.
+function shipMemoryKept(source) {
+  return shipMemoryUniqueList(source, id => typeof KEEPSAKE_IDS !== "undefined" && KEEPSAKE_IDS.includes(id));
 }
 
 function shipMemoryTrailList(source) {
@@ -384,6 +393,9 @@ function shipMemoryRecordRun(title, slot) {
       counts[outcome] = Math.min((counts[outcome] || 0) + 1, SHIP_MEMORY_MAX_COUNT);
     }
     memory.last = { ending, lost, forks };
+    const left = typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [];
+    if (left.length) memory.last.kept = left;
+    memory.kept = shipMemoryKept([...memory.kept, ...left]);
     memory.prints = memory.prints.concat(print).slice(-SHIP_MEMORY_MAX_PRINTS);
     if (key) delete memory.trail[key];
     return true;
@@ -515,8 +527,29 @@ const SHIP_ECHO_LOST = {
   vess_boarding: ["vess", "She is a stranger. You want very badly to tell her that you are sorry."]
 };
 
+// SUN-NEW-CODE-REVIEW-01: nothing is asked twice in one run. The vault screen after the switch is
+// thrown and the last order after an aborted burn are the same scenes again, and a hard call whose
+// words another hard call of this run has already used stays quiet. A resume prints what the screen printed.
+function shipEchoSpent(id) {
+  const flags = state.flags || {};
+  return (id === "vault_sacrifice" && !!flags.vault_sacrifice) || (id === "final_choice" && flags.patch === "aborted");
+}
+
+function shipEchoCallLine(memory, id) {
+  const calls = memory.last.forks.lethal || {};
+  const lineAt = scene => {
+    const who = Object.keys(SHIP_MEMORY_LETHALS).find(key => SHIP_MEMORY_LETHALS[key][0] === scene);
+    return who ? SHIP_ECHO_CALL[calls[who]] || "" : "";
+  };
+  const line = lineAt(id);
+  const trail = memory.trail[shipMemoryTrailSlot(runTrailSaveSlot())] || [];
+  const earlier = trail.includes(id) ? trail.slice(0, trail.indexOf(id)) : [];
+  return line && earlier.some(scene => lineAt(scene) === line) ? "" : line;
+}
+
 function shipRemembersEchoLine(id) {
   try {
+    if (shipEchoSpent(id)) return "";
     const memory = shipMemoryRead();
     const last = memory.runs ? memory.last : null;
     if (!last) return "";
@@ -527,8 +560,7 @@ function shipRemembersEchoLine(id) {
     if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_CRISIS, id)) return SHIP_ECHO_CRISIS[id][last.forks.crisis] || "";
     if (id === "intro_elias" && last.lost.includes("lena")) return ""; // hers was the screen before
     if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_LOST, id)) return last.lost.includes(SHIP_ECHO_LOST[id][0]) ? SHIP_ECHO_LOST[id][1] : "";
-    const who = Object.keys(SHIP_MEMORY_LETHALS).find(key => SHIP_MEMORY_LETHALS[key][0] === id);
-    return who ? SHIP_ECHO_CALL[(last.forks.lethal || {})[who]] || "" : "";
+    return shipEchoCallLine(memory, id);
   } catch (e) {
     return "";
   }

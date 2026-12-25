@@ -19,6 +19,7 @@ export function capacitorChecks(runtime) {
 
   check("fresh route renders the spent drive resource, not false protection", `
     localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
+    state.flags.act1_left = state.flags.act1_drawn = "power-stores-coolant-seal"; // SUN-EARLY-EVENTS-01: a run that has this event
     const legal = c => (!c.alive || isAlive(c.alive)) &&
       (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
       (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
@@ -63,6 +64,8 @@ export function capacitorChecks(runtime) {
         expected.flags.power = "burn"; expected.ideology.future += 2;
         const button = burnButton(); expect(button && !button.disabled, "burn not enabled");
         document.getElementById("choices").children = []; button.onclick();
+        // SUN-WEAK-SCENES-01: private_stores names the two who kept food back as it opens.
+        if (expected.scene === "private_stores") { expect(storesKeepers().length === 2, "nobody named"); expected.flags.stores_who = state.flags.stores_who; }
         expect(JSON.stringify(state) === JSON.stringify(expected), "selection changed more than original delta");
         const stored = readRawSave();
         expect(JSON.parse(stored).supplies === before.supplies - 9, "paid amount not autosaved");

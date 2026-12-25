@@ -1,0 +1,233 @@
+// Sunsplitter — scenes-90.js
+// SUN-EARLY-EVENTS-01 (L-067): five more things that can happen before the lower ring fails.
+// Strict scene shape only: text | choices | onEnter | image
+
+// ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
+// SCENE_IDS: event_mouse; event_course, course_test; event_cold, cold_night; event_birthday; event_hum
+// SPINE: entries of EVENT_GROUPS.act1 (src/state.js). A run draws the Deck 4 seal and three of the other eight, and passes
+//   over the three that last run drew. Every way out points at seal_or_food, and eventHandoff sends the run on from there.
+// PRECONDITIONS: none on who is aboard. In these days that is Lena, Elias, Mira, Amara and Sela, each gated by isAlive.
+// STATE WRITES: flags mouse, course_done, cold, cold_by, birthday, hum, by choice; declared integrity, supplies, cohesion
+//   and embryos; small affinity, trust and lean.
+// DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every crew line is gated. The people the ship wishes a happy birthday
+//   never boarded; they are first names on a list, and nobody says what became of them.
+// CANON ADDED, true only in runs that draw it: a mouse; a compulsory course; one night without heat; the ship's list of
+//   birthdays; a duct that sings.
+// IMAGE: REUSE of people-free plates only. Wanted: a mouse on a shelf of tins; six people asleep under one tarpaulin.
+// CHRONOLOGY: VC-02, between the first orders and the alarm.
+// ═════════════════════════════════════════════════════════════════
+
+const COLD_BESIDE = {
+  lena: `Lena's feet are like two pieces of the hull, and she puts them on you without asking. "Circulation," she says into the dark. "It's a medical opinion." In a while she stops shivering. Neither of you mentions that you've stopped too.`,
+  mira: `Mira lies as straight as a ruler. "You are thirty-six point nine," she says. "I am thirty-six point one. It will take about eleven minutes." It takes about eleven minutes. She doesn't move away when it's done.`,
+  amara: `"Budge up," says Amara, and puts half a blanket over you that smells of tomatoes. She talks, very quietly, about nothing at all, about a dog that she had. You don't hear the end of it. You never do find out about the dog.`,
+  sela: `Sela asks first. "May I?" she says. Then she puts her back against yours, carefully, like somebody setting down a glass. You can feel her breathing. At some point in the night she says a name, and it isn't yours, and you don't tell her.`,
+  elias: `Elias is on the outside, facing the door, with his boots on. "Somebody's got to be the wall," he says. He's as warm as an oven. It turns out that he snores, and that nobody aboard is brave enough to tell him.`
+};
+
+// The line that time_pass keeps for each of them. Text only.
+function earlyEventsText() {
+  const f = state.flags, lines = [];
+  if (f.mouse === "berthed") lines.push(`Berth nineteen has a very small blanket on it. The register says that it's taken.`);
+  else if (f.mouse === "trapped") lines.push(`Nothing has been at the beans. Nobody has said how quiet the stores are at night.`);
+  else if (f.mouse === "free") lines.push(`Something has been at the beans again. It's only ever one, and it's always from the same end.`);
+  if (f.course_done === "all") lines.push(`There are six certificates taped up by the airlock. All six are for lifting.`);
+  else if (f.course_done === "you") lines.push(`According to the ship, you've passed the same course six times. It has put you down as a mentor.`);
+  else if (f.course_done === "broken") lines.push(`The doors open when you walk up to them now. They also open when you don't.`);
+  if (f.cold === "together") lines.push(`The heat has been back for days. There are still more blankets in the galley than there are in the berths.`);
+  if (f.birthday === "cake") lines.push(`There was a birthday again this morning. Somebody had already put the kettle on.`);
+  else if (f.birthday === "answered") lines.push(`Every morning, when the speaker has said its name, whoever is nearest says "thank you." It has started to leave a gap for it.`);
+  if (f.hum === "kept") lines.push(`People have begun to sing over their work. They're all in the same key, and they haven't noticed.`);
+  else if (f.hum === "tuned") lines.push(`At night the long duct holds its one low note. You've found that you can't get to sleep without it.`);
+  return lines.length ? `\n\n${lines.join(" ")}` : "";
+}
+
+// One line in the ending, for whichever of them mattered most. Text only.
+function earlyEventsEndingLine(title) {
+  const f = state.flags, by = f.cold_by && isAlive(f.cold_by) ? f.cold_by : null;
+  if (f.mouse === "berthed") return title === "Landfall" ? `Nineteen went down the ramp in somebody's pocket. It was the first of you to run.`
+    : `The mouse in berth nineteen is on the register, between two people who never came. It's the only one aboard who has put on weight.`;
+  if (f.mouse === "free") return `Something still takes one bean a night, from the same end. It has never been seen again, and it's on every inventory.`;
+  if (f.birthday === "cake" || f.birthday === "answered") return `The speaker still says a name every morning, and wishes it a happy birthday. You've all got quite fond of them. You know who likes to be sung to.`;
+  if (by) return `Now and then the heat drops by a degree at night, and nobody reports it. You have an idea that it's ${crewFirstName(by)}.`;
+  if (f.cold === "together") return `Now and then the heat drops by a degree at night, and nobody reports it. People just turn up in the galley with their blankets.`;
+  if (f.hum === "kept" || f.hum === "tuned") return `The long duct still has its one note. If it ever stopped you would all be awake in a second.`;
+  if (f.course_done === "all") return `Everyone aboard is certified to lift a box. It's the only thing that all of you are certified to do.`;
+  return "";
+}
+
+registerScenes({
+
+  // PRE: act1 draw | WRITES: mouse by choice; declared supplies and cohesion | DEATH: none
+  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  event_mouse: {
+    image: "images/art_r2_vault_racks.jpg",
+    text: () => {
+      let t = `There's a hole in the bean sack. It's about as big as your thumbnail, and it's very neat.
+
+Everybody has been counted since the pad. Everybody has been weighed. It's three in the morning when you go and stand in the stores with the light off, and in a while there's a small dry sound. You switch the light on.
+
+It's a mouse.
+
+It's sitting on a tin of peaches with a bean in both hands. It looks at you. It doesn't stop chewing.`;
+      if (isAlive("amara")) t += `\n\n"Oh, you little article," Amara breathes, behind you. "That's my seed stock you've got there." She sounds as if she might cry, and you can't tell which way.`;
+      if (isAlive("elias")) t += `\n\n"It got past me," says Elias. He's having some trouble with this. "I sealed that tube. I had eyes on every single thing that came through it."`;
+      if (isAlive("sela")) t += `\n\n"Then there are more of us than we thought," says Sela.`;
+      if (isAlive("lena")) t += `\n\n"They carry about forty things that I can't treat," says Lena. She has come closer than anyone else. "Look at its hands."`;
+      return t;
+    },
+    choices: [
+      { text: "Set a trap. We can't feed it.", next: "seal_or_food", effects: { supplies: 4, integrity: 5, cohesion: -5 }, flag: { mouse: "trapped" }, lean: { future: 1 },
+        reply: [`It takes one night. It had started on the wiring. You do it yourself, and you don't tell anybody when. In the morning the bean sack has been mended, with very small stitches, and nobody will say who did that either.`] },
+      { text: "Put it on the register. Give it a berth.", next: "seal_or_food", effects: { supplies: -3, cohesion: 6 }, flag: { mouse: "berthed" }, lean: { living: 1 }, affinity: { sela: 3, lena: 2 },
+        reply: [`The inventory system asks for a name, a date of birth and next of kin. You put down "Nineteen," because that's the berth. For next of kin somebody has typed ALL OF US before you can stop them.`] },
+      { text: "Turn the light off. You didn't see anything.", next: "seal_or_food", flag: { mouse: "free" },
+        reply: [`You turn it off. There's a silence in the dark, of somebody thinking it over. Then the chewing starts again.`] }
+    ]
+  },
+
+  // PRE: act1 draw | WRITES: course_done = "broken", by choice | DEATH: none
+  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  event_course: {
+    image: "images/corridor_pressure_4.jpg",
+    text: () => {
+      let t = `At six in the morning every door on the ship locks itself.
+
+GOOD MORNING, say the walls. OUR RECORDS SHOW THAT YOU HAVE NOT COMPLETED YOUR ANNUAL SAFETY COURSE. DOORS WILL OPEN WHEN ALL PERSONNEL HAVE PASSED. THIS SHOULD TAKE ABOUT FORTY MINUTES. LET'S BEGIN WITH LIFTING.
+
+You're in the galley, and so is almost everybody else. A picture has come up on the wall, of a man picking up a box. He's doing it wrong. He looks very happy.`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It is held in by two screws. It also runs the pressure doors, so I would like you to think about that before you say yes."`;
+      if (isAlive("elias")) t += `\n\n"I passed this," says Elias. "I passed it in March." He says it to the wall. The wall says that it has no record of that.`;
+      if (isAlive("lena")) t += `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
+      return t;
+    },
+    choices: [
+      { text: "Everybody sit down. We're going to pass.", next: "course_test" },
+      { text: "Log in as each of them, and do it yourself.", next: "seal_or_food", effects: { cohesion: -1, integrity: 7 }, flag: { course_done: "you" },
+        reply: [`It takes four hours. By the third time through you've started to have opinions about the man with the box. There's a part about valves, and you do the valves while you're at it. When the doors open, everyone else has slept, and one of them has the decency to bring you a cup of something.`] },
+      { text: "Take out the lock controller.", next: "seal_or_food", effects: { integrity: -4, cohesion: 4 }, flag: { course_done: "broken" },
+        reply: [`The voice says WELL DONE, very slowly, and gets deeper, and stops. Every door on the ship opens at once. So does the oven.`] }
+    ]
+  },
+
+  // PRE: event_course | WRITES: course_done = "all"; declared supplies and cohesion | DEATH: none | IMAGE: as above
+  course_test: {
+    image: "images/corridor_pressure_4.jpg",
+    text: () => {
+      let t = `The lifting goes well. So does the part about wet floors. Then there's a test, and everybody has to agree on one answer.
+
+QUESTION NINE. IN THE EVENT OF AN EMERGENCY THAT AFFECTS THE WHOLE SITE, WHO SHOULD YOU NOTIFY FIRST?
+
+It gives you a box to type in. The man is standing next to it with his thumbs up.
+
+No one says anything for a bit.`;
+      if (isAlive("amara")) t += `\n\n"Well, that's a good question," says Amara, "isn't it."`;
+      if (isAlive("sela")) t += `\n\n"The answer it wants is a supervisor," says Sela. "I do not think that it is the right answer. I only think that it is the one it wants."`;
+      if (isAlive("lena")) t += `\n\n"I didn't notify anybody," says Lena. "I had a queue out of the door, and I got to number forty-one." She looks at the man with his thumbs up. "Type something."`;
+      return t;
+    },
+    choices: [
+      { text: "Type YOUR SUPERVISOR.", next: "seal_or_food", effects: { cohesion: 3, integrity: 3 }, flag: { course_done: "all" },
+        reply: [`CORRECT! say the walls. The doors open. Nobody gets up straight away.`] },
+      { text: "Type EACH OTHER.", next: "seal_or_food", effects: { cohesion: 6, supplies: -2 }, flag: { course_done: "all" }, lean: { living: 1 },
+        reply: [`THAT IS NOT CORRECT, say the walls. LET'S GO BACK TO LIFTING. You go back to lifting. You do the whole course three times, and at question nine you type the same thing every time, and somebody makes breakfast. The fourth time it says CORRECT! You never find out why.`] },
+      { text: "Leave the box empty, and press the button.", next: "seal_or_food", effects: { cohesion: 1, integrity: 4 }, flag: { course_done: "all" },
+        reply: [`It thinks about that for longer than it has thought about anything. THANK YOU FOR YOUR HONESTY, say the walls. The doors open.`] }
+    ]
+  },
+
+  // PRE: act1 draw | WRITES: cold by choice; declared integrity, supplies, cohesion, embryos | DEATH: none
+  // IMAGE: REUSE images/corridor_pressure_5.jpg (people-free)
+  event_cold: {
+    image: "images/corridor_pressure_5.jpg",
+    text: () => {
+      let t = `The heat goes off at about ten at night. By eleven there's frost on the inside of the galley hatch, and somebody has drawn a face in it.`;
+      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "I can clear it, and I'll be done by six. Until then the ship loses four degrees an hour, and I have nothing to say about that that would help."`;
+      else t += `\n\nOne of the exchangers has blocked itself with ice. It'll clear by six, with somebody chipping at it. Until then the ship loses four degrees an hour.`;
+      if (isAlive("lena")) t += `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
+      if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd use the galley."`;
+      t += `\n\nThe vault has its own line, and it's as warm as it ever was. You can hear it from here.`;
+      return t;
+    },
+    choices: [
+      { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
+      { text: "Borrow the vault's heat until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
+        reply: [`It comes through the vents at about midnight, and it smells faintly of metal. People take off one coat, and then another. Nobody asks where it's from. In the morning the number on the vault board has gone down, and everyone has slept very well.`] },
+      { text: "Everyone chips ice. It'll be done by three.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
+        reply: [`It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them, and nobody says well done. There's soup, though. It's most of tomorrow's.`] }
+    ]
+  },
+
+  // PRE: event_cold, everybody in the galley | WRITES: cold_by, by choice; affinity | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg
+  cold_night: {
+    image: "images/art_r2_empty_berths.jpg",
+    text: () => {
+      let t = `You drag in everything that's soft. There are blankets, and coats, and the cover off the lifeboat that you haven't got. When it's all in a heap it comes up to your waist, and there's just about room for everybody, if nobody minds.
+
+People stand around the edge of it, being polite.
+
+Then the lamp goes out. It's the cold that's done it. After that it's a good deal easier.`;
+      if (isAlive("amara")) t += `\n\n"Whose elbow is that?" says Amara's voice.`;
+      if (isAlive("elias")) t += `\n\n"Mine," says Elias's.`;
+      if (isAlive("lena")) t += `\n\n"If anyone gets pregnant tonight, I'm not delivering it," says Lena's.`;
+      t += `\n\nThere's one place left. You've got some choice about where it is.`;
+      return t;
+    },
+    get choices() {
+      const opts = ["lena", "mira", "amara", "sela", "elias"].filter(isAlive).map(who => ({
+        text: `Get in beside ${crewFirstName(who)}.`, next: "seal_or_food", alive: who, flag: { cold_by: who }, affinity: { [who]: 6 }, reply: [COLD_BESIDE[who]] }));
+      opts.push({ text: "Sit up by the hatch, and keep an ear on the ice.", next: "seal_or_food", effects: { integrity: 1 },
+        reply: [`You sit with your back against the door. At about four, somebody's arm comes out of the heap, with a blanket on the end of it, and waves it around until it finds you. You never see whose arm it was.`] });
+      return opts;
+    }
+  },
+
+  // PRE: act1 draw | WRITES: birthday by choice; declared supplies, cohesion, integrity | DEATH: none
+  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  event_birthday: {
+    image: "images/art_r2_empty_berths.jpg",
+    text: () => {
+      let t = `HAPPY BIRTHDAY, DANIEL, says the ship.
+
+It says it at breakfast, on every speaker, and it plays four bars of a tune. There's nobody aboard called Daniel. There's a berth with his name on it. It's got a folded towel at one end, and a small wrapped soap.
+
+There were hundreds of people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
+      if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It is one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
+      if (isAlive("lena")) t += `\n\n"There's another one tomorrow," says Lena, reading over her cup. "There are two on Thursday. Thursday's twins."`;
+      if (isAlive("amara")) t += `\n\n"I had them all on my list," Amara says. "I only had the berths. I never had the birthdays."`;
+      return t;
+    },
+    choices: [
+      { text: "Turn it off. Nobody should have to hear that every morning.", next: "seal_or_food", effects: { integrity: 6, cohesion: -2 }, flag: { birthday: "off" }, lean: { future: 1 },
+        reply: [`The speakers go back to being alarms, and all of them work. The tune stops after two bars. It's very quiet at breakfast the next day. At about the time it would have been, two people look up at the speaker, and then at each other, and then at their food.`] },
+      { text: "Bake something. It's Daniel's birthday.", next: "seal_or_food", effects: { supplies: -4, cohesion: 7 }, flag: { birthday: "cake" }, lean: { living: 1 },
+        reply: [`It's made of paste, mostly, and it leans. There's an argument about how old he'd be. In the end you put on one candle, and it's really a fuse. Somebody has to blow it out for him. You all do it.`] },
+      { text: "\"Thank you,\" you say to the speaker.", next: "seal_or_food", effects: { cohesion: 3 }, flag: { birthday: "answered" },
+        reply: [`YOU'RE WELCOME, DANIEL, says the ship.`] }
+    ]
+  },
+
+  // PRE: act1 draw | WRITES: hum by choice; declared integrity, supplies, cohesion | DEATH: none
+  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  event_hum: {
+    image: "images/corridor_variant_2.jpg",
+    text: () => {
+      let t = `The ship has started to sing.
+
+It's one note. It comes out of the long duct on the habitation deck, and it goes on for as long as the fans do. It isn't loud. You can feel it in your back teeth, though, and if you hum anything at all you find that you're humming that.`;
+      if (isAlive("mira")) t += `\n\nMira finds it in ten minutes. "There's a split in the duct, forty millimeters long," she says. "The air goes past it like breath over the top of a bottle. It is a G. It is also a leak, and it will get longer."`;
+      else t += `\n\nIt's a split in the duct, about as long as your finger. The air goes past it like breath over the top of a bottle. It'll get longer.`;
+      if (isAlive("sela")) t += `\n\nSela has moved her blanket so that she's underneath it. "It was so quiet before," she says. "I had not said so to anyone."`;
+      if (isAlive("elias")) t += `\n\n"I can't hear anything behind it," says Elias. "If somebody's in trouble down there, I want to hear them. I can't hear past that."`;
+      return t;
+    },
+    choices: [
+      { text: "Mend it.", next: "seal_or_food", effects: { integrity: 9, cohesion: -3 }, flag: { hum: "mended" }, lean: { future: 1 }, trust: { elias: 3 },
+        reply: [`It takes a patch, and a clamp, and twenty minutes. The note goes up, and gets thin, and it's gone. Everybody aboard stops what they're doing. You hadn't known that the ship made so many other noises.`] },
+      { text: "Leave it. Let it sing.", next: "seal_or_food", effects: { integrity: -3, cohesion: 6 }, flag: { hum: "kept" }, lean: { living: 1 }, affinity: { sela: 4 },
+        reply: [`By the end of the week somebody has found the fifth above it, on a length of pipe. By the end of the week after that there's a tune.`] },
+      { text: "Put a sleeve on it, and slide it until everyone can stand the note.", next: "seal_or_food", effects: { integrity: 4, cohesion: 1 }, flag: { hum: "tuned" }, affinity: { mira: 4 },
+        reply: [`It takes the whole crew and most of the evening. "Down," somebody shouts, along the corridor. "Down. Too far. There." It settles about an octave lower, and it's hardly a sound at all. It's more like somebody large, asleep in the next room.`] }
+    ]
+  }
+});

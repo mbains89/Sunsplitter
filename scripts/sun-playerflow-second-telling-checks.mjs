@@ -1,0 +1,86 @@
+// SUN-SECOND-TELLING-01 — the scenes that every run goes through are told one of two ways, and never the same way
+// twice running. Drives the real scripts through simulate.loadGame. Checks that:
+//   1. the first run is told the first way, the next one the second, and so on; a run that follows one from before
+//      this change is told the second; a save keeps its telling;
+//   2. the two tellings of a scene share no sentence, except the lines that quote a promise;
+//   3. neither telling names anybody dead whom the other leaves out, and the dead never speak in either;
+//   4. every figure that a choice depends on is in both;
+//   5. every order that changes the first telling changes the second.
+import assert from "node:assert/strict";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  // The late arrivals who are aboard when a scene is reached.
+  const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
+    act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"] };
+  const ids = Object.keys(TOLD_AGAIN);
+  const read = (id, telling, set) => {
+    resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
+    if (id !== "wake") kill("rourke", "test");
+    state.flags.course_marks = "tender-relay-lighter-barge";
+    set && set(); state.flags.telling = telling;
+    const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text;
+  };
+  const r = { ids, plain: {}, dead: [], orders: [], runs: [], kept: null, back: null };
+  for (const id of ids) {
+    r.plain[id] = [read(id, "a"), read(id, "b")];
+    for (const who of WHO) {
+      if (["tomas", "jiro", "vess"].includes(who) && !(ABOARD[id] || []).includes(who)) continue;
+      const [a, b] = ["a", "b"].map(t => read(id, t, () => kill(who, "test")));
+      r.dead.push([id, who, a, b]);
+    }
+    // One order at a time: does it change the words?
+    for (const [flag, values] of Object.entries({ rourke: ["stayed", "stopped", "tried"], elias_power: ["high", "limited"], lena_authority: [true, false], vault_priority: ["living", "future"],
+      leadership: ["together", "hard", "watch"], priority: ["ration"], hydro: ["full", "minimal", "rebuild"], power: ["cut", "burn", "risk"], coolant: ["loop", "medical", "split"], stores: ["seize", "ignore", "vote"],
+      planet: ["committed", "deferred"], crisis: ["cut", "self"], signal: ["chase", "ignore", "study"], vault_sacrifice: ["living", "future", "split"], embryo_ceiling: ["lowered"], margin_spent_extra: [true],
+      tether_rushed: [true], water_vented: [true], trays_dead: [true], ship_memory: ["proper_seal", "open_wound", "jury_rig"] })) {
+      for (const v of values) {
+        const [a, b] = ["a", "b"].map(t => read(id, t, () => { state.flags[flag] = v; }) !== read(id, t));
+        if (a !== b) r.orders.push([id, flag + "=" + v, a, b]);
+      }
+    }
+  }
+  resetRunState(); localStorage.clear();
+  for (let i = 0; i < 4; i++) { beginFreshCampaign({ persist: true }); r.runs.push(state.flags.telling); }
+  const raw = JSON.parse(JSON.stringify(snapshotState())); resetRunState(); r.kept = importSaveText(JSON.stringify(raw)) && resumeGame() && state.flags.telling;
+  resetRunState(); localStorage.clear(); state.flags.priority = "ration"; beginFreshCampaign({}); r.old = state.flags.telling;
+  // Coming back from the breaker closet, neither telling describes the two jobs again.
+  r.back = ["a", "b"].map(t => read("arc_fork", t, () => { state.flags.secret_how = "left"; }));
+  return r;
+})())`));
+
+assert.equal(out.ids.length, 22);
+assert.deepEqual(out.runs, ["a", "b", "a", "b"], "the telling alternates");
+assert.equal(out.kept, "b", "a save keeps its telling");
+assert.equal(out.old, "b", "a run from before this change was told the first way");
+assert.ok(out.back[0] === out.back[1] && out.back[0].length < 200, "arc_fork is short on the way back");
+
+const sentences = t => t.split(/(?<=[.!?"”])\s+|\n+/).map(s => s.trim()).filter(s => s.split(" ").length > 3);
+for (const [id, [a, b]] of Object.entries(out.plain)) {
+  assert.notEqual(a, b, `${id}: one telling`);
+  const first = new Set(sentences(a));
+  assert.deepEqual(sentences(b).filter(s => first.has(s) && s !== "Then the alarm sounds."), [], `${id}: the two tellings share a sentence`);
+  assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
+}
+
+const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
+for (const [id, who, a, b] of out.dead) {
+  const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b`);
+  // Vess is who the hatch opens on; vault_reveal and past_leak only open on a living Mira and Elias.
+  if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro")) continue;
+  if (name.test(b) && !name.test(a)) assert.fail(`${id}: ${who} is dead, and only the second telling names them`);
+  assert.ok(!speaks.test(b), `${id}: ${who} is dead and is still in it`);
+}
+assert.deepEqual(out.orders.filter(([, , first]) => first), [], "an order is answered in the first telling and not in the second");
+
+const FIGURES = {
+  status: [/sixty-two/, /five/i], seal_or_food: [/ten days/, /months/], act2_tether_sighting: [/four kilometers/i, /nine hours/i, /eleven hundred liters/i],
+  act3_reckoning_pattern: [/nineteen days/i, /every six hours/i, /four/i], act3_reckoning_heading: [/forty minutes/i], act3_reckoning_briefing: [/one hundred (and )?eighty-one/i, /one hundred (and )?eighty-four/i, /forty kilometers/i],
+  act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i]
+};
+for (const [id, list] of Object.entries(FIGURES)) for (const re of list) for (const t of out.plain[id]) assert.match(t, re, id);
+console.log(`PASS sun-playerflow-second-telling: ${out.ids.length} scenes with two tellings, never the same one twice running; ${out.dead.length} deaths and every order read in both`);

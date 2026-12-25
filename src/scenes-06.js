@@ -19,6 +19,9 @@ registerScenes({
       if (state.flags.mid_arc === "future") return "arc_future_1";
     },
     get text() {
+      // Back from the breaker closet: the two jobs were described on the way there.
+      if (state.flags.secret_how) return `You come back to where the spine divides. The two jobs are still there. Neither of them has started without you.`;
+      if (toldAgain()) return TOLD_AGAIN.arc_fork(); // SUN-SECOND-TELLING-01
       const shape = ideologyShape();
       let t = `Two kinds of work are waiting. One lives in the numbers — drive, trajectory, the restart package that still draws power in the cold. The other lives in the warm sections — air, food, the people who still argue in the corridors.\n\n`;
       if (shape === "future") t += `You have already leaned toward the future. The ship has noticed.\n\n`;
