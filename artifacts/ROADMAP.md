@@ -717,6 +717,8 @@ SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branche
 
 SUN-CRISIS-BRANCHES-01 (2026-12-25, `src/scenes-101.js`): a branch opens one more way through the air crisis and the heat crisis. Someone left behind lets the Commander go in person and send nobody; Dawnbreak lends Vess's way of keeping house; the tug lends the way its two people stretched four hours of air into a week. A run is offered two of them at most.
 
+SUN-OPEN-PATHS-01 (2026-12-25): the ship's two failures, the air and the heat of the vault, now come in the same hour with one spare pump, and the Commander says which one gets it (`act3_crisis_declare`). The other one is the crisis. The order at the vault fault used to settle it unseen, and nobody who played for the crew ever met the heat. The order is still felt in what each crisis says. Going after the signal costs less, and going past the lighter, the barge or the customs post pays less than going in. Four one-button answer screens are folded into replies, so a run is no longer.
+
 ### The crew secret, 2026-12-24 (L-067)
 
 Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.

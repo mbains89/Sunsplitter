@@ -98,7 +98,7 @@ registerScenes({
   radio_desk: {
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
-    text: `Night watch, in the relay bay. Vess has the long-range board in front of her, and there is nothing on it. There has been nothing on it for days. She listens to it anyway, with one side of the headset, and she holds the other side out to you without looking round.
+    text: () => toldAgain() ? TOLD_AGAIN.radio_desk() : `Night watch, in the relay bay. Vess has the long-range board in front of her, and there is nothing on it. There has been nothing on it for days. She listens to it anyway, with one side of the headset, and she holds the other side out to you without looking round.
 
 "Nothing," she says. "It's a good clear nothing. You can sit."
 
@@ -137,7 +137,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   radio_record: {
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (!isAlive("vess") || !state.flags.radio_two) return "act3_spine_next"; },
-    text: () => `The last slot in the rack has a blank in it.
+    text: () => toldAgain() ? TOLD_AGAIN.radio_record() : `The last slot in the rack has a blank in it.
 
 "The rule was one a year," Vess says. "So if anybody ever found us, they'd know what we'd sounded like." She turns the little spool over on her palm. "I've been here a while now and I haven't cut one. I didn't know what to put. The captain picks. I was the captain. It's harder with people." She winds the end of the headset wire round one finger. "What do we sound like?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nShe hears the "we" go by, and lets it.`}`,
     get choices() {

@@ -934,6 +934,24 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     return t + `\n\nHe puts the lid on the tin, and puts the tin where he can look at it instead of at you. "It'll come round again," says Tomas. "It'll have faces on. I'd like to know which way you'd go, while it's only sprouts."`;
   },
 
+  // SUN-OPEN-PATHS-01
+  act3_crisis_declare: () => {
+    const sac = state.flags.vault_sacrifice;
+    let t = `You're halfway through your supper when both of the lights come on. They're next to each other on the board, and you've never seen them lit together. Somebody had put a mug in front of the second one.\n\n`;
+    t += `AIR LOOP, says the first. There's a film growing in the scrubber trunks, and every filter that you give it, it eats. VAULT HEAT, says the second. The spine that cools it can't take any more, and the hatch is warmer than it was at breakfast.\n\n`;
+    if (sac === "living") t += `You gave the vault's power to the corridors, at the fault, and it's been making do since then. This is what making do looks like.\n\n`;
+    else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the scrubbers have been making do since then. This is what making do looks like.\n\n`;
+    else t += `Each of them got half of what it needed, at the fault, and has been making do since then. This is what making do looks like.\n\n`;
+    t += isAlive("mira") ? `"I have a pump," says Mira. "One. It fits both. I wish that it didn't." She has written AIR on one side of it and VAULT on the other, in chalk. "Tell me which one to cross out. The other gets mended, and the one that I cross out gets us, with our sleeves rolled up."\n\n`
+      : `There's a spare pump in engineering, in its box. There's one. It fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
+    if (isAlive("lena") && isAlive("jiro")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n"I'd like it noted that they aren't yet," says Jiro. "They were going to."\n\n`;
+    else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
+    else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
+    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    return t;
+  },
+
   // SUN-SECOND-TELLING-04
   faction_split: () => {
     const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
@@ -1166,5 +1184,142 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     }).filter(([who]) => isAlive(who)).map(([, line]) => line);
     if (stakes.length) t += stakes.join(" ") + `\n\n`;
     return t + `"Nobody is on there for dying," says Jiro. "Somebody asked me to put it in. I told them that the book was shut, and I went for a walk."\n\nThere's one page folded back on itself, with a pin through it.`;
-  }
+  },
+
+  // SUN-SECOND-TELLING-05
+  lead_together: () => `You tell them in the galley, while the kettle's going, and you have to wait for it to finish.
+
+"So it's all of us," you say, "or it's nobody." It sounded better before the kettle.
+
+Elias thinks about it for as long as he thinks about most things. "I can work with that," he says. Then he gets up and washes four cups. Only one of them is his.
+
+"Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, I've been in worse, love. I've sung in worse."`,
+
+  lead_prompt: () => {
+    const all = ["lena", "mira", "amara", "sela"].every(isAlive);
+    const first = {
+      repairs: `What I got most is that the ship gets asked how it's feeling, and nobody else does.`,
+      ration: `What I got most is that you've counted the tins and you've counted the people, and you wrote them on the same page.`,
+      planet: `What I got most is that you can see the planet from where you stand, and you can't see the galley.`
+    }[state.flags.priority] || `What I got most is that you ask people things. Two of them are still waiting to find out what it's for.`;
+    return `The observation blister is a long way from everything else on the ship, and nobody comes here by accident. Elias has brought two cups. He gives you one.
+
+"I did the rounds," he says. "${all ? `I asked four people about you, and it took me an hour and ten.` : `I asked everybody who's left. It took me an hour and ten.`} ${first}" He drinks some of his. "They're not sleeping. They sit up in twos. By the weekend it'll be sides. Say how you mean to run this, Commander, and I'll go round again and tell them."`;
+  },
+
+  radio_desk: () => `The relay bay is the only room on the ship that's darker when somebody's in it. Vess turns the lamps off so that she can hear.
+
+She has pulled the second chair out already. There's half a headset lying on it. "Twenty-three ten," she says, when you've sat down. "Nothing on any band. Commander present. I log you, you know. You come up as weather."
+
+The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them. "Six years of Dawnbreak listening. Most of it sounds like this." The foot taps the rack. "Some of it doesn't. We've time for two."`,
+
+  bond_elias_mending: () => {
+    if (!isAlive("mira") && miraDiedByCommanderCall()) return `Elias has the mending box open on the next chair, so that nobody can sit there. The jacket on top of it has a torn cuff. He has threaded the needle, and that's as far as he's got.
+
+He puts the lid on when he sees you.
+
+"It'll keep," he says.
+
+You say good night. He says it too, a little late.`;
+    return `"One more thing," says Elias, and he lifts a biscuit tin down from the shelf. There are no biscuits in it. It's all thread.
+
+He has somebody's work jacket, and one of the cuffs has come away. You hold it flat for him. It takes eleven minutes, and he doesn't talk while he's sewing. Your thumb gets stitched to the jacket once, very lightly. He says that it happens.
+
+"Whose is it?" you ask him.
+
+He looks inside the collar, where the name ought to be, and then he shows you. It has been washed out. "Medium," he says. "They'll find it."
+
+He bites the thread. He puts the jacket over the back of the chair by the hatch, with the mended cuff showing.`;
+  },
+
+  records_changeorders: () => `"I have two pieces of paper that nobody signed," says Mira.
+
+They're at the back of the commissioning log. She has marked the place with a feeler gauge. Change order 4417 brings the launch forward. Change order 4491 brings it forward again, inside the same month. Under REASON there's a box on each of them, about the size of a stamp, and both of the boxes are empty.
+
+"I've measured everything on this ship that has a size," she says. "This is a hole, and I can give you its edges. I can't give you what was in it." She squares the two pages up against the desk. The record terminal is on, a hand's width away. She looks at that, and then at you.`,
+
+  lena_last_hour: () => `"I'm not going to lie down," says Lena. "I'd only listen to myself."
+
+So the two of you do the stocktake. It isn't due until the end of the week. She opens the cabinet, and she pulls a stool up to it for you, and gives you the slate and the pencil. She doesn't take a stool. "You're the hands tonight," she says. "I'm the auditor. There's one person aboard who can find things in here with the lights off, and that's bad practice."
+
+You call it out by lot and she says yes, or she says nothing until you've looked again. Sutures. Saline. A box marked DO NOT USE that she tells you to count as well. "It's not a warning," she says. "It's a lot number with an opinion."
+
+On the third shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
+
+${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
+
+You add it up. She adds it up. The two numbers are the same, to the ampoule, and she writes a zero in the last column and draws a box round it.
+
+"Good," says Lena. "Now there are two of us who can do this in the dark. If it goes the wrong way, you show the next one. If it doesn't, I'll stand behind them and tut." She locks up, puts the lamp out over the sterilizer, and holds out her hand for the pencil.
+
+"Go on," she says. "They'll want their Commander."`,
+
+  bond_tomas: () => `There's a table in the grow bay with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
+
+You don't, and it turns out that it doesn't matter, because he tells you each one as you break it. He loses the first hand on purpose, and you both see him do it.
+
+"I used to do nights on a hospital ward where people came to die," he says, sorting what he's been dealt. "It was a nice ward. It had a garden. I'd bring a pack of cards along, and I learned to ask before I sat down whether they wanted a priest or a witness. Nearly everybody wanted the witness, and nearly everybody was embarrassed to ask for one."
+
+He looks up to see if it's your turn. It is.`,
+
+  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along so that there's room, and he doesn't say what for.
+
+"I've been trying to work out what I'm for," he says. "I grow things, but the plants do most of it, and everybody else can fix something. But I seem to be the one who remembers that there was a man called Rourke, and that he took the crusts off his bread. So I'll tell you things like that. You'll have the figures already, from everybody else, and I'd like you to have both."
+
+It isn't a question. He wriggles his toes, and he waits, as if there might be all evening.`,
+
+  pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
+
+Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+
+"Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
+
+"It's three hundred and thirty bearings," says Jiro. "Taken from a wreck that was turning. This is one position." He puts the pencil on it. "Forty kilometers either way. I've got more than one source, and you're one of them."
+
+"I'm the one that was awake," says Vess. "Dawnbreak kept two logs, eyes and ears. When they split, we flew the one with somebody left to argue for it."
+
+Nobody says anything to that. Jiro writes the time down, because it's what he does when nobody says anything.
+
+"There's only one helm," says Vess to you. "So whose is it?"`,
+
+  ship_interrupt: () => {
+    const waiting = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
+    let t = waiting
+      ? `You've got as far as putting your hand up to knock when the lights go red.\n\n`
+      : `The lights go red first. The alarm comes a second or so after them, as if it had been hoping somebody else would do it.\n\n`;
+    t += `It's Deck 4. The board says so, and so do your feet, because the floor has started to hum. `;
+    if (state.flags.ship_memory === "jury_rig") t += `The patch that was meant to last a week has lasted a good deal longer, and now it's peeling, from one corner, like a label.`;
+    else if (state.flags.ship_memory === "open_wound") t += `You said no to the feedstock for that seal, and it was sensible at the time. The seam is letting the air out with a long, low whistle.`;
+    else if (state.flags.ship_memory === "proper_seal") t += `The seal is good, because you paid for a good one. It's the frame round it that has shifted, and a bolt the size of your arm wants turning back before the seal has to find out.`;
+    else t += `There's air going out of it somewhere. There's time to do something about that, and there isn't time to do two things.`;
+    t += waiting
+      ? `\n\nBehind the door, you hear ${crew[waiting].first} get up. The same lights will be on in there.`
+      : `\n\nYou aren't by yourself, and whoever you're with hasn't let go of your sleeve. They haven't pulled at it, either.`;
+    return t;
+  },
+
+  act2_tether_lie: () => {
+    let t = `The form wants a cause for every kilo of seed that isn't there. You put BREACH LOSS. It's a good answer. There was a breach, and things were lost.`;
+    if (isAlive("tomas")) t += `\n\nTomas has to countersign. He reads it down to the bottom, and then he reads the bottom again. "You'd have been let off for the truth," he says. He calls you by your name, which he hasn't done since the dock, and he signs.`;
+    if (isAlive("amara")) t += `\n\nIt takes Amara two days. She comes and stands beside you while you're washing your hands, with a tablet under her arm, and she takes the towel down, and holds on to it.
+
+"I'd an aunt who kept two sets of books," she says. "Lovely woman. It was how neat they were that gave her away." She hands you the towel. "I do the vault's sums as well as my own, love, and yours don't meet. That's all. I've not said it to a soul, and I'd rather not be the only one you've got to keep quiet for you."`;
+    return t;
+  },
+
+  patch_fails: () => `The drive leans on the ship, the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
+
+${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, where everybody can see it, the figure for the hull starts to change.
+
+The heading is still good. You can have it, if you want it, and the ring will pay the rest. They've all seen the drawing with this in it. Several of them have seen it twice.`,
+
+  outside_lock: () => {
+    let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;
+    if (state.integrity < 45) t += `You put your hand on the wall there. It's ticking, like a car that's just been switched off.\n\n`;
+    return t + `The plates are in a crate by the lock. There's a torch that has to be hit once before it lights. There are two suits, because nobody goes out alone. Whoever is in the other one has the far end of your line.\n\nYou're one of them. That leaves the line.`;
+  },
+
+  radio_record: () => `There's a gap at the end of the rack, just wide enough for one more.
+
+"That one's this year's," says Vess. She has the blank in her hand already, and she's been warming it. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on." She looks at the blank. "I've loaded it twice since I came aboard, and I've taken it out twice. Choosing's the captain's job, and the last one was me. So it's you." She puts it into the machine, and she doesn't press anything. "What do we sound like, Commander?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nIt's a little while before either of you notices the "we."`}`
 };

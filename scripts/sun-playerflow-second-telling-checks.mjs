@@ -17,10 +17,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The late arrivals who are aboard when a scene is reached.
   const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
     act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
-    act3_lethal_lena_clock: ["tomas", "jiro"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
+    act3_lethal_lena_clock: ["tomas", "jiro"], act3_crisis_declare: ["tomas", "jiro", "vess"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
     offshift_open: ["tomas", "jiro", "vess"], sun_payoff: ["tomas", "jiro", "vess"], tomas_break: ["tomas", "jiro", "vess"], warmth_meal: ["tomas", "jiro", "vess"], prom_make_tomas: ["tomas", "jiro"], aftermath_seal: ["tomas", "jiro", "vess"],
     faction_split: ["tomas", "jiro", "vess"], offshift_vess: ["tomas", "jiro", "vess"], cards_table: ["tomas", "jiro", "vess"], arc_future_1: ["tomas"], arc_future_2: ["tomas"], arc_future_4: ["tomas"], arc_living_1: ["tomas"], arc_living_2: ["tomas", "jiro"], arc_living_4: ["tomas"],
-    warmth_music: ["tomas", "jiro", "vess"], warmth_laughter: ["tomas", "jiro", "vess"], jiro_gap: ["tomas", "jiro", "vess"], vess_bunk: ["tomas", "jiro", "vess"], book_slate: ["tomas", "jiro", "vess"], competence_watch: [] };
+    warmth_music: ["tomas", "jiro", "vess"], bond_tomas: ["tomas", "jiro"], quiet_tomas: ["tomas", "jiro"], pair_fix_track: ["tomas", "jiro", "vess"], radio_desk: ["tomas", "jiro", "vess"], radio_record: ["tomas", "jiro", "vess"], act2_tether_lie: ["tomas", "jiro"],
+    warmth_laughter: ["tomas", "jiro", "vess"], jiro_gap: ["tomas", "jiro", "vess"], vess_bunk: ["tomas", "jiro", "vess"], book_slate: ["tomas", "jiro", "vess"], competence_watch: [] };
   const ids = Object.keys(TOLD_AGAIN);
   const read = (id, telling, set) => {
     resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
@@ -68,7 +69,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`));
 
-assert.equal(out.ids.length, 55);
+assert.equal(out.ids.length, 70);
 assert.deepEqual(out.runs, ["b", "a", "b", "a"], "a first run is told the plainer way (SUN-NEW-PLAYER-01), and then they alternate");
 assert.equal(out.kept, "a", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
@@ -103,9 +104,9 @@ for (const [id, who, a, b] of out.dead) {
   if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro") ||
     (["act2_tether_manifest", "act2_tether_dock"].includes(id) && who === "tomas") || (id === "act3_reckoning_cut" && who === "jiro") ||
     (id === "vess_offer" && who === "vess") || (id === "names_up" && ["sela", "vess"].includes(who)) || (id === "lamp_on" && ["lena", "elias"].includes(who)) ||
-    (id === "intro_lena" && who === "lena") || (["bond_elias", "aftermath_seal"].includes(id) && who === "elias") ||
-    (["offshift_vess"].includes(id) && who === "vess") || (id === "book_slate" && who === "jiro") ||
-    (["prom_make_tomas", "tomas_break", "warmth_meal", "cards_table"].includes(id) && who === "tomas")) continue; // neither is reached without them
+    (["intro_lena", "lena_last_hour"].includes(id) && who === "lena") || (id === "records_changeorders" && who === "mira") || (["bond_elias", "aftermath_seal"].includes(id) && who === "elias") ||
+    (["offshift_vess", "radio_desk", "radio_record"].includes(id) && who === "vess") || (id === "book_slate" && who === "jiro") ||
+    (["prom_make_tomas", "tomas_break", "warmth_meal", "cards_table", "bond_tomas", "quiet_tomas"].includes(id) && who === "tomas")) continue; // neither is reached without them
   if (name.test(b) && !name.test(a)) assert.fail(`${id}: ${who} is dead, and only the second telling names them`);
   assert.ok(!speaks.test(b), `${id}: ${who} is dead and is still in it`);
 }
@@ -119,6 +120,7 @@ const FIGURES = {
   act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i],
   intro_lena: [/CO₂/, /surgical kit/i], arc_future_3: [/two days/i, /key/], aftermath_seal: [/ninety/i, /four/i], bond_elias: [/Rourke/, /bulb/], prom_make_tomas: [/a third/i, /tin/],
   arc_future_2: [/\d+%/, /conservation/i], offshift_vess: [/forty-one cycles/, /eleven/, /six years/], vess_bunk: [/berth fourteen/i, /blanket/], jiro_gap: [/fourteen/, /nineteen/, /every four hours/], book_slate: [/four in ten/i, /pin/], arc_living_1: [/nine seconds/],
+  records_changeorders: [/4417/, /4491/, /empty/], pair_fix_track: [/eleven months/i, /forty kilometers/i], radio_desk: [/two/, /six years/i], outside_lock: [/nine plates/i, /two suits/i], act2_tether_lie: [/two days/i, /breach loss/i],
   warmth_music: [/two hundred (and )?fourteen/], competence_watch: [/nine hours/, /eleven seedlings/, /four hundred/], cards_table: [/three hands|do three/i, /fold/]
 };
 for (const [id, list] of Object.entries(FIGURES)) for (const re of list) for (const t of out.plain[id]) assert.match(t, re, id);
