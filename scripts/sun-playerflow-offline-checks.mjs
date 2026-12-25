@@ -51,6 +51,7 @@ const FILES = ["", "src/a.js", "css/b.css"], publish = version => { for (const f
 publish(1); site[SITE + "images/x.jpg"] = "picture x"; site[SITE + "images/y.jpg"] = "picture y";
 network = "off"; assert.equal(await page("p0"), "failed", "there is no copy yet");
 network = "ok"; assert.equal(await page("p1"), "page 1");
+network = new Set([SITE + "css/b.css"]); assert.equal(await keep(FILES), false, "half a first download is called a copy"); assert.equal(cores().length, 0); network = "ok";
 assert.equal(await keep(FILES, [SITE + "images/y.jpg"]), true); assert.equal(cores().length, 1);
 const first = cores()[0]; puts = 0; assert.equal(await keep(FILES), true); assert.deepEqual([cores()[0], puts], [first, 0], "an unchanged copy is written again");
 assert.equal(await ask("images/x.jpg"), "picture x");
@@ -65,13 +66,13 @@ network = "hang"; assert.equal(await page("p4"), "page 1", "the site never answe
 // A new version. The page that came from the old copy goes on being given the old files, and a new page gets the new ones.
 network = "ok"; publish(2);
 assert.equal(await ask("css/b.css", { client: "p2" }), "css/b.css 1"); assert.equal(await page("p5"), "page 2"); assert.equal(await ask("css/b.css", { client: "p5" }), "css/b.css 2");
-network = new Set([SITE + "css/b.css"]); assert.equal(await keep(FILES), false); assert.deepEqual(cores(), [first], "half a download replaced the copy");
+network = new Set([SITE + "css/b.css"]); assert.equal(await keep(FILES), true, "the copy from before still counts"); assert.deepEqual(cores(), [first], "half a download replaced the copy");
 network = "off"; assert.equal(await page("p6"), "page 1");
 network = "ok"; await new Promise(done => setTimeout(done, 5)); assert.equal(await keep(FILES), true); assert.equal(cores().length, 1); assert.notEqual(cores()[0], first);
 network = "off"; assert.equal(await page("p7"), "page 2"); assert.equal(await ask("src/a.js", { client: "p7" }), "src/a.js 2");
 
 // The page that comes back wants a file that isn't in the list: a new version went up in between, and half of each is no copy.
-network = "ok"; const now = cores()[0]; site[SITE] = `page 3 <script src="src/new.js"></script>`; assert.equal(await keep(FILES), false); assert.deepEqual(cores(), [now]);
+network = "ok"; const now = cores()[0]; site[SITE] = `page 3 <script src="src/new.js"></script>`; assert.equal(await keep(FILES), true); assert.deepEqual(cores(), [now]);
 
 asked = [];
 assert.equal(await ask("https://elsewhere.test/a.js"), "left alone"); assert.equal(await ask("src/a.js", { method: "POST" }), "left alone"); assert.equal(await ask("notes.txt"), "left alone");

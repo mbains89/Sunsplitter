@@ -78,7 +78,8 @@ self.addEventListener("message", event => {
   keeping = (keeping || Promise.resolve()).then(() => keepCopy(data.keep)).catch(() => false);
   if (Array.isArray(data.shown)) event.waitUntil(keepShown(data.shown).catch(() => {}));
   const port = event.ports && event.ports[0];
-  event.waitUntil(keeping.then(kept => { if (port) port.postMessage({ kept }); }));
+  // Is there a whole copy? One kept earlier counts: with no connection nothing new can be fetched, and the game is still here.
+  event.waitUntil(keeping.then(async kept => { if (port) port.postMessage({ kept: kept || (await copies()).length > 0 }); }));
 });
 
 // For a page that was opened from the copy: something the copy hasn't got is asked for once, and not waited on for ever.
