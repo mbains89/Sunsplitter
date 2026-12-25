@@ -58,7 +58,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   // The lamp in medbay is a different scene when Lena has kept company with the Commander.
   for (const [how, set] of [["shared", () => { state.romance.lena = true; }], ["held", () => mark("lena", "held_only")], ["asked first", () => mark("lena", "declined")]])
-    r.lamp.push([how, ...["a", "b"].map(t => read("lamp_on", t, set))]);
+    r.lamp.push([how, ...["a", "b"].map(t => read("lamp_on", t, set)), read("lamp_on", "third", set)]);
   // The last off-shift, with everybody asking for the hour, and with nobody.
   const real = [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess];
   const asking = yes => { eligLena = eligElias = eligMira = eligTomas = eligAmara = eligJiro = eligSela = eligVess = () => yes; };
@@ -88,7 +88,7 @@ for (const [id, [a, b]] of Object.entries(out.plain)) {
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
 }
 
-assert.deepEqual(Object.keys(out.thirds).sort(), ["aftermath", "course_open", "status"]);
+assert.deepEqual(Object.keys(out.thirds).sort(), ["aftermath", "course_open", "lamp_on", "status", "vault_reveal", "vess_boarding", "vess_offer", "vess_signal", "wake"]);
 for (const [id, third] of Object.entries(out.thirds)) {
   const others = new Set(out.plain[id].flatMap(sentences));
   assert.deepEqual(sentences(third).filter(s => others.has(s)), [], `${id}: the third telling shares a sentence`);
@@ -96,10 +96,11 @@ for (const [id, third] of Object.entries(out.thirds)) {
   out.plain[id].push(third); // the figures below
 }
 
-for (const [how, a, b] of out.lamp) {
+for (const [how, a, b, c] of out.lamp) {
   const first = new Set(sentences(a));
   assert.deepEqual(sentences(b).filter(s => first.has(s)), [], `lamp_on, ${how}: the two tellings share a sentence`);
-  assert.ok(a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
+  assert.deepEqual(sentences(c).filter(s => [a, b].flatMap(sentences).includes(s)), [], `lamp_on, ${how}: the third telling shares a sentence`);
+  assert.ok(c !== out.plain.lamp_on[2] && a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
 }
 
 for (const [a, b] of out.hour) {

@@ -160,7 +160,7 @@ There's blood on his cuff. He has tried to get it out with cold water.
   // IMAGE: REUSE images/vault_reveal.jpg; ART-R2 remains separate
   vault_reveal: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.vault_reveal(); // SUN-SECOND-TELLING-01
+      if (toldAgain()) return toldOtherwise("vault_reveal"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
       if (opensOtherwise() && isAlive("mira")) return fuseText(); // SUN-OTHER-OPENING-01
       return `${isAlive("mira") ? `${["stayed", "stopped", "tried"].includes(state.flags.rourke) ? "Mira" : "Mira Solis, the drive engineer,"} stops you in the corridor outside the sealed cargo section.\n\n${{
       stayed: `"I saw you with Rourke. You need to see this before you give any more orders."`,
