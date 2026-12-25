@@ -40,10 +40,8 @@ const startRun = async (options = {}) => {
   await page.goto(url);
   await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
   await page.locator("#btn-begin").click();
-  // SUN-ONE-EVENING-01: on an empty device the story starts at once, and the form comes after Lena.
-  if (await page.locator("#commander-create-ok").isVisible()) await page.locator("#commander-create-ok").click();
+  // SUN-ONE-EVENING-01: on an empty device the story starts at once. The form and the tutorial come after Lena.
   await page.locator("#cinematic-skip").click();
-  await page.locator("#tutorial-dismiss").click();
   assert.equal(await page.evaluate(() => state.scene), "wake");
   await settleReveal();
 };
@@ -99,7 +97,7 @@ test("initial focus and forward/reverse Tab stay inside the character sheet", as
 
 test("number, Enter and Space shortcuts cannot act from sheet content", async () => {
   // Exercise Enter/Space's single-enabled-choice path as well as number keys.
-  await page.evaluate(() => { closeCrewSheet(); showScene("time_pass"); });
+  await page.evaluate(() => { closeCrewSheet(); showScene("aftermath_seal_holds"); });
   await settleReveal();
   await page.evaluate(() => { openCrewSheet("elias"); });
   assert.equal(await page.locator("#choices button:enabled").count(), 1);

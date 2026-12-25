@@ -125,7 +125,7 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
 
     return [
       {
-        text: "Cut the annex loose. Lose the viable stock and keep Tomas inside.",
+        text: "Cut the annex loose. Lose the viable stock and keep Tomas inside.", flag: { said_tomas: "annex" },
         next: "act3_lethal_elias_order",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -137,7 +137,7 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
         ]
       },
       {
-        text: "Torque the hull. Let the spine pay and reseat the collar remotely.",
+        text: "Torque the hull. Let the spine pay and reseat the collar remotely.", flag: { said_tomas: "hull" },
         next: "act3_lethal_elias_order",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },

@@ -71,7 +71,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     const volunteer = state.romance.mira && state.pursuit.mira;
     return [
       {
-        text: "Crack the sealed reserve. Flood the hot bay and force the contactor open.",
+        text: "Crack the sealed reserve. Flood the hot bay and force the contactor open.", flag: { said_mira: "reserve" },
         next: "act3_lethal_mira_reserve",
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
@@ -80,7 +80,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
       {
-        text: "Cut the transfer collar loose. Save Mira and accept a permanently weaker drive.",
+        text: "Cut the transfer collar loose. Save Mira and accept a permanently weaker drive.", flag: { said_mira: "collar" },
         next: state.romance.mira ? "mira_root_cause" : "faction_split",
         effects: { integrity: -8 },
         requires: { integrity: { min: 18 } },

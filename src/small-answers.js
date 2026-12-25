@@ -20,8 +20,6 @@
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
   // ── kept for one place ──
-  circles: { who: ["sela"], at: ["final_choice"], place: "last", value: () => state.romance.sela && state.flags.sun_doctrine === "scrubbed" ? "gone" : "", // sun_payoff, with a partner
-    lines: { gone: `"You did the one over my bunk as well," says Sela. "I had thought that you might leave me that one."` } },
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
     four: `"If it's the planet, I'd like those four days at the helm," says Jiro. "You asked me what I needed. I'm only reminding you."` } },
@@ -55,13 +53,40 @@ const SMALL_ANSWERS = {
     heard: `"Rourke used to whistle in the docking tube," says Tomas, next to you, quite quietly. "It drove everyone mad. You said that I could bring you things like that when the numbers got loud."`,
     silence: `Tomas has come to stand next to you. He doesn't say anything. He told you once that you were good at that.` } },
 
-  // ── said in the corridor, oldest first ──
-  log: { at: ["course_open", "act2_spine_next", "corridor"], lines: { // competence_watch
+  // ── what it cost to keep somebody, said in the corridor before anything else ──
+  tomas: { who: ["tomas"], at: ["corridor"], lines: { // act3_lethal_tomas_cost
+    annex: `There's a square of clean deck where the annex used to join on. Tomas has put one pot down in the middle of it. "You let all of that go for me," he says, "so I thought I'd better start again."`,
+    hull: `The spine has a twist in it now, about as much as you'd put in a wet cloth. Tomas walks along it with one hand on the wall. "That bit's me," he says. "I like to see how it's getting on."` } },
+  elias: { who: ["elias"], at: ["corridor"], lines: { // act3_lethal_elias_order
+    sealant: `Elias has written a line in the stores book under his own name. It says what the last of the sealant was spent on. "Me," he says. "I've put it down as a loan."`,
+    brace: `There's a new noise from the hull at B-four, where the brace used to be. Elias stands and listens to it for a while. "Seven percent," he says. "That's me."` } },
+  mira: { who: ["mira"], at: ["corridor"], lines: { // act3_lethal_mira_board
+    reserve: `"It was nine off the stores, to open one door," says Mira. "I've worked out what I eat. I'll have paid it back in two years and a month."`,
+    collar: `"The drive will never go as hard as it did," says Mira. "That was the price of me. I've checked it three times." She thinks about it. "I wouldn't have paid it. I'm glad that nobody asked me."` } },
+  lena: { who: ["lena"], at: ["corridor"], lines: { // act3_lethal_lena_clock
+    sterile: `Lena clicks when she walks. It's the trauma circuit. "Eight off the stores, and a pump," she says. "I'm the most expensive thing in the medbay. Don't tell the vials."`,
+    power: { who: ["sela"], text: `Sela still reads out a name every day in the vault, and lately Lena goes along, and stands at the back. "A tenth of them went on me," she says. "I thought I'd better come and be polite."` } } },
+
+  // ── said in the corridor, or over the board, oldest first ──
+  log: { at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // competence_watch
     log: `The list that you put up on the public board, that quiet day, is still there. Somebody has added a line at the bottom. KETTLE, it says. ALL OF US.`,
     quiet: { who: ["mira"], text: `"That day when nothing broke, you could have made a speech," says Mira, going past with a panel under her arm. "You didn't. I've logged it as a repair."` } } },
-  favor: { who: ["mira"], at: ["course_open", "act2_spine_next", "corridor"], lines: { // favor_mira
+  favor: { who: ["mira"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // favor_mira
     withdrawn: `"You asked me for parts once, and then you took it back," says Mira. "So I still have one favor, and nobody has used it. I've put it on the board, where I can see it."` } },
-  door: { at: ["course_open", "corridor"], lines: { // debt_notice
+  yellow: { who: ["sela"], at: ["course_men", "course_open", "corridor"], lines: { // quiet_sela
+    fact: `Sela has painted the date under one of her circles, very small. "You said that it was a fact," she says. "Facts have dates."`,
+    names: `"I have found out Rourke's middle name," says Sela. "It makes him longer to say. I am glad."`,
+    plate: { who: [], text: `The plate that Sela turned to the light is still where you left it. Somebody has stood a cup of water next to it, the way that you would for a person.` } } },
+  kitchen: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_kitchen || "", lines: { // room_kitchen
+    table: `Somebody cuts a notch in the edge of the long table for every supper that everyone was at. Somebody else goes round after them with sandpaper, so that nobody catches a sleeve.`,
+    stores: { who: ["elias"], text: `There's a cupboard that smells of bread, and it's locked, and Elias has the key. People find reasons to stand near it.` } } },
+  cinema: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_cinema || "", lines: { // room_cinema
+    fridays: `People have begun to say "before Friday" and "after Friday." Nobody had called a day by its name aboard since the breach.`,
+    seats: `Some of the new steel in the aft frames is red on one side. If you lie down and look up, you can still read a bit of it. ROW F, it says.` } },
+  lathe: { who: ["mira"], at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_lathe || "", lines: { // room_lathe
+    hers: `There's a new handle on the galley hatch, and a new hook next to it, and a lid that fits. None of it was on the work order. "I had a list," says Mira.`,
+    mending: `A pair of reading glasses is going round the ship with a new hinge on them. "I only mended them," says Mira. "I've put up a notice. I think that whoever it is can't read it."` } },
+  door: { at: ["course_men", "course_open", "corridor"], lines: { // debt_notice
     door: `The pressure door that you mended opens all the way now. People have started holding it for each other. It doesn't need it.`,
     panel: `Somebody has the cover off the next junction panel along, in the common corridor, with their sleeves pushed back. They've left room on the deck for you to sit.`,
     data: `The pressure door on the spine still sticks at half open. Everybody has learned to go through it sideways. Nobody has brought it up with you.` } },
@@ -101,6 +126,9 @@ const SMALL_ANSWERS = {
     witness: `Tomas is shuffling his cards while the kettle heats. "I've sat and watched for a great many people," he says, "and I'd never had anybody do it for me until that game, and I'd recommend it."`,
     lost: `Tomas goes past with a tray of seedlings on one arm and somebody's mended boots under the other. "Still not a deposit," he says.`,
     fold: `"I said that the deck would keep," says Tomas, and he taps his shirt pocket. "It's been keeping for some time now. I only mention it."` } },
+  corner: { who: ["tomas", "jiro"], at: ["corridor"], lines: { // pair_grudge_settle
+    carried: `Tomas and Jiro come past with a crate between them. They've left one corner free. They don't say anything about it. They slow down.`,
+    left: `Tomas and Jiro come past with a crate between them. "Eleven kilos," says Jiro. "Eleven kilos on your side," says Tomas. They've been the whole length of the ship.` } },
   meal: { who: ["tomas"], at: ["corridor"], lines: { // warmth_meal
     second: `"I counted up the seconds, from that first green supper," says Tomas. "You were one of them. It's the only vote we've held aboard that went all one way."`,
     go: `Your bowl from that first green supper is back on its shelf. You don't remember returning it. "I went and fetched it," says Tomas. "That's half of what I asked for."` } },

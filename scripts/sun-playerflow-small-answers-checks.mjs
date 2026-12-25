@@ -24,14 +24,14 @@ for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
   Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
-const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"] }; // the dead, spoken of as dead
+const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"], yellow: ["rourke"] }; // the dead, spoken of as dead
 for (const { id, value, text, who, at } of table.lines) {
   const at_ = `${id}/${value}`;
   for (const [key, name] of Object.entries(table.names)) if (new RegExp(`\\b${name}\\b`).test(text)) assert.ok(who.includes(key) || (spokenOf[id] || []).includes(key), `${at_} names ${name}, and doesn't need them`);
   assert.doesNotMatch(text, /—/, at_);
   assert.ok(text.split(/\s+/).length <= 50, `${at_} is too long`);
   for (const spot of at) assert.ok(spot === "corridor" || table.scenes.includes(spot), `${at_}: ${spot}`);
-  if (/says Sela|Sela says|she says/.test(text) && who.includes("sela")) for (const [quote] of text.matchAll(/"[^"]*"/g)) assert.doesNotMatch(quote, /\w'(t|s|m|d|ll|re|ve)\b/, `${at_}: Sela shortens a word`);
+  if (who.join() === "sela") for (const [quote] of text.matchAll(/"[^"]*"/g)) assert.doesNotMatch(quote.replace(/Rourke's/g, ""), /\w'(t|s|m|d|ll|re|ve)\b/, `${at_}: Sela shortens a word`);
 }
 
 // B.
