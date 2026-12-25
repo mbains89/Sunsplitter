@@ -316,7 +316,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 812 | SUN-WHOSE-ORDER-01 | the ship answers who gave the order to seal Tube 3: it did, by mistake (L-075). One late scene, to Elias, or to the Commander if he is dead; the endings and the last supper know. `src/scenes-118.js`, decision calls 328 and 329 |
 | 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
 | 814 | SUN-SHORT-ENDINGS-01 | an ending has about 130 words of what the run left behind, one line from each part of it first; the rest is on What Remains, under "Also aboard". `endingShares` in `src/engine-endings.js`, decision calls 450 and 451 |
-| 815 | SUN-DAYS-LEFT-01 | the days until the window are chalked on the galley door on three late screens (44, 16, 5) and in What Remains. Text only: `DAYS_LEFT` in `src/scenes-116.js`, check `scripts/sun-playerflow-days-left-checks.mjs`, decision calls 452 and 453 |
+| 817 | SUN-DAYS-LEFT-01 | the days until the window are chalked on the galley door on three late screens (44, 16, 5) and in What Remains. Text only: `DAYS_LEFT` in `src/scenes-116.js`, check `scripts/sun-playerflow-days-left-checks.mjs`, decision calls 452 and 453 |
 | this PR | SUN-BOTH-RIGHT-01 | once, late, in a warm crew, two people ask the Commander for opposite things and both are right: Vess and Elias (a door), Lena and Tomas (a chair), or Amara and Jiro (the number on the galley door). Every answer costs cohesion and hurts one of them. `src/scenes-119.js`, check `scripts/sun-playerflow-both-right-checks.mjs`, decision calls 454 to 456 |
 
 ## Open
