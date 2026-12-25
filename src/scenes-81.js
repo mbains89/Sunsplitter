@@ -27,7 +27,8 @@
 
 // Is this one of the stories this run has?
 // SUN-CREW-LIVES-03: when Sela is dead, a late story that needs her gives its place to one that doesn't.
-const LIVES_WITH_SELA = ["eaten", "bearing", "request"];
+// SUN-CREW-LIVES-04: so does the one that needs Amara, who was behind the same wall.
+const LIVES_WITH_SELA = ["eaten", "bearing", "request", "phrases"];
 function livesHas(story) {
   const drawn = String(state.flags.lives_draw || "").split("-");
   if (drawn.includes(story)) return true;
@@ -102,7 +103,8 @@ function livesSunlampEnding() {
 
 function livesStoryEndings() {
   return [livesPoppiesEnding(), livesSunlampEnding(), livesPlateEnding(), livesDoseEnding(), livesEatenEnding(), livesRoundsEnding(), livesHalfEnding(),
-    livesNoiseEnding(), livesBearingEnding(), livesRequestEnding()];
+    livesNoiseEnding(), livesBearingEnding(), livesRequestEnding(),
+    livesStripeEnding(), livesSpoonEnding(), livesPhrasesEnding(), livesSillEnding(), livesMinutesEnding()];
 }
 
 // What Remains: one sentence on the person it belongs to. Text only.

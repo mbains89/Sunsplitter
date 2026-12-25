@@ -191,3 +191,21 @@
 #btn-ending-card {
   margin-bottom: 18px;
 }
+
+/* SUN-SHELF-01: the shelf. One line to an object, standing on a rule; this run's are lit. */
+.memory-shelf {
+  list-style: none;
+}
+
+.memory-keepsake {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dim);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.memory-keepsake.is-lit {
+  border-bottom-color: var(--border-hot);
+  color: #f2f2f2;
+}

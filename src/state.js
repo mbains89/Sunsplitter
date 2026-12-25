@@ -132,8 +132,8 @@ function drawEventOrder() {
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.
 const LIVES_STORIES = {
-  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose"] },
-  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request"] }
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon"] },
+  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes"] }
 };
 function drawLives() {
   const was = String(state.flags.lives_was || "").split("-");
@@ -261,6 +261,9 @@ function eventHandoff(id) {
 //   "told" | "one") and half_end. SUN-CREW-LIVES-03, src/scenes-83.js and 84: plate ("ordered" | "asked" | "let") and
 //   plate_end; dose ("asked" | "slept" | "nights"), dose_end and dose_left; noise ("back" | "taps" | "told") and noise_end;
 //   bearing ("told" | "marked" | "kept") and bearing_end; request ("signed" | "waved" | "denied") and request_end.
+//   SUN-CREW-LIVES-04, src/scenes-85.js and 86: stripe ("shapes" | "doors" | "tin") and stripe_end; spoon ("told" | "stay" |
+//   "stopped") and spoon_end; phrases ("played" | "told" | "stopped") and phrases_end; sill ("closed" | "knock" | "berth")
+//   and sill_end; minutes ("left" | "joined" | "moved") and minutes_end.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
