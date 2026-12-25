@@ -22,7 +22,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const w of LATE) if (!(o.away || []).includes(w)) state.recovered[w] = true; for (const w of o.dead || []) kill(w, "test");
     Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: 80, survivors: 9 }, o.stats); Object.assign(state.flags, o.flags); };
   const show = id => { document.getElementById("choices").children = []; state.scene = "status"; showScene(id); };
-  const broken = t => /undefined|null|\\[object|NaN|\\u2014/.test(t);
+  const broken = t => /undefined|null|=>|\\[object|NaN|\\u2014/.test(t);
   const reload = at => { const before = text().replace(/\\s+/g, " ").trim(), raw = localStorage.getItem(SAVE_KEY); if (!raw) return; resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
     if (!resumeGame()) errors.push(at + ": Continue failed"); else if (!before.includes(text().replace(/\\s+/g, " ").trim())) errors.push(at + ": Continue changed the page"); };
   const COMPANY = { all: {}, early: { away: LATE }, few: { dead: ["lena", "mira", "elias"], away: ["jiro"] }, bare: { dead: ["lena", "elias", "mira", "amara", "sela"], away: LATE }, empty: { stats: { integrity: 9, supplies: 0, cohesion: 0 } } };
@@ -36,7 +36,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const gone = CREW.filter(w => !isAlive(w)); if (id !== "roll_three") for (const w of gone) if (new RegExp("\\\\b" + crew[w].first + "\\\\b").test(t)) errors.push(at + ": " + w + " is there");
       const list = scenes[id].choices; if (!list.some(c => !c.requires && !Object.values(c.effects || {}).some(v => v < 0))) errors.push(at + ": no free way on");
       for (let n = 0; n < list.length; n++) { go(); const c = scenes[id].choices[n]; if (!meetsRequirements(c.requires || {}) || !canAffordEffects(c.effects || {})) continue;
-        const reply = [].concat(typeof c.reply === "function" ? c.reply() : c.reply).map(r => r && r.who ? (isAlive(r.who) ? r.text : "") : r).join(" "); texts.add(reply); if (!reply.trim() || broken(reply)) errors.push(at + ": broken reply to " + c.text);
+        const reply = [].concat(c.reply).map(r => r && r.who ? (isAlive(r.who) ? r.text : "") : r).join(" "); texts.add(reply); if (!reply.trim() || broken(reply)) errors.push(at + ": broken reply to " + c.text);
         for (const w of gone) if (new RegExp("\\\\b" + crew[w].first + "\\\\b").test(reply + c.text)) errors.push(at + ": " + w + " answers " + c.text);
         const pay = ["supplies", "cohesion", "integrity"].map(k => Math.min(100, state[k] + ((c.effects || {})[k] || 0)));
         document.getElementById("choices").children = []; makeChoice(c); answers++; (seen[matter + " " + KEY[part]] ||= {})[state.flags[KEY[part]]] = 1;

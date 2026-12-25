@@ -137,26 +137,16 @@ You're on the landing. At the end of it there's a door, with a light on undernea
 
 You've got a feeling that you've only a minute. It's quite a nice feeling. It's like the last minute of a holiday.`;
     },
-    choices: [
-      { text: "Knock.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "knocked" },
-        reply: () => `"Come in, then," says everybody.
-
-They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.
-
-You wake up. At breakfast nobody asks. They look at you, and then they all move up.` },
-      { text: "Open it.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "opened" },
-        reply: `It's a bedroom. It isn't big. The lamp's on. The bed has been made up, with the corners done properly, and there's a folded towel at one end, and a small wrapped soap.
-
-You look round for whoever it belongs to. It takes you a while.
-
-You wake up. At breakfast nobody asks. They look at you, and then they all move up.` },
-      { text: "Go down to the others.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "kitchen" },
-        reply: () => {
-          const there = Object.keys(DREAM_KITCHEN).filter(isAlive).slice(0, 4).map(who => DREAM_KITCHEN[who]);
-          return `The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.
-
-You wake up. At breakfast nobody asks. They look at you, and then they all move up.`;
-        } }
-    ]
+    get choices() {
+      const there = Object.keys(DREAM_KITCHEN).filter(isAlive).slice(0, 4).map(who => DREAM_KITCHEN[who]);
+      return [
+        { text: "Knock.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "knocked" },
+          reply: [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] },
+        { text: "Open it.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "opened" },
+          reply: [`It's a bedroom. It isn't big. The lamp's on. The bed has been made up, with the corners done properly, and there's a folded towel at one end, and a small wrapped soap.`, `You look round for whoever it belongs to. It takes you a while.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] },
+        { text: "Go down to the others.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "kitchen" },
+          reply: [`The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.`, `You wake up. At breakfast nobody asks. They look at you, and then they all move up.`] }
+      ];
+    }
   }
 });

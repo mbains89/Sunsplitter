@@ -1,6 +1,6 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 2,000 until every live scene is
-// reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
+// Seeded random play (at least 300 runs, continuing in chunks up to 4,000 until every live scene is
+// reached; past the first 300 a run that is offered a way into a scene nobody has met yet takes it, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 6000; // SUN-LONG-FALL-01: was 2000; twelve places and four drawn make a night at the suite one run in some thousands. It stops as soon as every scene is met. Before that, was 900; a run is about 25 times quicker since the harness drops old buttons
+const MAX_RUNS = 4000; // was 900, then 2000: with twelve places on the map and four drawn, a night at one of them is rare. It stops as soon as every scene is met
 const CHUNK = 20;
 const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
@@ -32,7 +32,9 @@ const unreachedNow = () => sceneIds.filter(id => !visits[id] && !NOT_RENDERED[id
 for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
   if (runs >= MIN_RUNS && !unreachedNow().length) break;
   if (chunk && chunk % 5 === 0) runtime = loadGame(ROOT); // fresh realm keeps the run fast
+  const missing = runs >= MIN_RUNS ? unreachedNow() : [];
   const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+    const missing = ${JSON.stringify(missing)};
     persistSave = () => true;
     let seed = ${SEED * 1000 + chunk};
     const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
@@ -55,7 +57,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
         document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
-        try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
+        try { makeChoice(choices.find(c => missing.includes(c.next)) || choices[Math.floor(rnd() * choices.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
     }

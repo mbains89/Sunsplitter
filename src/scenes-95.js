@@ -77,7 +77,7 @@ They've been doing that since the day the power went.`;
   hive_telling: {
     image: "images/hydroponics.jpg",
     text: () => {
-      let t = `By the second day the ball has come undone. They're all over the glass, and a few of them have found the way out, and are walking up and down on ${state.flags.tug_tree && state.flags.tug_tree !== "bunk" ? "the lemon tree" : "a tomato"} as if they were thinking of buying it.
+      let t = `By the second day the ball has come undone. They're all over the glass, and a few of them have found the way out, and are walking up and down on ${state.flags.tug_tree === "bay" || state.flags.tug_tree && state.flags.tug_end === "planted" ? "the lemon tree" : "a tomato"} as if they were thinking of buying it.
 
 One of them has stung the first person who came to look. ${isAlive("elias") ? `It was Elias. He has shown everybody.` : `It is the talk of the ship.`}`;
       t += isAlive("tomas") ? `\n\n"They've moved house," says Tomas, "and nobody's said." He is holding out a spoon to you, to knock with.`
