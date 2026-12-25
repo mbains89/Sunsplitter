@@ -76,7 +76,7 @@ const others = run((route) => {
   return out;
 }, ROUTE);
 for (const r of others) {
-  assert.match(r.scene, /^last_(?!call)/, `${r.name}: a run that is not landing stopped at ${r.scene}`);
+  assert.match(r.scene, /^last_/, `${r.name}: a run that is not landing stopped at ${r.scene}`);
   assert.notEqual(r.title, "Landfall", `${r.name}: ended in Landfall`);
   assert.ok(r.same, `${r.name}: the redirect changed the run`);
   assert.deepEqual(r.visited, [], `${r.name}: a route screen was recorded`);

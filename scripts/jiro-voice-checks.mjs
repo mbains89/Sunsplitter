@@ -19,7 +19,7 @@ export const jiroVoiceFixtures = planets.flatMap(planet =>
 
 function exerciseJiroVoice(fixtures, mode) {
   const errors = [], rows = [];
-  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_call" };
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_warm" };
   const phrase = " even without Jiro's full voice";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);

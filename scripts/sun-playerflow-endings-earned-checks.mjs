@@ -39,7 +39,7 @@ rt.evaluate(`
   globalThis.told = id => document.getElementById(id).textContent;
   globalThis.named = (text, dead) => dead.filter(k => new RegExp("\\\\b" + crewFirstName(k) + "\\\\b").test(text));
 `);
-const ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_call", turn: "turn_count" };
+const ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_warm", turn: "turn_count" };
 
 const five = run(`
   const r = { wrong: [], bad: [], names: [], moved: [], told: [], seen: {}, screens: 0, long: 0 }, ENTRY = ${JSON.stringify(ENTRY)};

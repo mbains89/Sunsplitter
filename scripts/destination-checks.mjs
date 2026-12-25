@@ -28,7 +28,7 @@ export const destinationFixtures = planets.flatMap(planet => navs.flatMap(nav =>
 
 function exerciseDestination(fixtures, mode) {
   const errors = [], rows = [];
-  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_call" };
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_warm" };
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
   const html = () => document.getElementById("story").innerHTML.replace(/<p class="choice-reply">[^]*?<[/]p>/g, ""); // a reply opens a screen once and is never saved (L-057)

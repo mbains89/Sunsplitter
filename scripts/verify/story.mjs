@@ -263,7 +263,7 @@ export function romanceOpenGateChecks(runtime) {
   if (fixtures.amaraTomasGroup.routes.includes("bond_amara")) {
     errors.push("intimacy_window still offers bond_amara after the Amara-Tomas group relationship");
   }
-  if (!fixtures.amaraTomasGroup.summary.includes("Amara and Tomas claimed something private")) {
+  if (!fixtures.amaraTomasGroup.summary.includes("You spent a night with Amara and Tomas.")) {
     errors.push("reckon_summary omits the current-run Amara-Tomas group relationship fact");
   }
   if (!fixtures.amaraTomasPrivacy.choicePresent || fixtures.amaraTomasPrivacy.route !== "debt_notice" || fixtures.amaraTomasPrivacy.scene !== "debt_notice") {
@@ -759,17 +759,12 @@ export function cascadeAndMirrorChecks(runtime) {
   }
 
   const originalFour = ["lena", "mira", "amara", "sela"];
+  // SUN-ROMANCES-01: each is jealous in her own words (closeMorningLine in src/scenes-89.js).
   const mirrorNeedles = {
-    lena: other => `I know about ${other}.`,
-    mira: other => `Private interval logged. ${other} remains a known condition, not a fault.`,
-    amara: other => `I know who else gets your quiet hours: ${other}.`,
-    sela: other => `I know about ${other}.`
-  };
-  const speakerPrefixes = {
-    lena: "Lena's first report after the private hours",
-    mira: "Mira opens the next watch",
-    amara: "Amara sends the next yield sheet",
-    sela: "Sela returns to the vault count"
+    lena: other => `"I know about ${other}," says Lena.`,
+    mira: other => `"${other}," says Mira.`,
+    amara: other => `"I know about ${other}," says Amara.`,
+    sela: other => `"I know about ${other}," says Sela.`
   };
   for (const speaker of originalFour) {
     for (const other of originalFour) {
@@ -791,7 +786,7 @@ export function cascadeAndMirrorChecks(runtime) {
       kill(${JSON.stringify(speaker)}, "fixture");
       return scenes.debt_notice.text;
     })()`);
-    if (deadText.includes(speakerPrefixes[speaker])) errors.push(`dead partner still speaks in debt_notice: ${speaker}`);
+    if (deadText.includes(runtime.evaluate(`crew[${JSON.stringify(speaker)}].first`))) errors.push(`dead partner still speaks in debt_notice: ${speaker}`);
   }
 
   const phraseOwners = runtime.evaluate(`(() => {

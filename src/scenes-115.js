@@ -3,11 +3,11 @@
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
-// SCENE_IDS: last_call, last_warm, last_lamps, last_fan, last_plates, last_calendar
+// SCENE_IDS: last_warm, last_lamps, last_fan, last_plates, last_calendar
 // SPINE: Landfall, The Yellow Circle and The Way Back each have a route of several screens after the last order. The other
-//   five began the moment it was given. Now every other order goes to last_call, which shows nothing and sends the run on
-//   to the scene of the ending that is ahead: last_warm (The Living Ship), last_lamps (Still Burning), last_fan (The Quiet
-//   Ship), last_plates (Fracture) or last_calendar (The Long Dark). Each goes to ending_check.
+//   five began the moment it was given. Now every other order goes on to the scene of the ending that is ahead (lastScene):
+//   last_warm (The Living Ship), last_lamps (Still Burning), last_fan (The Quiet Ship), last_plates (Fracture) or
+//   last_calendar (The Long Dark). One that isn't ahead sends the run on to the one that is. Each goes to ending_check.
 //   No run is longer: reckon_summary, the form with the figures on it, used to come before every last order. It is now a
 //   thing to choose at final_choice.
 // PRECONDITIONS: endingAhead() in src/engine-endings.js, the choice that resolveEnding makes. No choice here has an effect,
@@ -64,14 +64,6 @@ function lastNightLine(title) {
 }
 
 registerScenes({
-
-  // PRE: a last order that leads to none of the three routes | WRITES: none | DEATH: none. It never shows: entry sends the run on.
-  last_call: {
-    image: "images/observation_bridge_alt_3.jpg",
-    onEnter: () => lastScene(),
-    text: `The order is on the board.`,
-    choices: [{ text: "Go on.", next: "ending_check" }]
-  },
 
   // PRE: The Living Ship is ahead | WRITES: last_night | DEATH: none
   // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
