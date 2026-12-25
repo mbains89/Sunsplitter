@@ -202,14 +202,16 @@ registerScenes({
       // patch_fails, Hold is not offered again. Re-offering it made hold -> abort a repeatable lap
       // (+2 cohesion and hold lean per lap for 3 integrity).
       const holdOffered = state.flags.patch !== "aborted";
+      // SUN-LAST-SUPPER-01: somebody who asked for another course answers the order (orderAnswer, src/scenes-116.js). Turning
+      // back has turn_count for that, and going hungry for the landing is answered at the table.
       if (!holdOffered) {
         // no hold option after an aborted burn
       } else if (order.by === "jiro") {
-        opts.push({ text: committed ? "Hold course for the rogue planet. We finish what we started." : "Set course for the rogue planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro" });
+        opts.push({ text: committed ? "Hold course for the rogue planet. We finish what we started." : "Set course for the rogue planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
       } else if (order.by === "mira") {
-        opts.push({ text: committed ? "Hold course — Mira can keep the drive honest." : "Set course for the rogue planet — Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira" });
+        opts.push({ text: committed ? "Hold course — Mira can keep the drive honest." : "Set course for the rogue planet — Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
       } else {
-        opts.push({ text: committed ? "Hold course anyway. Navigation will be rougher without full crew buy-in." : "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 } });
+        opts.push({ text: committed ? "Hold course anyway. Navigation will be rougher without full crew buy-in." : "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
       }
       // SUN-NEW-PLAYER-01: a crew that holds together can land on empty stores. Offered only when the stores are all that
       // is in the way, and it pays with what is left of them.
@@ -225,16 +227,16 @@ registerScenes({
       // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
       if (!debt.includes("amara") && !debt.includes("tomas")) {
-        opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 } });
+        opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 } });
+        opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn the ship around. Take them back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
-        opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } } });
+        opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
       }
-      opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 } });
+      opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
       // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
       if (!state.flags.form && holdOffered) opts.push({ text: "Before that, look over the form. Who's left, and what you ordered.", next: "reckon_summary" });
       return opts;

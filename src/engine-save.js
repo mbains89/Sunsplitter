@@ -545,7 +545,7 @@ function validImportedSnapshot(data) {
     planet: ["committed", "deferred"], power: ["cut", "burn", "risk"], priority: ["repairs", "ration", "planet"],
     prom_line_other: ["mira", "jiro", "vess"], pursuit_amara_cost: ["vent_delay", "half"],
     pursuit_lena_cost: ["regen", "honest_regen"], pursuit_mira_cost: ["disclosed", "partial"],
-    pursuit_sela_cost: ["vow", "private_vow"], reckon: ["public", "suppress", "memory", "truth"],
+    pursuit_sela_cost: ["vow", "private_vow"], reckon: ["public", "suppress", "memory", "truth"], berth_told: ["names", "chair", "said"], course_heard: ["again", "plain", "own"],
     rourke: ["stopped", "stayed", "tried", "ignored"], sela_attention: ["ignored", "present"],
     sela_vault_vow: ["accepted", "refused"], ship_interrupt: ["answered", "deferred", "remote"],
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],

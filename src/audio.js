@@ -48,7 +48,7 @@ const SOUND_SCENE_BEDS = {
   bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
-    observation_nightshift_leave vess_offer reckon_truth reckon_summary final_choice ending_check
+    observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
     intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro pair_grudge_settle pair_burn_archive
     pair_fix_track landfall_window landfall_night winter_first winter_name winter_cold circle_log last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro

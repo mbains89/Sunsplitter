@@ -30,6 +30,8 @@ const SMALL_ANSWERS = {
     first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she stands there for a second longer, as if there ought to be another half.` },
     told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
     night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
+  // SUN-LAST-SUPPER-01: the list by the galley door, src/scenes-116.js. Read back at the supper, and answered by the last order.
+  where: { at: ["corridor", "offshift_open"], value: () => whereToListUp() ? "up" : "", lines: { get up() { return whereToList(); } } },
   // ── kept for one place ──
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
