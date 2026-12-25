@@ -61,7 +61,8 @@ function beforeText(id, raw) {
   const paragraphs = text.trimEnd().split("\n\n");
   let at = said.at === "last" ? paragraphs.length - 1 : paragraphs.length;
   while (at > 1 && /:$/.test(paragraphs[at - 1])) at--; // a colon keeps the paragraph that it leads to
-  paragraphs.splice(at, 0, line);
+  const cabinet = id === "intro_lena" ? paragraphs.findIndex(p => p.startsWith("She shuts the cabinet.")) : -1; // SUN-OTHER-OPENING-01: before she holds out the key
+  paragraphs.splice(cabinet > 0 ? cabinet : at, 0, line);
   return paragraphs.join("\n\n");
 }
 
