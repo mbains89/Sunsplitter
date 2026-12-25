@@ -216,12 +216,12 @@ export function newRunChecks(runtime) {
   })()`);
 
   if (fixture.cancel.result !== false) errors.push("cancelled New Run did not report a stopped transition");
-  if (fixture.cancel.confirmCalls !== 1) errors.push(`New Run confirmation calls ${fixture.cancel.confirmCalls} != 1`);
+  if (fixture.cancel.confirmCalls !== 0) errors.push(`New Run asked window.confirm ${fixture.cancel.confirmCalls} times; the picker on the page asks`);
   if (!fixture.cancel.rawPreserved || !fixture.cancel.livePreserved || !fixture.cancel.titleVisible) {
     errors.push("cancelled New Run changed save, live state, or title-screen state");
   }
   if (fixture.cancel.label !== "New run") errors.push(`saved title action label ${fixture.cancel.label} != New run`);
-  if (fixture.accept.result !== true || fixture.accept.confirmCalls !== 1 || !fixture.accept.rawChanged) {
+  if (fixture.accept.result !== true || fixture.accept.confirmCalls !== 0 || !fixture.accept.rawChanged) {
     errors.push("accepted New Run did not confirm and replace the saved slot");
   }
   if (!fixture.accept.liveFresh || !fixture.accept.savedFresh) {
@@ -237,12 +237,12 @@ export function newRunChecks(runtime) {
   if (fixture.failed.result !== false || !fixture.failed.rawPreserved || !fixture.failed.livePreserved || !fixture.failed.titleVisible) {
     errors.push("failed New Run persistence did not preserve the prior slot, live run, and title screen");
   }
-  if (fixture.legacyCancel.result !== false || fixture.legacyCancel.confirmCalls !== 1 ||
+  if (fixture.legacyCancel.result !== false || fixture.legacyCancel.confirmCalls !== 0 ||
       !fixture.legacyCancel.v3Absent || !fixture.legacyCancel.legacyPreserved) {
     errors.push("cancelled legacy New Run migrated or replaced storage");
   }
   if (fixture.legacyCancel.label !== "New run") errors.push("legacy save did not expose the New run title action");
-  if (fixture.legacyAccept.result !== true || fixture.legacyAccept.confirmCalls !== 1 ||
+  if (fixture.legacyAccept.result !== true || fixture.legacyAccept.confirmCalls !== 0 ||
       !fixture.legacyAccept.legacyRetired || !fixture.legacyAccept.currentFresh || fixture.legacyAccept.staleResurrected) {
     errors.push("accepted legacy New Run did not retire the stale slot and preserve only a fresh campaign");
   }

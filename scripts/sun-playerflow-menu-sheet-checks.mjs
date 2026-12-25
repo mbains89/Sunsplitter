@@ -77,7 +77,7 @@ function markupChecks(errors) {
   const links = [...HTML.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
   if (links.indexOf("css/menu-sheet.css") < 0 || links.indexOf("css/menu-sheet.css") > links.indexOf("css/reader-settings.css")) errors.push("A: css/menu-sheet.css must be linked, before css/reader-settings.css (which stays last)");
   const scripts = [...HTML.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
-  if (scripts.indexOf("src/menu-sheet.js") !== scripts.indexOf("src/validate.js") + 1) errors.push("A: src/menu-sheet.js loads right after src/validate.js (it registers in validate.js's dialog maps)");
+  if (scripts.indexOf("src/menu-sheet.js") !== scripts.indexOf("src/validate.js") + 1) errors.push("A: src/menu-sheet.js loads right after src/validate.js, and so after src/engine-dialogs.js (it registers in that file's dialog maps)");
   const css = readFileSync(resolve(ROOT, "css/menu-sheet.css"), "utf8");
   if (/var\(--reader-/.test(css)) errors.push("A: the sheet is chrome; the reader's Size and Spacing must not scale it");
   const forced = readFileSync(resolve(ROOT, "css/pc-viewport.css"), "utf8");

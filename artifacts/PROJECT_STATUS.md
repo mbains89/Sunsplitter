@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-CLEAN-HOOKS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-CLEAN-SELF-CHECK-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -287,7 +287,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 780 | SUN-QUIET-ENDS-01 | Twenty-four closing lines end quietly instead of on a dry remark: the last open point of the twenty read-through runs. Wording only; no scene, price or flag changed. Call 260. |
 | 781 | SUN-EARLY-ALARMS-01 | L-067 (design calls 430 to 437). The early technical emergencies were one shape: a resource, two uses, a compromise. Each now asks something else and puts somebody at stake: who tells Sela that the sunrise is going (`power_crisis`), whose arm the cold is for (`coolant_trade`, Mira's), which of two people may stop paying for the shortage (`seal_or_food`, Elias and Amara, both tellings), and who picks the row that lives (`hydroponics`). The first orders (`priority_repairs`, `priority_ration`) are in plain words. Same flags, prices, gates and screens; the late lines that look back at them follow. |
 | 783 | SUN-GOOD-NEWS-01 | A crew at 80 cohesion or more, on a sound ship, rounds its reports up so that you can sleep, and you find out: `good_news` (src/scenes-108.js), in the place of `lull`, told two ways. Three orders, a line later in the run, a line in What Remains. Call 261. |
-| this PR | SUN-CLEAN-HOOKS-01 | None. Seven files each wrapped `showScreen` in a function of their own; they now join it with `onScreenChange` (src/state.js). `whenPageReady` replaces eleven copies of the same start-up test, `choiceHasItsPeople` and `choiceIsOpen` (src/engine.js) replace three copies of the who-is-aboard test, and three things nothing called are gone. |
+| 782 | SUN-CLEAN-HOOKS-01 | None. Seven files each wrapped `showScreen` in a function of their own; they now join it with `onScreenChange` (src/state.js). `whenPageReady` replaces eleven copies of the same start-up test, `choiceHasItsPeople` and `choiceIsOpen` (src/engine.js) replace three copies of the who-is-aboard test, and three things nothing called are gone. |
+| this PR | SUN-CLEAN-SELF-CHECK-01 | None. `src/validate.js` is only the scene validator again. The 900 lines of interface that had gathered in it are `src/engine-crew-sheet.js`, `src/engine-opening.js` (with the slides from `src/engine.js`) and `src/engine-dialogs.js`, and the functions it wrapped around `renderCrewPanel`, `toggleCrewPanel`, the slides, `makeChoice`, `loadSaveSlot`, `startGame` and `refreshTitleResumeUI` are part of those functions. `src/crew-board-follow-clarity.js`, which no page loaded, is gone. |
 
 ## Open
 

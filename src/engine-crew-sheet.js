@@ -1,0 +1,110 @@
+// Sunsplitter — engine-crew-sheet.js
+// The full-screen sheet for one crew member: the official portrait, condition and biography, over the crew board.
+// renderCrewPanel (src/engine.js) opens it when a name is picked and closes it otherwise.
+// Moved out of src/validate.js (SUN-CLEAN-SELF-CHECK-01, L-043).
+
+const OFFICIAL_BODYSUIT = {
+  lena: "images/bodysuit_lena.jpg", elias: "images/bodysuit_elias.jpg", mira: "images/bodysuit_mira.jpg",
+  tomas: "images/bodysuit_tomas.jpg", amara: "images/bodysuit_amara.jpg", jiro: "images/bodysuit_jiro.jpg",
+  sela: "images/bodysuit_sela.jpg", vess: "images/bodysuit_vess.jpg", rourke: "images/bodysuit_rourke.jpg"
+};
+function officialBodysuitSrc(key) { return OFFICIAL_BODYSUIT[key] || ""; }
+let crewSheetBackground = [];
+let crewSheetReturnFocus = null;
+function closeCrewSheet() {
+  const sheet = document.getElementById("crew-sheet");
+  if (!sheet) return;
+  sheet.classList.add("hidden");
+  sheet.classList.remove("visible");
+  crewSheetBackground.forEach(([el, inert]) => { el.inert = inert; });
+  crewSheetBackground = [];
+  const returnFocus = crewSheetReturnFocus;
+  crewSheetReturnFocus = null;
+  if (returnFocus && returnFocus.isConnected !== false && typeof returnFocus.focus === "function") {
+    returnFocus.focus();
+    // SUN-CREW-BOARD-LANDSCAPE-01: focusing the chip can scroll the board back up; keep the facts in view.
+    const board = document.getElementById("crew-panel");
+    if (board && typeof board.contains === "function" && board.contains(returnFocus)) {
+      // Keyboard Back keeps the focused chip whole (Muse, #577); mouse and touch keep the facts in view.
+      let keyboard = false;
+      try { keyboard = typeof returnFocus.matches === "function" && returnFocus.matches(":focus-visible"); }
+      catch (e) { keyboard = false; }
+      if (keyboard && typeof returnFocus.scrollIntoView === "function") returnFocus.scrollIntoView({ block: "nearest" });
+      else if (typeof revealCrewDetail === "function") revealCrewDetail(board);
+    }
+  }
+  const img = document.getElementById("crew-sheet-image");
+  if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, "");
+  else if (img && typeof img.removeAttribute === "function") img.removeAttribute("src");
+  if (img) img.alt = "";
+}
+function openCrewSheet(key) {
+  const sheet = document.getElementById("crew-sheet");
+  if (!sheet || typeof crew === "undefined" || !crew[key]) { closeCrewSheet(); return; }
+  if (!sheet.classList.contains("visible")) {
+    // renderCrewPanel rebuilds the opener; return to its replacement chip.
+    crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || document.activeElement;
+    crewSheetBackground = Array.from(document.getElementById("app")?.children || [])
+      .filter(el => el !== sheet).map(el => [el, !!el.inert]);
+    crewSheetBackground.forEach(([el]) => { el.inert = true; });
+  }
+  const c = crew[key];
+  const dead = typeof isAlive === "function" ? !isAlive(key) : false;
+  const role = c.role && c.role !== "None" ? c.role : "No rank";
+  const cause = crewConditionNote(key); // SUN-HONESTY-LINES-01: a living clock, never a future cause
+  const condition = (dead ? "Dead" : "Alive") + (cause ? " - " + cause : "");
+  const nameEl = document.getElementById("crew-sheet-name");
+  const roleEl = document.getElementById("crew-sheet-role");
+  const factsEl = document.getElementById("crew-sheet-facts");
+  const bioEl = document.getElementById("crew-sheet-bio");
+  if (nameEl) nameEl.textContent = c.name;
+  if (roleEl) roleEl.textContent = role;
+  const factLines = [
+    "Condition: " + condition
+  ];
+  if (factsEl) factsEl.textContent = factLines.join("\n");
+  if (bioEl) bioEl.textContent = c.bio || "";
+  const img = document.getElementById("crew-sheet-image");
+  const wrap = document.getElementById("crew-sheet-portrait-wrap");
+  const src = officialBodysuitSrc(key);
+  if (src) {
+    if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, src);
+    else if (img) img.src = src;
+    if (img) img.alt = "Official bodysuit portrait of " + (c.first || c.name) + ".";
+    if (wrap) wrap.classList.add("visible");
+  } else {
+    if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, "");
+    if (img) img.alt = "";
+    if (wrap) wrap.classList.remove("visible");
+  }
+  sheet.classList.remove("hidden");
+  sheet.classList.add("visible");
+  const close = document.getElementById("crew-sheet-close");
+  if (close && typeof close.focus === "function") close.focus();
+}
+(function wireCrewSheetKeyboard() {
+  if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  document.addEventListener("keydown", event => {
+    if (!event) return;
+    const sheet = document.getElementById("crew-sheet");
+    if (!sheet || !sheet.classList.contains("visible")) return;
+    const close = document.getElementById("crew-sheet-close");
+    // Back to crew is the sheet's only tabbable control. Capture before the
+    // gameplay and Crew disclosure listeners, allowing its native activation.
+    if (event.key === "Tab") {
+      if (typeof close?.focus === "function") close.focus();
+    } else if (event.key !== "Escape" && !/^[1-9]$/.test(event.key || "") &&
+               !["Enter", " ", "Spacebar"].includes(event.key)) return;
+    if (event.key === "Tab" || event.key === "Escape" || event.target !== close) {
+      if (typeof event.preventDefault === "function") event.preventDefault();
+    }
+    if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+    if (typeof event.stopPropagation === "function") event.stopPropagation();
+    if (event.key !== "Escape") return;
+    closeCrewSheet();
+    const panel = document.getElementById("crew-panel");
+    if (panel) { panel.classList.add("visible"); panel.classList.remove("hidden"); }
+    const toggle = document.getElementById("btn-crew");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+  }, true);
+})();
