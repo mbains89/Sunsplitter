@@ -122,7 +122,7 @@ registerScenes({
       }
 
       if (state.flags.priority === "ration") {
-        t += `\n\nThe trapped have been on reduced oxygen for two days. They will not last as long as they should.`;
+        t += `\n\nThe trapped have been on short rations for two days. They have less in them than they should, and they will not last as long.`;
       }
 
       if (isAlive("elias")) t += state.flags.elias_power === "high"

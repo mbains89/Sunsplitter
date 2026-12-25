@@ -165,7 +165,7 @@ Life support has stopped on the lower habitation ring.${{
     }[f.coolant] || ``} The bulkhead has warped and the door won't move. ${count} ${trapped.length === 1 ? "is" : "are"} behind it${trapped.length ? `: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped[0]}` : ``}. You can see the CO₂ going up on the panel, a tenth at a time.`;
     if (isAlive("mira") && f.priority === "repairs") t += `\n\nMira has her boots on the wrong feet. "We did those seals first," she says. "So there are minutes that there wouldn't have been. I can try to cut. If it gets away from me, it'll get away more slowly."`;
     else if (isAlive("mira")) t += `\n\nMira has her boots on the wrong feet. "I can let the air out of that section, and the rest of the ship is safe," she says. "Or I can cut. If the cut runs, it takes the next section with it, and then it isn't only ${trapped.length === 1 ? "one person" : "them"}."`;
-    if (f.priority === "ration") t += `\n\nYou've had that ring on short air for two days. They have less in them than they ought to.`;
+    if (f.priority === "ration") t += `\n\nYou've had that ring on half rations for two days. They have less in them than they ought to.`;
     if (isAlive("elias")) t += f.elias_power === "high" ? `\n\n"Vent it," says Elias. "I can have it sealed before you've finished nodding."`
       : f.elias_power === "limited" ? `\n\n"Vent it," says Elias. He has put both hands in his pockets, so that you can see where they are. "When you say, Commander."`
         : `\n\n"Vent it," says Elias. "Now."`;
@@ -403,7 +403,7 @@ It's Sela. She has a blanket round her, and the manifest terminal on her knees. 
 
 She makes a small mark next to the line.
 
-"I do one each day," she says. "There are one hundred forty thousand and six. I have done the division, and I am going to be very late. Most of them do not have a name. The form says that it may be left blank. Her parents did not leave it blank. They never met her, and I will not meet her, and now there are two of us who know what she is called."`;
+"I do one each day," she says. "There are one hundred forty thousand and six. I have done the division, and I am going to be very late, so I did not begin at the first. I began near her, because she has a name. Most of them do not have one. The form says that it may be left blank. Her parents did not leave it blank. They never met her, and I will not meet her, and now there are two of us who know what she is called."`;
     if (isAlive("elias")) return t + `
 
 Somebody is talking in there. It sounds like a list.

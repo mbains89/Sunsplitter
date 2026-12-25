@@ -93,9 +93,9 @@ It's still talking. That's what you've been picking up. It is saying one thing, 
     text: () => {
       let t = `It takes ${isAlive("vess") ? "Vess" : isAlive("jiro") ? "Jiro" : isAlive("mira") ? "Mira" : "the radio"} most of an hour to work out the code, which is older than anybody's grandparents.
 
-PAGE 61,204, it says. TEMPERATURE MINUS 270. ALL SYSTEMS WORKING. PLEASE ACKNOWLEDGE.
+PAGE 126,204, it says. TEMPERATURE MINUS 270. ALL SYSTEMS WORKING. PLEASE ACKNOWLEDGE.
 
-And then again. Page 61,204. It isn't stuck. It was built to be careful. It won't send the next page until somebody has told it that the last one arrived, so that nothing would get lost.
+And then again. Page 126,204. It isn't stuck. It was built to be careful. It won't send the next page until somebody has told it that the last one arrived, so that nothing would get lost.
 
 Somebody used to say so, every nine hours, from a room on Earth. They did it for a hundred and thirty years, one person after another, on night shifts. The last time was before you left. Since then it has sent the same page over and over, and waited after each one, and turned its dish a little to see if that helped.`;
       if (isAlive("elias")) t += `\n\n"Somebody relieve that man," says Elias.`;
@@ -104,7 +104,7 @@ Somebody used to say so, every nine hours, from a room on Earth. They did it for
     },
     choices: [
       { text: "Send: \"Received. Thank you.\"", next: "probe_answer",
-        reply: `It stops at once, in the middle of a word. For three seconds there's nothing at all. Then it sends, very fast, as if it had been holding its breath: PAGE 61,205.` }
+        reply: `It stops at once, in the middle of a word. For three seconds there's nothing at all. Then it sends, very fast, as if it had been holding its breath: PAGE 126,205.` }
     ]
   },
 
@@ -122,7 +122,7 @@ It only had the one camera, and it was told to use it once. When it was as far o
 You haven't. It's mostly black. A little to the left of the middle, there's a dot. It's blue. It's slightly smudged, as if someone had put a thumb on it.`;
       if (isAlive("lena")) t += `\n\n"That's everybody," says Lena.`;
       else t += `\n\nThat is everybody who had ever lived, up to then. Somebody works that out aloud, and then wishes they hadn't.`;
-      t += `\n\nPAGE 61,206, says the probe. PLEASE ACKNOWLEDGE.`;
+      t += `\n\nPAGE 126,206, says the probe. PLEASE ACKNOWLEDGE.`;
       return t;
     },
     choices: [
