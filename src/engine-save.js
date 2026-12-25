@@ -422,6 +422,8 @@ function validImportedSnapshot(data) {
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"],
     hive: ["aboard", "honey", "told", "passed"], hive_told: ["dead", "going", "quiet"], diner: ["pie", "tab", "beans", "passed"], diner_end: ["closed", "open", "truth"],
     probe: ["company", "names", "battery", "stripped", "passed"], mirror: ["lit", "hull", "home", "cut"], // SUN-MORE-PLACES-02
+    // SUN-SMALL-MATTERS-01 (L-067)
+    matter: Object.keys(MATTERS), matter_was: Object.keys(MATTERS), ...Object.fromEntries(["one", "two", "end"].map(part => [`matter_${part}`, Object.values(MATTERS).flatMap(m => m[part])])),
     // SUN-RESCUE-TROUBLE-01 (L-067)
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),

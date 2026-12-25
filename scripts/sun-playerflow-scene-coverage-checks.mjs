@@ -10,7 +10,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 2000; // was 900; a run is about 25 times quicker since the harness drops old buttons
+const MAX_RUNS = 6000; // SUN-LONG-FALL-01: was 2000; twelve places and four drawn make a night at the suite one run in some thousands. It stops as soon as every scene is met. Before that, was 900; a run is about 25 times quicker since the harness drops old buttons
 const CHUNK = 20;
 const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.

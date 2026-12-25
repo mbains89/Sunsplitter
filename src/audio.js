@@ -25,7 +25,8 @@ const SOUND_SCENE_BEDS = {
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
-    prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door`,
+    prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door
+    tooth_three`,
   corridor: `event_mouse event_course course_test event_birthday event_hum event_cold silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores
     dark_circuit dark_wrong dark_named relay_given relay_sela trouble_quiet trouble_live trouble_page
     trouble_word time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
@@ -38,7 +39,8 @@ const SOUND_SCENE_BEDS = {
     act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela circle_count
     circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
-    turn_cost`,
+    turn_cost
+    roll_two roll_three dream_two tooth_one tooth_two`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
     records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
@@ -69,7 +71,8 @@ const SOUND_SCENE_BEDS = {
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour circle_evening_hour
     cards_table cards_hand cards_show cards_private vess_bunk vess_bunk_night file_back turn_watch
     turn_watch_hour suite_rooms suite_night
-    turn_who`,
+    turn_who
+    roll_one dream_one dream_three`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
     landfall_ground outside_cycle stop_barge stop_suite stop_customs
     stop_mirror mirror_lights`,
