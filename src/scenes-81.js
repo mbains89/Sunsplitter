@@ -112,12 +112,12 @@ function livesStoryEndings() {
   return [livesPoppiesEnding(), livesSunlampEnding(), livesPlateEnding(), livesDoseEnding(), livesEatenEnding(), livesRoundsEnding(), livesHalfEnding(),
     livesNoiseEnding(), livesBearingEnding(), livesRequestEnding(),
     livesStripeEnding(), livesSpoonEnding(), livesPhrasesEnding(), livesSillEnding(), livesMinutesEnding(),
-    livesCatEnding(), livesIfmeEnding()];
+    livesCatEnding(), livesIfmeEnding(), livesAlmostEnding()];
 }
 
 // What Remains: one sentence on the person it belongs to. Text only.
 function livesStoryRemains(who) {
-  const f = state.flags, way = livesWayRemains(who); // SUN-CREW-LIVES-05
+  const f = state.flags, way = livesAlmostRemains(who) || livesWayRemains(who); // SUN-SLOW-BURN-01, SUN-CREW-LIVES-05
   if (way) return way;
   if (who === "lena" && ["hers", "spent", "sat"].includes(f.poppies_end)) return ` Amara grew poppies for her, and she gave the first crop away.`;
   if (who === "lena" && ["helped", "dry", "talked"].includes(f.poppies_end) && f.poppies !== "pulled") return ` She drowned seven of Amara's poppies, at the same time every day.`;

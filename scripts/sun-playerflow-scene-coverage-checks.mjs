@@ -51,6 +51,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
+      if (r % 4 === 1) state.flags.lives_was = "almost-eaten-half"; // SUN-SLOW-BURN-01: half of those have been played before, and have the other early stories
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
