@@ -174,7 +174,7 @@ There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18.`
         : `There are eleven small parcels, in paper with stars on it. It's chocolate. You can smell it.
 
 There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18. He got better at the wrapping as he went along.`;
-      if (f.locker_holds === "pin" && isAlive("elias")) t += `\n\n"Tuesday," says Elias, over your shoulder. He has to go and look at something at the other end of the corridor.`;
+      if (f.locker_holds === "pin" && !cut && isAlive("elias")) t += `\n\n"Tuesday," says Elias, over your shoulder. He has to go and look at something at the other end of the corridor.`;
       if (f.locker_holds === "bottle" && isAlive("lena")) t += `\n\n"I'm down for nine," says Lena. She counts on her fingers. "That's fair."`;
       if (f.locker_holds === "parcels" && isAlive("amara")) t += `\n\nAmara has stopped in the hatch. "Oh, Marcus," she says.`;
       return t;
