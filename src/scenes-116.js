@@ -32,14 +32,14 @@ function berthUntold() {
 // galley door, `says` is out loud at the supper, and `other` answers an order that isn't theirs.
 const WHERE_TO = {
   jiro: { order: "hold",
-    put: `Jiro has put DAY 181, and then, in brackets, THIS IS A DATE AND NOT A PREFERENCE.`,
+    put: `Jiro's says DAY 181, and then NOT A PREFERENCE.`,
     says: `"I put that it wasn't a preference," says Jiro. He turns his pencil over. "It is one. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
     other: {
       comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd like it noted that it was a good one."`,
       transmission: `"Day 181 will still happen," says Jiro. "I'll go up and look at it go by. There'll be a second chair. I'd draw no conclusion from the chair."`,
       endure: `"Then it's going to be a planet that we went past," says Jiro. He writes that down, with the time. He leaves himself a line underneath for what he thinks about it. He looks at the line for a while, and then he rules it off.` } },
   amara: { order: "turn",
-    put: `Amara has put BACK, and gone over it twice.`,
+    put: `Amara's says BACK.`,
     says: `"I left a whole shift standing on that pad with their bags," says Amara. "I know what you'll tell me, love. I know what's likely. I'd like to have gone and looked, that's all. I'd like to be somebody who went and looked."`,
     other: {
       hold: `"So that's us not going back," says Amara. She says it lightly, and then she has to go and see to the beans. When she comes in again she has washed her face. "Right so, love," she says. "Where do you want me?"`,
@@ -47,28 +47,28 @@ const WHERE_TO = {
       transmission: `"Did you point it at home?" says Amara. "Some of it, even?" You tell her which way the dish was facing. She nods for a good while. "It might go round the back of something and come out that way," she says. "You don't know."`,
       endure: `"I can do a day," says Amara. "I've done worse than a day." She looks aft, down the whole length of the spine. "I'll stop asking you, so. You'd only have to go on saying no to me."` } },
   lena: { order: "comfort",
-    put: `Lena has put WARM.`,
+    put: `Lena's says WARM.`,
     says: `"Warm," says Lena. "That's the whole of it. I don't mind where. I work with my hands, and I'd like to be able to feel them."`,
     other: {
       hold: `"That's a cold place to point at," says Lena. "I asked for warm." She's already making a list. "I'll want to see everybody's feet before we get anywhere near it. Yours first."`,
       transmission: `"I asked for warm, and you've given me a telephone call," says Lena. "Fine. I hope that you told them to wear a hat."`,
       endure: `"One day at a time," says Lena. "I've said that to a lot of people. It's what you say when you haven't got anything warmer for them." She holds on to the rail. "It does work. That always annoyed me."` } },
   vess: { order: "transmission",
-    put: `Vess has put ANYWHERE THAT PICKS UP.`,
+    put: `Vess's says ANYWHERE THAT PICKS UP.`,
     says: `"I called for six years, and then one day somebody said hello," says Vess. "I'd like to go on calling. There'll be somebody out there who's sitting by a set." Half a beat. "They'll be in a terrible mood."`,
     other: {
       hold: `"Planets don't pick up," says Vess. She still has one hand on the set. "I'll bring it with me." Half a beat. "You'd be surprised what picks up."`,
       comfort: `"I'd have sent something first," says Vess. "Only the time, and that we were warm." She turns the set down, and not off. "If anybody calls, I'll say that you're in the bath."`,
       endure: `"One day at a time is how I did the six years," says Vess. "It works. I don't recommend it." Half a beat. "I didn't have anybody to have breakfast with. I'll let you know if that makes a difference."` } },
   sela: { order: "endure",
-    put: `Sela hasn't put a word. There's a small yellow circle, and it means HERE.`,
+    put: `Sela's is a yellow circle, and it means here.`,
     says: `"Mine says here," says Sela. "I was not being difficult. Everybody that I know is in this room."`,
     other: {
       hold: `"Then I will have to learn another place," says Sela. "I have only just learned this one." She puts her palm flat on the wall. "I am not refusing. I am starting to say goodbye to it now, so that I will not be hurried."`,
       comfort: `"I had asked for here," says Sela. "This is here, and it is warmer, and it will not last as long." She thinks about that. "I would have chosen the longer one. I will sit by the heater with you all the same."`,
       transmission: `"Now somebody else may know where we are," says Sela. "I had liked it that only we knew." She looks at the lamp on the set until it goes out. "If they come, I will put out a cup. I would have liked to be asked."` } },
   elias: { order: "turn",
-    get put() { return isAlive("amara") ? `Elias has put a tick next to Amara's, and his initials.` : `Elias has put BACK, and his initials.`; },
+    get put() { return isAlive("amara") ? `Elias has put his initials next to it.` : `Elias's says BACK.`; },
     says: `"Somebody gave me an order, and I'd like to ask them about it," says Elias. "They'd be behind us, if they're anywhere." He folds his arms. "That's not a reason to turn a ship. You asked what I'd want."`,
     other: {
       hold: `"Understood," says Elias. He'd wanted the other direction. He logs your order word for word. Then he goes and shuts the cover on the aft window, and dogs it down. "No sense in looking at it," he says.`,
@@ -76,14 +76,14 @@ const WHERE_TO = {
       transmission: `"I'd a question for them, at home," says Elias. "I'd have liked to put it in." The lamp on the set is already out. "It'll keep," he says. "It's kept this long."`,
       endure: `"I'd a question for somebody, and they're all behind us," says Elias. "So that's that." He asks you what time you want the watch changed. His voice is quite steady.` } },
   tomas: { order: "hold",
-    put: `Tomas has put GROUND, ANY SORT.`,
+    put: `Tomas's says GROUND, ANY SORT.`,
     says: `"I'd like to put my hand flat on something, and for it to be the ground," says Tomas. "I don't mind how cold it is. You can bring cold ground round. It takes about a hundred years, and somebody has to have the first go at it."`,
     other: {
       comfort: `"It'll be nice to be warm," says Tomas, and he means it. He has been keeping a jar of the good soil back from the trays, to start the new ground off with. In the evening you see him tipping it back in, a spoonful to each.`,
       transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Did you tell them that we'd got beans up? I'd like somebody to know about the beans."`,
       endure: `"Tomorrow, then," says Tomas. "And the one after." He'd wanted ground. He looks at the backs of his hands for a bit, and then at the fronts. "Well, there's a breakfast in that," he says. "I can work with a breakfast."` } },
   mira: { order: "endure",
-    put: `Mira has put NOWHERE THAT SHE'D HAVE TO BE CUT UP FOR.`,
+    put: `Mira's says DON'T CUT HER UP.`,
     says: `"Every way of landing her begins with taking something off," says Mira. "I know what, and in what order. I've written it down." She has one hand behind her, on the wall. "She's good at this. I'd let her go on doing it."`,
     other: {
       hold: `"I'd have let her drift," says Mira. "She's good at it. Now she has to be pointed, and somebody has to hold her there, and that's me." She puts her palm on the console, the way that you'd settle a horse. "I've got her," she says.`,
@@ -95,7 +95,8 @@ const WHERE_ORDER = Object.keys(WHERE_TO);
 // One paragraph, once, on a corridor screen that the run shows anyway (src/small-answers.js).
 function whereToListUp() { return supperBriefed() && !!state.flags.vault_sacrifice && WHERE_ORDER.filter(isAlive).length >= 3; }
 function whereToList() {
-  return `There's a list by the galley door. SUGGESTIONS, it says, for where the ship ought to go. ${WHERE_ORDER.filter(isAlive).map(who => WHERE_TO[who].put).join(" ")} There's a space left at the bottom, and a pen on a string. Nobody has said who the space is for.`;
+  const put = ["jiro", "tomas", "amara", "elias", "lena", "vess", "sela", "mira"].filter(isAlive).map(who => WHERE_TO[who].put); // Elias's leans on Amara's
+  return `There's a list of suggestions by the galley door, for where the ship ought to go. ${put.join(" ")} There's a space left at the bottom, and a pen on a string.`;
 }
 
 // final_choice: whoever is nearest to the Commander, of the people who asked for something else, answers the order. The one
