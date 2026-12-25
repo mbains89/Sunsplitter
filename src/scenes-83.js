@@ -79,7 +79,7 @@ function livesMoreRemains(who) {
   if (who === "sela" && f.request) return ` She considered it for nine days, and told Vess that she would like it very much.`;
   if (who === "sela" && f.bearing) return ` She said the names with her face to the sun, once she knew where it was.`;
   if (who === "jiro" && f.bearing) return ` He worked out where the sun was, and it was for somebody else.`;
-  return "";
+  return livesPoolRemains(who); // SUN-CREW-LIVES-04
 }
 
 registerScenes({

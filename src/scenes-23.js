@@ -98,6 +98,7 @@ Elias keeps one finger on B-four.
         { who: "mira", text: `Her sleeve is torn to the elbow. Elias looks at it. "It can wait until Thursday," says Mira.` }
       ]
     });
+    opts.splice(2, 0, ...livesHandleChoice()); // SUN-CREW-LIVES-05
     if (wireAboard()) opts.splice(2, 0, dawnWireOrder()); // SUN-BRANCHES-LATER-01
     return opts;
   },

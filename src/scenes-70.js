@@ -52,6 +52,7 @@ function tugEndingLine(title) {
   const f = state.flags, lines = [];
   if (tugLaterLine(title)) lines.push(tugLaterLine(title)); // SUN-BRANCHES-LATER-01: what became of it later stands for what was done there
   else if (f.tug === "berthed") lines.push(`Nobody has ever been moved into berths thirty-one and thirty-two.`);
+  else if (turnMet("tug")) { /* longFallLines in src/scenes-79.js has it */ }
   else if (f.tug === "answered" && title === "The Way Back") lines.push(`On the way back you passed the tug again, with the two of them still in their seats. It was telling itself that its berths were confirmed, exactly as you had left it.`);
   else if (f.tug === "answered") lines.push(`A long way behind you, a dead tug is still telling itself that its berths are confirmed.`);
   if (f.tug_end === "planted") return lines.join(" "); // the line above has the tree in it

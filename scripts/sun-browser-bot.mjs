@@ -60,7 +60,7 @@ if (!TYPE_SCALE.size || !TYPE_SCALE.leading) throw new Error(`unknown --text-siz
 const READING_FONT = opt("--reading-font", "standard");
 if (!["standard", "opendyslexic"].includes(READING_FONT)) throw new Error(`unknown --reading-font ${READING_FONT}`);
 let seed = Number(opt("--seed", "1"));
-const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
 // Dev-server noise, not game defects: the manifest that only exists inside a built private package.
 // Generic "Failed to load resource" console lines carry no URL; the response handler reports every
 // failed request by URL instead, so those lines are dropped rather than double-counted.

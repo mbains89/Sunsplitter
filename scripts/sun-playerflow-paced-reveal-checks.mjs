@@ -38,7 +38,7 @@ const INSTALL_PARAGRAPH_DOM = `(() => {
   controls.contains = node => node === controls || node === document.getElementById("reveal-next") || node === document.getElementById("reveal-all");
   let seed = 1;
   globalThis.__resetRandom = () => { seed = 1; };
-  Math.random = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  Math.random = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   globalThis.__key = (key, extra) => {
     const event = Object.assign({ key, target: story, defaultPrevented: false, repeat: false, altKey: false, ctrlKey: false,
       metaKey: false, preventDefault() { this.defaultPrevented = true; } }, extra || {});

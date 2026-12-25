@@ -65,10 +65,13 @@
 <link rel="stylesheet" href="css/menu-sheet.css">
 <link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/memory-board.css">
+<link rel="stylesheet" href="css/phone-view.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
 <body>
 <div id="app">
+  <!-- SUN-FAST-OPEN-01: on screen until the last script has run. -->
+  <p id="boot-line"><b>Sunsplitter</b> Loading</p>
 
   <section id="status" class="hidden" role="region" aria-label="Ship status">
     <div id="crew-stat" class="stat" role="group" aria-label="Crew">
@@ -179,16 +182,22 @@
     </div>
   </section>
 
+  <!-- SUN-IPHONE-POLISH-01: the scene's or ending's picture, over the whole screen. src/phone-view.js -->
+  <section id="plate-viewer" class="hidden" role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <div id="plate-viewer-frame" onclick="closePlateViewer()"><img id="plate-viewer-image" alt="" decoding="async" /></div>
+    <button id="plate-viewer-close" class="btn btn-primary" type="button" onclick="closePlateViewer()">Back</button>
+  </section>
+
   <section id="tutorial-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading">
     <div class="tutorial-panel">
       <h2 id="tutorial-heading">Top bar</h2>
-      <p id="tutorial-copy">Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.</p>
+      <p id="tutorial-copy">Your first order has already moved one of these five numbers. When one runs low, some choices close.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — living complement. Open the roster from this cell.</li>
-        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — integrity. Damage closes routes.</li>
-        <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion. The living stop taking orders when this drops.</li>
-        <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Rations and repairs spend this.</li>
-        <li id="tutorial-field-emb"><span class="tutorial-field-label">Emb</span> — embryos. The Future ledger.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it to see them.</li>
+        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
+        <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion: how well the crew holds together, and whether they still follow you.</li>
+        <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Food and repairs both use them.</li>
+        <li id="tutorial-field-emb"><span class="tutorial-field-label">Emb</span> — embryos alive in the vault. The future.</li>
       </ul>
       <div class="tutorial-actions" role="group" aria-label="Tutorial controls">
         <button id="tutorial-skip" class="btn" type="button" onclick="skipTutorial()">Skip</button>
@@ -199,6 +208,7 @@
 
   <div id="scene-image-wrap">
     <img id="scene-image" alt="" decoding="async" />
+    <button id="plate-open" type="button" onclick="openPlateViewer(event)" aria-label="See this picture full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
   </div>
 
   <main id="main">
@@ -228,7 +238,7 @@
 
     <div id="title-screen" class="hidden">
       <div id="title-ship-bg" aria-hidden="true">
-        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="">
+        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="" fetchpriority="low">
       </div>
       <h1 class="game-title" id="title-heading" tabindex="-1">Sunsplitter</h1>
       <div class="game-subtitle" id="game-subtitle">v0.36</div>
@@ -373,6 +383,9 @@
             <p id="saved-runs-status" class="title-save-status saved-runs-status" aria-live="polite"></p>
           </div>
         </div>
+        <button id="btn-title-settings" class="btn" type="button" onclick="toggleTitleSettings()" aria-expanded="false" aria-controls="title-settings">Settings</button>
+        <!-- SUN-IPHONE-POLISH-01: every title setting, behind one button. -->
+        <div id="title-settings" class="hidden">
         <div class="reader-setting-actions" role="group" aria-label="Reader setting">
           <p id="show-costs-chip" class="show-costs-chip">Off · choices show no costs · locked choices still say why</p>
           <button id="btn-show-costs" class="btn" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-describedby="show-costs-chip">Show costs on choices</button>
@@ -398,6 +411,7 @@
         <div class="reader-settings-actions" role="group" aria-label="Picture setting">
           <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
           <button id="btn-cover-nudity" class="btn" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip">Cover nudity in pictures</button>
+        </div>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Problem report">
           <p id="title-report-chip" class="report-chip" role="status">Something wrong? Copy a report to paste to whoever sent you the game</p>
@@ -433,6 +447,7 @@
         <button id="reveal-all" type="button" onclick="showAllFromControl(event)" aria-label="Show all of this scene and its choices">Show all</button>
       </div>
       <div id="choices" role="group" aria-label="Choices"></div>
+      <div id="choices-more" class="hidden" aria-hidden="true"><button id="choices-more-btn" type="button" tabindex="-1" onclick="showMoreChoices()"></button></div>
     </div>
 
     <div id="ending-screen" class="hidden">
@@ -514,6 +529,8 @@
       <h2 class="ending-subheading" id="memory-endings-heading">Endings</h2>
       <ul id="memory-endings" class="memory-endings" aria-labelledby="memory-endings-heading"></ul>
       <p id="memory-next" class="ending-next-hint hidden"></p>
+      <h2 class="ending-subheading hidden" id="memory-shelf-heading">The shelf</h2>
+      <ul id="memory-shelf" class="memory-shelf hidden" aria-labelledby="memory-shelf-heading"></ul>
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
@@ -522,7 +539,7 @@
         <button id="memory-forget" class="btn hidden" type="button" onclick="showMemoryForgetConfirm()">Forget this ship</button>
       </div>
       <div id="memory-forget-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="memory-forget-copy">
-        <p id="memory-forget-copy">Forget every ending, fork, picture and private hour this ship remembers? Saved runs and settings are kept.</p>
+        <p id="memory-forget-copy">Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.</p>
         <div role="group" aria-label="Forget this ship confirm">
           <button id="memory-forget-cancel" class="btn" type="button" onclick="cancelMemoryForget()">Cancel</button>
           <button id="memory-forget-ok" class="btn btn-primary" type="button" onclick="confirmMemoryForget()">Forget this ship</button>
@@ -625,17 +642,29 @@
 <script src="src/scenes-76.js"></script>
 <script src="src/scenes-77.js"></script>
 <script src="src/scenes-78.js"></script>
+<script src="src/scenes-79.js"></script>
 <script src="src/scenes-80.js"></script>
 <script src="src/scenes-81.js"></script>
 <script src="src/scenes-82.js"></script>
 <script src="src/scenes-83.js"></script>
 <script src="src/scenes-84.js"></script>
+<script src="src/scenes-85.js"></script>
+<script src="src/scenes-86.js"></script>
+<script src="src/scenes-87.js"></script>
+<script src="src/scenes-88.js"></script>
 <script src="src/scenes-90.js"></script>
 <script src="src/scenes-91.js"></script>
 <script src="src/scenes-92.js"></script>
 <script src="src/scenes-93.js"></script>
+<script src="src/scenes-94.js"></script>
 <script src="src/scenes-95.js"></script>
 <script src="src/scenes-96.js"></script>
+<script src="src/scenes-97.js"></script>
+<script src="src/scenes-98.js"></script>
+<script src="src/scenes-99.js"></script>
+<script src="src/scenes-100.js"></script>
+<script src="src/scenes-101.js"></script>
+<script src="src/keepsakes.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>
@@ -650,9 +679,11 @@
 <script src="src/private-hours.js"></script>
 <script src="src/second-telling.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/phone-view.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
+document.getElementById("boot-line").remove();
 (function wireMobileImageDoubleTap() {
   function bind() {
     const wrap = document.getElementById("scene-image-wrap");
