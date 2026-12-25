@@ -81,7 +81,8 @@ const played = run(`
   for (let seed = 1; seed <= 60; seed++) {
     let v = seed * 7927 >>> 0;
     const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
-    cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); cancelCinematic();
+    cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "a"; cancelCinematic();
+    // SUN-TEN-MINUTES-01: the other telling has ten_minutes there
     const trail = [];
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       if (commanderSigning) confirmCommanderCreate();
