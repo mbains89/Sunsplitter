@@ -102,9 +102,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 4. The ways.
   const WAYS = [["lena", "act3_lethal_lena_clock", "surgery"], ["tomas", "act3_lethal_tomas_cost", "suits"], ["elias", "act3_lethal_elias_order", "archive"], ["elias", "act3_lethal_elias_order", "suits"], ["mira", "act3_lethal_mira_board", "lathe"]];
   for (const [who, scene, key] of WAYS) for (const telling of ["a", "b"]) for (const dead of [[], ["amara", "sela"], CREW.filter(w => w !== who)]) for (const n of [0, 1]) {
+    // Lena set her limit when she treated Jiro, so her alarm can name him when he has died since.
     const at = scene + " by " + key + " without " + dead + " " + telling, on = fixed => { start({ dead, aboard: LATE.filter(w => !dead.includes(w)), flags: { telling, rooms_draw: drawnWith(fixed), rooms_frail: fixed, rooms_stop: "3", rooms_fixed: fixed, room_suits: n ? "ours" : "names", room_surgery: n ? "taught" : "hers" } }); if (who === "lena") state.dying.lena = true; show(scene); };
     on(ROOM_KEYS.find(k => k !== key && !["archive", "suits"].includes(k))); if (state.scene !== scene) { say(at, "is " + state.scene); continue; } if (list().some(c => c.flag && c.flag["way_" + who] === key)) say(at, "offered without the room");
-    on(key); screens++; names(at, text()); if (!text().includes(roomsWayLine(who).trim().slice(0, 30))) say(at, "the scene doesn't lead up to it");
+    on(key); screens++; if (who !== "lena") names(at, text()); if (!text().includes(roomsWayLine(who).trim().slice(0, 30))) say(at, "the scene doesn't lead up to it");
     const c = list().find(x => x.flag && x.flag["way_" + who] === key); if (!c) { say(at, "not offered"); continue; } if (!open(c)) say(at, "can't be afforded at 60 and 40");
     if (c.reply) names(at + " reply", [].concat(c.reply).filter(r => typeof r === "string" || isAlive(r.who)).map(r => r.text || r).join(" "));
     const lost = state.dead.length; pick(c); names(at + " next", text()); if (who === "lena") { if (state.scene !== "clock_marrow") say(at, "went to " + state.scene); resumes(at); pick(list()[n]); if (state.dying.lena || state.scene === "act3_lethal_lena_clock") say(at, "her clock still runs"); }

@@ -296,8 +296,11 @@ function roomsPlanHtml() {
   const bottom = TOP + ROOMS_DECK.length * (ROW + GAP), height = bottom + 48;
   const hull = `M170 6 C214 14 306 22 306 58 L306 ${bottom - 4} L286 ${bottom + 12} L54 ${bottom + 12} L34 ${bottom - 4} L34 58 C34 22 126 14 170 6 Z`;
   const engines = [84, 146, 208].map(x => `<path class="deck-hull" d="M${x} ${bottom + 12} L${x - 6} ${bottom + 26} L${x + 54 - 16} ${bottom + 26} L${x + 32} ${bottom + 12}"/>`).join("");
-  const key = [["open", "Lit"], ["shut", "Shut"], ["none", "Never built"]].map(([kind, word], i) =>
-    `<g class="deck-room deck-${kind}"><rect x="${[62, 128, 202][i]}" y="${height - 15}" width="12" height="12" rx="2"/></g><text class="deck-key" x="${[80, 146, 220][i]}" y="${height - 5}">${word}</text>`).join("");
+  const lost = ROOM_KEYS.some(room => roomState(room) === "gone"), spots = lost ? [44, 98, 158, 218] : [62, 128, 202];
+  const key = [["open", "Lit"], ["shut", "Shut"], ...(lost ? [["gone", "Lost"]] : []), ["none", "Never built"]].map(([kind, word], i) => {
+    const x = spots[i], y = height - 15, cross = kind === "gone" ? `<path class="deck-cross" d="M${x + 2} ${y + 2} L${x + 10} ${y + 10} M${x + 10} ${y + 2} L${x + 2} ${y + 10}"/>` : "";
+    return `<g class="deck-room deck-${kind}"><rect x="${x}" y="${y}" width="12" height="12" rx="2"/>${cross}</g><text class="deck-key" x="${x + 18}" y="${height - 5}">${word}</text>`;
+  }).join("");
   const said = kind => ROOM_KEYS.filter(room => roomState(room) === kind).map(room => ROOMS[room].name);
   const heard = [["open", "lit"], ["shut", "shut"], ["gone", "lost to the frost"], ["none", "never built"]].map(([kind, word]) => said(kind).length ? `${word}: ${said(kind).join(", ")}` : "").filter(Boolean).join("; ");
   return `<svg class="deck-plan" viewBox="0 0 340 ${height}" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}">` +
