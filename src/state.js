@@ -199,6 +199,9 @@ function eventHandoff(id) {
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
 //   spine_late and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
+// SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
+//   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
+//   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -918,7 +921,9 @@ function visibleLivingCrewCount() {
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
   return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
-    !!state.romance.amara_tomas || !!state.flags.ship_interrupt_fired;
+    !!state.romance.amara_tomas ||
+    // SUN-WEAK-SCENES-01: an hour that the alarm stopped before it began (bond_*) was not spent with anybody.
+    !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || "");
 }
 
 function relationshipDebtors() {

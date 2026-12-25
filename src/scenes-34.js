@@ -1,6 +1,22 @@
 // Sunsplitter — scenes-34.js
 // 0.28.1c size hygiene. Pure mechanical. mid-b: pursuit_lena + sex + debt_notice
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-WEAK-SCENES-01: the person the Deck 4 alarm kept the Commander from (flags.interrupt_return), if they still could.
+function debtNoticeMeant() {
+  const who = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
+  return who && romanceOpen(who) ? who : null;
+}
+function debtNoticeAnswer(who) {
+  const went = state.flags.ship_interrupt === "answered";
+  return {
+    lena: `"Deck 4," says Lena, before you've opened your mouth. "I know. I could hear it." She takes her feet off the other chair. There are six minutes before her next round. They're good ones.`,
+    mira: went ? `"I saw the pressure trace," says Mira. "You were at that bulkhead for thirty-one minutes. If it had been thirty I would have been angry." She thinks. "I kept the mug warm. It did not work."`
+      : `"I saw the pressure trace," says Mira. "You settled it from the corridor. It took nine seconds." She thinks. "There was some of the hour left." She isn't angry. She only wants the figure to be right.`,
+    amara: `"I'd a whole speech ready," says Amara. "It was very dignified. And now you've ruined it, coming down here with a face on you like that." She shoves along the bench to make room.`,
+    sela: `"I waited until yellow," says Sela. "Then I painted. It was not time wasted. I would have liked it better with you in it." She gives you a rag, and the other end of the plate to hold.`
+  }[who];
+}
+
 registerScenes({
 
   pursuit_lena: {
@@ -105,6 +121,13 @@ registerScenes({
           : `Nobody in the common corridor makes a speech about it.`;
         return r;
       }
+      // SUN-WEAK-SCENES-01: a run in which nobody's door was opened is not told whom it kept close.
+      if (!privateHourTaken() && !debt.length) {
+        const meant = debtNoticeMeant();
+        return meant
+          ? `The hour that you'd put aside for ${crew[meant].first} went into a bulkhead instead.\n\nNobody saw you with anybody. On a ship this size, that gets noticed as well.`
+          : `You spend the quiet hours working. At the end of them, there isn't anybody who can say that you chose someone else. It doesn't seem to have cheered anybody up.`;
+      }
       let t = `The private hours end. The ship does not.\n\n`;
 
       if (state.romance.lena && isAlive("lena")) {
@@ -169,7 +192,9 @@ registerScenes({
           { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
         ];
       }
+      const meant = privateHourTaken() ? null : debtNoticeMeant();
       return [
+        ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
         { text: "Take the temperature change as data. Move on.", next, reply: [`You note who looks up when you pass and who does not, and keep walking. By the next watch the ship reads the same: a degree cooler, wherever you go.`] },
         { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, cover off, sleeves pushed back, where anyone can see. Nobody says anything about it.`, { who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }] }
       ];

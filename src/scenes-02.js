@@ -1,32 +1,59 @@
 // Sunsplitter — scenes-02.js
-// 0.28.1c size hygiene. Pure mechanical. mid-a: cut_out + vent + self_risk
+// The lower ring: cut_out, vent, self_risk. SUN-WEAK-SCENES-01 gave each of them an order to give in the middle of it,
+// where there had been one button, and the run remembers the answer in flags.ring.
 // Strict scene shape only: text | choices | onEnter | image
+
+// flags.ring, by route: cut "sela" | "amara" | "both"; vent "named" | "fault" | "carried"; self "mask_sela" |
+// "mask_amara" | "mask_kept". Nothing here changes who lives. Read by aftermath, vault_voice, arc_living_1,
+// act2_tether_manifest, faction_split, breath_hub, reckon_memory and the endings.
+function ringBothInside() { return isAlive("amara") && isAlive("sela"); }
+
+// One line in an ending. Each is about somebody, so it goes with them.
+function ringEndingLine() {
+  const pair = isAlive("amara") && isAlive("sela");
+  const line = {
+    sela: pair && `Sela still takes Amara by the wrist on ladders. Amara has stopped asking for it back.`,
+    amara: isAlive("sela") && `Sela can still tell you how long fifty-one seconds is. She doesn't tell it as a complaint.`,
+    both: pair && `Amara and Sela have the same scar, on opposite shoulders. When they stand side by side it joins up.`,
+    mask_sela: isAlive("sela") && `The mask still hangs by the lower hatch, washed. There's a minute left in it. Sela checks.`,
+    mask_amara: isAlive("amara") && `Amara tells the one about the goats whenever somebody's in medbay. It has got longer. You come out of it well.`,
+    mask_kept: isAlive("sela") && `Sela has a cough when it's cold. She still looks sorry that you've heard.`,
+    named: `There are four lines in the log for the lower ring, with your name under them. Nobody has ever added anything.`,
+    fault: state.flags.reckon === "memory" ? `Somebody has crossed out PRESSURE FAILURE in the log. What they've written over it is true.`
+      : `In the log, the lower ring is still a pressure failure. It is very neatly written.`,
+    carried: `People still walk the long way round the lower ring. You go through it once a week, and you don't take anybody.`
+  }[state.flags.ring];
+  return line || "";
+}
+
 registerScenes({
 
-  // PRE: lower-ring crisis cut route | WRITES: paid choices affect resources/affinity/lean; governed floor writes nothing
+  // PRE: lower-ring crisis cut route | WRITES: flags.ring, trust and affinity by choice; one choice costs integrity
   // DEATH: none here | DEAD SPEECH/APPEARANCE: Jiro text is isAlive-gated; Amara/Sela are survivors on this route
   // IMAGE: REUSE images/cut_out.jpg; no new art request
   cut_out: {
     get text() {
-      let t = `You order the cut.\n\n${isAlive("mira") ? `Mira works like someone who has already accepted she might die today. Sparks. Screaming metal. The bulkhead finally gives.` : ""}\n\n`;
-      if (isAlive("jiro") && isAlive("amara") && isAlive("sela")) {
-        t += `All three come out alive. Sela is silent with shock. Amara is shaking. Jiro will not release Sela.\n\n`;
-      } else if (isAlive("amara") && isAlive("sela")) {
-        t += `Amara and Sela come out alive. Sela is silent with shock. Amara is shaking.\n\n`;
-      }
-      if (state.flags.priority === "repairs") {
-        t += `The cascade Mira feared is smaller than it could have been. Hull still drops, but the ship holds.\n\n`;
-      } else {
-        t += `The cascade Mira feared begins twenty minutes later in a different system. Hull drops hard. You will feel this decision for the rest of the voyage.\n\n`;
-      }
-      if (isAlive("amara")) t += `When Amara looks at you, she does not look away.`;
+      const mira = isAlive("mira");
+      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has warped, so it won't come away clean. It has to be taken out a strip at a time, and every strip screams.`;
+      if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
+      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray, and the edges are still orange. Amara has Sela by the back of the collar, and she's pushing.\n\n"Take her," says Amara. "She's half the size of me. She'll go through it like a letter."\n\n"She has breathed more of it than I have," says Sela. "She is not telling you that." Her lips are gray. "I can wait. I am good at it."`;
+      if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
+      t += `\n\nThere's room for one. In another minute there'll be room for two, if they have another minute.`;
       return t;
     },
-    choices: [
-      { text: "Send them to triage. The cut is already paid.", next: "aftermath" }
-    ]
+    get choices() {
+      if (!ringBothInside()) return [{ text: "Send them to triage. The cut is already paid.", next: "aftermath" }];
+      return [
+        { text: "\"Sela. Now.\"", next: "aftermath", flag: { ring: "sela" }, trust: { amara: 6 }, affinity: { sela: 2 },
+          reply: [`Sela comes through with her arms over her head, the way you'd dive, and leaves a sleeve behind. Then she turns round and puts both hands back into the hole. She gets hold of Amara's wrist, and she keeps hold of it until the rest of the metal goes.`] },
+        { text: "\"Amara. Now.\"", next: "aftermath", flag: { ring: "amara" }, trust: { sela: 6 }, affinity: { amara: 2 },
+          reply: [`Amara calls you something you haven't been called since school, and she comes. It takes two people to pull. Then there is only Sela in there, for as long as it takes to cut one more strip. When it falls, she's standing in the middle of the floor with her eyes shut. She's counting.`] },
+        { text: "\"Nobody yet. Cut it wide, and bring them both.\"", next: "aftermath", effects: { integrity: -2 }, flag: { ring: "both" }, trust: { amara: 3, sela: 3 },
+          reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. It takes a minute and ten. When they come they come together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
+      ];
+    }
   },
-  // PRE: lower-ring crisis vent route | WRITES: onEnter kills Amara/Sela and present-or-recovered Jiro, writes marks/memory; paid choices affect cohesion/affinity; governed floor writes nothing
+  // PRE: lower-ring crisis vent route | WRITES: onEnter kills Amara/Sela and present-or-recovered Jiro, writes marks/memory; flags.ring, trust, cohesion and supplies by choice
   // DEATH: Amara/Sela and present-or-recovered Jiro die on entry | DEAD SPEECH/APPEARANCE: names are the authored memorial list for those killed here
   // IMAGE: REUSE images/vent.jpg; no new art request
   vent: {
@@ -35,11 +62,19 @@ registerScenes({
       const names = ["Amara"];
       if (isAlive("jiro") || isRecovered("jiro")) names.push("Jiro");
       names.push("Sela");
-      const n = names.length;
-      return `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.\n\nThen only the sound of the ship.\n\n${n} fewer survivors. One of them was twenty years old and still drawing suns on the bulkhead the day she died.\n\n${names.join(". ")}.\n\nNo one speaks to you for a long time. ${isAlive("elias") ? `Elias puts a hand on your shoulder and leaves it there.` : ""} ${isAlive("lena") ? `Lena returns to her work as if nothing happened.` : ""}\n\nSela's last yellow circle remains fixed above the sealed bulkhead. No one has asked permission to remove it.`;
+      let t = `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.\n\nThen only the sound of the ship.\n\n${names.join(". ")}.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+      if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
+      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there. "It wants writing up," he says, after a while. "I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}"`;
+      else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
+      return t;
     },
     choices: [
-      { text: "Leave the order on the record. Move on.", next: "aftermath" }
+      { text: "Put it down as what it was. Your order, your name, and theirs.", next: "aftermath", flag: { ring: "named" }, trust: { lena: 6, mira: 4 },
+        reply: [`You write it yourself. It takes four lines.`, { who: "elias", text: `Elias reads it over your shoulder. He doesn't tell you that it's a mistake. "Two L's in Vale?" he says. There aren't, and you fix it.` }] },
+      { text: "A pressure failure. Let it say that.", next: "aftermath", effects: { cohesion: 3 }, flag: { ring: "fault" }, trust: { elias: 5, lena: -6, mira: -4 },
+        reply: [{ who: "elias", text: `Elias has the neatest handwriting on the ship. By the time that he has finished, it isn't anybody's fault.` }, { who: "lena", text: `Lena signs where he shows her. She presses so hard that the pen goes through.` }] },
+      { text: "Not yet. When it's safe in there, you're going in for them.", next: "aftermath", effects: { supplies: -2 }, flag: { ring: "carried" }, trust: { lena: 3, mira: 3 }, lean: { living: 1 },
+        reply: [`It's four hours before the door will open. They're just inside it. Amara has got her arms round Sela, and she has put her own back to the vent.`, `It takes you two trips. You don't let anybody help.`] }
     ],
     onEnter: () => {
       kill("amara", "vented with the lower ring");
@@ -51,10 +86,25 @@ registerScenes({
       remember("Amara's key still on the deck. Sela's yellow circle still on the bulkhead.");
     }
   },
+  // PRE: lower-ring crisis, the Commander goes in | WRITES: flags.ring, trust and affinity by choice | DEATH: none
+  // IMAGE: unchanged binding
   self_risk: {
-    get text() { return `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `With Mira directing, you and Elias force a secondary access.` : ""} You take the worst of the exposure. Your lungs burn. Your vision tunnels.\n\nYou get them out. The ones who were behind the bulkhead are breathing.\n\n${isAlive("lena") ? `You spend the next day in medical under Lena's care. She does not scold you. She simply says:\n\n"Do not make a habit of this. We cannot afford to lose the only person they still listen to."` : ""}\n\nThe ship is weaker. You are weaker. The people are still alive.\n\n${isAlive("elias") ? `While you recovered, Elias held temporary command. He did not enjoy it. That is the only reason you still have it.` : ""}`; },
-    choices: [
-      { text: "Get up. The crew needs to see you upright.", next: "aftermath" }
-    ]
+    get text() {
+      let t = `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
+      if (!ringBothInside()) return `${t}You get them out. The ones who were behind the bulkhead are breathing.`;
+      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.`;
+      return t;
+    },
+    get choices() {
+      if (!ringBothInside()) return [{ text: "Get up. The crew needs to see you upright.", next: "aftermath" }];
+      return [
+        { text: "Put it on Sela.", next: "aftermath", flag: { ring: "mask_sela" }, trust: { sela: 8 }, affinity: { sela: 4 },
+          reply: [`She shakes her head, and you put it on her anyway. It's a long eleven meters. You do the first eight with your eyes shut. You don't remember the last three.`, { who: "elias", text: `Elias does. He had you by the belt.` }] },
+        { text: "Put it on Amara.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
+          reply: [`She stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so. "Pull," she says. "Pull. Pull."`] },
+        { text: "Keep it on. Somebody has to be able to lift.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
+          reply: [`You get Amara over one shoulder, and you take Sela by the hand. You don't look at their faces. They're both looking at the mask. It takes ninety seconds, and all three of you come out of the hatch, and you're the only one who can stand up.`] }
+      ];
+    }
   },
 });

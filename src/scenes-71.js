@@ -159,7 +159,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} This ship can't agree on what time to eat. It can agree on this."
+"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} This ship can't agree on what time to eat. It can agree on this."
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;
