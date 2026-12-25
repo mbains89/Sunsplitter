@@ -356,6 +356,7 @@ function buildLandfallRouteText(shape, planet) {
   else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and they're both thin.`;
   const crisis = crisisAfterLine(true);
   if (crisis) text += `\n\n${crisis}`;
+  if (winterEndingText()) text += `\n\n${winterEndingText()}`; // SUN-FIRST-WINTER-01
   return text;
 }
 
@@ -419,6 +420,7 @@ function endingLastWords(title) {
   if (title === "The Long Dark") return `The Sunsplitter goes on through the black. You get up. There's a filter to change, and a rota to argue about, and somebody has used all the hot water.\n\nOne more day, then the next, then the next.`;
   if (title !== "Landfall") return "";
   if (!f.landfall_first) return `Arrival and salvation were never the same thing.\n\nYou land anyway.`;
+  if (f.winter_cradle) return `No sun is going to rise. You've stopped looking at the place where it would.${f.sun_doctrine === "scrubbed" ? `` : ` There's one on the hatch, in yellow, about the size of a hand.`}\n\nSomebody has written TOMORROW at the top of the watch list, and under it they've put all of the names.`; // SUN-FIRST-WINTER-01
   return `You can't go out without a suit. There's nothing to eat here that you didn't bring. Somebody has already started on a wall.\n\n${f.sun_doctrine === "scrubbed" ? `No sun is going to rise. You go out anyway, and start.` : `No sun is going to rise. By the second day there is one on the hatch, in yellow, about the size of a hand.`}`;
 }
 // SUN-ENDINGS-01: Fracture is also reached with cohesion high, by the orders that taught people to stop talking.
@@ -872,6 +874,7 @@ function endingClosing(title) {
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
   if (title === "The Quiet Ship") return racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who];
+  if (title === "Landfall" && state.flags.winter_cradle) return WINTER_CLOSING[near.who]; // SUN-FIRST-WINTER-01
   if (title === "Landfall") return near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who];
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
