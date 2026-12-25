@@ -25,7 +25,8 @@ const NOT_RENDERED = {
 // Reached, but too seldom to wait for: met in some seeds and not in others. Each is walked directly by the check named here.
 const RARE = {
   request_left: "Vess dies only when a promise to Amara or Lena is broken over the air; sun-playerflow-crew-lives-checks plays it",
-  phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it"
+  phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
+  hull_spent: "needs a player who spends the hull on purpose, and choosing at random never does; sun-playerflow-bare-ship-checks plays whole runs that reach it"
 };
 
 let runtime = loadGame(ROOT);

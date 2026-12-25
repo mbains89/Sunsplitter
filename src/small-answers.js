@@ -18,7 +18,8 @@
 // DEATH: none. DEAD SPEECH: `who`. CANON: nobody says who asked for the June file, or what is under the ice (ROADMAP §2).
 
 // SUN-THIN-SHIP-01: how the ship itself is doing, when it's bad enough for people to say so.
-function smallStores() { return state.supplies <= 0 ? "bare" : state.supplies <= 6 ? "thin" : ""; }
+// The first supper with nothing on it is a scene of its own (stores_bare, src/scenes-104.js), so "bare" waits for that.
+function smallStores() { return state.supplies <= 0 ? (state.flags.stores_end || nearlyAlone() || !eventOrderDrawn("act1") ? "bare" : "") : state.supplies <= 6 ? "thin" : ""; }
 function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <= 20 ? "torn" : ""; }
 
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];

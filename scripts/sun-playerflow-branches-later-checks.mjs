@@ -48,7 +48,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ ...o, flags: { ...o.flags, ...Object.fromEntries(Object.keys(o.flags || {}).filter(k => /^(tug|dawn|file|left)/.test(k)).map(k => [k, undefined])) }, left: [] }); if (LATER_SCENES[show(to)]) errors.push(name + ": played with nothing owed, " + state.scene);
     start(o); const answers = (show(to), list().length); if (answers < 3) errors.push(name + ": " + answers + " answers");
     for (let n = 0; n < answers; n++) for (const poor of [false, true]) {
-      start(poor ? { ...o, stats: { integrity: 1, cohesion: 0, supplies: 0 } } : o); go(to); reload(name); if (/undefined|\\[object/.test(text())) errors.push(name + ": broken text");
+      start(poor ? { ...o, stats: { integrity: 1, cohesion: 0, supplies: 0 }, flags: { ...o.flags, stores_end: "box", hull_end: "seams" } } : o); // SUN-BARE-SHIP-01 has its own check
+      go(to); reload(name); if (/undefined|\\[object/.test(text())) errors.push(name + ": broken text");
       if (enabled() < 1) errors.push(name + ": nothing to press with nothing left");
       const c = list()[n]; if (!canAffordEffects(c.effects)) continue; const was = [state.supplies, state.cohesion, state.integrity];
       clear(); makeChoice(c); r.ways++; const flag = Object.keys(c.flag)[0], value = c.flag[flag];
