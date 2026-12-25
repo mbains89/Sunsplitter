@@ -1915,18 +1915,10 @@ const shipSoundPlayer = (() => {
 
 (function wireSound() {
   if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncSoundControls);
-  else syncSoundControls();
+  whenPageReady(syncSoundControls);
   if (!shipSoundPlayer.available) return;
 
-  if (typeof showScreen === "function") {
-    const previousShowScreen = showScreen;
-    showScreen = function(id) {
-      const result = previousShowScreen.apply(this, arguments);
-      shipSoundPlayer.screenShown(id);
-      return result;
-    };
-  }
+  onScreenChange({ after: id => shipSoundPlayer.screenShown(id) });
   if (typeof showScene === "function") {
     const previousShowScene = showScene;
     showScene = function(id, opts) {

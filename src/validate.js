@@ -252,10 +252,7 @@
     if (!shouldRun()) return;
     try { validate(); } catch (e) { console.error("[Sunsplitter validate] crashed", e); }
   }
-  if (typeof document !== "undefined") {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-    else boot();
-  }
+  whenPageReady(boot);
 })();
 
 const OFFICIAL_BODYSUIT = {
@@ -518,17 +515,12 @@ let tutorialAfterFirstOrder = false;
       return result;
     };
   }
-  if (typeof showScreen === "function") {
-    const previousShow = showScreen;
-    showScreen = function(id) {
-      previousShow(id);
-      if (id !== "game" && isTutorialOpen()) {
-        const overlay = document.getElementById("tutorial-overlay");
-        if (overlay) { overlay.classList.add("hidden"); overlay.classList.remove("visible"); }
-        delete modalDialogOpeners["tutorial-overlay"];
-      }
-    };
-  }
+  onScreenChange({ after(id) {
+    if (id === "game" || !isTutorialOpen()) return;
+    const overlay = document.getElementById("tutorial-overlay");
+    if (overlay) { overlay.classList.add("hidden"); overlay.classList.remove("visible"); }
+    delete modalDialogOpeners["tutorial-overlay"];
+  } });
 })();
 
 // SUN-NEW-RUN-SLOT-01 (L-052, Wave 2 design S-3; O-3(A), Manraj 2026-11-25): New run asks which
@@ -1108,13 +1100,7 @@ function closeTitleNewRunDialogs() {
       return commitNewRun(newRunDefaultSlot());
     };
   }
-  if (typeof showScreen === "function") {
-    const previousShowScreen = showScreen;
-    showScreen = function(id) {
-      if (id !== "title") closeTitleNewRunDialogs();
-      return previousShowScreen.apply(this, arguments);
-    };
-  }
+  onScreenChange({ before(id) { if (id !== "title") closeTitleNewRunDialogs(); } });
   if (typeof refreshTitleResumeUI === "function") {
     const previous = refreshTitleResumeUI;
     refreshTitleResumeUI = function() {
