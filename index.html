@@ -552,6 +552,14 @@
       <p id="memory-next" class="ending-next-hint hidden"></p>
       <h2 class="ending-subheading hidden" id="memory-shelf-heading">The shelf</h2>
       <ul id="memory-shelf" class="memory-shelf hidden" aria-labelledby="memory-shelf-heading"></ul>
+      <!-- SUN-FIRST-NIGHT-01 (L-070): filled by renderMemoryNight, hidden until a run has found something. -->
+      <section id="memory-night" class="memory-night hidden" aria-labelledby="memory-night-heading">
+        <h2 class="ending-subheading" id="memory-night-heading">The first night</h2>
+        <ul id="memory-night-found" aria-labelledby="memory-night-heading"></ul>
+        <h3 id="memory-night-question"></h3>
+        <div id="memory-night-answers" role="group" aria-labelledby="memory-night-question"></div>
+        <div id="memory-night-verdict" role="status"></div>
+      </section>
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
@@ -693,6 +701,7 @@
 <script src="src/scenes-113.js"></script>
 <script src="src/scenes-114.js"></script>
 <script src="src/keepsakes.js"></script>
+<script src="src/first-night.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>

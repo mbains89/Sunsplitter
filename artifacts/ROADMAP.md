@@ -185,7 +185,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 
 - The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
-- Rourke's missing account remains load-bearing absence. Do not author it after death.
+- Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
 - The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
 - Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
@@ -751,6 +751,15 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - **A place comes back.** SUN-PLACES-BACK-01 (`src/scenes-100.js`): late in the run, one of the places the ship stopped at turns up again, according to what was done there. It takes the slot of the other late scenes and never adds to them.
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
+
+### The first night, 2026-12-25 (L-070)
+
+Manraj was offered three accounts of what tore the docking ring open, and no mystery at all, and chose "The late boat". SUN-FIRST-NIGHT-01 builds it in `src/first-night.js`. The two others are in `docs/SUN_FIRST_NIGHT_PROPOSAL_01.md`.
+
+- **What happened.** Twelve people were left at the tube when it shut. They took the yard's small orange boat, caught up, and called. The ship put them on hold. Marcus Rourke lit the lamp outside door six, opened the door and threw a line. They had nothing left to stop with. The log says `DOOR 6. 12.`, and everybody took that for a twelfth strike.
+- **In a run.** Up to three of ten clues, unseen ones first, at the end of scenes that nearly every run passes, each with one free order to look closer. No scene and no screen is added. The dead give no clues.
+- **Between runs.** The memory board lists what was found, asks the question and keeps the answer. A wrong answer meets something already found. The right one is accepted with two clues of each of three kinds, after three or four runs.
+- **Limits.** Nothing counts the clues or says that some are left. No outcome changes. The five accounts of the cascade stay plural.
 
 ### Crew with lives of their own, 2026-12-24 (L-069)
 
