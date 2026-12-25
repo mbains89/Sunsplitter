@@ -113,7 +113,7 @@ function livesWayRemains(who) {
     tomas: { jiro: ` He came back from the annex collar with nine seconds of air, because somebody was reading to him.`, sela: ` He came back from the annex collar on thirty-one breaths, said over and over.` },
     elias: { vess: ` He came out of Station B-four with one mask between two people, and logged it as two exits.`, amara: ` He came out of Station B-four because Amara had weighed the beans.` },
     mira: { jiro: ` She let the two clocks agree, once, and it kept her out of the bay.`, amara: ` She mended a drive with a wooden spoon.`, sela: ` She burst every light on the ship so as not to go into one room.` }
-  }[who]?.[way] || "";
+  }[who]?.[way] || ROOMS_WAY_REMAINS[who]?.[way] || ""; // SUN-REBUILD-SHIP-01
 }
 
 registerScenes({

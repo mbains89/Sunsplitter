@@ -26,7 +26,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const rows = [];
   for (const left of [[], ...WHO.map(who => [who])]) for (const id of ids) for (const telling of ["a", "b"]) rows.push(read(id, left, telling));
   for (const before of ["bench", "yard", "boat", "coat"]) rows.push(read("faction_split", ["vess"], "a", before));
-  return { rows, crowd: ids.map(id => read(id, ["lena", "mira", "jiro"], "a")) };
+  // The shut rooms (src/scenes-120.js to 123): the same three rules, in the baths and in the ending.
+  const rooms = left => {
+    read("faction_split", left, "a");
+    Object.assign(state.flags, { rooms_draw: "surgery-baths-kitchen-cinema-lathe", rooms_stop: "3", rooms_fixed: "baths-kitchen-cinema" });
+    return { offered: roomsEvenings().map(c => c.next), orders: scenes.baths_evening.choices.map(c => [].concat(c.text, c.reply || []).join(" ")), end: roomsEndingLine("The Long Dark") };
+  };
+  return { rows, rooms: { none: rooms([]), one: rooms(["elias"]), three: rooms(["lena", "mira", "jiro"]) }, crowd: ids.map(id => read(id, ["lena", "mira", "jiro"], "a")) };
 })())`));
 
 const CROWD = /two kettles|everybody|each table|both of the kettles|They go in|survivors|You tell them|other people standing|Nobody has gone back|a few people|two people a whole shift|People say/i;
@@ -38,5 +44,10 @@ for (const { id, left, text, choices } of out.rows) {
   if (id === "faction_split") assert.deepEqual(choices.map(c => c.reckon), ["suppress", "memory", "truth"], at);
 }
 for (const { id, text, choices } of out.crowd) assert.match([text, ...choices.flatMap(c => [c.text, c.reply])].join("\n"), CROWD, `${id}: three people are left, and the scene reads as if they were not`);
+
+assert.deepEqual(out.rooms.none.offered, [], "nobody is left to turn a light on in the baths");
+assert.deepEqual([out.rooms.one.offered, out.rooms.three.offered], [["baths_evening"], ["baths_evening", "cinema_evening"]]);
+assert.equal(out.rooms.one.orders.length, 1); assert.doesNotMatch(out.rooms.one.orders[0] + out.rooms.one.end, /They come down|Send them to bed|Everybody has a place/);
+assert.match(out.rooms.three.orders.join(), /They come down in blankets/); assert.match(out.rooms.three.end, /Everybody has a place at it/);
 
 console.log(`Nearly-alone checks passed (${out.rows.length} screens).`);

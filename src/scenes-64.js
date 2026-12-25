@@ -217,10 +217,10 @@ function secretLogText() {
 function secretOpen() {
   return !!secretHolder() && !state.flags.secret_how;
 }
-function secretForkText() {
+function secretForkText(where = "The breaker for it is in a closet on your way to either.") {
   if (!secretOpen()) return "";
   return isAlive(secretHolder())
-    ? `\n\nThe power log is forty minutes short again. The breaker for it is in a closet on your way to either.`
+    ? `\n\nThe power log is forty minutes short again. ${where}`
     : `\n\nThe forty minutes in the power log have stopped. You have been trying not to think about who else has.`;
 }
 function secretForkChoices() {
@@ -235,7 +235,7 @@ function secretComesDue() {
   return true;
 }
 function secretExit() {
-  return state.flags.mid_arc ? "act2_spine_next" : "arc_fork";
+  return state.flags.mid_arc || roomsStop() >= 2 ? "act2_spine_next" : "arc_fork"; // SUN-REBUILD-SHIP-01: the fork is the plan
 }
 
 // Endings and What Remains.

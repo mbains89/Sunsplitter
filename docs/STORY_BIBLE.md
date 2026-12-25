@@ -1,6 +1,6 @@
 # Sunsplitter — Story Bible
 
-`READ AGAINST 04221ff · every scene in src/scenes-01.js to 114.js, both tellings, the endings and the memory board · 2026-12-25`
+`READ AGAINST 36e7912 · every scene in src/scenes-01.js to 114.js and 120.js to 123.js, both tellings, the endings and the memory board · 2026-12-25`
 
 What is true in this story, in one place, for anyone who writes a line of it. It records what the game already says. It
 rules nothing. If the game and this file disagree, the game is right until somebody changes it on purpose, and then this
@@ -111,6 +111,24 @@ player can lose nobody but Rourke.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
   It speaks in capitals.
 - The shop on the habitation deck opens at ten. The wake-up call is at 0630. The inventory asks for the missing at six.
+
+### The shut rooms (L-073)
+
+You live in about a third of the ship. The rest was shut on the first day, to keep the heat in. Of these seven rooms, five are
+real in any one run and two are only doors with a painted wall behind them. The Commander can open three at most. Drawn: never
+assert one that this run hasn't opened (`roomFixed(key)`).
+
+| Room | What is in it |
+|---|---|
+| The operating room | Never used. The instruments are left-handed, and so is Lena. She had told nobody |
+| The baths | A twenty-meter bath, eleven showers, a beach painted from a postcard. Four hundred tons of the ship's own water |
+| The big kitchen | One table for 214. A jar of sourdough that says FEED ME |
+| The cinema | Forty seats. One film, *The Lighthouse Keeper's Daughter*, eleven cans of twelve. Nobody aboard knows the end |
+| The machine shop | Aldo's. He went for a sandwich when they brought the launch forward. His half-cut gear is for the phase board |
+| The suit room | An hour of air in each. Names of people on the list who never came: OKAFOR, LINDQVIST, R. DAS, M. DAS |
+| The records room | The ship as sold, and the ship as built. The cascade papers are here in a run that opens it |
+
+The suits that everybody wears outside are the old ones: on the ship's hose as long as you like, and nine minutes off it.
 
 ### The two numbers
 
