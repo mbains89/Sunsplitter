@@ -8,15 +8,17 @@ registerScenes({
   ship_interrupt: {
     get text() {
       const waiting = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
-      let t = waiting ? `The personal moment does not get to start.\n\n` : `The personal moment does not get to finish.\n\n`;
-      t += `A hull alarm cuts the corridor lights to emergency red. Deck 4 pressure differential — the same section the feedstock argument was about — has started to talk back.\n\n`;
-      if (state.flags.ship_memory === "jury_rig") t += `The jury-rig is complaining in the only language bulkheads have.\n\n`;
-      else if (state.flags.ship_memory === "open_wound") t += `The seal you under-funded is making its case.\n\n`;
-      else if (state.flags.ship_memory === "proper_seal") t += `Even a proper patch can need hands when the ship flexes.\n\n`;
-      else t += `Something in the pressure envelope wants a living decision, not a private one.\n\n`;
+      let t = waiting
+        ? `You're nearly at the door when the hull alarm goes.\n\n`
+        : `The hull alarm goes. Nobody says the word that everybody is thinking.\n\n`;
+      t += `All the lights in the corridor turn red. It's Deck 4, the section that you argued about the feedstock for. `;
+      if (state.flags.ship_memory === "jury_rig") t += `The jury-rig has started to make a noise like somebody tearing a sheet, very slowly.\n\n`;
+      else if (state.flags.ship_memory === "open_wound") t += `It's the seal that you didn't pay for. It would like to talk about that.\n\n`;
+      else if (state.flags.ship_memory === "proper_seal") t += `It was mended properly, too. But the ship flexes, and when it does, somebody has to go and stand there with a wrench.\n\n`;
+      else t += `The pressure is dropping, not very fast. It's fast enough that somebody has to decide something.\n\n`;
       t += waiting
-        ? `You have not reached ${crew[waiting].first} yet. The ship does not care.`
-        : `Whoever you were with is still there. The ship does not care.`;
+        ? `${crew[waiting].first} will have heard it too. You haven't even knocked.`
+        : `Whoever you were with is still there, looking at you, to see which way you'll go.`;
       return t;
     },
     get choices() {
@@ -38,14 +40,14 @@ registerScenes({
     get text() {
       const how = state.flags.ship_interrupt;
       const waiting = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
-      let t = `The red fades to amber.\n\n`;
+      let t = `The red goes back to amber.\n\n`;
       if (how === "answered") t += waiting
-        ? `You arrive with tools and the section stabilizes. ${crew[waiting].first} is still waiting, and now you are late.\n\n`
-        : `You arrive with tools and the section stabilizes. Whoever you left behind understands the math and does not pretend it did not cost something.\n\n`;
+        ? `You got there with the tools, and it's holding. ${crew[waiting].first} is still waiting. You're late, and there's sealant up to your elbows.\n\n`
+        : `You got there with the tools, and it's holding. You were told that it was all right to go. It was meant, too. It wasn't quite true.\n\n`;
       else if (how === "deferred") t += waiting
-        ? `Someone else bleeds time on the patch. The private hour is still ahead of you. Later, the schematic will show a messier seal than if you had gone yourself.\n\n`
-        : `Someone else bleeds time on the patch. The private hour holds. Later, the schematic will show a messier seal than if you had gone yourself.\n\n`;
-      else t += `Remote lockout holds for now. A proper inspection is still owed.\n\n`;
+        ? `Somebody else spent the time on the patch, and it isn't a tidy one. The private hour is still ahead of you.\n\n`
+        : `Somebody else spent the time on the patch, and it isn't a tidy one. You kept the hour. A good part of it went on listening.\n\n`;
+      else t += `The lockout is holding, for now. It's the kind of mend that somebody has to go back to.\n\n`;
       t += `Nobody aboard is ever off duty. The ship keeps finding new ways to say so.`;
       return t;
     },
@@ -109,18 +111,20 @@ registerScenes({
           : `It is late enough now that nobody is pretending not to know. Somebody has left a lamp on for you at the turn of the corridor.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`;
       }
       if (spent) return `The corridor is quiet from one end to the other. Every door along it has either opened to you or closed, and people are asleep behind both kinds.`;
-      let t = `Between the vault decision and the next fracture, there is a narrow stretch of private time.${{
+      // SUN-FLAT-SCREENS-01: who would open a door, and that it will be noticed. Same facts, half the words.
+      let t = `For a few hours nothing aboard is about to break, as far as anybody knows.${{
         living: ` The heat is back in the berths, and people have started closing their doors again.`,
         future: ` The corridors are cold now, and people sit closer together than they used to.`
       }[state.flags.vault_sacrifice] || ``}\n\n`;
-      t += `People notice who you seek out. Favoritism is not invisible on a ship this empty.\n\n`;
       if (avail.length) {
-        t += `Someone is still willing to meet you without an audience: ${avail.join(", ")}.\n\n`;
-        t += `You can take more than one private hour before the next fracture — but each acceptance is public in its own way.\n\n`;
+        const names = avail.length > 1 ? `${avail.slice(0, -1).join(", ")} and ${avail.at(-1)}` : avail[0];
+        t += avail.length > 1
+          ? `${names} would each still open a door to you, and there's time for more than one of them.\n\n`
+          : `${names} would still open a door to you.\n\n`;
+        t += `There isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
       } else {
-        t += `No open private claims remain. Each one has been answered or closed.\n\n`;
+        t += `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
       }
-      t += `What you accept here still changes how the crew looks at you afterward.`;
       return t;
     },
     get choices() {

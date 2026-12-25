@@ -5,7 +5,7 @@ registerScenes({
 
   reckon_public: {
     get text() {
-      let t = `You gather the living in the common area.\n\nYou do not soften what was done. You name the dead. You name the living. You state the costs in supplies, hull, and time.\n\nSome cry. Some stare at the floor.`;
+      let t = `You get the living together and read it out: what was done, who gave the order, who died, who didn't, and what it cost in food and hull and days. You'd written a sentence at the end to make it easier to hear. You leave it out.\n\nSomebody is crying. Nobody turns round to see who.`;
       // SUN-CASCADE-SECOND-FLAG-PAYOFF-01: late pay of midgame manifest write.
       if (state.flags.manifest === "read") {
         t += isAlive("tomas")
@@ -24,12 +24,12 @@ registerScenes({
       }
       t += `\n\n`;
       if (isAlive("mira")) {
-        t += `When it is finished, Mira stands.\n\n`;
+        t += `When it's finished, Mira stands up.\n\n`;
         if (state.promises.mira === "kept") t += `"The old rules were refused. The living kept the vote. I check that against the drive every watch. It holds."\n\n`;
         else if (state.promises.mira === "broken") t += `"The old rules are back. The hull fails eleven percent less often. We get zero votes. I said both numbers were load-bearing. One of them is bearing more."\n\n`;
-        t += `"We're still here. That's the only order that matters."\n\nThe others rise, unevenly.`;
+        t += `"We are still here," she says. "I checked."\n\nThe others get up after her, not all at once.`;
       } else {
-        t += `When it is finished, the room does not produce a speech. The others rise, unevenly.`;
+        t += `When it's finished, nobody makes a speech. They get up, not all at once.`;
       }
       return t;
     },
@@ -40,18 +40,21 @@ registerScenes({
   },
   reckon_suppress: {
     get text() {
-      let t = `You issue the order: no further discussion of the crisis. Work continues. Rations continue. The ship continues.\n\n`;
+      let t = `You give the order at supper: nobody is to discuss the crisis. Then there's the rest of supper to get through.\n\n`;
       if (isAlive("elias")) {
-        t += `Elias enforces it without being asked.\n\n`;
+        t += `Elias enforces it. He only has to clear his throat.\n\n`;
         // SUN-CALLBACKS-01: Deck Four's record, kept or edited, cited by its holder. Text only.
         if (state.promises.elias === "kept") t += `He adds one thing. "Deck Four's record stays whole. I had it from you first. Suppress the rest if you have to. Not that."\n\n`;
         else if (state.promises.elias === "broken") t += `He adds one thing. "${state.flags.prom_deck4_edited ? "You cut a door out of Deck Four." : "Deck Four came out of a buffer, not from you."} This is an order. I enforce orders. I tell the room less than I used to."\n\n`;
       }
-      else t += `Compliance is enforced without being asked.\n\n`;
-      t += `The silence that follows is different from the earlier silence. It has edges.\n\n`;
-      if (isAlive("tomas")) t += `Tomas stops leading the quiet evening gatherings. `;
-      if (isAlive("amara")) t += `Amara no longer meets anyone's eyes.`;
-      t += `\n\nOrder holds. Something else does not.`;
+      else t += `Nobody has to enforce it. They do that to each other.\n\n`;
+      t += `So they go the long way round. People say "before," and "since," and don't say what.\n\n`;
+      const quiet = [
+        isAlive("tomas") ? `Tomas has stacked the chairs that he used to put out in the evenings.` : ``,
+        isAlive("amara") ? `Amara talks to the plants, and stops when you come in.` : ``
+      ].filter(Boolean).join(" ");
+      if (quiet) t += `${quiet}\n\n`;
+      t += `The order holds. You can hear it holding.`;
       return t;
     },
     choices: [
@@ -97,9 +100,9 @@ registerScenes({
     // SUN-STORY-CALLS-01: his public briefing posts it (position_certain); the months line is for runs without a fix.
     get text() {
       const destination = state.flags.course_briefed || state.flags.position_certain
-        ? `The rogue planet may have water under the ice. It may have nothing. The verified corridor is day 181 through day 184, one pass. That is still a long time for a damaged ship and a small group of people who have already begun to break.`
-        : `The rogue planet may have water under the ice. It may have nothing. Fourteen months is a long time for a damaged ship and a small group of people who have already begun to break.`;
-      return `You tell them the truth you have been carrying.\n\n${destination}\n\nYou ask what they still want from the time that remains.\n\nThe answers are not unified. Some want the planet. Some want speed. Some want comfort. Some want a final transmission aimed at nothing in particular.\n\nYou listen. Then you decide.`;
+        ? `There may be water under the ice on that planet, and there may be nothing. There's one pass at it, from day 181 to day 184, and the ship has to be in one piece by then.`
+        : `There may be water under the ice on that planet, and there may be nothing. It's fourteen months away, and the ship has to last that long in one piece.`;
+      return `You tell them what you've been carrying about by yourself.\n\n${destination}\n\nNobody shouts. You had got ready for shouting. So you ask them what they want to do with the time.\n\nSomebody wants the planet, water or no water. Somebody wants the heating on and a proper supper, and says it very quickly, in case it isn't allowed. Somebody wants to send one more message, and when you ask who to, there's a shrug.\n\nYou write it all down. It doesn't add up to a course.`;
     },
     choices: [
       { text: "You have heard enough. Close it there.", next: "sun_payoff", reply: [`You close it there. Not everyone was finished. You watch them fold the rest away for later, and you let them.`] },

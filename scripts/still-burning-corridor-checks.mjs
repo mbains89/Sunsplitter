@@ -5,7 +5,8 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MONTHS_HOLD = "Fourteen months. No guarantee.";
-const MONTHS_TRUTH = "Fourteen months is a long time for a damaged ship and a small group of people who have already begun to break.";
+// SUN-FLAT-SCREENS-01: the same fourteen months, in the words the screen uses now.
+const MONTHS_TRUTH = "It's fourteen months away, and the ship has to last that long in one piece.";
 // SUN-ENDING-SHAPE-01: the five oldest endings are told in the game's voice; the facts pinned here are the same.
 const COMFORT = "You gave up on getting there, and spent the difference on heat and supper.";
 const TRANSMISSION = "One last message went out. For a few days everybody listened for an answer.";

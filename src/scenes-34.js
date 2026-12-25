@@ -128,7 +128,7 @@ registerScenes({
           ? `The hour that you'd put aside for ${crew[meant].first} went into a bulkhead instead.\n\nNobody saw you with anybody. On a ship this size, that gets noticed as well.`
           : `You spend the quiet hours working. At the end of them, there isn't anybody who can say that you chose someone else. It doesn't seem to have cheered anybody up.`;
       }
-      let t = `The private hours end. The ship does not.\n\n`;
+      let t = `The private hours are over. Somebody has already been round and turned the lights up.\n\n`;
 
       if (state.romance.lena && isAlive("lena")) {
         const others = joinNames(activeOriginals.filter(k => k !== "lena"));
@@ -166,17 +166,18 @@ registerScenes({
         t += `You shared the hydroponics bay with Amara and Tomas.\n\n`;
       }
       if (debt.length) {
-        t += `When you return to the common corridor, the temperature has changed.\n\n`;
-        if (debt.includes("elias")) t += `Elias's reports get shorter. He does not argue. He also does not offer.\n`;
-        if (debt.includes("tomas")) t += `Tomas stops looking for you when he prays. That is not nothing.\n`;
-        if (debt.includes("jiro")) t += `Jiro answers navigation questions and nothing else.\n`;
-        if (debt.includes("mira") && !state.romance.mira) t += `Mira is in engineering with the door more closed than usual.\n`;
-        if (debt.includes("amara") && !state.romance.amara) t += `Amara works the trays with her back to the hatch.\n`;
-        if (debt.includes("lena") && !state.romance.lena) t += `Lena's medical updates arrive as text only.\n`;
-        if (debt.includes("sela") && !state.romance.sela) t += `Sela's yellow circles continue. She does not look up when you pass.\n`;
-        t += `\nThis is not a mutiny. It is people rationing what they give you after you have already rationed your attention.`;
+        // SUN-FLAT-SCREENS-01: one plain thing each, that you can see or hear.
+        t += `When you get back to the common corridor, it's a few degrees colder than you left it. There's nothing wrong with the heating.\n\n`;
+        if (debt.includes("elias")) t += `Elias's reports have got shorter. He used to stay to see whether there was anything else.\n`;
+        if (debt.includes("tomas")) t += `Tomas used to look round for you before he prayed. He doesn't now.\n`;
+        if (debt.includes("jiro")) t += `Jiro answers the question that you asked him, and then he stops.\n`;
+        if (debt.includes("mira") && !state.romance.mira) t += `Mira has shut the door to engineering. She had to put her shoulder to it, because it sticks.\n`;
+        if (debt.includes("amara") && !state.romance.amara) t += `Amara is singing at the trays, with her back to the hatch. She stops when you come in.\n`;
+        if (debt.includes("lena") && !state.romance.lena) t += `Lena sends her medical reports as text. She's two doors away.\n`;
+        if (debt.includes("sela") && !state.romance.sela) t += `Sela is still painting her circles. She does not look up when you pass, and she always has.\n`;
+        t += `\nNobody would call it anything, if you asked. You're getting exactly what you're owed.`;
       } else {
-        t += `No one makes a speech about who you kept close. That does not mean no one measured it.`;
+        t += `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
       }
       return t;
     },

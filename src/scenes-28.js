@@ -5,19 +5,20 @@ registerScenes({
 
   sun_payoff: {
     get text() {
-      let t = `The yellow marks have become a fact of the ship.\n\n`;
+      // SUN-FLAT-SCREENS-01: what the marks are used for, and who has brought the paint. Same three answers.
+      let t = ``;
       if (isAlive("sela")) {
-        t += `Sela does not ask permission for the next circle. She asks what you will do with the ones already there.\n\n`;
-        t += `"If you paint them over, the corridor becomes regulation again. If you leave them, people will keep using them as landmarks — and as an argument that warmth can be measured."\n\n`;
+        t += `There are yellow circles all over the ship now. This morning you gave somebody directions by them, and didn't notice.\n\n`;
+        t += `Sela has come to ask about them. "If you paint them out, it is a corridor again," she says. "If you leave them, somebody will ask me what the rule is. There is no rule. I put them where a person would stop."\n\n`;
         // SUN-CALLBACKS-01: the petition test, filed with the marks. Text only.
         if (state.promises.sela === "kept") t += `"At the petition you stood between me and the room. I have filed that under the same heading as the circles. It is not a small heading."\n\n`;
         else if (state.promises.sela === "broken") t += `"The room put its fear on me, and you let it. The circles are still mine. They were never the room's to take, or yours to give."\n\n`;
       } else {
-        t += `Their author is gone. The pigment remains. Someone will decide whether the ship keeps them.\n\n`;
+        t += `There are yellow circles all over the ship, and there's nobody to draw any more of them. They've started to wear away at the height where people put a hand out.\n\n`;
       }
-      if (isAlive("jiro")) t += `Jiro: "They are not navigation. They are also the only consistent marks on a deck that lost half its signage."\n\n`;
-      if (isAlive("elias")) t += `Elias wants them gone. "Symbols that are not orders become competing orders."\n\n`;
-      t += `This is not decoration. It is a doctrine decision.`;
+      if (isAlive("jiro")) t += `"They are not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
+      if (isAlive("elias")) t += `Elias has brought a tin of gray paint. "A sign's an order," he says. "I didn't give those. Nor did you."\n\n`;
+      t += `It's only paint. Nobody has gone back to work.`;
       return t;
     },
     get choices() {
