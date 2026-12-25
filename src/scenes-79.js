@@ -295,6 +295,8 @@ But she's facing the other way. You hadn't thought about how that would look. Th
     ]
   }
 };
+// A place met again has its own line, so what the endings say about having left it behind stays out.
+const turnMet = key => !!state.flags.turn_did && state.flags.turn_place === key;
 const turnPlaces = () => Object.keys(TURN_AGAIN).filter(key => TURN_AGAIN[key].when());
 
 // The Way Back. Text only.
