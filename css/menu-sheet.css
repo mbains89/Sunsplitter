@@ -371,3 +371,47 @@
   border-left: 3px solid #f2c14e;
   color: #e0e0e0;
 }
+
+/* SUN-LOG-LINE-01: one line of the player's own, on What Remains. 16px keeps an iPhone from zooming in on it. */
+#log-line {
+  width: 100%;
+  max-width: 34rem;
+  margin: 8px auto 28px;
+}
+
+#log-line .btn {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 12px;
+}
+
+#log-line .report-chip {
+  margin: 0 auto;
+  text-align: center;
+}
+
+#log-line label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+}
+
+#log-line-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #0b0d11;
+  color: #e8e8e8;
+  font: inherit;
+  font-size: max(16px, 1em);
+}
+
+#log-line-text:focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 2px;
+}
