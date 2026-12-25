@@ -314,6 +314,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 810 | SUN-NOTEBOOK-03 | the notebooks of 40 whole runs, read: everybody who was lost aboard is named (only the three who come late were), Tomas tells an answer from a broken promise, and there are 21 more entries, most of them for Tomas, Jiro and Vess |
 | 811 | SUN-FAREWELL-01 | in a run where somebody besides Rourke has died aboard, the ship is stopped once, late, and they are let go from the aft lock: with their names, with a lamp each (four supplies), or without their coats. The endings remember it. `src/scenes-117.js`, decision calls 325 to 327 |
 | 812 | SUN-WHOSE-ORDER-01 | the ship answers who gave the order to seal Tube 3: it did, by mistake (L-075). One late scene, to Elias, or to the Commander if he is dead; the endings and the last supper know. `src/scenes-118.js`, decision calls 328 and 329 |
+| 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
 | this PR | SUN-SHORT-ENDINGS-01 | an ending has about 130 words of what the run left behind, one line from each part of it first; the rest is on What Remains, under "Also aboard". `endingShares` in `src/engine-endings.js`, decision calls 450 and 451 |
 
 ## Open

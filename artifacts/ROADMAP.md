@@ -858,6 +858,16 @@ Manraj saw a playable draft and chose "Yes, put it in".
 - **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
 - No meter and no parts to collect. Nothing says which rooms were the right ones.
 
+### A slower build-up, 2026-12-25 (L-080)
+
+Manraj chose this from five ideas for the romances: flirting, near misses and a first date early on, so that the first night is earned.
+
+- **Four notes on the door** (SUN-SLOW-BURN-01, `src/scenes-124.js`), a few screens before the lower ring fails: Lena, Mira, Amara and Sela have each asked for an hour. The Commander answers one, or sleeps.
+- **The hour** is a near miss, and it's broken off.
+- **The date** comes after the first rescue. It ends in a kiss, in another date, or in a friendship that both of them have said out loud. If she has died, her note is found instead.
+- It starts no romance and shuts no door. The private hours open as they did, and none of their words changed.
+- It's one of the run's early crew stories, so runs don't get longer by more than a screen. A first run always has it, and later runs a little over half the time, never twice running.
+
 ### The first winter, 2026-12-25 (L-074)
 
 Manraj chose "The first winter after Landfall" from three ideas for the next big thing.

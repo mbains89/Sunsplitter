@@ -224,7 +224,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 150, and more only while one of these has not been met: dose_left comes about once in seventy runs (SUN-REBUILD-SHIP-01).
   for (let run = 0; run < 150 || (run < 450 && ${JSON.stringify(MET)}.some(beat => !seen[beat])); run++) { begun++;
     Math.random = seededRandom(41 + run * 7919);
-    localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
+    localStorage.clear(); resetRunState(); state.flags.lives_was = run % 2 ? "almost-eaten-half" : "almost-noise-bearing"; /* a player who has had the notes (SUN-SLOW-BURN-01) */ drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes", cat: "cat", ifme: "ifme" }[state.scene.split("_")[0]]; if (story && !livesHas(story) && !state.flags[story]) /* one that has begun is finished, whoever it stood in for */ errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
       const open = list().filter(choiceIsOpen);
