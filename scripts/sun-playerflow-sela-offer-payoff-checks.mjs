@@ -20,7 +20,7 @@ const CLOSE = "The heat question is answered, and the vault still has one key. I
 // The last thing custody_after says, by answer. Sela's line comes before it.
 const LAST = /By the end of the watch there is (?:frost on the vault hatch again|a clean patch in the frost)/;
 const OFFER = "I will offer you shared custody of what I keep. I did not say that to them.";
-const NON_SHARED = ["possession", "thawed", "severed"];
+const NON_SHARED = ["possession", "thawed", "severed", "alone", "steam", "shares"];
 const count = (hay, needle) => hay.split(needle).length - 1;
 
 // Static: the inference holds only while prom_price_keep is the one writer of a kept Sela promise,
@@ -229,6 +229,6 @@ for (const [i, r] of play.entries()) {
   }
   if (r.heard) assert.ok(r.promise === "kept" && r.partnerAtAfter !== false, `${label}: heard the offer without a kept promise or a partnership`);
 }
-for (const answer of NON_SHARED) assert.ok((tally.closed[answer] || 0) >= 3, `play: too few closed-offer runs on ${answer} (${tally.closed[answer] || 0}); widen the steer`);
+for (const answer of ["possession", "thawed", "severed"]) assert.ok((tally.closed[answer] || 0) >= 3, `play: too few closed-offer runs on ${answer} (${tally.closed[answer] || 0}); widen the steer`);
 assert.ok(tally.shared >= 3 && tally.nonPartner >= 3 && tally.broken >= 3 && tally.dead >= 3, `play: thin coverage ${JSON.stringify(tally)}`);
 console.log(`PASS sun-playerflow-sela-offer-payoff: the private custody offer closes once in custody_after on possession, thaw and severed and stays paid on shared; non-partners, broken promises and dead Sela never see it; no writes; ${out.targeted.length} targeted routes, ${RUNS} seeded runs (closed ${JSON.stringify(tally.closed)}, heard+shared ${tally.shared}, non-partner custody ${tally.nonPartner}, broken ${tally.broken}, Sela dead ${tally.dead})`);

@@ -35,8 +35,8 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
   const outside = [], errors = [];
-  // The page's own web fonts are the one thing it has always loaded from elsewhere.
-  page.on("request", r => { if (!/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.url()) && !r.url().startsWith(origin) && !r.url().startsWith("data:")) outside.push(r.url()); });
+  // SUN-FAST-OPEN-01: the web fonts come with the game now, so nothing at all is loaded from elsewhere.
+  page.on("request", r => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) outside.push(r.url()); });
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(origin);
   const accept = page.getByRole("button", { name: "I am 18 or over — continue" });

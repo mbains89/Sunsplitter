@@ -407,7 +407,7 @@ function validImportedSnapshot(data) {
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   const flagDomains = Object.fromEntries(Object.entries({
-    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep"],
+    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled"],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
@@ -422,6 +422,9 @@ function validImportedSnapshot(data) {
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"],
     hive: ["aboard", "honey", "told", "passed"], hive_told: ["dead", "going", "quiet"], diner: ["pie", "tab", "beans", "passed"], diner_end: ["closed", "open", "truth"],
     probe: ["company", "names", "battery", "stripped", "passed"], mirror: ["lit", "hull", "home", "cut"], // SUN-MORE-PLACES-02
+    place_back: Object.keys(PLACES_BACK), place_did: ["first", "second"], // SUN-PLACES-BACK-01
+    // SUN-SMALL-MATTERS-01 (L-067)
+    matter: Object.keys(MATTERS), matter_was: Object.keys(MATTERS), ...Object.fromEntries(["one", "two", "end"].map(part => [`matter_${part}`, Object.values(MATTERS).flatMap(m => m[part])])),
     // SUN-RESCUE-TROUBLE-01 (L-067)
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
@@ -474,6 +477,7 @@ function validImportedSnapshot(data) {
     // SUN-TURN-BACK-01 (L-066)
     turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
     turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
+    turn_cost: ["room", "stores", "plate", "ate", "back", "weighed", "who", "sorry", "beans"], turn_place: Object.keys(TURN_AGAIN), turn_did: ["first", "second"], turn_first: ["walk", "sleep", "knock"],
     // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
@@ -496,7 +500,7 @@ function validImportedSnapshot(data) {
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
-    custody_answer: ["severed", "possession", "thawed", "shared"],
+    custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares"],
     departure_truth: ["plural", "records", "living_only"], elias_power: ["high", "limited", "low"],
     embryo_ceiling: ["lowered"], feedstock: ["seal", "food", "thin"],
     final: ["endure", "hold", "comfort", "transmission", "turn"], hydro: ["full", "minimal", "rebuild"],

@@ -709,9 +709,11 @@ Branches leave from one existing choice and come back at one existing scene, eac
 2. **Elias spends the file.** When the crew has come apart, he takes command.
 3. **Aboard Dawnbreak.** With Vess, before her ship is cut loose.
 4. **Leaving someone behind.** A rescue can be refused.
-5. **Turning back for Earth.** An eighth ending.
+5. **Turning back for Earth.** An eighth ending. The way back passes the places this run stopped at on the way out, and may stop at one of them again.
 
 SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branches come back: each owes the run one more scene, picked by what was done there, and what was stripped from the tug and from Dawnbreak is a way out of the two disasters that kill Mira and Elias.
+
+SUN-CRISIS-BRANCHES-01 (2026-12-25, `src/scenes-101.js`): a branch opens one more way through the air crisis and the heat crisis. Someone left behind lets the Commander go in person and send nobody; Dawnbreak lends Vess's way of keeping house; the tug lends the way its two people stretched four hours of air into a week. A run is offered two of them at most.
 
 ### The crew secret, 2026-12-24 (L-067)
 
@@ -725,7 +727,7 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 
 ### Events in a different order, 2026-12-24 (L-067, reopening L-046)
 
-The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it. SUN-EARLY-EVENTS-01 (`src/scenes-90.js`) adds five events to the group before the lower ring fails; a run draws the Deck 4 seal and three of the other eight, never last run's three. SUN-SMALL-GAMES-01 (`src/scenes-91.js` to 93) gives a run one of three small games before the vault, never the last run's.
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it. SUN-EARLY-EVENTS-01 (`src/scenes-90.js`) adds five events to the group before the lower ring fails; a run draws the Deck 4 seal and three of the other eight, never last run's three. SUN-SMALL-GAMES-01 (`src/scenes-91.js` to 93) gives a run one of three small games before the vault, never the last run's. SUN-SMALL-MATTERS-01 (`src/scenes-97.js` to `99`) adds a small matter that runs through the whole voyage in three short parts: the ship that waits for 341 people, a dream that everybody shares, or the Commander's bad tooth. One of the three is drawn, never last run's.
 
 - Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
 - Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.
@@ -741,6 +743,7 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - **Which light first.** After the private hours, the player picks the green light astern or the fault in the attitude log. That puts either rescue first. The second one finds the first man aboard: Jiro can fly the annex in on half the water, and Tomas can argue the burn for Jiro.
 - **Fuel for one.** After each rescue the map offers two marks, described only by what a scope can see, with fuel for one, or the burn can go into easing the hull. Going somewhere starts what happens there.
 - **The places.** A fuel tender still trying to deliver to Marcus Rourke, whose fuel buys one more stop, and a mail buoy with letters for the people aboard. SUN-COURSE-STOPS-01 adds two more in `src/scenes-75.js`: a hospital lighter with its beds counted down in paint on the side, and the cargo section of a twin of this ship, with fuel to bring back one crate. With four places, both rescues are followed by a choice of stops, and which pair comes first changes from run to run. SUN-MORE-PLACES-01 adds four in `src/scenes-67.js` and `src/scenes-68.js`: a honeymoon suite, a solo racer on her way home, an empty customs post and a welded door. SUN-MORE-PLACES-02 adds four more in `src/scenes-95.js` and `src/scenes-96.js`: a hive of bees, an all-night diner, the first probe and a mirror. A run draws four of the twelve, and passes over the four that the run before it drew.
+- **A place comes back.** SUN-PLACES-BACK-01 (`src/scenes-100.js`): late in the run, one of the places the ship stopped at turns up again, according to what was done there. It takes the slot of the other late scenes and never adds to them.
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
 
