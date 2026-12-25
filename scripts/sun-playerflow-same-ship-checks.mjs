@@ -12,8 +12,7 @@ import { createStressRuntime } from "./sun-stress/runtime.mjs";
 const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random;
-  const seeded = seed => { let v = seed >>> 0; return () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }; };
-  const start = (seed, opts) => { cancelCinematic(); Math.random = seeded(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
+  const start = (seed, opts) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
   const ship = () => JSON.stringify(SHIP_DRAWS.map(key => state.flags[key]));
   const fact = "You flew the same ship as the run before.";
   localStorage.clear(); resetRunState();
@@ -21,7 +20,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // A. The run in memory, and then the run in the slot alone.
   let ends = 0; const ships = {};
   for (let seed = 1; seed <= 16; seed++) {
-    start(seed, {}); const was = ship(); ships[was] = 1; const telling = state.flags.telling, rnd = seeded(seed * 77);
+    start(seed, {}); const was = ship(); ships[was] = 1; const telling = state.flags.telling, rnd = seededRandom(seed * 77);
     if (whatRemainsFacts().join(" ").includes(fact)) wrong.push("a usual run says it is the same ship");
     document.getElementById("ending-title").textContent = "";
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {

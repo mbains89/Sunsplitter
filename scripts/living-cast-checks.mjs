@@ -103,9 +103,7 @@ export function livingCastChecks(runtime) {
       ["rourke", ...adults].forEach((who, bit) => { if (deadMask & (1 << bit)) kill(who, "graph fixture"); });
       for (const id of ids) {
         const raw = scenes[id].choices, choices = typeof raw === "function" ? raw.call(scenes[id]) : raw;
-        const available = choices.filter(c => (!c.alive || isAlive(c.alive)) &&
-          (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-          (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+        const available = choices.filter(choiceIsOpen);
         if (!available.length || available.some(c => !scenes[c.next])) failures.push(id + ": dead mask " + deadMask);
       }
     }
@@ -114,9 +112,7 @@ export function livingCastChecks(runtime) {
       ["tomas", "jiro", "vess"].forEach((who, bit) => { state.recovered[who] = !!(recoveryMask & (1 << bit)); });
       for (const id of ids) {
         const raw = scenes[id].choices, choices = typeof raw === "function" ? raw.call(scenes[id]) : raw;
-        if (!choices.some(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) &&
-            (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) &&
-            (!c.effects || canAffordEffects(c.effects)))) failures.push(id + ": recovery mask " + recoveryMask);
+        if (!choices.some(choiceIsOpen)) failures.push(id + ": recovery mask " + recoveryMask);
       }
     }
     return failures;

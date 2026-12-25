@@ -88,7 +88,7 @@ At the top it says: IF I AM OUTSIDE, YOU WILL COME BACK FOR ME. Under that there
 
 Nobody has said anything to you about it.\n\n`;
       t += Object.keys(LEFT_SIGNED).filter(isAlive).map(who => LEFT_SIGNED[who]).join("\n\n");
-      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${gone.slice(0, -1).map(crewFirstName).join(", ")} and ${crewFirstName(gone[gone.length - 1])}. The boxes for NO have been ticked already.`}
+      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${inWords(gone.map(crewFirstName))}. The boxes for NO have been ticked already.`}
 
 The pen has been chewed.`;
       return t;

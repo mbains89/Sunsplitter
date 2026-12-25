@@ -56,13 +56,12 @@ assert.equal(Object.keys(out.deaths).length, 6);
 for (const [id, [dead, words, speech]] of Object.entries(out.deaths)) assert.ok(dead && words >= 45 && words <= 110 && !speech, `${id}: ${words} words`);
 
 const part = from => run(`
-  let seed = 0; Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const problems = [], CALLS = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"]; let broke = 0;
   for (let r = ${from}; r < ${from} + 12; r++) {
-    seed = 7300 + r * 131; beginFreshCampaign({}); const met = []; let steps = 0;
+    Math.random = seededRandom(7300 + r * 131); beginFreshCampaign({}); const met = []; let steps = 0;
     for (; steps < 500 && state.scene !== "ending_check"; steps++) {
       if (CALLS.includes(state.scene)) met.push(state.scene);
-      const at = scenes[state.scene], open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(c => !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+      const at = scenes[state.scene], open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(choiceIsOpen);
       if (!open.length) { problems.push("stuck at " + state.scene); break; }
       makeChoice(open[Math.floor(Math.random() * open.length)]);
     }

@@ -81,9 +81,7 @@ const TAB_HELPERS = seed => `(() => {
   }
   let seed = ${seed};
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-    (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) && (!c.requires || meetsRequirements(c.requires)) &&
-    (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   globalThis.__tabStep = () => {
     if (state.scene === "ending_check" || !scenes[state.scene]) {
       if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return "replay-failed";

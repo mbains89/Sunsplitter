@@ -32,8 +32,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const terms of ["", ...Object.keys(RUN_TERMS)]) {
     const t = tally[terms || "usual"] = { ended: 0, kept: 0, broken: 0, slips: 0 };
     for (let seed = 1; seed <= 60; seed++) {
-      let v = seed * 7919 >>> 0;
-      const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+      const rnd = seededRandom(seed * 7919);
       cancelCinematic(); localStorage.clear(); resetRunState();
       document.getElementById("ending-title").textContent = "";
       Math.random = rnd; slips = 0; showScreen("game"); showScene("wake");

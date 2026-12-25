@@ -21,9 +21,7 @@ export function capacitorChecks(runtime) {
     localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
     state.flags.telling = "a"; // SUN-NEW-PLAYER-01: a first run is told the other way; the words pinned here are the first telling's
     state.flags.act1_left = state.flags.act1_drawn = "power-stores-coolant-seal"; // SUN-EARLY-EVENTS-01: a run that has this event
-    const legal = c => (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-      (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
+    const legal = choiceIsOpen;
     for (let step = 0; step < 60 && state.scene !== "power_crisis"; step++) {
       const scene = scenes[state.scene], raw = scene.choices;
       const choice = (typeof raw === "function" ? raw() : raw).find(legal);

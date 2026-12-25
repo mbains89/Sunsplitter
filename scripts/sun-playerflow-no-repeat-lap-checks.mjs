@@ -66,10 +66,7 @@ function playChunk(runtime, picker, chunk, runs) {
     // stays exact; a plain double product loses the low bits and falls into a ~10k-draw cycle.
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;
-    const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
-      (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
-      (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+    const enabled = c => c && choiceIsOpen(c);
     const RESOURCES = ["integrity", "cohesion", "supplies", "embryos", "survivors"];
     const costCount = c => RESOURCES.filter(k => c.effects && typeof c.effects[k] === "number" && c.effects[k] < 0).length;
     const pick = list => {

@@ -68,24 +68,17 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       } else if (state.flags.vault_sacrifice === "living") {
         t += `\n\n"Your vault order's in the traffic. You kept the living. I checked the sender. I thought it might be an old message."`;
       }
-      const deadNamed = (state.dead || []).filter(k => k !== "rourke" && crew[k]).map(k => crew[k].first || k);
+      const deadNamed = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
       if (deadNamed.length) {
-        let list;
-        if (deadNamed.length === 1) list = deadNamed[0];
-        else if (deadNamed.length === 2) list = deadNamed[0] + " and " + deadNamed[1];
-        else list = deadNamed.slice(0, -1).join(", ") + ", and " + deadNamed[deadNamed.length - 1];
-        t += `\n\n"I heard the casualty list. ${list}. I said ${deadNamed.length === 1 ? "the name" : "their names"} once when the beacon logged the update. That's all I can offer the dead."`;
+        t += `\n\n"I heard the casualty list. ${whatRemainsJoinNames(deadNamed)}. I said ${deadNamed.length === 1 ? "the name" : "their names"} once when the beacon logged the update. That's all I can offer the dead."`;
       }
       // Minimal cross-route seed: awareness as witnessed fact only
       const activeRoms = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
       if (activeRoms.length) {
-        const firstNames = activeRoms.map(k => crew[k] ? crew[k].first : k);
-        if (firstNames.length === 1) {
-          t += `\n\n"Your private channels are not as sealed as the manuals assume. One of them is still warm. ${firstNames[0]}. I'm not asking you to close it. I'm asking whether there's room for a second log."`;
+        const names = whatRemainsJoinNames(activeRoms);
+        if (activeRoms.length === 1) {
+          t += `\n\n"Your private channels are not as sealed as the manuals assume. One of them is still warm. ${names}. I'm not asking you to close it. I'm asking whether there's room for a second log."`;
         } else {
-          const names = firstNames.length === 2
-            ? firstNames[0] + " and " + firstNames[1]
-            : firstNames.slice(0, -1).join(", ") + ", and " + firstNames[firstNames.length - 1];
           t += `\n\n"Your private channels are not as sealed as the manuals assume. Some of them are still warm. ${names}. I'm not asking you to close them. I'm asking whether there's room for a second log."`;
         }
       } else {

@@ -22,8 +22,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const story = () => document.getElementById("story").innerHTML;
   const endings = Object.fromEntries(SHIP_MEMORY_ENDING_IDS.map(id => [id, 1]));
   for (let seed = 1; seed <= 80; seed++) {
-    let v = seed * 6151 >>> 0;
-    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom(seed * 6151);
     cancelCinematic(); localStorage.clear(); resetRunState();
     const end = seed % 3 === 0 ? "lost" : "lived";
     localStorage.setItem("sunsplitter_ship_memory_v1", JSON.stringify({ v: 1, runs: 1, endings, plates: [], trail: {}, last: { ending: "long_dark", lost: [],

@@ -39,10 +39,7 @@ export function offshiftChoiceChecks(runtime) {
         }
         if (state.scene === "ending_check") return false;
         const scene = scenes[state.scene], raw = scene.choices;
-        const choices = (typeof raw === "function" ? raw.call(scene) : raw || []).filter(c =>
-          (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) &&
-          (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) &&
-          (!c.effects || canAffordEffects(c.effects)));
+        const choices = (typeof raw === "function" ? raw.call(scene) : raw || []).filter(choiceIsOpen);
         if (!choices.length) return false;
         const key = c => state.scene + "|" + c.text;
         let choice = state.scene === "vault_sacrifice" && choices.find(c => c.flag?.vault_sacrifice === "living");

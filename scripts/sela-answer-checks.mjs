@@ -37,9 +37,7 @@ export function selaAnswerChecks(runtime) {
     localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
     delete state.flags.rooms_draw; delete state.flags.rooms_frail; // SUN-REBUILD-SHIP-01: a run with no shut rooms still walks this road
     const visits = new Map(), path = [];
-    const legal = c => (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-      (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
+    const legal = choiceIsOpen;
     for (let step = 0; step < 180 && state.scene !== "arc_living_2"; step++) {
       const id = state.scene;
       expect(id !== "ending_check", "route ended before Sela");

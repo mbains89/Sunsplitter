@@ -58,10 +58,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start(); if (matterEndingLine("Landfall")) errors.push("remembered in a run that had none");
   // Whole runs.
   const met = { runs: 0, one: 0, two: 0, three: 0 };
-  for (let run = 0; run < 60; run++) { let s = 977 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let run = 0; run < 60; run++) { Math.random = seededRandom(977 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); showScene("wake"); const order = [];
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) { const m = /^(roll|dream|tooth)_(one|two|three)$/.exec(state.scene); if (m) order.push(m[2]);
-      const open = scenes[state.scene].choices.filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+      const open = scenes[state.scene].choices.filter(choiceIsOpen);
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } document.getElementById("choices").children = []; makeChoice(open[Math.floor(Math.random() * open.length)]); }
     met.runs++; order.forEach((p, i) => { met[p]++; if (p !== PARTS[i]) errors.push("run " + run + " out of order: " + order); }); }
   return { errors: [...new Set(errors)].slice(0, 20), answers, seen: Object.fromEntries(Object.entries(seen).map(([k, v]) => [k, Object.keys(v).sort()])), drawn: Object.keys(drawn).length, lines: lines.size, met, all: Object.fromEntries(Object.entries(MATTERS).flatMap(([k, m]) => [[k + " matter_one", [...m.one].sort()], [k + " matter_two", [...m.two].sort()], [k + " matter_end", [...m.end].sort()]])) };
