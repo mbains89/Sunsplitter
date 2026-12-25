@@ -133,7 +133,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   late(); show("baths_evening"); if (list().length !== 2) say("baths alone", list().length + " choices");
   for (const dead of [[], ["lena", "elias", "mira"], ["tomas", "jiro", "vess", "sela"]]) for (const n of [0, 1, 2]) { late({ dead }); show("cinema_evening"); names("cinema without " + dead, text()); resumes("cinema"); pick(list()[n]); if (!state.flags.cinema_end || roomsEvenings().some(c => c.next === "cinema_evening")) say("cinema", "not remembered"); }
-  late({ flags: { rooms_fixed: "kitchen-cinema", junctionChoice: "none", spine_late: "done", file: "yielded" } }); state.crisisPath = "breath"; show("faction_split"); const supper = list().filter(c => c.flag && c.flag.rooms_supper); if (state.scene !== "faction_split" || supper.length !== 2 || supper.some(c => c.next !== "reckon_summary" || !c.flag.reckon)) say("supper", state.scene + " " + supper.length);
+  late({ flags: { rooms_fixed: "kitchen-cinema", junctionChoice: "none", spine_late: "done", file: "yielded" } }); state.crisisPath = "breath"; show("faction_split"); const supper = list().filter(c => c.flag && c.flag.rooms_supper); if (state.scene !== "faction_split" || supper.length !== 2 || supper.some(c => c.next !== "reckon_" + c.flag.reckon)) say("supper", state.scene + " " + supper.length);
 
   // 6. The endings.
   const trios = [[], ...roomLists(1), ...roomLists(2), ...roomLists(3)].map(t => [].concat(t).join("-"));
