@@ -67,9 +67,9 @@ There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on 
   get choices() {
     const where = state.dying && state.dying.tomas === "refused the order and paid for it" ? "Service throat, past the inner line" : "Annex collar, beyond the hatch";
     const reply = isAlive("amara")
-      ? { who: "amara", text: `Amara opens her ledger to his page and leaves it open. "He kept the books on everyone else. Somebody has to keep his."` }
+      ? { who: "amara", text: `Amara opens her book at his page, and she leaves it open. "He kept everybody else's," she says. "Somebody has to keep his."` }
       : isAlive("lena")
-        ? { who: "lena", text: `Lena closes his chart herself. "Exposure. He was the only patient I ever had who asked who else was waiting."` }
+        ? { who: "lena", text: `Lena shuts his chart. "He's the only patient I ever had who asked who else was waiting," she says.` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Brother Tomas. ${where}. Final position."` }
           : `The meal rota prints with one name fewer. Nobody sets the table.`;

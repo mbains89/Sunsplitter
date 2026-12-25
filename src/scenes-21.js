@@ -31,42 +31,38 @@ act3_lethal_tomas_cost: {
       if (!stranded) return `The service throat is empty. The seal closes without an order.`;
       const name = crew[stranded].first;
 
-      return `The cascade reaches the service throat with ${name} on the far side.
+      return `There's a narrow place behind the vault, where the pipes go through, and ${name} is on the wrong side of it. The air has started to go. In a minute the ship will shut the door there, by itself. That's to keep the vault safe. It isn't to keep ${name} safe.
 
-The automatic seal will protect the vault transfer and leave the far section without pressure. Reserve oxygen and patch compound can hold the throat. One outer embryo rack carries enough nitrogen to do the same if it is quenched now.
+You could hold it open from the stores, with spare oxygen and most of the patch compound. Or there's enough nitrogen in one of the outer racks to do it, if you use up what's in the rack.
 
-Tomas has one hand on the suit rack.
+Tomas has one hand on a suit. "Who pays?" he says. Then he reads the tag for himself. "${name}," he says. "Unless it's the stores, or the vault."${stake ? `
 
-"Who pays?"
+"You told me once which way you'd go," he says. He's still looking at the tag. "I said that I'd hold the vault to it. Well, I'm holding."` : ``}
 
-Tomas reads the far-side tag. "${name}. Unless the stores or the vault take the loss instead."${stake ? `
+There's a handle that opens the door again. It's on the far side.
 
-His eyes stay on the tag. "You told me once what kind of answer you are. I said I'd hold the vault to that. I'm holding."` : ``}
+The clock over the door says ten.
 
-The manual release is inside the throat, on the side the automatic seal will vent.
-
-The seal timer reaches ten seconds.
-
-"Confirm it and I go through. I open the throat from the vented side. You can call that refusal before or after."`;
+"If you shut it, I'm going through," says Tomas. "I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise."`;
     }
 
     // SUN-CALLBACKS-01: the stores decision, cited by the man who keeps the ledger of mouths. Text only.
     const stores = state.flags.stores === "seize"
-      ? `\n\n"You seized the private stores before I came aboard; I heard it from the two who kept them. They paid then. The mouths pay now. I'm only saying it so that it's been said."`
+      ? `\n\n"You took the private stores off two people, before I came aboard," he says. "They told me about it. So there's two who've paid once already. I'm only saying it so that it's been said."`
       : state.flags.stores === "vote"
-        ? `\n\n"You put the stores to a vote once. Whoever pays this one didn't get a vote."`
+        ? `\n\n"You let everybody vote about the stores, once," he says. "Whoever pays for this one didn't get a vote."`
         : "";
-    return `The recovered annex collar begins peeling away from the spine.
+    return `The annex is coming off. It's doing it slowly, with a noise like somebody pulling up a carpet.
 
-Eight points of viable food stock remain behind it: root cultures, water algae, the seed trays Tomas carried home. Cut the annex loose and the ship keeps pressure. Torque the hull against the drift and the collar may reseat, at a permanent cost to the spine.
+Everything that's still any good is in there: the roots, and the algae, and the trays that Tomas carried home. If you cut it loose, the ship keeps her air, and you lose all of that. If you twist the hull round to meet it, the collar may go home again, and the ship will never be quite straight afterward.
 
-The manual reseat takes twelve minutes. The suit has nine at the present leak rate. Tomas is already at the rack.
+Or somebody could go outside and push. That's twelve minutes' work, and there are nine minutes in the suit. Tomas has got his hand on it already.
 
-"Who pays if we cut it loose? The mouths. Who pays if we keep it? Me, if you leave the stock and hull where they are."${stores}${stake ? `
+"If we cut it, it's the mouths that pay," says Tomas. "If we keep it, and you won't twist her, then it's me. I'm only laying it out for you."${stores}${stake ? `
 
-"It's the annex sum again. Stock on one side, me on the other. You told me once what kind of answer you are. I'm listening."` : ``}
+"It's the annex again," he says. "There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening."` : ``}
 
-He sets the helmet down long enough to leave the decision with you.${roomsWayLine("tomas")}`;
+He puts the helmet down on the bench, so that you can have a minute to think.${roomsWayLine("tomas")}`;
   },
   get choices() {
     if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -90,9 +86,9 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
           requires: { supplies: { min: 8 } },
           alive: "tomas",
           reply: [
-            `Reserve oxygen enters the service throat hard enough to make the bulkhead ring. Patch compound follows in a white sheet.`,
-            { who: stranded, text: `${name} crosses before the temporary pressure fails. Tomas closes the manual release only after the living body is on this side.` },
-            { who: "tomas", text: `"Eight from stores," he says. "Put it beside the name."` }
+            `The oxygen goes in so hard that the wall rings. The patch compound goes in after it, in a white sheet.`,
+            { who: stranded, text: `${name} comes through before it gives. Tomas doesn't let go of the door until there are two feet on this side of it.` },
+            { who: "tomas", text: `"Eight out of the stores," he says. "Write the name next to it. Then people will know what they got for it."` }
           ]
         },
         {
@@ -102,9 +98,9 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
           requires: { embryos: { min: 8 } },
           alive: "tomas",
           reply: [
-            `The rack quench is clean.`,
-            { who: stranded, text: `Nitrogen leaves the vault, holds the service throat, and carries ${name} back through it. The vault's viability figure falls by eight without a sound.` },
-            { who: "tomas", text: `Tomas releases the hatch when the crossing is complete. "Eight from the vault," he says. He keeps ${name}'s suit tag beside the new count.` }
+            `The rack goes white, and then it's empty.`,
+            { who: stranded, text: `It holds for as long as it takes ${name} to crawl back through. The number over the vault goes down by eight. It doesn't make any noise about it.` },
+            { who: "tomas", text: `"Eight from the vault," says Tomas, when the door is shut. He has got hold of ${name}'s suit tag, and he doesn't seem to want to give it back.` }
           ]
         },
         {
@@ -127,9 +123,9 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
         requires: { supplies: { min: 8 } },
         alive: "tomas",
         reply: [
-          `The collar charges fire. The annex falls away.`,
-          `The eight points of food stock go with it. The green strip shrinks until it is too small to see.`,
-          { who: "tomas", text: `Tomas watches it without touching the suit. "The mouths pay," he says. "Write that. Not me. Not this time."` }
+          `The bolts go, all of them at once, and the annex drops away.`,
+          `Everything green goes with it. You can see the strip of light for a long time, and after that you're only looking at where it was.`,
+          { who: "tomas", text: `Tomas hangs the suit up again. "Then it's the mouths," he says. "Write that down. It wasn't me. Not this time."` }
         ]
       },
       {
@@ -139,9 +135,9 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
         requires: { integrity: { min: 17 } },
         alive: "tomas",
         reply: [
-          `The Sunsplitter rolls three degrees against the drift.`,
-          `The spine takes the load. Hull integrity drops by seven on the board. The annex collar reseats with a sound felt through every deck.`,
-          { who: "tomas", text: `Tomas reads the new fracture line, then the green strip. "Seven from the spine," he says. He keeps the annex pressure trace beside the new fracture line.` }
+          `The Sunsplitter rolls over by three degrees, the way that she doesn't want to go.`,
+          `You can feel it in your knees. A long way aft something cracks. Then the collar goes home, with a thump that comes up through every deck. The board says that the hull is seven worse than it was.`,
+          { who: "tomas", text: `Tomas looks at the green through the strip, and then he goes and looks at the crack. "Seven from the spine," he says. "I'll bear it in mind when I'm watering."` }
         ]
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01

@@ -145,13 +145,13 @@ Medbay stays open after that. She doesn't.`;
       if (state.promises.mira !== "made" || !isAlive("mira")) return state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split";
     },
     text: () => {
-      let t = `The offer arrives on every console at once, in the flat idiom of the ship's founders: restore Earth-era directive authority. Every safety interlock, ration schedule, and triage rule re-bound to the commissioning library. Signed by the dead. Rated for a species.
+      let t = `It comes up on every screen aboard, all at once. THE FOUNDERS INVITE YOU TO RESTORE FULL DIRECTIVE AUTHORITY, it says. It means all of it: the locks, and the rations, and who gets treated first. You'd go by the book, and the book would decide. It has been signed at the bottom by everybody who wrote it. They're all dead.
 
-Mira has already modeled it twice.
+Mira has already done the sums, twice.
 
-"Under their rules the hull fails eleven percent less often and we get zero votes. Both numbers are load-bearing."`;
+"If we say yes, the hull fails eleven percent less often," she says. "And nobody here gets a vote. I've tried to put those two into the same units, and I can't."`;
       // SUN-CALLBACKS-01: an attributable death, measured against the binding. Text only.
-      if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"The cradle bus stayed on the vault and Lena died on that diversion, with your name on the order. Under their rules the same bus stays on the vault with no order and no name. That's the difference I'm asking you to measure."`;
+      if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"Lena died because the power stayed on the vault, and there's an order for that, with your name on it," she says. "Under their rules it would have stayed there just the same, and there wouldn't have been an order, or a name. I'd like you to decide which of those is worse. I have."`;
       return t;
     },
     choices: [
@@ -173,11 +173,11 @@ Mira has already modeled it twice.
       if (state.promises.mira === "made") state.promises.mira = "kept";
     },
     get text() {
-      let t = `The refusal costs what refusals cost. The commissioning library thins as the arbitration cores are reclaimed; some of the old world goes with it, unread forever.`;
+      let t = `You say no. The old rules live in the ship's memory, and to get them out you have to take out what's stored next to them, and that's a good part of the library. Nobody aboard had read it. Now nobody will.`;
       if (isAlive("mira")) {
-        t += `\n\nMira starts the deletion herself. "Confirmed. Deleting their signatures from the interlocks. It'll be quieter in the walls."
+        t += `\n\nMira does it herself. She takes the signatures off the locks one at a time, and she says each name before it goes. "I thought that somebody ought to," she says.
 
-She does not say safer. She says, "Ours."`;
+When it's finished she puts her ear to the wall. "It's quieter in there," says Mira. She listens for a bit longer. "It's ours."`;
       }
       return t;
     },
@@ -191,11 +191,11 @@ She does not say safer. She says, "Ours."`;
       if (state.promises.mira === "made") state.promises.mira = "broken";
     },
     get text() {
-      let t = `The changeover takes an hour. The interlocks harden. The ration boards recalculate under signatures eight years old, and the numbers are, in fact, better.`;
+      let t = `It takes an hour. All over the ship you can hear the locks turning themselves over, one after another. Then the new ration sheet comes up. The signatures at the bottom of it are eight years old, and the numbers are better than yours.`;
       if (isAlive("mira")) {
-        t += `\n\nMira initials it like any other work order, exact.
+        t += `\n\nMira initials it, the way she'd initial anything.
 
-"You said: the living will decide what the future becomes." The panel closes. "Decision logged. Not ours. I'll get you there, Commander. Wherever it is, I wouldn't call it a human future. I'd call it a delivery."`;
+"You said: the living will decide what the future becomes." She shuts the panel. "Well, something has been decided," she says. "I'll still get you there, Commander. I don't think that I'd call it arriving. I'd call it being delivered."`;
       }
       return t;
     },
