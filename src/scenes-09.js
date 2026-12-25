@@ -95,6 +95,7 @@ registerScenes({
 
   arc_living_4: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_living_4(); // SUN-SECOND-TELLING-04
       let t = `Power, food, and hull come due on the same board, on the same morning.\n\n`;
       const there = [isAlive("lena") ? `Lena does her charts there, standing up.` : ``, isAlive("amara") ? `Amara has brought the seedlings.` : ``].filter(Boolean).join(" ");
       t += `There is one stretch of corridor in the ring where the wall is still warm, and people have started finding reasons to be in it. ${there ? there + ` ` : ``}Nobody says it's because of the wall.\n\n`;
