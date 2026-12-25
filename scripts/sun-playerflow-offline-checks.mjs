@@ -84,4 +84,6 @@ assert.ok(!/https?:\/\//.test(worker), "the worker names a site");
 for (const file of ["app.webmanifest", ...[...html.matchAll(/href="(icons\/app_icon[^"]+)"/g)].map(m => m[1]), ...manifest.icons.map(icon => icon.src)]) assert.ok(existsSync(resolve(ROOT, file)), file);
 assert.match(html, /<link rel="manifest" href="app\.webmanifest">/); assert.match(html, /<link rel="apple-touch-icon" href="icons\/app_icon_180\.png">/);
 assert.match(html, /<p id="offline-line" class="menu-chip hidden">/); assert.match(html, /<p id="home-screen-note" class="title-save-status hidden">/);
+const rules = read("netlify.toml").replace(/\s+/g, " ");
+assert.ok(rules.includes('for = "/sw.js" [headers.values] Cache-Control = "no-cache"') && rules.includes('for = "/app.webmanifest" [headers.values] Content-Type = "application/manifest+json"'), "the site's own rules for the worker and the manifest");
 console.log("PASS sun-playerflow-offline: the site first, one whole copy without it, pictures as they are shown, no save touched");
