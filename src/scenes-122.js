@@ -53,7 +53,7 @@ function roomsWayChoice(call, next) {
   if (call === "elias" && way === "archive") return [{ ...base, text: "Get out the drawings of the ship as she was built.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
     `It's on the last sheet, very small, in pencil. Behind the paneling, on this side of the wall, there's a handle. You take the panel off, and there it is, painted the same gray as everything else. It's got a paper tag on it. IN CASE.`,
     { who: "elias", text: `It takes two of you to turn it. The dog goes home with a noise like a dropped tray, and the gauge goes flat. Elias reads the tag, both sides. "Who signed for this?" he says.` },
-    { who: "elias", text: `Nobody did. It isn't on any order. Somebody had just thought that there ought to be one. Elias steps back, and stands up straight, and salutes a handle.` }] }];
+    { who: "elias", text: `Nobody did. It isn't on any order. Somebody had just thought that there ought to be one. Elias puts the tag back on, and ties it, and rests his hand flat on the wall for a moment before he goes.` }] }];
   if (call === "elias") return [{ ...base, text: "Send him in with an hour of air on his back.", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, reply: [
     { who: "elias", text: `He goes in without hurrying. You can hear him through the wall, getting comfortable on the handle. At nine minutes the old suit would have been finished. At ten he starts to hum.` },
     { who: "elias", text: `Nobody has ever heard Elias hum. It's a waltz. He gets the middle part wrong every time, and goes back for it. "Pressure's flat," he says, at fourteen minutes. "I can stop whenever you like." Nobody says anything, so he does the middle part again.` }] }];

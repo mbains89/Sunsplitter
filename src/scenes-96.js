@@ -82,7 +82,7 @@ It's still talking. That's what you've been picking up. It is saying one thing, 
       { text: "Take the heat source out of it, and go.", next: "course_back", effects: { supplies: 3, integrity: 3 }, flag: { probe: "stripped" }, lean: { future: 1 }, trust: { mira: -3, jiro: -5 },
         reply: [`It's a small gray cylinder, still warm after a hundred and thirty years. It'll run a lamp for another hundred. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
       { text: "Go by on the far side, slowly, and don't disturb it.", next: "course_back", effects: { cohesion: 1 }, flag: { probe: "passed" },
-        reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it, and then pretends to have been scratching.`] }
+        reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it.`] }
     ]
   },
 

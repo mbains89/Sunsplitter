@@ -598,7 +598,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or we stay in," says Mira. "The frames liked it last time. I have the graph."`
       : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I'd like it to stop."`;
-    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I use it to take the weight off the aft frames. They won't thank you. They're frames."`;
+    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I use it to take the weight off the aft frames. I've been listening to them all week."`;
     return t;
   },
 
