@@ -68,7 +68,7 @@ const SPINE_RETURNS = [
 ];
 // SUN-SPINE-LINES-01: the same walk in a run told the second way. These were the most repeated words in the game.
 const SPINE_RETURNS_AGAIN = [
-  `You come back along the spine with one hand on the rail, out of habit. The ship hasn't moved.`,
+  `You come back along the spine with one hand on the rail, out of habit. The deck hasn't so much as twitched all day.`,
   `Somebody has gone past here with soup. You can follow it for eleven meters.`,
   `The third hatch says PUSH. Everybody pulls it. You pull it.`,
   `There's a sock on the ventilator grille, drying. It has been there long enough to have a side that people hang things on.`,
