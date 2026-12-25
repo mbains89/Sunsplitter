@@ -1024,13 +1024,19 @@ function whatRemainsCrisisFact() {
     racks: "the biofilm ended with sterile filters and outer embryo racks stripped into the air loop",
     trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
     garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
-    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake"
+    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
+    alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
+    oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
+    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
   };
   const custodyClauses = {
     possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
-    shared: "the thermal-spine overload ended with Sela holding the second physical key"
+    shared: "the thermal-spine overload ended with Sela holding the second physical key",
+    alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
+    steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
+    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];

@@ -41,7 +41,8 @@ const SOUND_SCENE_BEDS = {
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
     turn_cost
     roll_two roll_three dream_two tooth_one tooth_two
-    place_back`,
+    place_back
+    breath_alone breath_oneroom breath_bled custody_shares`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
     records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift
@@ -76,7 +77,8 @@ const SOUND_SCENE_BEDS = {
     roll_one dream_one dream_three`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
     landfall_ground outside_cycle stop_barge stop_suite stop_customs
-    stop_mirror mirror_lights`,
+    stop_mirror mirror_lights
+    custody_alone custody_steam`,
   suit: `outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
     knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela`,
   derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch

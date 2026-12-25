@@ -14,11 +14,12 @@ registerScenes({
       let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker, and people have started taking the ladders slowly.\n\n`;
       if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. It eats a filter every six hours. A change takes me four," she says. "That holds until I need to sleep."\n\n`;
       if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. I'd like to stop writing 'tired.'"\n\n`;
+      t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
       t += `There are still ways to hold the loop that do not mean naming a living person for the vents.\n\n`;
       t += `One needs nothing but hands. The others burn stock, or need someone still breathing and still able.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       {
         text: "Cannibalize sterile filters and outer embryo racks.",
         next: "breath_racks",
@@ -45,7 +46,7 @@ registerScenes({
         effects: { supplies: -4, cohesion: 1 },
         lean: { living: 1 }
       }
-    ]
+    ].concat(crisisWays("breath").map(way => way.choice)); } // SUN-CRISIS-BRANCHES-01: src/scenes-101.js
   },
 
   // PRE: newly committed racks choice, or a pre-FH-01B save already parked here
@@ -170,7 +171,7 @@ registerScenes({
     image: "images/corridor_pressure_4.jpg",
     onEnter: () => {
       if (state.promises.tomas === "made" && isAlive("tomas") &&
-          ["racks", "garden", "blacksleep"].includes(state.flags.breath_answer)) {
+          ["racks", "garden", "blacksleep", ...BREATH_WAYS].includes(state.flags.breath_answer)) {
         state.promises.tomas = "kept";
         remember("You kept the promise to Tomas. The living got the mercy.");
       }
@@ -180,12 +181,13 @@ registerScenes({
       if (state.flags.breath_word === "given" && isAlive("tomas")) t += `Tomas's public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "given") t += `The public word held. The rumor has less room to grow.\n\n`;
       else if (state.flags.breath_word === "refused") t += `The refused word is still walking the corridors.\n\n`;
+      t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).
       if (state.promises.tomas === "broken" && state.flags.breath_answer === "trunks" && isAlive("tomas"))
         t += `Tomas has the trunk roster in his hand, every name on it. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
-        t += `Tomas reads the shift board twice, names, not numbers. Nobody on it went into the trunks. "Whatever it cost instead," he says, "put me down for a share."\n\n`;
+        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
         : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;

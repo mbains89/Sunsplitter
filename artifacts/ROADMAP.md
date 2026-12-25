@@ -713,6 +713,8 @@ Branches leave from one existing choice and come back at one existing scene, eac
 
 SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branches come back: each owes the run one more scene, picked by what was done there, and what was stripped from the tug and from Dawnbreak is a way out of the two disasters that kill Mira and Elias.
 
+SUN-CRISIS-BRANCHES-01 (2026-12-25, `src/scenes-101.js`): a branch opens one more way through the air crisis and the heat crisis. Someone left behind lets the Commander go in person and send nobody; Dawnbreak lends Vess's way of keeping house; the tug lends the way its two people stretched four hours of air into a week. A run is offered two of them at most.
+
 ### The crew secret, 2026-12-24 (L-067)
 
 Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
