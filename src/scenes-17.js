@@ -17,7 +17,8 @@ registerScenes({
       }
     },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.vess_boarding(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("vess_boarding"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
+      if (told) return told;
       // SUN-VESS-ARRIVAL-01: after a scene at the hatch the fragment is already on the collar.
       let t = `${state.flags.collar_end ? `The pressure evens out, and the whole cylinder complains about it.` : `The fragment comes onto the aft collar with no working attitude thrusters of its own, and the pressure equalize makes the whole cylinder complain.`} The hatch opens on Vess, twenty-two, Dawnbreak's comms officer: a tall, wiry figure in a suit patched by the same hands for six years. Long white-silver hair, still held back out of solo habit. ${{
         living: `Warm air goes past you into the lock, and she stops in it for a second with her eyes shut. Then she looks at you too long, then not at all.`,
@@ -53,7 +54,8 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
       if (!isAlive("vess")) return "act3_spine_next";
     },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.vess_offer(); // SUN-SECOND-TELLING-02
+      const told = toldOtherwise("vess_offer"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
+      if (told) return told;
       let t = `Vess finds you in the observation blister before the first full watch is over. The suit is off; the underlayer is clean enough to show she cared about the first impression. She stands too close or too far — the distance is wrong in both directions.${{
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
         stripped: ` There is still a coil of good wire over her shoulder. She has forgotten it's there.`
