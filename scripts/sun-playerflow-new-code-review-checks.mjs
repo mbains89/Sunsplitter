@@ -25,9 +25,10 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const rnd = seededRandom(seed * 6151);
     cancelCinematic(); localStorage.clear(); resetRunState();
     const end = seed % 3 === 0 ? "lost" : "lived";
-    localStorage.setItem("sunsplitter_ship_memory_v1", JSON.stringify({ v: 1, runs: 1, endings, plates: [], trail: {}, last: { ending: "long_dark", lost: [],
+    localStorage.setItem("sunsplitter_ship_memory_v1", JSON.stringify({ v: 1, runs: 1 + seed % 5, endings, plates: [], trail: {}, last: { ending: "long_dark", lost: [],
       forks: { vault: "split", tether: "slow", final: "endure", crisis: "breath", lethal: Object.fromEntries(Object.keys(SHIP_MEMORY_LETHALS).map(who => [who, end])) } } }));
     if (!shipMemoryRead().runs) return { wrong: ["the made-up memory does not read back"], tally };
+    const turn = Object.fromEntries(["vault_sacrifice", "act3_lethal_mira_board"].map(id => [id, shipEchoTurn(shipMemoryRead(), id)])); // SUN-THIRD-READING-01
     document.getElementById("ending-title").textContent = "";
     Math.random = rnd; showScreen("game"); showScene("wake"); applyRunTerms("all");
     for (let i = 0; i < 600 && !document.getElementById("ending-title").textContent; i++) {
@@ -51,10 +52,11 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const lines = said.map(e => e.m);
     if (new Set(lines).size !== lines.length) wrong.push(seed + " says a line twice: " + said.map(e => e.s).join(" "));
     const calls = runBacklog.entries.filter(e => Object.values(SHIP_MEMORY_LETHALS).some(([scene]) => scene === e.s));
-    if (calls.length && !calls[0].m) wrong.push(seed + " the first hard call, " + calls[0].s + ", is silent");
+    if (said.filter(e => e.s !== "status" && e.s !== "dying").length > 2) wrong.push(seed + " remembers too much: " + said.map(e => e.s).join(" "));
+    if (calls.length && !!calls[0].m !== turn.act3_lethal_mira_board) wrong.push(seed + " the first hard call, " + calls[0].s + ", is silent");
     if (calls.length > 1) tally.calls++;
     const vault = runBacklog.entries.filter(e => e.s === "vault_sacrifice");
-    if (vault.length && !vault[0].m) wrong.push(seed + " the vault screen is silent");
+    if (vault.length && !!vault[0].m !== turn.vault_sacrifice) wrong.push(seed + " the vault screen is silent");
     if (vault.length > 1) tally.vault++;
     if (runBacklog.entries.filter(e => e.s === "final_choice").length > 1) tally.final++;
     const forks = runBacklog.entries.filter(e => e.s === "arc_fork");

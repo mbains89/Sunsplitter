@@ -83,8 +83,8 @@ const NIGHT_CLUES = {
     board: `There's a throwing line tied to the rail outside door six, with a proper hitch. The other end has been pulled apart.`,
     not: { wreck: `Nobody throws a line to wreckage.`, ship: `Then who was the line for?`, crew: `Somebody aboard threw a line. That isn't the same thing.` } },
   paint: { at: "spine_late", next: "faction_split", flag: { spine_late: "done" }, shows: "outside",
-    see: `You stop at the docking ring, where it's torn. You've never looked at it for long.`,
-    look: "Spend what's left of the evening looking at it.",
+    get see() { return state.flags.spine_late === "open" ? "" : `You stop at the docking ring, where it's torn. You've never looked at it for long.`; }, // said once
+    get look() { return state.flags.spine_late === "open" ? "Spend what's left of the evening at the torn docking ring." : "Spend what's left of the evening looking at it."; },
     reply: [`All the edges bend inward. There's orange paint along one of them. It has been laid on thick and smeared, the way it is when a car has been along a wall.`, `There's nothing orange on this ship. You go round again, to be sure.`],
     board: `The torn edges of the ring bend inward. One of them has orange paint on it, and nothing on the ship is orange.`,
     not: { ship: `The edges bend inward. It came from outside.`, crew: `The edges bend inward. It came from outside.` } },
@@ -156,8 +156,8 @@ function nightClueAt(sceneId) {
 }
 // Called by showScene for every screen, resumed or not, so both tellings of a scene have it.
 function nightText(sceneId, text) {
-  const clue = nightClueAt(sceneId);
-  return clue ? `${String(text).trimEnd()}\n\n${typeof clue.see === "function" ? clue.see() : clue.see}` : text;
+  const clue = nightClueAt(sceneId), see = clue && (typeof clue.see === "function" ? clue.see() : clue.see);
+  return see ? `${String(text).trimEnd()}\n\n${see}` : text;
 }
 function nightChoices(sceneId, choices) {
   const clue = nightClueAt(sceneId);

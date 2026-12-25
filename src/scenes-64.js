@@ -217,10 +217,11 @@ function secretLogText() {
 function secretOpen() {
   return !!secretHolder() && !state.flags.secret_how;
 }
-function secretForkText(where = "The breaker for it is in a closet on your way to either.") {
+function secretForkText(where = "The breaker for it is in a closet on your way to either.", again = false) {
   if (!secretOpen()) return "";
   return isAlive(secretHolder())
-    ? `\n\nThe power log is forty minutes short again. ${where}`
+    ? again ? `\n\nSomebody has had another forty minutes out of the power log. You still haven't been to look in the closet.` // SUN-THIRD-READING-01
+      : `\n\nThe power log is forty minutes short again. ${where}`
     : `\n\nThe forty minutes in the power log have stopped. You have been trying not to think about who else has.`;
 }
 function secretForkChoices() {

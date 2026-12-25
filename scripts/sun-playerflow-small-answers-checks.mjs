@@ -38,10 +38,10 @@ for (const { id, value, text, who, at } of table.lines) {
 // B.
 const played = run(`
   const wrong = [], count = { answered: 0, said: 0, runs: 0 }, seen = {};
-  for (let seed = 1; seed <= 40; seed++) {
+  for (let seed = 1; seed <= 80; seed++) {
     const rnd = seededRandom(seed * 7927);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd;
-    beginFreshCampaign({ persist: false }); cancelCinematic();
+    beginFreshCampaign({ persist: false }); if (seed % 2) state.flags.telling = "a"; cancelCinematic(); // both tellings: some answers belong to one of them
     const said = [], since = {}; let answered = new Set(), here = [];
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       if (typeof commanderSigning !== "undefined" && commanderSigning) confirmCommanderCreate();

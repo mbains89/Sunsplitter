@@ -400,6 +400,11 @@ function endingLeanLine(shape) {
 const endingFirstName = name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0];
 const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has said so out loud yet, but the medbay has been tidied twice.`;
 
+// SUN-THIRD-READING-01: the two endings above always had it. The others forgot what you had stocked for.
+function childEndingLine(title) {
+  return state.flags.pregnancy_risk === true && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
+}
+
 // SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
 // went on for a page after "This is how the last light goes out." Now it comes after them, just before the person.
 function endingLastWords(title) {
@@ -618,6 +623,7 @@ function endingFeatureLines(title) {
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
+    childEndingLine(title), // SUN-THIRD-READING-01
     ringEndingLine(), // SUN-WEAK-SCENES-01
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
     beforeEndingLine(title), // SUN-COMMANDER-PAST-01

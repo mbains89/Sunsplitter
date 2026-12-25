@@ -206,12 +206,12 @@ There's blood on his cuff. He has tried to get it out with cold water.
       // SUN-OPENING-01: the two people you have just given orders to are already working to them. Text only.
       if (isAlive("elias")) {
         t += `"And no one is coming for us," Elias says.`;
-        if (state.flags.elias_power === "high") t += ` He has a duty roster under one arm, the quotas already filled in.`;
+        if (state.flags.elias_power === "high") t += ` ${opensOtherwise() ? `The roster's back up on the wall behind him, and the last line has been filled in.` : `He has a duty roster under one arm, the quotas already filled in.`}`;
         else if (state.flags.elias_power === "limited") t += opensOtherwise() ? ` He is looking at the roster in your hand. He is waiting for you to say what's on it.` : ` He has brought no roster. He is waiting for you to order one.`;
         t += `\n\n`;
       }
-      if (isAlive("lena") && state.flags.lena_authority === true) t += `The treatment list is already on the medical door, over Lena's signature alone.\n\n`;
-      if (isAlive("lena") && state.flags.lena_authority === false) t += `The treatment list is in Lena's hand. The line for your signature is blank.\n\n`;
+      if (isAlive("lena") && state.flags.lena_authority === true) t += opensOtherwise() ? `The treatment list is already on the medical door. There are two keys on a string round Lena's neck, and only one person has signed.\n\n` : `The treatment list is already on the medical door, over Lena's signature alone.\n\n`; // SUN-THIRD-READING-01
+      if (isAlive("lena") && state.flags.lena_authority === false) t += opensOtherwise() ? `The treatment list is on the medical door. The key to the bottom lock is in your pocket, and she has seen you check that it still is.\n\n` : `The treatment list is in Lena's hand. The line for your signature is blank.\n\n`;
       if (isAlive("lena")) t += `Lena asks the question no one else will:\n\n"What are your orders, Commander?"`;
       else t += `Someone asks, without rank: "What are your orders?"`;
       if (terms && terms.promise) {

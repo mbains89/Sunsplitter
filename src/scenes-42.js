@@ -8,6 +8,25 @@ function act1CallText() {
 
 // SUN-WEAK-SCENES-01: the two who kept food back. There are five people aboard at this point, so the scene names them:
 // the two of these four that the Commander's orders have cost most. Kept in flags.stores_who, so a reload agrees.
+// SUN-OTHER-MIDDLE-01 (L-067): in a run told the first way, somebody has asked the question before Elias does, on the window.
+// It leads to the same three orders, at the same prices.
+function windowText() {
+  const under = {
+    repairs: `Under it, smaller, somebody else has put: ASK THE HULL.`,
+    ration: `Under it, smaller, somebody else has put: HAS IT HAD ITS RATION.`,
+    planet: `Under it, somebody else has drawn a small planet, with a face. The face isn't sure either.`
+  }[state.flags.priority] || `Next to it, somebody else has put a tick.`;
+  return `Elias finds you in the observation blister. He doesn't say good morning. He points at the window behind you.
+
+There's writing on the glass, in grease pencil, in among the stars. You've been standing with your back to it.
+
+WHO SAID YOU COULD, it says. ${under}
+
+"It's been there since breakfast," says Elias. "Everybody's been in for a look. Nobody told me about it. I had to find it." He has a cloth in his hand, and it's clean. "I haven't rubbed it out. If I do that, it's an answer."
+
+He looks at his boots, and then at you. "They're sitting up in twos, Commander. By the weekend it'll be sides." He holds out the cloth. "So who did?"`;
+}
+
 const STORES_KEPT = {
   lena: { has: `Lena has a tin of mints in the drawer with the death certificates.`, item: `Lena's mints`, gift: `One morning there's a mint on top of your duty sheet.` },
   mira: { has: `Mira has nine ration bars taped up under her console, each with a date on it, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
@@ -141,6 +160,7 @@ registerScenes({
     get text() {
       if (!isAlive("elias")) return ABSENT_CAST_TEXT;
       if (toldAgain()) return TOLD_AGAIN.lead_prompt(); // SUN-SECOND-TELLING-05
+      if (opensOtherwise()) return windowText(); // SUN-OTHER-MIDDLE-01
       const all = ["lena", "mira", "amara", "sela"].every(isAlive);
       const first = {
         repairs: `One of them says that you'd sooner talk to the hull.`,
@@ -151,11 +171,15 @@ registerScenes({
 
 "${all ? `There are four of them, and I've heard five opinions of you.` : `I've been round everybody. I've got more opinions of you than I have people.`} ${first}" He looks at his boots, and then at you. "They're choosing sides, Commander, and they don't know what the sides are. So tell me what kind of ship this is. Today, if you can."`;
     },
-    choices: [
+    get choices() { return saidOtherwise([
       { text: "I will not rule by fear. We hold together or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
       { text: "Hard rules. Clear consequences. No debate.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
       { text: "Tell me who is already talking against me.", alive: "elias", next: "lead_watch", effects: { cohesion: -11, integrity: 2 }, flag: { leadership: "watch" } }
-    ]
+    ], [
+      { text: "\"Nobody did. It's all of us, or it's nobody.\" Leave it up, and say so at supper." },
+      { text: "Take the cloth and wipe it off. There'll be rules on the wall by tonight." },
+      { text: "\"Never mind who said I could. Who's saying that I can't?\"" }
+    ]); }
   },
   lead_together: {
     onEnter: () => {

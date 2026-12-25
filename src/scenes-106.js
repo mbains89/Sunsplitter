@@ -14,7 +14,7 @@
 // IMAGE: REUSE of people-free plates. Wanted: a galley ceiling with one small speaker in it, and a lit lamp.
 // ═════════════════════════════════════════════════════════════════
 
-LATER_SCENES.ten_minutes = { due: id => id === "offshift_open" && toldAgain() && longCalm() && !state.flags.ten };
+LATER_SCENES.ten_minutes = { due: id => id === "offshift_open" && (toldAgain() || !greenHasThree()) && !state.flags.green_end && longCalm() && !state.flags.ten };
 
 // What they do with the ten minutes. The first four who are alive, in this order.
 const TEN_MINUTES = {
