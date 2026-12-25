@@ -55,7 +55,7 @@ const SOUND_SCENE_BEDS = {
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
-    eaten_row hive_telling spoon_left spoon_late`,
+    eaten_row hive_telling spoon_left spoon_late bond_tomas`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared eaten`,
@@ -66,7 +66,7 @@ const SOUND_SCENE_BEDS = {
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left dose spoon`,
-  berths: `chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela
+  berths: `chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
     romance_sela_1 pursuit_mira pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas offshift_tomas offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
@@ -177,11 +177,13 @@ const SOUND_TOUCHES = [
   ["The speakers over your head are all talking", "click"],
   ["lets go one bolt at a time", "spoons"],
   ["separates one fastener at a time", "spoons"],
+  ["politely, one rivet after another", "spoons"],
   ["Two pumps begin driving against each other", "pumps"],
   ["Then it's a beat. Then it's in your teeth", "pumps"],
   ["The treatment-bay alarm is not a patient call", "monitor"],
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
+  ["It's ticking, like a car that's just been switched off", "cooling"],
   ["is trying door handles", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
@@ -217,6 +219,7 @@ const SOUND_TOUCHES = [
   ["tapped it on every pipe", "jam"],
   ["drops a spoon outside your door", "spoon"],
   ["Then a hatch bangs", "bang"],
+  ["with a bang that puts out a lamp on the bridge", "bang"],
   ["the power dips", "powerdip"],
   ["\"She tapped,\" says Vess", "pencil"],
   ["give each valve a quarter turn", "valve"],
@@ -224,6 +227,7 @@ const SOUND_TOUCHES = [
   ["The wheel takes a quarter turn it did not have to give", "wheel"],
   ["He gets another quarter turn out of it", "wheel"],
   ["two kettles, coming to the boil", "kettles"],
+  ["while the kettle's going, and you have to wait", "kettles"],
   ["The kettle works. It has a whistle", "kettles"],
   ["There's a tone, and a ship's name in numbers", "designator"],
   ["It's one note, very quiet, and it never stops for breath", "note"],
