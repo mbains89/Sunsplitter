@@ -21,7 +21,7 @@
 // One line per place. sun-playerflow-audio-checks fails if a live scene is missing, listed twice or
 // retired. A scene id goes where its text happens, not where its fallback picture is.
 const SOUND_SCENE_BEDS = {
-  medbay: `close_lena close_lena_late wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
+  medbay: `almost_lena close_lena close_lena_late wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
@@ -36,7 +36,7 @@ const SOUND_SCENE_BEDS = {
     sun_payoff boarding_stories pursuit_window debt_notice favor_mira coolant_trade seal_or_food history_elias
     offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
     prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart pair_seal_ledger
-    warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music
+    warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music almost almost_sela almost_left
     act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela
     circle_count circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back stores_bare hull_spent lull good_news still_green ten_minutes ten_zero ring_channel tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
@@ -50,11 +50,11 @@ const SOUND_SCENE_BEDS = {
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
     intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro pair_grudge_settle pair_burn_archive
-    pair_fix_track landfall_window landfall_night winter_first winter_name winter_cold circle_log last_lamps last_fan jiro_gap
+    pair_fix_track almost_late landfall_window landfall_night winter_first winter_name winter_cold circle_log last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
     left_fact file_second file_drawer half_after plate_left request request_left turn_pass`,
-  garden: `close_amara close_amara_late hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
+  garden: `almost_amara close_amara close_amara_late hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
@@ -63,7 +63,7 @@ const SOUND_SCENE_BEDS = {
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `close_mira close_mira_late crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `almost_mira close_mira close_mira_late crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
