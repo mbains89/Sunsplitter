@@ -54,6 +54,7 @@ registerScenes({
   arc_future_1: {
     onEnter: () => doctrinePackRedirect("future"),
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_future_1(); // SUN-SECOND-TELLING-04
       let t = `Engineering smells of ozone and overheated insulation.\n\n`;
       if (isAlive("mira")) {
         t += `Mira Solis has the drive schematic spread across three cracked screens. She does not look up when you enter.\n\n`;
@@ -85,6 +86,7 @@ registerScenes({
   arc_future_2: {
     onEnter: () => doctrinePackRedirect("future"),
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_future_2(); // SUN-SECOND-TELLING-04
       let t = ``;
       const emb = state.embryos || 100;
       if (isAlive("jiro")) {

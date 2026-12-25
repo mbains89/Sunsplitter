@@ -5,6 +5,7 @@ registerScenes({
 
   arc_living_1: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_living_1(); // SUN-SECOND-TELLING-04
       let t = `The habitation ring is warmer than the rest of the ship — and failing in smaller, meaner ways. There is a tap that runs hot for nine seconds. There is a light that works if you hit it, and a dent in the wall where people do.\n\n`;
       if (isAlive("amara")) {
         t += `Amara Vale has rerouted a water line with her own hands. The house key from Lagos hangs at her throat while she works.\n\n`;
@@ -42,6 +43,7 @@ registerScenes({
   // DEATH: none. IMAGE: existing sela_ritual / absent-Sela resolver unchanged.
   arc_living_2: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_living_2(); // SUN-SECOND-TELLING-04
       let t = ``;
       if (isAlive("sela")) {
         t += `Sela is not at the bulkhead to be observed. She is working.\n\n`;

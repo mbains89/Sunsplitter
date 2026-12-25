@@ -1307,12 +1307,14 @@ function scrollRevealedIntoView(block, keepChoice) {
     const choiceBox = firstChoice && typeof firstChoice.getClientRects === "function" && firstChoice.getClientRects().length ? firstChoice.getBoundingClientRect() : null;
     // SUN-IPHONE-POLISH-01: and with it as many of the choices as fit under the whole paragraph. On a phone
     // only the first used to show, flush with the bar, and read as the only one.
-    let lastFit = choiceBox;
+    // SUN-IPHONE-POLISH-02: when they don't all fit, the bar that counts the rest needs its strip as well.
+    let lastFit = choiceBox, cueRoom = 0;
     if (choiceBox) {
-      for (const btn of gameplayChoiceButtons()) {
-        const b = typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null;
-        if (b && b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
-      }
+      const boxes = gameplayChoiceButtons().map(btn => typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null).filter(b => b && b.height > 0);
+      const lastIn = room => boxes.filter(b => b.bottom - box.top <= room).pop();
+      const strip = lastIn(main.clientHeight) !== boxes[boxes.length - 1] && typeof choicesCueRoom === "function" ? choicesCueRoom() : 0;
+      if (strip && lastIn(main.clientHeight - strip)) cueRoom = strip;
+      lastFit = lastIn(main.clientHeight - cueRoom) || choiceBox;
     }
     // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
     // paragraph and it do not both fit.
@@ -1323,7 +1325,7 @@ function scrollRevealedIntoView(block, keepChoice) {
       maxScroll: main.scrollHeight - main.clientHeight,
       top: box.top + offset,
       bottom: box.bottom + offset,
-      reserve: sticky ? bar.height + padBottom : 0,
+      reserve: sticky ? bar.height + padBottom : cueRoom,
       follow: pending && !sticky ? bar.bottom + offset : (lastFit ? lastFit.bottom + offset : 0)
     });
     if (target == null || target === Math.round(main.scrollTop)) return;

@@ -78,6 +78,12 @@ function cancelPlateTap() {
 }
 
 // ---- 3. Choices below the edge ----
+const CHOICES_CUE_HEIGHT = 44; // css/phone-view.css, #choices-more-btn
+// How much of the bottom of #main the cue takes while it shows. None on a wide screen, which has no cue.
+function choicesCueRoom() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px)").matches ? 0 : CHOICES_CUE_HEIGHT;
+}
+
 function choicesBelow() {
   const main = document.getElementById("main");
   const game = document.getElementById("game-screen");
@@ -85,9 +91,9 @@ function choicesBelow() {
   if (!main || !game || !box || game.classList.contains("hidden") || box.classList.contains("reveal-pending")) return null;
   const edge = main.getBoundingClientRect().bottom;
   const buttons = gameplayChoiceButtons();
-  // One counts as below while less than half of it shows.
-  const below = buttons.filter(btn => { const b = btn.getBoundingClientRect(); return b.height > 0 && b.top + b.height / 2 > edge; });
-  return { below: below.length, all: buttons.length };
+  // One counts as below while less than half of it shows. What the cue itself would cover does not show.
+  const under = line => buttons.filter(btn => { const b = btn.getBoundingClientRect(); return b.height > 0 && b.top + b.height / 2 > line; }).length;
+  return { below: under(edge) && under(edge - choicesCueRoom()), all: buttons.length };
 }
 
 function syncChoicesMore() {
@@ -105,10 +111,11 @@ function syncChoicesMore() {
 
 function showMoreChoices() {
   const main = document.getElementById("main");
-  const next = gameplayChoiceButtons().find(btn => { const b = btn.getBoundingClientRect(); return b.top + b.height / 2 > main.getBoundingClientRect().bottom; });
+  const edge = main.getBoundingClientRect().bottom - choicesCueRoom();
+  const next = gameplayChoiceButtons().find(btn => { const b = btn.getBoundingClientRect(); return b.top + b.height / 2 > edge; });
   if (!next) return false;
   // Nearly a screen at a time, and always far enough to bring the next one in.
-  const past = next.getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + 24;
+  const past = next.getBoundingClientRect().bottom - edge + 24;
   main.scrollBy({ top: Math.max(past, main.clientHeight * 0.7), behavior: revealPrefersReducedMotion() ? "auto" : "smooth" });
   return true;
 }
