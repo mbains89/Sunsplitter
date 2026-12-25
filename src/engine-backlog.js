@@ -16,7 +16,8 @@
 // no plates, choices not taken, costs, status values or timestamps.
 //
 // What it is not: run state. It is never in `state`, snapshotState(), the save or the export, and
-// no scene, rule, ending or save reads it. Entries are never re-rendered from state.
+// no scene, rule, ending or save reads it. (SUN-A-WORD-WITH-02: the crew sheet looks at the last few scene ids, so that
+// an answer there doesn't know what has only just happened.) Entries are never re-rendered from state.
 //
 // Where it lives: beside its slot's save, one key per slot, bound to that save by savedAt:
 //   { v: 1, savedAt: <the save's savedAt from the same persistSave>, gap: <bool>, entries: [...] }

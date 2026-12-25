@@ -1463,7 +1463,7 @@ const TOLD_THIRD = {
     if (isAlive("elias")) {
       t += `\n\n"And there's no ship behind us," says Elias. "I've looked."`;
       if (f.elias_power === "high") t += opensOtherwise() ? ` He has the roster under his arm. You can see the last line of it, and it isn't empty now.` : ` He has a roster in his other hand, and everybody's already on it. You're at the top.`;
-      else if (f.elias_power === "limited") t += opensOtherwise() ? ` The roster's folded up in your pocket. He looks at the pocket.` : ` "I haven't done a roster," he says. "I was told to wait for one."`;
+      else if (f.elias_power === "limited") t += opensOtherwise() ? ` The roster's folded up in your pocket. He looks at the pocket.` : ` There's no roster with him. He's been told to wait for one, and he's waiting.`;
     }
     if (isAlive("lena") && f.lena_authority === true) t += opensOtherwise() ? `\n\nLena has both keys on a string round her neck. She has tucked them into her collar, so that they won't knock together.` : `\n\nThe treatment list is up on the medical door. Lena has signed it, and she's cut off the line where anybody else would.`;
     if (isAlive("lena") && f.lena_authority === false) t += opensOtherwise() ? `\n\nThe bottom key is in your pocket. When you put your hand in there, Lena loses her place in what she was saying.` : `\n\nLena has brought the treatment list with her, and a pen for you to sign it with.`;
