@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-ELIAS-SPENDS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-SECOND-TELLING-03); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -228,7 +228,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 716 | SUN-DAYS-RUN-01 | **L-065, extended.** The Commander panel offers today's ship. Everything that a new run draws then comes from the date, so everybody who starts it that day has the same events, places, crew stories, small game and secret, and two people can compare what they made of it. No connection, no streak, no score. What Remains and the ending picture say which day it was. The usual run is the default and draws by chance as before |
 | 717 | SUN-SPINE-PLATES-01 | **More of the pictures on screen.** A run comes back to the spine about fifteen times, and each time showed the same corridor. Each return now shows the next stretch of it, and a badly hurt hull shows its damage. Eight pictures already in the tree and never shown now have scenes: five crew portraits locked on 2026-08-25, Vess's two signal plates (her night radio) and the vault floor. No picture is new, changed or removed, and no words changed. |
 | 718 | SUN-SAME-SHIP-01 | **L-065, extended.** The same ship can be flown again, to choose differently: from What Remains, or in the Commander panel. A new run also finds the last one wherever it was saved. Before, a player who came back later and took the empty slot that the game offers could meet the same events, places and wording again. |
-| this PR | SUN-ELIAS-SPENDS-01 | **L-066, opened up.** Elias takes command in about one random run in five. It was one in fifty, because it waited for a cohesion of 30. Now it also comes of a cohesion of 45, a threat over the file, or a trust below where he starts, and he says which. A commander who treats him well still rarely meets it. |
+| 719 | SUN-ELIAS-SPENDS-01 | **L-066, opened up.** Elias takes command in about one random run in five. It was one in fifty, because it waited for a cohesion of 30. Now it also comes of a cohesion of 45, a threat over the file, or a trust below where he starts, and he says which. A commander who treats him well still rarely meets it. |
+| this PR | SUN-SECOND-TELLING-03 | **A second run reads more differently.** Ten more scenes that nearly every run meets are told a second way: meeting Lena, the walk round the ship, the hour with everybody asking for it, the yellow circles, Tomas at the end of his patience, the first grown meal, Elias's cup, the cascade records, the seal that he keeps checking, and Tomas's question. Forty now. Same facts, same choices, same length. |
 
 ## Open
 
