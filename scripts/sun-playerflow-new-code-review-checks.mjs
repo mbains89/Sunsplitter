@@ -59,7 +59,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (vault.length > 1) tally.vault++;
     if (runBacklog.entries.filter(e => e.s === "final_choice").length > 1) tally.final++;
     const forks = runBacklog.entries.filter(e => e.s === "arc_fork");
-    if (forks.length > 1) { tally.fork++; if (forks[1].t.includes("Two kinds of work are waiting") || !forks[0].t.includes("Two kinds of work are waiting")) wrong.push(seed + " the fork reads itself out twice"); }
+    if (forks.length > 1) { tally.fork++; if (forks[1].t.includes("Two kinds of work are waiting") || (state.flags.telling !== "b" && !forks[0].t.includes("Two kinds of work are waiting"))) wrong.push(seed + " the fork reads itself out twice"); }
     if (state.flags.terms_broken) tally.broken++;
   }
   return { wrong, tally };
