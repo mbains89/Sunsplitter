@@ -48,6 +48,7 @@ She is explicit in what she wants and does not ask you to be careful. The sex is
     // SUN-SECOND-RUN-01: how he opens follows your rule (leadership), why he kept quiet follows the lower
     // ring (crisis), and how he ends follows the powers you gave him or kept (elias_power). Text only.
     get text() {
+      if (before()) return before().leak.text(); // SUN-COMMANDER-PAST-01: src/scenes-111.js to 114
       if (toldAgain()) return TOLD_AGAIN.past_leak(); // SUN-SECOND-TELLING-01
       return `Elias is waiting when you leave the blister.
 
@@ -69,12 +70,12 @@ He lets that sit.
       limited: `I'm not asking for a confession. You kept security in your own hands. You never had this part.`
     }[state.flags.elias_power] || `I'm not asking for a confession. I'm telling you.`} If this crew comes apart, I'll use them."`;
     },
-    choices: [
+    get choices() { return before() ? before().leak.choices.map(c => ({ ...c, next: "transmission" })) : [
       { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it's yours instead of mine," he says. "That's worth something. Less than you think." The records stay where they are.` }] },
       { text: "Tell him that the past is dead and the only ledger that matters is the living.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," Elias repeats. "The living are the ones who will read the records, Commander." He does not argue further. He has the records.` }] },
       { text: "Ask what he wants in exchange for silence.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing yet," Elias says. "Good order. Quiet corridors. When I want something, I'll ask. You won't misread it." He leaves the price unnamed, which is the price.` }] },
       { text: "End the conversation. Give him nothing else tonight.", next: "transmission", reply: [{ who: "elias", text: `Elias steps aside to let you pass. "Tonight," he agrees.` }] }
-    ],
+    ]; },
     onEnter: () => { state.past_known = true; }
   },
   // SUN-SIGNAL-RETURN-01: hearing Elias out first is a detour, not a decision. history_elias ->

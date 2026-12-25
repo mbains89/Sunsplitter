@@ -49,15 +49,20 @@ export function playtestNewRunChecks(runtime) {
       const noSaveStart = startGame();
       const commanderVisible = !!(commander && commander.classList.contains("visible"));
       const afterCommander = typeof advancePastCommanderCreate === "function" ? advancePastCommanderCreate() : false;
+      // SUN-ONE-EVENING-01: a first run goes straight in, and signs the form on the way from Lena to Elias.
       results.noSave = {
         started: noSaveStart,
         commanderVisible,
         afterCommander,
+        unsigned: state.flags.first === "unsigned" && !state.commanderCallsign,
         intro: !!(currentCinematic && currentCinematic.kind === "intro"),
-        scene: state.scene,
-        callsign: state.commanderCallsign
+        scene: state.scene
       };
       if (typeof finishCinematic === "function" && currentCinematic) finishCinematic();
+      showScene("intro_elias");
+      const signing = !!(commander && commander.classList.contains("visible")) && state.flags.first === "unsigned";
+      const signed = confirmCommanderCreate();
+      results.noSave.signed = signing && signed && state.flags.first === "signed" && state.scene === "intro_elias" && !!state.commanderCallsign;
 
       resetRunState();
       state.scene = "hydroponics";
@@ -112,7 +117,7 @@ export function playtestNewRunChecks(runtime) {
       return results;
     })()`);
 
-    if (!fixture.noSave || fixture.noSave.started || !fixture.noSave.commanderVisible || !fixture.noSave.afterCommander || !fixture.noSave.intro || fixture.noSave.scene !== "wake" || !fixture.noSave.callsign) {
+    if (!fixture.noSave || !fixture.noSave.started || fixture.noSave.commanderVisible || fixture.noSave.afterCommander || !fixture.noSave.unsigned || !fixture.noSave.intro || fixture.noSave.scene !== "wake" || !fixture.noSave.signed) {
       errors.push("Begin with no save did not start a fresh intro/wake run");
     }
     if (!fixture.labeled) {

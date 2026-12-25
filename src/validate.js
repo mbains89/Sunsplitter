@@ -169,7 +169,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",
@@ -196,6 +196,7 @@
       "annex_trouble", "annex_was", "annex_end", "blister_trouble", "blister_was", "blister_end", "collar_trouble", "collar_was", "collar_end",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
+      "before", "before_did", "before_told", "before_end", "before_with",
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
@@ -391,7 +392,10 @@ function toggleSceneArtSize() {
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
 const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
-function introSlideArt(index) { return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0]; }
+function introSlideArt(index) {
+  if (before()) return before().slides[index].art; // SUN-COMMANDER-PAST-01
+  return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0];
+}
 function retreatCinematic() {
   if (!currentCinematic) return false;
   if (currentCinematic.index > 0) { currentCinematic.index -= 1; renderCinematicFrame(true); return true; }
@@ -420,7 +424,7 @@ function retreatCinematic() {
     if (currentCinematic.kind === "intro") {
       const img = document.getElementById("cinematic-image");
       setManagedImageSource(img, introSlideArt(currentCinematic.index));
-      if (img) img.alt = INTRO_SLIDE_ALT[currentCinematic.index] || "";
+      if (img) img.alt = (before() ? before().slides[currentCinematic.index].alt : INTRO_SLIDE_ALT[currentCinematic.index]) || "";
     }
   };
   const previousShow = showCinematic;
@@ -714,8 +718,10 @@ function offerLastShip() {
 }
 // SUN-NEW-PLAYER-01: a first run is asked who you are and nothing else. The harder starts and the choice of ship come
 // once there has been a run to compare them with.
+// SUN-ONE-EVENING-01: a run in any slot counts, also one from before runs drew a ship, and one that cannot be read.
+function runKnown(slot) { return !!lastShip(slot || activeSaveSlot) || !!shipRemembersToneLine() || [1, 2, 3].some(slotHasAnyBytes); }
 function offerRunChoices() {
-  const known = !!lastShip(pendingNewRunSlot || activeSaveSlot) || !!shipRemembersToneLine();
+  const known = !commanderSigning && runKnown(pendingNewRunSlot);
   for (const id of ["commander-terms", "commander-ship"]) {
     const field = document.getElementById(id), label = field && typeof field.closest === "function" ? field.closest("label") : null;
     if (label) label.classList.toggle("hidden", !known);
@@ -921,10 +927,12 @@ function readCommanderCreateDraft() {
   const termsEl = document.getElementById("commander-terms");
   const shipEl = document.getElementById("commander-ship");
   const sealEl = document.querySelector('input[name="commander-seal"]:checked');
+  const beforeEl = document.querySelector('input[name="commander-before"]:checked');
   return {
     commanderCallsign: callsignEl && callsignEl.value ? String(callsignEl.value).slice(0, 32) : "Ash",
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
     commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
+    before: beforeEl && BEFORE_KEYS.includes(beforeEl.value) ? beforeEl.value : "", // SUN-COMMANDER-PAST-01
     terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
     day: shipEl && shipEl.value === "today" ? runDay() : "", // SUN-DAYS-RUN-01
     again: !!shipEl && shipEl.value === "again" // SUN-SAME-SHIP-01
@@ -948,7 +956,7 @@ function newRunTargetSlot() {
 // slot (the Commander panel opened some other way) nothing starts and nothing is written.
 // SUN-SECOND-TAB-GUARD-01: if another tab changed that slot since New run opened (a storage event
 // the title missed, or one still on its way), stop, write nothing, and say so.
-function commitNewRunWithCommander() {
+function commitNewRunWithCommander(opts) {
   const slot = typeof parseSaveSlot === "function" ? parseSaveSlot(pendingNewRunSlot) : null;
   const changed = !!slot && typeof newRunSlotChanged === "function" && newRunSlotChanged(slot);
   hideCommanderCreate();
@@ -960,8 +968,14 @@ function commitNewRunWithCommander() {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again });
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, before: opts && opts.sign === "later" ? "" : draft.before });
   if (!started) return false;
+  if (opts && opts.sign === "later") {
+    state.flags.first = "unsigned";
+    if (typeof persistSave === "function") persistSave({ silent: true, slot });
+    showCinematic("intro");
+    return true;
+  }
   applyCommanderTokens(draft);
   if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
   if (typeof persistSave === "function") persistSave({ silent: true, slot });
@@ -972,13 +986,50 @@ function commitNewRunWithCommander() {
   showCinematic("intro");
   return true;
 }
-function confirmCommanderCreate() { return commitNewRunWithCommander(); }
+function confirmCommanderCreate() { return commanderSigning ? signCommander() : commitNewRunWithCommander(); }
+
+// SUN-ONE-EVENING-01: on a first run the form comes after the opening, on the way from Lena to Elias. showScene stops
+// here and shows it, without the question of who you were before the ship (L-071): that one changes the opening, and is
+// first asked on the second run. It does so with the next scene already saved, so that a reload in the middle of the form comes back to it.
+let commanderSigning = null;
+function commanderToSign(id, opts) {
+  if (state.flags.first !== "unsigned" || id !== "intro_elias") return false;
+  commanderSigning = { id, opts: opts || {} };
+  showScreen("title");
+  setCommanderSigning(true);
+  if (showCommanderCreate()) return true;
+  setCommanderSigning(false); // no form in this page: the run goes on without a name
+  commanderSigning = null;
+  return false;
+}
+function setCommanderSigning(on) {
+  const title = document.getElementById("title-screen");
+  if (title) title.classList.toggle("commander-signing", on);
+  const cancel = document.getElementById("commander-create-cancel");
+  if (cancel) cancel.classList.toggle("hidden", on);
+  const help = document.getElementById("commander-create-help"), ok = document.getElementById("commander-create-ok");
+  if (help) help.textContent = on ? "The next thing on the ship's log is a line for whoever is in command. Everybody has left it blank, and they're all looking at you." : "Pick a callsign, optional seal, and oath. Role stays Commander.";
+  if (ok) ok.textContent = on ? "Sign the log" : "Begin run";
+}
+function signCommander() {
+  const next = commanderSigning;
+  commanderSigning = null;
+  applyCommanderTokens(readCommanderCreateDraft());
+  state.flags.first = "signed";
+  hideCommanderCreate();
+  setCommanderSigning(false);
+  showScreen("game");
+  showScene(next.id, Object.assign({}, next.opts, { signed: true }));
+  if (typeof persistSave === "function") persistSave({ silent: true });
+  return true;
+}
 function advancePastCommanderCreate() {
   const panel = document.getElementById("commander-create");
   if (panel && panel.classList.contains("visible")) return confirmCommanderCreate();
   return false;
 }
 function cancelCommanderCreate() {
+  if (commanderSigning) return signCommander(); // Escape signs what is on the form: there is nothing to go back to
   hideCommanderCreate();
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   return false;
@@ -989,6 +1040,11 @@ function commitNewRun(slot) {
   hideNewRunConfirm();
   slot = typeof parseSaveSlot === "function" ? parseSaveSlot(slot) : null;
   if (!slot) return false;
+  // SUN-ONE-EVENING-01: a first run goes straight in, and says who it is once it has met Lena (commanderToSign).
+  if (!runKnown(slot)) {
+    pendingNewRunSlot = slot;
+    return commitNewRunWithCommander({ sign: "later" });
+  }
   pendingNewRunSlot = slot;
   if (showCommanderCreate()) return false;
   return commitNewRunWithCommander();
