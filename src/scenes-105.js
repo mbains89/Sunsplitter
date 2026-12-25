@@ -28,7 +28,7 @@ function greenHasThree() { return state.embryos > 0 && state.supplies > 4; }
 // SUN-TEN-MINUTES-01: a run told the second way has ten_minutes there instead (src/scenes-106.js).
 LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && greenHasThree() && longCalm() && !state.flags.green_end };
 
-// What Remains, under "About the ship".
+// What Remains, under "Also aboard".
 function greenEndingLine() {
   const end = state.flags.green_end;
   if (!end) return "";

@@ -2,7 +2,7 @@
 //   1. endingLaterText keeps every line whole and in full, puts the ones about one person side by side, and puts the
 //      ones about nobody last;
 //   2. over played runs, nothing that a feature says about the ending is lost (SUN-ENDINGS-EARNED-01: it is in the ending, or
-//      under "About the ship" on What Remains, and never in both), and the ending stays short in paragraphs;
+//      under "Also aboard" on What Remains, and never in both), and the ending stays short in paragraphs;
 //      What the ending comes to stands after all of that, just before the person who closes it;
 //   3. the five endings that were rewritten name nobody who is dead, and read differently for each last order.
 import assert from "node:assert/strict";
