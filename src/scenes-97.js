@@ -41,6 +41,9 @@ function drawMatter() {
   state.flags.matter = drawnOrder(Object.keys(MATTERS).filter(key => key !== state.flags.matter_was)).split("-")[0];
 }
 
+// Two of them can come home on the tug, after the first part (src/scenes-70.js).
+const rollCount = () => state.flags.tug === "berthed" ? "three hundred and thirty-nine" : "three hundred and forty-one";
+
 // What the endings say about it. Text only.
 function matterEndingLine(title) {
   const f = state.flags, end = f.matter_end;
@@ -97,7 +100,7 @@ Today it has sent you a note. It's sorry to bother you, it says, but you're down
     text: () => {
       const one = state.flags.matter_one;
       if (one === "present") {
-        let t = `The ship has three hundred and forty-one people now, and it has found them all something to do.
+        let t = `The ship has ${rollCount()} people now, and it has found them all something to do.
 
 There are rotas on every wall. There are forty on nights in the laundry. There's a choir. Someone called P. Adeyemi is in charge of your corridor, and has written to you twice about the state of it.`;
         if (isAlive("elias")) t += `\n\nElias has been reported. He left his post at the end of the watch without waiting for B. Lindqvist, who was relieving him. "I've had a telling-off," he says, "from someone who isn't here."`;
@@ -109,7 +112,7 @@ It was funny until this morning. This morning the galley wouldn't open, because 
       if (one === "truth") {
         let t = `The ship has sent you some forms.
 
-It quite understands that they aren't coming. But it can't close a file without a reason, and it has three hundred and forty-one of them open. REASON FOR ABSENCE, it says at the top of every sheet. There's a list to choose from.
+It quite understands that they aren't coming. But it can't close a file without a reason, and it has ${rollCount()} of them open. REASON FOR ABSENCE, it says at the top of every sheet. There's a list to choose from.
 
 ILLNESS. ANNUAL LEAVE. TRANSPORT. OTHER, PLEASE SAY.
 
@@ -130,14 +133,14 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
       if (one === "present") return [
         { text: "Do the shifts. All of them, in their names.", next: "later_back", effects: { cohesion: 5, supplies: 2 }, flag: { matter_two: "shifts" },
           reply: `It takes nine days. You're each about forty people. You find that P. Adeyemi walks quite fast, and hums. By the end the laundry has never been so clean, and people have begun to ask after each other by the wrong names, and to answer.` },
-        { text: "Send it three hundred and forty-one sick notes.", next: "later_back", effects: { supplies: 4, integrity: 2 }, flag: { matter_two: "sick" },
-          reply: () => `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship is terribly concerned. It gives back the suits and the galley and the second sitting. That evening there's soup outside every door on deck two, and for once it's real, so you eat it.` }
+        { text: `Send it ${rollCount()} sick notes.`, next: "later_back", effects: { supplies: 4, integrity: 2 }, flag: { matter_two: "sick" },
+          reply: `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship is terribly concerned. It gives back the suits and the galley and the second sitting. That evening there's soup outside every door on deck two, and for once it's real, so you eat it.` }
       ];
       if (one === "truth") return [
         { text: "TRANSPORT. For every one of them.", next: "later_back", effects: { integrity: 2, cohesion: 2 }, flag: { matter_two: "transport" }, trust: { elias: 4 },
-          reply: `It's true, after all. The transport left. You tick it three hundred and forty-one times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
+          reply: `It's true, after all. The transport left. You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
         { text: "OTHER. A stack each, and make them up.", next: "later_back", effects: { cohesion: 6 }, flag: { matter_two: "made" }, trust: { amara: 4, sela: 4 },
-          reply: `One has gone to see about a boat. Two have eloped. One had to go back because of the oven. It takes four evenings, and people read out the good ones. When it's done you know three hundred and forty-one people, and not one of them is dead.` }
+          reply: `One has gone to see about a boat. Two have eloped. One had to go back because of the oven. It takes four evenings, and people read out the good ones. When it's done you know ${rollCount()} people, and not one of them is dead.` }
       ];
       return [
         { text: "Close the gate.", next: "later_back", effects: { integrity: 4 }, flag: { matter_two: "closed" }, trust: { mira: 3 },
@@ -156,7 +159,7 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
       const two = state.flags.matter_two;
       const here = Object.keys(crew).filter(isAlive).map(crewFirstName);
       const gone = [...new Set(state.dead)].filter(key => crew[key]).map(crewFirstName);
-      let t = ({ shifts: `It's a while since the ship had any trouble from the three hundred and forty-one. They do their shifts. It's very pleased with them.`, sick: `The three hundred and forty-one are still poorly. The ship asks after them every day.`, transport: `The ship has closed all its files. It has been very quiet at six in the morning.`,
+      let t = ({ shifts: `It's a while since the ship had any trouble from the ${rollCount()}. They do their shifts. It's very pleased with them.`, sick: `The ${rollCount()} are still poorly. The ship asks after them every day.`, transport: `The ship has closed all its files. It has been very quiet at six in the morning.`,
         made: `The ship has closed all its files. Now and then it asks how the boat's coming along.`, closed: `Since you closed the gate, the ship has had nobody to ask for. It has been very quiet at six in the morning.`, held: `The lamp's still on in the lock on deck two. The ship hasn't given up on them. It has just stopped mentioning it.` })[two] || `It has been very quiet at six in the morning.`;
       t += `
 

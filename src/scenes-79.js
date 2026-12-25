@@ -25,17 +25,17 @@ const aboardNow = () => Object.keys(crew).filter(isAlive).length + 1;
 const TURN_AGAIN = {
   tug: {
     when: () => ["stripped", "answered"].includes(state.flags.tug),
-    sight: `the pad tug, with its one lamp`, order: "Go by the tug.",
+    sight: () => state.flags.tug === "stripped" ? `the pad tug, dark` : `the pad tug, with its one lamp`, order: "Go by the tug.",
     image: "images/debris_field_2.jpg",
-    text: () => `The tug has drifted, though not far. ${state.flags.tug === "stripped" ? `It has no lamp now. You find it by the straps.` : `The lamp on its nose is still going. It's slower than it was.`}
+    text: () => `The tug has drifted, though not far. ${state.flags.tug === "stripped" ? `It's quite dark. You had the lamp's battery out of it, along with the rest. You find it on the plot, and then with a hand lamp.` : `The lamp on its nose is still going. It's slower than it was.`}
 
 They're in their seats, side by side, with the blanket round them. They had been facing the way that you were going. Now that you've come at it from the other side, they're facing you.
 
 Nobody has to say it. The first time, you were on your way somewhere. You had a reason.`,
     choices: [
       { text: "Bring them. They can come home with us.", effects: { cohesion: 4 }, trust: { elias: 4, amara: 6 },
-        reply: `It takes a shift to do it properly. In the end you leave the blanket on, and bring them across together, because nobody can find where one of them stops. They have two berths, by a window, on the side that faces forward.`,
-        line: `The two from the tug are aboard. They've got berths, on the side with the view.` },
+        reply: `It takes a shift to do it properly. In the end you leave the blanket on, and bring them across together, because nobody can find where one of them stops. They go in thirty-one and thirty-two, in row C, on deck two. It's what they'd asked for.`,
+        line: `The two from the tug are aboard, in thirty-one and thirty-two. The ship has stopped asking for them.` },
       { text: "Turn the seats, so that they're facing home.", effects: { cohesion: 3 }, trust: { sela: 6 },
         reply: `There are four bolts under each seat, and they've frozen. It takes three of you. When it's done they are both looking at a very small light, a little to the left of the window frame. You tuck the blanket in again.`,
         line: `Behind you, two people in a tug are looking at the same light that you are.` }
@@ -57,7 +57,7 @@ There isn't anything to say to that. You fly along beside it for a while. It dip
         reply: `For nine days you have somebody to follow. The helm hardly has to be touched. At every change of watch the tender says good morning, and whoever is on says good morning back, whatever time it is.`,
         line: `You followed a fuel tender for part of the way home. It indicated before every turn.` },
       { text: "Ask it to take a delivery for us.", effects: { supplies: 3, cohesion: 2 },
-        reply: `"What is the item?" says the tender. You tell it: one ship, used. It prints a docket. RECIPIENT, it says, and leaves a space, and it waits. In the end you put "To whom it may concern". It gives you the last of its tank for the journey, since you're now its responsibility.`,
+        reply: `"What is the item?" says the tender. You tell it: one ship, used. It prints a docket. RECIPIENT, it says, and leaves a space, and it waits. In the end you put "To whom it may concern". It gives you a crate of dock rations for the journey, since you're now its responsibility.`,
         line: `On paper, the ship is a parcel. It's addressed to whom it may concern, and somebody has signed for it.` }
     ]
   },
@@ -65,9 +65,13 @@ There isn't anything to say to that. You fly along beside it for a while. It dip
     when: () => !!state.flags.relay,
     sight: `the mail buoy, not blinking`, order: "Go by the mail buoy.",
     image: "images/observation_bridge_alt_3.jpg",
-    text: () => `The mail buoy has gone dark, but when you knock on it the lamp comes on. It still has the sorting slots, and the little printer.
+    text: () => `The mail buoy has gone dark. Somebody puts a battery on it, and the lamp comes on. It still has the sorting slots, and the little printer.
 
-It isn't only for receiving. You had all forgotten that. There's a slot on the other side that says OUTGOING. Whatever you put in that, it'll send ahead of you, down the beam, all in one second. It'll be there long before you are.
+${state.flags.relay === "left" && relayReaders().length ? `There are letters in the slots. Some of them have names on them that you know. You'd said that it was empty.
+
+Nobody says a thing. They each take their own, and put it away, and somebody pats you on the arm on the way past, a good deal harder than they need to.
+
+` : ``}It isn't only for receiving. You had all forgotten that. There's a slot on the other side that says OUTGOING. Whatever you put in that, it'll send ahead of you, down the beam, all in one second. It'll be there long before you are.
 
 Nobody has written a letter to Earth since the day you left. There's no way of telling if there's anyone to read one. The buoy says it can't confirm delivery. It says so on a small brass plate, and it has always said so.`,
     choices: [
@@ -114,7 +118,7 @@ The loading arm has filled its tanks again. It has enough for one more lift.`,
       { text: "One more crate. We're owed it.", effects: { supplies: 6 }, trust: { mira: 3, elias: 2 },
         reply: `It's dried fruit, and tea, and a case of proper soap. There were always going to be two ships' worth. You leave the netting tight behind you, out of respect.`,
         line: `The soap aboard comes from the ship that you would have been.` },
-      { text: "Take the passenger list down, and leave ours there, as it is now.", effects: { cohesion: 5 }, trust: { sela: 4, amara: 4 },
+      { text: "Leave our passenger list there, as it is now.", effects: { cohesion: 5 }, trust: { sela: 4, amara: 4 },
         reply: () => `It's a much shorter list, and it has been written on. There are lines through names.${["tomas", "jiro", "vess"].some(isAlive) ? ` There's at least one at the bottom, in pencil, that was never on it.` : ``} You clip it up inside the loading door. It looks like the list of a ship that somebody has been living in.`,
         line: `The other ship has your passenger list now. It's the one with the crossings-out.` }
     ]
@@ -123,7 +127,7 @@ The loading arm has filled its tanks again. It has enough for one more lift.`,
     when: () => ["bath", "bar", "night"].includes(state.flags.suite),
     sight: `something pink`, order: "Go by the pink one.",
     image: "images/observation_bridge_alt_2.jpg",
-    text: () => `JUST MARRIED, it says down the side. All the lights are on. It has been out here the whole time, being ready for somebody.
+    text: () => `JUST MARRIED, it says down the side. ${state.flags.suite === "bar" ? `There's one light on. You'd had the rest, and the linen, and the tank. The bed's still there, because it wouldn't go through the door.` : `All the lights are on. It has been out here the whole time, being ready for somebody.`}
 
 The card is still on the pillow. You read it again. "Nobody ever uses the binoculars but there's a lovely view of home."
 
@@ -135,36 +139,36 @@ There are quite a few people in the room, and all at once nobody is saying anyth
         reply: `It's a dot. It's blue. It was always going to be blue, from here. You look until the coin runs out, and then you step back and hold the strap for whoever is next. Everybody has a turn. Nobody says that they saw anything more, and nobody asks.`,
         line: `Everybody aboard has had one coin's worth of looking. It was blue.` },
       { text: "Leave the cover on. We'll see it when we get there.", effects: { cohesion: 4 }, affinity: { sela: 3, lena: 3 },
-        reply: `Somebody lets out a breath. You put the coin down on the window sill, for the next person. Then you all have ten minutes in the bath, since you're here, and the bed goes round with everybody sitting on it.`,
+        reply: `Somebody lets out a breath. You put the coin down on the window sill, for the next person. Then, since you're here, everybody sits down on the edge of the bed, and it goes round.`,
         line: `There's a pair of binoculars a long way behind you with a coin beside it. You decided to wait.` }
     ]
   },
   sail: {
     when: () => !!state.flags.sail,
-    sight: `a sail with a 7 on it, too far ahead to catch`, order: "Call the woman with the sail.",
+    sight: `a sail with a 7 on it, half a mile across`, order: "Call the woman with the sail.",
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
       const s = state.flags.sail;
-      return `You can't catch her. She has no weight, and a very big sail. But for about an hour a day you're close enough to hear her.
+      return `You come up on her from behind, over most of a week. Her set hasn't got any better. She can only hear you when you're on top of her, so you bring the ship in until you nearly are.
 
 ${s === "silent" ? `"Hello?" says your radio. "I had somebody on this channel a while ago. They didn't answer. It'll have been my set."
 
 Everybody on the bridge looks at you.` : `"Is that you?" says the radio. "It is, isn't it? You were going the other way." There's a pause, and some rustling. "Did you forget something?"`}
 
-She has been by herself for two years. She has a tin of something open, and you can hear the spoon.`;
+She has been by herself for four years. She has a tin of something open, and you can hear the spoon.`;
     },
     choices: [
       { text: "\"It wasn't your set. We're right behind you.\"", effects: { cohesion: 4 }, trust: { lena: 4, tomas: 3 },
-        reply: `"Oh," she says. The spoon stops. "Well, I'll leave a light on, then." After that somebody talks to her every day, for the hour. It's about the weather, mostly, which she makes up.`,
+        reply: `"Oh," she says. The spoon stops. "Well, I'll leave a light on, then." You keep alongside for nine days, and somebody talks to her in every one of them. It's about the weather, mostly, which she makes up. Then you drop back, and let her go on in front. It's still a race.`,
         line: `The woman with the sail knows that you're behind her. She said that she would leave a light on.` },
       { text: "\"How's the view?\"", effects: { cohesion: 3 }, affinity: { jiro: 4 },
-        reply: `"I've got the sail in the way," she says. "It's the whole trouble with it. I can see everywhere that I've been." She eats something. "You could tell me," she says, "when you've got it." You say that you will. Nobody aboard has given up a turn at the window since.`,
+        reply: `"I've got the sail in the way," she says. "It's the whole trouble with it. I can see everywhere that I've been." She eats something. "You could tell me," she says, "when you've got it." You say that you will. Then you drop back, and let her go on in front. It's still a race.`,
         line: `You promised the woman with the sail that you'd tell her what it looked like. She has the sail in the way.` }
     ]
   },
   customs: {
     when: () => ["signed", "all", "cargo", "passed"].includes(state.flags.customs),
-    sight: `a red light, and a barrier`, order: "Stop at the customs post.",
+    sight: () => state.flags.customs === "passed" ? `a red light, and two posts` : `a red light, and a barrier`, order: "Stop at the customs post.",
     image: "images/corridor_variant_3.jpg",
     text: () => {
       const f = state.flags, sent = f.turn_stop === "vault";
@@ -179,12 +183,13 @@ SOIL, ELEVEN KILOS, it says, when Amara comes through. RETURNED. THANK YOU. "I'm
 YOU WERE GOING TO MEET THEM, says the sign.`
         : `\n\nIt has your form on file. 140,006 MINORS, says the sign. ACCOMPANIED. Then, because it is that kind of machine: DID THEY HAVE A NICE TIME?`;
       else t += `\n\nIt goes through the manifest. It has got to the end before you've put your bag down. PURPOSE OF VISIT? says the sign.`;
+      if (f.customs === "passed") t += `\n\nThere are two posts, with nothing between them. You all know where the barrier is. It's holding up a shelf in the stores.`;
       return t;
     },
     choices: [
       { text: "Tell it the truth. It's only a sign.", effects: { cohesion: 4 }, trust: { elias: 4, mira: 3 },
         reply: () => ["signed", "all"].includes(state.flags.customs) && state.flags.turn_stop === "vault" ? `You say that they've gone on without you. You say that you unbolted them, and why. The sign thinks about it, with a third of its bulbs out. THEN SOMEBODY SHOULD WRITE TO THEM, it says. It gives you a stamp.`
-          : `You tell it all of it, with your hands flat on the table. It takes a quarter of an hour. It isn't a very clever sign. NOTHING TO PAY, it says in the end, and the barrier goes up.`,
+          : `You tell it all of it, with your hands flat on the table. It takes a quarter of an hour. It isn't a very clever sign. NOTHING TO PAY, it says in the end${state.flags.customs === "passed" ? `. Somebody has gone back for the barrier. You put it where it was, so that it can be raised` : `, and the barrier goes up`}.`,
         line: `You have been back through customs. There was nothing to pay.` },
       { text: "\"Residents.\"", effects: { cohesion: 5 }, affinity: { amara: 3, tomas: 3 },
         reply: `The light goes from red to green. It takes you all a moment to see that it's for you. RESIDENTS THIS WAY, says the sign. NO NEED TO QUEUE. You queue anyway. Nobody wants to be the first one through.`,
@@ -195,11 +200,11 @@ YOU WERE GOING TO MEET THEM, says the sign.`
     when: () => !!state.flags.knock,
     sight: `a small black box with one door in it`, order: "Go by the door.",
     image: "images/abandoned_sealed.jpg",
-    text: () => `${state.flags.knock === "open" ? `The door's still open. Your lamp is still in it, and it's still lit.
+    text: () => `${state.flags.knock === "open" ? `The door's still open. The lamp's still on in there.
 
 There's another lamp next to it.
 
-It's an old one, of a kind that nobody aboard has ever seen, with a glass chimney. It's lit too. Somebody has set it down very neatly beside yours, so that the two of them are touching.`
+It's an old one, of a kind that nobody aboard has ever seen, with a glass chimney. It's lit too. Somebody has set it down very neatly beside the first, so that the two of them are touching.`
       : state.flags.knock === "stores" ? `You had cut the weld, and left the door swinging. It isn't swinging now. It has been pulled to, and there's a strip of new weld all the way round it.
 
 It's on the inside.` : `The weld is still good. The writing is still on the door: NO. WE ASKED IT TWICE. Underneath that there's another line, in a different hand, that wasn't there before.
@@ -209,8 +214,8 @@ It says: SORRY FOR THE NOISE.`}
 Everybody has a look at it. Then everybody has a look at how far away it is from the ship, and how many of you there are.`,
     choices: [
       { text: "Knock. Three, and then one.", effects: { cohesion: 3 },
-        reply: () => `You wait. You can hear yourself breathing. Then it comes, through the glove. It knocks ${aboardNow()} times, and stops. It doesn't add one for itself. You don't know why that should make you feel as though it had shut the gate behind you and waved.`,
-        line: `The door knocked back, the second time. It had the number right. It didn't count itself.` },
+        reply: () => `You wait. You can hear yourself breathing. Then it comes, through the glove. It knocks ${aboardNow()} times, and stops. ${state.flags.knock === "left" ? `That's one for each of you.` : `It doesn't add one for itself.`} You don't know why that should make you feel as though it had shut the gate behind you and waved.`,
+        line: () => state.flags.knock === "left" ? `The door knocked back. It had the number right.` : `The door knocked back, the second time. It had the number right. It didn't count itself.` },
       { text: "Leave it something, and go.", effects: { cohesion: 3 }, trust: { sela: 4 },
         reply: `Nobody can think what. In the end you leave a tin of peaches and a spoon. It seems only polite. When you look back there's nothing there but the box, and as you say so to each other you all find that you aren't sure about the tin.`,
         line: `You left a tin of peaches and a spoon outside that door. When you looked back, you couldn't see the tin.` }
@@ -220,7 +225,12 @@ Everybody has a look at it. Then everybody has a look at how far away it is from
     when: () => ["honey", "told", "passed"].includes(state.flags.hive),
     sight: `the shed with a roof on it, still warm`, order: "Go by the beehives.",
     image: "images/hydroponics.jpg",
-    text: () => `It's thirty-four degrees inside. They're still at it.
+    text: () => state.flags.hive === "passed" ? `You'd only ever seen it from outside. You had the panels off its roof, and you were quiet about it. This time you go in.
+
+There's a wall of hives with glass sides. In the last one there's a ball of bees about as big as an orange. It's thirty-four degrees. The ones at the edge are shivering, to keep the rest of them warm, and every so often one lets go, and pushes in, and another takes its place.
+
+They have kept themselves alive on next to nothing, for all this time, in a shed, for no reason that anybody could have given them.`
+      : `It's thirty-four degrees inside. They're still at it.
 
 There are fewer of them. The ball is about the size of an orange. The ones at the edge are shivering, and one lets go, and pushes in, and another takes its place. They haven't lost any of the drill.
 
@@ -278,9 +288,9 @@ Whoever has the headphones has taken them off and is holding them in their lap.
     when: () => ["lit", "hull", "home"].includes(state.flags.mirror),
     sight: `the mirror, turned a little away`, order: "Go by the mirror.",
     image: "images/ship_exterior_2.jpg",
-    text: () => `There she is again, four seconds late.
+    text: () => `${state.flags.mirror === "home" ? `You have to go past it first. It's still facing home, as you left it. ` : ``}There she is again, four seconds late.
 
-She looks worse. She's shorter than she was. There's a door missing that you all remember losing. She's got a lamp in every window that has a person behind it, and there aren't as many as there might be.
+She looks worse. She's shorter than she was. ${{ frame: `There's a door missing that you all remember losing.`, vault: `There's a gap in the middle of her, where the vault was.` }[state.flags.turn_stop] || `There are patches on her that you can't remember putting there.`} She's got a lamp in every window that has a person behind it, and there aren't as many as there might be.
 
 But she's facing the other way. You hadn't thought about how that would look. The last time, you saw something that had got away. Now it's a ship with her sleeves rolled up.
 
@@ -306,8 +316,8 @@ function longFallLines() {
     ate: `Somebody aboard went short for a month so that you wouldn't. You ate it. You've never found out who it was.`, back: `There was a bowl that went up and down the corridor for a month, and nobody would admit to it.`, weighed: `Your portion was weighed in front of everyone for a month. It had been your idea.`,
     who: `The vault has a recording aboard. It tells them who you all were, and it's mostly right.`, sorry: `The vault has a recording aboard. It says that you're sorry, and that it wasn't anything they did.`, beans: `The vault has a recording aboard. It tells them how to plant beans, and it goes on for some time.` }[f.turn_cost];
   if (cost) lines.push(cost);
-  const place = TURN_AGAIN[f.turn_place], did = place && place.choices[f.turn_did === "second" ? 1 : 0];
-  if (did && f.turn_did) lines.push(did.line);
+  const place = TURN_AGAIN[f.turn_place], did = place && place.choices[f.turn_did === "second" ? 1 : 0], said = value => typeof value === "function" ? value() : value;
+  if (did && f.turn_did) lines.push(said(did.line));
   const first = { walk: `You've told them that you'll walk until somebody stops you. There are several offers to come along.`, sleep: `You've told them that you'll sleep with a window open. People have started to describe windows to you.`, knock: `You've told them that you'll knock on the first door you see. You've been thinking about what to say.` }[f.turn_first];
   if (first) lines.push(first);
   return lines.join(" ");
@@ -317,7 +327,7 @@ const TURN_FIRST = {
   lena: `"Sit in a waiting room," says Lena at once. "With a bad magazine. And have somebody come out and call my name."`,
   elias: `"Lock a door," says Elias. "From the outside. Then walk off."`,
   mira: `"Put something down," says Mira. "And have it stay there, for a reason that I didn't build."`,
-  tomas: `"There was a baker's by the hospital," Tomas says. That's all he says.`,
+  tomas: `"Hang my coat up," says Tomas. "On a hook. In a hall."`,
   amara: `"My own front door," says Amara. "It's green. You've to lift it, and lean."`,
   jiro: `"Return a library book," says Jiro. "And ask them, politely, about the fine."`,
   sela: `"Be wrong about the color," says Sela.`,
@@ -388,7 +398,7 @@ ${isAlive("vess") ? `"Two more days," says Vess, "and it'll be under the noise. 
     image: "images/observation_reckon_3.jpg",
     onEnter: () => { if (!turnPlaces().length) return "turn_watch"; },
     text: () => {
-      const seen = turnPlaces().map(key => TURN_AGAIN[key].sight);
+      const seen = turnPlaces().map(key => TURN_AGAIN[key].sight).map(sight => typeof sight === "function" ? sight() : sight);
       let t = `You're on the same road. You hadn't thought about what that would mean.
 
 The things that you met on the way out are still where you left them, more or less, or they're wandering along at their own speed. One evening the first of them comes up on the board. Then people start to come to the bridge after supper to see what's next, as you would on a train, near home.

@@ -30,6 +30,7 @@ const MIRROR_WINDOWS = {
 function fartherPlacesLateLine() {
   const f = state.flags;
   if (f.hive === "aboard") return `There's a bee in the corridor. It's going the same way as you are. You walk along together as far as hydroponics, and you hold the hatch for it.`;
+  if (f.diner_end && f.diner !== "beans") return `Somebody has started calling everybody "hon". It's spreading. You said it yourself this morning, to a valve.`;
   if (f.diner_end) return `Somebody has put a pot of coffee on in the galley. It's on the hour. On the hour somebody pours it away, and puts on another. You haven't asked them to stop.`;
   if (f.probe === "company" || f.probe === "names") return `A page has come in from the old probe. It says that it's minus two hundred and seventy, and that everything is working. Somebody has already written "Received, thank you" underneath.`;
   if (f.mirror && f.mirror !== "passed") return `You catch yourself waving at a dark window on your way past. You wait four seconds before you go on.`;
@@ -54,7 +55,7 @@ function fartherPlacesEndingLine(title) {
   else if (f.probe === "stripped") lines.push(`One of the lamps on the bridge burns very steadily, and never needs seeing to. It used to be the first thing that people ever sent out this far.`);
   if (f.mirror === "lit") lines.push(`People leave a light on in their windows now when they go out. Everyone has seen what it looks like from outside.`);
   else if (f.mirror === "hull") lines.push(`Mira's drawing of the outside of the ship is up in the drive gallery, with every mark on it.`.replace("Mira's drawing", isAlive("mira") ? "Mira's drawing" : "The drawing"));
-  else if (f.mirror === "home") lines.push(back ? `There's a bright point in the window behind you that isn't a star. It's a mirror. It has been shining on the place where you're going the whole time.` : `Behind you there's a mirror as big as a field, turned toward home. If anybody there has looked up, they have had one more star than they used to.`);
+  else if (f.mirror === "home" && !(turnMet("mirror") && f.turn_did === "first")) lines.push(back ? `There's a bright point in the window behind you that isn't a star. It's a mirror. It has been shining on the place where you're going the whole time.` : `Behind you there's a mirror as big as a field, turned toward home. If anybody there has looked up, they have had one more star than they used to.`);
   else if (f.mirror === "cut") lines.push(`The growing beds are lined with mirror. You can see yourself in the lettuces.`);
   return lines.join(" ");
 }
