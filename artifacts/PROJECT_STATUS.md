@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-LOG-LINE-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-AUDIO-TELLINGS-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -239,7 +239,9 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 726 | SUN-ANSWERED-01 | **Orders that nobody answered are answered.** Twenty-eight choices went by without a word. Now somebody says something, or something happens: every no and every not tonight to Mira, Amara, Sela and Lena, the order to stop treating Rourke, the boarding stories, the yellow circles, and the light left on in the vault. New check: `sun-playerflow-answered-checks.mjs`. |
 | 727 | SUN-WHERE-YOU-WERE-01 | **"Where you left off."** A run is long, and a phone gets put down in the middle of one. Coming back after three hours or more, the first screen opens under your last three orders and where each was given. It says only what you have already read, goes away at a button, and saves nothing (`src/menu-sheet.js`). |
 | 730 | SUN-WAKE-UP-CALL-01 | **L-067, extended.** A fifth small game: the ship's wake-up tape has worn out, and the Commander records a new one, in three parts, with three ways to say each. The box adds something of its own. The crew say what they think of it, it is heard again in the days that pass, and the ending quotes it. Twenty-seven messages, five scenes (`src/scenes-102.js`, 467 in all), two things for the shelf. A run still has one small game, so it is no longer. |
-| this PR | SUN-LOG-LINE-01 | **L-054, extended (design call 236).** On What Remains the player may leave one line in the log, a hundred characters at most, for whoever commands the ship next. The next run finds it at the command log, in the place of the written entry. It is kept with the last finished run in the ship's memory, on the device, in no save; the next finished run starts a clean page and "Forget this ship" takes it. No new screen in a run. |
+| 732 | SUN-LOG-LINE-01 | **L-054, extended (design call 236).** On What Remains the player may leave one line in the log, a hundred characters at most, for whoever commands the ship next. The next run finds it at the command log, in the place of the written entry. It is kept with the last finished run in the ship's memory, on the device, in no save; the next finished run starts a clean page and "Forget this ship" takes it. No new screen in a run. |
+| 733 | SUN-SECOND-TELLING-05 | **A second run reads more differently (design calls 237 and 238).** Fourteen more scenes have a second telling (69 now): how you mean to lead, the talk in the blister, the night radio and its last spool, the mending, the unsigned change orders, the last hour in medbay, cards and the bench with Tomas, two logs, the seed report, the shift outside, the hull alarm and the patch that goes. Choices, gates and writes are the same. The line in the log is also kept when an iPhone's Done key closes the keyboard. |
+| this PR | SUN-AUDIO-TELLINGS-02 | **L-063.** The sound follows SUN-SECOND-TELLING-05: a kettle, a seam going one rivet after another, a bang and a ticking hull are heard where the new words name them. Tomas's card game is heard in the grow bay. No scene text, state or save changes. |
 
 ## Open
 

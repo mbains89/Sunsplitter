@@ -387,6 +387,7 @@
 }
 
 #log-line .report-chip {
+  min-height: 3.2em;
   margin: 0 auto;
   text-align: center;
 }

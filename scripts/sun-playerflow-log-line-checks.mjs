@@ -57,4 +57,5 @@ assert.ok(r.bad.every(x => !x), "a bad line was kept, or took the memory with it
 const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
 assert.match(html, /<label for="log-line-text">Leave a line in the log<\/label>/);
 assert.match(html, /<input id="log-line-text" type="text" maxlength="100"/);
+assert.match(html, /id="log-line-text"[^>]*onchange="writeLogLine\(\)"/, "Done on an iPhone only closes the keyboard, so leaving the field has to save");
 console.log("PASS sun-playerflow-log-line");
