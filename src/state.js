@@ -670,8 +670,11 @@ const LEFT_WEIGHT = 12;
 const VENTED_CAUSE = "vented breathing in the service pocket";
 function leftWeights() { return Object.keys(crew).filter(who => leftBehind(who) || (state.dead.includes(who) && state.deathCause[who] === VENTED_CAUSE)).length; }
 function cohesionRoom() { return STAT_CAPS.cohesion.max - LEFT_WEIGHT * leftWeights(); }
-// Called once the person is dead. It is felt at once, through updateStats like every other change, so that the economy record sees it.
-function leftWeighs() { if (state.cohesion > cohesionRoom()) updateStats({ cohesion: cohesionRoom() - state.cohesion }); }
+// The price of the order that leaves one more, for its button: what the crew has now above the new room. Spread into the choice.
+function leavingCosts(effects = {}) {
+  const over = state.cohesion - (cohesionRoom() - LEFT_WEIGHT);
+  return { effects: over > 0 ? { ...effects, cohesion: -over } : effects };
+}
 
 function updateStats(changes = {}) {
   for (const k of ["survivors", "integrity", "cohesion", "supplies", "embryos"]) {

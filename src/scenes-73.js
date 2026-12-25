@@ -79,11 +79,11 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
       t += `\n\nOne lamp stays on, by the hatch.\n\nThere are two hours yet before it starts to tumble.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "Turn the ship. Go and get him, hard and fast.", next: "act2_tether_rush", effects: { integrity: -3, cohesion: 2 }, lean: { living: 1 },
         reply: `The whole ship leans. Somewhere aft somebody cheers, and is then embarrassed about it.` },
-      { text: "Hold course.", next: "left_tomas_dark", lean: { future: 1 } }
-    ]
+      { text: "Hold course.", next: "left_tomas_dark", ...leavingCosts(), lean: { future: 1 } }
+    ]; }
   },
 
   // PRE: left_tomas, held | WRITES: left_tomas by choice | DEATH: tomas, on entry
@@ -93,7 +93,6 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     onEnter: () => {
       if (isRecovered("tomas")) return "act2_spine_next";
       kill("tomas", LEFT_CAUSE.tomas);
-      leftWeighs();
       remember("Held course, and left Tomas on the agri-annex.");
     },
     text: () => {
@@ -132,12 +131,12 @@ Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour 
       if (isAlive("elias")) t += `\n\n"He'll know," Elias says. "First time the ring doesn't answer him. He'll know."`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "No. We're going. Burn on what we have.", next: "act3_reckoning_burn_stale", effects: { supplies: -2, integrity: -2, cohesion: 2 }, lean: { living: 1 },
         reply: `It is out of your mouth before you have thought of a reason for it. Nobody asks you for one. They are already moving.` },
-      { text: "Leave the ring open. Let him fly it.", next: "left_jiro_quiet", effects: { integrity: 3 }, flag: { left_jiro: "open" } },
-      { text: "Lock the ring. One ship, one helm.", next: "left_jiro_quiet", flag: { left_jiro: "locked" }, lean: { future: 1 } }
-    ]
+      { text: "Leave the ring open. Let him fly it.", next: "left_jiro_quiet", ...leavingCosts({ integrity: 3 }), flag: { left_jiro: "open" } },
+      { text: "Lock the ring. One ship, one helm.", next: "left_jiro_quiet", ...leavingCosts(), flag: { left_jiro: "locked" }, lean: { future: 1 } }
+    ]; }
   },
 
   // PRE: left_jiro, answered | WRITES: none beyond the death; declared cohesion and integrity | DEATH: jiro, on entry
@@ -147,7 +146,6 @@ Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour 
     onEnter: () => {
       if (isRecovered("jiro")) return "act3_lethal_lena_clock";
       kill("jiro", LEFT_CAUSE.jiro);
-      leftWeighs();
       remember("Kept the insertion margin, and left Jiro in the astrogation blister.");
     },
     text: () => {
@@ -197,12 +195,12 @@ She asks again. She leaves the full interval first, to the second, as you would 
       t += `\n\nThe geometry closes in forty minutes. She asks again.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "Acknowledge. Bring her in.", next: "vess_boarding", effects: { cohesion: 1 }, flag: { busDowngraded: true, reaction_mass_spent: true },
         reply: `You key it yourself. For eleven seconds there is nothing. Then there is a docking checklist, read very fast, with a crack in the middle of item two.` },
-      { text: "Open the channel, and tell her that you can't.", next: "left_vess_night", flag: { left_vess: "told" } },
-      { text: "Keep the channel shut.", next: "left_vess_night", flag: { left_vess: "silent" }, lean: { future: 1 } }
-    ]
+      { text: "Open the channel, and tell her that you can't.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "told" } },
+      { text: "Keep the channel shut.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "silent" }, lean: { future: 1 } }
+    ]; }
   },
 
   // PRE: left_vess, answered | WRITES: none beyond the death; declared cohesion | DEATH: vess, on entry
@@ -214,7 +212,6 @@ She asks again. She leaves the full interval first, to the second, as you would 
       // Vess was never in the count of survivors (vess_boarding adds her), so her death does not lower it.
       if (!state.dead.includes("vess")) state.survivors += 1;
       kill("vess", LEFT_CAUSE.vess);
-      leftWeighs();
       remember("Held course, and left the sole survivor of Dawnbreak aboard her ship.");
     },
     text: () => {

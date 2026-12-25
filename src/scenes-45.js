@@ -55,6 +55,7 @@ She doesn't look at you when she adds, lower: "You held a vent on my asking once
           remember: `You kept the promise to Amara. ${name} came out of the pocket breathing.` },
         { text: "Vent the pocket now. The margin holds.",
           next: "prom_vent_break",
+          ...(state.promises.amara === "made" && v ? leavingCosts() : {}), // SUN-LEFT-WEIGHT-01
           remember: `You broke the promise to Amara. ${name} was vented breathing.` }
       ];
     }
@@ -93,7 +94,6 @@ The pocket re-fouls the margin it was going to buy. The boards show it without c
         state.promises.amara = "broken";
         if (state.flags.prom_line_other) {
           kill(state.flags.prom_line_other, VENTED_CAUSE);
-          leftWeighs(); // SUN-LEFT-WEIGHT-01
         }
       }
     },
