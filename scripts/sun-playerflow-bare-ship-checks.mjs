@@ -25,7 +25,7 @@ const out = run(`
   const html = () => document.getElementById("story").innerHTML;
   const open = () => Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-  for (const [scene, flag, stats, enough] of [["stores_bare", "stores_end", { supplies: 0 }, { supplies: 1 }], ["hull_spent", "hull_end", { integrity: 3 }, { integrity: 4 }]]) {
+  for (const [scene, flag, stats, enough] of [["stores_bare", "stores_end", { supplies: 0 }, { supplies: 1 }], ["hull_spent", "hull_end", { integrity: 10 }, { integrity: 11 }]]) {
     for (const spot of BARE_CORRIDORS) { start({ stats }); if (go(spot) !== scene) errors.push(scene + ": not in front of " + spot); }
     start({ stats: enough }); if (go("spine_late") === scene) errors.push(scene + ": too early");
     start({ stats, old: true }); if (go("spine_late") === scene) errors.push(scene + ": in an older save");
@@ -85,5 +85,5 @@ const played = run(`
   }
   return { met, wrong };`);
 assert.deepEqual(played.wrong, []);
-assert.ok(played.met.stores_bare >= 6 && played.met.hull_spent >= 1, JSON.stringify(played.met));
+assert.ok(played.met.stores_bare >= 6 && played.met.hull_spent >= 8, JSON.stringify(played.met));
 console.log(`SUN-BARE-SHIP-01 PASS — seven answers, each with its line; 36 wasteful runs met the empty stores ${played.met.stores_bare} times and the bare hull ${played.met.hull_spent} times, never twice in a run.`);

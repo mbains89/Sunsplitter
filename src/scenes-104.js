@@ -6,7 +6,7 @@
 // SPINE: owed scenes of laterHandoff (src/scenes-77.js), in front of a corridor. Every answer goes to later_back, which
 //   sends the run on to that corridor. Each plays once a run at most, and never to a crew of one or nobody.
 // WHY: a careless run could stand at 0 supplies for fifty screens, and nothing ever came of it.
-// PRECONDITIONS: stores_bare needs supplies at 0. hull_spent needs integrity at 3 or less. eventOrderDrawn("act1") by
+// PRECONDITIONS: stores_bare needs supplies at 0. hull_spent needs integrity at 10 or less. eventOrderDrawn("act1") by
 //   laterHandoff, so an older save never meets them.
 // STATE WRITES: flags stores_end ("gel" | "lockers" | "box" | "cabinet"), hull_end ("jacket" | "cabin" | "seams"); declared supplies,
 //   integrity, cohesion and embryos; trust. No memory line.
@@ -17,7 +17,7 @@
 
 const BARE_CORRIDORS = ["act2_spine_next", "act3_spine_next", "spine_late"];
 LATER_SCENES.stores_bare = { due: id => BARE_CORRIDORS.includes(id) && state.supplies <= 0 && !state.flags.stores_end && !nearlyAlone() };
-LATER_SCENES.hull_spent = { due: id => BARE_CORRIDORS.includes(id) && state.integrity <= 3 && !state.flags.hull_end && !nearlyAlone() };
+LATER_SCENES.hull_spent = { due: id => BARE_CORRIDORS.includes(id) && state.integrity <= 10 && !state.flags.hull_end && !nearlyAlone() };
 
 // Amara's drying cabinet (src/scenes-64.js), if it was hers that you found and nobody has emptied it. It's for a very good reason.
 function bareCabinet() { return state.flags.secret === "amara" && ["kept", "told"].includes(state.flags.secret_end); }
@@ -70,7 +70,7 @@ Nobody has announced it. The bowls are out, and there's somebody behind each of 
     ]; }
   },
 
-  // PRE: integrity 3 or less, in front of a corridor, two people or more | WRITES: hull_end by choice | DEATH: none
+  // PRE: integrity 10 or less, in front of a corridor, two people or more | WRITES: hull_end by choice | DEATH: none
   // IMAGE: REUSE images/ship_exterior_2.jpg (people-free)
   hull_spent: {
     image: "images/ship_exterior_2.jpg",
