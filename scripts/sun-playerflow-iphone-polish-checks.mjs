@@ -79,15 +79,19 @@ for (const engine of ["chromium", "webkit"]) {
         const last = [...document.querySelectorAll("#story .scene-text > p")].pop().getBoundingClientRect();
         const choices = gameplayChoiceButtons().map(b => b.getBoundingClientRect());
         return { fits: choices.filter(b => b.bottom - last.top <= edge.height).length, shown: choices.filter(b => b.bottom <= edge.bottom + 2).length,
-          all: choices.length, cue: !document.getElementById("choices-more").classList.contains("hidden") };
+          half: choices.filter(b => b.top + b.height / 2 <= edge.bottom).length, all: choices.length, cue: !document.getElementById("choices-more").classList.contains("hidden") };
       });
       assert.ok(seen.shown >= seen.fits && seen.shown >= 1, `${at}: ${seen.shown} of the ${seen.fits} choices that fit are on screen`);
-      assert.equal(seen.cue, seen.shown < seen.all, `${at}: the cue for choices below is wrong (${seen.shown} of ${seen.all} shown)`);
+      assert.equal(seen.cue, seen.half > 0 && seen.half < seen.all, `${at}: the cue for choices below is wrong (${seen.shown} of ${seen.all} shown)`);
 
-      // Text that arrives whole: the choices start below the edge, and the cue brings them in.
+      // Text that arrives whole: no cue over it while the choices are all below. With one choice in, the cue counts
+      // the other two and brings them in.
       await page.evaluate(() => { document.getElementById("main").scrollTop = 0; });
+      await page.waitForTimeout(400);
+      assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
+      await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom; });
       await page.waitForFunction(() => !document.getElementById("choices-more").classList.contains("hidden"));
-      assert.match(await page.textContent("#choices-more-btn"), /^3 choices below$/, `${at}: the cue does not count the choices`);
+      assert.equal(await page.textContent("#choices-more-btn"), "2 more below", `${at}: the cue does not count the choices`);
       for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(700); }
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue never brought the last choice in`);
 

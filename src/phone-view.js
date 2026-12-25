@@ -2,7 +2,7 @@
 // writes the run, the save or the ship memory, and no scene text or choice changes.
 //   1. The title's settings sit behind one Settings button.
 //   2. A tap on a scene's or an ending's picture shows it over the whole screen.
-//   3. While choices sit below the edge of the screen, a small cue says how many.
+//   3. Once one choice is on screen and others sit below the edge, a small cue says how many.
 // The rules are in css/phone-view.css.
 
 // ---- 1. Title ----
@@ -95,10 +95,11 @@ function syncChoicesMore() {
   const button = document.getElementById("choices-more-btn");
   if (!cue || !button) return;
   const at = choicesBelow();
-  const show = !!(at && at.below);
+  // Not before the first choice shows: until then there is text to read, and the cue would cover it.
+  const show = !!(at && at.below && at.below < at.all);
   cue.classList.toggle("hidden", !show);
   if (!show) return;
-  const words = at.below === at.all ? (at.all === 1 ? "Choice below" : `${at.all} choices below`) : `${at.below} more below`;
+  const words = `${at.below} more below`;
   if (button.textContent !== words) button.textContent = words;
 }
 
