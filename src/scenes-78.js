@@ -142,7 +142,7 @@ Nobody noticed, because the board says NO FAULTS. The board isn't wrong. It was 
 
 ${mira ? `"I went to find out when it started," says Mira. "It started when you locked the ring." She turns the screen round.` : `You go back through the log to see when it started. It started when you locked the ring.`}
 
-It has kept a list. The ring refused every correction that came in from the blister, and it saved every one that it refused, with the time. There are thirty-two of them. They're in fours.
+It has kept a list. The ring refused every correction that came in from the blister, and it saved every one that it refused, with the time. There are a hundred and twenty-eight of them. They're in fours.
 
 ${mira ? `"They were right," Mira says. "I have checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she will come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
       return `At the top of the sixth hour, the ring moves. Four, a pause, four.
