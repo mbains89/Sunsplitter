@@ -47,6 +47,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (isAlive("tomas") && state.promises.tomas !== "kept") errors.push(at + ": Tomas's promise is " + state.promises.tomas);
         if (!/^At|^The/.test(whatRemainsCrisisFact() || "")) errors.push(at + ": What Remains has no line"); }
     } }
+  for (const answer of ["alone", "steam", "shares"]) { start("custody", { flags: { custody_answer: answer } }); state.romance.sela = true; state.promises.sela = "kept"; show("custody_after"); if (!text().includes("I will not make the offer")) errors.push(answer + ": Sela does not close her offer"); }
   return { errors: [...new Set(errors)].slice(0, 25), answers };
 })())`, 300_000));
 assert.deepEqual(out.errors, []);
