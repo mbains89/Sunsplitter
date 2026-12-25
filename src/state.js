@@ -1471,9 +1471,9 @@ function crewEpilogues() {
     // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
     if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
     if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
-    if (f.ship_memory === "proper_seal") p += ` He argued the Deck 4 seal and got it; the feedstock went into a proper patch.`;
-    else if (f.ship_memory === "open_wound") p += ` He argued the Deck 4 seal and lost it to the paste; the schematic kept the wound.`;
-    else if (f.ship_memory === "jury_rig") p += ` He argued the Deck 4 seal and got half of one.`;
+    if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
+    else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
+    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;

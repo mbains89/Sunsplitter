@@ -15,120 +15,123 @@ registerScenes({
     }
   },
 
+  // SUN-EARLY-ALARMS-01: the tank asks whose arm. Mira wants it for the pump under Amara and Sela; Lena wants it to operate
+  //   on somebody, and it's Mira. Costs, gates and flags.coolant as they were.
   // PRE: after power_crisis; may precede or follow private_stores, before Deck 4
   // WRITES: existing coolant flag, costs and lean only; return checks stores/coolant
-  // DEATH: none | DEAD SPEECH/APPEARANCE: unchanged early roster, before lethal beats
+  // DEATH: none | DEAD SPEECH/APPEARANCE: living guards on Mira, Lena, Amara and Sela
   // IMAGE: authored corridor_variant.jpg (shows Amara + Jiro); engine always renders the empty
   //   corridor_variant_3.jpg for coolant_trade / seal_or_food (Jiro not yet aboard); no art work
   coolant_trade: {
     onEnter: () => { if (state.flags.coolant) return "seal_or_food"; },
     get text() {
-      let t = isAlive("mira") && isAlive("lena")
-        ? `Mira and Lena are arguing over the same tank of coolant-grade fluid${{
-          cut: `, by hand lamp, because you had the lights in this corridor cut`,
-          burn: `. The rack behind them, where the drive capacitors used to be, is empty, and neither of them has mentioned it`,
-          risk: `. Behind them the cross-tie you asked for runs hotter than the spec allows, and it could use the tank as well`
-        }[state.flags.power] || ``}.` : "";
-
-      if (isAlive("mira")) {
-        t += `\n\n"I can stabilize the secondary loop for three weeks if I take it," Mira says. She keeps one hand on the secondary-loop trace.\n\n"What's broken is remote authority. The tank buys time; it doesn't restore the contactor. If the cross-feed welds, control goes local. Whoever takes the phase board stays until both traces are flat."`;
-      }
-      if (isAlive("lena")) {
-        t += `\n\nLena does not raise her voice. "${state.flags.lena_authority === true ? "You gave me medical without question. This is the question. She can have her loop, or" : state.flags.lena_authority === false ? "You approve the major things, so approve one. She can have her loop, or" : "Or"} I can keep the last sterile field cold enough that surgery remains possible. Choose which future injury you prefer."`;
-      }
-
-      t += `\n\nThe tank is not big enough for both uses.`;
+      const f = state.flags, mira = isAlive("mira"), lena = isAlive("lena");
+      const below = ["amara", "sela"].filter(isAlive).map(who => ({ amara: "Amara", sela: "Sela" })[who]);
+      let t = mira && lena ? `Mira and Lena are arguing over the last tank of coolant${{
+        cut: `, by hand lamp, because you had the lights in this corridor cut`,
+        burn: `. The rack behind them, where the drive capacitors used to be, is empty, and neither of them has mentioned it`,
+        risk: `. Behind them the cross-tie is running hot, and it could use the tank as well`
+      }[f.power] || ``}.` : `There's one tank of coolant left, and two places it could go.`;
+      if (mira) t += `\n\n"The pump for the lower ring is overheating," says Mira. "With this I can promise you three weeks. Without it I can't promise you tonight.${below.length ? ` ${below.join(" and ")} ${below.length > 1 ? "work" : "works"} down there.` : ``}"`;
+      else t += `\n\nThe pump for the lower ring is overheating.`;
+      if (lena) t += `\n\n"${{ true: "You gave me medical without question. This is the question. ", false: "You approve the big things, so approve this. " }[f.lena_authority] || ``}I need one cold table, ${mira ? `for one patient," says Lena. "Cold, I can take an hour over it. Warm, I get four minutes, and she feels all of them. Ask her to show you her arm."` : `and then I can still operate," says Lena.`}`;
+      if (mira && lena) t += `\n\nMira pushes up her sleeve. There's a piece of wire under the skin above her wrist. It has been there since the breach. Two of her fingers have stopped working.\n\n"It isn't relevant to the pump," she says.`;
       return t;
     },
-    choices: [
-      // Edit A: keep only original/shipped requires (trust) so split remains ungated
-      {
-        text: "Give it to the loop. Keep the ship from shaking apart.",
-        next: "seal_or_food",
-        effects: { integrity: 8, supplies: -2, cohesion: -3 },
-        flag: { coolant: "loop" },
-        reply: [{ who: "mira", text: `Mira has the tank on the secondary loop inside the hour. The shaking in the deck plates drops to something you can sleep through.` }, { who: "lena", text: `Lena watches the last cold field go warm and writes the time on her wrist in pen. "For the record," she says. "So I know when we stopped being able to cut."` }],
-        lean: { future: 1 },
-        requires: { trust: { mira: 30 } },
-        alive: "mira"
-      },
-      {
-        text: "Give it to medical. Keep the option to cut and sew.",
-        next: "seal_or_food",
-        effects: { cohesion: 4, integrity: -4, supplies: -2 },
-        flag: { coolant: "medical" },
-        reply: [{ who: "lena", text: `Lena seals the sterile field and labels it in her own hand. "Surgery stays possible," she says. "Try not to make me prove it."` }, { who: "mira", text: `Mira tapes a strain gauge to the secondary-loop housing and goes back to work. Every few hours she checks it. Every few hours it reads a little higher.` }],
-        lean: { living: 1 },
-        requires: { trust: { lena: 30 } },
-        alive: "lena"
-      },
-      {
-        text: "Split it. Both systems degrade slower — neither is saved.",
-        next: "seal_or_food",
-        effects: { integrity: 2, cohesion: 1, supplies: -3 },
-        flag: { coolant: "split" },
-        reply: [{ who: "mira", text: `"Half each," Mira says. "Loop and field both fail later now. Which goes first is fifty-fifty. I'd rather have a date than a coin toss, Commander. You gave me a coin toss."` }, { who: "lena", text: `Lena rules a nearer expiry date onto the sterile-field label and says nothing at all.` }]
-      }
-    ],
+    get choices() {
+      const patient = isAlive("mira") && isAlive("lena");
+      return [
+        {
+          text: patient ? "Give it to the pump. You'll hold Mira's arm still." : "Give it to the pump.",
+          next: "seal_or_food",
+          effects: { integrity: 8, supplies: -2, cohesion: -3 },
+          flag: { coolant: "loop" },
+          reply: patient ? [`You hold Mira's arm flat on the bench. She reads the temperature of the pump out loud the whole time, and it goes down. She only stops reading once.`, `"She'll get the use of them back," says Lena, and ties off the thread. "It won't be this month." She has to undo your hand from Mira's arm, one finger at a time.`]
+            : [`The pump has the tank inside the hour. The shaking in the deck goes down to something that you can sleep through.`],
+          lean: { future: 1 },
+          requires: { trust: { mira: 30 } },
+          alive: "mira"
+        },
+        {
+          text: patient ? "Give it to Lena. Mira gets the hour." : "Give it to Lena. Keep the table cold.",
+          next: "seal_or_food",
+          effects: { cohesion: 4, integrity: -4, supplies: -2 },
+          flag: { coolant: "medical" },
+          reply: patient ? [`It takes an hour, and Lena doesn't hurry any of it. She drops the wire in a dish. "Ten fingers," she says. "Move them."`, `Mira moves them. Then she goes back to the pump with her arm strapped up, and she writes down the temperature. It's higher than it was when she left.`]
+            : [`Lena seals the sterile field, and she labels it in her own hand. "I can still operate," she says. "Try not to make me prove it."`],
+          lean: { living: 1 },
+          requires: { trust: { lena: 30 } },
+          alive: "lena"
+        },
+        {
+          text: patient ? "Half each. Lena will have to be quick." : "Half each.",
+          next: "seal_or_food",
+          effects: { integrity: 2, cohesion: 1, supplies: -3 },
+          flag: { coolant: "split" },
+          reply: patient ? [`Lena does it in twenty minutes, and the table is warm by the end of it. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira, with her good hand on the pump. "In a week I'll come and ask you again, and there won't be a tank."`]
+            : [`The pump gets a week out of its half. The table stays cold for about as long.`]
+        }
+      ];
+    },
     image: "images/corridor_variant.jpg"
   },
 
-  // PRE: both existing stores/coolant decisions completed; if coolant came
-  // first, return for stores before presenting this unchanged Deck 4 decision
+  // SUN-EARLY-ALARMS-01: the drum asks which of two people may stop. Elias sleeps against the bad seal, and Amara gives her
+  //   food away. In the first telling you find both of them out; in the second each of them tells you about the other.
+  // PRE: both existing stores/coolant decisions completed; if coolant came first, return for stores before this
   // WRITES: existing feedstock/ship_memory choices only | DEATH: none
-  // DEAD SPEECH/APPEARANCE: unchanged early living roster | IMAGE: unchanged
+  // DEAD SPEECH/APPEARANCE: living guards on Elias, Amara and Sela | IMAGE: unchanged
   seal_or_food: {
     onEnter: () => { if (!state.flags.stores && !eventOrderDrawn("act1")) return "private_stores"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.seal_or_food(); // SUN-SECOND-TELLING-01
-      let t = `A pressure seal on Deck 4 is failing in slow motion. The same fabrication feedstock can patch it for months — or be rendered into calorie paste that extends ration estimates by ten days.`;
-
-      if (isAlive("elias")) {
-        t += `\n\nElias wants the seal. He tests the manual dog.\n\n"What's the threat? The status light that says a bad seal held. Remote is lying. Close upstream once. No retrieval team until pressure is flat."`;
-      }
-      if (isAlive("amara")) {
-        t += `\n\nAmara wants the paste.${{
-          full: ` "The trays are coming, love, but not this week. Ten days is the gap. I'm only asking you for the gap."`,
-          minimal: ` "You left me one row to feed everyone. If you'll not give me the feedstock either, come down and tell the row."`,
-          rebuild: ` "The small system works. It works in about ten days. See if you can spot my difficulty."`
-        }[state.flags.hydro] || ``}`;
-      }
-
-      t += `\n\nEvery claim on the table is correct. ${{
-        seize: `The food you had Elias take is already counted in all of them. `,
+      const f = state.flags;
+      let t = `There's one drum of feedstock left. It could be a patch, and the patch would hold the Deck 4 seal for months. Or it could be paste, and that would feed everybody for another ten days.`;
+      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door. It's Elias's. "The board says it's fine," he says. "I sleep here. If it goes, I'll hear it, and I'll shut the next one." The next door is the one that you came in by. He'd be on the wrong side of it.`;
+      if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}. "I ate earlier, love," says Amara. ${{
+        full: `"The trays won't be long now."`,
+        minimal: `"And I've my one row to look at."`,
+        rebuild: `"And the little garden's coming on."`
+      }[f.hydro] || `"I'm never hungry in the evenings."`} She has to hold on to the table to get up.`;
+      t += `\n\n${{
+        seize: `The food you had Elias take has been counted in already. `,
         ignore: `Nobody mentions the private tins, and everybody is thinking about them. `,
-        vote: `Someone asks whether this one goes to a vote as well. It does not. `
-      }[state.flags.stores] || ``}Whatever you choose will stay in the bulkhead. The ship does not forget structural decisions the way people forget arguments.`;
+        vote: `Somebody asks whether this one goes to a vote as well. It doesn't. `
+      }[f.stores] || ``}${isAlive("elias") && isAlive("amara") ? `There's enough in the drum for one of them to stop.` : `It'll only do one of the two.`}`;
       return t;
     },
-    choices: [
-      // Edit A: retain original/shipped requires only (first has integrity gate; third ungated)
-      {
-        text: "Patch the seal properly. A dead crew does not need calories.",
-        next: "time_pass",
-        effects: { integrity: 7, supplies: -6, cohesion: -2 },
-        flag: { feedstock: "seal", ship_memory: "proper_seal" },
-        lean: { future: 1 },
-        requires: { integrity: { min: 20 } },
-        remember: "You spent the feedstock on a proper Deck 4 seal. The ship will hold that line — or fail louder if something else gives."
-      },
-      {
-        text: "Render the paste. People eat every day; the seal might hold.",
-        next: "time_pass",
-        effects: { supplies: 9, integrity: -5, cohesion: 3 },
-        flag: { feedstock: "food", ship_memory: "open_wound" },
-        lean: { living: 1 },
-        alive: "amara",
-        remember: "You left Deck 4's seal to chance for food. The open wound stays on the schematic."
-      },
-      {
-        text: "Jury-rig a thin patch and stretch half-rations. Both problems deferred.",
-        next: "time_pass",
-        effects: { integrity: 2, supplies: 2, cohesion: -1 },
-        flag: { feedstock: "thin", ship_memory: "jury_rig" },
-        remember: "Deck 4 is a jury-rig. It will ask to be paid later."
-      }
-    ],
+    get choices() {
+      return [
+        {
+          text: isAlive("elias") ? "Make the patch. Elias sleeps in a bed." : "Make the patch. The seal gets mended properly.",
+          next: "time_pass",
+          effects: { integrity: 7, supplies: -6, cohesion: -2 },
+          flag: { feedstock: "seal", ship_memory: "proper_seal" },
+          lean: { future: 1 },
+          requires: { integrity: { min: 20 } },
+          remember: "You spent the feedstock on a proper Deck 4 seal. The ship will hold that line — or fail louder if something else gives.",
+          reply: [{ who: "elias", text: `Elias puts his hand on the new patch, and he keeps it there for a while. Then he folds up his blanket.` }, { who: "amara", text: `Amara goes on having eaten earlier.` }]
+        },
+        {
+          text: "Make the paste. Amara eats with everybody else.",
+          next: "time_pass",
+          effects: { supplies: 9, integrity: -5, cohesion: 3 },
+          flag: { feedstock: "food", ship_memory: "open_wound" },
+          lean: { living: 1 },
+          alive: "amara",
+          remember: "You left Deck 4's seal to chance for food. The open wound stays on the schematic.",
+          reply: [{ who: "amara", text: `Amara eats a whole bowl, sitting down, with everybody pretending not to watch her.${isAlive("elias") ? ` Elias finishes his, and takes his blanket back to Deck 4.` : ``}` }]
+        },
+        {
+          text: "Make half of each. A thin patch, and thin paste.",
+          next: "time_pass",
+          effects: { integrity: 2, supplies: 2, cohesion: -1 },
+          flag: { feedstock: "thin", ship_memory: "jury_rig" },
+          remember: "Deck 4 is a jury-rig. It will ask to be paid later.",
+          reply: [{ who: "elias", text: `The patch is thin enough to see a lamp through. Elias still sleeps on Deck 4, every other night.` }, { who: "amara", text: `Amara has half a bowl. She gives half of that away.` }]
+        }
+      ];
+    },
     image: "images/corridor_variant.jpg"
   },
 
