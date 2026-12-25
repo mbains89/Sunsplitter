@@ -17,7 +17,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: (o.romance || []).includes("vess") ? "cat-eaten-half" : "cat-half-ifme" });
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }); Object.assign(state.flags, { call_now: "mira", vess_intimate: true, junctionChoice: "none", rounds: "bed", rounds_end: "own" }, o.flags); Object.assign(state.promises, o.promises);
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }); Object.assign(state.flags, { farewell: "names", call_now: "mira", vess_intimate: true, junctionChoice: "none", rounds: "bed", rounds_end: "own" }, o.flags); Object.assign(state.promises, o.promises);
     if (o.crisisPath) state.crisisPath = o.crisisPath; for (const w of o.romance || []) state.romance[w] = true;
     for (const w of o.declined || []) mark(w, "declined"); for (const w of o.dead || []) kill(w, "test"); state.scene = o.from || "act3_spine_next"; };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");

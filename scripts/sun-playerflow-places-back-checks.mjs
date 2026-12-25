@@ -19,7 +19,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     customs: ["signed", "all", "cargo", "passed"], knock: ["stores", "shut", "open", "left"], hive: ["aboard", "honey", "told"], diner: ["closed", "open", "truth"], probe: ["company", "names", "battery", "stripped"], mirror: ["lit", "hull", "cut"] };
   const FLAG = { diner: "diner_end" };
   const text = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, "\\n");
-  const start = (o = {}) => { cancelCinematic(); localStorage.clear(); resetRunState(); state.flags.act1_left = "none"; state.flags.calls_left = "none"; state.flags.matter_two = "none"; kill("rourke", "test"); state.crisisPath = "breath"; state.flags.junctionChoice = "order";
+  const start = (o = {}) => { cancelCinematic(); localStorage.clear(); resetRunState(); state.flags.act1_left = "none"; state.flags.calls_left = "none"; state.flags.matter_two = "none"; state.flags.farewell = "names"; kill("rourke", "test"); state.crisisPath = "breath"; state.flags.junctionChoice = "order";
     for (const w of LATE) if (!(o.away || []).includes(w)) state.recovered[w] = true; for (const w of o.dead || []) kill(w, "test");
     Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: 80, survivors: 9 }, o.stats); delete state.flags.matter_two; Object.assign(state.flags, o.flags); };
   const show = id => { document.getElementById("choices").children = []; state.scene = "status"; showScene(id); };
