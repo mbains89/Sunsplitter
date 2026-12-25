@@ -1,0 +1,50 @@
+// Sunsplitter — keepsakes.js
+// SUN-SHELF-01 (L-054): the shelf. A run can leave one small object behind for each thing that happened in it, and the memory
+// board keeps them from run to run. Outside a run only: nothing here is shown, counted or read while a run is being played,
+// so it is not an inventory. Nobody is told what else could be on it, or how much there is.
+//
+// KEEPSAKES: id, whether this finished run leaves it (its flags), and what the shelf says. The ids go into the ship memory
+// store (src/ship-memory.js, `kept`) when a run ends; the words stay here. No crew member is named on it, because it outlives them.
+
+const KEEPSAKES = [
+  // SUN-EARLY-EVENTS-01, src/scenes-90.js
+  ["blanket", f => f.mouse === "berthed", "A blanket, two inches by three."],
+  ["bean", f => f.mouse === "free", "One bean, with tooth marks in it."],
+  ["certificate", f => f.course_done === "all", "A certificate for lifting a box."],
+  ["screws", f => f.course_done === "broken", "Two screws from a door that wouldn't open."],
+  ["fuse", f => f.birthday === "cake", "A birthday candle. It's really a fuse."],
+  ["pipe", f => f.hum === "kept", "A length of pipe that plays one note."],
+  // SUN-SMALL-GAMES-01, src/scenes-91.js to 93
+  ["tag", f => f.locker_end === "straight" || f.locker_end === "red", "A steel locker tag, number 16."],
+  ["letter", f => f.locker_end === "supper", "A letter that starts COMMANDER and ends SORRY."],
+  ["bottle", f => f.locker_end === "poured", "An empty bottle. The skull on the label is smiling."],
+  ["parcel", f => f.locker_end === "berth" || f.locker_end === "shared", "A very small parcel, in paper with stars on it. It says JUNIE, 18."],
+  ["flag", f => ["one", "early", "last"].includes(f.shop), "The flag off a crate of beans."],
+  ["badge", f => f.shop === "worked", "A badge that says HELLO! I'M NEW HERE!"],
+  ["bill", f => f.shop === "owed", "A bill for four hundred and eleven dollars and sixty cents."],
+  ["brush", f => f.duct === "free" || f.duct === "job", "A worn-out little brush."],
+  ["switch", f => f.duct === "parts", "A switch, with a label that says THANK YOU."],
+  ["saucer", f => f.duct === "stuck", "A very clean saucer."],
+  // L-066, the new branches
+  ["leaf", f => !!f.tug_tree, "A leaf from a lemon tree. It still smells."],
+  ["complaint", f => f.dawn_box === "kept", "A complaint about the soup, with an answer."],
+  // SUN-COURSE-MAP-01 and the places on the map
+  ["receipt", f => f.tender === "signed" || f.tender === "rourke", "A delivery receipt. It hopes that you'll have a good weekend."],
+  ["mail", f => f.relay === "given" || f.relay === "opened", "A printed letter. The folds have gone soft."],
+  ["boot", f => f.barge === "boots", "One small boot. It has never been worn."],
+  ["robe", f => f.suite === "bath", "A white robe with a heart on the pocket."],
+  ["prices", f => f.suite === "bar", "A price list from a very small fridge."],
+  ["seven", f => f.sail === "told" || f.sail === "won", "A number 7, drawn from memory."],
+  ["form", f => f.customs === "signed" || f.customs === "all", "A customs form for one hundred forty thousand and six children, stamped."],
+  ["comb", f => f.hive === "aboard", "A piece of wax with nothing in it. Every hole has six sides."],
+  ["jar", f => f.hive === "honey", "A honey jar, washed. It still smells of honey."],
+  ["cup", f => f.diner_end === "open", "A paper cup from an all-night diner."],
+  ["mirror", f => f.mirror === "cut", "A piece of mirror, no thicker than a hair."]
+];
+const KEEPSAKE_IDS = KEEPSAKES.map(([id]) => id);
+const KEEPSAKE_WORDS = Object.fromEntries(KEEPSAKES.map(([id, , words]) => [id, words]));
+
+// What a finished run leaves behind, by its flags.
+function keepsakesOf(flags) {
+  return KEEPSAKES.filter(([, left]) => left(flags || {})).map(([id]) => id);
+}
