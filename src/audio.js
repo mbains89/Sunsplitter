@@ -84,7 +84,7 @@ const SOUND_SCENE_BEDS = {
     room_suits`,
   derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch
     dawn_box dawn_door dawn_room dawn_loose stop_hive stop_diner hive_wall`,
-  adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over`,
+  adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over farewell`,
   relay: `close_vess transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
