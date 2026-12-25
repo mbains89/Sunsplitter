@@ -948,7 +948,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
     else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
-    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
     return t;
   },
 
@@ -1003,7 +1003,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
   offshift_vess: () => {
     const late = lateHour("vess");
     let t = late ? `${lateHourOpener("vess")}, there's a blue light under one hatch along the row, and it's the relay bay's. Something pings as you come level with it. The little screen by the hatch says: STILL OPEN. NOT URGENT. I WAITED.\n\n` : ``;
-    t += `Vess has turned the lamps off and left the racks on, so everything in the relay bay is blue, and so are her hands. She's in the chair. It has one bald arm, where her elbow goes. There's a crate for you, and she has wiped it.${state.flags.vess_bunk ? ` There's no blanket on the chair now. It lives in berth fourteen, and so does she.` : ``} It smells of solder and old plastic.\n\n`;
+    t += `Vess has turned the lamps off and left the racks on, so everything in the relay bay is blue, and so are her hands. She's in the chair, tipped over onto one elbow. It's how you'd sit if you'd had six years of a chair with one good arm. There's a crate for you, and she has wiped it.${state.flags.vess_bunk ? ` There's no blanket on the chair now. It lives in berth fourteen, and so does she.` : ``} It smells of solder and old plastic.\n\n`;
     t += `"One item," she says. "It came in forty-one cycles back, at oh-two-hundred. It's on the ark band. I've checked it eleven times, so you don't have to. It's a machine."\n\n`;
     t += `She turns it up. There's a tone, and a ship's name in numbers, and then a space that's just as long as an answer would be. Then it starts again. It has very good manners.\n\n`;
     t += `"If they had a crew, somebody would have turned that off," says Vess. She has slowed down to say it. She doesn't do that for everybody. "You only keep a beacon going if you're what's left. I kept ours for six years. I'd know that sound anywhere." Half a beat. "Whoever set that one is dead, I think, and hasn't missed a night. I'd have hired them."\n\n`;

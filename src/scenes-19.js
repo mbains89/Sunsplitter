@@ -58,14 +58,14 @@ Without either, Lena can finish the watch. The clock will finish with her.`;
 
     const opts = [
       {
-        text: "Open the sterile packs. Build the trauma circuit and keep Lena functional.",
+        text: "Open the sterile packs. Build the trauma circuit and keep Lena functional.", flag: { said_lena: "sterile" },
         next: "act3_lethal_lena_sterile",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
         alive: "lena"
       },
       {
-        text: "Take the vault cradle bus. Keep Lena alive and accept the viability loss.",
+        text: "Take the vault cradle bus. Keep Lena alive and accept the viability loss.", flag: { said_lena: "power" },
         next: "act3_lethal_lena_power",
         effects: { embryos: -10 },
         requires: { embryos: { min: 10 } },

@@ -37,8 +37,8 @@ registerScenes({
       if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
-      t += `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
-      t += `Whatever you choose becomes the permanent answer to who owns the future on this ship.`;
+      t += `It can always go through the ring. Every other way takes something out of the vault, or needs somebody who's still able to do it.\n\n`;
+      t += `Whichever way it goes, everybody will know afterward what you put first.`;
       return t;
     },
     get choices() {
@@ -130,9 +130,9 @@ registerScenes({
     },
     get choices() {
       const own = isAlive("sela") && isAlive("amara")
-        ? { text: "Ask where the water should go.", next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
+        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
-      return [own, { text: "Accept the reduced count.", next: "custody_after" }];
+      return [own, { text: "Accept the reduced count.", flag: { said_work: "bucket" }, next: "custody_after" }];
     }
   },
 
@@ -153,8 +153,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Take her hand and warm it.", next: "custody_after", reply: [`You put her hand between yours. "That won't change the reading," Mira says. She leaves it there for as long as it takes to be sure.`] },
-      { text: "Get her to medical. Log the cut.", next: "custody_after" }
+      { text: "Take her hand and warm it.", flag: { said_work: "hand" }, next: "custody_after", reply: [`You put her hand between yours. "That won't change the reading," Mira says. She leaves it there for as long as it takes to be sure.`] },
+      { text: "Get her to medical. Log the cut.", flag: { said_work: "medical" }, next: "custody_after" }
     ]
   },
 

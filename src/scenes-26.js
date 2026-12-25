@@ -34,8 +34,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Hold the room a moment longer.", next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You hold the room. Someone passes water down the row, cup by cup, and nobody leaves until you do.`] },
-      { text: "End it. Send them back to work.", next: "sun_payoff", reply: [`You end it there. The room empties fast, the way rooms do when people have heard the costs said plainly and have work to get back to.`] }
+      { text: "Hold the room a moment longer.", flag: { said_room: "held" }, next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You hold the room. Someone passes water down the row, cup by cup, and nobody leaves until you do.`] },
+      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room empties fast, the way rooms do when people have heard the costs said plainly and have work to get back to.`] }
     ]
   },
   reckon_suppress: {
@@ -63,8 +63,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Let the silence stand.", next: "sun_payoff", effects: { cohesion: -2 }, reply: [`The silence stands. Over the next few shifts it sets into something that no longer needs enforcing. Nobody mistakes that for agreement.`] },
-      { text: "Break it once. Name one cost.", next: "sun_payoff", effects: { cohesion: 1 }, reply: [`You break it once, at the evening meal: one cost, named out loud, by you. Then you let the silence close again. It closes a little looser than before.`] }
+      { text: "Let the silence stand.", flag: { said_room: "stands" }, next: "sun_payoff", effects: { cohesion: -2 }, reply: [`The silence stands. Over the next few shifts it sets into something that no longer needs enforcing. Nobody mistakes that for agreement.`] },
+      { text: "Break it once. Name one cost.", flag: { said_room: "named" }, next: "sun_payoff", effects: { cohesion: 1 }, reply: [`You break it once, at the evening meal: one cost, named out loud, by you. Then you let the silence close again. It closes a little looser than before.`] }
     ]
   },
   reckon_memory: {
@@ -101,8 +101,8 @@ registerScenes({
       return `You give the survivors the right to decide how the near-loss${dead ? " and the dead are" : " is"} remembered.\n\nThey do not make a ceremony. They simply refuse to pretend it did not happen.${dead} Sela's yellow circle stays where it is — a quiet adult mark that nobody has asked to take down yet.\n\nThe ship continues.`;
     },
     choices: [
-      { text: "Let the memory stand.", next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },
-      { text: "Close it. The mission still needs a decision.", next: "sun_payoff", reply: [`You close it with one sentence and the next duty roster. Nothing is taken down, and nobody adds to it while you are watching.`] }
+      { text: "Let the memory stand.", get flag() { return nearlyAlone() ? {} : { said_room: "open" }; }, next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },
+      { text: "Close it. The mission still needs a decision.", get flag() { return nearlyAlone() ? {} : { said_room: "closed" }; }, next: "sun_payoff", reply: [`You close it with one sentence and the next duty roster. Nothing is taken down, and nobody adds to it while you are watching.`] }
     ]
   },
   reckon_truth: {
@@ -123,8 +123,8 @@ registerScenes({
       { text: "That's enough. Close it there.", next: "sun_payoff", reply: [`You close it there. There was more. It can wait for another evening.`] },
       { text: "Write down what you still want, too.", next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`It's small and specific, and it has nothing to do with the planet. You write it down as carefully as an order.`] }
     ] : [
-      { text: "You have heard enough. Close it there.", next: "sun_payoff", reply: [`You close it there. Not everyone was finished. You watch them fold the rest away for later, and you let them.`] },
-      { text: "Ask one more person what they still want.", next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`You ask one more. The answer is small and specific and has nothing to do with the planet, and you write it down as carefully as an order.`] }
+      { text: "You have heard enough. Close it there.", flag: { said_room: "enough" }, next: "sun_payoff", reply: [`You close it there. Not everyone was finished. You watch them fold the rest away for later, and you let them.`] },
+      { text: "Ask one more person what they still want.", flag: { said_room: "asked" }, next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`You ask one more. The answer is small and specific and has nothing to do with the planet, and you write it down as carefully as an order.`] }
     ]; }
   },
 });

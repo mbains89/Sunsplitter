@@ -49,7 +49,7 @@ registerScenes({
         opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
           : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.` }] });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
       opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. ${nearlyAlone() ? `Nobody asks what you meant by it.` : `By evening everybody has worked out what you meant by it. There are four versions.`}`] });
       return opts;
     },
@@ -108,7 +108,11 @@ registerScenes({
       // SUN-DIET-MEMORY-FOLD-01: the retired ship_memory_payoff screen, word for word, as the preamble
       // of the first arrival. The patch_fails abort returns here with flags.patch === "aborted"; the
       // debts were already collected then, so the preamble does not print twice.
-      if (state.flags.patch !== "aborted") {
+      // SUN-ENDINGS-EARNED-01: back from the form. What the ship owes, the course and the spent window were read a minute ago.
+      const formRead = !!state.flags.form && state.flags.patch !== "aborted";
+      if (formRead) {
+        t += `The form is on the desk, with one line of it blank. Everybody has found something to do that's near enough to hear you.\n\n`;
+      } else if (state.flags.patch !== "aborted") {
         const mem = state.flags.ship_memory;
         t += `Before the last orders, the ship collects its debts.\n\n`;
         // SUN-RECAP-HONESTY-01: from 0.25 every run has met the B-four breach (act3_lethal_elias_order),
@@ -152,7 +156,8 @@ registerScenes({
       // Jiro's posted window (position_certain) or a deferred survey; say which, and name the planet
       // before the order that offers it.
       const postedWindow = !!state.flags.position_certain;
-      if (state.flags.patch === "aborted") {
+      if (formRead) { /* said on the first arrival */ }
+      else if (state.flags.patch === "aborted") {
         // SUN-FINAL-HOLD-ONCE-01: destination truth stays; the failed burn closes the hold.
         t += state.flags.planet === "committed"
           ? `The course is still locked on the rogue planet. The hard burn to hold it has already failed once, and Deck 4 will not carry it again.\n\n`
@@ -168,18 +173,18 @@ registerScenes({
         t += `You still have no destination. The charts hold one candidate nobody has ordered the ship toward: a rogue planet, starless, ice over rock. You can set course, or refuse the idea that a destination is required.\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
-      if (state.flags.patch !== "aborted") {
+      if (state.flags.patch !== "aborted" && !formRead) {
         const order = holdOrder();
         t += `${landfallSaid(order.cost, order.need)}\n\n`;
       }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
-      if (state.flags.last_tx_spent) {
+      if (state.flags.last_tx_spent && !formRead) {
         t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She has the window. You have the record.\n\n`
           : state.flags.vess_intimate ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She had the window. The record is yours now.\n\n`
           : `There is no final transmission left to send. The last outward window went to a dead ship's beacon, answering a name that had been saying itself to nobody, on schedule.\n\n`;
       }
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
-      if (state.flags.patch !== "aborted") t += beforeLastOrderLine();
+      if (state.flags.patch !== "aborted" && !formRead) t += beforeLastOrderLine();
       // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending; it still shapes the orders below.
       t += `What do you order?`;
       return t;
@@ -214,7 +219,7 @@ registerScenes({
           reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `"We'll have this on the ground," he says. "I'd like to know what it tastes like on the ground."` }]
             : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
-      // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to ending_check
+      // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
       // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
       if (!debt.includes("amara") && !debt.includes("tomas")) {
@@ -222,12 +227,14 @@ registerScenes({
       } else {
         opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 } });
       }
-      // SUN-TURN-BACK-01 (L-066): redirects to ending_check unless The Way Back is ahead.
+      // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn the ship around. Take them back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
-        opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "ending_check", flag: { final: "transmission" }, requires: { integrity: { min: 20 } } });
+        opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } } });
       }
       opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 } });
+      // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
+      if (!state.flags.form && holdOffered) opts.push({ text: "Before that, look over the form. Who's left, and what you ordered.", next: "reckon_summary" });
       return opts;
     }
   },

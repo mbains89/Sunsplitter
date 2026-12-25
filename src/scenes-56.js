@@ -6,7 +6,7 @@
 // SCENE_IDS: landfall_window, landfall_ground, landfall_night, landfall_night_hour, landfall_threshold
 // SPINE: every "hold" order (final_choice, patch_fails) goes to landfall_window. A run that would not
 //   end in Landfall is redirected on entry, before anything renders: to circle_count (src/scenes-57.js)
-//   when The Yellow Circle is ahead, and otherwise to ending_check, exactly as before.
+//   when The Yellow Circle is ahead, and otherwise to the last scene of the ending that is (lastScene, src/scenes-115.js).
 // PRECONDITIONS: landfallAhead() in src/engine.js (the ending's own gate, read once more by
 //   resolveEnding). No order here can leave that gate: hull is spent only above the 35 the ending
 //   needs, no order writes lean, embryos or survivors, and cohesion only rises.
@@ -85,7 +85,7 @@ registerScenes({
   // IMAGE: REUSE images/rogue_planet.jpg (people-free)
   landfall_window: {
     image: "images/rogue_planet.jpg",
-    onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : "ending_check"; },
+    onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : lastScene(); },
     text: () => {
       let t = `The passage has no story in it, which is the best thing anyone can say of a passage. Everyone who was breathing when you gave the order is breathing now.\n\n`;
       t += state.flags.course_briefed || state.flags.position_certain

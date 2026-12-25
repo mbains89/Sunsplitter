@@ -17,6 +17,13 @@ function debtNoticeAnswer(who) {
   }[who];
 }
 
+// 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
+// SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
+// SUN-FIRST-NIGHT-03: what there is to notice here (the warm bunks, src/first-night.js) leaves by the same way.
+function debtNoticeNext() {
+  return !rescueSettled("tomas") ? "act2_tether_sighting" : rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern";
+}
+
 registerScenes({
 
   pursuit_lena: {
@@ -31,7 +38,8 @@ registerScenes({
     choices: [
       { text: "Authorize the last regenerative for her. Stay. Accept the public cost.", next: "pursuit_lena_sex", effects: { supplies: -4, cohesion: -4 }, affinity: { lena: 12, elias: -3, mira: -2 }, trust: { lena: 8 }, flag: { pursuit_lena_cost: "regen", lena_regen: true }, lean: { living: 2 } },
       { text: "Negotiate: authorize it, but record that the private history is not invisible.", next: "pursuit_lena_sex", effects: { supplies: -3, cohesion: -2 }, affinity: { lena: 9 }, trust: { lena: 5 }, flag: { pursuit_lena_cost: "honest_regen", lena_regen: true } },
-      { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" } }
+      { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" },
+        reply: [{ who: "lena", text: `Lena shuts the drawer. "Good," she says. "It's what I'd have told you to do, if you'd been a patient's family." She does up the coat. It takes her two goes to find the first buttonhole.` }] }
     ],
     onEnter: () => { if (!isAlive("lena")) return "pursuit_window"; },
     image: "images/lingerie_lena.jpg"
@@ -96,9 +104,12 @@ registerScenes({
   debt_notice: {
     // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
     onEnter: (entry = {}) => {
-      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
-      if (state.flags.evening_seen) return "act3_spine_next";
-      state.flags.evening_seen = true;
+      if (entry.resume) return;
+      if (state.flags.evening && rescueSettled("tomas") && rescueSettled("jiro")) {
+        if (state.flags.evening_seen && !closeSecond()) return "act3_spine_next"; // SUN-ROMANCES-01: once more, for a second partner
+        state.flags.evening_seen = true;
+      }
+      closeTell();
     },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
@@ -113,18 +124,12 @@ registerScenes({
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
-        if (state.romance.vess && isAlive("vess")) {
-          r += state.flags.vess_intimate
-            ? `Shared the last long-range window and a private hour with Vess.\n\n`
-            : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
-        }
-        if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-          r += `You shared the hydroponics bay with Amara and Tomas.\n\n`;
-        }
+        const heard = closeSaid();
+        for (const line of heard) r += line + `\n\n`;
         const still = debt.filter(k => !["tomas", "jiro", "vess"].includes(k) && !(k === "amara" && hasMark("amara", "privacy_left")));
         r += still.length
           ? `The common corridor is no warmer than the last time you came back to it. ${joinNames(still)} ${still.length === 1 ? "gives" : "give"} you the work and nothing extra.`
-          : `Nobody in the common corridor makes a speech about it.`;
+          : heard.length ? `Nobody else in the common corridor makes a speech about it.` : `Nobody in the common corridor makes a speech about it.`;
         return r;
       }
       // SUN-WEAK-SCENES-01: a run in which nobody's door was opened is not told whom it kept close.
@@ -136,41 +141,8 @@ registerScenes({
       }
       let t = `The private hours are over. Somebody has already been round and turned the lights up.\n\n`;
 
-      if (state.romance.lena && isAlive("lena")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "lena"));
-        t += others
-          ? `Lena's first report after the private hours is verdict-first. "No acute injury. I know about ${others}. Nobody gets rounded off. Now give me the ship."\n\n`
-          : `Lena's first report after the private hours is verdict-first. "No acute injury. Personal chart closed. Now give me the ship."\n\n`;
-      }
-
-      if (state.romance.mira && isAlive("mira")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "mira"));
-        t += others
-          ? `Mira opens the next watch without preamble. "Private interval logged. ${others} ${activeOriginals.length > 2 ? "remain known conditions, not faults" : "remains a known condition, not a fault"}. Drive load unchanged."\n\n`
-          : `Mira opens the next watch without preamble. "Private interval logged. Drive load unchanged."\n\n`;
-      }
-
-      if (state.romance.amara && isAlive("amara")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "amara"));
-        t += others
-          ? `Amara sends the next yield sheet with one dry line. "I know who else gets your quiet hours: ${others}. I'll not make them smaller. The crop ledger still carries everyone."\n\n`
-          : `Amara sends the next yield sheet with one dry line. "Private hour's over. The crop ledger still carries everyone."\n\n`;
-      }
-
-      if (state.romance.sela && isAlive("sela")) {
-        const others = joinNames(activeOriginals.filter(k => k !== "sela"));
-        t += others
-          ? `Sela returns to the vault count. "I know about ${others}. I will not pretend otherwise. The private mark is not a claim on the next watch."\n\n`
-          : `Sela returns to the vault count. "The private mark is not a claim on the next watch."\n\n`;
-      }
-      if (state.romance.vess && isAlive("vess")) {
-        t += state.flags.vess_intimate
-          ? `Shared the last long-range window and a private hour with Vess.\n\n`
-          : `Vess offered the attempt and you accepted. Power stayed hers.\n\n`;
-      }
-      if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) {
-        t += `You shared the hydroponics bay with Amara and Tomas.\n\n`;
-      }
+      // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
+      for (const line of closeSaid()) t += line + `\n\n`;
       if (debt.length) {
         // SUN-FLAT-SCREENS-01: one plain thing each, that you can see or hear.
         t += `When you get back to the common corridor, it's a few degrees colder than you left it. There's nothing wrong with the heating.\n\n`;
@@ -183,27 +155,25 @@ registerScenes({
         if (debt.includes("sela") && !state.romance.sela) t += `Sela is still painting her circles. She does not look up when you pass, and she always has.\n`;
         t += `\nNobody would call it anything, if you asked. You're getting exactly what you're owed.`;
       } else {
-        t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
+        t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody else says a word about it. They're all very polite, and it's a degree or two colder than you remember.`;
       }
       return t;
     },
     get choices() {
-      // 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
-      // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
-      const next = rescueSettled("tomas") ? (rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern") : "act2_tether_sighting";
+      const next = debtNoticeNext();
       const eliasCool = typeof relationshipDebtors === "function" && relationshipDebtors().includes("elias");
       // SUN-PRIVATE-HOURS-01: same two exits on a later return (pinned); the replies are new.
       if (rescueSettled("tomas")) {
         return [
-          { text: "Take the temperature change as data. Move on.", next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
-          { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
+          { text: "Take the temperature change as data. Move on.", flag: { said_door: "data" }, next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
+          { text: "Spend one public hour fixing something with your own hands.", next, flag: { said_door: "door" }, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
         ];
       }
       const meant = privateHourTaken() ? null : debtNoticeMeant();
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
-        { text: "Take the temperature change as data. Move on.", next, reply: [`You note who looks up when you pass and who does not, and keep walking. By the next watch the ship reads the same: a degree cooler, wherever you go.`] },
-        { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, cover off, sleeves pushed back, where anyone can see. Nobody says anything about it.`, { who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }] }
+        { text: "Take the temperature change as data. Move on.", flag: { said_door: "data" }, next, reply: [`You note who looks up when you pass and who does not, and keep walking. By the next watch the ship reads the same: a degree cooler, wherever you go.`] },
+        { text: "Spend one public hour fixing something with your own hands.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, cover off, sleeves pushed back, where anyone can see. Nobody says anything about it.`, { who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }] }
       ];
     }
   },

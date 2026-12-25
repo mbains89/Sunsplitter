@@ -67,7 +67,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const lines = [];
   for (const [place, { who, draws }] of Object.entries(RESCUE_TROUBLES)) for (const [key, ends] of Object.entries(draws)) for (const end of ends) {
     start(place, key, { late: [who] }); state.flags[place + "_end"] = end; const line = troubleEndingLine();
-    if (!line || !buildEndingFooter([], "Still Burning", "lena").includes(line)) errors.push("no ending line for " + key + " " + end); lines.push(line);
+    if (!line || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(line)) errors.push("no ending line for " + key + " " + end); lines.push(line);
     kill(who, "test"); if (troubleEndingLine()) errors.push("an ending line about the dead: " + key + " " + end);
   }
   start("annex", null); if (troubleEndingLine() || troubleLateLine()) errors.push("something remembered in a run that had none");

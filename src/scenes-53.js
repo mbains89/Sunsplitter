@@ -28,7 +28,7 @@ registerScenes({
       else if (isAlive("lena")) t += `"People can't hold their breath while you think about it," says Lena.\n\n`;
       else if (isAlive("jiro")) t += `"The hatch goes up a degree while you think about it," says Jiro. "I'm only telling you the rate."\n\n`;
       if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.`;
-      else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody has stopped talking, so that you can.` : `The alarms go on. There's nobody else to turn them off.`;
+      else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody has stopped talking, so that you can.` : `The alarms go on. There's nobody else to turn them off.`;
       return t;
     },
     choices: [

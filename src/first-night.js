@@ -50,7 +50,7 @@ const NIGHT_CLUES = {
     board: `The key to door six is still in the lock. Somebody turned it to OPEN.`,
     not: { wreck: `Then who opened the door?`, ship: `The ship hasn't got hands. Somebody turned a key.`, crew: `Somebody aboard opened a door. That isn't the same thing.` } },
   // ── while the others are coming back ──
-  bunks: { at: "debt_notice", next: "act2_tether_sighting", shows: "people",
+  bunks: { at: "debt_notice", get next() { return debtNoticeNext(); }, shows: "people",
     see: `You come back by way of the berths. Halfway down the row you put your hand on a rail, and it's warm.`,
     look: "Count the warm ones.",
     reply: [`There are twelve, all in a row, with the heaters on low. You ask the ship why. "An hour before arrival," it says, as if it were reading you a rule.`, `It has been an hour before arrival since the first night.`],

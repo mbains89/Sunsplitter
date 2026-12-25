@@ -58,7 +58,7 @@ Elias keeps one finger on B-four.
     const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
     const opts = [
       {
-        text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.",
+        text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.", flag: { said_elias: "sealant" },
         next: "act3_lethal_elias_sealant",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -66,7 +66,7 @@ Elias keeps one finger on B-four.
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the brace result is the reply; act3_lethal_elias_brace retired.
       {
-        text: "Blow the exterior brace. Stop the pressure front and let the hull pay.",
+        text: "Blow the exterior brace. Stop the pressure front and let the hull pay.", flag: { said_elias: "brace" },
         next: "act3_lethal_mira_board",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
@@ -178,11 +178,14 @@ act3_lethal_elias_end: {
     state.dying.elias = "held the line";
     kill("elias", state.dying.elias);
   },
-  text: `The upstream door seats.
+  // SUN-LATE-ALARMS-01
+  text: `The door shuts, and this time it means it.
 
-The pressure front breaks against B-four and falls away from habitation. Station B-four remains on the breach side. Its suit feed reaches zero before the section is safe to open.
+You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. In the habitation ring somebody is asking whose turn it is to wash up.
 
-The line holds. Security authority remains on the board with no living name beside it.`,
+There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
+
+It was his own rule. You stand there for all eleven.`,
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
     const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01

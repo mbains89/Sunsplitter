@@ -60,7 +60,7 @@ function tugEndingLine(title) {
   else if (f.tug_tree === "bay" && f.breath_answer === "garden") lines.push(`When the racks were spent for air, nobody could find the lemon tree. It turned up in the bay a week later, in its boot. Nobody has asked where it was.`);
   else if (f.tug_tree === "bay") lines.push(`At the end of the first rack there is a lemon tree in a boot. It has fourteen leaves. It will not fruit for years, and somebody has already hung a basket under it.`);
   else if (f.tug_tree === "table") lines.push(`The lemon tree is still on the common table, in its boot. It has fourteen leaves. People count them out loud when they sit down, the way other people say grace.`);
-  else if (f.tug_tree === "bunk") lines.push(`There is a lemon tree in a boot beside your bunk. It has fourteen leaves. You still get up for it in the night, and by now it can probably manage without you.`);
+  else if (f.tug_tree === "bunk") lines.push(`There is a lemon tree in a boot beside your ${f.turn_cost === "room" ? "mattress" : "bunk"}. It has fourteen leaves. You still get up for it in the night, and by now it can probably manage without you.`);
   return lines.join(" ");
 }
 
