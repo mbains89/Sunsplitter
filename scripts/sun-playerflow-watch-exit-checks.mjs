@@ -26,8 +26,7 @@ const HELPERS = `
   const choicesEl = document.getElementById("choices");
   let html = ""; Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: v => { html = String(v); choicesEl.children.length = 0; } });
   const EXIT = "Go back to the watch.";
-  const enabled = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-    (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  const enabled = c => c && choiceIsOpen(c);
   const choicesOf = id => { const sc = scenes[id]; const raw = sc && sc.choices; return ((typeof raw === "function" ? raw.call(sc) : raw) || []).filter(enabled); };
   const exitOf = () => choicesOf("offshift_open").find(c => c.text === EXIT) || null;
   const doorsOf = () => choicesOf("offshift_open").filter(c => c.text !== EXIT);

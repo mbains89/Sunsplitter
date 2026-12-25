@@ -40,18 +40,8 @@ act3_lethal_tomas_end: {
   // scene already wrote the death; render the beat instead of redirecting past it.
     if (state.dead.includes("tomas") && state.deathCause &&
         ["refused the order and paid for it", "went back for the living and did not return"].includes(state.deathCause.tomas)) return;
-    if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
-      return "act3_lethal_elias_order";
-    }
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
-    if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
-      if (!stranded) return "act3_lethal_elias_order";
-    } else if (state.flags.trays_dead) {
-      return "act3_lethal_elias_order";
-    }
+    if (tomasCostPassed()) return "act3_lethal_elias_order";
+    const pureFuture = tomasPaysForVault();
     state.dying.tomas = pureFuture
       ? "refused the order and paid for it"
       : "went back for the living and did not return";

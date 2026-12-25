@@ -118,7 +118,7 @@ For a while there is only the sound of the fans. Then people start to come up to
   turn_over: {
     image: "images/ship_exterior_2.jpg",
     text: () => {
-      const out = turnStillOutbound(), names = out.length > 1 ? `${out.slice(0, -1).join(", ")} and ${out[out.length - 1]}` : out[0], vault = state.flags.vault_sacrifice !== "living";
+      const out = turnStillOutbound(), names = inWords(out), vault = state.flags.vault_sacrifice !== "living";
       let t = `She goes over end for end with the drive shut down, so slowly that it takes a whole watch. The stars slide the wrong way along the glass. People hold on to things, though there's no need to.
 
 When she stops, there is a light in the forward window with no size to it at all. It has been behind you since the day you left. It's bright enough to put the shadow of your hand on the console.

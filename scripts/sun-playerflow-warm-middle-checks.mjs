@@ -61,17 +61,16 @@ assert.deepEqual([out.onePair, out.bothTomas.length, out.quiet, out.dealt], [[],
 assert.deepEqual(out.older, [3, 1, false], "an older save lost a door");
 
 const part = from => run(`
-  let seed = 0; Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const problems = [], met = new Set(), spans = [];
   for (let r = ${from}; r < ${from} + 12; r++) {
-    seed = 4100 + r * 97; beginFreshCampaign({}); let steps = 0, at0 = 0, last = "";
+    Math.random = seededRandom(4100 + r * 97); beginFreshCampaign({}); let steps = 0, at0 = 0, last = "";
     for (; steps < 500 && state.scene !== "ending_check"; steps++) {
       const id = state.scene, at = scenes[id]; met.add(id);
       if (id === "act3_spine_next") { at0 = at0 || steps; if (act3SpineSpent() > SPINE_HOURS && act3SpineOffers().some(c => c.tag !== "private")) problems.push("run " + r + " opens too many doors"); }
       if (id === "faction_split" && at0) { spans.push(steps - at0); at0 = 0; }
       if (id === "intimacy_window" && last === "intimacy_window" && state.flags.evening) problems.push("run " + r + " is sent from door to door");
       if (["intimacy_window", "act3_spine_next", "spine_late"].includes(id)) last = id; // what the reader last chose a door from
-      const open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(c => !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+      const open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(choiceIsOpen);
       if (!open.length) { problems.push("stuck at " + id); break; }
       const warm = open.filter(c => c.tag === "private" || /^(romance_|pursuit_(mira|amara|sela|lena))|_sex$|_rear$/.test(c.next)), stay = open.filter(c => c.text !== SPINE_LEAVE);
       const from = warm.length && Math.random() < .85 ? warm : stay.length ? stay : open;

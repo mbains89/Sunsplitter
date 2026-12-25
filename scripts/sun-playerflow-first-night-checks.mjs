@@ -17,8 +17,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const proto = Object.getPrototypeOf(document.getElementById("title-screen"));
   if (typeof proto.replaceChildren !== "function") proto.replaceChildren = function () { this.children = []; this.textContent = ""; };
   const wrong = [], realRandom = Math.random;
-  const seeded = seed => { let v = seed >>> 0; return () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }; };
-  const start = (seed, opts) => { cancelCinematic(); Math.random = seeded(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
+  const start = (seed, opts) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
   const free = c => !c.effects && !c.requires;
   const flags = c => Object.fromEntries(Object.entries(c.flag || {}).filter(([key]) => !key.startsWith("said_"))); // SUN-SMALL-ANSWERS-01: what was said, and no more
   const night = () => shipMemoryRead().night;
@@ -30,7 +29,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     let run = 0;
     while (run++ < 6) {
       start(player * 100 + run, {});
-      const before = nightList(state.flags.night_known), drawn = nightList(state.flags.night), rnd = seeded(player * 1000 + run);
+      const before = nightList(state.flags.night_known), drawn = nightList(state.flags.night), rnd = seededRandom(player * 1000 + run);
       if (drawn.some(id => before.includes(id))) wrong.push("gives a found one again");
       document.getElementById("ending-title").textContent = "";
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {

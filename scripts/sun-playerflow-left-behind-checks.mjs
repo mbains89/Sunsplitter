@@ -48,7 +48,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const HOLD = { tomas: ["act2_tether_sighting", "left_tomas"], jiro: ["act3_reckoning_heading", "left_jiro"], vess: ["vess_signal", "left_vess"] };
   const r = { ends: {}, runs: 0, left: 0 };
   for (const [s, set] of [["tomas"], ["jiro"], ["vess"], ["tomas", "jiro"], ["tomas", "jiro", "vess"]].entries()) for (let seed = 1; seed <= 24; seed++) {
-    let v = (seed * 7919 + s * 104729) >>> 0; const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom((seed * 7919 + s * 104729) >>> 0);
     cancelCinematic(); localStorage.clear(); resetRunState(); Math.random = rnd; document.getElementById("ending-title").textContent = ""; show("wake"); r.runs++; const once = {};
     for (let i = 0; i < 600 && !document.getElementById("ending-title").textContent; i++) {
       const open = list().filter(c => meetsRequirements(c.requires || {}) && canAffordEffects(c.effects || {})), t = text();

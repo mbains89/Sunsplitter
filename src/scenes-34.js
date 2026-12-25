@@ -114,12 +114,6 @@ registerScenes({
     },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
-      const joinNames = (keys) => {
-        const names = keys.map(k => crew[k] ? crew[k].first : k);
-        if (names.length < 2) return names[0] || "";
-        if (names.length === 2) return names[0] + " and " + names[1];
-        return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
-      };
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
@@ -127,7 +121,7 @@ registerScenes({
         for (const line of heard) r += line + `\n\n`;
         const still = debt.filter(k => !["tomas", "jiro", "vess"].includes(k) && !(k === "amara" && hasMark("amara", "privacy_left")));
         r += still.length
-          ? `The common corridor is no warmer than the last time you came back to it. ${joinNames(still)} ${still.length === 1 ? "gives" : "give"} you the work and nothing extra.`
+          ? `The common corridor is no warmer than the last time you came back to it. ${whatRemainsJoinNames(still)} ${still.length === 1 ? "gives" : "give"} you the work and nothing extra.`
           : heard.length ? `Nobody else in the common corridor makes a speech about it.` : `Nobody in the common corridor makes a speech about it.`;
         return r;
       }

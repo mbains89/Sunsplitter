@@ -41,8 +41,7 @@ function leftStandingLine() {
   const where = { tomas: "Tomas on the annex", jiro: "Jiro in the blister", vess: "Vess on her ship" };
   const names = Object.keys(where).filter(leftBehind).map(who => where[who]);
   if (!names.length) return "";
-  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-  return `You left ${list}. Nobody brings it up. They only watch you a little longer than they used to, whenever there is a door to be shut.`;
+  return `You left ${inWords(names)}. Nobody brings it up. They only watch you a little longer than they used to, whenever there is a door to be shut.`;
 }
 
 // What Remains. Text only.

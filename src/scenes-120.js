@@ -105,7 +105,7 @@ const ROOMS_DRAWN = 5, ROOMS_STOPS = 3;
 const roomText = value => typeof value === "function" ? value() : value;
 const roomsListed = flag => String(state.flags[flag] || "").split("-").filter(key => ROOMS[key]);
 const roomsJoined = keys => ROOM_KEYS.filter(key => keys.includes(key)).join("-"); // written order, so that a list has one spelling
-const roomsNamed = keys => { const names = keys.map(key => ROOMS[key].name); return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`; };
+const roomsNamed = keys => inWords(keys.map(key => ROOMS[key].name));
 
 // Drawn with the event order. The two that last run lacked are never missing twice.
 function drawRooms() {

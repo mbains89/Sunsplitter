@@ -13,7 +13,7 @@ const PURSUIT_LABELS = {
 function eveningText() {
   const doors = [...EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first), ...(eveningWalkIn() ? ["the hydroponics bay"] : [])];
   if (!doors.length) return `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
-  const names = doors.length > 1 ? `${doors.slice(0, -1).join(", ")} and ${doors.at(-1)}` : doors[0];
+  const names = inWords(doors);
   // SUN-ONE-EVENING-02: back from a door that was closed tonight, the hour is still there. The evening is not begun again.
   const turned = state.flags.evening_with, no = [...EVENING_WHO.filter(who => hasMark(who, "declined")), ...(hasMark("amara", "interrupted") ? ["amara_tomas"] : [])];
   if (no.includes(turned)) {
@@ -174,7 +174,7 @@ registerScenes({
       const spent = ["mira", "amara", "sela", "lena"].filter(who => state.romance[who] || hasMark(who, "held_only") || hasMark(who, "declined")).length +
         (state.romance.amara_tomas || hasMark("amara", "interrupted") ? 1 : 0);
       if (spent && avail.length) {
-        const names = avail.length > 1 ? `${avail.slice(0, -1).join(", ")} and ${avail.at(-1)}` : avail[0];
+        const names = inWords(avail);
         return spent === 1
           ? `There is still some of the night left. Two people pass you in the corridor, and neither of them asks where you have been.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
           : spent === 2 ? `By now the corridor goes quiet a little before you come round the bend.\n\nThere ${avail.length > 1 ? "are doors" : "is one door"} that would still open: ${names}.`
@@ -187,7 +187,7 @@ registerScenes({
         future: ` The corridors are cold now, and people sit closer together than they used to.`
       }[state.flags.vault_sacrifice] || ``}\n\n`;
       if (avail.length) {
-        const names = avail.length > 1 ? `${avail.slice(0, -1).join(", ")} and ${avail.at(-1)}` : avail[0];
+        const names = inWords(avail);
         t += avail.length > 1
           ? `${names} would each still open a door to you, and there's time for more than one of them.\n\n`
           : `${names} would still open a door to you.\n\n`;
