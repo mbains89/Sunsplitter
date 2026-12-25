@@ -79,6 +79,8 @@ export function newRunChecks(runtime) {
         const drawn = flags[place + "_trouble"];
         if (Object.keys(draws).includes(drawn) && drawn !== flags[place + "_was"]) { delete flags[place + "_trouble"]; delete flags[place + "_was"]; }
       }
+      const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
+      if (livesDraws().includes(flags.lives_draw) && !early.some(key => String(flags.lives_was || "").split("-").includes(key))) { delete flags.lives_draw; delete flags.lives_was; }
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));

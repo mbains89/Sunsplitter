@@ -7,7 +7,8 @@
 //   4. nobody dead is named as present on any of these screens;
 //   5. the later scenes, the endings and What Remains remember it, and a run where it never happened reads as before;
 //   6. in whole random runs a moment never repeats, never leaves its bookmark behind, never costs the player a stop
-//      on the course map or a rescue (SUN-PACKS-ROUTE-01) and never blocks an ending.
+//      on the course map or a rescue (SUN-PACKS-ROUTE-01) and never blocks an ending;
+//   7. SUN-CREW-LIVES-02: a run draws its own stories, other ones than last run where it can, and plays no others.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,7 +46,41 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     ring2: [{ flags: { crisis: "vent" }, dead: { amara: "vented with the lower ring", sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "arc_future_2", "refuse_ring"],
     line: [{ promises: { lena: "broken" }, flags: { prom_line_other: "jiro" }, dead: { jiro: "test" }, adrift: ["vess"] }, "vess_signal", "refuse_line"],
     door: [{ flags: { lamp: "left" }, dead: { elias: "held the line" } }, "faction_split", "refuse_door", "act3_crisis_declare"],
-    names: [{ crisisPath: "breath" }, "faction_split", "names_up", "spine_late"]
+    names: [{ crisisPath: "breath" }, "faction_split", "names_up", "spine_late"],
+    // SUN-CREW-LIVES-02
+    ...Object.fromEntries(["kept", "shared", "pulled"].flatMap(poppies => [
+      ["poppiesLeft " + poppies, [{ flags: { poppies }, dead: { amara: "vented with the lower ring" }, adrift: ["tomas", "jiro", "vess"] }, "vault_sacrifice", "poppies_left"]],
+      ["poppiesTomas " + poppies, [{ flags: { poppies, course: "annex", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["jiro", "vess"] }, "course_open", "poppies_spent"]],
+      ["poppiesJiro " + poppies, [{ flags: { poppies, course: "blister", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["tomas", "vess"] }, "course_open", "poppies_spent"]]])),
+    poppies: [{ flags: { lives_draw: "poppies-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "poppies"],
+    sunlamp: [{ flags: { lives_draw: "sunlamp-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "sunlamp"],
+    ...Object.fromEntries(["secret", "told", "stopped"].flatMap(sunlamp => [
+      ["sunlampEmpty " + sunlamp, [{ flags: { sunlamp }, dead: { sela: "vented at twenty" }, adrift: ["tomas", "jiro", "vess"] }, "vault_sacrifice", "sunlamp_empty"]],
+      ["sunlampLate " + sunlamp, [{ flags: { sunlamp, course: "annex", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["jiro", "vess"] }, "course_open", "sunlamp_late"]]])),
+    ...Object.fromEntries([{}, { manifest_exposed: true }, { manifest_lie: true }].map((f, i) => ["eaten " + i, [{ flags: { lives_draw: "poppies-eaten-half", ...f }, adrift: ["vess"] }, "act3_vault_face", "eaten"]])),
+    ...Object.fromEntries(["read", "owed", "torn"].map(eaten => ["eatenRow " + eaten, [{ flags: { eaten } }, "offshift_open", "eaten_row"]])),
+    rounds: [{ flags: { lives_draw: "poppies-rounds-half", call_now: "mira" } }, "act3_lethal_mira_board", "rounds"],
+    ...Object.fromEntries(["half", "bed", "asked"].map(rounds => ["roundsAlone " + rounds, [{ flags: { rounds }, dead: { elias: "held the line" } }, "offshift_open", "rounds_alone"]])),
+    halfSecond: [{ flags: { lives_draw: "poppies-eaten-half", eaten: "read" }, adrift: ["vess"] }, "vess_signal", "half_second"],
+    ...Object.fromEntries(["signed", "told", "one"].map(half => ["halfAfter " + half, [{ flags: { half } }, "offshift_open", "half_after"]])),
+    // SUN-CREW-LIVES-03
+    plate: [{ flags: { lives_draw: "plate-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "plate"],
+    dose: [{ flags: { lives_draw: "dose-eaten-half" }, adrift: ["tomas", "jiro", "vess"] }, "time_pass", "dose"],
+    ...Object.fromEntries(["ordered", "asked", "let"].flatMap(plate => [
+      ["plateLeft " + plate, [{ flags: { plate }, dead: { amara: "vented with the lower ring" }, adrift: ["tomas", "jiro", "vess"] }, "vault_sacrifice", "plate_left"]],
+      ["plateLate " + plate, [{ flags: { plate, course: "annex", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["jiro", "vess"] }, "course_open", "plate_late"]]])),
+    ...Object.fromEntries(["asked", "slept", "nights"].flatMap(dose => [
+      ["doseLate " + dose, [{ flags: { dose, course: "annex", course_marks: "tender-relay-lighter-barge", course_leg: "first" }, adrift: ["jiro", "vess"] }, "course_open", "dose_late"]],
+      ["doseLeft " + dose, [{ flags: { dose, dose_end: "bed" }, dead: { lena: "test" } }, "offshift_open", "dose_left"]]])),
+    noise: [{ flags: { lives_draw: "poppies-half-noise", call_now: "mira" } }, "act3_lethal_mira_board", "noise"],
+    bearing: [{ flags: { lives_draw: "poppies-half-bearing", half: "one" }, adrift: ["vess"] }, "act3_vault_face", "bearing"],
+    request: [{ flags: { lives_draw: "poppies-half-request", call_now: "mira" } }, "act3_lethal_mira_board", "request"],
+    spare: [{ flags: { lives_draw: "poppies-bearing-request", poppies: "kept", poppies_end: "dry", crisis: "vent" }, dead: { sela: "vented at twenty", amara: "vented with the lower ring" }, adrift: ["vess"] }, "vess_signal", "half_second"],
+    ...Object.fromEntries(["back", "taps", "told"].flatMap(noise => [["noiseLate " + noise, [{ flags: { noise } }, "offshift_open", "noise_late"]], ["noiseLeft " + noise, [{ flags: { noise }, dead: { mira: "finished the repair" } }, "offshift_open", "noise_left"]]])),
+    ...Object.fromEntries(["told", "marked", "kept"].flatMap(bearing => [["bearingLate " + bearing, [{ flags: { bearing } }, "offshift_open", "bearing_late"]], ["bearingLeft " + bearing, [{ flags: { bearing }, dead: { jiro: "test" } }, "offshift_open", "bearing_left"]]])),
+    ...Object.fromEntries(["signed", "waved", "denied"].flatMap(request => [["requestLate " + request, [{ flags: { request } }, "offshift_open", "request_late"]], ["requestLeft " + request, [{ flags: { request }, dead: { vess: "test" } }, "offshift_open", "request_left"]]])),
+    halfJiro: [{ flags: { half: "told" }, dead: { mira: "finished the repair" } }, "offshift_open", "half_left"],
+    halfMira: [{ flags: { half: "signed" }, dead: { jiro: "test" } }, "offshift_open", "half_left"]
   };
   const r = { due: {}, off: {}, ways: 0, redirects: {} };
   for (const [name, [o, to, beat, landing = to]] of Object.entries(cases)) {
@@ -99,13 +134,37 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.most = later({ lamp: "left", refusal: "ring", refusal_end: "mine", names_up: "ours" })[0].split("\\n\\n").length;
   r.remains = later({ lamp: "apart", packs: "stood", refusal: "ring", refusal_end: "apart", names_up: "helped" })[1];
 
+  // SUN-CREW-LIVES-02: each story, however it was answered, with everybody and with anybody gone.
+  r.stories = [];
+  const answers = { poppies: ["kept", "shared", "pulled"], poppies_end: ["hers", "spent", "sat", "helped", "dry", "talked", undefined], sunlamp: ["secret", "told", "stopped"], sunlamp_end: ["mine", "came", "drift", "learned", "watched", "torch", "set", "dark", "stood", "off", "turns", undefined],
+    eaten: ["read", "owed", "torn"], eaten_row: ["crossed", "added", "food", undefined], rounds: ["half", "bed", "asked"], rounds_end: ["gap", "own", "hers", undefined], half: ["signed", "told", "one"], half_end: ["slept", "woke", "logged", "mended", "third", "set", "knew", "signed", "sat", undefined],
+    plate: ["ordered", "asked", "let"], plate_end: ["eaten", "said", "standing", "paid", "kept", "closed", undefined], dose: ["asked", "slept", "nights"], dose_end: ["bed", "worked", "chair", undefined], dose_left: ["took", "sat", "kept", undefined],
+    noise: ["back", "taps", "told"], noise_end: ["gave", "fair", "swap", "whole", "drive", "shut", undefined], bearing: ["told", "marked", "kept"], bearing_end: ["named", "error", "taught", "last", "carried", "lifted", undefined],
+    request: ["signed", "waved", "denied"], request_end: ["started", "quiet", "joined", "closed", "open", "hand", undefined] };
+  for (const [first, second] of [["poppies", "poppies_end"], ["sunlamp", "sunlamp_end"], ["eaten", "eaten_row"], ["rounds", "rounds_end"], ["half", "half_end"], ["plate", "plate_end"], ["dose", "dose_end"], ["dose", "dose_left"], ["noise", "noise_end"], ["bearing", "bearing_end"], ["request", "request_end"]])
+    for (const a of answers[first]) for (const b of answers[second]) for (const dead of [[], ...ALL.map(w => [w])]) {
+      const [line, remains] = later(Object.fromEntries([[first, a], [second, b]].filter(x => x[1])), Object.fromEntries(dead.map(w => [w, "test"])));
+      if (/undefined/.test(line + remains)) errors.push([first, a, b, dead] + ": broken line"); r.stories.push([[first, a, b || "", ...dead].join(), line]);
+    }
+  r.never2 = later({ lives_draw: "poppies-eaten-half" })[0]; r.mostStories = later({ poppies: "kept", poppies_end: "sat", eaten: "read", eaten_row: "added", rounds: "half", lamp: "left" })[0].split("\\n\\n").length;
+  // Mira is not on offer while she and Jiro are looking into it, and is again when he is gone.
+  r.mira = [[{}, {}], [{ half: "told" }, {}], [{ half: "told" }, { jiro: "test" }], [{ half: "one" }, {}]].map(([flags, dead]) => { start({ flags, dead }); return romanceOpen("mira"); });
+  r.pair = [[{}, {}, "sela"], [{}, {}, "vess"], [{ request: "denied" }, {}, "sela"], [{ request: "signed" }, {}, "vess"], [{ request: "signed" }, { vess: "test" }, "sela"]].map(([flags, dead, who]) => { start({ flags, dead }); return romanceOpen(who); });
+  start({ flags: { lives_draw: "poppies-eaten-half" }, romance: "mira" }); r.miraTaken = show("vess_signal") === "half_second";
+  // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
+  // Sixty spellings: 300 draws missed one about one time in three, 1500 never should.
+  const shown = {}; for (let n = 0; n < 1500; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
+    if (!livesDraws().includes(now)) errors.push("unknown draw " + now);
+    for (const [kind, { take, of }] of Object.entries(LIVES_STORIES)) { const mine = of.filter(k => now.split("-").includes(k)), again = mine.filter(k => was.split("-").includes(k)); if (mine.length !== take || again.length > Math.max(0, 2 * take - of.length)) errors.push(kind + " draw " + now + " after " + was); } }
+  r.draws = [Object.keys(shown).length, livesDraws().length];
+
   // Whole runs, choosing at random.
   const seen = {}; let runs = 0;
   for (let run = 0; run < 150; run++) {
     let s = 41 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
-      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
+      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request" }[state.scene.split("_")[0]]; if (story && !livesHas(story)) errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
       const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
@@ -136,8 +195,13 @@ for (const [key, line] of Object.entries(out.lines)) {
   if (!gone.length || key.split(",").length === 2 && !["lena", "elias"].includes(gone[0])) assert.ok(line, `${key} is forgotten`);
 }
 assert.deepEqual(out.cups, [true, false, false], "three cups only while Lena and Elias are together");
-assert.equal(out.most, 2, "an ending carries at most two of these lines");
+assert.equal(out.most, 3); assert.equal(out.mostStories, 3, "an ending carries at most three of these lines");
+// SUN-CREW-LIVES-02
+const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
+for (const [key, line] of out.stories) for (const who of key.split(",").slice(3)) assert.doesNotMatch(line, new RegExp(`${NAMES[who]} (and|still|sleeps|has|says|puts|presses|sits|sings|keeps|carries|does|talks|counts|writes|is|goes|waits|leaves|looks|won't)`), `${key}: ${line}`);
+assert.ok(out.stories.filter(([key]) => key.split(",").length === 3 && key.split(",")[2]).filter(([, line]) => line).length >= 40, "the stories are forgotten in the endings");
+assert.equal(out.never2, ""); assert.deepEqual(out.mira, [true, false, true, true]); assert.equal(out.miraTaken, false); assert.deepEqual(out.pair, [true, true, false, false, true], "Sela and Vess are not on offer while they are together"); assert.equal(out.draws[0], out.draws[1], "a draw that never comes up");
 for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
 assert.equal(out.runs, 150);
-for (const beat of ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up"]) assert.ok(out.seen[beat], `${beat} never plays in 150 random runs`);
+for (const beat of ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"]) assert.ok(out.seen[beat], `${beat} never plays in 150 random runs`);
 console.log(`PASS sun-playerflow-crew-lives (${out.ways} answers, 150 runs: ${Object.entries(out.seen).map(([k, v]) => `${k} ${v}`).join(", ")})`);

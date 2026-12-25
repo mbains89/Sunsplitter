@@ -79,14 +79,14 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // Whole runs, choosing at random, half of them leaning toward the branches.
   const seen = {}; let runs = 0;
-  for (let run = 0; run < 160; run++) {
+  for (let run = 0; run < 240; run++) {
     let s = 67 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LATER_SCENES[state.scene]) mine.push(state.scene);
       const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; }
-      const lean = run % 2 && open.filter(c => (c.flag || {}).signal === "chase" || c.next === "dawn_hatch" || /^left_/.test(c.next)); const from = lean && lean.length ? lean : open; clear(); makeChoice(from[Math.floor(Math.random() * from.length)]);
+      const lean = run % 2 && open.filter(c => (c.flag || {}).signal === "chase" || ["dawn_hatch", "dawn_box"].includes(c.next) || (c.flag || {}).dawn_box === "kept" || /^left_/.test(c.next)); const from = lean && lean.length ? lean : open; clear(); makeChoice(from[Math.floor(Math.random() * from.length)]);
     }
     if (state.scene === "ending_check") runs++; if (new Set(mine).size !== mine.length) errors.push("run " + run + " repeats: " + mine);
     if (mine.filter(x => x.startsWith("tug")).length > 1 || mine.filter(x => x.startsWith("dawn")).length > 1) errors.push("run " + run + " was owed too much: " + mine);
@@ -97,12 +97,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`, 100_000));
 
 assert.deepEqual(out.errors, []);
-assert.equal(out.runs, 160, "every random run ends");
+assert.equal(out.runs, 240, "every random run ends");
 assert.equal(out.none, "", "a run without the branches reads as before");
 assert.deepEqual(out.wire, [true, false, false]); assert.deepEqual(out.tanks, [true, false]);
 assert.match(out.sheet, /Tomas, Jiro and Vess\. The boxes for NO/);
 const values = Object.fromEntries(Object.entries(out.flags).map(([k, v]) => [k, new Set(v).size]));
 assert.deepEqual(values, { tug_end: 12, dawn_late: 12, left_sign: 3, left_crate: 3, left_heading: 6, left_fact: 3, file_late: 15 });
 assert.equal(new Set(Object.values(out.lines)).size, 54, "every answer has a line of its own");
-for (const scene of ["tug_row", "tug_radio", "tug_trunks", "tug_tape", "dawn_slips", "dawn_leave", "left_sign", "left_crate", "left_heading", "left_fact"]) assert.ok(out.seen[scene], `${scene} is never reached in 160 runs`);
-console.log(`PASS sun-playerflow-branches-later (${out.ways} answers; in 160 runs ${JSON.stringify(out.seen)})`);
+for (const scene of ["tug_row", "tug_radio", "tug_trunks", "tug_tape", "dawn_slips", "dawn_leave", "left_sign", "left_crate", "left_heading", "left_fact"]) assert.ok(out.seen[scene], `${scene} is never reached in 240 runs`);
+console.log(`PASS sun-playerflow-branches-later (${out.ways} answers; in 240 runs ${JSON.stringify(out.seen)})`);
