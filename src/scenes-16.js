@@ -249,7 +249,10 @@ registerScenes({
   // IMAGE: REUSE, one of SPINE_PLATES (people-free)
   spine_late: {
     get image() { return spinePlate(); },
-    onEnter: () => { if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split"; },
+    onEnter: () => {
+      delete state.flags.evening_with;
+      if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
+    },
     text: () => {
       if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
@@ -268,6 +271,7 @@ registerScenes({
   act3_spine_next: {
     get image() { return spinePlate(); },
     onEnter: () => {
+      delete state.flags.evening_with; // SUN-ONE-EVENING-02: back in the corridor, that evening is over
       // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
       if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";
       // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.

@@ -20,7 +20,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_sound_v1";
-const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay", "galley", "duct", "counter"];
+const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay", "galley", "duct", "counter", "baths", "cinema"];
 const PASTS = ["bench", "yard", "boat", "coat"];
 const PARTNERS = ["lena", "mira", "amara", "amara_tomas", "sela", "vess"];
 
@@ -76,6 +76,8 @@ function tableChecks(errors, summary) {
       if (soundPlanForScreen("game", id).music) out.push(id + " with Lena dead");
       state.dead = []; delete state.flags[flag];
     }
+    const film = soundPlanForScreen("game", "cinema_evening");
+    if (film.bed !== "cinema" || film.music !== "far" || film.tint !== "speaker") out.push("the film has lost its music");
     if (soundPlanForScreen("game", "cards_table").music !== "company") out.push("no company tune at a full table");
     state.dead = ["lena", "elias", "mira", "tomas", "amara", "jiro"];
     if (soundPlanForScreen("game", "cards_table").music) out.push("the company tune with two people left");
@@ -266,7 +268,7 @@ async function levelChecks(browser, base, errors, summary) {
   await first.goto(base);
   const touches = await first.evaluate(() => shipSound.touches);
   const plans = [...BEDS.map(bed => [bed, { bed }, 12]), ["worn", { bed: "corridor", worn: true }, 12],
-    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20],
+    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20], ["film", { bed: "", music: "far", tint: "speaker" }, 20],
     ...PARTNERS.map(tint => [`close ${tint}`, { bed: "", music: "close", tint }, 20]), ...PASTS.map(tint => [`past ${tint}`, { bed: "", music: "past", tint }, 20]), ["loss", { bed: "" }, 16], ...touches.map(touch => [`(${touch})`, { bed: "", touch }, 8])];
   const lines = [];
   await Promise.all([0, 1, 2].map(async lane => {
