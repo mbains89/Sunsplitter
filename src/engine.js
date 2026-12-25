@@ -1048,7 +1048,7 @@ function syncTextPaceControls() {
   const chip = document.getElementById("text-pace-chip");
   if (chip) {
     chip.textContent = paced
-      ? "Paced · tap for each paragraph"
+      ? "Paced · tap for each new paragraph"
       : "Instant · the whole scene at once";
   }
 }
@@ -1253,18 +1253,34 @@ function clearSceneReveal() {
   if (choicesEl) choicesEl.classList.remove("reveal-fade");
 }
 
+// SUN-READ-BEFORE-01 (src/read-before.js): a tap shows the next paragraph, and goes on through the ones after it that
+// this browser has shown before, up to the next one that is new. A screen that starts on something read before opens
+// on everything up to its first new paragraph, and that one as well. from: how many show already, counting the next.
+function sceneRevealThrough(blocks, from) {
+  const known = block => typeof hasReadBefore === "function" && hasReadBefore(block.textContent);
+  let shown = from;
+  while (shown < blocks.length && (known(blocks[shown]) || blocks.slice(0, shown).every(known))) shown++;
+  return shown;
+}
+function noteBlocksRead(blocks) {
+  if (blocks.length && typeof noteRead === "function") noteRead(blocks.map(block => block.textContent));
+}
+
 function beginSceneReveal(opts) {
   opts = opts || {};
   clearSceneReveal();
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
-  if (rerender || readTextPace() !== "paced") return false;
-  const blocks = sceneRevealBlocks();
-  if (blocks.length < 2 || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) return false;
+  const blocks = rerender ? [] : sceneRevealBlocks();
+  const shown = sceneRevealThrough(blocks, 1);
+  if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+    noteBlocksRead(blocks);
+    return false;
+  }
   blocks.forEach((p, index) => {
     p.classList.remove("reveal-fade");
-    if (index > 0) p.classList.add("reveal-hidden");
+    if (index >= shown) p.classList.add("reveal-hidden");
   });
-  sceneReveal = { blocks, shown: 1 };
+  sceneReveal = { blocks, shown };
   setSceneRevealChrome(true);
   return true;
 }
@@ -1366,8 +1382,9 @@ function advanceSceneReveal(source) {
   if (!reveal) return false;
   const block = reveal.blocks[reveal.shown];
   if (block) {
-    showRevealBlock(block);
-    reveal.shown += 1;
+    const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
+    reveal.blocks.slice(reveal.shown, shown).forEach(showRevealBlock);
+    reveal.shown = shown;
   }
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
@@ -1386,6 +1403,7 @@ function finishSceneReveal(source) {
   if (!reveal) return false;
   reveal.blocks.slice(reveal.shown).forEach(showRevealBlock);
   reveal.shown = reveal.blocks.length;
+  noteBlocksRead(reveal.blocks);
   const active = document.activeElement;
   const controls = document.getElementById("reveal-controls");
   const focusWasOnControls = !!(active && controls && typeof controls.contains === "function" && controls.contains(active));
