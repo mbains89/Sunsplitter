@@ -105,20 +105,21 @@ You count them. It doesn't take long. There ${n === 1 ? "is" : "are"} ${["none",
 
   seal_or_food: () => {
     const f = state.flags;
-    let t = `There's one drum of feedstock left. It's in the middle of the table, and it has a dent in it.
-
-If it goes through one machine, it comes out as a patch, and the patch would hold the Deck 4 seal for months. If it goes through the other, it comes out as paste, and everybody eats for another ten days. The seal is letting go a hair at a time. It hasn't said when it'll stop doing that.`;
-    if (isAlive("elias")) t += `\n\n"Patch," says Elias. "The board says that seal's fine. I put my hand on it. It isn't. If it goes, you shut the door upstream, once, and nobody goes in until the gauge stops moving. I'd rather it didn't go."`;
-    if (isAlive("amara")) t += `\n\n"Paste," says Amara.${{
-      full: ` "I've trays down there coming up lovely, and you can't eat lovely. Give me the ten days, love."`,
-      minimal: ` "You left me the one row, love. I've counted the beans on it. There are nineteen beans."`,
-      rebuild: ` "It's growing. It's growing at the speed that things grow. I've had words with it."`
-    }[f.hydro] || ` "I never met anybody who patched a hull on an empty stomach."`}`;
-    t += `\n\nThey're both right. That's what's so annoying about it. ${{
-      seize: `The food that you had Elias take has been counted in already, and nobody looks at anybody while it's read out. `,
+    const elias = isAlive("elias"), amara = isAlive("amara");
+    let t = ``;
+    if (elias && !amara) t += `Elias comes to see you about the last drum of feedstock. "It's ten days of paste, or it's a patch," he says. "A patch would hold for months. The board says that the Deck 4 seal's fine. I sleep next to it. It isn't."\n\n`;
+    if (elias && amara) t += `Elias comes to see you. It's about Amara. "She isn't eating," he says. "She says she ate earlier. I've checked. She gives it to ${isAlive("sela") ? "Sela" : "whoever's nearest"}." He puts a hand on the last drum of feedstock. "That's ten days of paste. Make it into paste."\n\n`;
+    if (amara) t += `${elias ? `An hour later it's Amara, and it's about Elias.` : `Amara comes to see you about the last drum of feedstock.`} "${elias ? `He's sleeping up against the Deck 4 door, love. The board says that seal's fine, and he says it isn't. If it goes, he'll hear it, and he'll shut the next door. I went and looked. The next door's on our side of him.` : `The board says the Deck 4 seal's fine, love, and it isn't.`} That drum would make a patch, and a patch would hold for months." ${{
+      full: `You ask her about the food. "The trays are coming up lovely," she says.`,
+      minimal: `You ask her about the food. "I've nineteen beans, love," she says. "We'll be grand."`,
+      rebuild: `You ask her about the food. "It's growing," she says. "I've had words with it."`
+    }[f.hydro] || `You ask her when she last ate. "Earlier," she says.`}\n\n`;
+    if (!elias && !amara) t += `There's one drum of feedstock left. It would make a patch, and that would hold the Deck 4 seal for months. Or it would make paste, and that's another ten days of food.\n\n`;
+    t += `${{
+      seize: `The food that you had Elias take has been counted in already. `,
       ignore: `Nobody mentions what's in other people's drawers. `,
-      vote: `Somebody puts a hand up, out of habit. This one isn't going to a vote. `
-    }[f.stores] || ``}Whatever you do with the drum, it stays done. People get over things. The ship doesn't.`;
+      vote: `This one isn't going to a vote. `
+    }[f.stores] || ``}There's only the one drum. ${elias && amara ? `Neither of them has said a word about themselves.` : `Whatever you do with it, it stays done.`}`;
     return t;
   },
 
@@ -425,7 +426,6 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
   // SUN-SECOND-TELLING-02: the same offer, on a form.
   vess_offer: () => {
     const f = state.flags;
-    const list = keys => { const n = keys.map(k => crew[k].first || k); return n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")}, and ${n.at(-1)}`; };
     let t = `Vess has filled in a form. She holds it out to you in the observation blister, at the full length of her arm, and looks out of the window while you read it. REQUEST, it says, and after that, in block capitals, ONE (1) ATTEMPT. There are three lines under REASON. All three have been crossed out.
 
 She has got out of the suit, and into a clean underlayer, and her hair is still wet.${{
@@ -437,10 +437,10 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
-    if (lost.length) t += `\n\n"And I saw who isn't here. ${list(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
+    if (lost.length) t += `\n\n"And I saw who isn't here. ${whatRemainsJoinNames(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
     const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
     t += warm.length
-      ? `\n\n"I know about ${list(warm)}," she says. "I could pick that channel up from outside the ship. You ought to have it looked at. I'm not asking you to hang up on anybody. I'm asking whether there's another line."`
+      ? `\n\n"I know about ${whatRemainsJoinNames(warm)}," she says. "I could pick that channel up from outside the ship. You ought to have it looked at. I'm not asking you to hang up on anybody. I'm asking whether there's another line."`
       : `\n\n"I talked for eleven months, and then somebody answered," she says. "It might only be that. I want you to know that it might only be that. I've checked, and I don't think it is."`;
     return t + `\n\nShe goes to put her hands in her pockets, and finds that she hasn't got any. She waits.`;
   },
@@ -598,7 +598,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or we stay in," says Mira. "The frames liked it last time. I have the graph."`
       : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I'd like it to stop."`;
-    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I use it to take the weight off the aft frames. They won't thank you. They're frames."`;
+    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I use it to take the weight off the aft frames. I've been listening to them all week."`;
     return t;
   },
 
@@ -755,9 +755,9 @@ There are three ways to shut it. The last of the good sealant would do it, from 
 
 Two pumps in the drive loop have started to push against each other, and the heat has nowhere to go. There's a switch between them. The board says that it's OPEN, and it isn't.${{
       loop: ` You gave Mira the tank for this loop, once. It bought her three weeks, and she used every day of them.`,
-      medical: ` The tank that would have cooled it went to Lena's sterile field.`,
+      medical: ` The tank that would have cooled it went on Mira's arm. She has ten fingers.`,
       split: ` Half a tank would have lasted until about now. It lasted until yesterday.`
-    }[f.coolant] || (f.coolant ? `` : ` There was never a tank to spare for it.`)}
+    }[f.coolant] || (f.coolant ? `` : ` There was never a tank to spare for it. There's only the reserve.`)}
 
 "It has welded," says Mira. She's following the trace with one finger, like a line in a book. "${{
       burn: "The capacitors would have kicked it open, and we burned the capacitors. ",
@@ -859,7 +859,7 @@ She looks at the racks where people are meant to lie down and get better. There'
       his: `"It's the regulation color," he says. He has put the tin down a good way behind him.`,
       both: `"It's the regulation color," he says. He has put the tin down a good way behind him.`
     }[f.stripe_end] || `"It starts with a circle," he says. "Then somebody's told off for walking on the wrong side of it. I've seen that ship."`}\n\n`;
-    return t + (nearlyAlone() ? paintAloneLine() : `There are a few other people standing about who say that they were just passing. They all want to know.`);
+    return t + (nearlyAlone() ? paintAloneLine() : visibleLivingCrewCount() <= 4 ? `Nobody else has come. It's up to the ones who are here.` : `There are a few other people standing about who say that they were just passing. They all want to know.`);
   },
 
   tomas_break: () => {
@@ -960,17 +960,17 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     const near = closeSupper(); // SUN-SECOND-READING-01
     let t = near ? `You hear them from the corridor. There are two kettles going, because one was never enough, and everybody's talking at once.\n\nYou stand outside for a minute with your hand on the hatch. It sounds like one supper.${voicesFor("future").length && voicesFor("living").length ? ` If you listen for longer, it's two.` : ``}\n\n` : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
     t += fileFactionLine();
-    if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
+    if (roomFixed("kitchen") && smallStores()) t += `One loaf has come up from the big kitchen. Everybody has worked out for themselves what a slice of it comes to, and nobody has said.\n\n`; // SUN-THIRD-READING-01
+    else if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
     if (near) { /* they're still at it */ }
     else if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
     else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;
     t += livesCupLine(); // SUN-EMPTY-PLACE-01
     t += bareSupperLine();
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
-    const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
     const future = seated("future"), living = seated("living");
-    if (future.length) t += `At the one by the hatch you've got ${listed(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
-    if (living.length) t += `At the one by the sink you've got ${listed(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
+    if (future.length) t += `At the one by the hatch you've got ${inWords(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
+    if (living.length) t += `At the one by the sink you've got ${inWords(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
     if (!near && !future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
     if (!future.length && !living.length) t += `No one stops at either for longer than it takes to fill a cup. There's hardly any talk at all.\n\n`;
     if (isAlive("mira") && !near) t += `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`;
@@ -1106,7 +1106,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (!isAlive("sela")) return `The yellow circles are still on the bulkhead. One of them was never finished. When people wipe the wall down, they go round it.`;
     const f = state.flags;
     let t = `You find Sela on her knees at the bulkhead, with a length of string and a stub of pigment. She doesn't stop for you.\n\nThis circle is smaller than the last one, and the edge is very clean.\n\n`;
-    t += `"The panels still make a sunrise for us, every day, at the hour it was at home," she says. "It is kind of them. It is not true. This is a measurement. The ship keeps losing it, and I keep putting it back."\n\nShe moves the lamp and waits until you've looked.\n\n`;
+    t += `"${f.power === "cut" ? `The panels made a sunrise for us, every day, at the hour it was at home," she says. "It was not true. I turned it off, and I still wake up for it.` : `The panels still make a sunrise for us, every day, at the hour it was at home," she says. "It is kind of them. It is not true.`} This is a measurement. The ship keeps losing it, and I keep putting it back."\n\nShe moves the lamp and waits until you've looked.\n\n`;
     t += `"${isAlive("jiro") ? "Jiro says" : "People say"} that I am grieving," she says. "That is half of it. The other half is that I said no. If we bring only what is useful in the dark, then it is the dark that will get there."\n\n`;
     if (f.sela_attention === "ignored") t += `You came past her here once, and you kept going. She has moved her things in to the wall, so that there's more room to do it.\n\n`;
     if (f.sela_attention === "present" || hasMark("sela", "spoken")) t += `There's a second cloth folded on the deck beside hers. It's for your knees.\n\n`;

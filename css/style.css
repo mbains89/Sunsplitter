@@ -1698,7 +1698,7 @@ body::before {
   border-style: solid;
   background-color: transparent;
 }
-/* A title dialog ignores the pointer for its first 400ms (validate.js armTitleDialog), so the tap or
+/* A title dialog ignores the pointer for its first 400ms (engine-dialogs.js armTitleDialog), so the tap or
    click that opened it cannot also press something inside it. The picker's backdrop still takes the
    tap, so it cannot reach the title behind. */
 #title-screen #new-run-confirm.arming .new-run-panel,

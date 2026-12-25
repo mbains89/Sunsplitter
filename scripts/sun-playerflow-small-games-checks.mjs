@@ -58,7 +58,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (/Tuesday|day of the week|not tell anybody|ends SORRY|The number|parcel|CONFECTIONERY, 11/i.test(all)) errors.push("a cut locker says: " + all); if (!lockerEndingLine()) errors.push("no ending for a cut " + state.flags.locker_end); } }
   // 4. the draw
   const drawn = {}, PLAYER_KEYS = Object.keys(CHESS_PLAYERS); let was = null, game = null, partner = null; localStorage.clear(); resetRunState();
-  for (let i = 0; i < 160; i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
+  // At least 160 runs, and more only while a drawn thing has not come up yet: 160 alone missed one by chance now and then.
+  for (let i = 0; i < 160 || (i < 2000 && Object.keys(drawn).length < 27); i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
     if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a new run does not import");
     if (game === "shop") { if (!SHOP_LIMITS.includes(f.shop_limit) || f.locker_code) errors.push("a shop run drew " + JSON.stringify(f)); drawn[f.shop_limit] = 1; continue; }
     if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }

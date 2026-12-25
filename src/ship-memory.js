@@ -545,14 +545,6 @@ const SHIP_ECHO_CRISIS = {
   act3_crisis_declare: { // SUN-OPEN-PATHS-01: both failures are on the board, and the pump goes to one of them
     breath: "You have given this pump away before. The last time it went on the vault, and you counted breaths.",
     custody: "You have given this pump away before. The last time it went on the air, and your palm learned how warm that hatch can be."
-  },
-  breath_onset: {
-    breath: "You have counted air on this ship before. You find that you are already doing it.",
-    custody: "The last time, it was the hatch. You had thought that air would be easier."
-  },
-  custody_onset: {
-    custody: "Your palm knew how warm it would be. It has been on this hatch before.",
-    breath: "The last time, it was the air. You had thought that a door would be easier."
   }
 };
 const SHIP_ECHO_CALL = {
@@ -595,7 +587,24 @@ function shipEchoCallLine(memory, id) {
   const line = lineAt(id);
   const trail = memory.trail[shipMemoryTrailSlot(runTrailSaveSlot())] || [];
   const earlier = trail.includes(id) ? trail.slice(0, trail.indexOf(id)) : [];
-  return line && earlier.some(scene => lineAt(scene) === line) ? "" : line;
+  return line && earlier.some(lineAt) ? "" : line;
+}
+
+// SUN-THIRD-READING-01: at most two of these in a run, besides the log entry and Rourke's hands. A run used to have up to
+// seven. The places take turns, by how many runs the ship holds, so the next run feels it somewhere else. Read-only.
+const SHIP_ECHO_TURNS = [
+  { at: ["vault_sacrifice"], held: last => !!SHIP_ECHO_VAULT[last.forks.vault] },
+  { at: Object.keys(SHIP_ECHO_LOST), held: last => !!shipEchoLost(last) },
+  { at: Object.values(SHIP_MEMORY_LETHALS).map(call => call[0]), held: last => Object.values(last.forks.lethal || {}).some(end => SHIP_ECHO_CALL[end]) },
+  { at: ["final_choice"], held: last => !!SHIP_ECHO_FINAL[last.forks.final] },
+  { at: ["act2_tether_sighting"], held: last => !!SHIP_ECHO_TETHER[last.forks.tether] },
+  { at: Object.keys(SHIP_ECHO_CRISIS), held: last => ["breath", "custody"].includes(last.forks.crisis) }
+];
+// Of everybody who was lost, the first one that a run can meet.
+function shipEchoLost(last) { return Object.keys(SHIP_ECHO_LOST).find(scene => last.lost.includes(SHIP_ECHO_LOST[scene][0])); }
+function shipEchoTurn(memory, id) {
+  const held = SHIP_ECHO_TURNS.filter(place => place.held(memory.last)), first = memory.runs % held.length;
+  return held.some((place, i) => (i === first || i === (first + Math.ceil(held.length / 2)) % held.length) && place.at.includes(id));
 }
 
 function shipRemembersEchoLine(id) {
@@ -606,12 +615,12 @@ function shipRemembersEchoLine(id) {
     if (!last) return "";
     if (id === "dying") return nightSolved(memory.night) ? SHIP_ECHO_NIGHT : "";
     if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${last.line ? `"${last.line}"` : SHIP_ECHO_LOG[last.ending]}`;
+    if (!shipEchoTurn(memory, id)) return "";
     if (id === "vault_sacrifice") return SHIP_ECHO_VAULT[last.forks.vault] || "";
     if (id === "act2_tether_sighting") return SHIP_ECHO_TETHER[last.forks.tether] || "";
     if (id === "final_choice") return SHIP_ECHO_FINAL[last.forks.final] || "";
     if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_CRISIS, id)) return SHIP_ECHO_CRISIS[id][last.forks.crisis] || "";
-    if (id === "intro_elias" && last.lost.includes("lena")) return ""; // hers was the screen before
-    if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_LOST, id)) return last.lost.includes(SHIP_ECHO_LOST[id][0]) ? SHIP_ECHO_LOST[id][1] : "";
+    if (Object.prototype.hasOwnProperty.call(SHIP_ECHO_LOST, id)) return shipEchoLost(last) === id ? SHIP_ECHO_LOST[id][1] : "";
     return shipEchoCallLine(memory, id);
   } catch (e) {
     return "";

@@ -1,22 +1,22 @@
 // Sunsplitter — scenes-21.js
 // 0.28.1c size hygiene. Pure mechanical. late: tomas cost (stores and structure results are its replies, SUN-DIET-REPLY-FOLD-01)
 // Strict scene shape only: text | choices | onEnter | image
+// The sum Tomas is asked to pay comes in two kinds: somebody on the far side of a seal that protects the vault, or the
+// food stock on the annex. There is none when he isn't aboard, or when there is nobody or nothing left to pay for.
+function tomasPaysForVault() {
+  return state.flags.vault_sacrifice === "future" && (state.flags.tomas === "future" || hasMark("tomas", "broke"));
+}
+function tomasStranded() { return ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"].find(isAlive); }
+function tomasCostPassed() {
+  if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) return true;
+  return tomasPaysForVault() ? !tomasStranded() : !!state.flags.trays_dead;
+}
+
 registerScenes({
 
 act3_lethal_tomas_cost: {
   onEnter: () => {
-    if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
-      return "act3_lethal_elias_order";
-    }
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
-    if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
-      if (!stranded) return "act3_lethal_elias_order";
-    } else if (state.flags.trays_dead) {
-      return "act3_lethal_elias_order";
-    }
+    if (tomasCostPassed()) return "act3_lethal_elias_order";
   },
   get text() {
     if (!isAlive("tomas")) return `The warning has no living speaker. The watch continues.`;
@@ -25,11 +25,9 @@ act3_lethal_tomas_cost: {
     // resolved here; while it is still made he alludes to it (never quotes it). This scene renders once
     // per run, so no one-shot flag. WRITES: none.
     const stake = state.promises.tomas === "made";
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
+    const pureFuture = tomasPaysForVault();
     if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
+      const stranded = tomasStranded();
       if (!stranded) return `The service throat is empty. The seal closes without an order.`;
       const name = crew[stranded].first;
 
@@ -75,11 +73,9 @@ He sets the helmet down long enough to leave the decision with you.${roomsWayLin
       return [{ text: "Continue without him.", next: "act3_lethal_elias_order" }];
     }
 
-    const pureFuture = state.flags.vault_sacrifice === "future" &&
-      (state.flags.tomas === "future" || hasMark("tomas", "broke"));
+    const pureFuture = tomasPaysForVault();
     if (pureFuture) {
-      const stranded = ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"]
-        .find(key => isAlive(key));
+      const stranded = tomasStranded();
       if (!stranded || !crew[stranded]) {
         return [{ text: "The throat has no living tag. Continue.", next: "act3_lethal_elias_order" }];
       }

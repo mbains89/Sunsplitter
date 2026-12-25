@@ -102,10 +102,6 @@ You fetch up in a corner.
 "I hit the wall," says Vess, amazed. "I never hit the wall."`
 };
 
-function driftLiving() {
-  return LIVING_CREW_KEYS.filter(isAlive);
-}
-
 // Read from the run, so the race has the same winner after Continue, and two runs differ. Nothing between
 // drift_loose and drift_race moves these numbers.
 function driftWinner() {

@@ -156,7 +156,8 @@ registerScenes({
         : visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
         : `There are two kettles in the galley now. Nobody decided it.\n\n`;
       t += fileFactionLine(); // SUN-ELIAS-FILE-01
-      if (roomFixed("kitchen")) t += near ? `There's bread up from the big kitchen, in two baskets, and one of them has gone round twice.\n\n` : `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`; // SUN-REBUILD-SHIP-01
+      if (roomFixed("kitchen") && smallStores()) t += `There's bread up from the big kitchen. It's one loaf, and it has been cut so thin that you can see the lamp through it.\n\n`; // SUN-THIRD-READING-01
+      else if (roomFixed("kitchen")) t += near ? `There's bread up from the big kitchen, in two baskets, and one of them has gone round twice.\n\n` : `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`; // SUN-REBUILD-SHIP-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
       if (near) { /* they're still at it */ }
       else if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
@@ -167,7 +168,7 @@ registerScenes({
 
       // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
       const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
-      const listed = names => names.length === 1 ? `${names[0]} sits` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)} sit`;
+      const listed = names => `${inWords(names)} ${names.length === 1 ? "sits" : "sit"}`;
       const future = seated("future"), living = seated("living");
       if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and how long they'd last, and what it has cost to bring them this far.\n\n`;
       if (living.length) t += `${listed(living)} by the ${future.length ? "other" : "warm"} one. ${living.length === 1 ? `The talk there is` : `They talk`} about who isn't sleeping${isAlive("amara") || isAlive("tomas") ? `, and what has come up in the trays` : ``}.\n\n`;

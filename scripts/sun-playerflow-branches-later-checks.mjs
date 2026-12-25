@@ -81,11 +81,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Whole runs, choosing at random, half of them leaning toward the branches.
   const seen = {}; let runs = 0;
   for (let run = 0; run < 240; run++) {
-    let s = 67 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    Math.random = seededRandom(67 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LATER_SCENES[state.scene]) mine.push(state.scene);
-      const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+      const open = list().filter(choiceIsOpen);
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; }
       const lean = run % 2 && open.filter(c => (c.flag || {}).signal === "chase" || ["dawn_hatch", "dawn_box"].includes(c.next) || (c.flag || {}).dawn_box === "kept" || /^left_/.test(c.next)); const from = lean && lean.length ? lean : open; clear(); makeChoice(from[Math.floor(Math.random() * from.length)]);
     }

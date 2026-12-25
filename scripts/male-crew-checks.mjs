@@ -8,9 +8,7 @@ export function maleCrewChecks(runtime) {
     catch (error) { errors.push(`male-crew ${label}: ${error.message}`); }
   };
   check("fresh-run Elias and recovered Jiro follow-through are reachable once", `(() => {
-    const legal = c => (!c.alive || isAlive(c.alive)) &&
-      (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-      (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
+    const legal = choiceIsOpen;
     for (const [who, beat] of [["elias", "bond_elias_mending"], ["jiro", "bond_jiro_distance"]]) {
       localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
       const path = [], visits = new Map();

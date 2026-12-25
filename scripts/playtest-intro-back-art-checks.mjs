@@ -20,9 +20,7 @@ const FORBIDDEN_INTRO_SLIDE_ART = [
 export function playtestIntroBackArtChecks(runtime) {
   const errors = [];
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  const engine = readEngineSource(ROOT);
-  const validate = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
-  const runtimeSource = engine + "\n" + validate;
+  const runtimeSource = readEngineSource(ROOT);
   if (!html.includes('id="cinematic-screen"') || !html.includes('id="cinematic-image"')) {
     errors.push("intro cinematic screen markup missing");
   }

@@ -23,7 +23,7 @@ const out = run(`
   const html = () => document.getElementById("story").innerHTML;
   start(); if (go("offshift_open") !== "ten_minutes") errors.push("not met: " + state.scene);
   start({ telling: "a" }); if (go("offshift_open") !== "still_green") errors.push("the first telling: " + state.scene);
-  for (const o of [{ old: true }, { evening: 0 }, { dead: ALL.slice(3) }]) { start(o); if (go("offshift_open") === "ten_minutes") errors.push("too soon: " + JSON.stringify(o)); }
+  for (const o of [{ old: true }, { evening: 0 }, { dead: ALL.slice(2) }]) { start(o); if (go("offshift_open") === "ten_minutes") errors.push("too soon: " + JSON.stringify(o)); }
   const told = [], ends = [];
   for (let n = 0; n < 4; n++) for (let m = 0; m < 2; m++) {
     start(); state.scene = "aftermath"; makeChoice({ text: "On.", next: "offshift_open" }); cancelCinematic(); const raw = localStorage.getItem(SAVE_KEY);
@@ -51,8 +51,7 @@ assert.doesNotMatch(out.sela, /\w'(t|s|m|d|ll|re|ve)\b/, "Sela shortens a word")
 const played = run(`
   const wrong = []; let met = 0;
   for (let seed = 1; seed <= 40; seed++) {
-    let v = seed * 6151 >>> 0;
-    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom(seed * 6151);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "b"; cancelCinematic();
     const trail = [];
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {

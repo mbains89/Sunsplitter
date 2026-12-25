@@ -48,7 +48,7 @@ registerScenes({
       if (isAlive("sela")) {
         t += `Sela is not at the bulkhead to be observed. She is working.\n\n`;
         t += `The yellow circle is tighter than last time. Cleaner. When she speaks, it is without asking permission.\n\n`;
-        t += `"The panels still run an Earth sunrise. It is not true, and it is always on time. I am not trying to replace the sky. I am only keeping the place where it was."\n\n`;
+        t += `"${state.flags.power === "cut" ? `The panels ran an Earth sunrise. It was not true, and it was always on time. You asked me, and I turned it off.` : `The panels still run an Earth sunrise. It is not true, and it is always on time.`} I am not trying to replace the sky. I am only keeping the place where it was."\n\n`;
         t += `She tilts the plate until it catches the light, and waits for you to look.\n\n`;
         if (isAlive("jiro")) {
           t += `"Jiro thinks I am mourning. He is half right. The other half is refusal. If we only optimize for what survives the dark, we will arrive as the dark."\n\n`;

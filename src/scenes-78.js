@@ -88,7 +88,7 @@ At the top it says: IF I AM OUTSIDE, YOU WILL COME BACK FOR ME. Under that there
 
 Nobody has said anything to you about it.\n\n`;
       t += Object.keys(LEFT_SIGNED).filter(isAlive).map(who => LEFT_SIGNED[who]).join("\n\n");
-      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${gone.slice(0, -1).map(crewFirstName).join(", ")} and ${crewFirstName(gone[gone.length - 1])}. The boxes for NO have been ticked already.`}
+      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${inWords(gone.map(crewFirstName))}. The boxes for NO have been ticked already.`}
 
 The pen has been chewed.`;
       return t;
@@ -97,7 +97,7 @@ The pen has been chewed.`;
       { text: "Tick YES, all the way down. Sign it.", next: "later_back", effects: { cohesion: 5 }, flag: { left_sign: "yes" }, lean: { living: 1 },
         reply: [`You do them one at a time, and you say each name as you do it. When you've signed, you find that somebody has been standing behind you. They don't say anything. They go and hang their suit up. It has been lying ready on their bunk for a week.`] },
       { text: "Take it down. \"I don't promise what I can't be sure of.\"", next: "later_back", effects: { integrity: 2, cohesion: -3 }, flag: { left_sign: "down" }, lean: { future: 1 }, trust: { mira: 3, elias: 3, jiro: 2 },
-        reply: [`It comes away cleanly. They have used good tape.`, `The next day three people turn down a shift on the hull. They're all perfectly polite about it.`] },
+        reply: [`It comes away cleanly. They have used good tape.`, `The next day three people turn down a shift on the hull.`] },
       { text: "Write your own name at the bottom, and leave the boxes for them.", next: "later_back", effects: { cohesion: 3 }, flag: { left_sign: "mine" },
         reply: [`You don't look at it for the rest of the day. It's surprisingly difficult.`, `By morning it has been ticked by everybody. One of them has pressed so hard on YES that it has gone through the paper. One has ticked it, crossed it out, and ticked it again.`] }
     ]

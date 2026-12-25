@@ -41,8 +41,7 @@ function leftStandingLine() {
   const where = { tomas: "Tomas on the annex", jiro: "Jiro in the blister", vess: "Vess on her ship" };
   const names = Object.keys(where).filter(leftBehind).map(who => where[who]);
   if (!names.length) return "";
-  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-  return `You left ${list}. Nobody brings it up. They only watch you a little longer than they used to, whenever there is a door to be shut.`;
+  return `You left ${inWords(names)}. Nobody brings it up. They only watch you a little longer than they used to, whenever there is a door to be shut.`;
 }
 
 // What Remains. Text only.
@@ -81,7 +80,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     },
     get choices() { return [
       { text: "Turn the ship. Go and get him, hard and fast.", next: "act2_tether_rush", effects: { integrity: -3, cohesion: 2 }, lean: { living: 1 },
-        reply: `The whole ship leans. Somewhere aft somebody cheers, and is then embarrassed about it.` },
+        reply: `The whole ship leans. Somewhere aft somebody cheers.` },
       { text: "Hold course.", next: "left_tomas_dark", ...leavingCosts(), lean: { future: 1 } }
     ]; }
   },

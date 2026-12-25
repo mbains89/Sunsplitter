@@ -44,7 +44,7 @@
 //   sunsplitter_line_spacing_v1    line spacing (engine.js)
 //   sunsplitter_reading_font_v1    reading font (engine.js)
 //   sunsplitter_sound_v1           sound: on, low or off (audio.js, L-063)
-//   sunsplitter_tutorial_seen_v1   first-run tutorial seen (validate.js)
+//   sunsplitter_tutorial_seen_v1   first-run tutorial seen (engine-opening.js)
 //   sunsplitter_validate           developer scene validation switch (validate.js)
 //
 // Private hours and endings to read again (L-054; SUN-READ-AGAIN-01). One key per browser, outside the
@@ -1130,7 +1130,7 @@ function followSaveStorageEvent(event) {
   const signing = typeof commanderSigning !== "undefined" && !!commanderSigning;
   if (showing("title-screen") && !signing) {
     // The New run flow closes only when the slot it would replace changed; any other save repaints
-    // the title behind it (paintTitleSaveState is the repaint without validate.js closing the flow).
+    // the title behind it (paintTitleSaveState is the repaint that leaves the flow open).
     const target = typeof newRunTargetSlot === "function" ? newRunTargetSlot() : activeSaveSlot;
     if (["new-run-confirm", "commander-create"].some(showing) && newRunSlotChanged(target)) {
       refreshTitleResumeUI();
@@ -1152,7 +1152,7 @@ function followSaveStorageEvent(event) {
 }
 
 // ---------- New run beside another tab (SUN-SECOND-TAB-GUARD-01) ----------
-// The title's New run flow (validate.js) marks every slot's bytes when it opens. Begin run checks the
+// The title's New run flow (engine-dialogs.js) marks every slot's bytes when it opens. Begin run checks the
 // slot it is about to replace against that mark, and a title that hears another tab change that slot
 // closes the flow; either way the player is told and nothing is written. A save in any other slot
 // leaves the flow open. This tab's own writes move the mark with them, so only another tab counts.
@@ -1467,6 +1467,7 @@ function loadSaveSlot(slot) {
       else writeCurrentSlotPointer(slot);
     }
   }
+  if (ok) askForTutorialAgain();
   return ok;
 }
 
@@ -2005,16 +2006,24 @@ function deleteSaveSlot(slot) {
 // "Slot 1", "Slots 1 and 3", "Slots 1, 2 and 3".
 function saveSlotList(slots) {
   if (slots.length === 1) return "Slot " + slots[0];
-  return "Slots " + slots.slice(0, -1).join(", ") + " and " + slots[slots.length - 1];
+  return "Slots " + inWords(slots);
 }
 
+// The title painted afresh, with its New run dialogs closed.
 function refreshTitleResumeUI() {
+  hideNewRunConfirm();
+  hideCommanderCreate();
+  paintTitleSaveState();
+}
+
+// SUN-SECOND-TAB-GUARD-01: the repaint alone, so that another tab's save repaints the title without closing them.
+function paintTitleSaveState() {
   const resumeBtn = document.getElementById("btn-resume");
   const resumeMeta = document.getElementById("resume-meta");
   const beginBtn = document.getElementById("btn-begin");
   // SUN-SAVED-RUNS-01: Continue and its line describe the slot Continue resumes. Export, Download
   // unreadable and Import moved into the Saved runs dialog and act on its selected row. New run
-  // asks which slot (SUN-NEW-RUN-SLOT-01, validate.js).
+  // asks which slot (SUN-NEW-RUN-SLOT-01, engine-dialogs.js).
   const resumeSlot = continueSlot();
   const has = resumeSlot !== null;
   const readable = [];
@@ -2082,10 +2091,6 @@ function refreshTitleResumeUI() {
   // SUN-BLOCKED-STORAGE-01: with saving off, the title says so and offers no saved run.
   syncSavingOffTitle();
 }
-
-// SUN-SECOND-TAB-GUARD-01: the title's own repaint, kept before validate.js wraps refreshTitleResumeUI
-// to close the New run dialogs, so another tab's save repaints the title without closing them.
-const paintTitleSaveState = refreshTitleResumeUI;
 
 // SUN-SECOND-TAB-GUARD-01: the storage event fires in every other tab of this origin.
 (function wireSaveStorageWatch() {

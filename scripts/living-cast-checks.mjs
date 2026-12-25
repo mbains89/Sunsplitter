@@ -10,7 +10,7 @@ export function livingCastChecks(runtime) {
       assert.equal(result.length, 0, JSON.stringify(result.slice(0, 12)));
     } catch (error) { errors.push(`Living cast ${label}: ${error.message}`); }
   };
-  assert.equal(runtime.sceneIds.length, 508); // SUN-TEN-MINUTES-01: + two scenes; SUN-SECOND-READING-01: + two scenes; SUN-BARE-SHIP-01: + two scenes; SUN-ENDINGS-EARNED-01: + five scenes; SUN-ROMANCES-01: + ten scenes; SUN-REBUILD-SHIP-01: + fifteen scenes; SUN-COMMANDER-PAST-01: + five scenes; SUN-LOST-PROPERTY-01: + four scenes; SUN-OPEN-PATHS-01: - four pair answers folded into replies; SUN-WAKE-UP-CALL-01: + five scenes; SUN-CHESS-01: + five scenes; SUN-CREW-LIVES-05: + six scenes; SUN-CRISIS-BRANCHES-01: + twenty scenes, with SUN-LONG-FALL-01, SUN-SMALL-MATTERS-01 and SUN-PLACES-BACK-01; SUN-CREW-LIVES-04: + fourteen scenes; SUN-SMALL-GAMES-01: + twelve scenes; SUN-CREW-LIVES-02, 03: + twenty-eight scenes; SUN-MORE-PLACES-02: + eleven scenes; SUN-BRANCHES-LATER-01: + eighteen scenes; SUN-EARLY-EVENTS-01: + seven scenes; SUN-VESS-ARRIVAL-01: + three scenes; SUN-RESCUE-TROUBLE-01: + six scenes; SUN-MORE-PLACES-01: + twelve scenes; SUN-CREW-LIVES-01: + seven scenes; SUN-COURSE-STOPS-01: + six scenes; SUN-TURN-BACK-01: + five scenes; SUN-LEFT-BEHIND-01: + six scenes; SUN-COURSE-MAP-01: + ten scenes; SUN-ELIAS-FILE-01: + four file scenes; SUN-CREW-SECRET-01: + three scenes; SUN-TUG-BRANCH-01: + four tug scenes; SUN-ONE-STORY-01: + amara_rows; SUN-CREW-ARCS-01: + four scenes; SUN-CORRIDOR-PACE-01: + spine_late; SUN-NO-WEIGHT-01: + seven scenes; SUN-NIGHT-RADIO-01: + six scenes; SUN-THE-BOOK-01: + three scenes; SUN-OUTSIDE-SHIFT-01: + four hull scenes; SUN-CARD-NIGHT-01: + four card scenes; SUN-YELLOW-CIRCLE-ROUTE-01: + six circle scenes; SUN-LANDFALL-ROUTE-01: + five landfall scenes; SUN-CREW-FRICTION-01: + four pair scenes and their replies; SUN-DIET-REPLY-FOLD-01: - 11 folded answer screens; SUN-DIET-MEMORY-FOLD-01: - ship_memory_payoff; SUN-DIET-VESS-MERGE-01: - vess_cost (merged into vess_signal)
+  assert.equal(runtime.sceneIds.length, 510); // SUN-GOOD-NEWS-01: + one scene; SUN-RING-VOICES-01: + one scene; SUN-TEN-MINUTES-01: + two scenes; SUN-SECOND-READING-01: + two scenes; SUN-BARE-SHIP-01: + two scenes; SUN-ENDINGS-EARNED-01: + five scenes; SUN-ROMANCES-01: + ten scenes; SUN-REBUILD-SHIP-01: + fifteen scenes; SUN-COMMANDER-PAST-01: + five scenes; SUN-LOST-PROPERTY-01: + four scenes; SUN-OPEN-PATHS-01: - four pair answers folded into replies; SUN-WAKE-UP-CALL-01: + five scenes; SUN-CHESS-01: + five scenes; SUN-CREW-LIVES-05: + six scenes; SUN-CRISIS-BRANCHES-01: + twenty scenes, with SUN-LONG-FALL-01, SUN-SMALL-MATTERS-01 and SUN-PLACES-BACK-01; SUN-CREW-LIVES-04: + fourteen scenes; SUN-SMALL-GAMES-01: + twelve scenes; SUN-CREW-LIVES-02, 03: + twenty-eight scenes; SUN-MORE-PLACES-02: + eleven scenes; SUN-BRANCHES-LATER-01: + eighteen scenes; SUN-EARLY-EVENTS-01: + seven scenes; SUN-VESS-ARRIVAL-01: + three scenes; SUN-RESCUE-TROUBLE-01: + six scenes; SUN-MORE-PLACES-01: + twelve scenes; SUN-CREW-LIVES-01: + seven scenes; SUN-COURSE-STOPS-01: + six scenes; SUN-TURN-BACK-01: + five scenes; SUN-LEFT-BEHIND-01: + six scenes; SUN-COURSE-MAP-01: + ten scenes; SUN-ELIAS-FILE-01: + four file scenes; SUN-CREW-SECRET-01: + three scenes; SUN-TUG-BRANCH-01: + four tug scenes; SUN-ONE-STORY-01: + amara_rows; SUN-CREW-ARCS-01: + four scenes; SUN-CORRIDOR-PACE-01: + spine_late; SUN-NO-WEIGHT-01: + seven scenes; SUN-NIGHT-RADIO-01: + six scenes; SUN-THE-BOOK-01: + three scenes; SUN-OUTSIDE-SHIFT-01: + four hull scenes; SUN-CARD-NIGHT-01: + four card scenes; SUN-YELLOW-CIRCLE-ROUTE-01: + six circle scenes; SUN-LANDFALL-ROUTE-01: + five landfall scenes; SUN-CREW-FRICTION-01: + four pair scenes and their replies; SUN-DIET-REPLY-FOLD-01: - 11 folded answer screens; SUN-DIET-MEMORY-FOLD-01: - ship_memory_payoff; SUN-DIET-VESS-MERGE-01: - vess_cost (merged into vess_signal)
 
   check("authored living branches and absent entry guards", `(() => {
     const failures = [];
@@ -103,9 +103,7 @@ export function livingCastChecks(runtime) {
       ["rourke", ...adults].forEach((who, bit) => { if (deadMask & (1 << bit)) kill(who, "graph fixture"); });
       for (const id of ids) {
         const raw = scenes[id].choices, choices = typeof raw === "function" ? raw.call(scenes[id]) : raw;
-        const available = choices.filter(c => (!c.alive || isAlive(c.alive)) &&
-          (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&
-          (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects)));
+        const available = choices.filter(choiceIsOpen);
         if (!available.length || available.some(c => !scenes[c.next])) failures.push(id + ": dead mask " + deadMask);
       }
     }
@@ -114,9 +112,7 @@ export function livingCastChecks(runtime) {
       ["tomas", "jiro", "vess"].forEach((who, bit) => { state.recovered[who] = !!(recoveryMask & (1 << bit)); });
       for (const id of ids) {
         const raw = scenes[id].choices, choices = typeof raw === "function" ? raw.call(scenes[id]) : raw;
-        if (!choices.some(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) &&
-            (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) &&
-            (!c.effects || canAffordEffects(c.effects)))) failures.push(id + ": recovery mask " + recoveryMask);
+        if (!choices.some(choiceIsOpen)) failures.push(id + ": recovery mask " + recoveryMask);
       }
     }
     return failures;

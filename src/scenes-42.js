@@ -8,6 +8,25 @@ function act1CallText() {
 
 // SUN-WEAK-SCENES-01: the two who kept food back. There are five people aboard at this point, so the scene names them:
 // the two of these four that the Commander's orders have cost most. Kept in flags.stores_who, so a reload agrees.
+// SUN-OTHER-MIDDLE-01 (L-067): in a run told the first way, somebody has asked the question before Elias does, on the window.
+// It leads to the same three orders, at the same prices.
+function windowText() {
+  const under = {
+    repairs: `Under it, smaller, somebody else has put: ASK THE HULL.`,
+    ration: `Under it, smaller, somebody else has put: HAS IT HAD ITS RATION.`,
+    planet: `Under it, somebody else has drawn a small planet, with a face. The face isn't sure either.`
+  }[state.flags.priority] || `Next to it, somebody else has put a tick.`;
+  return `Elias finds you in the observation blister. He doesn't say good morning. He points at the window behind you.
+
+There's writing on the glass, in grease pencil, in among the stars. You've been standing with your back to it.
+
+WHO SAID YOU COULD, it says. ${under}
+
+"It's been there since breakfast," says Elias. "Everybody's been in for a look. Nobody told me about it. I had to find it." He has a cloth in his hand, and it's clean. "I haven't rubbed it out. If I do that, it's an answer."
+
+He looks at his boots, and then at you. "They're sitting up in twos, Commander. By the weekend it'll be sides." He holds out the cloth. "So who did?"`;
+}
+
 const STORES_KEPT = {
   lena: { has: `Lena has a tin of mints in the drawer with the death certificates.`, item: `Lena's mints`, gift: `One morning there's a mint on top of your duty sheet.` },
   mira: { has: `Mira has nine ration bars taped up under her console, each with a date on it, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
@@ -141,6 +160,7 @@ registerScenes({
     get text() {
       if (!isAlive("elias")) return ABSENT_CAST_TEXT;
       if (toldAgain()) return TOLD_AGAIN.lead_prompt(); // SUN-SECOND-TELLING-05
+      if (opensOtherwise()) return windowText(); // SUN-OTHER-MIDDLE-01
       const all = ["lena", "mira", "amara", "sela"].every(isAlive);
       const first = {
         repairs: `One of them says that you'd sooner talk to the hull.`,
@@ -151,11 +171,15 @@ registerScenes({
 
 "${all ? `There are four of them, and I've heard five opinions of you.` : `I've been round everybody. I've got more opinions of you than I have people.`} ${first}" He looks at his boots, and then at you. "They're choosing sides, Commander, and they don't know what the sides are. So tell me what kind of ship this is. Today, if you can."`;
     },
-    choices: [
+    get choices() { return saidOtherwise([
       { text: "I will not rule by fear. We hold together or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
       { text: "Hard rules. Clear consequences. No debate.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
       { text: "Tell me who is already talking against me.", alive: "elias", next: "lead_watch", effects: { cohesion: -11, integrity: 2 }, flag: { leadership: "watch" } }
-    ]
+    ], [
+      { text: "\"Nobody did. It's all of us, or it's nobody.\" Leave it up, and say so at supper." },
+      { text: "Take the cloth and wipe it off. There'll be rules on the wall by tonight." },
+      { text: "\"Never mind who said I could. Who's saying that I can't?\"" }
+    ]); }
   },
   lead_together: {
     onEnter: () => {
@@ -233,17 +257,28 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
       { text: "Tell him to write down the fourth one as well.", aliveAll: ["elias", "mira"], next: "power_crisis", flag: { elias_list: "four" }, trust: { elias: -2, mira: -2 }, reply: [{ who: "elias", text: `Elias gets out a pencil. He looks at the paper for some time. "How are you spelling that, Commander?" he says. It has four letters.` }] }
     ]
   },
-  // PRE: existing engineering call; capacitor label only, no entry change
-  // WRITES: existing integrity/cohesion/supplies effects, flags.power, future lean
-  // DEATH: none | DEAD SPEECH/APPEARANCE: Mira text/choice retain living guards
-  // IMAGE: existing images/power_stress_2.jpg binding; no art work
+  // SUN-EARLY-ALARMS-01: the power asks who tells Sela. Somebody pays for each answer: Sela's morning, Mira's drive, or
+  //   Mira's sleep. Costs, gates and flags.power as they were.
+  // PRE: early act, before the lower ring fails | WRITES: flags.power, by choice | DEATH: none
+  // DEAD SPEECH/APPEARANCE: Mira and Sela behind living guards | IMAGE: existing images/power_stress_2.jpg binding; no art work
   power_crisis: {
-    get text() { return `${isAlive("mira") ? `Mira calls you to engineering.` : ""} The main power bus is fluctuating again.${isAlive("mira") ? `\n\n"We can stabilize it by cutting non-essential systems for the next week — observation blister, most of the daylight panels, and half the common area lighting. That buys us stability.\n\nOr we can burn through the remaining high-grade capacitors to keep everything online. Those capacitors are also what I need if we ever want the drive back."` : `\n\nThe choice is simple and ugly: comfort and visibility now, or the possibility of real thrust later.`}`; },
-    choices: [
-      { text: "Cut non-essentials. Stabilize the ship.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "mira", text: `The observation blister goes dark at oh-two-hundred. Mira posts the load figures before anyone can complain: "Bus variance down to four percent. The view was costing us eleven." By the next shift someone has taped a printed photograph of stars over the dead panel.` }] },
-      { text: "Burn the drive-repair capacitors. Keep systems running now.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira wires the capacitor banks into the bus herself, one at a time, and logs each serial number like something she is burying. "Systems nominal," she reports. "The drive is no longer a question. Log that I said so."` }] },
-      { text: "Ask Mira to invent a third option, even if it is riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third option is a cross-tie through the dead aft relay, run hotter than the spec allows. "Forty percent of the margin for ninety percent of the load. If it holds a week, it holds. If it doesn't, you'll smell it before I tell you." She sets a check on it every two hours and logs each one.` }] }
-    ]
+    get text() {
+      if (!isAlive("mira")) return `The main power is swinging, and it'll drop the whole ship inside a week.
+
+You can turn off everything that people would only miss. Or you can burn the drive capacitors, and nobody goes without anything until the day you need the drive.`;
+      return `Mira has the cover off the breakers. The power is swinging, and it'll drop the whole ship inside a week.
+
+"The cure is to turn off eleven percent," she says. "It's the blister, half the lamps, and the daylight panels. I came to do it at six this morning.${isAlive("sela") ? ` The panel was running its sunrise. Sela was in front of it with her eyes shut, and one hand up, to feel whether it was warm." She looks at the breaker. "It isn't. I went away again.` : ` I went away again.`} I'd like it to be an order."
+
+Or she can burn the drive capacitors, and everybody keeps their lights. "Those capacitors are also what I need if we ever want the drive back."`;
+    },
+    get choices() {
+      return [
+        { text: isAlive("sela") ? "Go and tell Sela yourself. Then turn it off." : "Make it an order. Turn it off.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "sela", text: `You get there before six, and you tell her. Sela looks at the panel for some time. "I would like to be the one who does it," she says. "It should be somebody who was fond of it." She lets it get as far as noon.` }, `By the next shift, somebody has taped a printed photograph of stars over the dead panel in the blister.`] },
+        { text: "Burn the drive-repair capacitors. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira puts the capacitors in one at a time, and she writes down the serial number of each one before it goes. "Everything's running," she says. "The drive isn't a question anymore. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
+        { text: "Ask Mira to find a third way, even if it's riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third way is a cross-tie through the dead relay aft, and it runs hotter than it's meant to. "It carries ninety percent of the load on forty percent of the margin," she says. "Somebody has to look at it every two hours, day and night." There's a list by the door for who does it. She has written MIRA in all the boxes.` }] }
+      ];
+    }
   },
   // PRE: after power_crisis, before time_pass; the original early living roster
   // WRITES: only the existing stores choice flag/effects; entry only orders events
@@ -288,7 +323,7 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
       const items = who.map(k => STORES_KEPT[k].item).join(", and ");
       return [
         { text: "Seize the stores and make the rule clear: no private reserves.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone, and nobody raises their voice.`, ...(items ? [`${items}. They look very small on the big table. "Ship's stores," says ${isAlive("elias") ? "Elias" : "somebody"}. Nobody touches them for an hour.`] : [])] },
-        { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. He's a very bad actor. You hadn't known that about him.` }] },
+        { text: "Ignore it. Some small secrets are the price of holding the group together.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. On his next round he goes past both of the hatches, and he doesn't turn his head.` }] },
         { text: "Call everyone together and put the question to them. Let the group decide the rule.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes and gets louder than you'd expected: rations by need, rations by work, rations by nobody's business. The vote is for one common store. One hand stays down, and nobody looks to see whose.`] }
       ];
     }

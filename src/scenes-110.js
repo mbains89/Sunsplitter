@@ -61,7 +61,10 @@ function beforeText(id, raw) {
   const paragraphs = text.trimEnd().split("\n\n");
   let at = said.at === "last" ? paragraphs.length - 1 : paragraphs.length;
   while (at > 1 && /:$/.test(paragraphs[at - 1])) at--; // a colon keeps the paragraph that it leads to
-  paragraphs.splice(at, 0, line);
+  // SUN-OTHER-OPENING-01, SUN-OTHER-MIDDLE-01: a scene that ends on a question keeps it last, so the line stands before this paragraph.
+  const lead = { intro_lena: "She shuts the cabinet.", lead_prompt: "He looks at his boots" }[id];
+  const early = lead ? paragraphs.findIndex(p => p.startsWith(lead)) : -1;
+  paragraphs.splice(early > 0 ? early : at, 0, line);
   return paragraphs.join("\n\n");
 }
 

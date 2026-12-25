@@ -40,7 +40,7 @@ const out = run(`
 
   const late = { spine_late: "done", evening: LONG_CALM }, ends = [];
   start({ crisis: "breath", flags: late }); if (go("offshift_open") !== "still_green") errors.push("no still_green: " + state.scene);
-  for (const o of [{ flags: { spine_late: "done" } }, { flags: { evening: LONG_CALM } }, { flags: late, old: true }, { flags: late, stats: { embryos: 0 } }, { flags: late, dead: ALL.slice(3) }]) { start({ crisis: "breath", ...o }); if (go("offshift_open") === "still_green") errors.push("still_green too soon: " + JSON.stringify(o)); }
+  for (const o of [{ flags: { spine_late: "done" } }, { flags: { evening: LONG_CALM } }, { flags: late, old: true }, { flags: late, stats: { embryos: 0 } }, { flags: late, dead: ALL.slice(2) }]) { start({ crisis: "breath", ...o }); if (go("offshift_open") === "still_green") errors.push("still_green too soon: " + JSON.stringify(o)); }
   for (let n = 0; n < 4; n++) {
     start({ crisis: "breath", flags: late }); go("offshift_open"); const c = scenes.still_green.choices[n], was = { ...state }; makeChoice(c); cancelCinematic();
     for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + (c.effects[k] || 0)) errors.push("still_green/" + n + " pays " + k);
@@ -79,8 +79,7 @@ assert.deepEqual(out.socks, [true, false, false]);
 const played = run(`
   const ALARM = /^(crisis|act3_lethal_\\w+|tomas_break|prom_\\w+_break)$/, wrong = []; let lull = 0, green = 0;
   for (let seed = 1; seed <= 60; seed++) {
-    let v = seed * 7927 >>> 0;
-    const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    const rnd = seededRandom(seed * 7927);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "a"; cancelCinematic();
     // SUN-TEN-MINUTES-01: the other telling has ten_minutes there
     const trail = [];

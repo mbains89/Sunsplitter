@@ -105,7 +105,7 @@ const ROOMS_DRAWN = 5, ROOMS_STOPS = 3;
 const roomText = value => typeof value === "function" ? value() : value;
 const roomsListed = flag => String(state.flags[flag] || "").split("-").filter(key => ROOMS[key]);
 const roomsJoined = keys => ROOM_KEYS.filter(key => keys.includes(key)).join("-"); // written order, so that a list has one spelling
-const roomsNamed = keys => { const names = keys.map(key => ROOMS[key].name); return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`; };
+const roomsNamed = keys => inWords(keys.map(key => ROOMS[key].name));
 
 // Drawn with the event order. The two that last run lacked are never missing twice.
 function drawRooms() {
@@ -227,7 +227,7 @@ function roomsPlanText() {
   if (stop === 2 && ROOMS[state.flags.rooms_gone]) t += `\n\nThe frost has had ${ROOMS[state.flags.rooms_gone].name}. The door has gone white, and when you knock on it there isn't any sound.`;
   const said = roomsVoices();
   if (said.length) t += `\n\n${said.join("\n\n")}`;
-  if (stop < 2) t += secretForkText("The breaker for it is in a closet on the way."); // SUN-CREW-SECRET-01
+  if (stop < 2) t += secretForkText("The breaker for it is in a closet on the way.", stop === 1); // SUN-CREW-SECRET-01
   return t;
 }
 

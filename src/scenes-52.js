@@ -122,24 +122,28 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
     },
     get text() {
       if (!isAlive("lena") || !isAlive("tomas")) return `The medbay hatch is shut. The boards keep working.`;
-      let t = `Lena has signed Tomas out of the chair and is writing him up on the hatch board without looking at him. "Sprouted stock and reclaimed water. Lamp burn, both corneas. Malnourished. Treatable." The last word goes to the board. He stands in the corridor where the frost still hasn't come off the pipes and reads the board through the open hatch, upside down, the way he reads a tray schedule, and he has found the line below the living.\n\n`;
-      const r = state.flags.rourke;
-      if (r === "stopped") {
-        t += `"Rourke," Tomas says. "Treatment stopped. By order." He reads it the way he'd read a seed count that came up short. "I wasn't aboard to be asked about that. I'm aboard now. He goes in the count. A name, not an entry."\n\n`;
-        t += `"He goes in the chart as what he was." Lena caps the pen. "Chest full of shrapnel from the ring. The last stabilizers were in him before anyone gave an order. The order moved the time of death. It didn't move the death. That line is for prognoses."\n\n`;
-      } else if (r === "stayed") {
-        t += `"Rourke," Tomas says. "Died with company." He reads it twice. "Somebody sat with him. That's the first thing I've found on this ship I'd have done myself. He goes in the count. A name, not an entry."\n\n`;
-        t += `"He goes in the chart as already lost on first look." Lena caps the pen. "Chest full of shrapnel from the ring. The last stabilizers were in him before anyone sat down. The sitting was for the room. I don't chart the room. That line is for prognoses."\n\n`;
-      } else if (r === "tried") {
-        t += `"Rourke," Tomas says. "Forty-three minutes." He reads it the way he'd read a seed count that came up short. "Forty-three minutes of supplies went into a man she'd already called, because you asked her to. Somebody breathing pays for those minutes down the line. I count him. I count the minutes too."\n\n`;
-        t += `"I knew at minute one what I knew at forty-three." Lena caps the pen. "Chart the minutes as mine, not the ship's. He stays on that line as what he was: ring shrapnel, chest, already lost. That line is for prognoses."\n\n`;
-      } else {
-        t += `"Rourke," Tomas says. He reads the cause twice. "Died while the room was getting itself a Commander. That's a sentence I'd like out of the count, and I can't have it out. He goes in. A name, not an entry."\n\n`;
-        t += `"He died of the ring." Lena caps the pen. "Chest full of shrapnel. The last stabilizers were in him before the room did anything at all. Who was in charge isn't a medical finding. That line is for prognoses."\n\n`;
-      }
-      t += `"A manifest with a dead man on it is still a manifest," Tomas says, "and he goes in it the same as every tray and every mouth that ever fed this ship goes in it, because a count that leaves out the dead isn't a count, it's a menu. Who paid for the line below the living? Everyone on it. That's why I keep it."\n\n`;
-      t += `"Who's hurt on the line below the living? Nobody." Lena turns the board face down. "That's why I don't."\n\n`;
-      t += `Neither of them looks at you. The pen is capped. The count is open.`;
+      // SUN-PAIR-WORDS-02
+      let t = `Lena has let Tomas out of the chair, and she's writing him up on the board on her knee. "Burned eyes, both. Hungry," she says. "Fixable." Tomas has got as far as the hatch, and he's reading it upside down. He has read past his own name. There's a line drawn across the board, and he's looking at what's under it.\n\n`;
+      t += {
+        stopped: `"Rourke," he says. "Treatment stopped, by order. I wasn't here to be asked about that. I'm here now, and I keep a list as well. He goes on it. By name."
+
+"He had a chest full of the docking ring," says Lena. "He'd had the last of the stabilizers before anybody ordered anything. The order changed what time it was."`,
+        stayed: `"Rourke," he says. "It says that somebody sat with him." He reads it again, to be sure. "That's the first thing I've seen on this ship that I'd have done myself. I keep a list. He goes on it, by name."
+
+"He had a chest full of the docking ring," says Lena. "He was lost when I first looked at him. Somebody sat down, and I was glad of it, and it isn't medical."`,
+        tried: `"Rourke," he says. "Forty-three minutes. That's a lot of supplies, for a man you'd already given up on. Somebody will go short for that. I keep a list. I'll put him on it, and I'll put the minutes on it too."
+
+"I knew at minute one," says Lena. "I went on knowing it for forty-two more. Put the minutes down to me."`
+      }[state.flags.rourke] || `"Rourke," he says. "He died while they were still sorting out who was in charge." He reads it again. It doesn't get any better. "I keep a list. He goes on it, by name."
+
+"He had a chest full of the docking ring," says Lena. "He'd have died of it whoever was in charge."`;
+      t += `
+
+"I count everybody who was ever on the ship," says Tomas. "If you leave out the dead, it isn't a count. It's a menu."
+
+"Mine's for people I can do something about," says Lena. She turns the board face down. "There's nobody under that line I can help. So I don't go down there."
+
+They're both very polite about it. Neither of them has moved.`;
       return t;
     },
     // SUN-OPEN-PATHS-01 (L-057): the answer is the reply; its own screen, which had one button, is retired.
@@ -148,16 +152,16 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       return [
         { text: "The chart stands. That line is for prognoses.", next: "act3_reckoning_pattern", flag: { pair_triage: "chart" }, affinity: { lena: 2, tomas: -1 },
           remember: "ruled Rourke a prognosis, not a name, with Tomas at the hatch",
-          reply: [`Tomas straightens up off the frame carefully, the way a man straightens who has been half-blind for a while. "Then the count's mine," he says. "I'll keep it where it doesn't need a line on her board." He uses the rank on the way down the corridor.${own ? " At the manifest it was your name." : ""}`,
-            `Lena turns the board face up and does not amend it. "Prognosis stands," she says, to the board. "It did before he came out."`] },
+          reply: [`"Then I'll keep mine in my pocket," says Tomas. "Good night, Commander." ${own ? "He'd been calling you by your name." : "He goes off along the corridor with one hand on the wall."}`,
+            `Lena turns the board round again. She looks at the line for a bit, and runs her thumb along it, from one end to the other.`] },
         { text: "Count him. Names go on the list, the dead included.", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
           remember: "put Rourke in Tomas's count by name, in Lena's margin",
-          reply: [`Lena writes it. Not on the line; beside it, in the margin where she keeps the things that are true and not medical. A name, the cause, nothing softer. "That's a margin note," she says. "It doesn't change the prognosis. Nothing does."`,
-            `Tomas reads it upside down through the hatch and nods once, the way he nods at a tray that came up full. "That's the count," he says. "${state.dead.length > 1 ? "It was never only him" : "It isn't a long one yet"}. ${own ? `Thank you." He uses your name for it, the way he did at the manifest.` : `Thank you, Commander." The rank, still. The thanks is new.`}`] },
+          reply: [`Lena turns the board back, and writes it in the margin: Marcus Rourke. She has to write it quite small. "It won't do him any good," she says.`,
+            `"It isn't for him," says Tomas. He copies it onto his own list, with a stub of pencil, and holds it up close to his eyes to check. "${state.dead.length > 1 ? "It's longer than I'd like" : "That's one"}," he says. "Thank you${own ? `." He says your name after it.` : `, Commander." He hasn't thanked you before.`}`] },
         { text: "Leave them both their lists.", next: "act3_reckoning_pattern", flag: { pair_triage: "open" },
           remember: "left Lena's chart and Tomas's count to disagree about Rourke",
-          reply: [`Nobody rules. Tomas takes the count with him when he goes, and uses the rank at the bend in the corridor.${own ? " At the manifest it was your name." : ""} Lena turns the board face up and leaves the line as it was.`,
-            `"It'll come up again," she says. "It presents that way."`] }
+          reply: [`You tell them that they can have one each. Tomas thinks it over. He puts his in his pocket, and goes. Lena turns the board back the right way.`,
+            `"It'll come back," she says. "That sort of thing does. I'd give it a week."`] }
       ];
     }
   },
@@ -186,7 +190,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       let t = `Elias is on his round. He has got as far as the Deck 4 door, and he has his hand flat on the dog, the way he does every watch. Tomas has caught up with him there. He has brought the slate from the galley.\n\n`;
       if (mem === "open_wound") {
         t += `"The ship ate the ten days," says Tomas. "I'd have done the same. It still has to go down as eaten."\n\n`;
-        t += `"There's a hole behind this where a seal ought to be," says Elias. "I said so when it was decided. I don't say things twice."\n\n`;
+        t += `"There's a hole behind this where a seal ought to be," says Elias. "I slept next to it. I know what it sounds like."\n\n`;
       } else if (mem === "jury_rig") {
         t += `"Half the paste, and half a patch," says Tomas. "So people are hungry, and they aren't safe either."\n\n`;
         t += `"It's a thin patch. It'll go," says Elias. "You'll hear about it from me, and I'll tell you which section."\n\n`;
@@ -308,31 +312,41 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
     get text() {
       if (!isAlive("jiro") || !isAlive("vess")) return `The tracker board is dark. The boards keep working.`;
       if (toldAgain()) return TOLD_AGAIN.pair_fix_track(); // SUN-SECOND-TELLING-05
-      let t = `Jiro has the fix on the tracker board: one line, one bar, the number under it to the meter. Vess has her night log on a slate beside it, eleven months long, and she has set the two down next to each other without being asked to.\n\n`;
-      t += `"Eleven months of your hull ID," she says. "Every night. Bearing and strength, timestamped. It walked across my sky at a rate. The rate has a number. I'm not rounding it."\n\n`;
-      t += `"A bearing is a direction with a time on it." Jiro says it to the board. "A fix is where. Your log says where you were when you heard us. It doesn't say where we were."\n\n`;
-      t += `"It says what was out there listening, and from where. That's a track. Dawnbreak ran two logs. Nav and ears."\n\n`;
-      t += `"And when they disagreed?"\n\n`;
-      t += `"We trusted the one that was still alive." Flat. Timestamp, stop. It is not a joke, and she does not check whether it was allowed to be one.\n\n`;
-      t += `"The one that's still alive is on the board," Jiro says. "Inside forty kilometers, fixed from independent sources since I came out. Yours is one source."\n\n`;
-      t += `"One source that never missed a night. Eleven months." She doesn't look at him. "Two logs, Commander. Which one does the ship fly?"`;
+      // SUN-PAIR-WORDS-02
+      const t = `There's one line on the tracker board. Jiro drew it. Vess has put her slate down next to it, with eleven months of her night log on it, and nobody had asked her to.
+
+"I heard your hull ID every night," she says. "I wrote down which way it came from, and how loud it was. You went right across my sky. That's a track."
+
+"It's which way you were looking," says Jiro. He's talking to the board. "It says where you were when you heard us. This says where we are."
+
+"We kept two on Dawnbreak. One for the nav, and one for the ears."
+
+"What did you do when they didn't agree?"
+
+"We went with whichever one still had somebody to keep it," says Vess.
+
+Jiro looks at his line for a while.
+
+"It's good to forty kilometers," he says. "I've checked it against everything I can find. You're one of the things."
+
+"I'm the one that never missed a night," says Vess. She turns round to you. "There are two logs, Commander. Which one are we flying?"`;
       return t;
     },
     choices: [
       { text: "The fix is the ship's. One log.", next: "act3_spine_next", flag: { pair_fix: "fix" }, affinity: { jiro: 2, vess: -1 },
         remember: "flew Jiro's fix as the ship's one column",
-        reply: [`Jiro leaves the one line on the board. Vess closes the night log.`, `"Confirmed," she says. "Ears stand down. Say again if the board changes."`,
-          `"It will, inside the bar," he says, and gives her the number under it, to the meter, with a timestamp, the way she keeps hers.`] },
+        reply: [`"Copied," says Vess. She shuts the log. "Ears standing down." She doesn't seem to know what to do with her hands.`,
+          `Jiro reads her out the position, and then the time. He does it slowly. After a moment she opens the log again, and writes it in.`] },
       { text: "Vess's track goes on the board. The ears have the longer record.", next: "act3_spine_next", flag: { pair_fix: "track" }, affinity: { vess: 2, jiro: -1 },
         remember: "put Vess's eleven-month track on the board beside Jiro's fix",
-        reply: [`Jiro puts her track on the board under his line and does not take his line down. The two run close and not together.`,
-          `"The ears have eleven months," he says. "The board has one bar. I'll hold both until one of them is wrong."`,
-          `"Negative on wrong," Vess says. "One of them is coarser." It is the first thing she has corrected him on, and she does it in the register she keeps for her dead: exact, in order, nothing rounded.`] },
+        reply: [`Jiro draws it in, under his own. He takes a lot of trouble over it. The two lines go along side by side, and they don't quite touch.`,
+          `"I'll leave them both up until one of them's wrong," he says.`,
+          `"Yours is thinner," says Vess. "That's all I can see." She hangs her log on the corner of the board, where he keeps his pencils.`] },
       { text: "Both logs on the board. Reconcile them, now, together.", next: "act3_spine_next", flag: { pair_fix: "both" }, affinity: { jiro: 1, vess: 1 },
         remember: "Jiro and Vess reconciled the board, and the ship took it as gospel",
-        reply: [`They put the two logs on the board together and run them against each other, out loud, for most of an hour. Bearing against position. Rate against bar. Timestamp against timestamp.`,
-          `The ears and the nav agree to inside his bar. Neither of them says so. Jiro changes nothing on the board. Vess closes the log. "Confirmed," she says. "Position holds," he says.`,
-          `By the next watch the whole ship has it: the two of them agreed, so the board is where the ship is, and nobody asks again.`] }
+        reply: [`It takes them most of an hour. She reads one out, and he finds it on the board and says "Yes," and she reads out the next. They do all eleven months.`,
+          `The line hasn't moved. "Position holds," says Jiro. "Copied," says Vess. They both look a bit let down.`,
+          `By the next watch the whole ship has heard about it. If those two have agreed, people say, then that's where we are.`] }
     ]
   },
 

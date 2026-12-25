@@ -93,8 +93,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // 5. whole runs
   const real = Math.random, titles = {}; let lines = 0; const met = {};
-  const en = c => c && (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
-  for (let seed = 1; seed <= 160; seed++) { let v = Math.imul(seed, 6113); const rnd = () => { v = v + 0x6D2B79F5 | 0; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+  const en = c => c && choiceIsOpen(c);
+  for (let seed = 1; seed <= 160; seed++) { const rnd = seededRandom(Math.imul(seed, 6113));
     const past = BEFORE_KEYS[seed % 4]; cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false, before: past });
     let i = 0; for (; i < 700 && state.scene !== "ending_check"; i++) { if (/^before|event_before/.test(state.scene)) met[state.scene] = (met[state.scene] || 0) + 1; if (broken(text().replace(/\\u2014/g, ""))) errors.push(seed + ": broken text in " + state.scene); const c = list(state.scene).filter(en); if (!c.length) { errors.push(seed + ": no way out of " + state.scene); break; } const own = c.find(x => /^before/.test(x.next || "")); pick(own && rnd() < 0.6 ? own : c[Math.floor(rnd() * c.length)]); }
     const title = document.getElementById("ending-title").textContent, end = document.getElementById("ending-text").textContent; titles[title] = 1; if (!title || i >= 700) { errors.push(seed + ": no ending"); continue; }

@@ -7,12 +7,6 @@
 // It uses three names from engine.js, all when called: currentEndingArt, crewFirstName and
 // syncEndingArtForScreen.
 
-// L-024 Option B: ending resolution never invents a result for an untested promise.
-// Only an authored promise-test scene may change "made" to "kept" or "broken".
-function forceResolvePromises() {
-  if (!state.promises) return;
-}
-
 // SUN-RECAP-HONESTY-01: only a private memory is cited (lastPrivateMemory in state.js).
 function lastEndingMemory() {
   const untestedHolders = Object.keys(state.promises || {}).filter(who => state.promises[who] === "made");
@@ -48,7 +42,8 @@ function endingAhead() {
 }
 
 function resolveEnding() {
-  forceResolvePromises();
+  // L-024 Option B: ending resolution never invents a result for an untested promise.
+  // Only an authored promise-test scene may change "made" to "kept" or "broken".
   const emb = state.embryos;
   const integ = state.integrity;
   const sup = state.supplies;
@@ -405,6 +400,11 @@ function endingLeanLine(shape) {
 const endingFirstName = name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0];
 const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has said so out loud yet, but the medbay has been tidied twice.`;
 
+// SUN-THIRD-READING-01: the two endings above always had it. The others forgot what you had stocked for.
+function childEndingLine(title) {
+  return state.flags.pregnancy_risk === true && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
+}
+
 // SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
 // went on for a page after "This is how the last light goes out." Now it comes after them, just before the person.
 function endingLastWords(title) {
@@ -426,20 +426,19 @@ const fractureObeys = () => state.cohesion >= 48;
 
 function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   const first = names => names.map(endingFirstName);
-  const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
   let text = `You chose the people who were already breathing.\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, on the first day, at the airlock. Nobody has ever put the two together out loud.\n\n` : ""}It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.\n\n`;
   if (sideSaidLine()) text += `${sideSaidLine()}\n\n`;
   text += lastNightLine("The Living Ship") || `The number outside the vault says ${emb}%. It won't go up again. Somebody keeps the glass over it clean, all the same.`;
   if (futureVoices.length && state.flags.last_night === "galley") { // it hangs where they eat now
     text += futureVoices.length === 1 ? ` ${first(futureVoices)[0]} looks up at it every morning, and then sits down and has breakfast.`
-      : ` ${listed(first(futureVoices))} look up at it every morning, and then they sit down and have breakfast.`;
+      : ` ${inWords(first(futureVoices))} look up at it every morning, and then they sit down and have breakfast.`;
   } else if (futureVoices.length) {
     text += futureVoices.length === 1 ? ` ${first(futureVoices)[0]} stops in front of it every morning on the way to breakfast, and then goes in and has breakfast.`
-      : ` ${listed(first(futureVoices))} stop in front of it every morning on the way to breakfast, and then they go in and have breakfast.`;
+      : ` ${inWords(first(futureVoices))} stop in front of it every morning on the way to breakfast, and then they go in and have breakfast.`;
   }
   text += `\n\n`;
   if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
-  else if (livingVoices.length) text += `${listed(first(livingVoices))} have an argument going, about soup. It's in its third week. You could settle it, and you've been asked not to.\n\n`;
+  else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. It's in its third week. You could settle it, and you've been asked not to.\n\n`;
   if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
@@ -624,6 +623,7 @@ function endingFeatureLines(title) {
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
+    childEndingLine(title), // SUN-THIRD-READING-01
     ringEndingLine(), // SUN-WEAK-SCENES-01
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
     beforeEndingLine(title), // SUN-COMMANDER-PAST-01
@@ -643,6 +643,8 @@ function aboardFeatureLines(title) {
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     bareShipEndingLine(), // SUN-BARE-SHIP-01 (L-067)
+    voiceEndingLine(title), // SUN-OTHER-QUESTIONS-01 (L-067)
+    newsEndingLine(), // SUN-GOOD-NEWS-01 (L-067)
     tenEndingLine(), // SUN-TEN-MINUTES-01 (L-067)
     greenEndingLine(), // SUN-SECOND-READING-01 (L-067)
     smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
@@ -689,7 +691,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
     }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,
-      off: `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
+      off: voiceAsks() ? voiceToldLine() : `The vault is quiet. You cut the voice off partway through a name, and some people are still waiting for the rest of it.`,
       restricted: `The vault still reports at night, on a channel with two keys. One of them is yours.`
     }[f.vault_voice],
     {

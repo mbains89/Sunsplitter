@@ -39,7 +39,7 @@ const SOUND_SCENE_BEDS = {
     warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music
     act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela
     circle_count circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
-    later_back stores_bare hull_spent lull still_green ten_minutes ten_zero tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
+    later_back stores_bare hull_spent lull good_news still_green ten_minutes ten_zero ring_channel tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
     sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
@@ -1915,18 +1915,10 @@ const shipSoundPlayer = (() => {
 
 (function wireSound() {
   if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncSoundControls);
-  else syncSoundControls();
+  whenPageReady(syncSoundControls);
   if (!shipSoundPlayer.available) return;
 
-  if (typeof showScreen === "function") {
-    const previousShowScreen = showScreen;
-    showScreen = function(id) {
-      const result = previousShowScreen.apply(this, arguments);
-      shipSoundPlayer.screenShown(id);
-      return result;
-    };
-  }
+  onScreenChange({ after: id => shipSoundPlayer.screenShown(id) });
   if (typeof showScene === "function") {
     const previousShowScene = showScene;
     showScene = function(id, opts) {

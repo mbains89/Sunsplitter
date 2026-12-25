@@ -106,8 +106,11 @@ player can lose nobody but Rourke.
 - **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
 - **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
 - **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
-- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
+- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off; in the first telling it also asks, once an hour, whether we have arrived. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
 - **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).
+- **The first orders, first telling (a player never meets it on a first run):** Lena's drug cabinet has two keys, and the second was for another doctor, who isn't aboard. Elias wrote the first roster: five names, nobody under fourteen hours, Rourke rubbed out. The vault and the berths ran off one fuse, and one good fuse is left; the other circuit goes on an old line at part power. It is eleven degrees in the berths in both tellings.
+- **Two later questions, first telling:** somebody has written WHO SAID YOU COULD on the window of the observation blister, in grease pencil. Nobody learns who. Over the radio, Vess asks what she'd cost before anybody answers her; the spare reaction mass is spent either way, and she has read the tables since.
+- **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
@@ -147,6 +150,9 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
+| The sunrise panels | The ship runs one every day at six, on Earth time. If you cut the power, Sela turns them off herself (`power_crisis`) |
+| The wire in Mira's arm | Above the left wrist, from the breach. It comes out when you settle the coolant tank, warm or cold. She keeps all her fingers either way (`coolant_trade`) |
+| The blanket on Deck 4 | Elias sleeps against the bad seal, on the wrong side of the next door. In the same weeks Amara gives her food away, mostly to Sela (`seal_or_food`) |
 | The complaints box | Vess's crew's, 206 slips. The next is number 207 |
 | The relay chair | Vess has worn one arm of it pale. That took six years, so it was hers on Dawnbreak |
 | The beacon | Ark band, forty-one cycles old when Vess reports it. A machine saying its own name. Nobody learns whose |

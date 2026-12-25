@@ -300,7 +300,7 @@ function closeGalleryViewer() {
 }
 
 // Escape leaves the viewer, then the gallery. Arrow keys step the viewer. While the viewer is open
-// the shared dialog handler (src/validate.js) also keeps Tab inside it and takes Escape first.
+// the shared dialog handler (src/engine-dialogs.js) also keeps Tab inside it and takes Escape first.
 function handleGalleryKeydown(event) {
   if (!event || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return false;
   if (!galleryScreenOpen()) return false;

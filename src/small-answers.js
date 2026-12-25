@@ -24,6 +24,12 @@ function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <=
 
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
+  wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
+    asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was. I've known people who wouldn't have." She gives you a tray to hold while she thinks about something else.` } },
+  news: { at: ["sun_payoff", "corridor", "offshift_open", "final_choice"], lines: { // good_news, SUN-GOOD-NEWS-01
+    first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she stands there for a second longer, as if there ought to be another half.` },
+    told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
+    night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
   // ── kept for one place ──
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
@@ -119,6 +125,9 @@ const SMALL_ANSWERS = {
     answer: `"Received," says Vess, to somebody who has passed her a cup. "Received," she says, to a door that opens. She sees you listening. "I'm trying it on everything," she says.`,
     door: `The hatch of the relay bay is wedged open with a boot. "I like to be able to hear that there's a corridor," says Vess, from inside.`,
     collar: `"You said to get through the collar first, and then we'd talk," says Vess. "I've been through the collar for some time, Commander." Half a beat. "That's a joke. It's also true."` } },
+  mass: { who: ["vess"], at: ["corridor", "offshift_open", "sun_payoff", "final_choice"], lines: { // vess_signal, SUN-OTHER-MIDDLE-01
+    fine: `"You said it was nothing that you'd miss," says Vess. "The reaction mass. I've read your tables now. Correction for the log: you'd miss it." She gets as far as the hatch. "I've left your entry in as well," she says.`,
+    much: `"You said that I cost more than you'd got," says Vess. "It's the first thing you ever told me. I logged it." There's half a beat. "I'm trying to get it down."` } },
   relay: { at: ["corridor"], lines: { // left_vess_night
     read: `You wake at 0250. Somebody is in the relay bay, reading out names, very quietly, with one fact for each. They've learned them from you. They get to the last one, the one that you added.`,
     log: `Somebody has written a fifth line under your four in the log. "0250," it says. "Nothing heard." There's another for the next night, and for the night after that.`,
@@ -166,6 +175,9 @@ const SMALL_ANSWERS = {
 
   // ── SUN-THIN-SHIP-01: nobody asked you these. The stores are nearly empty, or the hull is nearly gone, and the people living in it say so.
   // Read from the ship itself, so they write no flag of their own. Nobody gives a figure that the screen doesn't show. ──
+  chart: { who: ["lena"], at: ["corridor", "offshift_open"], value: () => ({ true: "both", unknown: "unsaid" })[String(state.flags.pregnancy_risk)] || "", lines: { // pregnancy_check
+    both: `There's a drawer in medbay with no label on it. "That's for both ways it could go," says Lena, and she shuts it with her knee. "Nobody has needed it yet. If anybody does, they'll tell you themselves, or they won't."`,
+    unsaid: `"I'm not asking," says Lena, in the corridor. "I'm only saying that I keep the hatch open until ten. I kept it open until ten yesterday as well."` } },
   shelves: { who: ["amara"], at: ["course_open", "corridor"], value: smallStores, lines: {
     thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,
     bare: `The shelves in the stores have been wiped down. You can only do that when there's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },
@@ -179,6 +191,7 @@ const SMALL_ANSWERS = {
     torn: `Elias has hung an air bottle and a patch kit on every third frame along the spine. "You're never more than nine meters from one," he says. "I paced it."`,
     zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } }
 };
+const SMALL_FIRST = [["shelves", "supper"], ["plates", "doors"]];
 // One more question is answered in the ending: `room`, in buildShipAfterText.
 const SMALL_ENDINGS = { room: ["held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };
 const SMALL_IDS = Object.keys(SMALL_ANSWERS);
@@ -213,7 +226,9 @@ function smallAnswersText(sceneId, raw, resumed) {
   if (!resumed) {
     const said = smallList(flags.said_back);
     const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
-    const now = room && given.find(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId));
+    const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
+    // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first.
+    const now = due.find(id => SMALL_FIRST.some(pair => pair.includes(id) && !pair.some(one => said.includes(one)))) || due[0];
     delete flags.said_now;
     if (now) { flags.said_now = now; flags.said_back = smallJoin([...said, now]); }
   }

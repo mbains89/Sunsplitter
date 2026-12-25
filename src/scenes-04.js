@@ -1,6 +1,42 @@
 // Sunsplitter — scenes-04.js
 // 0.28.1c size hygiene. Pure mechanical. mid-a: romance_lena_sex + past_leak + transmission
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-OTHER-QUESTIONS-01 (L-067): in a run told the first way everybody has heard the signal before you have, and most of them have
+// made up their minds. The three orders have the same prices, flags and exits. Never in an older save, and only with Mira living.
+const SPOONS_GO = ["amara", "sela"], SPOONS_STAY = ["elias", "lena"];
+function signalSpoons() { return state.flags.telling === "a" && isAlive("mira"); }
+function signalSpoonsText() {
+  const names = list => list.map(crewFirstName).join(" and "), go = SPOONS_GO.filter(isAlive), stay = SPOONS_STAY.filter(isAlive);
+  if (state.past_known_by && state.past_known_by.elias) return `The signal is still repeating when you get back to the galley. The spoons are where they were, and so's yours.`;
+  let t = `Everybody has heard it before you have. The speaker in the galley has been picking it up since breakfast.
+
+It's a voice, worn nearly through. It says a few letters, and then a position, and then it starts again.
+
+"It isn't natural, and it isn't the vault," says Mira. "I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time. I can give you both figures. I can't give you one for leaving it alone."
+
+Somebody has drawn a line down the middle of the table with a wet finger. People have been putting their spoons down on one side of it or the other.`;
+  t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} on the side by the door. ${go[0] === "amara" ? `"If it was us out there, love, I'd want somebody to come," says Amara.` : `"It is asking," says Sela. "I do not know what else it could be doing."`}`
+    : `\n\nThere's nothing on the side by the door. You know whose would have been there.`;
+  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."${isAlive("lena") ? ` "I've got enough people to keep alive," says Lena.` : ``}` : `"I've got enough people to keep alive," says Lena.`}`;
+  return `${t}
+
+Mira's is still in her cup. "I'm the one who has to fly it," she says. "I shouldn't get a vote as well."
+
+There's one more on the table, and it's yours. They've left you room on both sides.`;
+}
+function signalSpoonsChoices(heardElias) {
+  const amara = isAlive("amara");
+  return [
+    { text: "Put yours by the door. Go and look.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 },
+      reply: [`Nobody argues. Somebody picks up all the spoons together and washes them. An hour later the ship starts to lean, and the hull complains about it until supper.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't. I'll watch the welds. You watch the fuel."` }] },
+    ...(heardElias ? [] : [{ text: "Before you put it down, hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
+    { text: "Put yours by the kettle. Hold course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 },
+      reply: [`The voice gets as far as the position again, and Mira turns the speaker down. ${amara ? `Amara takes her spoon back and wipes it on her sleeve, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
+    { text: "Keep hold of it. Ask Mira what else she can get out of the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
+      reply: [{ who: "mira", text: `Mira gives it three hours of spare power. "I can read forty percent of who it is," she says. "That isn't enough to put a name to it, and I won't guess." You find the spoon in your pocket when you go to bed.` }] }
+  ];
+}
+
 registerScenes({
 
   // PRE: Lena living; reached only after the explicit romance_lena_1 consent choice
@@ -85,6 +121,7 @@ He lets that sit.
   transmission: {
     get text() {
       if (toldAgain()) return TOLD_AGAIN.transmission(); // SUN-SECOND-TELLING-01
+      if (signalSpoons()) return signalSpoonsText(); // SUN-OTHER-QUESTIONS-01
       if (state.past_known_by && state.past_known_by.elias) {
         return `The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.`;
       }
@@ -115,6 +152,7 @@ No one living claims the discovery as a conversation. The board simply reports t
     },
     get choices() {
       const heardElias = !!(state.past_known_by && state.past_known_by.elias);
+      if (signalSpoons()) return signalSpoonsChoices(heardElias);
       return [
         { text: "Change course enough to investigate. We have to know.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward coordinates that match nothing, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't. I'll watch the welds. You watch the fuel."` }] },
         ...(heardElias ? [] : [{ text: "Before the signal — hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),

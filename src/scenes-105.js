@@ -18,11 +18,15 @@
 // ═════════════════════════════════════════════════════════════════
 
 const LONG_CALM = 6; // evenings taken in all, before a calm counts as long
-LATER_SCENES.lull = { due: id => id === "faction_split" && state.crisisPath == null && !state.flags.lull && !nearlyAlone() &&
-  (state.scene !== "lives_back" || eveningOffers().length > 2) };
-function longCalm() { return state.crisisPath != null && state.flags.spine_late === "done" && act3SpineSpent() >= LONG_CALM && visibleLivingCrewCount() >= 4; }
+function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !nearlyAlone() &&
+  (state.scene !== "lives_back" || eveningOffers().length > 2); }
+// SUN-GOOD-NEWS-01: a crew that's very close has good_news there instead (src/scenes-108.js).
+LATER_SCENES.lull = { due: id => quietBeforeCrisis(id) && !LATER_SCENES.good_news.due(id) };
+function longCalm() { return state.crisisPath != null && state.flags.spine_late === "done" && act3SpineSpent() >= LONG_CALM && visibleLivingCrewCount() >= 3; }
+// Three things to lose: a vault, a hull and a store. A ship without one of them has ten_minutes there (SUN-THIRD-READING-01).
+function greenHasThree() { return state.embryos > 0 && state.supplies > 4; }
 // SUN-TEN-MINUTES-01: a run told the second way has ten_minutes there instead (src/scenes-106.js).
-LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && longCalm() && !state.flags.green_end && state.embryos > 0 && state.supplies > 4 };
+LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && greenHasThree() && longCalm() && !state.flags.green_end };
 
 // What Remains, under "About the ship".
 function greenEndingLine() {
@@ -89,7 +93,7 @@ You can be at one of them soon enough.`;
           { who: "sela", text: `"They would not have called out," says Sela. She has been holding the lamp for you. "They do not know how to yet."` }] },
       { text: "The plate. The rest of it's no good without a ship round it.", next: "later_back", effects: { embryos: -3, supplies: -4 }, flag: { green_end: "plate" }, trust: { elias: 4 },
         reply: [`You get there with two bolts left out of nine. It's enough. When you come up again, there's a warm row in the vault, and a smell from the stores.`,
-          { who: "elias", text: `"Two bolts," says Elias. He has gone down to count them. "I walked past that plate yesterday. I said good evening to it."` }] },
+          { who: "elias", text: `"Two bolts," says Elias. He has gone down to count them. "I walked past that plate yesterday."` }] },
       { text: "The food. We've been hungry before.", next: "later_back", effects: { integrity: -4, embryos: -3 }, flag: { green_end: "store" }, lean: { living: 1 }, trust: { tomas: 4 },
         reply: [`You carry the cold store out into the corridor, and stack it up against the outside wall, where it's colder than any machine. It keeps. The other two didn't wait for you.`,
           { who: "tomas", text: `"It'd have been the beans first," says Tomas, with his arms full of them. "They'd never have said a word."` }] },

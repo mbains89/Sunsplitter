@@ -362,16 +362,13 @@ function confirmMemoryForget() {
 
 // The entry buttons follow the store whenever the title or What Remains is shown. Leaving the
 // board for any other screen also closes its confirm.
-(function wireMemoryBoardScreens() {
-  if (typeof showScreen !== "function") return;
-  const previousShow = showScreen;
-  showScreen = function(id) {
-    if (id !== "memory") hideMemoryForgetConfirm(false);
-    previousShow(id);
+onScreenChange({
+  before(id) { if (id !== "memory") hideMemoryForgetConfirm(false); },
+  after(id) {
     if (id === "title" || id === "what-remains") renderMemoryBoard(id);
     if (id === "what-remains") remainsPart("what-remains-road", otherRoadLine(document.getElementById("ending-title").textContent)); // SUN-ENDINGS-EARNED-01
-  };
-})();
+  }
+});
 
 // Escape on the board goes back where it was opened from. An open confirm takes Escape first.
 function handleMemoryBoardKeydown(event) {

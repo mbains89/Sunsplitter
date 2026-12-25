@@ -1,6 +1,7 @@
 // Sunsplitter — engine.js
 // Version 0.25.3 — Causality lies (dead speech / unread state)
-// Core game loop: showScene, choices, stats. Endings are in engine-endings.js; save/load is in engine-save.js.
+// Core game loop: showScene, choices, stats. Endings are in engine-endings.js; save/load is in engine-save.js;
+// the slides and the first card are in engine-opening.js; the crew sheet is in engine-crew-sheet.js; dialogs are in engine-dialogs.js.
 // Keep story content out of this file.
 
 const TONE_ACK_KEY = "sunsplitter_tone_ack_v1";
@@ -22,9 +23,6 @@ let suspendedImagePresentation = null;
 // Keep this presentation-only guard outside run state and save data.
 let lastChoicePointerCommitAt = -Infinity;
 let choiceRenderRevision = 0;
-// Presentation only: never serialized into run state or save flags.
-let currentCinematic = null;
-let cinematicTimer = null;
 // SUN-PACED-REVEAL-01: reader preference and the in-scene paragraph reveal.
 // Presentation only, like the tone acknowledgement: never in run state, saves or exports.
 const TEXT_PACE_KEY = "sunsplitter_text_pace_v1";
@@ -33,108 +31,6 @@ const REVEAL_SETTLE_MS = 350; // a burst of taps/keys that finished the reveal c
 let textPaceSession = null; // survives a session when storage is blocked
 let sceneReveal = null; // { blocks, shown } while paragraphs are still waiting
 let revealSettledAt = -Infinity;
-
-function cancelCinematic() {
-  if (cinematicTimer !== null) clearTimeout(cinematicTimer);
-  cinematicTimer = null;
-  currentCinematic = null;
-}
-
-function scheduleCinematicFrame() {
-  if (cinematicTimer !== null) clearTimeout(cinematicTimer);
-  cinematicTimer = null;
-  if (!currentCinematic || currentCinematic.paused) return;
-  const timer = setTimeout(() => {
-    if (cinematicTimer === timer) advanceCinematic();
-  }, 6000);
-  cinematicTimer = timer;
-}
-
-function renderCinematicFrame(resetScroll = false) {
-  if (!currentCinematic) return;
-  if (resetScroll) document.getElementById("cinematic-body").scrollTop = 0;
-  const c = currentCinematic;
-  document.getElementById("cinematic-text").textContent = c.frames[c.index];
-  document.getElementById("cinematic-progress").textContent = `${c.index + 1} / ${c.frames.length}`;
-  document.getElementById("cinematic-next").textContent = c.index + 1 === c.frames.length
-    ? (c.kind === "intro" ? "Begin story" : "Read ending") : "Next";
-  const pause = document.getElementById("cinematic-pause");
-  pause.textContent = c.paused ? "Resume" : "Pause";
-  pause.setAttribute("aria-pressed", String(c.paused));
-  document.getElementById("cinematic-screen").classList.toggle("cinematic-paused", c.paused);
-  scheduleCinematicFrame();
-}
-
-// SUN-OPENING-01: one line for each picture (INTRO_SLIDE_ART, src/validate.js). Slide 1 uses the people-free bunks, because the reader has
-// met no one yet. Only what the first scenes already state (the damaged docking ring, the dark drive, no
-// destination, Rourke on the table). How the Commander came aboard and what the cascade was are left
-// alone, and no cross-run line goes here (L-054: title, tone and wake only).
-const INTRO_SLIDE_TEXT = [
-  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
-  "The docking ring is torn open. The drive is dark. No one has set a course, because no one has said where there is left to go.",
-  "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table, and you open your eyes."
-];
-
-function showCinematic(kind) {
-  cancelCinematic();
-  const intro = kind === "intro";
-  // SUN-OPENING-01: the title prologue has just been read, so the intro does not replay it. Its three
-  // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
-  // The ending cinematic still reuses the already-resolved ending, never new prose.
-  const frames = intro
-    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
-    : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
-  const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  currentCinematic = { kind, frames, index: 0, paused: reduced };
-  document.getElementById("cinematic-heading").textContent = intro ? "Sunsplitter" : document.getElementById("ending-title").textContent;
-  document.getElementById("cinematic-skip").textContent = intro ? "Skip intro" : "Skip ending";
-  showScreen("cinematic");
-  const img = document.getElementById("cinematic-image");
-  // Neutral bookend: no new roster or baked-in HUD assertion from an enlarged plate.
-  // The existing ending screen retains its own outcome-selected art unchanged.
-  setManagedImageSource(img, "images/onboarding_background.jpg");
-  img.alt = intro
-    ? "The empty ship corridor opens onto the stars."
-    : "Ending cinematic bookend — empty corridor (not the outcome plate).";
-  renderCinematicFrame(true);
-}
-
-function finishCinematic() {
-  if (!currentCinematic) return false;
-  const kind = currentCinematic.kind;
-  cancelCinematic();
-  showScreen(kind === "intro" ? "game" : "ending");
-  // The first scene was rendered behind the intro; this is the player's first look at it.
-  if (kind === "intro") showScene(state.scene, { skipOnEnter: true, resume: true, firstView: true });
-  return true;
-}
-
-function advanceCinematic() {
-  if (!currentCinematic) return;
-  if (++currentCinematic.index >= currentCinematic.frames.length) finishCinematic();
-  else renderCinematicFrame(true);
-}
-
-function toggleCinematicPause() {
-  if (!currentCinematic) return;
-  currentCinematic.paused = !currentCinematic.paused;
-  renderCinematicFrame();
-}
-
-function pauseCinematicForBackground() {
-  if (!currentCinematic) return;
-  currentCinematic.paused = true;
-  renderCinematicFrame();
-}
-
-if (typeof document.addEventListener === "function") {
-  document.addEventListener("keydown", e => {
-    if (currentCinematic && e.key === "Escape" && !e.defaultPrevented) {
-      e.preventDefault();
-      finishCinematic();
-    }
-  });
-}
 
 function parseSemanticVersion(value) {
   if (typeof value !== "string") return null;
@@ -250,11 +146,7 @@ function syncShowCostsControls() {
   }
 }
 
-(function wireShowCostsControls() {
-  if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncShowCostsControls);
-  else syncShowCostsControls();
-})();
+whenPageReady(syncShowCostsControls);
 
 // SUN-NUDITY-FILTER-01 (L-040) — reader setting "Cover nudity in pictures". Default OFF.
 // Presentation only, like the cost and text-pace settings: never serialized into run state,
@@ -384,12 +276,7 @@ function syncCoverNudityControls() {
   }
 }
 
-(function wireCoverNudityControls() {
-  if (typeof document === "undefined") return;
-  const sync = () => { syncCoverNudityControls(); refreshPictureCovers(); };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
-  else sync();
-})();
+whenPageReady(() => { syncCoverNudityControls(); refreshPictureCovers(); });
 
 // SUN-PRICE-TAGS-01 — after a choice, each status value that changed pulses once.
 // Feedback on the existing status bar only: no toast, no popup, no new layer.
@@ -621,17 +508,6 @@ function beginFreshCampaign(opts) {
   return true;
 }
 
-function startGame() {
-  // New run overwrites the slot — warn if a save exists, readable or not
-  if (slotHasAnyBytes()) {
-    const ok = window.confirm("Start a new run? This will replace your saved progress.");
-    if (!ok) return false;
-  }
-  const started = beginFreshCampaign({ persist: true });
-  if (started) showCinematic("intro");
-  return started;
-}
-
 function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
@@ -812,19 +688,6 @@ function restorePresentationImages() {
   }
 }
 
-// Boot: tone once → title (with Continue if save exists)
-(function bootScreens() {
-  function go() {
-    if (hasAcknowledgedTone()) showTitleScreen();
-    else showScreen("tone");
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", go);
-  } else {
-    go();
-  }
-})();
-
 // SUN-034-PLATE-PREFETCH-01: warm the next plate after choices render.
 // Read-only. Does not call onEnter, write state, or touch #scene-image.
 const warmedPlates = [];
@@ -918,8 +781,7 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
   if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(c =>
-    !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)));
+  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
   if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
@@ -1083,9 +945,7 @@ function showScene(id, opts) {
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
-    if (c.alive && !isAlive(c.alive)) return;
-    if (c.aliveAll && !c.aliveAll.every(k => isAlive(k))) return;
-    if (c.aliveAny && !c.aliveAny.some(k => isAlive(k))) return;
+    if (!choiceHasItsPeople(c)) return;
 
     const requirementsMet = !c.requires || meetsRequirements(c.requires);
     const unpaid = c.effects && !canAffordEffects(c.effects);
@@ -1133,14 +993,7 @@ function showScene(id, opts) {
     const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
-  prefetchChoicePlates(choiceList.filter(c => {
-    if (!c || c.alive && !isAlive(c.alive)) return false;
-    if (c.aliveAll && !c.aliveAll.every(k => isAlive(k))) return false;
-    if (c.aliveAny && !c.aliveAny.some(k => isAlive(k))) return false;
-    if (c.requires && !meetsRequirements(c.requires)) return false;
-    if (c.effects && !canAffordEffects(c.effects)) return false;
-    return true;
-  }));
+  prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
 
   renderStatus();
 
@@ -1335,11 +1188,7 @@ function cycleReadingFont() {
 // laid out at the standard size first.
 applyReaderType();
 
-(function wireReaderTypeControls() {
-  if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncReaderTypeControls);
-  else syncReaderTypeControls();
-})();
+whenPageReady(syncReaderTypeControls);
 
 function revealPrefersReducedMotion() {
   try {
@@ -1653,8 +1502,7 @@ function refreshRevealRoom() {
     document.addEventListener("keydown", event => { if (SCROLL_KEYS.includes(event.key)) stopFollow(); }, { capture: true, passive: true });
     update();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();
 
 (function wireSceneRevealPointer() {
@@ -1676,8 +1524,7 @@ function refreshRevealRoom() {
       advanceSceneReveal("pointer");
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();
 
 function gameplayChoiceButtons() {
@@ -1761,6 +1608,16 @@ function handleGameplayKeydown(event) {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", handleGameplayKeydown);
 })();
+
+// SUN-CLEAN-HOOKS-01: everybody that a choice needs is aboard and alive. Without them it is not shown at all.
+function choiceHasItsPeople(c) {
+  return !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(k => isAlive(k))) && !(c.aliveAny && !c.aliveAny.some(k => isAlive(k)));
+}
+
+// A choice that can be picked now: its people are here, and the ship can pay for it.
+function choiceIsOpen(c) {
+  return choiceHasItsPeople(c) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+}
 
 function canAffordEffects(effects) {
   if (!effects || typeof effects !== "object") return true;
@@ -2295,6 +2152,7 @@ function toggleCrewPanel() {
   } else if (toggle && typeof toggle.focus === "function") {
     toggle.focus();
   }
+  closeCrewSheet();
 }
 
 (function wireCrewDisclosureKeyboard() {
@@ -2335,6 +2193,13 @@ function revealCrewDetail(panel) {
 }
 
 function renderCrewPanel(selectedKey) {
+  paintCrewPanel(selectedKey);
+  // A name that the player picked opens the full sheet; the default one that the board opens on doesn't.
+  if (selectedKey && crew[selectedKey] && !crewPanelDefaultPaint) openCrewSheet(selectedKey);
+  else closeCrewSheet();
+}
+
+function paintCrewPanel(selectedKey) {
   const el = document.getElementById("crew-panel");
   if (!el || el.classList.contains("hidden")) return;
   // 0.22.0+: Tomas/Jiro/Vess only appear once recovered. 0.25.1: use isRecovered so recovered-then-killed still show as dead chips.
@@ -2402,7 +2267,7 @@ function renderCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot();
+  const statusBefore = statusPulseSnapshot(), from = state.scene;
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2432,6 +2297,7 @@ function makeChoice(choice) {
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
+  showTutorialAfterOrder(from);
 }
 
 // iOS Safari: pagehide is the reliable background/close signal; visibilitychange for switch-away
@@ -2469,6 +2335,14 @@ function makeChoice(choice) {
 
 // 0.34: scroll minimizes; desktop double-click toggles; one-finger image drags
 // forward to #main without consuming phone pinch/zoom gestures.
+function toggleSceneArtSize() {
+  const wrap = document.getElementById("scene-image-wrap");
+  if (!wrap || !wrap.classList.contains("visible")) return false;
+  wrap.classList.toggle("minimized");
+  window.__ssImagePinned = true;
+  return wrap.classList.contains("minimized");
+}
+
 (function wireImageCollapseOnScroll() {
   window.__ssImagePinned = false;
   function bind() {
@@ -2556,11 +2430,7 @@ function makeChoice(choice) {
       touchHasMultiplePointers = false;
     }, { passive: true });
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bind);
-  } else {
-    bind();
-  }
+  whenPageReady(bind);
 })();
 
 // --- end engine.js ---

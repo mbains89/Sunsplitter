@@ -924,15 +924,6 @@ function voicesFor(side) {
     .map(k => crew[k].name);
 }
 
-function highestAffinity() {
-  let best = null, score = -1;
-  for (const k of Object.keys(state.affinity)) {
-    if (!isAlive(k)) continue;
-    if (state.affinity[k] > score) { score = state.affinity[k]; best = k; }
-  }
-  return { who: best, score };
-}
-
 function favoritism() {
   // Returns { favored, othersNotice } if one living affinity is clearly ahead
   const living = Object.keys(state.affinity).filter(k => isAlive(k));
@@ -1147,6 +1138,11 @@ function relationshipDebtors() {
 //   dead names are past-tense facts and never emit speech or action
 // IMAGE: REUSE resolved ending image/background; NO ART_REQUEST
 // ═════════════════════════════════════════════════════════════════
+
+// "a", "a and b", "a, b and c".
+function inWords(list) {
+  return list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0] || "";
+}
 
 function whatRemainsJoinNames(keys) {
   const names = keys.map(key => crew[key] ? crew[key].first : key);
@@ -1475,9 +1471,9 @@ function crewEpilogues() {
     // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
     if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
     if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
-    if (f.ship_memory === "proper_seal") p += ` He argued the Deck 4 seal and got it; the feedstock went into a proper patch.`;
-    else if (f.ship_memory === "open_wound") p += ` He argued the Deck 4 seal and lost it to the paste; the schematic kept the wound.`;
-    else if (f.ship_memory === "jury_rig") p += ` He argued the Deck 4 seal and got half of one.`;
+    if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
+    else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
+    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
@@ -1722,7 +1718,21 @@ function renderStatus() {
   if (typeof renderCrewPanel === "function") renderCrewPanel();
 }
 
+// SUN-CLEAN-HOOKS-01: other files join in a screen change here, instead of each wrapping showScreen in its own function.
+// "before" runs while the old screen is still up, the last file to join first; "after" runs once the new one is up and
+// has the focus, in the order that the files joined.
+const screenHooks = [];
+function onScreenChange(hook) { screenHooks.push(hook); }
+
+// Runs fn once the page has been read: now, if it has been already.
+function whenPageReady(fn) {
+  if (typeof document === "undefined") return;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+  else fn();
+}
+
 function showScreen(id) {
+  for (const hook of screenHooks.slice().reverse()) if (hook.before) hook.before(id);
   // Each surface starts at its own top. Short phones otherwise inherit the
   // previous surface's scroll position and can open with the heading hidden.
   const main = document.getElementById("main");
@@ -1788,6 +1798,7 @@ function showScreen(id) {
     try { focusTarget.focus({ preventScroll: true }); }
     catch (e) { focusTarget.focus(); }
   }
+  for (const hook of screenHooks) if (hook.after) hook.after(id);
 }
 
 // ─── 0.28 helpers: Last Off-Shift eligibility + pairs + attributable death ───

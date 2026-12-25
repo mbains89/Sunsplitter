@@ -19,26 +19,14 @@ const EFFECTS_MARKUP = /choice-effects|effect-pro|effect-con|already at (?:ceili
 const TRUST_TEMPLATE = /^[A-Z][a-z]+ won't take this from you yet\.$/;
 const STAT_IDS = { survivors: "stat-survivors", integrity: "stat-integrity", cohesion: "stat-cohesion", supplies: "stat-supplies", embryos: "stat-embryos" };
 
-function mulberry32(seed) {
-  let value = seed >>> 0;
-  return () => {
-    value += 0x6D2B79F5;
-    let next = value;
-    next = Math.imul(next ^ (next >>> 15), next | 1);
-    next ^= next + Math.imul(next ^ (next >>> 7), next | 61);
-    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 // One seeded run through the rendered buttons. `storedSetting` is written to storage before the
 // first render (null = leave storage empty), so ON runs exercise the persisted-preference path.
 function seededWalk(seed, storedSetting) {
   const runtime = loadGame(ROOT);
   return runtime.evaluate(`((seed, storedSetting, maxSteps, statIds, key, effectsSource) => {
     const effectsMarkup = new RegExp(effectsSource);
-    const mulberry32 = ${mulberry32.toString()};
-    Math.random = mulberry32((seed ^ 0x53554e) >>> 0);
-    const pick = mulberry32(seed);
+    Math.random = seededRandom((seed ^ 0x53554e) >>> 0);
+    const pick = seededRandom(seed);
     localStorage.clear();
     if (storedSetting !== null) localStorage.setItem(key, storedSetting);
     let calls = [];

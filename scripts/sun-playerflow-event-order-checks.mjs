@@ -95,8 +95,7 @@ for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 30
   const part = run(`
     const t = { ended: 0, bad: [], act1: {}, calls: {} };
     for (let seed = ${from}; seed < ${from} + 10; seed++) {
-      let v = seed * 7919 >>> 0;
-      const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+      const rnd = seededRandom(seed * 7919);
       cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
       Math.random = rnd; beginFreshCampaign({ persist: false });
       if ("${terms}") applyRunTerms("${terms}");
