@@ -148,7 +148,7 @@ They've all found some reason to be on the bridge. `;
         comfort: `It isn't cold yet. That was the last order, and it was carried out.`,
         transmission: `Your message is still going. It'll be going for a long time after this.`
       }[state.flags.final] || `Nobody has said the word "tomorrow" all day. It used to be the order.`}`;
-      t += `\n\nThere's a list of what's still running. It used to go to four pages. Now it's three lines: the heater, the radio, and the little speaker from the galley.\n\n`;
+      t += `\n\nThere's a list of what's still running. It used to go to four pages. Now it's the vault, the fans, and three things that she'd run without: the heater, the radio, and the little speaker from the galley.\n\n`;
       t += lastVoices({
         mira: `"There's enough for one of them until morning," says Mira. "Or all three, for an hour. I've done it both ways on paper. I'd like you to pick."`,
         jiro: `"It adds up to one of them until morning," says Jiro. "Or all three for fifty minutes. I'm only telling you what it adds up to."`,

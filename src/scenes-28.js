@@ -106,8 +106,8 @@ registerScenes({
       // SUN-DIET-MEMORY-FOLD-01: the retired ship_memory_payoff screen, word for word, as the preamble
       // of the first arrival. The patch_fails abort returns here with flags.patch === "aborted"; the
       // debts were already collected then, so the preamble does not print twice.
-      // SUN-ENDINGS-EARNED-01: back from the form. The rest of the screen is as it was, and what the ship owes was read once.
-      const formRead = !!state.flags.form;
+      // SUN-ENDINGS-EARNED-01: back from the form. What the ship owes, the course and the spent window were read a minute ago.
+      const formRead = !!state.flags.form && state.flags.patch !== "aborted";
       if (formRead) {
         t += `The form is on the desk, with one line of it blank. Everybody has found something to do that's near enough to hear you.\n\n`;
       } else if (state.flags.patch !== "aborted") {
@@ -154,7 +154,8 @@ registerScenes({
       // Jiro's posted window (position_certain) or a deferred survey; say which, and name the planet
       // before the order that offers it.
       const postedWindow = !!state.flags.position_certain;
-      if (state.flags.patch === "aborted") {
+      if (formRead) { /* said on the first arrival */ }
+      else if (state.flags.patch === "aborted") {
         // SUN-FINAL-HOLD-ONCE-01: destination truth stays; the failed burn closes the hold.
         t += state.flags.planet === "committed"
           ? `The course is still locked on the rogue planet. The hard burn to hold it has already failed once, and Deck 4 will not carry it again.\n\n`
@@ -170,12 +171,12 @@ registerScenes({
         t += `You still have no destination. The charts hold one candidate nobody has ordered the ship toward: a rogue planet, starless, ice over rock. You can set course, or refuse the idea that a destination is required.\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
-      if (state.flags.patch !== "aborted") {
+      if (state.flags.patch !== "aborted" && !formRead) {
         const order = holdOrder();
         t += `${landfallSaid(order.cost, order.need)}\n\n`;
       }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
-      if (state.flags.last_tx_spent) {
+      if (state.flags.last_tx_spent && !formRead) {
         t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She has the window. You have the record.\n\n`
           : state.flags.vess_intimate ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She had the window. The record is yours now.\n\n`
           : `There is no final transmission left to send. The last outward window went to a dead ship's beacon, answering a name that had been saying itself to nobody, on schedule.\n\n`;
