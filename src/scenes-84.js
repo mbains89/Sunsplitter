@@ -94,14 +94,14 @@ She says it to the pliers.
 Mira has gone white.
 
 "I don't throw away data," she says. "I've got the noise. I kept all of the noise. It's on a different spool."`,
-    choices: [
+    get choices() { return [
       { text: "\"Then put them back, Mira. Every one. In the right place.\"", next: "lives_back", effects: { cohesion: 2, integrity: -2 }, flag: { noise: "back" }, trust: { vess: 4 },
         reply: [{ who: "mira", text: `It takes her nine nights. She does it with a razor blade and a lens, and Vess sits behind her with the headset and says "Earlier," or "Later," or "Yes." On the last night there is one tap left over. Vess keeps it in her pocket.` }] },
       { text: "\"Play her the other spool. The one with only the noise.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { noise: "taps" }, affinity: { vess: 3, mira: 2 },
         reply: [`It is an hour of somebody tapping a pencil, with everything else taken away.`, { who: "vess", text: `After a while Vess's head comes up. "That's not a noise," she says. "That's a tune." You can hear it, once you've been told. It has been slowed down by about a third by somebody who was tired. Vess hums the rest of it. "I never heard it," she says. "There was always a ship in the way."` }] },
       { text: "\"You don't mend what isn't yours, Mira. You ask.\"", next: "lives_back", effects: { cohesion: -1, integrity: 1 }, flag: { noise: "told" }, trust: { vess: 3, mira: -5 },
         reply: [{ who: "mira", text: `"Yes," says Mira. She puts the other spool down on the deck, about halfway between them, and goes. That night there is an entry in the engineering log, in with the machinery. Mira. Error. Assumed that it was broken.` }] }
-    ]
+    ]; }
   },
 
   // PRE: noise, both living, late | WRITES: noise_end by choice | DEATH: none | IMAGE: REUSE images/vess.jpg
@@ -125,7 +125,7 @@ Mira listens to the whole of it. It's an hour long. Nobody moves.
 "I didn't know that I made a noise," says Mira.`,
     choices: [
       { text: "\"It goes in the rack, with the others.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { noise_end: "gave" }, affinity: { mira: 2, vess: 2 },
-        reply: [{ who: "vess", text: `The rack is for what Dawnbreak sounded like. It has never had anybody else in it. Vess moves two of the spools along to make room.` }, { who: "mira", text: `"It'll need to be backed up," says Mira. Her voice isn't quite right. "I'm only saying."` }] },
+        reply: [{ who: "vess", text: `${["voices", "ship", "private"].includes(state.flags.radio) ? `The rack is for what Dawnbreak sounded like. There's one spool of this ship in it, right at the end. Vess moves that one along to make room.` : `The rack is for what Dawnbreak sounded like. It has never had anybody else in it. Vess moves two of the spools along to make room.`}` }, { who: "mira", text: `"It'll need to be backed up," says Mira. Her voice isn't quite right. "I'm only saying."` }] },
       { text: "\"You recorded her asleep, Vess. Did you ask?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { noise_end: "fair" }, trust: { mira: 4 },
         reply: [{ who: "vess", text: `There is a short silence. "Negative," says Vess. She has gone red to the roots of her white hair.` }, { who: "mira", text: `"Then we're even," says Mira. She looks more cheerful than she has in weeks. "That's very good. I was going to have to think of something."` }] },
       { text: "Leave them the headset, and go.", next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { noise_end: "swap" },
@@ -169,11 +169,11 @@ Vess stops it there.
   bearing: {
     image: "images/jiro.jpg",
     onEnter: () => { if (!livesCast("bearing")) return "lives_back"; },
-    text: `"I have found an error," says Jiro. "I don't know who to report it to."
+    text: () => `"I have found an error," says Jiro. "I don't know who to report it to."
 
 He has asked you to come to the end of the corridor. You're standing where Sela stands every day, in front of the bulkhead with the yellow paint on it. He has a protractor.
 
-"She told me what it's for," he says. "The nine minutes when the lights are yellow. I asked. She said that you face the sun, and say who isn't here. I thought that was reasonable. So I worked it out." He turns you round by the shoulders. He turns you a long way. He tips your chin down, politely, with one finger. "That's the sun," says Jiro. "It's through the deck, and through the water tanks, and then a very long way, in a straight line. It's a hundred and sixty-one degrees from the wall."
+"She told me what it's for," he says. "The nine minutes when the lights ${sunWhite() ? `used to be` : `are`} yellow. I asked. She said that you face the sun, and say who isn't here. I thought that was reasonable. So I worked it out." He turns you round by the shoulders. He turns you a long way. He tips your chin down, politely, with one finger. "That's the sun," says Jiro. "It's through the deck, and through the water tanks, and then a very long way, in a straight line. It's a hundred and sixty-one degrees from the wall."
 
 You look at the deck.
 
@@ -208,7 +208,7 @@ Down the corridor a hatch opens. That will be her. She is always early.
 "The ship turns," says Jiro. He's on his knees, laying the twelfth. "So the sun moves. She needs a new one every day. It's no trouble. I'm up."
 
 "He is up at five," says Sela. "It is a great deal of trouble."\n\n`;
-      t += `She stands on the tape, and the lights go yellow. She holds out her hand flat to the side, without looking. It's a while before Jiro understands that it's for him.
+      t += `${sunWhite() ? `She stands on the tape. The lights stay white, and she begins anyway.` : `She stands on the tape, and the lights go yellow.`} She holds out her hand flat to the side, without looking. It's a while before Jiro understands that it's for him.
 
 "I don't do this," says Jiro.
 
@@ -244,7 +244,7 @@ ${{ told: `He laid a new one every morning, because the ship turns.`, marked: `H
 
 "This is the last one," says Sela. "It is six days old. It was correct when he put it there. It is wrong by a little more each day." She looks along it. "I have asked the console where the sun is. It gave me a number. I know how to read a number. I have not moved the tape."
 
-The lights are yellow. She has said the names already. You heard the end of it from the hatch, and his was the last.
+${sunWhite() ? `It's a little after the hour.` : `The lights are yellow.`} She has said the names already. You heard the end of it from the hatch, and his was the last.
 
 "If I move it, I will be facing the sun," she says. "If I do not move it, I will be facing where he."
 
@@ -312,14 +312,14 @@ CONFIRMED. TWO BLANKETS. YOU.
 
 THREE. I DO NOT REQUIRE THREE. I REQUIRE.
 
-It stops. You find that you are holding on to the pipe. You've never known Sela to leave a sentence there.
+It stops. You find that you are holding on to the pipe. That isn't where Sela leaves a sentence.
 
 SAY AGAIN, says the pipe, from the other end. SAY AGAIN. SAY AGAIN.
 
 You turned down the form. It asked for leave to hold hands. They've kept to that. As far as you know, they haven't touched each other since.`
       : `Sela is late.
 
-It has never happened before. The deck lights have gone yellow, and there's nobody at the bulkhead. There are three people in the corridor pretending that they were only passing.
+It has never happened before. ${sunWhite() ? `It's the hour, in the ordinary white light,` : `The deck lights have gone yellow,`} and there's nobody at the bulkhead. There are three people in the corridor pretending that they were only passing.
 
 Two minutes. Three.
 
@@ -329,7 +329,7 @@ She gets to the wall and puts her hand on it. She's out of breath.
 
 "I was," says Sela.
 
-She stops. It's the shortest sentence that anybody has ever heard from her, and it isn't finished. She looks at the wall. She has gone a deep, even red, all the way down into the shirt.
+She stops. It's a very short sentence, for her, and it isn't finished. She looks at the wall. She has gone a deep, even red, all the way down into the shirt.
 
 At the corner there's a second person, in a blanket, with her white hair standing straight up on one side. She is trying to look like a routine inspection.`,
     get choices() {
