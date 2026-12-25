@@ -327,6 +327,8 @@ function eventHandoff(id) {
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
 // SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
 //   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
+// SUN-THIRD-RUN-01: round ("1" | "2" | "3"; which of three texts a scene that every run meets more than once uses, the next one
+//   after last run's). Written beside telling; an older save goes by its telling. runRound and byRound, src/second-telling.js.
 // SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
 //   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
 //   an older save, which shows nothing. They change no outcome. src/first-night.js.

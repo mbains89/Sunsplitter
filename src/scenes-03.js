@@ -50,7 +50,8 @@ registerScenes({
 
   aftermath: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.aftermath(); // SUN-AFTER-THE-RING-01
+      const told = toldOtherwise("aftermath"); // SUN-AFTER-THE-RING-01, SUN-THIRD-RUN-01
+      if (told) return told;
       let t = `The cost is what's left.\n\n`;
       const livingN = (typeof visibleLivingCrewCount === "function")
         ? visibleLivingCrewCount()

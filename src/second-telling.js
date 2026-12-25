@@ -14,6 +14,17 @@ function nextTelling(was) {
   return was === "b" ? "a" : "b";
 }
 
+// SUN-THIRD-RUN-01: two tellings take turns, so a third run is told what the first was. Scenes that every run meets more
+// than once go by the round instead: 1, 2, 3, and then 1 again. A save from before rounds goes by its telling.
+const RUN_ROUNDS = ["1", "2", "3"];
+function runRound() { return Number(state.flags.round) || (toldAgain() ? 1 : 2); }
+function byRound(ways) { return ways[runRound() - 1]; }
+// was: the last run's round, or null; told: the last run's telling, or null.
+function nextRound(was, told) {
+  const last = Number(was) || (told ? (told === "b" ? 1 : 2) : 0);
+  return String(last % RUN_ROUNDS.length + 1);
+}
+
 const TOLD_AGAIN = {
   wake: () => {
     const lena = isAlive("lena") && isAlive("rourke");
@@ -1433,3 +1444,103 @@ The heading is still good. You can have it, if you want it, and the ring will pa
 
 "That one's this year's," says Vess. She has the blank in her hand already, and she's been warming it. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on." She looks at the blank. "I've loaded it twice since I came aboard, and I've taken it out twice. Choosing's the captain's job, and the last one was me. So it's you." She puts it into the machine, and she doesn't press anything. "What do we sound like, Commander?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nIt's a little while before either of you notices the "we."`}`
 };
+
+// SUN-THIRD-RUN-01: three scenes that every run goes through and that repeat the most have a third way, for every third run.
+const TOLD_THIRD = {
+  status: () => {
+    const f = state.flags, terms = runTerms(), n = visibleLivingCrewCount();
+    const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
+    const life = weak ? "forty-six" : "sixty-two", weeks = thin ? "three" : "five";
+    let t = `One lamp is working in the corridor outside medical. ${n === 1 ? `One of your people is standing under it` : `${numberWord(n).replace(/^./, c => c.toUpperCase())} of your people are standing under it`}, and there's room for you.${isAlive("rourke") ? `` : ` Rourke is on the other side of the door.`}`;
+    const people = [];
+    if (isAlive("lena")) people.push(`Lena Voss is drying her hands. She's been drying them for some time.`);
+    if (isAlive("elias")) people.push(`Elias Kane has brought a flashlight, and he's keeping it switched off, to save it.`);
+    if (isAlive("amara")) people.push(`Amara Vale has carried up a tray of seedlings from hydroponics, because there was nowhere warm to put it down.`);
+    if (isAlive("sela")) people.push(`Sela is sitting on the deck. She's twenty, and nobody has ever given her a post. There's a small yellow sun on the bulkhead beside her, and the paint's still wet.`);
+    if (people.length) t += `\n\n${people.join(" ")}`;
+    if (isAlive("mira")) t += `\n\n"I've put it in order, with the worst first," says Mira Solis. "It's easier to listen to that way round. We've got no destination. We've got no main drive. Navigation can see about half of what it should. The breach on Deck 3 has a patch on it${weak ? `, and the edges are lifting` : `, and it's only a patch`}. Life support's at ${life} percent${f.vault_priority === "living" ? `, and some of that is the vault's` : f.vault_priority === "future" ? `, because you told me to leave the vault its share` : ``}. There's food and water for ${weeks} weeks, if we're strict." She has got to the end of the list. "The auxiliary power's fine," she says. "I didn't know where to put that."`;
+    else t += `\n\nSomebody has copied the rest of it off the board onto the wall, with the worst first. There's no destination. There's no drive. Life support is at ${life} percent. There's food for ${weeks} weeks, if you're strict.`;
+    if (isAlive("elias")) {
+      t += `\n\n"And there's no ship behind us," says Elias. "I've looked."`;
+      if (f.elias_power === "high") t += opensOtherwise() ? ` He has the roster under his arm. You can see the last line of it, and it isn't empty now.` : ` He has a roster in his other hand, and everybody's already on it. You're at the top.`;
+      else if (f.elias_power === "limited") t += opensOtherwise() ? ` The roster's folded up in your pocket. He looks at the pocket.` : ` "I haven't done a roster," he says. "I was told to wait for one."`;
+    }
+    if (isAlive("lena") && f.lena_authority === true) t += opensOtherwise() ? `\n\nLena has both keys on a string round her neck. She has tucked them into her collar, so that they won't knock together.` : `\n\nThe treatment list is up on the medical door. Lena has signed it, and she's cut off the line where anybody else would.`;
+    if (isAlive("lena") && f.lena_authority === false) t += opensOtherwise() ? `\n\nThe bottom key is in your pocket. When you put your hand in there, Lena loses her place in what she was saying.` : `\n\nLena has brought the treatment list with her, and a pen for you to sign it with.`;
+    t += `\n\nThen it goes quiet, and they all look the same way. ${isAlive("lena") ? `"That's us," says Lena. "What comes first, Commander?"` : `"What comes first, Commander?" somebody says.`}`;
+    if (terms && terms.promise) {
+      t += `\n\nYou've known what the first one was since you woke up. "Nobody else dies."`;
+      if (isAlive("elias")) t += `\n\n"You can't order that," says Elias.\n\n"I just did," you say. Somebody laughs, once, through their nose. After that they're all standing a little closer to the lamp.`;
+    }
+    return t;
+  },
+
+  course_open: () => {
+    const f = state.flags, reach = courseReach(), second = f.course_leg === "second";
+    if (reach.length === 1) return `The tender's fuel will do one more stop. After that the small tanks are empty, and there's nothing left to fill them with.
+
+There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}.`;
+    let t = second
+      ? `Somebody has been round the small tanks with a dipstick again. It's the leavings of everything else. It comes to one more trip, out and home.`
+      : `The small tanks have a hand's width of fuel in the bottom. You won't reach a rescue on that, and you won't set her down anywhere. It's enough to go and look at something, and come home.`;
+    t += `
+
+${second ? `You can get to two marks with that, and neither of them is on the way to the other.` : `The mark that you put off is still out of reach. Two more have come up on the board since then, close by, and neither of them is on the way to the other.`}
+
+${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
+    if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're good ones. That's all that I've got, again."`;
+    else if (isAlive("jiro")) t += `\n\n"They're both exactly where I say they are," says Jiro. "I'd like to tell you more than that. I've never liked guessing out loud."`;
+    else if (second && isAlive("elias")) t += `\n\n"Pick one," says Elias. "I still think about the last lot."`;
+    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."`;
+    if (second && isAlive("mira")) t += !courseSeen().length
+      ? `\n\n"Or I could have it for the frames again," says Mira. "They've been quiet since the last time. I keep stopping to listen to it."`
+      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none."`;
+    else if (isAlive("mira")) t += `\n\n"Or I could have it for the aft frames," says Mira. "If you push on them gently for four minutes, they stop talking for a month."`;
+    return t;
+  },
+
+  aftermath: () => {
+    const f = state.flags, n = visibleLivingCrewCount(), vented = Object.values(state.deathCause || {}).filter(cause => /vented/i.test(cause)).length;
+    const mask = /^mask_/.test(f.ring || ""); // after a day in medbay, the cups come after it
+    let t = mask ? ringReturnText() : ``;
+    if (f.crisis === "vent") {
+      t += `Somebody puts the cups out in the galley, without thinking. Then they put ${vented === 1 ? `one` : numberWord(vented)} of them back. ${n ? `That leaves ${numberWord(n)}, and yours.` : `That leaves yours.`}\n\nThe air still tastes of metal.${isAlive("lena") ? ` Lena has changed the filters, and then she has changed them again. "It isn't the filters," she says.` : ``}\n\n`;
+      t += ringVentedText();
+      if (isAlive("tomas")) t += `Tomas is sitting on the deck in the common area, with his cross shut in his hands. Somebody has put a blanket round him. He hasn't noticed it.\n\n`;
+      if (isAlive("mira")) t += `Mira has cut the wire to the intercom in the lower ring. It was still playing the last eleven seconds. She has the end of the wire in her pocket.\n\n`;
+      if (isAlive("elias")) t += `Elias has written up the order, and the time. He doesn't say that he's sorry. He doesn't say that he isn't.\n\n`;
+    } else {
+      t += `Somebody has put the cups out in the galley, and gone back to count them. ${n ? `There ${n === 1 ? `is` : `are`} ${numberWord(n)}, and yours.` : `There's yours.`}\n\n`;
+      if (ringReturnText()) t += mask ? `` : ringReturnText();
+      else {
+        if (isAlive("amara")) t += `Amara is in a chair with a blanket over her knees, and she's looking at the blanket. Somebody asks her if she wants anything. She thinks about it for so long that they go away again.\n\n`;
+        if (isAlive("jiro") && isAlive("sela")) t += `Sela's asleep at last, with her head on Jiro's shoulder. He's turning the pages of a manual with the other hand, so as not to move.\n\n`;
+        else if (isAlive("sela")) t += `Sela has her fist closed round her pigment stick. The cap's still on it.\n\n`;
+        else if (isAlive("jiro")) t += `Jiro has one hand flat on the sealed bulkhead. People start to say something to him, and then they don't.\n\n`;
+        if (isAlive("mira")) t += `Mira won't come up from engineering. That knock's still in the hull, and she says that she wants to be there if it changes.\n\n`;
+        if (f.crisis === "cut" && isAlive("amara")) t += `It's a long time before Amara looks up. "Commander?" she says, as though it might not be you.\n\n`;
+        if (f.crisis !== "cut") t += `Your mouth tastes of pennies, and it won't go.${isAlive("lena") ? ` Lena has listened to your chest, front and back, and then she has done it again. All she said was, "Breathe in."` : ``}\n\n`;
+      }
+    }
+    if (n) {
+      if (f.leadership === "together") t += `People keep turning up at your door with something in their hands, a cup, or a tool, or a list. They want to know what happens now. They ask it as if they expected to be in it.`;
+      else if (f.leadership === "hard") t += `They stop what they're doing when you come in, and they don't start again until you've told them to.${isAlive("elias") ? ` "It's working," says Elias. "There are also two of them who leave food on their plates. I'm telling you both things."` : ``}`;
+      else t += `People go on with their work while you're in the room, and they do it a little too well.${f.elias_list === "four" && isAlive("elias") && isAlive("mira") ? ` Mira has found her own name on Elias's list. "It's in the wrong order," she told him. "It should go by the alphabet." She hasn't told him anything else.`
+        : isAlive("elias") ? ` You'd asked Elias for names, and he'd given you some. It has got round.` : ``}`;
+      t += `\n\n`;
+    }
+    const fav = favoritism();
+    if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") t += `You'd asked after ${crewFirstName(fav.favored)} before you asked after anybody else. Elias had noticed. He won't have been the only one.\n\n`;
+    if (!isAlive("lena")) return `${t}The charts are in a pile in medical, and the one on top isn't finished. There's nobody aboard who can tell you what the rest of it would have said.`;
+    return `${t}You're in the observation blister when Lena comes in with the charts. She goes through them, one at a time. "Fine," she says. "Fine. Not fine, but better." Then there's one left, and she keeps hold of it.
+
+"This one's me," she says. "${f.lena_authority === true ? `You'd said that medical was mine, so I took my own blood, and I didn't mention it.` : f.lena_authority === false ? `You wanted to sign for the big things. You can sign this, if you like. It won't change it.` : `I left myself until the end.`} I went into the docking collar for Rourke, in that first hour, before anybody woke you. I'd have had to go back for a suit. I didn't go back."
+
+She lines up the edge of the chart with the edge of the window. "It can't be undone. I've got months. I haven't got years. Every time we take a chance like that one, you can take some off."`;
+  }
+};
+// The words for a scene that has more than one telling, or null when this run has the ones in the scene itself.
+function toldOtherwise(id) {
+  if (state.flags.round === "3" && TOLD_THIRD[id]) return TOLD_THIRD[id]();
+  return toldAgain() ? TOLD_AGAIN[id]() : null;
+}

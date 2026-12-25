@@ -182,7 +182,8 @@ There's blood on his cuff. He has tried to get it out with cold water.
   },
   status: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.status(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("status"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
+      if (told) return told;
       const n = visibleLivingCrewCount();
       // SUN-RUN-TERMS-01: the report is the run's own, and the promise is made here.
       const terms = runTerms();

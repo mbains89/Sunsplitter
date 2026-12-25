@@ -72,6 +72,7 @@ export function newRunChecks(runtime) {
         } else if (drawn.sort().join() === keys.sort().join()) delete flags[group.left];
       }
       if (["a", "b"].includes(flags.telling)) delete flags.telling; // SUN-SECOND-TELLING-01
+      if (["1", "2", "3"].includes(flags.round)) delete flags.round; // SUN-THIRD-RUN-01
       const clues = nightList(flags.night); // SUN-FIRST-NIGHT-01: one from each part, and nothing found yet
       if (clues.length === NIGHT_PARTS.length && NIGHT_PARTS.every(part => part.some(id => clues.includes(id)))) delete flags.night;
       const marks = String(flags.course_marks).split("-"), was = String(flags.course_was || "").split("-");
