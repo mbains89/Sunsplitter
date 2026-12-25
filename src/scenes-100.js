@@ -267,7 +267,7 @@ function placeBack() {
 // One owed scene is enough for the quiet after the crises.
 function placeBackDue(id) {
   const f = state.flags;
-  return quietAfterCrisis(id) && !f.place_back && !f.dawn_late && !f.left_heading && !f.left_fact && !f.tug_end && !!placeBack();
+  return quietAfterCrisis(id) && !f.before && !f.place_back && !f.dawn_late && !f.left_heading && !f.left_fact && !f.tug_end && !!placeBack();
 }
 LATER_SCENES.place_back = { due: placeBackDue };
 

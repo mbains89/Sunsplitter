@@ -56,8 +56,10 @@ const EVENT_GROUPS = {
   act1: { left: "act1_left", now: "act1_now", exit: "time_pass",
     entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food",
       // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
-      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum" },
-    always: ["seal"], draw: 4 },
+      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
+      // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
+      before: "event_before" },
+    always: ["seal"], apart: ["before"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -123,7 +125,7 @@ function drawnOrder(keys) {
 function eventsDrawn(group) {
   const keys = Object.keys(group.entries);
   if (!group.draw) return keys;
-  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !was.includes(key));
+  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
 // SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
@@ -233,6 +235,9 @@ function eventHandoff(id) {
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
 //   time_pass and the endings.
+// SUN-COMMANDER-PAST-01, src/scenes-110.js to 114: before ("bench" | "yard" | "boat" | "coat"; who the Commander was, picked in the
+//   Commander panel and absent when nobody said), before_did (the answer in event_before), before_told ("elias"; the bus driver told
+//   him), before_end (the answer in before_late) and before_with (who it was given to). Read by that group, the crises and the endings.
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
 // SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
@@ -1137,7 +1142,11 @@ function whatRemainsCrisisFact() {
     blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
     alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
     oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
-    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
+    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour",
+    hearing: "the biofilm ended with everybody aboard taking ten minutes at a time in the scrubber trunks", // SUN-COMMANDER-PAST-01
+    sitdown: "the biofilm ended with everybody sitting down for three days, until it starved",
+    doors: "the biofilm ended with the ship emptied and cleaned one room at a time",
+    window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
     possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
@@ -1146,7 +1155,11 @@ function whatRemainsCrisisFact() {
     shared: "the thermal-spine overload ended with Sela holding the second physical key",
     alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
     steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
-    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room"
+    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room",
+    ruling: "the thermal-spine overload ended with a hearing, and a ruling that the vault and the ring would each take a part", // SUN-COMMANDER-PAST-01
+    tearun: "the thermal-spine overload ended with the heat let out through a crawlway that was never on the plans",
+    rolled: "the thermal-spine overload ended with the ship rolled for four days, so that the dark took the heat",
+    asked: "the thermal-spine overload ended with the heat run through eleven tons of ice that everybody knew about but you"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];
@@ -1283,7 +1296,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.again && "You flew the same ship as the run before.", whatRemainsTermsFact()].filter(Boolean).join(" ");
+    state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsTermsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

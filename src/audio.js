@@ -41,7 +41,8 @@ const SOUND_SCENE_BEDS = {
     circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row
     sunlamp sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late ifme ifme_read ifme_back
-    turn_cost roll_two roll_three dream_two tooth_one tooth_two place_back breath_alone breath_oneroom breath_bled custody_shares`,
+    turn_cost roll_two roll_three dream_two tooth_one tooth_two place_back breath_alone breath_oneroom breath_bled custody_shares
+    before_wake event_before before_breath before_custody before_late`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch arc_fork arc_future_3
     records_changeorders records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern
     act3_reckoning_heading act3_reckoning_delay act3_reckoning_briefing observation_nightshift

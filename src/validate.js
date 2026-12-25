@@ -196,6 +196,7 @@
       "annex_trouble", "annex_was", "annex_end", "blister_trouble", "blister_was", "blister_end", "collar_trouble", "collar_was", "collar_end",
       "secret", "secret_was", "secret_how", "secret_asked", "secret_end",
       "file", "file_call", "file_days", "file_end",
+      "before", "before_did", "before_told", "before_end", "before_with",
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
@@ -391,7 +392,10 @@ function toggleSceneArtSize() {
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
 const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
-function introSlideArt(index) { return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0]; }
+function introSlideArt(index) {
+  if (before()) return before().slides[index].art; // SUN-COMMANDER-PAST-01
+  return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0];
+}
 function retreatCinematic() {
   if (!currentCinematic) return false;
   if (currentCinematic.index > 0) { currentCinematic.index -= 1; renderCinematicFrame(true); return true; }
@@ -420,7 +424,7 @@ function retreatCinematic() {
     if (currentCinematic.kind === "intro") {
       const img = document.getElementById("cinematic-image");
       setManagedImageSource(img, introSlideArt(currentCinematic.index));
-      if (img) img.alt = INTRO_SLIDE_ALT[currentCinematic.index] || "";
+      if (img) img.alt = (before() ? before().slides[currentCinematic.index].alt : INTRO_SLIDE_ALT[currentCinematic.index]) || "";
     }
   };
   const previousShow = showCinematic;
@@ -911,10 +915,12 @@ function readCommanderCreateDraft() {
   const termsEl = document.getElementById("commander-terms");
   const shipEl = document.getElementById("commander-ship");
   const sealEl = document.querySelector('input[name="commander-seal"]:checked');
+  const beforeEl = document.querySelector('input[name="commander-before"]:checked');
   return {
     commanderCallsign: callsignEl && callsignEl.value ? String(callsignEl.value).slice(0, 32) : "Ash",
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
     commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
+    before: beforeEl && BEFORE_KEYS.includes(beforeEl.value) ? beforeEl.value : "", // SUN-COMMANDER-PAST-01
     terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
     day: shipEl && shipEl.value === "today" ? runDay() : "", // SUN-DAYS-RUN-01
     again: !!shipEl && shipEl.value === "again" // SUN-SAME-SHIP-01
@@ -950,7 +956,7 @@ function commitNewRunWithCommander() {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again });
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, before: draft.before });
   if (!started) return false;
   applyCommanderTokens(draft);
   if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
