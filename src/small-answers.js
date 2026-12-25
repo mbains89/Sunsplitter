@@ -17,6 +17,10 @@
 //   and said_now (the one on the screen, so that a resume prints it again) by smallAnswersText. All absent in an older save.
 // DEATH: none. DEAD SPEECH: `who`. CANON: nobody says who asked for the June file, or what is under the ice (ROADMAP §2).
 
+// SUN-THIN-SHIP-01: how the ship itself is doing, when it's bad enough for people to say so.
+function smallStores() { return state.supplies <= 0 ? "bare" : state.supplies <= 6 ? "thin" : ""; }
+function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <= 20 ? "torn" : ""; }
+
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
   // ── kept for one place ──
@@ -157,7 +161,22 @@ const SMALL_ANSWERS = {
     water: { who: ["sela"], text: `The two trays that got the meltwater have come up before any of the others. Sela has stopped to look at them. "They were thirsty," she says.` },
     bucket: { who: ["sela"], text: `There's a bucket by the vault hatch, full to the top, with a lid on. Sela hasn't decided where it should go. Everybody walks round it.` },
     hand: { who: ["mira"], text: `Mira puts two fingers on the back of your hand as she goes past, and waits, and takes them away. "I'm checking it against a known source," she says.` },
-    medical: { who: ["mira"], text: `"Medical says that the hand won't come back," says Mira. "It's in the log, with the time. I've started picking up hot cups with the other one."` } } }
+    medical: { who: ["mira"], text: `"Medical says that the hand won't come back," says Mira. "It's in the log, with the time. I've started picking up hot cups with the other one."` } } },
+
+  // ── SUN-THIN-SHIP-01: nobody asked you these. The stores are nearly empty, or the hull is nearly gone, and the people living in it say so.
+  // Read from the ship itself, so they write no flag of their own. Nobody gives a figure that the screen doesn't show. ──
+  shelves: { who: ["amara"], at: ["course_open", "corridor"], value: smallStores, lines: {
+    thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,
+    bare: `The shelves in the stores have been wiped down. You can only do that when there's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },
+  plates: { who: ["mira"], at: ["course_open", "corridor"], value: smallHull, lines: {
+    torn: `There's a chalk line on the deck, forty centimeters in front of a door. "The other side of that is eleven degrees colder than it was," says Mira. "Don't lean on it."`,
+    zero: `"Zero doesn't mean that the hull's gone," says Mira. "It means there's nothing spare. I've got no more to take off it. The next thing that hits us, hits us."` } },
+  supper: { who: ["tomas"], at: ["course_open", "corridor"], value: smallStores, lines: {
+    thin: `Tomas still lays the table for everybody. He has started putting out the smaller plates. "It looks like more on these," he says. "It doesn't fool me, and I'm the one who did it."`,
+    bare: `Tomas still calls everybody to supper at the usual time, and people still come. There's a jug of hot water in the middle of the table. "It was never only the food I was calling them for," he says.` } },
+  doors: { who: ["elias"], at: ["course_open", "corridor"], value: smallHull, lines: {
+    torn: `Elias has hung an air bottle and a patch kit on every third frame along the spine. "You're never more than nine meters from one," he says. "I paced it."`,
+    zero: `Every door behind you is shut. Elias opens the next one, lets you through, and shuts it again. "One at a time from now on," he says. "If we lose a section, we lose one."` } }
 };
 // One more question is answered in the ending: `room`, in buildShipAfterText.
 const SMALL_ENDINGS = { room: ["held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };

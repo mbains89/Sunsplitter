@@ -5,6 +5,7 @@
 //   B. played through: a line is on the screen that kept it, once a run, never on the screen after the answer; a resume prints the same
 //      screen; the run imports; the corridor is no longer for it; and most answers are remembered before the end;
 //   C. nobody dead or left behind says one; an older save and a wrong import are left as they were;
+//   E. SUN-THIN-SHIP-01: stores nearly empty and a hull nearly gone are mentioned, by somebody living, and never while there's plenty;
 //   D. the ending says how the form and the room were left, in every way that they can be.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -99,6 +100,21 @@ const kept = run(`
   }
   return wrong;`);
 assert.deepEqual(kept, []);
+
+// E.
+const thin = run(`
+  const wrong = [];
+  const at = (supplies, integrity, dead, back) => {
+    cancelCinematic(); resetRunState(); kill("rourke", "x"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
+    Object.assign(state, { supplies, integrity }); for (const who of dead) kill(who, "x"); if (back) state.flags.said_back = back;
+    smallAnswered = [...SMALL_IDS]; showScene("spine_late", { skipOnEnter: true }); return state.flags.said_now || "";
+  };
+  const want = [[60, 60, [], "", ""], [7, 21, [], "", ""], [6, 60, [], "", "shelves"], [0, 60, [], "", "shelves"], [0, 60, ["amara"], "", "supper"], [0, 60, ["amara", "tomas"], "", ""], [3, 60, [], "shelves", "supper"], [3, 60, [], "shelves-supper", ""],
+    [60, 20, [], "", "plates"], [60, 0, [], "", "plates"], [60, 0, ["mira"], "", "doors"], [60, 0, ["mira", "elias"], "", ""], [0, 0, [], "shelves", "plates"]];
+  for (const [supplies, integrity, dead, back, id] of want) { const got = at(supplies, integrity, dead, back); if (got !== id) wrong.push([supplies, integrity, dead, back, "wanted " + id, "got " + got].join(" ")); }
+  at(0, 60, [], ""); if (!document.getElementById("story").innerHTML.includes("wiped down") || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) wrong.push("the line or the save");
+  return wrong;`);
+assert.deepEqual(thin, []);
 
 // D.
 const ends = run(`
