@@ -125,7 +125,7 @@ registerScenes({
             : `Deck 4's thin patch has been humming at the edge of tolerance for days. Any hard course change or full burn will ask it to hold under stress it was never given material for.\n\n`;
         } else if (mem === "open_wound") {
           t += breached
-            ? `Deck 4 has already opened once along the underfunded seam. B-four is closed now, not sealed. A destination burn will find the soft place.\n\n`
+            ? `Deck 4 has already opened once along the underfunded seam. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A destination burn will find the soft place.\n\n`
             : `Deck 4 never got its seal. The section is living on pressure luck and remote valves. A destination burn will find the soft place.\n\n`;
         } else if (mem === "proper_seal") {
           t += `Deck 4's proper seal still holds. That feedstock is gone from the galley math — but the bulkhead does not argue when the drive spins up.\n\n`;

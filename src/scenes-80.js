@@ -424,14 +424,14 @@ There is a stack of them on the tray. The top one says OTHER HAND.
 "You can't open it until the pressure is flat," says Mira. "He said that. It was his rule. He was eleven minutes past the end of his feed when it went flat. I timed it. I had my hand on the handle."
 
 Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT.`,
-    choices: [
-      { text: "\"I sent him in there. She only kept his rule.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "door", refusal_end: "mine" }, affinity: { mira: 4 }, trust: { lena: -8 },
-        reply: [{ who: "lena", text: `"I know whose order it was," says Lena. "I'm not speaking to you either. You hadn't noticed. You're never ill." Then she drops the cards in the bin and takes hold of Mira's wrist. "Does that hurt?"` }, { who: "mira", text: `"Yes," says Mira. "Good," says Lena, and loosens it.` }] },
+    get choices() { const left = state.flags.alarm_elias === "stayed"; return [ // SUN-TWO-ALARMS-01: nobody had sent him
+      { text: left ? "\"I left him in there. She only kept his rule.\"" : "\"I sent him in there. She only kept his rule.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "door", refusal_end: "mine" }, affinity: { mira: 4 }, trust: { lena: -8 },
+        reply: [{ who: "lena", text: `"I know ${left ? "who left him" : "whose order it was"}," says Lena. "I'm not speaking to you either. You hadn't noticed. You're never ill." Then she drops the cards in the bin and takes hold of Mira's wrist. "Does that hurt?"` }, { who: "mira", text: `"Yes," says Mira. "Good," says Lena, and loosens it.` }] },
       { text: "\"You're her doctor. Talk to her. That's an order.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "door", refusal_end: "order" }, trust: { lena: -3 },
         reply: [{ who: "lena", text: `Lena tells Mira the dose, the interval and the side effects. She tells her all of them, in alphabetical order.` }, { who: "mira", text: `"I preferred the cards," says Mira.` }] },
       { text: "Pick up the cards. \"I'll read them out.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "door", refusal_end: "apart" }, trust: { lena: 4, mira: 4 },
         reply: [`KEEP IT DRY, you read. COME BACK THURSDAY. The last one has been in the stack for some time. The corners have gone soft. WAS HE FRIGHTENED.`, { who: "mira", text: `"No," says Mira. "He told me that I was standing in a draft."` }] }
-    ]
+    ]; }
   },
 
   // PRE: after the crisis, Sela and Vess living | WRITES: names_up by choice | DEATH: none

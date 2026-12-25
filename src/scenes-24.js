@@ -15,6 +15,7 @@ act3_lethal_mira_board: {
   },
   get text() {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
+    if (miraLeftOneOut()) return miraLeftOneOutText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_mira_board(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
@@ -67,6 +68,8 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     if (!isAlive("mira")) {
       return [{ text: "Continue without engineering.", next: "faction_split" }];
     }
+
+    if (miraLeftOneOut()) return miraLeftOneOutChoices(); // SUN-TWO-ALARMS-01
 
     const volunteer = state.romance.mira && state.pursuit.mira;
     return [

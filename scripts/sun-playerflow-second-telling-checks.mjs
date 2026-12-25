@@ -110,7 +110,9 @@ for (const [id, who, a, b] of out.dead) {
   if (name.test(b) && !name.test(a)) assert.fail(`${id}: ${who} is dead, and only the second telling names them`);
   assert.ok(!speaks.test(b), `${id}: ${who} is dead and is still in it`);
 }
-assert.deepEqual(out.orders.filter(([, , first]) => first), [], "an order is answered in the first telling and not in the second");
+// SUN-TWO-ALARMS-01: with Dawnbreak's wire aboard, the first telling goes back to asking as it did; both tellings then have the wire as an answer.
+const wire = ([id, order]) => id === "act3_lethal_elias_order" && order === "dawn_end=stripped";
+assert.deepEqual(out.orders.filter(([, , first]) => first).filter(o => !wire(o)), [], "an order is answered in the first telling and not in the second");
 
 const FIGURES = {
   status: [/sixty-two/, /five/i], seal_or_food: [/ten days/, /months/], act2_tether_sighting: [/four kilometers/i, /nine hours/i, /eleven hundred liters/i],

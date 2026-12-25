@@ -22,6 +22,7 @@ act3_lethal_elias_order: {
   },
   get text() {
     if (!isAlive("elias")) return `Security is a set of permissions with no living holder.`;
+    if (eliasInside()) return eliasInsideText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_elias_order(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
@@ -54,6 +55,8 @@ Elias keeps one finger on B-four.
     if (!isAlive("elias")) {
       return [{ text: "Continue without security.", next: "act3_lethal_mira_board" }];
     }
+
+    if (eliasInside()) return eliasInsideChoices(); // SUN-TWO-ALARMS-01
 
     const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
     const opts = [
@@ -132,6 +135,7 @@ act3_lethal_elias_sealant: {
   },
   get text() {
     if (!isAlive("elias")) return `The sealant rack is empty. Security is gone.`;
+    if (state.flags.alarm_elias === "sealant") return eliasSealedText(); // SUN-TWO-ALARMS-01
     return `The cartridges fire together. Grey compound crosses the seam, expands, and hardens around the lying dog.
 
 Pressure falls for another four seconds, then stops. The rack now reads empty.
@@ -179,13 +183,16 @@ act3_lethal_elias_end: {
     kill("elias", state.dying.elias);
   },
   // SUN-LATE-ALARMS-01
-  text: `The door shuts, and this time it means it.
+  get text() {
+    if (state.flags.alarm_elias === "stayed") return eliasStayedText(); // SUN-TWO-ALARMS-01
+    return `The door shuts, and this time it means it.
 
 You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. In the habitation ring somebody is asking whose turn it is to wash up.
 
 There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
 
-It was his own rule. You stand there for all eleven.`,
+It was his own rule. You stand there for all eleven.`;
+  },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
     const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01
