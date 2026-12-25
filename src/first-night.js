@@ -16,8 +16,9 @@
 //   ship. It changes no outcome (L-054).
 // The board learns what a run found when the run ends, from the run's own flags. So a run that is given up passes it on to the
 //   next one, a save brought over from another device brings it along, and "Forget this ship" loses it until a saved run ends.
-// CANON: the late boat, chosen by Manraj from three (docs/SUN_FIRST_NIGHT_PROPOSAL_01.md). It settles the breach only. It says nothing about the cascade, who was given a berth, why the tube shut when it did, or how
-//   the Commander came aboard (ROADMAP §2). Nobody says what Rourke was trying to tell anyone. The twelve are never named.
+// CANON: the late boat, chosen by Manraj from three (docs/SUN_FIRST_NIGHT_PROPOSAL_01.md). It settles the breach only. It says
+//   nothing about the cascade, who was given a berth, why the tube shut when it did, or how the Commander came aboard
+//   (ROADMAP §2). Nobody says what Rourke was trying to tell anyone. The twelve are never named.
 // DEATH: none. DEAD SPEECH: each clue names who must be alive in `who`.
 
 const NIGHT_CLUES = {
@@ -29,7 +30,7 @@ const NIGHT_CLUES = {
     board: `The ship has a list of what hit it. Eleven of the lines have a size and a speed. The one after them only says DOOR 6. 12.`,
     not: { wreck: `Then why hasn't the last one got a size?` } },
   buckle: { at: "past_leak", next: "transmission", who: "elias", shows: "people",
-    see: `All this time he has been turning something over in his fingers. It's about as big as a coin.`,
+    see: `He has taken something out of his pocket, and he's turning it over in his fingers. It's about as big as a coin.`,
     look: "\"What have you got there?\"",
     reply: [{ who: "elias", text: `"It came out of Rourke," says Elias. "I was told it was off the ring." He holds it out. It's half of a buckle, off a seat belt. There's a 7 on it.` },
       { who: "elias", text: `"There aren't any seats on the ring," he says.` }],
@@ -75,8 +76,8 @@ const NIGHT_CLUES = {
     not: { wreck: `Wreckage goes straight through. It doesn't lean.`, ship: `Then what was leaning on the door?`, crew: `Then what was leaning on the door?` } },
   // ── after everybody who is coming has come ──
   line: { at: "vess_boarding", next: "vess_offer", who: "vess", shows: "door",
-    see: `She looks back over her shoulder, at the way that she came in. "There's a line on your door six," says Vess.`,
-    look: "\"What kind of line?\"",
+    see: `She looks back over her shoulder, at the way that she came in. "There's a rope on your door six," says Vess.`,
+    look: "\"What kind of rope?\"",
     reply: [{ who: "vess", text: `"A throwing line," says Vess. "It's made off on your rail, with a proper hitch. The other end has been pulled apart." She waits the full interval. "Somebody threw it to somebody."` },
       { who: "vess", text: `"I took the aft collar," she says. "I didn't like to use a door that was busy."` }],
     board: `There's a throwing line tied to the rail outside door six, with a proper hitch. The other end has been pulled apart.`,
