@@ -27,19 +27,20 @@ function debtNoticeNext() {
 registerScenes({
 
   pursuit_lena: {
-    get text() {
-      let t = `Lena's second approach is clinical until it is not. The lingerie is under the open medical coat — practical, deliberate, not soft. She stops you outside the treatment bay, not for a report.\n\n`;
-      t += `"I am not improved. The math is the same. If you are here out of pity, walk."\n\n`;
-      t += `She does not look away. She opens the cold drawer just far enough for you to see the sealed regenerative.\n\n`;
-      t += `"This is the last uncontaminated dose. It buys months. It does not cure. If you stay, you authorize it for me. The board will see a private name on a medical expenditure that was meant for the next triage. I will not take it as an invisible favor. The living will notice who the last treatment went to."\n\n`;
-      t += `The bay smells of antiseptic and her skin. The body clock and the medical clock are the same instrument.`;
-      return t;
-    },
+    text: `There's a sign up on the treatment bay. SURGERY IN PROGRESS, it says. Inside, Lena's standing with her hands on her hips, and a stethoscope round her neck, and nothing else on whatsoever.
+
+"If you laugh, I'm putting the coat back on," she says. You don't laugh. "All right. You can laugh a bit."
+
+Then she stops being funny. "I'm no better," says Lena. "It's the same math. If this is pity, the door's behind you."
+
+She hooks the cold drawer open with one foot. There's a single dose in it, with the seal still on. "That's the last of the regenerative," she says. "It'd buy me months. It won't cure anything. It was meant for whoever comes through that door next on a stretcher. If you're staying, then you sign it out to me, and it goes up on the board with my name beside it. I won't have it as a quiet favor. They've a right to know where it went."
+
+She's looking straight at you. "I've talked myself out of it twice," says Lena. "I'm asking because it turns out that I'd like the months."`,
     choices: [
       { text: "Authorize the last regenerative for her. Stay. Accept the public cost.", next: "pursuit_lena_sex", effects: { supplies: -4, cohesion: -4 }, affinity: { lena: 12, elias: -3, mira: -2 }, trust: { lena: 8 }, flag: { pursuit_lena_cost: "regen", lena_regen: true }, lean: { living: 2 } },
       { text: "Negotiate: authorize it, but record that the private history is not invisible.", next: "pursuit_lena_sex", effects: { supplies: -3, cohesion: -2 }, affinity: { lena: 9 }, trust: { lena: 5 }, flag: { pursuit_lena_cost: "honest_regen", lena_regen: true } },
       { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" },
-        reply: [{ who: "lena", text: `Lena shuts the drawer. "Good," she says. "It's what I'd have told you to do, if you'd been a patient's family." She does up the coat. It takes her two goes to find the first buttonhole.` }] }
+        reply: [{ who: "lena", text: `Lena shuts the drawer. "Good," she says. "It's what I'd have told you to do, if you'd been a patient's family." She gets the coat down from its hook, and does it up. It takes her two goes to find the first buttonhole.` }] }
     ],
     onEnter: () => { if (!isAlive("lena")) return "pursuit_window"; },
     image: "images/lingerie_lena.jpg"
@@ -47,13 +48,21 @@ registerScenes({
 
   pursuit_lena_sex: {
     get text() {
-      let t = `It is slower this time. She still does not ask you to be careful. The intimacy is frank, close, unsentimental. Afterward she buttons the coat over the lingerie like a uniform and checks the time. The cold drawer is open.\n\n`;
+      let t = `You give her the dose yourself, in the hip, because she says that she can't do that and look at you as well. "Twenty minutes' observation," says Lena. "The patient isn't to be left alone. I don't make the rules." She does make the rules.
+
+It's slower this time. She sits up on the edge of the treatment couch, and opens her knees, and has you stand between them. She kisses you for a good while with both her hands inside your clothes. They're freezing, and she isn't sorry. Then she takes the stethoscope off her neck. She puts the ends of it in your ears, and the disc flat under her left breast, and holds it there. "Now," says Lena. You see her say it. All that you can hear is her heart.
+
+So that's how you do it. You hear it when you put your hand between her legs, and you hear it when you go down on your knees and use your mouth. It trips, and picks up. You hear it when she pulls you up again and into her, with her ankles crossed behind you, and from then on it's just going, as hard as it can, like somebody running up a flight of stairs. Her mouth's moving against your cheek. It might be your name. It's probably swearing. You don't need to be told when she comes. It stops, for one whole beat, and so do you. Then it goes off like a drum, and she's shaking from head to foot, and laughing at the look on your face.
+
+"Did it miss one?" says Lena, when she has got the things out of your ears. "It does that. Go on. You're not finished, and I've got ten minutes."
+
+It takes you less. Afterward she puts on the white coat, with nothing under it, and looks at the clock. "No adverse reaction," she says.\n\n`;
       if (state.flags.pursuit_lena_cost === "regen") {
-        t += `"The dose is spent," she says. "If the next triage list is written while I am still breathing, the board already knows where the last regenerative went. Do not make me a soft story in the crew's theory."\n\n`;
+        t += `"So that's spent. If somebody comes in on a stretcher tomorrow, the board already knows who had it. Don't go making a love story out of it when they ask you. It was a drug, and I wanted it."\n\n`;
       } else {
-        t += `"The dose is spent and the history is on the record," she says. "Do not let either one become a story you use to feel less brutal."\n\n`;
+        t += `"So that's spent, and they can read why. Both halves of it. Don't you use the one to feel better about the other."\n\n`;
       }
-      t += `The medical clock is still running. The private hour and the last treatment share the same expenditure.`;
+      t += `The cold drawer's still open, with nothing in it but the cold. She shuts it with her foot.`;
       return t;
     },
     get choices() {

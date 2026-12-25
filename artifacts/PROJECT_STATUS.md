@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-OLDER-NIGHTS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-OLDER-NIGHTS-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -315,7 +315,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 811 | SUN-FAREWELL-01 | in a run where somebody besides Rourke has died aboard, the ship is stopped once, late, and they are let go from the aft lock: with their names, with a lamp each (four supplies), or without their coats. The endings remember it. `src/scenes-117.js`, decision calls 325 to 327 |
 | 812 | SUN-WHOSE-ORDER-01 | the ship answers who gave the order to seal Tube 3: it did, by mistake (L-075). One late scene, to Elias, or to the Commander if he is dead; the endings and the last supper know. `src/scenes-118.js`, decision calls 328 and 329 |
 | 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
-| this PR | SUN-OLDER-NIGHTS-01 | the first night with Mira is told in her own way, as explicit as before; same picture, choices and effects (Manraj read it and said yes, 2026-12-25) |
+| 816 | SUN-OLDER-NIGHTS-01 | the first night with Mira is told in her own way, as explicit as before; same picture, choices and effects (Manraj read it and said yes, 2026-12-25) |
+| this PR | SUN-OLDER-NIGHTS-02 | the other older nights, each told so that it could only be hers: the first with Lena, Amara and Sela, all four second nights, the asks before those and the quiet minute after; the asks now fit their pictures. Same pictures, choices, prices and effects; nothing removed or toned down (Manraj's card, 2026-12-25) |
 
 ## Open
 

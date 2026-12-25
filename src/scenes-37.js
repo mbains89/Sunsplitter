@@ -64,11 +64,13 @@ She turns the water off. The bay is waiting.`;
       if (!isAlive("lena") || !state.romance.lena) {
         return `The bay is empty. The moment has already closed.`;
       }
-      return `She does not dress yet. She stays on the edge of the treatment couch, back to you, the curve of her spine and the marks still visible under the low medical light. The ship hums. Neither of you speaks for a full minute.
+      return `She doesn't button it. She takes the coat off again, and goes to the basin across the corridor to wash, and she doesn't bother to shut the door in between. She comes out of there dripping, and stops with her back to you, reading her own sign. SURGERY IN PROGRESS.
 
-Then she reaches for the coat without turning around.
+"I ought to take that down," says Lena. She doesn't.
 
-"That is the version they do not get," she says. "The rest is already on the board."`;
+You look at her. There's the long line of her back, with the water running down it, and the marks of your fingers on both her hips. She knows that you're looking. She stands up a bit straighter for it.
+
+"That's the version that they don't get," she says to the sign. "The rest of it's already on the board."`;
     },
     get choices() {
       if (!isAlive("lena") || !state.romance.lena) {
@@ -91,11 +93,15 @@ Then she reaches for the coat without turning around.
       if (!isAlive("mira") || !state.romance.mira) {
         return `The bay is empty. The moment has already closed.`;
       }
-      return `She does not dress immediately. She stays on the deck plating, back against the console, the line of her shoulders and the marks still clear under the low work lights. The ship is already adjusting who can open which logs.
+      return `Mira gets up to see to the wall lamp, which has been flickering. She does it with nothing on. It takes her one turn of the wrist. Then she stays there, with one hand on the bracket and the light coming down over her shoulders, and the creases of the sheet all down her back.
 
-"They get the record," she says without turning. "This part is not for the ledger."
+"This part isn't in the record," she says. "I stopped it at the end of the entry." She looks round at you over her shoulder. "You're only looking."
 
-She reaches for the discarded lingerie only after the minute has been spent.`;
+You tell her that you are.
+
+"All right," says Mira. She turns back to the lamp. "I'll say when."
+
+It's a long time before she says when.`;
     },
     get choices() {
       if (!isAlive("mira") || !state.romance.mira) {
@@ -118,11 +124,13 @@ She reaches for the discarded lingerie only after the minute has been spent.`;
       if (!isAlive("amara") || !state.romance.amara) {
         return `The bay is empty. The trays keep their own time.`;
       }
-      return `She does not reach for the key yet. She stays among the warm trays, back to you, the curve of her body still open to the humid air and the low grow lights. The house key rests on the shelf. The purge timer has been pushed.
+      return `Amara goes off down between the beds with nothing on, to see how everything's getting along. ${state.flags.trays_dead ? "She puts a finger in the dirt, and she moves a label" : "She turns a leaf over, and she pinches the top out of something"}. There's soil on the backs of her knees${state.pursuit.amara ? ", and a red line across her hips in the shape of a tray rail" : ", and a perfect print of your hand on her behind"}, and she couldn't be more at home. She looks back at you over her shoulder.
 
-"They will see the claim on the board," she says. "This is the part that is only for us."
+"Is it my ${state.flags.trays_dead ? "dirt" : "beans"} you're looking at, or my backside?" says Amara.
 
-She turns only when the minute has been allowed to finish.`;
+You tell her.
+
+"Right so," she says. She goes on down to the far end, and she comes back by the long way round. "The crew can have the rest of it. They'll have it whatever we do. But that was only for you."`;
     },
     get choices() {
       if (!isAlive("amara") || !state.romance.amara) {
@@ -145,11 +153,13 @@ She turns only when the minute has been allowed to finish.`;
       if (!isAlive("sela") || !state.romance.sela) {
         return `The bulkhead is unmarked tonight. The moment has already closed.`;
       }
-      return `She does not reach for the folded lingerie yet. She stays with her back to you, the yellow pigment plate still between the two of you and the cold bulkhead. The line of her spine is exact. The earlier yellow circle holds its place on the wall.
+      return `Sela opens the door and looks out. There's nobody there. She walks out into the corridor with nothing on, as far as the next frame, and stands there with her back to you and her feet together, and her hair down between her shoulder blades.
 
-"This measurement is private," she says without turning. "The rest of the ship can keep its own."
+"It is colder than I had expected," she says. Then she looks round, over her shoulder, to see whether you're looking. You are. You couldn't be doing it any harder.
 
-She moves only after the silence has been allowed its full weight.`;
+"Good," says Sela. "People look at me, and then they wait for me to say something holy. You are not waiting for that at all."
+
+She comes back at the same speed that she went. She doesn't hurry for the door.`;
     },
     get choices() {
       if (!isAlive("sela") || !state.romance.sela) {

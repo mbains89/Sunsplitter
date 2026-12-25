@@ -4,19 +4,20 @@
 registerScenes({
 
   pursuit_amara: {
-    get text() {
-      let t = `Amara does not pretend this is accidental. The lingerie is practical and deliberate — straps she can work in, fabric that will not snag on a tray rail. She locks the bay hatch a second time.\n\n`;
-      t += `"The first night does not give anyone else a vote on the second. You decide. But I am not offering a free private hour."\n\n`;
-      t += `She opens the purge schedule on the grow-deck panel. The contaminated compartment is flagged for vent this watch.\n\n`;
-      t += `"I can delay one cycle and keep the viable roots. You claim the delay on the board. Publicly. No soft private order. The clean-air margin moves. The crew will see who asked for the living things. If you stay, the cost is visible and I will not hide it. I will not become the Commander's soft place that costs the ship nothing."\n\n`;
-      t += `The trays hum. The house key sits on the shelf. She is already undoing the collar.`;
-      return t;
-    },
+    text: `The bay's dark, apart from one lamp, and Amara's holding it. It's one of the long grow tubes, on its lead, and she's got it in front of her, and she's got nothing else on at all.
+
+"I was changing it," she says. "Then I heard your boots, and I thought, well. Save time."
+
+She doesn't put it down. You can see every freckle that she has from here. "Stop there a minute, love. The first night doesn't give anybody a vote on the second. That's you as well. But I'm not a free hour. I'll not be the Commander's soft place that costs the ship nothing."
+
+She tips the light over toward the panel. There's a compartment gone bad behind the end racks, and it's down to be vented this watch. The roots in it are still good. "Give me the one cycle and I'll have them out," says Amara. "The clean air drops a bit, and somebody'll feel that. So it goes on the board with your name on it, who asked, and what for. No quiet word."
+
+The house key's on the shelf beside her. The lamp hums. "And that's the price of me," she says. "There's people paid more for worse."`,
     choices: [
       { text: "Delay the vent and claim it publicly. Stay.", next: "pursuit_amara_sex", effects: { supplies: -4, integrity: -2, cohesion: -3 }, lean: { living: 3 }, affinity: { amara: 12, elias: -4, jiro: -3 }, trust: { amara: 6 }, flag: { pursuit_amara_cost: "vent_delay", amara_vent_delayed: true } },
       { text: "Negotiate: delay half a cycle, still claim it, still stay.", next: "pursuit_amara_sex", effects: { supplies: -2, cohesion: -1 }, lean: { living: 1 }, affinity: { amara: 8 }, flag: { pursuit_amara_cost: "half" } },
       { text: "Refuse. Let the compartment vent. You won't have the garden pay for your evening.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
-        reply: [{ who: "amara", text: `"That's fair," says Amara. She does up her collar, and lets the compartment go, and stands there listening to it. "Somebody ought to say good night to the lettuce," she says. "You can stay for that."` }] }
+        reply: [{ who: "amara", text: `"That's fair," says Amara. She hangs up the lamp, and gets into her shirt, and lets the compartment go, and stands there listening to it. "Somebody ought to say good night to the lettuce," she says. "You can stay for that."` }] }
     ],
     onEnter: () => { if (!isAlive("amara")) return "pursuit_window"; },
     image: "images/lingerie_amara.jpg"
@@ -24,13 +25,23 @@ registerScenes({
 
   pursuit_amara_sex: {
     get text() {
-      let t = `She is vocal again — less performance, more insistence. The bay smells of damp green and skin. Afterward she puts the key back around her neck and looks at you without soft focus. The lingerie is on the deck. She has pushed the purge timer back, with your name on the delay.\n\n`;
+      let t = `"The panel'll want your voice for it," says Amara. "Let it ask."
+
+She hangs the lamp on its hook. Then she turns her back on you, and gets hold of the tray rail with both hands, and looks at you over her shoulder until you've got the idea. She's wet already. She tells you so, and she tells you whose fault it is. You get an arm round her waist, and your mouth on the back of her neck, and when you push into her she says "Oh, now," as if you'd finally said something sensible. The whole rack starts to rattle, all the way down. She pushes back. She says harder. She says that if you have her seedlings on the floor she'll murder you.
+
+That's when the panel chimes. It wants the Commander to confirm the delay, and to state a reason.
+
+"Go on," says Amara. She doesn't stop. If anything she's worse. "Tell the nice panel."
+
+You confirm the delay. It takes you two goes. You give the reason as "living stock," in a voice that you've never heard before, and Amara laughs so hard that it takes the rest of her with it. You can feel it go right through her, the laughing and the other thing, one after the other and then both at once. She drags your hand round to the front, where she wants it, and keeps it there till it's done. You don't last long after that. Nobody could.
+
+Then you do the roots. You do them on your knees behind the end racks, the two of you, with no clothes on, up to the elbows in it, by the light of the one lamp. She has put the key back on. It's all that she has put on.\n\n`;
       if (state.flags.pursuit_amara_cost === "vent_delay") {
-        t += `"If they ask, tell the truth," she says. "I delayed a contaminated vent to keep roots alive. You claimed it while you were inside me. That is the version I will not edit."\n\n`;
+        t += `"If they ask, tell them the truth," she says. "I put off a bad vent to keep the roots alive, and you claimed it while you were inside me. It's in the log, love. They can hear it in your voice. I'll not be editing it."\n\n`;
       } else {
-        t += `"Half a cycle's still a choice, love," she says. "The board will see the claim. I'll not keep anyone else's books on who you choose and what it costs."\n\n`;
+        t += `"Half a cycle's still a choice, love," she says. "I've the half of them out, and the rest will have to take their chances. The board has your voice on it. I'll not keep anyone else's books on who you choose and what it costs."\n\n`;
       }
-      t += `The intimacy and the filtration decision share the same lock cycle.`;
+      t += `She puts a root in your hand. It's wet, and about as long as your thumb. "That's the one you paid for," says Amara. "Don't drop it."`;
       return t;
     },
     get choices() {
@@ -61,14 +72,15 @@ registerScenes({
   },
 
   pursuit_sela: {
-    get text() {
-      let t = `Sela does not raise her voice. She never needs to. The lingerie is simple, exact, adult. The pigment plate is between you again.\n\n`;
-      t += `"You already know the true version. I am asking whether it was a single measurement or a series."\n\n`;
-      t += `She does not move closer until the next sentence is finished.\n\n`;
-      t += `"Neither of us may use command authority to secure the other a place in the vault. Survival value alone decides it. If you stay, you speak that vow where the ship can log it. I will not be the private exception. The relationship has to cost the discretion, or it is only a soft place for you. I refuse that."\n\n`;
-      t += `She is exact. She is not offering a symbol as a substitute for her body. The bulkhead is cold behind her.`;
-      return t;
-    },
+    text: `Sela is sitting on the bunk with her legs crossed, and a blanket in her lap, and nothing else. The pigment plate is on the floor, where you'd have to step over it.
+
+"I did not dress," she says. "I would only have had to say all of it again."
+
+She waits until you've shut the door. "You know the true version of me," says Sela. "I would like to know whether that was one measurement, or the start of a series." She holds up one hand. "There is a condition. I will say it before you come any closer. Afterward I will not want to.
+
+"One day there may be a place in the vault, and only one of us to go in it. Neither of us may give an order to put the other there. What we are worth to everybody decides it, and nothing else does. If you stay, then you say so aloud, where the ship keeps things. I will not be your private exception. If this costs you nothing, then I am only somewhere soft for you to go, and I would rather be cold."
+
+It is cold. The bulkhead behind her has frost in the corners. She moves the blanket a little to one side. It isn't a hint. Sela doesn't hint. She's making room.`,
     choices: [
       { text: "Speak the vow. Let the ship log it. Stay.", next: "pursuit_sela_sex", effects: { cohesion: 1 }, lean: { living: 2 }, affinity: { sela: 14, jiro: -2, elias: -2 }, trust: { sela: 9 }, flag: { pursuit_sela_cost: "vow", sela_vault_vow: "accepted" } },
       { text: "Negotiate: private vow between the two of you only, still stay.", next: "pursuit_sela_sex", lean: { living: 1 }, affinity: { sela: 10 }, trust: { sela: 5 }, flag: { pursuit_sela_cost: "private_vow", sela_vault_vow: "accepted" } },
@@ -81,13 +93,21 @@ registerScenes({
 
   pursuit_sela_sex: {
     get text() {
-      let t = `She is as precise as before. The intimacy is quiet, exact, adult. Afterward she draws nothing on your skin. The lingerie is folded once. She only says:\n\n`;
+      let t = `"Last time I told you where," says Sela. "This time I will say nothing, and we shall see what you have kept."
+
+You've kept all of it. There's the place under her ear. There's the inside of her elbow, which surprised you both. You go down her in the right order, with your mouth, and you don't hurry, and she lies there with her arms over her head and says nothing, as she promised, with more and more difficulty. You get to the place where she told you not to stop, and you don't stop. Her heels come up onto your back. She breaks her word then. It isn't a long speech.
+
+"That was correct," she tells the ceiling, when she can. "There is one that you do not know." She pushes you over and shows you. She gets astride you, with her hair coming down round you both, and brings you into her, all the way, and then for once she isn't careful about anything. She's greedy, and she isn't a bit graceful, and she's smiling with the whole of her face. The bunk knocks on the bulkhead. After a while a pipe knocks back. She doesn't slow down for either of them. When it gets to her she puts her forehead on yours and keeps her eyes open, and it's you who has to shut yours.
+
+Afterward she draws nothing on your skin. She folds the blanket, once, and puts it under your head.\n\n`;
       if (state.flags.pursuit_sela_cost === "vow") {
-        t += `"The log has the entry. The crew will see it if they look. That is their measurement. I will not solve it for you. Neither of us gets a private vault privilege because of this."\n\n`;
+        t += `"The log has what you said," says Sela. "They will see it if they look, and I will not explain it to them for you. Neither of us gets a place by this." She thinks about that. "I find that I like it better, for not being worth anything."\n\n`;
       } else {
-        t += `"The private word is not nothing, but it is less than a logged cost. I accepted it. Do not tell it afterward as less than it was. The vow still holds between us."\n\n`;
+        t += `"You said it only to me," says Sela. "That is less than the log. I took it, so I will not complain of it. But do not tell it afterward as less than it was. I heard you, and it holds."\n\n`;
       }
-      t += `The bulkhead still holds the earlier yellow circle. The ship has a new private mark and a new irreversible one.`;
+      t += `There's a yellow circle on the bulkhead, from before any of this. She looks at it for some time, over your shoulder.
+
+"Two," says Sela. "That is a series."`;
       return t;
     },
     get choices() {
