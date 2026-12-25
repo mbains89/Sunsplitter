@@ -484,6 +484,10 @@ function lastSecretHolder(slot) {
 function lastCourseMarks(slot) {
   return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
 }
+// SUN-CREW-LIVES-02 (L-069): which of the crew's own stories that run had.
+function lastLives(slot) {
+  return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
+}
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
@@ -523,13 +527,17 @@ function beginFreshCampaign(opts) {
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
+  const lastStories = lastLives(slot);
+  const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
   const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   resetRunState();
+  if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
+  if (lastStories) state.flags.lives_was = lastStories;
   drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
   state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
@@ -812,7 +820,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && state.scene !== "lives_back") id = livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id)))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue
+  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(id))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
@@ -874,7 +882,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = runTermsText(id, raw); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line

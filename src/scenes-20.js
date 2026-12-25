@@ -87,7 +87,7 @@ Medical is now a room with records and no doctor.`;
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Lena Voss. Medical, oh-three-seventeen. Final position."` }
           : `Nobody speaks on the medical channel. At the next watch the duty roster prints without her.`);
     return [
-      { text: "Close the active chart. Continue.", next: "act3_vault_face", reply: [reply] }
+      { text: "Close the active chart. Continue.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
     ];
   },
   image: "images/covered_body.jpg"

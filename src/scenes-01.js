@@ -85,6 +85,7 @@ registerScenes({
         base += ` The jury-rigged Deck 4 seal holds for now. Mira's notes call it provisional.`;
       }
 
+      base += earlyEventsText(); // SUN-EARLY-EVENTS-01
       base += livesEarlyLine(); // SUN-CREW-LIVES-01
       base += secretLogText(); // SUN-CREW-SECRET-01: the first clue
       base += `\n\nThen the alarm sounds.`;

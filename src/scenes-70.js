@@ -50,9 +50,11 @@ function tugCompanion() {
 // SUN-TUG-BRANCH-01: what the ending says about the tree and the two berths. Text only.
 function tugEndingLine(title) {
   const f = state.flags, lines = [];
-  if (f.tug === "berthed") lines.push(`Nobody has ever been moved into berths thirty-one and thirty-two.`);
+  if (tugLaterLine(title)) lines.push(tugLaterLine(title)); // SUN-BRANCHES-LATER-01: what became of it later stands for what was done there
+  else if (f.tug === "berthed") lines.push(`Nobody has ever been moved into berths thirty-one and thirty-two.`);
   else if (f.tug === "answered" && title === "The Way Back") lines.push(`On the way back you passed the tug again, with the two of them still in their seats. It was telling itself that its berths were confirmed, exactly as you had left it.`);
   else if (f.tug === "answered") lines.push(`A long way behind you, a dead tug is still telling itself that its berths are confirmed.`);
+  if (f.tug_end === "planted") return lines.join(" "); // the line above has the tree in it
   if (f.tug_tree && title === "Landfall") lines.push(`The lemon tree stands inside the open hatch, in its boot, with fourteen leaves. It has come further than it was ever meant to.`);
   else if (f.tug_tree === "bay" && f.breath_answer === "garden") lines.push(`When the racks were spent for air, nobody could find the lemon tree. It turned up in the bay a week later, in its boot. Nobody has asked where it was.`);
   else if (f.tug_tree === "bay") lines.push(`At the end of the first rack there is a lemon tree in a boot. It has fourteen leaves. It will not fruit for years, and somebody has already hung a basket under it.`);

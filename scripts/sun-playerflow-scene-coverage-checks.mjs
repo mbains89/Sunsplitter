@@ -1,5 +1,5 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 2,000 until every live scene is
+// Seeded random play (at least 300 runs, continuing in chunks up to 4,000 until every live scene is
 // reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
@@ -10,14 +10,15 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 2000; // was 900; a run is about 25 times quicker since the harness drops old buttons
+const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
+const SEED = 12; // 12, 13, 14 and 15 reach every scene by run 1320 (SUN-CREW-LIVES-02, with SUN-BRANCHES-LATER-01 in)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",
+  later_back: "redirect-only: onEnter always returns the scene a branch's later scene stood in front of (SUN-BRANCHES-LATER-01)",
   records_changeorders_after: "legacy save compatibility only (scenes-07 header)"
 };
 
@@ -34,9 +35,13 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
   const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     persistSave = () => true;
     let seed = ${SEED * 1000 + chunk};
-    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    // mulberry32. The generator here before multiplied past 2^53, lost its low digits and fell into a loop, so later runs repeated.
+    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     Math.random = rnd;
-    const visits = {}, stuck = [], errors = [];
+    const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
+    // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
+    const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
+    const drawn = () => [state.flags.lives_draw, state.flags.course_marks].join("-").split("-");
     const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
       (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
       (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
@@ -45,7 +50,10 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
+      for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       showScene("wake");
+      // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
+      const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];
       for (let step = 0; step < 700; step++) {
         const id = state.scene;
         visits[id] = (visits[id] || 0) + 1;
@@ -54,7 +62,11 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
         document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
-        try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
+        // Half the time, an answer that leads somewhere no run has been yet: the rare private rooms are met sooner.
+        const fresh = choices.filter(c => typeof c.next === "string" && ((!visits[c.next] && !before.has(c.next)) || c.next.split("_").some(key => wanted.includes(key))));
+        const near = close ? choices.filter(c => (c.affinity && c.affinity[close] > 0) || (c.trust && c.trust[close] > 0) || (c.tag === "private")) : [];
+        const pick = fresh.length && rnd() < 0.5 ? fresh : near.length && rnd() < 0.7 ? near : choices;
+        try { makeChoice(pick[Math.floor(rnd() * pick.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
     }
