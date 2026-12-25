@@ -36,6 +36,9 @@ function livesHas(story) {
   return spare.slice(0, drawn.filter(key => LIVES_WITH_SELA.includes(key)).length).includes(story);
 }
 
+// The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.
+function sunWhite() { return ["torch", "dark"].includes(state.flags.sunlamp_end); }
+
 const LATE_WATCH = ["aftermath_seal", "offshift_open", "faction_split"];
 
 Object.assign(LIVES_BEATS, {
