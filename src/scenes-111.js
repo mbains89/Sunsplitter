@@ -66,7 +66,7 @@ By the evening there's a table in the corridor. You didn't put it there. It has 
 
 You look at that for a while.${beforeCrew({
       sela: `"People like to know how long they have got," says Sela.`,
-      mira: `Mira has a cup with two names on it. "I can prove which one is older," she says. "I have brought photographs."`,
+      mira: `Mira has a cup with two names on it. "I can prove which one is older," she says. "I've brought photographs."`,
       lena: `Lena has made herself a number, out of the back of a dressing. It's number one. "I'm not queueing twice," she says.`
     })}`,
     choices: [
@@ -138,7 +138,7 @@ It takes six days. There's always somebody going in, and somebody coming out, an
     text: () => {
       const said = {
         sela: `"They cannot come," says Sela, "so I will say it for them. They would like to have been asked. That is all. They do not say no. They have never been asked for anything."`,
-        jiro: `"There are more of them than of us," says Jiro. "They are also younger." He looks at his notes. "That is all I have. I thought that there would be more."`,
+        jiro: `"There are more of them than of us," says Jiro. "They're also younger." He looks at his notes. "That's all I've got. I thought that there would be more."`,
         elias: `"They haven't got anybody," says Elias. "That's it. That's the case." He sits down, and then he gets up again. "They're not any trouble," he adds.`,
         tomas: `"I've sat with people who couldn't speak up," says Tomas. "You look at what they've got left, and you say that. This lot have got everything left. That's their case."`,
         amara: `"They're seed," says Amara. "You don't eat your seed, love. But you don't let the farmer starve and leave the seed to get on with it, either. I'm no good at this. I've done both sides."`

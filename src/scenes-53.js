@@ -58,12 +58,12 @@ registerScenes({
       if (isAlive("tomas")) {
         t += `Tomas meets you at the bulkhead. His voice is steady and public.\n\n`;
         t += accusers
-          ? `"Commander. Some of the crew are already saying we should vent the newly recovered to buy the rest of us clean air. I need to hear you say the rescued will not be treated as the cause."`
-          : `"Commander. Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw. I need to hear you say the rescued will not be treated as the cause."`;
+          ? `"Commander. There's people saying we should vent whoever came aboard last, so the rest can breathe. I came aboard last, or near enough. I need to hear you say the rescued won't be treated as the cause."`
+          : `"Commander. Everyone left aboard but you came in through a rescue hatch. When the air runs short, that's an easy line to draw. I need to hear you say the rescued won't be treated as the cause."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
         if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night. Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. The air is about to stop me."`; // SUN-LEFT-BEHIND-01
-        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I have not stopped. The air is about to stop me."`;
+        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I haven't stopped. The air is about to stop me."`;
       } else {
         t += accusers && noLateArrivals() ? `The rumor is already moving. There are no late arrivals to point it at, so it is going round the rest of you by name. No one stands in front of it.` // SUN-LEFT-BEHIND-01
           : accusers
@@ -82,7 +82,7 @@ registerScenes({
       const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
       const given = isAlive("tomas")
         ? [{ who: "tomas", text: `Tomas nods once. The public word is given.` },
-           { who: "tomas", text: `"Then we hold the line together. I'll prep the crisis options. None of them are clean."` }]
+           { who: "tomas", text: `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."` }]
         : [accusers ? `The public word is given into the rumor. No one stands beside it to make it heavier.`
              : `The public word is given into the quiet. No one stands beside it to make it heavier.`,
            `The crisis options still have to be prepped. None of them are clean.`];

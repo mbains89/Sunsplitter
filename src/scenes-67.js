@@ -87,7 +87,7 @@ It's about the size of a house, and it's in the shape of a heart, with a docking
 It is a honeymoon suite. You were meant to be flown out to it, two of you at a time, and left there for a week with the door shut. It has a solar panel in the shape of a bow. All the lights are on.`;
       if (isAlive("lena")) t += `\n\nLena has her head on one side. "That isn't a heart," she says. "From this angle, that's a kidney."`;
       if (isAlive("elias")) t += `\n\n"Clear," says Elias, who has been round it twice with a lamp. He seems to want to say something else about it. He doesn't.`;
-      if (isAlive("mira")) t += `\n\n"It has a power cell in it that is better than any of ours," Mira says. "I could take that off from out here in twenty minutes. I am only mentioning it."`;
+      if (isAlive("mira")) t += `\n\n"It has a power cell in it that's better than any of ours," Mira says. "I could take that off from out here in twenty minutes. I'm only mentioning it."`;
       else t += `\n\nIt has a better power cell than anything you've got. It would come off from the outside.`;
       return t;
     },
@@ -229,7 +229,7 @@ Nobody on the bridge can look at anybody else.`,
 She is already getting fainter. Something has come across from her on a bit of thread, and it bumps against your lock. It's a round tin with a picture of a castle on it.
 
 "${state.flags.sail === "won" ? "I was going to eat it when I got in, but they'll have a proper one" : "It was for when I got in. I think you'd better have it"}," she says. "It's fruit cake. It's four years old, it'll be just right. Goodbye! Goodbye! Mind how you g"`;
-      if (isAlive("sela")) t += `\n\nSela keeps her hand up at the glass until the sail is the size of a coin, and then a pin. "She can't see that," she says. She doesn't put it down.`;
+      if (isAlive("sela")) t += `\n\nSela keeps her hand up at the glass until the sail is the size of a coin, and then a pin. "She cannot see that," she says. She doesn't put it down.`;
       return t;
     },
     choices: [

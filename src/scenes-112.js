@@ -77,7 +77,7 @@ You know this form. You ought to. You wrote it, for four thousand people. Somebo
 They're outside in the corridor, and they've brought a flask.${beforeCrew({
       elias: `Elias is standing with them. "I've never been on this side of one," he says. "It's a lot colder."`,
       amara: `"Five's mine," says Amara. "Don't you laugh, love. Five's the only one I'd go to the wall for."`,
-      mira: `Mira isn't with them. She has put her head out of engineering. "I do not do these," she says. "I have work." She doesn't go back in.`
+      mira: `Mira isn't with them. She has put her head out of engineering. "I don't do these," she says. "I've got work." She doesn't go back in.`
     })}`,
     choices: [
       { did: "signed", text: "Sign it. All five.", effects: { cohesion: 8, supplies: -5 }, lean: { living: 1 }, affinity: { amara: 3 },
@@ -145,7 +145,7 @@ Behind the panel there's a crawlway. It runs for forty meters, from the vault to
 They've signed it. There are names in paint pen, both sides, all the way along, with the dates. WEEK ONE. WEEK FIVE, STILL OUT. There's a shelf, with a ring on it where the kettle stood. And there's a picture of you. You're sitting in a very big chair, and you've got a crown on. It's quite a good likeness. It has got the hands right.
 
 It's dated the day after.${beforeCrew({
-      mira: `Mira has put her head in, and she doesn't say anything for some time. "This is four hundred kilograms," she says, in the end. "I have been trimming the ship against it since we left. I thought that it was me."`,
+      mira: `Mira has put her head in, and she doesn't say anything for some time. "This is four hundred kilograms," she says, in the end. "I've been trimming the ship against it since we left. I thought that it was me."`,
       elias: `"I searched this ship," says Elias. "Twice. I had dogs."`,
       amara: `"They'd a kettle in here," says Amara, "and I've been drinking that out of a tap." She sounds as if she's going to take it up with somebody.`
     })}
@@ -166,16 +166,16 @@ You open it at both ends. The heat goes down it like people going home.`,
       mira: {
         text: () => `"I want to tell you something, and then I would like you to shout," says Mira. She has shut the door behind her.
 
-"There was a tunnel. It came up under the drive hall. I used it from week four to week eleven. I had a torch, and I took my shoes off, so that nobody would hear me on the grating." She's looking at a place on the wall just next to your head. "I could hear all of you singing. I was fitting the injectors. If I had stayed out, she would not have been finished in time, and there would be nobody here at all. I have done that sum, and it is right."
+"There was a tunnel. It came up under the drive hall. I used it from week four to week eleven. I had a torch, and I took my shoes off, so that nobody would hear me on the grating." She's looking at a place on the wall just next to your head. "I could hear all of you singing. I was fitting the injectors. If I had stayed out, she wouldn't have been finished in time, and there would be nobody here at all. I've done that sum, and it's right."
 
 She waits.
 
 "I used to put my shoes back on, and cry," says Mira. "Go on, please."`,
         choices: [
           { end: "told", text: "\"I crossed it as well. I only did it later, and they gave me a chair.\"", trust: { mira: 5 },
-            reply: [{ who: "mira", text: `Mira looks at you, properly, for once. "Then we are both scabs," she says. She tries the word out, as if it were a part that somebody had sent her. "It is better with two."` }] },
+            reply: [{ who: "mira", text: `Mira looks at you, properly, for once. "Then we're both scabs," she says. She tries the word out, as if it were a part that somebody had sent her. "It's better with two."` }] },
           { end: "vote", text: "\"This crew votes from now on. I'll need you there, to count.\"", affinity: { mira: 5 },
-            reply: [{ who: "mira", text: `"I do not do these," says Mira. Then she says, "What is a quorum?" By the evening there's a steel box with a slot in the top. She has taken the burrs off the slot, so that nobody will cut themselves.` }] }
+            reply: [{ who: "mira", text: `"I don't do these," says Mira. Then she says, "What is a quorum?" By the evening there's a steel box with a slot in the top. She has taken the burrs off the slot, so that nobody will cut themselves.` }] }
         ]
       },
       elias: {

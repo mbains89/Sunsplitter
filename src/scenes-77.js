@@ -49,7 +49,7 @@ function tugTanksOrder(next) {
     text: "Use the tanks off the tug. Bleed them into the bay by hand.", next, effects: { integrity: -2, supplies: -3 },
     requires: { integrity: { min: 12 }, supplies: { min: 3 } }, alive: "mira", trust: { mira: 4 },
     reply: [
-      { who: "mira", text: `"They are rated for four hours," says Mira. "Two people got a week out of them. I would like to know how." She finds out. It's written on the side of the second tank, in pencil, in tenths of a turn.` },
+      { who: "mira", text: `"They're rated for four hours," says Mira. "Two people got a week out of them. I'd like to know how." She finds out. It's written on the side of the second tank, in pencil, in tenths of a turn.` },
       `You do it the way it says there, in shifts, a tenth of a turn at a time. The heat climbs more slowly, and then it doesn't climb. The contactor lets go with a crack that everybody hears.`,
       { who: "mira", text: `Mira copies the numbers off the tank into the ship's log. Where it asks for the engineer she writes "Two", and leaves it at that.` }
     ]
@@ -136,7 +136,7 @@ It means that nobody else can sleep in row C. There are eleven other bunks in it
 
 Except for thirty-three.`;
       if (isAlive("tomas")) t += ` Tomas has been sleeping in thirty-three, in his coat and two hats. "They'd come all that way with only each other," he says. "I thought there should be somebody next door."`;
-      else if (isAlive("jiro")) t += ` Jiro has been sleeping in thirty-three, in his coat and two hats. "I had nineteen days behind a wall with nobody on the other side," he says. "This is the better arrangement. It is also four degrees."`;
+      else if (isAlive("jiro")) t += ` Jiro has been sleeping in thirty-three, in his coat and two hats. "I had nineteen days behind a wall with nobody on the other side," he says. "This is the better arrangement. It's also four degrees."`;
       else t += ` Somebody has been sleeping in thirty-three, in a coat. The blanket is still warm. Nobody will say who it was.`;
       if (isAlive("amara")) t += `\n\nAmara is standing in the hatch with soil to her elbows. "I want to plant them," she says.
 
@@ -171,7 +171,7 @@ She lets you look at her for as long as you need to.
 It says it again. Then it stops, and leaves a gap for an answer.
 
 You took the sender off the tug because it had a good battery.`;
-      t += isAlive("mira") ? ` Mira fitted it to the address system as the spare. "The main unit failed at 0309," she says. She is in the corridor in her socks. "The spare came on. That is what a spare is for." She looks at the speaker. "I did not think to ask what it was going to say."`
+      t += isAlive("mira") ? ` Mira fitted it to the address system as the spare. "The main unit failed at 0309," she says. She is in the corridor in her socks. "The spare came on. That's what a spare is for." She looks at the speaker. "I didn't think to ask what it was going to say."`
         : ` Somebody fitted it to the address system as the spare. Tonight the main unit failed, and the spare came on, as a spare should. Nobody had thought to ask what it was going to say.`;
       t += `
 
@@ -231,7 +231,7 @@ It comes into the lock by itself and settles, and puts out its lamp. There are t
     image: "images/observation_bridge_alt_2.jpg",
     text: () => {
       const who = ["mira", "lena", "amara", "elias", "sela"].find(isAlive);
-      let t = who === "mira" ? `"There is a camera on the loading arm," Mira says. "It is for insurance claims. I was looking at the elbow bearing." She has put a tablet down in front of you, with the picture stopped. "I have watched it once. I would prefer not to do that again, so please hold it yourself."`
+      let t = who === "mira" ? `"There's a camera on the loading arm," Mira says. "It's for insurance claims. I was looking at the elbow bearing." She has put a tablet down in front of you, with the picture stopped. "I've watched it once. I'd prefer not to do that again, so please hold it yourself."`
         : `There is a camera on the loading arm. It's there for insurance claims, and nobody has looked at it since launch. ${who ? `${crewFirstName(who)} was looking for something else.` : `You were looking for something else.`} The tablet is on the console in front of you, with the picture stopped.`;
       t += `
 
@@ -301,7 +301,7 @@ They're in three different hands.`;
       let t = `The door from Dawnbreak is leaning on the wall by berth fourteen. It doesn't open on anything. For a while people only walked round it. Then somebody asked Vess what the pencil marks were, and she told them, and now there are more.`;
       const marks = {
         elias: `Elias measured himself, alone, with a level. He has signed it as the witness.`,
-        mira: `Mira has done hers twice, at the start of a shift and at the end. "You are all shorter in the evening," she has written. "It is the discs. It is not a fault."`,
+        mira: `Mira has done hers twice, at the start of a shift and at the end. "You're all shorter in the evening," she has written. "It's the discs. It isn't a fault."`,
         amara: `Amara's is an inch too high. She has written "with the hair" next to it.`,
         lena: `Lena let Vess do hers. It's lower than the number on her file. Vess wrote down what it was, and said nothing, and Lena patted her on the arm.`,
         sela: `Sela's has a small yellow sun on the end of it, where the top of a head would be.`,

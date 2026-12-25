@@ -50,10 +50,10 @@ registerScenes({
 
 Day one hundred eighty-one is on the board behind him. Nobody does the subtraction out loud.`;
         // SUN-CALLBACKS-01: the first order on her chart, cited by the one who charted it. Text only.
-        if (state.flags.rourke === "stopped") t += `\n\nLena, to the board: "Rourke's chart still reads: treatment stopped, by order. I have not amended it. The prognosis under it was mine, and it was correct. Both entries stand."`;
+        if (state.flags.rourke === "stopped") t += `\n\nLena, to the board: "Rourke's chart still reads: treatment stopped, by order. I haven't amended it. The prognosis under it was mine, and it was correct. Both entries stand."`;
       }
       if (isAlive("sela")) {
-        t += `\n\n"We have traded a comfortable fog for an exact horizon," Sela says. "I prefer the horizon. I understand if others do not. They should say so to the horizon, not to Jiro."`;
+        t += `\n\n"I would rather know," Sela says. "I understand if others would not. They may be angry with the ice. They should not be angry with Jiro."`;
       }
       // SUN-ONE-STORY-01: she was silent from here to the vault. The number is on her hand if you follow.
       if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she is gone before the charts are rolled up.`;
@@ -61,7 +61,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     },
     choices: [
       { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", next: "observation_nightshift" },
-      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I cannot," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we would find out. I have not been able to say that about anything for some time."`] },
+      { text: "Ask him what is down there.", next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I can't," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we'd find out. I have not been able to say that about anything for some time."`] },
       { text: "Go after Amara.", next: "amara_rows", alive: "amara" }
     ]
   },
@@ -70,7 +70,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
     text: () => {
-      let t = `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name is not in the header."`;
+      let t = `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name isn't in the header."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
       if (first && leftBehind(first.who)) t += `\n\nHe turns one chart over before he goes on. "${first.name}: last position logged, four kilometers aft of a heading we no longer hold. The bar on that one opens a little every day. I keep it current."`; // SUN-LEFT-BEHIND-01
@@ -86,7 +86,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `"Not tonight. Position I can give you inside forty kilometers. Cause is not my column."\n\nA beat.\n\n"Not tonight."`,
+    text: `"Not tonight. Position I can give you inside forty kilometers. Cause isn't my column."\n\nA beat.\n\n"Not tonight."`,
     choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
   },
 
@@ -130,7 +130,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
 
 "E-6103. Female. Donor pair deceased, Jakarta arcology. Name field completed at deposit: Noor."
 
-She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. There are one hundred forty thousand and six. I will not finish. That is not the point. The point is that each one I reach has been said once, out loud, by a living voice, inside the ship that carries her."`;
+She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
       } else if (isAlive("elias")) {
         t += `\n\nElias is at the manifest terminal. He doesn't startle, because he heard you thirty meters ago.
 
@@ -151,8 +151,10 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
       if (isAlive("sela") || isAlive("elias")) {
         opts.push({ text: "Read the next one.", next: "act3_vault_face_read" });
       }
-      opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts" });
-      opts.push({ text: "Leave the light on behind you.", next: "hold_bolts" });
+      opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts", reply: [isAlive("sela") || isAlive("elias") ? `You wait until the line's finished, and the mark has been made beside it. Then you go out the way you'd leave a room with somebody asleep in it.`
+        : `The line goes up off the top of the screen, and the next one comes, and the name on it is blank. You wait until that one has gone by as well.`] });
+      opts.push({ text: "Leave the light on behind you.", next: "hold_bolts", reply: [isAlive("sela") || isAlive("elias") ? `The board has logged it before you're ten steps away. VAULT LIGHT, ON. Under REASON, somebody has put: READING.`
+        : `The board has logged it before you're ten steps away. VAULT LIGHT, ON. NO REASON GIVEN. Nobody goes back to turn it off.`] });
       return opts;
     }
   },
@@ -180,11 +182,11 @@ You say it out loud, once, to the frost. It is the first name anyone has spoken 
     get text() { return `Tomas is torquing the vault's deck bolts. ${{
       future: `He does the ones by the hatch twice, now that you have let the corridors go dark for what is in here.`,
       living: `He does the ones under the dead cylinders as carefully as the rest.`
-    }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. Mass margin said the vault or the second printer. The vault does not eat. We do."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody signed that trade, and it was me."`; },
+    }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody had to sign for it, and it was me."`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
       { text: "You'd sign it again?", next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You will get a cleaner answer, and it will be worth less."` }] },
+        reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."` }] },
       { text: "Say nothing.", next: "act3_spine_next", alive: "tomas",
         reply: [{ who: "tomas", text: `"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."` }] }
     ]

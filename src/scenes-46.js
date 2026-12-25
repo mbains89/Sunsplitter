@@ -127,7 +127,7 @@ Mira has already modeled it twice.
 
 "Under their rules the hull fails eleven percent less often and we get zero votes. Both numbers are load-bearing."`;
       // SUN-CALLBACKS-01: an attributable death, measured against the binding. Text only.
-      if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"The cradle bus stayed on the vault and Lena died on that diversion, with your name on the order. Under their rules the same bus stays on the vault with no order and no name. That is the difference I am asking you to measure."`;
+      if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"The cradle bus stayed on the vault and Lena died on that diversion, with your name on the order. Under their rules the same bus stays on the vault with no order and no name. That's the difference I'm asking you to measure."`;
       return t;
     },
     choices: [
@@ -151,7 +151,7 @@ Mira has already modeled it twice.
     get text() {
       let t = `The refusal costs what refusals cost. The commissioning library thins as the arbitration cores are reclaimed; some of the old world goes with it, unread forever.`;
       if (isAlive("mira")) {
-        t += `\n\nMira starts the deletion herself. "Confirmed. Deleting their signatures from the interlocks. It will be quieter in the walls."
+        t += `\n\nMira starts the deletion herself. "Confirmed. Deleting their signatures from the interlocks. It'll be quieter in the walls."
 
 She does not say safer. She says, "Ours."`;
       }

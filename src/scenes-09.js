@@ -13,7 +13,7 @@ function livingQuarrel() {
     held: [`The branch goes back.`, { who: "amara", text: `The tray goes to Amara's bunk, under her reading lamp. She doesn't hide it, and she doesn't mention it either.` }]
   };
   if (isAlive("lena") && f.lena_authority === false) return {
-    back: "Back down a step. Sign it, and don't ask what else she has used.",
+    back: "Back down a step. Sign it, and don't ask what else she's used.",
     backed: [{ who: "lena", text: `"Two packs and a mint," says Lena, though you didn't ask. "The mint was for me."` }],
     hold: "Hold the line. It comes out of her own allocation.",
     held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "One patient treated, and one Commander obeyed. Only one of those was urgent."` }]
@@ -22,7 +22,7 @@ function livingQuarrel() {
     back: "Back down a step. The lock comes off, and Mira signs once the pump is running.",
     backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Hold the line. She signs first, like anybody.",
-    held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes eleven minutes. "I have logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
+    held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes eleven minutes. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
   };
   return null;
 }
@@ -41,9 +41,9 @@ registerScenes({
 
       if (isAlive("tomas") && (hard || seized || futurePri)) {
         t += `Tomas blocks the corridor outside the common area. Not with a weapon. With a refusal.\n\n`;
-        if (hard) t += `"Your hard rules are turning the living into inventory. I will not help enforce the next cut."\n\n`;
-        else if (seized) t += `"You seized food to teach a lesson. The lesson landed. So did the line between us."\n\n`;
-        else t += `"You said the future justifies the cost. I am done pretending that sentence is neutral."\n\n`;
+        if (hard) t += `"They're very good rules for a cupboard. I'll not hold the list for the next cut, Commander."\n\n`;
+        else if (seized) t += `"You took food off two people to teach them something. What they've learned is to hide it better."\n\n`;
+        else t += `"You said the future was worth it. Come and say it at supper, to the ones it's being charged to."\n\n`;
         if (vented) t += `He does not mention the bulkhead. He does not have to. Everyone still feels the missing air.\n\n`;
         t += `Elias, if he is present, waits to see whether you treat this as mutiny or information.`;
       } else if (isAlive("amara") && hasMark("amara", "plants_matter") && state.flags.hydro === "minimal") {
@@ -52,14 +52,14 @@ registerScenes({
         t += `There are nine shoots in the tray. She has given all of them names. Two of the names are rude.`;
       } else if (isAlive("lena") && state.flags.lena_authority === false) {
         t += `Lena has treated a wound with stock you did not approve. She does not apologize.${isAlive("mira") ? ` Mira is on the couch with eleven new stitches in her palm, trying to look like part of the furniture.` : ``}\n\n`;
-        t += `"I will not wait for signatures while someone bleeds," says Lena. She holds out a form. She has filled in all of it but the last line. "You wanted to sign for things. Sign for that."\n\n`;
+        t += `"I won't wait for signatures while someone bleeds," says Lena. She holds out a form. She has filled in all of it but the last line. "You wanted to sign for things. Sign for that."\n\n`;
       } else {
         const miraPresent = isAlive("mira");
         const eliasPresent = isAlive("elias");
         if (miraPresent && eliasPresent) {
           t += `Mira and Elias argue in the open about a parts allocation. Elias has put a lock on the parts cage. Mira has taken the hinges off. The door is leaning on the wall between them with the lock still shut.\n\n`;
           t += `"Everything that leaves here gets signed for," says Elias. "That's how you know what you've got left."\n\n`;
-          t += `"I know what we have left," says Mira. "It is in my hand." It's a bearing, about as big as a coin. "If I fill in the form, the pump stops before I get to page two."\n\n`;
+          t += `"I know what we have left," says Mira. "It's in my hand." It's a bearing, about as big as a coin. "If I fill in the form, the pump stops before I get to page two."\n\n`;
           t += `They aren't shouting. That is why everybody has stopped work to listen.${isAlive("amara") ? ` Amara has pulled up a crate.` : ``}\n\n`;
           t += `He hasn't once looked at the bearing. He is looking at the burn across her knuckles.`;
         } else if (miraPresent) {
@@ -100,13 +100,13 @@ registerScenes({
       const there = [isAlive("lena") ? `Lena does her charts there, standing up.` : ``, isAlive("amara") ? `Amara has brought the seedlings.` : ``].filter(Boolean).join(" ");
       t += `There is one stretch of corridor in the ring where the wall is still warm, and people have started finding reasons to be in it. ${there ? there + ` ` : ``}Nobody says it's because of the wall.\n\n`;
       t += isAlive("mira")
-        ? `"It is warm because I am burning stores to keep it warm," says Mira. "I can go on doing that, or I can stop. I would like somebody to say which, so that it is not me."\n\n`
+        ? `"It's warm because I'm burning stores to keep it warm," says Mira. "I can go on doing that, or I can stop. I'd like somebody to say which, so that it isn't me."\n\n`
         : `It is warm because stores are being burned to keep it warm. That can go on, or it can stop.\n\n`;
       if (hasMark("conflict", "held") && isAlive("tomas")) {
         t += `Tomas is present and silent. Holding the line earlier has a cost in how he looks at the options.\n\n`;
       }
       if (hasMark("conflict", "backed") && isAlive("elias")) {
-        t += `Elias: "Every time you bend, the next refusal gets cheaper."\n\n`;
+        t += `Elias: "You gave way last time. They'll ask again. They're asking now."\n\n`;
       }
       if (state.flags.cascade_truth === "open") {
         t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
@@ -161,20 +161,20 @@ registerScenes({
       if (isAlive("elias")) t += `Elias: "${state.flags.elias_power === "high" ? "I have kept this ship quiet so that there would be something left to deliver. " : ""}If the vault dies, every death so far bought nothing. Feed the future."\n\n`;
       if (isAlive("jiro")) t += `Jiro: "The trajectory was always for the package. We were the escort."\n\n`;
       if (isAlive("lena")) t += `Lena: "${{
-        vent: "You have already given me one section with nobody left in it to treat.",
-        cut: "You took people out from behind a wall. They are standing in this room.",
+        vent: "You've already given me one section with nobody left in it to treat.",
+        cut: "You took people out from behind a wall. They're standing in this room.",
         self: "You burned your lungs for people who are standing in this room."
-      }[state.flags.crisis] || "I can treat the people in this room."} I cannot treat a percentage on a screen."\n\n`;
-      if (isAlive("tomas")) t += `Tomas: "Whatever you choose, someone will carry it. Choose knowing that."\n\n`;
+      }[state.flags.crisis] || "I can treat the people in this room."} I can't take a percentage's pulse."\n\n`;
+      if (isAlive("tomas")) t += `Tomas: "Pick the one you could talk about at supper, Commander, and then come to supper."\n\n`;
       if (isAlive("amara")) t += `Amara: "${{
         minimal: "One row, love. That's what you left me, and it's still green.",
         rebuild: "There's not much of it, love, and it's ugly, and it's green."
-      }[state.flags.hydro] || "The trays are still green."} That's not a percentage. That's breath."\n\n`;
+      }[state.flags.hydro] || "The trays are still green."} I never met a percentage that made air."\n\n`;
       if (isAlive("sela")) t += `Sela says nothing. Her latest yellow circle is taped above the vault hatch.\n\n`;
       if (isAlive("mira")) t += `Mira waits on the switch. "${{
-        cut: "I have already dimmed what we could spare. ",
+        cut: "I've already dimmed what we could spare. ",
         burn: "There are no capacitors to spend this time. ",
-        risk: "There is no third option this time. I looked. "
+        risk: "There's no third option this time. I looked. "
       }[state.flags.power] || ""}I need an order."`;
       return t;
     },

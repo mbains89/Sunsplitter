@@ -27,7 +27,7 @@ In the laundry nook, uniforms hang in sizes that will not be filled. The ship's 
 
 There's no mystery about it. The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
       if (!state.flags.manifest && isAlive("amara")) {
-        t += `\n\nAmara is at the far end of the berth rows, tablet face-down against her thigh. She does not ask why you are here. Nobody asks that, here.\n\n"The manifest was in my hands when the alarm sounded," she says. "I was on the station's secondary ring, working the boarding list, and I came through the tube still holding it. That is the whole story of how I boarded."\n\nShe turns the tablet face-up. She does not offer it. She does not withdraw it.`;
+        t += `\n\nAmara is at the far end of the berth rows, tablet face-down against her thigh. She does not ask why you are here. Nobody asks that, here.\n\n"The manifest was in my hands when the alarm sounded," she says. "I was on the station's secondary ring, working the boarding list, and I came through the tube still holding it. That's the whole story of how I boarded."\n\nShe turns the tablet face-up. She does not offer it. She does not withdraw it.`;
       }
       return t;
     },
@@ -77,7 +77,7 @@ There's no mystery about it. The ship was built for one launch day, and left on 
       if (toldAgain()) return TOLD_AGAIN.competence_watch(); // SUN-SECOND-TELLING-04
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
       if (isAlive("mira")) t += `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
-      if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That is not nothing."\n\n`;
+      if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
       if (isAlive("amara")) t += `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
       if (isAlive("lena")) t += `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
       if (isAlive("sela")) t += `Sela is on her third go at the same circle. "The first two were not wrong," she says. "They were early."\n\n`;
@@ -98,11 +98,11 @@ Yellow pigment on salvaged plating. The same circle, tightened, revised. A sun t
 
 She does not startle when you sit. After a stretch of silence she speaks without looking up, voice low and exact:
 
-"The daylight panels are still running an Earth schedule. That is not comfort. That is a system that has not been told the truth."
+"The daylight panels are still running an Earth schedule. Nobody has told them the truth. I have not liked to do it myself."
 
 She turns the plate so you can see the latest version.
 
-"It was warm. That is not a memory to cry over. It is a fact. If we only keep what the dark allows, we will forget what we were trying to arrive as."
+"It was warm. It got in my eyes, and I complained. Those are facts. If we only keep what the dark allows, we will forget that there was ever anything to complain of."
 
 When you leave she has already started the next circle — same diameter, cleaner line. The hatch stays empty.`,
     choices: [
@@ -127,12 +127,12 @@ Drive systems specialist. The patch on her suit is the only clean thing on the w
 
 "How long?" she asks. Then she sees the fault light still open and answers herself.
 
-"I can chase the drive, or I can keep patching the things that keep people breathing. I cannot do both at full effort. Someone has to tell me which failure we are allowed to live with."
+"I can chase the drive, or I can patch the things that keep people breathing. I've tried both. I fell asleep holding a cable. I'd like somebody to tell me which one I'm allowed to put down."
 
 She waits. Not soft. Hungry for an answer that will let her work.`,
     choices: [
-      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"Life support first. The drive gets the remainder," Mira says, already re-sorting the fault queue. "That is a priority order. I can work a priority order."` }] },
-      { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"Drive and structure first. Life support at minimum spec," Mira says. "Minimum spec is a number, not a mood. I will hold it to the decimal."` }] },
+      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"Life support first. The drive gets the remainder," Mira says, already re-sorting the fault queue. "That's a priority order. I can work a priority order."` }] },
+      { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"Drive and structure first. Life support at minimum spec," Mira says. "Minimum spec is a number, not a mood. I'll hold it to the decimal."` }] },
       { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits four seconds, which for her is a long time. Then she picks a failure herself and goes back to work without saying which.`] }
     ]
   },
@@ -145,12 +145,12 @@ She waits. Not soft. Hungry for an answer that will let her work.`,
 
 Still no rank, still no console. On this ship he grows food, and he keeps the human cost on the ledger when everyone else is trying to close it.
 
-"They will come to you with numbers," he says. "I will come to you with names. I am not asking you to ignore the numbers. I am asking you not to pretend the names are noise."
+"They'll come to you with numbers," he says. "I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other."
 
 He does not ask for a promise. He waits to see whether you can sit without filling the silence with orders.`,
     choices: [
-      { text: "Tell him you heard him.", next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I will keep bringing them," Tomas says. "Not every day. On the days the numbers get loud." After that the silence is easier to sit in, for both of you.` }] },
-      { text: "Leave the silence unbroken.", next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you fills it. When Tomas finally stands, he says, "You can sit. That is rarer on this ship than you would think." Then he goes back to work.` }] }
+      { text: "Tell him you heard him.", next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll keep bringing them," Tomas says. "Not every day. On the days the numbers get loud." After that the silence is easier to sit in, for both of you.` }] },
+      { text: "Leave the silence unbroken.", next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you fills it. When Tomas finally stands, he says, "You can sit. That's rarer on this ship than you'd think." Then he goes back to work.` }] }
     ]
   },
 
@@ -158,14 +158,14 @@ He does not ask for a promise. He waits to see whether you can sit without filli
   quiet_amara: {
     text: `Amara is on her knees between the trays, checking root systems by hand. When she sees you she does not stand.
 
-"The paste will keep us alive," she says. "It won't keep us human. That's not a metaphor, love. I have watched people forget the taste of green things and then forget why they were supposed to care about anything else."
+"The paste will keep us alive," she says. "I've seen people a year on it, love. First they forget what a tomato's like. Then they forget to ask how you are."
 
 She presses a small leaf into your palm. It is pale and not much, but it is alive.
 
-"If you decide the plants are a luxury, say so clearly. I would rather know."`,
+"If you decide the plants are a luxury, say so clearly. I'd rather know."`,
     choices: [
       { text: "Promise the living things still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"Said clearly. Good," Amara says, and closes your fingers over the leaf. "Keep that somewhere it'll get light."` }] },
-      { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Clear enough," Amara says. She does not take the leaf back. "The math and I will get on fine, love. It's the people doing it I worry about."` }] }
+      { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Clear enough," Amara says. She does not take the leaf back. "The math and I'll get on fine, love. It's the people doing it I worry about."` }] }
     ],
     onEnter: () => remember("Amara put a living leaf in your hand.")
   },

@@ -119,20 +119,20 @@ const CARD_TALK = {
     ]
   },
   mira: {
-    real: `"Eighty-one percent," Mira says. "It would be eighty-four, but you are holding one of the cards I need. You looked at it twice."`,
-    realAgain: `"Eighty-one," Mira says. "It has not changed. You are the part that is changing."`,
+    real: `"Eighty-one percent," Mira says. "It would be eighty-four, but you're holding one of the cards I need. You looked at it twice."`,
+    realAgain: `"Eighty-one," Mira says. "It hasn't changed. You're the part that's changing."`,
     bluff: `Mira arranges her cards, and then arranges them back.\n\n"This is probably a strong hand," she says.`,
     bluffAgain: `"Probably," Mira says again. She is looking at the wall.`,
-    won: `She turns over a straight with a hole in the middle of it.\n\n"There is a fault in this hand," Mira says. "It is in the middle. It was there when I spoke."`,
-    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\n"I gave you the figure. You called against the figure. I would like to understand the mechanism."`,
-    fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I am allowed to be disappointed about the data."`,
+    won: `She turns over a straight with a hole in the middle of it.\n\n"There's a fault in this hand," Mira says. "It's in the middle. It was there when I spoke."`,
+    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\n"I gave you the figure. You called against the figure. I'd like to understand the mechanism."`,
+    fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I'm allowed to be disappointed about the data."`,
     ask: [
-      { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I did not isolate that fault."` },
-      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. Then: "Yes." She checks with Tomas, who nods. "Then I have answered. You asked whether. You did not ask what."` }
+      { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I didn't isolate that fault."` },
+      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. Then: "Yes." She checks with Tomas, who nods. "Then I've answered. You asked whether. You didn't ask what."` }
     ],
-    question: `"You tap the frame twice before you go through a hatch," Mira says. "Every hatch. I have logged forty-one. What is the function?"`,
+    question: `"You tap the frame twice before you go through a hatch," Mira says. "Every hatch. I've logged forty-one. What's the function?"`,
     answers: [
-      { text: "\"Luck.\"", affinity: 3, reply: `"Luck is not a function." Mira thinks about it. "It does have a complete record of success. Do not stop."` },
+      { text: "\"Luck.\"", affinity: 3, reply: `"Luck isn't a function." Mira thinks about it. "It does have a complete record of success. Don't stop."` },
       { text: "\"I'm asking the ship if I can come in.\"", trust: 2, reply: `Mira puts her cards down. "It says yes," she tells you. "I have the telemetry."` }
     ]
   },
@@ -145,7 +145,7 @@ const CARD_TALK = {
     lost: `A full house.\n\n"I told you it would feed a family," Tomas says. "There they all are."`,
     fold: `Tomas tucks the hand away without showing it. "A person's entitled to leave a thing in the ground," he says. "You'll wonder, though. I would."`,
     ask: [
-      { text: "Ask if he ever won anything worth having at this.", reply: `"A window," Tomas says. "For the hospital chapel. The surgeon who lost it paid for the glass himself and told everyone it was charity. He was a good man and he could not bluff to save his life. It was other people's lives he was good at."` },
+      { text: "Ask if he ever won anything worth having at this.", reply: `"A window," Tomas says. "For the hospital chapel. The surgeon who lost it paid for the glass himself and told everyone it was charity. He was a good man and he couldn't bluff to save his life. It was other people's lives he was good at."` },
       { text: "Ask what he wants to eat first, if there is ever ground.", reply: `"An onion," Tomas says, with no pause at all. "Raw. Standing up. With the dirt still on it. The rest of you may stand upwind."` }
     ],
     question: `"Here's mine," Tomas says. "When you walk the corridor at night, what are you checking on? The ship, or us?"`,
@@ -182,12 +182,12 @@ const CARD_TALK = {
     fold: `Jiro returns the hand to the deck. "The outcome is now unobservable," he says. He seems to be enjoying that more than he would have enjoyed winning.`,
     ask: [
       { text: "Ask if he has ever been lost.", reply: `"Once. In a department store. I was five," Jiro says. "I gave the guard my height, my last known position and my rate of travel. They located my father. He was the one who had moved."` },
-      { text: "Ask what heading he would set for home, if there were one.", reply: `"Two rooms over a tram depot," Jiro says. "First one out at four-fifty." He waits, as if for the tram. "There's no heading. I computed one anyway. It is some of my best work."` }
+      { text: "Ask what heading he would set for home, if there were one.", reply: `"Two rooms over a tram depot," Jiro says. "First one out at four-fifty." He waits, as if for the tram. "There's no heading. I computed one anyway. It's some of my best work."` }
     ],
     question: `"When you ask me for a fix," Jiro says, "do you want to know where we are? Or do you want to hear somebody sound certain?"`,
     answers: [
-      { text: "\"Where we are. Even when it's bad.\"", trust: 2, reply: `Jiro nods, once. "Then there are two of us," he says. "I had been working from a count of one."` },
-      { text: "\"Certain. I'm sorry.\"", affinity: 3, reply: `"Understood. I will continue to sound it," Jiro says. "The fix is also correct. Please consider that a bonus."` }
+      { text: "\"Where we are. Even when it's bad.\"", trust: 2, reply: `Jiro nods, once. "Then there are two of us," he says. "I'd been working from a count of one."` },
+      { text: "\"Certain. I'm sorry.\"", affinity: 3, reply: `"Understood. I'll continue to sound it," Jiro says. "The fix is also correct. Please consider that a bonus."` }
     ]
   },
   sela: {

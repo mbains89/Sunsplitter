@@ -208,14 +208,14 @@ She doesn't smile. She sits down on the next cot.
       jiro: {
         text: () => `Jiro has put a sheet of numbers down on the table. He squares it up with the edge.
 
-"I hope that you will not mind," he says. "I obtained the figures for the Patience. They are public. The pressure, and the rate, and where everybody was." He clears his throat. "They did not publish what would have happened if you had waited, so I worked it out."
+"I hope that you won't mind," he says. "I obtained the figures for the Patience. They're public. The pressure, and the rate, and where everybody was." He clears his throat. "They didn't publish what would have happened if you had waited, so I worked it out."
 
 He's looking at the paper, and not at you.
 
-"I have checked it nine times," says Jiro. "If the door is open for another ninety seconds, it isn't twenty-five. It is none. I thought that somebody should have told you. I can't think why nobody did."`,
+"I've checked it nine times," says Jiro. "If the door is open for another ninety seconds, it isn't twenty-five. It's none. I thought that somebody should have told you. I can't think why nobody did."`,
         choices: [
           { end: "heard", text: "\"You haven't got the sound on there. I could hear them.\"", trust: { jiro: 5 },
-            reply: [{ who: "jiro", text: `Jiro looks at his numbers for a long time. "No," he says. "I did not have that." He gets out his pencil. He doesn't write anything. In a while he puts it back in his pocket. "It would not go in," he says.` }] },
+            reply: [{ who: "jiro", text: `Jiro looks at his numbers for a long time. "No," he says. "I didn't have that." He gets out his pencil. He doesn't write anything. In a while he puts it back in his pocket. "It wouldn't go in," he says.` }] },
           { end: "watch", text: "\"Work out this ship. Tell me where everybody is, every night.\"", affinity: { jiro: 5 },
             reply: [{ who: "jiro", text: `There's a card under your door at 2300. It has everybody's name on it, and where they are, and at the bottom he has written, "All on the right side." There's one every night after that.` }] }
         ]

@@ -118,7 +118,7 @@ He puts the photograph back.
     choice: { text: "Open a window at the front, and a window at the back.", effects: { supplies: -8, cohesion: 1 }, lean: { living: 1 } },
     text: () => `Nobody says anything.
 
-${isAlive("mira") ? `"That would work," says Mira. She says it slowly, as though it hurts. "It needs the damp. If there is a dry wind through the whole ship, from one end to the other, it will die in a day. Why would that work? I have a degree."` : `Then somebody gets the drawings out, and looks at them for a long time, and says that there isn't actually any reason why it shouldn't work.`}
+${isAlive("mira") ? `"That would work," says Mira. She says it slowly, as though it hurts. "It needs the damp. If there's a dry wind through the whole ship, from one end to the other, it will die in a day. Why would that work? I've got a degree."` : `Then somebody gets the drawings out, and looks at them for a long time, and says that there isn't actually any reason why it shouldn't work.`}
 
 So you open one vent at the bow, by about the width of your hand, and one at the stern, and you let the reserve tanks blow through from end to end. It's nineteen below. It howls.
 
@@ -189,22 +189,22 @@ You've just said it again. You'd come through the hatch in front of her.
         ]
       },
       mira: {
-        text: () => `"I have to balance the ship," says Mira. "I have everybody's weight. I had them from the pad, and I had them again last week." She has a clipboard, and she's holding it against her chest. "People get lighter. That is normal. You have got two centimeters shorter."
+        text: () => `"I have to balance the ship," says Mira. "I've got everybody's weight. I had them from the pad, and I had them again last week." She has a clipboard, and she's holding it against her chest. "People get lighter. That's normal. You've got two centimeters shorter."
 
 You tell her that it's the gravity.
 
-"And you brake for corners," says Mira. "When we walk. You slow down, and you look over your left shoulder. I have watched you do it for weeks, and I couldn't think what it was like. Then last night I was nearly asleep." She has gone pink. "It was the number three. From the terminal. I always had the seat over the wheel."`,
+"And you brake for corners," says Mira. "When we walk. You slow down, and you look over your left shoulder. I've watched you do it for weeks, and I couldn't think what it was like. Then last night I was nearly asleep." She has gone pink. "It was the number three. From the terminal. I always had the seat over the wheel."`,
         choices: [
           { end: "told", text: "Tell all of them, tonight, at supper.", trust: { mira: 5 },
             reply: COAT_SUPPER },
           { end: "kept", text: "Ask her what she's going to put down.", affinity: { mira: 5 },
-            reply: [{ who: "mira", text: `Mira thinks. She writes something on the clipboard, and turns it round. MEASUREMENT ERROR, it says. "I have never put that before," she says. "I had always been afraid that I would enjoy it."` }] }
+            reply: [{ who: "mira", text: `Mira thinks. She writes something on the clipboard, and turns it round. MEASUREMENT ERROR, it says. "I've never put that before," she says. "I'd always been afraid that I would enjoy it."` }] }
         ]
       },
       jiro: {
         text: () => `Jiro has asked if he can see you. He stays standing.
 
-"I have kept a record of your orders," he says. "It's for the log. 'Coming up on the left.' 'Hold tight, please.' On the fourth you told me that there was a diversion." He turns over a page. "I thought that it was naval."
+"I've kept a record of your orders," he says. "It's for the log. 'Coming up on the left.' 'Hold tight, please.' On the fourth you told me that there was a diversion." He turns over a page. "I thought that it was naval."
 
 He has a very small piece of paper folded up in his notebook. It's a ticket. It says ADULT, SINGLE, PAD.
 

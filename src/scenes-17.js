@@ -42,7 +42,7 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
         reply: [{ who: "vess", text: `"A door," says Vess, almost before you have finished. "With somebody on the other side of it." She looks past you, through the open hatch. "This one will do."` }] },
       // SUN-DAWNBREAK-01 (L-066)
       { text: "Ask to see her ship, before it has to be cut loose.", next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
-        reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It is tidy. It's very tidy. I don't know why I said that."` }] },
+        reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It's tidy. It's very tidy. I don't know why I said that."` }] },
       { text: "Get her through the collar. Then talk.", next: "vess_offer" }
     ]
   },
@@ -62,9 +62,9 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
 "I have read the manuals on pair-bonding under isolation. The success rate is low. The failure mode is worse. I am offering the attempt. You may refuse. The refusal will be logged as a clean decision."`;
       // Informed / run-reading first offer — cites actual run state
       if (state.flags.vault_sacrifice === "future") {
-        t += `\n\n"Your vault choice is already in the traffic. You kept the package. I understand the arithmetic. I also understand what it costs the people who are still breathing."`;
+        t += `\n\n"Your vault order's in the traffic. You kept the package. Confirmed, that's the arithmetic. I was the remainder in some arithmetic once. It's quiet."`;
       } else if (state.flags.vault_sacrifice === "living") {
-        t += `\n\n"Your vault choice is already in the traffic. You kept the living. I've been alone long enough to know what that decision is worth."`;
+        t += `\n\n"Your vault order's in the traffic. You kept the living. I checked the sender. I thought it might be an old message."`;
       }
       const deadNamed = (state.dead || []).filter(k => k !== "rourke" && crew[k]).map(k => crew[k].first || k);
       if (deadNamed.length) {
@@ -72,7 +72,7 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
         if (deadNamed.length === 1) list = deadNamed[0];
         else if (deadNamed.length === 2) list = deadNamed[0] + " and " + deadNamed[1];
         else list = deadNamed.slice(0, -1).join(", ") + ", and " + deadNamed[deadNamed.length - 1];
-        t += `\n\n"I heard the casualty list. ${list}. I said ${deadNamed.length === 1 ? "the name" : "their names"} once when the beacon logged the update. That is all I can offer the dead."`;
+        t += `\n\n"I heard the casualty list. ${list}. I said ${deadNamed.length === 1 ? "the name" : "their names"} once when the beacon logged the update. That's all I can offer the dead."`;
       }
       // Minimal cross-route seed: awareness as witnessed fact only
       const activeRoms = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
@@ -87,7 +87,7 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
           t += `\n\n"Your private channels are not as sealed as the manuals assume. Some of them are still warm. ${names}. I'm not asking you to close them. I'm asking whether there's room for a second log."`;
         }
       } else {
-        t += `\n\n"I've been talking to this hull longer than you've been answering. The first yes is the only one that matters. After that the procedure is either mutual or it is not."`;
+        t += `\n\n"I've been talking to this hull longer than you've been answering. I only need the one yes. I've never had one. I don't know what comes after it."`;
       }
       t += `\n\nShe waits. The flatness is a skill; the waiting is not.`;
       return t;

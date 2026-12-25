@@ -32,7 +32,7 @@ registerScenes({
     get text() {
       if (toldAgain()) return TOLD_AGAIN.offshift_open(); // SUN-SECOND-TELLING-03
       let t = `The ship is quiet the way it never is: on purpose. You have an hour that belongs to no alarm. Then the hour starts asking for itself.\n\n`;
-      if (eligLena())  t += `The medbay channel clicks once. Lena, verdict first, as always: "Medbay. One hour. Bring nothing. That is the entire prescription."\n\n`;
+      if (eligLena())  t += `The medbay channel clicks once. Lena, verdict first, as always: "Medbay. One hour. Bring nothing. That's the entire prescription."\n\n`;
       if (eligElias()) t += `Two knocks at your hatch, spaced like a countdown. You know whose knock keeps its own clock.\n\n`;
       if (eligMira())  t += `A message with a timestamp: "Deck two, junction seventeen. Nine minutes of your time. I've timed it."\n\n`;
       if (eligTomas() && !state.flags.trays_dead) t += `Tomas, from the grow deck: "The trays smell like rain tonight. Come eat something that grew."\n\n`;
@@ -136,12 +136,12 @@ registerScenes({
       t += `Halfway down the second shelf she takes a thin ampoule from her coat pocket, the size of a finger bone, and doses herself in the middle of a sentence about filter cartridges. The sentence does not pause. The hand holding the slate for you does not shake, and then, for a count of three, it does.\n\n`;
       t += `"Charted," she says, when she sees you see it. "Under my name. Keep counting."\n\n`;
       if (state.romance.lena) {
-        t += `Then the name again — the private one, the second time tonight, which she rations harder than ampoules. "This hour is on a ledger with everyone else's name on it. They will count it. Let them. I am not spending it apologizing."\n\n`;
+        t += `Then the name again — the private one, the second time tonight, which she rations harder than ampoules. "This hour is on a ledger with everyone else's name on it. They will count it. Let them. I'm not spending it apologizing."\n\n`;
       } else {
-        t += `"You stayed once and did not take the rest," she says. "Correct dose. Do not revise it now out of sentiment. I would notice, and I would chart it."\n\n`;
+        t += `"You stayed once and did not take the rest," she says. "Correct dose. Don't revise it now out of sentiment. I'd notice, and I'd chart it."\n\n`;
       }
       t += `The count finishes. She reads your tally against hers, line by line, and does not round. "Variance zero. Charted." She shuts the cabinet with her hip, the way she does when both hands are full.\n\n`;
-      t += `"When the clock runs out, someone will stand where you are standing and need to know this cabinet. Now they can. That is what this hour was for. The last one I keep for watching them get it right."\n\n`;
+      t += `"When the clock runs out, someone will stand where you're standing and need to know this cabinet. Now they can. That's what this hour was for. The last one I'm keeping, to watch them get it right."\n\n`;
       t += `She turns the sterilizer hood off. The medbay is the dark it was when you came in.\n\n`;
       t += `"Take the ship back. Charted."`;
       return t;
@@ -149,7 +149,7 @@ registerScenes({
     get choices() {
       return [
         { text: "Take the ship back.", next: afterHour("lena") },
-        { text: "Tell her the count will be kept.", next: afterHour("lena"), affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Weekly," Lena says. "By lot, by date, nothing rounded. After me, someone checks yours. That is the whole handover."` }] }
+        { text: "Tell her the count will be kept.", next: afterHour("lena"), affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Weekly," Lena says. "By lot, by date, nothing rounded. After me, someone checks yours. That's the whole handover."` }] }
       ];
     }
   },

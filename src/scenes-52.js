@@ -101,7 +101,7 @@ registerScenes({
       const r = state.flags.rourke;
       if (r === "stopped") {
         t += `"Rourke," Tomas says. "Treatment stopped. By order." He reads it the way he'd read a seed count that came up short. "I wasn't aboard to be asked about that. I'm aboard now. He goes in the count. A name, not an entry."\n\n`;
-        t += `"He goes in the chart as what he was." Lena caps the pen. "Chest full of shrapnel from the ring. The last stabilizers were in him before anyone gave an order. The order moved the time of death. It did not move the death. That line is for prognoses."\n\n`;
+        t += `"He goes in the chart as what he was." Lena caps the pen. "Chest full of shrapnel from the ring. The last stabilizers were in him before anyone gave an order. The order moved the time of death. It didn't move the death. That line is for prognoses."\n\n`;
       } else if (r === "stayed") {
         t += `"Rourke," Tomas says. "Died with company." He reads it twice. "Somebody sat with him. That's the first thing I've found on this ship I'd have done myself. He goes in the count. A name, not an entry."\n\n`;
         t += `"He goes in the chart as already lost on first look." Lena caps the pen. "Chest full of shrapnel from the ring. The last stabilizers were in him before anyone sat down. The sitting was for the room. I don't chart the room. That line is for prognoses."\n\n`;
@@ -110,7 +110,7 @@ registerScenes({
         t += `"I knew at minute one what I knew at forty-three." Lena caps the pen. "Chart the minutes as mine, not the ship's. He stays on that line as what he was: ring shrapnel, chest, already lost. That line is for prognoses."\n\n`;
       } else {
         t += `"Rourke," Tomas says. He reads the cause twice. "Died while the room was getting itself a Commander. That's a sentence I'd like out of the count, and I can't have it out. He goes in. A name, not an entry."\n\n`;
-        t += `"He died of the ring." Lena caps the pen. "Chest full of shrapnel. The last stabilizers were in him before the room did anything at all. Who was in charge is not a medical finding. That line is for prognoses."\n\n`;
+        t += `"He died of the ring." Lena caps the pen. "Chest full of shrapnel. The last stabilizers were in him before the room did anything at all. Who was in charge isn't a medical finding. That line is for prognoses."\n\n`;
       }
       t += `"A manifest with a dead man on it is still a manifest," Tomas says, "and he goes in it the same as every tray and every mouth that ever fed this ship goes in it, because a count that leaves out the dead isn't a count, it's a menu. Who paid for the line below the living? Everyone on it. That's why I keep it."\n\n`;
       t += `"Who's hurt on the line below the living? Nobody." Lena turns the board face down. "That's why I don't."\n\n`;
@@ -177,19 +177,19 @@ registerScenes({
       let t = `Elias has his hand flat on the Deck 4 manual dog, the way he checks it every watch, and Tomas has the galley slate, and neither of them says the word that started it. You hear the end.\n\n`;
       if (mem === "open_wound") {
         t += `"Ten days of paste fed this ship," Tomas says. "I've counted it on the ledger since I came aboard. That's the kind of debt I like. Eaten."\n\n`;
-        t += `"The schematic shows a wound where a seal should be." Elias's hand stays on the dog. "That argument was held once, in this corridor. I don't hold it twice. The section will."\n\n`;
+        t += `"There's a hole in there where a seal should be." Elias's hand stays on the dog. "We had this argument once, in this corridor. I don't have them twice."\n\n`;
       } else if (mem === "jury_rig") {
         t += `"Half-rations and a thin patch," Tomas says. "This ship paid in halves. I count halves as whole mouths by the end of the month, because that's what they come to."\n\n`;
-        t += `"A thin patch is a threat with a date on it." Elias's hand stays on the dog. "The date isn't on your slate. When it comes, I'll tell you which section."\n\n`;
+        t += `"That patch will go. Thin ones do." Elias's hand stays on the dog. "It won't be on your slate first. I'll tell you which section."\n\n`;
       } else {
         t += `"Ten days of paste is what went into that patch instead," Tomas says. "Ten days is thirty meals a mouth. I wasn't aboard to be asked. I'm asking now who paid, because it's paid."\n\n`;
-        t += `"The seal." Elias doesn't take his hand off the dog. "The threat was the seal. The seal holds. That's the account."\n\n`;
+        t += `"The seal." Elias doesn't take his hand off the dog. "It went on the seal. The seal holds. I've checked it twice today."\n\n`;
       }
       if (state.flags.ship_interrupt === "deferred") {
         t += `"It talked back, last flex," Elias adds. "Somebody answered late. The schematic has that too."\n\n`;
       }
       t += `"Somebody eats ${spend}," Tomas says. "I want them on the slate under names. Not under 'bulkhead.'"\n\n`;
-      t += `Elias looks at the dog, not at either of you. "Put 'bulkhead' on the slate. It's the one line on it that can take the rest."\n\n`;
+      t += `Elias looks at the dog, not at either of you. "Put 'bulkhead' on the slate. A bulkhead won't mind. People mind."\n\n`;
       t += `Both of them wait. The dog is cold under his hand. The slate is full.`;
       return t;
     },
@@ -255,11 +255,11 @@ registerScenes({
       if (state.flags.burn_unverified) {
         t += `"The solution is archived," Mira says. "Archived means I finished it after the burn. It changes nothing a burn can still change."\n\n`;
         t += `"It changes the width of the bar I live in." Jiro doesn't look up from the pane. "I flew nineteen days inside that bar. I'd like its edges. To the meter if you have it, to the kilometer if you don't."\n\n`;
-        t += `"The edges are a fault report. Root cause: a burn ordered on eleven-day-old numbers I had not checked yet. If I open it, that sentence goes in the log with a figure under it."\n\n`;
+        t += `"The edges are a fault report. Root cause: a burn ordered on eleven-day-old numbers I hadn't checked yet. If I open it, that sentence goes in the log with a figure under it."\n\n`;
         t += `"Then it's in the log. A position doesn't care what caused it. I log where."\n\n`;
         t += `"And the next reader of that log trusts the width, and the cause that made it wide isn't under it." She has not raised her voice. The pane is still closed.\n\n`;
       } else if (state.flags.margin_spent_extra) {
-        t += `"The solution was verified," Mira says. "The figure is in the archive. The cycle the ship spent arguing cost margin. It did not cost confidence. Two line items."\n\n`;
+        t += `"The solution was verified," Mira says. "The figure is in the archive. The cycle the ship spent arguing cost margin. It didn't cost confidence. Two line items."\n\n`;
         t += `"One item." Jiro doesn't look up from the pane. "Eight corrections by hand at six-hour intervals while the ship argued it properly, and a width I can give you to the meter. The margin went where the width went, Commander. One column. Mine."\n\n`;
         t += `"Your column has the symptom. The gauge fell further than the solution required. Root cause: the cycle, not the solution. Log the width without the cause and the solution takes the blame from whoever reads it next."\n\n`;
         t += `"Day one hundred eighty-one, one corridor, one pass. We make it or we don't. Nobody who needs that log will be reading it."\n\n`;
@@ -270,10 +270,10 @@ registerScenes({
         t += `"Thirty-eight minutes of my air loop went into the finding, Commander. I was breathing them. I'd like the width to the meter, so I know what they bought."\n\n`;
         t += `"They bought ninety-four." She says it exactly as she said it the first time, because it has not changed.\n\n`;
       }
-      t += state.flags.burn_unverified ? `"What broke is the order of operations," Mira says. "That is the finding."\n\n`
-        : state.flags.margin_spent_extra ? `"The cycle broke the margin. The solution held," Mira says. "That is the finding."\n\n`
+      t += state.flags.burn_unverified ? `"What broke is the order of operations," Mira says. "That's the finding."\n\n`
+        : state.flags.margin_spent_extra ? `"The cycle broke the margin. The solution held," Mira says. "That's the finding."\n\n`
         : `"Nothing broke," Mira says.\n\n`;
-      t += `"Where we are is inside forty kilometers," Jiro says. "That is the fix."\n\n`;
+      t += `"Where we are is inside forty kilometers," Jiro says. "That's the fix."\n\n`;
       t += `Neither of them has moved off the sentence they came in with. The pane stays closed until somebody says which log it goes in.`;
       return t;
     },
@@ -314,7 +314,7 @@ registerScenes({
       if (a === "width") {
         return `Jiro logs the width. To the meter, with the bar, and nothing under it.\n\n`
           + (rootCause ? `Mira watches the entry close. "Fault report stays archived," she says. "Root cause unlogged, by order. Those five words are in my log, with a time on them." She closes her pane.`
-            : `Mira watches the entry close. "The finding stays as given," she says. "Ninety-four. I have logged that the width was ordered beside it, with the time." She closes her pane.`)
+            : `Mira watches the entry close. "The finding stays as given," she says. "Ninety-four. I've logged that the width was ordered beside it, with the time." She closes her pane.`)
           + `\n\nHe does not look up. "Where we are hasn't changed," he says. "It's the only thing on this console that hasn't."`;
       }
       return (rootCause ? `Two entries, one timestamp. Hers: finding, root cause, figure. His: width, to the meter, no cause.` : `Two entries, one timestamp. Hers: finding, ninety-four. His: width, to the meter.`)

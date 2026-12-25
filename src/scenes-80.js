@@ -122,7 +122,7 @@ function livesMealLine() {
 // file_spent: Elias turns on the Commander in front of the woman he sleeps beside, or the one he doesn't.
 function livesFileLine() {
   if (!isAlive("lena")) return "";
-  if (livesLove()) return `\n\nLena has moved her chair. She isn't sitting next to him, and she isn't sitting next to you. "I heard this at two in the morning," she says. "I told him it would keep until breakfast. It has kept for some time."`;
+  if (livesLove()) return `\n\nLena has moved her chair. She isn't sitting next to him, and she isn't sitting next to you. "I heard this at two in the morning," she says. "I told him it would keep until breakfast. It's kept for some time."`;
   if (livesJealous()) return `\n\nHe looks at everybody in the room while he reads, one after another, the way he was trained to. He doesn't look at Lena.`;
   return "";
 }
@@ -333,11 +333,11 @@ Nobody says anything.
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
     text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
 
-"He is not to cross that," says Mira. "I have measured it. He can do his rounds without it. It adds forty seconds."
+"He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
 
 "She's had it down nine days," says Elias.
 
-"I was at the board when the ring vented," says Mira. "You gave the order. I have been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
+"I was at the board when the ring vented," says Mira. "You gave the order. I've been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
 
 There is a yellow circle on the underside of her console. She has her hand flat over it.
 
@@ -393,13 +393,13 @@ Lena is in the hatchway with her arms folded.
     onEnter: () => { if (!livesCast("refuse_door")) return "lives_back"; },
     text: `Mira has burned her hand, and Lena is dressing it. She does it properly. She does it without a word.
 
-"She has not spoken to me for six days," says Mira. "She uses cards."
+"She hasn't spoken to me for six days," says Mira. "She uses cards."
 
 There is a stack of them on the tray. The top one says OTHER HAND.
 
 "The door at B-four has a handle on each side," says Lena, to you. "He was on one side of it, and she was on the other."
 
-"You cannot open it until the pressure is flat," says Mira. "He said that. It was his rule. He was eleven minutes past the end of his feed when it went flat. I timed it. I had my hand on the handle."
+"You can't open it until the pressure is flat," says Mira. "He said that. It was his rule. He was eleven minutes past the end of his feed when it went flat. I timed it. I had my hand on the handle."
 
 Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT.`,
     choices: [

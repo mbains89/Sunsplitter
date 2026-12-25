@@ -54,7 +54,7 @@ registerScenes({
           t += `\n\n"Pressure shock killed the trays," Mira says. "Fourteen millibars a second at the collar — exactly what I called before the order. The eating is a separate line item." She says it to the room. The room hears what it wants.`;
         }
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"The distinction will not survive the retelling," Sela says, quietly, to no one.`;
+          t += `\n\n"It was two things," Sela says, quietly, to no one. "They will tell it as one."`;
         }
         t += `\n\nTomas takes it standing. When he finally speaks, it's one word, to you, and it's your rank.`;
       } else {
