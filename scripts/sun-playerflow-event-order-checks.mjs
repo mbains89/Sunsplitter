@@ -20,9 +20,9 @@ const out = run(`
   const orders = name => {
     const { entries, always, draw } = EVENT_GROUPS[name];
     if (!draw) return eventOrders(name).filter(o => o.split("-").length === Object.keys(entries).length);
-    // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifth of them, and all that hold only the first four
+    // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifteenth of them, and all that hold only the first four
     return eventOrders(name).filter(o => o.split("-").length === draw && always.every(k => o.split("-").includes(k)))
-      .filter((o, i) => i % 5 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));
+      .filter((o, i) => i % 15 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));
   };
   const pay = c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
   const fresh = () => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90 }); };

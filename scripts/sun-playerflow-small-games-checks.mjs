@@ -1,0 +1,103 @@
+// SUN-SMALL-GAMES-01 (L-067): one small game to a run. Rourke's locker (four numbers, two people to ask, one try), the ship's shop, or a search in the air ducts.
+// Drives the real scripts through simulate.loadGame. Checks that:
+//   1. every list is fair: each clue leaves two numbers, some pairs of clues leave one, and every clue said is true;
+//   2. it comes once, after the first of the early events, whichever that is, and hands the run on to the next one;
+//   3. every way through leads on, pays what it says, imports and survives Continue, with nobody absent named;
+//   4. a new run draws one game and never the last run's, and a locker never holds what the last one held; an older save meets neither;
+//   5. each answer has its own line in the ending;
+//   7. at every fork in the ducts one way fits each rule, the rule is said once, and a second wrong turn ends the search;
+//   6. the shop gives exactly as many crates as were drawn, and says so by dropping its exclamation marks with the last one.
+import assert from "node:assert/strict";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const errors = [], WHO = Object.keys(LOCKER_CLUES), METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
+  let sharp = 0, pairs = 0;
+  if (LOCKER_CODES.length !== 24 || new Set(LOCKER_CODES).size !== 24 || LOCKER_CODES.some(c => !/^[1-9][0-9]{3}$/.test(c))) errors.push("the numbers are wrong");
+  for (const list of LOCKER_LISTS) {
+    for (const who of WHO) if (list.filter(LOCKER_CLUES[who].fits).length !== 2) errors.push(who + " does not split " + list);
+    for (const code of list) { let some = 0; for (const a of WHO) for (const b of WHO) if (a < b) { pairs++;
+      const left = list.filter(c => [a, b].every(w => LOCKER_CLUES[w].fits(c) === LOCKER_CLUES[w].fits(code)));
+      if (!left.includes(code)) errors.push("a clue is false for " + code); if (left.length === 1) { sharp++; some++; } }
+      if (some < 5) errors.push("too few pairs settle " + code); }
+  }
+  const flat = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, "\\n").replace(/\\s+/g, " ").trim();
+  const start = (first, o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of o.dead || []) kill(w, "test");
+    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, o.stats);
+    state.flags.act1_left = state.flags.act1_drawn = [first, ...["seal", "hum", "mouse", "power"].filter(k => k !== first)].slice(0, 4).join("-");
+    Object.assign(state.flags, { locker_code: "6050", locker_holds: "pin" }, o.flags); document.getElementById("choices").children = []; showScene("power_crisis"); };
+  const list = () => scenes[state.scene].choices.filter(c => !c.alive || isAlive(c.alive));
+  const pick = c => { const was = METERS.map(k => state[k]), from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
+    METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + ((c.effects || {})[k] || 0)))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
+  // 2. after whichever event is first
+  for (const first of Object.keys(EVENT_GROUPS.act1.entries)) { start(first); if (state.scene !== EVENT_GROUPS.act1.entries[first]) errors.push("the locker came before " + first);
+    let met = 0; for (let i = 0; i < 40 && state.scene !== "time_pass"; i++) { if (state.scene === "locker_tag") met++; pick(list().find(c => canAffordEffects(c.effects))); }
+    if (met !== 1 || state.scene !== "time_pass" || state.flags.act1_left !== "none") errors.push("after " + first + ": met " + met + ", at " + state.scene + ", left " + state.flags.act1_left); }
+  // 3. every way through
+  const ends = {}; let answers = 0;
+  for (const holds of LOCKER_HOLDS) for (const o of [{}, { dead: ["mira", "lena"] }, { dead: ["elias", "sela", "amara"] }, { dead: ALL.slice(0, 5), stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } }]) for (const code of o.dead ? ["6050"] : ["6050", "3367"]) {
+    const go = trail => { start("hum", { ...o, flags: { locker_holds: holds, locker_code: code } });
+      state.flags.act1_now = "hum"; state.flags.act1_left = "seal"; showScene("event_hum"); pick(list().find(c => canAffordEffects(c.effects))); if (state.scene !== "locker_tag") { errors.push("no locker, at " + state.scene); return; }
+      for (const n of trail) { pick(list()[n]); answers++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (!state.scene.startsWith("locker_")) { if (state.scene !== "seal_or_food") errors.push("leads to " + state.scene); const f = state.flags; ends[f.locker_end || f.locker] = lockerEndingLine();
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("does not import: " + JSON.stringify(f));
+        if (!buildEndingFooter([], "Still Burning", "lena").includes(lockerEndingLine())) errors.push("the ending leaves it out"); return; }
+      const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
+      for (const w of ALL) if (!(ALL.indexOf(w) < 5 && !(o.dead || []).includes(w)) && text.includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
+      if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
+      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  // 4. the draw
+  const drawn = {}; let was = null, game = null; localStorage.clear(); resetRunState();
+  for (let i = 0; i < 80; i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
+    if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a new run does not import");
+    if (game === "shop") { if (!SHOP_LIMITS.includes(f.shop_limit) || f.locker_code) errors.push("a shop run drew " + JSON.stringify(f)); drawn[f.shop_limit] = 1; continue; }
+    if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }
+    if (!LOCKER_CODES.includes(f.locker_code) || !LOCKER_HOLDS.includes(f.locker_holds) || f.locker_holds === was || f.shop_limit) errors.push("drew " + f.locker_code + " " + f.locker_holds + " after " + was); was = f.locker_holds; drawn[was] = 1; }
+  // 6. the shop
+  const shops = {}; let visits = 0;
+  for (const limit of SHOP_LIMITS) for (const o of [{}, { dead: ALL.slice(0, 5), stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } }]) {
+    const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { shop_limit: limit, act1_left: "none" }); delete state.flags.act1_now; document.getElementById("choices").children = []; showScene("transmission");
+      if (state.scene !== "shop_open") { errors.push("no shop, at " + state.scene); return; } let crates = 0;
+      for (const n of trail) { if (state.scene === "shop_crate") { crates++; const calm = !/[A-Z' ]{8,}!/.test(flat()); if (calm !== (crates === Number(limit))) errors.push("crate " + crates + " of " + limit + " says the wrong thing"); }
+        pick(list()[n]); visits++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (state.scene === "shop_bill" && crates !== Number(limit)) errors.push("billed after " + crates + " of " + limit);
+      if (!state.scene.startsWith("shop_")) { if (state.scene !== "transmission") errors.push("the shop leads to " + state.scene); shops[state.flags.shop] = shopEndingLine(); if (shopHandoff("transmission") !== "transmission") errors.push("the shop opens twice");
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a shop run does not import"); if (!buildEndingFooter([], "Still Burning", "lena").includes(shopEndingLine())) errors.push("the ending leaves the shop out"); return; }
+      const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
+      for (const w of ALL) if ((ALL.indexOf(w) >= 5 || (o.dead || []).includes(w)) && text.includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
+      if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
+      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  // 7. the ducts
+  const ducts = {};
+  for (const fork of DUCT_FORKS) if (fork.ways.map(w => w[0]).sort().join() !== [...DUCT_RULES].sort().join()) errors.push("a fork without a way for each rule");
+  for (const rule of DUCT_RULES) for (const o of [{}, { dead: ["mira", "amara"] }, { dead: ALL.slice(0, 5), stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } }]) {
+    const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { duct_rule: rule, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
+      if (state.scene !== "duct_noise") { errors.push("no noise, at " + state.scene); return; } let wrong = 0, right = 0;
+      for (const n of trail) { if (state.scene === "duct_fork") DUCT_FORKS[ductStep() - 1].ways[n][0] === rule ? right++ : wrong++;
+        pick(list()[n]); visits++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at);
+        if (at === "duct_found" && (right !== 3 || wrong > 1) || at === "duct_stuck" && wrong !== 2) errors.push(at + " after " + right + " right and " + wrong + " wrong"); }
+      if (!state.scene.startsWith("duct_")) { if (state.scene !== "seal_or_food") errors.push("the ducts lead to " + state.scene); ducts[state.flags.duct] = 1;
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a duct run does not import"); if (!ductEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(ductEndingLine())) errors.push("the ending leaves the ducts out"); return; }
+      const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
+      for (const w of ALL) if ((ALL.indexOf(w) >= 5 || (o.dead || []).includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
+      if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
+      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  start("hum"); delete state.flags.locker_code; if (asideHandoff("seal_or_food") !== "seal_or_food" || shopHandoff("transmission") !== "transmission") errors.push("an older save meets the locker");
+  start("hum"); if (lockerEndingLine()) errors.push("a line for a locker that was never seen");
+  return { errors: [...new Set(errors)].slice(0, 15), sharp, pairs, answers, ends: Object.keys(ends).sort(), lines: new Set(Object.values(ends)).size, drawn: Object.keys(drawn).length, visits, shops: Object.keys(shops).sort(), said: new Set(Object.values(shops)).size, shopEnds: [...SHOP_ENDS].sort(), ducts: Object.keys(ducts).sort(), ductEnds: [...DUCT_ENDS].sort() };
+})())`, 60_000));
+assert.deepEqual(out.errors, []);
+assert.equal(out.sharp / out.pairs, 0.8, "four pairs of clues in five settle it");
+assert.deepEqual(out.ends, ["berth", "jammed", "kept", "left", "medical", "parcels", "poured", "rations", "red", "shared", "straight", "supper"].filter(k => k !== "parcels"));
+assert.equal(out.lines, 10, "each answer has its own line");
+assert.deepEqual(out.ducts, out.ductEnds);
+assert.equal(out.drawn, 9, "every parcel and every limit comes up");
+assert.deepEqual(out.shops, out.shopEnds);
+assert.equal(out.said, out.shopEnds.length);
+console.log(`PASS sun-playerflow-small-games (24 numbers, ${out.answers + out.visits} answers walked)`);
