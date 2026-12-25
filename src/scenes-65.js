@@ -142,7 +142,7 @@ registerScenes({
 One is behind you. It is a light, very faint and very green, and it has been following the ship for longer than anybody likes to admit.
 
 The other isn't a light. It is a line in the attitude log. Something is nudging the ring, a very little, and then a while later it does it again.`;
-      if (isAlive("mira")) t += `\n\n"I have the hours to run down one of these today," says Mira. "The other gets whatever is left. I would like it to be you who picks."`;
+      if (isAlive("mira")) t += `\n\n"I have the hours to run down one of these today," says Mira. "The other gets whatever is left. I'd like it to be you who picks."`;
       else if (isAlive("elias")) t += `\n\n"Hands for one of these today," says Elias. "The other gets what's left. Your call, Commander."`;
       else t += `\n\nThere are enough hands to chase one of them today. The other gets whatever is left.`;
       return t;
@@ -175,12 +175,12 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
       // The second time of asking, nobody says again what they said at the first.
       const blister = state.flags.course === "blister", eased = !courseSeen().length;
       if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "I have the positions. I still have nothing else."`;
-      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "I cannot tell you what they are. That is a different trade."`;
+      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "I can't tell you what they are. That's a different trade."`;
       else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
       else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
       if (second && isAlive("mira")) t += eased
         ? `\n\n"Or neither," says Mira. "There are other frames. There are always other frames."`
-        : `\n\n"The frames aft have not gone anywhere," says Mira. "They only sound as if they are about to."`;
+        : `\n\n"The frames aft have not gone anywhere," says Mira. "They only sound as if they're about to."`;
       else if (isAlive("mira")) t += `\n\n"Or neither," Mira says. "I can always find a use for a burn. There are frames aft that would like to be leaned on."`;
       return t;
     },

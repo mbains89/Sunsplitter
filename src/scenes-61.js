@@ -56,7 +56,7 @@ It is her own voice, reading a cargo manifest aloud to an empty ship. Then it is
 const RADIO_VOICES = {
   lena: `"Drink some water," Lena tells it. "That's for whoever's listening. I don't need to know who."`,
   elias: `Elias gives his name and the time. Then he tells the microphone that the hatch behind Vess is open.`,
-  mira: `"This is a test," says Mira. "It is working. I can see that it is working. Why am I still talking?"`,
+  mira: `"This is a test," says Mira. "It's working. I can see that it's working. Why am I still talking?"`,
   tomas: `Tomas starts a joke, laughs in the middle of it, and has to be told that he never got to the end.`,
   amara: `"Is it on, love?" says Amara. "Has anybody fed it?"`,
   jiro: `Jiro reads out the ship's position, and then the error on it. "Which will be wrong by the time you hear this," he adds. "Everything on there will be. That's what it's for."`,

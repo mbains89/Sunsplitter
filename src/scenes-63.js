@@ -34,23 +34,23 @@ registerScenes({
       if (!isAlive("jiro")) return `The charts are rolled and strapped. Nobody is at the table.`;
       let t = `Jiro has the nineteen days out on the table under the glass, one sheet over another, in order. The tracker has done this job without him since he came back. He still gets up every four hours to check it.\n\n`;
       t += `He turns the stack to day fourteen and puts one finger beside a line of figures.\n\n`;
-      t += `"Six fixes a day," says Jiro. "This is the one at oh-four-hundred. It has the same hand and the same pencil, and the error bar is as narrow as the others. I did not take it. I was asleep. I woke at oh-seven-forty. I took the eight o'clock, and I drew a line to it from the midnight, and I wrote down the middle."\n\n`;
+      t += `"Six fixes a day," says Jiro. "This is the one at oh-four-hundred. It has the same hand and the same pencil, and the error bar is as narrow as the others. I didn't take it. I was asleep. I woke at oh-seven-forty. I took the eight o'clock, and I drew a line to it from the midnight, and I wrote down the middle."\n\n`;
       t += `He does not take the finger away.\n\n`;
-      t += `"I have told people that running the numbers kept me alive. I slept through one, and I was alive at the end of it. So that is not what it was doing. I have no figure for what it was doing."`;
+      t += `"I've told people that running the numbers kept me alive. I slept through one, and I was alive at the end of it. So that isn't what it was doing. I have no figure for what it was doing."`;
       if (state.flags.burn_unverified) {
         t += `\n\nHe squares the sheet to the ones below. "You burned on a number that nobody had checked. The day you cut me out, I read that entry, and I said one word about it. I had this in my hand at the time."`;
       } else {
-        t += `\n\nHe squares the sheet to the ones below. "You have flown this ship on my log since the day you cut me out. I should have said it then."`;
+        t += `\n\nHe squares the sheet to the ones below. "You've flown this ship on my log since the day you cut me out. I should have said it then."`;
       }
       return t;
     },
     choices: [
       { text: "Hand him the pencil. \"Then write 'estimated' beside it.\"", next: "act3_spine_next", flag: { jiro_gap: "marked" }, trust: { jiro: 10 }, affinity: { jiro: 8 },
         remember: "Jiro showed you the one fix he never took, and wrote \"estimated\" beside it.",
-        reply: [{ who: "jiro", text: `He writes it small, and then he looks at it for some time. "The error bar on that sheet was wrong for the whole voyage," says Jiro. "It was too narrow. It is correct now."` }, { who: "jiro", text: `He gets up. Both of his knees crack, and he lets them.` }] },
+        reply: [{ who: "jiro", text: `He writes it small, and then he looks at it for some time. "The error bar on that sheet was wrong for the whole voyage," says Jiro. "It was too narrow. It's correct now."` }, { who: "jiro", text: `He gets up. Both of his knees crack, and he lets them.` }] },
       { text: "\"The ship doesn't need to know. I do, and that's enough.\"", next: "act3_spine_next", flag: { jiro_gap: "kept" }, trust: { jiro: 6 }, affinity: { jiro: 12 },
         remember: "Jiro showed you the one fix he never took. Nobody else knows.",
-        reply: [{ who: "jiro", text: `"Then that is where it is filed," Jiro says, and he puts day fourteen back between thirteen and fifteen. "The error is the same size. I notice that it weighs less. I can't account for that."` }] },
+        reply: [{ who: "jiro", text: `"Then that's where it's filed," Jiro says, and he puts day fourteen back between thirteen and fifteen. "The error is the same size. I notice that it weighs less. I can't account for that."` }] },
       { text: "Take the pencil. \"Go to sleep. I'll run the next one.\"", next: "jiro_gap_watch", flag: { jiro_gap: "watch" }, trust: { jiro: 8 }, affinity: { jiro: 12 },
         remember: "You ran the four o'clock fix by hand while Jiro slept." }
     ]
@@ -62,11 +62,11 @@ registerScenes({
     onEnter: () => { if (!isAlive("jiro") || state.flags.jiro_gap !== "watch") return "act3_spine_next"; },
     get text() {
       if (!isAlive("jiro")) return `The charts are rolled and strapped. Nobody is at the table.`;
-      return `He shows you twice: three stars, the times, the ruler. Then there is nothing left to show you. He lies down on the deck under the table with his arms at his sides, like somebody waiting to be told that it isn't allowed.\n\nAt four you take the fix. It takes you most of an hour, and he can do it in three minutes. You write down the figure. Beside it you write how sure you are, which is not very.\n\nHe sleeps through it. He sleeps through the one after that as well. When he wakes, he is reaching for the pencil before his eyes are open, and what he finds is your sheet.\n\n"You have us nine minutes behind the ship," Jiro says. He reads it again. He does not correct it.\n\n"Eight hours," he says, to the glass. "And it is all still there."`;
+      return `He shows you twice: three stars, the times, the ruler. Then there is nothing left to show you. He lies down on the deck under the table with his arms at his sides, like somebody waiting to be told that it isn't allowed.\n\nAt four you take the fix. It takes you most of an hour, and he can do it in three minutes. You write down the figure. Beside it you write how sure you are, which is not very.\n\nHe sleeps through it. He sleeps through the one after that as well. When he wakes, he is reaching for the pencil before his eyes are open, and what he finds is your sheet.\n\n"You have us nine minutes behind the ship," Jiro says. He reads it again. He does not correct it.\n\n"Eight hours," he says, to the glass. "And it's all still there."`;
     },
     choices: [
       { text: "Give him back the pencil.", next: "act3_spine_next", reply: [{ who: "jiro", text: `He takes it, and he puts it behind his ear, and he does not run the fix. "In a minute," says Jiro.` }] },
-      { text: "\"I'll take four o'clock again tomorrow.\"", next: "act3_spine_next", affinity: { jiro: 3 }, reply: [{ who: "jiro", text: `"You will need the practice," Jiro says. He tears off a clean sheet, rules it for you, and writes "0400" at the top. Under that he leaves a very wide space for the error.` }] }
+      { text: "\"I'll take four o'clock again tomorrow.\"", next: "act3_spine_next", affinity: { jiro: 3 }, reply: [{ who: "jiro", text: `"You'll need the practice," Jiro says. He tears off a clean sheet, rules it for you, and writes "0400" at the top. Under that he leaves a very wide space for the error.` }] }
     ]
   },
 

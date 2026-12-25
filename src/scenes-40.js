@@ -8,9 +8,9 @@ registerScenes({
 
 They work through the next cycle without sleep. Temporary seals hold. Hull climbs.
 
-${isAlive("elias") ? `Elias watches with narrowed eyes. "We're fixing a coffin so it lasts longer."` : ""}
+${isAlive("elias") ? `Elias watches with narrowed eyes. "That'll hold a month," he says. "Then what?"` : ""}
 
-${isAlive("amara") ? `Amara answers without looking up: "Then we make the coffin worth living in."` : ""}
+${isAlive("amara") ? `Amara answers without looking up: "Then we've had a month, love. Hold the torch."` : ""}
 
 ${isAlive("mira") ? `Mira gains something like confidence.` : ""} The ship feels marginally less like it is actively trying to kill you.`; },
     choices: [
@@ -38,9 +38,9 @@ Hunger will make them honest soon enough.`; },
 
 ${isAlive("mira") ? `Hours later Mira returns with a single file.
 
-"There is a candidate. A rogue planet. No star. Ice and rock. Possible subsurface ocean. Fourteen months at current thrust — if the drive ever comes back."` : ""}
+"There's a candidate. A rogue planet. No star. It says 'possible subsurface ocean.' It doesn't say how possible. Fourteen months at current thrust, if I ever get you any."` : ""}
 
-${isAlive("elias") ? `Elias laughs once, without humor. "So we freeze in the dark instead of starving in the dark."` : ""}
+${isAlive("elias") ? `Elias laughs once, without humor. "I've had worse postings," he says. "Not many."` : ""}
 
 ${isAlive("lena") ? `Lena: "Fourteen months is a prognosis. I can work with a prognosis."` : ""}
 
@@ -68,13 +68,13 @@ It will not last. But for a few hours, no one argues.`,
 
 ${isAlive("amara") ? `Amara Vale — the woman with the house key from Lagos on a cord at her throat — stands among the trays with a tablet and quiet fury. This is the first time you have heard her report in full.
 
-"Power fluctuations killed the UV cycle. I can restart the full array, but it pulls from life support. Or I keep a minimal crop on low power and we stay on paste longer."
+"The lamps went when the power did, and half of this went with them. I can light the whole bay again, but it comes off life support. Or I keep one small crop on low, and it's paste for longer."
 
 She turns the key once between her fingers.
 
-"I grew food for three habitats before the cascade. This bay was sized for hundreds. We are six. That does not make the last green trays optional. If we lose them, morale drops harder than the calories."` : ""}`; },
+"I fed three habitats, before. This bay was built to feed hundreds, and there's six of us, and I've already caught two of you in here just standing. So don't tell me they're only plants, love."` : ""}`; },
     choices: [
-      { text: "Full power to hydroponics. Real food and something living.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it was not free. The lights in the ring will tell you the price by morning."` }] },
+      { text: "Full power to hydroponics. Real food and something living.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
       { text: "Minimal power only. Protect life support first.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `Amara powers the trays down to a single row. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
       { text: "Strip failed racks for parts. Seed a smaller, efficient system.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, Commander. You may as well be useful."` }] }
     ]

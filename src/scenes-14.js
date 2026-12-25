@@ -55,7 +55,7 @@ Nothing feels wrong. That is the honest description: nothing feels wrong.`;
     text: () => {
       let t = `You give it the cycle. Tomas takes it — all of it — and he doesn't waste a minute: mouths per day, calories per tray, the arithmetic of the margin laid out in food because food is the only currency he trusts.`;
       if (isAlive("amara")) {
-        t += `\n\n"He's not wrong," Amara says at the end of it, "and neither are you, which is why this one's yours and not a vote. Just so we're clear that everyone in this room knows exactly what's being bought and who's owed for it."`;
+        t += `\n\n"He's not wrong," Amara says at the end of it, "and neither are you, God help us. So it's yours, love, and not a vote. I only want everybody to have had a good look at the price."`;
       }
       t += `\n\nAnd through the whole argument, every six hours to the second, the ring corrects. Four adjustments. A pause. Four more. A man you cannot hear, keeping his appointment.
 
@@ -108,7 +108,7 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
     // SUN-FIRST-WORDS-01: Tomas can be followed only when he was there to walk away.
     get choices() {
       const opts = [{ text: "Offer to carry the charts.", next: "act3_reckoning_briefing", alive: "jiro", affinity: { jiro: 3 },
-        reply: [{ who: "jiro", text: `He hands them over one roll at a time, in date order, and watches where you put your thumbs. "Day eleven is smudged," Jiro says. "I sneezed. It is still correct."` }] }];
+        reply: [{ who: "jiro", text: `He hands them over one roll at a time, in date order, and watches where you put your thumbs. "Day eleven is smudged," Jiro says. "I sneezed. It's still correct."` }] }];
       if (isAlive("tomas") && state.recovered.tomas && !state.flags.tomas_scapegoated) {
         opts.push({ text: "Go after Tomas.", next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `He has stopped at the second hatch, with one hand flat on it. "I'll be civil by the briefing," says Tomas. "You can have that from me. Let me have the hour."` }] });

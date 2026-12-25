@@ -404,7 +404,7 @@ ${isAlive("vess") ? `"Two more days," says Vess, "and it'll be under the noise. 
 The things that you met on the way out are still where you left them, more or less, or they're wandering along at their own speed. One evening the first of them comes up on the board. Then people start to come to the bridge after supper to see what's next, as you would on a train, near home.
 
 There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.length - 1]}` : seen[0]}.`;
-      t += isAlive("jiro") ? `\n\n"I can bring us close to one," says Jiro. "The rest you will have to wave at."` : `\n\nYou can bring the ship close to one of them. The rest you'll have to wave at.`;
+      t += isAlive("jiro") ? `\n\n"I can bring us close to one," says Jiro. "The rest you'll have to wave at."` : `\n\nYou can bring the ship close to one of them. The rest you'll have to wave at.`;
       return t;
     },
     get choices() {

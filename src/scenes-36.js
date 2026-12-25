@@ -6,15 +6,15 @@ registerScenes({
   history_elias: {
     text: `Elias finds you alone near the docking ring — where Rourke took the shrapnel.
 
-"You already know I have the ground-side file. What you do not know is which names on the original boarding list were struck so yours could clear."
+"I have the ground-side file. You know that. You don't know whose names came off the boarding list so yours could clear."
 
 He does not open a tablet. He does not need to.
 
-"I am not offering absolution. I am offering a fact: two specialists who should have been in hydroponics never made the ring because a commander-shaped slot was protected. That is the file. I am still not spending it."`,
+"Two specialists. Hydroponics. They never made the ring, because somebody was holding a berth for a commander. That's the file. I'm still not spending it."`,
     choices: [
-      { text: "Thank him for the silence without pretending it is free.", next: "prom_make_elias", flag: { past: "owned" }, affinity: { elias: 4 }, trust: { elias: 6 }, reply: [{ who: "elias", text: `"Not free," Elias agrees. "Deferred." He looks at the docking ring a moment longer. "That is the most you get from me, Commander. It is more than the two specialists got."` }] },
-      { text: "Tell him if he spends it, he had better be ready for what comes after.", next: "prom_make_elias", effects: { cohesion: -3 }, affinity: { elias: -2 }, flag: { past: "threatened" }, reply: [{ who: "elias", text: `"Noted, Commander." Elias does not move. "I do not spend things because I am threatened. I spend them when they buy something." He goes back to watching the ring.` }] },
-      { text: "Ask him to tell Lena only — medical may need the truth more than security.", next: "prom_make_elias", flag: { past: "lena_only" }, affinity: { lena: 4 }, trust: { lena: 4 }, alive: "lena", reply: [{ who: "elias", text: `Elias takes exactly as long as it takes to agree. "Medical, then. Once, in private, the whole file. After that it is hers to carry too."` }] }
+      { text: "Thank him for the silence without pretending it is free.", next: "prom_make_elias", flag: { past: "owned" }, affinity: { elias: 4 }, trust: { elias: 6 }, reply: [{ who: "elias", text: `"Not free," Elias agrees. "Deferred." He looks at the docking ring a moment longer. "That's the most you get from me, Commander. It's more than the two specialists got."` }] },
+      { text: "Tell him if he spends it, he had better be ready for what comes after.", next: "prom_make_elias", effects: { cohesion: -3 }, affinity: { elias: -2 }, flag: { past: "threatened" }, reply: [{ who: "elias", text: `"Noted, Commander." Elias does not move. "I don't spend things because I'm threatened. I spend them when they buy something." He goes back to watching the ring.` }] },
+      { text: "Ask him to tell Lena only — medical may need the truth more than security.", next: "prom_make_elias", flag: { past: "lena_only" }, affinity: { lena: 4 }, trust: { lena: 4 }, alive: "lena", reply: [{ who: "elias", text: `Elias takes exactly as long as it takes to agree. "Medical, then. Once, in private, the whole file. After that it's hers to carry too."` }] }
     ],
     onEnter: () => {
       state.past_known = true;
@@ -36,14 +36,14 @@ He does not open a tablet. He does not need to.
       }
       const opening = state.romance.lena
         ? "We crossed that line together. We need to talk about the medical reality."
-        : "If you have been with anyone, we need to talk about the medical reality.";
+        : "If you've been with anyone, we need to talk about the medical reality.";
       return `Lena stops you in the corridor. Her expression is clinical and something else underneath.
 
-"${opening} This ship does not have the margin for an unplanned pregnancy. The vault already carries the future. A living pregnancy competes for the same resources and the same oxygen."
+"${opening} This ship isn't stocked for a pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats."
 
 She waits.
 
-"I can offer prevention after the fact if we are early. If we are late, it is a termination or a pregnancy carried to term. Tell me what is true."`;
+"I can offer prevention after the fact if we're early. If we're late, it's a termination or a pregnancy carried to term. Tell me what's true."`;
     },
     get choices() {
       // 0.25: after pregnancy resolve → tomas_break if recovered, else Elias lethal entry
@@ -54,7 +54,7 @@ She waits.
       return [
         { text: "There is a possibility. Prepare for both outcomes.", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `"Then I stock for a pregnancy carried to term and for a termination if one is asked for," Lena says, already writing. "Some of it comes out of the vault margin. The draw goes on the board as medical. No names."` }] },
         { text: "It will not become a problem. Handle prevention.", next: after, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false }, reply: [{ who: "lena", text: `Lena handles it that shift with the medical hatch shut and logs one line: prophylaxis, elective, complete. "Chart closed," she says. "Not because it was small. Because it belongs to the people in it."` }] },
-        { text: "That is private. Do your job when asked.", next: after, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" }, reply: [{ who: "lena", text: `"Understood, Commander." Lena writes one word on her chart and turns it face down. "When you do ask, ask early. Early is a pill. Late is a termination or a birth. That is not a threat. That is obstetrics."` }] },
+        { text: "That is private. Do your job when asked.", next: after, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" }, reply: [{ who: "lena", text: `"Understood, Commander." Lena writes one word on her chart and turns it face down. "When you do ask, ask early. Early is a pill. Late is a termination or a birth. That isn't a threat. That's obstetrics."` }] },
         { text: "End the discussion. There is nothing left to spend.", next: after, flag: { pregnancy_risk: "unknown" }, reply: [{ who: "lena", text: `Lena does not argue. "Then a possible pregnancy stays unexamined," she says. "In my department that gets more expensive by the day. If anyone aboard is pregnant, I want to be the first to know."` }] }
       ];
     }
@@ -79,11 +79,11 @@ She waits.
 
       let t = `Tomas finds you alone.\n\nFor the first time since he came aboard his calm is gone. His voice is low and raw.\n\n`;
       if (state.flags.vault_sacrifice === "future") {
-        t += `"You chose the vault before I was aboard to argue it. I have walked the habitation ring since, and I can tell you the names of the people who sleep in the dark it left. People noticed. I noticed."\n\n`;
+        t += `"You chose the vault before I was aboard to argue it. I've walked the habitation ring since, and I can tell you who sleeps in the dark it left, by name, and which of them say they don't mind."\n\n`;
       } else if (state.flags.vault_sacrifice === "living") {
-        t += `"You chose the living. The vault numbers dropped. Some of them will not forgive that. I am not sure I will either — or that I should."\n\n`;
+        t += `"You chose the living, and I was glad of it, and then I went down and read the gauges. I'm still glad. I don't care for that in myself."\n\n`;
       } else {
-        t += `"I have held every confession this crew has offered. I have sat with the dying and the guilty and the ones who want permission to stop caring. I am running out of something. Not faith. Something quieter."\n\n`;
+        t += `"I've sat with everybody on this ship who asked me to, and I say what I've always said to people. Last night I heard myself saying it. I'm running out of something, and I don't think it's faith."\n\n`;
       }
       // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
       // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
@@ -94,9 +94,9 @@ She waits.
         if (table.length) t += ` I did eat with ${tableNames}, and ${table.length === 1 ? "that plate is" : "those plates are"} the hardest to set.`;
         t += ` Habit is cheaper than grief, and it keeps longer."\n\n`;
       } else if (table.length) {
-        t += `"I set a plate${table.length > 1 ? " each" : ""} for ${tableNames} at the evening meal, in the ${table.length > 1 ? "places" : "place"} I am used to seeing filled. Habit is cheaper than grief, and it keeps longer."\n\n`;
+        t += `"I set a plate${table.length > 1 ? " each" : ""} for ${tableNames} at the evening meal, in the ${table.length > 1 ? "places" : "place"} I'm used to seeing filled. Habit is cheaper than grief, and it keeps longer."\n\n`;
       }
-      t += `He looks at the deck.\n\n"If you order me to keep pretending compassion is free, I will break. I am telling you now so you are not surprised when it happens."\n\n"If the next hatch closes on something living, ask who pays before you call it settled."`;
+      t += `He looks at the deck.\n\n"If I'm told once more that it couldn't be helped, I'll break, and I'd sooner tell you now than have you find me."\n\n"The next hatch that shuts on somebody, ask who's paying before you call it settled."`;
       return t;
     },
     get choices() {
@@ -113,7 +113,7 @@ She waits.
           lean: { living: 4 },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas lets out a breath he has been holding for longer than this conversation. "Always is a long word," he says. "I am going to hold you to every letter of it." The calm comes back slowly, and this time it holds.` }]
+          reply: [{ who: "tomas", text: `Tomas lets out a breath he has been holding for longer than this conversation. "Always is a long word," he says. "I'm going to hold you to every letter of it." The calm comes back slowly, and this time it holds.` }]
         },
         {
           text: "Tell him the future is the only thing that justifies any of this.",
@@ -123,7 +123,7 @@ She waits.
           lean: { future: 4 },
           mark: { tomas: "broke" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas hears it the way he would hear a ration cut. "Then that is the ledger, Commander." The calm comes back into his face all at once, and it is worse than the rawness was. He does not argue.` }]
+          reply: [{ who: "tomas", text: `Tomas hears it the way he would hear a ration cut. "Then I know where I am, Commander." The calm comes back into his face all at once, and it is worse than the rawness was. He does not argue.` }]
         },
         {
           text: "Ask him to hold on a little longer. You need him intact.",
@@ -133,7 +133,7 @@ She waits.
           requires: { trust: { tomas: 45 } },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `"A little longer," Tomas repeats, weighing it like a seed tray. "I can do a little longer. I have done it on less." He looks up. "Intact is your word. I will remember you chose it."` }]
+          reply: [{ who: "tomas", text: `"A little longer," Tomas repeats, weighing it like a seed tray. "I can do a little longer. I've done it on less." He looks up. "Intact is your word. I'll remember you chose it."` }]
         }
       ];
     },

@@ -42,7 +42,7 @@ const SECRETS = {
 
 Your name is there. It isn't at the top. Hers is at the bottom, with the odds written beside it.
 
-"I eat with these people. Then every third night I come in here and put them in order." She doesn't look at the page. "If they knew, they would never let me touch them again. If I don't do it, somebody dies while I'm deciding."`,
+"I eat with these people. Then every third night I come in here and put them in order." She doesn't look at the page. "If they knew, they'd never let me touch them again. If I don't do it, somebody dies while I'm deciding."`,
     kept: { text: "\"Keep it, and keep it up to date. Nobody else needs to know.\"", trust: { lena: 10 }, affinity: { lena: 6 }, lean: { future: 1 },
       reply: `"Then that's two of us with it," says Lena. She folds the page into the box of gloves that nobody else can wear. "I'd say it halves the weight. It doesn't. I checked."` },
     told: { text: "\"Put it on the wall. If that's the order, they should hear it from us.\"", effects: { cohesion: -3 }, trust: { lena: 4 }, lean: { living: 1 },
@@ -81,7 +81,7 @@ He shuts the locker. "It's air the rest of you aren't breathing, Commander. I do
     kept: { text: "\"Lock it. I was never here.\"", trust: { elias: 10 }, affinity: { elias: 6 },
       reply: `"You were never here," Elias agrees. He locks it and tries the handle once. Then he puts the second key in your hand, and closes your fingers on it, and says nothing about it at all.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `Elias does it at the evening meal, in eleven words. "There is one suit. Nine days' air. It has no name."${isAlive("mira") ? ` Mira looks at him. She looks at the stitching. She goes back to her food, and it is a while before she remembers to chew.` : ` Nobody asks whose it was.`}` },
+      reply: () => `Elias does it at the evening meal, in eleven words. "There's one suit. Nine days' air. It has no name."${isAlive("mira") ? ` Mira looks at him. She looks at the stitching. She goes back to her food, and it is a while before she remembers to chew.` : ` Nobody asks whose it was.`}` },
     ended: { text: "\"Break it up. The air goes back to everybody.\"", effects: { supplies: 4, integrity: 2 }, trust: { elias: -8 }, lean: { living: 1 },
       reply: `He strips the pack himself and signs it into stores. In the morning your jacket is back on its hook, the one with the torn cuff that you had left out for mending. The cuff is still torn.` },
     found: () => `Nobody has touched the breaker since Elias died. You follow the spine trunk to the last suit locker in the row, and the second key on his ring opens it.
@@ -93,18 +93,18 @@ There is one suit in it, and a breathing pack, almost full. Nine days of air. Ni
   },
   mira: {
     trunk: "spine", trace: "spirit", image: "images/mira.jpg",
-    asked: `"Correct," says Mira. "I was going to report it when I had a result. I have had the result for some time. Come with me."`,
-    caught: `Mira opens the closet, sees you, and looks at her watch. "You have been in here for at least fifty minutes," she says. "You could have asked. It would have taken one."`,
-    came: `"I have a fault to report," says Mira. "It is mine. It is the forty minutes in the power log. I should have reported it on the first night, and I am reporting it now."`,
+    asked: `"Correct," says Mira. "I was going to report it when I had a result. I've had the result for some time. Come with me."`,
+    caught: `Mira opens the closet, sees you, and looks at her watch. "You've been in here for at least fifty minutes," she says. "You could have asked. It would have taken one."`,
+    came: `"I have a fault to report," says Mira. "It's mine. It's the forty minutes in the power log. I should have reported it on the first night, and I'm reporting it now."`,
     show: () => `The cable ends at the aft frame, at a weld as long as your arm. There is a rig clamped over it, the kind that listens to metal.
 
 "I signed this on the pad," she says. "There were nine minutes left before the hatch. It needed two tests. I did one. I wrote two."
 
 She turns up the rig so that you can hear it. There is a tick, very small. There is a long wait. There is another tick.
 
-"The crack has grown two millimeters since we launched. At that rate it holds for ten months, plus or minus four." She turns the sound down again. "If I report it, I report what I did. That is not an engineering reason. I have come here every third night to look for the engineering reason."`,
+"The crack has grown two millimeters since we launched. At that rate it holds for ten months, plus or minus four." She turns the sound down again. "If I report it, I report what I did. That isn't an engineering reason. I've come here every third night to look for the engineering reason."`,
     kept: { text: "\"Mend it at night, a little at a time. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
-      reply: `"One bead every third night," says Mira. "It will take fifteen weeks. I can do that without being asked a question." She unclamps the rig. "I want it noted that I am glad you know. I don't have a unit for it."` },
+      reply: `"One bead every third night," says Mira. "It'll take fifteen weeks. I can do that without being asked a question." She unclamps the rig. "I want it noted that I'm glad you know. I don't have a unit for it."` },
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
       reply: `She reads it out at the change of watch. "Mira. Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help." It is quiet for a moment. Then people start asking her which tools to bring.` },
     ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
@@ -181,7 +181,7 @@ const SECRET_HOLDERS = Object.keys(SECRETS);
 const SECRET_WRONG = {
   lena: `"No," says Lena. "If I want forty minutes that nobody knows about, I say that I'm sterilizing something." She looks at you a bit longer than the answer needs. "You're not sleeping. That isn't a question."`,
   elias: `"No," Elias says. Then, because you are still standing there: "If it was me, there'd be no hole in the log."`,
-  mira: `"It was not me," says Mira. "I would have written down that it was me. You know that about me. So now I'm wondering what else you have stopped knowing."`,
+  mira: `"It wasn't me," says Mira. "I'd have written down that it was me. You know that about me. So now I'm wondering what else you've stopped knowing."`,
   amara: `"It wasn't, love," says Amara. "But that's a very particular face you came in with, and I'd like to know how long you've been wearing it at me."`,
   sela: `"It was not I," says Sela. "I would rather you had asked me what I knew. I would have told you that I knew nothing, and we would both have kept something."`
 };

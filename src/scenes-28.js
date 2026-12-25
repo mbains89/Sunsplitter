@@ -16,7 +16,7 @@ registerScenes({
       } else {
         t += `There are yellow circles all over the ship, and there's nobody to draw any more of them. They've started to wear away at the height where people put a hand out.\n\n`;
       }
-      if (isAlive("jiro")) t += `"They are not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
+      if (isAlive("jiro")) t += `"They're not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
       // SUN-CREW-LIVES-04: if he has come to look after one of them, he no longer wants them gone.
       if (isAlive("elias")) t += `Elias has brought a tin of gray paint. ${{
         held: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`,

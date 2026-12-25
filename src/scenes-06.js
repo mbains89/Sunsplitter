@@ -57,13 +57,13 @@ registerScenes({
       let t = `Engineering smells of ozone and overheated insulation.\n\n`;
       if (isAlive("mira")) {
         t += `Mira Solis has the drive schematic spread across three cracked screens. She does not look up when you enter.\n\n`;
-        t += `"The primary is dead. Auxiliary will not carry a colony burn. I can cannibalize habitation relays for a partial restart — or I can keep those relays where they keep people breathing."\n\n`;
+        t += `"The primary is dead. The auxiliary won't carry a colony burn. I can pull relays out of habitation for a partial restart. They're in use there. They're keeping people breathing."\n\n`;
         if (hasMark("mira", "drive_first")) t += `She already knows which answer you gave her once.\n\n`;
         if (state.flags.leadership === "hard") t += `Under hard rules she works faster and talks less.\n\n`;
       } else {
         t += `The drive schematic runs without its engineer. The board does not care who reads it.\n\n`;
       }
-      if (isAlive("elias")) t += `Elias stands at the hatch. "Every hour we spend on comfort is an hour the package spends closer to a dead battery."`;
+      if (isAlive("elias")) t += `Elias stands at the hatch. "The ring's warm and the drive's cold," he says. "That's the wrong way round."`;
       return t;
     },
     get choices() {
@@ -89,9 +89,9 @@ registerScenes({
       const emb = state.embryos || 100;
       if (isAlive("jiro")) {
         t += `Jiro meets you at the vault hatch with a tablet and a face that has not slept.\n\n`;
-        t += `"Embryo viability is ${emb}%. Power draw is not. If we keep the current grid split, we will lose percentage points every cycle we refuse to name."\n\n`;
+        t += `"Embryo viability is ${emb}%. Power draw isn't. If we keep the current grid split, we'll lose percentage points every cycle we refuse to name."\n\n`;
         t += `He scrolls. Names of genetic lines. A mission profile that still assumes a destination with a sky.\n\n`;
-        t += `"I can lock the vault into conservation mode. Habitation takes the brownouts — cold corridors, tighter rations, people noticing who the package ranks above. Or we keep the brownouts off the living and accept a permanent bleed in the cylinders. The ceiling does not recover."\n\n`;
+        t += `"I can lock the vault into conservation mode. Habitation takes the brownouts — cold corridors, tighter rations, people noticing who the package ranks above. Or we keep the brownouts off the living and accept a permanent bleed in the cylinders. The ceiling doesn't recover."\n\n`;
       } else {
         // SUN-MYTH-WORDING-01: Jiro is unrecovered whenever this scene plays (mid-A; he is recovered at
         // act3_reckoning_cut), so this branch is the one that renders; "without him" pointed at a man the
@@ -99,18 +99,18 @@ registerScenes({
         // SUN-WHOLE-RUN-01: Mira has the grid, so she puts the question.
         t += `Nobody is on watch at the vault hatch. There is a chair, for whoever it ought to be. The board reports to the chair. Embryo viability, ${emb}%. Power draw, more than there is.\n\n`;
         t += isAlive("mira")
-          ? `"There are two ways," says Mira. "I put the vault into conservation, and the ring goes dark and cold in turns to pay for it. Or the ring stays lit, and the cylinders lose a little every day, and what they lose does not come back." She looks at the chair. "I do not like either of them. I want that logged first."\n\n`
+          ? `"There are two ways," says Mira. "I put the vault into conservation, and the ring goes dark and cold in turns to pay for it. Or the ring stays lit, and the cylinders lose a little every day, and what they lose doesn't come back." She looks at the chair. "I don't like either of them. I want that logged first."\n\n`
           : `There are two ways to pay for it. The vault goes into conservation, and the ring goes dark and cold in turns. Or the ring stays lit, and the cylinders lose a little every day, and what they lose does not come back.\n\n`;
       }
       if (emb < 70) {
         t += `The count is already wounded. Full conservation will only hold what is left; it will not restore what was spent.\n\n`;
       }
       if (isAlive("elias") && state.flags.leadership === "together") {
-        t += `"Soft leadership does not change thermodynamics," Elias says. "It changes who gets blamed for the brownouts."`;
+        t += `"You'll want to put it to a vote," Elias says. "The cold won't wait for the count."`;
       } else if (isAlive("elias")) {
         t += `Elias does not bother to argue. He is already counting which brownouts he can enforce and which people will notice.`;
       } else if (isAlive("lena")) {
-        t += `Lena does not look up from the chart. "Every brownout is a medical problem I will solve with fewer supplies. Log that as a prognosis, not a complaint."`;
+        t += `Lena does not look up from the chart. "Dark corridors," she says. "That's two falls a week and somebody's chest. Do go on."`;
       }
       return t;
     },

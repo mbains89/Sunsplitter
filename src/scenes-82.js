@@ -217,7 +217,7 @@ It's eleven at night. Mira and Jiro are side by side on the bench with both logs
 
 "The error is in the nav clock," says Mira.
 
-"It's in engineering," says Jiro. "Half a second is eleven kilometers. I would have noticed eleven kilometers."
+"It's in engineering," says Jiro. "Half a second is eleven kilometers. I'd have noticed eleven kilometers."
 
 You read the logs, because you're the Commander, and because they've both stopped talking.
 
@@ -272,7 +272,7 @@ On Deck 2 the alarm is still going. You could see to it yourself. Or you could w
     get choices() {
       if (state.flags.half === "one") return [
         { text: "\"I was wrong about the clocks.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { half: "told", half_end: "mended" }, affinity: { mira: 3, jiro: 3 },
-          reply: [{ who: "mira", text: `Mira thinks about that. Then she goes to the engineering clock and puts it out by half a second, the other way. "That's a whole second," she says to Jiro. "That will take us all night." She sits down. She uses about a third of the bench.` }] },
+          reply: [{ who: "mira", text: `Mira thinks about that. Then she goes to the engineering clock and puts it out by half a second, the other way. "That's a whole second," she says to Jiro. "That'll take us all night." She sits down. She uses about a third of the bench.` }] },
         { text: "Put your own watch out by half a second. Show them.", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "third" }, trust: { mira: 3, jiro: 3 },
           reply: [{ who: "jiro", text: `"That's three clocks," says Jiro.` }, { who: "mira", text: `"Three clocks is a system," says Mira. She has already sat down. "I'll need to see all of the logs."` }] },
         { text: "\"Then set it right again, Mira. And go to bed.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { half_end: "set" },

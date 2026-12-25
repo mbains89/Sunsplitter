@@ -187,7 +187,7 @@ He doesn't answer.
 
 "I'd ask again," says Elias.
 
-"I know that you would. I am not painting it at you."
+"I know that you would. I'm not painting it at you."
 
 Elias looks at the circle. He looks at it the way he looks at a lock.
 
@@ -209,7 +209,7 @@ Elias looks at the circle. He looks at it the way he looks at a lock.
   spoon: {
     image: "images/mira.jpg",
     onEnter: () => { if (!livesCast("spoon")) return "lives_back"; },
-    text: `"I would like a second opinion on a fault," says Mira.
+    text: `"I'd like a second opinion on a fault," says Mira.
 
 She has a list. It's the warming cabinet in the growing bay. The fan stops. Amara calls it in, Mira goes, and the fan is running again within four minutes. This has happened eleven times in sixteen days.
 

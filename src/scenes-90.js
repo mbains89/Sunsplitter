@@ -19,7 +19,7 @@
 
 const COLD_BESIDE = {
   lena: `Lena's feet are like two pieces of the hull, and she puts them on you without asking. "Circulation," she says into the dark. "It's a medical opinion." In a while she stops shivering. Neither of you mentions that you've stopped too.`,
-  mira: `Mira lies as straight as a ruler. "You are thirty-six point nine," she says. "I am thirty-six point one. It will take about eleven minutes." It takes about eleven minutes. She doesn't move away when it's done.`,
+  mira: `Mira lies as straight as a ruler. "You're thirty-six point nine," she says. "I'm thirty-six point one. It'll take about eleven minutes." It takes about eleven minutes. She doesn't move away when it's done.`,
   amara: `"Budge up," says Amara, and puts half a blanket over you that smells of tomatoes. She talks, very quietly, about nothing at all, about a dog that she had. You don't hear the end of it. You never do find out about the dog.`,
   sela: `Sela asks first. "May I?" she says. Then she puts her back against yours, carefully, like somebody setting down a glass. You can feel her breathing. At some point in the night she says a name, and it isn't yours, and you don't tell her.`,
   elias: `Elias is on the outside, facing the door, with his boots on. "Somebody's got to be the wall," he says. He's as warm as an oven. It turns out that he snores, and that nobody aboard is brave enough to tell him.`
@@ -96,7 +96,7 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
 GOOD MORNING, say the walls. OUR RECORDS SHOW THAT YOU HAVE NOT COMPLETED YOUR ANNUAL SAFETY COURSE. DOORS WILL OPEN WHEN ALL PERSONNEL HAVE PASSED. THIS SHOULD TAKE ABOUT FORTY MINUTES. LET'S BEGIN WITH LIFTING.
 
 You're in the galley, and so is almost everybody else. A picture has come up on the wall, of a man picking up a box. He's doing it wrong. He looks very happy.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It is held in by two screws. It also runs the pressure doors, so I would like you to think about that before you say yes."`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's held in by two screws. It also runs the pressure doors, so I'd like you to think about that before you say yes."`;
       if (isAlive("elias")) t += `\n\n"I passed this," says Elias. "I passed it in March." He says it to the wall. The wall says that it has no record of that.`;
       if (isAlive("lena")) t += `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
       return t;
@@ -192,7 +192,7 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
 It says it at breakfast, on every speaker, and it plays four bars of a tune. There's nobody aboard called Daniel. There's a berth with his name on it. It's got a folded towel at one end, and a small wrapped soap.
 
 There were hundreds of people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
-      if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It is one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
+      if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It's one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
       if (isAlive("lena")) t += `\n\n"There's another one tomorrow," says Lena, reading over her cup. "There are two on Thursday. Thursday's twins."`;
       if (isAlive("amara")) t += `\n\n"I had them all on my list," Amara says. "I only had the berths. I never had the birthdays."`;
       return t;
@@ -215,7 +215,7 @@ There were hundreds of people who were supposed to be here. Somebody very kind m
       let t = `The ship has started to sing.
 
 It's one note. It comes out of the long duct on the habitation deck, and it goes on for as long as the fans do. It isn't loud. You can feel it in your back teeth, though, and if you hum anything at all you find that you're humming that.`;
-      if (isAlive("mira")) t += `\n\nMira finds it in ten minutes. "There's a split in the duct, forty millimeters long," she says. "The air goes past it like breath over the top of a bottle. It is a G. It is also a leak, and it will get longer."`;
+      if (isAlive("mira")) t += `\n\nMira finds it in ten minutes. "There's a split in the duct, forty millimeters long," she says. "The air goes past it like breath over the top of a bottle. It's a G. It's also a leak, and it'll get longer."`;
       else t += `\n\nIt's a split in the duct, about as long as your finger. The air goes past it like breath over the top of a bottle. It'll get longer.`;
       if (isAlive("sela")) t += `\n\nSela has moved her blanket so that she's underneath it. "It was so quiet before," she says. "I had not said so to anyone."`;
       if (isAlive("elias")) t += `\n\n"I can't hear anything behind it," says Elias. "If somebody's in trouble down there, I want to hear them. I can't hear past that."`;
