@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-110.js
-// SUN-COMMANDER-PAST-01 (proposal; asks to reopen L-025 and ROADMAP §2): who the Commander was before the ship.
+// SUN-COMMANDER-PAST-01 (L-070): who the Commander was before the ship.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
