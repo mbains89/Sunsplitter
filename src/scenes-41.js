@@ -74,6 +74,7 @@ There's no mystery about it. The ship was built for one launch day, and left on 
 
   competence_watch: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.competence_watch(); // SUN-SECOND-TELLING-04
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
       if (isAlive("mira")) t += `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
       if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That is not nothing."\n\n`;

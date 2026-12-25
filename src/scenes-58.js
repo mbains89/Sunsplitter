@@ -301,6 +301,7 @@ registerScenes({
       state.flags.cards_night = true;
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.cards_table(); // SUN-SECOND-TELLING-04
       const played = cardsPlayed(), won = cardsWon();
       if (!played.length) {
         let t = `The galley table has been cleared down to the metal. Tomas has the deck, the thin one, the one that has been through the wash. There are bowls stacked by the sink and more people on crates than there are off shift.\n\n`;

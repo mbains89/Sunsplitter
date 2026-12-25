@@ -72,6 +72,7 @@ registerScenes({
   arc_future_4: {
     onEnter: () => doctrinePackRedirect("future"),
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_future_4(); // SUN-SECOND-TELLING-04
       let t = `A pressure fault opens in the sealed cargo spine`;
       if (isAlive("mira")) t += ` — the abandoned section Mira has been warning about`;
       else t += ` — the abandoned section the board has been flagging`;
