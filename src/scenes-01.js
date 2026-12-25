@@ -86,6 +86,7 @@ registerScenes({
       }
 
       base += earlyEventsText(); // SUN-EARLY-EVENTS-01
+      base += wakeupDaysLine(); // SUN-WAKE-UP-CALL-01
       base += livesEarlyLine(); // SUN-CREW-LIVES-01
       base += secretLogText(); // SUN-CREW-SECRET-01: the first clue
       base += `\n\nThen the alarm sounds.`;

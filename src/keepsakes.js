@@ -26,6 +26,8 @@ const KEEPSAKES = [
   ["switch", f => f.duct === "parts", "A switch, with a label that says THANK YOU."],
   ["saucer", f => f.duct === "stuck", "A very clean saucer."],
   ["pawn", f => ["finished", "galley", "helped"].includes(f.chess), "A black pawn, worn smooth."],
+  ["tape", f => f.wakeup === "kept" || f.wakeup === "plain", "A loop of tape. It's your voice, saying good morning."],
+  ["sock", f => f.wakeup === "knock", "A gray sock, with the shape of a speaker still in it."],
   ["king", f => f.chess === "quiet" || f.chess === "resigned", "A white king with a magnet in him. He won't lie down."],
   // L-066, the new branches
   ["leaf", f => !!f.tug_tree, "A leaf from a lemon tree. It still smells."],
