@@ -701,8 +701,9 @@ function showCommanderCreate() {
   panel.classList.remove("hidden");
   panel.classList.add("visible");
   armTitleDialog(panel);
-  focusModalDialog("commander-create");
   // SUN-IPHONE-POLISH-01: "Begin run" takes the focus and is last, so a phone opened the panel at its end.
+  // Safari scrolls to a focused control after this function has returned, so the focus must not scroll at all.
+  focusModalDialog("commander-create", { preventScroll: true });
   if (typeof showPanelFromTop === "function") showPanelFromTop(panel);
   return true;
 }
@@ -782,10 +783,10 @@ function openModalDialogElement() {
   }
   return null;
 }
-function focusModalDialog(id) {
+function focusModalDialog(id, options) {
   if (!Object.prototype.hasOwnProperty.call(modalDialogOpeners, id)) modalDialogOpeners[id] = document.activeElement || null;
   const target = document.getElementById(MODAL_DIALOG_PRIMARY[id]) || document.getElementById(id);
-  if (target && typeof target.focus === "function") target.focus();
+  if (target && typeof target.focus === "function") target.focus(options);
 }
 // SUN-TUTORIAL-DIALOG-01: Tab and Shift+Tab cycle inside an open dialog, Escape runs the
 // dialog's own cancel path (tutorial = Skip), and close returns focus to the opener or, when the
