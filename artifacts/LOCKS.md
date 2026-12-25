@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `436bd07b5916dfe57858be90af383a3e00ea09ee62469376b3fd373c2d2fe6c8`
+**Roadmap source SHA-256:** `af1adb8600a3af7bd084415bc64f3a9e6d717aa1d410aa603223bc57fc706f72`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -150,7 +150,7 @@ Manraj was asked whether he wants audio and answered "Yes to audio" in the proje
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-063 | LOCKED | Audio: eight ambient beds by location and three music cues, made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23 | Manraj | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
+| L-063 | LOCKED | Audio: ambient beds by location, music cues and short sounds for things the text names (twelve beds and six cues since 2026-12-25; eight and three before), made in the browser with no audio files; a Sound setting (on, low, off) in its own key, `sunsplitter_sound_v1`. Presentation only: never in run state, saves or exports. Every ending sounds the same, and no sound tells the player something before the text does | ROADMAP §14A Wave 4 | 2026-12-23; extended 2026-12-25 | Manraj ("Yes to audio"); the extension is Claude's call under Manraj's standing rule to make small design calls and list them, and they can reverse it | `2ceea45aa42be25cc566f89b30f413cd04c15b29` |
 
 The same day Manraj wrote in the project chat: "Keep building and improving the game I will play later. You keep working. Think about what else would be fun to add to the game". Claude chose the additions in the row below under that message, posted the list to them, and built them. They can reverse any of them. It mints no version paint, credits no gate, and carries no certification or publication authority.
 

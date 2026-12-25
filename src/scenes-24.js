@@ -27,6 +27,8 @@ Two pumps begin driving against each other. The remote cutout reports OPEN. Temp
       t += `\n\nThe earlier tank bought three weeks and a clean maintenance window. Both are spent. The welded contactor is a new failure on the same old line.`;
     } else if (state.flags.coolant === "medical") {
       t += `\n\nThe tank went to the sterile field. The transfer loop has no reserve left to drown the cross-feed.`;
+    } else if (!state.flags.coolant) { // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
+      t += `\n\nThere was never a tank to spare for this loop. It has run on its own margin since the pad, and the margin is gone.`;
     } else {
       t += `\n\nThe tank was split. Both systems lasted longer. Neither has enough margin now.`;
     }
