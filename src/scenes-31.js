@@ -4,13 +4,7 @@
 registerScenes({
 
   bond_lena: {
-    onEnter: () => {
-      if (!state.flags.ship_interrupt_fired && (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound" || (state.integrity || 0) < 40)) {
-        state.flags.interrupt_return = "bond_lena";
-        return "ship_interrupt";
-      }
-      state.flags.interrupt_return = null;
-    },
+    onEnter: () => shipInterrupts("bond_lena"),
     get text() {
       if (!isAlive("lena")) return `Medical is quiet in the wrong way.`;
       return `Lena is restocking a nearly empty cabinet when you return.

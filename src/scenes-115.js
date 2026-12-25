@@ -201,8 +201,7 @@ You ask for the salt. Three hands get to it at the same time, and then none of t
 Your last order's on the wall by the hatch. Somebody has put it in a frame.`;
       }
       const [far, near] = ["future", "living"].map(side => voicesFor(side).map(endingFirstName));
-      const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
-      const seats = far.length && near.length ? `At one end of the galley it's ${listed(far)}. At the other it's ${listed(near)}.` : `There's one at each end of the galley, and a good deal of floor in the middle.`;
+      const seats = far.length && near.length ? `At one end of the galley it's ${inWords(far)}. At the other it's ${inWords(near)}.` : `There's one at each end of the galley, and a good deal of floor in the middle.`;
       return `You're late, and both of the suppers have started.
 
 ${seats} They stop talking when you come in. They do it at exactly the same moment. It's the first thing they've done together all week.

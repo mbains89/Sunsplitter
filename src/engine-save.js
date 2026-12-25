@@ -2006,7 +2006,7 @@ function deleteSaveSlot(slot) {
 // "Slot 1", "Slots 1 and 3", "Slots 1, 2 and 3".
 function saveSlotList(slots) {
   if (slots.length === 1) return "Slot " + slots[0];
-  return "Slots " + slots.slice(0, -1).join(", ") + " and " + slots[slots.length - 1];
+  return "Slots " + inWords(slots);
 }
 
 // The title painted afresh, with its New run dialogs closed.
