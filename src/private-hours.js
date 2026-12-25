@@ -12,7 +12,8 @@
 //   stays (D5(a), as pictures do).
 // - Pictures go through setManagedImageSource, so "Cover nudity in pictures" covers them, and only a
 //   plate the gallery would allow is shown (L-025).
-// - One key per browser: { v, hours: [{ k, w, parts: [{ s, t, i, c, a }] }], endings: { title: { t, i } } }.
+// - SUN-NOTEBOOK-02: a crew notebook read after an ending is kept here too, the last one read from each person.
+// - One key per browser: { v, hours: [{ k, w, parts: [{ s, t, i, c, a }] }], endings: { title: { t, i } }, notes: { who: text } }.
 //   Every access is in try/catch. A failed write keeps the session copy and touches no other key.
 //   "Forget this ship" clears it.
 
@@ -122,7 +123,7 @@ function privateHoursStem(src) {
 }
 
 function privateHoursEmpty() {
-  return { v: PRIVATE_HOURS_VERSION, hours: [], endings: {} };
+  return { v: PRIVATE_HOURS_VERSION, hours: [], endings: {}, notes: {} };
 }
 
 // Keep only well-formed rows. A newer version's value reads as null and is never written over.
@@ -146,6 +147,10 @@ function privateHoursSanitize(parsed) {
     if (ending && typeof ending.t === "string" && ending.t) {
       clean.endings[title] = { t: ending.t.slice(0, PRIVATE_HOURS_MAX_TEXT * 2), i: /^[a-z0-9_]+$/.test(ending.i) ? ending.i : "" };
     }
+  }
+  const notes = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
+  for (const who of LIVING_CREW_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(notes, who) && typeof notes[who] === "string" && notes[who]) clean.notes[who] = privateHoursText(notes[who]);
   }
   return clean;
 }
@@ -226,6 +231,18 @@ function privateHoursNoteEnding(title, text, src) {
   }
 }
 
+// Called by readNotebook (src/notebooks.js) when a notebook is opened.
+function privateHoursNoteNotebook(who, text) {
+  try {
+    if (!LIVING_CREW_KEYS.includes(who) || !privateHoursText(text)) return false;
+    const book = privateHoursRead();
+    book.notes[who] = privateHoursText(text);
+    return privateHoursWrite(book);
+  } catch (e) {
+    return false;
+  }
+}
+
 // A save found the browser full: give up this key's room. The session copy stays, and the next
 // private screen tries to write it again. True when there was something to give up.
 function privateHoursMakeRoom() {
@@ -258,7 +275,7 @@ function privateHoursForget() {
 }
 
 function privateHoursHas(book) {
-  return book.hours.length > 0 || Object.keys(book.endings).length > 0;
+  return book.hours.length > 0 || Object.keys(book.endings).length > 0 || Object.keys(book.notes).length > 0;
 }
 
 // ─── The screen: a list, and one hour or ending open to read ───
@@ -321,6 +338,8 @@ function renderPrivateHoursList() {
   }
   section("Endings", PRIVATE_HOURS_ENDINGS.filter(title => book.endings[title]).map((title, index) =>
     [`hours-entry-ending-${index}`, title, () => readPrivateHour(title, [{ t: escapeHtml(book.endings[title].t), i: book.endings[title].i, c: "", a: [] }])]));
+  section("Notebooks", LIVING_CREW_KEYS.filter(who => book.notes[who]).map(who => [`hours-entry-notebook-${who}`, `${crewFirstName(who)}'s notebook`,
+    () => readPrivateHour(`${crewFirstName(who)}'s notebook`, [{ t: escapeHtml(book.notes[who]), i: "", c: "", a: [] }])]));
 }
 
 function readPrivateHour(title, parts) {

@@ -3,7 +3,8 @@
 //   1. two people who are alive have one out, the closest to the Commander first; one when one is left, none when nobody is;
 //   2. in random runs every entry is written by somebody, none is broken, and nobody is named but the people who were lost;
 //   3. Sela never shortens a word; nobody uses a dash; the Commander has no gender;
-//   4. one can be read and not the other; the run, but for the flag, is as it was; the next ending has two again.
+//   4. one can be read and not the other; the run, but for the flag, is as it was; the next ending has two again;
+//   5. the one that was read is kept to read again from the gallery, a damaged one isn't, and Forget this ship clears it.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,17 +46,22 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
     if (real(state) !== before) wrong.add("looking changed the run");
   }
-  // 4.
+  // 4. and 5.
+  localStorage.clear(); privateHoursSession = null;
   resetRunState(); kill("rourke", "test"); state.flags.rourke = "stayed"; $("ending-title").textContent = "Still Burning"; renderNotebooks();
   const [a, b] = notebooksOut(); if (!shown("notebooks") || !shown("btn-notebook-1") || !shown("btn-notebook-2") || shown("notebook-page")) wrong.add("two aren't offered");
   const run = real(state); $("btn-notebook-2").onclick();
   if (state.flags.notebook !== b || $("notebook-page").textContent !== notebookText(b, "Still Burning") || shown("btn-notebook-1") || shown("btn-notebook-2")) wrong.add("the second wasn't read");
+  const kept = () => JSON.parse(localStorage.getItem(PRIVATE_HOURS_KEY) || '{"notes":{}}').notes;
+  if (kept()[b] !== notebookText(b, "Still Burning") || Object.keys(kept()).length !== 1 || !privateHoursHas(privateHoursRead())) wrong.add("not kept to read again");
+  if (real(privateHoursSanitize({ v: 1, hours: [], endings: {}, notes: { rourke: "x", lena: 3, sela: "y" } }).notes) !== '{"sela":"y"}') wrong.add("keeps a damaged one");
   readNotebook(a); if (state.flags.notebook !== b) wrong.add("both were read");
   if (!validImportedSnapshot(JSON.parse(real(snapshotState())))) wrong.add("does not import");
   const bad = JSON.parse(real(snapshotState())); bad.flags.notebook = "rourke"; if (validImportedSnapshot(bad)) wrong.add("imports the dead man's");
   delete state.flags.notebook; if (real(state) !== run) wrong.add("reading changed the run"); renderNotebooks(); if (!shown("btn-notebook-1") || shown("notebook-page")) wrong.add("not offered again");
   for (const who of WHO.filter(isAlive).slice(1)) kill(who, "test"); renderNotebooks(); if (shown("btn-notebook-2") || !shown("btn-notebook-1")) wrong.add("one left");
   kill(WHO.find(isAlive), "test"); renderNotebooks(); if (shown("notebooks")) wrong.add("nobody left, and a notebook");
+  privateHoursForget(); if (privateHoursHas(privateHoursRead())) wrong.add("not forgotten");
   return { wrong: [...wrong].slice(0, 12), never: [...rows].filter(id => !got.has(id)), rows: rows.size, texts, longest };
 })())`, 110_000));
 assert.deepEqual(out.wrong, []);
