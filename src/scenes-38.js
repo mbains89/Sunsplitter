@@ -15,7 +15,7 @@ ${isAlive("lena") && isAlive("rourke") ? `Dr. Lena Voss is bent over the man on 
 
 Further down the ship there are some other voices. There ought to be a great many more of them.
 
-The official story is that the cascade gave you hours, maybe two days. The rest of it is in the parts of the ship where the lights are off.
+The official story is that the cascade gave you hours, maybe two days. Nobody in here has said that it's wrong. They've only stopped saying it.
 
 Whatever you say next, it'll have been all round the ship by supper.`;
     },
