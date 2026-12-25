@@ -1,7 +1,7 @@
 // Sunsplitter — second-telling.js
-// SUN-SECOND-TELLING-01. The scenes that every run goes through, told a second way. A run that starts after one told
-// the first way is told these instead, and the one after that goes back, so two runs in a row never open on the same
-// words (flags.telling, drawn in beginFreshCampaign). An older save has no flag and reads the first telling.
+// SUN-SECOND-TELLING-01. The scenes that every run goes through, told a second way. The two tellings take turns, so two
+// runs in a row never open on the same words (flags.telling, drawn in beginFreshCampaign). An older save has no flag and
+// reads the telling in the scene files. SUN-NEW-PLAYER-01: a player's first run is told this one, the plainer of the two.
 //
 // Only the text is here. Each scene keeps its own choices, gates, writes and image, and asks toldAgain() at the top of
 // its text. The same things are true in both tellings: whoever is dead is in neither, every order that the first
@@ -9,9 +9,9 @@
 
 function toldAgain() { return state.flags.telling === "b"; }
 
-// The next run's telling. was: the last run's, or null when it had none.
-function nextTelling(was, playedBefore) {
-  return was === "a" || (!was && playedBefore) ? "b" : "a";
+// The next run's telling. was: the last run's, or null when there was no last run, or one from before there were two.
+function nextTelling(was) {
+  return was === "b" ? "a" : "b";
 }
 
 const TOLD_AGAIN = {
@@ -433,7 +433,7 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
       stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`
     }[f.dawn_end] || ``}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
-"I could've just said it," says Vess. "I practiced. It came out like a docking request." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
+"I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
@@ -664,7 +664,9 @@ You have to say so now, out loud, and have it written down. That's before anybod
     const f = state.flags;
     let t = `Jiro has asked for the big table, and he has covered all of it. He's holding the corners of the charts down with cups.
 
-"We're here," he says, and he puts his finger on it. He leaves it there for a moment. "I couldn't have done that yesterday. It's right to forty kilometers. The window opens on day one hundred and eighty-one, counting from the breach, and it closes on day one hundred and eighty-four. There's one line in, and we may try it once.${f.planet ? ` You were told fourteen months. That was at the old thrust.` : ``}${f.margin_spent_extra ? ` It was a wider line, before we waited a day. It was still only one.` : ``}"`;
+"We're here," he says, and he puts his finger on it. He leaves it there for a moment. "I couldn't have done that yesterday. It's right to forty kilometers. The window opens on day one hundred and eighty-one, counting from the breach, and it closes on day one hundred and eighty-four. There's one line in, and we may try it once.${f.planet ? ` You were told fourteen months. That was at the old thrust.` : ``}${f.margin_spent_extra ? ` It was a wider line, before we waited a day. It was still only one.` : ``}"
+
+Under one of the cups he has written what it costs to go down: ten from the stores, six people, a hull that's nearly whole, a vault that's nearly full.${f.vault_sacrifice === "living" ? ` He has drawn a small line next to the vault. He moves the cup, so that you can see he isn't hiding it.` : ` "I'd start putting the ten aside," he says.`}`;
     if (f.planet === "deferred") t += `\n\nNobody has to ask what it's a window onto. It's the planet from the first sweep, the one you said could wait. It has waited. You still haven't given the order.`;
     else if (f.planet !== "committed") t += `\n\nSomebody asks what it's a window onto. It's a planet, he says, and it has no star. It's rock, with ice on it. "I'm not telling you that we should," he says. "I'm only telling you when." Nobody has given that order.`;
     t += f.planet === "committed" ? `\n\nYou gave them this planet when it was a smudge, and they took your word for it. Now it has a date, and it's a date that you could miss. People keep putting out a hand and touching the paper.`
@@ -835,7 +837,7 @@ She looks at the racks where people are meant to lie down and get better. There'
     if (eligJiro()) t += `Jiro calls from observation. "I have some figures," he says. "I've put out a chair. I'd draw no conclusion from the chair."\n\n`;
     if (eligSela()) t += `There's a note under your hatch, folded twice. "At yellow I will do what I do at yellow. I would like you to be there. I have not asked anybody this before, and I do not know how long one waits for the answer." It's signed, in full.\n\n`;
     if (eligVess()) t += `There's a ping from the relay bay. It's in log format. "One item, held for Commander. Not urgent. Repeat, not urgent," it says. That's the third time she has sent it.\n\n`;
-    return t + `You can be in one place.`;
+    return t + (lateHourToCome() ? `You can only be in one place first. Somebody is going to wait up.` : `You can be in one place.`);
   },
 
   sun_payoff: () => {

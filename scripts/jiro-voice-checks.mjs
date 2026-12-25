@@ -9,7 +9,8 @@ import { createHash } from "node:crypto";
 // SUN-LANDFALL-ROUTE-01: a hold order's next is landfall_window, and
 // SUN-YELLOW-CIRCLE-ROUTE-01: comfort's and endure's is circle_count; the matrix reads that one field as its old value.
 // SUN-ENDINGS-01: the closest person speaks before the last order (text of 27 of 81 rows; nothing else moved).
-const BASELINE_FINGERPRINT = "48c8d8353dbc6f241acae0f80044e23ee4ad6b282c45de31c49b676688e5df0d";
+// SUN-NEW-PLAYER-01: final_choice says whether setting the course can end on the ground (one paragraph more in all 81 rows; nothing else moved).
+const BASELINE_FINGERPRINT = "dc496ed95ad3176e429a75b960eb9d0f3f51357b8661a42f14bfd036a0251f73";
 const planets = ["unset", "deferred", "committed"];
 export const jiroVoiceFixtures = planets.flatMap(planet =>
   ["alive", "dead", "missing"].flatMap(life =>

@@ -9,6 +9,13 @@ function priceTestExit() {
     : { text: "Open the custody question.", next: "custody_hub" };
 }
 
+// SUN-NEW-PLAYER-01: there are eight people aboard at most, so a petition is a few marks, and everybody can work out
+// whose. Tomas, Jiro and Vess speak against it, so it is never one of theirs. Nobody is named.
+function petitionMarks() {
+  const n = ["lena", "elias", "mira", "amara"].filter(isAlive).length;
+  return n > 2 ? "three marks" : n === 2 ? "two marks" : n ? "one mark" : "";
+}
+
 registerScenes({
 
   // SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 5): the petition test runs on both crisis
@@ -22,15 +29,22 @@ registerScenes({
       if (state.promises.sela !== "made" || !isAlive("sela")) return state.crisisPath === "breath" ? "breath_hub" : "custody_hub";
     },
     get text() {
-      let t = state.crisisPath === "breath" ? `It arrives as arithmetic and lands as a crowd.
+      const marks = petitionMarks();
+      const signed = marks ? `At the bottom, where the names ought to be, there ${marks === "one mark" ? "is" : "are"} ${marks}. On a ship this size you could work out whose. Nobody has offered to tell you, and everybody is waiting to see whether you ask.`
+        : `There is nothing at the bottom, where the names ought to be. On a ship this size, that's as good as a signature.`;
+      let t = state.crisisPath === "breath" ? `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
-${noLateArrivals() ? "The rumor has stopped at one name." : "The rumor has moved off the late arrivals."} A petition is already on the mess board: marks, not signatures. It does not ask for a vent. The air is failing, and the racks that could buy it back have a keeper. The ask never uses her name, but it has a shape, and the shape is Sela. Put the vault's keeper out of its keeping. Give fear a body it can spend.` : `It arrives as arithmetic and lands as a crowd.
+It says that the air is going, and that the racks in the vault have enough cold in them to buy some of it back. It says that one person has the keeping of those racks, and that she would let everybody else choke before she opened one. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
 
-Three of the crew came to you separately inside one watch. A petition is on the mess board by second shift: marks, not signatures. The ask never uses the word, but it has a shape, and the shape is Sela. Put the vault's keeper out of its keeping. Give fear a body it can spend.`;
+${signed}` : `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
+
+It says that the vault is taking heat out of the berths, and that one person has the keeping of it, and that she has never once said she was sorry. It asks for her key, and for somebody else to have the job. It doesn't say Sela. It says "the keeper".
+
+${signed}`;
       if (isAlive("vess")) t += `\n\n"Dawnbreak had a petition like this once," Vess says. "I have it filed under: before."`;
       if (isAlive("tomas")) t += `\n\n"They're not wrong that somebody pays," Tomas says. "They're wrong about the somebody."`;
       if (isAlive("jiro")) t += `\n\n"We're a long way from any court but this room," Jiro says. "I can give you the distance in months. It won't help."`;
-      t += `\n\nSela reads the petition once, completely. "They have decided the vault must cost someone who can feel it. That is not mathematics. That is liturgy. I recognize liturgy."`;
+      t += `\n\nSela reads the page once, completely, with her hands behind her back. "They have decided the vault must cost someone who can feel it. That is not mathematics. That is liturgy. I recognize liturgy."`;
       // SUN-ROMANCE-ARC-05 (L-050): the vow lands inside the hard decision. Text only, partner-gated.
       if (state.romance.sela && state.flags.pursuit_sela_cost === "vow") {
         t += `\n\nShe does not look at the board when she adds, "The vow is in the log. Neither of us uses command authority to place the other in the vault. This is the room placing me out of it. It is not the same sentence. Do not let them tell you it is."`;
@@ -58,9 +72,9 @@ Three of the crew came to you separately inside one watch. A petition is on the 
       if (state.promises.sela === "made") state.promises.sela = "kept";
     },
     get text() {
-      if (!isAlive("sela")) return `The petition stays on the board with no one named under it.`;
+      if (!isAlive("sela")) return `The page stays on the board, with nobody left for it to be about.`;
       // SUN-PROMISE-BREATH-01: Breath has no heat question and no custody hub, so no private custody offer.
-      return `You put it on the record in the mess, in front of the marks: the keeper is not the price, and fear does not get to sign orders on this ship.
+      return `You take the page down at supper, with everybody there, and you read it out. You read out the marks as well. Then you say that the keeper keeps her key, and that the next person who is frightened can come and be frightened at your door, with a name on.
 
 Sela steps up beside you. Not behind.
 
@@ -77,7 +91,7 @@ Sela steps up beside you. Not behind.
     },
     get text() {
       if (!isAlive("sela")) return `The petition stands unanswered. The room takes that as its answer.`;
-      return `You let the room keep its answer. No order confirms it. None is needed.
+      return `You leave it on the board. Nobody goes to take her key. It turns out that nobody wants to be the one to ask her for it. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
 
 "Spent, then."
 
