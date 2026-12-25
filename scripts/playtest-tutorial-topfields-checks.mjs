@@ -19,10 +19,7 @@ export function playtestTutorialTopfieldsChecks(runtime) {
     readFileSync(resolve(ROOT, "css/style.css"), "utf8"),
     readOptional(resolve(ROOT, "css/tutorial-topfields.css"))
   ].join("\n");
-  const runtimeSrc = [
-    readFileSync(resolve(ROOT, "src/validate.js"), "utf8"),
-    readEngineSource(ROOT)
-  ].join("\n");
+  const runtimeSrc = readEngineSource(ROOT);
 
   if (html.includes("src/tutorial-topfields.js")) {
     errors.push("tutorial overlay added a locked script-manifest entry");

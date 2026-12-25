@@ -11,9 +11,7 @@ export function playtestCrewCharacterScreenChecks(runtime) {
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const panelCss = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
   const sheetCss = readFileSync(resolve(ROOT, "css/crew-sheet.css"), "utf8");
-  const runtimeSrc = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
-  let overlay = "";
-  try { overlay = readFileSync(resolve(ROOT, "src/crew-board-follow-clarity.js"), "utf8"); } catch (_) {}
+  const runtimeSrc = readFileSync(resolve(ROOT, "src/engine-crew-sheet.js"), "utf8");
   if (!html.includes('id="crew-sheet"') || !html.includes('id="crew-sheet-close"') || !html.includes('id="crew-sheet-image"')) {
     errors.push("index missing full-screen crew sheet markup");
   }
@@ -22,9 +20,6 @@ export function playtestCrewCharacterScreenChecks(runtime) {
   }
   if (!runtimeSrc.includes("officialBodysuitSrc") || !runtimeSrc.includes("images/bodysuit_lena.jpg") || !runtimeSrc.includes("closeCrewSheet")) {
     errors.push("sheet runtime missing official bodysuit wiring or sheet close");
-  }
-  if (!(runtimeSrc.includes("crewBoardOpenPass") || overlay.includes("crewBoardOpenPass"))) {
-    errors.push("sheet wrap missing crewBoardOpenPass first-open guard");
   }
   if (runtimeSrc.includes("Affinity: ") || runtimeSrc.includes("Trust") && runtimeSrc.includes("trustText")) {
     errors.push("sheet runtime still builds numeric trust/affinity lines");

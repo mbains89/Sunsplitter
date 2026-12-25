@@ -22,7 +22,7 @@ import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
 
 // SUN-V035-OPENING-BACKSTORY-01. The opening uses the in-tree title prologue and plates and invents
 // no cascade backstory. SUN-OPENING-01: the intro slides no longer replay the prologue; they carry
-// their own three lines (INTRO_SLIDE_TEXT, src/engine.js), pinned here word for word.
+// their own three lines (INTRO_SLIDE_TEXT, src/engine-opening.js), pinned here word for word.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -99,9 +99,8 @@ function sourceErrors() {
   if (!engineSource.includes(`setManagedImageSource(img, "${EXISTING_PLATE}")`)) {
     errors.push("ending cinematic no longer uses the existing onboarding plate");
   }
-  const validateSource = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
   for (const plate of INTRO_SLIDE_ART) {
-    if (!validateSource.includes(`"${plate}"`) && !engineSource.includes(`"${plate}"`)) {
+    if (!engineSource.includes(`"${plate}"`)) {
       errors.push(`intro cinematic lost in-tree slide plate ${plate}`);
     }
   }

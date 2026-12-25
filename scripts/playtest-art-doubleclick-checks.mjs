@@ -11,7 +11,6 @@ export function playtestArtDoubleclickChecks(runtime) {
   const css = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
   const artCss = readFileSync(resolve(ROOT, "css/art-panel.css"), "utf8");
   const engine = readEngineSource(ROOT);
-  const runtimeSrc = readFileSync(resolve(ROOT, "src/validate.js"), "utf8");
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   if (!css.includes("width: min(calc(100% - 32px), 48dvh, 430px)")) {
     errors.push("desktop expanded art sizing contract dropped");
@@ -27,7 +26,7 @@ export function playtestArtDoubleclickChecks(runtime) {
   if (!engine.includes('wrap.addEventListener("dblclick"') || !engine.includes("toggleImageSize")) {
     errors.push("engine lost desktop double-click art toggle");
   }
-  if (!runtimeSrc.includes("function toggleSceneArtSize") || !html.includes('id="crew-sheet"')) {
+  if (!engine.includes("function toggleSceneArtSize") || !html.includes('id="crew-sheet"')) {
     errors.push("documented art toggle missing or crew sheet markup dropped");
   }
   try {

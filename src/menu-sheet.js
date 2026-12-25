@@ -9,7 +9,7 @@
 // the engine's own setters; Save and Load call saveGame() and loadGame() as the bar buttons did.
 //
 // Dialog rules, as for the crew sheet and the title dialogs (SUN-MODAL-HOTKEYS-01,
-// SUN-TUTORIAL-DIALOG-01): the sheet registers itself in validate.js's MODAL_DIALOG_PRIMARY and
+// SUN-TUTORIAL-DIALOG-01): the sheet registers itself in engine-dialogs.js's MODAL_DIALOG_PRIMARY and
 // MODAL_DIALOG_CANCEL, so gameplay digits, Enter and Space stand down while it is open, Tab and
 // Shift+Tab stay inside it, and Escape closes it. Everything else in #app is inert while it is open.
 // Focus goes to "Back to the scene" on open and back to the Menu button on close. It opens only in a
