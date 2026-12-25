@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `5b2c86e0159eee6e0d2ddfe25b1e4ea3bea21ae489132a1224487c4cc46bc77c`
+**Roadmap source SHA-256:** `6a8e01b3f75dea46d5b2ca32b6cffe74aad8345ad1688235c093975cc3394344`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -42,7 +42,7 @@ The owner-approved 2026-08-30 tiered-CI amendment is recorded under existing sta
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-025 | LOCKED | Commander identity, Option B | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
+| L-025 | LOCKED | Commander identity, Option B. Manraj opened a past for the Commander on 2026-12-25 (L-071); the rest stands | ROADMAP §§2, 7, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-026 | LOCKED | Last Off-Shift zero/one defensive save-recovery guards | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-027 | LOCKED | `vess_course_lost` and downstream-course promise retirement | ROADMAP §§6, 14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
 | L-028 | DEFERRED | Ticket 2 new-crew indicator, default-retire evidence gate | ROADMAP §14 | 2026-08-19 | Manraj | `009fca7884e360486ddda172c389f480b62323a5` |
@@ -161,6 +161,7 @@ The same day Manraj wrote in the project chat: "Keep building and improving the 
 | L-067 | LOCKED | A different run each time. The crew secret: one of Lena, Elias, Mira, Amara and Sela is hiding something, drawn once a run from the living, and never the person who had it last run. Two clues fit one person; the player has one guess. Every run learns the truth once: asked, caught, owned up to, or found among what the dead left. Kept, told or ended, each with its own small cost and none graded. Kept in the flags `secret`, `secret_was`, `secret_how`, `secret_asked` and `secret_end`. Each secret is true only in the run that draws it. The order of events: four events before the lower ring fails and three after the corridor are drawn in a new order at the start of each run, kept in the flags `act1_left`, `act1_now`, `calls_left` and `call_now`; a run short of hull, stores or Cohesion plays the written order; the vault, the lower ring, the last crisis and the final order never move | ROADMAP §14A, The crew secret, and Events in a different order | 2026-12-24 | Manraj ("Yes to each"); the details by Claude, delegated | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
 | L-068 | LOCKED | The course map and travel. The Menu holds a map of the route, drawn from the run's flags, which names only what the player has seen and shows no numbers. The player picks which rescue comes first, and after a rescue is offered two marks with fuel for one, or eases the hull instead. Marks are drawn once a run and kept in `course_marks`; the rest is in `course`, `course_leg`, `course_seen` and `course_spare`. A place is a scene group from `stop_<key>` to `course_back`. A run with no marks plays the written route | ROADMAP §14A, The course map | 2026-12-24 | Manraj ("Yes they should be able to, we can trigger certain events when we go to a certain location"); the details by Claude, delegated | `c40c2dd115030ab0227d57aef079278fc798a8e9` |
 | L-069 | LOCKED | Crew with lives of their own. Romances, grudges and friendships between the existing crew, shaped by the Commander's orders and acted on without asking, kept in one flag per moment (`src/state.js` lists them) with no meter. Moments are played by `livesHandoff` in front of the scene a run was walking into, each once, at most one refusal a run. While Lena is with Elias, Mira with Jiro, or Sela with Vess, they are not offered to the Commander. A run draws three of the seventeen later stories. In a run that made something of the right two people, each of the four late deadly orders has one more answer, which costs supplies or hull and kills nobody. More pairs follow without waiting for a playthrough (Manraj, 2026-12-25) | ROADMAP §14A, Crew with lives of their own | 2026-12-24 | Manraj (chose "Crew with lives of their own"); the pairs and details by Claude, delegated | `684bcd10030a1052444d0277e21a0310ef1bb382` |
+| L-070 | LOCKED | What tore the docking ring open on the first night: the late boat. Twelve people left at the tube caught up in a yard boat and could not stop; Rourke had opened door six for them. It is true in every run and is found out over several. Clues may show what Rourke did that night, never what he was trying to say. A run has up to three things to notice, kept in the flags `night`, `night_found` and `night_known`; the memory board keeps what was found and the player's answer. It adds no screen, counts nothing and changes no outcome. The twelve are never named. The cascade, the berths and the Commander's boarding stay unsettled | ROADMAP §14A, The first night | 2026-12-25 | Manraj (chose "The late boat"); the clues and details by Claude, delegated | `5257f37b6f603e3713bd68ffb561767a5d66a35b` |
 
 ## Ruled (2026-12-24): new branches
 
@@ -169,6 +170,14 @@ Manraj wrote in the project chat: "Yes to each. Also explore new potential branc
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-066 | LOCKED | New branches with the existing cast, built before their pictures exist and shown with people-free plates until then. Claude's own calls, reversible one by one: the chased signal leads to a tug; Elias spends the file; aboard Dawnbreak. Manraj's rulings: a rescue may be refused, so Tomas, Jiro or Vess can be left behind and die; and the ship may be turned back for Earth, an eighth ending that does not say what is left there. No new named crew, no meter, and nothing marks a branch as important | ROADMAP §14A, Additions | 2026-12-24 | Manraj | `12d15009bca3cacc3975573cea73018d580af515` |
+
+## Ruled (2026-12-25): the Commander's past
+
+Manraj was shown a playable draft and asked "Should your commander have a past that you pick?", and chose "Yes, add all four". The row mints no version paint, credits no gate, and carries no certification or publication authority.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-071 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
 
 ## Held, deferred, rejected, and limited
 

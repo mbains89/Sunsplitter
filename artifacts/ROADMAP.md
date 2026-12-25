@@ -99,7 +99,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Sunsplitter is a short, grim narrative-survival browser game. The player commands a damaged colonization ark after Earth's sudden cascade.
 - The ship is a full O'Neill cylinder. Interior art uses rectangular rooms, bays, and straight corridors; no curved-ring interior architecture.
 - Named non-player cast is exactly nine: Lena, Elias, Mira, Tomas, Amara, Jiro, Sela, Rourke, and Vess. Rourke dies early; Vess arrives later. No permanent character may be added. **L-051 (2026-11-05):** Story growth II widens the existing Landfall and Yellow Circle endings into full routes with this cast; a new post-ending act with its own cast is rejected.
-- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately.
+- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-071, §14A). Face, portrait, gender and name stay out.
 - Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
 - Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
@@ -185,8 +185,8 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 
 - The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
-- Rourke's missing account remains load-bearing absence. Do not author it after death.
-- The Commander's boarding remains unspecified.
+- Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
+- The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
 - Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
 
@@ -752,6 +752,15 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
 
+### The first night, 2026-12-25 (L-070)
+
+Manraj was offered three accounts of what tore the docking ring open, and no mystery at all, and chose "The late boat". SUN-FIRST-NIGHT-01 builds it in `src/first-night.js`. The two others are in `docs/SUN_FIRST_NIGHT_PROPOSAL_01.md`.
+
+- **What happened.** Twelve people were left at the tube when it shut. They took the yard's small orange boat, caught up, and called. The ship put them on hold. Marcus Rourke lit the lamp outside door six, opened the door and threw a line. They had nothing left to stop with. The log says `DOOR 6. 12.`, and everybody took that for a twelfth strike.
+- **In a run.** Up to three of ten clues, unseen ones first, at the end of scenes that nearly every run passes, each with one free order to look closer. No scene and no screen is added. The dead give no clues.
+- **Between runs.** The memory board lists what was found, asks the question and keeps the answer. A wrong answer meets something already found. The right one is accepted with two clues of each of three kinds, after three or four runs.
+- **Limits.** Nothing counts the clues or says that some are left. No outcome changes. The five accounts of the cascade stay plural.
+
 ### Crew with lives of their own, 2026-12-24 (L-069)
 
 Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It started with a few pairs. On 2026-12-25 Manraj asked for full speed, so more followed without waiting for a playthrough. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`, and SUN-CREW-LIVES-02 to 05 the rest in `src/scenes-81.js` to 88.
@@ -764,6 +773,17 @@ Manraj picked this from three offers for the next feature area. Friendships, gru
 - Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
+
+### Who the Commander was, 2026-12-25 (L-071, opening part of L-025)
+
+Manraj saw a playable draft and chose "Yes, add all four". The Commander panel asks who you were before the ship. "You'd rather not say" is the default, and plays the game without a past.
+
+- **Four pasts** (SUN-COMMANDER-PAST-01, `src/scenes-110.js` to 114): a judge who heard 611 appeals for a berth and granted three; the strike leader who shut the yard that built the ship; the captain who lost the *Patience*; and nobody, a bus driver who was taken for the Commander at the gate.
+- **What a past changes:** the opening, one order at the start, one early event, one way through each of the two failures at the vault, Elias's file, what the crew say, one late talk, a line in the ending and an object for the shelf. Each is true only in the run that picks it.
+- **No past is better than another.** Nothing is scored, and the crew's trust moves by a few points at most.
+- **No longer runs.** The early event and the late talk each stand in for something else, and one late crew story drops out.
+- The two growers who were struck off are people that the Commander had met. They are never named. No new named crew.
+- The Commander still has no face, portrait, gender or name.
 
 ### 0.41 — External Review Pilot (was 0.37)
 
