@@ -59,6 +59,8 @@ The flat voice cracks on the last word. She recovers it immediately, the way a l
         stripped: ` There is still a coil of good wire over her shoulder. She has forgotten it's there.`
       }[state.flags.dawn_end] || ``}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
+"It's early," she says. "Confirmed, it's early. I waited six years for a suitable time, and I don't recommend it."
+
 "I have read the manuals on pair-bonding under isolation. The success rate is low. The failure mode is worse. I am offering the attempt. You may refuse. The refusal will be logged as a clean decision."`;
       // Informed / run-reading first offer — cites actual run state
       if (state.flags.vault_sacrifice === "future") {

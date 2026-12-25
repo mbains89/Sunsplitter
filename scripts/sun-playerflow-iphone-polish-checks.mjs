@@ -62,11 +62,16 @@ for (const engine of ["chromium", "webkit"]) {
       await page.tap("#btn-begin");
       const form = await page.evaluate(() => {
         const main = document.getElementById("main").getBoundingClientRect();
-        return { top: document.getElementById("commander-create-title").getBoundingClientRect().top - main.top,
+        // SUN-NEW-PLAYER-01: a first run is not offered the harder starts or the choice of ship. They are measured all the same.
+        const later = ["commander-terms", "commander-ship"].map(id => document.getElementById(id).closest("label"));
+        const first = later.every(label => label.getBoundingClientRect().height === 0);
+        for (const label of later) label.classList.remove("hidden");
+        return { first, top: document.getElementById("commander-create-title").getBoundingClientRect().top - main.top,
           small: [...document.querySelectorAll("#commander-create select, #commander-seal-group label")].filter(el => el.getBoundingClientRect().height < 44).length,
           own: [...document.querySelectorAll("#commander-create select")].filter(el => getComputedStyle(el).appearance !== "none").length };
       });
       assert.ok(form.top >= 0 && form.top < 160, `${at}: the Commander form did not open at its top (${form.top})`);
+      assert.ok(form.first, `${at}: a first run is asked for terms and a ship`);
       assert.equal(form.small, 0, `${at}: a field in the Commander form is under 44px`);
       assert.equal(form.own, 0, `${at}: a list in the Commander form is left to the engine to paint, which can be pale text on white`);
       await page.tap("#commander-create-ok");

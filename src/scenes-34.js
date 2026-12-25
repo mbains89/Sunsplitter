@@ -177,7 +177,7 @@ registerScenes({
         if (debt.includes("sela") && !state.romance.sela) t += `Sela is still painting her circles. She does not look up when you pass, and she always has.\n`;
         t += `\nNobody would call it anything, if you asked. You're getting exactly what you're owed.`;
       } else {
-        t += `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
+        t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
       }
       return t;
     },

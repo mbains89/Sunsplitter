@@ -103,7 +103,7 @@ registerScenes({
 
       // Lena's confession only if alive
       if (isAlive("lena")) {
-        t += `Lena finds you in the observation blister.\n\n"I've brought everyone's chart up to date," she says. "I left one out."\n\nShe hesitates, then adds quietly: "${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The exposure from the earlier work isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
+        t += `Lena finds you in the observation blister.\n\n"I've brought everyone's chart up to date," she says. "I left one out."\n\nShe hesitates, then adds quietly: "${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The first hour, before anybody woke you, I went into the docking collar to get Rourke out, and I didn't stop to find a suit. It isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
       } else {
         t += `There is no medical officer left to translate the cost into months. The ship simply continues, thinner than it was.`;
       }
@@ -152,7 +152,7 @@ registerScenes({
   romance_lena_1: {
     get text() {
       if (!isAlive("lena")) return `The blister is empty. Whatever might have happened here has nowhere to land.`;
-      return `You take her hand.\n\nLena looks at your fingers as if they are a diagnosis. When she speaks it is clinical and raw at once.\n\n"I am not asking for rescue. I am asking whether you will be here while I still am. If this is pity, stop. If this is something else, say so with your body or leave."\n\nThe observation blister is cold. The ship is quiet. The line between comfort and crossing is still intact — barely.`;
+      return `You take her hand.\n\nLena looks at your fingers as if they are a diagnosis. When she speaks it is clinical and raw at once.\n\n${ventShadow("lena")}"I am not asking for rescue. I am asking whether you will be here while I still am. If this is pity, stop. If this is something else, say so with your body or leave."\n\nThe observation blister is cold. The ship is quiet. The line between comfort and crossing is still intact — barely.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];

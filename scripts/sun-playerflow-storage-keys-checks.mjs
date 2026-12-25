@@ -54,7 +54,7 @@ const BACKLOG_KEYS = [
 ];
 // SUN-READ-AGAIN-01 (L-054): private hours and endings as printed, to read again from the gallery.
 const READ_AGAIN_KEYS = [
-  "sunsplitter_private_hours_v1"
+  "sunsplitter_private_hours_v1", "sunsplitter_read_before_v1"
 ];
 const RECORDED = new Set([...SAVE_SLOT_KEYS, ...SETTINGS_KEYS, ...SHIP_MEMORY_KEYS, ...BACKLOG_KEYS, ...READ_AGAIN_KEYS]);
 

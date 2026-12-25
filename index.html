@@ -155,7 +155,7 @@
           <h3 id="menu-reader-heading" class="menu-group-heading">Reader settings</h3>
           <div class="menu-setting">
             <button id="menu-text-pace" type="button" class="btn" onclick="menuSheetSetting('pace')" aria-describedby="menu-text-pace-chip">Text: paced</button>
-            <p id="menu-text-pace-chip" class="menu-chip" role="status">Paced · tap for each paragraph</p>
+            <p id="menu-text-pace-chip" class="menu-chip" role="status">Paced · tap for each new paragraph</p>
           </div>
           <div class="menu-setting">
             <button id="menu-text-size" type="button" class="btn" onclick="menuSheetSetting('size')" aria-describedby="menu-text-size-chip">Size: standard</button>
@@ -401,7 +401,7 @@
           <button id="btn-content-notice" class="btn" type="button" onclick="revisitTone()" aria-describedby="content-notice-chip">Revisit content notice</button>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Reader settings">
-          <p id="text-pace-chip" class="text-pace-chip" role="status">Paced · tap for each paragraph</p>
+          <p id="text-pace-chip" class="text-pace-chip" role="status">Paced · tap for each new paragraph</p>
           <button id="btn-text-pace" class="btn" type="button" onclick="toggleTextPace()" aria-describedby="text-pace-chip">Text: paced</button>
           <p id="text-size-chip" class="text-size-chip" role="status">Standard · the usual size</p>
           <button id="btn-text-size" class="btn" type="button" onclick="cycleTextSize()" aria-describedby="text-size-chip">Size: standard</button>
@@ -575,7 +575,7 @@
     <span id="save-hint" class="save-hint" aria-live="polite"></span>
     <span id="save-status" class="save-status" aria-live="polite"></span>
     <div class="meta-actions">
-      <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
+      <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a new paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
       <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
       <button id="meta-cover-nudity" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-label="Cover nudity in pictures" title="Cover nudity in pictures">Cover nudity</button>
       <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" title="Save, load, reader settings, return to title">Menu</button>
@@ -701,6 +701,7 @@
 <script src="src/ending-card.js"></script>
 <script src="src/run-log.js"></script>
 <script src="src/private-hours.js"></script>
+<script src="src/read-before.js"></script>
 <script src="src/second-telling.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/phone-view.js"></script>

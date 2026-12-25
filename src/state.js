@@ -1021,6 +1021,20 @@ function privateHourTaken() {
     !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || "");
 }
 
+// SUN-NEW-PLAYER-01: every private hour so far was a held one. Nobody aboard believes that.
+function onlySatUp() {
+  return privateHourTaken() && !ROMANCEABLE.some(k => state.romance[k]) && !state.romance.amara_tomas && !state.flags.ship_interrupt_fired;
+}
+
+// SUN-NEW-PLAYER-01: whoever asks for a private hour after the airlock does not pretend that it was not opened. Text only.
+function ventShadow(who) {
+  if (state.flags.crisis !== "vent") return "";
+  return {
+    lena: `"There are two charts in my drawer with nothing to write in them," she says. "You gave that order. I'm not going to chart round it, and it's in here with us. All right. Now I've said it."\n\n`,
+    mira: `"I have the airlock log open on the other screen," she says. "It's your order and it's my shift. I haven't forgiven it. I check every day. I'd still rather that you stayed."\n\n`
+  }[who] || "";
+}
+
 function relationshipDebtors() {
   // Living crew who notice heavy favoritism / exclusive romance and cool off.
   // Not jealousy minigame — people measuring who gets private time.
@@ -1748,6 +1762,11 @@ function closingPartnerLine() {
   if (p === "vess") return "The relay bay light is on when you pass. Shut by morning.";
   if (p === "lena") return "Down-corridor, the medbay channel light burns past cycle-turn. Then it doesn't.";
   return "";
+}
+
+// SUN-NEW-PLAYER-01: a partner's late hour is still to come, so the door chosen at the junction is only the first.
+function lateHourToCome() {
+  return Object.keys(LATE_HOURS).some(w => isAlive(w) && LATE_HOURS[w].open() && !LATE_HOURS[w].done());
 }
 
 // SUN-ROMANCE-ENDINGS-REACH-01 (decision 12 widened, ruled 2026-11-08): a romance arc's last scene
