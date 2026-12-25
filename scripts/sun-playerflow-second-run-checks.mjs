@@ -30,7 +30,8 @@ const READS = [
   ["act2_tether_manifest", "vault_sacrifice", GRID],
   ["act3_reckoning_pattern", "signal", SIGNAL], ["act3_reckoning_heading", "planet", ["committed", "deferred"]],
   ["act3_reckoning_briefing", "planet", ["committed", "deferred"]], ["act3_vault_face", "vault_sacrifice", GRID], ["hold_bolts", "vault_sacrifice", GRID],
-  ["vess_signal", "signal", SIGNAL], ["vess_boarding", "vault_sacrifice", GRID], ["act3_lethal_mira_board", "power", ["burn", "risk"]]
+  ["vess_signal", "signal", SIGNAL], ["vess_boarding", "vault_sacrifice", GRID], ["act3_lethal_mira_board", "power", ["burn", "risk"]],
+  ["arc_living_2", "power", ["cut", "burn"], { telling: "a" }], ["arc_living_2", "power", ["cut", "burn"], { telling: "b" }]
 ];
 const read = (scene, flags, dead = []) => {
   const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
@@ -56,6 +57,12 @@ for (const [scene, flag, values, also = {}] of READS) {
 const NAMED = [
   ["coolant_trade", { power: "cut", lena_authority: true }, "lena", "without question"],
   ["seal_or_food", { hydro: "full" }, "amara", "love"],
+  // SUN-EARLY-ALARMS-01: each early emergency puts somebody at stake, and only while they live
+  ["power_crisis", {}, "sela", "her eyes shut"],
+  ["coolant_trade", {}, "mira", "relevant to the pump"], ["coolant_trade", {}, "lena", "under the skin"],
+  ["seal_or_food", { telling: "a" }, "elias", "a blanket on the deck"], ["seal_or_food", { telling: "a" }, "sela", "Sela has two"],
+  ["seal_or_food", { telling: "b" }, "amara", "I went and looked"], ["seal_or_food", { telling: "b" }, "elias", "She isn't eating"],
+  ["hydroponics", {}, "amara", "I won't choose"],
   ["crisis", { lena_authority: false }, "lena", "in writing"],
   ["act2_tether_sighting", { signal: "chase" }, "elias", "never gave a name"],
   ["act2_tether_manifest", { vault_sacrifice: "future" }, "lena", "Your doctor"],
