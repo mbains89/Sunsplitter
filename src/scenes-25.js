@@ -138,14 +138,14 @@ registerScenes({
   aftermath_seal_order: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"Flagged station command. Station command had been dead an hour by the debris log. So whose order did I follow."\n\nHe sets the wheel.\n\n"Standing question."`,
+    text: `"Flagged station command," says Elias. "Station command had been dead an hour by the debris log. So whose order did I follow."\n\nHe sets the wheel.\n\n"Standing question."`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
+    text: `"The seal held," says Elias. "That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 

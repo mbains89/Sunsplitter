@@ -778,7 +778,8 @@ function choiceReplyHtml(lines) {
 // stands between two alarms (SUN-SECOND-READING-01: act3_lethal_elias_sealant is a breath, so it is a screen again).
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
   observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
-  act3_lethal_lena_sterile act3_lethal_lena_power breath_after custody_after pregnancy_check`.split(/\s+/));
+  act3_lethal_lena_sterile act3_lethal_lena_power breath_after custody_after pregnancy_check
+  aftermath_seal_order aftermath_seal_holds`.split(/\s+/));
 const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late", "pursuit_window"]);
 
 // The one plain way out of a folded screen, or null when the screen has to be shown.
