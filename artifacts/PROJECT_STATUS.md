@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-THIRD-RUN-02); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-SEND-A-SHIP-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -302,7 +302,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 796 | SUN-THIRD-RUN-01 | every third run has its own words in the scenes that repeated the most: rooms_plan in three rounds, and a third telling of status, course_open and aftermath |
 | 797 | SUN-A-WORD-WITH-01 | three questions for anybody aboard, on their crew sheet, with 138 answers that go by how the run stands; nothing is written to the run |
 | 798 | SUN-A-WORD-WITH-02 | nine notes from 35 whole runs on asking the crew: answers for Lena after her treatment and for everybody after the late crisis, and nothing is said on the screen where it happens |
-| this PR | SUN-THIRD-RUN-02 | a third telling for six more scenes, the ones that a third run repeated the most: wake, vault_reveal, vess_signal, vess_boarding, vess_offer and lamp_on |
+| 799 | SUN-THIRD-RUN-02 | a third telling for six more scenes, the ones that a third run repeated the most: wake, vault_reveal, vess_signal, vess_boarding, vess_offer and lamp_on |
+| this PR | SUN-SEND-A-SHIP-01 | What Remains can send the ship that the player had to somebody else, as a link; whoever opens it is offered that ship for their next new run |
 
 ## Open
 
