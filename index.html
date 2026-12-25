@@ -117,6 +117,11 @@
       <h2 id="crew-sheet-name"></h2>
       <p id="crew-sheet-role"></p>
       <div id="crew-sheet-facts"></div>
+      <div id="crew-sheet-ask" class="hidden" role="group" aria-labelledby="crew-sheet-ask-heading">
+        <h3 id="crew-sheet-ask-heading">The last time you asked</h3>
+        <div id="crew-sheet-questions"></div>
+        <p id="crew-sheet-answer" class="hidden" role="status"></p>
+      </div>
       <p id="crew-sheet-bio"></p>
     </div>
   </section>
@@ -219,7 +224,7 @@
       <h2 id="tutorial-heading">Top bar</h2>
       <p id="tutorial-copy">Your first order has already moved one of these five numbers. When one runs low, some choices close.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it to see them.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
         <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
         <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion: how well the crew holds together, and whether they still follow you.</li>
         <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Food and repairs both use them.</li>
@@ -759,6 +764,7 @@ function acknowledgeTone() {
 <script src="src/keepsakes.js"></script>
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
+<script src="src/crew-word.js"></script>
 <script src="src/late-alarms.js"></script>
 <script src="src/button-order.js"></script>
 <script src="src/ship-memory.js"></script>
