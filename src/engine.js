@@ -1868,7 +1868,7 @@ function formatEffectsHtml(effects) {
   };
   const caps = {
     integrity: [0, 100],
-    cohesion: [0, 100],
+    cohesion: [0, Math.max(state.cohesion, cohesionRoom())],
     supplies: [0, 100],
     embryos: [0, 100],
     survivors: [0, 20]

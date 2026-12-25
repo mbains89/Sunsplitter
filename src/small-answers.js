@@ -234,7 +234,7 @@ function smallAnswersEndingLine() {
   const last = { hold: "THE PLANET", comfort: "KEEP WARM", transmission: "ONE MORE MESSAGE", turn: "EARTH", endure: "TOMORROW" }[state.flags.final];
   if (!last || !state.flags.form) return "";
   return `The Commander's form is in the log, signed. The blank line at the bottom isn't blank anymore. ${last}, it says.${
-    state.flags.form === "aloud" ? ` You'd read it out loud. In the margin next to the dead, somebody else has written HEARD.` : ` There's a thumb mark next to each of the dead, where somebody went down the list with a finger.`}`;
+    state.flags.form === "aloud" ? ` You'd read it out loud. ${visibleLivingCrewCount() ? `In the margin next to the dead, ${nearlyAlone() ? lastOneName() : "somebody else"} has written HEARD.` : `In the margin next to the dead you've written HEARD, since somebody ought to.`}` : ` There's a thumb mark next to each of the dead, where ${!nearlyAlone() ? "somebody" : lastOneName() || "you"} went down the list with a finger.`}`;
 }
 // What the ship looks like after reckon_public, and the others, when the answer there makes a difference. Read by buildShipAfterText.
 function smallRoomLine() {

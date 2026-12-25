@@ -50,7 +50,7 @@ const ROOMS = {
     seen: `You can smell bread from the bridge. It makes it very hard to give an order.`,
     after: `There's one long table in the kitchen. Everybody has a place at it, and nobody has the same place twice.`,
     land: `The jar from the big kitchen came down in somebody's coat. It is still gray, and it's still sulking, and there's bread.`,
-    quiet: `In the big kitchen the jar on the shelf has a label that says FEED ME. Somebody has.`,
+    quiet: () => `In the big kitchen the jar on the shelf has a label that says FEED ME. ${visibleLivingCrewCount() ? "Somebody has" : "You have"}.`,
     shut: () => `The big kitchen is still shut. Somebody has written a menu on the door. It changes every day.`
   },
   cinema: {

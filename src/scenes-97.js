@@ -176,11 +176,12 @@ It's a very polite machine. It'll wait all day.`;
     },
     choices: [
       { text: "\"Here,\" for each of them. Out loud.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "here" }, lean: { living: 1 },
-        reply: `You say the first one by yourself. For the next, somebody else says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.` },
+        get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. For the next, ${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
+          : `You say your own first. Then you say it for each of the others, and the ship waits for you every time. THANK YOU, it says. THAT'S EVERYONE.`; } },
       { text: "\"They've died. Take them off, please.\"", next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
-        reply: `It asks you to spell them. You had thought that it was a mistake, but it only wants to be certain which ones it's never to say again. You spell them. It gets every letter right the first time, and it says that it's sorry for your loss, and that it means all of you.` },
+        get reply() { return `It asks you to spell them. You had thought that it was a mistake, but it only wants to be certain which ones it's never to say again. You spell them. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
       { text: "\"You've missed one. What about you?\"", next: "later_back", effects: { cohesion: 5, integrity: 1 }, flag: { matter_end: "ship" }, affinity: { mira: 4, sela: 3 },
-        reply: `It takes eleven seconds. All down the corridor people have put their heads out to listen. HERE, says the ship.` }
+        get reply() { return `It takes eleven seconds. ${!nearlyAlone() ? `All down the corridor people have put their heads out to listen.` : lastOneName() ? `${lastOneName()} has stopped in the corridor to listen.` : `You find that you're holding your breath.`} HERE, says the ship.`; } }
     ]
   }
 });

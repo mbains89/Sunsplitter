@@ -65,7 +65,7 @@ registerScenes({
       if (state.flags.sun_doctrine) return [
         { text: "Put it back on the desk, and give the last order.", next: "final_choice", flag: { form: "read" } },
         { text: "Read it once more from the top, out loud.", next: "final_choice", flag: { form: "aloud" },
-          reply: [`You read it out from the top, slowly, the dead included. Somebody who was going past the hatch stops, and hears you to the end of it, and goes on.`] }
+          reply: [`You read it out from the top, slowly, the dead included. ${!visibleLivingCrewCount() ? `When you get to the end you wait for a moment, in case.` : `${nearlyAlone() ? `${lastOneName()} is going past the hatch, and stops,` : `Somebody who was going past the hatch stops,`} and hears you to the end of it, and goes on.`}`] }
       ];
       const r = state.flags.reckon;
       const next =
