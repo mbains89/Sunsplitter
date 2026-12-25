@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SUN-NOTEBOOK-01 (L-065): the two notebooks that are out after an ending.
 //   1. two people who are alive have one out, the closest to the Commander first; one when one is left, none when nobody is;
-//   2. in random runs every entry is written by somebody, none is broken, and nobody is named but the people who were lost;
+//   2. in random runs every entry is written by somebody, none is broken, and everybody who was lost aboard is named, and nobody else;
 //   3. Sela never shortens a word; nobody uses a dash; the Commander has no gender;
 //   4. one can be read and not the other; the run, but for the flag, is as it was; the next ending has two again;
 //   5. the one that was read is kept to read again from the gallery, a damaged one isn't, and Forget this ship clears it.
@@ -30,7 +30,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     f.sela_attention = one(["ignored", "present", undefined]); f.planet = one(["committed", "deferred", undefined]); if (rnd() < 0.3) f.tomas_scapegoated = true;
     kill("rourke", "test"); if (f.crisis === "vent") for (const who of ["amara", "sela"]) kill(who, "test"); // venting kills them
     for (const who of WHO) { if (rnd() < 0.25 && isAlive(who)) kill(who, "test"); state.trust[who] = Math.floor(rnd() * 100); state.affinity[who] = Math.floor(rnd() * 60); if (rnd() < 0.2) state.romance[who] = true; if (rnd() < 0.15) state.promises[who] = "broken"; }
-    if (rnd() < 0.2) mark("vess", "declined");
+    if (rnd() < 0.2) mark("vess", "declined"); if (rnd() < 0.2) mark("tomas", "broke");
     const title = one(TITLES), out = notebooksOut(), alive = WHO.filter(isAlive);
     if (out.length !== Math.min(2, alive.length) || new Set(out).size !== out.length || !out.every(isAlive)) wrong.add("out: " + out);
     const near = closestLiving(); if (near && out[0] !== near.who) wrong.add("the closest isn't first");
@@ -42,6 +42,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (/Commander[^.]*\\b(he|she|his|her)\\b/.test(t.replace(/Rourke[^.]*\\./g, ""))) wrong.add(who + ": the Commander has a gender: " + t);
       const lost = new Set(state.dead);
       for (const other of WHO) if (other !== who && t.includes(crew[other].first) && !lost.has(other) && !(who === "amara" && other === "elias")) wrong.add(who + " names " + other);
+      for (const other of lost) if (other !== "rourke" && (!LATE.includes(other) || isRecovered(other)) && !t.includes(crewFirstName(other))) wrong.add(who + " leaves out " + other);
       for (const other of LATE) if (!isRecovered(other) && t.includes(crew[other].first)) wrong.add(who + " names " + other + ", who never came aboard");
     }
     if (real(state) !== before) wrong.add("looking changed the run");
