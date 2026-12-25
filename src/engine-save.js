@@ -435,6 +435,7 @@ function validImportedSnapshot(data) {
     locker_code: LOCKER_CODES, locker_holds: LOCKER_HOLDS, locker_was: LOCKER_HOLDS, locker: ["found", "left", "cut", "opened", "jammed"],
     locker_asked: orderedPicks(Object.keys(LOCKER_CLUES), 2), locker_end: LOCKER_ENDS.flat(), aside: ASIDES, aside_was: ASIDES,
     shop: ["open", ...SHOP_ENDS], shop_limit: SHOP_LIMITS, shop_round: ["1", "2", "3", "4"], duct: ["in", ...DUCT_ENDS], duct_rule: DUCT_RULES, duct_step: ["1", "2", "3"], duct_wrong: ["0", "1"], // SUN-SMALL-GAMES-01
+    chess: ["in", ...CHESS_ENDS], chess_who: Object.keys(CHESS_PLAYERS), chess_was: Object.keys(CHESS_PLAYERS), chess_asked: Object.keys(CHESS_PLAYERS), chess_notes: orderedPicks(Object.keys(CHESS_TESTS), 3), // SUN-CHESS-01
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-CREW-SECRET-01 (L-067)

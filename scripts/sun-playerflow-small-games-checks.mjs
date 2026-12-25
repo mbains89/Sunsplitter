@@ -1,4 +1,4 @@
-// SUN-SMALL-GAMES-01 (L-067): one small game to a run. Rourke's locker (four numbers, two people to ask, one try), the ship's shop, or a search in the air ducts.
+// SUN-SMALL-GAMES-01 (L-067): one small game to a run. Rourke's locker (four numbers, two people to ask, one try), the ship's shop, a search in the air ducts, or a game of chess.
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. every list is fair: each clue leaves two numbers, some pairs of clues leave one, and every clue said is true;
 //   2. it comes once, after the first of the early events, whichever that is, and hands the run on to the next one;
@@ -6,6 +6,7 @@
 //   4. a new run draws one game and never the last run's, and a locker never holds what the last one held; an older save meets neither;
 //   5. each answer has its own line in the ending;
 //   7. at every fork in the ducts one way fits each rule, the rule is said once, and a second wrong turn ends the search;
+//   8. any three things found out about the other chess player fit one of the five only, two never fit more than two, and breakfast shows each habit;
 //   6. the shop gives exactly as many crates as were drawn, and says so by dropping its exclamation marks with the last one.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
@@ -51,11 +52,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
       list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
   // 4. the draw
-  const drawn = {}; let was = null, game = null; localStorage.clear(); resetRunState();
-  for (let i = 0; i < 80; i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
+  const drawn = {}, PLAYER_KEYS = Object.keys(CHESS_PLAYERS); let was = null, game = null, partner = null; localStorage.clear(); resetRunState();
+  for (let i = 0; i < 160; i++) { beginFreshCampaign({ persist: true, slot: 1 }); const f = state.flags; if (f.aside === game) errors.push("the same game twice: " + game); game = f.aside;
     if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a new run does not import");
     if (game === "shop") { if (!SHOP_LIMITS.includes(f.shop_limit) || f.locker_code) errors.push("a shop run drew " + JSON.stringify(f)); drawn[f.shop_limit] = 1; continue; }
     if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }
+    if (game === "chess") { if (!PLAYER_KEYS.includes(f.chess_who) || f.chess_who === f.chess_was || f.chess_who === partner || f.locker_code || f.shop_limit || f.duct_rule) errors.push("a chess run drew " + JSON.stringify(f)); partner = f.chess_who; drawn[partner] = 1; continue; }
     if (!LOCKER_CODES.includes(f.locker_code) || !LOCKER_HOLDS.includes(f.locker_holds) || f.locker_holds === was || f.shop_limit) errors.push("drew " + f.locker_code + " " + f.locker_holds + " after " + was); was = f.locker_holds; drawn[was] = 1; }
   // 6. the shop
   const shops = {}; let visits = 0;
@@ -88,16 +90,39 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || (o.dead || []).includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
       list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  // 8. the chess set
+  const chess = {}, TESTS = Object.keys(CHESS_TESTS), PLAYERS = Object.keys(CHESS_PLAYERS);
+  const alike = keys => who => PLAYERS.filter(other => keys.every(key => CHESS_PLAYERS[other][key] === CHESS_PLAYERS[who][key])).length;
+  for (const who of PLAYERS) for (const out of TESTS) { if (alike(TESTS.filter(k => k !== out))(who) !== 1) errors.push("three nights do not settle " + who);
+    for (const two of TESTS) if (two < out && alike([two, out])(who) > 2) errors.push("two nights leave too many for " + who); }
+  for (const who of PLAYERS) for (const dead of [[], PLAYERS.filter(w => w !== who).slice(0, 2), PLAYERS.filter(w => w !== who)]) {
+    const o = dead.length ? { dead, stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } } : {};
+    const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { chess_who: who, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
+      if (state.scene !== "chess_board") { errors.push("no chess set, at " + state.scene); return; }
+      for (const n of trail) { pick(list()[n]); visits++; }
+      if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (["chess_right", "chess_wrong"].includes(state.scene) && (state.scene === "chess_right") !== (state.flags.chess_asked === who)) errors.push(state.flags.chess_asked + " named for " + who + " leads to " + state.scene);
+      if (!state.scene.startsWith("chess_")) { if (state.scene !== "seal_or_food") errors.push("the chess set leads to " + state.scene); chess[state.flags.chess] = chessEndingLine();
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a chess run does not import"); if (!chessEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(chessEndingLine())) errors.push("the ending leaves the chess set out"); return; }
+      const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
+      if (state.scene === "chess_table") for (const w of PLAYERS) if (isAlive(w) !== text.includes(crew[w].first)) errors.push(w + " at breakfast");
+      for (const w of ALL) if ((ALL.indexOf(w) >= 5 || dead.includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
+      if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
+      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).filter(n => !dead.length || n < 1 || !["chess_board", "chess_night"].includes(state.scene)).forEach(n => go([...trail, n])); }; go([]); }
+  start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { chess_who: "mira", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a chess set without its player");
   start("hum"); delete state.flags.locker_code; if (asideHandoff("seal_or_food") !== "seal_or_food" || shopHandoff("transmission") !== "transmission") errors.push("an older save meets the locker");
   start("hum"); if (lockerEndingLine()) errors.push("a line for a locker that was never seen");
-  return { errors: [...new Set(errors)].slice(0, 15), sharp, pairs, answers, ends: Object.keys(ends).sort(), lines: new Set(Object.values(ends)).size, drawn: Object.keys(drawn).length, visits, shops: Object.keys(shops).sort(), said: new Set(Object.values(shops)).size, shopEnds: [...SHOP_ENDS].sort(), ducts: Object.keys(ducts).sort(), ductEnds: [...DUCT_ENDS].sort() };
-})())`, 60_000));
+  return { errors: [...new Set(errors)].slice(0, 15), sharp, pairs, answers, ends: Object.keys(ends).sort(), lines: new Set(Object.values(ends)).size, drawn: Object.keys(drawn).length, visits, shops: Object.keys(shops).sort(), said: new Set(Object.values(shops)).size, shopEnds: [...SHOP_ENDS].sort(), ducts: Object.keys(ducts).sort(), ductEnds: [...DUCT_ENDS].sort(), chess: Object.keys(chess).sort(), chessEnds: [...CHESS_ENDS].sort(), chessSaid: new Set(Object.values(chess)).size };
+})())`, 120_000));
 assert.deepEqual(out.errors, []);
 assert.equal(out.sharp / out.pairs, 0.8, "four pairs of clues in five settle it");
 assert.deepEqual(out.ends, ["berth", "jammed", "kept", "left", "medical", "parcels", "poured", "rations", "red", "shared", "straight", "supper"].filter(k => k !== "parcels"));
 assert.equal(out.lines, 10, "each answer has its own line");
 assert.deepEqual(out.ducts, out.ductEnds);
-assert.equal(out.drawn, 9, "every parcel and every limit comes up");
+assert.deepEqual(out.chess, out.chessEnds);
+assert.equal(out.chessSaid, out.chessEnds.length);
+assert.equal(out.drawn, 14, "every parcel, limit, rule and player comes up");
 assert.deepEqual(out.shops, out.shopEnds);
 assert.equal(out.said, out.shopEnds.length);
 console.log(`PASS sun-playerflow-small-games (24 numbers, ${out.answers + out.visits} answers walked)`);
