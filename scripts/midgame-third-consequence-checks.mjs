@@ -18,25 +18,25 @@ export function midgameThirdConsequenceChecks() {
   if (!src.includes("state.flags.manifest_lie")) {
     errors.push("faction_split does not read flags.manifest_lie");
   }
-  if (!src.includes("A third of the germplasm vault, eaten to stay alive")) { // SUN-RECAP-HONESTY-01: names which vault
-    errors.push("exposed + Tomas-alive branch missing locked eaten-third line");
+  if (!src.includes("You ate a third of it")) { // SUN-RECAP-HONESTY-01: names which vault
+    errors.push("exposed + Tomas-alive branch missing the eaten third");
   }
-  if (!src.includes("a third gone, two-thirds green")) {
-    errors.push("exposed + Amara-alive fallback missing locked arithmetic");
+  if (!src.includes("he kept the rest of it green")) {
+    errors.push("exposed + Amara-alive fallback missing her answer for him");
   }
-  if (!src.includes("You logged the germplasm shortfall as breach loss.")) {
+  if (!src.includes("It's what you put in the log.")) {
     errors.push("lie branch missing spoken official-line fact");
   }
-  if (!src.includes("do not shake hands")) {
-    errors.push("lie + Amara-alive branch missing locked books line");
+  if (!src.includes("So it says,")) {
+    errors.push("lie + Amara-alive branch missing her answer to the log");
   }
   if (src.includes("People were tier four.")) {
     errors.push("reserved Tomas phrase spent on faction_split");
   }
-  if (!src.includes("Two hundred fourteen confirmed berths")) {
+  if (!src.includes("two hundred and fourteen berths")) {
     errors.push("boarding manifest 02 block was disturbed");
   }
-  if (!src.includes("Change orders 4417 and 4491")) {
+  if (!src.includes("change order 4417, and then 4491")) {
     errors.push("changeorders 01 block was disturbed");
   }
   return errors;

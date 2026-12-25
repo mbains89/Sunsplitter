@@ -6,7 +6,8 @@
 //   3. every answer has its own line in the endings, and the line goes with the person it is about;
 //   4. the two people who kept food back are named, are alive, and are the ones the later screen talks about;
 //   5. an hour the alarm stopped before it began is not treated as time spent with anybody;
-//   6. choosing a side says which side.
+//   6. choosing a side says which side;
+//   7. (SUN-LAST-TABLE-01) the supper before it seats the living only, and nobody else is talked of as if they were there.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +57,14 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   state.flags.ship_interrupt_fired = true; r.hours.after = privateHourTaken();
   state.flags.interrupt_return = "bond_mira"; r.hours.before = privateHourTaken();
   resetRunState(); r.sides = list("faction_split").filter(c => /^Pick a side/.test(c.text)).map(c => ({ text: c.text, lean: c.lean }));
+  const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  const table = (...gone) => {
+    resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true;
+    Object.assign(state.flags, { elias_power: "high", past: "denied", mira_favor: true, changeorders: "logged", manifest: "read", manifest_exposed: true, vault_sacrifice: "living" });
+    for (const k of ["elias", "tomas", "jiro"]) mark(k, "bonded"); mark("sela", "spoken"); state.past_known_by.lena = true;
+    for (const who of ["rourke", ...gone]) kill(who, "test"); return read("faction_split");
+  };
+  r.table = { full: table(), gone: WHO.map(who => [name(who), table(who)]), pairs: WHO.flatMap(a => WHO.filter(b => b > a).map(b => [[name(a), name(b)], table(a, b)])), none: table(...WHO) };
   return r;
 })())`));
 
@@ -84,4 +93,9 @@ assert.match(out.tin[1][0], /from the galley shelf/); assert.equal(out.tin[1][1]
 assert.deepEqual(out.hours, { none: false, after: true, before: false });
 assert.equal(out.sides.length, 2, "choosing a side is two orders");
 assert.ok(out.sides[0].lean.living > 0 && out.sides[1].lean.future > 0, "each side leans its own way");
+const there = who => new RegExp(`\\b${who} (and \\w+ )?(sits?|has|says|takes|looks|moves|puts|asks|knows|found|answers|still)\\b|says ${who}\\b|(^|\\n|, )${who}(,| and) [\\w, ]*\\bsit\\b|\\b${who}'s reports`);
+for (const who of ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela"]) assert.match(out.table.full, there(who), `${who} is at the table`);
+for (const [who, text] of out.table.gone) assert.doesNotMatch(text, there(who), `${who} is dead and at the table`);
+for (const [pair, text] of out.table.pairs) for (const who of pair) assert.doesNotMatch(text, there(who), `${pair.join(" and ")} are dead: ${who} is at the table`);
+assert.match(out.table.none, /Nobody sits by either of them/);
 console.log("PASS sun-playerflow-weak-scenes: nine answers in the lower ring, each remembered to the ending; the hoarders have names; a side is a side");

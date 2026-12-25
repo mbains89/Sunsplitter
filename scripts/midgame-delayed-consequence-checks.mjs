@@ -15,7 +15,7 @@ export function midgameDelayedConsequenceChecks() {
   if (!src.includes("state.flags.changeorders === \"buried\"")) {
     errors.push("faction_split does not read changeorders=buried");
   }
-  if (!src.includes("Change orders 4417 and 4491")) {
+  if (!src.includes("change order 4417, and then 4491")) {
     errors.push("logged branch missing spoken change-order numbers");
   }
   if (!src.includes("You left it out.")) {
@@ -27,10 +27,10 @@ export function midgameDelayedConsequenceChecks() {
   if (!src.includes("state.flags.manifest === \"declined\"")) {
     errors.push("faction_split does not read manifest=declined");
   }
-  if (!src.includes("Two hundred fourteen confirmed berths")) {
+  if (!src.includes("two hundred and fourteen berths")) {
     errors.push("read branch missing spoken berth count");
   }
-  if (!src.includes("You let the manifest stay closed.")) {
+  if (!src.includes("You let it stay shut.")) {
     errors.push("declined branch missing spoken withhold line");
   }
   return errors;
