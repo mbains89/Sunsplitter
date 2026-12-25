@@ -420,6 +420,7 @@ function retreatCinematic() {
     if (currentCinematic.kind === "intro") {
       const img = document.getElementById("cinematic-image");
       setManagedImageSource(img, introSlideArt(currentCinematic.index));
+      if (typeof warmPicture === "function") warmPicture(INTRO_SLIDE_ART[currentCinematic.index + 1]);
       if (img) img.alt = INTRO_SLIDE_ALT[currentCinematic.index] || "";
     }
   };
@@ -734,6 +735,7 @@ function showCommanderCreate() {
   // Safari scrolls to a focused control after this function has returned, so the focus must not scroll at all.
   focusModalDialog("commander-create", { preventScroll: true });
   if (typeof showPanelFromTop === "function") showPanelFromTop(panel);
+  if (typeof warmPicture === "function") warmPicture(INTRO_SLIDE_ART[0]); // SUN-LIGHT-LOAD-01: the first thing Begin shows
   return true;
 }
 

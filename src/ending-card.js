@@ -107,7 +107,7 @@ function endingCardPicture(src) {
     const timer = setTimeout(() => give(null), 8000);
     picture.onload = () => give(picture);
     picture.onerror = () => give(null);
-    picture.src = src;
+    picture.src = typeof lightPicture === "function" ? lightPicture(src) : src;
   });
 }
 

@@ -566,7 +566,7 @@ export function act3SpineImageRepeatChecks(runtime) {
       if (status === "dead") { kill("vess", "image fixture"); kill("sela", "image fixture"); }
       if (status === "unrecovered") state.recovered.vess = false;
     };
-    const snapshot = () => ({ id: state.scene, image: document.getElementById("scene-image").src });
+    const snapshot = () => ({ id: state.scene, image: document.getElementById("scene-image").__ssManagedSource });
     const sequences = [];
     for (const status of ["living", "dead"]) {
       for (const order of [["warmth_music", "warmth_laughter"], ["warmth_laughter", "warmth_music"]]) {
@@ -678,7 +678,7 @@ export function offshiftVessImageTruthChecks(runtime) {
       const offered = scenes.offshift_open.choices.find(choice => choice.next === "offshift_vess");
       if (!offered) return { romanced, offered: false };
       makeChoice(offered);
-      const rendered = document.getElementById("scene-image").src;
+      const rendered = document.getElementById("scene-image").__ssManagedSource;
       const before = JSON.stringify(state);
       showScene("offshift_vess", { skipOnEnter: true });
       const stableRender = JSON.stringify(state) === before;
@@ -690,7 +690,7 @@ export function offshiftVessImageTruthChecks(runtime) {
         scene: state.scene, alive: isAlive("vess"),
         mapped: sceneImages.offshift_vess, declared: scenes.offshift_vess.image,
         resolved: resolveSceneImage("offshift_vess", scenes.offshift_vess),
-        resumed: document.getElementById("scene-image").src,
+        resumed: document.getElementById("scene-image").__ssManagedSource,
         alt: document.getElementById("scene-image").alt,
         exactSave: localStorage.getItem("sunsplitter_save_v3") === raw,
         exits: scenes.offshift_vess.choices.map(choice => choice.next) };
@@ -701,12 +701,12 @@ export function offshiftVessImageTruthChecks(runtime) {
       state.recovered.vess = status === "dead";
       if (status === "dead") kill("vess", "image regression fixture");
       showScene("offshift_vess", { skipOnEnter: true });
-      const rendered = document.getElementById("scene-image").src;
+      const rendered = document.getElementById("scene-image").__ssManagedSource;
       const saved = persistSave({ silent: true });
       resetRunState();
       const loaded = loadGame();
       return { status, saved, loaded, rendered,
-        resumed: document.getElementById("scene-image").src };
+        resumed: document.getElementById("scene-image").__ssManagedSource };
     });
     return { absentOffer, deadOffer, rows, unavailable };
   })()`);

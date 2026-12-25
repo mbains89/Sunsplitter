@@ -353,12 +353,12 @@ function runtimeErrors(runtime) {
     saved.sceneEntered = true;
     localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
     if (!resumeGame() || state.scene !== "bond_mira") errors.push("bond_mira Continue failed to restore scene");
-    const first = document.getElementById("scene-image").src;
+    const first = document.getElementById("scene-image").__ssManagedSource;
     if (first !== expectedBond) errors.push("bond_mira Continue image is " + (first || "missing"));
     if (JSON.stringify(state) === beforeResume) errors.push("bond_mira Continue did not load saved scene state");
     const afterFirst = JSON.stringify(state);
     if (!resumeGame() || JSON.stringify(state) !== afterFirst) errors.push("bond_mira second Continue mutated state");
-    if (document.getElementById("scene-image").src !== first) errors.push("bond_mira second Continue mutated image");
+    if (document.getElementById("scene-image").__ssManagedSource !== first) errors.push("bond_mira second Continue mutated image");
 
     resetRunState();
     showCinematic("intro");

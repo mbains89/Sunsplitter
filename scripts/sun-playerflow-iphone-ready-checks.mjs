@@ -81,6 +81,7 @@ for (const engine of ["chromium", "webkit"]) {
     // SUN-FAST-OPEN-01: the title line shows while the scripts are still on their way, is gone once they have run, and the
     // game's own typefaces are what the page is drawn in.
     const slow = await (await browser.newContext({ viewport: { width: 390, height: 664 } })).newPage();
+    await slow.addInitScript(() => localStorage.setItem("sunsplitter_tone_ack_v1", "1")); // someone new gets the notice instead (light-load checks)
     let release = null;
     await slow.route("**/src/engine.js", async route => { await new Promise(go => { release = go; }); await route.continue(); });
     const opened = slow.goto(url, { waitUntil: "load" });
@@ -90,7 +91,7 @@ for (const engine of ["chromium", "webkit"]) {
     release();
     await opened;
     assert.equal(await slow.locator("#boot-line").count(), 0, `${engine}: the loading line stayed`);
-    assert.equal(await slow.locator("#tone-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
+    assert.equal(await slow.locator("#title-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
     assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'", "400 16px 'Share Tech Mono'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
     await slow.close();
     console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, a missing file recovers`);

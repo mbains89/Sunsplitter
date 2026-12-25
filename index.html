@@ -98,6 +98,7 @@
       <div class="stat-value" id="stat-embryos">—</div>
     </div>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </section>
 
   <section id="crew-panel" class="hidden" role="region" aria-labelledby="btn-crew"></section>
@@ -238,7 +239,7 @@
 
     <div id="title-screen" class="hidden">
       <div id="title-ship-bg" aria-hidden="true">
-        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="" fetchpriority="low">
+        <img id="title-ship-image" src="images/light/ship_exterior_2.webp" alt="" fetchpriority="low">
       </div>
       <h1 class="game-title" id="title-heading" tabindex="-1">Sunsplitter</h1>
       <div class="game-subtitle" id="game-subtitle">v0.36</div>
@@ -576,6 +577,22 @@
 
 </div>
 
+<script>
+// SUN-LIGHT-LOAD-01: someone new reads the content notice while the game arrives, instead of a loading
+// line. src/engine.js brings the real acknowledgeTone(); a tap before then is kept until it is here.
+var tonePressedEarly = false;
+function acknowledgeTone() {
+  tonePressedEarly = true;
+  var button = document.querySelector("#tone-screen .btn");
+  button.setAttribute("aria-disabled", "true");
+  button.textContent = "Loading";
+}
+(function showNoticeWhileLoading() {
+  try { if (localStorage.getItem("sunsplitter_tone_ack_v1") === "1") return; } catch (e) { /* storage is off: the notice comes first anyway */ }
+  document.getElementById("tone-screen").classList.remove("hidden");
+  document.getElementById("boot-line").remove();
+})();
+</script>
 <script src="src/state.js"></script>
 <script src="src/scenes-01.js"></script>
 <script src="src/scenes-02.js"></script>
@@ -679,6 +696,7 @@
 <script src="src/scenes-101.js"></script>
 <script src="src/scenes-102.js"></script>
 <script src="src/scenes-103.js"></script>
+<script src="src/picture-words.js"></script>
 <script src="src/keepsakes.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
@@ -699,7 +717,18 @@
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
-document.getElementById("boot-line").remove();
+(function endLoading() {
+  var line = document.getElementById("boot-line");
+  if (line) line.remove();
+  if (!tonePressedEarly) return;
+  // After the engine's own first screen, which it opens on this same event.
+  document.addEventListener("DOMContentLoaded", function () {
+    var button = document.querySelector("#tone-screen .btn");
+    button.removeAttribute("aria-disabled");
+    button.textContent = "I am 18 or over — continue";
+    acknowledgeTone();
+  });
+})();
 (function wireMobileImageDoubleTap() {
   function bind() {
     const wrap = document.getElementById("scene-image-wrap");

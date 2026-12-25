@@ -52,7 +52,7 @@ function listChecks(errors, summary) {
     const extra = listed.filter(name => !audited.includes(name));
     errors.push(`A: NUDITY_PICTURES differs from the audited list (missing: ${missing.join(", ") || "none"}; not audited: ${extra.join(", ") || "none"})`);
   }
-  const files = readdirSync(resolve(ROOT, "images"));
+  const files = readdirSync(resolve(ROOT, "images")).filter(name => name !== "light"); // light/ holds copies of these same pictures (SUN-LIGHT-LOAD-01)
   for (const name of [...AUDITED, ...AUDITED_CLOTHED_BORDERLINE, ...CLOTHED_SAMPLE]) {
     if (!existsSync(resolve(ROOT, "images", name))) errors.push(`A: images/${name} is named here but does not exist`);
   }
@@ -61,7 +61,9 @@ function listChecks(errors, summary) {
   }
   if (files.length !== AUDITED_IMAGE_COUNT) errors.push(`A: images/ holds ${files.length} files, the audit covered ${AUDITED_IMAGE_COUNT}; look at the new or missing picture and classify it`);
   try {
-    const tree = execFileSync("git", ["rev-parse", "HEAD:images"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } }).trim();
+    const git = (args, input) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", input, env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
+    // The pictures alone: scripts/sun-playerflow-light-load-checks.mjs ties each light copy to its picture.
+    const tree = git(["mktree"], git(["ls-tree", "HEAD:images"]).replace(/^.*\tlight\n/m, "")).trim();
     if (tree !== AUDITED_IMAGES_TREE) errors.push(`A: images tree is ${tree}, the audit covered ${AUDITED_IMAGES_TREE}; a picture changed, so look at it, list it or leave it off, then move the pin`);
   } catch (error) {
     errors.push(`A: images tree unavailable: ${String(error && error.message).slice(0, 120)}`);

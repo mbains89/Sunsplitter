@@ -491,7 +491,7 @@ body::before {
    locked 784×1168 box, so cover cut about 8% off each side and half of Sela's face at the right
    edge. This one plate letterboxes instead, centred as the tablet rule does (#555). Keyed to the
    src the engine sets, as the tether_dock_ruined drift rule is; every other plate is unchanged. */
-#scene-image[src$="/act3_reckoning_pattern.jpg"] {
+#scene-image[src*="/act3_reckoning_pattern."] {
   object-fit: contain;
   object-position: center;
 }
@@ -921,7 +921,7 @@ body::before {
   inset: 0;
   background:
     linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.88) 55%, rgba(8, 9, 11, 0.95) 100%),
-    url("../images/onboarding_background.jpg") center / cover no-repeat;
+    url("../images/light/onboarding_background.webp") center / cover no-repeat;
   z-index: 0;
   pointer-events: none;
 }
