@@ -70,6 +70,8 @@
 </head>
 <body>
 <div id="app">
+  <!-- SUN-FAST-OPEN-01: on screen until the last script has run. -->
+  <p id="boot-line"><b>Sunsplitter</b> Loading</p>
 
   <section id="status" class="hidden" role="region" aria-label="Ship status">
     <div id="crew-stat" class="stat" role="group" aria-label="Crew">
@@ -236,7 +238,7 @@
 
     <div id="title-screen" class="hidden">
       <div id="title-ship-bg" aria-hidden="true">
-        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="">
+        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="" fetchpriority="low">
       </div>
       <h1 class="game-title" id="title-heading" tabindex="-1">Sunsplitter</h1>
       <div class="game-subtitle" id="game-subtitle">v0.36</div>
@@ -663,6 +665,7 @@
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
+document.getElementById("boot-line").remove();
 (function wireMobileImageDoubleTap() {
   function bind() {
     const wrap = document.getElementById("scene-image-wrap");

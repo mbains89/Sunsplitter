@@ -26,6 +26,13 @@ const FONT_EXTENSIONS = new Set(["woff", "woff2", "ttf", "otf", "eot"]);
 // shipped beside the font, not code, so the runtime network scan does not read it.
 const PACKAGED_FONT_PATH = /^fonts\/[A-Za-z0-9._-]+\.woff2$/;
 const FONT_LICENSE_PATH = "fonts/OFL.txt";
+// SUN-FAST-OPEN-01: the game's own typefaces, each with its own licence file.
+const FONT_LICENSES = [
+  [/^fonts\/OpenDyslexic-/, FONT_LICENSE_PATH],
+  [/^fonts\/ibm-plex-sans-/, "fonts/OFL-IBM-Plex-Sans.txt"],
+  [/^fonts\/share-tech-mono-/, "fonts/OFL-Share-Tech-Mono.txt"]
+];
+const FONT_LICENSE_PATHS = new Set(FONT_LICENSES.map(([, path]) => path));
 
 function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
@@ -123,10 +130,14 @@ function runtimeClosure(commit, tracked, root = ROOT) {
       }
     }
   }
-  if ([...required].some(path => PACKAGED_FONT_PATH.test(path))) required.add(FONT_LICENSE_PATH);
+  for (const path of [...required].filter(path => PACKAGED_FONT_PATH.test(path))) {
+    const licence = FONT_LICENSES.find(([font]) => font.test(path));
+    if (!licence) throw new Error(`packaged font has no recorded licence: ${path}`);
+    required.add(licence[1]);
+  }
   const paths = [...required].sort(canonicalPathCompare);
   for (const path of paths) {
-    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL\.txt)$/.test(path)) {
+    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
       throw new Error(`runtime closure escaped the package allowlist: ${path}`);
     }
     if (!byPath.has(path)) throw new Error(`runtime closure path is missing from exact tree: ${path}`);
@@ -763,7 +774,7 @@ function engineScriptPaths(commit, root = ROOT) {
 }
 
 function buildPrivateDrafts({ commit, tree, version, root, runtimeFiles, externalFontStylesheets }) {
-  const textRuntimeFiles = runtimeFiles.filter(file => file.mime.startsWith("text/") && file.path !== FONT_LICENSE_PATH);
+  const textRuntimeFiles = runtimeFiles.filter(file => file.mime.startsWith("text/") && !FONT_LICENSE_PATHS.has(file.path));
   const { networkApiMatches, forbiddenNetworkApiMatches, externalReferences } = scanRuntimeNetworkUse(textRuntimeFiles);
   if (forbiddenNetworkApiMatches.length) throw new Error(`private-draft network API scan found: ${JSON.stringify(forbiddenNetworkApiMatches)}`);
   const expectedExternalReferences = externalFontStylesheets.map(item => ({ path: "css/style.css", url: item.url }));
@@ -936,7 +947,9 @@ function buildPrivateDrafts({ commit, tree, version, root, runtimeFiles, externa
     "- Normal play stores the content-notice acknowledgement and game save in that browser's local storage. No upload or sync behavior was observed in the inspected runtime files.",
     "- Save export creates a JSON file only when the player requests it. Save import reads the file the player selects and validates it before replacing a valid save.",
     "- The included private server uses HTTP, not HTTPS. It serves only included game files on a trusted local network, has no authentication, accepts no uploads, writes no application request log, and blocks the game page from making off-computer connections.",
-    "- The tracked CSS contains an external font stylesheet reference. The included private server blocks that request and uses system fallback fonts; another opening method may let the browser attempt the external request.",
+    externalFontStylesheets.length
+      ? "- The tracked CSS contains an external font stylesheet reference. The included private server blocks that request and uses system fallback fonts; another opening method may let the browser attempt the external request."
+      : "- The game's fonts are included. The tracked CSS contains no external font stylesheet reference.",
     "",
     "## Player control and retention",
     "",
@@ -983,7 +996,7 @@ function buildInventory({ commit, tree, runtimeFiles, allAssetFiles, allTrackedP
     };
   });
   const fontFiles = allTrackedPaths.filter(path => FONT_EXTENSIONS.has(extension(path)));
-  const licenseFiles = allTrackedPaths.filter(path => path === FONT_LICENSE_PATH || /^(?:licen[cs]e|copying|notice)(?:\..*)?$/i.test(basename(path)));
+  const licenseFiles = allTrackedPaths.filter(path => FONT_LICENSE_PATHS.has(path) || /^(?:licen[cs]e|copying|notice)(?:\..*)?$/i.test(basename(path)));
   const imports = fontImports(cssText);
   const lines = [
     "# Sunsplitter Private Package Inventory",

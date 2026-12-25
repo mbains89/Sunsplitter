@@ -9,7 +9,7 @@
 //
 //   A. the files: the bundled font and its licence are the upstream bytes (SHA-256 and git blob id
 //      recorded below), the font is at most 200 KB, its naming table is the upstream one, and
-//      fonts/ holds nothing else;
+//      fonts/ holds nothing else but the game's own two typefaces and their licences (SUN-FAST-OPEN-01);
 //   B. source: the @font-face (font-display: swap) is used only under data-reading-font, on the
 //      Size surfaces only, with no added tracking and long words wrapping; nothing preloads or
 //      loads it from script; the button sits in the title's "Reader settings" group after Spacing
@@ -70,6 +70,15 @@ const LICENSE = {
   sha256: "caafcccfb70fc72458fcbda812ec8f0a06cb300cbabb87eabbb30b946124394b",
   upstreamBlob: "bb867823f2408fb8d2b3af5cb118b4bc0cd61972"
 };
+// SUN-FAST-OPEN-01: the game's own typefaces, as published in @fontsource/ibm-plex-sans 5.3.1 and
+// @fontsource/share-tech-mono 5.3.1 (npm), byte for byte, each with its SIL Open Font License 1.1 file.
+const GAME_FONTS = new Map([
+  ["OFL-IBM-Plex-Sans.txt", "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"],
+  ["OFL-Share-Tech-Mono.txt", "9909bc951ab73dcf212a1675aab327ffafa853c2b8e8d11a066b1bcc57afeefb"],
+  ["ibm-plex-sans-latin-400-normal.woff2", "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"],
+  ["ibm-plex-sans-latin-600-normal.woff2", "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"],
+  ["share-tech-mono-latin-400-normal.woff2", "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"]
+]);
 // The upstream naming table (name IDs 1, 2, 4, 6 and the version string, 5).
 const NAMES = { 1: "OpenDyslexic", 2: "Regular", 4: "OpenDyslexic Regular", 5: "Version 0.990;Glyphs 3.3.1 (3343)", 6: "OpenDyslexic-Regular" };
 // The surfaces Size scales (css/reader-settings.css), and only those.
@@ -139,8 +148,12 @@ function fileChecks(errors, summary) {
   for (const must of ["SIL OPEN FONT LICENSE Version 1.1", "with Reserved Font Name OpenDyslexic.", "Copyright (c) 2019-07-29, Abbie Gonzalez"]) {
     if (!text.includes(must)) errors.push(`A: ${LICENSE.path} lacks "${must}"`);
   }
-  const extra = readdirSync(resolve(ROOT, "fonts")).filter(name => ![FONT.path, LICENSE.path].includes(`fonts/${name}`));
-  if (extra.length) errors.push(`A: fonts/ holds only the Regular face and its licence (also found: ${extra.join(", ")})`);
+  const extra = readdirSync(resolve(ROOT, "fonts")).filter(name => ![FONT.path, LICENSE.path].includes(`fonts/${name}`) && !GAME_FONTS.has(name));
+  for (const [name, want] of GAME_FONTS) {
+    const got = sha256(readFileSync(resolve(ROOT, "fonts", name)));
+    if (got !== want) errors.push(`A: fonts/${name} is not the published file (SHA-256 ${got})`);
+  }
+  if (extra.length) errors.push(`A: fonts/ holds only the recorded files (also found: ${extra.join(", ")})`);
   summary.push(`A: ${FONT.path} ${font.length} bytes (limit ${FONT.maxBytes}), SHA-256 ${sha256(font).slice(0, 16)}…, upstream blob ${FONT.upstreamBlob.slice(0, 10)}, named ${NAMES[4]} ${NAMES[5].split(";")[0]}; ${LICENSE.path} is the upstream OFL 1.1 text`);
 }
 
@@ -168,7 +181,7 @@ function sourceChecks(errors) {
   }
   for (const file of readdirSync(resolve(ROOT, "css"))) {
     if (file === "reader-settings.css") continue;
-    if (/OpenDyslexic|fonts\//.test(readFileSync(resolve(ROOT, "css", file), "utf8"))) errors.push(`B: css/${file} must not name the reading font; it lives in css/reader-settings.css`);
+    if (/OpenDyslexic|(?<!\.\.\/)fonts\//.test(readFileSync(resolve(ROOT, "css", file), "utf8"))) errors.push(`B: css/${file} must not name the reading font; it lives in css/reader-settings.css`);
   }
   if (/OpenDyslexic-Regular|fonts\/|rel="preload"/.test(index)) errors.push("B: index.html must not preload or link the font (a reader on standard downloads nothing)");
   if (/document\.fonts\.load\s*\(|new\s+FontFace\s*\(/.test(engine)) errors.push("B: the engine must not load the font from script");
@@ -442,7 +455,7 @@ async function browserChecks(errors, summary, requireBrowser) {
     await page.addInitScript(([key, value]) => { try { localStorage.setItem("sunsplitter_tone_ack_v1", "1"); localStorage.setItem("sunsplitter_text_pace_v1", "paced"); if (value) localStorage.setItem(key, value); } catch (e) { /* blocked */ } }, [KEY, font]);
     await page.goto(url);
     await page.waitForFunction(() => typeof beginFreshCampaign === "function");
-    return { context, page, requests, pageErrors, fontRequests: () => requests.filter(p => /\/fonts\//.test(p)) };
+    return { context, page, requests, pageErrors, fontRequests: () => requests.filter(p => /\/fonts\/OpenDyslexic/.test(p)) };
   };
   let states = 0, stops = 0;
   try {
