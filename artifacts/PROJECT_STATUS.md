@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-LAST-SUPPER-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-FAREWELL-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -310,7 +310,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 806 | SUN-THIRD-RUN-03 | a third telling for fifteen scenes of the second half of the story, from finding Jiro to the last order, and for the corridor that a run walks back through most; they are in src/third-telling.js |
 | 807 | SUN-NOTEBOOK-02 | A notebook read after an ending is kept in the gallery to read again, the last one from each person. `src/private-hours.js`, decision call 282 |
 | 808 | SUN-THIRD-RUN-04 | a third telling for fifteen scenes of the first half, from Lena's first hour to finding Tomas; a third run by the same player is 43% known text, and it was 70% before 806 |
-| this PR | SUN-LAST-SUPPER-01 | once Jiro has told everybody about the planet, the Commander's truth at the last supper is whose berth the Commander has (or, if that is out, a round of the table about where to go); a list by the galley door says where each of them would take the ship; somebody who asked for something else answers the last order. No screen is added and no ending moves |
+| 809 | SUN-LAST-SUPPER-01 | once Jiro has told everybody about the planet, the Commander's truth at the last supper is whose berth the Commander has (or, if that is out, a round of the table about where to go); a list by the galley door says where each of them would take the ship; somebody who asked for something else answers the last order. No screen is added and no ending moves |
+| this PR | SUN-FAREWELL-01 | in a run where somebody besides Rourke has died aboard, the ship is stopped once, late, and they are let go from the aft lock: with their names, with a lamp each (four supplies), or without their coats. The endings remember it. `src/scenes-117.js`, decision calls 325 to 327 |
 
 ## Open
 

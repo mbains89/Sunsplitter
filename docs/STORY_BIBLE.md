@@ -96,6 +96,9 @@ Tomas, in the late danger with his suit. Lena, at her red limit. Elias, at Stati
 player can lose nobody but Rourke.
 
 **The dead** stay in the story as things and habits: a mug, a folded page, a card tied to a weld. They never speak again.
+They lie in the cold section, with Rourke, until the ship is stopped for them once, late in the run (`farewell`, src/scenes-117.js). Then they
+are let go from the aft lock. Let go from a ship that isn't turning, they keep its speed, and stay beside it until the drive is lit. Whoever
+was vented with the lower ring is still in there, unless you went in for them. Whoever was left behind was never aboard.
 
 ## 4. The ship
 
