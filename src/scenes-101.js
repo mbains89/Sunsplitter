@@ -64,7 +64,7 @@ const CRISIS_WAY_AFTER = {
   oneroom: { breath: `Everybody has gone back to their own bunks. Nobody slept very well. It was too quiet, and there was too much room.` },
   bled: { breath: `The rota is still up. All the hours on it have been ticked, in every sort of handwriting, and nobody has liked to take it down.` },
   steam: { custody: `The tanks are down to the last third, and the recyclers are making it back a liter at a time. Until they have, there's a line on every cup aboard, in grease pencil, and it's lower than you would like.` },
-  shares: { custody: `The hatch is cool. Every wall in the ship is a little warmer than it was, and it will be a month before anybody needs a blanket.` }
+  shares: { custody: `The hatch is cool. Every wall in the ship is still a little warm. It won't last the week, and until it goes people lean on them while they talk.` }
 };
 function crisisWayAfter(path) {
   const line = (CRISIS_WAY_AFTER[state.flags[path + "_answer"]] || {})[path];
