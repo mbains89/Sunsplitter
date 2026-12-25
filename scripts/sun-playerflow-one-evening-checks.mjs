@@ -89,7 +89,8 @@ const form = vm(`
   const live = () => JSON.parse(localStorage.getItem(saveSlotKeys(1).live));
   const walk = () => { board.children = []; finishCinematic(); for (let i = 0; i < 8 && !commanderSigning && state.scene !== "intro_elias"; i++) { const b = gameplayChoiceButtons().find(x => !x.disabled); board.children = []; b.onclick(); } };
   localStorage.clear(); resetRunState(); showScreen("title");
-  r.begin = [startGame(), open(), state.flags.first, state.scene];
+  document.querySelector = selector => selector.includes("commander-before") ? { value: "bench" } : null;
+  r.begin = [startGame(), open(), state.flags.first, state.scene, state.flags.before || ""];
   walk(); r.met = [state.scene, open(), !!state.commanderCallsign, live().scene];
   // A reload: the page forgets that the form is up, and Continue brings it back.
   hideCommanderCreate(); setCommanderSigning(false); commanderSigning = null; showTitleScreen(); board.children = [];
@@ -103,7 +104,7 @@ const form = vm(`
   // The second run asks first.
   showTitleScreen(); startGame(); confirmNewRun(); r.second = [open(), !!commanderSigning];
   return r;`);
-assert.deepEqual(form.begin, [true, false, "unsigned", "wake"], "a first run is asked something before the opening");
+assert.deepEqual(form.begin, [true, false, "unsigned", "wake", ""], "a first run is asked something before the opening");
 assert.deepEqual(form.met, ["intro_elias", true, false, "intro_elias"], "the form does not come between Lena and Elias");
 assert.equal(form.closed, false);
 assert.deepEqual(form.resumed, [true, "intro_elias", true], "a reload loses the form");

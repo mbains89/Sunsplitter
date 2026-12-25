@@ -165,8 +165,42 @@
 
 /* SUN-ONE-EVENING-01: on a first run the form comes in the middle of the story. Then there is only the form, over the ship. */
 #title-screen.commander-signing > :not(.title-actions, #title-ship-bg),
-#title-screen.commander-signing .title-actions > :not(#commander-create) {
+#title-screen.commander-signing .title-actions > :not(#commander-create),
+#title-screen.commander-signing #commander-before-group {
   display: none !important;
+}
+
+/* SUN-COMMANDER-PAST-01 — who the Commander was: five rows, each a name and one line. The chosen one has a thick gold
+   edge as well as its dot. */
+#title-screen #commander-create #commander-before-group label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-left-width: 6px;
+  background: var(--panel-2);
+}
+#title-screen #commander-create #commander-before-group label:has(input:checked) {
+  border-color: #f2c14e;
+}
+#title-screen #commander-create #commander-before-group input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#title-screen #commander-create #commander-before-group b,
+#title-screen #commander-create .commander-before-about {
+  display: block;
+}
+#title-screen #commander-create .commander-before-about {
+  color: var(--text-dim, #a8b8c8);
+  font-size: 0.86rem;
+  line-height: 1.35;
 }
 
 /* SUN-FIX-CHARCREATION-UI-01 — one primary start CTA + readable form + stacked import */

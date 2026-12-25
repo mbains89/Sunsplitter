@@ -416,13 +416,16 @@ function validImportedSnapshot(data) {
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   const flagDomains = Object.fromEntries(Object.entries({
-    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled"],
+    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
     // SUN-RUN-TERMS-01 (L-065)
     again: ["same", ...SECRET_HOLDERS], // SUN-SAME-SHIP-01
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
+    // SUN-COMMANDER-PAST-01
+    before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
+    before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
     // SUN-COURSE-MAP-01 (L-068)
     course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
     course_marks: courseLists(), course_seen: courseLists(), course_was: courseLists(),
@@ -514,7 +517,7 @@ function validImportedSnapshot(data) {
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
-    custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares"],
+    custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares", ...BEFORE_KEYS.map(key => BEFORE[key].custody.answer)],
     departure_truth: ["plural", "records", "living_only"], elias_power: ["high", "limited", "low"],
     embryo_ceiling: ["lowered"], feedstock: ["seal", "food", "thin"],
     final: ["endure", "hold", "comfort", "transmission", "turn"], hydro: ["full", "minimal", "rebuild"],

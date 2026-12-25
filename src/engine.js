@@ -82,7 +82,7 @@ function showCinematic(kind) {
   // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
-    ? INTRO_SLIDE_TEXT.slice()
+    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   currentCinematic = { kind, frames, index: 0, paused: reduced };
@@ -577,6 +577,7 @@ function beginFreshCampaign(opts) {
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   state.flags.telling = telling;
+  setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -629,8 +630,9 @@ function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  const { commanderCallsign, commanderSeal, commanderOath } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true })) return;
+  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
   if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -920,7 +922,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line

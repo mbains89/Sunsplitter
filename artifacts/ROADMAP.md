@@ -99,7 +99,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Sunsplitter is a short, grim narrative-survival browser game. The player commands a damaged colonization ark after Earth's sudden cascade.
 - The ship is a full O'Neill cylinder. Interior art uses rectangular rooms, bays, and straight corridors; no curved-ring interior architecture.
 - Named non-player cast is exactly nine: Lena, Elias, Mira, Tomas, Amara, Jiro, Sela, Rourke, and Vess. Rourke dies early; Vess arrives later. No permanent character may be added. **L-051 (2026-11-05):** Story growth II widens the existing Landfall and Yellow Circle endings into full routes with this cast; a new post-ending act with its own cast is rejected.
-- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately.
+- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-071, §14A). Face, portrait, gender and name stay out.
 - Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
 - Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
@@ -186,7 +186,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
 - Rourke's missing account remains load-bearing absence. Do not author it after death.
-- The Commander's boarding remains unspecified.
+- The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
 - Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
 
@@ -764,6 +764,26 @@ Manraj picked this from three offers for the next feature area. Friendships, gru
 - Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
+
+### Who the Commander was, 2026-12-25 (L-071, opening part of L-025)
+
+Manraj saw a playable draft and chose "Yes, add all four". The Commander panel asks who you were before the ship. "You'd rather not say" is the default, and plays the game without a past.
+
+- **Four pasts** (SUN-COMMANDER-PAST-01, `src/scenes-110.js` to 114): a judge who heard 611 appeals for a berth and granted three; the strike leader who shut the yard that built the ship; the captain who lost the *Patience*; and nobody, a bus driver who was taken for the Commander at the gate.
+- **What a past changes:** the opening, one order at the start, one early event, one way through each of the two failures at the vault, Elias's file, what the crew say, one late talk, a line in the ending and an object for the shelf. Each is true only in the run that picks it.
+- **No past is better than another.** Nothing is scored, and the crew's trust moves by a few points at most.
+- **No longer runs.** The early event and the late talk each stand in for something else, and one late crew story drops out.
+- The two growers who were struck off are people that the Commander had met. They are never named. No new named crew.
+- The Commander still has no face, portrait, gender or name.
+
+### One evening at a time, 2026-12-25 (L-072)
+
+The game was played through as five new players. Four questions went to Manraj with a recommendation each, and the answer was "Yes, build all four".
+
+- **One private hour each evening** (SUN-ONE-EVENING-01). Four partners used to fit into one night, back to back. Now the first quiet night has time for one, and the lamp in the corridor is lit again on later evenings, after something else has happened. The second approach by the same person still belongs to the same evening. No scene is cut or changed.
+- **The form after the opening.** On a player's first run, Begin goes straight into the story, and the callsign, seal and oath are asked on the way from Lena to Elias. Later runs ask first, because the past, the terms and the choice of ship change the opening.
+- **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
+- **Kept as it was:** saving the living at the vault still rules out a landing.
 
 ### 0.41 — External Review Pilot (was 0.37)
 
