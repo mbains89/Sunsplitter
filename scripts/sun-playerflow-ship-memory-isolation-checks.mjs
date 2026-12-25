@@ -35,7 +35,7 @@ const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryC
 // SUN-SHIP-REMEMBERS-01: the engine places the three lines; it calls each reader only behind a typeof guard.
 const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
 // SUN-SHIP-ECHOES-01: the only other screens that may carry a line, one each, when the last run gives cause.
-const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "breath_onset", "custody_onset",
+const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "act3_crisis_declare", "breath_onset", "custody_onset",
   "act3_lethal_lena_clock", "act3_lethal_tomas_cost", "act3_lethal_elias_order", "act3_lethal_mira_board",
   "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding"]);
 const REMEMBERS_RE = /<p class="ship-remembers">[^<]*<\/p>/g;

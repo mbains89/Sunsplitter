@@ -932,6 +932,24 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     return t + `\n\nHe puts the lid on the tin, and puts the tin where he can look at it instead of at you. "It'll come round again," says Tomas. "It'll have faces on. I'd like to know which way you'd go, while it's only sprouts."`;
   },
 
+  // SUN-OPEN-PATHS-01
+  act3_crisis_declare: () => {
+    const sac = state.flags.vault_sacrifice;
+    let t = `You're halfway through your supper when both of the lights come on. They're next to each other on the board, and you've never seen them lit together. Somebody had put a mug in front of the second one.\n\n`;
+    t += `AIR LOOP, says the first. There's a film growing in the scrubber trunks, and every filter that you give it, it eats. VAULT HEAT, says the second. The spine that cools it can't take any more, and the hatch is warmer than it was at breakfast.\n\n`;
+    if (sac === "living") t += `You gave the vault's power to the corridors, at the fault, and it's been making do since then. This is what making do looks like.\n\n`;
+    else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the scrubbers have been making do since then. This is what making do looks like.\n\n`;
+    else t += `Each of them got half of what it needed, at the fault, and has been making do since then. This is what making do looks like.\n\n`;
+    t += isAlive("mira") ? `"I have a pump," says Mira. "One. It fits both. I wish that it didn't." She has written AIR on one side of it and VAULT on the other, in chalk. "Tell me which one to cross out. The other gets mended, and the one that I cross out gets us, with our sleeves rolled up."\n\n`
+      : `There's a spare pump in engineering, in its box. There's one. It fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
+    if (isAlive("lena") && isAlive("jiro")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n"I'd like it noted that they aren't yet," says Jiro. "They were going to."\n\n`;
+    else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
+    else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
+    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    return t;
+  },
+
   // SUN-SECOND-TELLING-04
   faction_split: () => {
     const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
@@ -1250,7 +1268,7 @@ It isn't a question. He wriggles his toes, and he waits, as if there might be al
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
 
-Jiro is at the tracker board with a grease pencil, and he has marked one place on it. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
 
 "Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
 

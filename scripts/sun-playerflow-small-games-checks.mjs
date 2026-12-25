@@ -64,6 +64,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }
     if (game === "chess") { if (!PLAYER_KEYS.includes(f.chess_who) || f.chess_who === f.chess_was || f.chess_who === partner || f.locker_code || f.shop_limit || f.duct_rule) errors.push("a chess run drew " + JSON.stringify(f)); partner = f.chess_who; drawn[partner] = 1; continue; }
     if (game === "wakeup") { if (!WAKEUP_FIXES.includes(f.wakeup_fix) || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who) errors.push("a wake-up run drew " + JSON.stringify(f)); drawn[f.wakeup_fix] = 1; continue; }
+    if (game === "lost") { if (lostDrawn().length !== 3 || !lostOpen() || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who || f.wakeup_fix) errors.push("a crate run drew " + JSON.stringify(f)); for (const key of lostDrawn()) drawn[key] = 1; continue; }
     if (!LOCKER_CODES.includes(f.locker_code) || !LOCKER_HOLDS.includes(f.locker_holds) || f.locker_holds === was || f.shop_limit) errors.push("drew " + f.locker_code + " " + f.locker_holds + " after " + was); was = f.locker_holds; drawn[was] = 1; }
   // 6. the shop
   const shops = {}; let visits = 0;
@@ -135,10 +136,25 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || dead.includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
       list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).filter(n => !dead.length || n < 1 || !["wakeup_more", "wakeup_last"].includes(state.scene)).forEach(n => go([...trail, n])); }; go([]); }
+  // 10. the crate: every thing to everybody, saved and continued at every step, and shut when an owner is dead
+  const crate = {}, asks = {};
+  for (const bag of ["stars-laces-ruler", "seeds-pencils-list", "whistle-spoon-debts", "letter-stars-laces"]) {
+    const go = trail => { start("hum"); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: bag, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
+      if (state.scene !== "lost_crate") { errors.push("no crate, at " + state.scene); return; }
+      let right = 0; for (const n of trail) { const c = list()[n], step = lostAsked().length, owner = c.alive && LOST_THINGS[lostDrawn()[step]].who; if (c.alive) { asks[lostDrawn()[step] + c.alive] = 1; if (c.alive === owner) right++; if ((c.reply[0].text === LOST_THINGS[lostDrawn()[step]].yes) !== (c.alive === owner)) errors.push("the wrong answer from " + c.alive); } pick(c); visits++; }
+      if (lostRight() !== right) errors.push("counted " + lostRight() + " of " + right);
+      if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (!state.scene.startsWith("lost_")) { if (state.scene !== "seal_or_food") errors.push("the crate leads to " + state.scene); crate[state.flags.lost_end] = 1;
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a crate run does not import"); if (!lostEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(lostEndingLine())) errors.push("the ending leaves out " + state.flags.lost_end); return; }
+      const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
+      if (state.scene !== "lost_bottom" && !text.includes(LOST_THINGS[lostDrawn()[lostAsked().length]].text)) errors.push("the wrong thing on " + state.scene);
+      const thing = LOST_THINGS[lostDrawn()[lostAsked().length]], first = trail.every(n => n === 0); list().map((c, n) => first || !thing || c.alive === thing.who ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
+  start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: "stars-laces-ruler", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a crate with a dead owner's things in it");
   start("hum", { dead: ["mira"] }); delete state.flags.locker_code; Object.assign(state.flags, { chess_who: "mira", act1_now: "hum" }); if (asideHandoff("seal_or_food") !== "seal_or_food") errors.push("a chess set without its player");
   start("hum"); delete state.flags.locker_code; if (asideHandoff("seal_or_food") !== "seal_or_food" || shopHandoff("transmission") !== "transmission") errors.push("an older save meets the locker");
   start("hum"); if (lockerEndingLine()) errors.push("a line for a locker that was never seen");
-  return { wake: Object.keys(wake).sort(), wakeEnds: [...WAKEUP_ENDS].sort(), messages: Object.keys(messages).length, errors: [...new Set(errors)].slice(0, 15), sharp, pairs, answers, ends: Object.keys(ends).sort(), lines: new Set(Object.values(ends)).size, drawn: Object.keys(drawn).length, visits, shops: Object.keys(shops).sort(), said: new Set(Object.values(shops)).size, shopEnds: [...SHOP_ENDS].sort(), ducts: Object.keys(ducts).sort(), ductEnds: [...DUCT_ENDS].sort(), chess: Object.keys(chess).sort(), chessEnds: [...CHESS_ENDS].sort(), chessSaid: new Set(Object.values(chess)).size };
+  return { crate: Object.keys(crate).sort(), crateEnds: [...LOST_ENDS].sort(), asks: Object.keys(asks).length, wake: Object.keys(wake).sort(), wakeEnds: [...WAKEUP_ENDS].sort(), messages: Object.keys(messages).length, errors: [...new Set(errors)].slice(0, 15), sharp, pairs, answers, ends: Object.keys(ends).sort(), lines: new Set(Object.values(ends)).size, drawn: Object.keys(drawn).length, visits, shops: Object.keys(shops).sort(), said: new Set(Object.values(shops)).size, shopEnds: [...SHOP_ENDS].sort(), ducts: Object.keys(ducts).sort(), ductEnds: [...DUCT_ENDS].sort(), chess: Object.keys(chess).sort(), chessEnds: [...CHESS_ENDS].sort(), chessSaid: new Set(Object.values(chess)).size };
 })())`, 120_000));
 assert.deepEqual(out.errors, []);
 assert.equal(out.sharp / out.pairs, 0.8, "four pairs of clues in five settle it");
@@ -147,8 +163,10 @@ assert.equal(out.lines, 10, "each answer has its own line");
 assert.deepEqual(out.ducts, out.ductEnds);
 assert.deepEqual(out.chess, out.chessEnds);
 assert.equal(out.chessSaid, out.chessEnds.length);
-assert.equal(out.drawn, 17, "every parcel, limit, rule, player and improvement comes up");
+assert.equal(out.drawn, 27, "every parcel, limit, rule, player, improvement and lost thing comes up");
 assert.deepEqual(out.wake, out.wakeEnds);
+assert.deepEqual(out.crate, out.crateEnds);
+assert.equal(out.asks, 50, "every thing is taken to everybody");
 assert.equal(out.messages, 27, "every message can be recorded");
 assert.deepEqual(out.shops, out.shopEnds);
 assert.equal(out.said, out.shopEnds.length);
