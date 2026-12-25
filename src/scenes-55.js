@@ -37,8 +37,8 @@ registerScenes({
       if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
-      t += `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
-      t += `Whatever you choose becomes the permanent answer to who owns the future on this ship.`;
+      t += `It can always go through the ring. Every other way takes something out of the vault, or needs somebody who's still able to do it.\n\n`;
+      t += `Whichever way it goes, everybody will know afterward what you put first.`;
       return t;
     },
     get choices() {
