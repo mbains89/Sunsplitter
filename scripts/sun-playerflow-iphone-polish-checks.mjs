@@ -59,7 +59,8 @@ for (const engine of ["chromium", "webkit"]) {
       assert.equal(await page.isVisible("#btn-text-size"), true, `${at}: Settings did not open them`);
       await page.tap("#btn-title-settings");
       assert.equal(await page.isVisible("#btn-text-size"), false, `${at}: Settings did not close them`);
-      await page.tap("#btn-begin");
+      // SUN-ONE-EVENING-01: a first run meets the form after the opening (scripts/sun-playerflow-one-evening-checks.mjs). It is the same form.
+      await page.evaluate(() => { showCommanderCreate(); });
       const form = await page.evaluate(() => {
         const main = document.getElementById("main").getBoundingClientRect();
         // SUN-NEW-PLAYER-01: a first run is not offered the harder starts or the choice of ship. They are measured all the same.
@@ -74,7 +75,8 @@ for (const engine of ["chromium", "webkit"]) {
       assert.ok(form.first, `${at}: a first run is asked for terms and a ship`);
       assert.equal(form.small, 0, `${at}: a field in the Commander form is under 44px`);
       assert.equal(form.own, 0, `${at}: a list in the Commander form is left to the engine to paint, which can be pale text on white`);
-      await page.tap("#commander-create-ok");
+      await page.evaluate(() => { cancelCommanderCreate(); });
+      await page.tap("#btn-begin");
       await page.tap("#cinematic-skip");
 
       // The first scene, read to its choices.

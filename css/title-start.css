@@ -163,6 +163,13 @@
   margin: 0.2rem 0;
 }
 
+/* SUN-ONE-EVENING-01: on a first run the form comes in the middle of the story. Then there is only the form, over the ship. */
+#title-screen.commander-signing > :not(.title-actions, #title-ship-bg),
+#title-screen.commander-signing .title-actions > :not(#commander-create),
+#title-screen.commander-signing #commander-before-group {
+  display: none !important;
+}
+
 /* SUN-COMMANDER-PAST-01 — who the Commander was: five rows, each a name and one line. The chosen one has a thick gold
    edge as well as its dot. */
 #title-screen #commander-create #commander-before-group label {

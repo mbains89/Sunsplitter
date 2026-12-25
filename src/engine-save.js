@@ -412,7 +412,7 @@ function validImportedSnapshot(data) {
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
     "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
     "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "tether_jiro", "tether_hand_elias",
-    "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "vault_face",
+    "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   const flagDomains = Object.fromEntries(Object.entries({
@@ -535,13 +535,15 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], sun_doctrine: ["scrubbed", "doctrine", "silent"],
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
   }).map(([key, values]) => [key, new Set(values)]));
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
+    if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (flagDomains[key]) return flagDomains[key].has(value);
@@ -1106,7 +1108,9 @@ function followSaveStorageEvent(event) {
     const el = document.getElementById(id);
     return !!el && !el.classList.contains("hidden");
   };
-  if (showing("title-screen")) {
+  // SUN-ONE-EVENING-01: the Commander form in the middle of a first run is on the title's page, and it is still that run.
+  const signing = typeof commanderSigning !== "undefined" && !!commanderSigning;
+  if (showing("title-screen") && !signing) {
     // The New run flow closes only when the slot it would replace changed; any other save repaints
     // the title behind it (paintTitleSaveState is the repaint without validate.js closing the flow).
     const target = typeof newRunTargetSlot === "function" ? newRunTargetSlot() : activeSaveSlot;
@@ -1121,7 +1125,7 @@ function followSaveStorageEvent(event) {
     return;
   }
   // Only a tab with a run on screen (the story, its intro, an ending) has a slot to lose.
-  if (!["game-screen", "cinematic-screen", "ending-screen", "what-remains-screen"].some(showing)) return;
+  if (!["game-screen", "cinematic-screen", "ending-screen", "what-remains-screen"].some(showing) && !signing) return;
   const slot = parseSaveSlot(activeSaveSlot);
   if (!slot || (key !== null && !saveSlotStorageKeys(slot).includes(key))) return;
   // SUN-DELETE-SLOT-01: one of this slot's keys removed in another tab (its Delete, if the slot is now empty).
