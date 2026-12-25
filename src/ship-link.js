@@ -62,7 +62,7 @@ whenPageReady(function openSentShip() {
 function shipLinkSay(text) {
   document.getElementById("ship-link-chip").textContent = text;
   const old = document.getElementById("ship-link-text");
-  if (old) old.remove();
+  if (old && typeof old.remove === "function") old.remove();
 }
 function renderShipLink() {
   const have = !!lastShip();
