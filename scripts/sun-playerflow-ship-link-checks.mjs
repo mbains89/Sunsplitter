@@ -55,6 +55,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   Math.random = seededRandom(77); startGame(); cancelCinematic();
   if (!state.flags.ship_sent || JSON.stringify(state.flags.act1_drawn) !== mine) wrong.push("a first run got another ship");
   if (sentShip || line()) wrong.push("offered twice");
+  nothing(); open(good + ".)"); if (!sentShip) wrong.push("a full stop after the link breaks it");
+  nothing(); open("x"); startGame(); cancelCinematic(); if (line() || !state.flags.act1_drawn) wrong.push("a damaged link is still there after the run began");
   open("x"); if (sentShip || !line().includes("damaged")) wrong.push("a damaged link says nothing");
   open(good); offerLastShip(); const pick = document.getElementById("commander-ship");
   if (!readCommanderCreateDraft().ship) wrong.push("a later run isn't offered it");

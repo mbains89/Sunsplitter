@@ -227,12 +227,15 @@ for (const [mode, how] of Object.entries(FIRST_TAP_MODES)) {
         `the first ${mode} tap on ${key} after opening Crew (round ${round + 1}) did not open that sheet`);
       await how.back();
       const backed = await boardAfter(key, name);
-      // A chip the player picked still toggles: record the next two taps and compare the members.
+      // SUN-SEND-A-SHIP-02: the same name opens again on one tap, as often as the player comes back to it.
       await how.tap(key, round);
       const second = await boardAfter(key, name);
+      assert.deepEqual(second, first, `after Back, one ${mode} tap on ${key} did not open that sheet again`);
+      await how.back();
       await how.tap(key, round);
       const third = await boardAfter(key, name);
-      if (third.sheet) await how.back();
+      assert.deepEqual(third, first, `after Back twice, one ${mode} tap on ${key} did not open that sheet`);
+      await how.back();
       trace[key] = [opened, first, backed, second, third];
       await how.crew();
       assert.equal(await page.locator("#crew-panel").evaluate(el => el.classList.contains("visible")), false, "Crew did not close");

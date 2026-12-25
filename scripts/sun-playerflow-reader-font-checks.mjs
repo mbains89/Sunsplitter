@@ -82,7 +82,7 @@ const GAME_FONTS = new Map([
 // The upstream naming table (name IDs 1, 2, 4, 6 and the version string, 5).
 const NAMES = { 1: "OpenDyslexic", 2: "Regular", 4: "OpenDyslexic Regular", 5: "Version 0.990;Glyphs 3.3.1 (3343)", 6: "OpenDyslexic-Regular" };
 // The surfaces Size scales (css/reader-settings.css), and only those.
-const SURFACES = [".scene-text", ".choice-btn", ".choice-reason", ".choice-effects", ".ending-text", ".cinematic-caption"];
+const SURFACES = [".scene-text", ".choice-btn", ".choice-reason", ".choice-effects", ".ending-text", "#crew-sheet-answer", "#crew-sheet-bio", ".cinematic-caption"];
 const SELECTOR = '[data-reading-font="opendyslexic"]';
 const VIEWPORTS = [[360, 640], [390, 844], [844, 390], [1440, 900]];
 const SIZES = ["standard", "large", "larger", "largest"];
@@ -405,6 +405,16 @@ const TOUR = async ({ scenes, settle }) => {
     main.scrollTop = 0;
     stops.push(o);
   }
+  // SUN-SEND-A-SHIP-02: what somebody aboard answers, and the page about them.
+  const order = state.flags.priority;
+  state.flags.priority = "ration";
+  openCrewSheet("mira");
+  document.querySelector("#crew-sheet-questions .btn").click();
+  await wait(settle);
+  const [answer, bio] = ["crew-sheet-answer", "crew-sheet-bio"].map(id => document.getElementById(id));
+  stops.push({ where: "crew_sheet", page: page(), text: Math.max(over(answer), over(bio)), screen: over(document.getElementById("crew-sheet-body")), families: { "#crew-sheet-answer": family(answer), "#crew-sheet-bio": family(bio), "#crew-sheet-name": family(document.getElementById("crew-sheet-name")) } });
+  closeCrewSheet();
+  if (order === undefined) delete state.flags.priority; else state.flags.priority = order;
   resolveEnding();
   await wait(settle);
   const ending = document.getElementById("ending-text");
@@ -549,7 +559,7 @@ async function browserChecks(errors, summary, requireBrowser) {
     await browser.close();
     server.close();
   }
-  summary.push(`E: Chromium: off, a tour of every reading surface at largest/open requested no font and left the face unloaded, and turning it on from the Menu sheet fetched it once; on, the six surfaces computed OpenDyslexic with no tracking while chrome kept its type, it loaded once and document.fonts.check() was true; at ${VIEWPORTS.map(v => v.join("x")).join(", ")}, ${states} size x spacing states (${stops} screens: scenes, an ending, What Remains, the intro caption) with no sideways overflow and the last choice reachable; toggling on the title moved nothing`);
+  summary.push(`E: Chromium: off, a tour of every reading surface at largest/open requested no font and left the face unloaded, and turning it on from the Menu sheet fetched it once; on, the eight surfaces computed OpenDyslexic with no tracking while chrome kept its type, it loaded once and document.fonts.check() was true; at ${VIEWPORTS.map(v => v.join("x")).join(", ")}, ${states} size x spacing states (${stops} screens: scenes, an ending, What Remains, the intro caption) with no sideways overflow and the last choice reachable; toggling on the title moved nothing`);
 }
 
 export async function sunPlayerflowReaderFontChecks({ requireBrowser = false } = {}) {

@@ -43,14 +43,15 @@ function shipLink(ship) { return `${location.href.split(/[?#]/)[0]}${SHIP_LINK}$
 function readSentShip() {
   const hash = typeof location !== "undefined" ? String(location.hash || "") : "";
   if (!hash.startsWith(SHIP_LINK)) return;
-  sentShip = shipFromCode(hash.slice(SHIP_LINK.length));
+  // A link copied out of a sentence can have the full stop with it.
+  sentShip = shipFromCode(hash.slice(SHIP_LINK.length).match(/^[A-Za-z0-9_-]*/)[0]);
   syncShipRemembersLine("title-sent", sentShip ? "Somebody has sent you a ship. Start a new run, and it's yours." : "Somebody has sent you a ship, but the link is damaged. You'll get one of your own.");
 }
 // The run has begun: the link has done its work, and a reload mustn't offer it again.
 function forgetSentShip() {
   sentShip = null;
   syncShipRemembersLine("title-sent", "");
-  if (typeof history !== "undefined" && history.replaceState && String(location.hash || "").startsWith(SHIP_LINK)) history.replaceState(null, "", location.href.split("#")[0]);
+  if (typeof history !== "undefined" && history.replaceState && typeof location !== "undefined" && String(location.hash || "").startsWith(SHIP_LINK)) history.replaceState(null, "", location.href.split("#")[0]);
 }
 whenPageReady(function openSentShip() {
   readSentShip();
