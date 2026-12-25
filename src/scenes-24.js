@@ -263,16 +263,17 @@ act3_lethal_mira_end: {
     kill("mira", state.dying.mira);
   },
   get text() {
-    let t = `The phase traces meet.
+    // SUN-LATE-ALARMS-01
+    let t = `On the board the two lines come together, until there's only one line.
 
-The cross-feed opens. Contactor heat begins falling before the pressure envelope fails. The repair is clean.
+The shudder goes out of the deck. You hadn't noticed how long you'd been clenching your teeth. It's a clean repair. It will still be a clean repair in ten years.
 
-The access door remains above safe-open temperature longer than the suit feed lasts. When the bay finally cools, the local station reads COMPLETE. The corrected phase persists through the next load shift.`;
+The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.`;
 
     if (state.dying && state.dying.mira === "would not leave the board") {
-      t += `\n\nHer command key remains in your palm.`;
+      t += `\n\nYou're still holding her command key. You've held it so hard that you can read the number off your palm.`;
     } else {
-      t += `\n\nThe order remains in the command log.`;
+      t += `\n\nThe order is in the log, with the time on it, and your name.`;
     }
     return t;
   },

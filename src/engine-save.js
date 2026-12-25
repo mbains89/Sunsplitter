@@ -543,6 +543,7 @@ function validImportedSnapshot(data) {
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
+    if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
