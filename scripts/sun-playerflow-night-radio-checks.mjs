@@ -113,7 +113,7 @@ const ends = run(names => {
   out.none = /spool/.test(foot({ radio: "none" }, "Landfall") + foot({}, "Landfall") + foot(all, "The Quiet Ship"));
   out.eight = foot(all, "Landfall").includes("eight voices") && foot(all, "Landfall").includes("footstep");
   out.one = foot(all, "Landfall", ["mira"]).includes("marked one place on it"); out.two = foot(all, "Landfall", ["mira", "tomas"]).includes("marked two places on it");
-  N.start({ flags: all }); out.circle = buildYellowCircleText("split").includes("eight voices");
+  N.start({ flags: all }); out.circle = endingLeftAboard("The Yellow Circle").includes("eight voices");
   return out;
 }, CREW);
 assert.deepEqual(ends, { quoted: [], graded: [], none: false, eight: true, one: true, two: true, circle: true });

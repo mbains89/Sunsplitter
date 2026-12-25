@@ -578,11 +578,12 @@ const SHIP_ECHO_LOST = {
 const SHIP_ECHO_NIGHT = "You look at his hands. There's a burn across both of the palms, about as wide as a line. You find that you had expected it.";
 
 // SUN-NEW-CODE-REVIEW-01: nothing is asked twice in one run. The vault screen after the switch is
-// thrown and the last order after an aborted burn are the same scenes again, and a hard call whose
+// thrown and the last order after an aborted burn are the same scenes again, so is the last order after the
+// form has been read (SUN-ENDINGS-EARNED-01), and a hard call whose
 // words another hard call of this run has already used stays quiet. A resume prints what the screen printed.
 function shipEchoSpent(id) {
   const flags = state.flags || {};
-  return (id === "vault_sacrifice" && !!flags.vault_sacrifice) || (id === "final_choice" && flags.patch === "aborted");
+  return (id === "vault_sacrifice" && !!flags.vault_sacrifice) || (id === "final_choice" && (flags.patch === "aborted" || !!flags.form));
 }
 
 function shipEchoCallLine(memory, id) {

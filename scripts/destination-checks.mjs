@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 // SUN-ENDINGS-EARNED-01: an order that ends in one of the five endings with no route meets one last scene first, and every ending
 // is told anew (ending text, flags.last_night and the crisis line of the outcome rows; titles, resources and What Remains unchanged).
 const BASELINE_MATRIX = "6a1821c80a935fd3133dc82c5ebf8eb6a5e5e6da66b50b11d48313cd5d107bc8";
-const BASELINE_OUTCOMES = "28f0d96c5ee4e4879df4c29205e52ee8bc9f691dbc563df8894ffc17d48cabde";
+const BASELINE_OUTCOMES = "3744f40e69948a5af134bf0701fdc20f8ac432879b5a4d56a90a90a456352cdb";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
 const memories = ["quiet", "proper_seal", "jury_rig", "open_wound"];

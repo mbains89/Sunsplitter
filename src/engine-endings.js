@@ -104,6 +104,13 @@ function resolveEnding() {
   if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, [text, endingLeftAboard(title)].filter(Boolean).join("\n\n"), art);
 }
 
+// A part of What Remains with a heading of its own. Both are hidden when there is nothing to put there.
+function remainsPart(id, text) {
+  const box = document.getElementById(id), head = document.getElementById(id + "-heading");
+  if (box) { box.textContent = text; box.classList.toggle("hidden", !text); }
+  if (head) head.classList.toggle("hidden", !text);
+}
+
 function showWhatRemains() {
   const el = document.getElementById("what-remains-text");
   if (!el) return;
@@ -119,14 +126,9 @@ function showWhatRemains() {
     crewEl.classList.toggle("hidden", !paragraphs.length);
     if (crewHeading) crewHeading.classList.toggle("hidden", !paragraphs.length);
   }
-  // SUN-ENDINGS-EARNED-01: the small things that the run left about, which were in the middle of the ending, and one line
-  // about what stood in the way of another. Each hides when it is empty.
-  const ending = document.getElementById("ending-title").textContent;
-  for (const [id, text] of [["what-remains-ship", endingLeftAboard(ending)], ["what-remains-road", otherRoadLine(ending)]]) {
-    const box = document.getElementById(id), head = document.getElementById(id + "-heading");
-    if (box) { box.textContent = text; box.classList.toggle("hidden", !text); }
-    if (head) head.classList.toggle("hidden", !text);
-  }
+  // SUN-ENDINGS-EARNED-01: the small things that the run left about, which were in the middle of the ending. The line about
+  // another way, under them, is written by src/memory-board.js, which may read what this device has seen.
+  remainsPart("what-remains-ship", endingLeftAboard(document.getElementById("ending-title").textContent));
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
@@ -803,46 +805,6 @@ function endingClosing(title) {
     : near.who === "tomas" && near.partner && state.promises.amara === "broken" ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && CLOSING_PARTNER[near.who]) || livesClosingLine(near.who) || CLOSING_CLOSE[near.who];
   return title === "Fracture" ? `Not everyone has pulled away. ${closing}` : closing;
-}
-
-// ─── SUN-ENDINGS-EARNED-01: something else was possible ───
-// One line on What Remains about one other way that this run was open to, or was until something you did. It says what stood
-// in the way, in this run's own facts, and never names an ending or says what is at the end of the other way. The first
-// line that is true and belongs to an ending this device has not reached; when it has reached them all, the first true one.
-const OTHER_ROADS = [
-  ["landfall", () => {
-    const f = state.flags, why = landfallObstacle();
-    if (!why) return f.final === "hold" ? "" : `The landing plan is still up on the board. The hull would have stood it, and there were enough of you. It only wanted the order.`;
-    return {
-      vent: `The landing plan is still up on the board. It wants six stations, and people who answer when somebody calls them. It was never the hull that was short of that. It was the first day.`,
-      hands: `The landing plan is still up on the board. It wants six people, one to a column. There were more than enough of you, once.`,
-      spent: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault. It had that, until the night when there was power for only one of them.`,
-      embryos: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault, and you had ${numberWord(state.embryos)}.`,
-      hull: `The landing plan is still up on the board. Everything on it has a tick, down as far as the hull. It asks for thirty-five percent, and a bit over for the braking.`,
-      crew: `The landing plan is still up on the board. There was enough of the vault, and there was enough of the hull. It says that everybody has to do what the next person tells them, for nineteen minutes.`,
-      asked: `The landing plan is still up on the board, with a blank at the top of every column. They might have said yes. Nobody ever got them all in one room and asked.`
-    }[why] || "";
-  }],
-  ["yellow_circle", () => {
-    const f = state.flags;
-    if (f.crisis === "vent" || !isAlive("sela") || f.vault_sacrifice === "future") return "";
-    return f.sun_doctrine === "scrubbed" ? `Elias still has most of a tin of gray paint. You can see where the circles were. Sela asked you what they were for, and she would have liked to find out.`
-      : f.sela_attention === "ignored" ? `Early on, Sela asked you to come and sit with her, and you had numbers to look at. She has never mentioned it. She still sits on the left, and leaves the rest of the step.`
-      : anyLeftBehind() ? `Sela goes round with the lamp in the evenings, and there's one name that she won't say until you've gone past.` : "";
-  }],
-  ["way_back", title => state.flags.final !== "turn" && state.integrity >= 24 && state.survivors >= 5
-    ? `${title === "Landfall" ? "She could have turned round, and gone the other way" : "She would still turn round, if anybody asked her to"}. ${isAlive("jiro") ? "Jiro worked it out once, and didn't show it to anyone." : isAlive("mira") ? "Mira worked it out once, and didn't show it to anyone." : "Somebody worked it out once, on the back of a duty sheet."}` : ""],
-  ["living_ship", () => state.flags.vault_sacrifice === "future" ? `There was power for only one of them, that night. You know what this one cost. You'll never know what they'd have talked about at supper, if it had been warm.` : ""],
-  ["still_burning", () => state.cohesion < 48 && ["suppress", "truth"].includes(state.flags.reckon) ? `There was a night when there were two kettles going in the galley, and everybody was in the one room. They'd have stayed, if you had asked them to.` : ""],
-  ["quiet_ship", () => state.survivors >= 5 ? `You never found out how it would have been with only three or four of you. ${isAlive("elias") ? "Elias" : "Somebody"} drew up a rota for that, near the start. It's still at the back of the drawer.` : ""]
-];
-function otherRoadLine(title) {
-  if (!title) return "";
-  const seen = typeof shipMemoryCurrent === "function" ? shipMemoryCurrent().endings : {};
-  const here = SHIP_MEMORY_ENDINGS[title];
-  const open = OTHER_ROADS.filter(([id]) => id !== here).map(([id, line]) => ({ id, line: line(title) })).filter(road => road.line);
-  const road = open.find(({ id }) => !seen[id]) || open[0];
-  return road ? road.line : "";
 }
 
 function setEndingArt(src) {
