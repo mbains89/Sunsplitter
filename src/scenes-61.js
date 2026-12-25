@@ -112,18 +112,18 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   },
 
   // PRE: radio_desk | WRITES: radio_two by choice | DEATH: none
-  // IMAGE: REUSE images/vess.jpg
+  // IMAGE: REUSE images/vess_signal_2.jpg
   radio_first: {
-    image: "images/vess.jpg",
+    image: "images/vess_signal_2.jpg",
     onEnter: () => { if (!isAlive("vess") || !RADIO_SPOOLS[state.flags.radio_one]) return "act3_spine_next"; },
     text: () => `${(RADIO_SPOOLS[state.flags.radio_one] || RADIO_SPOOLS.tick).text}\n\nShe takes the spool out and fits it back in its slot, the right way up. "One more," says Vess.`,
     get choices() { return radioSpoolChoices("radio_two", "radio_second"); }
   },
 
   // PRE: radio_first | WRITES: small trust and affinity | DEATH: none
-  // IMAGE: REUSE images/vess.jpg
+  // IMAGE: REUSE images/vess_signal_3.jpg
   radio_second: {
-    image: "images/vess.jpg",
+    image: "images/vess_signal_3.jpg",
     onEnter: () => { if (!isAlive("vess") || !RADIO_SPOOLS[state.flags.radio_two]) return "act3_spine_next"; },
     text: () => (RADIO_SPOOLS[state.flags.radio_two] || RADIO_SPOOLS.hail).text,
     choices: [

@@ -115,8 +115,10 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   // PHRASE: tier-four line remains reserved; do not place in text
   // ═════════════════════════════════════════════════
 
+  // SUN-SPINE-PLATES-01: IMAGE: REUSE images/bridge_briefing_charts.jpg (the vault floor from its gantry, the
+  // Commander from behind and faceless); it was never shown before.
   act3_vault_face: {
-    image: "images/vault.jpg",
+    image: "images/bridge_briefing_charts.jpg",
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.act3_vault_face(); // SUN-SECOND-TELLING-02
       let t = `Third watch. You take the long way back. ${leftBehind("tomas") ? "Two decks up there is a collar with nothing on the other side of it" : "Two decks up the annex still smells of soil"}; down here the vault is odorless, ${{

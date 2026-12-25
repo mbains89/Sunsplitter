@@ -21,6 +21,17 @@ function act3SpineSpent() {
     hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk].filter(Boolean).length;
 }
 
+// SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.
+// Each return now shows the next stretch of it, all people-free plates already in the tree, and a badly hurt
+// hull shows its damage. Counted from the same offers as the words, so a reload shows the same stretch.
+// corridor_variant_3 stays out: debt_notice, which leads here, shows it.
+const SPINE_PLATES = ["corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4"];
+const SPINE_PLATES_HURT = ["corridor_variant_2", "onboarding_background", "corridor_pressure_4", "power_stress_1", "corridor_pressure_3"];
+function spinePlate() {
+  const plates = state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
+  return `images/${plates[act3SpineSpent() % plates.length]}.jpg`;
+}
+
 // SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
 // a time, and the rest come up as those are taken, so a phone never opens on fourteen doors. Nothing is lost:
 // act3SpineOffers() below is the whole list, and every offer on it gets its turn.
@@ -176,9 +187,9 @@ registerScenes({
   // PRE: the crises are resolved and at least one evening is left; faction_split sends the run here once
   // WRITES: spine_late by choice ("open" with an evening, "done" on leaving) | DEATH: none
   // DEAD SPEECH/APPEARANCE: nobody speaks; each offer is gated on its people
-  // IMAGE: REUSE images/corridor_variant_2.jpg (roster-neutral)
+  // IMAGE: REUSE, one of SPINE_PLATES (people-free)
   spine_late: {
-    image: "images/corridor_variant_2.jpg",
+    get image() { return spinePlate(); },
     onEnter: () => { if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split"; },
     text: () => {
       if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
@@ -192,11 +203,11 @@ registerScenes({
 
   // PRE: post-vault spine, Vess recovered, living Tomas with made unalluded promise | WRITES: none on entry;
   //   on the visit that shows the Tomas allusion, every exit spends it (choice flag prom_tomas_alluded)
-  // DEATH: none | DEAD SPEECH/APPEARANCE: Tomas prose/options are living-gated | IMAGE: roster-neutral corridor_variant_2; distinct from immediate warmth returns
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Tomas prose/options are living-gated | IMAGE: REUSE, one of SPINE_PLATES (people-free); distinct from immediate warmth returns
   // SUN-DIET-HUB-01: the corridor paragraph prints on the first visit of a run; a return prints one
   // roster-neutral line instead. The Tomas allusion still fires on whichever visit consumes it.
   act3_spine_next: {
-    image: "images/corridor_variant_2.jpg",
+    get image() { return spinePlate(); },
     onEnter: () => {
       // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
       if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";

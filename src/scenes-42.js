@@ -92,10 +92,10 @@ registerScenes({
   // PRE: either accepting bond_elias choice; isAlive("elias") at render.
   // WRITES: none beyond normal scene/save navigation; no new marks or rewards.
   // DEATH: none. DEAD SPEECH/APPEARANCE: live text + portrait guards; neutral fallback.
-  // IMAGE: byte-identical elias.jpg alias; absent fallback onboarding_background.jpg.
+  // IMAGE: REUSE quiet_elias.jpg; absent fallback onboarding_background.jpg.
   // CHRONOLOGY: VOYAGE_CHRONOLOGY VC-02 / VC-09 @ fed798c; ends the same quiet interval.
   bond_elias_mending: {
-    get image() { return isAlive("elias") ? "images/elias.jpg" : "images/onboarding_background.jpg"; },
+    get image() { return isAlive("elias") ? "images/quiet_elias.jpg" : "images/onboarding_background.jpg"; },
     text: () => {
       if (!isAlive("elias")) return "The chair is empty. There is no conversation to finish. The ship's work remains.";
       // Preserve the already-authored unmended-jacket consequence, not a new reconciliation.

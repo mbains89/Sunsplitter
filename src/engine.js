@@ -2010,6 +2010,14 @@ const PLATE_FACES = {
   "images/offshift_lena.jpg": ["lena"],
   "images/offshift_sela.jpg": ["sela"],
   "images/offshift_amara.jpg": ["amara"],
+  // SUN-SPINE-PLATES-01: plates locked on 2026-08-25 (and Vess's two signal plates), first shown now.
+  "images/offshift_elias.jpg": ["elias"],
+  "images/bond_elias_close.jpg": ["elias"],
+  "images/quiet_tomas_2.jpg": ["tomas"],
+  "images/bond_jiro_close.jpg": ["jiro"],
+  "images/work_jiro_nav.jpg": ["jiro"],
+  "images/vess_signal_2.jpg": ["vess"],
+  "images/vess_signal_3.jpg": ["vess"],
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
   "images/transmission.jpg": ["elias"],
