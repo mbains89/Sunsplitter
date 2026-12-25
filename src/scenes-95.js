@@ -23,9 +23,9 @@ const inWords = names => names.length > 1 ? `${names.slice(0, -1).join(", ")} an
 registerScenes({
 
   // PRE: the course map | WRITES: hive = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/abandoned_section.jpg (people-free)
+  // IMAGE: REUSE images/abandoned_sealed.jpg (people-free)
   stop_hive: {
-    image: "images/abandoned_section.jpg",
+    image: "images/abandoned_sealed.jpg",
     text: () => {
       let t = `It's a shed. It has a pitched roof. There's nothing up here for a roof to keep off, and somebody gave it one all the same.
 
