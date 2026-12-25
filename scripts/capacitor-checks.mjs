@@ -6,7 +6,7 @@ export function capacitorChecks(runtime) {
   const check = (label, source) => {
     try {
       assert.equal(runtime.evaluate(`(() => {
-        const label = "Burn the drive-repair capacitors. Keep systems running now.";
+        const label = "Burn the drive-repair capacitors. Everybody keeps their lights.";
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const story = () => document.getElementById("story").innerHTML;
@@ -50,8 +50,8 @@ export function capacitorChecks(runtime) {
       next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 },
       flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }
     }), "burn mechanics changed");
-    expect(choices[0].text === "Cut non-essentials. Stabilize the ship." &&
-      choices[2].text === "Ask Mira to invent a third option, even if it is riskier." &&
+    expect(choices[0].text === "Go and tell Sela yourself. Then turn it off." &&
+      choices[2].text === "Ask Mira to find a third way, even if it's riskier." &&
       choices[2].alive === "mira", "neighbor or living gate changed");
     const random = Math.random;
     try {
@@ -88,7 +88,7 @@ export function capacitorChecks(runtime) {
       const button = burnButton();
       expect(button && button.disabled === (supplies < 12 || hull < 7), "burn affordability changed");
       expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
-      if (dead) expect(!story().includes("Mira calls") &&
+      if (dead) expect(!story().includes("Mira") &&
         !gameplayChoiceButtons().some(b => b.innerHTML.includes("Ask Mira")), "dead-Mira guard changed");
       state.flags.power = "burn";
       const before = JSON.stringify(state), later = scenes.time_pass.text;
