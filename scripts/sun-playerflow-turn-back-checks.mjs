@@ -67,9 +67,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const stop of ["frame", "stores", "vault"]) for (const dead of [[], ["mira", "sela", "vess", "elias", "amara", "tomas"]]) { start({ dead, stats: { survivors: 5 }, flags: { turn_stop: stop, final: "turn" } }); show("turn_cost"); const t = text(); texts.add(t); r.costs = (r.costs || []).concat(list().map(c => c.flag.turn_cost));
     for (const w of dead) if (t.includes(crew[w].first)) errors.push("turn_cost: " + w + " is there"); }
   // Too far gone to arrive: the order is honored by the ending the run already had.
-  r.lost = [{ survivors: 4 }, { embryos: 20, cohesion: 20 }].map(stats => { start({ stats }); show("final_choice"); pick(turn(), "lost"); return [state.scene, title(), ending().includes("There was not enough left of her to finish the turn.")]; });
+  r.lost = [{ survivors: 4 }, { embryos: 20, cohesion: 20 }].map(stats => { start({ stats }); show("final_choice"); pick(turn(), "lost"); if (state.scene === "last_fan") pick(list().at(-1), "lost"); return [state.scene, title(), ending().includes("There was not enough left of her to finish the turn.")]; });
   start({ stats: { integrity: 23 } }); show("final_choice"); r.shut = meetsRequirements(turn().requires); r.exits = list().some(c => !c.requires && !c.effects);
-  start(); show("final_choice"); r.orders = list().map(c => c.flag.final);
+  start(); show("final_choice"); r.orders = list().filter(c => c.flag).map(c => c.flag.final);
   // The stores that outlive a run.
   start(); show("final_choice"); pick(turn(), "memory"); while (state.scene !== "ending_check") pick(list().at(-1), "memory");
   const memory = shipMemoryRead(); r.memory = [memory.last.ending, memory.last.forks.final]; r.again = privateHoursRead().endings; r.again = Object.keys(r.again || {});

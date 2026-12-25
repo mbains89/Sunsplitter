@@ -14,9 +14,9 @@ export function epilogueChecks(runtime) {
           expect(b && !b.disabled, state.scene + ": unavailable " + label);
           document.getElementById("choices").children = []; b.onclick();
         };
-        const group = "You shared the hydroponics bay with Amara and Tomas.";
-        const intimate = "Shared the last long-range window and a private hour with Vess.";
-        const accepted = "Vess offered the attempt and you accepted. Power stayed hers.";
+        const group = "Tomas hands you your bowl, and he can't look at you." /* SUN-ROMANCES-01: the morning after, as each of them has it */;
+        const intimate = "Vess says good morning to you over the ship's channel.";
+        const accepted = "Vess passes you the salt before you've looked for it.";
         const snapshot = () => JSON.stringify(state);
         ${source}
         return true;
@@ -31,7 +31,7 @@ export function epilogueChecks(runtime) {
     state.flags.hydro = "full"; state.flags.ship_interrupt_fired = true;
     state.supplies = 60; state.cohesion = 40;
     display("debt_notice");
-    expect(html().includes("Lena's first report") && html().includes("Amara sends"), "early recap lost");
+    expect(html().includes("says Lena") && html().includes("says Amara"), "early recap lost");
     expect(!html().includes(group) && !html().includes("Vess"), "future encounter invented");
     click("Take the temperature change");
     expect(state.scene === "act2_tether_sighting", "early onward route changed");

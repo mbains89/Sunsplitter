@@ -52,7 +52,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const entry of log) if (PRIVATE_HOURS[entry.s] && !parts.some(part => part.s === entry.s)) wrong.push(seed + " " + entry.s + " was not kept");
     const title = document.getElementById("ending-title").textContent;
     endings.add(title);
-    if (!book.endings[title] || book.endings[title].t !== document.getElementById("ending-text").textContent) wrong.push(seed + " the ending was not kept");
+    if (!book.endings[title] || book.endings[title].t !== [document.getElementById("ending-text").textContent, endingLeftAboard(title)].filter(Boolean).join("\\n\\n")) wrong.push(seed + " the ending was not kept");
     if (JSON.stringify(snapshotState()).includes("private_hours")) wrong.push(seed + " run state holds the store");
     if (JSON.stringify(privateHoursSanitize(book)) !== JSON.stringify(book)) wrong.push(seed + " does not survive a reload");
   }

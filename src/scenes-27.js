@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-27.js
-// 0.28.1c size hygiene. Pure mechanical. late: reckon_summary
+// 0.28.1c size hygiene. Pure mechanical. late: reckon_summary, the form. SUN-ENDINGS-EARNED-01: opened from final_choice.
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
@@ -34,18 +34,7 @@ registerScenes({
       // SUN-ENDINGS-01: said as one paragraph, not a list. Whom the crew sees you favor is on
       // faction_split, the screen before this one, and is not restated here.
       const rest = [];
-      if (state.romance.mira && isAlive("mira")) rest.push(`You and Mira had sex.`);
-      else if (state.romance.mira) rest.push(`You and Mira had sex. She is no longer here to carry her half of it.`);
-      if (state.romance.lena && isAlive("lena")) rest.push(`You and Lena had sex.`);
-      else if (state.romance.lena) rest.push(`You and Lena had sex. That fact outlived her.`);
-      if (state.romance.amara && isAlive("amara")) rest.push(`You and Amara claimed the bay as more than hydroponics.`);
-      else if (state.romance.amara) rest.push(`You and Amara claimed the bay. That fact outlived her.`);
-      if (state.romance.sela && isAlive("sela")) rest.push(`Sela chose you without an audience. The yellow is still a fact.`);
-      else if (state.romance.sela) rest.push(`Sela chose you without an audience. That fact remains after her.`);
-      if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) rest.push(`Amara and Tomas claimed something private — and may have included you.`);
-      else if (state.romance.amara_tomas) rest.push(`Amara and Tomas claimed something private. Not all of them remain.`);
-      if (state.romance.vess && isAlive("vess")) rest.push(`Vess offered the attempt and you accepted. Power stayed hers.`);
-      else if (state.romance.vess) rest.push(`Vess offered the attempt and you accepted. That fact outlived her.`);
+      rest.push(...closeFormLines()); // SUN-ROMANCES-01
       if (state.flags.pregnancy_risk === true) rest.push(`A living pregnancy is possible.`);
       if (fileReckonLine()) rest.push(fileReckonLine()); // SUN-ELIAS-FILE-01
       else if (state.past_known && isAlive("elias")) rest.push(`Elias knows how you got your seat.`);
@@ -71,7 +60,13 @@ registerScenes({
       return t;
     },
     get choices() {
-      // Route into the matching reckon_* beat by flag, then sun_payoff
+      // SUN-ENDINGS-EARNED-01: read from final_choice, by choice, and it goes back there. A save parked here from before
+      // that has not met the reckon_* beat yet, so it goes on by the old way.
+      if (state.flags.sun_doctrine) return [
+        { text: "Put it back on the desk, and give the last order.", next: "final_choice", flag: { form: "read" } },
+        { text: "Read it once more from the top, out loud.", next: "final_choice", flag: { form: "aloud" },
+          reply: [`You read it out from the top, slowly, the dead included. Somebody who was going past the hatch stops, and hears you to the end of it, and goes on.`] }
+      ];
       const r = state.flags.reckon;
       const next =
         r === "public" ? "reckon_public" :

@@ -8,7 +8,7 @@
 // CI has no browser, and the headless DOM has no selectors, so there the chips never get their
 // onclick. This check gives #crew-panel a querySelectorAll that returns one object per painted
 // chip; the engine binds its own click handler to those objects and the check calls that handler.
-// The real-browser version (mouse, touch, keyboard) is scripts/crew-sheet-keyboard-checks.mjs.
+// The real-browser version (mouse, touch, keyboard) is scripts/sun-playerflow-crew-sheet-keys-checks.mjs.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

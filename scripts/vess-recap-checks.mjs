@@ -11,8 +11,10 @@ for (const closed of [false, true]) vessRecapFixtures.push({ phase, life, origin
 
 function exerciseVessRecap(fixtures, mode) {
   const errors = [], rows = [];
-  const accepted = "Vess offered the attempt and you accepted. Power stayed hers.";
-  const complete = "Shared the last long-range window and a private hour with Vess.";
+  // SUN-ROMANCES-01: pursuit_window says where she is tonight; debt_notice tells the two apart.
+  const tonight = "Vess has the night watch.";
+  const accepted = "Vess passes you the salt before you've looked for it.";
+  const complete = "Vess says good morning to you over the ship's channel.";
   const remaining = "You can still check who is willing to meet without an audience";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
@@ -40,10 +42,7 @@ function exerciseVessRecap(fixtures, mode) {
   };
   const checkText = () => {
     const text = html(), liveAccepted = isAlive("vess") && !!state.romance.vess;
-    expect(text.includes(accepted) === !!(liveAccepted && !state.flags.vess_intimate),
-      "accepted Vess missing or falsely completed");
-    expect(text.includes(complete) === !!(liveAccepted && state.flags.vess_intimate),
-      "completed Vess missing or fabricated");
+    expect(text.includes(tonight) === liveAccepted, "accepted Vess missing or fabricated");
     expect(!text.includes("one first-time bond"), "arbitrary first-time count remains");
     expect(text.includes(remaining) === hasOpenRomanceGates(), "remaining-check wording changes gate");
     const second = text.match(/Someone you have already had sex with may still come looking: ([^<]+?)\. Once is a night/);
@@ -88,6 +87,8 @@ function exerciseVessRecap(fixtures, mode) {
         }
         expect(!scenes.vess_offer.choices.some(c => c.next === "vess_transmission"), "used Vess offer reopened");
         const expected = JSON.parse(snapshot()); expected.scene = "debt_notice";
+        // SUN-ROMANCES-01: debt_notice keeps what it has said, so that it says it once.
+        expected.flags.close_told = f.phase === "declined" ? "/three" : "/vess-three";
         click("Close the private hours.");
         expect(snapshot() === JSON.stringify(expected), "free close changed state");
         if (f.phase !== "declined") expect(html().includes(f.phase === "complete" ? complete : accepted),

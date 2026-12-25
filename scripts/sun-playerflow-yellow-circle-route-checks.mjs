@@ -80,9 +80,8 @@ const others = run((route) => {
   return out;
 }, ROUTE);
 for (const r of others) {
-  assert.equal(r.scene, "ending_check", `${r.name}: a run that ends elsewhere stopped at ${r.scene}`);
+  assert.match(r.scene, /^last_/, `${r.name}: a run that ends elsewhere stopped at ${r.scene}`);
   assert.notEqual(r.title, "The Yellow Circle", `${r.name}: ended in The Yellow Circle`);
-  assert.ok(r.title, `${r.name}: no ending`);
   assert.ok(r.same, `${r.name}: the redirect changed the run`);
   assert.deepEqual(r.visited, [], `${r.name}: a route screen was recorded`);
 }
@@ -227,7 +226,7 @@ const saves = run((route) => {
   }
   L.start(); showScene("ending_check");
   const old = L.endingText();
-  return { out, title: L.ending(), old: old.includes("You did not deliver the future intact.") && !/The log |blank line in the log/.test(old) };
+  return { out, title: L.ending(), old: old.includes("Nobody has asked you about it this week.") && !/The log |blank line in the log/.test(old) };
 }, ROUTE);
 for (const [stop, ok] of saves.out) assert.equal(ok, true, `Continue at ${stop}: ${ok}`);
 assert.equal(saves.title, "The Yellow Circle");

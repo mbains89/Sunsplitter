@@ -118,6 +118,7 @@ function fileReckonLine() {
 // The endings. Text only.
 function fileEndingLine() {
   const f = state.flags, elias = isAlive("elias");
+  if (f.turn_cost === "room" && ["moved", "stayed", "fixed"].includes(f.file_late)) return ""; // everybody sleeps in the common room, and nobody in rows B and D
   if (fileLaterLine()) return fileLaterLine(); // SUN-BRANCHES-LATER-01: what it came to stands for how it was left
   return {
     wall: `The page is still up in the common area. The tape over the two names has been changed twice.`,

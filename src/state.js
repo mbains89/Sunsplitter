@@ -28,6 +28,9 @@ const VERSION = "0.36";
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
 //   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
+//   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
+//   that have no route, one of LAST_NIGHTS), read by the ending. form ("read" | "aloud"): the form was read at final_choice.
+//   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
 // L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
 //   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
 //   circle_evening ("yellow" | "sleep" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").
@@ -69,9 +72,10 @@ const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 
 // Every order any part of a group can be left in, for the import check.
 const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
+const eventOrdersMade = {}; // worked out once for each group
 function eventOrders(group) {
   const { entries, draw } = EVENT_GROUPS[group];
-  return ["none", ...orderedPicks(Object.keys(entries), draw)];
+  return eventOrdersMade[group] || (eventOrdersMade[group] = ["none", ...orderedPicks(Object.keys(entries), draw)]);
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
@@ -206,13 +210,33 @@ function eventOrderDrawn(name) {
   return !!state.flags[EVENT_GROUPS[name].left];
 }
 
+// SUN-LATE-ALARMS-01: three calls and a crisis used to come one straight after another, behind a long quiet stretch. The first
+// call now breaks in once CALL_AFTER doors of the corridor have been opened, if there are more to open afterward and if
+// whoever it is about is there to be called. Nothing is added: the other two still wait for the way out.
+const CALL_AFTER = 3;
+function firstCallDue() {
+  const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
+  if (state.crisisPath != null || f.call_back !== undefined || f[group.now] || left.length < Object.keys(group.entries).length) return false;
+  return act3SpineHours() >= CALL_AFTER && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+}
+
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function eventHandoff(id) {
+  // SUN-LATE-ALARMS-01: the first of the three calls comes while there are still doors open in the corridor.
+  if (id === "act3_spine_next" && firstCallDue()) {
+    state.flags.call_back = "out";
+    id = EVENT_GROUPS.calls.entries[eventNext("calls")];
+  }
   for (const [name, group] of Object.entries(EVENT_GROUPS)) {
     if (!eventOrderDrawn(name)) continue;
     const now = state.flags[group.now];
     if (id === group.exit ? !now : !Object.values(group.entries).includes(id)) continue;
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
+    if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
+      delete state.flags[group.now];
+      state.flags.call_back = act3SpineSpent();
+      return "act3_spine_next";
+    }
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
@@ -238,6 +262,8 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
+//   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
+//   been spent when the player came back to it). Read by act3_spine_next.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
@@ -334,6 +360,11 @@ function eventHandoff(id) {
 //   ifme ("wrote" | "left" | "down") and ifme_end.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
+// SUN-ROMANCES-01 (L-050), src/scenes-89.js, what goes on between the private hours: close (whose story it is), close_for
+//   (the late crew story that it stands in for), close_did (the first answer: signed, hers, torn; away, bearing, unknown;
+//   window, light, none; argued, owned, asked; line, knock, backs) and close_end (quiet, told; one, spare; held, kept; why,
+//   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
+//   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -1395,6 +1426,7 @@ function crewEpilogues() {
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
+    p += closeRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena");
@@ -1449,6 +1481,7 @@ function crewEpilogues() {
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
+    p += closeRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
@@ -1502,6 +1535,7 @@ function crewEpilogues() {
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
     else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
+    p += closeRemainsLine("amara");
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
@@ -1562,6 +1596,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    p += closeRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela");
     p += lastHour("sela", "hers");
@@ -1581,6 +1616,7 @@ function crewEpilogues() {
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
+    p += closeRemainsLine("vess");
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
@@ -1867,7 +1903,10 @@ function afterHour(from) {
 // Every partner death site comes before the junction, so a partner living now with her gate open had
 // her late hour; done() also covers one who stayed and died later, should a later death site appear.
 function lastPrivateHour() {
-  const jc = state.flags.junctionChoice;
+  // SUN-ENDINGS-EARNED-01: the last night before a landing, at the lamp, or on the way back comes after the junction.
+  const f = state.flags, late = [f.landfall_night, f.circle_evening, f.turn_watch].find(k => k === "amara_tomas" || LIVING_CREW_KEYS.includes(k));
+  if (late) return late;
+  const jc = f.junctionChoice;
   if (!jc || jc === "none") return null;
   let last = jc;
   for (const who of Object.keys(LATE_HOURS)) {

@@ -53,7 +53,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const drawn = {}; let was = null; localStorage.clear(); resetRunState(); for (let i = 0; i < 40; i++) { if (i % 3 === 2) state.flags = {}; beginFreshCampaign({ persist: true, slot: 1 }); const now = state.flags.matter; drawn[now] = 1; if (now === was) errors.push("run " + i + " repeats " + now); was = now; }
   // The endings.
   const lines = new Set(); for (const [matter, m] of Object.entries(MATTERS)) for (const end of m.end) for (const title of ["Still Burning", "Landfall", "The Yellow Circle"]) { start({ flags: { matter, matter_one: m.one[0], matter_two: m.two[0], matter_end: end } });
-    const line = matterEndingLine(title); if (!line || broken(line)) errors.push("no ending line: " + matter + " " + end); lines.add(line); if (title === "Still Burning" && !buildEndingFooter([], title, "lena").includes(line)) errors.push("the ending leaves out " + matter + " " + end);
+    const line = matterEndingLine(title); if (!line || broken(line)) errors.push("no ending line: " + matter + " " + end); lines.add(line); if (title === "Still Burning" && !(buildEndingFooter([], title, "lena") + endingLeftAboard(title)).includes(line)) errors.push("the ending leaves out " + matter + " " + end);
     if (CREW.includes(end)) { kill(end, "test"); if (matterEndingLine(title).includes(crew[end].first)) errors.push("the ending names the dead: " + end); } }
   start(); if (matterEndingLine("Landfall")) errors.push("remembered in a run that had none");
   // Whole runs.
