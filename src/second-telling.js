@@ -849,7 +849,8 @@ She looks at the racks where people are meant to lie down and get better. There'
       if (state.promises.sela === "kept") t += `"You stood up at the petition," she says. "I had my back to the wall, and there is a circle on that wall. I had not planned it. I am telling you so that you know which one is yours."\n\n`;
       else if (state.promises.sela === "broken") t += `"You did not stand up at the petition," she says. "I have been past that wall since. I have not put one there. You may have noticed the gap."\n\n`;
     } else {
-      t += `Somebody has put a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. Nobody aboard knows how she mixed the right one.\n\n`;
+      t += visibleLivingCrewCount() ? `Somebody has put a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. Nobody aboard knows how she mixed the right one.\n\n`
+        : `There's a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. You did it yourself. You don't know how she mixed the right one.\n\n`;
     }
     if (isAlive("jiro")) t += `"I've started giving headings by them," says Jiro. "Left at the second circle. It isn't in any manual. I'd point out that nobody has been late."\n\n`;
     if (isAlive("elias")) t += `Elias is there too, with a roller and a tin of gray. ${{
@@ -1312,9 +1313,9 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
 
   patch_fails: () => `The drive leans on the ship, the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
-${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, where everybody can see it, the figure for the hull starts to change.
+${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-The heading is still good. You can have it, if you want it, and the ring will pay the rest. They've all seen the drawing with this in it. Several of them have seen it twice.`,
+The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it. Several of them have seen it twice.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   outside_lock: () => {
     let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;
