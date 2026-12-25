@@ -22,6 +22,7 @@ export const EXPECTED_SCRIPTS = [
   "src/memory-board.js",
   "src/ending-card.js",
   "src/run-log.js",
+  "src/report.js",
   "src/private-hours.js",
   "src/read-before.js",
   "src/second-telling.js",

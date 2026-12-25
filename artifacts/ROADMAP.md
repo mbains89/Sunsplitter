@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: fifteen beds, seven cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: fifteen beds, eight cues, and short sounds for things the text names.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
