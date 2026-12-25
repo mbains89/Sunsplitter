@@ -339,7 +339,9 @@ function buildContentNotice({ commit, tree, root }) {
     {
       path: "src/scenes-30.js",
       supports: ["explicit-sexual-content-nudity-and-sexualized-imagery", "command-hierarchy-consent-and-favoritism"],
-      requiredStatements: ["the chain of command tonight", "naked and slippery and nearly angry", "gets astride you and takes you in", "draws you into her with both her hands"]
+      // The nights were rewritten on 2026-12-25. An older source is quoted as it was, a newer one as it is.
+      requiredStatements: ["the chain of command tonight", ["The sex is intense", "naked and slippery and nearly angry"],
+        ["What follows is unhurried and explicit.", "gets astride you and takes you in"], ["The sex is quiet, intense, deliberate", "draws you into her with both her hands"]]
     },
     {
       path: "src/scenes-31.js",
@@ -394,16 +396,19 @@ function buildContentNotice({ commit, tree, root }) {
   const sourceEvidence = evidenceSpecs.map(spec => {
     const data = blobAt(commit, spec.path, root);
     const text = spec.requiredStatements.length ? data.toString("utf8") : "";
-    for (const statement of spec.requiredStatements) {
-      if (!text.includes(statement)) throw new Error(`content-classification evidence missing from exact source: ${spec.path} :: ${statement}`);
-    }
+    // A list is one statement in its wordings, oldest first. One of them has to be in the source.
+    const observedStatements = spec.requiredStatements.map(statement => {
+      const found = [statement].flat().find(wording => text.includes(wording));
+      if (!found) throw new Error(`content-classification evidence missing from exact source: ${spec.path} :: ${[statement].flat().join(" | ")}`);
+      return found;
+    });
     return {
       path: spec.path,
       gitBlob: git(["rev-parse", `${commit}:${spec.path}`], { root }),
       bytes: data.length,
       sha256: sha256(data),
       supports: spec.supports,
-      observedStatements: spec.requiredStatements
+      observedStatements
     };
   });
   const adultClassificationDraft = {
