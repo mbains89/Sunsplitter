@@ -31,7 +31,8 @@
 
 /* Something to look at while the scripts arrive; the page takes it away once the last one has run. */
 #boot-line {
-  flex: 1 1 auto;
+  flex: none;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
