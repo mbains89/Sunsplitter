@@ -148,7 +148,7 @@ registerScenes({
   },
 
   offshift_jiro: {
-    image: "images/jiro.jpg",
+    image: "images/work_jiro_nav.jpg",
     onEnter: () => {
       state.flags.junctionChoice = "jiro";
       state.flags.course_briefed = true;

@@ -49,11 +49,11 @@ registerScenes({
   // DEATH EXPOSURE: none
   // DEAD-SPEECH CHECK: Elias speech is predicate-guarded; a saved invalid
   //   scene-entry marker renders neutral fallback text instead of dead speech
-  // IMAGE: images/elias.jpg only while the same roster/cause predicate holds;
+  // IMAGE: images/bond_elias_close.jpg only while the same roster/cause predicate holds;
   //   engine resolves invalid saved state to a roster-neutral corridor plate
   // ═════════════════════════════════════════════════════════════════
   pair_shield_cold: {
-    image: "images/elias.jpg",
+    image: "images/bond_elias_close.jpg",
     onEnter: () => {
       if (!isAlive("elias") || isAlive("mira") || !miraDiedByCommanderCall() || state.flags.pair_shield) {
         return "faction_split";
@@ -332,11 +332,11 @@ registerScenes({
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to act3_spine_next when either is dead or
   //   unrecovered (onEnter + living-cast contract). Vess's Dawnbreak dead are a count she keeps,
   //   not speakers. The held item from her night log (offshift_vess) is not named here.
-  // IMAGE: REUSE images/art_r2_observation_wreck.jpg (people-free, text-free; the observation
-  //   deck after the cut). No crew faces. No new art.
+  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free, text-free; the chart
+  //   table at the bridge window). No crew faces. No new art.
   // ═════════════════════════════════════════════════════════════════
   pair_fix_track: {
-    image: "images/art_r2_observation_wreck.jpg",
+    image: "images/observation_bridge_alt_2.jpg",
     onEnter: () => {
       if (!isAlive("jiro") || !isAlive("vess")) return "act3_spine_next";
     },
@@ -364,10 +364,10 @@ registerScenes({
   // PRE: Jiro and Vess living; flags.pair_fix set by pair_fix_track.
   // WRITES: one memory keyed on the answer (dedupes). No flag or resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects when either is dead or no answer exists.
-  // IMAGE: REUSE images/art_r2_observation_wreck.jpg, as above.
+  // IMAGE: REUSE images/observation_bridge_alt_2.jpg, as above.
   // ═════════════════════════════════════════════════════════════════
   pair_fix_after: {
-    image: "images/art_r2_observation_wreck.jpg",
+    image: "images/observation_bridge_alt_2.jpg",
     onEnter: () => {
       if (!isAlive("jiro") || !isAlive("vess") || !state.flags.pair_fix) return "act3_spine_next";
       const a = state.flags.pair_fix;

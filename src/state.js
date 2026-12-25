@@ -459,12 +459,12 @@ const sceneImages = {
   offshift_tomas:      "images/quiet_tomas.jpg",
   offshift_tomas_r:    "images/offshift_tomas_r.jpg",
   offshift_amara:      "images/quiet_amara.jpg",
-  offshift_jiro:       "images/jiro.jpg",
+  offshift_jiro:       "images/work_jiro_nav.jpg",
   offshift_sela:       "images/sela_ritual.jpg",
   offshift_vess:       "images/vess.jpg",
   pair_grudge_settle:  "images/pair_grudge_settle.jpg",
   pair_favor_confront: "images/hydroponics_amara.jpg",
-  pair_shield_cold:    "images/elias.jpg",
+  pair_shield_cold:    "images/bond_elias_close.jpg",
   warmth_meal:         "images/hydroponics.jpg",
   warmth_laughter:     'images/warmth_laughter.jpg',
   warmth_music:        "images/warmth_music.jpg",
@@ -483,7 +483,7 @@ const sceneImages = {
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/corridor_variant.jpg",
   seal_or_food:     "images/corridor_variant.jpg",
-  history_elias:    "images/elias.jpg",
+  history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/corridor_pressure_4.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
@@ -505,7 +505,7 @@ const sceneImages = {
   act3_reckoning_delay: 'images/act3_reckoning_delay.jpg',
   act3_reckoning_cut:   "images/act3_reckoning_cut.jpg",
   act3_reckoning_briefing: "images/act3_reckoning_briefing.jpg",
-  act3_vault_face:      "images/vault.jpg",
+  act3_vault_face:      "images/bridge_briefing_charts.jpg",
   act3_vault_face_read: "images/vault.jpg",
   act3_spine_next:      "images/corridor_variant_2.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
@@ -544,7 +544,7 @@ const sceneImages = {
 
   // Character beats
   lena_dying:      "images/lena.jpg",
-  past_leak:       "images/elias.jpg",
+  past_leak:       "images/offshift_elias.jpg",
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",

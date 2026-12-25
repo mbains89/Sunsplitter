@@ -82,9 +82,9 @@ function bookEndingLine(title) {
 registerScenes({
 
   // PRE: Jiro living | WRITES: book by choice | DEATH: none
-  // IMAGE: REUSE images/bond_jiro.jpg
+  // IMAGE: REUSE images/bond_jiro_close.jpg
   book_slate: {
-    image: "images/bond_jiro.jpg",
+    image: "images/bond_jiro_close.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => {
       if (state.flags.book_pin) return `Jiro is still in the hatchway. The page is pinned again. Neither of you is going to discuss it.\n\nThe slate is still in your hand, with your rank across the top and two lines open at the bottom.`;
