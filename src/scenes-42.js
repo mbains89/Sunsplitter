@@ -233,17 +233,28 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
       { text: "Tell him to write down the fourth one as well.", aliveAll: ["elias", "mira"], next: "power_crisis", flag: { elias_list: "four" }, trust: { elias: -2, mira: -2 }, reply: [{ who: "elias", text: `Elias gets out a pencil. He looks at the paper for some time. "How are you spelling that, Commander?" he says. It has four letters.` }] }
     ]
   },
-  // PRE: existing engineering call; capacitor label only, no entry change
-  // WRITES: existing integrity/cohesion/supplies effects, flags.power, future lean
-  // DEATH: none | DEAD SPEECH/APPEARANCE: Mira text/choice retain living guards
-  // IMAGE: existing images/power_stress_2.jpg binding; no art work
+  // SUN-EARLY-ALARMS-01: the power asks who tells Sela. Somebody pays for each answer: Sela's morning, Mira's drive, or
+  //   Mira's sleep. Costs, gates and flags.power as they were.
+  // PRE: early act, before the lower ring fails | WRITES: flags.power, by choice | DEATH: none
+  // DEAD SPEECH/APPEARANCE: Mira and Sela behind living guards | IMAGE: existing images/power_stress_2.jpg binding; no art work
   power_crisis: {
-    get text() { return `${isAlive("mira") ? `Mira calls you to engineering.` : ""} The main power bus is fluctuating again.${isAlive("mira") ? `\n\n"We can stabilize it by cutting non-essential systems for the next week — observation blister, most of the daylight panels, and half the common area lighting. That buys us stability.\n\nOr we can burn through the remaining high-grade capacitors to keep everything online. Those capacitors are also what I need if we ever want the drive back."` : `\n\nThe choice is simple and ugly: comfort and visibility now, or the possibility of real thrust later.`}`; },
-    choices: [
-      { text: "Cut non-essentials. Stabilize the ship.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "mira", text: `The observation blister goes dark at oh-two-hundred. Mira posts the load figures before anyone can complain: "Bus variance down to four percent. The view was costing us eleven." By the next shift someone has taped a printed photograph of stars over the dead panel.` }] },
-      { text: "Burn the drive-repair capacitors. Keep systems running now.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira wires the capacitor banks into the bus herself, one at a time, and logs each serial number like something she is burying. "Systems nominal," she reports. "The drive is no longer a question. Log that I said so."` }] },
-      { text: "Ask Mira to invent a third option, even if it is riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third option is a cross-tie through the dead aft relay, run hotter than the spec allows. "Forty percent of the margin for ninety percent of the load. If it holds a week, it holds. If it doesn't, you'll smell it before I tell you." She sets a check on it every two hours and logs each one.` }] }
-    ]
+    get text() {
+      if (!isAlive("mira")) return `The main power is swinging, and it'll drop the whole ship inside a week.
+
+You can turn off everything that people would only miss. Or you can burn the drive capacitors, and nobody goes without anything until the day you need the drive.`;
+      return `Mira has the cover off the breakers. The power is swinging, and it'll drop the whole ship inside a week.
+
+"The cure is to turn off eleven percent," she says. "It's the blister, half the lamps, and the daylight panels. I came to do it at six this morning.${isAlive("sela") ? ` The panel was running its sunrise. Sela was in front of it with her eyes shut, and one hand up, to feel whether it was warm." She looks at the breaker. "It isn't. I went away again.` : ` I went away again.`} I'd like it to be an order."
+
+Or she can burn the drive capacitors, and everybody keeps their lights. "Those capacitors are also what I need if we ever want the drive back."`;
+    },
+    get choices() {
+      return [
+        { text: isAlive("sela") ? "Go and tell Sela yourself. Then turn it off." : "Make it an order. Turn it off.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "sela", text: `You get there before six, and you tell her. Sela looks at the panel for some time. "I would like to be the one who does it," she says. "It should be somebody who was fond of it." She lets it get as far as noon.` }, `By the next shift, somebody has taped a printed photograph of stars over the dead panel in the blister.`] },
+        { text: "Burn the drive-repair capacitors. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira puts the capacitors in one at a time, and she writes down the serial number of each one before it goes. "Everything's running," she says. "The drive isn't a question anymore. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
+        { text: "Ask Mira to find a third way, even if it's riskier.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third way is a cross-tie through the dead relay aft, and it runs hotter than it's meant to. "It carries ninety percent of the load on forty percent of the margin," she says. "Somebody has to look at it every two hours, day and night." There's a list by the door for who does it. She has written MIRA in all the boxes.` }] }
+      ];
+    }
   },
   // PRE: after power_crisis, before time_pass; the original early living roster
   // WRITES: only the existing stores choice flag/effects; entry only orders events

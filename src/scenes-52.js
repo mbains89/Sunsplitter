@@ -190,7 +190,7 @@ They're both very polite about it. Neither of them has moved.`;
       let t = `Elias is on his round. He has got as far as the Deck 4 door, and he has his hand flat on the dog, the way he does every watch. Tomas has caught up with him there. He has brought the slate from the galley.\n\n`;
       if (mem === "open_wound") {
         t += `"The ship ate the ten days," says Tomas. "I'd have done the same. It still has to go down as eaten."\n\n`;
-        t += `"There's a hole behind this where a seal ought to be," says Elias. "I said so when it was decided. I don't say things twice."\n\n`;
+        t += `"There's a hole behind this where a seal ought to be," says Elias. "I slept next to it. I know what it sounds like."\n\n`;
       } else if (mem === "jury_rig") {
         t += `"Half the paste, and half a patch," says Tomas. "So people are hungry, and they aren't safe either."\n\n`;
         t += `"It's a thin patch. It'll go," says Elias. "You'll hear about it from me, and I'll tell you which section."\n\n`;
