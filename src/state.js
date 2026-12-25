@@ -924,15 +924,6 @@ function voicesFor(side) {
     .map(k => crew[k].name);
 }
 
-function highestAffinity() {
-  let best = null, score = -1;
-  for (const k of Object.keys(state.affinity)) {
-    if (!isAlive(k)) continue;
-    if (state.affinity[k] > score) { score = state.affinity[k]; best = k; }
-  }
-  return { who: best, score };
-}
-
 function favoritism() {
   // Returns { favored, othersNotice } if one living affinity is clearly ahead
   const living = Object.keys(state.affinity).filter(k => isAlive(k));
@@ -1722,7 +1713,21 @@ function renderStatus() {
   if (typeof renderCrewPanel === "function") renderCrewPanel();
 }
 
+// SUN-CLEAN-HOOKS-01: other files join in a screen change here, instead of each wrapping showScreen in its own function.
+// "before" runs while the old screen is still up, the last file to join first; "after" runs once the new one is up and
+// has the focus, in the order that the files joined.
+const screenHooks = [];
+function onScreenChange(hook) { screenHooks.push(hook); }
+
+// Runs fn once the page has been read: now, if it has been already.
+function whenPageReady(fn) {
+  if (typeof document === "undefined") return;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+  else fn();
+}
+
 function showScreen(id) {
+  for (const hook of screenHooks.slice().reverse()) if (hook.before) hook.before(id);
   // Each surface starts at its own top. Short phones otherwise inherit the
   // previous surface's scroll position and can open with the heading hidden.
   const main = document.getElementById("main");
@@ -1788,6 +1793,7 @@ function showScreen(id) {
     try { focusTarget.focus({ preventScroll: true }); }
     catch (e) { focusTarget.focus(); }
   }
+  for (const hook of screenHooks) if (hook.after) hook.after(id);
 }
 
 // ─── 0.28 helpers: Last Off-Shift eligibility + pairs + attributable death ───

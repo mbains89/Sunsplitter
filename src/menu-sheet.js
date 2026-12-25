@@ -382,13 +382,7 @@ function menuReturnToTitle() {
   if (typeof MODAL_DIALOG_PRIMARY !== "undefined") MODAL_DIALOG_PRIMARY[MENU_SHEET_ID] = "menu-close";
   if (typeof MODAL_DIALOG_CANCEL !== "undefined") MODAL_DIALOG_CANCEL[MENU_SHEET_ID] = () => closeBacklogView() || closeMenuSheet();
   // Any screen change closes the sheet first, so it can never sit over the title or an ending.
-  if (typeof showScreen === "function") {
-    const previousShow = showScreen;
-    showScreen = function(id) {
-      if (menuSheetOpen()) closeMenuSheet({ returnFocus: false });
-      return previousShow.apply(this, arguments);
-    };
-  }
+  onScreenChange({ before() { if (menuSheetOpen()) closeMenuSheet({ returnFocus: false }); } });
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   function bind() {
     syncMenuSheetSettings();
@@ -398,6 +392,5 @@ function menuReturnToTitle() {
       sheet.addEventListener("click", event => { if (event && event.target === sheet) closeMenuSheet(); });
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();
