@@ -132,8 +132,8 @@ function drawEventOrder() {
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.
 const LIVES_STORIES = {
-  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon"] },
-  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes"] }
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon", "cat"] },
+  late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes", "ifme"] }
 };
 function drawLives() {
   const was = String(state.flags.lives_was || "").split("-");
@@ -264,6 +264,9 @@ function eventHandoff(id) {
 //   SUN-CREW-LIVES-04, src/scenes-85.js and 86: stripe ("shapes" | "doors" | "tin") and stripe_end; spoon ("told" | "stay" |
 //   "stopped") and spoon_end; phrases ("played" | "told" | "stopped") and phrases_end; sill ("closed" | "knock" | "berth")
 //   and sill_end; minutes ("left" | "joined" | "moved") and minutes_end.
+//   SUN-CREW-LIVES-05, src/scenes-87.js and 88: way_lena, way_tomas, way_elias, way_mira (who found another way out of the
+//   order that would have killed them); cat ("fed" | "hunted" | "denied") and cat_end;
+//   ifme ("wrote" | "left" | "down") and ifme_end.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,

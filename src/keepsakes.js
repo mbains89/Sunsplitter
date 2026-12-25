@@ -40,6 +40,15 @@ const KEEPSAKES = [
   ["jar", f => f.hive === "honey", "A honey jar, washed. It still smells of honey."],
   ["cup", f => f.diner_end === "open", "A paper cup from an all-night diner."],
   ["mirror", f => f.mirror === "cut", "A piece of mirror, no thicker than a hair."],
+  // SUN-CREW-LIVES (L-069), src/scenes-81.js to 88
+  ["poppy", f => f.poppies === "kept", "A dried poppy head. It rattles."],
+  ["rye", f => f.eaten_row === "crossed" || f.eaten_row === "added", "A twist of paper with one grain of rye in it."],
+  ["clocks", f => f.half === "signed" || f.half === "told", "Two clocks. One of them is wrong by half a second."],
+  ["fan", f => !!f.spoon && f.way_mira !== "amara", "A wooden spoon. There are fan marks all down one side."],
+  ["burnt", f => f.way_mira === "amara", "A wooden spoon, burned black as far as the bowl."],
+  ["green", f => !!f.phrases_end, "A card with eleven greetings on it, in green ink. Don't read them out."],
+  ["hairs", f => !!f.cat_end, "Three gray hairs. They're off a brush."],
+  ["pencil", f => !!f.ifme_end && f.ifme_end !== "burned", "A pencil on a string, very short."],
   // SUN-PLACES-BACK-01, src/scenes-100.js: a place that came back
   ["survey", f => f.place_back === "tender" && f.place_did === "first", "A customer survey, filled in. Everything is a five."],
   ["kettle", f => f.place_back === "relay", "A note that says the kettle is off."],
