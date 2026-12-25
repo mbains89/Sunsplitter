@@ -10,9 +10,9 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
-const MAX_RUNS = 2000; // was 900; a run is about 25 times quicker since the harness drops old buttons
+const MAX_RUNS = 4000; // was 2000: the rarest rooms are met about once in 2000 (SUN-CREW-LIVES-02); a run is about 25 times quicker since the harness drops old buttons
 const CHUNK = 20;
-const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12, 13, 14 and 15 reach every scene by run 500
+const SEED = 12; // was 11: after SUN-OUTSIDE-SHIFT-01 seed 11 first met landfall_night_hour at run 1440; 12 reaches every scene by run 440 (SUN-CREW-LIVES-02)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
@@ -36,7 +36,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     let seed = ${SEED * 1000 + chunk};
     const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;
-    const visits = {}, stuck = [], errors = [];
+    const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     const enabled = c => c && (!c.alive || isAlive(c.alive)) &&
       (!c.aliveAll || c.aliveAll.every(k => isAlive(k))) &&
       (!c.aliveAny || c.aliveAny.some(k => isAlive(k))) &&
@@ -54,7 +54,10 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
         const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
         document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
-        try { makeChoice(choices[Math.floor(rnd() * choices.length)]); }
+        // Half the time, an answer that leads somewhere no run has been yet: the rare private rooms are met sooner.
+        const fresh = choices.filter(c => typeof c.next === "string" && !visits[c.next] && !before.has(c.next));
+        const pick = fresh.length && rnd() < 0.5 ? fresh : choices;
+        try { makeChoice(pick[Math.floor(rnd() * pick.length)]); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
     }
