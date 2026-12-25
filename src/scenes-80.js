@@ -61,6 +61,11 @@ function livesHandoff(id) {
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
   let t = "";
+  if (toldAgain()) { // SUN-SECOND-TELLING-01
+    if (isAlive("lena") && isAlive("elias")) t += `\n\nThe pocket of Lena's coat has been torn since the launch. This morning it isn't. She has written THANK YOU on the laundry door, and the laundry has written underneath it, WHAT FOR?`;
+    if (isAlive("sela") && isAlive("mira")) t += `\n\nMira has found a yellow circle on the underside of her console, where nobody but Mira would ever look. She has logged it as a fault. Under ACTION she has written NONE.`;
+    return t;
+  }
   if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has asked for her thanks to be passed on to the laundry. The laundry says it wasn't them.`;
   if (isAlive("sela") && isAlive("mira")) t += `\n\nSela has painted a yellow circle on the underside of Mira's console, where only Mira will ever see it. Mira has logged it as unauthorized and left it there.`;
   return t;
@@ -163,6 +168,10 @@ function livesRefusalEnding() {
   return "";
 }
 function livesNamesEnding() {
+  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one
+  if (state.flags.sun_doctrine === "scrubbed" && ["helped", "ours"].includes(state.flags.names_up)) return isAlive("vess")
+    ? `The circles along the spine came down with the rest. Vess still walks it at the same hour, and says the names to the paint.`
+    : `The circles along the spine came down with the rest. In the right light you can still see them.`;
   return {
     helped: `The circles are still up along the spine. The last one isn't very round.`,
     ours: `The circles are still up along the spine, theirs and yours. There is a space at the end of the row. Nobody has said what it is for.`,

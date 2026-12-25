@@ -73,6 +73,7 @@ registerScenes({
         t += isAlive("tomas")
           ? ` Tomas speaks the ${nameWord} once, carefully — ${list} — and then does not speak them again.`
           : ` The ${nameWord} are read off the manifest once — ${list} — by whoever is holding it, and then not again.`;
+        if (state.flags.ring === "fault") t += `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. You know everybody's handwriting by now. It isn't anybody's. They have each done a letter.`;
         t += `\n\nAfter that, the ship feels slightly less like a place where people disappear without record.`;
         return t;
       }

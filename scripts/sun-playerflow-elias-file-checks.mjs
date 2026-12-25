@@ -62,9 +62,9 @@ assert.deepEqual([out.calm, out.noElias, out.few, out.done, out.untold], Array(5
 assert.equal(out.walks.length, 9 + 6 + 18, `yielded, held and outvoted: ${out.walks.join(" ")}`);
 assert.deepEqual(out.lover, ["mira"], "someone who shared your bed stands with you at a trust of 35");
 assert.deepEqual(out.redirects, Array(4).fill("faction_split"));
-assert.match(out.never[0], /still a lever/); assert.match(out.never[1], /Elias knows how you got your seat/); assert.equal(out.never[2], "");
+assert.match(out.never[0], /Tonight he has brought it to supper/); assert.match(out.never[1], /Elias knows how you got your seat/); assert.equal(out.never[2], "");
 for (const [k, first] of [["held", /stood up and were counted/], ["back", /somebody else to be angry with/], ["wall", /clear tape over the two names/]]) {
-  assert.match(out[k][0], first, k); assert.doesNotMatch(out[k][0], /still a lever|informal watch list/, k); assert.match(out[k][1], /Everybody aboard knows/, k); assert.ok(out[k][2], k);
+  assert.match(out[k][0], first, k); assert.doesNotMatch(out[k][0], /still has your file|started to keep a list/, k); assert.match(out[k][1], /Everybody aboard knows/, k); assert.ok(out[k][2], k);
 }
 assert.equal(new Set(out.ends).size, 9, "six lines, three of which change when Elias is dead");
 for (const line of out.ends.slice(6)) assert.doesNotMatch(line, /Elias (has|still has|never did)/, line);

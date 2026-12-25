@@ -96,6 +96,27 @@ function eventsDrawn(group) {
   const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !was.includes(key));
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
+// SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
+const ASIDES = ["locker", "shop", "duct"];
+function drawAside() {
+  const open = ASIDES.filter(key => key !== state.flags.aside_was);
+  state.flags.aside = open[Math.floor(Math.random() * open.length)];
+  if (state.flags.aside === "locker") drawLocker(); // src/scenes-91.js
+  else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(Math.random() * SHOP_LIMITS.length)]; // src/scenes-92.js
+  else state.flags.duct_rule = DUCT_RULES[Math.floor(Math.random() * DUCT_RULES.length)]; // src/scenes-93.js
+}
+// Called by showScene with the scene that the player is walking into. The locker and the ducts come after the first of the
+// early events, which is over once the run is sent on to another. The shop has its own place (shopHandoff).
+function asideHandoff(id) {
+  const now = state.flags.act1_now, entries = EVENT_GROUPS.act1.entries;
+  const opens = state.flags.locker_code && !state.flags.locker ? "locker_tag" : state.flags.duct_rule && !state.flags.duct ? "duct_noise" : "";
+  if (!opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
+  if (opens === "locker_tag") state.flags.locker = "found";
+  else state.flags.duct = "in";
+  return opens;
+}
+// Any early event but the one just played: eventHandoff reads that as "send me on".
+function asideExit() { return state.flags.act1_now === "seal" ? "power_crisis" : "seal_or_food"; }
 function drawEventOrder() {
   for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(eventsDrawn(group));
   if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
@@ -103,6 +124,7 @@ function drawEventOrder() {
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
   drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
+  drawAside(); // SUN-SMALL-GAMES-01
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
 }
 
@@ -177,6 +199,13 @@ function eventHandoff(id) {
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
 //   time_pass and the endings.
+// SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct"; this run's small game, absent in an older save) and aside_was (last run's).
+//   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
+//   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
+//   "cut" | "opened" | "jammed"), locker_asked (who was asked, joined with "-"), locker_end (what was done with it: LOCKER_ENDS).
+//   src/scenes-92.js: shop_limit ("2" | "3" | "4"; crates before the bill, drawn at a new run), shop ("open", then SHOP_ENDS), shop_round.
+//   src/scenes-93.js: duct_rule ("warm" | "clean" | "quiet"; what the thing in the ducts goes toward, drawn at a new run), duct ("in", then
+//   DUCT_ENDS), duct_step, duct_wrong. All are read by the endings.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -199,6 +228,11 @@ function eventHandoff(id) {
 //   draw passes them over); annex_end and blister_end (the answer given: RESCUE_TROUBLES lists them). Read by that group,
 //   spine_late and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
+// SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
+//   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
+//   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
+// SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
+//   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -921,7 +955,9 @@ function visibleLivingCrewCount() {
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
   return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
-    !!state.romance.amara_tomas || !!state.flags.ship_interrupt_fired;
+    !!state.romance.amara_tomas ||
+    // SUN-WEAK-SCENES-01: an hour that the alarm stopped before it began (bond_*) was not spent with anybody.
+    !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || "");
 }
 
 function relationshipDebtors() {

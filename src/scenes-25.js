@@ -57,165 +57,138 @@ registerScenes({
       }
       if (fileDue()) return "file_spent"; // SUN-ELIAS-FILE-01
     },
+    // SUN-LAST-TABLE-01: told as one supper at two tables. It used to be a list of what the run had recorded, a line for
+    // each; the same facts are here, as things that somebody says or does.
     get text() {
-      // SUN-ENDINGS-01: with four or fewer left, "no longer one group" is not what the room looks like.
-      let t = visibleLivingCrewCount() <= 4 ? `There are not many of you left. It is still enough to disagree.\n\n`
-        : `The crew is no longer one group.\n\n`;
+      const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
+      let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
+        : `There are two kettles in the galley now. Nobody decided it.\n\n`;
       t += fileFactionLine(); // SUN-ELIAS-FILE-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
-      if (state.flags.drift && state.flags.drift !== "none") t += `Not long ago all of them were holding on to the same end of a corridor.\n\n`;
-      else if (state.flags.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the galley table, squared off. Nobody has dealt.\n\n`;
-      const shape = ideologyShape();
-      const futureVoices = voicesFor("future");
-      const livingVoices = voicesFor("living");
+      if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
+      else if (f.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the shelf between them, squared off. Nobody has dealt.\n\n`;
+
+      // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
+      const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
+      const listed = names => names.length === 1 ? `${names[0]} sits` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)} sit`;
+      const future = seated("future"), living = seated("living");
+      if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and how long they'd last, and what it has cost to bring them this far.\n\n`;
+      if (living.length) t += `${listed(living)} by the ${future.length ? "other" : "warm"} one. ${living.length === 1 ? `The talk there is` : `They talk`} about who isn't sleeping${isAlive("amara") || isAlive("tomas") ? `, and what has come up in the trays` : ``}.\n\n`;
+      if (!future.length !== !living.length) t += `Nobody sits by the other one. Somebody still fills it.\n\n`;
+      if (!future.length && !living.length) t += `Nobody sits by either of them for long enough to argue. The ship is mostly quiet.\n\n`;
+      if (isAlive("mira")) t += `Mira takes hers from whichever is hot, and goes back to engineering with it.\n\n`;
+
+      // SUN-RECAP-HONESTY-01: a vault choice says which way the ship went, so the lean is not said as well.
+      if (sac === "future") t += `The power went to the vault, and people come in here in their coats.\n\n`;
+      else if (sac === "living") t += `It's warm, because you took it from the vault.${isAlive("jiro") ? ` The number that it cost is up on the wall, and Jiro sits with his back to it.` : ` The number that it cost is up on the wall.`}\n\n`;
+      else if (shape === "future") t += `They all know which one you'd sit at. It has been getting colder in the corridors to prove it.\n\n`;
+      else if (shape === "living") t += `They all know which one you'd sit at. The number for the vault is up on the wall, and it only goes one way.\n\n`;
+      else t += `You have a cup at one, and then you have a cup at the other. Nobody is fooled.\n\n`;
 
       if ((state.romance.mira && isAlive("mira")) || (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) || (state.romance.lena && isAlive("lena"))) {
-        t += `Those who have shared a bed move differently around each other. Knowledge travels. So does resentment.\n\n`;
+        t += `The ones who have shared a bed are very careful about who passes what to whom. That gets noticed too.\n\n`;
       }
 
-      if (state.flags.vault_sacrifice === "future") {
-        t += `The vault is intact. Habitation is colder.\n\n`;
-      } else if (state.flags.vault_sacrifice === "living") {
-        t += `The living are warmer. The embryo counts are lower.`;
-        if (isAlive("jiro")) t += ` Jiro has not spoken of it since the numbers updated.`;
-        t += `\n\n`;
-      }
-
-      // SUN-BLEAK-ENDING-HONESTY-01: one voice is one person, not "They"; the living side's motifs
-      // name only what someone still alive carries (Sela's drawings, Amara's or Tomas's plants).
-      if (futureVoices.length) {
-        const futureSays = `numbers, order, and the mission that justified the escape`;
-        t += futureVoices.length === 1
-          ? `Future still has a voice: ${futureVoices[0]}, who speaks in ${futureSays}.\n\n`
-          : `Future still has a voice: ${futureVoices.join(", ")}. They speak in ${futureSays}.\n\n`;
-      }
-      if (livingVoices.length) {
-        const motifs = ["breath"];
-        if (isAlive("amara") || isAlive("tomas")) motifs.push("plants");
-        if (isAlive("sela")) motifs.push("drawings");
-        const livingSays = `${motifs.join(", ")}${motifs.length > 1 ? "," : ""} and the refusal to treat the present as cargo`;
-        t += livingVoices.length === 1
-          ? `Living still has a voice: ${livingVoices[0]}, who speaks in ${livingSays}.\n\n`
-          : `Living still has a voice: ${livingVoices.join(", ")}. They speak in ${livingSays}.\n\n`;
-      }
-      if (!futureVoices.length && !livingVoices.length) {
-        t += `Too few remain for ideology to have a proper argument. The ship is mostly quiet.\n\n`;
-      }
-
-      // SUN-RECAP-HONESTY-01: a vault choice already said above which way the ship went (it sets the
-      // shape), so the lean is not restated; nor is a mid-voyage lean that matches it.
-      const sac = state.flags.vault_sacrifice;
-      if (sac === "future" || sac === "living") { /* said by the vault line */ }
-      else if (shape === "future") t += `The ship has leaned Future. The cold is policy now.\n\n`;
-      else if (shape === "living") t += `The ship has leaned Living. The warmth has a permanent cost on the screens.\n\n`;
-      else t += `Neither side owns the ship. The argument is still live.\n\n`;
-
-      // SUN-MIDGAME-DELAYED-CONSEQUENCE-01: pay unused changeorders write from records_changeorders.
+      // SUN-MIDGAME-DELAYED-CONSEQUENCE-01: records_changeorders.
       if (state.flags.changeorders === "logged") {
         t += isAlive("mira")
-          ? `Mira does not reopen the commissioning log. She does not have to. Change orders 4417 and 4491 are already on the same line as the cascade hours. Someone quotes the empty justification field as if it were doctrine.\n\n`
-          : `The logged change orders surface without Mira. Empty justification fields, read aloud like a charge sheet.\n\n`;
+          ? `Somebody reads out change order 4417, and then 4491. There's a box for the reason, and the box is empty. "Yes," says Mira, from the door. "I put it in the log so that it would be empty where people could see it."\n\n`
+          : `Somebody reads out change order 4417, and then 4491. There's a box for the reason, and the box is empty. Mira would have had something to say about that.\n\n`;
       } else if (state.flags.changeorders === "buried") {
         t += isAlive("mira")
-          ? `Mira's log is still not quite closed. The unsigned pages did not enter the record. The crew argues the schedule anyway — they just cannot point at the gap she showed you.\n\n`
-          : `Someone asks why the boarding window moved. No one can produce the page. You left it out.\n\n`;
+          ? `Somebody asks why the boarding window moved. Mira has the pages, and they aren't signed. You told her to leave them out. She looks at you for quite a long time.\n\n`
+          : `Somebody asks why the boarding window moved. There was a page about that. You left it out.\n\n`;
       }
 
-      // SUN-MIDGAME-DELAYED-CONSEQUENCE-02: pay unused manifest write from empty_berths.
+      // SUN-MIDGAME-DELAYED-CONSEQUENCE-02: empty_berths.
       if (state.flags.manifest === "read") {
         t += isAlive("amara")
-          ? `Amara does not bring the tablet. She does not have to. Two hundred fourteen confirmed berths are already a number the sides can point at. Someone repeats her refusal to decide what the codes meant.\n\n`
-          : `The boarding manifest surfaces without Amara. Two hundred fourteen confirmed berths. Codes no one will gloss.\n\n`;
+          ? `Somebody says that there were two hundred and fourteen berths, as if that settled it. "There were," says Amara. "And there were codes next to some of the names, and I decided not to decide what they meant. You're very welcome to do it for me."\n\n`
+          : `Somebody says that there were two hundred and fourteen berths, as if that settled it. Nobody can say what the codes next to them meant. Amara never would.\n\n`;
       } else if (state.flags.manifest === "declined") {
         t += isAlive("amara")
-          ? `Someone asks for the boarding list. Amara keeps the tablet face-down. You let the manifest stay closed. The argument uses estimates instead of names.\n\n`
-          : `Someone asks for the boarding list. No tablet comes forward. You let the manifest stay closed.\n\n`;
+          ? `Somebody asks for the boarding list. Amara has the tablet face down in front of her, with her cup on it. You let it stay shut. So they guess, and the guesses are worse.\n\n`
+          : `Somebody asks for the boarding list. You let it stay shut. So they guess, and the guesses are worse.\n\n`;
       }
 
-      // SUN-MIDGAME-THIRD-CONSEQUENCE-01: pay unused Green Tether disclosure write.
+      // SUN-MIDGAME-THIRD-CONSEQUENCE-01: the Green Tether disclosure.
       if (state.flags.manifest_exposed) {
         t += isAlive("tomas")
-          ? `A third of the germplasm vault, eaten to stay alive, is no longer a recovery cost. Tomas is in the room when someone uses it as a charge.\n\n`
+          ? `"You ate a third of it," somebody says to Tomas. They mean the seeds. He has been waiting for that. "I did," he says, "and I can tell you what every one of them would have been."\n\n`
           : isAlive("amara")
-            ? `Amara still has the arithmetic: a third gone, two-thirds green. Tomas is not here to answer the charge.\n\n`
-            : `The crew still remembers the eaten third of the germplasm vault. The man who ate it is not here to answer.\n\n`;
+            ? `"Tomas ate a third of it," somebody says. They mean the seeds. "And he kept the rest of it green," says Amara, "and he isn't here, so you can say it to me."\n\n`
+            : `Somebody brings up the third of the seeds that Tomas ate. Nobody brings up that he isn't here to answer.\n\n`;
       } else if (state.flags.manifest_lie) {
         t += isAlive("tomas")
-          ? `Tomas lets the official line stand. You logged the germplasm shortfall as breach loss.\n\n`
+          ? `Somebody says that the breach took a third of the seeds. It's what you put in the log. Tomas looks into his cup, and he lets it stand.\n\n`
           : isAlive("amara")
-            ? `Amara still has two books that do not shake hands. You logged the germplasm shortfall as breach loss.\n\n`
-            : `The germplasm shortfall is still logged as breach loss. Someone uses that line as if it were the whole report.\n\n`;
+            ? `Somebody says that the breach took a third of the seeds. It's what you put in the log. "So it says," says Amara, and she gets up to fill the kettle.\n\n`
+            : `Somebody says that the breach took a third of the seeds. It's what you put in the log, and by now it's what happened.\n\n`;
       }
 
       const fav = favoritism();
-      if (fav && crew[fav.favored] && isAlive(fav.favored)) {
-        t += `More than one person has noticed how often you turn toward ${crew[fav.favored].name}. The observation is no longer private.\n\n`;
+      if (fav && crew[fav.favored] && isAlive(fav.favored)) t += `They've all noticed where you look when you come in. ${crew[fav.favored].name} has noticed that they've noticed.\n\n`;
+      if (hasMark("sela", "spoken") && isAlive("sela")) t += `Sela has painted a yellow circle on both of the kettles.\n\n`;
+      if (f.crisis === "vent") {
+        t += f.ring === "carried" ? `The lower ring has been open since the night that you went in. People still walk the long way round.\n\n` : `The lower ring is still shut. Nobody has asked you to open it.\n\n`;
       }
-      if (hasMark("sela", "spoken") && isAlive("sela")) {
-        t += `Sela's yellow circles have multiplied across spare plating. The ritual is no longer private.\n\n`;
-      }
-      if (state.flags.crisis === "vent") {
-        t += `The sealed section is still sealed. No one has asked to open it.\n\n`;
-      }
-      if (isAlive("elias")) t += state.flags.file ? `Elias checks the seals at the same hours as before.` : `Elias has begun keeping his own informal watch list.`;
-      if (isAlive("amara")) t += ` Amara has stopped pretending the hydroponics bay is only about food.`;
-      t += `\n\nYou can feel the lines hardening. The next order will not be answered the same way by everyone.\n\n`;
-      
+      if (isAlive("elias")) t += f.file ? `Elias checks the seals at the same hours as before.\n\n` : `Elias has started to keep a list. He doesn't say what it's a list of.\n\n`;
       // SUN-ENDINGS-01: this screen is followed at once by the stock-taking in reckon_summary, so what
       // stands between the Commander and the crew is told as the four strongest lines, not as all of them.
       const standing = [];
-      const f = state.flags;
       if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
-      if (f.cascade_truth === "open") standing.push(`The cascade records are out. Trust is a different shape now.`);
-      else if (f.cascade_truth === "sealed") standing.push(`You sealed the cascade records. Someone will unseal them eventually.`);
-      if (hasMark("conflict", "held")) standing.push(`You held the line when the corridor refused you. That fact is still walking around.`);
+      if (f.cascade_truth === "open") standing.push(`The cascade records are pinned up by the door. People read them with their backs to you.`);
+      else if (f.cascade_truth === "sealed") standing.push(`Somebody asks when they'll be allowed to see the cascade records. You're the one who sealed them, so they're asking you.`);
+      if (hasMark("conflict", "held")) standing.push(`You held the line when it came to a quarrel in the corridor. Nobody has quarreled there since. They wait until you've gone.`);
       else if (hasMark("conflict", "backed")) {
-        // SUN-BLEAK-ENDING-HONESTY-01: "Neither" needs Elias's sentence before it.
         standing.push(isAlive("elias")
-          ? `You backed down a step when the crew pushed. Elias has not forgotten. Neither have the people who needed it.`
-          : `You backed down a step when the crew pushed. The people who needed it have not forgotten.`);
+          ? `You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly. Elias remembers it.`
+          : `You gave ground when it came to a quarrel in the corridor. The ones you gave it to remember that kindly.`);
       }
       if (f.elias_power === "high") {
         standing.push(isAlive("elias")
-          ? `Elias still holds the security authority you gave him. That has not been free.`
-          : `The security authority you gave Elias has no holder. The rules he wrote are still being followed.`);
+          ? `Elias still has the keys that you gave him. He puts them on the table when he sits down.`
+          : `Elias's keys are on the hook by the door. Nobody has picked them up, and nobody has broken one of his rules.`);
       }
       if (f.file) { /* SUN-ELIAS-FILE-01: the whole ship has heard the file; the top of this screen says so */ }
       else if (f.past === "owned") {
         standing.push(isAlive("elias")
-          ? `Your past is not only Elias's private resource now. You owned it once in front of him.`
-          : `You owned your past out loud once, in front of Elias. That was the last time it was anyone's leverage.`);
+          ? `You told Elias what you did to get here, to his face. He has never brought it up again. You've noticed him not bringing it up.`
+          : `You told Elias what you did to get here, to his face. There's nobody left who could use it.`);
       } else if (f.past === "deflected" || f.past === "denied") {
         standing.push(isAlive("elias")
-          ? `Your past is still a lever. Elias has not spent it yet — or has not needed to.`
-          : `Your past is still on file somewhere. The man who knew where stopped being able to say.`);
+          ? `Elias still has your file, and he hasn't used it. Tonight he has brought it to supper.`
+          : `Your file is still on the ship somewhere. Elias was the only one who knew where.`);
       } else if (f.past === "threatened" && isAlive("elias")) {
-        standing.push(`Elias has not spent the file. He has also not forgotten the threat.`);
+        standing.push(`Elias hasn't used your file. He hasn't forgotten what you said to him about it, either.`);
       }
-      if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`Elias still answers faster when you ask without an audience.`);
-      if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas's silence toward you is less braced.`);
-      if (hasMark("jiro", "bonded") && isAlive("jiro")) standing.push(`Jiro's reports carry an extra careful line.`);
+      if (hasMark("elias", "bonded") && isAlive("elias")) standing.push(`When there's nobody else about, Elias answers you before you've finished. In here he waits.`);
+      if (hasMark("tomas", "bonded") && isAlive("tomas")) standing.push(`Tomas moves up on the bench when you come in. He doesn't look round to see who it is.`);
+      if (hasMark("jiro", "bonded") && isAlive("jiro")) standing.push(`Jiro's reports have begun to say good morning.`);
       // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending, not here and at final_choice too.
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
-        standing.push(`Lena knows enough of your ground-side file to factor it into medical priorities. She has not made a speech about it.`);
+        standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
       }
-      if (f.mira_favor && isAlive("mira")) standing.push(`Mira's one-time stock release is already spent. She will not invent another.`);
-      if (f.elias_power === "limited" && isAlive("elias")) standing.push(`Elias works without freelancing. He has not forgotten the leash.`);
+      if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
+      if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : `Elias asks you before he does anything. He makes sure that everybody hears him ask.`);
       if (f.mid_arc === shape) { /* same lean as above */ }
-      else if (f.mid_arc === "future") standing.push(`The mid-voyage work leaned Future. The living sections felt it.`);
-      else if (f.mid_arc === "living") standing.push(`The mid-voyage work leaned Living. The vault sections felt it.`);
+      else if (f.mid_arc === "future") standing.push(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`);
+      else if (f.mid_arc === "living") standing.push(`The work that you chose, back in the middle, was all for the warm end of the ship. The people from the cold end still bring it up.`);
       if (standing.length) t += `${standing.slice(0, 4).join("\n\n")}\n\n`;
-      if (state.cohesion <= 0) t += `Cohesion is gone. People still obey the minimum. They do not offer anything extra. Conversations stop when you enter a room.\n\n`;
-      else if (state.cohesion <= 12) t += `Cohesion is near the floor. Offers of help arrive late or not at all.\n\n`;
-      if (state.supplies <= 0) t += `Supplies are at zero. The next real expenditure will come out of bodies or hull.\n\n`;
-      else if (state.supplies <= 8) t += `Supplies are thin enough that every request is already an argument.\n\n`;
+      if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
+      else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
+      if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
+      else if (state.supplies <= 8) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
+      t += `They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`;
 
       return t.trimEnd();
     },
     choices: [
       { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "A crowd is a threat, Commander," he says. "Even this one."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
-      { text: "Pick a side yourself and make it visible.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 2 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal, in front of everyone: which side you stand on, and that it is not up for a vote. Some of them look at you. More of them look at each other.`, { who: "amara", text: `"There it is," Amara says quietly. "Now everyone knows whose shade they're standing in."` }] },
+      // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.
+      { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal: if it comes to it again, it will be whoever is at this table. You say that it isn't up for a vote. A few people put down their forks.`, { who: "jiro", text: `"Then I'd like it minuted how many aren't at the table," says Jiro. He knows the number. He says it, and then he passes the salt.` }, { who: "elias", text: `"Then say what we're carrying them for, Commander," says Elias. He waits for a moment, in case you know.` }] },
+      { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal: if it comes to it again, it will be the ones who can't ask. You say that it isn't up for a vote. Some of them look at you. More of them look at each other.`, { who: "amara", text: `"There it is," Amara says quietly. "Now everyone knows whose shade they're standing in."` }] },
       { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 }, reply: [`You post it where the whole ship passes: the dead and the near-loss are the crew's to remember, in their own words, and no one will edit them.`, { who: "tomas", text: `Tomas reads the notice twice. Then, under it, he writes the first name himself.` }] },
       { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 }, reply: [`You decide to give them all of it, and you spend a shift writing it down first, so nothing gets rounded off in the telling.`, { who: "jiro", text: `Jiro reads your draft and strikes one word: "approximately." "You have the number," he says. "Use it."` }] }
     ]

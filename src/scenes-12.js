@@ -21,6 +21,9 @@ registerScenes({
         : isAlive("lena") && state.flags.vault_sacrifice === "living"
           ? `Your doctor says you let some of your vault go so that people could breathe. So perhaps you'll follow what I did with mine.`
           : `I need you to hear this before you read it off a manifest.`} I ate the vault. Not all of it — a third, near enough. Sprouted it in trays and ate the future one species at a time, because the future doesn't chew itself and I wasn't ready to stop being somebody's present. I kept a list. Every name I ate. One of them was Hokkaidō cold-line rice — the variety that would have grown in the first soil they planned to break. I ate it on day six because the protein was clean and the list had to start somewhere. It tasted like nothing. That was the point. You'll have it, all of it, because they were seeds with names and they deserve better than a number."\n\nHe turns his head from the ceiling and looks at you.\n\n"What you tell the others is command. What I just told you is true. Those don't have to match. I'd rather they did."`;
+      // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
+      if (state.flags.ring === "fault") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure."`;
+      else if (state.flags.ring === "named" || state.flags.ring === "carried") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down."`;
       return t;
     },
     choices: [

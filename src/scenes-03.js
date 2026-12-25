@@ -25,11 +25,43 @@ registerScenes({
         t += ` The air recyclers still carry a faint metallic taste`;
         if (isAlive("lena")) t += ` that Lena says is not chemical`;
         t += `.\n\n`;
-        if (!isAlive("amara")) t += `Amara's house key from Lagos is found on the deck outside the sealed section. No one picks it up for a long time.\n\n`;
+        // SUN-WEAK-SCENES-01: what was done about it afterward (flags.ring)
+        t += {
+          named: `There are four lines in the log, with your name under them.${isAlive("mira") ? ` Mira has read them. Then she went back, and read them again.` : ``}\n\n`,
+          fault: `The log says PRESSURE FAILURE, LOWER RING. Nobody who was in the room has opened it since.\n\n`,
+          carried: `You have put them in the cold section, next to Rourke. Somebody has been in there since, and found Sela's pigment stick, and put it in her pocket.\n\n`
+        }[state.flags.ring] || ``;
+        if (state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela")) t += `Sela's tin of sweets is still in her locker. There are fourteen left in it. Nobody has moved it, and everybody has counted.\n\n`;
+        if (!isAlive("amara")) t += state.flags.ring === "carried"
+          ? `Amara's house key from Lagos is on the deck by the lower hatch in the morning. It must have come off the cord when you carried her. No one picks it up for a long time.\n\n`
+          : `Amara's house key from Lagos is found on the deck outside the sealed section. No one picks it up for a long time.\n\n`;
         if (isAlive("tomas")) t += `Tomas sits on the floor of the common area with his cross in both hands and does not move when people pass.\n`;
         if (isAlive("mira")) t += `Mira has disabled the intercom channel that still loops the last eleven seconds.\n`;
         if (isAlive("elias")) t += `Elias does not apologize.\n`;
         t += `\n`;
+      } else if (["sela", "amara", "both"].includes(state.flags.ring) && ringBothInside()) {
+        // SUN-WEAK-SCENES-01: the cut, by who came through the hole first
+        t += {
+          sela: `Sela has got Amara by the wrist. She had it through the hole, and she had it on the ladder, and she has it now, while Lena tries to get a cuff on that arm. "She'll let go when she lets go," says Amara. "Do the other one."`,
+          amara: `Amara won't sit down. She's standing behind Sela's chair, with both hands on the back of it. "You'd a girl of twenty in there," she says to you, "and you took me." She isn't thanking you.\n\n"It was fifty-one seconds," says Sela. "It is not a large number. I would like her to sit."`,
+          both: `They're on one cot, because neither of them will be moved to the other. They have each got a burn across the shoulder, one on the left and one on the right, like two halves of something. Lena does them both with the same piece of gauze.`
+        }[state.flags.ring].replaceAll("Lena", isAlive("lena") ? "Lena" : "somebody") + `\n\n`;
+        if (storesKeepers().includes("sela")) t += {
+          ignore: `The tin of sweets goes round. Sela says that it was for the children on the list. She says that she has decided to be flexible.\n\n`,
+          vote: `Somebody has brought the tin of sweets from the galley shelf. It goes round, and it comes back to Sela last, with one in it. Nobody says anything about that.\n\n`
+        }[state.flags.stores] || ``;
+        t += state.flags.priority === "repairs"
+          ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
+          : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big, and there was nobody in it. You'll be walking round that part of the ship for the rest of the voyage.\n\n`;
+      } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
+        // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
+        if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen. She doesn't scold you. "Don't make a habit of it," she says. "You're the only person they still listen to."\n\n`;
+        t += {
+          mask_sela: `Sela comes and sits by the cot. She has washed the mask. "There were three minutes in it," she says. "I used two. I was going to give it back, and then you fell down."`,
+          mask_amara: `Amara has the next cot. She talks all night, mostly to you, about a woman she knew who kept goats on a roof. In the morning she says, "You'd the one mask, you eejit," and turns over, and sleeps for eleven hours.`,
+          mask_kept: `You kept the mask on, and so you could lift, and so everybody is alive. They both know it. Sela has a cough that she didn't have before. Each time, she looks over to see whether you heard, and then she looks sorry.`
+        }[state.flags.ring] + `\n\n`;
+        if (isAlive("elias")) t += `Elias had the ship while you were in there. He gives it back four minutes early.\n\n`;
       } else if (state.flags.crisis === "cut") {
         if (isAlive("amara")) t += `Amara sits with her back to a bulkhead and will not speak for the first hour.\n`;
         if (isAlive("jiro") && isAlive("sela")) t += `Jiro holds Sela until she finally sleeps.\n`;
@@ -57,7 +89,8 @@ registerScenes({
         t += `\n\n`;
       } else {
         t += `People watch you more carefully than before.`;
-        if (isAlive("elias")) t += ` The names Elias gave you have not been forgotten. Neither has the fact that you asked for them.`;
+        if (state.flags.elias_list === "four" && isAlive("elias") && isAlive("mira")) t += ` Mira has seen Elias's list. She hasn't said anything about being on it. She has only told him that it isn't in alphabetical order.`;
+        else if (isAlive("elias")) t += ` The names Elias gave you have not been forgotten. Neither has the fact that you asked for them.`;
         t += `\n\n`;
       }
 

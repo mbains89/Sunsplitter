@@ -8,6 +8,7 @@ registerScenes({
       let t = `The habitation ring is warmer than the rest of the ship — and failing in smaller, meaner ways. There is a tap that runs hot for nine seconds. There is a light that works if you hit it, and a dent in the wall where people do.\n\n`;
       if (isAlive("amara")) {
         t += `Amara Vale has rerouted a water line with her own hands. The house key from Lagos hangs at her throat while she works.\n\n`;
+        if (state.flags.ring === "mask_amara") t += `There's a mask hanging on the tap, with your name on it. "That's yours," she says. "I'll not be owing you one."\n\n`;
         t += `"I can keep the trays and the wash cycle if you give me supply margin. Or I can shut the green down to keep the recyclers honest."\n\n`;
         if (hasMark("amara", "plants_matter")) t += `She already heard you say living things matter. She is waiting to see if that was a sentence or a policy.\n\n`;
         if (hasMark("amara", "math_first")) t += `She does not look at you when she speaks. The math-first answer still sits between you.\n\n`;
