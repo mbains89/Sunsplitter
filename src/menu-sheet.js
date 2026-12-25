@@ -239,7 +239,8 @@ function showWhereYouWere(savedAt) {
     if (box) box.remove();
     const first = document.querySelector("#story .scene-text");
     if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
-    window.scrollTo(0, 0);
+    const main = document.getElementById("main"); // what scrolls is #main, not the page
+    if (main) main.scrollTop = 0;
   };
   return true;
 }

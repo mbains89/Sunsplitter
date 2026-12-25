@@ -223,6 +223,10 @@ const SOUND_TOUCHES = [
   ["gives each of them a quarter turn", "valve"],
   ["The wheel takes a quarter turn it did not have to give", "wheel"],
   ["He gets another quarter turn out of it", "wheel"],
+  ["two kettles, coming to the boil", "kettles"],
+  ["The kettle works. It has a whistle", "kettles"],
+  ["There's a tone, and a ship's name in numbers", "designator"],
+  ["It's one note, very quiet, and it never stops for breath", "note"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
   ["The thermal spine ticks as it cools", "cooling"]
@@ -1355,6 +1359,13 @@ const shipSound = (() => {
         tone(p, at, 190, 0.05, 0.5, 0.5, { type: "sawtooth", cut: 1300, hold: 0.7, glide: 0.88, glideTime: 1.4, pan: 0.15 });
         tone(p, at + 0.2, 612, 0.02, 0.4, 0.4, { type: "sawtooth", cut: 2100, hold: 0.6, glide: 0.93, glideTime: 1.2, pan: 0.15 });
         strike(p, at + 1.9, 0.12, 210, 0.15);
+      }],
+      // Two tables, two kettles, a little out of time.
+      kettles: [8, 0.5, 0.6, (p, at) => {
+        for (const [t, pitch, pan] of [[0, 1180, -0.35], [0.9, 1320, 0.35]]) {
+          puff(p, at + t, "bandpass", 700, 0.8, 0.05, 1.6, 4.5, { pan });
+          tone(p, at + t + 1.4, pitch * 0.8, 0.03, 1.2, 0.9, { hold: 2.4, glide: 1.25, glideTime: 1.6, pan });
+        }
       }],
       // Wait for it to scream first.
       scream: [9, 0.6, 0.5, (p, at) => {

@@ -163,6 +163,8 @@ function shipMemorySanitize(parsed) {
     };
     const left = shipMemoryKept(parsed.last.kept);
     if (left.length) clean.last.kept = left;
+    const line = shipMemoryLogLine(parsed.last.line);
+    if (line) clean.last.line = line;
   }
   clean.prints = shipMemoryUniqueList(parsed.prints, print => SHIP_MEMORY_PRINT_RE.test(print), SHIP_MEMORY_MAX_PRINTS);
   clean.kept = shipMemoryKept(parsed.kept);
@@ -176,6 +178,13 @@ function shipMemorySanitize(parsed) {
     }
   }
   return clean;
+}
+
+// SUN-LOG-LINE-01: what the player wrote in the log at the end of the last run, as one plain line, or "".
+const LOG_LINE_MAX = 100;
+function shipMemoryLogLine(source) {
+  if (typeof source !== "string") return "";
+  return [...source.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim()].slice(0, LOG_LINE_MAX).join("").trim();
 }
 
 // SUN-SHELF-01: ids that src/keepsakes.js knows, each once.
@@ -255,6 +264,22 @@ function shipMemoryUpdate(change) {
   } catch (e) {
     return false;
   }
+}
+
+// SUN-LOG-LINE-01: keeps the line with the last finished run, so the next one to finish starts a clean page, and
+// "Forget this ship" takes it too. An empty line takes it out again. It never leaves the device and is in no save.
+function shipMemoryWriteLogLine(text) {
+  const line = shipMemoryLogLine(text);
+  let kept = false;
+  shipMemoryUpdate(memory => {
+    if (!memory.last) return false;
+    kept = true;
+    if (line === (memory.last.line || "")) return false;
+    if (line) memory.last.line = line;
+    else delete memory.last.line;
+    return true;
+  });
+  return kept;
 }
 
 // SUN-MEMORY-BOARD-01 (D8(a)): "Forget this ship". Removes this key and nothing else: no save, no
@@ -476,6 +501,7 @@ function shipRemembersWakeLine() {
 // One line under the scene's own text when this run reaches a place where the
 // last finished run did something the ship still holds: an entry in the command log, the vault, the
 // tether, the crisis, a hard call, the last order, and the first sight of someone who was lost then.
+// The log entry is the player's own when they left one on What Remains (SUN-LOG-LINE-01).
 // Fixed per fact, no randomness and no count. A line says what was done before and never which order is
 // better. It is only the Commander's own sense: nobody aboard remembers, and no lost person is named.
 // It changes no choice, cost or outcome. A run that has nothing in common with the last one sees the log entry only.
@@ -557,7 +583,7 @@ function shipRemembersEchoLine(id) {
     const memory = shipMemoryRead();
     const last = memory.runs ? memory.last : null;
     if (!last) return "";
-    if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${SHIP_ECHO_LOG[last.ending]}`;
+    if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${last.line ? `"${last.line}"` : SHIP_ECHO_LOG[last.ending]}`;
     if (id === "vault_sacrifice") return SHIP_ECHO_VAULT[last.forks.vault] || "";
     if (id === "act2_tether_sighting") return SHIP_ECHO_TETHER[last.forks.tether] || "";
     if (id === "final_choice") return SHIP_ECHO_FINAL[last.forks.final] || "";
