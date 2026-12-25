@@ -169,7 +169,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",
@@ -718,8 +718,10 @@ function offerLastShip() {
 }
 // SUN-NEW-PLAYER-01: a first run is asked who you are and nothing else. The harder starts and the choice of ship come
 // once there has been a run to compare them with.
+// SUN-ONE-EVENING-01: a run in any slot counts, also one from before runs drew a ship, and one that cannot be read.
+function runKnown(slot) { return !!lastShip(slot || activeSaveSlot) || !!shipRemembersToneLine() || [1, 2, 3].some(slotHasAnyBytes); }
 function offerRunChoices() {
-  const known = !!lastShip(pendingNewRunSlot || activeSaveSlot) || !!shipRemembersToneLine();
+  const known = !commanderSigning && runKnown(pendingNewRunSlot);
   for (const id of ["commander-terms", "commander-ship"]) {
     const field = document.getElementById(id), label = field && typeof field.closest === "function" ? field.closest("label") : null;
     if (label) label.classList.toggle("hidden", !known);
@@ -954,7 +956,7 @@ function newRunTargetSlot() {
 // slot (the Commander panel opened some other way) nothing starts and nothing is written.
 // SUN-SECOND-TAB-GUARD-01: if another tab changed that slot since New run opened (a storage event
 // the title missed, or one still on its way), stop, write nothing, and say so.
-function commitNewRunWithCommander() {
+function commitNewRunWithCommander(opts) {
   const slot = typeof parseSaveSlot === "function" ? parseSaveSlot(pendingNewRunSlot) : null;
   const changed = !!slot && typeof newRunSlotChanged === "function" && newRunSlotChanged(slot);
   hideCommanderCreate();
@@ -966,8 +968,14 @@ function commitNewRunWithCommander() {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, before: draft.before });
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, before: opts && opts.sign === "later" ? "" : draft.before });
   if (!started) return false;
+  if (opts && opts.sign === "later") {
+    state.flags.first = "unsigned";
+    if (typeof persistSave === "function") persistSave({ silent: true, slot });
+    showCinematic("intro");
+    return true;
+  }
   applyCommanderTokens(draft);
   if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
   if (typeof persistSave === "function") persistSave({ silent: true, slot });
@@ -978,13 +986,50 @@ function commitNewRunWithCommander() {
   showCinematic("intro");
   return true;
 }
-function confirmCommanderCreate() { return commitNewRunWithCommander(); }
+function confirmCommanderCreate() { return commanderSigning ? signCommander() : commitNewRunWithCommander(); }
+
+// SUN-ONE-EVENING-01: on a first run the form comes after the opening, on the way from Lena to Elias. showScene stops
+// here and shows it, without the question of who you were before the ship (L-071): that one changes the opening, and is
+// first asked on the second run. It does so with the next scene already saved, so that a reload in the middle of the form comes back to it.
+let commanderSigning = null;
+function commanderToSign(id, opts) {
+  if (state.flags.first !== "unsigned" || id !== "intro_elias") return false;
+  commanderSigning = { id, opts: opts || {} };
+  showScreen("title");
+  setCommanderSigning(true);
+  if (showCommanderCreate()) return true;
+  setCommanderSigning(false); // no form in this page: the run goes on without a name
+  commanderSigning = null;
+  return false;
+}
+function setCommanderSigning(on) {
+  const title = document.getElementById("title-screen");
+  if (title) title.classList.toggle("commander-signing", on);
+  const cancel = document.getElementById("commander-create-cancel");
+  if (cancel) cancel.classList.toggle("hidden", on);
+  const help = document.getElementById("commander-create-help"), ok = document.getElementById("commander-create-ok");
+  if (help) help.textContent = on ? "The next thing on the ship's log is a line for whoever is in command. Everybody has left it blank, and they're all looking at you." : "Pick a callsign, optional seal, and oath. Role stays Commander.";
+  if (ok) ok.textContent = on ? "Sign the log" : "Begin run";
+}
+function signCommander() {
+  const next = commanderSigning;
+  commanderSigning = null;
+  applyCommanderTokens(readCommanderCreateDraft());
+  state.flags.first = "signed";
+  hideCommanderCreate();
+  setCommanderSigning(false);
+  showScreen("game");
+  showScene(next.id, Object.assign({}, next.opts, { signed: true }));
+  if (typeof persistSave === "function") persistSave({ silent: true });
+  return true;
+}
 function advancePastCommanderCreate() {
   const panel = document.getElementById("commander-create");
   if (panel && panel.classList.contains("visible")) return confirmCommanderCreate();
   return false;
 }
 function cancelCommanderCreate() {
+  if (commanderSigning) return signCommander(); // Escape signs what is on the form: there is nothing to go back to
   hideCommanderCreate();
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   return false;
@@ -995,6 +1040,11 @@ function commitNewRun(slot) {
   hideNewRunConfirm();
   slot = typeof parseSaveSlot === "function" ? parseSaveSlot(slot) : null;
   if (!slot) return false;
+  // SUN-ONE-EVENING-01: a first run goes straight in, and says who it is once it has met Lena (commanderToSign).
+  if (!runKnown(slot)) {
+    pendingNewRunSlot = slot;
+    return commitNewRunWithCommander({ sign: "later" });
+  }
   pendingNewRunSlot = slot;
   if (showCommanderCreate()) return false;
   return commitNewRunWithCommander();

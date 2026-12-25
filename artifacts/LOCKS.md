@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `6a8e01b3f75dea46d5b2ca32b6cffe74aad8345ad1688235c093975cc3394344`
+**Roadmap source SHA-256:** `f8c1376789529d27e5a9bf20c140fe05b7ae5f6ebd476d60c1ce6fd479ee58ee`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -178,6 +178,7 @@ Manraj was shown a playable draft and asked "Should your commander have a past t
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-071 | LOCKED | The Commander may have a past, picked on the Commander panel: a judge, a strike leader, a captain who lost a ship, or a bus driver who was taken for the Commander. Picking none is the default and leaves the boarding unspecified. A past is true only in the run that picks it, is kept in the flags `before`, `before_did`, `before_end`, `before_with` and `before_told`, is never scored, and doesn't make a run longer. The Commander stays faceless, with no portrait, gender or name. Opens part of L-025 | ROADMAP §14A, Who the Commander was | 2026-12-25 | Manraj (chose "Yes, add all four"); the pasts and details by Claude, delegated | `237be57ad83f3dc9defda087d33d46bc6efead65` |
+| L-072 | LOCKED | One private hour each evening. The first quiet night has time for one person, and the corridor after the vault has an evening for each of the others, with something else in between; no scene is cut or changed. On a player's first run the Commander form comes after Rourke and Lena, the past (L-071) isn't asked, and the corridor shows four doors at a time and goes quiet after seven hours, ten with the second stop. Saving the living at the vault still rules out a landing | ROADMAP §14A, One evening at a time | 2026-12-25 | Manraj (chose "Yes, build all four"); the numbers and wording by Claude, delegated | `a0942be0c10c7b86b60636f96d97190f5f63b6a7` |
 
 ## Held, deferred, rejected, and limited
 
