@@ -19,6 +19,8 @@ registerScenes({
       if (state.flags.mid_arc === "future") return "arc_future_1";
     },
     get text() {
+      // SUN-NEW-CODE-REVIEW-01: back from the breaker closet (SUN-CREW-SECRET-01), the page is not read out again.
+      if (state.flags.secret_how) return `The two kinds of work are where you left them. One is the drive and the vault. The other is the warm sections, and the people in them. Nobody has started on either without you.`;
       const shape = ideologyShape();
       let t = `Two kinds of work are waiting. One lives in the numbers — drive, trajectory, the restart package that still draws power in the cold. The other lives in the warm sections — air, food, the people who still argue in the corridors.\n\n`;
       if (shape === "future") t += `You have already leaned toward the future. The ship has noticed.\n\n`;

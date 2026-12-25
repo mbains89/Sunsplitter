@@ -5,7 +5,8 @@
 //      still speak does so on its first screen;
 //   B. the screen that says the promise broke says it again when the run is resumed there, and nowhere else;
 //   C. the corridor counts the names on the board from who was brought back;
-//   D. every private hour's memory is kept as private, and is the one What Remains can cite.
+//   D. the fork before the vault reads itself out once: a return from the breaker closet gets a short line;
+//   E. every private hour's memory is kept as private, and is the one What Remains can cite.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -16,7 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(ROOT);
 
 const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
-  const wrong = [], tally = { ended: 0, calls: 0, broken: 0, vault: 0, final: 0 };
+  const wrong = [], tally = { ended: 0, calls: 0, broken: 0, vault: 0, final: 0, fork: 0 };
   const CARE = "very careful not to say so";
   const story = () => document.getElementById("story").innerHTML;
   const endings = Object.fromEntries(SHIP_MEMORY_ENDING_IDS.map(id => [id, 1]));
@@ -57,13 +58,15 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (vault.length && !vault[0].m) wrong.push(seed + " the vault screen is silent");
     if (vault.length > 1) tally.vault++;
     if (runBacklog.entries.filter(e => e.s === "final_choice").length > 1) tally.final++;
+    const forks = runBacklog.entries.filter(e => e.s === "arc_fork");
+    if (forks.length > 1) { tally.fork++; if (forks[1].t.includes("Two kinds of work are waiting") || !forks[0].t.includes("Two kinds of work are waiting")) wrong.push(seed + " the fork reads itself out twice"); }
     if (state.flags.terms_broken) tally.broken++;
   }
   return { wrong, tally };
 })())`, 600000));
 assert.deepEqual(played.wrong.slice(0, 10), []);
 assert.equal(played.tally.ended, 80);
-for (const key of ["calls", "vault", "broken"]) assert.ok(played.tally[key] > 10, `${key}: only ${played.tally[key]} runs tested it`);
+for (const key of ["calls", "vault", "broken", "fork"]) assert.ok(played.tally[key] > 10, `${key}: only ${played.tally[key]} runs tested it`);
 
 // The last order, met again after an aborted burn, and the corridor's count.
 const placed = JSON.parse(rt.evaluate(`JSON.stringify((() => {
@@ -76,7 +79,7 @@ const placed = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(placed, { first: true, again: "", none: "There is a new name on the board now", tomas: "A second name is on the board now",
   jiro: "A second name is on the board now", both: "A third name is on the board now" });
 
-// D. A memory written with someone's name in it, in a scene that is private, is a private memory.
+// E. A memory written with someone's name in it, in a scene that is private, is a private memory.
 const src = readdirSync(resolve(ROOT, "src")).filter(f => /^scenes-\d+\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
 const hours = [...src.matchAll(/remember\(`([^`$]*)\$\{[^`]*`\)/g)].map(m => m[1]).filter(t => !/^(Vented |Amara $)/.test(t));
 assert.ok(hours.length >= 6, `only ${hours.length} private hours found`);
