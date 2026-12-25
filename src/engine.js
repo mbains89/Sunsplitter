@@ -250,11 +250,7 @@ function syncShowCostsControls() {
   }
 }
 
-(function wireShowCostsControls() {
-  if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncShowCostsControls);
-  else syncShowCostsControls();
-})();
+whenPageReady(syncShowCostsControls);
 
 // SUN-NUDITY-FILTER-01 (L-040) — reader setting "Cover nudity in pictures". Default OFF.
 // Presentation only, like the cost and text-pace settings: never serialized into run state,
@@ -384,12 +380,7 @@ function syncCoverNudityControls() {
   }
 }
 
-(function wireCoverNudityControls() {
-  if (typeof document === "undefined") return;
-  const sync = () => { syncCoverNudityControls(); refreshPictureCovers(); };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
-  else sync();
-})();
+whenPageReady(() => { syncCoverNudityControls(); refreshPictureCovers(); });
 
 // SUN-PRICE-TAGS-01 — after a choice, each status value that changed pulses once.
 // Feedback on the existing status bar only: no toast, no popup, no new layer.
@@ -813,17 +804,10 @@ function restorePresentationImages() {
 }
 
 // Boot: tone once → title (with Continue if save exists)
-(function bootScreens() {
-  function go() {
-    if (hasAcknowledgedTone()) showTitleScreen();
-    else showScreen("tone");
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", go);
-  } else {
-    go();
-  }
-})();
+whenPageReady(function bootScreens() {
+  if (hasAcknowledgedTone()) showTitleScreen();
+  else showScreen("tone");
+});
 
 // SUN-034-PLATE-PREFETCH-01: warm the next plate after choices render.
 // Read-only. Does not call onEnter, write state, or touch #scene-image.
@@ -918,8 +902,7 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
   if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(c =>
-    !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)));
+  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
   if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
@@ -1083,9 +1066,7 @@ function showScene(id, opts) {
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
-    if (c.alive && !isAlive(c.alive)) return;
-    if (c.aliveAll && !c.aliveAll.every(k => isAlive(k))) return;
-    if (c.aliveAny && !c.aliveAny.some(k => isAlive(k))) return;
+    if (!choiceHasItsPeople(c)) return;
 
     const requirementsMet = !c.requires || meetsRequirements(c.requires);
     const unpaid = c.effects && !canAffordEffects(c.effects);
@@ -1133,14 +1114,7 @@ function showScene(id, opts) {
     const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
-  prefetchChoicePlates(choiceList.filter(c => {
-    if (!c || c.alive && !isAlive(c.alive)) return false;
-    if (c.aliveAll && !c.aliveAll.every(k => isAlive(k))) return false;
-    if (c.aliveAny && !c.aliveAny.some(k => isAlive(k))) return false;
-    if (c.requires && !meetsRequirements(c.requires)) return false;
-    if (c.effects && !canAffordEffects(c.effects)) return false;
-    return true;
-  }));
+  prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
 
   renderStatus();
 
@@ -1335,11 +1309,7 @@ function cycleReadingFont() {
 // laid out at the standard size first.
 applyReaderType();
 
-(function wireReaderTypeControls() {
-  if (typeof document === "undefined") return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncReaderTypeControls);
-  else syncReaderTypeControls();
-})();
+whenPageReady(syncReaderTypeControls);
 
 function revealPrefersReducedMotion() {
   try {
@@ -1653,8 +1623,7 @@ function refreshRevealRoom() {
     document.addEventListener("keydown", event => { if (SCROLL_KEYS.includes(event.key)) stopFollow(); }, { capture: true, passive: true });
     update();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();
 
 (function wireSceneRevealPointer() {
@@ -1676,8 +1645,7 @@ function refreshRevealRoom() {
       advanceSceneReveal("pointer");
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else bind();
+  whenPageReady(bind);
 })();
 
 function gameplayChoiceButtons() {
@@ -1761,6 +1729,16 @@ function handleGameplayKeydown(event) {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", handleGameplayKeydown);
 })();
+
+// SUN-CLEAN-HOOKS-01: everybody that a choice needs is aboard and alive. Without them it is not shown at all.
+function choiceHasItsPeople(c) {
+  return !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(k => isAlive(k))) && !(c.aliveAny && !c.aliveAny.some(k => isAlive(k)));
+}
+
+// A choice that can be picked now: its people are here, and the ship can pay for it.
+function choiceIsOpen(c) {
+  return choiceHasItsPeople(c) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+}
 
 function canAffordEffects(effects) {
   if (!effects || typeof effects !== "object") return true;
@@ -2556,11 +2534,7 @@ function makeChoice(choice) {
       touchHasMultiplePointers = false;
     }, { passive: true });
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bind);
-  } else {
-    bind();
-  }
+  whenPageReady(bind);
 })();
 
 // --- end engine.js ---

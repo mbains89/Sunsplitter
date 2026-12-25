@@ -114,8 +114,6 @@ registerScenes({
     },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
-      const activeOriginals = ["lena", "mira", "amara", "sela"]
-        .filter(k => state.romance[k] && isAlive(k));
       const joinNames = (keys) => {
         const names = keys.map(k => crew[k] ? crew[k].first : k);
         if (names.length < 2) return names[0] || "";

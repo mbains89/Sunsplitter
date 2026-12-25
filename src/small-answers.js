@@ -26,6 +26,10 @@ const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
   wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
     asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was. I've known people who wouldn't have." She gives you a tray to hold while she thinks about something else.` } },
+  news: { at: ["sun_payoff", "corridor", "offshift_open", "final_choice"], lines: { // good_news, SUN-GOOD-NEWS-01
+    first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she stands there for a second longer, as if there ought to be another half.` },
+    told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
+    night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
   // ── kept for one place ──
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
