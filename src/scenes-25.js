@@ -133,6 +133,8 @@ registerScenes({
       if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
       else if (f.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the shelf between them, squared off. Nobody has dealt.\n\n`;
 
+      t += livesCupLine(); // SUN-EMPTY-PLACE-01
+
       // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
       const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
       const listed = names => names.length === 1 ? `${names[0]} sits` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)} sit`;
