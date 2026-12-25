@@ -276,13 +276,13 @@ const NUDITY_PICTURES = new Set([
   "pursuit_lena.jpg",
   "rear_amara.jpg", "rear_lena.jpg", "rear_mira.jpg", "rear_sela.jpg",
   "romance_amara_tomas.jpg", "romance_lena_1.jpg",
-  "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg",
+  "shower_amara.jpg", "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg", "shower_vess.jpg", // SUN-REBUILD-SHIP-01
   "vess_intimate.jpg",
   // In images/ but rendered by no scene today.
   "afterglow_vess.jpg", "amara_rear.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg",
   "mira_rear.jpg", "mira_shower.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
   "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg",
-  "sela_rear.jpg", "shower_amara.jpg", "shower_vess.jpg"
+  "sela_rear.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
 const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image", "plate-viewer-image"];
@@ -509,7 +509,7 @@ function lastRuns(slot) {
 // SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
 // differently. Null when no run is left that drew anything.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -551,6 +551,7 @@ function beginFreshCampaign(opts) {
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
   const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
+  const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
@@ -569,6 +570,7 @@ function beginFreshCampaign(opts) {
     if (lastSecret) state.flags.secret_was = lastSecret;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
+    if (lastRooms) state.flags.rooms_was = lastRooms;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
@@ -861,7 +863,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
   if (typeof commanderToSign === "function" && commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -942,7 +944,7 @@ function showScene(id, opts) {
   if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume && typeof backlogRecordScreen === "function") {
@@ -2028,6 +2030,7 @@ const PLATE_FACES = {
   // SUN-HITL-LATE-SIX-01: the six approved Grok Imagine cards recovered from the $ Art chat
   // (XCckB, CzOb5, wT0pe, SJDX2, 8flOC, njQ5P), each checked against the official portraits.
   "images/shower_mira.jpg": ["mira"],
+  "images/shower_amara.jpg": ["amara"], "images/shower_vess.jpg": ["vess"], // SUN-REBUILD-SHIP-01
   "images/rear_mira.jpg": ["mira"],
   "images/rear_amara.jpg": ["amara"],
   "images/rear_sela.jpg": ["sela"],

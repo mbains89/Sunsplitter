@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: fifteen beds, eight cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -836,6 +836,18 @@ Execute §13 rehearsal against one frozen identity.
 ### 1.0 — Public Release
 
 Execute §13 launch gate. Manraj remains the final and separate go/no-go authority.
+
+### Rebuilding the ship, 2026-12-25 (L-073)
+
+Manraj saw a playable draft and chose "Yes, put it in".
+
+- **Seven shut rooms, five to a run, three repairs** (SUN-REBUILD-SHIP-01, `src/scenes-120.js` to 123): the operating room, the baths, the big kitchen, the cinema, the machine shop, the suit room and the records room. The two that a run lacks are never both missing from the next.
+- **Chosen on a drawing of the ship**, which is in the Menu afterward. A tap on a dark room marks its order. Opening nothing is allowed.
+- **One can be lost.** Frost has got into one of the five, and it is gone if the second repair passes it over.
+- **What a room does:** a scene on the day it opens, then one more way out of a deadly order (operating room, suit room, records room, machine shop), an answer to both crises (baths), another way to end the last supper (kitchen, cinema), or an evening (baths, cinema).
+- **Remembered to the end:** a line for each room in every ending, for one that stayed shut, in the last order and in What Remains.
+- **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
+- No meter and no parts to collect. Nothing says which rooms were the right ones.
 
 ---
 

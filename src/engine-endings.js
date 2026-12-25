@@ -41,7 +41,7 @@ function endingAhead() {
   // Collapse.
   if (s <= 4 || (emb < 25 && c < 30) || (integ < 15 && s <= 5)) return "The Quiet Ship";
   // Held together.
-  if (c >= 48 && s >= 5 && integ >= 22 && (f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || f.mid_arc === "living")) return "Still Burning";
+  if (c >= 48 && s >= 5 && integ >= 22 && (f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || f.mid_arc === "living" || roomsWarm())) return "Still Burning";
   // Hard authority, or a cold vault with low cohesion.
   if (c < 30 || f.leadership === "watch" || f.reckon === "suppress" || (f.vault_sacrifice === "future" && c < 40)) return "Fracture";
   return "The Long Dark";
@@ -434,6 +434,7 @@ function buildQuietShipText(deadNames, shape, final) {
   text += buildFinalOrderText(final);
   if (f.breath_answer) text += `You got her through the bad air. It's good air now. There's more of it than you'll need.\n\n`;
   else if (f.custody_answer) text += `You got her through the heat. It's strange to think that there was ever too much of it.\n\n`;
+  text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
   text += `The Sunsplitter drifts. Things stop, one at a time. After each one, somebody goes round and turns off its light, so that it won't look broken.`;
   return text;
 }
@@ -582,6 +583,7 @@ function endingFeatureLines(title) {
     ringEndingLine(), // SUN-WEAK-SCENES-01
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
     beforeEndingLine(), // SUN-COMMANDER-PAST-01
+    roomsEndingLine(title), // SUN-REBUILD-SHIP-01
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
   ].filter(Boolean);
 }
