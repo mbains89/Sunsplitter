@@ -58,7 +58,8 @@ function exerciseJiroVoice(fixtures, mode) {
         // SUN-TURN-BACK-01 (L-066): the turn order is left out of the rows, so they still prove that nothing else moved.
         // SUN-ENDINGS-EARNED-01: so is the form, which is no order.
         const left = scenes.final_choice.choices.map(c => (c.flag && c.flag.final === "turn") || c.next === "reckon_summary");
-        rows.push([f, before, html(), scenes.final_choice.choices.filter((c, i) => !left[i]).map(c =>
+        rows.push([f, before, html(), scenes.final_choice.choices.filter((c, i) => !left[i]).map(({ reply, ...c }) => // SUN-LAST-SUPPER-01: words only
+         
           ({ ...c, text: c.text.replace(phrase, ""),
             next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().filter((b, i) => !left[i]).map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
