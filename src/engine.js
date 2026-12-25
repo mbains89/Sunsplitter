@@ -538,16 +538,21 @@ function beginFreshCampaign(opts) {
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   resetRunState();
-  if (lastMatter) state.flags.matter_was = lastMatter;
-  if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
-  for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
-  if (lastAside) state.flags.aside_was = lastAside;
-  if (lastLocker) state.flags.locker_was = lastLocker;
-  if (lastChess) state.flags.chess_was = lastChess;
-  if (lastSecret) state.flags.secret_was = lastSecret;
-  if (lastMarks) state.flags.course_was = lastMarks;
-  if (lastStories) state.flags.lives_was = lastStories;
-  drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
+  // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
+  const day = isRunDay(opts.day) ? opts.day : "";
+  if (day) state.flags.day = day;
+  else {
+    if (lastMatter) state.flags.matter_was = lastMatter;
+    if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
+    for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
+    if (lastAside) state.flags.aside_was = lastAside;
+    if (lastLocker) state.flags.locker_was = lastLocker;
+    if (lastChess) state.flags.chess_was = lastChess;
+    if (lastSecret) state.flags.secret_was = lastSecret;
+    if (lastMarks) state.flags.course_was = lastMarks;
+    if (lastStories) state.flags.lives_was = lastStories;
+  }
+  drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.

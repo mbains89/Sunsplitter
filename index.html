@@ -329,6 +329,12 @@
               <option value="every">All three at once</option>
             </select>
           </label>
+          <label class="commander-field">Which ship <span class="commander-opt">(optional)</span>
+            <select id="commander-ship" aria-label="Which ship">
+              <option value="" selected>Your own: different every time</option>
+              <option value="today">Today's: the same for everybody</option>
+            </select>
+          </label>
           <div role="group" aria-label="Commander creation actions">
             <button id="commander-create-cancel" class="btn" type="button" onclick="cancelCommanderCreate()">Cancel</button>
             <button id="commander-create-ok" class="btn btn-primary" type="button" onclick="confirmCommanderCreate()">Begin run</button>

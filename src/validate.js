@@ -189,7 +189,7 @@
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela", "lighter", "barge",
       "course_was", "suite", "suite_with", "sail", "customs", "knock",
-      "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
+      "day", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
       "act1_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
       "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",
@@ -701,8 +701,9 @@ function showCommanderCreate() {
   panel.classList.remove("hidden");
   panel.classList.add("visible");
   armTitleDialog(panel);
-  focusModalDialog("commander-create");
   // SUN-IPHONE-POLISH-01: "Begin run" takes the focus and is last, so a phone opened the panel at its end.
+  // Safari scrolls to a focused control after this function has returned, so the focus must not scroll at all.
+  focusModalDialog("commander-create", { preventScroll: true });
   if (typeof showPanelFromTop === "function") showPanelFromTop(panel);
   return true;
 }
@@ -782,10 +783,10 @@ function openModalDialogElement() {
   }
   return null;
 }
-function focusModalDialog(id) {
+function focusModalDialog(id, options) {
   if (!Object.prototype.hasOwnProperty.call(modalDialogOpeners, id)) modalDialogOpeners[id] = document.activeElement || null;
   const target = document.getElementById(MODAL_DIALOG_PRIMARY[id]) || document.getElementById(id);
-  if (target && typeof target.focus === "function") target.focus();
+  if (target && typeof target.focus === "function") target.focus(options);
 }
 // SUN-TUTORIAL-DIALOG-01: Tab and Shift+Tab cycle inside an open dialog, Escape runs the
 // dialog's own cancel path (tutorial = Skip), and close returns focus to the opener or, when the
@@ -889,12 +890,14 @@ function readCommanderCreateDraft() {
   const callsignEl = document.getElementById("commander-callsign");
   const oathEl = document.getElementById("commander-oath");
   const termsEl = document.getElementById("commander-terms");
+  const shipEl = document.getElementById("commander-ship");
   const sealEl = document.querySelector('input[name="commander-seal"]:checked');
   return {
     commanderCallsign: callsignEl && callsignEl.value ? String(callsignEl.value).slice(0, 32) : "Ash",
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
     commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
-    terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : ""
+    terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
+    day: shipEl && shipEl.value === "today" ? runDay() : "" // SUN-DAYS-RUN-01
   };
 }
 function applyCommanderTokens(tokens) {
@@ -927,7 +930,7 @@ function commitNewRunWithCommander() {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const started = beginFreshCampaign({ persist: true, slot });
+  const started = beginFreshCampaign({ persist: true, slot, day: draft.day });
   if (!started) return false;
   applyCommanderTokens(draft);
   if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
