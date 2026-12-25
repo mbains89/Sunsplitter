@@ -26,7 +26,7 @@ const SOUND_SCENE_BEDS = {
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
-    dose_left clock_blood tooth_three`,
+    dose_left clock_blood tooth_three before_wake`,
   corridor: `wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
@@ -41,7 +41,8 @@ const SOUND_SCENE_BEDS = {
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
     sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
-    turn_cost roll_two roll_three tooth_one place_back breath_bled custody_shares status`,
+    turn_cost roll_two roll_three tooth_one place_back breath_bled custody_shares status
+    event_before before_breath before_late`,
   bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -58,8 +59,13 @@ const SOUND_SCENE_BEDS = {
     eaten_row hive_telling spoon_left spoon_late bond_tomas`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
+<<<<<<< HEAD
     custody_thaw custody_severed custody_shared eaten`,
   engine: `close_mira close_mira_late crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+=======
+    custody_thaw custody_severed custody_shared before_custody eaten`,
+  engine: `crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+>>>>>>> 04221ff84de80ea55dad4ba29aa2902d445cbd8b
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails

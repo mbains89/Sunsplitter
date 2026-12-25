@@ -1,6 +1,12 @@
 // Sunsplitter — scenes-32.js
 // 0.28.1c size hygiene. Pure mechanical. mid-b: pursuit_window + pursuit_mira + sex
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-ONE-EVENING-01: once this evening's hour is spent, only the person it was spent with can still come looking.
+function pursuitTonight(who) {
+  if (!state.romance[who] || state.pursuit[who] || !isAlive(who)) return false;
+  return !eveningSpent() || state.flags.evening_with === who && eveningAgain(who);
+}
+
 registerScenes({
 
   // SUN-V035-PLAYTEST-VESS-RECAP-01: acknowledge Vess separately from second approaches.
@@ -17,7 +23,7 @@ registerScenes({
     get text() {
       const open = [];
       for (const who of ["mira", "amara", "sela", "lena"]) {
-        if (state.romance[who] && !state.pursuit[who] && isAlive(who)) open.push(crew[who].name);
+        if (pursuitTonight(who)) open.push(crew[who].name);
       }
       // SUN-ONE-STORY-01: the window explains itself once. A return only says who is left.
       const again = Object.values(state.pursuit).some(Boolean);
@@ -30,7 +36,7 @@ registerScenes({
       } else {
         t += `Nobody is coming to look for you.\n\n`;
       }
-      if (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates()) {
+      if (!eveningSpent() && hasOpenRomanceGates()) {
         t += `You can still check who is willing to meet without an audience. It comes out of the same hour.\n\n`;
       }
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
@@ -41,19 +47,11 @@ registerScenes({
     },
     get choices() {
       const opts = [];
-      if (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates()) {
+      if (!eveningSpent() && hasOpenRomanceGates()) {
         opts.push({ text: "Use the last private window on someone new.", next: "intimacy_window" });
       }
       for (const who of ["mira", "amara", "sela", "lena"]) {
-        if (state.romance[who] && !state.pursuit[who] && isAlive(who)) {
-          const label = {
-            mira: "Mira finds you again in the drive bay.",
-            amara: "Amara locks the bay hatch a second time.",
-            sela: "Sela is waiting at the bulkhead with the pigment still wet.",
-            lena: "Lena stops you outside medical — not for a report."
-          }[who];
-          opts.push({ text: label, next: "pursuit_" + who, alive: who });
-        }
+        if (pursuitTonight(who)) opts.push({ text: PURSUIT_LABELS[who], next: "pursuit_" + who, alive: who });
       }
       if (isAlive("mira") && !state.favors.mira && (state.trust.mira || 0) >= 45) {
         opts.push({ text: "Ask Mira for one quiet favor — parts only she can free.", next: "favor_mira", alive: "mira" });

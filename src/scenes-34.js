@@ -95,6 +95,12 @@ registerScenes({
   // ═════════════════════════════════════════════════════════════════
 
   debt_notice: {
+    // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
+    onEnter: (entry = {}) => {
+      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
+      if (state.flags.evening_seen && !closeSecond()) return "act3_spine_next"; // SUN-ROMANCES-01: once more, for a second partner
+      state.flags.evening_seen = true;
+    },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
       const activeOriginals = ["lena", "mira", "amara", "sela"]
@@ -108,6 +114,8 @@ registerScenes({
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
+        const heard = closeLaterLines();
+        for (const line of heard) r += line + `\n\n`;
         if (state.romance.vess && isAlive("vess")) {
           r += closeVessLine() + `\n\n`;
         }
@@ -117,7 +125,7 @@ registerScenes({
         const still = debt.filter(k => !["tomas", "jiro", "vess"].includes(k) && !(k === "amara" && hasMark("amara", "privacy_left")));
         r += still.length
           ? `The common corridor is no warmer than the last time you came back to it. ${joinNames(still)} ${still.length === 1 ? "gives" : "give"} you the work and nothing extra.`
-          : `Nobody in the common corridor makes a speech about it.`;
+          : heard.length ? `Nobody else in the common corridor makes a speech about it.` : `Nobody in the common corridor makes a speech about it.`;
         return r;
       }
       // SUN-WEAK-SCENES-01: a run in which nobody's door was opened is not told whom it kept close.

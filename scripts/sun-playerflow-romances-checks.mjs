@@ -65,6 +65,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const other = who === "lena" ? "mira" : "lena";
     const morning = o => { start(o); for (const w of ["tomas", "jiro", "vess"]) if (w !== who) delete state.recovered[w]; clear(); showScene("debt_notice"); return text(); };
     r.morning[who] = [morning({ romance: [who] }), who === "vess" ? "" : morning({ romance: [who, other] }), who === "vess" ? "" : morning({ romance: [other], declined: [who] })];
+    // The corridor's later evenings: a second partner is noticed by the first, once, and the same two are not told again.
+    if (who !== "vess") { const again = (o, seen) => { start({ romance: [who, other], flags: { evening: 2, evening_with: who, ...(seen ? { evening_seen: true } : {}) }, ...o }); clear(); showScene("debt_notice"); return state.scene === "debt_notice" ? text() : state.scene; };
+      r.evenings = r.evenings || {}; r.evenings[who] = [again({}, false), again({}, true), again({ romance: [who] }, true), again({ romance: WHO.filter(w => w !== "vess") }, true), again({ dead: [other] }, false).includes(crew[other].first)];
+      start({ romance: [who, other], flags: { evening: 2, evening_with: who, evening_seen: true } }); state.pursuit[who] = true; clear(); showScene("debt_notice"); r.evenings[who].push(state.scene); }
     start({ romance: [who], crisisPath: null }); const stand = closeDeclareLine(); clear(); showScene("act3_crisis_declare"); if (!stand || !text().includes(stand.split("\\"")[0].trim().slice(0, 30))) errors.push(who + ": nowhere to stand in the crisis");
     start({ romance: [who] }); clear(); showScene("reckon_summary"); if (!/NEXT OF KIN/.test(text())) errors.push(who + ": not on the form");
     start(); const no = scenes[who === "vess" ? "vess_offer" : "pursuit_" + who].choices.at(-1); if (!no.reply || no.reply[0].who !== who) errors.push(who + ": says nothing to a no");
@@ -79,6 +83,11 @@ for (const [key, ok] of Object.entries(out.remains)) assert.ok(ok, `What Remains
 for (const [who, [alone, both, no]] of Object.entries(out.morning)) {
   assert.ok(alone.length > 100, `${who}: no morning after`);
   if (who !== "vess") assert.ok(alone !== both && /I (know|minded|noticed)|I'm not asking/.test(both) && no.length > 100, `${who}: the morning does not know about the others`);
+}
+for (const [who, [first, seen, only, third, ghost, pursued]] of Object.entries(out.evenings)) {
+  const name = { lena: "Lena", mira: "Mira", amara: "Amara", sela: "Sela" }[who];
+  assert.ok(first === seen && first.includes("know about " + name) || first.includes('"' + name + ',"'), `${who}: nobody notices a second partner: ${first}`);
+  assert.deepEqual([only, third, ghost, pursued], ["act3_spine_next", "act3_spine_next", false, "act3_spine_next"], `${who}: the corridor says its piece again`);
 }
 const late = Object.values(out.late);
 assert.equal(new Set(late).size, late.length - Object.keys(out.late).filter(k => k.endsWith("broken")).length * 2 / 3, "two of the second moments read the same");

@@ -35,14 +35,14 @@ const fixed = run(`
 assert.deepEqual(fixed.errors, []);
 
 const found = {}; let ended = 0;
-for (let from = 1; from <= 240; from += 30) {
+for (let from = 1; from <= 270; from += 30) {
   const part = run(`
     const t = { found: {}, ended: 0 };
     for (let seed = ${from}; seed < ${from} + 30; seed++) {
       let v = seed * 7919 >>> 0;
       const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
       cancelCinematic(); localStorage.clear(); shipMemoryForget(); resetRunState(); document.getElementById("ending-title").textContent = "";
-      Math.random = rnd; beginFreshCampaign({ persist: false });
+      Math.random = rnd; beginFreshCampaign({ persist: false, before: seed > 240 ? BEFORE_KEYS[seed % 4] : "" }); // SUN-COMMANDER-PAST-01: the last thirty were somebody before
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
         const buttons = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
         if (!buttons.length) break;
@@ -54,7 +54,7 @@ for (let from = 1; from <= 240; from += 30) {
     return t;`, playing);
   ended += part.ended; for (const [id, n] of Object.entries(part.found)) found[id] = (found[id] || 0) + n;
 }
-assert.equal(ended, 240);
+assert.equal(ended, 270);
 const missing = fixed.ids.filter(id => !found[id]);
-assert.ok(missing.length <= 3, `keepsakes that 240 runs never left: ${missing}`);
-console.log(`PASS sun-playerflow-shelf (${fixed.ids.length} keepsakes; 240 runs left ${Object.values(found).reduce((a, b) => a + b, 0)}, never ${missing.join(", ") || "none"})`);
+assert.ok(missing.length <= 3, `keepsakes that 270 runs never left: ${missing}`);
+console.log(`PASS sun-playerflow-shelf (${fixed.ids.length} keepsakes; 270 runs left ${Object.values(found).reduce((a, b) => a + b, 0)}, never ${missing.join(", ") || "none"})`);

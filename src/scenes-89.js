@@ -31,7 +31,7 @@ function closeWho() {
 function closeTakes() {
   if (state.flags.close_for) return state.flags.close_for;
   if (state.flags.close || !closeWho()) return null;
-  const waiting = String(state.flags.lives_draw || "").split("-").filter(key => LIVES_STORIES.late.of.includes(key) && !state.flags[key]);
+  const waiting = livesLate().filter(key => !livesShut(key) && !state.flags[key]);
   return CLOSE_NOTHING_LOST.find(key => waiting.includes(key)) || waiting[0] || null;
 }
 function closeOthers(who) { return CLOSE_PARTNERS.filter(key => key !== who && state.romance[key] && isAlive(key)); }
@@ -117,6 +117,19 @@ function closeMorningLine(who, others) {
     amara: `Amara tells the whole galley. She does it while she's handing out the bowls, before anybody has had time to whisper. "So now you know," she says, "and you can all go back to looking at your dinners."`,
     sela: `Sela stands next to you for the vault count. She's closer than she was yesterday, by about the width of a hand. "I have thought about where to stand," she says. "It is here."`
   }[who];
+}
+// The corridor's later evenings (SUN-ONE-EVENING-01), where a second partner nearly always comes from. Tonight's says what she
+// says after a first night, and whoever was there before her has something to say about tonight's.
+function closeTonight() {
+  const who = state.flags.evening_with;
+  return state.flags.evening && CLOSE_PARTNERS.includes(who) && state.romance[who] && !state.pursuit[who] && isAlive(who) ? who : null;
+}
+function closeSecond() { return !!closeTonight() && closeOthers(closeTonight()).filter(who => who !== "vess").length === 1; }
+function closeLaterLines() {
+  const tonight = closeTonight();
+  if (!tonight) return [];
+  const before = closeOthers(tonight).filter(who => who !== "vess" && !closeCold(who)).slice(0, 2);
+  return [closeMorningLine(tonight, ""), ...before.map(who => closeMorningLine(who, crew[tonight].first))];
 }
 function closeVessLine() {
   return state.flags.vess_intimate ? `Vess says good morning to you over the ship's channel. She's standing next to you.`

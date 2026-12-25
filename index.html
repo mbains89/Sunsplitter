@@ -295,8 +295,16 @@
         </div>
         <div id="commander-create" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commander-create-title">
           <p id="commander-create-title"><strong>Your Commander</strong></p>
-          <p class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
+          <p id="commander-create-help" class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
           <p id="commander-create-chip" class="commander-create-chip" role="status">Callsign and oath required · Seal optional</p>
+          <fieldset class="commander-field" id="commander-before-group">
+            <legend>Before the ship, you were <span class="commander-opt">(optional)</span></legend>
+            <label><input type="radio" name="commander-before" value="bench"><span><b>A judge</b> <span class="commander-before-about">You heard everybody who wanted a berth. They had four minutes each.</span></span></label>
+            <label><input type="radio" name="commander-before" value="yard"><span><b>A strike leader</b> <span class="commander-before-about">You shut the yard that built this ship. Then they offered you the ship.</span></span></label>
+            <label><input type="radio" name="commander-before" value="boat"><span><b>A captain</b> <span class="commander-before-about">You've had a ship before. You lost it. You got most of them home.</span></span></label>
+            <label><input type="radio" name="commander-before" value="coat"><span><b>Nobody</b> <span class="commander-before-about">You drove the bus out to the pad. The Commander got off, and left a jacket.</span></span></label>
+            <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
+          </fieldset>
           <label class="commander-field">Callsign <span class="commander-req">(required)</span>
             <select id="commander-callsign" aria-label="Callsign">
               <option value="Ash">Ash</option>
@@ -544,6 +552,14 @@
       <p id="memory-next" class="ending-next-hint hidden"></p>
       <h2 class="ending-subheading hidden" id="memory-shelf-heading">The shelf</h2>
       <ul id="memory-shelf" class="memory-shelf hidden" aria-labelledby="memory-shelf-heading"></ul>
+      <!-- SUN-FIRST-NIGHT-01 (L-070): filled by renderMemoryNight, hidden until a run has found something. -->
+      <section id="memory-night" class="memory-night hidden" aria-labelledby="memory-night-heading">
+        <h2 class="ending-subheading" id="memory-night-heading">The first night</h2>
+        <ul id="memory-night-found" aria-labelledby="memory-night-heading"></ul>
+        <h3 id="memory-night-question"></h3>
+        <div id="memory-night-answers" role="group" aria-labelledby="memory-night-question"></div>
+        <div id="memory-night-verdict" role="status"></div>
+      </section>
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
@@ -680,7 +696,13 @@
 <script src="src/scenes-101.js"></script>
 <script src="src/scenes-102.js"></script>
 <script src="src/scenes-103.js"></script>
+<script src="src/scenes-110.js"></script>
+<script src="src/scenes-111.js"></script>
+<script src="src/scenes-112.js"></script>
+<script src="src/scenes-113.js"></script>
+<script src="src/scenes-114.js"></script>
 <script src="src/keepsakes.js"></script>
+<script src="src/first-night.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>

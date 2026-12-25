@@ -556,6 +556,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) later.push(`The queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`);
   if (title !== "The Quiet Ship") later.push(...endingFeatureLines(title));
+  else if (beforeQuietLine()) later.push(beforeQuietLine()); // SUN-COMMANDER-PAST-01
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text + endingLaterText(later);
 }
@@ -564,6 +565,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
 // Quiet Ship has it.
 function endingFeatureLines(title) {
   return [
+    beforeEndingLine(), // SUN-COMMANDER-PAST-01
     tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
