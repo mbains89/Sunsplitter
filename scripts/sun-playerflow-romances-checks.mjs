@@ -38,7 +38,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       names("close_" + who + " without " + dead, dead); if (state.flags.close !== who) errors.push(who + ": not written");
     }
     for (const o of [{ romance: [who], dead: [who] }, { romance: [] }, { romance: [who], old: true }, { romance: [who], flags: { close: who } }, { romance: [who], promises: { [who]: "broken" } }]) { start(o); if (go(at(who)).startsWith("close_")) errors.push(who + ": due when it should not be, " + JSON.stringify(o)); }
-    start({ romance: WHO, flags: {} }); state.trust[who] = 90; go(at(who)); r.first[who] = { scene: state.scene, text: text(), takes: state.flags.close_for };
+    start({ romance: WHO, flags: who === "vess" ? {} : { lives_draw: "cat-half-ifme" } }); state.trust[who] = 90; go(at(who)); r.first[who] = { scene: state.scene, text: text(), takes: state.flags.close_for };
     names("close_" + who + " of five", []);
     // The first answers, then the second moment on each path.
     const n = scenes["close_" + who].choices.length;
@@ -69,7 +69,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ romance: [who] }); clear(); showScene("reckon_summary"); if (!/NEXT OF KIN/.test(text())) errors.push(who + ": not on the form");
     start(); const no = scenes[who === "vess" ? "vess_offer" : "pursuit_" + who].choices.at(-1); if (!no.reply || no.reply[0].who !== who) errors.push(who + ": says nothing to a no");
   }
-  start({ romance: [] }); r.none = [closeWho(), closeTakes(), closeDeclareLine(), closeFormLines().length];
+  start({ romance: [], flags: { vess_intimate: undefined } }); r.none = [closeWho(), closeTakes(), closeDeclareLine(), closeFormLines().length];
   return { errors, ...r };
 })())`, 240_000));
 
