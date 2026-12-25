@@ -6,6 +6,10 @@
 <meta name="description" content="Grim narrative survival. You are the Commander of the last ship out.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0c">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" href="icons/app_icon_180.png">
+<link rel="apple-touch-icon" href="icons/app_icon_180.png">
+<meta name="apple-mobile-web-app-title" content="Sunsplitter">
 <title>Sunsplitter</title>
 <script>
 // SUN-LOAD-FAILURE-01: a dropped file used to leave a game that started and broke partway. If any of the
@@ -99,6 +103,7 @@
       <div class="stat-value" id="stat-embryos">—</div>
     </div>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </section>
 
   <section id="crew-panel" class="hidden" role="region" aria-labelledby="btn-crew"></section>
@@ -178,6 +183,7 @@
             <button id="menu-sound" type="button" class="btn" onclick="menuSheetSetting('sound')" aria-describedby="menu-sound-chip">Sound: on</button>
             <p id="menu-sound-chip" class="menu-chip" role="status">On · the ship, and a little music</p>
           </div>
+          <p id="offline-line" class="menu-chip hidden">The game is on this device now, and it opens without a connection. Pictures you've already seen come with it.</p>
         </div>
       </div>
     </div>
@@ -255,7 +261,7 @@
 
     <div id="title-screen" class="hidden">
       <div id="title-ship-bg" aria-hidden="true">
-        <img id="title-ship-image" src="images/ship_exterior_2.jpg" alt="" fetchpriority="low">
+        <img id="title-ship-image" src="images/light/ship_exterior_2.webp" alt="" fetchpriority="low">
       </div>
       <h1 class="game-title" id="title-heading" tabindex="-1">Sunsplitter</h1>
       <div class="game-subtitle" id="game-subtitle">v0.36</div>
@@ -450,6 +456,7 @@
         </div>
         <input id="save-import-file" class="hidden" type="file" accept="application/json,.json" aria-label="Import save file" onchange="handleSaveImportSelection(this)" />
         <p id="title-save-status" class="title-save-status" aria-live="polite"></p>
+        <p id="home-screen-note" class="title-save-status hidden">Runs that you started in Safari stay in Safari. To carry one on here, use Export save there and Import save here, under Saved runs.</p>
       </div>
     </div>
 
@@ -609,6 +616,22 @@
 
 </div>
 
+<script>
+// SUN-LIGHT-LOAD-01: someone new reads the content notice while the game arrives, instead of a loading
+// line. src/engine.js brings the real acknowledgeTone(); a tap before then is kept until it is here.
+var tonePressedEarly = ""; // the words on the button that was tapped
+function acknowledgeTone() {
+  var button = document.querySelector("#tone-screen .btn");
+  if (!tonePressedEarly) tonePressedEarly = button.textContent;
+  button.setAttribute("aria-disabled", "true");
+  button.textContent = "Loading";
+}
+(function showNoticeWhileLoading() {
+  try { if (localStorage.getItem("sunsplitter_tone_ack_v1") === "1") return; } catch (e) { /* storage is off: the notice comes first anyway */ }
+  document.getElementById("tone-screen").classList.remove("hidden");
+  document.getElementById("boot-line").remove();
+})();
+</script>
 <script src="src/state.js"></script>
 <script src="src/scenes-01.js"></script>
 <script src="src/scenes-02.js"></script>
@@ -737,13 +760,26 @@
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>
 <script src="src/read-before.js"></script>
+<script src="src/offline.js"></script>
 <script src="src/second-telling.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>
-document.getElementById("boot-line").remove();
+(function endLoading() {
+  var line = document.getElementById("boot-line");
+  if (line) line.remove();
+  if (!tonePressedEarly) return;
+  // After the engine's own first screen, which it opens on this same event.
+  document.addEventListener("DOMContentLoaded", function () {
+    var button = document.querySelector("#tone-screen .btn");
+    button.removeAttribute("aria-disabled");
+    button.textContent = tonePressedEarly;
+    acknowledgeTone();
+  });
+})();
 (function wireMobileImageDoubleTap() {
   function bind() {
     const wrap = document.getElementById("scene-image-wrap");

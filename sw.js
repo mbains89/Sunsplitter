@@ -1,0 +1,140 @@
+// Sunsplitter — sw.js
+// SUN-OFFLINE-01: opens the game when there is no connection.
+//
+// - With a connection this changes nothing: every request goes to the site as it always did, and what comes back is what
+//   the page gets. A new version of the game is never held back by an old copy.
+// - Without one (or when the site itself answers with an error, or takes longer than SLOW ms) the page comes out of the
+//   last complete copy, and so does everything that page asks for. Two versions are never mixed on purpose: a copy is used
+//   only once every file in it has arrived (DONE), and an older copy goes only after that.
+// - src/offline.js sends the list of the files that a page was built from, once the page has loaded. They come out of the
+//   browser's own cache, so keeping the copy costs no second download.
+// - Pictures are kept as they are shown. There is no list of the ones that were not.
+// - It asks this site only, reads no save and knows nothing about a run.
+
+const CORE = "sunsplitter-core-";
+const PICTURES = "sunsplitter-pictures-v1";
+const DONE = "copy-is-complete";
+const SLOW = 8000;
+const fromCopy = new Set(); // pages that were opened from the copy
+
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+
+async function copies() {
+  const done = [];
+  for (const name of (await caches.keys()).filter(key => key.startsWith(CORE)).sort().reverse()) {
+    if (await (await caches.open(name)).match(DONE)) done.push(name);
+  }
+  return done;
+}
+async function fromCore(request) {
+  const [name] = await copies();
+  return name ? (await caches.open(name)).match(request, { ignoreSearch: true }) : undefined;
+}
+const stamp = response => response ? response.headers.get("etag") || response.headers.get("last-modified") : null;
+
+let keeping = null;
+async function keepCopy(urls) {
+  const wanted = [...new Set(urls)].filter(url => new URL(url).origin === self.location.origin);
+  if (!wanted.length) return false;
+  // The files are the ones that this page has just been given. The page itself is asked for again: opened under another address
+  // (index.html, or with a ? on the end), the browser can still hold an older one here. It has to want the same files.
+  const home = new URL("./", self.location).href;
+  const answers = await Promise.all(wanted.map(async url => [url, await fetch(url, { cache: url === home ? "no-cache" : "force-cache" })]));
+  if (answers.some(([, answer]) => !answer.ok)) return false;
+  const page = answers.find(([url]) => url === home);
+  const asks = page ? [...(await page[1].clone().text()).matchAll(/ (?:src|href)="((?:src|css)\/[^"]+)"/g)].map(match => new URL(match[1], home).href) : [];
+  if (asks.some(url => !wanted.includes(url))) return false;
+  const [last] = await copies(), old = last && await caches.open(last);
+  if (old && (await old.keys()).length === wanted.length + 1) {
+    const same = await Promise.all(answers.map(async ([url, answer]) => { const mark = stamp(answer); return mark && mark === stamp(await old.match(url)); }));
+    if (same.every(Boolean)) return true;
+  }
+  const name = CORE + String(Date.now()).padStart(15, "0"), next = await caches.open(name);
+  try {
+    for (const [url, answer] of answers) await next.put(url, answer);
+    await next.put(DONE, new Response("yes"));
+  } catch (e) { // no room: the last copy stays as it was
+    await caches.delete(name);
+    return false;
+  }
+  for (const key of await caches.keys()) if (key.startsWith(CORE) && key !== name) await caches.delete(key);
+  return true;
+}
+
+// The pictures that were on the page before this worker was there to see them.
+async function keepShown(urls) {
+  const kept = await caches.open(PICTURES);
+  for (const url of urls.filter(url => new URL(url).origin === self.location.origin)) {
+    if (await kept.match(url)) continue;
+    const answer = await fetch(url, { cache: "force-cache" });
+    if (answer.status === 200) await kept.put(url, answer);
+  }
+}
+
+self.addEventListener("message", event => {
+  const data = event.data || {};
+  if (!Array.isArray(data.keep)) return;
+  keeping = (keeping || Promise.resolve()).then(() => keepCopy(data.keep)).catch(() => false);
+  if (Array.isArray(data.shown)) event.waitUntil(keepShown(data.shown).catch(() => {}));
+  const port = event.ports && event.ports[0];
+  // Is there a whole copy? One kept earlier counts: with no connection nothing new can be fetched, and the game is still here.
+  event.waitUntil(keeping.then(async kept => { if (port) port.postMessage({ kept: kept || (await copies()).length > 0 }); }));
+});
+
+// For a page that was opened from the copy: something the copy hasn't got is asked for once, and not waited on for ever.
+function soon(request) {
+  const stop = new AbortController();
+  setTimeout(() => stop.abort(), SLOW);
+  return fetch(request, { signal: stop.signal });
+}
+
+async function openPage(event) {
+  const copy = await fromCore(new URL("./", self.location).href);
+  let timer;
+  const slow = new Promise(resolve => { if (copy) timer = setTimeout(resolve, SLOW); });
+  let answer, failed;
+  try { answer = await Promise.race([fetch(event.request), slow]); } catch (e) { failed = e; }
+  clearTimeout(timer);
+  if (answer && (answer.status < 500 || !copy)) return answer;
+  if (!copy) throw failed;
+  fromCopy.add(event.resultingClientId);
+  return copy;
+}
+
+async function openPicture(event) {
+  const kept = await caches.open(PICTURES);
+  if (!fromCopy.has(event.clientId)) {
+    try {
+      const answer = await fetch(event.request);
+      if (answer.status === 200) {
+        const copy = answer.clone();
+        event.waitUntil((async () => {
+          const mark = stamp(copy);
+          if (!mark || mark !== stamp(await kept.match(event.request))) await kept.put(event.request, copy);
+        })().catch(() => {})); // no room: the picture is shown and not kept
+      }
+      return answer;
+    } catch (e) { /* no connection: below */ }
+  }
+  return await kept.match(event.request) || soon(event.request);
+}
+
+async function openFile(event) {
+  if (fromCopy.has(event.clientId)) return await fromCore(event.request) || soon(event.request);
+  try { return await fetch(event.request); } catch (e) {
+    const copy = await fromCore(event.request);
+    if (copy) return copy;
+    throw e;
+  }
+}
+
+self.addEventListener("fetch", event => {
+  const { request } = event, url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || request.headers.has("range")) return;
+  const path = url.pathname.slice(new URL("./", self.location).pathname.length);
+  if (request.mode === "navigate") {
+    if (path === "" || path === "index.html") event.respondWith(openPage(event));
+  } else if (path.startsWith("images/")) event.respondWith(openPicture(event));
+  else if (/^(src|css|fonts)\//.test(path) || path === "app.webmanifest") event.respondWith(openFile(event));
+});

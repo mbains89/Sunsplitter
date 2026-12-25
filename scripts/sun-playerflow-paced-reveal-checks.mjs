@@ -184,8 +184,10 @@ export function sunPlayerflowPacedRevealChecks() {
 
       __fresh(); showScene(${JSON.stringify(MULTI)});
       document.getElementById("reveal-next").focus();
+      const firstHidden = sceneReveal.blocks[sceneReveal.shown];
       showAllFromControl({ detail: 1 });
-      out.pointerAll = Object.assign(__view(), { storyFocused: document.activeElement === document.getElementById("story") });
+      // SUN-PICTURE-WORDS-01: on the first paragraph it brought in, where a screen reader reads on from.
+      out.pointerAll = Object.assign(__view(), { storyFocused: document.activeElement === firstHidden });
 
       __fresh(); showScene(${JSON.stringify(MULTI)});
       const rendered = (typeof scenes.${MULTI}.choices === "function" ? scenes.${MULTI}.choices() : scenes.${MULTI}.choices)[0];
@@ -400,7 +402,7 @@ export function sunPlayerflowPacedRevealChecks() {
     // Above the bar's own 66px, and at most 176px so a portrait phone (#main about 178px at 390x844) keeps the sticky bar.
     check(roomAt > 66 && roomAt <= 176 && /classList\.toggle\("reveal-roomy"/.test(engineSrc), "G: engine must mark #main reveal-roomy by its own height, with a threshold between 67 and 176px");
     // Muse crop check: tether_dock_ruined.jpg's subject already meets the frame edge, so it never drifts.
-    check(/#scene-image\.plate-drift-a\[src\$="\/tether_dock_ruined\.jpg"\][\s\S]*?animation:\s*none/.test(css), "G: tether_dock_ruined.jpg must be excluded from the plate drift (Muse crop check)");
+    check(/#scene-image\.plate-drift-a\[src\*="\/tether_dock_ruined\."\][\s\S]*?animation:\s*none/.test(css), "G: tether_dock_ruined.jpg must be excluded from the plate drift (Muse crop check)");
 
     // SUN-LANDSCAPE-PLATE-01: in phone landscape the plate sits beside the text. Stacked, it left
     // #main 75px at 640x360 and 137px at 844x390 (Read on out of view in 196 of 196 paced scenes at
