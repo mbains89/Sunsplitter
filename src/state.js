@@ -28,6 +28,8 @@ const VERSION = "0.36";
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
 //   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
+//   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"),
+//   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
@@ -272,6 +274,7 @@ function eventHandoff(id) {
 //   Commander panel and absent when nobody said), before_did (the answer in event_before), before_told ("elias"; the bus driver told
 //   him), before_end (the answer in before_late) and before_with (who it was given to). Read by that group, the crises and the endings.
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
+// SUN-SEND-A-SHIP-01: ship_sent (true: a run that flies a ship that somebody sent, src/ship-link.js; again is set with it).
 // SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
 // SUN-REBUILD-SHIP-01 (L-073), src/scenes-120.js to 123: rooms_draw (the five shut rooms this run has, joined with "-") and rooms_frail (the one
@@ -327,6 +330,8 @@ function eventHandoff(id) {
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
 // SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
 //   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
+// SUN-THIRD-RUN-01: round ("1" | "2" | "3"; which of three texts a scene that every run meets more than once uses, the next one
+//   after last run's). Written beside telling; an older save goes by its telling. runRound and byRound, src/second-telling.js.
 // SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
 //   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
 //   an older save, which shows nothing. They change no outcome. src/first-night.js.
@@ -1393,7 +1398,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
+    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

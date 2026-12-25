@@ -411,7 +411,7 @@ function validImportedSnapshot(data) {
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
     "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
-    "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "tether_jiro", "tether_hand_elias",
+    "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "ship_sent", "tether_jiro", "tether_hand_elias",
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
@@ -466,6 +466,7 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
@@ -550,7 +551,7 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]

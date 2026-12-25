@@ -188,7 +188,8 @@
   display: none;
 }
 
-#btn-ending-card {
+#btn-ending-card,
+#btn-ship-link {
   margin-bottom: 18px;
 }
 

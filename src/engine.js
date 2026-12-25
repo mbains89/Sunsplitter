@@ -396,7 +396,8 @@ function lastRuns(slot) {
 }
 
 // SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
-// differently. Null when no run is left that drew anything.
+// differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
+// (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
   "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
 function lastShip(slot) {
@@ -435,7 +436,8 @@ function beginFreshCampaign(opts) {
   const lastStories = lastLives(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
-  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"));
+  const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = nextTelling(lastTelling);
+  const round = nextRound(lastRunFlag(slot, "round", v => RUN_ROUNDS.includes(v)), lastTelling); // SUN-THIRD-RUN-01
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
@@ -444,7 +446,7 @@ function beginFreshCampaign(opts) {
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
-  const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
+  const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
   const day = again ? again.day : isRunDay(opts.day) ? opts.day : "";
@@ -468,7 +470,8 @@ function beginFreshCampaign(opts) {
     Object.assign(state.flags, again.flags);
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
-  state.flags.telling = telling;
+  if (opts.ship && (day || state.flags.again)) state.flags.ship_sent = true;
+  state.flags.telling = telling; state.flags.round = round;
   drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
@@ -836,6 +839,11 @@ function sceneTextHtml(raw) {
 function rememberedLineHtml(line) {
   return `<p class="ship-remembers">${escapeHtml(line)}</p>`;
 }
+// A screen's words with that paragraph. SUN-COLD-READ-01: a screen that ends by asking the player something keeps the question last.
+function rememberedTextHtml(raw, line) {
+  const html = sceneTextHtml(raw), at = /\?\s*$/.test(raw) ? html.lastIndexOf("<p>") : html.length;
+  return line ? html.slice(0, at) + rememberedLineHtml(line) + html.slice(at) : html;
+}
 
 function showScene(id, opts) {
   const renderedRevision = ++choiceRenderRevision;
@@ -926,7 +934,7 @@ function showScene(id, opts) {
     // prints it again, like the rest of the screen.
     rememberedLine = typeof shipRemembersEchoLine === "function" ? shipRemembersEchoLine(id) : "";
   }
-  if (rememberedLine) html += rememberedLineHtml(rememberedLine);
+  if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
   document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
@@ -2254,7 +2262,7 @@ function paintCrewPanel(selectedKey) {
   el.querySelectorAll(".crew-chip[data-crew]").forEach(btn => {
     btn.onclick = () => {
       const key = btn.getAttribute("data-crew");
-      renderCrewPanel(pickedKey === key ? null : key);
+      renderCrewPanel(key); // also the name that is still picked: the player has come back to ask something else
       if (typeof el.querySelector === "function") {
         const replacement = el.querySelector(`[data-crew="${key}"]`);
         if (replacement && typeof replacement.focus === "function") replacement.focus();

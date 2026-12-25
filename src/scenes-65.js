@@ -157,7 +157,8 @@ The other isn't a light. It is a line in the attitude log. Something is nudging 
   course_open: {
     onEnter: () => { if (!courseReach().length) return courseNext(); },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.course_open(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("course_open"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
+      if (told) return told;
       const reach = courseReach(), second = state.flags.course_leg === "second";
       if (reach.length === 1) {
         return `The tender's fuel is sitting in the small tanks, and it is good for exactly one more stop.
@@ -179,7 +180,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
       else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
       else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
       if (second && isAlive("mira")) t += eased
-        ? `\n\n"Or neither," says Mira. "There are other frames. There are always other frames."`
+        ? `\n\n"Or the frames again," says Mira. "There's always another frame."`
         : `\n\n"The frames aft have not gone anywhere," says Mira. "They only sound as if they're about to."`;
       else if (isAlive("mira")) t += `\n\n"Or neither," Mira says. "I can always find a use for a burn. There are frames aft that would like to be leaned on."`;
       return t;

@@ -98,6 +98,25 @@ test("initial focus and forward/reverse Tab stay inside the character sheet", as
   }
 });
 
+test("the three questions are asked by keyboard, inside the sheet, and change nothing", async () => { // SUN-A-WORD-WITH-01
+  assert.equal(await page.locator("#crew-sheet-ask").isVisible(), false, "nobody is asked before the first order");
+  await page.evaluate(() => { closeCrewSheet(); state.flags.priority = "repairs"; openCrewSheet("elias"); });
+  const before = await snapshot(), seen = [];
+  for (const back of ["Tab", "Tab", "Tab"]) {
+    await page.keyboard.press(back);
+    await page.keyboard.press("Enter");
+    seen.push(await page.locator("#crew-sheet-answer").textContent());
+    assert.equal(await page.locator('#crew-sheet-questions [aria-pressed="true"]').count(), 1);
+  }
+  assert.equal(new Set(seen.filter(Boolean)).size, 3, "three questions have three answers");
+  await page.keyboard.press("1");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "crew-sheet-close", "Tab comes round to Back to crew");
+  await page.keyboard.press("Shift+Tab");
+  assert.ok(await focusInside());
+  assert.deepEqual(await snapshot(), before);
+});
+
 test("number, Enter and Space shortcuts cannot act from sheet content", async () => {
   // Exercise Enter/Space's single-enabled-choice path as well as number keys.
   await page.evaluate(() => {
@@ -208,12 +227,15 @@ for (const [mode, how] of Object.entries(FIRST_TAP_MODES)) {
         `the first ${mode} tap on ${key} after opening Crew (round ${round + 1}) did not open that sheet`);
       await how.back();
       const backed = await boardAfter(key, name);
-      // A chip the player picked still toggles: record the next two taps and compare the members.
+      // SUN-SEND-A-SHIP-02: the same name opens again on one tap, as often as the player comes back to it.
       await how.tap(key, round);
       const second = await boardAfter(key, name);
+      assert.deepEqual(second, first, `after Back, one ${mode} tap on ${key} did not open that sheet again`);
+      await how.back();
       await how.tap(key, round);
       const third = await boardAfter(key, name);
-      if (third.sheet) await how.back();
+      assert.deepEqual(third, first, `after Back twice, one ${mode} tap on ${key} did not open that sheet`);
+      await how.back();
       trace[key] = [opened, first, backed, second, third];
       await how.crew();
       assert.equal(await page.locator("#crew-panel").evaluate(el => el.classList.contains("visible")), false, "Crew did not close");

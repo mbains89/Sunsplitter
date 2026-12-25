@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-THIRD-READING-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-FIRST-WINTER-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -294,7 +294,18 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 786 | SUN-CLEAN-CHECK-HELPERS-01 | None. Check scripts only. The seeded random numbers and the "which answers are open" test that 53 scripts each carried a copy of come from one place (`seededRandom` in the harness, `choiceIsOpen` in `src/engine.js`). No check is removed or loosened. |
 | 787 | SUN-CLEAN-NAMES-01 | None. `inWords` (src/state.js) writes "a, b and c" for the fourteen places that each did it by hand, and `whatRemainsJoinNames` for the four that write "a, b, and c". The tether riders, the sum Tomas pays and the ship that breaks in on a private hour are one rule each instead of two to four copies. `forceResolvePromises`, which did nothing, is gone. |
 | 789 | SUN-OTHER-MIDDLE-01 | Two later scenes ask something else in the first telling: Elias shows you what somebody wrote on the window, and Vess asks what she would cost before anybody answers her. Same orders, prices and exits; what she was told comes back once. Call 264. |
-| this PR | SUN-THIRD-READING-01 | What a close reading of 25 whole runs asked for: hunger and a torn hull are mentioned first, a run remembers the last one in two places at most, a possible pregnancy is not forgotten, two sentences no longer come twice, the long calm is broken for three people as well, and the key and the roster are still there after the opening. Calls 265 to 268. |
+| 790 | SUN-THIRD-READING-01 | What a close reading of 25 whole runs asked for: hunger and a torn hull are mentioned first, a run remembers the last one in two places at most, a possible pregnancy is not forgotten, two sentences no longer come twice, the long calm is broken for three people as well, and the key and the roster are still there after the opening. Calls 265 to 268. |
+| 792 | SUN-REPLAY-NOTES-01 | The last points of the third reading: Vess answers when she is told what she costs, the two people who mention hunger take turns, the long calm is broken after four evenings, two lines in the bad-air scene no longer disagree, no soup in a hungry ending, and the Quiet Ship remembers what the medbay was stocked for. Calls 269 and 270. |
+| 793 | SUN-LAST-ORDERS-01 | The last order of the game has a second telling: the log, open at a clean page. Same facts, prices and orders. Call 271. |
+| 794 | SUN-AFTER-THE-RING-01 | The hour after the lower ring, and the three ways that the emergency of Lena herself can end, have a second telling. Same facts, prices, deaths and orders. Call 272. |
+| 795 | SUN-COLD-READ-01 | nine notes from a cold reading of the second tellings: a short last order after the Commander form, the question stays last on a screen that remembers the run before, and seven lines in final_choice, aftermath and course_open |
+| 796 | SUN-THIRD-RUN-01 | every third run has its own words in the scenes that repeated the most: rooms_plan in three rounds, and a third telling of status, course_open and aftermath |
+| 797 | SUN-A-WORD-WITH-01 | three questions for anybody aboard, on their crew sheet, with 138 answers that go by how the run stands; nothing is written to the run |
+| 798 | SUN-A-WORD-WITH-02 | nine notes from 35 whole runs on asking the crew: answers for Lena after her treatment and for everybody after the late crisis, and nothing is said on the screen where it happens |
+| 799 | SUN-THIRD-RUN-02 | a third telling for six more scenes, the ones that a third run repeated the most: wake, vault_reveal, vess_signal, vess_boarding, vess_offer and lamp_on |
+| 800 | SUN-SEND-A-SHIP-01 | What Remains can send the ship that the player had to somebody else, as a link; whoever opens it is offered that ship for their next new run |
+| 802 | SUN-SEND-A-SHIP-02 | four notes from the play in WebKit: a damaged link is let go when a run starts, a full stop after a link is ignored, the crew answers follow the reader settings, and a name on the crew board opens on one tap each time |
+| this PR | SUN-FIRST-WINTER-01 | a run that lands plays on for forty days, in four scenes: what to build, what to call the place, the snow, and Noor; the Landfall ending is told from them (L-074, Manraj chose it 2026-12-25) |
 
 ## Open
 

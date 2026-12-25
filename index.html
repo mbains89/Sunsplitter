@@ -117,6 +117,11 @@
       <h2 id="crew-sheet-name"></h2>
       <p id="crew-sheet-role"></p>
       <div id="crew-sheet-facts"></div>
+      <div id="crew-sheet-ask" class="hidden" role="group" aria-labelledby="crew-sheet-ask-heading">
+        <h3 id="crew-sheet-ask-heading">The last time you asked</h3>
+        <div id="crew-sheet-questions"></div>
+        <p id="crew-sheet-answer" class="hidden" role="status"></p>
+      </div>
       <p id="crew-sheet-bio"></p>
     </div>
   </section>
@@ -219,7 +224,7 @@
       <h2 id="tutorial-heading">Top bar</h2>
       <p id="tutorial-copy">Your first order has already moved one of these five numbers. When one runs low, some choices close.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it to see them.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
         <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
         <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion: how well the crew holds together, and whether they still follow you.</li>
         <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Food and repairs both use them.</li>
@@ -274,6 +279,7 @@
         Choices have weight. The Future and the Living will both ask for blood.
       </p>
       <p id="title-remembers" class="ship-remembers hidden"></p>
+      <p id="title-sent" class="ship-remembers hidden" role="status"></p>
       <div class="title-actions">
         <p id="review-build-stamp" class="review-build-stamp hidden" role="status">Private review build</p>
         <button id="btn-resume" class="btn btn-primary hidden" type="button" onclick="resumeGame()">Continue</button>
@@ -522,6 +528,8 @@
       <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
       <img id="ending-card-preview" class="hidden" alt="" />
       <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
+      <p id="ship-link-chip" class="report-chip" role="status"></p>
+      <button id="btn-ship-link" class="btn" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
       <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
       <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
@@ -746,6 +754,7 @@ function acknowledgeTone() {
 <script src="src/scenes-106.js"></script>
 <script src="src/scenes-107.js"></script>
 <script src="src/scenes-108.js"></script>
+<script src="src/scenes-109.js"></script>
 <script src="src/scenes-110.js"></script>
 <script src="src/scenes-111.js"></script>
 <script src="src/scenes-112.js"></script>
@@ -759,6 +768,7 @@ function acknowledgeTone() {
 <script src="src/keepsakes.js"></script>
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
+<script src="src/crew-word.js"></script>
 <script src="src/late-alarms.js"></script>
 <script src="src/button-order.js"></script>
 <script src="src/ship-memory.js"></script>
@@ -774,6 +784,7 @@ function acknowledgeTone() {
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
+<script src="src/ship-link.js"></script>
 <script src="src/run-log.js"></script>
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>

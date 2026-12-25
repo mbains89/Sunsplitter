@@ -5,7 +5,8 @@
 //   2. the two tellings of a scene share no sentence, except the lines that quote a promise;
 //   3. neither telling names anybody dead whom the other leaves out, and the dead never speak in either;
 //   4. every figure that a choice depends on is in both;
-//   5. every order that changes the first telling changes the second.
+//   5. every order that changes the first telling changes the second;
+//   6. the scenes with a third telling (every third run) hold to the same, against both of the others.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,7 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   // The late arrivals who are aboard when a scene is reached.
-  const ABOARD = { vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
+  const ABOARD = { aftermath: ["tomas", "jiro"], act3_lethal_lena_sterile: ["tomas", "jiro"], act3_lethal_lena_power: ["tomas", "jiro"], act3_lethal_lena_end: ["tomas", "jiro"], final_choice: ["tomas", "jiro", "vess"], vess_boarding: ["tomas", "jiro", "vess"], vess_signal: ["tomas", "jiro"], act3_reckoning_briefing: ["tomas", "jiro"], act3_reckoning_heading: ["tomas"],
     act3_reckoning_pattern: ["tomas"], act2_tether_sighting: ["jiro"], act2_tether_manifest: ["tomas", "jiro"], lamp_on: [], act2_tether_dock: ["tomas", "jiro"], act3_reckoning_cut: ["tomas", "jiro"], act3_vault_face: ["tomas", "jiro"],
     act3_lethal_lena_clock: ["tomas", "jiro"], act3_crisis_declare: ["tomas", "jiro", "vess"], vess_offer: ["tomas", "jiro", "vess"], names_up: ["tomas", "jiro", "vess"], act3_lethal_elias_order: ["tomas", "jiro", "vess"], act3_lethal_mira_board: ["tomas", "jiro", "vess"],
     offshift_open: ["tomas", "jiro", "vess"], sun_payoff: ["tomas", "jiro", "vess"], tomas_break: ["tomas", "jiro", "vess"], warmth_meal: ["tomas", "jiro", "vess"], prom_make_tomas: ["tomas", "jiro"], aftermath_seal: ["tomas", "jiro", "vess"],
@@ -27,16 +28,18 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
     if (id !== "wake") kill("rourke", "test");
     state.flags.course_marks = "tender-relay-lighter-barge";
-    set && set(); state.flags.telling = telling;
+    set && set(); state.flags.telling = telling === "third" ? "b" : telling; if (telling === "third") state.flags.round = "3";
     const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text;
   };
-  const r = { ids, plain: {}, dead: [], orders: [], runs: [], lamp: [], kept: null, back: null };
+  const thirds = Object.keys(TOLD_THIRD);
+  const r = { ids, thirds: {}, plain: {}, dead: [], orders: [], runs: [], lamp: [], kept: null, back: null };
   for (const id of ids) {
     r.plain[id] = [read(id, "a"), read(id, "b")];
+    const has = thirds.includes(id); if (has) r.thirds[id] = read(id, "third");
     for (const who of WHO) {
       if (["tomas", "jiro", "vess"].includes(who) && !(ABOARD[id] || []).includes(who)) continue;
       const [a, b] = ["a", "b"].map(t => read(id, t, () => kill(who, "test")));
-      r.dead.push([id, who, a, b]);
+      r.dead.push([id, who, a, b]); if (has) r.dead.push([id, who, a, read(id, "third", () => kill(who, "test"))]);
     }
     // One order at a time: does it change the words?
     for (const [flag, values] of Object.entries({ rourke: ["stayed", "stopped", "tried"], elias_power: ["high", "limited"], lena_authority: [true, false], vault_priority: ["living", "future"],
@@ -49,12 +52,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const v of values) {
         const [a, b] = ["a", "b"].map(t => read(id, t, () => { state.flags[flag] = v; }) !== read(id, t));
         if (a !== b) r.orders.push([id, flag + "=" + v, a, b]);
+        if (has && a !== (read(id, "third", () => { state.flags[flag] = v; }) !== read(id, "third"))) r.orders.push([id, flag + "=" + v + ", third telling", a, !a]);
       }
     }
   }
   // The lamp in medbay is a different scene when Lena has kept company with the Commander.
   for (const [how, set] of [["shared", () => { state.romance.lena = true; }], ["held", () => mark("lena", "held_only")], ["asked first", () => mark("lena", "declined")]])
-    r.lamp.push([how, ...["a", "b"].map(t => read("lamp_on", t, set))]);
+    r.lamp.push([how, ...["a", "b"].map(t => read("lamp_on", t, set)), read("lamp_on", "third", set)]);
   // The last off-shift, with everybody asking for the hour, and with nobody.
   const real = [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess];
   const asking = yes => { eligLena = eligElias = eligMira = eligTomas = eligAmara = eligJiro = eligSela = eligVess = () => yes; };
@@ -65,11 +69,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const raw = JSON.parse(JSON.stringify(snapshotState())); resetRunState(); r.kept = importSaveText(JSON.stringify(raw)) && resumeGame() && state.flags.telling;
   resetRunState(); localStorage.clear(); state.flags.priority = "ration"; beginFreshCampaign({}); r.old = state.flags.telling;
   // Coming back from the breaker closet, neither telling describes the two jobs again.
+  read("final_choice", "b"); const order = holdOrder(); r.figures = landfallSaid(order.cost, order.need) + " " + beforeLastOrderLine(); // worked out from the run, and said by the same people in both
   r.back = ["a", "b"].map(t => read("arc_fork", t, () => { state.flags.secret_how = "left"; }));
   return r;
 })())`));
 
-assert.equal(out.ids.length, 70);
+assert.equal(out.ids.length, 75);
 assert.deepEqual(out.runs, ["b", "a", "b", "a"], "a first run is told the plainer way (SUN-NEW-PLAYER-01), and then they alternate");
 assert.equal(out.kept, "a", "a save keeps its telling");
 assert.equal(out.old, "b", "a run from before this change was told the first way");
@@ -78,15 +83,24 @@ assert.ok(out.back[0] === out.back[1] && out.back[0].length < 200, "arc_fork is 
 const sentences = t => t.split(/(?<=[.!?"”])\s+|\n+/).map(s => s.trim()).filter(s => s.split(" ").length > 3);
 for (const [id, [a, b]] of Object.entries(out.plain)) {
   assert.notEqual(a, b, `${id}: one telling`);
-  const first = new Set(sentences(a));
+  const first = new Set(sentences(id === "final_choice" ? sentences(out.figures).reduce((text, said) => text.replace(said, ""), a) : a));
   assert.deepEqual(sentences(b).filter(s => first.has(s) && s !== "Then the alarm sounds."), [], `${id}: the two tellings share a sentence`);
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
 }
 
-for (const [how, a, b] of out.lamp) {
+assert.deepEqual(Object.keys(out.thirds).sort(), ["aftermath", "course_open", "lamp_on", "status", "vault_reveal", "vess_boarding", "vess_offer", "vess_signal", "wake"]);
+for (const [id, third] of Object.entries(out.thirds)) {
+  const others = new Set(out.plain[id].flatMap(sentences));
+  assert.deepEqual(sentences(third).filter(s => others.has(s)), [], `${id}: the third telling shares a sentence`);
+  assert.ok(!/undefined|null|\[object|NaN/.test(third), `${id}: ${third}`);
+  out.plain[id].push(third); // the figures below
+}
+
+for (const [how, a, b, c] of out.lamp) {
   const first = new Set(sentences(a));
   assert.deepEqual(sentences(b).filter(s => first.has(s)), [], `lamp_on, ${how}: the two tellings share a sentence`);
-  assert.ok(a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
+  assert.deepEqual(sentences(c).filter(s => [a, b].flatMap(sentences).includes(s)), [], `lamp_on, ${how}: the third telling shares a sentence`);
+  assert.ok(c !== out.plain.lamp_on[2] && a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
 }
 
 for (const [a, b] of out.hour) {

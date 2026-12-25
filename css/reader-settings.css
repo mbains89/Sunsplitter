@@ -41,6 +41,16 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
   line-height: calc(1.75 * var(--reader-leading));
 }
 
+/* What somebody aboard answers on the crew board, and the page about them under it (SUN-SEND-A-SHIP-02). */
+#crew-sheet-answer {
+  font-size: calc(1rem * var(--reader-size));
+  line-height: calc(1.6 * var(--reader-leading));
+}
+
+#crew-sheet-bio {
+  line-height: calc(1.5 * var(--reader-leading));
+}
+
 .cinematic-caption {
   font-size: calc(1.1rem * var(--reader-size));
   line-height: calc(1.7 * var(--reader-leading));
@@ -80,6 +90,8 @@ html[data-reading-font="opendyslexic"] .choice-btn,
 html[data-reading-font="opendyslexic"] .choice-reason,
 html[data-reading-font="opendyslexic"] .choice-effects,
 html[data-reading-font="opendyslexic"] .ending-text,
+html[data-reading-font="opendyslexic"] #crew-sheet-answer,
+html[data-reading-font="opendyslexic"] #crew-sheet-bio,
 html[data-reading-font="opendyslexic"] .cinematic-caption {
   font-family: "OpenDyslexic", var(--font-ui);
   letter-spacing: normal;

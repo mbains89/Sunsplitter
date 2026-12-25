@@ -79,6 +79,41 @@
   margin-bottom: 8px;
 }
 
+/* SUN-A-WORD-WITH-01: three questions, and the answer under them in the story's own type. */
+#crew-sheet-ask {
+  margin: 4px 0 14px;
+}
+
+#crew-sheet-ask-heading {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+
+#crew-sheet-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#crew-sheet-questions .btn {
+  min-height: 44px;
+  padding-left: 12px;
+  padding-right: 12px;
+  letter-spacing: 0.04em;
+}
+
+#crew-sheet-questions .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+#crew-sheet-answer {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
 #crew-sheet-bio {
   color: var(--text);
 }
@@ -170,5 +205,13 @@
     height: auto;
     width: auto;
     object-fit: contain;
+  }
+}
+
+/* SUN-A-WORD-WITH-01: on an upright phone the questions scroll into view; the portrait doesn't shrink to make room for them. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  #crew-sheet-portrait-wrap.visible {
+    flex: 0 0 auto;
+    height: min(50dvh, 560px);
   }
 }

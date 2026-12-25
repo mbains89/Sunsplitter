@@ -703,6 +703,7 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 4. **Today's ship.** The Commander panel also offers today's ship: everything that a new run draws comes from the date, so everybody who starts it that day gets the same events, places, stories, small game and secret. It may repeat something from the player's own last run. It works without a connection, keeps no streak and no score, and What Remains and the ending picture say which day it was. The usual run is the default (SUN-DAYS-RUN-01, 2026-12-25).
 5. **The last ship, over again.** After a run, the player can fly the same ship again and choose differently: the same early events, places, troubles, stories, small game and secret, told the other way. The Commander panel lists it when there is a last run, and What Remains has a button for it. Nothing is compared or scored (SUN-SAME-SHIP-01, 2026-12-25).
 6. **Only what's new waits.** With the text on "paced", a paragraph that this browser has shown before comes up with the one before it, so on a later run the taps go to what is new. Nothing is left out, and nothing on screen says how much has been read. The device keeps a mark for each paragraph, never its words (SUN-READ-BEFORE-01, 2026-12-25).
+7. **A ship to send.** What Remains can send the ship that the player had to somebody else, as a link. Whoever opens it is offered the same early events, places, troubles, stories, small game and secret for their next new run, and chooses for themselves. The link holds only what the run drew: no choice, no name and nothing about the player. It stands after the `#`, so no server is sent it. Nothing is compared or scored (SUN-SEND-A-SHIP-01, 2026-12-25).
 
 ### Additions, 2026-12-24 (L-066): new branches
 
@@ -855,6 +856,18 @@ Manraj saw a playable draft and chose "Yes, put it in".
 - **Remembered to the end:** a line for each room in every ending, for one that stayed shut, in the last order and in What Remains.
 - **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
 - No meter and no parts to collect. Nothing says which rooms were the right ones.
+
+### The first winter, 2026-12-25 (L-074)
+
+Manraj chose "The first winter after Landfall" from three ideas for the next big thing.
+
+- **A run that lands plays on for forty days** (SUN-FIRST-WINTER-01, `src/scenes-109.js`): four short scenes between the hatch and the ending. A run that ends any other way never sees them.
+- **One building.** There is plate and gas for two doors, a garden or a room. What was built gives another way through the cold, and stands in the ending.
+- **A name.** Three of whoever is alive have each chalked a word for the place on the wall. The Commander writes one of them in the log, or none.
+- **The cold.** The top of the sky freezes, and snows on the pipe that the ship breathes through. Every answer gets everybody through. Good suits, the cinema and the big kitchen each change how.
+- **Noor.** The book that came with the vault says to begin with one. The Commander begins with her, or leaves it to the crew, or waits. She isn't born in the game.
+- **The ending changes with it:** what was built, the name, the cold and the vault, and a new last picture of the person the Commander is closest to.
+- No order there has a price, and nobody can die, so a landing can't be lost once it's made. The old Landfall text stays for saves that ended before this.
 
 ---
 

@@ -111,6 +111,7 @@ registerScenes({
       // debts were already collected then, so the preamble does not print twice.
       // SUN-ENDINGS-EARNED-01: back from the form. What the ship owes, the course and the spent window were read a minute ago.
       const formRead = !!state.flags.form && state.flags.patch !== "aborted";
+      if (toldAgain()) return TOLD_AGAIN.final_choice(); // SUN-LAST-ORDERS-01
       if (formRead) {
         t += `The form is on the desk, with one line of it blank. ${!nearlyAlone() ? `Everybody has found something to do that's near enough to hear you.` : lastOneName() ? `${lastOneName()} has found something to do that's near enough to hear you.` : `There's nobody near enough to hear you.`}\n\n`;
       } else if (state.flags.patch !== "aborted") {

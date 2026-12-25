@@ -165,6 +165,7 @@ function showWhatRemains() {
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
+  if (typeof renderShipLink === "function") renderShipLink(); // SUN-SEND-A-SHIP-01
   if (typeof showLogLineForm === "function") showLogLineForm(); // SUN-LOG-LINE-01
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
@@ -356,6 +357,7 @@ function buildLandfallRouteText(shape, planet) {
   else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and they're both thin.`;
   const crisis = crisisAfterLine(true);
   if (crisis) text += `\n\n${crisis}`;
+  if (winterEndingText()) text += `\n\n${winterEndingText()}`; // SUN-FIRST-WINTER-01
   return text;
 }
 
@@ -419,6 +421,7 @@ function endingLastWords(title) {
   if (title === "The Long Dark") return `The Sunsplitter goes on through the black. You get up. There's a filter to change, and a rota to argue about, and somebody has used all the hot water.\n\nOne more day, then the next, then the next.`;
   if (title !== "Landfall") return "";
   if (!f.landfall_first) return `Arrival and salvation were never the same thing.\n\nYou land anyway.`;
+  if (f.winter_cradle) return `No sun is going to rise. You've stopped looking at the place where it would.${f.sun_doctrine === "scrubbed" ? `` : ` There's one on the hatch, in yellow, about the size of a hand.`}\n\nSomebody has written TOMORROW at the top of the watch list, and under it they've put all of the names.`; // SUN-FIRST-WINTER-01
   return `You can't go out without a suit. There's nothing to eat here that you didn't bring. Somebody has already started on a wall.\n\n${f.sun_doctrine === "scrubbed" ? `No sun is going to rise. You go out anyway, and start.` : `No sun is going to rise. By the second day there is one on the hatch, in yellow, about the size of a hand.`}`;
 }
 // SUN-ENDINGS-01: Fracture is also reached with cohesion high, by the orders that taught people to stop talking.
@@ -438,7 +441,7 @@ function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   }
   text += `\n\n`;
   if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
-  else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. It's in its third week. You could settle it, and you've been asked not to.\n\n`;
+  else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
   if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
@@ -477,6 +480,7 @@ function buildQuietShipText(deadNames, shape, final) {
   text += buildFinalOrderText(final);
   if (f.breath_answer) text += `You got her through the bad air. It's good air now. There's more of it than you'll need.\n\n`;
   else if (f.custody_answer) text += `You got her through the heat. It's strange to think that there was ever too much of it.\n\n`;
+  if (f.pregnancy_risk === true && !nearlyAlone()) text += `There's a drawer in the medbay that was stocked in case there was one more of you. Nobody has unpacked it.\n\n`; // SUN-REPLAY-NOTES-01
   text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
   text += `The Sunsplitter drifts. Things stop, one at a time. After each one, ${!nearlyAlone() ? "somebody goes round and turns" : lastOneName() ? "one of you goes round and turns" : "you go round and turn"} off its light, so that it won't look broken.`;
   return text;
@@ -871,6 +875,7 @@ function endingClosing(title) {
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
   if (title === "The Quiet Ship") return racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who];
+  if (title === "Landfall" && state.flags.winter_cradle) return WINTER_CLOSING[near.who]; // SUN-FIRST-WINTER-01
   if (title === "Landfall") return near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who];
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]

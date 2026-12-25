@@ -227,8 +227,10 @@ function smallAnswersText(sceneId, raw, resumed) {
     const said = smallList(flags.said_back);
     const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
-    // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first.
-    const now = due.find(id => SMALL_FIRST.some(pair => pair.includes(id) && !pair.some(one => said.includes(one)))) || due[0];
+    // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
+    // and the other one too once there's nothing left at all.
+    const first = toldAgain() ? [...due].reverse() : due; // the two that speak take turns, run by run
+    const now = first.find(id => SMALL_FIRST.some(pair => pair.includes(id) && (/^(bare|zero)$/.test(smallGiven(id)) || !pair.some(one => said.includes(one))))) || due[0];
     delete flags.said_now;
     if (now) { flags.said_now = now; flags.said_back = smallJoin([...said, now]); }
   }
