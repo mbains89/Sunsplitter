@@ -64,6 +64,7 @@ function openCrewSheet(key) {
   ];
   if (factsEl) factsEl.textContent = factLines.join("\n");
   if (bioEl) bioEl.textContent = c.bio || "";
+  paintCrewWords(key);
   const img = document.getElementById("crew-sheet-image");
   const wrap = document.getElementById("crew-sheet-portrait-wrap");
   const src = officialBodysuitSrc(key);
@@ -82,6 +83,29 @@ function openCrewSheet(key) {
   const close = document.getElementById("crew-sheet-close");
   if (close && typeof close.focus === "function") close.focus();
 }
+// SUN-A-WORD-WITH-01: the three questions (src/crew-word.js), for somebody who is there to be asked. The answer stands under them
+// until another is asked for or the sheet is closed. Presentation only: nothing is written to the run.
+function paintCrewWords(key) {
+  const ask = document.getElementById("crew-sheet-ask"), list = document.getElementById("crew-sheet-questions"), answer = document.getElementById("crew-sheet-answer");
+  if (!ask || !list || !answer) return;
+  const open = wordsOpen(key);
+  ask.classList.toggle("hidden", !open);
+  answer.classList.add("hidden");
+  answer.textContent = "";
+  list.innerHTML = open ? Object.entries(CREW_QUESTIONS).map(([id, words]) => `<button type="button" class="btn" data-question="${id}" aria-pressed="false">${escapeHtml(words)}</button>`).join("") : "";
+  crewWordButtons().forEach(button => {
+    button.onclick = () => {
+      crewWordButtons().forEach(other => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
+      answer.textContent = crewWord(key, button.getAttribute("data-question"));
+      answer.classList.remove("hidden");
+      if (typeof answer.scrollIntoView === "function") answer.scrollIntoView({ block: "nearest" });
+    };
+  });
+}
+function crewWordButtons() {
+  const list = document.getElementById("crew-sheet-questions");
+  return list && typeof list.querySelectorAll === "function" ? Array.from(list.querySelectorAll("button")) : [];
+}
 (function wireCrewSheetKeyboard() {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   document.addEventListener("keydown", event => {
@@ -89,13 +113,15 @@ function openCrewSheet(key) {
     const sheet = document.getElementById("crew-sheet");
     if (!sheet || !sheet.classList.contains("visible")) return;
     const close = document.getElementById("crew-sheet-close");
-    // Back to crew is the sheet's only tabbable control. Capture before the
-    // gameplay and Crew disclosure listeners, allowing its native activation.
+    // Back to crew and the questions are the sheet's only tabbable controls. Capture before the
+    // gameplay and Crew disclosure listeners, allowing their native activation.
+    const controls = [close, ...crewWordButtons()].filter(Boolean), at = controls.indexOf(event.target);
     if (event.key === "Tab") {
-      if (typeof close?.focus === "function") close.focus();
+      const next = controls[at < 0 ? 0 : (at + (event.shiftKey ? controls.length - 1 : 1)) % controls.length];
+      if (typeof next?.focus === "function") next.focus();
     } else if (event.key !== "Escape" && !/^[1-9]$/.test(event.key || "") &&
                !["Enter", " ", "Spacebar"].includes(event.key)) return;
-    if (event.key === "Tab" || event.key === "Escape" || event.target !== close) {
+    if (event.key === "Tab" || event.key === "Escape" || at < 0 || /^[1-9]$/.test(event.key)) {
       if (typeof event.preventDefault === "function") event.preventDefault();
     }
     if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
