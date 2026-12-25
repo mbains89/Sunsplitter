@@ -61,7 +61,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
     if (hasMark("mira", "drive_first")) t += `\n\n"You told me once the ship comes first. On the board then. Still on the board. Apply it."`;
     else if (hasMark("mira", "people_first")) t += `\n\n"You told me once the people come first. I'm a person. I'm also the repair. Both readings are on the board."`;
-    return t + livesBoardLine(); // SUN-CREW-LIVES-02
+    return t + livesBoardLine() + roomsWayLine("mira"); // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -91,7 +91,8 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
           { who: "mira", text: `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."` }
         ]
       },
-      ...livesPhaseChoice(state.romance.mira ? "mira_root_cause" : "faction_split"), // SUN-CREW-LIVES-05
+      ...livesPhaseChoice(state.romance.mira ? "mira_root_cause" : "faction_split"),
+      ...roomsWayChoice("mira", state.romance.mira ? "mira_root_cause" : "faction_split"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
       ...(tugTanksAboard() ? [tugTanksOrder(state.romance.mira ? "mira_root_cause" : "faction_split")] : []), // SUN-BRANCHES-LATER-01
       {
         text: volunteer
@@ -206,7 +207,7 @@ mira_root_cause_logged: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t;
     if (state.flags.mira_root_cause === "drive") {
-      t = `She turns back to the board before she answers.\n\n"Logged. Root cause, drive. Confidence sixty percent. The other forty isn't yours to measure."\n\nA pause the length of a trace settling.\n\n"Sixty is more than I had."`;
+      t = `Mira turns back to the board before she answers.\n\n"Logged. Root cause, drive. Confidence sixty percent. The other forty isn't yours to measure."\n\nA pause the length of a trace settling.\n\n"Sixty is more than I had."`;
     } else if (state.flags.mira_root_cause === "you") {
       t = `"Then the ledger is wrong, and I know what to file."\n\nShe says it to the board, not to you, in the voice she keeps for the fault log.\n\n"Mira. Error. Public margin spent on a private root cause. Root cause: me. Corrective action: none available. Status: operating."\n\nShe does not turn around for a while. When she does, the reading is steady.`;
     } else {

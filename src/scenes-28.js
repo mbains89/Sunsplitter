@@ -137,6 +137,7 @@ registerScenes({
         if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
         else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
+        t += roomsFinalLine(); // SUN-REBUILD-SHIP-01
         if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
         t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;
