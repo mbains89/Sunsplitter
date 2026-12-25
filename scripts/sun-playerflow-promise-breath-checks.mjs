@@ -77,8 +77,8 @@ const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   return out;
 })())`, 120_000));
 
-const SELA_BREATH = "The rumor has moved off the late arrivals.";
-const SELA_CUSTODY = "Three of the crew came to you separately inside one watch.";
+const SELA_BREATH = "Last week it was the late arrivals, breathing too much.";
+const SELA_CUSTODY = "the vault is taking heat out of the berths";
 const QUOTE_TOMAS = "You said: if the vault and the living need the same mercy, the living get it.";
 const TOMAS_KEPT = "Nobody on it went into the trunks.";
 const TOMAS_BROKEN = "Same names. Not the same lungs.";

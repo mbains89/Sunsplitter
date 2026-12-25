@@ -74,7 +74,7 @@ registerScenes({
     onEnter: () => { if (!canYellowCircle()) return "ending_check"; },
     text: () => {
       const f = state.flags;
-      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping.\n\n`
+      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping. It's where the ship is pointed. It isn't what anybody talks about.\n\n`
         : f.final === "comfort" ? `The heat comes up through the deck plates, a little more than the ship can afford. For a few cycles people walk about with their gloves off, looking at their own hands.\n\n`
         : `There was no speech. The cycle after the last order, the lamps come up on time and somebody complains about the paste.\n\n`;
       t += `What does change is the walls.\n\n`;

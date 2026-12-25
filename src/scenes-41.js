@@ -102,9 +102,7 @@ She does not startle when you sit. After a stretch of silence she speaks without
 
 She turns the plate so you can see the latest version.
 
-"It was warm. It got in my eyes, and I complained. Those are facts. If we only keep what the dark allows, we will forget that there was ever anything to complain of."
-
-When you leave she has already started the next circle — same diameter, cleaner line. The hatch stays empty.`,
+"It was warm. It got in my eyes, and I complained. Those are facts. If we only keep what the dark allows, we will forget that there was ever anything to complain of."`,
     choices: [
       { text: "Tell her the yellow is a fact worth protecting.", next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, flag: { sela_attention: "present" }, reply: [{ who: "sela", text: `Sela lowers the brush. "Thank you, Commander. A fact worth protecting needs more than one person who remembers it." She does not look up again. The next line she paints is slower.` }] },
       { text: "Ask what she would refuse to optimize away.", next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," Sela says, without hesitating. "At yellow I say the name of each of our dead, in full. It is slow. It will become slower. I will not shorten it to save time."` }] },

@@ -17,7 +17,7 @@ registerScenes({
 
 "If this is about guilt, I will throw you out. If this is about not wanting to be alone with the math, sit down."
 
-She does not soften the prognosis. She softens nothing. The offer is presence — and, if you both decide, more.`;
+${ventShadow("lena")}She does not soften the prognosis. She softens nothing. The offer is presence — and, if you both decide, more.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Leave.", next: "intimacy_window" }];
@@ -45,7 +45,7 @@ Amara looks at you over his shoulder and holds it. "I'll not make you read it of
 
 "I want you with us," Tomas says, plainly, the way he says names at the count. "Not watching from the hatch. With us, all of it, for as long as the hour holds. I've wanted to ask for a while and kept finding reasons the hour wasn't ours. This one is. Stay."
 
-"You can leave," Amara says. "Or you can stay. Those are the only clean options."`;
+${spoonTogether() ? `"Mira's on until six," Amara adds, "and it was she who swapped the shifts, so you needn't be looking at the hatch."\n\n` : ``}"You can leave," Amara says. "Or you can stay. Those are the only clean options."`;
     },
     get choices() {
       if (!isAlive("amara") || !isAlive("tomas")) return [{ text: "Move on.", next: "intimacy_window" }];
