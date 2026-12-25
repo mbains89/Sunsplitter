@@ -62,7 +62,7 @@ function chessMoves() {
 // Drawn at a new run that has the chess set (drawAside). chess_was is who it was the last time, and is passed over.
 function drawChess() {
   const open = Object.keys(CHESS_PLAYERS).filter(who => who !== state.flags.chess_was);
-  state.flags.chess_who = open[Math.floor(Math.random() * open.length)];
+  state.flags.chess_who = open[Math.floor(chance() * open.length)];
 }
 
 // One line in the ending. Text only.

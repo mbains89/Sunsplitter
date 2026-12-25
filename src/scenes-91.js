@@ -61,7 +61,7 @@ function lockerNotes() {
 
 // Drawn at a new run that has the locker (drawAside). locker_was is what the last one held, and is passed over.
 function drawLocker() {
-  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const pick = list => list[Math.floor(chance() * list.length)];
   state.flags.locker_code = pick(LOCKER_CODES);
   state.flags.locker_holds = pick(LOCKER_HOLDS.filter(held => held !== state.flags.locker_was));
 }

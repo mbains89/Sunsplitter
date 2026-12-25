@@ -82,9 +82,39 @@ let courseListsMade = null;
 const courseLists = () => courseListsMade || (courseListsMade = orderedPicks(COURSE_MARKS, COURSE_DRAW));
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
+// SUN-DAYS-RUN-01 (L-065, L-067): today's ship. A run started as "today's ship" draws from its date, so everybody who starts
+// one on the same day gets the same events, places, stories, small game and secret. Any other run draws by chance.
+let dayDraw = null;
+function chance() { return dayDraw ? dayDraw() : Math.random(); }
+function runDay(date = new Date()) {
+  const two = n => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
+function isRunDay(value) {
+  const [, y, m, d] = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(typeof value === "string" ? value : "") || [];
+  return !!y && runDay(new Date(Number(y), Number(m) - 1, Number(d))) === value;
+}
+// Runs `draw` with numbers that depend only on the date and on `what` is being drawn.
+function drawForDay(day, what, draw) {
+  if (!isRunDay(day)) return draw();
+  let n = 2166136261;
+  for (const c of `${day} ${what}`) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
+  dayDraw = () => {
+    n = n + 0x6D2B79F5 | 0;
+    let t = Math.imul(n ^ n >>> 15, n | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  try { return draw(); } finally { dayDraw = null; }
+}
+function runDayWords(day) {
+  if (!isRunDay(day)) return "";
+  const [y, m, d] = day.split("-").map(Number);
+  return `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${d}, ${y}`;
+}
 function drawnOrder(keys) {
   for (let i = keys.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(chance() * (i + 1));
     [keys[i], keys[j]] = [keys[j], keys[i]];
   }
   return keys.join("-");
@@ -100,11 +130,11 @@ function eventsDrawn(group) {
 const ASIDES = ["locker", "shop", "duct", "chess"];
 function drawAside() {
   const open = ASIDES.filter(key => key !== state.flags.aside_was);
-  state.flags.aside = open[Math.floor(Math.random() * open.length)];
+  state.flags.aside = open[Math.floor(chance() * open.length)];
   if (state.flags.aside === "locker") drawLocker(); // src/scenes-91.js
-  else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(Math.random() * SHOP_LIMITS.length)]; // src/scenes-92.js
+  else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(chance() * SHOP_LIMITS.length)]; // src/scenes-92.js
   else if (state.flags.aside === "chess") drawChess(); // src/scenes-94.js
-  else state.flags.duct_rule = DUCT_RULES[Math.floor(Math.random() * DUCT_RULES.length)]; // src/scenes-93.js
+  else state.flags.duct_rule = DUCT_RULES[Math.floor(chance() * DUCT_RULES.length)]; // src/scenes-93.js
 }
 // Called by showScene with the scene that the player is walking into. The locker, the ducts and the chess set come after the first of the
 // early events, which is over once the run is sent on to another. The shop has its own place (shopHandoff).
@@ -203,6 +233,7 @@ function eventHandoff(id) {
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
 //   time_pass and the endings.
+// SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
 // SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess"; this run's small game, absent in an older save) and aside_was (last run's).
 //   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
 //   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
@@ -1248,7 +1279,8 @@ function whatRemainsFacts() {
     split: "The recorded orders remained split between Future and Living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
-  const terms = whatRemainsTermsFact();
+  const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
+  const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`, whatRemainsTermsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

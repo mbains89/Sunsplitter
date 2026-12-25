@@ -24,6 +24,7 @@ function endingCardFacts() {
   return {
     title: text("ending-title"),
     commander: callsign ? `Commander ${callsign}` : "",
+    day: runDayWords(state.flags.day), // SUN-DAYS-RUN-01
     closing: paragraphs[paragraphs.length - 1] || "",
     aboard: Object.keys(crew).filter(isAlive).map(crewFirstName),
     lost: [...new Set(state.dead)].map(crewFirstName),
@@ -58,6 +59,7 @@ function endingCardLayout(ctx, facts) {
     add("SUNSPLITTER", 30, mono, "#d16a6a", 0);
     add(facts.title, 84 - shrink * 4, mono, "#f0f2f5", 6);
     add(facts.commander, 34, mono, "#9aa3ad", 4);
+    add(facts.day ? `The ship of ${facts.day}` : "", 30, mono, "#9aa3ad", 4);
     add(facts.closing, 42 - shrink * 2, prose, "#e4e7eb", 34);
     add(facts.aboard.length ? `Aboard: ${facts.aboard.join(", ")}` : "", 32 - shrink, prose, "#9aa3ad", 34);
     add(facts.lost.length ? `Lost: ${facts.lost.join(", ")}` : "", 32 - shrink, prose, "#9aa3ad", 10);

@@ -193,10 +193,15 @@ function secretHolder() {
 // Drawn once, in time_pass, from whoever is alive then. The person who had it last run is passed over.
 function drawSecret() {
   if (secretHolder()) return;
+  if (isRunDay(state.flags.day)) { // SUN-DAYS-RUN-01: the day decides who, or the next of them who is alive
+    const who = drawForDay(state.flags.day, "secret", () => drawnOrder([...SECRET_HOLDERS])).split("-").find(isAlive);
+    if (who) state.flags.secret = who;
+    return;
+  }
   const living = SECRET_HOLDERS.filter(isAlive);
   const fresh = living.filter(who => who !== state.flags.secret_was);
   const pool = fresh.length ? fresh : living;
-  if (pool.length) state.flags.secret = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length) state.flags.secret = pool[Math.floor(chance() * pool.length)];
 }
 
 function secretLogText() {
