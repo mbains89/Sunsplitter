@@ -252,11 +252,10 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
     get text() {
       const f = state.flags, who = storesKeepers();
       let t = isAlive("elias") ? `Elias reports a problem that he has been watching. When he has said it out loud he looks as if he'd like it to have been a bigger one.\n\n` : ``;
-      t += who.length === 2
-        ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}\n\n${f.priority === "ration"
-          ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
-          : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.` : `It wouldn't feed the ship for a morning. But everybody knows about it, and nobody has said so.`}`
-        : `Two people have been holding back a little food. It wouldn't feed the ship for a morning. But everybody knows about it, and nobody has said so.`;
+      t += who.length === 2 ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}` : `Two people have been holding back a little food.`;
+      t += `\n\n${f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
+        : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.`
+          : `It wouldn't feed the ship for a morning. But everybody knows about it, and nobody has said so.`}`;
       if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
       const last = {
         together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,

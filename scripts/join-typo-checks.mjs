@@ -8,7 +8,9 @@ import { createHash } from "node:crypto";
 // opens on "Neither" when Elias is dead (94 of 188 rows; choices, image and state unchanged).
 // SUN-ENDINGS-01: at most four standing lines, and "There are not many of you left" with four or fewer aboard
 // (text of 16 of 188 rows; choices, image and state unchanged).
-const BASELINE_FINGERPRINT = "c13ec748d1380eba0ddf303ca0ffa7307cad71733b72c4d84311249a60f75033";
+// SUN-WEAK-SCENES-01: "Pick a side" is two orders, one for each side (choices of all 188 rows; text, image and state
+// unchanged).
+const BASELINE_FINGERPRINT = "846925514bd944ea51395c5d1fe10576e8e3921a8647649492f96cfaf016dbe6";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
@@ -103,7 +105,8 @@ function runJoinFixtures(fixtures, mode) {
         const original = [
           { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
           { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
-          { text: "Pick a side yourself and make it visible.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 2 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
+          { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
+          { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
           { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
           { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
@@ -164,7 +167,7 @@ export function joinTypoChecks(runtime) {
   try { assert.equal(layout.fingerprint, BASELINE_FINGERPRINT); }
   catch { errors.push("Join non-whitespace prose/order/choices/image/state differ from predecessor"); }
   const reported = [{ mid: "living" }, { cascade: "sealed" }, { conflict: "backed" }];
-  const transactions = reported.flatMap(f => Array.from({ length: 5 }, (_, pick) => ({ ...f, pick })));
+  const transactions = reported.flatMap(f => Array.from({ length: 6 }, (_, pick) => ({ ...f, pick })));
   const saves = [...reported, {}].flatMap(f =>
     [{}, { absent: ["elias", "amara"] }, { roster: "missing" }, { roster: "dead" }].flatMap(cast =>
       [false, true].map(legacy => ({ ...f, ...cast, legacy }))));
