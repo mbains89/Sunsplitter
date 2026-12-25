@@ -214,7 +214,7 @@ function eveningOffers() {
 
 // SUN-CORRIDOR-PACE-01: the second stop, after the crises. SUN-NO-WEIGHT-01's hour waits for it.
 function lateSpineOffers() {
-  const opts = spineQuiet(FIRST_HOURS_ALL, LATER_HOURS_ALL) ? [] : eveningOffers();
+  const opts = spineQuiet(FIRST_HOURS_ALL, LATER_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
