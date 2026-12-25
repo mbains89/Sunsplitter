@@ -30,6 +30,7 @@ const VERSION = "0.36";
 //   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. form ("read" | "aloud"): the form was read at final_choice.
+//   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
 // L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
 //   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
 //   circle_evening ("yellow" | "sleep" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").
@@ -1858,7 +1859,10 @@ function afterHour(from) {
 // Every partner death site comes before the junction, so a partner living now with her gate open had
 // her late hour; done() also covers one who stayed and died later, should a later death site appear.
 function lastPrivateHour() {
-  const jc = state.flags.junctionChoice;
+  // SUN-ENDINGS-EARNED-01: the last night before a landing, at the lamp, or on the way back comes after the junction.
+  const f = state.flags, late = [f.landfall_night, f.circle_evening, f.turn_watch].find(k => k === "amara_tomas" || LIVING_CREW_KEYS.includes(k));
+  if (late) return late;
+  const jc = f.junctionChoice;
   if (!jc || jc === "none") return null;
   let last = jc;
   for (const who of Object.keys(LATE_HOURS)) {

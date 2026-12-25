@@ -123,4 +123,19 @@ const saves = run(`
   state.flags.last_night = "nonsense"; return { back, ended, bad: lastNightLine("The Long Dark"), other: (state.flags.last_night = "lit", lastNightLine("The Long Dark")) };`);
 assert.deepEqual(saves, { back: [true, true], ended: ["The Long Dark", true], bad: "", other: "" });
 
+// 8. an ending doesn't contradict the run that led to it (found by reading twenty runs in full).
+const honest = run(`
+  const r = {}, end = (name, final, flags, more = () => {}) => { localStorage.clear(); begin(name, final, [], flags); more(); go("ending_check"); return told("ending-text"); };
+  r.love = [end("Fracture", "endure", { lamp: "apart" }), end("Fracture", "endure", {})].map(t => /(Elias|Lena) and (Elias|Lena) send each other notes/.test(t));
+  r.hull = Object.keys(RUNS).slice(0, 7).filter(n => !["Still Burning", "The Quiet Ship", "Landfall"].includes(n)).map(n => /The hull is at 0%/.test(end(n, "endure", {}, () => { state.integrity = 0; })));
+  r.whole = Object.keys(RUNS).slice(0, 5).some(n => /The hull is at/.test(end(n, "endure", {})));
+  r.side = [["The Living Ship", "vault"], ["The Living Ship", "room"], ["Still Burning", "room"], ["Still Burning", "vault"]].map(([n, side]) => /next time it would be/.test(end(n, "endure", { side })));
+  const vess = () => { state.romance.vess = true; };
+  r.vess = [{}, { vess_intimate: true }].map(f => /takes her boots off/.test(end("The Living Ship", "endure", f, vess)));
+  r.hour = [{ landfall_night: "lena" }, { circle_evening: "lena" }, { turn_watch: "lena" }, { turn_watch: "listen" }, { turn_watch: "listen", junctionChoice: "mira" }].map(f => { begin("The Way Back", "turn", [], f); return lastPrivateHour(); });
+  r.elias = [{}, { file_late: "read" }].map(f => /Elias used to look for you/.test(end("The Living Ship", "endure", f, () => { state.affinity.elias = 60; state.promises.elias = "broken"; })));
+  return r;`);
+assert.deepEqual(honest, { love: [false, true], hull: [true, true, true, true], whole: false, side: [true, false, true, false], vess: [false, true],
+  hour: ["lena", "lena", "lena", null, "mira"], elias: [true, false] });
+
 console.log(`PASS sun-playerflow-endings-earned (${five.screens} last scenes of at most ${five.long} words, 14 crisis answers in 9 endings, the form, the other way, saves)`);
