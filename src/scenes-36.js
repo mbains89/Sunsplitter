@@ -77,6 +77,7 @@ She waits.
         return `The space where Tomas would have found you stays empty. Someone else has already taken his quiet shifts. The ship does not offer his warning.`;
       }
 
+      if (toldAgain()) return TOLD_AGAIN.tomas_break(); // SUN-SECOND-TELLING-03
       let t = `Tomas finds you alone.\n\nFor the first time since he came aboard his calm is gone. His voice is low and raw.\n\n`;
       if (state.flags.vault_sacrifice === "future") {
         t += `"You chose the vault before I was aboard to argue it. I have walked the habitation ring since, and I can tell you the names of the people who sleep in the dark it left. People noticed. I noticed."\n\n`;

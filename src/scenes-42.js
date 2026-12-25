@@ -45,7 +45,10 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_elias.jpg. CHRONOLOGY: VC-02 / VC-09, same quiet interval.
   bond_elias: {
-    text: `Elias does not do small talk. He does, apparently, keep a sealed bulb of something that was never ship-issue.\n\nHe pours two measures without asking whether you drink. The common area is empty enough that the silence is a choice, not an accident.\n\n"Rourke used to sit here after docking runs," he says. Not a eulogy. A coordinate. "He thought the ship would outlast every name on the roster. He was half right."\n\nHe does not ask for your past. He does not offer his. He lets the shared quiet be the whole transaction — two people who have already made hard calls, not pretending the next ones will be easier.`,
+    get text() {
+      if (toldAgain()) return TOLD_AGAIN.bond_elias(); // SUN-SECOND-TELLING-03
+      return `Elias does not do small talk. He does, apparently, keep a sealed bulb of something that was never ship-issue.\n\nHe pours two measures without asking whether you drink. The common area is empty enough that the silence is a choice, not an accident.\n\n"Rourke used to sit here after docking runs," he says. Not a eulogy. A coordinate. "He thought the ship would outlast every name on the roster. He was half right."\n\nHe does not ask for your past. He does not offer his. He lets the shared quiet be the whole transaction — two people who have already made hard calls, not pretending the next ones will be easier.`;
+    },
     get choices() {
       // 0.23.3: early exit stays lead_prompt; post-vault (recovered path) returns to act3_spine_next
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
