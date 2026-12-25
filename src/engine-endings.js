@@ -302,6 +302,8 @@ function buildWayBackText() {
     : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
   if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
     : `The vault came back with you, every one of them asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
+  const fall = longFallLines();
+  if (fall) text += `${fall}\n\n`;
   text += buildShipAfterText({ vault: !sent });
   text += f.turn_watch === "listen" ? `There is a chair by the receiver with the arms worn pale. There was somebody in it every night of the way, and the first night it was you.`
     : f.turn_watch === "walk" ? (sent ? `Once in a while you find somebody standing where the vault was, on that very clean piece of floor. You leave them to it.` : `You were not the only one who went down to tell the vault. There is a list on the hatch now, with times on it, so that people don't have to queue.`)

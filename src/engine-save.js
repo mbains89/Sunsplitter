@@ -471,6 +471,7 @@ function validImportedSnapshot(data) {
     // SUN-TURN-BACK-01 (L-066)
     turn_why: ["look", "home", "unknown"], turn_stop: ["frame", "stores", "vault"],
     turn_watch: ["listen", "walk", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
+    turn_cost: ["room", "stores", "plate", "ate", "back", "weighed", "who", "sorry", "beans"], turn_place: Object.keys(TURN_AGAIN), turn_did: ["first", "second"], turn_first: ["walk", "sleep", "knock"],
     // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],

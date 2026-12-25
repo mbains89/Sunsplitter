@@ -709,7 +709,7 @@ Branches leave from one existing choice and come back at one existing scene, eac
 2. **Elias spends the file.** When the crew has come apart, he takes command.
 3. **Aboard Dawnbreak.** With Vess, before her ship is cut loose.
 4. **Leaving someone behind.** A rescue can be refused.
-5. **Turning back for Earth.** An eighth ending.
+5. **Turning back for Earth.** An eighth ending. The way back passes the places this run stopped at on the way out, and may stop at one of them again.
 
 SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branches come back: each owes the run one more scene, picked by what was done there, and what was stripped from the tug and from Dawnbreak is a way out of the two disasters that kill Mira and Elias.
 

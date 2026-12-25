@@ -181,7 +181,7 @@
       "junctionChoice", "lena_notes", "lena_last_hour", "mira_root_cause", "vess_item_two", "amara_page", "sela_amber", "mira_fault_known", "course_briefed",
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
-      "turn_why", "turn_stop", "turn_watch", "turn_last",
+      "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",

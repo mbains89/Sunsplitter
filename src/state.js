@@ -184,7 +184,8 @@ function eventHandoff(id) {
 //   file_late (the answer given in each; the two scene files list the values). Read by the endings and What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
 //   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
-//   Read by The Way Back.
+//   SUN-LONG-FALL-01 (src/scenes-79.js) adds turn_cost (what the stop still costs), turn_place (a key of TURN_AGAIN), turn_did
+//   ("first" | "second") and turn_first ("walk" | "sleep" | "knock"). Read by The Way Back.
 // SUN-CREW-LIVES-01 (L-069), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
