@@ -207,6 +207,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start({ flags: { minutes: "left", minutes_with: "jiro" }, dead: { tomas: "test" } }); show("minutes_late"); r.club = text().includes("Apologies for absence");
   r.scrubbed = later({ stripe: "shapes", stripe_end: "both", sun_doctrine: "scrubbed" }, {})[0]; r.cupboard = ["done", "slow", "burned", "turned", "stayed"].filter(end => /galley wall/.test(later({ ifme: "down", ifme_end: end }, {})[0]));
   start({ flags: { ifme: "left", rounds: "half" }, dead: { elias: "held the line" } }); show("ifme_read"); r.count = /TWELVE/.test(text()) || !/THIRTEEN/.test(text()) || !list().some(c => /Thirteen/.test(c.text));
+  // SUN-EMPTY-PLACE-01: the wall of names and the last supper notice who has died, in both tellings, and nobody when nobody has.
+  for (const telling of ["a", "b"]) for (const [dead, aboard] of [[[], true], [["jiro"], true], [["jiro"], false], [["jiro", "tomas"], true], [["lena", "mira", "jiro"], true]]) {
+    start({ flags: { telling, junctionChoice: undefined }, dead: Object.fromEntries(dead.map(who => [who, "test"])) }); state.recovered.jiro = aboard; const wall = scenes.names_up.text(), supper = scenes.faction_split.text;
+    if (dead.some(who => !wall.includes(crew[who].first)) || /other wall/.test(wall) !== dead.length > 0) errors.push("names_up does not know that " + dead + " died, " + telling);
+    if (/on (its|their) hooks?|nobody takes down/.test(supper) !== (dead.length > 0 && aboard) || /undefined/.test(wall + supper)) errors.push("the supper does not know that " + dead + " died, " + telling);
+  }
   // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
   const shown = {}; for (let n = 0; n < 8000; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
     if (!livesDraws().includes(now)) errors.push("unknown draw " + now);

@@ -1,3 +1,4 @@
+import { pictureTree } from "./verify/shared.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -168,7 +169,7 @@ function sourceErrors() {
   if (!engineSource.includes('setManagedImageSource(img, "images/onboarding_background.jpg")')) {
     errors.push("intro cinematic bookend plate drifted");
   }
-  if (!engineSource.includes('art = "images/ending_landfall.jpg"')) {
+  if (!engineSource.includes('"Landfall": () => ["images/ending_landfall.jpg"')) {
     errors.push("Landfall ending art selection drifted");
   }
   for (const plate of FACE_REVEAL) {
@@ -284,7 +285,7 @@ function sourceErrors() {
   }
 
   try {
-    const imagesTree = git(["rev-parse", "HEAD:images"]);
+    const imagesTree = pictureTree(ROOT);
     if (imagesTree !== IMAGES_TREE) errors.push(`images tree drifted to ${imagesTree}; expected ${IMAGES_TREE}`);
   } catch (error) {
     errors.push(`images tree unavailable: ${error.message}`);
@@ -353,12 +354,12 @@ function runtimeErrors(runtime) {
     saved.sceneEntered = true;
     localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
     if (!resumeGame() || state.scene !== "bond_mira") errors.push("bond_mira Continue failed to restore scene");
-    const first = document.getElementById("scene-image").src;
+    const first = document.getElementById("scene-image").__ssManagedSource;
     if (first !== expectedBond) errors.push("bond_mira Continue image is " + (first || "missing"));
     if (JSON.stringify(state) === beforeResume) errors.push("bond_mira Continue did not load saved scene state");
     const afterFirst = JSON.stringify(state);
     if (!resumeGame() || JSON.stringify(state) !== afterFirst) errors.push("bond_mira second Continue mutated state");
-    if (document.getElementById("scene-image").src !== first) errors.push("bond_mira second Continue mutated image");
+    if (document.getElementById("scene-image").__ssManagedSource !== first) errors.push("bond_mira second Continue mutated image");
 
     resetRunState();
     showCinematic("intro");

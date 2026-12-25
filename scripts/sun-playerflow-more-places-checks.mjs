@@ -71,11 +71,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const lines = Object.entries(answers).flatMap(([k, vs]) => vs.map(v => say({ [k]: v }, "Still Burning")[0]));
   for (const [k, vs] of Object.entries(farther)) for (const v of vs) { start(); state.flags[k] = v; lines.push(fartherPlacesEndingLine("Still Burning")); }
   for (const hive_told of ["dead", "going", "quiet"]) for (const t of ["Landfall", "The Way Back"]) { start(); Object.assign(state.flags, { hive: "aboard", hive_told }); const l = fartherPlacesEndingLine(t); if (/undefined/.test(l) || l.length < 80) errors.push("bees at " + t + ": " + l); }
-  start(); if (fartherPlacesEndingLine("Landfall") + fartherPlacesLateLine()) errors.push("a run that never went hears of it"); state.flags.mirror = "home"; if (!buildEndingFooter([], "Still Burning", "lena").includes(fartherPlacesEndingLine("Still Burning"))) errors.push("the ending does not print the farther places");
+  start(); if (fartherPlacesEndingLine("Landfall") + fartherPlacesLateLine()) errors.push("a run that never went hears of it"); state.flags.mirror = "home"; if (!(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(fartherPlacesEndingLine("Still Burning"))) errors.push("the ending does not print the farther places");
   const night = { suite: "night", suite_with: "mira" }; lines.push(say(night, "Landfall")[0], say(night, "Landfall", { dead: ["mira"] })[0]);
   if (lines[lines.length - 1].includes("Mira")) errors.push("the ending names a dead partner");
   const titled = ["Landfall", "The Way Back", "Still Burning"].map(t => say({ sail: "won", customs: "signed", turn_stop: "vault" }, t)[0]);
-  start(); Object.assign(state.flags, { knock: "stores", customs: "signed" }); const ending = buildEndingFooter([], "Still Burning", "lena");
+  start(); Object.assign(state.flags, { knock: "stores", customs: "signed" }); const ending = (buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning"));
   return { errors: [...new Set(errors)].slice(0, 15), walks: Object.fromEntries(Object.entries(walks).map(([k, s]) => [k, [...s].sort()])), offered, places: Object.keys(places).length, lines, titled,
     printed: morePlacesEndingLine("Still Burning") !== "" && ending.includes(morePlacesEndingLine("Still Burning")),
     none: [...say({}, "Landfall"), ...say({ suite: "stripped", customs: "passed" }, "Landfall")] };

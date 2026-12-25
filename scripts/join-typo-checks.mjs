@@ -11,7 +11,9 @@ import { createHash } from "node:crypto";
 // SUN-WEAK-SCENES-01: "Pick a side" is two orders, one for each side (choices of all 188 rows; text, image and state
 // unchanged).
 // SUN-LAST-TABLE-01: the screen is one supper at two tables (text of all 188 rows; choices, image and state unchanged).
-const BASELINE_FINGERPRINT = "98673b6016ac60bd79b3901065c78bc85f61029852137d6f78cf7cc264d39e38";
+// SUN-STORY-BIBLE-01: moved for the two rosters with nobody left; every other row is unchanged.
+// SUN-EMPTY-PLACE-01: one sentence about the cup of anybody who has died (text only; without it the digest is the one before).
+const BASELINE_FINGERPRINT = "f61e46f9fa6c9645454777939ce1b7b9b74e30b6c33cee4c844e11b8aa8aaf37";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
@@ -73,7 +75,9 @@ function runJoinFixtures(fixtures, mode) {
     const tail = raw.split("The next order will not be answered the same way by everyone.")[1];
     const paragraphs = [...rendered.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1]);
     const failures = [];
-    if (tail === undefined || (tail && !tail.startsWith("\n\n"))) failures.push("missing paragraph separator");
+    // SUN-STORY-BIBLE-01: with one person left, or nobody, the supper is another text and hasn't got the join.
+    if (nearlyAlone()) { if (tail !== undefined) failures.push("the crowd's line is in a supper for one"); }
+    else if (tail === undefined || (tail && !tail.startsWith("\n\n"))) failures.push("missing paragraph separator");
     if (/everyone\.[^\s<]/.test(rendered)) failures.push("glued rendered join");
     if (!paragraphs.length || paragraphs.some(p => !p.replace(/<[^>]+>/g, "").trim()))
       failures.push("empty rendered paragraph");
@@ -95,7 +99,7 @@ function runJoinFixtures(fixtures, mode) {
         const before = snapshot(), raw = scenes.faction_split.text;
         expect(state.scene === "faction_split", "fixture redirected");
         // SUN-REPLY-BEATS-ACT3: L-057 replies are presentation, not descriptor; the predecessor fingerprint excludes them.
-        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => choice),
+        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => ({ ...choice, next: "reckon_summary", flag: { reckon: choice.flag.reckon } })), // SUN-ENDINGS-EARNED-01: each goes to its own answer now, and the side taken is kept; read as the old values, so nothing else has moved
           resolveSceneImage("faction_split", scenes.faction_split), before]);
         expect(snapshot() === before, "render wrote state");
         expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
@@ -104,12 +108,12 @@ function runJoinFixtures(fixtures, mode) {
         state.integrity = state.cohesion = state.supplies = state.embryos = 60;
         display("faction_split");
         const original = [
-          { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
-          { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
-          { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
-          { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
-          { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
-          { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
+          { text: "Call them together and force the fracture into the open.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
+          { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
+          { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_public", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", side: "room" } },
+          { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_public", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", side: "vault" } },
+          { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_memory", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
+          { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
         expect(JSON.stringify(scenes.faction_split.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(original), "choice descriptor changed");
         const choice = original[f.pick], expected = JSON.parse(snapshot());

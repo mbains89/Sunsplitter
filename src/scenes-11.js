@@ -102,13 +102,13 @@ The hatch opens on the smell of soil. Nobody aboard has smelled ${state.flags.tu
     // SUN-FIRST-WORDS-01: the player's first words to each person brought aboard. Affinity only; no flag.
     get choices() {
       return [
-        { text: "Thank him first. Count afterward.", next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
+        { text: "Thank him first. Count afterward.", flag: { said_trays: "thank" }, next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `"You've done that in the wrong order," says Tomas. Then his knees go, quite slowly, and he sits down on the deck and laughs until it turns into coughing.` }] },
-        { text: "Count the trays.", next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
+        { text: "Count the trays.", flag: { said_trays: "count" }, next: "act2_tether_manifest", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: state.flags.trays_dead
             ? `"One," you say. "One," Tomas agrees, after a while. "That's what there is, then. I wanted somebody else to have counted it."`
             : `You lose your place at forty and start again. Tomas does not help. When you give him your number, he corrects it by three. "But you stopped for it," he says. "I'll remember that."` }] },
-        { text: "Get him to medbay.", next: "act2_tether_manifest", reply: state.flags.trays_dead ? [`He goes where he's pointed. He won't put the tray down, so it goes too.`, { who: "lena", text: `"It can have the other bed," says Lena. "Sit."` }]
+        { text: "Get him to medbay.", flag: { said_trays: "medbay" }, next: "act2_tether_manifest", reply: state.flags.trays_dead ? [`He goes where he's pointed. He won't put the tray down, so it goes too.`, { who: "lena", text: `"It can have the other bed," says Lena. "Sit."` }]
           : [`He goes where he's pointed. He keeps looking back over his shoulder at the trays.`, { who: "lena", text: `"They'll still be there," says Lena. "Sit."` }] }
       ];
     }

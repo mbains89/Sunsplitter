@@ -222,9 +222,9 @@ It's the one on the bridge, the one that burns so steadily, and never needs seei
 There are eleven signatures. One of them has drawn a small cat.`
       : `There's a page in from the old probe, and it has an extra line.
 
-It has never had an extra line. There's a space for one, right at the bottom, after the temperature. It's for anything that they hadn't thought of. In a hundred and thirty years, and sixty-one thousand pages, it has never found anything to put there.
+It has never had an extra line. There's a space for one, right at the bottom, after the temperature. It's for anything that they hadn't thought of. In a hundred and thirty years, and a hundred and twenty-six thousand pages, it has never found anything to put there.
 
-PAGE 61,377, it says. TEMPERATURE MINUS 270. ALL SYSTEMS WORKING.
+PAGE 126,377, it says. TEMPERATURE MINUS 270. ALL SYSTEMS WORKING.
 
 OTHER OBSERVATIONS: THERE WAS SOMEBODY.`,
     choices: [

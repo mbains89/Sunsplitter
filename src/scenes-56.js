@@ -6,7 +6,7 @@
 // SCENE_IDS: landfall_window, landfall_ground, landfall_night, landfall_night_hour, landfall_threshold
 // SPINE: every "hold" order (final_choice, patch_fails) goes to landfall_window. A run that would not
 //   end in Landfall is redirected on entry, before anything renders: to circle_count (src/scenes-57.js)
-//   when The Yellow Circle is ahead, and otherwise to ending_check, exactly as before.
+//   when The Yellow Circle is ahead, and otherwise to the last scene of the ending that is (lastScene, src/scenes-115.js).
 // PRECONDITIONS: landfallAhead() in src/engine.js (the ending's own gate, read once more by
 //   resolveEnding). No order here can leave that gate: hull is spent only above the 35 the ending
 //   needs, no order writes lean, embryos or survivors, and cohesion only rises.
@@ -85,7 +85,7 @@ registerScenes({
   // IMAGE: REUSE images/rogue_planet.jpg (people-free)
   landfall_window: {
     image: "images/rogue_planet.jpg",
-    onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : "ending_check"; },
+    onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : lastScene(); },
     text: () => {
       let t = `The passage has no story in it, which is the best thing anyone can say of a passage. Everyone who was breathing when you gave the order is breathing now.\n\n`;
       t += state.flags.course_briefed || state.flags.position_certain
@@ -93,11 +93,11 @@ registerScenes({
         : `The window is open. It will not stay open.\n\n`;
       t += `The planet stops being a number. It comes up in the glass as an absence, a round place with no stars in it, and by second shift it has an edge.\n\n`;
       if (state.flags.patch === "failed") t += `Deck 4 is still open from the burn that aimed you here. The ring groans whenever the attitude jets fire.\n\n`;
-      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the centre, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There's no third number."\n\n`;
+      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the center, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There's no third number."\n\n`;
       else if (isAlive("vess")) t += `${isRecovered("jiro") ? `Jiro's corridor is on the board in his own figures. ` : ``}"Corridor's good," Vess says. "Centre brakes hard, and we choose our ground. Shallow edge is easy, and the ground chooses us. I've flown a ship alone. I can fly this one with help. Say which."\n\n`;
-      else t += `Nobody left aboard is a navigator. The corridor is on the board all the same. Down the centre the braking is hardest and you choose your ground. Along the shallow edge it is gentler, and the ground chooses you.\n\n`;
-      if (isAlive("mira")) t += `"The centre loads the frame past its last inspection," Mira says. "Or we throw stores forward as reaction mass and spare the frame. Mass is mass. It doesn't matter to the drive that some of it was supper."\n\n`;
-      else t += `There is one other way to brake down the centre: throw stores forward as reaction mass, and spare the frame.\n\n`;
+      else t += `Nobody left aboard is a navigator. The corridor is on the board all the same. Down the center the braking is hardest and you choose your ground. Along the shallow edge it is gentler, and the ground chooses you.\n\n`;
+      if (isAlive("mira")) t += `"The center loads the frame past its last inspection," Mira says. "Or we throw stores forward as reaction mass and spare the frame. Mass is mass. It doesn't matter to the drive that some of it was supper."\n\n`;
+      else t += `There is one other way to brake down the center: throw stores forward as reaction mass, and spare the frame.\n\n`;
       if (isAlive("elias")) t += `Elias has already cleared the outer ring. "Strapped or sealed," he says. "Nobody stands."\n\n`;
       if (isAlive("lena")) t += `Lena is laying out slings by size. "Collarbones go first," she says. "I have eleven. I'd like to finish the day with eleven."\n\n`;
       t += `One pass. Give the order.`;
@@ -106,10 +106,10 @@ registerScenes({
     get choices() {
       const mira = isAlive("mira"), jiro = isAlive("jiro");
       return [
-        { text: "Down the centre. Let the frame carry it.", next: "landfall_ground", requires: { integrity: { min: 40 } }, effects: { integrity: -5 }, flag: { landfall_pass: "centre" },
+        { text: "Down the center. Let the frame carry it.", next: "landfall_ground", requires: { integrity: { min: 40 } }, effects: { integrity: -5 }, flag: { landfall_pass: "centre" },
           reply: mira ? [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops.`, { who: "mira", text: `"Four ribs buckled," Mira says. "All four where I said. The keel is straight."` }]
             : [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops. The keel is still straight.`] },
-        { text: "Down the centre, on stores. Throw them forward and spare the frame.", next: "landfall_ground", requires: { supplies: { min: 8 } }, effects: { supplies: -8 }, flag: { landfall_pass: "stores" },
+        { text: "Down the center, on stores. Throw them forward and spare the frame.", next: "landfall_ground", requires: { supplies: { min: 8 } }, effects: { supplies: -8 }, flag: { landfall_pass: "stores" },
           reply: isAlive("tomas") ? [`The stores go out ahead of you in one bright line.`, { who: "tomas", text: `"I've counted that every week since I came aboard, and now I've counted it out," Tomas says. "Best use anyone ever made of the paste."` }]
             : [`The stores go out ahead of you in one bright line. The frame does not make a sound.`] },
         { text: "The shallow edge. We land where it lets us.", next: "landfall_ground", flag: { landfall_pass: "edge" },
@@ -125,7 +125,7 @@ registerScenes({
     image: "images/observation_reckon_2.jpg",
     text: () => {
       const edge = state.flags.landfall_pass === "edge";
-      let t = `There is weather. Nobody had expected weather. It lies under you in one grey deck, lit by nothing except your own running lamps, and below it is the ice.\n\n`;
+      let t = `There is weather. Nobody had expected weather. It lies under you in one gray deck, lit by nothing except your own running lamps, and below it is the ice.\n\n`;
       if (edge) {
         t += `One place in reach will take a ship this size. It is a shelf of old rock, harder than the hull and colder than the vault needs. Nothing there will melt under you. Nothing there will melt for you, either.\n\n`;
         t += `Beyond it, over the curve, the instruments mark a basin with heat coming up through the ice. The shallow edge has already carried you past it.\n\n`;

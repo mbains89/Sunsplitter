@@ -124,7 +124,7 @@ She logs the vent herself, every field, exact. "The next time you say 'living' t
         return state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line";
       }
     },
-    text: () => `The ship finishes a sentence it started years ago.
+    text: () => `The ship finishes a sentence it started before you were awake.
 
 Deck Four's record comes back at 0300, unasked: a manifest header, names with berth codes, and half a minute of audio. People organizing, calm. A door query repeating like a metronome. Then carrier tone.
 

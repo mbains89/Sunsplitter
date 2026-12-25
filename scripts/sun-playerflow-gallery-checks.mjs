@@ -453,9 +453,9 @@ function checkWithheldAndRenderable(errors) {
   for (const src of out.missing.slice(0, 10)) errors.push(`L: resolveSceneImage renders ${src}, which the gallery's renderable set lacks`);
   // Every ending's art (resolveEnding assigns it as a literal).
   const engine = readEngineSource(ROOT); // src/engine.js plus its split parts (L-043)
-  const endingArt = [...engine.matchAll(/\bart = "images\/([a-z0-9_]+)\.jpg"/g)].map(m => m[1]);
+  const endingArt = [...engine.matchAll(/"[A-Z][A-Za-z ]+": \(\) => \["images\/([a-z0-9_]+)\.jpg", build/g)].map(m => m[1]);
   const renderable = JSON.parse(rt.evaluate(`JSON.stringify([...galleryRenderableStems()])`));
-  if (endingArt.length < 7) errors.push(`L: found ${endingArt.length} ending art assignments, expected 7`);
+  if (endingArt.length < 8) errors.push(`L: found ${endingArt.length} ending art assignments, expected 8`);
   for (const stem of endingArt) if (!renderable.includes(stem)) errors.push(`L: ending art ${stem} is not renderable in the gallery`);
   if (/images\/romance_/.test(GALLERY_JS)) errors.push("L: ship-gallery.js names a romance plate path; withhold by stem only");
   return out;

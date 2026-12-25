@@ -47,7 +47,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (!state.scene.startsWith("locker_")) { if (state.scene !== "seal_or_food") errors.push("leads to " + state.scene); const f = state.flags; ends[f.locker_end || f.locker] = lockerEndingLine();
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("does not import: " + JSON.stringify(f));
-        if (!buildEndingFooter([], "Still Burning", "lena").includes(lockerEndingLine())) errors.push("the ending leaves it out"); return; }
+        if (!(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(lockerEndingLine())) errors.push("the ending leaves it out"); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       for (const w of ALL) if (!(ALL.indexOf(w) < 5 && !(o.dead || []).includes(w)) && text.includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
@@ -76,7 +76,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (state.scene === "shop_bill" && crates !== Number(limit)) errors.push("billed after " + crates + " of " + limit);
       if (!state.scene.startsWith("shop_")) { if (state.scene !== "transmission") errors.push("the shop leads to " + state.scene); shops[state.flags.shop] = shopEndingLine(); if (shopHandoff("transmission") !== "transmission") errors.push("the shop opens twice");
-        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a shop run does not import"); if (!buildEndingFooter([], "Still Burning", "lena").includes(shopEndingLine())) errors.push("the ending leaves the shop out"); return; }
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a shop run does not import"); if (!(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(shopEndingLine())) errors.push("the ending leaves the shop out"); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || (o.dead || []).includes(w)) && text.includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
@@ -92,7 +92,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at);
         if (at === "duct_found" && (right !== 3 || wrong > 1) || at === "duct_stuck" && wrong !== 2) errors.push(at + " after " + right + " right and " + wrong + " wrong"); }
       if (!state.scene.startsWith("duct_")) { if (state.scene !== "seal_or_food") errors.push("the ducts lead to " + state.scene); ducts[state.flags.duct] = 1;
-        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a duct run does not import"); if (!ductEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(ductEndingLine())) errors.push("the ending leaves the ducts out"); return; }
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a duct run does not import"); if (!ductEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(ductEndingLine())) errors.push("the ending leaves the ducts out"); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || (o.dead || []).includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
@@ -111,7 +111,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (["chess_right", "chess_wrong"].includes(state.scene) && (state.scene === "chess_right") !== (state.flags.chess_asked === who)) errors.push(state.flags.chess_asked + " named for " + who + " leads to " + state.scene);
       if (!state.scene.startsWith("chess_")) { if (state.scene !== "seal_or_food") errors.push("the chess set leads to " + state.scene); chess[state.flags.chess] = chessEndingLine();
-        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a chess run does not import"); if (!chessEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(chessEndingLine())) errors.push("the ending leaves the chess set out"); return; }
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a chess run does not import"); if (!chessEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(chessEndingLine())) errors.push("the ending leaves the chess set out"); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       if (state.scene === "chess_table") for (const w of PLAYERS) if (isAlive(w) !== text.includes(crew[w].first)) errors.push(w + " at breakfast");
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || dead.includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
@@ -127,7 +127,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (!state.scene.startsWith("wakeup_")) { const f = state.flags; if (state.scene !== "seal_or_food") errors.push("the wake-up call leads to " + state.scene); wake[f.wakeup] = 1;
-        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a wake-up run does not import"); if (!wakeupEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(wakeupEndingLine().replace(/"/g, "&quot;")) && !buildEndingFooter([], "Still Burning", "lena").includes(wakeupEndingLine())) errors.push("the ending leaves out " + f.wakeup);
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a wake-up run does not import"); if (!wakeupEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(wakeupEndingLine().replace(/"/g, "&quot;")) && !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(wakeupEndingLine())) errors.push("the ending leaves out " + f.wakeup);
         const heard = ["kept", "plain"].includes(f.wakeup); if (heard !== scenes.time_pass.text.includes("At half past six every morning your own voice")) errors.push("time_pass, " + f.wakeup); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       if (state.scene === "wakeup_play") { const say = state.flags.wakeup_say; messages[say] = 1; for (const line of wakeupWords()) if (!text.includes(line)) errors.push(say + " is not played back");
@@ -146,7 +146,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (!state.scene.startsWith("lost_")) { if (state.scene !== "seal_or_food") errors.push("the crate leads to " + state.scene); crate[state.flags.lost_end] = 1;
-        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a crate run does not import"); if (!lostEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(lostEndingLine())) errors.push("the ending leaves out " + state.flags.lost_end); return; }
+        if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a crate run does not import"); if (!lostEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(lostEndingLine())) errors.push("the ending leaves out " + state.flags.lost_end); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       if (state.scene !== "lost_bottom" && !text.includes(LOST_THINGS[lostDrawn()[lostAsked().length]].text)) errors.push("the wrong thing on " + state.scene);
       const thing = LOST_THINGS[lostDrawn()[lostAsked().length]], first = trail.every(n => n === 0); list().map((c, n) => first || !thing || c.alive === thing.who ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }

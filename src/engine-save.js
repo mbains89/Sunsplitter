@@ -415,7 +415,8 @@ function validImportedSnapshot(data) {
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
-  const flagDomains = Object.fromEntries(Object.entries({
+  // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
+  const flagDomains = {
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
@@ -423,6 +424,7 @@ function validImportedSnapshot(data) {
     // SUN-RUN-TERMS-01 (L-065)
     again: ["same", ...SECRET_HOLDERS], // SUN-SAME-SHIP-01
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
+    ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
     before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
     before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
@@ -456,7 +458,7 @@ function validImportedSnapshot(data) {
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-REBUILD-SHIP-01, src/scenes-120.js to 123
     rooms_draw: roomLists(ROOMS_DRAWN), rooms_was: roomLists(ROOMS_DRAWN), rooms_frail: ROOM_KEYS, rooms_stop: ["1", "2", "3"], rooms_fixed: [1, 2, 3].flatMap(roomLists),
-    rooms_last: ["none", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
+    rooms_last: ["none", "closet", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
     room_kitchen: ["table", "stores"], room_cinema: ["fridays", "seats"], room_lathe: ["hers", "mending"], room_suits: ["names", "ours"],
     baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
     // SUN-CREW-SECRET-01 (L-067)
@@ -468,6 +470,7 @@ function validImportedSnapshot(data) {
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
     circle_evening: ["yellow", "sleep", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
+    form: ["read", "aloud"], side: ["room", "vault"], last_night: ["lit", "galley", "unlit", "bed", "sit", "hour", "heater", "radio", "songs", "near", "middle", "both", "ask", "work", "go", "again", "ruled", "ink"], // SUN-ENDINGS-EARNED-01
     // SUN-CARD-NIGHT-01 (L-064)
     cards_vs: LIVING_CREW_KEYS.flatMap(who => [`${who}_real`, `${who}_bluff`]), cards_tell: LIVING_CREW_KEYS.flatMap(who => [`${who}_real`, `${who}_bluff`]),
     cards_one: LIVING_CREW_KEYS.flatMap(who => [`${who}_won`, `${who}_lost`, `${who}_fold`]), cards_two: LIVING_CREW_KEYS.flatMap(who => [`${who}_won`, `${who}_lost`, `${who}_fold`]),
@@ -520,6 +523,9 @@ function validImportedSnapshot(data) {
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"], // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
+    close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
+    close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].custody.answer)],
@@ -544,14 +550,17 @@ function validImportedSnapshot(data) {
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
-  }).map(([key, values]) => [key, new Set(values)]));
+  };
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
+    if (key === "close_told") return typeof value === "string" && /^[a-z0-9-]*\/[a-z0-9-]+$/.test(value); // SUN-ROMANCES-01
+    if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
+    if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
-    if (flagDomains[key]) return flagDomains[key].has(value);
+    if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);
     return value === null || typeof value === "boolean" || typeof value === "string" ||
       (typeof value === "number" && Number.isFinite(value));
   };

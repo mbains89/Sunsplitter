@@ -71,7 +71,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     const volunteer = state.romance.mira && state.pursuit.mira;
     return [
       {
-        text: "Crack the sealed reserve. Flood the hot bay and force the contactor open.",
+        text: "Crack the sealed reserve. Flood the hot bay and force the contactor open.", flag: { said_mira: "reserve" },
         next: "act3_lethal_mira_reserve",
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
@@ -80,7 +80,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
       {
-        text: "Cut the transfer collar loose. Save Mira and accept a permanently weaker drive.",
+        text: "Cut the transfer collar loose. Save Mira and accept a permanently weaker drive.", flag: { said_mira: "collar" },
         next: state.romance.mira ? "mira_root_cause" : "faction_split",
         effects: { integrity: -8 },
         requires: { integrity: { min: 18 } },
@@ -207,7 +207,7 @@ mira_root_cause_logged: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t;
     if (state.flags.mira_root_cause === "drive") {
-      t = `She turns back to the board before she answers.\n\n"Logged. Root cause, drive. Confidence sixty percent. The other forty isn't yours to measure."\n\nA pause the length of a trace settling.\n\n"Sixty is more than I had."`;
+      t = `Mira turns back to the board before she answers.\n\n"Logged. Root cause, drive. Confidence sixty percent. The other forty isn't yours to measure."\n\nA pause the length of a trace settling.\n\n"Sixty is more than I had."`;
     } else if (state.flags.mira_root_cause === "you") {
       t = `"Then the ledger is wrong, and I know what to file."\n\nShe says it to the board, not to you, in the voice she keeps for the fault log.\n\n"Mira. Error. Public margin spent on a private root cause. Root cause: me. Corrective action: none available. Status: operating."\n\nShe does not turn around for a while. When she does, the reading is steady.`;
     } else {
@@ -264,16 +264,17 @@ act3_lethal_mira_end: {
     kill("mira", state.dying.mira);
   },
   get text() {
-    let t = `The phase traces meet.
+    // SUN-LATE-ALARMS-01
+    let t = `On the board the two lines come together, until there's only one line.
 
-The cross-feed opens. Contactor heat begins falling before the pressure envelope fails. The repair is clean.
+The shudder goes out of the deck. You hadn't noticed how long you'd been clenching your teeth. It's a clean repair. It will still be a clean repair in ten years.
 
-The access door remains above safe-open temperature longer than the suit feed lasts. When the bay finally cools, the local station reads COMPLETE. The corrected phase persists through the next load shift.`;
+The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.`;
 
     if (state.dying && state.dying.mira === "would not leave the board") {
-      t += `\n\nHer command key remains in your palm.`;
+      t += `\n\nYou're still holding her command key. You've held it so hard that you can read the number off your palm.`;
     } else {
-      t += `\n\nThe order remains in the command log.`;
+      t += `\n\nThe order is in the log, with the time on it, and your name.`;
     }
     return t;
   },

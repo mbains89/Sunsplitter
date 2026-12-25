@@ -301,7 +301,7 @@ function coverNudityInPictures() {
 
 function pictureShowsNudity(src) {
   if (typeof src !== "string" || !src) return false;
-  return NUDITY_PICTURES.has(src.split(/[?#]/)[0].split("/").pop());
+  return NUDITY_PICTURES.has(masterPicture(src).split(/[?#]/)[0].split("/").pop());
 }
 
 // A picture element is covered while the setting is on and any of these is on the list: the
@@ -331,10 +331,12 @@ function watchPictureCover(img) {
   img.addEventListener("load", () => {
     img.__ssLoadedSource = (typeof img.currentSrc === "string" && img.currentSrc)
       || (typeof img.__ssManagedSource === "string" ? img.__ssManagedSource : "");
+    markPictureWaiting(img, false);
     syncPictureCover(img);
   });
   img.addEventListener("error", () => {
     img.__ssLoadedSource = "";
+    markPictureWaiting(img, false);
     syncPictureCover(img);
   });
 }
@@ -666,6 +668,7 @@ function imageAlternative(src) {
     lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas",
     amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess", rourke: "Rourke"
   };
+  if (typeof PICTURE_WORDS !== "undefined" && PICTURE_WORDS.has(filename)) return PICTURE_WORDS.get(filename); // SUN-PICTURE-WORDS-01
   if (crewNames[filename]) return `Portrait of ${crewNames[filename]}.`;
   const words = filename
     .replace(/_(?:alt|\d+)$/, "")
@@ -675,6 +678,53 @@ function imageAlternative(src) {
     .join(" ");
   const label = words ? words.charAt(0).toUpperCase() + words.slice(1) : "the ship";
   return `Scene illustration: ${label}.`;
+}
+
+// SUN-LIGHT-LOAD-01: every picture has a light copy, the same picture at the same size in a file less
+// than half as big (scripts/make-light-pictures.py). Scenes, saves, the ship's memory and the picture
+// lists all go on naming the master, images/<name>.jpg; only the address an element loads is the copy.
+const LIGHT_PICTURE_RE = /(^|\/)images\/light\/([^/?#]+)\.webp$/;
+function lightPicture(src) {
+  return typeof src === "string" ? src.replace(/^images\/([^/?#]+)\.jpg$/, "images/light/$1.webp") : "";
+}
+
+function masterPicture(src) {
+  return typeof src === "string" ? src.replace(LIGHT_PICTURE_RE, "$1images/$2.jpg") : "";
+}
+
+// A copy that will not load, or a browser that cannot read it, gets the master instead. Caught on the
+// way down, so that no picture's own error handler runs before the master has been tried.
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (!img || img.tagName !== "IMG" || typeof img.getAttribute !== "function") return;
+    const src = img.getAttribute("src") || "";
+    if (!LIGHT_PICTURE_RE.test(src)) return;
+    event.stopImmediatePropagation();
+    img.src = masterPicture(src);
+  }, true);
+}
+
+// On a slow connection the last scene's picture used to stay beside the new scene's words until the
+// new one arrived. It goes dark after a moment instead (css/phone-view.css), and comes back loaded.
+function markPictureWaiting(img, waiting) {
+  if (img && img.classList && typeof img.classList.toggle === "function") img.classList.toggle("picture-waiting", waiting);
+}
+
+// The next picture, asked for before it is needed.
+function warmPicture(src) {
+  if (typeof Image !== "function" || !src) return;
+  const picture = new Image();
+  picture.fetchPriority = "low";
+  picture.src = lightPicture(src);
+}
+
+// Someone with nothing to continue starts at the intro: its first picture is asked for once the page is in.
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("load", () => {
+    const resume = document.getElementById("btn-resume");
+    if (resume && resume.classList.contains("hidden") && typeof INTRO_SLIDE_ART !== "undefined") warmPicture(INTRO_SLIDE_ART[0]);
+  });
 }
 
 // Keep one decoded resource per visible surface. Reassigning the same URL can
@@ -688,9 +738,10 @@ function setManagedImageSource(img, src) {
     : ((typeof img.getAttribute === "function" && img.getAttribute("src")) || "");
   if (current === next) return false;
   watchPictureCover(img);
-  if (next) img.src = next;
+  if (next) img.src = lightPicture(next);
   else if (typeof img.removeAttribute === "function") img.removeAttribute("src");
   img.__ssManagedSource = next;
+  markPictureWaiting(img, !!next && img.complete === false);
   // SUN-NUDITY-FILTER-01: an emptied element shows nothing, so nothing is left to keep covered.
   if (!next) img.__ssLoadedSource = "";
   syncPictureCover(img);
@@ -785,6 +836,15 @@ function prefetchChoicePlates(choices) {
   } catch (e) { /* headless */ }
   const currentImg = document.getElementById("scene-image");
   const current = currentImg && typeof currentImg.__ssManagedSource === "string" ? currentImg.__ssManagedSource : "";
+  // SUN-LIGHT-LOAD-01: the picture in front of the reader first. The next ones wait until it is in.
+  if (current && currentImg.complete === false && typeof currentImg.addEventListener === "function") {
+    const go = () => {
+      currentImg.removeEventListener("load", go);
+      if (currentImg.__ssManagedSource === current) prefetchChoicePlates(choices);
+    };
+    currentImg.addEventListener("load", go);
+    return;
+  }
   const seen = new Set();
   let warmedThisPass = 0;
   const list = choices || [];
@@ -798,7 +858,8 @@ function prefetchChoicePlates(choices) {
     seen.add(src);
     try {
       const plate = new Image();
-      plate.src = src;
+      plate.fetchPriority = "low";
+      plate.src = lightPicture(src);
       if (typeof plate.decode === "function") {
         Promise.resolve(plate.decode()).catch(() => {});
       }
@@ -839,6 +900,61 @@ function takePendingChoiceReplyLines() {
 
 function choiceReplyHtml(lines) {
   return (lines || []).map(text => `<p class="choice-reply">${String(text).replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+// SUN-TIGHT-RUN-01: screens that only finish what the last order started, with one button to leave by. On a run begun
+// since event order was drawn they take no screen of their own. FOLDED_SCREENS are told at the top of the next screen, as
+// the answer to the order (L-057); PASSED_SCREENS had nothing left to say, and are walked through. Each is entered as
+// ever, so its writes, its place in the trail and every hand-off after it are the same. It still opens as a screen of its
+// own when it has a real choice to offer, in an older run, and from a save that was made on it. So does a crisis that
+// broke the promise to Tomas, and a corridor where he is about to be quoted (its way out spends that line). A screen
+// with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody.
+const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
+  observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
+  act3_lethal_lena_sterile act3_lethal_lena_power act3_lethal_elias_sealant breath_after custody_after pregnancy_check`.split(/\s+/));
+const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late"]);
+
+// The one plain way out of a folded screen, or null when the screen has to be shown.
+function foldedExit(id) {
+  if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
+  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(c =>
+    !(c.alive && !isAlive(c.alive)) && !(c.aliveAll && !c.aliveAll.every(isAlive)) && !(c.aliveAny && !c.aliveAny.some(isAlive)));
+  const only = open.length === 1 && open[0];
+  if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
+  if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
+  if (only && only.flag && !["spine_late", "vault_sacrifice"].includes(id)) return null;
+  return only && Object.keys(only).every(key => ["text", "next", "flag"].includes(key)) ? only : null;
+}
+
+function foldScreen(id, exit) {
+  if (FOLDED_SCREENS.has(id)) {
+    const text = scenes[id].text, told = beforeText(id, String(typeof text === "function" ? text() : text || ""));
+    pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(told.split(/\n\n+/))];
+  }
+  if (exit.flag) Object.assign(state.flags, exit.flag);
+  showScene(exit.next);
+}
+
+// SUN-TIGHT-RUN-01: three screens gain a paragraph for nearly everything a run has done, and grew past four hundred words.
+// Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
+// another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
+const SPARE_PARAGRAPHS = {
+  time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
+    "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works."]],
+  faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
+    "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two"]],
+  act2_tether_sighting: [260, ["The annex was built to carry seeds", "It was built to keep the seeds alive"]]
+};
+
+function tightText(id, raw) {
+  if (!Object.prototype.hasOwnProperty.call(SPARE_PARAGRAPHS, id) || !eventOrderDrawn("act1")) return raw;
+  const [limit, spare] = SPARE_PARAGRAPHS[id];
+  let kept = String(raw).split(/\n\n+/);
+  for (const words of spare) {
+    if (kept.join(" ").split(/\s+/).length <= limit) break;
+    kept = kept.filter(paragraph => !paragraph.includes(words));
+  }
+  return kept.join("\n\n");
 }
 
 // SUN-EMPTY-PARAGRAPHS-01: a blank paragraph (a leading or trailing "\n\n", or one around a
@@ -896,6 +1012,10 @@ function showScene(id, opts) {
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
 
+  // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
+  const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
+  if (folded) { foldScreen(id, folded); return; }
+
   // Scene illustration
   const imgWrap = document.getElementById("scene-image-wrap");
   const img = document.getElementById("scene-image");
@@ -926,7 +1046,9 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
+  raw = tightText(id, raw); // SUN-TIGHT-RUN-01
   raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
@@ -956,7 +1078,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []));
+  const choiceList = nightChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1277,6 +1399,7 @@ function noteBlocksRead(blocks) {
 function beginSceneReveal(opts) {
   opts = opts || {};
   clearSceneReveal();
+  sayRevealed([]);
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
   const blocks = rerender ? [] : sceneRevealBlocks();
   const shown = sceneRevealThrough(blocks, 1);
@@ -1383,6 +1506,13 @@ function showRevealBlock(block) {
   if (!revealPrefersReducedMotion()) block.classList.add("reveal-fade");
 }
 
+// SUN-PICTURE-WORDS-01: Read on keeps the focus, and the new paragraph appears above it, so a screen
+// reader said nothing. It is read out through its own quiet line (#reveal-announcer, never on screen).
+function sayRevealed(blocks) {
+  const line = document.getElementById("reveal-announcer");
+  if (line) line.textContent = blocks.map(block => block.textContent || "").join(" ");
+}
+
 // source: "story-key" (Space/Enter/→ in the passage), "control-key" (keyboard on Read on /
 // Show all), "pointer" (tap/click), "setting" (the Text toggle).
 function advanceSceneReveal(source) {
@@ -1391,26 +1521,31 @@ function advanceSceneReveal(source) {
   const block = reveal.blocks[reveal.shown];
   if (block) {
     const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
-    reveal.blocks.slice(reveal.shown, shown).forEach(showRevealBlock);
+    const added = reveal.blocks.slice(reveal.shown, shown);
+    added.forEach(showRevealBlock);
     reveal.shown = shown;
+    if (source !== "setting" && reveal.shown < reveal.blocks.length) sayRevealed(added);
   }
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
     followRevealedBlock(block);
     return true;
   }
-  finishSceneReveal(source);
+  finishSceneReveal(source, block);
   // Keep the last paragraph in view with the choices under it. From a keyboard control, focusing the
   // first choice has just scrolled that choice in, which could push the paragraph's top off screen.
   followRevealedBlock(block, source === "control-key");
   return true;
 }
 
-function finishSceneReveal(source) {
+function finishSceneReveal(source, firstNew) {
   const reveal = sceneReveal;
   if (!reveal) return false;
-  reveal.blocks.slice(reveal.shown).forEach(showRevealBlock);
+  const from = firstNew || reveal.blocks[reveal.shown];
+  const rest = reveal.blocks.slice(reveal.shown);
+  rest.forEach(showRevealBlock);
   reveal.shown = reveal.blocks.length;
+  sayRevealed(source === "control-key" ? reveal.blocks.slice(reveal.blocks.indexOf(from)) : []);
   noteBlocksRead(reveal.blocks);
   const active = document.activeElement;
   const controls = document.getElementById("reveal-controls");
@@ -1425,10 +1560,11 @@ function finishSceneReveal(source) {
     const first = gameplayChoiceButtons().find(btn => !btn.disabled);
     if (first && typeof first.focus === "function") first.focus();
   } else if (source !== "setting" && focusWasOnControls) {
-    // A tapped control just hid; keep the reading cursor in the passage, not on <body>.
-    const storyEl = document.getElementById("story");
-    if (storyEl && typeof storyEl.focus === "function") {
-      try { storyEl.focus({ preventScroll: true }); } catch (e) { storyEl.focus(); }
+    // A tapped control just hid; put the reading cursor on the text it brought in, not on <body> and
+    // not back at the top of the passage (SUN-PICTURE-WORDS-01: that is where VoiceOver reads on from).
+    if (from && typeof from.focus === "function") {
+      from.setAttribute("tabindex", "-1");
+      from.focus({ preventScroll: true });
     }
   }
   // "story-key" leaves focus on the passage: digits 1-9 stay live (a focused choice button

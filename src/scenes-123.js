@@ -97,7 +97,7 @@ const bathsPartners = () => landfallPartners().filter(who => BATHS_NIGHTS[who]);
 function roomsEvenings() {
   const f = state.flags, opts = [];
   if (!roomsOn()) return opts;
-  if (roomFixed("baths") && !f.baths_night) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
+  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
   if (cinemaDue()) opts.push({ text: "Somebody has chalked TONIGHT on the door of the cinema.", next: "cinema_evening" });
   return opts;
 }
@@ -107,10 +107,10 @@ function cinemaDue() { return roomsOn() && roomFixed("cinema") && !state.flags.c
 function roomsSupperChoices() {
   const opts = [];
   if (!roomsOn()) return opts;
-  if (roomFixed("kitchen")) opts.push({ text: "Take away both kettles. Everybody to the long table, and a place laid for each of the dead.", next: "reckon_summary", effects: { supplies: -3, cohesion: 5 }, requires: { supplies: { min: 3 } }, flag: { reckon: "memory", rooms_supper: "table" }, lean: { living: 1 },
+  if (roomFixed("kitchen")) opts.push({ text: "Take away both kettles. Everybody to the long table, and a place laid for each of the dead.", next: "reckon_memory", effects: { supplies: -3, cohesion: 5 }, requires: { supplies: { min: 3 } }, flag: { reckon: "memory", rooms_supper: "table" }, lean: { living: 1 },
     reply: [`It takes some time to carry it all down there. There's hot bread, and there are more places than there are people. Nobody says who the extra ones are for. They sit down round them, with a gap here and a gap there, and somebody puts bread on those plates as well.`,
       `You never do find out who sat on which side. It's a long table. It has only got the one side, if you go on far enough.`] });
-  if (cinemaDue()) opts.push({ text: "Show them the film. When it runs out, stand up and tell them the rest.", next: "reckon_summary", effects: { cohesion: 5 }, flag: { reckon: "truth", rooms_supper: "film", cinema_end: "stopped" }, lean: { living: 1 },
+  if (cinemaDue()) opts.push({ text: "Show them the film. When it runs out, stand up and tell them the rest.", next: "reckon_truth", effects: { cohesion: 5 }, flag: { reckon: "truth", rooms_supper: "film", cinema_end: "stopped" }, lean: { living: 1 },
     reply: [`They've all got their feet up when the last can runs out. She's in the boat, in the dark, with one oar. Then the screen goes white, and there's only the noise of the end of the film going round.`,
       `You stand up in the light. "That's all we've got," you say. "Nobody knows how it ends." Then you tell them the rest of it. It takes them a moment to see that you've stopped talking about the film.`] });
   return opts;
@@ -126,17 +126,17 @@ registerScenes({
     text: () => {
       const f = state.flags;
       let t = f.room_baths === "reserve" ? `The key isn't on its hook. The lock's hanging open, very neatly, with a towel folded over it. You gave an order about this door. You stand outside it for a moment, and try to remember what it was for.\n\n` : ``;
-      t += `Somebody has turned down the lamps, and the light comes up off the water and goes about on the ceiling. ${f.custody_answer === "bath" ? `It's still warm from the vault. There's a mist lying on it, about as deep as a hand.` : f.breath_answer === "bath" ? `It has been clean again for a week. There's a drawing of a crab on the tiles that nobody will let anybody wash off.` : `It's cold, in the deep end. The showers aren't. Someone has left a few of them running, and there's steam coming along the wall as far as the beach.`}
+      t += `Somebody has turned down the lamps, and the light comes up off the water and goes about on the ceiling. ${f.custody_answer === "steam" ? `There's a third as much of it as there was. You boiled off the rest. There's a line all the way round the tiles, a long way up, to show where it used to come to. The showers are still hot, and there's steam going along the wall as far as the beach.` : f.custody_answer === "bath" ? `It's still warm from the vault. There's a mist lying on it, about as deep as a hand.` : f.breath_answer === "bath" ? `It has been clean again for a week. There's a drawing of a crab on the tiles that nobody will let anybody wash off.` : `It's cold, in the deep end. The showers aren't. Someone has left a few of them running, and there's steam coming along the wall as far as the beach.`}
 
 There's one set of wet footprints going in, and there are none coming out.`;
       return t;
     },
     get choices() {
       const opts = bathsPartners().map(who => ({ text: `Go in to ${suiteName(who)}, and lock the door.`, next: "baths_hour", tag: "private", effects: { cohesion: 1 }, flag: { baths_night: who } }));
-      opts.push({ text: opts.length ? "Knock on some doors on your way. Everybody who's still up." : "It's nobody's birthday. Knock on some doors anyway.", next: "act3_spine_next", effects: { cohesion: 5 }, flag: { baths_night: "all" },
+      if (!nearlyAlone()) opts.push({ text: opts.length ? "Knock on some doors on your way. Everybody who's still up." : "It's nobody's birthday. Knock on some doors anyway.", next: "act3_spine_next", effects: { cohesion: 5 }, flag: { baths_night: "all" },
         reply: [`They come down in blankets, saying that they were asleep. Within ten minutes there's a race. Within twenty there's a dispute about the race, and a committee.`,
           isAlive("elias") ? `It's settled by Elias, who wins the next one by a length and a half, and won't discuss it.` : `It's settled by having another one.`] });
-      opts.push({ text: "Send them to bed. Have one length to yourself, in the dark.", next: "act3_spine_next", effects: { integrity: 1, supplies: 1 }, flag: { baths_night: "alone" },
+      opts.push({ text: nearlyAlone() ? "Leave them to it. Come back later, and have one length to yourself, in the dark." : "Send them to bed. Have one length to yourself, in the dark.", next: "act3_spine_next", effects: { integrity: 1, supplies: 1 }, flag: { baths_night: "alone" },
         reply: [`You do one length, and then you do another one. With your ears under the water you can hear the whole ship: the fans, and the pumps, and somebody's boots a long way off. From in here it sounds like something that's asleep, and not like something that's broken.`] });
       return opts;
     }
@@ -154,7 +154,8 @@ There's one set of wet footprints going in, and there are none coming out.`;
     text: () => bathsPartners().includes(state.flags.baths_night) ? BATHS_NIGHTS[state.flags.baths_night] : `The showers have been turned off. The water has gone flat again.`,
     choices: [
       { text: "Turn the showers off, one at a time.", next: "act3_spine_next",
-        reply: [`When the last one stops you can both hear it: there's somebody outside, waiting for a turn, and whistling so that you'll know.`] },
+        get reply() { return [visibleLivingCrewCount() <= (state.flags.baths_night === "amara_tomas" ? 2 : 1) ? `When the last one stops you can hear it: there's nobody outside, waiting for a turn. You stay where you are until the drains have finished.`
+          : `When the last one stops you can hear it: there's somebody outside, waiting for a turn, and whistling so that you'll know.`]; } },
       { text: "Leave them running a bit longer.", next: "act3_spine_next",
         reply: [`It's an unforgivable waste of hot water. In the morning it's on the board, in Commander's hours, under MAINTENANCE.`] }
     ]

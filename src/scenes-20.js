@@ -66,16 +66,16 @@ act3_lethal_lena_end: {
   get text() {
     const keptVault = state.dying && state.dying.lena === "resources diverted to the vault";
     return keptVault
-      ? `The cradle bus remains on the vault. Medical stays on reduced power.
+      ? `The power stays with the vault, so medical stays on the small lamps.
 
-The watch closes with every treatment entry complete except the one bearing Lena's name. Her terminal stops accepting pulse data at 03:17. The sterile packs remain sealed. The vault count does not move.
+It's quiet in there at the end of the watch. Everybody's treatment is written up, in square capitals, all except one. The last reading on Lena's own line is from 03:17. The sterile packs are on the tray, and nobody has opened them. On the wall the number for the vault hasn't moved.
 
-Medical is now a room with records and no doctor.`
-      : `The watch closes. Every treatment entry is complete except the one bearing Lena's name.
+Her coat is on the hook. There are two people sitting outside, waiting to be seen.`
+      : `She worked the whole watch. You can follow it down the board: everybody's treatment is written up, in square capitals, with the times, all except one.
 
-Her terminal stops accepting pulse data at 03:17. The last line in the active chart is an unfinished set of observations on someone else.
+The last reading on Lena's own line is from 03:17. The last thing in her handwriting is about somebody else. It says 110 OVER, and then it doesn't say over what.
 
-Medical is now a room with records and no doctor.`;
+Her coat is on the hook. There are two people sitting outside, waiting to be seen.`; // SUN-LATE-ALARMS-01
   },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {

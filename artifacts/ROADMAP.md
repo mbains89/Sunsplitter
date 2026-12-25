@@ -794,6 +794,21 @@ The game was played through as five new players. Four questions went to Manraj w
 - **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
 - **Kept as it was:** saving the living at the vault still rules out a landing.
 
+### Without a connection, 2026-12-25 (design call 243)
+
+- **SUN-OFFLINE-01.** A phone that loses its signal in the middle of a run used to lose its pictures, and a reload lost the game. The page now keeps one whole copy of itself, plus each picture once it has been shown. The site always comes first, and a copy is used only when every file in it has arrived. This is a file the browser runs, not a backend or an account: no save is read, written or sent.
+- A picture that can't be had closes its space instead of leaving a broken frame.
+- Added to an iPhone's Home Screen, the game has an icon and opens without Safari's bars. An iPhone keeps that copy's saves apart from Safari's, so the title says how to bring a run across with Export and Import.
+
+### Eight endings worth reaching, 2026-12-25
+
+What an ending means and what it takes to reach it are unchanged. No new ending.
+
+- **A last scene for each of the five that had none** (SUN-ENDINGS-EARNED-01, `src/scenes-115.js`): The Living Ship, Still Burning, The Quiet Ship, Fracture and The Long Dark. Three answers each, none with a cost, and the ending says what came of it.
+- **No longer runs.** The form with the figures on it no longer stands in front of every last order. The player may ask for it.
+- **Every ending answers the air or the heat crisis.** Small mementos of the run moved from the ending to What Remains, under "About the ship".
+- **Something else was possible.** One line on What Remains says what stood in the way of another way out, without naming it.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

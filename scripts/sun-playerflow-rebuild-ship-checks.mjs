@@ -86,7 +86,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The crew's refusal, and the breaker closet, come back to the plan.
   start({ flags: { act1_left: "none", crisis: "vent", rooms_stop: "1", rooms_fixed: "baths", rooms_last: "baths" } }); show("arc_fork", "room_baths"); if (state.scene !== "refuse_ring" || state.flags.lives_next !== "rooms_plan") say("refuse_ring", "is " + state.scene);
   for (const stop of [0, 1]) { start({ flags: { secret: "amara", ...(stop ? { rooms_stop: "1", rooms_fixed: "baths", rooms_last: "baths" } : {}) } }); show("arc_fork", "vault_voice");
-    const c = list().find(x => x.next === "dark_circuit"); if (!c) { say("closet", "not offered"); continue; } pick(c); pick(list().at(-1)); if (state.scene !== "rooms_plan" || roomsStop() !== stop) say("closet", "came back to " + state.scene); if (list().some(x => x.next === "dark_circuit")) say("closet", "offered twice"); }
+    const c = list().find(x => x.next === "dark_circuit"); if (!c) { say("closet", "not offered"); continue; } pick(c); pick(list().at(-1)); if (state.scene !== "rooms_plan" || roomsStop() !== stop) say("closet", "came back to " + state.scene); if (list().some(x => x.next === "dark_circuit")) say("closet", "offered twice"); if (!/You come back to the drawing/.test(text()) || /It's finding out|There is a drawing of the ship|There's enough for one more/.test(text())) say("closet", "told all over again at " + stop); }
 
   // 3. The rooms.
   const CASTS = [[], ["lena"], ["elias"], ["mira"], ["amara"], ["sela"], ["amara", "sela"], ["lena", "elias", "mira", "amara", "sela"]];
@@ -133,7 +133,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   late(); show("baths_evening"); if (list().length !== 2) say("baths alone", list().length + " choices");
   for (const dead of [[], ["lena", "elias", "mira"], ["tomas", "jiro", "vess", "sela"]]) for (const n of [0, 1, 2]) { late({ dead }); show("cinema_evening"); names("cinema without " + dead, text()); resumes("cinema"); pick(list()[n]); if (!state.flags.cinema_end || roomsEvenings().some(c => c.next === "cinema_evening")) say("cinema", "not remembered"); }
-  late({ flags: { rooms_fixed: "kitchen-cinema", junctionChoice: "none", spine_late: "done", file: "yielded" } }); state.crisisPath = "breath"; show("faction_split"); const supper = list().filter(c => c.flag && c.flag.rooms_supper); if (state.scene !== "faction_split" || supper.length !== 2 || supper.some(c => c.next !== "reckon_summary" || !c.flag.reckon)) say("supper", state.scene + " " + supper.length);
+  late({ flags: { rooms_fixed: "kitchen-cinema", junctionChoice: "none", spine_late: "done", file: "yielded" } }); state.crisisPath = "breath"; show("faction_split"); const supper = list().filter(c => c.flag && c.flag.rooms_supper); if (state.scene !== "faction_split" || supper.length !== 2 || supper.some(c => c.next !== "reckon_" + c.flag.reckon)) say("supper", state.scene + " " + supper.length);
 
   // 6. The endings.
   const trios = [[], ...roomLists(1), ...roomLists(2), ...roomLists(3)].map(t => [].concat(t).join("-"));

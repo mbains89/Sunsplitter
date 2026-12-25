@@ -31,12 +31,17 @@
 const LIVES_WITH_SELA = ["eaten", "bearing", "request", "phrases"];
 // SUN-CREW-LIVES-05: and so does Mira and Jiro's, when Mira is with Amara.
 function livesShut(key) { return (!isAlive("sela") && LIVES_WITH_SELA.includes(key)) || (key === "half" && !state.flags.half && spoonTogether()); }
+// The late stories this run can play: the two that it drew, less the one whose place a past takes (SUN-COMMANDER-PAST-01),
+// and a spare for each that can't play any more.
+function livesLate() {
+  const late = LIVES_STORIES.late.of, drawn = String(state.flags.lives_draw || "").split("-").filter(key => late.includes(key));
+  if (before()) drawn.splice(state.flags.telling === "b" ? -1 : -2, 1);
+  const spare = late.filter(key => !livesShut(key) && !drawn.includes(key));
+  return [...drawn, ...spare.slice(0, drawn.filter(livesShut).length)];
+}
 function livesHas(story) {
-  const drawn = String(state.flags.lives_draw || "").split("-");
-  if (before()) drawn.splice(state.flags.telling === "b" ? -1 : -2, 1); // SUN-COMMANDER-PAST-01: before_late has the place of one of the two late ones
-  if (drawn.includes(story)) return true;
-  const spare = LIVES_STORIES.late.of.filter(key => !livesShut(key) && !drawn.includes(key));
-  return spare.slice(0, drawn.filter(livesShut).length).includes(story);
+  if (!LIVES_STORIES.late.of.includes(story)) return String(state.flags.lives_draw || "").split("-").includes(story);
+  return story !== closeTakes() && livesLate().includes(story); // SUN-ROMANCES-01: a romance has the place of one of them
 }
 
 // The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.

@@ -33,7 +33,10 @@ const CORRIDOR_LINES = [
   "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it."
 ];
 const CLOSING_LINE = "Every door along the spine has had its hour. What is left is the work.";
-const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE];
+// SUN-ONE-EVENING-01, SUN-LATE-ALARMS-01: the corridor gone quiet with doors still shut, and the return from the first late call.
+const QUIET_LINE = "Most of the hatches are shut now, and the lamps are down.";
+const CALL_LINE = "Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.";
+const RETURN_LINES = [RETURN_LINE, ...CORRIDOR_LINES, CLOSING_LINE, QUIET_LINE, CALL_LINE];
 const PARAGRAPH = [
   "At the far end of the spine, the vault light stays on.",
   "The ship has two men back who were written off, and a list of names that is no longer only numbers.",
@@ -42,7 +45,7 @@ const PARAGRAPH = [
   // (checked below), so the paragraph is matched on its common opening, as its own paragraph.
   "<p>There is still work."
 ];
-const FRACTURE = "There is still the fracture the private hours left in the corridor.";
+const FRACTURE = "People have noticed whose hatch you were behind.";
 const ALLUSION = "Names first, then numbers.";
 const CREW_NAMES = ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela", "Vess", "Rourke"];
 
@@ -83,6 +86,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   resetRunState();
   state.recovered.tomas = true; state.recovered.jiro = true; state.recovered.vess = true;
   state.flags.vault_sacrifice = "living";
+  state.flags.said_back = SMALL_IDS.join("-"); // SUN-SMALL-ANSWERS-01 stands in these lines' place; it has its own check
   const v = [];
   showScene("act3_spine_next"); v.push(visit());
   choose("Follow the smell of green"); choose("Take yours and go."); v.push(visit());
@@ -242,6 +246,7 @@ for (const picker of ["random", "cheapest"]) {
       const runs = [];
       for (let r = 0; r < 20; r++) {
         resetRunState();
+        state.flags.said_back = SMALL_IDS.join("-"); // as above
         showScene("wake");
         const path = [], visits = [];
         for (let step = 0; step < 700; step++) {

@@ -165,7 +165,7 @@ Life support has stopped on the lower habitation ring.${{
     }[f.coolant] || ``} The bulkhead has warped and the door won't move. ${count} ${trapped.length === 1 ? "is" : "are"} behind it${trapped.length ? `: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped[0]}` : ``}. You can see the CO₂ going up on the panel, a tenth at a time.`;
     if (isAlive("mira") && f.priority === "repairs") t += `\n\nMira has her boots on the wrong feet. "We did those seals first," she says. "So there are minutes that there wouldn't have been. I can try to cut. If it gets away from me, it'll get away more slowly."`;
     else if (isAlive("mira")) t += `\n\nMira has her boots on the wrong feet. "I can let the air out of that section, and the rest of the ship is safe," she says. "Or I can cut. If the cut runs, it takes the next section with it, and then it isn't only ${trapped.length === 1 ? "one person" : "them"}."`;
-    if (f.priority === "ration") t += `\n\nYou've had that ring on short air for two days. They have less in them than they ought to.`;
+    if (f.priority === "ration") t += `\n\nYou've had that ring on half rations for two days. They have less in them than they ought to.`;
     if (isAlive("elias")) t += f.elias_power === "high" ? `\n\n"Vent it," says Elias. "I can have it sealed before you've finished nodding."`
       : f.elias_power === "limited" ? `\n\n"Vent it," says Elias. He has put both hands in his pockets, so that you can see where they are. "When you say, Commander."`
         : `\n\n"Vent it," says Elias. "Now."`;
@@ -403,7 +403,7 @@ It's Sela. She has a blanket round her, and the manifest terminal on her knees. 
 
 She makes a small mark next to the line.
 
-"I do one each day," she says. "There are one hundred forty thousand and six. I have done the division, and I am going to be very late. Most of them do not have a name. The form says that it may be left blank. Her parents did not leave it blank. They never met her, and I will not meet her, and now there are two of us who know what she is called."`;
+"I do one each day," she says. "There are one hundred forty thousand and six. I have done the division, and I am going to be very late, so I did not begin at the first. I began near her, because she has a name. Most of them do not have one. The form says that it may be left blank. Her parents did not leave it blank. They never met her, and I will not meet her, and now there are two of us who know what she is called."`;
     if (isAlive("elias")) return t + `
 
 Somebody is talking in there. It sounds like a list.
@@ -484,6 +484,7 @@ You go past a yellow circle on the wall, and another one, and another. You stop 
 There's a requisition taped to the wall, for one handset, some power from the relay, and all the yellow. There's room on it for one signature, and there are two. Under PURPOSE it says CREW.
 
 "I've only ever done it alone," says Vess. "I thought it'd go quicker with help. It's going a lot slower." She puts her hand over the handset. "I don't mind."`;
+    t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
     if (state.romance.sela && state.romance.vess) t += `\n\n"We have also discussed you," says Sela. "It took most of a deck."\n\n"There was a diagram," says Vess.`;
     return t + (["measured", "carried", "waited"].includes(f.dawn_door)
       ? `\n\nThen there's only one to go. Vess takes her hand away. "My mother," says every speaker on the ship. "Stand up straight." Sela gets up off her knees to paint that one, and puts it at eye level.`
@@ -857,7 +858,7 @@ She looks at the racks where people are meant to lie down and get better. There'
       his: `"It's the regulation color," he says. He has put the tin down a good way behind him.`,
       both: `"It's the regulation color," he says. He has put the tin down a good way behind him.`
     }[f.stripe_end] || `"It starts with a circle," he says. "Then somebody's told off for walking on the wrong side of it. I've seen that ship."`}\n\n`;
-    return t + `There are a few other people standing about who say that they were just passing. They all want to know.`;
+    return t + (nearlyAlone() ? paintAloneLine() : `There are a few other people standing about who say that they were just passing. They all want to know.`);
   },
 
   tomas_break: () => {
@@ -948,7 +949,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
     else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
-    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
     return t;
   },
 
@@ -960,6 +961,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (roomFixed("kitchen")) t += `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
     if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
     else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;
+    t += livesCupLine(); // SUN-EMPTY-PLACE-01
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
     const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
     const future = seated("future"), living = seated("living");
@@ -1003,7 +1005,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
   offshift_vess: () => {
     const late = lateHour("vess");
     let t = late ? `${lateHourOpener("vess")}, there's a blue light under one hatch along the row, and it's the relay bay's. Something pings as you come level with it. The little screen by the hatch says: STILL OPEN. NOT URGENT. I WAITED.\n\n` : ``;
-    t += `Vess has turned the lamps off and left the racks on, so everything in the relay bay is blue, and so are her hands. She's in the chair. It has one bald arm, where her elbow goes. There's a crate for you, and she has wiped it.${state.flags.vess_bunk ? ` There's no blanket on the chair now. It lives in berth fourteen, and so does she.` : ``} It smells of solder and old plastic.\n\n`;
+    t += `Vess has turned the lamps off and left the racks on, so everything in the relay bay is blue, and so are her hands. She's in the chair, tipped over onto one elbow. It's how you'd sit if you'd had six years of a chair with one good arm. There's a crate for you, and she has wiped it.${state.flags.vess_bunk ? ` There's no blanket on the chair now. It lives in berth fourteen, and so does she.` : ``} It smells of solder and old plastic.\n\n`;
     t += `"One item," she says. "It came in forty-one cycles back, at oh-two-hundred. It's on the ark band. I've checked it eleven times, so you don't have to. It's a machine."\n\n`;
     t += `She turns it up. There's a tone, and a ship's name in numbers, and then a space that's just as long as an answer would be. Then it starts again. It has very good manners.\n\n`;
     t += `"If they had a crew, somebody would have turned that off," says Vess. She has slowed down to say it. She doesn't do that for everybody. "You only keep a beacon going if you're what's left. I kept ours for six years. I'd know that sound anywhere." Half a beat. "Whoever set that one is dead, I think, and hasn't missed a night. I'd have hired them."\n\n`;

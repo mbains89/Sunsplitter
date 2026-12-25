@@ -113,7 +113,7 @@ registerScenes({
       const out = [];
       if (isAlive("lena")) {
         out.push({ text: "Stay with Lena. Ask what she needs.", next: "lena_dying", effects: { cohesion: 3 }, affinity: { lena: 10 } });
-        out.push({ text: "Acknowledge it and move to the larger accounting.", next: "past_leak", effects: { cohesion: 1 } });
+        out.push({ text: "Acknowledge it and move to the larger accounting.", flag: { said_months: "moved" }, next: "past_leak", effects: { cohesion: 1, integrity: 3 }, reply: [{ who: "lena", text: `"Good," says Lena. "That's how I'd like everybody to take it." She holds on to the chart a moment longer, and then she puts it in with the others.` }, `You've got to the bottom of the repair list before the shift is out.`] });
       } else {
         out.push({ text: "Medical is empty. Move to the larger accounting.", next: "past_leak", effects: { cohesion: -2 } });
       }
@@ -134,8 +134,8 @@ registerScenes({
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       const opts = [
-        { text: "Promise her the work will matter. Then go deal with the crew.", next: "prom_make_lena", effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
-        { text: "Ask her whether the vault should outrank her own remaining time.", next: "prom_make_lena", effects: { cohesion: -2 }, lean: { future: 2 } }
+        { text: "Promise her the work will matter. Then go deal with the crew.", flag: { said_months: "matter" }, next: "prom_make_lena", effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
+        { text: "Ask her whether the vault should outrank her own remaining time.", flag: { said_months: "outrank" }, next: "prom_make_lena", effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
         opts.unshift({ text: "Take her hand. Stay longer than duty requires.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });

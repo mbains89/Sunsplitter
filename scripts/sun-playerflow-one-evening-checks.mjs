@@ -27,11 +27,11 @@ for (let seed = 1; seed <= 60; seed++) {
     board.children = []; showScene("wake");
     const evenings = [], hub = []; let tonight = null, steps = 0, stuck = "";
     for (; steps < 500 && document.getElementById("ending-title").textContent === ""; steps++) {
-      const scene = scenes[state.scene], list = typeof scene.choices === "function" ? scene.choices() : scene.choices;
+      const scene = scenes[state.scene], list = orderedChoices(state.scene, typeof scene.choices === "function" ? scene.choices() : scene.choices); // as on the screen (SUN-BUTTON-ORDER-01)
       const buttons = gameplayChoiceButtons();
       if (!buttons.some(b => !b.disabled)) { stuck = state.scene; break; }
       if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: false });
-      if (state.scene === "spine_late") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: true });
+      if (state.scene === "spine_late") hub.push({ doors: list.filter(c => !["baths_evening", "cinema_evening"].includes(c.next)).length - 1, /* a room that was opened stays open (SUN-LATE-ALARMS-01) */ hours: act3SpineHours(), lit: list.some(c => c.next === "intimacy_window"), late: true });
       if (state.scene === "intimacy_window" && !tonight) evenings.push(tonight = []);
       if (["debt_notice", "act3_spine_next", "spine_late"].includes(state.scene)) tonight = null;
       const door = way => list.findIndex((c, i) => way.test(c.next) && buttons[i] && !buttons[i].disabled);

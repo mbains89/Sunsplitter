@@ -56,7 +56,10 @@ const SPINE_SHOWN = 6;
 // Nothing is cut: the doors not opened are there on the next run. A private hour is never counted.
 const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
 const FIRST_SHOWN = 4, FIRST_HOURS = 7, FIRST_HOURS_ALL = 10;
+// SUN-LATE-ALARMS-01: a later run goes quiet too, further on. Some runs were opening twenty doors in a row.
+const LATER_HOURS = 10, LATER_HOURS_ALL = 14;
 function firstRun() { return !!state.flags.first; }
+function spineQuiet(first, later) { return firstRun() ? act3SpineHours() >= first : eventOrderDrawn("act1") && eveningCounted() && act3SpineHours() >= later; }
 
 // One line for each return to the corridor (SUN-REPEAT-LINES-01). None names anybody, or a place just left.
 const SPINE_RETURNS = [
@@ -120,7 +123,7 @@ function privateEvening(othersLeft) {
 
 // Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
 function act3SpineOffers() {
-  const opts = firstRun() && act3SpineHours() >= FIRST_HOURS ? [] : act3SpineDoors();
+  const opts = spineQuiet(FIRST_HOURS, LATER_HOURS) ? [] : act3SpineDoors();
   return [...privateEvening(opts.length > 0), ...opts];
 }
 
@@ -211,7 +214,7 @@ function eveningOffers() {
 
 // SUN-CORRIDOR-PACE-01: the second stop, after the crises. SUN-NO-WEIGHT-01's hour waits for it.
 function lateSpineOffers() {
-  const opts = firstRun() && act3SpineHours() >= FIRST_HOURS_ALL ? [] : eveningOffers();
+  const opts = spineQuiet(FIRST_HOURS_ALL, LATER_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
@@ -293,7 +296,8 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (!offersLeft && act3SpineDoors().length) t = `Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`; // SUN-ONE-EVENING-01
+        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = toldAgain() ? `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.` : `Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`; // SUN-LATE-ALARMS-01
+        else if (!offersLeft && act3SpineDoors().length) t = `Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`; // SUN-ONE-EVENING-01
         else if (!offersLeft) t = toldAgain() ? `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.` : `Every door along the spine has had its hour. What is left is the work.`;
         else if (spent === 1) t = toldAgain() ? `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.` : `The vault light is still on. The work order under it hasn't gotten any shorter.`;
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
@@ -313,7 +317,7 @@ registerScenes({
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
         if (onlySatUp()) t += again ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.` : `\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`;
         else if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
-        else t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
+        else t += privateHourTaken() ? `\n\nThere is still work. People have noticed whose hatch you were behind.` : `\n\nThere is still work.`;
         if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)

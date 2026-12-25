@@ -32,7 +32,7 @@ registerScenes({
         effects: { embryos: -12, cohesion: -2 }
       },
       {
-        text: "Send crew into the contaminated scrubber trunks by hand.",
+        text: nearlyAlone() ? "Go into the contaminated scrubber trunks yourself, by hand." : "Send crew into the contaminated scrubber trunks by hand.",
         next: "breath_trunks"
       },
       {
@@ -76,8 +76,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Carry the last cylinder yourself.", next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you are sure that you will know it again, and then you hand it over.`] },
-      { text: "Accept the count and move on.", next: "breath_after" }
+      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you are sure that you will know it again, and then you hand it over.`] },
+      { text: "Accept the count and move on.", flag: { said_work: "counted" }, next: "breath_after" }
     ]
   },
 
@@ -100,6 +100,10 @@ registerScenes({
       }
     },
     text: () => {
+      if (nearlyAlone()) { // SUN-STORY-BIBLE-01: nobody to send
+        const name = lastOneName();
+        return `You go in head first, in a suit, with a scraper made out of a tray rail. The trunks are sixty centimeters across. ${name ? `${name} is in the next one. You can hear each other the whole way along: a scrape, a stop, somebody coughing inside a helmet, a scrape.` : `You can hear yourself the whole way along: a scrape, a stop, a cough inside the helmet, a scrape.`}\n\nFour hours in, the air behind you starts to move, and all it smells of is cold.\n\nIt's clear as far as frame nine. Frame ten is still foul, and your hands won't close anymore.\n\nLungs remember the work.`;
+      }
       let t = `They go in head first, in suits, with scrapers made out of tray rails. The trunks are sixty centimeters across. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet, a scrape.\n\n`;
       t += `Four hours in, the grille over your head breathes out, and all it smells of is cold.\n\n`;
       if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. Say the word and I go on."\n\n`;
@@ -107,19 +111,19 @@ registerScenes({
       t += `Lungs remember the work. People remember who was sent.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       {
-        text: "Pull them out. Log the exposure.",
+        text: nearlyAlone() ? "Come out. Log the exposure." : "Pull them out. Log the exposure.", flag: nearlyAlone() ? {} : { said_work: "pulled" }, // with nobody else in the trunks there is nobody to come back to it
         next: "breath_after",
-        effects: { cohesion: -5, integrity: -1 },
-        reply: [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
+        effects: { cohesion: -5, integrity: -1 }, trust: { lena: 5, tomas: 4 },
+        reply: nearlyAlone() ? [`You come out before the trunks are clean. It all goes on the exposure log, with every minute.`] : [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
       },
       {
-        text: "Seal the fouled branch. Spend nothing more here.",
-        next: "breath_after",
+        text: "Seal the fouled branch. Spend nothing more here.", flag: nearlyAlone() ? {} : { said_work: "sealed" },
+        next: "breath_after", trust: { lena: -5, tomas: -4 },
         reply: [`You seal the fouled branch where it is. The suits come out, the hatch dogs shut, and the trunk drops off the air schematic as if it had never carried air.`]
       }
-    ]
+    ]; }
   },
 
   // PRE: newly committed garden choice with living Amara, or a pre-FH-01B save already parked here
@@ -141,8 +145,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Pick up a crate and help her carry.", next: "breath_after", reply: [`You carry. She lets you. After the fourth crate she puts something small in her pocket, a twist of paper with seed in it, and she sees you see it, and neither of you mentions it.`] },
-      { text: "Let her finish the work.", next: "breath_after" }
+      { text: "Pick up a crate and help her carry.", flag: { said_work: "crates" }, next: "breath_after", reply: [`You carry. She lets you. After the fourth crate she puts something small in her pocket, a twist of paper with seed in it, and she sees you see it, and neither of you mentions it.`] },
+      { text: "Let her finish the work.", flag: { said_work: "alone" }, next: "breath_after" }
     ]
   },
 
@@ -163,8 +167,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Sit up with her.", next: "breath_after", reply: [`You take the other stool. Around the sixth hour she tells you the name of every bone in the hand, to keep herself awake, and then she makes you say them back.`] },
-      { text: "Accept her terms.", next: "breath_after" }
+      { text: "Sit up with her.", flag: { said_work: "bones" }, next: "breath_after", reply: [`You take the other stool. Around the sixth hour she tells you the name of every bone in the hand, to keep herself awake, and then she makes you say them back.`] },
+      { text: "Accept her terms.", flag: { said_work: "terms" }, next: "breath_after" }
     ]
   },
 

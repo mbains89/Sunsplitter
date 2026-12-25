@@ -39,9 +39,9 @@ const ROOMS = {
     name: "the baths", label: ["The baths"], cost: { supplies: -3, integrity: -2 }, warm: true, affinity: { amara: 3 },
     order: "The baths.", hint: "A great deal of water, if the ship ever runs hot, or foul.",
     seen: `There are wet footprints all the way along the spine. Nobody has complained about them.`,
-    after: `The baths are lit until midnight. Somebody has painted a second ship on the wall, on the sea, going the other way.`,
+    after: () => `${state.flags.custody_answer === "steam" ? `The baths are a third full, and there's a line on the tiles where the water used to be. They're lit until midnight all the same.` : `The baths are lit until midnight.`} Somebody has painted a second ship on the wall, on the sea, going the other way.`,
     land: `The beach on the wall of the baths was the only sea that most of you had ever looked at. There's one here, under a mile of ice, and nobody has seen it yet. They say that they'll know it by the stamp.`,
-    quiet: `The baths are still full. The water is so flat that it has the whole ceiling in it.`,
+    quiet: () => `The baths are ${state.flags.custody_answer === "steam" ? "a third" : "still"} full. The water is so flat that it has the whole ceiling in it.`,
     shut: () => `Behind one of the shut doors there's supposed to be a swimming bath. Some nights people say that they can hear it.`
   },
   kitchen: {
@@ -213,6 +213,10 @@ function roomsVoices() {
 function roomsPlanText() {
   // Back from the breaker closet, before the first repair: the drawing was described on the way there.
   if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you. There's still one heater, and one motor, and five doors.`;
+  if (state.flags.rooms_last === "closet") {
+    const frail = state.flags.rooms_frail, cold = roomsOffered().includes(frail);
+    return `You come back to the drawing. Nobody has touched it. There's still enough for one room.${cold ? `\n\nThe frost hasn't waited. There's more of it on the wall of ${ROOMS[frail].name}. It's now, or not at all.` : ``}`;
+  }
   const stop = roomsStop(), told = ROOMS_TOLD[["first", "second", "third"][stop]] || ROOMS_TOLD.third;
   let t = told[toldAgain() ? "b" : "a"]();
   const frail = state.flags.rooms_frail;
@@ -240,7 +244,8 @@ function roomsPlanChoices() {
   opts.push({ text: "None of them. Put the parts into the hull.", next: "rooms_on", effects: { integrity: 5 }, flag: settled(null), lean: { future: 1 }, affinity: { elias: 2 },
     reply: [stop === 2 ? `The hull has all of it by morning. The doors stay as they are. In a while people stop slowing down when they pass them.`
       : `The hull has it by the end of the watch. ${isAlive("elias") ? `"Sensible," says Elias. He has a look at the drawing as he goes by. He looks at it for longer than he needs to.` : `Nobody says that it isn't sensible.`}`] });
-  if (stop < 2) opts.push(...secretForkChoices());
+  // SUN-ROOMS-AGAIN-01: at the second repair too, coming back from the breaker closet does not tell it all again.
+  if (stop < 2) opts.push(...secretForkChoices().map(choice => stop === 1 ? { ...choice, flag: { ...choice.flag, rooms_last: "closet" } } : choice));
   return opts;
 }
 
@@ -331,7 +336,8 @@ if (typeof document !== "undefined" && document.addEventListener) document.addEv
 
 function roomsEndingLine(title) {
   if (!roomsOn() || !roomsStop()) return "";
-  const lines = roomsFixed().map(key => roomText(ROOMS[key][title === "Landfall" ? "land" : "after"]));
+  // SUN-STORY-BIBLE-01: "everybody has a place at it" is for a ship with people on it.
+  const lines = roomsFixed().map(key => roomText(ROOMS[key][title === "Landfall" ? "land" : nearlyAlone() ? "quiet" : "after"]));
   if (title !== "Landfall") {
     const shut = roomsShut();
     const owed = shut.find(key => ({ surgery: "lena", lathe: "mira", suits: "tomas" })[key] && state.dead.includes({ surgery: "lena", lathe: "mira", suits: "tomas" }[key]));
@@ -342,7 +348,7 @@ function roomsEndingLine(title) {
 }
 // The Quiet Ship has no footer. What is still lit is said before the lights are turned off.
 function roomsQuietLine() {
-  const lines = roomsOn() ? roomsFixed().map(key => ROOMS[key].quiet) : [];
+  const lines = roomsOn() ? roomsFixed().map(key => roomText(ROOMS[key].quiet)) : [];
   return lines.length ? `${lines.join(" ")}\n\n` : "";
 }
 // final_choice.

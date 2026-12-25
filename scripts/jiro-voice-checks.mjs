@@ -19,7 +19,7 @@ export const jiroVoiceFixtures = planets.flatMap(planet =>
 
 function exerciseJiroVoice(fixtures, mode) {
   const errors = [], rows = [];
-  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count" };
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_warm" };
   const phrase = " even without Jiro's full voice";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
@@ -33,7 +33,7 @@ function exerciseJiroVoice(fixtures, mode) {
   const checkVoice = () => {
     const choices = scenes.final_choice.choices;
     expect(!choices.some(c => c.text.includes(phrase)), "ambiguous Jiro voice clause remains");
-    const hold = choices.find(c => c.flag.final === "hold");
+    const hold = choices.find(c => c.flag && c.flag.final === "hold");
     if (hold.alive === "mira") {
       const prefix = state.flags.planet === "committed" ? "Hold course" : "Set course for the rogue planet";
       expect(hold.text === prefix + " — Mira can keep the drive honest.", "Mira capability or destination label changed");
@@ -56,10 +56,11 @@ function exerciseJiroVoice(fixtures, mode) {
         }
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
         // SUN-TURN-BACK-01 (L-066): the turn order is left out of the rows, so they still prove that nothing else moved.
-        const turnAt = scenes.final_choice.choices.findIndex(c => c.flag.final === "turn");
-        rows.push([f, before, html(), scenes.final_choice.choices.filter((c, i) => i !== turnAt).map(c =>
+        // SUN-ENDINGS-EARNED-01: so is the form, which is no order.
+        const left = scenes.final_choice.choices.map(c => (c.flag && c.flag.final === "turn") || c.next === "reckon_summary");
+        rows.push([f, before, html(), scenes.final_choice.choices.filter((c, i) => !left[i]).map(c =>
           ({ ...c, text: c.text.replace(phrase, ""),
-            next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().filter((b, i) => i !== turnAt).map(b => b.disabled),
+            next: ROUTE_ENTRY[c.flag.final] === c.next ? "ending_check" : c.next })), gameplayChoiceButtons().filter((b, i) => !left[i]).map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
         checkVoice();
@@ -83,7 +84,7 @@ function exerciseJiroVoice(fixtures, mode) {
           "doctrine order did not open the final orders with the memory preamble");
         expect(state.recovered.jiro && isAlive("jiro") && !relationshipDebtors().includes("jiro"),
           "reproduction invented absence or debt");
-        expect(scenes.final_choice.choices.find(c => c.flag.final === "hold").alive === "mira",
+        expect(scenes.final_choice.choices.find(c => c.flag && c.flag.final === "hold").alive === "mira",
           "actual low-trust route did not select Mira fallback");
         checkVoice();
         for (const legacy of [false, true]) {
