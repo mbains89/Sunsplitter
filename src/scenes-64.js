@@ -154,7 +154,7 @@ There is a ledger page folded up on the top shelf. Everybody aboard has a share 
     came: `"I have given you a false number," says Sela. "I have given it every time that you asked. The forty minutes in the power log are part of it. I would like to stop now."`,
     show: () => `She takes you down behind the second row of cylinders, to one tray with its own small lamp. The label on it is green. The glass under the label is white all the way through.
 
-"These were lost on the night of the breach," she says. "There are two hundred and six. The panel would have reported it. I gave the tray its own power, and now the panel reports that they are well."
+"These were lost on the night of the breach," she says. "There are one hundred and eighty-eight. The panel would have reported it. I gave the tray its own power, and now the panel reports that they are well."
 
 There is a card beside the lamp. She has written out their names. Where there was no name she has ruled a line, and left it empty.
 
@@ -169,7 +169,7 @@ She does not finish it.`,
       reply: `She lays one hand on the glass, and turns the switch with the other. "It is done," she says. "You were correct. I would like you to go up without me, please."` },
     found: `Nobody has touched the breaker since Sela died. You follow the spine trunk down behind the second row of cylinders, to one tray with a small lamp of its own, which has gone out. The label on it is green. The glass under the label is white all the way through.
 
-There is a card beside the lamp, in her careful hand. It has two hundred and six lines, and most of them have been left empty. At the top it says: lost on the night of the breach. At the bottom it says: I told the Commander that they were well.`,
+There is a card beside the lamp, in her careful hand. It has one hundred and eighty-eight lines, and most of them have been left empty. At the top it says: lost on the night of the breach. At the bottom it says: I told the Commander that they were well.`,
     after: { kept: "There is a lamp on behind the second row of cylinders. Some nights Sela is there, and some nights you are.", told: "One tray in the vault has a label that says what it is. Somebody has always just dusted it.", ended: "One tray in the vault is dark. Sela still goes down there. She takes a lamp of her own." },
     gone: { kept: "Sela's card is still beside the tray, behind the second row of cylinders. Most nights now you light the lamp.", told: "Sela's card is still beside the tray, behind the second row of cylinders. Most nights now somebody lights the lamp." },
     remains: { kept: "The missing forty minutes were hers. She sat with a tray that was lost on the first night, and you left the lamp on.", told: "The missing forty minutes were hers. She had sat alone with a tray that was lost on the first night, until she read its card to the whole crew.", ended: "The missing forty minutes were hers. She had sat with a tray that was lost on the first night, and you had her turn it off." }

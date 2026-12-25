@@ -167,7 +167,7 @@ She does not say safer. She says, "Ours."`;
       if (state.promises.mira === "made") state.promises.mira = "broken";
     },
     get text() {
-      let t = `The changeover takes an hour. The interlocks harden. The ration boards recalculate under signatures eight years dead, and the numbers are, in fact, better.`;
+      let t = `The changeover takes an hour. The interlocks harden. The ration boards recalculate under signatures eight years old, and the numbers are, in fact, better.`;
       if (isAlive("mira")) {
         t += `\n\nMira initials it like any other work order, exact.
 

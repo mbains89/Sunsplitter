@@ -37,10 +37,22 @@ function lastVoices(lines, count) {
   return Object.keys(lines).sort((a, b) => (b === first) - (a === first)).filter(isAlive).slice(0, count).map(who => lines[who]).join("\n\n");
 }
 
+// The same three nights in The Quiet Ship, when it's the two of you, or only you.
+function lastNightAlone(how) {
+  const name = lastOneName();
+  return {
+    heater: `The heater was the last thing that you kept. It's in the middle of the floor, and ${name ? `you sit one on each side of it, with your boots nearly touching the bars` : `you sit in front of it with your boots nearly touching the bars`}.`,
+    radio: name ? `The radio was the last thing that you kept. You both said your names into it, and then you did the names of the others, in turns. There was some of the night left over after that, so ${name} told it a joke.`
+      : `The radio was the last thing that you kept. You said your name into it, and then you did the names of the others. There was some of the night left over after that, so you told it a joke.`,
+    songs: `The last thing that you kept was the little speaker. There were only three songs on it. ${name ? `Neither of you had ever liked the second one, and by the morning you both knew the words` : `You had never liked the second one, and by the morning you knew the words`}.`
+  }[how];
+}
+
 // What the last scene left behind, said once in the ending. "" for a save from before it.
 function lastNightLine(title) {
   const how = state.flags.last_night;
   if (!how || !LAST_NIGHTS[title] || !LAST_NIGHTS[title].ends.includes(how)) return "";
+  if (title === "The Quiet Ship" && nearlyAlone()) return lastNightAlone(how);
   return {
     lit: `The number outside the vault says ${state.embryos}%. It won't go up again. It's still lit, and there's a chair in front of it now. Nobody will say who brought it.`,
     galley: `The number from outside the vault is up on the galley wall, over the kettle. It says ${state.embryos}%, and it won't go up again. People look at it while they're waiting for the water.`,
@@ -139,9 +151,9 @@ They've all found some reason to be on the bridge. `;
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => lastIsNot("last_fan"),
     text: () => {
-      const crewed = visibleLivingCrewCount();
-      let t = crewed ? `You've all moved into the observation blister. It's small, and it has a window.` : `You've moved into the observation blister. It's small, and it has a window.`;
-      if (new Set(state.dead).size > 2) t += ` Somebody has brought up all the blankets, and there are more than you need.`;
+      const alone = nearlyAlone(), name = lastOneName();
+      let t = `${!alone ? "You've all" : name ? `You and ${name} have` : "You've"} moved into the observation blister. It's small, and it has a window.`;
+      if (new Set(state.dead).size > 2) t += ` ${!alone ? "Somebody has" : name ? `${name} has` : "You've"} brought up all the blankets, and there are more than you need.`;
       t += `\n\n${{
         turn: `She got about a third of the way round before she stopped. The stars out there aren't ones that you know.`,
         hold: `The planet's dead ahead somewhere. She's still pointed at it.`,
@@ -156,7 +168,7 @@ They've all found some reason to be on the bridge. `;
         lena: `"I can keep one of them going until morning," says Lena. "Or all three, for an hour. I've done this sum before, with people in it. This is the easy one."`,
         tomas: `"It's one of them until the morning," says Tomas, "or it's all three for an hour, and I never saw the point of a supper that was over in an hour. But you say."`,
         amara: `"One of them gets us to morning," says Amara. "Or we've all three for an hour, like a party. I'd not blame you, love. I'd like the morning, though."`,
-        sela: `"One of them will last until morning," says Sela. "Together they will last an hour. I do not mind which one it is. I would like it to be the same one for all of us."`,
+        sela: `"One of them will last until morning," says Sela. "Together they will last an hour. I do not mind which one it is. I would like it to be the same one for ${alone ? "both" : "all"} of us."`,
         vess: `"One until morning," says Vess. "Or three, for an hour." She looks up. "I did this part by myself once. It's better with somebody to ask."`
       }, 1) || `There's enough for one of them until morning, or all three for an hour. You read that out, though there's nobody to read it to.`;
       return t;

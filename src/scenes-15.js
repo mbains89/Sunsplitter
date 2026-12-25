@@ -133,7 +133,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
 
 "E-6103. Female. Donor pair deceased, Jakarta arcology. Name field completed at deposit: Noor."
 
-She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
+She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. I did not begin at the first. I began a little way before her, because she has a name. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
       } else if (isAlive("elias")) {
         t += `\n\nElias is at the manifest terminal. He doesn't startle, because he heard you thirty meters ago.
 

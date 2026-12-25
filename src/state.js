@@ -1069,6 +1069,14 @@ function visibleLivingCrewCount() {
   return visibleLivingCrewCountFrom(state.dead, state.recovered);
 }
 
+// SUN-STORY-BIBLE-01: a run can lose everybody but one, or everybody. The scenes that take a crowd for granted ask
+// here first. lastOneName is empty when nobody is left.
+function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
+function lastOneName() {
+  const who = LIVING_CREW_KEYS.find(isAlive);
+  return who ? crewFirstName(who) : "";
+}
+
 
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
 // ship interrupted). Read from existing romance/marks/flags only.
