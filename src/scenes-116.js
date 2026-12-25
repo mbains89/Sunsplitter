@@ -252,7 +252,7 @@ const DAYS_LEFT = {
 };
 // In front of the last paragraph, which is the one that asks for an answer.
 function daysLeftText(id, text) {
-  const line = supperBriefed() && eventOrderDrawn("act1") && state.crisisPath != null ? DAYS_LEFT[id]() : "", at = text.lastIndexOf("\n\n");
+  const line = supperBriefed() && eventOrderDrawn("act1") && state.crisisPath != null ? daysLeftMoved(id, DAYS_LEFT[id]()) : "", at = text.lastIndexOf("\n\n");
   return line && at > 0 ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
 }
 for (const id of Object.keys(DAYS_LEFT)) {
@@ -261,7 +261,7 @@ for (const id of Object.keys(DAYS_LEFT)) {
 }
 // What Remains, under "Also aboard".
 function daysLeftEndingLine(title) {
-  if (title === "Landfall" || !supperBriefed() || !eventOrderDrawn("act1")) return "";
+  if (title === "Landfall" || ["count_off", "count_in"].includes(state.flags.both) || !supperBriefed() || !eventOrderDrawn("act1")) return "";
   if (state.flags.final === "hold") return nearlyAlone() ? `The number on the galley door is 3. You go and look at it about once an hour.` : `The number on the galley door is 3. Somebody goes to look at it about once an hour, as if it might have changed.`;
   return `The number on the galley door is 0. It has been for some time. ${nearlyAlone() ? `You haven't liked to wipe it off.` : `Nobody has liked to wipe it off.`}`;
 }
