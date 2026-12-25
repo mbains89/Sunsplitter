@@ -31,7 +31,7 @@ const LIVES_BEATS = {
   packs_gone: { cast: ["lena", "elias"], back: "act3_vault_face", due: id => id === "act3_lethal_lena_clock" && state.flags.lamp === "apart" &&
     !state.flags.packs && !!(state.dying && state.dying.lena) && state.supplies >= 8 &&
     !(state.crisisPath == null && state.promises.lena === "made" && ["jiro", "vess"].some(isAlive)) },
-  refuse_ring: { cast: ["mira", "elias"], due: id => ["arc_future_2", "arc_living_2"].includes(id) && !state.flags.refusal &&
+  refuse_ring: { cast: ["mira", "elias"], due: id => (["arc_future_2", "arc_living_2"].includes(id) || (id === "rooms_plan" && roomsStop() === 1)) && !state.flags.refusal &&
     state.flags.crisis === "vent" },
   refuse_line: { cast: ["tomas", "lena"], due: id => id === "vess_signal" && !state.flags.refusal &&
     state.promises.lena === "broken" && state.flags.prom_line_other === "jiro" && state.dead.includes("jiro") },
