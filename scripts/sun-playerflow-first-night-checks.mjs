@@ -79,6 +79,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   localStorage.clear(); resetRunState(); start(3, { day: "2026-12-25" });
   if (state.flags.night !== day || state.flags.night_known !== undefined) wrong.push("today's ship is not the same for everybody");
   start(4, { again: true }); if (state.flags.night !== day) wrong.push("today's ship again is another one");
+  // SUN-FIRST-NIGHT-02: a player who never takes Vess aboard, and looks at everything else, is still given the rest of the list.
+  localStorage.clear(); shipMemoryForget(); resetRunState(); let without = 0;
+  while (without++ < 8) {
+    start(10 + without, {}); state.flags.night_found = nightJoin(nightList(state.flags.night).filter(id => NIGHT_CLUES[id].who !== "vess")) || "none";
+    if (nightSolved({ answer: "boat", found: [...nightList(state.flags.night_known), ...nightList(state.flags.night_found)] })) break;
+  }
+  if (without > 5) wrong.push("cannot be shown without Vess: " + state.flags.night_known);
   state.flags.night_known = nightJoin(all); start(5, {});
   if (state.flags.night !== "none" || !validImportedSnapshot(snapshotState())) wrong.push("a run with nothing left to notice");
   const raw = JSON.stringify(snapshotState());
@@ -126,8 +133,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`, 110_000));
 assert.deepEqual(out.wrong, []);
 assert.equal(out.seen, 10);
-// Three or four runs for nearly everybody, and five for a player who lost somebody with a clue in two of them.
-assert.ok(out.atRun.filter(run => run === 5).length <= 1 && out.atRun.every(run => run >= 3 && run <= 5), `shown after runs ${out.atRun}`);
+assert.ok(out.atRun.every(run => run >= 3 && run <= 4), `shown after runs ${out.atRun}`);
 assert.ok(existsSync(resolve(ROOT, out.image)), "the picture is in the tree");
 // The breach only: nothing here settles the cascade, the berths or the Commander's boarding (ROADMAP §2).
 for (const line of out.words) assert.doesNotMatch(line, /cascade|manifest|selection|projection|Commander/i);
