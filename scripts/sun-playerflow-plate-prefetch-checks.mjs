@@ -45,7 +45,7 @@ export function sunPlayerflowPlatePrefetchChecks() {
       const src = resolveSceneImage(choice.next, scenes[choice.next]) || "";
       if (!src || src === current || seen.has(src)) continue;
       seen.add(src);
-      expected.push(src);
+      expected.push(lightPicture(src));
     }
     const counts = {};
     for (const src of globalThis.__plateRequests) counts[src] = (counts[src] || 0) + 1;
