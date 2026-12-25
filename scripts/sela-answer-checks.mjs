@@ -35,6 +35,7 @@ export function selaAnswerChecks(runtime) {
 
   check("fresh New Run reaches the answer before the parts argument", `
     localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
+    delete state.flags.rooms_draw; delete state.flags.rooms_frail; // SUN-REBUILD-SHIP-01: a run with no shut rooms still walks this road
     const visits = new Map(), path = [];
     const legal = c => (!c.alive || isAlive(c.alive)) &&
       (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) &&

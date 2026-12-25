@@ -128,6 +128,7 @@ registerScenes({
       let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
         : `There are two kettles in the galley now. Nobody decided it.\n\n`;
       t += fileFactionLine(); // SUN-ELIAS-FILE-01
+      if (roomFixed("kitchen")) t += `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`; // SUN-REBUILD-SHIP-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.
       if (f.drift && f.drift !== "none") t += `Not long ago they were all holding on to the same end of a corridor, and laughing.\n\n`;
       else if (f.cards_night) t += `${isAlive("tomas") ? "Tomas's deck" : "The deck of cards"} is on the shelf between them, squared off. Nobody has dealt.\n\n`;
@@ -199,14 +200,15 @@ registerScenes({
       if (isAlive("elias")) t += f.file ? `Elias checks the seals at the same hours as before.\n\n` : `Elias has started to keep a list. He doesn't say what it's a list of.\n\n`;
       return t + factionStanding();
     },
-    choices: [
+    get choices() { return [
       { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "Even this one's a crowd, Commander," he says. "Sit near the hatch."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
       // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.
       { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", said_side: "people" }, reply: [`You say it at the evening meal: if it comes to it again, it will be whoever is at this table. You say that it isn't up for a vote. A few people put down their forks.`, { who: "jiro", text: `"Then I'd like it minuted how many aren't at the table," says Jiro. He knows the number. He says it, and then he passes the salt.` }, { who: "elias", text: `"Then say what we're carrying them for, Commander," says Elias. He waits for a moment, in case you know.` }] },
       { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", said_side: "vault" }, reply: [`You say it at the evening meal: if it comes to it again, it will be the ones who can't ask. You say that it isn't up for a vote. Some of them look at you. More of them look at each other.`, { who: "amara", text: `"There it is," Amara says quietly. "Now everyone knows whose shade they're standing in."` }] },
       { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 }, reply: [`You post it where the whole ship passes: the dead and the near-loss are the crew's to remember, in their own words, and no one will edit them.`, { who: "tomas", text: `Tomas reads the notice twice. Then, under it, he writes the first name himself.` }] },
-      { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 }, reply: [`You decide to give them all of it, and you spend a shift writing it down first, so nothing gets rounded off in the telling.`, { who: "jiro", text: `Jiro reads your draft and strikes one word: "approximately." "You have the number," he says. "Use it."` }] }
-    ]
+      { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 }, reply: [`You decide to give them all of it, and you spend a shift writing it down first, so nothing gets rounded off in the telling.`, { who: "jiro", text: `Jiro reads your draft and strikes one word: "approximately." "You have the number," he says. "Use it."` }] },
+      ...roomsSupperChoices() // SUN-REBUILD-SHIP-01
+    ]; }
   },
 });

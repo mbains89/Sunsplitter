@@ -70,8 +70,15 @@ const hand = vm(`
   at({ evening_from: 0 }); state.dying.mira = "finished the repair"; r.dying = eveningFirst("mira");
   // B. no count: the night as it was.
   at({}); state.romance.mira = true; r.old = next("intimacy_window"); r.oldAfter = next("pursuit_window"); r.oldLamp = lamp();
+  // SUN-ONE-EVENING-02: after a no the same evening does not open again, and the next one does.
+  at({ evening_from: 0, evening_with: "mira" }); state.marks = Object.assign(state.marks || {}, { mira: "declined" }); r.backWithHour = scenes.intimacy_window.text;
+  state.marks.sela = "declined"; state.flags.evening_with = "sela"; r.backAgain = scenes.intimacy_window.text;
+  showScene("act3_spine_next"); r.nextEvening = [state.flags.evening_with ?? null, /the rest of the hour/.test(scenes.intimacy_window.text)];
   r.words = [undefined, 1, 2, 3, 4].map(evening => { at({ evening_from: 0, evening }); return scenes.intimacy_window.text; });
   return r;`);
+assert.match(hand.backWithHour, /^That took four minutes[^]*doors that would open to you: Amara, Sela, Lena and the hydroponics bay\. You've time for one/);
+assert.match(hand.backAgain, /^Not that one, either\.[^]*Amara, Lena and the hydroponics bay/);
+assert.deepEqual(hand.nextEvening, [null, false]);
 assert.deepEqual(hand.first, ["bond_mira", "bond_amara", "bond_sela", "bond_lena", "debt_notice"]);
 assert.equal(hand.spent, "debt_notice", "the window stays open after the hour is spent");
 assert.deepEqual(hand.after.filter(n => /pursuit|intimacy/.test(n)), ["pursuit_mira"], "somebody else comes looking in the same evening");

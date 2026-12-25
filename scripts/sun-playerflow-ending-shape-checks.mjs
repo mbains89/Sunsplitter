@@ -26,7 +26,7 @@ assert.ok(paragraphs.length < 6, `${paragraphs.length} paragraphs for eight line
 assert.equal(run(`return endingLaterText([]);`), "");
 
 const FEATURES = ["beforeEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
-  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "asideEndingLine", "smallAnswersEndingLine", "bookEndingLine"];
+  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "roomsEndingLine", "asideEndingLine", "smallAnswersEndingLine", "bookEndingLine"];
 const played = { lost: [], sizes: [], titles: {} };
 for (let from = 1; from <= 60; from += 10) {
   const part = run(`
@@ -56,7 +56,8 @@ for (let from = 1; from <= 60; from += 10) {
 assert.deepEqual(played.lost, []);
 assert.equal(played.sizes.length, 60);
 const middle = [...played.sizes].sort((a, b) => a - b)[30];
-assert.ok(middle <= 18 && Math.max(...played.sizes) <= 24, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
+// SUN-REBUILD-SHIP-01: 19 and 25, one more each for the paragraph about the rooms.
+assert.ok(middle <= 19 && Math.max(...played.sizes) <= 25, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
 assert.ok(Object.keys(played.titles).length >= 4, `only ${Object.keys(played.titles)}`);
 
 const told = run(`

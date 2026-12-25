@@ -82,7 +82,7 @@ function resolveEnding() {
     text = buildQuietShipText(deadNames, shape, final);
   }
   // Still Burning — held together
-  else if (c >= 48 && s >= 5 && integ >= 22 && (leadership === "together" || reckon === "public" || reckon === "memory" || state.flags.mid_arc === "living")) {
+  else if (c >= 48 && s >= 5 && integ >= 22 && (leadership === "together" || reckon === "public" || reckon === "memory" || state.flags.mid_arc === "living" || roomsWarm())) {
     title = "Still Burning";
     art = "images/observation_bridge.jpg";
     text = buildStillBurningText(crisis, shape, final, planet);
@@ -437,6 +437,7 @@ function buildQuietShipText(deadNames, shape, final) {
   // SUN-BLEAK-ENDING-HONESTY-01: not after crew died at the Commander's order or refusal.
   if (shape === "living" && !deathByOrder()) text += `You looked after the people whenever you could. There just weren't enough of them to go round.\n\n`;
   text += buildFinalOrderText(final);
+  text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
   text += `The Sunsplitter drifts. Things stop, one at a time. After each one, somebody goes round and turns off its light, so that it won't look broken.`;
   return text;
 }
@@ -581,6 +582,7 @@ function endingFeatureLines(title) {
     matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
+    roomsEndingLine(title), // SUN-REBUILD-SHIP-01
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     smallAnswersEndingLine(), // SUN-SMALL-ANSWERS-01
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet

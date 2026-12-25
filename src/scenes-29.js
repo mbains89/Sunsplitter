@@ -14,6 +14,13 @@ function eveningText() {
   const doors = [...EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first), ...(eveningWalkIn() ? ["the hydroponics bay"] : [])];
   if (!doors.length) return `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
   const names = doors.length > 1 ? `${doors.slice(0, -1).join(", ")} and ${doors.at(-1)}` : doors[0];
+  // SUN-ONE-EVENING-02: back from a door that was closed tonight, the hour is still there. The evening is not begun again.
+  const turned = state.flags.evening_with, no = [...EVENING_WHO.filter(who => hasMark(who, "declined")), ...(hasMark("amara", "interrupted") ? ["amara_tomas"] : [])];
+  if (no.includes(turned)) {
+    return `${no.length > 1
+      ? `Not that one, either. You still have some of the hour left, and it's getting hard to look like somebody who's only out for a walk.`
+      : `That took four minutes. You still have the rest of the hour, and you're back at the turn of the corridor with it.`}\n\n${doors.length > 1 ? `There are still doors that would open to you: ${names}. You've time for one of them.` : `There's still one door that would open to you: ${names}.`}`;
+  }
   const n = state.flags.evening || 0;
   let t = n
     ? [`It's another quiet night, or it's what the board calls one. Somebody has left a lamp on for you at the turn of the corridor.`,
