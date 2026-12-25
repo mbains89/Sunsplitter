@@ -15,6 +15,7 @@ act3_lethal_mira_board: {
   },
   get text() {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_mira_board(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
     const seam = state.promises.mira === "kept" ? `"Ours" includes the next fault.\n\n`
@@ -60,7 +61,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
     // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
     if (hasMark("mira", "drive_first")) t += `\n\n"You told me once the ship comes first. On the board then. Still on the board. Apply it."`;
     else if (hasMark("mira", "people_first")) t += `\n\n"You told me once the people come first. I am a person. I am also the repair. Both readings are on the board."`;
-    return t;
+    return t + livesBoardLine(); // SUN-CREW-LIVES-02
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -281,7 +282,9 @@ The access door remains above safe-open temperature longer than the suit feed la
     // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
     // Elias answers it himself in pair_shield_cold, so that route carries no reply.
     if (next === "pair_shield_cold") return [{ text: "Leave the completed trace on the board. Continue.", next }];
-    const reply = isAlive("jiro")
+    const reply = isAlive("jiro") && livesPaired() // SUN-CREW-LIVES-02
+      ? { who: "jiro", text: `"Mira Solis," says Jiro. "Cross-feed bay, local station. Final position." He writes down the time. It is half a second out. He looks at it, and he leaves it.` }
+      : isAlive("jiro")
       ? { who: "jiro", text: `Jiro logs it in the nav record the moment the suit feed stops. "Mira Solis. Cross-feed bay, local station. Final position."` }
       : isAlive("tomas")
         ? { who: "tomas", text: `Tomas stands at the bay door until it is cool enough to touch. "She kept the drive turning and never once called it a kindness."` }

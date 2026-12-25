@@ -77,8 +77,8 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
       return t;
     },
     choices: [
-      { text: "Set a trap. We can't feed it.", next: "seal_or_food", effects: { supplies: 5, cohesion: -5 }, flag: { mouse: "trapped" }, lean: { future: 1 },
-        reply: [`It takes one night. You do it yourself, and you don't tell anybody when. In the morning the bean sack has been mended, with very small stitches, and nobody will say who did that either.`] },
+      { text: "Set a trap. We can't feed it.", next: "seal_or_food", effects: { supplies: 4, integrity: 5, cohesion: -5 }, flag: { mouse: "trapped" }, lean: { future: 1 },
+        reply: [`It takes one night. It had started on the wiring. You do it yourself, and you don't tell anybody when. In the morning the bean sack has been mended, with very small stitches, and nobody will say who did that either.`] },
       { text: "Put it on the register. Give it a berth.", next: "seal_or_food", effects: { supplies: -3, cohesion: 6 }, flag: { mouse: "berthed" }, lean: { living: 1 }, affinity: { sela: 3, lena: 2 },
         reply: [`The inventory system asks for a name, a date of birth and next of kin. You put down "Nineteen," because that's the berth. For next of kin somebody has typed ALL OF US before you can stop them.`] },
       { text: "Turn the light off. You didn't see anything.", next: "seal_or_food", flag: { mouse: "free" },
@@ -103,8 +103,8 @@ You're in the galley, and so is almost everybody else. A picture has come up on 
     },
     choices: [
       { text: "Everybody sit down. We're going to pass.", next: "course_test" },
-      { text: "Log in as each of them, and do it yourself.", next: "seal_or_food", effects: { cohesion: -1, integrity: 2 }, flag: { course_done: "you" },
-        reply: [`It takes four hours. By the third time through you've started to have opinions about the man with the box. When the doors open, everyone else has slept, and one of them has the decency to bring you a cup of something.`] },
+      { text: "Log in as each of them, and do it yourself.", next: "seal_or_food", effects: { cohesion: -1, integrity: 7 }, flag: { course_done: "you" },
+        reply: [`It takes four hours. By the third time through you've started to have opinions about the man with the box. There's a part about valves, and you do the valves while you're at it. When the doors open, everyone else has slept, and one of them has the decency to bring you a cup of something.`] },
       { text: "Take out the lock controller.", next: "seal_or_food", effects: { integrity: -4, cohesion: 4 }, flag: { course_done: "broken" },
         reply: [`The voice says WELL DONE, very slowly, and gets deeper, and stops. Every door on the ship opens at once. So does the oven.`] }
     ]
@@ -127,11 +127,11 @@ No one says anything for a bit.`;
       return t;
     },
     choices: [
-      { text: "Type YOUR SUPERVISOR.", next: "seal_or_food", effects: { cohesion: 3 }, flag: { course_done: "all" },
+      { text: "Type YOUR SUPERVISOR.", next: "seal_or_food", effects: { cohesion: 3, integrity: 3 }, flag: { course_done: "all" },
         reply: [`CORRECT! say the walls. The doors open. Nobody gets up straight away.`] },
       { text: "Type EACH OTHER.", next: "seal_or_food", effects: { cohesion: 6, supplies: -2 }, flag: { course_done: "all" }, lean: { living: 1 },
         reply: [`THAT IS NOT CORRECT, say the walls. LET'S GO BACK TO LIFTING. You go back to lifting. You do the whole course three times, and at question nine you type the same thing every time, and somebody makes breakfast. The fourth time it says CORRECT! You never find out why.`] },
-      { text: "Leave the box empty, and press the button.", next: "seal_or_food", effects: { cohesion: 2, integrity: 1 }, flag: { course_done: "all" },
+      { text: "Leave the box empty, and press the button.", next: "seal_or_food", effects: { cohesion: 1, integrity: 4 }, flag: { course_done: "all" },
         reply: [`It thinks about that for longer than it has thought about anything. THANK YOU FOR YOUR HONESTY, say the walls. The doors open.`] }
     ]
   },
@@ -153,7 +153,7 @@ No one says anything for a bit.`;
       { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
       { text: "Borrow the vault's heat until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
         reply: [`It comes through the vents at about midnight, and it smells faintly of metal. People take off one coat, and then another. Nobody asks where it's from. In the morning the number on the vault board has gone down, and everyone has slept very well.`] },
-      { text: "Everyone chips ice. It'll be done by three.", next: "seal_or_food", effects: { integrity: 5, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
+      { text: "Everyone chips ice. It'll be done by three.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
         reply: [`It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them, and nobody says well done. There's soup, though. It's most of tomorrow's.`] }
     ]
   },
@@ -191,15 +191,15 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
 
 It says it at breakfast, on every speaker, and it plays four bars of a tune. There's nobody aboard called Daniel. There's a berth with his name on it. It's got a folded towel at one end, and a small wrapped soap.
 
-There were three hundred and forty-one people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
+There were two hundred and fourteen people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
       if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It is one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
       if (isAlive("lena")) t += `\n\n"There's another one tomorrow," says Lena, reading over her cup. "There are two on Thursday. Thursday's twins."`;
       if (isAlive("amara")) t += `\n\n"I had them all on my list," Amara says. "I only had the berths. I never had the birthdays."`;
       return t;
     },
     choices: [
-      { text: "Turn it off. Nobody should have to hear that every morning.", next: "seal_or_food", effects: { integrity: 2 }, flag: { birthday: "off" }, lean: { future: 1 },
-        reply: [`The tune stops after two bars. It's very quiet at breakfast the next day. At about the time it would have been, two people look up at the speaker, and then at each other, and then at their food.`] },
+      { text: "Turn it off. Nobody should have to hear that every morning.", next: "seal_or_food", effects: { integrity: 6, cohesion: -2 }, flag: { birthday: "off" }, lean: { future: 1 },
+        reply: [`The speakers go back to being alarms, and all of them work. The tune stops after two bars. It's very quiet at breakfast the next day. At about the time it would have been, two people look up at the speaker, and then at each other, and then at their food.`] },
       { text: "Bake something. It's Daniel's birthday.", next: "seal_or_food", effects: { supplies: -4, cohesion: 7 }, flag: { birthday: "cake" }, lean: { living: 1 },
         reply: [`It's made of paste, mostly, and it leans. There's an argument about how old he'd be. In the end you put on one candle, and it's really a fuse. Somebody has to blow it out for him. You all do it.`] },
       { text: "\"Thank you,\" you say to the speaker.", next: "seal_or_food", effects: { cohesion: 3 }, flag: { birthday: "answered" },
@@ -222,11 +222,11 @@ It's one note. It comes out of the long duct on the habitation deck, and it goes
       return t;
     },
     choices: [
-      { text: "Mend it.", next: "seal_or_food", effects: { integrity: 6, cohesion: -2 }, flag: { hum: "mended" }, lean: { future: 1 }, trust: { elias: 3 },
+      { text: "Mend it.", next: "seal_or_food", effects: { integrity: 9, cohesion: -3 }, flag: { hum: "mended" }, lean: { future: 1 }, trust: { elias: 3 },
         reply: [`It takes a patch, and a clamp, and twenty minutes. The note goes up, and gets thin, and it's gone. Everybody aboard stops what they're doing. You hadn't known that the ship made so many other noises.`] },
       { text: "Leave it. Let it sing.", next: "seal_or_food", effects: { integrity: -3, cohesion: 6 }, flag: { hum: "kept" }, lean: { living: 1 }, affinity: { sela: 4 },
         reply: [`By the end of the week somebody has found the fifth above it, on a length of pipe. By the end of the week after that there's a tune.`] },
-      { text: "Put a sleeve on it, and slide it until everyone can stand the note.", next: "seal_or_food", effects: { integrity: 1, cohesion: 2 }, flag: { hum: "tuned" }, affinity: { mira: 4 },
+      { text: "Put a sleeve on it, and slide it until everyone can stand the note.", next: "seal_or_food", effects: { integrity: 4, cohesion: 1 }, flag: { hum: "tuned" }, affinity: { mira: 4 },
         reply: [`It takes the whole crew and most of the evening. "Down," somebody shouts, along the corridor. "Down. Too far. There." It settles about an octave lower, and it's hardly a sound at all. It's more like somebody large, asleep in the next room.`] }
     ]
   }

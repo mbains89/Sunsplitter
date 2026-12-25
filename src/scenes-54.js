@@ -14,6 +14,11 @@ registerScenes({
       let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker, and people have started taking the ladders slowly.\n\n`;
       if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. It eats a filter every six hours. A change takes me four," she says. "That holds until I need to sleep."\n\n`;
       if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. I'd like to stop writing 'tired.'"\n\n`;
+      // SUN-WEAK-SCENES-01: some of the people breathing it have breathed bad air before
+      const ring = state.flags.ring;
+      if (["mask_sela", "mask_amara"].includes(ring)) t += `You knew it before the gauge did. Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;
+      else if (ring === "mask_kept" && isAlive("sela")) t += `Sela's cough is back. She does it into her sleeve, and looks to see where you are.\n\n`;
+      else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. Today other people are doing it too.\n\n`;
       t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
       t += `There are still ways to hold the loop that do not mean naming a living person for the vents.\n\n`;
       t += `One needs nothing but hands. The others burn stock, or need someone still breathing and still able.`;

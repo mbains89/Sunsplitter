@@ -74,25 +74,13 @@ This is not a mystery. It is a design that assumed a different launch day. The S
 
   competence_watch: {
     get text() {
-      let t = `Not every hour is a crisis.
-
-`;
-      if (isAlive("mira")) t += `Mira has the auxiliary grid balanced without being asked. The knock in the hull is quieter. She does not look for praise; she looks at the next fault light.
-
-`;
-      if (isAlive("jiro")) t += `Jiro has recalibrated the star tracker against a dead catalog and still gotten a usable fix. When he speaks, it is one sentence: "We know where we are. That is not nothing."
-
-`;
-      if (isAlive("amara")) t += `Amara's trays are not saving the ship. They are keeping one corridor honest about green things. She works as if the original bay roster might still arrive.
-
-`;
-      if (isAlive("lena")) t += `Lena restocks a cabinet that will never be full again and still labels every vial. Competence is not hope. It is refusal to get sloppy.
-
-`;
-      if (isAlive("sela")) t += `Sela's yellow circles have not multiplied into chaos. They have gotten tighter. Precision is her form of care.
-
-`;
-      t += `The ship is still dying on a long fuse. The people left are still good at what they were trained to be.`;
+      let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
+      if (isAlive("mira")) t += `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
+      if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That is not nothing."\n\n`;
+      if (isAlive("amara")) t += `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
+      if (isAlive("lena")) t += `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
+      if (isAlive("sela")) t += `Sela is on her third go at the same circle. "The first two were not wrong," she says. "They were early."\n\n`;
+      t += `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
       return t;
     },
     choices: [

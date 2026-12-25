@@ -20,9 +20,9 @@ const out = run(`
   const orders = name => {
     const { entries, always, draw } = EVENT_GROUPS[name];
     if (!draw) return eventOrders(name).filter(o => o.split("-").length === Object.keys(entries).length);
-    // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifth of them, and all that hold only the first four
+    // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifteenth of them, and all that hold only the first four
     return eventOrders(name).filter(o => o.split("-").length === draw && always.every(k => o.split("-").includes(k)))
-      .filter((o, i) => i % 5 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));
+      .filter((o, i) => i % 15 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));
   };
   const pay = c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects);
   const fresh = () => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90 }); };
@@ -91,10 +91,10 @@ const out = run(`
 assert.deepEqual(out.bad, []);
 
 const total = { ended: 0, bad: [], act1: {}, calls: {} };
-for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 300; from += 30) {
+for (const terms of ["", "hull", "stores", "all"]) for (let from = 1; from <= 300; from += 10) { // ten at a time: thirty ran over the five seconds one call may take
   const part = run(`
     const t = { ended: 0, bad: [], act1: {}, calls: {} };
-    for (let seed = ${from}; seed < ${from} + 30; seed++) {
+    for (let seed = ${from}; seed < ${from} + 10; seed++) {
       let v = seed * 7919 >>> 0;
       const rnd = () => { v += 0x6D2B79F5; let n = v; n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
       cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";

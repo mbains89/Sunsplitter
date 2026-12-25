@@ -432,6 +432,9 @@ function validImportedSnapshot(data) {
     act1_drawn: eventOrders("act1"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
     birthday: ["off", "cake", "answered"], hum: ["mended", "kept", "tuned"], // SUN-EARLY-EVENTS-01
+    locker_code: LOCKER_CODES, locker_holds: LOCKER_HOLDS, locker_was: LOCKER_HOLDS, locker: ["found", "left", "cut", "opened", "jammed"],
+    locker_asked: orderedPicks(Object.keys(LOCKER_CLUES), 2), locker_end: LOCKER_ENDS.flat(), aside: ASIDES, aside_was: ASIDES,
+    shop: ["open", ...SHOP_ENDS], shop_limit: SHOP_LIMITS, shop_round: ["1", "2", "3", "4"], duct: ["in", ...DUCT_ENDS], duct_rule: DUCT_RULES, duct_step: ["1", "2", "3"], duct_wrong: ["0", "1"], // SUN-SMALL-GAMES-01
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-CREW-SECRET-01 (L-067)
@@ -478,6 +481,15 @@ function validImportedSnapshot(data) {
     // SUN-CREW-LIVES-01 (L-069)
     lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
+    lives_draw: livesDraws(), lives_was: livesDraws(), poppies: ["kept", "shared", "pulled"], poppies_end: ["hers", "spent", "sat", "helped", "dry", "talked"], // SUN-CREW-LIVES-02
+    sunlamp: ["secret", "told", "stopped"], sunlamp_end: ["mine", "came", "drift", "learned", "watched", "torch", "set", "dark", "stood", "off", "turns"],
+    eaten: ["read", "owed", "torn"], eaten_row: ["crossed", "added", "food"], rounds: ["half", "bed", "asked"], rounds_end: ["gap", "own", "hers"],
+    half: ["signed", "told", "one"], half_end: ["slept", "woke", "logged", "mended", "third", "set", "knew", "signed", "sat"],
+    plate: ["ordered", "asked", "let"], plate_end: ["eaten", "said", "standing", "paid", "kept", "closed"], // SUN-CREW-LIVES-03
+    dose: ["asked", "slept", "nights"], dose_end: ["bed", "worked", "chair"], dose_left: ["took", "sat", "kept"],
+    noise: ["back", "taps", "told"], noise_end: ["gave", "fair", "swap", "whole", "drive", "shut"],
+    bearing: ["told", "marked", "kept"], bearing_end: ["named", "error", "taught", "last", "carried", "lifted"],
+    request: ["signed", "waved", "denied"], request_end: ["started", "quiet", "joined", "closed", "open", "hand"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
     custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares"],
@@ -496,7 +508,9 @@ function validImportedSnapshot(data) {
     rourke: ["stopped", "stayed", "tried", "ignored"], sela_attention: ["ignored", "present"],
     sela_vault_vow: ["accepted", "refused"], ship_interrupt: ["answered", "deferred", "remote"],
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],
-    stores: ["seize", "ignore", "vote"], sun_doctrine: ["scrubbed", "doctrine", "silent"],
+    stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
+    // SUN-WEAK-SCENES-01
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
   }).map(([key, values]) => [key, new Set(values)]));

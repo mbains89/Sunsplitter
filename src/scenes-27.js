@@ -8,7 +8,8 @@ registerScenes({
       const deadList = namedDead();
       const pri = state.flags.vault_priority || "both";
       const sac = state.flags.vault_sacrifice;
-      let t = `Before the final order, you take stock.\n\n`;
+      // SUN-LAST-TABLE-01: the recap is a form, because it was one already.
+      let t = `There's a form for this. The Commander fills it in before the last order of a voyage, so that somebody can read it afterward.\n\n`;
       t += `Survivors: ${typeof visibleLivingCrewCount === "function" ? visibleLivingCrewCount() : state.survivors}. Hull ${state.integrity}%. Cohesion ${state.cohesion}%. Supplies ${state.supplies}%.\n`;
       t += `Embryos ${state.embryos}%.
 
@@ -26,7 +27,7 @@ registerScenes({
         { opened: `You opened the sealed section.`, sealed: `You left the sealed section shut.`, scanned: `You scanned the sealed section, and left it shut.` }[f.abandoned],
         (sac === "living" || sac === "future") && `When there was power for only one, you ${sac === pri ? "kept to that, and " : ""}gave it to the ${sac === "living" ? "living" : "vault"}.`
       ].filter(Boolean);
-      t += `The log has the rest of it under your name. ${orders.join(" ")}`;
+      t += `ORDERS GIVEN, it says. LIST BRIEFLY. ${orders.join(" ")}`;
       t += `\n`;
       // SUN-RECAP-HONESTY-01: the change orders (SUN-CASCADE-ALLUSIVE-PAYOFF-01) are paid on faction_split,
       // the screen before this one, and are not restated here.
@@ -62,11 +63,11 @@ registerScenes({
       else if (hasMark("tomas", "held") && isAlive("tomas")) rest.push(`Tomas is still holding after you asked him to.`);
       else if (hasMark("tomas", "warned") && isAlive("tomas")) rest.push(`Tomas warned you he was running out of something quieter than faith.`);
       if (secretRecapLine()) rest.push(secretRecapLine()); // SUN-CREW-SECRET-01
-      if (rest.length) t += `\nSome of it was never an order. ${rest.join(" ")}\n`;
+      if (rest.length) t += `\nANY OTHER BUSINESS. ${rest.join(" ")}\n`;
       // SUN-RECAP-HONESTY-01: the newest private memory, never a logged order or public act.
       const privateMemory = lastPrivateMemory();
-      if (privateMemory) t += `\nSomething private still sits with you: ${privateMemory}\n`;
-      t += `\nThe crew is watching. The next decision is the one the ship will remember.`;
+      if (privateMemory) t += `\nThere isn't a box for this one. ${privateMemory}\n`;
+      t += `\nAt the bottom there's a line for your name. Under that there's one more line, for the last order, and it's blank.`;
       return t;
     },
     get choices() {

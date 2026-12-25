@@ -47,11 +47,13 @@ She is explicit in what she wants and does not ask you to be careful. The sex is
   past_leak: {
     // SUN-SECOND-RUN-01: how he opens follows your rule (leadership), why he kept quiet follows the lower
     // ring (crisis), and how he ends follows the powers you gave him or kept (elias_power). Text only.
-    get text() { return `Elias is waiting when you leave the blister.
+    get text() {
+      if (toldAgain()) return TOLD_AGAIN.past_leak(); // SUN-SECOND-TELLING-01
+      return `Elias is waiting when you leave the blister.
 
 ${{
       together: `He has waited until the corridor is empty, which takes longer now that people sit together.`,
-      watch: `He gave you three names when you asked for them. He has been holding a fourth.`
+      watch: `He gave you a list when you asked him for one. It turns out that there was a page he didn't mention.`
     }[state.flags.leadership] || `He does not raise his voice. He never needs to.`}
 
 "I know what you did to get your place on this ship. The people who should have been in your seat are not here because of a decision you made on the ground. I have the records. I have kept them quiet because a ship without a commander is worse than a ship with a compromised one.${{
@@ -65,7 +67,8 @@ He lets that sit.
 "${{
       high: `I am not asking for a confession. You gave me this ship's security, so you should know what I hold.`,
       limited: `I am not asking for a confession. You kept security in your own hands. This part of it was never in them.`
-    }[state.flags.elias_power] || `I am not asking for a confession. I am telling you.`} The truth is a resource. If cohesion keeps falling, I will spend it."`; },
+    }[state.flags.elias_power] || `I am not asking for a confession. I am telling you.`} The truth is a resource. If cohesion keeps falling, I will spend it."`;
+    },
     choices: [
       { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it is yours instead of mine," he says. "That is worth something. Less than you think." The records stay where they are.` }] },
       { text: "Tell him that the past is dead and the only ledger that matters is the living.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," Elias repeats. "The living are the ones who will read the records, Commander." He does not argue further. He has the records.` }] },
@@ -80,6 +83,7 @@ He lets that sit.
   // it prints one short line instead of the briefing and offers the same signal choices, less the detour.
   transmission: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.transmission(); // SUN-SECOND-TELLING-01
       if (state.past_known_by && state.past_known_by.elias) {
         return `The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.`;
       }

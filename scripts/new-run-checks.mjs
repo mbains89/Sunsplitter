@@ -71,6 +71,7 @@ export function newRunChecks(runtime) {
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
         } else if (drawn.sort().join() === keys.sort().join()) delete flags[group.left];
       }
+      if (["a", "b"].includes(flags.telling)) delete flags.telling; // SUN-SECOND-TELLING-01
       const marks = String(flags.course_marks).split("-"), was = String(flags.course_was || "").split("-");
       if (marks.length === COURSE_DRAW && new Set(marks).size === COURSE_DRAW && marks.every(key => COURSE_MARKS.includes(key) && !was.includes(key))) { // SUN-COURSE-MAP-01, SUN-MORE-PLACES-01
         delete flags.course_marks; delete flags.course_was;
@@ -79,6 +80,12 @@ export function newRunChecks(runtime) {
         const drawn = flags[place + "_trouble"];
         if (Object.keys(draws).includes(drawn) && drawn !== flags[place + "_was"]) { delete flags[place + "_trouble"]; delete flags[place + "_was"]; }
       }
+      const game = flags.aside === "locker" ? LOCKER_CODES.includes(flags.locker_code) && LOCKER_HOLDS.includes(flags.locker_holds) && flags.locker_holds !== flags.locker_was && !flags.shop_limit
+        : flags.aside === "shop" ? SHOP_LIMITS.includes(flags.shop_limit) && !flags.locker_code && !flags.locker_holds
+        : flags.aside === "duct" && DUCT_RULES.includes(flags.duct_rule) && !flags.locker_code && !flags.shop_limit;
+      if (game && flags.aside !== flags.aside_was) for (const flag of ["aside", "aside_was", "locker_code", "locker_holds", "locker_was", "shop_limit", "duct_rule"]) delete flags[flag]; // SUN-SMALL-GAMES-01
+      const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
+      if (livesDraws().includes(flags.lives_draw) && !early.some(key => String(flags.lives_was || "").split("-").includes(key))) { delete flags.lives_draw; delete flags.lives_was; }
       if (Object.keys(MATTERS).includes(flags.matter) && flags.matter !== flags.matter_was) { delete flags.matter; delete flags.matter_was; } // SUN-SMALL-MATTERS-01
       return { ...value, flags };
     };

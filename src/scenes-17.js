@@ -17,6 +17,7 @@ registerScenes({
       }
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.vess_boarding(); // SUN-SECOND-TELLING-01
       // SUN-VESS-ARRIVAL-01: after a scene at the hatch the fragment is already on the collar.
       let t = `${state.flags.collar_end ? `The pressure evens out, and the whole cylinder complains about it.` : `The fragment comes onto the aft collar with no working attitude thrusters of its own, and the pressure equalize makes the whole cylinder complain.`} The hatch opens on Vess, twenty-two, Dawnbreak's comms officer: a tall, wiry figure in a suit patched by the same hands for six years. Long white-silver hair, still held back out of solo habit. ${{
         living: `Warm air goes past you into the lock, and she stops in it for a second with her eyes shut. Then she looks at you too long, then not at all.`,

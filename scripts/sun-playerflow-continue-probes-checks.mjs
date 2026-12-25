@@ -63,15 +63,17 @@ function reload(writer) {
 }
 
 const endings = new Set();
-// SUN-CREW-FRICTION-01: random/37001 stopped reaching a death aftermath once the pair scenes joined the
-// hub (its random stream shifted); random/37006 walks the Lena–Tomas pair, reached act3_lethal_tomas_end and ended in Fracture.
-// SUN-OUTSIDE-SHIFT-01: one more hub offer shifted it again; random/37005 reaches act3_lethal_lena_end and ends in Fracture.
-// SUN-CREW-SECRET-01: the draw in time_pass shifted it once more. 30 of the 40 random runs from 37001 reach a death aftermath; 37006 does, and ends in Fracture.
-// SUN-EVENT-ORDER-01: the drawn order of events shifted it again; random/37010 reaches act3_lethal_lena_end and ends in Fracture.
-// SUN-CREW-LIVES-01: the crew's own moments shifted it again. 27 of the 42 random runs from 37001 reach a death aftermath; 37012 ends in The Way Back and 37006 in Fracture.
-// SUN-LEFT-BEHIND-01: the pragmatic player now refuses a rescue, so its second seed gave way to a second random one.
-// SUN-SMALL-MATTERS-01: the draw of a small matter shifted it again; random/37004 ends in The Long Dark and 37010 in Fracture, each after a death.
-for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["random", 37004], ["random", 37010]]) {
+// Every new scene shifts the random stream, and the two random routes used to be pinned to seeds by hand each time.
+// SUN-CREW-LIVES-02: they are found instead: the first two random runs from 37001 that show a death aftermath and end apart.
+const deathAftermath = /^act3_lethal_(lena|tomas|elias|mira)_end$/;
+const randomRoutes = [];
+for (let seed = 37001; randomRoutes.length < 2 && seed < 37041; seed++) {
+  const run = simulateRun(root, { policy: "random", seed });
+  if (!run.completed || !run.path.some(id => deathAftermath.test(id))) continue;
+  if (!randomRoutes.some(found => found.title === run.ending.title)) randomRoutes.push({ seed, title: run.ending.title });
+}
+assert.equal(randomRoutes.length, 2, "Two of forty random runs must show a death aftermath and end apart");
+for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ...randomRoutes.map(({ seed }) => ["random", seed])]) {
   const route = simulateRun(root, { policy, seed });
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });
@@ -82,7 +84,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   let deathBeats = 0;
   for (const [step, choice] of route.choices.entries()) {
     const before = snapshot(writer);
-    const deathBeat = /^act3_lethal_(lena|tomas|elias|mira)_end$/.test(before.saved.scene);
+    const deathBeat = deathAftermath.test(before.saved.scene);
     if (deathBeat) {
       deathBeats++;
       if (!guardsOnly) check(`FEATURE ${policy}/${seed} step=${step} ${before.saved.scene}`, () => {

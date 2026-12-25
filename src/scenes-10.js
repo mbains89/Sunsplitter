@@ -19,6 +19,7 @@ registerScenes({
       if (act2TetherAllusionsOnEntry.amara) state.flags.prom_amara_alluded = true;
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.act2_tether_sighting(); // SUN-SECOND-TELLING-01
       let t = `The contact resolves on the third scope pass: the agri-annex, whole, trailing four kilometers back on nothing but its own dying momentum. The observation strip still glows green. Someone is keeping the grow-lamps fed. The annex roster has one name on it: Brother Tomas, grower. Before the pads he was a hospital chaplain.
 
 ${{
