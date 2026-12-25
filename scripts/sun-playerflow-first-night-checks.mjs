@@ -69,6 +69,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const clue = NIGHT_CLUES[id]; state.flags.night = id;
     if (!nightClueAt(clue.at)) wrong.push(id + ": not offered");
     if (nightClueAt("wake")) wrong.push(id + ": offered in another scene");
+    // SUN-FIRST-NIGHT-03: both men are back. The warm bunks sent a late evening back to the first rescue.
+    if (clue.at === "debt_notice" && !scenes.debt_notice.choices.some(c => c.next === nightClueAt(clue.at).next)) wrong.push(id + ": leads somewhere that the scene doesn't");
     if (clue.who) { state.dead = [clue.who]; if (nightClueAt(clue.at) || nightText(clue.at, "x") !== "x" || nightChoices(clue.at, []).length) wrong.push(id + ": the dead speak"); state.dead = []; }
     delete state.flags.night; if (nightClueAt(clue.at) || nightText(clue.at, "x") !== "x") wrong.push(id + ": shown to an older save");
     state.flags.night = id;
