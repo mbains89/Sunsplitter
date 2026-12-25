@@ -114,7 +114,7 @@ for (const who of CAST) {
 const nights = run((cast, names) => {
   const C = globalThis.__cn, errors = [], lengths = {}, deals = { real: 0, bluff: 0 };
   const casts = [{}, ...cast.filter(w => w !== "tomas").map(w => ({ dead: [w] })), { missing: ["jiro", "vess"] }, { dead: ["lena", "elias", "mira", "amara", "jiro"] }, { dead: ["mira", "sela"], missing: ["vess"] }];
-  let seed = 11; const roll = n => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
+  let seed = 11; const roll = n => (seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) % n;
   for (const [n, c] of casts.entries()) for (let k = 0; k < 60; k++) {
     C.start({ ...c, romance: ["lena", "mira", "amara", "sela", "vess"], stats: { integrity: 20 + k, supplies: 10 + (k * 7) % 60 } });
     const gone = [...(c.dead || []), ...(c.missing || [])], label = `cast ${n} run ${k}`, sat = [];

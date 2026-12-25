@@ -34,6 +34,7 @@ registerScenes({
       if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, say it to our faces, love."\n\n`;
       if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
+      t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
       t += `One answer is always open, and it runs through the inhabited ring. The others cost the vault, or need someone living with the authority or the body to spend.\n\n`;
       t += `Whatever you choose becomes the permanent answer to who owns the future on this ship.`;
       return t;
@@ -66,7 +67,7 @@ registerScenes({
           alive: "sela"
         });
       }
-      return opts;
+      return opts.concat(crisisWays("custody").map(way => way.choice)); // SUN-CRISIS-BRANCHES-01: src/scenes-101.js
     }
   },
 
@@ -204,13 +205,14 @@ registerScenes({
       else if (state.flags.custody_answer === "thawed") t += `Outer racks were thawed. The count is lower and permanent.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She carries the cold.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela holds the second key. Unilateral control is over.\n\n`;
+      else t += crisisWayAfter("custody"); // SUN-CRISIS-BRANCHES-01
       // SUN-SELA-OFFER-PAYOFF-01: a partner heard the private custody offer in prom_price_keep, the
       // only writer of promises.sela "kept" (custody_onset > prom_price > prom_price_keep > custody_hub,
       // no romance write between). A non-shared answer closes it; custody_shared pays it. Text only.
       // SUN-PROMISE-BREATH-01: prom_price_keep also keeps the promise on Breath, where the offer is
       // gated off and this scene is never reached.
       if (state.romance.sela && state.promises.sela === "kept" && isAlive("sela") &&
-          ["possession", "thawed", "severed"].includes(state.flags.custody_answer))
+          ["possession", "thawed", "severed", "alone", "steam", "shares"].includes(state.flags.custody_answer))
         t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
         t += `Tomas reads the exposure log once. "You said: if the vault and the living need the same mercy, the living get it. The ring paid. Noted, Commander."\n\n`;

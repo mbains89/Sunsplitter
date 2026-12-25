@@ -123,7 +123,7 @@ function staticChecks(errors) {
   if (!titleActions || !/id="btn-memory-board"[^>]*onclick="openMemoryBoard\('title'\)"/.test(titleActions[0])) errors.push("title actions have no Memory board entry");
   const screen = elementMarkup("memory-screen");
   if (!/id="memory-forget-confirm"[^>]*role="dialog"[^>]*aria-modal="true"/.test(screen)) errors.push("Forget confirm is not an aria-modal dialog inside the board");
-  if (!screen.includes("Forget every ending, fork, picture and private hour this ship remembers? Saved runs and settings are kept.")) errors.push("Forget confirm text changed");
+  if (!screen.includes("Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.")) errors.push("Forget confirm text changed");
   if (/\d/.test(screen.replace(/<[^>]*>/g, ""))) errors.push("board markup prints a number");
   // Layout: two tracks that may shrink, labels that may break, nothing wider than the column.
   if (!/\.memory-endings\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(CSS)) errors.push("ending tiles are not two minmax(0, 1fr) tracks");

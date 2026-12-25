@@ -285,7 +285,7 @@ const NUDITY_PICTURES = new Set([
   "sela_rear.jpg", "shower_amara.jpg", "shower_vess.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
-const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image"];
+const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image", "plate-viewer-image"];
 // Once the reader toggles it this session, that value wins over storage, so a blocked or full
 // localStorage still leaves a working toggle.
 let coverNuditySessionValue = null;
@@ -534,12 +534,16 @@ function beginFreshCampaign(opts) {
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
+  const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
+  const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   resetRunState();
+  if (lastMatter) state.flags.matter_was = lastMatter;
   if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastAside) state.flags.aside_was = lastAside;
   if (lastLocker) state.flags.locker_was = lastLocker;
+  if (lastChess) state.flags.chess_was = lastChess;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
   if (lastStories) state.flags.lives_was = lastStories;
@@ -1273,6 +1277,15 @@ function scrollRevealedIntoView(block, keepChoice) {
     // the first one along with the last paragraph when both fit, as the in-flow bar comes along.
     const firstChoice = !pending && typeof document.querySelector === "function" ? document.querySelector("#choices:not(.reveal-pending) button") : null;
     const choiceBox = firstChoice && typeof firstChoice.getClientRects === "function" && firstChoice.getClientRects().length ? firstChoice.getBoundingClientRect() : null;
+    // SUN-IPHONE-POLISH-01: and with it as many of the choices as fit under the whole paragraph. On a phone
+    // only the first used to show, flush with the bar, and read as the only one.
+    let lastFit = choiceBox;
+    if (choiceBox) {
+      for (const btn of gameplayChoiceButtons()) {
+        const b = typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null;
+        if (b && b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
+      }
+    }
     // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
     // paragraph and it do not both fit.
     if (keepChoice && choiceBox && choiceBox.bottom - box.top > main.clientHeight) return;
@@ -1283,7 +1296,7 @@ function scrollRevealedIntoView(block, keepChoice) {
       top: box.top + offset,
       bottom: box.bottom + offset,
       reserve: sticky ? bar.height + padBottom : 0,
-      follow: pending && !sticky ? bar.bottom + offset : (choiceBox ? choiceBox.bottom + offset : 0)
+      follow: pending && !sticky ? bar.bottom + offset : (lastFit ? lastFit.bottom + offset : 0)
     });
     if (target == null || target === Math.round(main.scrollTop)) return;
     const behavior = revealPrefersReducedMotion() ? "auto" : "smooth";
