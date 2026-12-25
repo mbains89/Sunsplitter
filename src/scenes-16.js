@@ -25,7 +25,7 @@ function act3SpineHours() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     !eveningCounted() && (state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted")),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
 }
 
 // SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.
@@ -47,7 +47,7 @@ const SPINE_KINDS = {
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
-  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening"
+  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 6;
@@ -175,7 +175,7 @@ function act3SpineDoors() {
   if (isAlive("tomas") && !state.flags.warmth_meal) {
     opts.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
-  if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter) {
+  if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
     opts.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
   }
   if (!state.flags.warmth_music) {
@@ -187,7 +187,7 @@ function act3SpineDoors() {
 
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
-  const f = state.flags, opts = [];
+  const f = state.flags, opts = roomsEvenings(); // SUN-REBUILD-SHIP-01
   if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"))) {
     opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
@@ -252,7 +252,10 @@ registerScenes({
   // IMAGE: REUSE, one of SPINE_PLATES (people-free)
   spine_late: {
     get image() { return spinePlate(); },
-    onEnter: () => { if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split"; },
+    onEnter: () => {
+      delete state.flags.evening_with;
+      if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
+    },
     text: () => {
       if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
@@ -271,6 +274,7 @@ registerScenes({
   act3_spine_next: {
     get image() { return spinePlate(); },
     onEnter: () => {
+      delete state.flags.evening_with; // SUN-ONE-EVENING-02: back in the corridor, that evening is over
       // SUN-CORRIDOR-PACE-01: an evening taken at the second stop comes back to it.
       if (state.crisisPath != null) return state.flags.spine_late === "open" ? "spine_late" : "faction_split";
       // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.

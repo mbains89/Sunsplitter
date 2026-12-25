@@ -44,10 +44,14 @@ const told = run(`
   fresh(); showScene("pregnancy_check"); out.lena = state.scene;
   fresh(); state.dead = ["lena"]; showScene("pregnancy_check"); out.noLena = state.scene === "pregnancy_check";
   fresh(); delete state.flags.vault_sacrifice; showScene("vault_sacrifice"); out.vault = state.scene;
+  // Jiro can't answer from the top of the screen that he is carried in on.
+  fresh(); delete state.crisisPath; out.jiro = [null, "made"].map(promise => { state.promises.lena = promise; return !!foldedExit("observation_nightshift_ask"); });
+  out.result = !!foldedExit("vault_sacrifice");
   // A thing to notice (SUN-FIRST-NIGHT-01) is a real choice, so the screen that carries it opens.
   fresh(); state.crisisPath = "custody"; const bare = !!foldedExit("custody_after"), clues = nightChoices;
   nightChoices = (id, choices) => [...choices, { text: "Look closer.", next: "names_up" }]; out.clue = [bare, foldedExit("custody_after")]; nightChoices = clues;
   return out;`);
+assert.deepEqual([told.jiro, told.result], [[true, false], true]);
 assert.deepEqual(told.clue, [true, null], "a clue keeps the screen");
 assert.equal(told.read.scene === "act3_vault_face_read", false);
 assert.ok(told.read.wrote && told.read.order >= 0 && told.read.words > told.read.order, `the order, then the folded words: ${JSON.stringify(told.read)}`);

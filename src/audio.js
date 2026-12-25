@@ -26,7 +26,8 @@ const SOUND_SCENE_BEDS = {
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
-    dose_left clock_blood tooth_three before_wake`,
+    dose_left clock_blood tooth_three before_wake
+    room_surgery clock_marrow`,
   corridor: `wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
@@ -42,7 +43,8 @@ const SOUND_SCENE_BEDS = {
     sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost roll_two roll_three tooth_one place_back breath_bled custody_shares status
-    event_before before_breath`,
+    event_before before_breath
+    rooms_plan rooms_on`,
   bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -59,24 +61,27 @@ const SOUND_SCENE_BEDS = {
     eaten_row hive_telling spoon_left spoon_late bond_tomas`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
-    custody_thaw custody_severed custody_shared before_custody eaten`,
+    custody_thaw custody_severed custody_shared before_custody eaten
+    room_archive`,
   engine: `crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
-    refuse_ring half_second half_left dose spoon`,
+    refuse_ring half_second half_left dose spoon
+    room_lathe `,
   berths: `chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
     romance_sela_1 pursuit_mira pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas offshift_tomas offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
-    turn_watch_hour suite_rooms suite_night roll_one dream_three before_late`,
+    turn_watch_hour suite_rooms suite_night roll_one dream_three before_late room_cinema`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
     landfall_ground outside_cycle stop_barge stop_suite stop_customs stop_mirror mirror_lights custody_steam`,
   suit: `outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
     knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela
-    custody_alone`,
+    custody_alone
+    room_suits`,
   derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch
     dawn_box dawn_door dawn_room dawn_loose stop_hive stop_diner hive_wall`,
   adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over`,
@@ -87,9 +92,11 @@ const SOUND_SCENE_BEDS = {
   galley: `faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips tomas_break`,
+    file_count dawn_slips tomas_break room_kitchen`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
-  counter: `shop_open shop_crate shop_bill diner_counter diner_close`
+  counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
+  baths: `room_baths breath_bath custody_bath baths_evening baths_hour`,
+  cinema: `cinema_evening`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
@@ -100,7 +107,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour`.trim().split(/\s+/));
 
 // The company tune: people in one room with nothing on fire. Only while there is still company to keep.
 const SOUND_COMPANY_SCENES = new Set(`warmth_meal warmth_laughter warmth_music cards_table cards_hand cards_show
@@ -135,6 +142,18 @@ const SOUND_PAST_BEDS = {
 // time to read as far as them, so it can never come first. Words that a scene does not print this run
 // make no sound. The words may be in a reply.
 const SOUND_TOUCHES = [
+  // the shut rooms (src/scenes-120.js to 123)
+  ["The lamp over the table comes on by itself", "lampon"],
+  ["There's a cough, a long way down, and then a brown noise", "filling"],
+  ["It sounds like a kettle as big as a house", "bigkettle"],
+  ["and you can hear every fork", "forks"],
+  ["The lathe has been running all night", "lathe"],
+  ["She cuts the other nine", "lathe"],
+  ["a music box that turns out to play a tune nobody likes", "musicbox"],
+  ["At ten he starts to hum", "waltz"],
+  ["The dog goes home with a noise like a dropped tray", "tray"],
+  ["Then the screen goes white", "reelend"],
+  ["whistling so that you'll know", "whistle"],
   // the first night (src/first-night.js)
   ["\"Thank you for calling,\" it says", "holding"],
   ["He has a ring of keys on his belt", "bunch"],
@@ -285,7 +304,7 @@ function soundKnocks(text) {
 
 // Below this the hull is heard to be going: the same number the reader can see.
 const SOUND_WORN_AT = 30;
-const SOUND_SHIP_BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "relay", "galley", "duct"];
+const SOUND_SHIP_BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "relay", "galley", "duct", "baths", "cinema"];
 
 // What a screen should sound like: { bed, music, tint, alarm, worn }. Pure, so the checks can read it.
 function soundPlanForScreen(screen, sceneId) {
@@ -301,6 +320,10 @@ function soundPlanForScreen(screen, sceneId) {
       plan.tint = soundPartner(sceneId);
     }
   } else if (SOUND_STRAIN_SCENES.has(sceneId)) plan.music = "strain";
+  else if (sceneId === "cinema_evening") {
+    plan.music = "far"; // the film's own music, from the speaker behind the screen
+    plan.tint = "speaker";
+  }
   else if (SOUND_FAR_SCENES.has(sceneId)) plan.music = "far";
   else if (SOUND_PLAY_SCENES.has(sceneId)) plan.music = "play";
   else if (past && SOUND_PAST_SCENES.has(sceneId)) {
@@ -638,8 +661,34 @@ const shipSound = (() => {
     // Set by measurement so every bed sits at the same loudness, well under the cues (docs/AUDIO.md).
     const BED_LEVELS = { medbay: 0.38, corridor: 0.27, bridge: 0.32, garden: 0.42, vault: 0.28, engine: 0.28, berths: 0.29, outside: 0.26,
       suit: 0.42, derelict: 0.42, adrift: 0.54, relay: 0.42,
-      galley: 0.38, duct: 0.55, counter: 0.52 };
+      galley: 0.38, duct: 0.55, counter: 0.52, baths: 0.5, cinema: 0.5 };
     const BEDS = {
+      // Tiles, and a great deal of water with nobody in it.
+      baths(p) {
+        air(p, "bandpass", 540, 0.5, 0.13, { rate: 0.6, drift: 0.12, depth: 0.6, sweep: 0.09, pan: -0.3 });
+        air(p, "bandpass", 1900, 0.6, 0.03, { rate: 1.1, drift: 0.05, pan: 0.45 });
+        hum(p, 131, 0.02, { drift: 0.06 });
+        hum(p, 393, 0.006, { drift: 0.1, pan: 0.2 });
+        // It slaps the side, and somewhere along the wall one of the showers hasn't been turned off properly.
+        p.every(1.2, 2.2, 5.5, at => { puff(p, at, "bandpass", between(420, 700), 1.8, 0.16, 0.09, 0.5, { glide: 1.5, pan: between(-0.6, 0.6) }); });
+        p.every(2, 1.6, 4.2, at => {
+          const f = between(880, 1180), pan = between(0.2, 0.6);
+          for (const [t, g] of [[0, 1], [0.21, 0.4], [0.44, 0.18]]) tone(p, at + t, f, 0.045 * g, 0.003, 0.16, { glide: 1.4, glideTime: 0.07, pan: t ? -pan : pan });
+        });
+      },
+      // Curtains, forty seats, and a projector behind the wall.
+      cinema(p) {
+        air(p, "bandpass", 380, 0.4, 0.11, { rate: 0.7, drift: 0.05 });
+        hum(p, 120, 0.022, { type: "triangle", drift: 0.07, pan: 0.35 });
+        hum(p, 360, 0.006, { drift: 0.13, pan: 0.35 });
+        p.every(0.1, 0, 0, at => {
+          for (let i = 0; i < 8; i++) {
+            puff(p, at + i * 0.125, "bandpass", i % 2 ? 1250 : 1050, 2.2, 0.05 * between(0.7, 1.1), 0.004, 0.05, { pan: 0.35 });
+          }
+          return 1;
+        });
+        p.every(12, 14, 40, at => { tone(p, at, between(190, 230), 0.03, 0.05, 0.3, { type: "sawtooth", cut: 700, pan: -0.4 }); }); // a seat
+      },
       // Vent air, a transformer, and one monitor still counting.
       medbay(p) {
         air(p, "bandpass", 520, 0.35, 0.2, { rate: 0.8, drift: 0.07, pan: -0.25 });
@@ -1106,7 +1155,7 @@ const shipSound = (() => {
         });
       } },
       // A very long way across. Most of it is the space between the notes.
-      far: { level: 0.33, wet: 0.95, play(p) {
+      far: { level: 0.33, small: 0.7, wet: 0.95, play(p) {
         let bar = 0;
         p.every(1.4, 0, 0, at => {
           const [chord, melody] = FAR[bar % FAR.length];
@@ -1305,6 +1354,56 @@ const shipSound = (() => {
         puff(p, at, "bandpass", 760, 0.7, 0.4, 0.004, 0.14, {});
       }],
       plate: [3, 0.6, 0.4, (p, at) => { strike(p, at, 0.14, 236, -0.3); strike(p, at + 0.21, 0.09, 262, -0.25); strike(p, at + 1.4, 0.05, 236, -0.3); }],
+      lampon: [4, 0.3, 0.5, (p, at) => {
+        ticks(p, at, 1, 0.1, 1100, 0.12, 0);
+        for (const [f, g] of [[240, 0.05], [480, 0.03], [963, 0.016]]) tone(p, at + 0.15, f, g, 0.6, 1.6, { hold: 1, pan: 0.05 });
+      }],
+      filling: [9, 0.7, 0.65, (p, at) => {
+        for (const [t, g] of [[0, 0.3], [0.5, 0.2], [1.3, 0.35]]) { puff(p, at + t, "bandpass", 310, 1.4, g, 0.03, 0.4, { glide: 0.6 }); knock(p, at + t, g * 0.25, 150, 0.2); }
+        puff(p, at + 1.9, "bandpass", 420, 0.9, 0.3, 0.8, 4, { glide: 2.6 });
+        puff(p, at + 3, "bandpass", 1700, 0.6, 0.12, 1.6, 3.6, { pan: 0.2 });
+      }],
+      bigkettle: [9, 0.7, 0.5, (p, at) => {
+        puff(p, at, "bandpass", 330, 0.7, 0.35, 1.8, 4, { glide: 1.7 });
+        for (let i = 0; i < 26; i++) tone(p, at + 0.5 + i * 0.2 + between(0, 0.12), between(260, 620), 0.055 * Math.min(1, i / 8), 0.01, 0.16, { glide: 1.7, glideTime: 0.12, pan: between(-0.6, 0.6) });
+      }],
+      // Nineteen meters of table.
+      forks: [8, 0.7, 1.7, (p, at) => {
+        for (const [t, f, pan] of [[0, 1720, 0.6], [1.1, 1960, -0.6], [1.9, 1650, 0.6], [3.6, 2080, -0.6], [3.9, 1780, 0.6], [5.7, 1900, 0.6]]) { ticks(p, at + t, 1, 0.1, f, 0.06, pan); tone(p, at + t, f, 0.03, 0.002, 0.5, { pan }); }
+      }],
+      lathe: [9, 0.5, 0.6, (p, at) => {
+        slide(p, at, 70, 140, 1.6, true);
+        for (const t of [2.2, 4.3, 6.2]) {
+          tone(p, at + t, 610, 0.05, 0.2, 0.5, { type: "sawtooth", cut: 1600, hold: 1, glide: 1.06, glideTime: 1.4, pan: 0.2 });
+          puff(p, at + t, "bandpass", 2300, 1.4, 0.12, 0.2, 1.4, { pan: 0.2 });
+        }
+      }],
+      musicbox: [9, 0.4, 0.8, (p, at) => {
+        [[0, 1175], [0.4, 1319], [0.8, 1397], [1.2, 1245], [2, 1175], [2.4, 1109], [2.8, 1319], [3.7, 1245], [4.7, 1175], [6, 1109]].forEach(([t, f]) => glass(p, at + t, f, 0.06, 1.1, 0.2));
+      }],
+      // He gets the middle part wrong every time, and goes back for it.
+      waltz: [16, 0.3, 0.55, (p, at) => {
+        [[0, 196, 1.1], [1.5, 247, 0.4], [2, 294, 0.9], [3, 294, 0.4], [3.5, 262, 0.4], [4, 247, 0.9], [5, 262, 0.4], [5.5, 277, 1],
+          [7.6, 247, 0.4], [8.1, 262, 0.4], [8.6, 277, 1], [10.6, 247, 0.4], [11.1, 262, 0.4], [11.6, 294, 1.8]].forEach(([t, f, hold]) => {
+          tone(p, at + t, f, 0.09, 0.08, 0.35, { type: "triangle", cut: 900, hold: hold * 0.8, pan: -0.15 });
+          tone(p, at + t, f * 2, 0.025, 0.08, 0.3, { hold: hold * 0.7, pan: -0.15 });
+        });
+      }],
+      tray: [4, 0.6, 0.35, (p, at) => {
+        strike(p, at, 0.16, 390, 0);
+        for (let i = 0; i < 9; i++) { const t = 0.12 + 1.5 * (1 - Math.pow(0.78, i)); ticks(p, at + t, 1, 0.1, 1500 + (i % 2) * 260, 0.13 * Math.pow(0.86, i), 0.1); }
+      }],
+      // The end of the film going round and round.
+      reelend: [10, 0.35, 2.2, (p, at) => {
+        for (let i = 0; i < 22; i++) puff(p, at + i * 0.42, "bandpass", 1500, 1, 0.6 * between(0.8, 1.1) * (i > 17 ? (22 - i) / 5 : 1), 0.003, 0.07, { glide: 0.6, pan: 0.35 });
+      }],
+      // Somebody outside, waiting for a turn. It's the tune from the card table.
+      whistle: [7, 0.8, 0.45, (p, at) => {
+        [[0, 880, 0.5], [0.62, 1175, 0.5], [1.24, 1319, 0.35], [1.65, 1397, 0.8], [3.1, 1047, 1], [4.4, 880, 1.2]].forEach(([t, f, hold]) => {
+          tone(p, at + t, f * 0.97, 0.06, 0.05, 0.2, { hold: hold * 0.8, glide: 1.03, glideTime: 0.09, pan: 0.5 });
+          puff(p, at + t, "bandpass", f, 8, 0.05, 0.04, hold, { pan: 0.5 });
+        });
+      }],
       // You are first in the queue: something cheerful, on a very small speaker, that has been going since the first night.
       holding: [9, 0.35, 1.2, (p, at) => {
         [[0, 659], [0.3, 784], [0.6, 880], [1.2, 784], [1.8, 659], [2.1, 587], [2.4, 523], [3.6, 587], [3.9, 659], [4.2, 784], [4.8, 659], [5.4, 587]].forEach(([t, f]) => tone(p, at + t, f, 0.05, 0.008, 0.45, { type: "square", cut: 1900, pan: -0.25 }));
@@ -1585,7 +1684,7 @@ const shipSound = (() => {
           music = null;
           if (wanted) {
             const cue = CUES[wanted];
-            music = part(cue.level, tint === "speaker" ? smallSpeaker() : master, tint === "speaker" ? 0.12 : cue.wet);
+            music = part(tint === "speaker" && cue.small || cue.level, tint === "speaker" ? smallSpeaker() : master, tint === "speaker" ? 0.12 : cue.wet);
             cue.play(music, tint);
           }
         }
