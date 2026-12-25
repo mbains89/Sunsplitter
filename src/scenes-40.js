@@ -81,7 +81,8 @@ She holds the torch out to you.
     // SUN-SECOND-RUN-01: the walk shows what the first orders did (priority, hydro, vault_priority). Text only.
     // SUN-FLAT-SCREENS-01: the same five places and facts, walked through instead of listed.
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.crew_walk(); // SUN-SECOND-TELLING-03
+      const told = toldOtherwise("crew_walk"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-04
+      if (told) return told;
       const walk = [`You go round the ship with nothing in your hands. Everybody looks up to see what you've come about.`];
       walk.push({
         ration: `In the berths, somebody has taken down one of your ration notices, folded it very small, and used it to stop a locker from rattling.`,

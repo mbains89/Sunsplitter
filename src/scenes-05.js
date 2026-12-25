@@ -56,7 +56,7 @@ registerScenes({
   // IMAGE: REUSE images/vault_voice.jpg; no new art request
   vault_voice: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.vault_voice(); // SUN-SECOND-TELLING-01
+      if (toldAgain()) return toldOtherwise("vault_voice"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (voiceAsks()) return voiceAsksText(); // SUN-OTHER-QUESTIONS-01
       let t = `The vault monitoring panel has begun speaking.
 

@@ -7,7 +7,8 @@ registerScenes({
     image: "images/medbay_dim.jpg",
     onEnter: () => {},
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act2_tether_manifest(); // SUN-SECOND-TELLING-02
+      const told = toldOtherwise("act2_tether_manifest"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-04
+      if (told) return told;
       let t = `Medbay, after. `;
       if (isAlive("lena")) {
         t += `Lena has him on fluids and has already told him he'll live, in the tone she uses for things that are true and therefore boring.`;
