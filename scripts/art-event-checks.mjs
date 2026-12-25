@@ -108,9 +108,9 @@ export function artEventChecks(runtime) {
       const saved = snapshotState(); saved.sceneEntered = true;
       localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
       if (!resumeGame() || state.scene !== id || JSON.stringify(state) !== before) return false;
-      const first = document.getElementById("scene-image").src;
+      const first = document.getElementById("scene-image").__ssManagedSource;
       if (first !== resolveSceneImage(id, scenes[id])) return false;
-      if (!resumeGame() || JSON.stringify(state) !== before || document.getElementById("scene-image").src !== first) return false;
+      if (!resumeGame() || JSON.stringify(state) !== before || document.getElementById("scene-image").__ssManagedSource !== first) return false;
     }
     return true;
   })()`);

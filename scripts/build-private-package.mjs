@@ -119,6 +119,9 @@ function runtimeClosure(commit, tracked, root = ROOT) {
     const text = blobAt(commit, path, root).toString("utf8");
     for (const match of text.matchAll(/\bimages\/[A-Za-z0-9._/-]+\.(?:jpe?g|png|gif|webp|svg|avif)\b/gi)) {
       required.add(match[0]);
+      // SUN-LIGHT-LOAD-01: what the game loads is the picture's light copy; the picture is the fallback.
+      const light = match[0].replace(/^images\/([^/]+)\.jpg$/, "images/light/$1.webp");
+      if (byPath.has(light)) required.add(light);
     }
     // SUN-READER-FONT-01: a stylesheet's relative url() (the reading font) resolves against the
     // stylesheet. Absolute, protocol-relative, data: and fragment URLs are not package files.
@@ -137,7 +140,7 @@ function runtimeClosure(commit, tracked, root = ROOT) {
   }
   const paths = [...required].sort(canonicalPathCompare);
   for (const path of paths) {
-    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
+    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
       throw new Error(`runtime closure escaped the package allowlist: ${path}`);
     }
     if (!byPath.has(path)) throw new Error(`runtime closure path is missing from exact tree: ${path}`);
@@ -507,6 +510,7 @@ function phoneServerMimeLines(packagedPaths = []) {
     [".md", "text/plain; charset=utf-8"]
   ];
   const extensions = new Set(packagedPaths.map(path => `.${extension(path)}`));
+  if (extensions.has(".webp")) entries.push([".webp", "image/webp"]);
   if (extensions.has(".woff2")) entries.push([".woff2", "font/woff2"]);
   if (extensions.has(".txt")) entries.push([".txt", "text/plain; charset=utf-8"]);
   return entries.map(([ext, mime], index) => `  [${JSON.stringify(ext)}, ${JSON.stringify(mime)}]${index < entries.length - 1 ? "," : ""}`);

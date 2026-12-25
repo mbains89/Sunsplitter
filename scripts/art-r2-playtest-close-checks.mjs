@@ -1,3 +1,4 @@
+import { pictureTree } from "./verify/shared.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -141,7 +142,7 @@ function sourceErrors() {
     }
   }
   try {
-    const imagesTree = git(["rev-parse", "HEAD:images"]);
+    const imagesTree = pictureTree(ROOT);
     if (imagesTree !== IMAGES_TREE) errors.push(`images tree drifted to ${imagesTree}; expected ${IMAGES_TREE}`);
   } catch (error) {
     errors.push(`images tree unavailable: ${error.message}`);
