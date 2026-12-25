@@ -12,8 +12,8 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const ARRIVALS = [
   { id: "act2_tether_dock", next: "act2_tether_manifest", flags: { tether_rushed: true }, recovered: [], texts: ["wrong order", "to have counted it", ""], who: ["tomas", "tomas", ""], exit: "Get him to medbay." },
   { id: "act2_tether_dock", next: "act2_tether_manifest", flags: {}, recovered: [], texts: ["wrong order", "corrects it by three", ""], who: ["tomas", "tomas", ""], exit: "Get him to medbay." },
-  { id: "act3_reckoning_cut", next: "act3_reckoning_briefing", flags: {}, recovered: ["tomas"], texts: ["Day eleven", "civil by the briefing", ""], who: ["jiro", "tomas", ""], exit: "Briefing. One hour." },
-  { id: "act3_reckoning_cut", next: "act3_reckoning_briefing", flags: { tomas_scapegoated: true }, recovered: ["tomas"], texts: ["Day eleven", ""], who: ["jiro", ""], exit: "Briefing. One hour." },
+  { id: "act3_reckoning_cut", next: "act3_reckoning_briefing", flags: {}, recovered: ["tomas"], texts: ["Day nine", "civil by the briefing", ""], who: ["jiro", "tomas", ""], exit: "Briefing. One hour." },
+  { id: "act3_reckoning_cut", next: "act3_reckoning_briefing", flags: { tomas_scapegoated: true }, recovered: ["tomas"], texts: ["Day nine", ""], who: ["jiro", ""], exit: "Briefing. One hour." },
   { id: "vess_boarding", next: "vess_offer", flags: {}, recovered: ["tomas", "jiro"], texts: ["Received", "This one will do", ""], who: ["vess", "vess", ""], exit: "Get her through the collar. Then talk." }
 ];
 
