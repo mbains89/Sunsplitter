@@ -63,21 +63,22 @@ registerScenes({
   },
 
   pursuit_mira: {
-    get text() {
-      let t = `Mira has washed the grease off. The lingerie is deliberate — not soft, not accidental. She has left the drive bay hatch unlocked at your back, and she does not pretend this is spontaneous.\n\n`;
-      t += `"I will stay. But the price is not private."\n\n`;
-      // SUN-PRIVATE-HOURS-01: the second approach comes in the same stretch of private time as the
-      // first, and the vault talk is the Commander's own command log from the vault decision before it.
-      t += `She taps the console. The ship retained the first time: intimate audio fragments. It also retained the command language you used about the vault.\n\n`;
-      t += `"Disclose the full retention to the status board. Not a summary. The intimate record and the vault talk together. If you want me again, the closed door ends. People will know what we said when we thought the ship was only listening for systems. That is the cost."\n\n`;
-      t += `The bay is dim. She is already half out of the suit. The request is the same shape as an order she is forcing you to own.`;
-      return t;
-    },
+    text: `The drive bay hatch isn't locked. Mira is standing on the other side of it with nothing on, holding a clipboard.
+
+"This is a form," she says. "I'd like you to read it before you look at anything else."
+
+You do try. The ship kept the first time, the form says. It has it as intimate audio fragments, four of them. It has put them in the same file as the things that you said about the vault, when you thought that it was only listening to the pumps.
+
+"It goes on the status board," says Mira. "The whole file, the vault talk and us. Not a summary. I won't have something on this ship that I'd be ashamed for somebody to find. If you want me again, then that's what it costs. The door doesn't shut any more. They'll know what we said." She turns the clipboard round, so that you can see the bottom of the page. "There's a box for no. I made it the same size as the other one."
+
+There's a pencil behind her ear. She has been standing on a steel deck in her bare feet for some time, and it shows, all over.
+
+"Don't rush," says Mira. "But I'm cold."`,
     choices: [
       { text: "Authorize full disclosure. Stay. Let the record go public.", next: "pursuit_mira_sex", effects: { cohesion: -5, integrity: -1 }, lean: { future: 2 }, affinity: { mira: 12, tomas: -3, elias: -3 }, trust: { mira: 7 }, flag: { pursuit_mira_cost: "disclosed", mira_memory_public: true } },
       { text: "Negotiate: disclose the vault talk, keep the intimate retention sealed.", next: "pursuit_mira_sex", effects: { cohesion: -2 }, lean: { future: 1 }, affinity: { mira: 8 }, trust: { mira: 3 }, flag: { pursuit_mira_cost: "partial" } },
       { text: "Refuse the price. One crossing was enough.", next: "debt_notice", affinity: { mira: 2 }, trust: { mira: 1 }, mark: { mira: "pursuit_declined" },
-        reply: [{ who: "mira", text: `"Refused," says Mira. She does her suit up, from the bottom, in order. "I priced it so that you could. I'd have thought less of a yes that you hadn't read."` }] }
+        reply: [{ who: "mira", text: `"Refused," says Mira. She puts a tick in the box. Then she gets into her suit, and does it up from the bottom, in order. "I priced it so that you could. I'd have thought less of a yes that you hadn't read."` }] }
     ],
     onEnter: () => { if (!isAlive("mira")) return "pursuit_window"; },
     image: "images/lingerie_mira.jpg"
@@ -85,14 +86,21 @@ registerScenes({
 
   pursuit_mira_sex: {
     get text() {
-      let t = `What follows is quieter than the first time and more exposing. She is specific about what she wants and does not look away. The bay smells of ozone and skin. Afterward she does not dress immediately. She sits on the deck plating with her back against the console, lingerie discarded, and breathes like someone who has decided the public cost is acceptable.\n\n`;
+      let t = `She has made up a bed on the deck plates, up against the drive, with proper corners. "The ship's still listening," says Mira. "So it may as well be accurate."
+
+She says it up at the ceiling, quite clearly, in the voice that she uses for a pressure test. The time. The date. Your name, and hers. "Commander's mouth," says Mira. "Left breast. Good. Moving down." You move down. "Stomach. Inside of the thigh. The Commander is going the long way round, and I'd like that noted." Then you stop going the long way round, and the next entry's only a breath. She tries again. She gets as far as the time.
+
+It isn't like the first night. Nobody's angry, and there's nobody to be quiet for. When she has had all that she can stand of your mouth she hauls you up by the ears, and puts you on your back, and gets on top of you. She takes you in an inch at a time with her eyes open, looking straight down at you, and it's the looking that nearly finishes you. The drive comes up through the deck into both of you. She rocks on it, and on you, slowly, and then not slowly, with her hands braced on your chest and the sweat running down between her breasts. She makes the ship one more entry, at the very end, a good deal louder than the others. It's just your name.
+
+Then she lies flat out across the sheets, and grins at the ceiling. "End of entry," says Mira.\n\n`;
       if (state.flags.pursuit_mira_cost === "disclosed") {
-        t += `"The board has the file," she says. "Intimate and vault language both. That is the accurate version of what we just did. You lost the closed door because I asked and you said yes."\n\n`;
+        t += `"It'll be on the board by the morning," she says. "The vault, and us. They'll skip to us. I'm not cutting any of it. You said yes with the door open, and that's what it sounds like."\n\n`;
       } else {
-        t += `"They have the vault talk," she says. "The intimate retention stays sealed for now. Less than full honesty, but enough that the knowing is no longer only ours."\n\n`;
+        t += `"They get the vault talk," she says. "This part stays sealed. It's less than the whole truth. It's enough that it isn't only the two of us who have to know it."\n\n`;
       }
-      t += `Still naked, she puts your palm flat to the drive vibration.\n\n"If a clean repair ever needs one body behind a sealed hatch, I will tell you if I choose it. What happened in this bay is data. It is not a veto."\n\n`;
-      t += `Outside the hatch the ship is already adjusting who can open which logs. The intimacy and the disclosure share the same hour.`;
+      t += `Still naked, she turns over, and takes your hand, and puts it flat on the deck, where the drive is.
+
+"If a repair ever needs one body behind a sealed hatch," says Mira, "I'll tell you if it's going to be me. I'll be the one who decides it. What we did in here's a fact. It isn't a veto." You can feel it running, down there, quite steady. She keeps her hand on top of yours for some time.`;
       return t;
     },
     get choices() {

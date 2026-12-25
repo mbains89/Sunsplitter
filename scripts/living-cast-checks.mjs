@@ -201,7 +201,7 @@ export function livingCastChecks(runtime) {
       ["time_pass", ["mira"], "Order Mira and Elias"],
       ["vault_sacrifice", ["mira", "elias"], "Mira waits"],
       ["coolant_trade", ["mira"], "Mira and Lena are arguing"],
-      ["romance_mira_1", ["elias"], "Elias will not notice"],
+      ["romance_mira_1", ["elias"], "Elias is going to smell"],
       ["act3_vault_face_read", ["sela", "elias"], "Elias slides"],
       ["vault_voice", ["mira", "tomas"], "Some of the crew have started"],
       ["custody_after", ["mira", "sela"], "She carries the cold"]
