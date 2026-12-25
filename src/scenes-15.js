@@ -118,6 +118,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   act3_vault_face: {
     image: "images/vault.jpg",
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.act3_vault_face(); // SUN-SECOND-TELLING-02
       let t = `Third watch. You take the long way back. ${leftBehind("tomas") ? "Two decks up there is a collar with nothing on the other side of it" : "Two decks up the annex still smells of soil"}; down here the vault is odorless, ${{
         living: `some of the gauges have stood lower since your order, and a light is on that shouldn't be.`,
         future: `the gauges have not dropped since your order, and a light is on that shouldn't be.`

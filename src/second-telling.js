@@ -338,6 +338,158 @@ ${{
     return t;
   },
 
+  // SUN-SECOND-TELLING-02: the hatch at the end of the tether, by what you'd got ready for.
+  act2_tether_dock: () => {
+    const f = state.flags, jiro = isAlive("jiro");
+    let t = f.tether_rushed
+      ? `You'd braced for a bang, and it's worse than that. It goes all the way up the spine and comes back. Through the strip you watch the trays go over, one rack and then the next, like books on a shelf. Then there's only mud, running down the inside of the glass. The collar has sealed. It sealed perfectly.
+
+The hatch opens, and something wet slides out over the sill. It was green this morning.`
+      : `You'd braced for a bang, and there isn't one. The tether takes the weight, eight minutes of it, and the collar closes on the ring with a noise like somebody putting down a cup. Through the strip you can see the trays, all of them, green to the edges. Not one of them has moved.
+
+The hatch opens, and the smell gets to you before anything else does. It's soil. ${f.tug_tree ? `You've had one tree's worth already. This is a whole field.` : `You'd forgotten that it had a smell.`}`;
+    if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed
+      ? `\n\n"It has sealed," says Sela, on the line, from outside. Nobody asks her for anything more.`
+      : `\n\nSela rode it in. "The light is green," she says on the line, and a moment later, "It is still green."`;
+    else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira rode it in. She reads out the pressure at the seal. Then she reads it out again, more slowly, in case anybody would like to write it down.`;
+    else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias rode it in. He climbs down, and he checks the hatch, and the line, and the hatch. Then he breathes out.`;
+    else if (!["sela", "mira", "elias"].some(who => f[`tether_hand_${who}`])) t += `\n\nYou rode it in, with your own two hands on the line. It hummed the whole way. It takes you a minute to let go of it.`;
+    t += `\n\nThen there's a man in the hatch, holding on to the frame. He's very thin. He has his eyes screwed up against the light, and there isn't much light. There's soil in every line of his hands. `;
+    t += f.tether_rushed
+      ? `He has one tray, and he's got both arms round it. You can see from the way he's standing that he took the bang with his back. It's still green. Nothing else is.`
+      : `He doesn't come out straight away. He turns round first, and tells the trays that he won't be long.`;
+    if (jiro) t += `\n\nJiro has come down with a chart. He has been holding it upside down for some time. "Is there anybody who didn't make it?" says Tomas. "Rourke," says Jiro. "He was the first." Tomas waits, to see whether there's going to be a list. Jiro turns the chart the right way up.`;
+    t += `\n\nSomebody writes his name on the board, before anybody has thought about where he's going to sleep.`;
+    t += `\n\nHe works out which one of you it is by who's standing still. ${jiro ? `"They tell me that you got Jiro first," says Tomas. "You did right. You can't steer by a turnip."\n\nThen he remembers something, and he stops smiling. "You'd` : `"You'd`} better go in and count the trays before you shake my hand," he says. "Then see how you feel about it."`;
+    return t;
+  },
+
+  // SUN-SECOND-TELLING-02: what comes out of the hole, in order.
+  act3_reckoning_cut: () => {
+    const f = state.flags;
+    let t = `It takes six hours to cut through, and it can't be put back afterward. Everybody has been told that. The buckled piece comes away, and lies on the deck, ticking. ${isAlive("elias")
+      ? f.elias_power === "limited"
+        ? `Elias waited until you'd said the word, and then he picked up the torch, and he hasn't put it down since.`
+        : `Elias did all of it. Two people offered him a rest, and he told each of them that he was nearly there.`
+      : `You did it an hour each. Nobody talked.`}
+
+The air that comes out has been breathed too often. Then a roll of paper comes out, end first, and you take it, because it's being held out to you. Then there's another one. It's star charts, nineteen days of them, with a position every four hours, worked out by hand. The corrections go up the margins in smaller and smaller writing. There wasn't anybody that he could send them to.
+
+After the last roll there's a man. Jiro looks at the edge of the hole, and runs his thumb along it. "It is a straight cut," he says. He sounds as if he'd been worrying about it.`;
+    // SUN-SECOND-RUN-01: he comes back to the crew this run still has
+    if (f.crisis === "vent" && !isAlive("amara") && !isAlive("sela")) t += ` Then he counts the people who've come to meet him. You can see him do it. He does it a second time, and after that he looks at the floor.`;
+    else if (isAlive("sela")) t += ` Sela is standing nearest. She doesn't say anything. She holds up ten fingers, and then nine. He nods.`;
+    if (f.burn_unverified) t += `\n\n"May I see the burn?" he says, before anybody has given him any water. Somebody finds him the log. He reads all of it, and hands it back, and doesn't tell you what he thought.`;
+    if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas has come down as well, and he's standing a long way back. "There was Rourke," he says, when Jiro sees him. He doesn't say any more than that. Jiro shuts his eyes. When he opens them, Tomas is already walking away.`;
+    else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nSomebody went to tell Tomas, and he hasn't come. Everybody has left a space where he'd be standing.`;
+    return t + `\n\nHis name goes up on the board. He checks the spelling.
+
+"I can tell you where we are," says Jiro. "I can tell you to within the length of this corridor. I think that you should sit down first."`;
+  },
+
+  // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.
+  act3_vault_face: () => {
+    let t = `The door to the vault is open by the width of a hand. It's the third watch, and nobody is on the roster for the vault, and there's a light on. ${{
+      living: `You look at the gauges first. Some of them are lower than they used to be. You know who lowered them.`,
+      future: `You look at the gauges first. They're all where they were on the day that you gave the order.`
+    }[state.flags.vault_sacrifice] || `It's very cold, and it doesn't smell of anything.`}`;
+    if (isAlive("sela")) return t + `
+
+Somebody is talking in there. You stop to listen, because it's only one side of a conversation.
+
+"E-6103," says the voice. "Female. Both donors deceased. Jakarta arcology. Name, Noor." Then there's a gap, about as long as it would take somebody to answer.
+
+It's Sela. She has a blanket round her, and the manifest terminal on her knees. "You may come in," she says. "I have got to the end of her."
+
+She makes a small mark next to the line.
+
+"I do one each day," she says. "There are one hundred forty thousand and six. I have done the division, and I am going to be very late. Most of them do not have a name. The form says that it may be left blank. Her parents did not leave it blank. They never met her, and I will not meet her, and now there are two of us who know what she is called."`;
+    if (isAlive("elias")) return t + `
+
+Somebody is talking in there. It sounds like a list.
+
+"E-6103," says the voice. "That one's got a name. Noor. Jakarta. Both parents dead." It clears its throat. "Present," it says.
+
+It's Elias. He's standing up very straight in front of the manifest terminal with his hands behind his back. When he sees you, he goes dark red.
+
+"It's a roll call," he says. "You can't have people aboard and not call the roll. I do one a shift. I've done twenty-seven. I went on ahead for her, because she'd got a name." He looks down the racks. "It's a hundred and forty thousand and six. I know what that comes to. Somebody has to have started."`;
+    return t + `
+
+There isn't anybody in there. The manifest terminal is on, and it's open at the first page. You sit down to turn it off, and you read it instead.
+
+There are one hundred forty thousand and six lines. There's a number, and a sex, and where the donors were from. Then there's a box for a name, and the box is empty. The next one is empty too, and you get used to it. Then you come to E-6103, female, both donors deceased, Jakarta arcology, and somebody has filled in the box. It says NOOR.
+
+You say it, to find out what it sounds like in here. Your breath hangs in the air for a while afterward.`;
+  },
+
+  // SUN-SECOND-TELLING-02: the same offer, on a form.
+  vess_offer: () => {
+    const f = state.flags;
+    const list = keys => { const n = keys.map(k => crew[k].first || k); return n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")}, and ${n.at(-1)}`; };
+    let t = `Vess has filled in a form. She holds it out to you in the observation blister, at the full length of her arm, and looks out of the window while you read it. REQUEST, it says, and after that, in block capitals, ONE (1) ATTEMPT. There are three lines under REASON. All three have been crossed out.
+
+She has got out of the suit, and into a clean underlayer, and her hair is still wet.${{
+      relieved: ` "I'd three hours with nothing to do," she tells the window. "So there were drafts."`,
+      stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`
+    }[f.dawn_end] || ``}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
+
+"I could've just said it," says Vess. "I practiced. It came out like a docking request." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
+    else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
+    const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
+    if (lost.length) t += `\n\n"And I saw who isn't here. ${list(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
+    const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
+    t += warm.length
+      ? `\n\n"I know about ${list(warm)}," she says. "I could pick that channel up from outside the ship. You ought to have it looked at. I'm not asking you to hang up on anybody. I'm asking whether there's another line."`
+      : `\n\n"I talked for eleven months, and then somebody answered," she says. "It might only be that. I want you to know that it might only be that. I've checked, and I don't think it is."`;
+    return t + `\n\nShe goes to put her hands in her pockets, and finds that she hasn't got any. She waits.`;
+  },
+
+  // SUN-SECOND-TELLING-02: she takes her own blood. The two ways out, and the ten, are the same.
+  act3_lethal_lena_clock: () => {
+    const f = state.flags;
+    let t = state.promises.lena === "kept" || state.promises.lena === "broken" ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``;
+    t += `Lena is taking somebody's blood. She's doing it one-handed, with the strap in her teeth. You're all the way into the treatment bay before you see that it's her own arm.
+
+She feeds the sample in, and an alarm goes off. She reaches up and stops it without looking.
+
+"That'll be me," she says. ${leftBehind("jiro") ? `"I set that limit. I set it high, so that it'd be a surprise."` : `"I set that limit when I did Jiro's. I thought that I'd better have one too."`} She writes her own name on the triage slate, and after it she writes RED. Then she has to hold on to the bench.`;
+    if (f.lena_authority === true) t += `\n\nShe signs for it herself. On the first day you said that you'd never ask her to explain one. She looks as if she'd be glad if you didn't start now.`;
+    else if (f.lena_authority === false) t += `\n\nShe turns the slate round and gives you the stylus. "Every major intervention," says Lena. "It's your rule. Sign there, please, and don't read it out."`;
+    if (f.lena_regen) t += `\n\n"The last regenerative bought me months," she says. "These were the months. There isn't another one."`;
+    if (state.romance.lena) t += `\n\nShe says the next part to the slate. "If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}. I'd know. Then I'd have to be grateful."`;
+    t += `
+
+She tells you the rest the way she'd tell anybody's family. There are enough sterile packs left, and enough stabilizer, to build a sealed trauma circuit. It wouldn't cure her. It would keep her on her feet. Or there's the power line to the vault cradles, which is clean enough to do it without the packs. The vault's viability would drop by ten while you borrowed it.
+
+"Or neither," says Lena. "Then I finish the watch, and that's what I finish. It's a perfectly good watch."`;
+    return t + livesClockLine() + livesBloodLine(); // SUN-CREW-LIVES-01 and 05
+  },
+
+  // SUN-SECOND-TELLING-02: found by the paint, where the first telling has the speaker wake you.
+  names_up: () => {
+    const f = state.flags;
+    let t = `There's a drip of yellow paint on the deck outside your door. It's still wet. There's another one farther along. You follow them in your socks.
+
+You go past a yellow circle on the wall, and another one, and another. You stop counting at sixty. The speakers over your head are all talking, very low. "Grew tomatoes in a boot," says Vess's voice. "Cheated at cards. Cried at every launch and said it was dust."\n\n`;
+    if (f.dawn_end) t += `You know this list. When you heard it before, you had your hand on a cold lever, and there were only two of you.\n\n`;
+    t += `You catch up with them beyond the bend in the spine. Vess has the handset, on a very long wire. Sela is on her knees with the brush. Neither of them stops.
+
+"I had thought that it would be a small thing," says Sela. "I did not ask how many people there had been."
+
+"I told her how many," says Vess.
+
+"She told me. I had not understood that it would be one at a time."
+
+There's a requisition taped to the wall, for one handset, some power from the relay, and all the yellow. There's room on it for one signature, and there are two. Under PURPOSE it says CREW.
+
+"I've only ever done it alone," says Vess. "I thought it'd go quicker with help. It's going a lot slower." She puts her hand over the handset. "I don't mind."`;
+    if (state.romance.sela && state.romance.vess) t += `\n\n"We have also discussed you," says Sela. "It took most of a deck."\n\n"There was a diagram," says Vess.`;
+    return t + (["measured", "carried", "waited"].includes(f.dawn_door)
+      ? `\n\nThen there's only one to go. Vess takes her hand away. "My mother," says every speaker on the ship. "Stand up straight." Sela gets up off her knees to paint that one, and puts it at eye level.`
+      : `\n\nThen there's only one to go. Vess takes her hand away. "My mother," says every speaker on the ship, and after that they only hum. Sela doesn't turn round. She wets the brush again, and holds it, and gives her as long as it takes.`);
+  },
+
   // SUN-SECOND-TELLING-02: Tomas hands over the list, where the first telling has him say it to the ceiling.
   act2_tether_manifest: () => {
     const f = state.flags, lena = isAlive("lena");

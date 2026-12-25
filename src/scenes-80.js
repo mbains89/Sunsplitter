@@ -419,6 +419,7 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
     image: "images/sela_ritual.jpg",
     onEnter: () => { if (!livesCast("names_up")) return "lives_back"; },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.names_up(); // SUN-SECOND-TELLING-02
       const f = state.flags;
       let t = `The all-ship speaker wakes you. It is Vess, reading a list.
 

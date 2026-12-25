@@ -16,6 +16,7 @@ act3_lethal_lena_clock: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The watch continues.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_clock(); // SUN-SECOND-TELLING-02
 
     // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
     const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
