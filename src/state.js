@@ -28,6 +28,8 @@ const VERSION = "0.36";
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
 //   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
+//   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
+//   that have no route, one of LAST_NIGHTS), read by the ending. form ("read" | "aloud"): the form was read at final_choice.
 // L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
 //   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
 //   circle_evening ("yellow" | "sleep" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").

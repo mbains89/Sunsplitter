@@ -463,6 +463,7 @@ function validImportedSnapshot(data) {
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
     circle_evening: ["yellow", "sleep", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
+    form: ["read", "aloud"], last_night: ["lit", "galley", "unlit", "bed", "sit", "hour", "heater", "radio", "songs", "near", "middle", "both", "ask", "work", "go", "again", "ruled", "ink"], // SUN-ENDINGS-EARNED-01
     // SUN-CARD-NIGHT-01 (L-064)
     cards_vs: LIVING_CREW_KEYS.flatMap(who => [`${who}_real`, `${who}_bluff`]), cards_tell: LIVING_CREW_KEYS.flatMap(who => [`${who}_real`, `${who}_bluff`]),
     cards_one: LIVING_CREW_KEYS.flatMap(who => [`${who}_won`, `${who}_lost`, `${who}_fold`]), cards_two: LIVING_CREW_KEYS.flatMap(who => [`${who}_won`, `${who}_lost`, `${who}_fold`]),

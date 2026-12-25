@@ -41,14 +41,14 @@ const SOUND_SCENE_BEDS = {
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
     sunlamp_empty sunlamp_late rounds rounds_alone plate plate_late bearing bearing_late bearing_left
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
-    turn_cost roll_two roll_three tooth_one place_back breath_bled custody_shares status
+    turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath before_late`,
   bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_summary final_choice ending_check
     intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro pair_grudge_settle pair_burn_archive
-    pair_fix_track landfall_window landfall_night circle_log jiro_gap
+    pair_fix_track landfall_window landfall_night circle_log last_call last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
     left_fact file_second file_drawer half_after plate_left request request_left turn_pass`,

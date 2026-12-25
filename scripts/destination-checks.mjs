@@ -15,6 +15,8 @@ import { createHash } from "node:crypto";
 // a person (ending text of all 162 outcome rows); state, choices, images, titles and What Remains unchanged.
 // SUN-ENDING-SHAPE-01: the five oldest endings and the last-order line are rewritten (ending text only; state, titles and What Remains of all 162 rows unchanged).
 // SUN-NEW-PLAYER-01: final_choice says whether setting the course can end on the ground, and why (one paragraph more in all 480 rows; nothing else moved, outcomes unchanged).
+// SUN-ENDINGS-EARNED-01: an order that ends in one of the five endings with no route meets one last scene first, and every ending
+// is told anew (ending text, flags.last_night and the crisis line of the outcome rows; titles, resources and What Remains unchanged).
 const BASELINE_MATRIX = "6a1821c80a935fd3133dc82c5ebf8eb6a5e5e6da66b50b11d48313cd5d107bc8";
 const BASELINE_OUTCOMES = "28f0d96c5ee4e4879df4c29205e52ee8bc9f691dbc563df8894ffc17d48cabde";
 const planets = ["unset", "deferred", "committed"];
@@ -26,7 +28,7 @@ export const destinationFixtures = planets.flatMap(planet => navs.flatMap(nav =>
 
 function exerciseDestination(fixtures, mode) {
   const errors = [], rows = [];
-  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count" };
+  const ROUTE_ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_call" };
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
   const html = () => document.getElementById("story").innerHTML.replace(/<p class="choice-reply">[^]*?<[/]p>/g, ""); // a reply opens a screen once and is never saved (L-057)
@@ -82,7 +84,7 @@ function exerciseDestination(fixtures, mode) {
       open_wound: "Deck 4 has already opened once along the underfunded seam." };
     const memoryLine = memoryLines[state.flags.ship_memory] || "Structural memory is quiet for once.";
     expect(html().includes(memoryLine) === (state.flags.patch !== "aborted"), "memory preamble lost the Deck 4 state");
-    const hold = choices.find(c => c.flag.final === "hold");
+    const hold = choices.find(c => c.flag && c.flag.final === "hold");
     const oldLabels = {
       jiro: "Hold course for the rogue planet. We finish what we started.",
       mira: "Hold course — Mira can keep the drive honest.",
@@ -96,7 +98,7 @@ function exerciseDestination(fixtures, mode) {
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
     else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
-    const comfort = choices.find(c => c.flag.final === "comfort");
+    const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
     if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
       expect(comfort.text === (committed ? "Abandon the destination." : "Leave the destination unset.") +
         " Spend the remaining fuel on speed and comfort.", "comfort label invents an existing destination");
@@ -140,19 +142,21 @@ function exerciseDestination(fixtures, mode) {
       } else if (mode === "matrix") {
         state.scene = "final_choice"; const before = snapshot(); display("final_choice");
         // SUN-TURN-BACK-01 (L-066): the turn order is left out of the rows, so they still prove that nothing else moved.
-        const turnAt = scenes.final_choice.choices.findIndex(c => c.flag.final === "turn");
+        // SUN-ENDINGS-EARNED-01: so is the form, the last choice, which is no order.
+        const list = scenes.final_choice.choices, turnAt = list.findIndex(c => c.flag && c.flag.final === "turn"), formAt = list.findIndex(c => c.next === "reckon_summary");
+        expect(formAt === list.length - 1 && !list[formAt].flag && !list[formAt].effects, "the form is not a free look, after the orders");
         expect(turnAt > 0 && scenes.final_choice.choices[turnAt].next === "turn_count", "final orders lost the turn for Earth");
-        const choices = scenes.final_choice.choices.filter((c, i) => i !== turnAt).map(c =>
+        const choices = list.filter((c, i) => i !== turnAt && i !== formAt).map(c =>
           ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c).map(c =>
           ROUTE_ENTRY[c.flag.final] === c.next ? { ...c, next: "ending_check" } : c);
-        rows.push([f, before, html(), choices, gameplayChoiceButtons().filter((b, i) => i !== turnAt).map(b => b.disabled),
+        rows.push([f, before, html(), choices, gameplayChoiceButtons().filter((b, i) => i !== turnAt && i !== formAt).map(b => b.disabled),
           resolveSceneImage("final_choice", scenes.final_choice)]);
         expect(snapshot() === before, "render wrote state");
         checkLabels();
       } else if (mode === "outcome") {
         display("final_choice");
         const originalPlanet = state.flags.planet;
-        const choice = scenes.final_choice.choices.find(c => c.flag.final === f.pick);
+        const choice = scenes.final_choice.choices.find(c => c.flag && c.flag.final === f.pick);
         expect(choice, "missing existing final action");
         click(choice.text);
         if (state.scene === "patch_fails") {
@@ -166,6 +170,7 @@ function exerciseDestination(fixtures, mode) {
             click("Keep them alive one day at a time.");
           }
         }
+        if (/^last_/.test(state.scene)) click(scenes[state.scene].choices[0].text); // SUN-ENDINGS-EARNED-01
         expect(state.scene === "ending_check" && state.flags.planet === originalPlanet,
           "destination outcome changed early commitment");
         rows.push([f, snapshot(), document.getElementById("ending-title").textContent,
@@ -176,7 +181,7 @@ function exerciseDestination(fixtures, mode) {
         state.flags.vess_intimate = true; state.flags.pregnancy_risk = "unknown";
         state.promises.sela = "made"; state.memories = ["Preserve destination and private history."];
         if (f.aborted) {
-          display("final_choice"); click(scenes.final_choice.choices.find(c => c.flag.final === "hold").text);
+          display("final_choice"); click(scenes.final_choice.choices.find(c => c.flag && c.flag.final === "hold").text);
           expect(state.scene === "patch_fails", "save fixture missed patch");
           click("Abort the hard burn."); expect(state.scene === "final_choice", "save fixture missed return");
         } else display("final_choice");

@@ -168,7 +168,7 @@ function sourceErrors() {
   if (!engineSource.includes('setManagedImageSource(img, "images/onboarding_background.jpg")')) {
     errors.push("intro cinematic bookend plate drifted");
   }
-  if (!engineSource.includes('art = "images/ending_landfall.jpg"')) {
+  if (!engineSource.includes('"Landfall": () => ["images/ending_landfall.jpg"')) {
     errors.push("Landfall ending art selection drifted");
   }
   for (const plate of FACE_REVEAL) {

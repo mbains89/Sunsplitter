@@ -1,7 +1,8 @@
 // SUN-ENDING-SHAPE-01: an ending is a few paragraphs, and not a list of everything the run did.
 //   1. endingLaterText keeps every line whole and in full, puts the ones about one person side by side, and puts the
 //      ones about nobody last;
-//   2. over played runs, nothing that a feature says about the ending is lost, and the ending stays short in paragraphs;
+//   2. over played runs, nothing that a feature says about the ending is lost (SUN-ENDINGS-EARNED-01: it is in the ending, or
+//      under "About the ship" on What Remains, and never in both), and the ending stays short in paragraphs;
 //      What the ending comes to stands after all of that, just before the person who closes it;
 //   3. the five endings that were rewritten name nobody who is dead, and read differently for each last order.
 import assert from "node:assert/strict";
@@ -26,7 +27,7 @@ assert.ok(paragraphs.length < 6, `${paragraphs.length} paragraphs for eight line
 assert.equal(run(`return endingLaterText([]);`), "");
 
 const FEATURES = ["beforeEndingLine", "tugEndingLine", "livesEndingLine", "fileEndingLine", "leftSignLine", "dawnEndingLine", "courseEndingLine", "stopsEndingLine", "earlyEventsEndingLine",
-  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "asideEndingLine", "bookEndingLine"];
+  "ringEndingLine", "troubleEndingLine", "morePlacesEndingLine", "fartherPlacesEndingLine", "matterEndingLine", "radioEndingLine", "secretEndingLine", "asideEndingLine", "bookEndingLine", "beforeEndingLine"];
 const played = { lost: [], sizes: [], titles: {} };
 for (let from = 1; from <= 60; from += 10) {
   const part = run(`
@@ -42,12 +43,13 @@ for (let from = 1; from <= 60; from += 10) {
         buttons[Math.floor(rnd() * buttons.length)].onclick();
       }
       const title = document.getElementById("ending-title").textContent, text = document.getElementById("ending-text").textContent;
+      showWhatRemains(); const aboard = document.getElementById("what-remains-ship").textContent;
       if (!title) { r.lost.push(seed + " never ended"); continue; }
       r.titles[title] = 1; r.sizes.push(text.split("\\n\\n").length);
       if (title !== "The Yellow Circle" && !text.endsWith([endingLastWords(title), endingClosing(title)].filter(Boolean).join("\\n\\n"))) r.lost.push(seed + " " + title + " does not end on its last words");
       if (title === "The Quiet Ship") continue; // it takes none of them, and never did
       for (const [name, make] of Object.entries({ ${FEATURES.join(", ")} })) {
-        for (const line of String(make(title) || "").split("\\n\\n")) if (line.trim() && !text.includes(line.trim())) r.lost.push(seed + " " + title + " " + name + ": " + line);
+        for (const line of String(make(title) || "").split("\\n\\n")) if (line.trim() && text.includes(line.trim()) === aboard.includes(line.trim())) r.lost.push(seed + " " + title + " " + name + ": " + line);
       }
     }
     return r;`);
@@ -56,7 +58,7 @@ for (let from = 1; from <= 60; from += 10) {
 assert.deepEqual(played.lost, []);
 assert.equal(played.sizes.length, 60);
 const middle = [...played.sizes].sort((a, b) => a - b)[30];
-assert.ok(middle <= 18 && Math.max(...played.sizes) <= 24, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
+assert.ok(middle <= 16 && Math.max(...played.sizes) <= 22, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
 assert.ok(Object.keys(played.titles).length >= 4, `only ${Object.keys(played.titles)}`);
 
 const told = run(`

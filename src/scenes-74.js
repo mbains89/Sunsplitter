@@ -5,7 +5,7 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: turn_count, turn_over, turn_watch, turn_watch_hour, turn_light
 // SPINE: the "turn" order in final_choice goes to turn_count. A run that would not end in The Way Back is
-//   redirected on entry to ending_check, before anything renders, and gets the ending it would have had.
+//   redirected on entry to last_call (src/scenes-115.js), before anything renders, and gets the ending it would have had.
 // SUN-LONG-FALL-01: turn_over goes on to turn_cost in src/scenes-79.js, and turn_watch and its hour to turn_who there.
 // PRECONDITIONS: wayBackAhead() in src/engine-endings.js, the ending's own gate. No order here can leave it: hull is
 //   spent only where the order needs 24, and no order writes survivors, embryos or a cohesion loss.
@@ -82,7 +82,7 @@ registerScenes({
   // IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
   turn_count: {
     image: "images/observation_reckon_3.jpg",
-    onEnter: () => { if (!wayBackAhead()) return "ending_check"; },
+    onEnter: () => { if (!wayBackAhead()) return "last_call"; },
     text: () => {
       let t = `You say it on the open channel, so that nobody has to hear it from somebody else. We're turning around. We're going back to Earth.
 

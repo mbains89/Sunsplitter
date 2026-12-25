@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-27.js
-// 0.28.1c size hygiene. Pure mechanical. late: reckon_summary
+// 0.28.1c size hygiene. Pure mechanical. late: reckon_summary, the form. SUN-ENDINGS-EARNED-01: opened from final_choice.
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
@@ -71,7 +71,13 @@ registerScenes({
       return t;
     },
     get choices() {
-      // Route into the matching reckon_* beat by flag, then sun_payoff
+      // SUN-ENDINGS-EARNED-01: read from final_choice, by choice, and it goes back there. A save parked here from before
+      // that has not met the reckon_* beat yet, so it goes on by the old way.
+      if (state.flags.sun_doctrine) return [
+        { text: "Put it back on the desk, and give the last order.", next: "final_choice", flag: { form: "read" } },
+        { text: "Read it once more from the top, out loud.", next: "final_choice", flag: { form: "aloud" },
+          reply: [`You read it out from the top, slowly, the dead included. Somebody who was going past the hatch stops, and hears you to the end of it, and goes on.`] }
+      ];
       const r = state.flags.reckon;
       const next =
         r === "public" ? "reckon_public" :

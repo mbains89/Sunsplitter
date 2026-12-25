@@ -183,7 +183,7 @@
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first",
-      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log",
+      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "last_night",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",

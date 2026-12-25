@@ -102,7 +102,7 @@ assert.deepEqual(hours, [true, false, false, false]);
 
 // 5.
 const ends = run(names => {
-  const N = globalThis.__nr, foot = (flags, title, dead = []) => { N.start({ flags, dead }); return buildEndingFooter([], title, null, "living"); };
+  const N = globalThis.__nr, foot = (flags, title, dead = []) => { N.start({ flags, dead }); return (buildEndingFooter([], title, null, "living") + endingLeftAboard(title)); };
   const all = { radio: "voices", radio_voices: "8" }, titles = ["Landfall", "Still Burning", "Fracture", "The Living Ship"];
   const out = { quoted: [], graded: [] };
   for (const radio of ["ship", "voices", "blank", "private"]) for (const title of titles) for (const dead of [[], ["mira"], ["mira", "tomas"], ["vess"]]) {

@@ -6,7 +6,7 @@
 // SCENE_IDS: circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
 // SPINE: "comfort" and "endure" in final_choice go to circle_count; a hold order reaches it through
 //   landfall_window. A run that would not end in The Yellow Circle is redirected on entry to
-//   ending_check, before anything renders, so every other ending is reached exactly as before.
+//   last_call (src/scenes-115.js), before anything renders.
 // PRECONDITIONS: canYellowCircle() in src/engine.js, the ending's own gate. No order here can leave
 //   it: cohesion only rises, and no order writes survivors, leans, marks, affinity or sela_attention.
 // STATE WRITES: flags circle_rule (walls | label | none), circle_hand (paint | lamp | names),
@@ -71,7 +71,7 @@ registerScenes({
   // IMAGE: REUSE images/quiet_sela.jpg (Sela beside a painted circle; she is living and in the scene)
   circle_count: {
     image: "images/quiet_sela.jpg",
-    onEnter: () => { if (!canYellowCircle()) return "ending_check"; },
+    onEnter: () => { if (!canYellowCircle()) return "last_call"; },
     text: () => {
       const f = state.flags;
       let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping. It's where the ship is pointed. It isn't what anybody talks about.\n\n`

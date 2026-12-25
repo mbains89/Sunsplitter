@@ -95,7 +95,7 @@ function runJoinFixtures(fixtures, mode) {
         const before = snapshot(), raw = scenes.faction_split.text;
         expect(state.scene === "faction_split", "fixture redirected");
         // SUN-REPLY-BEATS-ACT3: L-057 replies are presentation, not descriptor; the predecessor fingerprint excludes them.
-        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => choice),
+        rows.push([f, raw.replace(/\s/g, ""), scenes.faction_split.choices.map(({ reply, ...choice }) => ({ ...choice, next: "reckon_summary" })), // SUN-ENDINGS-EARNED-01: each goes to its own answer now; read as the old value, so nothing else has moved
           resolveSceneImage("faction_split", scenes.faction_split), before]);
         expect(snapshot() === before, "render wrote state");
         expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
@@ -104,12 +104,12 @@ function runJoinFixtures(fixtures, mode) {
         state.integrity = state.cohesion = state.supplies = state.embryos = 60;
         display("faction_split");
         const original = [
-          { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
-          { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
-          { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_summary", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
-          { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
-          { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
-          { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
+          { text: "Call them together and force the fracture into the open.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
+          { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
+          { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_public", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
+          { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_public", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" } },
+          { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_memory", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
+          { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
         expect(JSON.stringify(scenes.faction_split.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(original), "choice descriptor changed");
         const choice = original[f.pick], expected = JSON.parse(snapshot());
