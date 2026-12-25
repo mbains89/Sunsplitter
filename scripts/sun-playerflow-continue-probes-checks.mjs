@@ -63,15 +63,19 @@ function reload(writer) {
 }
 
 const endings = new Set();
-// SUN-CREW-FRICTION-01: random/37001 stopped reaching a death aftermath once the pair scenes joined the
-// hub (its random stream shifted); random/37006 walks the Lena–Tomas pair, reached act3_lethal_tomas_end and ended in Fracture.
-// SUN-OUTSIDE-SHIFT-01: one more hub offer shifted it again; random/37005 reaches act3_lethal_lena_end and ends in Fracture.
-// SUN-CREW-SECRET-01: the draw in time_pass shifted it once more. 30 of the 40 random runs from 37001 reach a death aftermath; 37006 does, and ends in Fracture.
-// SUN-EVENT-ORDER-01: the drawn order of events shifted it again; random/37010 reaches act3_lethal_lena_end and ends in Fracture.
-// SUN-CREW-LIVES-01: the crew's own moments shifted it again. 27 of the 42 random runs from 37001 reach a death aftermath; 37012 ends in The Way Back and 37006 in Fracture.
+// Every new scene shifts the random player's stream, and this list was repinned by hand each time. SUN-WEAK-SCENES-01: the two
+// random routes are looked for, from seed 37001 up. They are the first two that reach a death aftermath and end in ways that
+// no route before them did. About two random runs in three reach one, so forty is plenty.
 // SUN-LEFT-BEHIND-01: the pragmatic player now refuses a rescue, so its second seed gave way to a second random one.
-for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic", 37001], ["random", 37012], ["random", 37006]]) {
-  const route = simulateRun(root, { policy, seed });
+const deathAftermath = /^act3_lethal_(lena|tomas|elias|mira)_end$/;
+const routes = ["living", "future", "pragmatic"].map(policy => simulateRun(root, { policy, seed: 37001 }));
+for (let seed = 37001; seed < 37041 && routes.length < 5; seed++) {
+  const route = simulateRun(root, { policy: "random", seed });
+  if (route.completed && route.choices.some(c => deathAftermath.test(c.scene)) && !routes.some(r => r.ending.title === route.ending.title)) routes.push(route);
+}
+assert.equal(routes.length, 5, "two random routes that reach a death aftermath");
+for (const route of routes) {
+  const { policy, seed } = route;
   assert.equal(route.completed, true, `${policy}/${seed} must complete`);
   const writer = loadGame(root, { includeValidator: false });
   // Lane simulate.mjs seeds the runtime event stream; replay must use the same stream.
@@ -81,7 +85,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   let deathBeats = 0;
   for (const [step, choice] of route.choices.entries()) {
     const before = snapshot(writer);
-    const deathBeat = /^act3_lethal_(lena|tomas|elias|mira)_end$/.test(before.saved.scene);
+    const deathBeat = deathAftermath.test(before.saved.scene);
     if (deathBeat) {
       deathBeats++;
       if (!guardsOnly) check(`FEATURE ${policy}/${seed} step=${step} ${before.saved.scene}`, () => {
