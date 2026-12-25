@@ -157,7 +157,8 @@ The other isn't a light. It is a line in the attitude log. Something is nudging 
   course_open: {
     onEnter: () => { if (!courseReach().length) return courseNext(); },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.course_open(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("course_open"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
+      if (told) return told;
       const reach = courseReach(), second = state.flags.course_leg === "second";
       if (reach.length === 1) {
         return `The tender's fuel is sitting in the small tanks, and it is good for exactly one more stop.

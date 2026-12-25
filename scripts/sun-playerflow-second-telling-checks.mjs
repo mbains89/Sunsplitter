@@ -5,7 +5,8 @@
 //   2. the two tellings of a scene share no sentence, except the lines that quote a promise;
 //   3. neither telling names anybody dead whom the other leaves out, and the dead never speak in either;
 //   4. every figure that a choice depends on is in both;
-//   5. every order that changes the first telling changes the second.
+//   5. every order that changes the first telling changes the second;
+//   6. the scenes with a third telling (every third run) hold to the same, against both of the others.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,16 +28,18 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
     if (id !== "wake") kill("rourke", "test");
     state.flags.course_marks = "tender-relay-lighter-barge";
-    set && set(); state.flags.telling = telling;
+    set && set(); state.flags.telling = telling === "third" ? "b" : telling; if (telling === "third") state.flags.round = "3";
     const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text;
   };
-  const r = { ids, plain: {}, dead: [], orders: [], runs: [], lamp: [], kept: null, back: null };
+  const thirds = Object.keys(TOLD_THIRD);
+  const r = { ids, thirds: {}, plain: {}, dead: [], orders: [], runs: [], lamp: [], kept: null, back: null };
   for (const id of ids) {
     r.plain[id] = [read(id, "a"), read(id, "b")];
+    const has = thirds.includes(id); if (has) r.thirds[id] = read(id, "third");
     for (const who of WHO) {
       if (["tomas", "jiro", "vess"].includes(who) && !(ABOARD[id] || []).includes(who)) continue;
       const [a, b] = ["a", "b"].map(t => read(id, t, () => kill(who, "test")));
-      r.dead.push([id, who, a, b]);
+      r.dead.push([id, who, a, b]); if (has) r.dead.push([id, who, a, read(id, "third", () => kill(who, "test"))]);
     }
     // One order at a time: does it change the words?
     for (const [flag, values] of Object.entries({ rourke: ["stayed", "stopped", "tried"], elias_power: ["high", "limited"], lena_authority: [true, false], vault_priority: ["living", "future"],
@@ -49,6 +52,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const v of values) {
         const [a, b] = ["a", "b"].map(t => read(id, t, () => { state.flags[flag] = v; }) !== read(id, t));
         if (a !== b) r.orders.push([id, flag + "=" + v, a, b]);
+        if (has && a !== (read(id, "third", () => { state.flags[flag] = v; }) !== read(id, "third"))) r.orders.push([id, flag + "=" + v + ", third telling", a, !a]);
       }
     }
   }
@@ -82,6 +86,14 @@ for (const [id, [a, b]] of Object.entries(out.plain)) {
   const first = new Set(sentences(id === "final_choice" ? sentences(out.figures).reduce((text, said) => text.replace(said, ""), a) : a));
   assert.deepEqual(sentences(b).filter(s => first.has(s) && s !== "Then the alarm sounds."), [], `${id}: the two tellings share a sentence`);
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
+}
+
+assert.deepEqual(Object.keys(out.thirds).sort(), ["aftermath", "course_open", "status"]);
+for (const [id, third] of Object.entries(out.thirds)) {
+  const others = new Set(out.plain[id].flatMap(sentences));
+  assert.deepEqual(sentences(third).filter(s => others.has(s)), [], `${id}: the third telling shares a sentence`);
+  assert.ok(!/undefined|null|\[object|NaN/.test(third), `${id}: ${third}`);
+  out.plain[id].push(third); // the figures below
 }
 
 for (const [how, a, b] of out.lamp) {

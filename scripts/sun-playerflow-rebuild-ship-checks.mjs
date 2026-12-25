@@ -62,9 +62,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   if (state.scene !== "arc_fork" || roomsPlanHtml() || roomsEndingLine("Still Burning") || roomsFinalLine() || whatRemainsRoomsFact() || roomsEvenings().length || roomsSupperChoices().length || drawnOrder.length > 3) say("an older save", "grows rooms");
 
   // 2. Every way through the three repairs: a room or nothing each time, in both tellings, rich and poor.
-  for (const telling of ["a", "b"]) for (const numbers of [{}, { integrity: 1, supplies: 0, cohesion: 0 }]) for (let way = 0; way < 6 * 5 * 4; way++) {
+  for (const telling of ["a", "b", "3"]) for (const numbers of [{}, { integrity: 1, supplies: 0, cohesion: 0 }]) for (let way = 0; way < 6 * 5 * 4; way++) {
     const at = telling + " way " + way + (numbers.supplies === 0 ? " with nothing" : ""), picks = [way % 6, Math.floor(way / 6) % 5, Math.floor(way / 30) % 4];
-    start({ numbers, flags: { telling, course: "annex", course_marks: "relay-tender-barge-sail" } }); show("arc_fork", "vault_voice");
+    start({ numbers, flags: { ...(telling === "3" ? { round: "3" } : { telling }), course: "annex", course_marks: "relay-tender-barge-sail" } }); show("arc_fork", "vault_voice");
     for (let stop = 0; stop < 3; stop++) {
       if (stop === 2) { if (state.scene !== "vault_sacrifice") { say(at, "after two repairs, " + state.scene); break; }
         for (const w of ["tomas"]) state.recovered[w] = true; state.flags.course_leg = "first"; show("act3_reckoning_pattern", "course_open"); }
@@ -87,6 +87,19 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start({ flags: { act1_left: "none", crisis: "vent", rooms_stop: "1", rooms_fixed: "baths", rooms_last: "baths" } }); show("arc_fork", "room_baths"); if (state.scene !== "refuse_ring" || state.flags.lives_next !== "rooms_plan") say("refuse_ring", "is " + state.scene);
   for (const stop of [0, 1]) { start({ flags: { secret: "amara", ...(stop ? { rooms_stop: "1", rooms_fixed: "baths", rooms_last: "baths" } : {}) } }); show("arc_fork", "vault_voice");
     const c = list().find(x => x.next === "dark_circuit"); if (!c) { say("closet", "not offered"); continue; } pick(c); pick(list().at(-1)); if (state.scene !== "rooms_plan" || roomsStop() !== stop) say("closet", "came back to " + state.scene); if (list().some(x => x.next === "dark_circuit")) say("closet", "offered twice"); if (!/You come back to the drawing/.test(text()) || /It's finding out|There is a drawing of the ship|There's enough for one more/.test(text())) say("closet", "told all over again at " + stop); }
+
+  // SUN-THIRD-RUN-01: three rounds, told and offered in three different ways, whoever is left.
+  const sentences = t => t.split(/(?<=[.?!]"?)\\s+/).map(s => s.trim()).filter(s => s.length > 12);
+  for (const stop of [0, 1, 2]) for (const last of ["none", ...ROOM_KEYS]) for (const dead of [[], ["mira"], ["lena"], ["amara", "elias"], ["sela", "mira"]]) {
+    const at = "round, repair " + (stop + 1) + " after " + last + " without " + dead;
+    const told = ["1", "2", "3"].map(round => { start({ dead, aboard: stop === 2 ? LATE : [], flags: { round, rooms_draw: ROOM_KEYS.join("-"), rooms_frail: "surgery", ...(stop ? { rooms_stop: String(stop), rooms_last: last } : {}), ...(stop && last !== "none" ? { rooms_fixed: last } : {}), ...(stop === 2 && last !== "surgery" ? { rooms_gone: "surgery" } : {}) } });
+      const t = roomsPlanText(); names(at + " " + round, t); return [...sentences(t), ...roomsPlanChoices().filter(c => !/^dark|^secret/.test(c.next)).map(c => c.text.replace(/^The [a-z ]+\\. /, "").replace(" It won't keep.", ""))]; });
+    for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) { const both = told[a].filter(s => told[b].includes(s)); if (both.length) say(at, "said in two rounds: " + both[0]); }
+    if (!stop && last === "none") screens += 3;
+  }
+  const rounds = []; localStorage.clear(); resetRunState(); for (let i = 0; i < 4; i++) { beginFreshCampaign({ persist: true }); rounds.push(state.flags.round); }
+  if (rounds.join() !== "1,2,3,1") say("rounds", rounds.join());
+  delete state.flags.round; state.flags.telling = "b"; beginFreshCampaign({ persist: true }); if (state.flags.round !== "2") say("rounds", "after an older save, " + state.flags.round);
 
   // 3. The rooms.
   const CASTS = [[], ["lena"], ["elias"], ["mira"], ["amara"], ["sela"], ["amara", "sela"], ["lena", "elias", "mira", "amara", "sela"]];

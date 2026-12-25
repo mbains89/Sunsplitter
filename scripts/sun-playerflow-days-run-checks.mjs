@@ -21,7 +21,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random;
   const start = (seed, day) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, day })) wrong.push("did not start"); cancelCinematic(); };
   // Everything that was drawn: the flags of a new run, but for which telling it is, and then the secret.
-  const ship = () => { const flags = { ...state.flags }; delete flags.telling; drawSecret(); flags.secret = state.flags.secret; return JSON.stringify(flags, Object.keys(flags).sort()); };
+  const ship = () => { const flags = { ...state.flags }; delete flags.telling; delete flags.round; drawSecret(); flags.secret = state.flags.secret; return JSON.stringify(flags, Object.keys(flags).sort()); };
   const days = Array.from({ length: 30 }, (_, i) => runDay(new Date(2026, 11, 25 + i)));
 
   // A. and B.
