@@ -57,6 +57,27 @@ const COURSE_PLACES = {
     sight: `is small and black, and doesn't show anything at all, except that it is there`,
     order: "Burn for the small black one.", mark: "Small, black", name: "The door",
     note: () => ({ stores: "Stores brought off", shut: "Welded shut again", open: "Left open, lamp on", left: "Never opened" })[state.flags.knock]
+  },
+  // SUN-MORE-PLACES-02, src/scenes-95.js and 96
+  hive: {
+    sight: `is warm, and hums on every channel at once`,
+    order: "Burn for the one that hums.", mark: "Warm, humming", name: "The beehives",
+    note: () => ({ aboard: "They came home with you", honey: "One comb brought off", told: "You told them", passed: "You didn't go in" })[state.flags.hive]
+  },
+  diner: {
+    sight: `has a sign on it that is still lit, and that appears to be a cup of coffee`,
+    order: "Burn for the cup of coffee.", mark: "A lit sign, a cup", name: "The all-night diner",
+    note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the sign" : "")
+  },
+  probe: {
+    sight: `is very small, and very old, and is saying something, quite quietly`,
+    order: "Burn for the small old one.", mark: "Small, talking", name: "The old probe",
+    note: () => ({ company: "Answered every nine hours", names: "Your names are on it", battery: "Running on your battery", stripped: "Gone quiet", passed: "You didn't disturb it" })[state.flags.probe]
+  },
+  mirror: {
+    sight: `is as big as a field, and completely flat, and has nothing on it whatever`,
+    order: "Burn for the big flat one.", mark: "Big, flat, blank", name: "The mirror",
+    note: () => ({ lit: "You saw yourselves", hull: "Every mark drawn", home: "Turned toward home", cut: "Foil brought off" })[state.flags.mirror]
   }
 };
 
