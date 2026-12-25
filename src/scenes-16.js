@@ -455,8 +455,8 @@ registerScenes({
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't acknowledge. Hold course.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [
-      { text: "\"Nothing that we'll miss.\" Burn, and dock her properly.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "fine" } },
-      { text: "\"More than we've got. Come in anyway.\" Dock on dead systems, and accept a rough seal.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" } },
+      { text: "\"Nothing that we'll miss.\" Burn, and dock her properly.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "fine" }, reply: [`"Received," says the voice. "Nothing that you'll miss." There's a long gap. "That isn't what I got. Coming in."`, { who: "mira", text: `Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
+      { text: "\"More than we've got. Come in anyway.\" Dock on dead systems, and accept a rough seal.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" }, reply: [`There's nothing for eleven seconds. "Received," says the voice. "That's what I got as well. I'll bring my own cup."`, { who: "mira", text: `The seal takes on the third try. "Rough," says Mira, with her palm on the weld. "It isn't failing. I can live with rough. I'll check it at oh-four-hundred."` }] },
       { text: "Don't answer her. Hold course." }
     ]); }
   },

@@ -23,6 +23,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const said = (o1, scene = "spine_late") => { start(o1); smallAnswersText("aftermath", "x", false); const list = []; for (let i = 0; i < 6; i++) { smallAnswersText(scene, "One.\\n\\nTwo.", false); list.push(state.flags.said_now); } return list; };
   const kept = { said_rope: undefined, said_vess: "door", said_mass: "much" };
   o.fine = said({ flags: kept }).filter(Boolean); o.thin = said({ stats: { supplies: 4 }, flags: kept }).slice(0, 2); o.torn = said({ stats: { supplies: 4, integrity: 15 }, flags: kept }).slice(0, 4);
+  o.turns = said({ stats: { supplies: 4 }, flags: { ...kept, telling: "b" } })[0]; o.bare = said({ stats: { supplies: 0 }, flags: { ...kept, stores_end: "box" } }).slice(0, 2);
+  start({ flags: { telling: "a" } }); o.vess = scenes.vess_signal.choices.map(c => typeof [].concat(c.reply || [])[0]); o.quiet = [true, false].map(pregnancy_risk => { start({ flags: { pregnancy_risk } }); return buildQuietShipText([], "living", "endure").includes("in case there was one more of you"); });
+  o.trunks = ["", "boat"].map(before => { start({ recovered: ["jiro", "vess"], dead: ["tomas"], flags: { ...(before ? { before } : {}) } }); return [anyLeftBehind(), CRISIS_WAYS.before.due(), CRISIS_WAYS.left.breath.line().includes("Nobody has offered")]; });
   // 2
   o.bread = []; for (const telling of ["a", "b"]) for (const supplies of [60, 4]) for (const cohesion of [60, 95]) { start({ stats: { supplies, cohesion }, flags: { telling, rooms_fixed: "kitchen" } }); const t = read("faction_split"); o.bread.push([supplies, /One loaf|one loaf/.test(t), /baskets|nearly gone|turn the bread over/.test(t)]); }
   // 3
@@ -43,6 +46,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.ok(!out.fine.includes("shelves") && out.fine.length, "a full ship is not hungry");
 assert.equal(out.thin[0], "shelves"); assert.notEqual(out.thin[1], "supper", "the promises wait behind both lines");
 assert.deepEqual(out.torn.slice(0, 2).sort(), ["plates", "shelves"]);
+assert.equal(out.turns, "supper"); assert.deepEqual(out.bare, ["shelves", "supper"]);
+assert.deepEqual(out.vess, ["string", "string", "undefined"]); assert.deepEqual(out.quiet, [true, false]); assert.ok(out.trunks.every(([left, due, says]) => left && says === !due), JSON.stringify(out.trunks)); assert.ok(out.trunks.some(row => row[1]));
 for (const [supplies, loaf, plenty] of out.bread) assert.deepEqual([loaf, plenty], supplies === 4 ? [true, false] : [false, true], `bread at ${supplies}`);
 assert.deepEqual(out.child, { true: [true, true, false, true], false: [false, false, false, false], unknown: [true, false, false, false], undefined: [false, false, false, false] });
 assert.equal(out.noLena, false);

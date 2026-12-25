@@ -17,7 +17,7 @@
 // IMAGE: REUSE of people-free plates. Wanted: an alarm panel with its cover off and one green lamp.
 // ═════════════════════════════════════════════════════════════════
 
-const LONG_CALM = 6; // evenings taken in all, before a calm counts as long
+const LONG_CALM = 4; // evenings taken in all, before a calm counts as long
 function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !nearlyAlone() &&
   (state.scene !== "lives_back" || eveningOffers().length > 2); }
 // SUN-GOOD-NEWS-01: a crew that's very close has good_news there instead (src/scenes-108.js).

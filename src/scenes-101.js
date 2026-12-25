@@ -35,7 +35,7 @@ const CRISIS_WAYS = {
   baths: { due: () => ROOMS_CRISIS_WAY.due(), get breath() { return ROOMS_CRISIS_WAY.breath; }, get custody() { return ROOMS_CRISIS_WAY.custody; } },
   left: {
     due: () => anyLeftBehind(),
-    breath: { line: () => `Nobody has offered to go into the trunks. They are all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They would like to see who you mean to send for this.`,
+    breath: { line: () => `${CRISIS_WAYS.before.due() ? "" : "Nobody has offered to go into the trunks. "}They are all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They would like to see who you mean to send for this.`,
       choice: { text: "Go into the trunks yourself. Send nobody.", next: "breath_alone", effects: { integrity: -2, supplies: -3 }, lean: { living: 1 } } },
     custody: { line: () => `There is a suit laid out by the outer lock. It's yours. Nobody says who put it there. The ship has already seen what happens to people you leave outside.`,
       choice: { text: "Go outside and cut the junction yourself.", next: "custody_alone", effects: { integrity: -2, supplies: -1 }, lean: { living: 1 } } }
