@@ -785,6 +785,15 @@ Manraj saw a playable draft and chose "Yes, add all four". The Commander panel a
 - The two growers who were struck off are people that the Commander had met. They are never named. No new named crew.
 - The Commander still has no face, portrait, gender or name.
 
+### One evening at a time, 2026-12-25 (L-072)
+
+The game was played through as five new players. Four questions went to Manraj with a recommendation each, and the answer was "Yes, build all four".
+
+- **One private hour each evening** (SUN-ONE-EVENING-01). Four partners used to fit into one night, back to back. Now the first quiet night has time for one, and the lamp in the corridor is lit again on later evenings, after something else has happened. The second approach by the same person still belongs to the same evening. No scene is cut or changed.
+- **The form after the opening.** On a player's first run, Begin goes straight into the story, and the callsign, seal and oath are asked on the way from Lena to Elias. Later runs ask first, because the past, the terms and the choice of ship change the opening.
+- **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
+- **Kept as it was:** saving the living at the vault still rules out a landing.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.

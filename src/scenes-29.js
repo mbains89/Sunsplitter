@@ -1,6 +1,35 @@
 // Sunsplitter — scenes-29.js
 // 0.28.1c size hygiene. Pure mechanical. mid-b: ship_interrupt + resolve + boarding + intimacy_window
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
+const PURSUIT_LABELS = {
+  mira: "Mira finds you again in the drive bay.",
+  amara: "Amara locks the bay hatch a second time.",
+  sela: "Sela is waiting at the bulkhead with the pigment still wet.",
+  lena: "Lena stops you outside medical — not for a report."
+};
+
+// The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
+function eveningText() {
+  const doors = [...EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first), ...(eveningWalkIn() ? ["the hydroponics bay"] : [])];
+  if (!doors.length) return `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
+  const names = doors.length > 1 ? `${doors.slice(0, -1).join(", ")} and ${doors.at(-1)}` : doors[0];
+  const n = state.flags.evening || 0;
+  let t = n
+    ? [`It's another quiet night, or it's what the board calls one. Somebody has left a lamp on for you at the turn of the corridor.`,
+      `The lamp at the turn of the corridor is on again. Nobody says who does it. Two people have asked you, separately, whether you're sleeping.`,
+      `Nothing is wrong tonight. People have started going to bed a little early on nights like this, and saying loudly that they're going.`][(n - 1) % 3]
+    : `For a few hours nothing aboard is about to break, as far as anybody knows.${{
+        living: ` The heat is back in the berths, and people have started closing their doors again.`,
+        future: ` The corridors are cold now, and people sit closer together than they used to.`
+      }[state.flags.vault_sacrifice] || ``}`;
+  t += doors.length > 1
+    ? `\n\nThere are doors that would open to you: ${names}. You've time for one of them. The rest will have to wait for another quiet night, and you'll have to hope that there is one.`
+    : `\n\nThere's one door that would open to you: ${names}.`;
+  if (!n) t += `\n\nThere isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
+  return t;
+}
+
 registerScenes({
 
   // SUN-PRIVATE-HOURS-01: from a bond_* entry the alarm comes before the moment has begun
@@ -57,7 +86,7 @@ registerScenes({
       const ret = state.flags.interrupt_return;
       const canReturn = ret && scenes[ret] && (!scenes[ret].onEnter || true);
       return [
-        { text: "Return to what was interrupted — if it can still be returned to.", next: canReturn ? ret : (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
+        { text: "Return to what was interrupted — if it can still be returned to.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
         { text: "Let the private hour stay broken. Move on.", next: "debt_notice" }
       ];
     }
@@ -94,13 +123,16 @@ registerScenes({
   // WRITES: none on entry; outgoing choices route only and preserve existing effects
   // DEATH: romanceOpen() excludes dead partners | DEAD SPEECH/APPEARANCE: same gate controls text and choices
   // IMAGE: REUSE images/observation_bridge_alt.jpg; no new art request
+  // SUN-ONE-EVENING-01: one hour an evening. Whoever isn't chosen tonight is still there on the corridor's later evenings.
   intimacy_window: {
+    onEnter: () => { if (eveningSpent()) return "debt_notice"; },
     get text() {
       const avail = [];
       if (romanceOpen("mira")) avail.push("Mira");
       if (romanceOpen("amara")) avail.push("Amara");
       if (romanceOpen("sela")) avail.push("Sela");
       if (romanceOpen("lena")) avail.push("Lena");
+      if (eveningCounted()) return eveningText();
       // SUN-REPEAT-LINES-01: the window explains itself once. A return says who is left.
       const spent = ["mira", "amara", "sela", "lena"].filter(who => state.romance[who] || hasMark(who, "held_only") || hasMark(who, "declined")).length +
         (state.romance.amara_tomas || hasMark("amara", "interrupted") ? 1 : 0);
@@ -130,23 +162,22 @@ registerScenes({
     },
     get choices() {
       const opts = [];
-      if (romanceOpen("mira")) {
-        opts.push({ text: "Find Mira in engineering.", next: "bond_mira", alive: "mira", tag: "private" });
+      const first = {
+        mira: { text: "Find Mira in engineering.", next: "bond_mira" },
+        amara: { text: "Find Amara alone among the trays.", next: "bond_amara" },
+        sela: { text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela" },
+        lena: { text: "Return to Lena while there is still time.", next: "bond_lena" }
+      };
+      const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
+      for (const who of EVENING_WHO) {
+        if (eveningFirst(who)) opts.push({ ...first[who], alive: who, tag: "private", ...tonight(who) });
+        else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
       }
-      if (romanceOpen("amara")) {
-        opts.push({ text: "Find Amara alone among the trays.", next: "bond_amara", alive: "amara", tag: "private" });
+      if (eveningWalkIn()) {
+        opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
       }
-      if (romanceOpen("sela")) {
-        opts.push({ text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela", alive: "sela", tag: "private" });
-      }
-      if (romanceOpen("lena")) {
-        opts.push({ text: "Return to Lena while there is still time.", next: "bond_lena", alive: "lena", tag: "private" });
-      }
-      // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by
-      // asking them to stop, matching the spine offer; asking once used to re-offer the same walk-in.
-      if (isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full") {
-        opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
-      }
+      // On one of the corridor's evenings the way out is the corridor. It pays nothing, and it is said once.
+      if (state.flags.evening) return [...opts, { text: "Walk on. Ask whoever it is to leave the lamp off from now on.", next: "act3_spine_next", flag: { evening_off: true } }];
       opts.push({ text: "Keep the private hours for work. Move on.", next: "debt_notice", effects: { integrity: 1 } });
       return opts;
     }

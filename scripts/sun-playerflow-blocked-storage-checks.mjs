@@ -153,6 +153,7 @@ const PRELUDE = `
       if (!list.length) break;
       try { makeChoice(list[Math.floor(__rnd() * list.length)]); } catch (e) { threw = id + ": " + String(e && e.message); break; }
       made++;
+      if (commanderSigning) confirmCommanderCreate(); // SUN-ONE-EVENING-01: a first run signs the form after its opening
       if (typeof isTutorialOpen === "function" && isTutorialOpen()) dismissTutorial();
       bars.push(__bar());
     }
@@ -332,6 +333,7 @@ function returningRefusedCase(errors) {
     o.downloadExact = !!unreadable && unreadable.text === "{not this build";
     closeSavedRuns();
     // A new run replaces nothing with saving off, so it asks nothing (no replace confirm).
+    state.flags.act1_drawn = "seal"; // not a first run, which goes straight in (SUN-ONE-EVENING-01)
     startGame();
     o.newRunConfirm = __shown("new-run-confirm");
     o.newRunCommander = __shown("commander-create");
@@ -559,15 +561,13 @@ function insideViewport(r, v) {
   return !!r && r.x >= -0.5 && r.y >= -0.5 && r.r <= v.vw + 0.5 && r.b <= v.vh + 0.5;
 }
 
-// Tone, title, Begin, the Commander panel, the intro and the first-run tutorial, to the first scene.
+// Tone, title, Begin, the intro and the first-run tutorial, to the first scene.
 async function startRun(page, fail) {
   await page.waitForFunction(() => { const t = document.getElementById("tone-screen"); return t && !t.classList.contains("hidden"); }, null, { timeout: 15_000 });
   await page.click("#tone-screen .btn-primary");
   await page.waitForFunction(() => !document.getElementById("title-screen").classList.contains("hidden"));
   const title = await page.evaluate(VIEW);
   await page.click("#btn-begin");
-  await page.waitForFunction(() => document.getElementById("commander-create").classList.contains("visible"));
-  await page.click("#commander-create-ok");
   await page.waitForFunction(() => !document.getElementById("cinematic-screen").classList.contains("hidden") || !document.getElementById("game-screen").classList.contains("hidden"));
   if (await page.evaluate(() => !document.getElementById("cinematic-screen").classList.contains("hidden"))) await page.click("#cinematic-skip");
   await page.waitForFunction(() => !document.getElementById("game-screen").classList.contains("hidden"));
@@ -643,6 +643,8 @@ async function browserChecks(errors, summary, requireBrowser) {
       let seed = 20261126;
       const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
       for (let step = 0; step < 200 && played < CHOICES; step++) {
+        // SUN-ONE-EVENING-01: a first run signs the Commander form after its opening.
+        if (await page.evaluate(() => !!commanderSigning)) { await page.click("#commander-create-ok"); continue; }
         const view = await page.evaluate(VIEW);
         if (view.screen !== "game-screen") { fail(`left the game on ${view.scene} (${view.screen}) after ${played} choices`); break; }
         if (view.tutorial) { await page.click("#tutorial-dismiss"); continue; }
@@ -697,8 +699,6 @@ async function browserChecks(errors, summary, requireBrowser) {
       const title = await page.evaluate(VIEW);
       checkTitle(title, fail);
       await page.click("#btn-begin");
-      await page.waitForFunction(() => document.getElementById("commander-create").classList.contains("visible"));
-      await page.click("#commander-create-ok");
       await page.waitForFunction(() => !document.getElementById("cinematic-screen").classList.contains("hidden") || !document.getElementById("game-screen").classList.contains("hidden"));
       if (await page.evaluate(() => !document.getElementById("cinematic-screen").classList.contains("hidden"))) await page.click("#cinematic-skip");
       await page.waitForFunction(() => !document.getElementById("game-screen").classList.contains("hidden"));
