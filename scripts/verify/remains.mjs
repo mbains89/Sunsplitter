@@ -230,11 +230,11 @@ export function finalOrderEndingChecks(runtime) {
     };
   })()`);
 
-  const needles = {
-    hold: "rogue-planet course",
-    comfort: "destination for speed and comfort",
-    transmission: "final transmission",
-    endure: "next day, then the next",
+  const needles = { // SUN-ENDING-SHAPE-01: said in the game's voice
+    hold: "course for the rogue planet is still up on the board",
+    comfort: "a second blanket each",
+    transmission: "one last message into the dark",
+    endure: "get up tomorrow, and then to do it again",
     turn: "turned around for Earth"
   };
   for (const [ending, variants] of Object.entries(fixture)) {

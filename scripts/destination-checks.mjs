@@ -13,8 +13,9 @@ import { createHash } from "node:crypto";
 // SUN-RECAP-HONESTY-01: the Deck 4 preamble names the B-four breach and the debtor list left final_choice; outcomes unchanged.
 // SUN-ENDINGS-01: the closest person speaks before the last order (text of 120 of 480 rows) and every ending closes on
 // a person (ending text of all 162 outcome rows); state, choices, images, titles and What Remains unchanged.
+// SUN-ENDING-SHAPE-01: the five oldest endings and the last-order line are rewritten (ending text only; state, titles and What Remains of all 162 rows unchanged).
 const BASELINE_MATRIX = "7aad625e383e44fa2fcb756c8e7a76242879fcdd2dd65717c27c51b981023e5e";
-const BASELINE_OUTCOMES = "f126323656e86db05c23a8bc1b6775fbd9892b3a1d95edf2186f0ebd0a73b659";
+const BASELINE_OUTCOMES = "28f0d96c5ee4e4879df4c29205e52ee8bc9f691dbc563df8894ffc17d48cabde";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
 const memories = ["quiet", "proper_seal", "jury_rig", "open_wound"];
