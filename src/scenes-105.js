@@ -22,9 +22,11 @@ function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPa
   (state.scene !== "lives_back" || eveningOffers().length > 2); }
 // SUN-GOOD-NEWS-01: a crew that's very close has good_news there instead (src/scenes-108.js).
 LATER_SCENES.lull = { due: id => quietBeforeCrisis(id) && !LATER_SCENES.good_news.due(id) };
-function longCalm() { return state.crisisPath != null && state.flags.spine_late === "done" && act3SpineSpent() >= LONG_CALM && visibleLivingCrewCount() >= 4; }
+function longCalm() { return state.crisisPath != null && state.flags.spine_late === "done" && act3SpineSpent() >= LONG_CALM && visibleLivingCrewCount() >= 3; }
+// Three things to lose: a vault, a hull and a store. A ship without one of them has ten_minutes there (SUN-THIRD-READING-01).
+function greenHasThree() { return state.embryos > 0 && state.supplies > 4; }
 // SUN-TEN-MINUTES-01: a run told the second way has ten_minutes there instead (src/scenes-106.js).
-LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && longCalm() && !state.flags.green_end && state.embryos > 0 && state.supplies > 4 };
+LATER_SCENES.still_green = { due: id => id === "offshift_open" && !toldAgain() && greenHasThree() && longCalm() && !state.flags.green_end };
 
 // What Remains, under "About the ship".
 function greenEndingLine() {

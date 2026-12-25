@@ -758,7 +758,7 @@ Two pumps in the drive loop have started to push against each other, and the hea
       loop: ` You gave Mira the tank for this loop, once. It bought her three weeks, and she used every day of them.`,
       medical: ` The tank that would have cooled it went on Mira's arm. She has ten fingers.`,
       split: ` Half a tank would have lasted until about now. It lasted until yesterday.`
-    }[f.coolant] || (f.coolant ? `` : ` There was never a tank to spare for it.`)}
+    }[f.coolant] || (f.coolant ? `` : ` There was never a tank to spare for it. There's only the reserve.`)}
 
 "It has welded," says Mira. She's following the trace with one finger, like a line in a book. "${{
       burn: "The capacitors would have kicked it open, and we burned the capacitors. ",
@@ -860,7 +860,7 @@ She looks at the racks where people are meant to lie down and get better. There'
       his: `"It's the regulation color," he says. He has put the tin down a good way behind him.`,
       both: `"It's the regulation color," he says. He has put the tin down a good way behind him.`
     }[f.stripe_end] || `"It starts with a circle," he says. "Then somebody's told off for walking on the wrong side of it. I've seen that ship."`}\n\n`;
-    return t + (nearlyAlone() ? paintAloneLine() : `There are a few other people standing about who say that they were just passing. They all want to know.`);
+    return t + (nearlyAlone() ? paintAloneLine() : visibleLivingCrewCount() <= 4 ? `Nobody else has come. It's up to the ones who are here.` : `There are a few other people standing about who say that they were just passing. They all want to know.`);
   },
 
   tomas_break: () => {
@@ -961,7 +961,8 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     const near = closeSupper(); // SUN-SECOND-READING-01
     let t = near ? `You hear them from the corridor. There are two kettles going, because one was never enough, and everybody's talking at once.\n\nYou stand outside for a minute with your hand on the hatch. It sounds like one supper.${voicesFor("future").length && voicesFor("living").length ? ` If you listen for longer, it's two.` : ``}\n\n` : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
     t += fileFactionLine();
-    if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
+    if (roomFixed("kitchen") && smallStores()) t += `One loaf has come up from the big kitchen. Everybody has worked out for themselves what a slice of it comes to, and nobody has said.\n\n`; // SUN-THIRD-READING-01
+    else if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
     if (near) { /* they're still at it */ }
     else if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
     else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;

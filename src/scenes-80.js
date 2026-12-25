@@ -335,6 +335,8 @@ Nobody says anything.
 
 "Eight packs," he says. "I signed for them. I'd sooner you had me up for it than ask you and hear no."`;
       if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down. "I've said feed the future. I've said it in front of everybody. I know what I've said."`;
+      // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
+      if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. You feel for it. It's for a different cupboard. It was meant to stop the same thing.`;
       t += `\n\nOn the screen her trace has come back under the red line. It is staying there.`;
       return t;
     },

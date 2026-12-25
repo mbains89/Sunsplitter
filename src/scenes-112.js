@@ -56,7 +56,7 @@ You stay. It takes twelve minutes.`,
     tug_berths: { at: "last", line: () => `There's a flask wedged behind the seat. It's got a big dent in one side, about the size of a forehead. You know it. They came to the gate every Thursday for eleven weeks, with a trolley, and nobody had asked them to. You'd never found out what they were called.` },
     act2_tether_sighting: { at: "end", line: () => `You know that annex. It was put together at night, in week two, by whoever would cross. You had stood at the gate and told them that it would never hold. You've never been so glad to be wrong.` },
     vess_boarding: { at: "end", line: () => `She stops with one boot in the air. "Is there a line?" she asks. "I don't want to cross anything." You look down. You really do have to look.` },
-    faction_split: { at: "last", line: () => `There's one flask, and it goes from table to table. It doesn't come to you. You know what it means when a crew does that. You used to be so pleased when you saw it.` },
+    faction_split: { at: "last", line: () => `There's one flask, and it goes ${closeSupper() || visibleLivingCrewCount() <= 4 ? "round the table" : "from table to table"}. It doesn't come to you. You know what it means when a crew does that. You used to be so pleased when you saw it.` },
     file_spent: { at: "last", line: () => `"The soup," somebody says. "That was the two with the soup." You hadn't known until now. You find that you can still taste it.` },
     final_choice: { at: "last", line: () => `You ought to ask them. There isn't time for a vote. There wasn't the last time, either, and that time you had until nine o'clock.` }
   },

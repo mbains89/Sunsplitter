@@ -23,7 +23,7 @@ const out = run(`
   const html = () => document.getElementById("story").innerHTML;
   start(); if (go("offshift_open") !== "ten_minutes") errors.push("not met: " + state.scene);
   start({ telling: "a" }); if (go("offshift_open") !== "still_green") errors.push("the first telling: " + state.scene);
-  for (const o of [{ old: true }, { evening: 0 }, { dead: ALL.slice(3) }]) { start(o); if (go("offshift_open") === "ten_minutes") errors.push("too soon: " + JSON.stringify(o)); }
+  for (const o of [{ old: true }, { evening: 0 }, { dead: ALL.slice(2) }]) { start(o); if (go("offshift_open") === "ten_minutes") errors.push("too soon: " + JSON.stringify(o)); }
   const told = [], ends = [];
   for (let n = 0; n < 4; n++) for (let m = 0; m < 2; m++) {
     start(); state.scene = "aftermath"; makeChoice({ text: "On.", next: "offshift_open" }); cancelCinematic(); const raw = localStorage.getItem(SAVE_KEY);

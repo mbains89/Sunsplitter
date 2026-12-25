@@ -227,7 +227,7 @@ function roomsPlanText() {
   if (stop === 2 && ROOMS[state.flags.rooms_gone]) t += `\n\nThe frost has had ${ROOMS[state.flags.rooms_gone].name}. The door has gone white, and when you knock on it there isn't any sound.`;
   const said = roomsVoices();
   if (said.length) t += `\n\n${said.join("\n\n")}`;
-  if (stop < 2) t += secretForkText("The breaker for it is in a closet on the way."); // SUN-CREW-SECRET-01
+  if (stop < 2) t += secretForkText("The breaker for it is in a closet on the way.", stop === 1); // SUN-CREW-SECRET-01
   return t;
 }
 

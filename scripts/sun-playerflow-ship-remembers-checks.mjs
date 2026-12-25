@@ -106,14 +106,22 @@ export function sunPlayerflowShipRemembersChecks() {
     const at = (scene, last) => { setMemory({ v: 1, runs: 1, endings: { long_dark: 1 }, last: { ending: "long_dark", lost: [], forks: {}, ...last } }); return [scene, shipRemembersEchoLine(scene)]; };
     const out = [];
     for (const id of SHIP_MEMORY_ENDING_IDS) out.push(at("status", { ending: id }));
-    for (const [fork, scene] of [["vault", "vault_sacrifice"], ["tether", "act2_tether_sighting"], ["final", "final_choice"], ["crisis", "breath_onset"], ["crisis", "custody_onset"]])
+    for (const [fork, scene] of [["vault", "vault_sacrifice"], ["tether", "act2_tether_sighting"], ["final", "final_choice"], ["crisis", "act3_crisis_declare"]])
       for (const branch of SHIP_MEMORY_FORKS[fork]) out.push(at(scene, { forks: { [fork]: branch } }));
     for (const who of Object.keys(SHIP_MEMORY_LETHALS)) for (const end of ["lived", "lost"]) out.push(at(SHIP_MEMORY_LETHALS[who][0], { forks: { lethal: { [who]: end } } }));
     for (const [scene, [who]] of Object.entries(SHIP_ECHO_LOST)) out.push(at(scene, { lost: [who] }));
-    const quiet = ["vault_sacrifice", "act2_tether_sighting", "final_choice", "breath_onset", "act3_lethal_mira_board", "vess_boarding", "crew_walk"].map(scene => at(scene, {}));
+    const quiet = ["vault_sacrifice", "act2_tether_sighting", "final_choice", "act3_crisis_declare", "act3_lethal_mira_board", "vess_boarding", "crew_walk"].map(scene => at(scene, {}));
     const both = at("intro_elias", { lost: ["lena", "elias"] });
+    // SUN-THIRD-READING-01: with everything to remember, two places at most, and each of them gets its turn.
+    const full = { lost: Object.values(SHIP_ECHO_LOST).map(one => one[0]), forks: { vault: "future", tether: "slow", final: "hold", crisis: "breath", lethal: { mira: "lived", lena: "lost" } } }, seen = {}, turns = [];
+    for (let runs = 1; runs <= 6; runs++) {
+      setMemory({ v: 1, runs, endings: { long_dark: runs }, last: { ending: "long_dark", ...full } });
+      const places = SHIP_ECHO_TURNS.filter(place => place.at.some(scene => shipRemembersEchoLine(scene)));
+      turns.push(places.length); for (const place of places) seen[place.at[0]] = 1;
+    }
     localStorage.removeItem(KEY);
-    return JSON.stringify({ out, quiet, both, none: shipRemembersEchoLine("status"), scenes: out.every(([id]) => scenes[id]) });`));
+    return JSON.stringify({ turns, seen: Object.keys(seen).length, places: SHIP_ECHO_TURNS.length, out, quiet, both, none: shipRemembersEchoLine("status"), scenes: out.every(([id]) => scenes[id]) });`));
+  check(echoes.turns.every(n => n === 2) && echoes.seen === echoes.places, `A2: the places take turns, two to a run ${JSON.stringify([echoes.turns, echoes.seen])}`);
   check(echoes.scenes, "A2: an echo is keyed to a scene that does not exist");
   check(echoes.none === "" && echoes.both[1] === "" && echoes.quiet.every(row => row[1] === ""), `A2: a line with nothing to remember ${JSON.stringify(echoes.quiet)}`);
   for (const [scene, text] of echoes.out) {
