@@ -80,6 +80,10 @@ export function newRunChecks(runtime) {
         const drawn = flags[place + "_trouble"];
         if (Object.keys(draws).includes(drawn) && drawn !== flags[place + "_was"]) { delete flags[place + "_trouble"]; delete flags[place + "_was"]; }
       }
+      const game = flags.aside === "locker" ? LOCKER_CODES.includes(flags.locker_code) && LOCKER_HOLDS.includes(flags.locker_holds) && flags.locker_holds !== flags.locker_was && !flags.shop_limit
+        : flags.aside === "shop" ? SHOP_LIMITS.includes(flags.shop_limit) && !flags.locker_code && !flags.locker_holds
+        : flags.aside === "duct" && DUCT_RULES.includes(flags.duct_rule) && !flags.locker_code && !flags.shop_limit;
+      if (game && flags.aside !== flags.aside_was) for (const flag of ["aside", "aside_was", "locker_code", "locker_holds", "locker_was", "shop_limit", "duct_rule"]) delete flags[flag]; // SUN-SMALL-GAMES-01
       const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
       if (livesDraws().includes(flags.lives_draw) && !early.some(key => String(flags.lives_was || "").split("-").includes(key))) { delete flags.lives_draw; delete flags.lives_was; }
       return { ...value, flags };

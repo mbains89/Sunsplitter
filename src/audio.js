@@ -27,7 +27,7 @@ const SOUND_SCENE_BEDS = {
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door
     dose_late dose_left`,
-  corridor: `event_mouse event_course course_test event_birthday event_hum event_cold silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores
+  corridor: `duct_noise duct_fork duct_found duct_stuck shop_open shop_crate shop_bill locker_tag locker_ask locker_try locker_open locker_shut event_mouse event_course course_test event_birthday event_hum event_cold silence intro_elias past_leak priority_ration crew_walk lead_hard lead_watch private_stores
     dark_circuit dark_wrong dark_named relay_given relay_sela trouble_quiet trouble_live trouble_page
     trouble_word time_pass arc_living_3 arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end
     act3_lethal_elias_end act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds
