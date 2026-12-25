@@ -63,7 +63,7 @@ registerScenes({
 
 It goes over the galley at about two in the morning. It scrapes along for a bit, and bumps, and stops. Then it goes back the other way. By the third night nobody's asleep, and nobody will say so.`;
       if (isAlive("elias")) t += `\n\nElias has pushed a table under the hatch and taken the cover off. "I don't fit," he says. He's gone red. "I've tried. I don't fit."`;
-      if (isAlive("sela")) t += `\n\n"It's looking for something," says Sela.`;
+      if (isAlive("sela")) t += `\n\n"It is looking for something," says Sela.`;
       t += `\n\nThere's a label on the back of the cover, in very small print. DUCT CLEANER, it says. ONE. IF FOUND, PLEASE SWITCH OFF.`;
       const who = ["mira", "amara", "lena"].find(isAlive), says = {
         warm: [`It'll have been on one battery since the pad. It'll want to be somewhere warm`, `Under that it says LOW BATTERY? IT WILL LOOK FOR HEAT.`],

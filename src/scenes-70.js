@@ -24,11 +24,11 @@ const TUG_COMPANY = {
     cabin: `Elias looks at the corners first. Then he looks at the two of them. "One suit," he says. "Two people. Nobody fought over it." He is quiet for long enough that you turn to check on him. "I don't see that often."`
   },
   mira: {
-    cabin: `Mira follows the lines from the tanks with one glove. "These are rated for four hours," she says. "They got a week out of them. That is somebody bleeding every line by hand, every hour, in shifts." She straightens a strap that did not need it. "It is very good work. I would have liked to say so."`,
+    cabin: `Mira follows the lines from the tanks with one glove. "These are rated for four hours," she says. "They got a week out of them. That's somebody bleeding every line by hand, every hour, in shifts." She straightens a strap that did not need it. "It's very good work. I'd have liked to say so."`,
     berths: `"The door worked," Mira says. "I want that in the log. Nothing was wrong with the door. Nobody asked it."`
   },
   lena: {
-    cabin: `Lena puts two fingers to each neck, one after the other. She knows. She does it anyway. "Four days," she says. "Cold, not air. Cold is the kinder one, and they would have known that." She touches a collar. "One of them did up the other's top button afterward. That is how I know who went second."`,
+    cabin: `Lena puts two fingers to each neck, one after the other. She knows. She does it anyway. "Four days," she says. "Cold, not air. Cold is the kinder one, and they'd have known that." She touches a collar. "One of them did up the other's top button afterward. That's how I know who went second."`,
     berths: `"Cause of death," Lena says, with her stylus over the field. She does not write anything. "I'm going to need a longer line."`
   },
   amara: {
@@ -74,7 +74,7 @@ registerScenes({
       let t = `It takes eleven hours to reach, and then it is small.
 
 It is a pad tug, the short-haul kind that used to push cargo up to the ring and go home for lunch. Somebody has lashed two extra tanks to the outside of it with yellow webbing. One strap has come loose and stands straight out into the dark. There is a single lamp on the nose. Every time the signal repeats, the lamp blinks.`;
-      if (isAlive("mira")) t += `\n\n"No drive heat," Mira says. "Cabin at minus forty. Nobody is flying that." She listens to it go round again. "It is just still asking."`;
+      if (isAlive("mira")) t += `\n\n"No drive heat," Mira says. "Cabin at minus forty. Nobody is flying that." She listens to it go round again. "It's just still asking."`;
       else t += `\n\nThere is no drive heat. The cabin reads minus forty. Nobody is flying it. It is only still asking.`;
       if (isAlive("elias")) t += `\n\n"One hatch," says Elias. "One way in, and the same way out. You don't go alone, Commander."`;
       return t;
@@ -84,7 +84,7 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
         text: `Go across with ${crewFirstName(who)}.`, next: "tug_cabin", alive: who, flag: { tug_with: who }, affinity: { [who]: 3 }, trust: { [who]: 2 }
       }));
       opts.push({ text: "Leave the hatch shut. Take the fuel off it with the loading arm.", next: "vault_voice", effects: { supplies: 5, cohesion: -2 }, flag: { tug: "shut" },
-        reply: [`The arm takes the tanks off and leaves the straps. It is quick work. When you turn back onto your heading the lamp is still blinking, and after an hour or so you can no longer see it.`, { who: "lena", text: `"I would have liked to know how many," says Lena.` }] });
+        reply: [`The arm takes the tanks off and leaves the straps. It is quick work. When you turn back onto your heading the lamp is still blinking, and after an hour or so you can no longer see it.`, { who: "lena", text: `"I'd have liked to know how many," says Lena.` }] });
       return opts;
     }
   },
@@ -132,8 +132,8 @@ They were docking the way they had been taught to. You give the ship your berth 
       if (isAlive("elias")) {
         t += who === "elias" ? `\n\nElias has read the tags on their coveralls. He reads them again.` : `\n\n"Read me the berths," Elias says over the radio. You read them. The channel stays open for some time with nothing on it.`;
         t += state.past_known_by && state.past_known_by.elias
-          ? `\n\n"I told you two specialists never made the ring," he says. "I had that wrong. They made it. We had gone."`
-          : `\n\n"I struck those two," he says. "Two names came off the list so that yours could clear. I had it that they never made the ring. I had that wrong. They made it. We had gone."`;
+          ? `\n\n"I told you two specialists never made the ring," he says. "I had that wrong. They made it. We'd gone."`
+          : `\n\n"I struck those two," he says. "Two names came off the list so that yours could clear. I had it that they never made the ring. I had that wrong. They made it. We'd gone."`;
       }
       if (who && TUG_COMPANY[who].berths) t += `\n\n${TUG_COMPANY[who].berths}`;
       t += `\n\nThe lamp blinks. The sender goes round again, and asks.`;

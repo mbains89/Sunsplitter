@@ -1,10 +1,24 @@
 // Sunsplitter — scenes-28.js
 // 0.28.1c size hygiene. Pure mechanical. late: sun_payoff + ship_memory + patch + final + ending_check
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-NEW-PLAYER-01: who would fly a hold order, the stores it asks for, and what giving it costs before the planet is
+// ahead (Deck 4 takes its share when it was patched or left open). One source for final_choice's text and its orders.
+function holdOrder() {
+  const debt = relationshipDebtors();
+  const by = isAlive("jiro") && (state.trust.jiro || 0) >= 35 && !debt.includes("jiro") ? "jiro"
+    : isAlive("mira") && (state.trust.mira || 0) >= 40 && !debt.includes("mira") ? "mira" : "rough";
+  const deck4 = state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound";
+  return { by, deck4, need: by === "rough" ? 12 : 10,
+    cost: { integrity: (by === "rough" ? 4 : 0) + (deck4 ? 12 : 0), cohesion: (by === "rough" ? 3 : 0) + (deck4 ? 4 : 0) } };
+}
+// Going hungry for the landing: what it takes out of a crew, and the orders that offer it.
+const HUNGRY_COHESION = 12;
+
 registerScenes({
 
   sun_payoff: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.sun_payoff(); // SUN-SECOND-TELLING-03
       // SUN-FLAT-SCREENS-01: what the marks are used for, and who has brought the paint. Same three answers.
       let t = ``;
       if (isAlive("sela")) {
@@ -16,7 +30,7 @@ registerScenes({
       } else {
         t += `There are yellow circles all over the ship, and there's nobody to draw any more of them. They've started to wear away at the height where people put a hand out.\n\n`;
       }
-      if (isAlive("jiro")) t += `"They are not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
+      if (isAlive("jiro")) t += `"They're not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
       // SUN-CREW-LIVES-04: if he has come to look after one of them, he no longer wants them gone.
       if (isAlive("elias")) t += `Elias has brought a tin of gray paint. ${{
         held: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`,
@@ -30,10 +44,11 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 } });
+        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
+          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 } });
-      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 } });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes two people a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.` }] });
+      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. By evening everybody has worked out what you meant by it. There are four versions.`] });
       return opts;
     },
     get image() {
@@ -47,7 +62,7 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
     choices: [
       { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
@@ -120,8 +135,9 @@ registerScenes({
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
         if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
-        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
+        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
+        t += roomsFinalLine(); // SUN-REBUILD-SHIP-01
         if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
         t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;
@@ -149,6 +165,11 @@ registerScenes({
       } else {
         t += `You still have no destination. The charts hold one candidate nobody has ordered the ship toward: a rogue planet, starless, ice over rock. You can set course, or refuse the idea that a destination is required.\n\n`;
       }
+      // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
+      if (state.flags.patch !== "aborted") {
+        const order = holdOrder();
+        t += `${landfallSaid(order.cost, order.need)}\n\n`;
+      }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
       if (state.flags.last_tx_spent) {
         t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She has the window. You have the record.\n\n`
@@ -166,19 +187,30 @@ registerScenes({
       const opts = [];
       const committed = state.flags.planet === "committed";
       // Hold course needs Jiro or Mira trusting enough — structural dependence
-      const holdNext = (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound") ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects unless Landfall is ahead
+      const order = holdOrder();
+      const holdNext = order.deck4 ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects unless Landfall is ahead
       // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): once the hard burn is aborted at
       // patch_fails, Hold is not offered again. Re-offering it made hold -> abort a repeatable lap
       // (+2 cohesion and hold lean per lap for 3 integrity).
       const holdOffered = state.flags.patch !== "aborted";
       if (!holdOffered) {
         // no hold option after an aborted burn
-      } else if (isAlive("jiro") && (state.trust.jiro || 0) >= 35 && !debt.includes("jiro")) {
+      } else if (order.by === "jiro") {
         opts.push({ text: committed ? "Hold course for the rogue planet. We finish what we started." : "Set course for the rogue planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro" });
-      } else if (isAlive("mira") && (state.trust.mira || 0) >= 40 && !debt.includes("mira")) {
+      } else if (order.by === "mira") {
         opts.push({ text: committed ? "Hold course — Mira can keep the drive honest." : "Set course for the rogue planet — Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira" });
       } else {
         opts.push({ text: committed ? "Hold course anyway. Navigation will be rougher without full crew buy-in." : "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 } });
+      }
+      // SUN-NEW-PLAYER-01: a crew that holds together can land on empty stores. Offered only when the stores are all that
+      // is in the way, and it pays with what is left of them.
+      if (holdOffered && state.supplies < order.need && !landfallObstacle({ integrity: order.cost.integrity, cohesion: order.cost.cohesion + HUNGRY_COHESION })) {
+        const effects = { cohesion: -HUNGRY_COHESION - (order.by === "rough" ? 3 : 0) };
+        if (order.by === "rough") effects.integrity = -4;
+        if (state.supplies) effects.supplies = -state.supplies;
+        opts.push({ text: "Set course, and put the rest of the food in the drive. Ask them to go hungry for it.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
+          reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `"We'll have this on the ground," he says. "I'd like to know what it tastes like on the ground."` }]
+            : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to ending_check
       // unless The Yellow Circle is ahead.

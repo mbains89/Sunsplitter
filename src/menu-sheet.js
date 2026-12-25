@@ -192,6 +192,59 @@ function backlogEntryHtml(entry) {
     (entry.c ? `<p class="backlog-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</p>` : "") + "</li>";
 }
 
+// SUN-WHERE-YOU-WERE-01: a run is long, and a phone gets put down in the middle of one. Coming back to it three hours
+// later or more, the first screen opens under the last few orders and where each was given. It is read from the backlog,
+// so it says only what the player has already read; it goes at the button, or with the next order. Nothing is saved.
+const WHERE_YOU_WERE_AFTER = 3 * 60 * 60 * 1000;
+const WHERE_YOU_WERE_ORDERS = 3;
+
+function awayFor(ms) {
+  const hours = ms / 3600000, days = Math.round(hours / 24);
+  if (hours < 20) return "a few hours";
+  if (days <= 1) return "a day";
+  if (days < 14) return `${days} days`;
+  return days < 60 ? `${Math.round(days / 7)} weeks` : "a long time";
+}
+
+// The opening words of a screen: its first sentence, or two when the first is very short.
+function screenOpening(text) {
+  const words = String(text).split(/\n\n+/).find(p => p.trim()) || "";
+  const sentences = words.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+["”]?|$)\s*/g) || [];
+  let t = sentences.shift() || "";
+  while (t.length < 40 && sentences.length) t += sentences.shift();
+  t = t.trim();
+  if (t.length <= 150) return t;
+  return t.slice(0, t.lastIndexOf(" ", 147)).replace(/[,;:]$/, "") + "…";
+}
+
+function whereYouWereHtml(savedAt, now) {
+  const away = now - savedAt;
+  if (typeof savedAt !== "number" || !(away >= WHERE_YOU_WERE_AFTER)) return "";
+  const last = backlogPastEntries().filter(entry => entry.c && entry.c !== "Continue.").slice(-WHERE_YOU_WERE_ORDERS);
+  if (!last.length) return "";
+  return `<aside class="where-you-were" id="where-you-were" aria-labelledby="where-you-were-heading">` +
+    `<h2 id="where-you-were-heading">Where you left off</h2><p>It has been ${awayFor(away)}.</p><ul>` +
+    last.map(entry => `<li>${escapeHtml(screenOpening(entry.t))} <span class="where-you-were-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</span></li>`).join("") +
+    `</ul><button type="button" class="btn" id="where-you-were-close">Carry on</button></aside>`;
+}
+
+// Continue and Load, once the saved screen is up.
+function showWhereYouWere(savedAt) {
+  const story = document.getElementById("story"), html = whereYouWereHtml(savedAt, Date.now());
+  if (!html || !story || typeof story.insertAdjacentHTML !== "function") return false;
+  story.insertAdjacentHTML("afterbegin", html);
+  const close = document.getElementById("where-you-were-close");
+  if (close) close.onclick = () => {
+    const box = document.getElementById("where-you-were");
+    if (box) box.remove();
+    const first = document.querySelector("#story .scene-text");
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+    const main = document.getElementById("main"); // what scrolls is #main, not the page
+    if (main) main.scrollTop = 0;
+  };
+  return true;
+}
+
 // Swaps the sheet between the Menu and the Backlog. Leaving the Backlog drops its markup.
 function showBacklogView(on) {
   const ids = { view: "backlog-view", body: "menu-body", back: "backlog-back", heading: "menu-heading", list: "backlog-list", note: "backlog-note" };
@@ -232,7 +285,7 @@ function courseViewOpen() {
 function showCourseView(on) {
   const view = document.getElementById("course-view");
   if (!view) return false;
-  view.innerHTML = on ? courseMapHtml() : "";
+  view.innerHTML = on ? courseMapHtml() + roomsPlanHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
   document.getElementById("menu-heading").textContent = on ? "Course" : "Menu";
   view.classList.toggle("hidden", !on);
   document.getElementById("backlog-back").classList.toggle("hidden", !on);
@@ -323,73 +376,6 @@ function menuReturnToTitle() {
   closeMenuSheet({ returnFocus: false });
   showTitleScreen();
   return true;
-}
-
-// SUN-TESTER-READY-01: a plain-text report the player copies and pastes wherever they like. The game
-// sends nothing: no request, no storage key, and no name. It says where the run is, the last orders,
-// any script error this page has seen, and the browser. If copying is refused, the text is shown.
-const problemErrors = [];
-function noteProblemError(message) {
-  const text = String(message || "").slice(0, 200);
-  if (text && problemErrors[problemErrors.length - 1] !== text) problemErrors.push(text);
-  if (problemErrors.length > 3) problemErrors.shift();
-}
-
-function buildProblemReport() {
-  const shown = id => { const el = document.getElementById(id); return !!el && !el.classList.contains("hidden"); };
-  const screen = ["title", "ending", "what-remains", "game"].find(name => shown(name + "-screen")) || "other";
-  const inRun = screen !== "title" || (runBacklog.entries || []).length > 0;
-  const lines = ["SUNSPLITTER PROBLEM REPORT", "What went wrong: ", "", "What you expected instead: ", "", "---",
-    `Version: ${loadedGameVersion || "unknown"}, ${Object.keys(scenes).length} scenes`, `Screen: ${screen}`];
-  if (inRun) {
-    const ending = document.getElementById("ending-title");
-    lines.push(`Scene: ${state.scene}`,
-      `Ship: crew ${state.survivors}, hull ${state.integrity}, cohesion ${state.cohesion}, supplies ${state.supplies}, embryos ${state.embryos}`,
-      `Dead: ${(state.dead || []).join(", ") || "none"}`);
-    if ((screen === "ending" || screen === "what-remains") && ending && ending.textContent) lines.push(`Ending: ${ending.textContent}`);
-    const orders = runBacklog.entries.filter(entry => entry.c).slice(-6);
-    if (orders.length) lines.push("Last orders:", ...orders.map(entry => `- ${entry.s}: ${entry.c}`));
-  }
-  if (menuSavingOff()) lines.push("Saving: off in this browser");
-  lines.push(`Errors: ${problemErrors.join(" | ") || "none"}`,
-    `Browser: ${(typeof navigator !== "undefined" && navigator.userAgent) || "unknown"}`,
-    `Window: ${window.innerWidth} x ${window.innerHeight}`);
-  return lines.join("\n");
-}
-
-const REPORT_COPIED = "Copied. Paste it into a message, and say what went wrong at the top.";
-const REPORT_BY_HAND = "Your browser would not copy it. Select the text below and copy it by hand.";
-function copyProblemReport(chipId) {
-  const chip = document.getElementById(chipId);
-  const text = buildProblemReport();
-  const old = document.getElementById("report-text");
-  if (old) old.remove();
-  const done = () => { if (chip) chip.textContent = REPORT_COPIED; };
-  const byHand = () => {
-    if (!chip) return;
-    chip.textContent = REPORT_BY_HAND;
-    const box = document.createElement("textarea");
-    box.id = "report-text";
-    box.className = "report-text";
-    box.readOnly = true;
-    box.rows = 8;
-    box.setAttribute("aria-label", "Problem report");
-    box.value = text;
-    chip.after(box);
-    box.focus();
-    box.select();
-  };
-  try {
-    return navigator.clipboard.writeText(text).then(done, byHand);
-  } catch (e) {
-    byHand();
-    return Promise.resolve();
-  }
-}
-
-if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-  window.addEventListener("error", event => { if (event && event.message) noteProblemError(`${event.message} (${String(event.filename || "").split("/").pop()}:${event.lineno || 0})`); });
-  window.addEventListener("unhandledrejection", event => { const why = event && event.reason; noteProblemError(why && why.message ? why.message : why); });
 }
 
 (function registerMenuSheetDialog() {

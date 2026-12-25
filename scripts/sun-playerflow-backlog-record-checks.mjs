@@ -52,7 +52,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="course-map"[^]*?<\/svg>/, ""),
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, ""),
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${sceneTextHtml(entry.t)}${entry.m ? rememberedLineHtml(entry.m) : ""}</div>`,
     // The reply paragraphs #story printed, back to text.
@@ -141,7 +141,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const btn = buttons[Math.floor(rnd() * buttons.length)];
         const label = B.label(btn);
         const scene = scenes[id];
-        const list = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [];
+        const list = nightChoices(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || []); // SUN-FIRST-NIGHT-01
         const taken = list.find(c => c && String(c.text) === label);
         const replyAll = choiceReplyLines(taken && taken.reply);
         const before = runBacklog.entries.length;
@@ -248,7 +248,8 @@ ok(`real play (${RUNS} runs)`);
     finishCinematic();
     const afterFirstView = B.mem();
     const firstViewMatches = B.view(afterFirstView.entries[0]) === B.story();
-    for (let i = 0; i < 12; i++) B.click(B.buttons()[0]);
+    // SUN-ONE-EVENING-01: the Commander form comes in the middle of a first run's opening, and adds no screen of its own.
+    for (let i = 0; i < 12; i++) { B.click(B.buttons()[0]); if (commanderSigning) confirmCommanderCreate(); }
     return { afterCommit, storedAfterCommit, afterFirstView, firstViewMatches, mem: B.mem(), scene: state.scene, savedAt: B.savedAt(1) };
   });
   assert.equal(played.afterCommit.entries.length, 1, "a new run records its first screen once");

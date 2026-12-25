@@ -47,7 +47,7 @@ const LOCKER_CLUES = {
     note: fits => fits ? "Elias: it starts with 1, 2 or 3." : "Elias: it doesn't start with 1, 2 or 3." },
   sela: { ask: "Ask Sela. He talked to her while she painted.", fits: code => code.includes("0"),
     yes: `"He liked my circles," says Sela. "He told me that there was one in his number, too. He was pleased about it. I thought that he meant a house."`,
-    no: `"He liked my circles," says Sela. "He told me that he was sorry there wasn't one in his number. I thought that he meant a house."`,
+    no: `"He liked my circles," says Sela. "He told me that he was sorry there was not one in his number. I thought that he meant a house."`,
     note: fits => fits ? "Sela: there's a zero in it." : "Sela: there's no zero in it." }
 };
 
@@ -61,7 +61,7 @@ function lockerNotes() {
 
 // Drawn at a new run that has the locker (drawAside). locker_was is what the last one held, and is passed over.
 function drawLocker() {
-  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const pick = list => list[Math.floor(chance() * list.length)];
   state.flags.locker_code = pick(LOCKER_CODES);
   state.flags.locker_holds = pick(LOCKER_HOLDS.filter(held => held !== state.flags.locker_was));
 }

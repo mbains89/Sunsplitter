@@ -2,7 +2,7 @@
 //   A. Source: no rule sizes the scene picture's box with width: auto (it falls to a few pixels in WebKit).
 //   B. In chromium and in webkit, at phone, tablet and landscape sizes: the scene picture keeps the locked ratio and
 //      a readable size, full and minimized; no field is small enough for Safari to zoom into; and a game file that
-//      did not arrive is noticed, and one press of Reload recovers. The loading line shows while scripts are on their way.
+//      did not arrive is noticed, and one press of Reload recovers. The report to whoever sent the game opens and copies. The loading line shows while scripts are on their way.
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -69,6 +69,17 @@ for (const engine of ["chromium", "webkit"]) {
       .filter(el => parseFloat(getComputedStyle(el).fontSize) < 16).map(el => el.id));
     assert.deepEqual(small, [], `${engine}: Safari zooms the page into these fields`);
 
+    // SUN-TESTER-READY-02: the report is usable at phone size, and carries what was typed.
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.evaluate(() => { openMenuSheet(); openReport(); });
+    await page.locator("#report-note").fill("The door opened twice.");
+    await page.locator("#report-copy").click();
+    await page.waitForFunction(() => document.getElementById("report-status").textContent.length > 0);
+    assert.match(await page.evaluate(() => reportText()), /^SUNSPLITTER REPORT\nThe door opened twice\.\n[\s\S]*Scene: intro_elias/, `${engine}: the report lost the note or the place`);
+    assert.ok(await page.evaluate(() => { const r = document.getElementById("report-copy").getBoundingClientRect(); return r.height >= 44 && r.bottom <= innerHeight && document.getElementById("report-sheet").scrollWidth <= innerWidth; }), `${engine}: the report does not fit a phone`);
+    await page.locator("#report-close").click();
+    assert.equal(await page.evaluate(() => reportOpen()), false, `${engine}: Back did not close the report`);
+
     for (const path of ["src/engine-save.js", "src/engine.js"]) {
       const fresh = await (await browser.newContext({ viewport: { width: 390, height: 664 } })).newPage();
       dropOnce = path;
@@ -93,7 +104,7 @@ for (const engine of ["chromium", "webkit"]) {
     assert.equal(await slow.locator("#tone-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
     assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'", "400 16px 'Share Tech Mono'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
     await slow.close();
-    console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, a missing file recovers`);
+    console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, the report opens and copies, a missing file recovers`);
   } finally { await browser.close(); }
 }
 server.close();

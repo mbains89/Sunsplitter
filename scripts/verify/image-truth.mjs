@@ -551,7 +551,10 @@ export function tetherRushImageTruthChecks(runtime) {
 
 export function act3SpineImageRepeatChecks(runtime) {
   const errors = [];
+  // SUN-SPINE-PLATES-01: the hub opens on corridor_variant_2 and then goes through its people-free plates.
   const expected = "images/corridor_variant_2.jpg";
+  const plates = ["corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4",
+    "onboarding_background", "power_stress_1"].map(name => `images/${name}.jpg`);
   const fixture = runtime.evaluate(`(() => {
     const hub = "act3_spine_next";
     const prepare = status => {
@@ -590,9 +593,10 @@ export function act3SpineImageRepeatChecks(runtime) {
         const before = JSON.stringify(state);
         const saved = persistSave({ silent: true });
         const raw = localStorage.getItem("sunsplitter_save_v3");
+        const hubImage = snapshot().image;
         resetRunState();
         const loaded = loadGame();
-        resumes.push({ status, expectedId: id, saved, loaded, ...snapshot(),
+        resumes.push({ status, hubImage, expectedId: id, saved, loaded, ...snapshot(),
           stable: JSON.stringify(state) === before && localStorage.getItem("sunsplitter_save_v3") === raw });
       }
     }
@@ -606,10 +610,15 @@ export function act3SpineImageRepeatChecks(runtime) {
     prepare("unrecovered");
     showScene(hub);
     return { sequences, resumes, debt, unrecoveredEntry: snapshot(),
-      mapped: sceneImages[hub], declared: scenes[hub].image };
+      mapped: sceneImages[hub], declared: (() => { resetRunState(); return scenes[hub].image; })(),
+      walk: [80, 30].map(hull => { resetRunState(); state.integrity = hull; return ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn"]
+        .map(flag => { const now = scenes[hub].image; state.flags[flag] = true; return now; }); }) };
   })()`);
   for (const field of ["mapped", "declared"]) {
     if (fixture[field] !== expected) errors.push(`act3_spine_next ${field} must use ${expected}`);
+  }
+  for (const walk of fixture.walk) {
+    if (walk.some((image, i) => !plates.includes(image) || image === walk[i - 1]) || new Set(walk).size < 4) errors.push(`act3 hub repeats a stretch of the spine: ${walk.join(" ")}`);
   }
   for (const row of fixture.sequences) {
     const ids = ["act3_spine_next", row.order[0], "act3_spine_next", row.order[1], "act3_spine_next"];
@@ -617,7 +626,7 @@ export function act3SpineImageRepeatChecks(runtime) {
       errors.push(`act3 hub/warmth route changed: ${JSON.stringify(row)}`);
     }
     for (let i = 0; i < row.frames.length; i++) {
-      if (row.frames[i].id === "act3_spine_next" && row.frames[i].image !== expected) {
+      if (row.frames[i].id === "act3_spine_next" && !plates.includes(row.frames[i].image)) {
         errors.push(`act3 hub rendered wrong plate in ${row.status} sequence`);
       }
       if (i && row.frames[i].image === row.frames[i - 1].image) {
@@ -628,14 +637,14 @@ export function act3SpineImageRepeatChecks(runtime) {
   for (const row of fixture.resumes) {
     // corridor.jpg shows Vess (SUN-PLATE-FACES-05): warmth scenes keep it only while she is aboard;
     // otherwise the empty berth-row plate (SUN-ART-R2-FALLBACKS-01).
-    const image = row.expectedId === "act3_spine_next" ? expected
+    const image = row.expectedId === "act3_spine_next" ? row.hubImage
       : (row.status === "living" ? "images/corridor.jpg" : "images/art_r2_empty_berths.jpg");
     if (!row.saved || !row.loaded || !row.stable || row.id !== row.expectedId || row.image !== image) {
       errors.push(`act3 image-only resume changed state or image: ${JSON.stringify(row)}`);
     }
   }
   for (const row of fixture.debt) {
-    if (row.after.id !== "act3_spine_next" || row.after.image !== expected || row.before.image === row.after.image) {
+    if (row.after.id !== "act3_spine_next" || !plates.includes(row.after.image) || row.before.image === row.after.image) {
       errors.push(`debt return repeats hub plate or changes exit: ${JSON.stringify(row)}`);
     }
   }

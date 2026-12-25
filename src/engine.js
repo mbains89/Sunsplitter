@@ -82,7 +82,7 @@ function showCinematic(kind) {
   // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
   const frames = intro
-    ? INTRO_SLIDE_TEXT.slice()
+    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   currentCinematic = { kind, frames, index: 0, paused: reduced };
@@ -276,13 +276,13 @@ const NUDITY_PICTURES = new Set([
   "pursuit_lena.jpg",
   "rear_amara.jpg", "rear_lena.jpg", "rear_mira.jpg", "rear_sela.jpg",
   "romance_amara_tomas.jpg", "romance_lena_1.jpg",
-  "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg",
+  "shower_amara.jpg", "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg", "shower_vess.jpg", // SUN-REBUILD-SHIP-01
   "vess_intimate.jpg",
   // In images/ but rendered by no scene today.
   "afterglow_vess.jpg", "amara_rear.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg",
   "mira_rear.jpg", "mira_shower.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
   "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg",
-  "sela_rear.jpg", "shower_amara.jpg", "shower_vess.jpg"
+  "sela_rear.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
 const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image", "plate-viewer-image"];
@@ -475,8 +475,8 @@ function replaceRunState(next) {
   Object.assign(state, next);
 }
 
-// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: the run in memory, else the run
-// saved in the slot this one goes into. A slot that can't be read just means nobody is passed over.
+// SUN-CREW-SECRET-01 (L-067): who had the secret in the run before this one: lastRuns below
+// says which that is. A slot that can't be read just means nobody is passed over.
 function lastSecretHolder(slot) {
   return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
 }
@@ -493,13 +493,29 @@ function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
 }
 function lastRunFlag(slot, flag, known) {
-  if (state.flags && known(state.flags[flag])) return state.flags[flag];
-  try {
-    const saved = JSON.parse(localStorage.getItem(saveSlotKeys(slot).live));
-    return known(saved.flags[flag]) ? saved.flags[flag] : null;
-  } catch (e) {
-    return null;
-  }
+  const last = lastRuns(slot).find(flags => known(flags[flag]));
+  return last ? last[flag] : null;
+}
+// SUN-SAME-SHIP-01: the runs that may be the last one, likeliest first: the one in memory, the one Continue would open,
+// and the one in the slot this run goes into. After a reload a new run is offered an empty slot first, so without the
+// middle one it forgot what the last run had, and could repeat it.
+function lastRuns(slot) {
+  const saved = [continueSlot(), slot].map(from => {
+    try { return JSON.parse(localStorage.getItem(saveSlotKeys(from).live)).flags; } catch (e) { return null; }
+  });
+  return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
+}
+
+// SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
+// differently. Null when no run is left that drew anything.
+const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
+function lastShip(slot) {
+  const flags = lastRuns(slot).find(run => run.act1_drawn);
+  if (!flags) return null;
+  const ship = Object.fromEntries(SHIP_DRAWS.filter(key => flags[key] !== undefined).map(key => [key, flags[key]]));
+  const again = [flags.secret, flags.again].find(who => SECRET_HOLDERS.includes(who)) || "same";
+  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, act1_left: ship.act1_drawn, again } };
 }
 
 function beginFreshCampaign(opts) {
@@ -530,25 +546,42 @@ function beginFreshCampaign(opts) {
   const lastStories = lastLives(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
-  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
+  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"));
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
   const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
+  const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const again = opts.again ? lastShip(slot) : null; // SUN-SAME-SHIP-01
   resetRunState();
-  if (lastMatter) state.flags.matter_was = lastMatter;
-  if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
-  for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
-  if (lastAside) state.flags.aside_was = lastAside;
-  if (lastLocker) state.flags.locker_was = lastLocker;
-  if (lastChess) state.flags.chess_was = lastChess;
-  if (lastSecret) state.flags.secret_was = lastSecret;
-  if (lastMarks) state.flags.course_was = lastMarks;
-  if (lastStories) state.flags.lives_was = lastStories;
-  drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
+  // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
+  const day = again ? again.day : isRunDay(opts.day) ? opts.day : "";
+  if (day) state.flags.day = day;
+  else {
+    if (lastMatter) state.flags.matter_was = lastMatter;
+    if (lastEvents) state.flags.act1_was = lastEvents; // SUN-EARLY-EVENTS-01
+    for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
+    if (lastAside) state.flags.aside_was = lastAside;
+    if (lastLocker) state.flags.locker_was = lastLocker;
+    if (lastChess) state.flags.chess_was = lastChess;
+    if (lastSecret) state.flags.secret_was = lastSecret;
+    if (lastMarks) state.flags.course_was = lastMarks;
+    if (lastStories) state.flags.lives_was = lastStories;
+    if (lastRooms) state.flags.rooms_was = lastRooms;
+  }
+  drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
+  if (again && !day) {
+    const drawn = { ...state.flags };
+    for (const key of Object.keys(state.flags)) if (SHIP_DRAWS.includes(key) || /_was$/.test(key)) delete state.flags[key];
+    Object.assign(state.flags, again.flags);
+    if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
+  }
   state.flags.telling = telling;
+  drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,
@@ -597,12 +630,13 @@ function startGame() {
   return started;
 }
 
-function playAgain() {
+function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  const { commanderCallsign, commanderSeal, commanderOath } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true })) return;
+  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
   if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -829,8 +863,9 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
+  if (typeof commanderToSign === "function" && commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
 
@@ -891,7 +926,8 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = runTermsText(id, raw, !!opts.resume); // SUN-RUN-TERMS-01
+  raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -908,7 +944,7 @@ function showScene(id, opts) {
   if (rememberedLine) html += rememberedLineHtml(rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume && typeof backlogRecordScreen === "function") {
@@ -920,7 +956,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
+  const choiceList = nightChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []));
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1020,7 +1056,7 @@ function syncTextPaceControls() {
   const chip = document.getElementById("text-pace-chip");
   if (chip) {
     chip.textContent = paced
-      ? "Paced · tap for each paragraph"
+      ? "Paced · tap for each new paragraph"
       : "Instant · the whole scene at once";
   }
 }
@@ -1225,18 +1261,34 @@ function clearSceneReveal() {
   if (choicesEl) choicesEl.classList.remove("reveal-fade");
 }
 
+// SUN-READ-BEFORE-01 (src/read-before.js): a tap shows the next paragraph, and goes on through the ones after it that
+// this browser has shown before, up to the next one that is new. A screen that starts on something read before opens
+// on everything up to its first new paragraph. That one waits for a tap, which scrolls to it. from: how many show already, counting the next.
+function sceneRevealThrough(blocks, from) {
+  const known = block => typeof hasReadBefore === "function" && hasReadBefore(block.textContent);
+  let shown = from;
+  while (shown < blocks.length && known(blocks[shown])) shown++;
+  return shown;
+}
+function noteBlocksRead(blocks) {
+  if (blocks.length && typeof noteRead === "function") noteRead(blocks.map(block => block.textContent));
+}
+
 function beginSceneReveal(opts) {
   opts = opts || {};
   clearSceneReveal();
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
-  if (rerender || readTextPace() !== "paced") return false;
-  const blocks = sceneRevealBlocks();
-  if (blocks.length < 2 || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) return false;
+  const blocks = rerender ? [] : sceneRevealBlocks();
+  const shown = sceneRevealThrough(blocks, 1);
+  if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+    noteBlocksRead(blocks);
+    return false;
+  }
   blocks.forEach((p, index) => {
     p.classList.remove("reveal-fade");
-    if (index > 0) p.classList.add("reveal-hidden");
+    if (index >= shown) p.classList.add("reveal-hidden");
   });
-  sceneReveal = { blocks, shown: 1 };
+  sceneReveal = { blocks, shown };
   setSceneRevealChrome(true);
   return true;
 }
@@ -1279,12 +1331,14 @@ function scrollRevealedIntoView(block, keepChoice) {
     const choiceBox = firstChoice && typeof firstChoice.getClientRects === "function" && firstChoice.getClientRects().length ? firstChoice.getBoundingClientRect() : null;
     // SUN-IPHONE-POLISH-01: and with it as many of the choices as fit under the whole paragraph. On a phone
     // only the first used to show, flush with the bar, and read as the only one.
-    let lastFit = choiceBox;
+    // SUN-IPHONE-POLISH-02: when they don't all fit, the bar that counts the rest needs its strip as well.
+    let lastFit = choiceBox, cueRoom = 0;
     if (choiceBox) {
-      for (const btn of gameplayChoiceButtons()) {
-        const b = typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null;
-        if (b && b.height > 0 && b.bottom - box.top <= main.clientHeight) lastFit = b;
-      }
+      const boxes = gameplayChoiceButtons().map(btn => typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null).filter(b => b && b.height > 0);
+      const lastIn = room => boxes.filter(b => b.bottom - box.top <= room).pop();
+      const strip = lastIn(main.clientHeight) !== boxes[boxes.length - 1] && typeof choicesCueRoom === "function" ? choicesCueRoom() : 0;
+      if (strip && lastIn(main.clientHeight - strip)) cueRoom = strip;
+      lastFit = lastIn(main.clientHeight - cueRoom) || choiceBox;
     }
     // SUN-READON-KEY-SCROLL-01: the first choice has the keyboard focus, so it stays on screen when the
     // paragraph and it do not both fit.
@@ -1295,7 +1349,7 @@ function scrollRevealedIntoView(block, keepChoice) {
       maxScroll: main.scrollHeight - main.clientHeight,
       top: box.top + offset,
       bottom: box.bottom + offset,
-      reserve: sticky ? bar.height + padBottom : 0,
+      reserve: sticky ? bar.height + padBottom : cueRoom,
       follow: pending && !sticky ? bar.bottom + offset : (lastFit ? lastFit.bottom + offset : 0)
     });
     if (target == null || target === Math.round(main.scrollTop)) return;
@@ -1336,8 +1390,9 @@ function advanceSceneReveal(source) {
   if (!reveal) return false;
   const block = reveal.blocks[reveal.shown];
   if (block) {
-    showRevealBlock(block);
-    reveal.shown += 1;
+    const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
+    reveal.blocks.slice(reveal.shown, shown).forEach(showRevealBlock);
+    reveal.shown = shown;
   }
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
@@ -1356,6 +1411,7 @@ function finishSceneReveal(source) {
   if (!reveal) return false;
   reveal.blocks.slice(reveal.shown).forEach(showRevealBlock);
   reveal.shown = reveal.blocks.length;
+  noteBlocksRead(reveal.blocks);
   const active = document.activeElement;
   const controls = document.getElementById("reveal-controls");
   const focusWasOnControls = !!(active && controls && typeof controls.contains === "function" && controls.contains(active));
@@ -1974,6 +2030,7 @@ const PLATE_FACES = {
   // SUN-HITL-LATE-SIX-01: the six approved Grok Imagine cards recovered from the $ Art chat
   // (XCckB, CzOb5, wT0pe, SJDX2, 8flOC, njQ5P), each checked against the official portraits.
   "images/shower_mira.jpg": ["mira"],
+  "images/shower_amara.jpg": ["amara"], "images/shower_vess.jpg": ["vess"], // SUN-REBUILD-SHIP-01
   "images/rear_mira.jpg": ["mira"],
   "images/rear_amara.jpg": ["amara"],
   "images/rear_sela.jpg": ["sela"],
@@ -2005,6 +2062,14 @@ const PLATE_FACES = {
   "images/offshift_lena.jpg": ["lena"],
   "images/offshift_sela.jpg": ["sela"],
   "images/offshift_amara.jpg": ["amara"],
+  // SUN-SPINE-PLATES-01: plates locked on 2026-08-25 (and Vess's two signal plates), first shown now.
+  "images/offshift_elias.jpg": ["elias"],
+  "images/bond_elias_close.jpg": ["elias"],
+  "images/quiet_tomas_2.jpg": ["tomas"],
+  "images/bond_jiro_close.jpg": ["jiro"],
+  "images/work_jiro_nav.jpg": ["jiro"],
+  "images/vess_signal_2.jpg": ["vess"],
+  "images/vess_signal_3.jpg": ["vess"],
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
   "images/transmission.jpg": ["elias"],

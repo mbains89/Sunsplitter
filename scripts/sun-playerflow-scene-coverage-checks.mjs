@@ -16,6 +16,7 @@ const SEED = 12; // 12, 13 and 14 all pass (SUN-CREW-LIVES-02)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",
   later_back: "redirect-only: onEnter always returns the scene a branch's later scene stood in front of (SUN-BRANCHES-LATER-01)",
@@ -56,6 +57,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
+      if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
       showScene("wake");
       // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
       const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];

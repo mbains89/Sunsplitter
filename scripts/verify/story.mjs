@@ -599,8 +599,8 @@ export function commanderIdentityChecks(runtime) {
   for (const [label, pattern] of forbiddenLanguage.slice(0, 5)) {
     if (pattern.test(reproductiveSurface)) errors.push(`pregnancy_check ${label}`);
   }
-  if (!fixture.pregnancyText.includes("If you have been with anyone") ||
-      !fixture.pregnancyText.includes("A living pregnancy competes") ||
+  if (!fixture.pregnancyText.includes("If you've been with anyone") ||
+      !fixture.pregnancyText.includes("A live one breathes the same air") ||
       fixture.pregnancyChoices.length !== 4) {
     errors.push("pregnancy_check no longer preserves role-neutral reproductive facts and choices");
   }

@@ -36,8 +36,8 @@ registerScenes({
   rourke_stop: {
     get text() { return `You give the order. ${isAlive("lena") ? `Lena stops working.` : ""}\n\nRourke made one small sound before the room went still.\n\nThe room feels colder. ${isAlive("mira") ? `Mira Solis, the drive engineer, will not look at you.` : ""} ${isAlive("amara") ? `Amara Vale, from hydroponics, turns her face to the wall.` : ""}\n\n${isAlive("elias") ? `Elias nods once, satisfied.` : ""}\n\nThe order is on Rourke's chart. It stays there.`; },
     choices: [
-      { text: "Face Lena. Own the order.", alive: "lena", next: "intro_lena", affinity: { lena: -4 }, effects: { cohesion: -2 } },
-      { text: "Do not linger. Move to the living.", next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 } }
+      { text: "Face Lena. Own the order.", alive: "lena", next: "intro_lena", affinity: { lena: -4 }, effects: { cohesion: -2 }, reply: [{ who: "lena", text: `She's taking her gloves off, a finger at a time, and laying them flat on the tray. "I heard you the first time, Commander," says Lena.` }] },
+      { text: "Do not linger. Move to the living.", next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 }, reply: [`You're out in the corridor before anybody has closed his eyes for him.`, { who: "elias", text: `"I'll see to it," says Elias.` }] }
     ],
     onEnter: () => {
       kill("rourke", "ordered to stop treatment");

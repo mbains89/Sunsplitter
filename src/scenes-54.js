@@ -112,7 +112,7 @@ registerScenes({
         text: "Pull them out. Log the exposure.",
         next: "breath_after",
         effects: { cohesion: -5, integrity: -1 },
-        reply: [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it is just people coughing in the dark."` }]
+        reply: [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
       },
       {
         text: "Seal the fouled branch. Spend nothing more here.",
@@ -133,7 +133,7 @@ registerScenes({
     },
     text: () => {
       let t = `Amara does not look at you while she opens the mature cultures. She does the oldest ones first, and she does them with her own knife.\n\n`;
-      t += `"This was the first piece of another world," she says. "Now it is a filter that will die with the biofilm."\n\n`;
+      t += `"These were to be the first thing planted, wherever we got to," she says. "Now they're a filter, the creatures."\n\n`;
       // SUN-ROMANCE-ARC-04 (L-050): the private debt lands inside the hard decision. Text only.
       if (state.romance.amara && state.flags.amara_vent_delayed) t += `"I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even."\n\n`;
       else if (state.romance.amara) t += `"Don't stand there owing me, love. Stand there breathing."\n\n`;
@@ -157,9 +157,9 @@ registerScenes({
     },
     text: () => {
       let t = `Lena sets the doses herself. The weakest lungs go under first.\n\n`;
-      if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I will want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
+      if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I'll want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
       t += `One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count. She stays awake to watch the margins.\n\n`;
-      t += `"I will not sleep until the loop is stable," she says. "If the numbers drift, I correct. That is the scar I am accepting."`;
+      t += `"I won't sleep until the loop is stable," she says. "If the numbers drift, I correct. If I drift, hit me."`;
       return t;
     },
     choices: [
@@ -192,7 +192,7 @@ registerScenes({
       if (state.promises.tomas === "broken" && state.flags.breath_answer === "trunks" && isAlive("tomas"))
         t += `Tomas has the trunk roster in his hand, every name on it. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
-        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
+        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
         : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;

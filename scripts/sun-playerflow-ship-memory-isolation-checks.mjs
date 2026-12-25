@@ -1,7 +1,7 @@
 // SUN-MEMORY-STORE-01 (L-054) — the ship memory never changes an outcome (design §2).
 //
 // Static: the storage key is named only in src/ship-memory.js (and the src/state.js header registry
-// comment); shipMemoryRead( is called only inside the five allowlisted surface functions; no scene
+// comment); shipMemoryRead( is called only inside the allowlisted surface functions; no scene
 // file or state.js code names shipMemory; the save, rule and ending-text functions do not read it;
 // resolveEnding only calls the run recorder, after the ending text is set; the engine's hooks are
 // the four guarded recorder calls and the three guarded ship-remembers line calls
@@ -30,14 +30,15 @@ const CHUNK = 20;
 const RELOAD_EVERY = 5;
 const MAX_STEPS = 700;
 const SEED = 54;
-const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
+const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm"];
 const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryClearTrail", "shipMemoryRecordRun"];
 // SUN-SHIP-REMEMBERS-01: the engine places the three lines; it calls each reader only behind a typeof guard.
 const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
 // SUN-SHIP-ECHOES-01: the only other screens that may carry a line, one each, when the last run gives cause.
-const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "breath_onset", "custody_onset",
+const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "act3_crisis_declare", "breath_onset", "custody_onset",
   "act3_lethal_lena_clock", "act3_lethal_tomas_cost", "act3_lethal_elias_order", "act3_lethal_mira_board",
-  "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding"]);
+  "intro_lena", "intro_elias", "act2_tether_dock", "act3_reckoning_cut", "vess_boarding",
+  "dying"]); // SUN-FIRST-NIGHT-01: once the player has worked out what tore the ring
 const REMEMBERS_RE = /<p class="ship-remembers">[^<]*<\/p>/g;
 // Functions that decide or print outcomes, or carry the run save: none may name the memory.
 const MUST_NOT_READ = ["snapshotState", "applySnapshot", "validImportedSnapshot", "buildSaveExport", "persistSave",

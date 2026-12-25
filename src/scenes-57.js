@@ -74,7 +74,7 @@ registerScenes({
     onEnter: () => { if (!canYellowCircle()) return "ending_check"; },
     text: () => {
       const f = state.flags;
-      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping.\n\n`
+      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping. It's where the ship is pointed. It isn't what anybody talks about.\n\n`
         : f.final === "comfort" ? `The heat comes up through the deck plates, a little more than the ship can afford. For a few cycles people walk about with their gloves off, looking at their own hands.\n\n`
         : `There was no speech. The cycle after the last order, the lamps come up on time and somebody complains about the paste.\n\n`;
       t += `What does change is the walls.\n\n`;
@@ -139,7 +139,7 @@ registerScenes({
       else t += `The beans are in flower. Everyone has been told what they cost and when they will be ready, and everyone has come to look at them anyway.\n\n`;
       const voice = isAlive("mira") ? "mira" : isAlive("jiro") ? "jiro" : isAlive("elias") ? "elias" : "";
       t += voice ? `Then there is a gap in the talk, and somebody uses it.\n\n` : `Then there is a gap in the talk, and everybody hears the same thing in it.\n\n`;
-      t += voice === "mira" ? `"The vault is on the same bus as this table," Mira says. She is not angry. "I would like that known by everyone who is eating at it. I am also eating at it."\n\n`
+      t += voice === "mira" ? `"The vault is on the same bus as this table," Mira says. She is not angry. "I'd like that known by everyone who's eating at it. I'm also eating at it."\n\n`
         : voice === "jiro" ? `"There's a count down there that only goes one way," Jiro says. He has a bowl in his hands like everybody else. "I'm not asking for anything. I just don't want us to stop saying it."\n\n`
         : voice === "elias" ? `"The vault," Elias says. "Somebody should say it. I'm saying it." He goes on eating.\n\n`
         : `The vault is on the same power as this table. You can feel it through the floor if you put your foot flat.\n\n`;

@@ -82,7 +82,7 @@ function resolveEnding() {
     text = buildQuietShipText(deadNames, shape, final);
   }
   // Still Burning — held together
-  else if (c >= 48 && s >= 5 && integ >= 22 && (leadership === "together" || reckon === "public" || reckon === "memory" || state.flags.mid_arc === "living")) {
+  else if (c >= 48 && s >= 5 && integ >= 22 && (leadership === "together" || reckon === "public" || reckon === "memory" || state.flags.mid_arc === "living" || roomsWarm())) {
     title = "Still Burning";
     art = "images/observation_bridge.jpg";
     text = buildStillBurningText(crisis, shape, final, planet);
@@ -108,7 +108,7 @@ function resolveEnding() {
   const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
   if (debt.length) {
     const names = debt.map(k => crew[k] ? crew[k].name : k);
-    text += "\n\nSome of the living never stopped measuring who got your private hours: " + names.join(", ") + ".";
+    text += (names.length === 1 ? "\n\nOne of the living" : "\n\nSome of the living") + " never stopped measuring who got your private hours: " + names.join(", ") + ".";
   }
   if (endingLastWords(title)) text += `\n\n${endingLastWords(title)}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle places its own.
@@ -140,6 +140,10 @@ function showWhatRemains() {
     crewEl.classList.toggle("hidden", !paragraphs.length);
     if (crewHeading) crewHeading.classList.toggle("hidden", !paragraphs.length);
   }
+  // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
+  const same = document.getElementById("btn-same-ship");
+  if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
+  if (typeof showLogLineForm === "function") showLogLineForm(); // SUN-LOG-LINE-01
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
   if (heading && typeof heading.focus === "function") {
@@ -147,19 +151,69 @@ function showWhatRemains() {
   }
 }
 
-// The Landfall gate, one source for resolveEnding and for the route that leads there.
+// The Landfall gate, one source for resolveEnding, for the route that leads there and for what the crew say before the
+// last order. Null when the ship can be landed; else the first thing in the way. cost: what the order itself will take.
+function landfallObstacle(cost) {
+  const f = state.flags, after = stat => state[stat] - ((cost && cost[stat]) || 0);
+  if (f.crisis === "vent") return "vent";
+  if (state.survivors < 6) return "hands";
+  if (f.vault_sacrifice === "living") return "spent";
+  if (after("embryos") < 65) return "embryos";
+  if (after("integrity") < 35) return "hull";
+  if (after("cohesion") < 50) return "crew";
+  return f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || ideologyShape() === "future" ? null : "asked";
+}
 function landfallGate() {
-  const f = state.flags;
-  return (
-    state.survivors >= 6 &&
-    state.cohesion >= 50 &&
-    state.embryos >= 65 &&
-    state.integrity >= 35 &&
-    f.crisis !== "vent" &&
-    f.vault_sacrifice !== "living" &&
-    f.final === "hold" &&
-    (f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || ideologyShape() === "future")
-  );
+  return state.flags.final === "hold" && !landfallObstacle();
+}
+
+// SUN-NEW-PLAYER-01: whoever would fly it says, before the last order, whether setting the course can end on the ground.
+// It gives the reason and never the ending. need: the stores that the order asks for.
+const LANDFALL_SAID = {
+  jiro: {
+    open: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice, and then I had Tomas check it, because he wants it more than I do."`,
+    openAlone: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice."`,
+    vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since I came aboard. I don't get to six."`,
+    hands: n => `"I can point us at it," Jiro says. "Landing is six stations, all manned. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
+    spent: () => `"I can point us at it," Jiro says. "There's nothing to put down there. The town in the plan starts with sixty-five percent of a vault, and we burned that keeping this room warm. I'm in this room. I'm only giving you the figure."`,
+    embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. The plan starts with sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
+    hull: () => `"I can point us at it," Jiro says. "The corridor brakes harder than the hull will stand now. We'd get there. I can't give you a position for afterward."`,
+    crew: () => `"I can point us at it," Jiro says. "Landing is nineteen minutes of everybody doing what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
+    asked: () => `"I can point us at it," Jiro says. "But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one."`,
+    short: (need, have) => `"It burns ${need} from the stores on the way down," he says. "We have ${have}."`
+  },
+  mira: {
+    open: () => `"The numbers close," Mira says. "Hull, vault, hands. I've been over them since yesterday, looking for the one that doesn't. We could land this ship."`,
+    vent: () => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and each of them has to believe the voice on the loop. I've timed how long people take to answer you since the airlock. It's four seconds too long."`,
+    hands: n => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and there are ${n} of us. I tried to automate the rest. It fails in the second minute, every time."`,
+    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. The plan starts at sixty-five percent of the vault, and we spent that on heat. I'm warm, so I can't complain about it accurately."`,
+    embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. The plan starts at sixty-five percent of the vault. We're at ${n}."`,
+    hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
+    crew: () => `"The drive will take us there," Mira says. "Landing is nineteen minutes of people handing each other numbers. This crew isn't handing each other the salt."`,
+    asked: () => `"The drive will take us there," Mira says. "Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there."`,
+    short: (need, have) => `"Braking costs ${need} from the stores," she says. "We have ${have}."`
+  },
+  board: {
+    open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
+    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
+    hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
+    spent: () => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault, and you spent that on keeping people warm.`,
+    embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
+    hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
+    crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
+    asked: () => `The landing plan is on the board, in six columns, one for each station. They're empty. Nobody has been asked.`,
+    short: (need, have) => `It burns ${need} from the stores on the way down. There are ${have}.`
+  }
+};
+const NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty"];
+function numberWord(n) { return NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // below seventy
+function landfallSaid(cost, need) {
+  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro");
+  const said = LANDFALL_SAID[jiro ? "jiro" : isAlive("mira") ? "mira" : "board"];
+  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : state.survivors))} It would be a heading, and not a landing.`;
+  const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
+  return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
 
 // SUN-LANDFALL-ROUTE-01 (L-051): will this run end in Landfall? resolveEnding tries the Yellow Circle first.
@@ -383,6 +437,7 @@ function buildQuietShipText(deadNames, shape, final) {
   // SUN-BLEAK-ENDING-HONESTY-01: not after crew died at the Commander's order or refusal.
   if (shape === "living" && !deathByOrder()) text += `You looked after the people whenever you could. There just weren't enough of them to go round.\n\n`;
   text += buildFinalOrderText(final);
+  text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
   text += `The Sunsplitter drifts. Things stop, one at a time. After each one, somebody goes round and turns off its light, so that it won't look broken.`;
   return text;
 }
@@ -502,6 +557,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) later.push(`The queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`);
   if (title !== "The Quiet Ship") later.push(...endingFeatureLines(title));
+  else if (beforeQuietLine()) later.push(beforeQuietLine()); // SUN-COMMANDER-PAST-01
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text + endingLaterText(later);
 }
@@ -510,6 +566,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
 // Quiet Ship has it.
 function endingFeatureLines(title) {
   return [
+    beforeEndingLine(), // SUN-COMMANDER-PAST-01
     tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
@@ -525,6 +582,7 @@ function endingFeatureLines(title) {
     matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
+    roomsEndingLine(title), // SUN-REBUILD-SHIP-01
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
   ].filter(Boolean);
@@ -605,7 +663,7 @@ const BEFORE_LAST_ORDER = {
   mira: `Mira gets to you before you give the order. "I can give you load figures for every order on that board," she says. "I can't give you one for after. I want there to be an after. That's not a finding. I'm just telling you."`,
   tomas: `Tomas gets to you before you give the order, with a bowl. "Eat," he says. "Then decide. Nobody ever chose well for other people on an empty stomach." He stays until the bowl is empty, and he does not ask what you will say.`,
   amara: `Amara gets to you before you give the order. "You'll pick, and some of us will hate it, and the beans will still want water," she says. "Don't choose so they'll love you. Choose so you can look at them."`,
-  jiro: `Jiro gets to you before you give the order. "I have a fix, an error bar, and no opinion," he says. He does not leave. "Correction. I have one. You have been awake for thirty-one hours. Decide, and then go to sleep."`,
+  jiro: `Jiro gets to you before you give the order. "I have a fix, an error bar, and no opinion," he says. He does not leave. "Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep."`,
   sela: `Sela gets to you before you give the order. "When it is done, come and sit with me at yellow," she says. "You do not have to tell me why you chose it. I will ask only whether you have eaten."`,
   vess: `Vess gets to you before you give the order. "When you've decided, tell me before you log it," she says. A half beat. "I've had enough last orders arrive as text."`
 };

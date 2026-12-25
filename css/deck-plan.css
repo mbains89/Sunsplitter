@@ -1,0 +1,44 @@
+/* SUN-REBUILD-SHIP-01: the drawing of the ship, on the screens where a room is picked and in the Menu under the course.
+   An inline drawing, scaled to the column like the course map: 340 units wide. */
+.deck-plan {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+#story > .deck-plan {
+  margin-bottom: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+#course-view .deck-plan { margin-top: 18px; }
+
+.deck-hull { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+.deck-room rect { fill: var(--bg); stroke: var(--dim); stroke-width: 1.2; }
+.deck-room text,
+.deck-key { font-family: var(--font-mono); font-size: 13px; fill: var(--dim); }
+.deck-room text { text-anchor: middle; }
+
+.deck-lived rect { fill: #1c2530; stroke: #33465a; }
+.deck-lived text { fill: #8fa3b8; }
+
+.deck-open rect { fill: #e0a24a; stroke: #f6cf8e; }
+.deck-open text { fill: #17120a; font-weight: 700; }
+
+.deck-shut rect { stroke: #7cc4d6; stroke-dasharray: 4 3; }
+.deck-shut text { fill: var(--text); }
+.deck-shut[data-room] { cursor: pointer; }
+
+.deck-none rect { fill: url(#deck-hatch); stroke: #2a323c; }
+.deck-none text { fill: #6d7885; }
+.deck-hatch { stroke: #2a323c; stroke-width: 2; }
+
+.deck-gone rect { fill: #101418; stroke: #55606c; }
+.deck-gone text { fill: #6d7885; }
+.deck-cross { stroke: #9fb4c6; stroke-width: 1.4; opacity: 0.7; }
+
+.deck-pointed rect { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: none; }
+#choices .deck-picked { outline: 2px solid var(--focus); outline-offset: -2px; }

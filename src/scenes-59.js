@@ -36,11 +36,11 @@ He works without talking. When you fumble a plate he has it before you know that
     hush: `You don't answer, and he doesn't need it answered. When the lamp comes back Elias is facing outward with one hand closed on your line, and it has plainly been there the whole time.`
   },
   mira: {
-    get hull() { return `${state.flags.custody_answer === "severed" ? `"The cold from the junction is still in me," Mira says at the lock. "I have allowed for it."\n\n` : ""}Mira goes along the rail hand over hand and does not once look down. She is reading the plates through her gloves.
+    get hull() { return `${state.flags.custody_answer === "severed" ? `"The cold from the junction is still in me," Mira says at the lock. "I've allowed for it."\n\n` : ""}Mira goes along the rail hand over hand and does not once look down. She is reading the plates through her gloves.
 
-"This one is mine," she says. "The week of the breach. I was tired. Observe the bead." You observe it. To you it is a weld. "It is a confession," says Mira. "I will do that one again myself. You may hold the lamp."`; },
-    dark: `"I am not looking at the stars," Mira says. "I want that understood. I have my hand on the hull, and I am listening." A long breath over the radio. "From inside, you hear what is failing. From here you hear how much is not."`,
-    say: { text: "\"What does she sound like?\"", reply: `"Like somebody who has been ordered to rest and has no intention of it," Mira says. "I am fond of her. Do not put that in the log."` },
+"This one is mine," she says. "The week of the breach. I was tired. Observe the bead." You observe it. To you it is a weld. "It's a confession," says Mira. "I'll do that one again myself. You may hold the lamp."`; },
+    dark: `"I'm not looking at the stars," Mira says. "I want that understood. I have my hand on the hull, and I'm listening." A long breath over the radio. "From inside, you hear what's failing. From here you hear how much isn't."`,
+    say: { text: "\"What does she sound like?\"", reply: `"Like somebody who has been ordered to rest and has no intention of it," Mira says. "I'm fond of her. Don't put that in the log."` },
     hush: `Neither of you says anything. After a while Mira's glove raps the rail twice, beside yours. It is a diagnostic. You are nearly sure that it is also company.`
   },
   tomas: {
@@ -150,6 +150,7 @@ registerScenes({
   outside_lock: {
     image: "images/corridor_variant_3.jpg",
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `The work order has been on the board since the week of the breach. Nine plates, outer skin, frame twenty to frame twenty-eight. It has never once been the most urgent thing on the list, so it has never been done, and every hard hour since then has gone through that piece of hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
       t += `Two suits. One rail. A crate of plate, and a torch that works if you are polite to it. Nobody goes out alone.\n\nSomebody has to be on the other end of your line.`;

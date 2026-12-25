@@ -494,7 +494,7 @@ export function pairShieldReachabilityChecks(runtime) {
       errors.push(`pair_shield_cold saved ${label} entry rendered an ineligible speaker, image, write, or exit`);
     }
   }
-  if (fixture.savedEligible.scene !== "pair_shield_cold" || fixture.savedEligible.image !== "images/elias.jpg" || !fixture.savedEligible.text.includes("Elias gives the watch report") || fixture.savedEligible.memoriesAdded !== 0) {
+  if (fixture.savedEligible.scene !== "pair_shield_cold" || fixture.savedEligible.image !== "images/bond_elias_close.jpg" || !fixture.savedEligible.text.includes("Elias gives the watch report") || fixture.savedEligible.memoriesAdded !== 0) {
     errors.push("eligible completed pair_shield_cold save did not resume without repeating entry writes");
   }
   return errors;

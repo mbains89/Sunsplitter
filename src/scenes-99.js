@@ -17,7 +17,7 @@ const TOOTH_PULLERS = {
   lena: { text: "Lena. It's her job.", trust: { lena: 5 },
     reply: `She puts one knee on your chest. "I once took a man's leg off in a lift," says Lena. "This is worse. Legs don't try to talk to you." There's a noise like somebody stepping on a biscuit. She holds it up to the lamp and she doesn't say anything, and then she puts her forehead down on yours for a second. "All done," she says. "You were very bad."` },
   mira: { text: "Mira. She's built something.", trust: { mira: 5 },
-    reply: `She has made a tool for it. It's beautifully clean, and you wish that you hadn't seen it. "It will take four seconds," says Mira. "I'll count, so that you know which one you are in." It takes four seconds. She's still holding your chin when she gets to nine. "I had some left over," she says.` },
+    reply: `She has made a tool for it. It's beautifully clean, and you wish that you hadn't seen it. "It'll take four seconds," says Mira. "I'll count, so that you know which one you're in." It takes four seconds. She's still holding your chin when she gets to nine. "I had some left over," she says.` },
   elias: { text: "Elias. A door and a length of line.", trust: { elias: 5 },
     reply: `He ties the knot himself, and checks it twice. "On three," says Elias. "One." He shuts the door. After a time you're able to ask him what happened to two. "Nobody's ever ready for three," he says. He has picked you up off the deck, and he hasn't quite put you down.` },
   amara: { text: "Amara. She's good with roots.", trust: { amara: 5 },

@@ -25,7 +25,7 @@ const DRIFT_FIRST = {
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
   amara: `Amara's hair goes everywhere at once. "Oh, that's grand," she says, from somewhere inside it.`,
-  jiro: `"Up is a convention," says Jiro, upside down. "It has been suspended."`,
+  jiro: `"Up is a convention," says Jiro, upside down. "It's been suspended."`,
   sela: `Sela has begun to tilt, very slowly, with her hands folded. She does not correct it. She appears to be waiting to see where it goes.`,
   vess: `Vess doesn't do anything. She was at this end of the corridor, and now she is at the other. Nobody saw her push.`
 };
@@ -35,7 +35,7 @@ const DRIFT_WIN = {
   jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I don't race," he says. "I arrive."`,
   amara: `Amara wins, sideways, with her eyes shut. She would like it known that she doesn't recall any of it.`,
   tomas: `Tomas wins. He is a big man, and once he's going there is nothing on that ship that could stop him, and it turns out that this includes Tomas.`,
-  mira: `Mira wins by four meters. "Everyone else was steering," she says. "There is nothing to steer with."`,
+  mira: `Mira wins by four meters. "Everyone else was steering," she says. "There's nothing to steer with."`,
   elias: `Elias wins. He went straight down the middle, and he was looking behind him the whole way.`,
   sela: `Sela wins. Nobody understands it. She pushed off with one hand, as you would close a door, and nothing got in her way.`,
   lena: `Lena wins, and has to be told so. She had seen somebody bleeding at the far end.`

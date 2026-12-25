@@ -17,14 +17,14 @@ registerScenes({
 
 "If this is about guilt, I will throw you out. If this is about not wanting to be alone with the math, sit down."
 
-She does not soften the prognosis. She softens nothing. The offer is presence — and, if you both decide, more.`;
+${ventShadow("lena")}She does not soften the prognosis. She softens nothing. The offer is presence — and, if you both decide, more.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Sit down. Cross the line without pity.", next: "romance_lena_sex", affinity: { lena: 10 }, trust: { lena: 6 } },
-        { text: "Sit with her. No further.", next: "intimacy_window", affinity: { lena: 8 }, trust: { lena: 6 }, mark: { lena: "held_only" } },
-        { text: "Leave before this becomes something you cannot schedule.", next: "intimacy_window", mark: { lena: "declined" } }
+        { text: "Sit with her. No further.", next: "intimacy_window", affinity: { lena: 8 }, trust: { lena: 6 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `You sit. She goes on putting things in the cabinet, and when there's nothing left to put in it, she sits down as well. "Ten minutes," says Lena. It's longer than that.` }] },
+        { text: "Leave before this becomes something you cannot schedule.", next: "intimacy_window", mark: { lena: "declined" }, reply: [{ who: "lena", text: `Lena doesn't look round. When you're at the hatch, she says, "You could have sent a note."` }] }
       ];
     }
   },
@@ -45,7 +45,7 @@ Amara looks at you over his shoulder and holds it. "I'll not make you read it of
 
 "I want you with us," Tomas says, plainly, the way he says names at the count. "Not watching from the hatch. With us, all of it, for as long as the hour holds. I've wanted to ask for a while and kept finding reasons the hour wasn't ours. This one is. Stay."
 
-"You can leave," Amara says. "Or you can stay. Those are the only clean options."`;
+${spoonTogether() ? `"Mira's on until six," Amara adds, "and it was she who swapped the shifts, so you needn't be looking at the hatch."\n\n` : ``}"You can leave," Amara says. "Or you can stay. Those are the only clean options."`;
     },
     get choices() {
       if (!isAlive("amara") || !isAlive("tomas")) return [{ text: "Move on.", next: "intimacy_window" }];

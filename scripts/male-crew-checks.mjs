@@ -59,7 +59,7 @@ export function maleCrewChecks(runtime) {
       const text = scene.text(), choices = scene.choices, image = resolveSceneImage(id, scene);
       if (JSON.stringify(state) !== before || choices.length !== 1 || !canAffordEffects(choices[0].effects)) return false;
       if (Object.keys(choices[0]).some(k => !["text", "next"].includes(k))) return false;
-      if (isAlive(who)) { if (image !== "images/" + who + ".jpg") return false; }
+      if (isAlive(who)) { if (image !== (who === "elias" ? "images/quiet_elias.jpg" : "images/" + who + ".jpg")) return false; }
       else if (/\\b(Elias|Jiro|he|his|him)\\b/i.test(text) || image !== "images/onboarding_background.jpg") return false;
     }
     for (const cause of ["resources diverted to the vault", "vented with the lower ring", "finished the repair", "ordered to stop treatment"]) {

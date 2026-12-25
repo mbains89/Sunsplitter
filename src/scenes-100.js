@@ -199,7 +199,7 @@ The pencil's in the spine. It has been sharpened.`
 
 ORDER UP, it says on the lid.
 
-It's a pie. It's as big as a hatch cover, and it's cherry, or somebody's idea of cherry, and there's one fork for each of you. It's still hot in the middle. ${isAlive("mira") ? `Mira has walked round it twice. "It has been in vacuum for sixteen days," she says. "I want to know what is in that pie." She thinks. "I don't want to know what is in that pie."` : `It has been out there for sixteen days. Nobody can explain it, and nobody wants to be the one to try.`}
+It's a pie. It's as big as a hatch cover, and it's cherry, or somebody's idea of cherry, and there's one fork for each of you. It's still hot in the middle. ${isAlive("mira") ? `Mira has walked round it twice. "It's been in vacuum for sixteen days," she says. "I want to know what's in that pie." She thinks. "I don't want to know what's in that pie."` : `It has been out there for sixteen days. Nobody can explain it, and nobody wants to be the one to try.`}
 
 There's a slip tucked in at the edge. ${state.flags.diner === "pie" ? `"You only had a forkful, hon."` : `"You didn't stay for dessert, hon."`}`,
     choices: [
@@ -267,7 +267,7 @@ function placeBack() {
 // One owed scene is enough for the quiet after the crises.
 function placeBackDue(id) {
   const f = state.flags;
-  return quietAfterCrisis(id) && !f.place_back && !f.dawn_late && !f.left_heading && !f.left_fact && !f.tug_end && !!placeBack();
+  return quietAfterCrisis(id) && !f.before && !f.place_back && !f.dawn_late && !f.left_heading && !f.left_fact && !f.tug_end && !!placeBack();
 }
 LATER_SCENES.place_back = { due: placeBackDue };
 

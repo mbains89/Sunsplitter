@@ -56,8 +56,10 @@ const EVENT_GROUPS = {
   act1: { left: "act1_left", now: "act1_now", exit: "time_pass",
     entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food",
       // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
-      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum" },
-    always: ["seal"], draw: 4 },
+      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
+      // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
+      before: "event_before" },
+    always: ["seal"], apart: ["before"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -82,9 +84,39 @@ let courseListsMade = null;
 const courseLists = () => courseListsMade || (courseListsMade = orderedPicks(COURSE_MARKS, COURSE_DRAW));
 
 // A new run draws both orders, and the marks on its map. Fisher-Yates over the written order.
+// SUN-DAYS-RUN-01 (L-065, L-067): today's ship. A run started as "today's ship" draws from its date, so everybody who starts
+// one on the same day gets the same events, places, stories, small game and secret. Any other run draws by chance.
+let dayDraw = null;
+function chance() { return dayDraw ? dayDraw() : Math.random(); }
+function runDay(date = new Date()) {
+  const two = n => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
+function isRunDay(value) {
+  const [, y, m, d] = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(typeof value === "string" ? value : "") || [];
+  return !!y && runDay(new Date(Number(y), Number(m) - 1, Number(d))) === value;
+}
+// Runs `draw` with numbers that depend only on the date and on `what` is being drawn.
+function drawForDay(day, what, draw) {
+  if (!isRunDay(day)) return draw();
+  let n = 2166136261;
+  for (const c of `${day} ${what}`) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
+  dayDraw = () => {
+    n = n + 0x6D2B79F5 | 0;
+    let t = Math.imul(n ^ n >>> 15, n | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  try { return draw(); } finally { dayDraw = null; }
+}
+function runDayWords(day) {
+  if (!isRunDay(day)) return "";
+  const [y, m, d] = day.split("-").map(Number);
+  return `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${d}, ${y}`;
+}
 function drawnOrder(keys) {
   for (let i = keys.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(chance() * (i + 1));
     [keys[i], keys[j]] = [keys[j], keys[i]];
   }
   return keys.join("-");
@@ -93,28 +125,34 @@ function drawnOrder(keys) {
 function eventsDrawn(group) {
   const keys = Object.keys(group.entries);
   if (!group.draw) return keys;
-  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !was.includes(key));
+  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
 // SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
-const ASIDES = ["locker", "shop", "duct", "chess"];
+const ASIDES = ["locker", "shop", "duct", "chess", "wakeup", "lost"];
 function drawAside() {
   const open = ASIDES.filter(key => key !== state.flags.aside_was);
-  state.flags.aside = open[Math.floor(Math.random() * open.length)];
+  state.flags.aside = open[Math.floor(chance() * open.length)];
   if (state.flags.aside === "locker") drawLocker(); // src/scenes-91.js
-  else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(Math.random() * SHOP_LIMITS.length)]; // src/scenes-92.js
+  else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(chance() * SHOP_LIMITS.length)]; // src/scenes-92.js
   else if (state.flags.aside === "chess") drawChess(); // src/scenes-94.js
-  else state.flags.duct_rule = DUCT_RULES[Math.floor(Math.random() * DUCT_RULES.length)]; // src/scenes-93.js
+  else if (state.flags.aside === "wakeup") drawWakeup(); // src/scenes-102.js
+  else if (state.flags.aside === "lost") drawLost(); // src/scenes-103.js
+  else state.flags.duct_rule = DUCT_RULES[Math.floor(chance() * DUCT_RULES.length)]; // src/scenes-93.js
 }
-// Called by showScene with the scene that the player is walking into. The locker, the ducts and the chess set come after the first of the
+// Called by showScene with the scene that the player is walking into. The locker, the ducts, the chess set, the wake-up call and the crate come after the first of the
 // early events, which is over once the run is sent on to another. The shop has its own place (shopHandoff).
 function asideHandoff(id) {
   const now = state.flags.act1_now, entries = EVENT_GROUPS.act1.entries;
   const opens = state.flags.locker_code && !state.flags.locker ? "locker_tag" : state.flags.duct_rule && !state.flags.duct ? "duct_noise"
-    : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board" : "";
+    : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board"
+    : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box"
+    : state.flags.lost_bag && !state.flags.lost_end && lostOpen() ? "lost_crate" : "";
   if (!opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
   if (opens === "locker_tag") state.flags.locker = "found";
   else if (opens === "duct_noise") state.flags.duct = "in";
+  else if (opens === "wakeup_box") state.flags.wakeup = "in";
+  else if (opens === "lost_crate") state.flags.lost_end = "in";
   else state.flags.chess = "in";
   return opens;
 }
@@ -130,6 +168,7 @@ function drawEventOrder() {
   drawMatter(); // SUN-SMALL-MATTERS-01
   drawAside(); // SUN-SMALL-GAMES-01
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
+  drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
 }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
@@ -203,7 +242,21 @@ function eventHandoff(id) {
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
 //   time_pass and the endings.
-// SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess"; this run's small game, absent in an older save) and aside_was (last run's).
+// SUN-COMMANDER-PAST-01, src/scenes-110.js to 114: before ("bench" | "yard" | "boat" | "coat"; who the Commander was, picked in the
+//   Commander panel and absent when nobody said), before_did (the answer in event_before), before_told ("elias"; the bus driver told
+//   him), before_end (the answer in before_late) and before_with (who it was given to). Read by that group, the crises and the endings.
+// SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
+// SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
+//   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
+// SUN-REBUILD-SHIP-01 (L-073), src/scenes-120.js to 123: rooms_draw (the five shut rooms this run has, joined with "-") and rooms_frail (the one
+//   that the frost takes at the second repair), both drawn at a new run and absent in an older save; rooms_was (last run's); rooms_stop ("1" |
+//   "2" | "3"; repairs settled), rooms_fixed (what was opened, joined), rooms_last (the last one opened, or "none") and rooms_gone (lost, or
+//   "none"). One flag for each room when it's opened: room_surgery ("hers" | "taught" | "kept"), room_baths ("swim" | "reserve"), room_kitchen
+//   ("table" | "stores"), room_cinema ("fridays" | "seats"), room_lathe ("hers" | "mending"), room_suits ("names" | "ours"); the records room
+//   writes cascade_truth. Later: way_lena "surgery", way_tomas "suits", way_elias "archive" | "suits", way_mira "lathe", breath_answer and
+//   custody_answer "bath", baths_night (a partner's key | "all" | "alone"), cinema_end ("rows" | "light" | "stopped"), rooms_supper ("table" |
+//   "film"). Read by those scenes, the corridor, the endings and What Remains.
+// SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess" | "wakeup" | "lost"; this run's small game, absent in an older save) and aside_was (last run's).
 //   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
 //   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
 //   "cut" | "opened" | "jammed"), locker_asked (who was asked, joined with "-"), locker_end (what was done with it: LOCKER_ENDS).
@@ -212,6 +265,10 @@ function eventHandoff(id) {
 //   DUCT_ENDS), duct_step, duct_wrong.
 //   src/scenes-94.js (SUN-CHESS-01): chess_who (who moves the black pieces, drawn at a new run), chess_was (who it was the last time), chess
 //   ("in", then CHESS_ENDS), chess_notes (what was tried, joined with "-"), chess_asked (who was named). All are read by the endings.
+//   src/scenes-102.js (SUN-WAKE-UP-CALL-01): wakeup_fix ("sponsor" | "cheer" | "clapping"; what the box adds, drawn at a new run), wakeup
+//   ("in", then WAKEUP_ENDS), wakeup_say (how each part of the message was said, joined with "-"). Read by time_pass and the endings.
+//   src/scenes-103.js (SUN-LOST-PROPERTY-01): lost_bag (three LOST_THINGS, joined with "-", drawn at a new run), lost_gave (who was
+//   asked about each, joined with "-") and lost_end ("in", then LOST_ENDS). Read by the endings.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -244,6 +301,9 @@ function eventHandoff(id) {
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
 // SUN-SECOND-TELLING-01: telling ("a" | "b"; which of its two texts each shared scene uses this run, never last run's).
 //   Written in beginFreshCampaign; unset in an older save, which reads the first. src/second-telling.js.
+// SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
+//   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
+//   an older save, which shows nothing. They change no outcome. src/first-night.js.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -285,7 +345,7 @@ function eventHandoff(id) {
 // L-054 (2026-11-05; rulings 2026-11-25 D1(a) D2(a) D5(a) D6(a) D7(a) D10), cross-run ship memory:
 //   localStorage "sunsplitter_ship_memory_v1", owned by src/ship-memory.js. Its own namespace, one
 //   per browser: { v, runs, endings, lost, plates, forks { crisis, vault, tether, lethal, final },
-//   last, prints, trail } (trail = each save slot's in-progress hard-call scene ids, keyed "1"-"3";
+//   last, prints, trail, kept, night { found, answer } } (trail = each save slot's in-progress hard-call scene ids, keyed "1"-"3";
 //   SUN-SAVED-RUNS-01). Not run state: never in `state`,
 //   snapshotState, saves or the export, and no scene or rule reads it. Not `state.memories`.
 
@@ -428,12 +488,12 @@ const sceneImages = {
   offshift_tomas:      "images/quiet_tomas.jpg",
   offshift_tomas_r:    "images/offshift_tomas_r.jpg",
   offshift_amara:      "images/quiet_amara.jpg",
-  offshift_jiro:       "images/jiro.jpg",
+  offshift_jiro:       "images/work_jiro_nav.jpg",
   offshift_sela:       "images/sela_ritual.jpg",
   offshift_vess:       "images/vess.jpg",
   pair_grudge_settle:  "images/pair_grudge_settle.jpg",
   pair_favor_confront: "images/hydroponics_amara.jpg",
-  pair_shield_cold:    "images/elias.jpg",
+  pair_shield_cold:    "images/bond_elias_close.jpg",
   warmth_meal:         "images/hydroponics.jpg",
   warmth_laughter:     'images/warmth_laughter.jpg',
   warmth_music:        "images/warmth_music.jpg",
@@ -452,7 +512,7 @@ const sceneImages = {
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/corridor_variant.jpg",
   seal_or_food:     "images/corridor_variant.jpg",
-  history_elias:    "images/elias.jpg",
+  history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/corridor_pressure_4.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
@@ -474,7 +534,7 @@ const sceneImages = {
   act3_reckoning_delay: 'images/act3_reckoning_delay.jpg',
   act3_reckoning_cut:   "images/act3_reckoning_cut.jpg",
   act3_reckoning_briefing: "images/act3_reckoning_briefing.jpg",
-  act3_vault_face:      "images/vault.jpg",
+  act3_vault_face:      "images/bridge_briefing_charts.jpg",
   act3_vault_face_read: "images/vault.jpg",
   act3_spine_next:      "images/corridor_variant_2.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
@@ -513,7 +573,7 @@ const sceneImages = {
 
   // Character beats
   lena_dying:      "images/lena.jpg",
-  past_leak:       "images/elias.jpg",
+  past_leak:       "images/offshift_elias.jpg",
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",
@@ -975,6 +1035,20 @@ function privateHourTaken() {
     !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || "");
 }
 
+// SUN-NEW-PLAYER-01: every private hour so far was a held one. Nobody aboard believes that.
+function onlySatUp() {
+  return privateHourTaken() && !ROMANCEABLE.some(k => state.romance[k]) && !state.romance.amara_tomas && !state.flags.ship_interrupt_fired;
+}
+
+// SUN-NEW-PLAYER-01: whoever asks for a private hour after the airlock does not pretend that it was not opened. Text only.
+function ventShadow(who) {
+  if (state.flags.crisis !== "vent") return "";
+  return {
+    lena: `"There are two charts in my drawer with nothing to write in them," she says. "You gave that order. I'm not going to chart round it, and it's in here with us. All right. Now I've said it."\n\n`,
+    mira: `"I have the airlock log open on the other screen," she says. "It's your order and it's my shift. I haven't forgiven it. I check every day. I'd still rather that you stayed."\n\n`
+  }[who] || "";
+}
+
 function relationshipDebtors() {
   // Living crew who notice heavy favoritism / exclusive romance and cool off.
   // Not jealousy minigame — people measuring who gets private time.
@@ -1102,18 +1176,30 @@ function whatRemainsCrisisFact() {
     trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
     garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
     blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
+    bath: "the biofilm ended with all the ship's air bubbled through the baths", // SUN-REBUILD-SHIP-01
     alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
     oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
-    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
+    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour",
+    hearing: "the biofilm ended with everybody aboard taking ten minutes at a time in the scrubber trunks", // SUN-COMMANDER-PAST-01
+    sitdown: "the biofilm ended with everybody sitting down for three days, until it starved",
+    doors: "the biofilm ended with the ship emptied and cleaned one room at a time",
+    window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
-    possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
+    possession: state.flags.vault_sacrifice === "living" // SUN-OPEN-PATHS-01
+      ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
+      : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
     shared: "the thermal-spine overload ended with Sela holding the second physical key",
+    bath: "the thermal-spine overload ended with the vault's heat run off into the baths", // SUN-REBUILD-SHIP-01
     alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
     steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
-    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room"
+    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room",
+    ruling: "the thermal-spine overload ended with a hearing, and a ruling that the vault and the ring would each take a part", // SUN-COMMANDER-PAST-01
+    tearun: "the thermal-spine overload ended with the heat let out through a crawlway that was never on the plans",
+    rolled: "the thermal-spine overload ended with the ship rolled for four days, so that the dark took the heat",
+    asked: "the thermal-spine overload ended with the heat run through eleven tons of ice that everybody knew about but you"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];
@@ -1248,7 +1334,9 @@ function whatRemainsFacts() {
     split: "The recorded orders remained split between Future and Living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
-  const terms = whatRemainsTermsFact();
+  const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
+  const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
+    state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
@@ -1333,7 +1421,7 @@ function crewEpilogues() {
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was warm anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
@@ -1519,6 +1607,35 @@ function hasOpenRomanceGates() {
   return ROMANCEABLE.some(romanceOpen);
 }
 
+// SUN-ONE-EVENING-01: one private hour each evening. flags.evening_from is how many hours had been taken when this
+// evening began, and flags.evening_with is whose door was opened. A run saved before this has neither, and keeps the
+// old night, in which there was time for everybody.
+const EVENING_WHO = ["mira", "amara", "sela", "lena"];
+function privateHours() {
+  return EVENING_WHO.filter(who => state.romance[who] || hasMark(who, "held_only")).length +
+    EVENING_WHO.filter(who => state.pursuit[who]).length + (state.romance.amara_tomas ? 1 : 0);
+}
+function eveningCounted() { return typeof state.flags.evening_from === "number"; }
+function eveningSpent() { return eveningCounted() && privateHours() > state.flags.evening_from; }
+// Who would open a door for the first time. Amara's bay is bare once the garden has gone into the air, and nobody is
+// asked for an hour while they are dying of the last order. Lena has been dying since the first day, and has views on it.
+function eveningFirst(who) {
+  return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
+}
+// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+function eveningAgain(who) {
+  if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
+  if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
+  if (who === "lena" && (livesLove() || rescueSettled("jiro"))) return false;
+  if (who === "mira" && livesPaired() && isAlive("jiro")) return false;
+  if (who === "sela" && livesSelaVess()) return false;
+  return !(who === "amara" && (state.flags.trays_dead || state.flags.breath_answer === "garden"));
+}
+function eveningWalkIn() {
+  // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
+  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full";
+}
+
 
 function renderStatus() {
   const set = (id, value, display, classify) => {
@@ -1698,6 +1815,11 @@ function closingPartnerLine() {
   if (p === "vess") return "The relay bay light is on when you pass. Shut by morning.";
   if (p === "lena") return "Down-corridor, the medbay channel light burns past cycle-turn. Then it doesn't.";
   return "";
+}
+
+// SUN-NEW-PLAYER-01: a partner's late hour is still to come, so the door chosen at the junction is only the first.
+function lateHourToCome() {
+  return Object.keys(LATE_HOURS).some(w => isAlive(w) && LATE_HOURS[w].open() && !LATE_HOURS[w].done());
 }
 
 // SUN-ROMANCE-ENDINGS-REACH-01 (decision 12 widened, ruled 2026-11-08): a romance arc's last scene

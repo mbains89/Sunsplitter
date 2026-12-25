@@ -21,10 +21,10 @@ Not an alarm. A voice. Soft, almost childlike, cycling through fragments of the 
       if (isAlive("mira")) {
         t += `Mira stands in front of it with her arms crossed tightly.
 
-"It is a residual interface. The system was designed to report status to a living crew at the destination. ${{
+"It's a residual interface. It was built to report status to a living crew at the destination. ${{
           living: `You took power off the vault. It read the loss as a change of status and woke a deeper layer to report it.`,
           future: `You ring-fenced its power, so a deeper layer stayed awake that should have gone down with everything else.`
-        }[state.flags.vault_priority] || `Something in the power fluctuations woke a deeper layer.`} It is not conscious. It is worse. It is obedient to a purpose that no longer has a world."
+        }[state.flags.vault_priority] || `Something in the power fluctuations woke a deeper layer.`} It isn't conscious. I checked. It's following an instruction, and it can't be told that there's nobody at the other end."
 
 `;
       } else {

@@ -14,6 +14,11 @@ const KEEPSAKES = [
   ["screws", f => f.course_done === "broken", "Two screws from a door that wouldn't open."],
   ["fuse", f => f.birthday === "cake", "A birthday candle. It's really a fuse."],
   ["pipe", f => f.hum === "kept", "A length of pipe that plays one note."],
+  // SUN-COMMANDER-PAST-01, src/scenes-111.js to 114
+  ["bell", f => f.before === "bench" && !!f.before_did && f.before_did !== "none", "A bell off a galley timer, on a folded cloth."],
+  ["flask", f => f.before === "yard" && !!f.before_did, "A flask with a dent in it, about the size of a forehead."],
+  ["stopwatch", f => f.before === "boat" && !!f.before_did, "A stopwatch. It smells of the middle of the night."],
+  ["biscuit", f => f.before === "coat" && !!f.before_did, "A brass disc off a collar. It says BISCUIT."],
   // SUN-SMALL-GAMES-01, src/scenes-91.js to 94
   ["tag", f => ["straight", "red"].includes(f.locker_end) || (f.locker === "cut" && ["supper", "berth", "shared"].includes(f.locker_end)), "A steel locker tag, number 16."],
   ["letter", f => f.locker_end === "supper" && f.locker !== "cut", "A letter that starts COMMANDER and ends SORRY."],
@@ -26,6 +31,11 @@ const KEEPSAKES = [
   ["switch", f => f.duct === "parts", "A switch, with a label that says THANK YOU."],
   ["saucer", f => f.duct === "stuck", "A very clean saucer."],
   ["pawn", f => ["finished", "galley", "helped"].includes(f.chess), "A black pawn, worn smooth."],
+  ["tape", f => f.wakeup === "kept" || f.wakeup === "plain", "A loop of tape. It's your voice, first thing in the morning."],
+  ["sock", f => f.wakeup === "knock", "A gray sock, with the shape of a speaker still in it."],
+  // SUN-LOST-PROPERTY-01, src/scenes-103.js
+  ["postcard", f => f.lost_end === "pinned" || f.lost_end === "pocket", "A postcard of this ship, seen from the outside. WISH YOU WERE HERE."],
+  ["lid", f => f.lost_end === "swap", "A lid that says LOST PROPERTY. The LOST has been crossed out."],
   ["king", f => f.chess === "quiet" || f.chess === "resigned", "A white king with a magnet in him. He won't lie down."],
   // L-066, the new branches
   ["leaf", f => !!f.tug_tree, "A leaf from a lemon tree. It still smells."],

@@ -11,6 +11,7 @@ registerScenes({
       }
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.prom_make_tomas(); // SUN-SECOND-TELLING-03
       let t = `Tomas is thinning sprouts into a tin he'll eat from later, because nothing green dies twice on his watch.
 
 "I did the arithmetic in the annex every day," he says. "Vault on one side, me on the other. I know exactly what I decided, because I'm standing here and a third of the germplasm isn't."`;
@@ -32,7 +33,7 @@ registerScenes({
 
   // PRE: entered from prom_make_tomas only | WRITES: onEnter promises.tomas (idempotent) | DEATH: none | IMG: reuse
   prom_r_tomas: {
-    image: "images/quiet_tomas.jpg",
+    image: "images/quiet_tomas_2.jpg",
     onEnter: () => {
       if (!state.promises.tomas) state.promises.tomas = state.flags.prom_tomas ? "made" : "declined";
     },
@@ -54,7 +55,7 @@ registerScenes({
   // SUN-SIGNAL-RETURN-01: entered only from the transmission detour, so every exit goes back to the
   // signal decision while flags.signal is unset (vault_voice once it is set).
   prom_make_elias: {
-    image: "images/elias.jpg",
+    image: "images/work_elias.jpg",
     onEnter: () => {
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },
@@ -63,7 +64,7 @@ registerScenes({
       if (state.flags.ship_memory) {
         t += `\n\n"Feedstock loop pushed back three fragments last night. Voice, partial. Manifest header, partial. It rebuilds what it digests. Nobody designed that. It does it anyway."`;
       } else {
-        t += `\n\n"The ship keeps chewing on what Deck Four used to be. Some of it is coming back up. Records. Partials. Nobody designed that. It happens anyway."`;
+        t += `\n\n"The ship keeps chewing on what Deck Four used to be. Some of it's coming back up. Records. Partials. Nobody designed that. It happens anyway."`;
       }
       t += `\n\nHe kills the lamp. "Four of my people are in that record. When it comes back, somebody decides who hears it first, and in what condition."
 
@@ -81,7 +82,7 @@ He looks at you once. That is the whole request.`;
 
   // PRE: entered from prom_make_elias only | WRITES: onEnter promises.elias (idempotent) | DEATH: none | IMG: reuse
   prom_r_elias: {
-    image: "images/elias.jpg",
+    image: "images/work_elias.jpg",
     onEnter: () => {
       if (!state.promises.elias) state.promises.elias = state.flags.prom_elias ? "made" : "declined";
     },
@@ -153,9 +154,9 @@ She says it without heat and returns to the collar. One full turn. Another.`;
     },
     text: () => `Mira has a maintenance panel open and a printout taped beside it, which for her is the equivalent of shouting.
 
-"Junction eleven refused my override at 0413. Cited a directive written eight years before the cascade, by a committee that is now vapor. I complied, verified, re-ran it my way at 0446. My way held. Theirs was rated for a ship that no longer exists."
+"Junction eleven refused my override at 0413. Cited a directive written eight years before the cascade, by a committee that's now vapor. I complied, verified, re-ran it my way at 0446. My way held. Theirs was rated for a ship that no longer exists."
 
-She taps the printout. "The ship keeps their signatures on file. Living engineers, it audits. Dead ones, it obeys. That is a fault, and I am naming both nouns: the ship, and the dead."`,
+She taps the printout. "The ship keeps their signatures on file. Living engineers, it audits. Dead ones, it obeys. That's a fault, and I'm naming both nouns: the ship, and the dead."`,
     choices: [
       { text: `"The living will decide what the future becomes."`,
         flag: { prom_mira: true },

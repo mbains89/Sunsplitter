@@ -10,7 +10,7 @@ function debtNoticeAnswer(who) {
   const went = state.flags.ship_interrupt === "answered";
   return {
     lena: `"Deck 4," says Lena, before you've opened your mouth. "I know. I could hear it." She takes her feet off the other chair. There are six minutes before her next round. They're good ones.`,
-    mira: went ? `"I saw the pressure trace," says Mira. "You were at that bulkhead for thirty-one minutes. If it had been thirty I would have been angry." She thinks. "I kept the mug warm. It did not work."`
+    mira: went ? `"I saw the pressure trace," says Mira. "You were at that bulkhead for thirty-one minutes. If it had been thirty I'd have been angry." She thinks. "I kept the mug warm. It didn't work."`
       : `"I saw the pressure trace," says Mira. "You settled it from the corridor. It took nine seconds." She thinks. "There was some of the hour left." She isn't angry. She only wants the figure to be right.`,
     amara: `"I'd a whole speech ready," says Amara. "It was very dignified. And now you've ruined it, coming down here with a face on you like that." She shoves along the bench to make room.`,
     sela: `"I waited until yellow," says Sela. "Then I painted. It was not time wasted. I would have liked it better with you in it." She gives you a rag, and the other end of the plate to hold.`
@@ -94,6 +94,12 @@ registerScenes({
   // ═════════════════════════════════════════════════════════════════
 
   debt_notice: {
+    // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
+    onEnter: (entry = {}) => {
+      if (entry.resume || !state.flags.evening || !rescueSettled("tomas") || !rescueSettled("jiro")) return;
+      if (state.flags.evening_seen) return "act3_spine_next";
+      state.flags.evening_seen = true;
+    },
     get text() {
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
       const activeOriginals = ["lena", "mira", "amara", "sela"]
@@ -177,7 +183,7 @@ registerScenes({
         if (debt.includes("sela") && !state.romance.sela) t += `Sela is still painting her circles. She does not look up when you pass, and she always has.\n`;
         t += `\nNobody would call it anything, if you asked. You're getting exactly what you're owed.`;
       } else {
-        t += `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
+        t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody says a word about who you kept close. They're all very polite about it, and it's a degree or two colder than you remember.`;
       }
       return t;
     },

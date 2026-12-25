@@ -282,7 +282,8 @@
 
 /* Desktop: a panel over the composition, not a page. */
 @media (min-width: 1024px) and (min-height: 640px) {
-  #menu-sheet.visible {
+  #menu-sheet.visible,
+  #report-sheet.visible {
     align-items: center;
     background: rgba(4, 5, 7, 0.78);
   }
@@ -331,4 +332,153 @@
 
 #menu-report {
   width: 100%;
+}
+
+/* SUN-TESTER-READY-02: the report sheet, dressed as the Menu. 16px keeps an iPhone from zooming in on the field. */
+#report-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  background: var(--bg);
+}
+
+#report-sheet.visible {
+  display: flex;
+  justify-content: center;
+}
+
+#report-heading {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e0e0e0;
+}
+
+#report-sheet .menu-body {
+  gap: 12px;
+}
+
+#report-sheet label {
+  color: #e0e0e0;
+}
+
+#report-note {
+  display: block;
+  width: 100%;
+  min-height: 7.5em;
+  flex-shrink: 0;
+  padding: 10px;
+  font: 16px/1.45 system-ui, sans-serif;
+  color: #f0f0f0;
+  background: #101216;
+  border: 1px solid #6b7480;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+#report-status {
+  margin: 0;
+}
+
+#report-status:empty {
+  display: none;
+}
+
+#report-sheet .menu-group-heading {
+  margin: 8px 0 0;
+}
+
+#report-facts {
+  margin: 0;
+  font: 0.78rem/1.5 var(--font-mono);
+  color: var(--dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* SUN-WHERE-YOU-WERE-01: the last few orders, over the first screen after some time away. */
+.where-you-were {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #d5d5d5;
+  font-size: 0.94em;
+  overflow-wrap: break-word;
+}
+
+.where-you-were h2 {
+  margin: 0 0 4px;
+  font-size: 1.05em;
+}
+
+.where-you-were p {
+  margin: 0;
+  color: var(--dim);
+}
+
+.where-you-were ul {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+
+.where-you-were li + li {
+  margin-top: 14px;
+}
+
+.where-you-were-order {
+  display: block;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 3px solid #f2c14e;
+  color: #e0e0e0;
+}
+
+/* SUN-LOG-LINE-01: one line of the player's own, on What Remains. 16px keeps an iPhone from zooming in on it. */
+#log-line {
+  width: 100%;
+  max-width: 34rem;
+  margin: 8px auto 28px;
+}
+
+#log-line .btn {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 12px;
+}
+
+#log-line .report-chip {
+  min-height: 3.2em;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#log-line label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+}
+
+#log-line-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #0b0d11;
+  color: #e8e8e8;
+  font: inherit;
+  font-size: max(16px, 1em);
+}
+
+#log-line-text:focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 2px;
 }

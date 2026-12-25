@@ -64,6 +64,7 @@
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/menu-sheet.css">
 <link rel="stylesheet" href="css/course-map.css">
+<link rel="stylesheet" href="css/deck-plan.css">
 <link rel="stylesheet" href="css/memory-board.css">
 <link rel="stylesheet" href="css/phone-view.css">
 <link rel="stylesheet" href="css/reader-settings.css">
@@ -148,14 +149,14 @@
         </div>
         <div class="menu-group" role="group" aria-labelledby="menu-report-heading">
           <h3 id="menu-report-heading" class="menu-group-heading">Something wrong?</h3>
-          <button id="menu-report" type="button" class="btn" onclick="copyProblemReport('menu-report-chip')" aria-describedby="menu-report-chip">Copy a problem report</button>
-          <p id="menu-report-chip" class="menu-chip" role="status">Copies where you are, to paste to whoever sent you the game · nothing is sent</p>
+          <button id="menu-report" type="button" class="btn" onclick="openReport()" aria-haspopup="dialog" aria-describedby="menu-report-chip">Report a problem</button>
+          <p id="menu-report-chip" class="menu-chip">Or say what you think of this part · nothing is sent until you send it</p>
         </div>
         <div class="menu-group" role="group" aria-labelledby="menu-reader-heading">
           <h3 id="menu-reader-heading" class="menu-group-heading">Reader settings</h3>
           <div class="menu-setting">
             <button id="menu-text-pace" type="button" class="btn" onclick="menuSheetSetting('pace')" aria-describedby="menu-text-pace-chip">Text: paced</button>
-            <p id="menu-text-pace-chip" class="menu-chip" role="status">Paced · tap for each paragraph</p>
+            <p id="menu-text-pace-chip" class="menu-chip" role="status">Paced · tap for each new paragraph</p>
           </div>
           <div class="menu-setting">
             <button id="menu-text-size" type="button" class="btn" onclick="menuSheetSetting('size')" aria-describedby="menu-text-size-chip">Size: standard</button>
@@ -178,6 +179,25 @@
             <p id="menu-sound-chip" class="menu-chip" role="status">On · the ship, and a little music</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUN-TESTER-READY-02: a note to whoever sent the player the game. src/report.js -->
+  <section id="report-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="report-heading">
+    <div class="menu-panel">
+      <div class="menu-top">
+        <h2 id="report-heading">Report</h2>
+        <button id="report-close" type="button" class="btn" onclick="closeReport()">Back</button>
+      </div>
+      <div class="menu-body">
+        <label for="report-note">What went wrong, or what did you think?</label>
+        <textarea id="report-note" rows="5" maxlength="2000"></textarea>
+        <button id="report-send" type="button" class="btn btn-primary hidden" onclick="sendReport()">Send it</button>
+        <button id="report-copy" type="button" class="btn" onclick="copyReport()">Copy it</button>
+        <p id="report-status" class="report-chip" role="status"></p>
+        <h3 class="menu-group-heading" id="report-facts-heading">This goes with it</h3>
+        <pre id="report-facts" aria-labelledby="report-facts-heading"></pre>
       </div>
     </div>
   </section>
@@ -223,14 +243,11 @@
         </p>
         <p id="tone-adults" class="tone-adults">This game is for adults. Do not play if you are under 18.</p>
         <ul class="tone-list">
-          <li>Adult sexual content is permanent. Explicit sex and nudity, in words and in pictures.</li>
-          <li>Named characters die. Deaths stick. Expect blood, illness, grief and hard orders.</li>
-          <li>Early choices return later — the game does not forget what you ordered.</li>
-          <li>Resources gate options. Numbers are not decoration.</li>
+          <li>Adult sexual content is permanent. Explicit sex and nudity, in words and in pictures, with crew under your command, sometimes two at once.</li>
+          <li>Named characters die. Deaths stick. Expect blood, illness, suffocation, grief and hard orders.</li>
+          <li>Also pregnancy and termination, private recordings made public, and a crew turning on one of its own.</li>
+          <li>Early choices return later. Resources gate options. Numbers are not decoration.</li>
         </ul>
-        <p class="tone-meta">
-          Story and consequences. Not a management sim, not combat, not a checklist.
-        </p>
         <p id="tone-remembers" class="ship-remembers hidden"></p>
         <button class="btn btn-primary" type="button" onclick="acknowledgeTone()">I am 18 or over — continue</button>
       </div>
@@ -295,8 +312,16 @@
         </div>
         <div id="commander-create" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commander-create-title">
           <p id="commander-create-title"><strong>Your Commander</strong></p>
-          <p class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
+          <p id="commander-create-help" class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
           <p id="commander-create-chip" class="commander-create-chip" role="status">Callsign and oath required · Seal optional</p>
+          <fieldset class="commander-field" id="commander-before-group">
+            <legend>Before the ship, you were <span class="commander-opt">(optional)</span></legend>
+            <label><input type="radio" name="commander-before" value="bench"><span><b>A judge</b> <span class="commander-before-about">You heard everybody who wanted a berth. They had four minutes each.</span></span></label>
+            <label><input type="radio" name="commander-before" value="yard"><span><b>A strike leader</b> <span class="commander-before-about">You shut the yard that built this ship. Then they offered you the ship.</span></span></label>
+            <label><input type="radio" name="commander-before" value="boat"><span><b>A captain</b> <span class="commander-before-about">You've had a ship before. You lost it. You got most of them home.</span></span></label>
+            <label><input type="radio" name="commander-before" value="coat"><span><b>Nobody</b> <span class="commander-before-about">You drove the bus out to the pad. The Commander got off, and left a jacket.</span></span></label>
+            <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
+          </fieldset>
           <label class="commander-field">Callsign <span class="commander-req">(required)</span>
             <select id="commander-callsign" aria-label="Callsign">
               <option value="Ash">Ash</option>
@@ -327,6 +352,12 @@
               <option value="stores">Short stores: little food, and less as you go</option>
               <option value="all">Nobody else dies: you promise the whole crew</option>
               <option value="every">All three at once</option>
+            </select>
+          </label>
+          <label class="commander-field">Which ship <span class="commander-opt">(optional)</span>
+            <select id="commander-ship" aria-label="Which ship">
+              <option value="" selected>Your own: different every time</option>
+              <option value="today">Today's: the same for everybody</option>
             </select>
           </label>
           <div role="group" aria-label="Commander creation actions">
@@ -395,7 +426,7 @@
           <button id="btn-content-notice" class="btn" type="button" onclick="revisitTone()" aria-describedby="content-notice-chip">Revisit content notice</button>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Reader settings">
-          <p id="text-pace-chip" class="text-pace-chip" role="status">Paced · tap for each paragraph</p>
+          <p id="text-pace-chip" class="text-pace-chip" role="status">Paced · tap for each new paragraph</p>
           <button id="btn-text-pace" class="btn" type="button" onclick="toggleTextPace()" aria-describedby="text-pace-chip">Text: paced</button>
           <p id="text-size-chip" class="text-size-chip" role="status">Standard · the usual size</p>
           <button id="btn-text-size" class="btn" type="button" onclick="cycleTextSize()" aria-describedby="text-size-chip">Size: standard</button>
@@ -414,8 +445,8 @@
         </div>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Problem report">
-          <p id="title-report-chip" class="report-chip" role="status">Something wrong? Copy a report to paste to whoever sent you the game</p>
-          <button id="btn-report" class="btn" type="button" onclick="copyProblemReport('title-report-chip')" aria-describedby="title-report-chip">Copy a problem report</button>
+          <p id="title-report-chip" class="report-chip">Something wrong? Write to whoever sent you the game</p>
+          <button id="btn-report" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="title-report-chip">Report a problem</button>
         </div>
         <input id="save-import-file" class="hidden" type="file" accept="application/json,.json" aria-label="Import save file" onchange="handleSaveImportSelection(this)" />
         <p id="title-save-status" class="title-save-status" aria-live="polite"></p>
@@ -469,14 +500,21 @@
       <div class="ending-text" id="what-remains-text"></div>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <div class="ending-text" id="what-remains-crew"></div>
+      <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
+        <label for="log-line-text">Leave a line in the log</label>
+        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
+        <button class="btn" type="submit">Write it down</button>
+        <p id="log-line-chip" class="report-chip" role="status"></p>
+      </form>
       <button id="btn-run-log" class="btn hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
       <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
       <img id="ending-card-preview" class="hidden" alt="" />
       <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
-      <p id="remains-report-chip" class="report-chip" role="status">Something wrong in this run? Copy a report to paste to whoever sent you the game</p>
-      <button id="btn-report-remains" class="btn" type="button" onclick="copyProblemReport('remains-report-chip')" aria-describedby="remains-report-chip">Copy a problem report</button>
+      <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+      <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
       <button class="btn" type="button" onclick="showScreen('ending')">Return to ending</button>
+      <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
       <button class="btn" type="button" onclick="playAgain()">Play Again</button>
     </div>
 
@@ -531,6 +569,14 @@
       <p id="memory-next" class="ending-next-hint hidden"></p>
       <h2 class="ending-subheading hidden" id="memory-shelf-heading">The shelf</h2>
       <ul id="memory-shelf" class="memory-shelf hidden" aria-labelledby="memory-shelf-heading"></ul>
+      <!-- SUN-FIRST-NIGHT-01 (L-070): filled by renderMemoryNight, hidden until a run has found something. -->
+      <section id="memory-night" class="memory-night hidden" aria-labelledby="memory-night-heading">
+        <h2 class="ending-subheading" id="memory-night-heading">The first night</h2>
+        <ul id="memory-night-found" aria-labelledby="memory-night-heading"></ul>
+        <h3 id="memory-night-question"></h3>
+        <div id="memory-night-answers" role="group" aria-labelledby="memory-night-question"></div>
+        <div id="memory-night-verdict" role="status"></div>
+      </section>
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
@@ -554,7 +600,7 @@
     <span id="save-hint" class="save-hint" aria-live="polite"></span>
     <span id="save-status" class="save-status" aria-live="polite"></span>
     <div class="meta-actions">
-      <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
+      <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a new paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
       <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
       <button id="meta-cover-nudity" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-label="Cover nudity in pictures" title="Cover nudity in pictures">Cover nudity</button>
       <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" title="Save, load, reader settings, return to title">Menu</button>
@@ -664,7 +710,19 @@
 <script src="src/scenes-99.js"></script>
 <script src="src/scenes-100.js"></script>
 <script src="src/scenes-101.js"></script>
+<script src="src/scenes-102.js"></script>
+<script src="src/scenes-103.js"></script>
+<script src="src/scenes-110.js"></script>
+<script src="src/scenes-111.js"></script>
+<script src="src/scenes-112.js"></script>
+<script src="src/scenes-113.js"></script>
+<script src="src/scenes-114.js"></script>
+<script src="src/scenes-120.js"></script>
+<script src="src/scenes-121.js"></script>
+<script src="src/scenes-122.js"></script>
+<script src="src/scenes-123.js"></script>
 <script src="src/keepsakes.js"></script>
+<script src="src/first-night.js"></script>
 <script src="src/ship-memory.js"></script>
 <script src="src/ship-gallery.js"></script>
 <script src="src/engine-backlog.js"></script>
@@ -676,7 +734,9 @@
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
 <script src="src/run-log.js"></script>
+<script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>
+<script src="src/read-before.js"></script>
 <script src="src/second-telling.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/phone-view.js"></script>

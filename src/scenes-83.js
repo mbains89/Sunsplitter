@@ -106,7 +106,7 @@ Elias looks at the hatch. For once it isn't to see who is coming in.
 
 "I made the holes."
 
-"So I put it back on his plate," says Amara. "Under the beans. And he found it, and he put it back in the pot, so I put it in his cup. We have been at this for a week, the two of us, like a pair of raccoons, and neither one of us has said a word."
+"So I put it back on his plate," says Amara. "Under the beans. And he found it, and he put it back in the pot, so I put it in his cup. We've been at this for a week, the two of us, like a pair of raccoons, and neither one of us has said a word."
 
 "It was a good place," says Elias. "The cup."
 
@@ -187,7 +187,7 @@ Tonight Amara has followed him. You find them in the corridor outside stores. He
   dose: {
     image: "images/mira.jpg",
     onEnter: () => { if (!livesCast("dose")) return "lives_back"; },
-    text: `"I have lost seven hours," says Mira.
+    text: `"I've lost seven hours," says Mira.
 
 She has a page of notes. She reads it to you standing up.
 
@@ -203,7 +203,7 @@ Lena is behind her, with her hands in her coat pockets. The pocket on the left h
 
 "You put something in me," says Mira. "You didn't ask."
 
-"You would have said no."
+"You'd have said no."
 
 "Yes," says Mira. "That's what asking is for."
 
@@ -225,12 +225,12 @@ Lena opens her mouth and shuts it again. You don't often get to see that.`,
     text: () => {
       let t = `The lights are out in medbay. All of them. Lena is standing in the middle of it with a pen torch between her teeth, and she takes it out to talk to you.
 
-"She has switched off my hospital," says Lena.
+"She's switched off my hospital," says Lena.
 
 "Three days," says Mira. She is sitting on the deck with her back against the breaker panel, so that nobody can get at it. "She's been awake for three days. I've got it from the door log. This morning she took the same pulse twice. It was her own."\n\n`;
       t += {
         asked: `"I asked her," says Mira. "You said that people have to ask. I asked at 22:40, and at 22:50, and at 23:00. She said no each time, and I wrote it down each time. Then I thought about what she'd have done."`,
-        slept: `"I brought her some tea first," says Mira. "I told her that there was something in it. I said, there is something in this, it's what you gave me, drink it. She poured it into a plant."`,
+        slept: `"I brought her some tea first," says Mira. "I told her that there was something in it. I said, there's something in this, it's what you gave me, drink it. She poured it into a plant."`,
         nights: `"Tuesdays and Fridays are mine," says Mira. "So I've put her down for Mondays and Thursdays. I sent her the schedule. She sent it back with the spelling corrected."`
       }[state.flags.dose] || `"I did ask," says Mira.`;
       t += `

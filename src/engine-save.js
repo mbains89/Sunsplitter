@@ -51,6 +51,10 @@
 // save slots, never in a snapshot or an export; only "Forget this ship" clears it (private-hours.js).
 //   sunsplitter_private_hours_v1
 //
+// Marks of the paragraphs already shown (L-065; SUN-READ-BEFORE-01, read-before.js). One key per browser, never in a snapshot or
+// an export. A save that needs the room takes it, and "Forget this ship" clears it.
+//   sunsplitter_read_before_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
@@ -237,7 +241,12 @@ const RETIRED_SCENE_EXITS = {
   // SUN-DIET-VESS-MERGE-01: the cost screen is merged into the signal screen, which now carries its
   // docking choices and its entry writes (idempotent: flags re-set, memories deduped by remember()).
   // A save parked on vess_cost resumes on the merged screen with the same two choices it had.
-  vess_cost: "vess_signal"
+  vess_cost: "vess_signal",
+  // SUN-OPEN-PATHS-01: the four pair arguments' answers. Their memory was written on entry, so a parked save has it.
+  pair_triage_after: "act3_reckoning_pattern",
+  pair_seal_after: "act3_spine_next",
+  pair_burn_after: "act3_spine_next",
+  pair_fix_after: "act3_spine_next"
 };
 function retiredSceneExit(id) {
   if (!Object.prototype.hasOwnProperty.call(RETIRED_SCENE_EXITS, id)) return null;
@@ -403,16 +412,20 @@ function validImportedSnapshot(data) {
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
     "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
     "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "tether_jiro", "tether_hand_elias",
-    "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "vault_face",
+    "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   const flagDomains = Object.fromEntries(Object.entries({
-    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled"],
+    abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
     pair_triage: ["chart", "count", "open"], pair_seal: ["bulkhead", "names", "both"], pair_burn: ["finding", "width", "both"], pair_fix: ["fix", "track", "both"],
     // SUN-RUN-TERMS-01 (L-065)
+    again: ["same", ...SECRET_HOLDERS], // SUN-SAME-SHIP-01
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
+    // SUN-COMMANDER-PAST-01
+    before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
+    before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
     // SUN-COURSE-MAP-01 (L-068)
     course: Object.keys(COURSE_RESCUES), course_leg: ["first", "second"], course_spare: ["yes", "used"],
     course_marks: courseLists(), course_seen: courseLists(), course_was: courseLists(),
@@ -436,8 +449,16 @@ function validImportedSnapshot(data) {
     locker_asked: orderedPicks(Object.keys(LOCKER_CLUES), 2), locker_end: LOCKER_ENDS.flat(), aside: ASIDES, aside_was: ASIDES,
     shop: ["open", ...SHOP_ENDS], shop_limit: SHOP_LIMITS, shop_round: ["1", "2", "3", "4"], duct: ["in", ...DUCT_ENDS], duct_rule: DUCT_RULES, duct_step: ["1", "2", "3"], duct_wrong: ["0", "1"], // SUN-SMALL-GAMES-01
     chess: ["in", ...CHESS_ENDS], chess_who: Object.keys(CHESS_PLAYERS), chess_was: Object.keys(CHESS_PLAYERS), chess_asked: Object.keys(CHESS_PLAYERS), chess_notes: orderedPicks(Object.keys(CHESS_TESTS), 3), // SUN-CHESS-01
+    wakeup: ["in", ...WAKEUP_ENDS], wakeup_fix: WAKEUP_FIXES, wakeup_say: WAKEUP_WAYS.flatMap(a => [a, ...WAKEUP_WAYS.flatMap(b => [`${a}-${b}`, ...WAKEUP_WAYS.map(c => `${a}-${b}-${c}`)])]), // SUN-WAKE-UP-CALL-01
+    lost_end: ["in", ...LOST_ENDS], lost_gave: LOST_OWNERS.flatMap(a => [a, ...LOST_OWNERS.flatMap(b => [`${a}-${b}`, ...LOST_OWNERS.map(c => `${a}-${b}-${c}`)])]), // SUN-LOST-PROPERTY-01
+    lost_bag: LOST_KEYS.flatMap(a => LOST_KEYS.flatMap(b => LOST_KEYS.filter(c => new Set([a, b, c].map(key => LOST_THINGS[key].who)).size === 3).map(c => `${a}-${b}-${c}`))),
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
+    // SUN-REBUILD-SHIP-01, src/scenes-120.js to 123
+    rooms_draw: roomLists(ROOMS_DRAWN), rooms_was: roomLists(ROOMS_DRAWN), rooms_frail: ROOM_KEYS, rooms_stop: ["1", "2", "3"], rooms_fixed: [1, 2, 3].flatMap(roomLists),
+    rooms_last: ["none", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
+    room_kitchen: ["table", "stores"], room_cinema: ["fridays", "seats"], room_lathe: ["hers", "mending"], room_suits: ["names", "ours"],
+    baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
     // SUN-CREW-SECRET-01 (L-067)
     secret: SECRET_HOLDERS, secret_was: SECRET_HOLDERS, secret_asked: SECRET_HOLDERS,
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
@@ -496,12 +517,12 @@ function validImportedSnapshot(data) {
     phrases: ["played", "told", "stopped"], phrases_end: ["pipe", "outed", "lesson", "said", "card", "spread"],
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
-    way_lena: ["mira", "amara"], way_tomas: ["jiro", "sela"], way_elias: ["vess", "amara"], way_mira: ["jiro", "amara", "sela"], // SUN-CREW-LIVES-05
+    way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"], // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self"],
-    custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares"],
+    custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].custody.answer)],
     departure_truth: ["plural", "records", "living_only"], elias_power: ["high", "limited", "low"],
     embryo_ceiling: ["lowered"], feedstock: ["seal", "food", "thin"],
     final: ["endure", "hold", "comfort", "transmission", "turn"], hydro: ["full", "minimal", "rebuild"],
@@ -519,12 +540,16 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], sun_doctrine: ["scrubbed", "doctrine", "silent"],
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
   }).map(([key, values]) => [key, new Set(values)]));
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
+    if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
+    if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (flagDomains[key]) return flagDomains[key].has(value);
     return value === null || typeof value === "boolean" || typeof value === "string" ||
@@ -1088,7 +1113,9 @@ function followSaveStorageEvent(event) {
     const el = document.getElementById(id);
     return !!el && !el.classList.contains("hidden");
   };
-  if (showing("title-screen")) {
+  // SUN-ONE-EVENING-01: the Commander form in the middle of a first run is on the title's page, and it is still that run.
+  const signing = typeof commanderSigning !== "undefined" && !!commanderSigning;
+  if (showing("title-screen") && !signing) {
     // The New run flow closes only when the slot it would replace changed; any other save repaints
     // the title behind it (paintTitleSaveState is the repaint without validate.js closing the flow).
     const target = typeof newRunTargetSlot === "function" ? newRunTargetSlot() : activeSaveSlot;
@@ -1103,7 +1130,7 @@ function followSaveStorageEvent(event) {
     return;
   }
   // Only a tab with a run on screen (the story, its intro, an ending) has a slot to lose.
-  if (!["game-screen", "cinematic-screen", "ending-screen", "what-remains-screen"].some(showing)) return;
+  if (!["game-screen", "cinematic-screen", "ending-screen", "what-remains-screen"].some(showing) && !signing) return;
   const slot = parseSaveSlot(activeSaveSlot);
   if (!slot || (key !== null && !saveSlotStorageKeys(slot).includes(key))) return;
   // SUN-DELETE-SLOT-01: one of this slot's keys removed in another tab (its Delete, if the slot is now empty).
@@ -1155,8 +1182,14 @@ function putSaveBytes(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch (e) {
-    if (typeof privateHoursMakeRoom !== "function" || !privateHoursMakeRoom()) throw e;
-    localStorage.setItem(key, value);
+    // SUN-READ-BEFORE-01: the marks of what has been read go first. They're worth less than the hours.
+    const spare = [typeof readBeforeMakeRoom === "function" && readBeforeMakeRoom, typeof privateHoursMakeRoom === "function" && privateHoursMakeRoom].filter(Boolean);
+    let last = e;
+    for (const makeRoom of spare) {
+      if (!makeRoom()) continue;
+      try { localStorage.setItem(key, value); return; } catch (again) { last = again; }
+    }
+    throw last;
   }
 }
 
@@ -1384,6 +1417,7 @@ function loadGame() {
   writeCurrentSlotPointer(slot);
   updateMetaSaveHint();
   flashSaveStatus("Resumed");
+  if (typeof showWhereYouWere === "function") showWhereYouWere(data.savedAt); // SUN-WHERE-YOU-WERE-01
   return true;
 }
 

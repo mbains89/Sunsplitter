@@ -99,7 +99,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Sunsplitter is a short, grim narrative-survival browser game. The player commands a damaged colonization ark after Earth's sudden cascade.
 - The ship is a full O'Neill cylinder. Interior art uses rectangular rooms, bays, and straight corridors; no curved-ring interior architecture.
 - Named non-player cast is exactly nine: Lena, Elias, Mira, Tomas, Amara, Jiro, Sela, Rourke, and Vess. Rourke dies early; Vess arrives later. No permanent character may be added. **L-051 (2026-11-05):** Story growth II widens the existing Landfall and Yellow Circle endings into full routes with this cast; a new post-ending act with its own cast is rejected.
-- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately.
+- **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-071, §14A). Face, portrait, gender and name stay out.
 - Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
 - Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
@@ -185,8 +185,8 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 
 - The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
-- Rourke's missing account remains load-bearing absence. Do not author it after death.
-- The Commander's boarding remains unspecified.
+- Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
+- The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
 - Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
 
@@ -651,7 +651,7 @@ Rules that bind every wave:
 
 - **Save slots (L-052).** Each slot holds its own run and autosaves. Slots are named `Slot N · callsign`, with no typed names. New run defaults to the first empty slot, and has no default when all three are full. A slot can be deleted after a confirm. When storage is blocked, play is allowed without saving, behind a sticky notice and with no Continue. An in-run Menu holds a way back to the title, which saves first. L-052 covers exactly these storage keys: `sunsplitter_save_v3` (with `_staging` and `_backup`) and `sunsplitter_save_v2` (legacy, read-only) for slot 1; `sunsplitter_save_v3_slot2` and `sunsplitter_save_v3_slot3`, each with `_staging` and `_backup`; and the pointer `sunsplitter_save_current_v1`.
 - **Backlog and reader settings.** The backlog is L-062. On phones, Save and Load move from the bar into an in-run Menu; the bar keeps the save line, Text, Costs and Menu. The reading font is OpenDyslexic, named as such, with no claim that it helps. The backlog is in-run only in Wave 2. On 2026-12-24 Manraj opened it once more, after the ending: What Remains can show the finished run from its first screen (SUN-READ-RUN-01). Today's text size stays the default, and the unused larger desktop size rule is deleted.
-- **Gallery and memory board (L-054).** The board's crisis path is the Act 3 one, and its tether fork is the catch (slow or hard). A hard call's outcome reads "came back" or "did not come back". The gallery shows no count. It keeps plates of crew who died in a later run, and leaves out the ART-R2 people-free fallbacks. The export does not carry memory. The board offers "Forget this ship" from the title. It shows one unnamed marker per fork. A per-run list of hard-call scene ids (the trail) lives inside the L-054 namespace. The tone-screen line stays. SUN-SHELF-01 (2026-12-25, a design call that Manraj can reverse) adds one fact to the kept set: the small objects that finished runs left behind, shown on the board as a shelf. It is not an inventory: it is never shown or read inside a run.
+- **Gallery and memory board (L-054).** The board's crisis path is the Act 3 one, and its tether fork is the catch (slow or hard). A hard call's outcome reads "came back" or "did not come back". The gallery shows no count. It keeps plates of crew who died in a later run, and leaves out the ART-R2 people-free fallbacks. The export does not carry memory. The board offers "Forget this ship" from the title. It shows one unnamed marker per fork. A per-run list of hard-call scene ids (the trail) lives inside the L-054 namespace. The tone-screen line stays. SUN-SHELF-01 (2026-12-25, a design call that Manraj can reverse) adds one fact to the kept set: the small objects that finished runs left behind, shown on the board as a shelf. It is not an inventory: it is never shown or read inside a run. SUN-LOG-LINE-01 (2026-12-25, a design call that Manraj can reverse) adds one more: a line of up to a hundred characters that the player may write on What Remains after a finished run. The next run prints it at the command log, in the place of the written entry (L-065). It is never sent anywhere, and "Forget this ship" clears it.
 
 **Exit (gate 2):** three to five strangers play; P0 findings closed and retested; P1s triaged. Recruiting is the first tools spend (D8).
 
@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: twelve beds, six cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -700,6 +700,9 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 1. **Read again.** The gallery keeps the private hours and endings a player has reached, as they were printed, to read again. Only what was reached is listed, with no locked rows and no count. It lives in its own key, `sunsplitter_private_hours_v1`, reaches no run and changes no outcome (L-054). "Forget this ship" clears it, and a save that needs the room takes it.
 2. **A ship that remembers more.** A later run carries traces of the last one: an old entry in the command log that depends on how that run ended, and one line at the vault, the tether, the crisis, a hard call, the last orders, or the first sight of someone who was lost. Each says what was done before, never which order is better, and changes nothing.
 3. **Harder starts.** The Commander panel offers four, and the usual run is the default: a failing hull, short stores, a promise to the crew that nobody else dies, or all three. Hull and stores start low and slip at ten places that every route passes, each with its own line. The promise pulls the crew together, and the first death after it costs more. What Remains says what was started with and what came of it. Nothing is graded, and nothing is unlocked.
+4. **Today's ship.** The Commander panel also offers today's ship: everything that a new run draws comes from the date, so everybody who starts it that day gets the same events, places, stories, small game and secret. It may repeat something from the player's own last run. It works without a connection, keeps no streak and no score, and What Remains and the ending picture say which day it was. The usual run is the default (SUN-DAYS-RUN-01, 2026-12-25).
+5. **The last ship, over again.** After a run, the player can fly the same ship again and choose differently: the same early events, places, troubles, stories, small game and secret, told the other way. The Commander panel lists it when there is a last run, and What Remains has a button for it. Nothing is compared or scored (SUN-SAME-SHIP-01, 2026-12-25).
+6. **Only what's new waits.** With the text on "paced", a paragraph that this browser has shown before comes up with the one before it, so on a later run the taps go to what is new. Nothing is left out, and nothing on screen says how much has been read. The device keeps a mark for each paragraph, never its words (SUN-READ-BEFORE-01, 2026-12-25).
 
 ### Additions, 2026-12-24 (L-066): new branches
 
@@ -715,6 +718,8 @@ SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branche
 
 SUN-CRISIS-BRANCHES-01 (2026-12-25, `src/scenes-101.js`): a branch opens one more way through the air crisis and the heat crisis. Someone left behind lets the Commander go in person and send nobody; Dawnbreak lends Vess's way of keeping house; the tug lends the way its two people stretched four hours of air into a week. A run is offered two of them at most.
 
+SUN-OPEN-PATHS-01 (2026-12-25): the ship's two failures, the air and the heat of the vault, now come in the same hour with one spare pump, and the Commander says which one gets it (`act3_crisis_declare`). The other one is the crisis. The order at the vault fault used to settle it unseen, and nobody who played for the crew ever met the heat. The order is still felt in what each crisis says. Going after the signal costs less, and going past the lighter, the barge or the customs post pays less than going in. Four one-button answer screens are folded into replies, so a run is no longer.
+
 ### The crew secret, 2026-12-24 (L-067)
 
 Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
@@ -727,7 +732,7 @@ Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: o
 
 ### Events in a different order, 2026-12-24 (L-067, reopening L-046)
 
-The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it. SUN-EARLY-EVENTS-01 (`src/scenes-90.js`) adds five events to the group before the lower ring fails; a run draws the Deck 4 seal and three of the other eight, never last run's three. SUN-SMALL-GAMES-01 (`src/scenes-91.js` to 93) and SUN-CHESS-01 (`src/scenes-94.js`) give a run one of four small games before the vault, never the last run's. SUN-SMALL-MATTERS-01 (`src/scenes-97.js` to `99`) adds a small matter that runs through the whole voyage in three short parts: the ship that waits for 341 people, a dream that everybody shares, or the Commander's bad tooth. One of the three is drawn, never last run's.
+The same "Yes to each" approved the big events coming in a different order each run. It replaces the accepted limitation L-046. SUN-EVENT-ORDER-01 builds it. SUN-RESCUE-TROUBLE-01 (`src/scenes-69.js`) adds what goes wrong at the two rescues: one of three for Tomas and one of three for Jiro, drawn with the order of events and never last run's. SUN-VESS-ARRIVAL-01 (`src/scenes-76.js`) does the same at the hatch before Vess opens it. SUN-EARLY-EVENTS-01 (`src/scenes-90.js`) adds five events to the group before the lower ring fails; a run draws the Deck 4 seal and three of the other eight, never last run's three. SUN-SMALL-GAMES-01 (`src/scenes-91.js` to 93), SUN-CHESS-01 (`src/scenes-94.js`) and SUN-WAKE-UP-CALL-01 (`src/scenes-102.js`) give a run one of five small games before the vault, never the last run's. SUN-SMALL-MATTERS-01 (`src/scenes-97.js` to `99`) adds a small matter that runs through the whole voyage in three short parts: the ship that waits for 341 people, a dream that everybody shares, or the Commander's bad tooth. One of the three is drawn, never last run's.
 
 - Two groups trade places inside themselves. Before the lower ring fails: the power bus, the private stores, the coolant and the Deck 4 seal. After the corridor: Tomas's warning and the annex, Station B-four, and the phase board. That is 24 orders times 6.
 - Both orders are drawn when a run starts and kept in it, so a reload changes nothing. Nothing on screen says that an order was drawn.
@@ -747,6 +752,15 @@ Manraj asked "Would a sector map help in this game? Places to travel to etc?", a
 - The marks are drawn when a run starts and kept in it. A save from before the map plays the route as it was written.
 - Not built, and a question for later: a map that spans several sectors, or free travel back and forth. Both would need the story's clock to be rebuilt.
 
+### The first night, 2026-12-25 (L-070)
+
+Manraj was offered three accounts of what tore the docking ring open, and no mystery at all, and chose "The late boat". SUN-FIRST-NIGHT-01 builds it in `src/first-night.js`. The two others are in `docs/SUN_FIRST_NIGHT_PROPOSAL_01.md`.
+
+- **What happened.** Twelve people were left at the tube when it shut. They took the yard's small orange boat, caught up, and called. The ship put them on hold. Marcus Rourke lit the lamp outside door six, opened the door and threw a line. They had nothing left to stop with. The log says `DOOR 6. 12.`, and everybody took that for a twelfth strike.
+- **In a run.** Up to three of ten clues, unseen ones first, at the end of scenes that nearly every run passes, each with one free order to look closer. No scene and no screen is added. The dead give no clues.
+- **Between runs.** The memory board lists what was found, asks the question and keeps the answer. A wrong answer meets something already found. The right one is accepted with two clues of each of three kinds, after three or four runs.
+- **Limits.** Nothing counts the clues or says that some are left. No outcome changes. The five accounts of the cascade stay plural.
+
 ### Crew with lives of their own, 2026-12-24 (L-069)
 
 Manraj picked this from three offers for the next feature area. Friendships, grudges and romances grow between the crew from the Commander's orders, and the crew act on them without asking. It started with a few pairs. On 2026-12-25 Manraj asked for full speed, so more followed without waiting for a playthrough. SUN-CREW-LIVES-01 builds the first set in `src/scenes-80.js`, and SUN-CREW-LIVES-02 to 05 the rest in `src/scenes-81.js` to 88.
@@ -759,6 +773,26 @@ Manraj picked this from three offers for the next feature area. Friendships, gru
 - Moments have no fixed place. `livesHandoff` runs after the event order and the map, plays a moment that is due, and sends the player on to the scene it stood in front of. A run from before the event order has none of them.
 - There is no meter and no new cast. Elias's guard over Mira stays one-sided, and is not a romance.
 - This opens one part of the pair residue that L-041 deferred. The rest of L-041 stays deferred.
+
+### Who the Commander was, 2026-12-25 (L-071, opening part of L-025)
+
+Manraj saw a playable draft and chose "Yes, add all four". The Commander panel asks who you were before the ship. "You'd rather not say" is the default, and plays the game without a past.
+
+- **Four pasts** (SUN-COMMANDER-PAST-01, `src/scenes-110.js` to 114): a judge who heard 611 appeals for a berth and granted three; the strike leader who shut the yard that built the ship; the captain who lost the *Patience*; and nobody, a bus driver who was taken for the Commander at the gate.
+- **What a past changes:** the opening, one order at the start, one early event, one way through each of the two failures at the vault, Elias's file, what the crew say, one late talk, a line in the ending and an object for the shelf. Each is true only in the run that picks it.
+- **No past is better than another.** Nothing is scored, and the crew's trust moves by a few points at most.
+- **No longer runs.** The early event and the late talk each stand in for something else, and one late crew story drops out.
+- The two growers who were struck off are people that the Commander had met. They are never named. No new named crew.
+- The Commander still has no face, portrait, gender or name.
+
+### One evening at a time, 2026-12-25 (L-072)
+
+The game was played through as five new players. Four questions went to Manraj with a recommendation each, and the answer was "Yes, build all four".
+
+- **One private hour each evening** (SUN-ONE-EVENING-01). Four partners used to fit into one night, back to back. Now the first quiet night has time for one, and the lamp in the corridor is lit again on later evenings, after something else has happened. The second approach by the same person still belongs to the same evening. No scene is cut or changed.
+- **The form after the opening.** On a player's first run, Begin goes straight into the story, and the callsign, seal and oath are asked on the way from Lena to Elias. Later runs ask first, because the past, the terms and the choice of ship change the opening.
+- **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
+- **Kept as it was:** saving the living at the vault still rules out a landing.
 
 ### 0.41 — External Review Pilot (was 0.37)
 
@@ -793,6 +827,18 @@ Execute §13 rehearsal against one frozen identity.
 ### 1.0 — Public Release
 
 Execute §13 launch gate. Manraj remains the final and separate go/no-go authority.
+
+### Rebuilding the ship, 2026-12-25 (L-073)
+
+Manraj saw a playable draft and chose "Yes, put it in".
+
+- **Seven shut rooms, five to a run, three repairs** (SUN-REBUILD-SHIP-01, `src/scenes-120.js` to 123): the operating room, the baths, the big kitchen, the cinema, the machine shop, the suit room and the records room. The two that a run lacks are never both missing from the next.
+- **Chosen on a drawing of the ship**, which is in the Menu afterward. A tap on a dark room marks its order. Opening nothing is allowed.
+- **One can be lost.** Frost has got into one of the five, and it is gone if the second repair passes it over.
+- **What a room does:** a scene on the day it opens, then one more way out of a deadly order (operating room, suit room, records room, machine shop), an answer to both crises (baths), another way to end the last supper (kitchen, cinema), or an evening (baths, cinema).
+- **Remembered to the end:** a line for each room in every ending, for one that stayed shut, in the last order and in What Remains.
+- **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
+- No meter and no parts to collect. Nothing says which rooms were the right ones.
 
 ---
 

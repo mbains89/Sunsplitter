@@ -48,14 +48,14 @@ There is a number painted on the side, as tall as a person. It says 22, and it h
 They are the beds. Every time the number changed, somebody put on a suit and went out with a pot of red paint, so that whoever came would know how many stretchers to bring.
 
 The last number is a 1. That is crossed out too. Beneath it, in the same paint and the same neat hand, it says: WARD CLOSED. PLEASE KNOCK.`;
-      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That is one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
+      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That's one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
       else t += `\n\nIt is the same hand all the way down. That is one person doing that.`;
       return t;
     },
     choices: [
       { text: "Knock.", next: "lighter_ward",
         reply: [`You knock on the hatch with a wrench, three times. You feel a bit foolish. You wait for what seems a decent interval, and then you let yourselves in.`] },
-      { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 4 }, flag: { lighter: "passed" },
+      { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 3 }, flag: { lighter: "passed" },
         reply: [`The racks are on the outside, and they come away easily. The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
     ]
   },
@@ -124,15 +124,15 @@ The locker is more than half full.`;
       let t = `On the scope it looks like a mistake. It has your own hull number on it.
 
 Close up, the last digit is different. That's all that is. It's the cargo section of a ship, sheared off clean at both ends, and it has your gray paint and your yellow stripe. It has the same dent beside the loading door that yours has. That isn't a dent, then. It must be how they were made.`;
-      if (isAlive("mira")) t += `\n\n"There were two cradles at the yard," Mira says. "I was told the other one was for tooling." She looks at it for some time. "It has my welds. I did not do those."`;
+      if (isAlive("mira")) t += `\n\n"There were two cradles at the yard," Mira says. "I was told the other one was for tooling." She looks at it for some time. "It has my welds. I didn't do those."`;
       else t += `\n\nThere was a second cradle at the yard. Everyone who asked was told that it was for tooling.`;
-      if (isAlive("jiro")) t += `\n\n"The arm has fuel for one lift," says Jiro. "One crate, there and back. I have checked it twice, because I know you will ask."`;
+      if (isAlive("jiro")) t += `\n\n"The arm has fuel for one lift," says Jiro. "One crate, there and back. I've checked it twice, because I know you'll ask."`;
       else t += `\n\nThe loading arm has fuel for one lift. One crate, there and back.`;
       return t;
     },
     choices: [
       { text: "Go aboard, and see what's in it.", next: "barge_aisle" },
-      { text: "Don't go in. Cut the plate off the outside with the arm.", next: "course_back", effects: { integrity: 5 }, flag: { barge: "passed" },
+      { text: "Don't go in. Cut the plate off the outside with the arm.", next: "course_back", effects: { integrity: 3 }, flag: { barge: "passed" },
         reply: [`It fits. There is no trimming and no filing. Every bolt hole lines up with one of yours, as if it had been waiting for you to need it.`] }
     ]
   },

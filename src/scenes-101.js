@@ -30,6 +30,9 @@ function crisisHeads() { return ["One", "Two", "Three", "Four", "Five", "Six", "
 function leftFirst() { return ["tomas", "jiro", "vess"].find(leftBehind) || ""; }
 
 const CRISIS_WAYS = {
+  get before() { return BEFORE_WAY; }, // SUN-COMMANDER-PAST-01: who the Commander was, offered first (src/scenes-110.js, loaded after this)
+  // SUN-REBUILD-SHIP-01, src/scenes-122.js: read when asked, since that file loads after this one.
+  baths: { due: () => ROOMS_CRISIS_WAY.due(), get breath() { return ROOMS_CRISIS_WAY.breath; }, get custody() { return ROOMS_CRISIS_WAY.custody; } },
   left: {
     due: () => anyLeftBehind(),
     breath: { line: () => `Nobody has offered to go into the trunks. They are all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They would like to see who you mean to send for this.`,
@@ -59,6 +62,8 @@ function crisisWayLines(path) { return crisisWays(path).map(way => `${way.line()
 
 // What the after-scenes say in place of their own line for the older answers. Text only.
 const CRISIS_WAY_AFTER = {
+  bath: { breath: `Everywhere smells very faintly of the sea. There isn't a sea, and there never was. It's only a wall. All the same, people keep stopping to breathe it.`,
+    custody: `The number on the baths comes down by a degree a day. There's a list on the door of who gets the last warm one. Yours isn't the only name on it that somebody else has put there.` },
   alone: { breath: `You sit down to take your boots off, and it takes a while. When you look up, somebody has already done the other one.`,
     custody: `The cut holds. You can't feel a cup in your left hand unless you look at it. People have started passing you things on the right.` },
   oneroom: { breath: `Everybody has gone back to their own bunks. Nobody slept very well. It was too quiet, and there was too much room.` },
@@ -67,12 +72,14 @@ const CRISIS_WAY_AFTER = {
   shares: { custody: `The hatch is cool. Every wall in the ship is still a little warm. It won't last the week, and until it goes people lean on them while they talk.` }
 };
 function crisisWayAfter(path) {
-  const line = (CRISIS_WAY_AFTER[state.flags[path + "_answer"]] || {})[path];
+  const answer = state.flags[path + "_answer"], own = before() && before()[path];
+  const line = own && own.answer === answer ? own.after : (CRISIS_WAY_AFTER[answer] || {})[path]; // SUN-COMMANDER-PAST-01
   return line ? `${line}\n\n` : "";
 }
 
 // The promise to Tomas on the breath path: these three send nobody into the trunks in anybody's place.
-const BREATH_WAYS = ["alone", "oneroom", "bled"];
+// SUN-COMMANDER-PAST-01: nor do the four of src/scenes-111.js to 114. "hearing" sends everybody, and nobody for long.
+const BREATH_WAYS = ["alone", "oneroom", "bled", "bath", "hearing", "sitdown", "doors", "window"];
 
 registerScenes({
 

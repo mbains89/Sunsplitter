@@ -79,7 +79,8 @@ function shipMemoryEmpty() {
     last: null,
     prints: [],
     trail: {},
-    kept: [] // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
+    kept: [], // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
+    night: { found: [], answer: "" } // SUN-FIRST-NIGHT-01: what runs found out about the first night, and what the player says it was
   };
 }
 
@@ -163,9 +164,15 @@ function shipMemorySanitize(parsed) {
     };
     const left = shipMemoryKept(parsed.last.kept);
     if (left.length) clean.last.kept = left;
+    const line = shipMemoryLogLine(parsed.last.line);
+    if (line) clean.last.line = line;
   }
   clean.prints = shipMemoryUniqueList(parsed.prints, print => SHIP_MEMORY_PRINT_RE.test(print), SHIP_MEMORY_MAX_PRINTS);
   clean.kept = shipMemoryKept(parsed.kept);
+  if (shipMemoryIsObject(parsed.night)) {
+    clean.night.found = shipMemoryUniqueList(parsed.night.found, id => NIGHT_IDS.includes(id));
+    if (Object.keys(NIGHT_ANSWERS).includes(parsed.night.answer)) clean.night.answer = parsed.night.answer;
+  }
   if (Array.isArray(parsed.trail)) {
     const list = shipMemoryTrailList(parsed.trail);
     if (list.length) clean.trail["1"] = list;
@@ -176,6 +183,13 @@ function shipMemorySanitize(parsed) {
     }
   }
   return clean;
+}
+
+// SUN-LOG-LINE-01: what the player wrote in the log at the end of the last run, as one plain line, or "".
+const LOG_LINE_MAX = 100;
+function shipMemoryLogLine(source) {
+  if (typeof source !== "string") return "";
+  return [...source.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim()].slice(0, LOG_LINE_MAX).join("").trim();
 }
 
 // SUN-SHELF-01: ids that src/keepsakes.js knows, each once.
@@ -255,6 +269,22 @@ function shipMemoryUpdate(change) {
   } catch (e) {
     return false;
   }
+}
+
+// SUN-LOG-LINE-01: keeps the line with the last finished run, so the next one to finish starts a clean page, and
+// "Forget this ship" takes it too. An empty line takes it out again. It never leaves the device and is in no save.
+function shipMemoryWriteLogLine(text) {
+  const line = shipMemoryLogLine(text);
+  let kept = false;
+  shipMemoryUpdate(memory => {
+    if (!memory.last) return false;
+    kept = true;
+    if (line === (memory.last.line || "")) return false;
+    if (line) memory.last.line = line;
+    else delete memory.last.line;
+    return true;
+  });
+  return kept;
 }
 
 // SUN-MEMORY-BOARD-01 (D8(a)): "Forget this ship". Removes this key and nothing else: no save, no
@@ -396,8 +426,20 @@ function shipMemoryRecordRun(title, slot) {
     const left = typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [];
     if (left.length) memory.last.kept = left;
     memory.kept = shipMemoryKept([...memory.kept, ...left]);
+    const night = ["night_known", "night_found"].flatMap(flag => nightList((state.flags || {})[flag])); // SUN-FIRST-NIGHT-01
+    memory.night.found = [...new Set([...memory.night.found, ...night])];
     memory.prints = memory.prints.concat(print).slice(-SHIP_MEMORY_MAX_PRINTS);
     if (key) delete memory.trail[key];
+    return true;
+  });
+}
+
+// SUN-FIRST-NIGHT-01: the player's answer on the memory board. It can be changed as often as they like.
+function shipMemoryAnswerNight(answer) {
+  if (!Object.keys(NIGHT_ANSWERS).includes(answer)) return false;
+  return shipMemoryUpdate(memory => {
+    if (memory.night.answer === answer) return false;
+    memory.night.answer = answer;
     return true;
   });
 }
@@ -476,6 +518,7 @@ function shipRemembersWakeLine() {
 // One line under the scene's own text when this run reaches a place where the
 // last finished run did something the ship still holds: an entry in the command log, the vault, the
 // tether, the crisis, a hard call, the last order, and the first sight of someone who was lost then.
+// The log entry is the player's own when they left one on What Remains (SUN-LOG-LINE-01).
 // Fixed per fact, no randomness and no count. A line says what was done before and never which order is
 // better. It is only the Commander's own sense: nobody aboard remembers, and no lost person is named.
 // It changes no choice, cost or outcome. A run that has nothing in common with the last one sees the log entry only.
@@ -499,13 +542,17 @@ const SHIP_ECHO_TETHER = {
   hard: "You have watched a green light come in on this line before. Your knees remember the deck when it hit."
 };
 const SHIP_ECHO_CRISIS = {
+  act3_crisis_declare: { // SUN-OPEN-PATHS-01: both failures are on the board, and the pump goes to one of them
+    breath: "You have given this pump away before. The last time it went on the vault, and you counted breaths.",
+    custody: "You have given this pump away before. The last time it went on the air, and your palm learned how warm that hatch can be."
+  },
   breath_onset: {
     breath: "You have counted air on this ship before. You find that you are already doing it.",
-    custody: "You came up here braced for a warm hatch. It is the air this time."
+    custody: "The last time, it was the hatch. You had thought that air would be easier."
   },
   custody_onset: {
     custody: "Your palm knew how warm it would be. It has been on this hatch before.",
-    breath: "You had been counting breaths. It is heat this time."
+    breath: "The last time, it was the air. You had thought that a door would be easier."
   }
 };
 const SHIP_ECHO_CALL = {
@@ -526,6 +573,9 @@ const SHIP_ECHO_LOST = {
   act3_reckoning_cut: ["jiro", "You have the feeling that you have been late for this man before."],
   vess_boarding: ["vess", "She is a stranger. You want very badly to tell her that you are sorry."]
 };
+
+// SUN-FIRST-NIGHT-01: Rourke on the table, once the player has worked out what he was doing at the ring.
+const SHIP_ECHO_NIGHT = "You look at his hands. There's a burn across both of the palms, about as wide as a line. You find that you had expected it.";
 
 // SUN-NEW-CODE-REVIEW-01: nothing is asked twice in one run. The vault screen after the switch is
 // thrown and the last order after an aborted burn are the same scenes again, and a hard call whose
@@ -553,7 +603,8 @@ function shipRemembersEchoLine(id) {
     const memory = shipMemoryRead();
     const last = memory.runs ? memory.last : null;
     if (!last) return "";
-    if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${SHIP_ECHO_LOG[last.ending]}`;
+    if (id === "dying") return nightSolved(memory.night) ? SHIP_ECHO_NIGHT : "";
+    if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${last.line ? `"${last.line}"` : SHIP_ECHO_LOG[last.ending]}`;
     if (id === "vault_sacrifice") return SHIP_ECHO_VAULT[last.forks.vault] || "";
     if (id === "act2_tether_sighting") return SHIP_ECHO_TETHER[last.forks.tether] || "";
     if (id === "final_choice") return SHIP_ECHO_FINAL[last.forks.final] || "";

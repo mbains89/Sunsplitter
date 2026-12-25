@@ -8,7 +8,7 @@ export function pregnancyLenaChecks(runtime) {
       assert.equal(runtime.evaluate(`(() => {
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const participant = "We crossed that line together. We need to talk about the medical reality.";
-        const generic = "If you have been with anyone, we need to talk about the medical reality.";
+        const generic = "If you've been with anyone, we need to talk about the medical reality.";
         const snapshot = () => JSON.stringify(state);
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const html = () => document.getElementById("story").innerHTML;
@@ -34,7 +34,7 @@ export function pregnancyLenaChecks(runtime) {
       // offers medical without inventing a Lena encounter.
       Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
       if (!joined) state.romance.amara = true;
-      state.memories = []; display("act3_spine_next"); click("Continue.");
+      state.memories = []; display("act3_spine_next"); click("No more visits.");
       expect(state.scene === "pregnancy_check", "medical route lost");
       expect(html().includes(joined ? participant : generic), "opening ignores actual participation");
       expect(!html().includes(joined ? generic : participant), "wrong opening also rendered");

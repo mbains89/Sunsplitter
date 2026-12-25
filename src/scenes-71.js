@@ -7,8 +7,8 @@
 // SPINE: faction_split.onEnter sends a run here once, after the Last Off-Shift, when fileDue(); every way out
 //   goes back to faction_split.
 // WHY: in past_leak Elias says "If cohesion keeps falling, I will spend it", and no run ever saw him do it.
-// PRECONDITIONS: fileDue() — Elias living, the Commander told about the file (past_known), cohesion 30 or lower,
-//   three or more others aboard, and flags.file unset.
+// PRECONDITIONS: fileDue() — Elias living, the Commander told about the file (past_known), three or more others
+//   aboard, flags.file unset, and either the crew come apart or Elias done with the Commander.
 // STATE WRITES: flags file ("yielded" | "held" | "outvoted"), file_call ("stood" | "corridor"),
 //   file_days ("work" | "table" | "watch"), file_end ("post" | "keys" | "back" | "shared" | "wall");
 //   elias_power = "limited" when his keys are taken; declared supplies, integrity and cohesion; trust and affinity.
@@ -27,10 +27,10 @@ const FILE_CREW = ["lena", "mira", "tomas", "amara", "jiro", "sela", "vess"];
 const FILE_SIDES = {
   lena: {
     yes: `Lena, with her arms folded. "I've worked for worse," she says. "I've buried better. You'll do."`,
-    no: `Lena. "I have spent this whole voyage writing down what your orders did to people," she says. "I'd like to put the pen down."`
+    no: `Lena. "I've spent this whole voyage writing down what your orders did to people," she says. "I'd like to put the pen down."`
   },
   mira: {
-    yes: `Mira. "He is right about the fault and wrong about the repair," she says. "You don't change the drive over one loud bearing."`,
+    yes: `Mira. "He's right about the fault and wrong about the repair," she says. "You don't change the drive over one loud bearing."`,
     no: `Mira. "I've watched you at full load for long enough to know where you fail," she says. "You fail here."`
   },
   tomas: {
@@ -42,8 +42,8 @@ const FILE_SIDES = {
     no: `Amara. "They'd have had the best hands on this ship," she says. "I'd have been glad of them. I'd have been glad to be told, too."`
   },
   jiro: {
-    yes: `Jiro. He has thought about it for four minutes, and he says so. "I would prefer not to change two things at once," he says. "We already changed the heading."`,
-    no: `Jiro. "The list was altered, and the alteration was not logged," he says. "I cannot run a fix from a chart like that. Nobody can."`
+    yes: `Jiro. He has thought about it for four minutes, and he says so. "I'd prefer not to change two things at once," he says. "We already changed the heading."`,
+    no: `Jiro. "The list was altered, and the alteration wasn't logged," he says. "I can't run a fix from a chart like that. Nobody can."`
   },
   sela: {
     yes: `Sela sits down on the table itself, exactly in the middle. Then she moves four inches toward you. "That is a side," she says.`,
@@ -58,10 +58,10 @@ const FILE_SIDES = {
 // The other name on the laundry list, 0400, for six days.
 const FILE_LAUNDRY = {
   lena: `You are on laundry at 0400, with Lena. She does hospital corners on everything, including the socks. "Your blood pressure's down," she says on the third morning, without having touched you.`,
-  mira: `You are on laundry at 0400, with Mira. By the second morning she has the back off the dryer. "It has been running eleven percent hot since launch," she says. "Nobody told me. Nobody who does laundry had ever met anybody who does drives."`,
+  mira: `You are on laundry at 0400, with Mira. By the second morning she has the back off the dryer. "It's been running eleven percent hot since launch," she says. "Nobody told me. Nobody who does laundry had ever met anybody who does drives."`,
   tomas: `You are on laundry at 0400, with Tomas. He sings while he folds, and stops when he remembers who he's folding with. On the third morning he forgets to stop.`,
   amara: `You are on laundry at 0400, with Amara. "I was going to say I told you so," she says, from behind a sheet. "Then I remembered I never told you. I only thought it, very loudly."`,
-  jiro: `You are on laundry at 0400, with Jiro. He pairs the socks by wear. "Left and right do not exist," he says. "Older and newer do."`,
+  jiro: `You are on laundry at 0400, with Jiro. He pairs the socks by wear. "Left and right don't exist," he says. "Older and newer do."`,
   sela: `You are on laundry at 0400, with Sela. She wears each sheet like a cloak, once, before she folds it. She says this is how you check for holes. It is not how you check for holes.`,
   vess: `You are on laundry at 0400, with Vess. "Six years, one set of sheets," she says, with her arms full of clean ones. "This is a holiday. Don't tell him."`
 };
@@ -69,8 +69,13 @@ const FILE_LAUNDRY = {
 function fileOthers() { return FILE_CREW.filter(isAlive); }
 
 // Whether faction_split should send this run to the common area first.
+// SUN-ELIAS-SPENDS-01: it used to wait for a cohesion of 30, which one random run in forty reached and no careful one, so
+// hardly anybody met it. He starts at a trust of 35, so below it the Commander has lost some.
+function fileCrewApart() { return state.cohesion <= 45; }
 function fileDue() {
-  return !state.flags.file && !!state.past_known && isAlive("elias") && state.cohesion <= 30 && fileOthers().length >= 3;
+  if (state.flags.file || !state.past_known || !isAlive("elias") || fileOthers().length < 3) return false;
+  const trust = state.trust.elias || 0;
+  return fileCrewApart() || trust <= 20 || (state.cohesion <= 70 && (trust < 35 || state.flags.past === "threatened"));
 }
 
 // Asked to their faces, people answer for your orders (trust). Asked behind a shut hatch, they answer for you
@@ -144,7 +149,9 @@ At 1900 everybody is there.`
         : `You find out there is a meeting the way you find out most things now, which is last. The common area is full. You didn't call anybody.`;
       t += ` Elias is standing at the end of the table with one sheet of paper. He has put out chairs. He has put one out for you, and it is not the one you usually have.
 
-"I told you what I'd do if this got worse, Commander," he says. "It's worse."
+${fileCrewApart() ? `"I told you what I'd do if this got worse, Commander," he says. "It's worse."`
+    : f.past === "threatened" ? `"You told me to be ready for what comes after, Commander," he says. "I told you I'd spend it when it bought something. Tonight it buys them a say."`
+    : `"I kept this quiet because I thought a bad commander was better than none," he says. "I've stopped thinking so. They can tell me if I'm wrong."`}
 
 He reads it out. It takes less than a minute. Two people from ring hydroponics had berths on this ship. Their names were struck on the ground, so that one name could clear. He reads the two names. Then he reads yours.
 
@@ -155,11 +162,11 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       else if (isAlive("amara")) t += `\n\nAmara has put her cup down. "I know who they were," she says. "I'd a shelf cleared for them."`;
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
       if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
-      else if (f.past === "threatened") t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
+      else if (f.past === "threatened" && fileCrewApart()) t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} This ship can't agree on what time to eat. It can agree on this."
+"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}"
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;
