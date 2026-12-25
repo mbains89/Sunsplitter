@@ -527,6 +527,7 @@ function validImportedSnapshot(data) {
   const isFlagValue = (value, key) => {
     if (booleanFlags.has(key)) return typeof value === "boolean";
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
+    if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (flagDomains[key]) return flagDomains[key].has(value);
     return value === null || typeof value === "boolean" || typeof value === "string" ||

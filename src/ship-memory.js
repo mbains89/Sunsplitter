@@ -79,7 +79,8 @@ function shipMemoryEmpty() {
     last: null,
     prints: [],
     trail: {},
-    kept: [] // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
+    kept: [], // SUN-SHELF-01: the keepsakes on the shelf, in the order they were first left
+    night: { found: [], answer: "" } // SUN-FIRST-NIGHT-01: what runs found out about the first night, and what the player says it was
   };
 }
 
@@ -166,6 +167,10 @@ function shipMemorySanitize(parsed) {
   }
   clean.prints = shipMemoryUniqueList(parsed.prints, print => SHIP_MEMORY_PRINT_RE.test(print), SHIP_MEMORY_MAX_PRINTS);
   clean.kept = shipMemoryKept(parsed.kept);
+  if (shipMemoryIsObject(parsed.night)) {
+    clean.night.found = shipMemoryUniqueList(parsed.night.found, id => NIGHT_IDS.includes(id));
+    if (Object.keys(NIGHT_ANSWERS).includes(parsed.night.answer)) clean.night.answer = parsed.night.answer;
+  }
   if (Array.isArray(parsed.trail)) {
     const list = shipMemoryTrailList(parsed.trail);
     if (list.length) clean.trail["1"] = list;
@@ -396,8 +401,20 @@ function shipMemoryRecordRun(title, slot) {
     const left = typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [];
     if (left.length) memory.last.kept = left;
     memory.kept = shipMemoryKept([...memory.kept, ...left]);
+    const night = ["night_known", "night_found"].flatMap(flag => nightList((state.flags || {})[flag])); // SUN-FIRST-NIGHT-01
+    memory.night.found = [...new Set([...memory.night.found, ...night])];
     memory.prints = memory.prints.concat(print).slice(-SHIP_MEMORY_MAX_PRINTS);
     if (key) delete memory.trail[key];
+    return true;
+  });
+}
+
+// SUN-FIRST-NIGHT-01: the player's answer on the memory board. It can be changed as often as they like.
+function shipMemoryAnswerNight(answer) {
+  if (!Object.keys(NIGHT_ANSWERS).includes(answer)) return false;
+  return shipMemoryUpdate(memory => {
+    if (memory.night.answer === answer) return false;
+    memory.night.answer = answer;
     return true;
   });
 }
@@ -527,6 +544,9 @@ const SHIP_ECHO_LOST = {
   vess_boarding: ["vess", "She is a stranger. You want very badly to tell her that you are sorry."]
 };
 
+// SUN-FIRST-NIGHT-01: Rourke on the table, once the player has worked out what he was doing at the ring.
+const SHIP_ECHO_NIGHT = "You look at his hands. There's a burn across both of the palms, about as wide as a line. You find that you had expected it.";
+
 // SUN-NEW-CODE-REVIEW-01: nothing is asked twice in one run. The vault screen after the switch is
 // thrown and the last order after an aborted burn are the same scenes again, and a hard call whose
 // words another hard call of this run has already used stays quiet. A resume prints what the screen printed.
@@ -553,6 +573,7 @@ function shipRemembersEchoLine(id) {
     const memory = shipMemoryRead();
     const last = memory.runs ? memory.last : null;
     if (!last) return "";
+    if (id === "dying") return nightSolved(memory.night) ? SHIP_ECHO_NIGHT : "";
     if (id === "status") return `One line in the command log is older than your first entry. There is no date on it, and it is in your handwriting: ${SHIP_ECHO_LOG[last.ending]}`;
     if (id === "vault_sacrifice") return SHIP_ECHO_VAULT[last.forks.vault] || "";
     if (id === "act2_tether_sighting") return SHIP_ECHO_TETHER[last.forks.tether] || "";

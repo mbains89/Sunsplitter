@@ -9,6 +9,7 @@
 // - the five great forks: the branch the last run took (lit), branches earlier runs took (dim),
 //   and one unnamed marker while any branch of that fork has never been taken (D9(a));
 // - the shelf (SUN-SHELF-01): one small object for each thing that finished runs left behind (src/keepsakes.js);
+// - the first night (SUN-FIRST-NIGHT-01): what runs have found out about it, one question, and the player's answer (src/first-night.js);
 // - "Forget this ship", only when opened from the title, behind a confirm (D8(a)).
 // A branch is named only once some run has taken it. No count, date or cause of death is printed.
 //
@@ -81,6 +82,46 @@ function memoryBoardOriginVisible(origin) {
   return !!(el && !el.classList.contains("hidden"));
 }
 
+// SUN-FIRST-NIGHT-01 (a test version, not ruled). `night` is the store's record. Only what was found is listed, and nothing says how
+// much there is. An answer is met with something from the list; the right one, once it's been shown, with the whole account.
+function renderMemoryNight(night, remembers) {
+  const box = document.getElementById("memory-night");
+  if (!box) return;
+  const shown = remembers && night.found.length > 0;
+  const solved = nightSolved(night);
+  const part = name => document.getElementById(`memory-night-${name}`);
+  box.classList.toggle("hidden", !shown);
+  for (const name of ["found", "answers", "verdict"]) memoryBoardClear(part(name));
+  if (!shown) return;
+  for (const id of night.found) part("found").appendChild(memoryBoardElement("li", "", NIGHT_CLUES[id].board));
+  part("question").textContent = NIGHT_QUESTION;
+  for (const [answer, words] of Object.entries(NIGHT_ANSWERS)) {
+    if (solved && answer !== night.answer) continue;
+    const button = memoryBoardElement("button", "btn", words);
+    button.type = "button";
+    button.id = `memory-night-${answer}`;
+    button.setAttribute("aria-pressed", String(answer === night.answer));
+    button.onclick = () => answerMemoryNight(answer);
+    part("answers").appendChild(button);
+  }
+  if (!solved) {
+    if (nightVerdict(night)) part("verdict").appendChild(memoryBoardElement("p", "", nightVerdict(night)));
+    return;
+  }
+  const picture = memoryBoardElement("img");
+  picture.src = NIGHT_IMAGE;
+  picture.alt = "The ship from outside, with the docking ring torn open.";
+  part("verdict").appendChild(picture);
+  for (const line of NIGHT_ACCOUNT) part("verdict").appendChild(memoryBoardElement("p", "", line));
+}
+
+function answerMemoryNight(answer) {
+  shipMemoryAnswerNight(answer);
+  renderMemoryBoard(memoryBoardOrigin);
+  const button = document.getElementById(`memory-night-${answer}`);
+  if (button && typeof button.focus === "function") button.focus({ preventScroll: true });
+}
+
 // Read the store, set the two entry buttons, and build the board for `origin` ("title" or
 // "what-remains"). Returns true when the ship remembers a finished run.
 function renderMemoryBoard(origin) {
@@ -134,6 +175,8 @@ function renderMemoryBoard(origin) {
     }
     for (const el of [shelfEl, document.getElementById("memory-shelf-heading")]) if (el) el.classList.toggle("hidden", !memory.kept.length);
   }
+
+  renderMemoryNight(memory.night, remembers); // SUN-FIRST-NIGHT-01
 
   let anyUntaken = false;
   const forksEl = document.getElementById("memory-forks");
