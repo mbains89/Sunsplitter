@@ -103,7 +103,7 @@ registerScenes({
   circle_brush: {
     image: "images/sun_drawing_adult.jpg",
     text: () => {
-      let t = `Some of the survivors have asked to be shown how. They are the ones whose names are never on a duty board, and they stand in the corridor with their sleeves rolled up, not sure where to put themselves. Sela has brought them a stack of scrap plate. Nobody paints on the ship until they have done ten on scrap.\n\n`;
+      let t = `People have asked to be shown how. They stand in the corridor with their sleeves rolled up, not sure where to put themselves. Sela has brought them a stack of scrap plate. Nobody paints on the ship until they have done ten on scrap.\n\n`;
       t += `She kneels at the bulkhead first and goes over an old one, without speaking. Then she speaks.\n\n"There is no secret. It is the same diameter each time, and you try for a cleaner line. It is not a hard thing to do. It is a hard thing to do again."\n\n`;
       if (isAlive("tomas")) t += `Tomas has a go. His comes out wide and low, like a loaf. "That'll do," he says, very satisfied, and passes the brush on.\n\n`;
       if (isAlive("lena")) t += `Lena watches the hands, not the paint. "Two tremors, one old fracture, and nobody hiding any of it," she says to you quietly. "I should have held clinic this way from the start."\n\n`;

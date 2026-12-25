@@ -9,7 +9,7 @@ registerScenes({
     get text() {
       let base = `Days pass. Or what pass for days on a ship with no sun.${{
         together: ` People have started eating at the same hour, though nobody told them to.`,
-        hard: ` Shifts start on the mark. Nobody sits on at the table afterward.`,
+        hard: ` Shifts start on the mark. Nobody sits on at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
         watch: ` Conversations stop a little before you arrive and start again a little after.`
       }[state.flags.leadership] || ``}\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections.`;
 
@@ -66,7 +66,8 @@ registerScenes({
       if (isAlive("mira") && state.flags.power === "risk") {
         base += ` Mira's risky grid still holds. Competence without applause.`;
       }
-      if (state.flags.stores === "seize") {
+      if (storesPassedText()) base += `\n\n${storesPassedText()}\n\n`; // SUN-WEAK-SCENES-01
+      else if (state.flags.stores === "seize") {
         if (isAlive("elias")) base += ` The seized private stores sit in a locked cabinet Elias checks twice a cycle.`;
         else base += ` The seized private stores sit in a locked cabinet someone still checks twice a cycle.`;
       } else if (state.flags.stores === "ignore") {
