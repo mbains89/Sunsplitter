@@ -17,6 +17,8 @@ import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
 const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+// Every one of these has to come up in play.
+const MET = ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"];
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const clear = () => { document.getElementById("choices").children = []; };
@@ -212,12 +214,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.draws = [Object.keys(shown).length, livesDraws().length];
 
   // Whole runs, choosing at random.
-  const seen = {}; let runs = 0;
-  for (let run = 0; run < 150; run++) {
+  const seen = {}; let runs = 0, begun = 0;
+  // 150, and more only while one of these has not been met: dose_left comes about once in seventy runs (SUN-REBUILD-SHIP-01).
+  for (let run = 0; run < 150 || (run < 450 && ${JSON.stringify(MET)}.some(beat => !seen[beat])); run++) { begun++;
     let s = 41 + run * 7919; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
-      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes", cat: "cat", ifme: "ifme" }[state.scene.split("_")[0]]; if (story && !livesHas(story)) errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
+      if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes", cat: "cat", ifme: "ifme" }[state.scene.split("_")[0]]; if (story && !livesHas(story) && !state.flags[story]) /* one that has begun is finished, whoever it stood in for */ errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
       const open = list().filter(c => (!c.alive || isAlive(c.alive)) && (!c.aliveAll || c.aliveAll.every(isAlive)) && (!c.aliveAny || c.aliveAny.some(isAlive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
@@ -225,7 +228,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (state.scene === "ending_check" && state.flags.course && state.flags.course_leg !== "second") errors.push("run " + run + " lost a stop on the map: " + mine);
     if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
   }
-  return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs });
+  return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs, begun });
 })())`, 100_000));
 
 assert.deepEqual(out.errors, []);
@@ -258,6 +261,6 @@ for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the 
 assert.equal(Object.keys(out.waysOut).length, 9); assert.equal(out.fed, false, "told to eat, he weighs what they think he weighs");
 assert.deepEqual(out.half, [false, true, false, true], "Mira is with Amara, and falls asleep on Jiro"); assert.equal(out.club, false, "a man who died before the club met is on its rota");
 assert.match(out.scrubbed, /was scrubbed/); assert.deepEqual(out.cupboard, [], "the sheet is in the cupboard"); assert.equal(out.count, false, "twelve exits after she showed him thirteen");
-assert.equal(out.runs, 150);
-for (const beat of ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"]) assert.ok(out.seen[beat], `${beat} never plays in 150 random runs`);
-console.log(`PASS sun-playerflow-crew-lives (${out.ways} answers, 150 runs: ${Object.entries(out.seen).map(([k, v]) => `${k} ${v}`).join(", ")})`);
+assert.equal(out.runs, out.begun); assert.ok(out.runs >= 150);
+for (const beat of MET) assert.ok(out.seen[beat], `${beat} never plays in ${out.runs} random runs`);
+console.log(`PASS sun-playerflow-crew-lives (${out.ways} answers, ${out.runs} runs: ${Object.entries(out.seen).map(([k, v]) => `${k} ${v}`).join(", ")})`);
