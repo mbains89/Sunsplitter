@@ -940,7 +940,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (sac === "living") t += `You gave the vault's power to the corridors, at the fault, and it's been making do since then. This is what making do looks like.\n\n`;
     else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the scrubbers have been making do since then. This is what making do looks like.\n\n`;
     else t += `Each of them got half of what it needed, at the fault, and has been making do since then. This is what making do looks like.\n\n`;
-    t += isAlive("mira") ? `"I have a pump," says Mira. "One. It fits both. I wish that it didn't." She has written AIR on one side of it and VAULT on the other, in chalk. "Tell me which side to wash off. That one gets mended. The other one gets us, with our sleeves rolled up."\n\n`
+    t += isAlive("mira") ? `"I have a pump," says Mira. "One. It fits both. I wish that it didn't." She has written AIR on one side of it and VAULT on the other, in chalk. "Tell me which one to cross out. The other gets mended, and the one that I cross out gets us, with our sleeves rolled up."\n\n`
       : `There's a spare pump in engineering, in its box. There's one. It fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
     if (isAlive("lena") && isAlive("jiro")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n"I'd like it noted that they aren't yet," says Jiro. "They were going to."\n\n`;
     else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
