@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-THIRD-READING-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-REPLAY-NOTES-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -294,7 +294,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 786 | SUN-CLEAN-CHECK-HELPERS-01 | None. Check scripts only. The seeded random numbers and the "which answers are open" test that 53 scripts each carried a copy of come from one place (`seededRandom` in the harness, `choiceIsOpen` in `src/engine.js`). No check is removed or loosened. |
 | 787 | SUN-CLEAN-NAMES-01 | None. `inWords` (src/state.js) writes "a, b and c" for the fourteen places that each did it by hand, and `whatRemainsJoinNames` for the four that write "a, b, and c". The tether riders, the sum Tomas pays and the ship that breaks in on a private hour are one rule each instead of two to four copies. `forceResolvePromises`, which did nothing, is gone. |
 | 789 | SUN-OTHER-MIDDLE-01 | Two later scenes ask something else in the first telling: Elias shows you what somebody wrote on the window, and Vess asks what she would cost before anybody answers her. Same orders, prices and exits; what she was told comes back once. Call 264. |
-| this PR | SUN-THIRD-READING-01 | What a close reading of 25 whole runs asked for: hunger and a torn hull are mentioned first, a run remembers the last one in two places at most, a possible pregnancy is not forgotten, two sentences no longer come twice, the long calm is broken for three people as well, and the key and the roster are still there after the opening. Calls 265 to 268. |
+| 790 | SUN-THIRD-READING-01 | What a close reading of 25 whole runs asked for: hunger and a torn hull are mentioned first, a run remembers the last one in two places at most, a possible pregnancy is not forgotten, two sentences no longer come twice, the long calm is broken for three people as well, and the key and the roster are still there after the opening. Calls 265 to 268. |
+| this PR | SUN-REPLAY-NOTES-01 | The last points of the third reading: Vess answers when she is told what she costs, the two people who mention hunger take turns, the long calm is broken after four evenings, two lines in the bad-air scene no longer disagree, no soup in a hungry ending, and the Quiet Ship remembers what the medbay was stocked for. Calls 269 and 270. |
 
 ## Open
 

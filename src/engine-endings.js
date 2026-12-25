@@ -438,7 +438,7 @@ function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   }
   text += `\n\n`;
   if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
-  else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. It's in its third week. You could settle it, and you've been asked not to.\n\n`;
+  else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
   if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
@@ -477,6 +477,7 @@ function buildQuietShipText(deadNames, shape, final) {
   text += buildFinalOrderText(final);
   if (f.breath_answer) text += `You got her through the bad air. It's good air now. There's more of it than you'll need.\n\n`;
   else if (f.custody_answer) text += `You got her through the heat. It's strange to think that there was ever too much of it.\n\n`;
+  if (f.pregnancy_risk === true && !nearlyAlone()) text += `There's a drawer in the medbay that was stocked in case there was one more of you. Nobody has unpacked it.\n\n`; // SUN-REPLAY-NOTES-01
   text += roomsQuietLine(); // SUN-REBUILD-SHIP-01
   text += `The Sunsplitter drifts. Things stop, one at a time. After each one, ${!nearlyAlone() ? "somebody goes round and turns" : lastOneName() ? "one of you goes round and turns" : "you go round and turn"} off its light, so that it won't look broken.`;
   return text;
