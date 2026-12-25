@@ -29,7 +29,7 @@ registerScenes({
       if (!isAlive("mira")) return [{ text: "Leave.", next: "intimacy_window" }];
       return [
         { text: "Stay. Give her the honest hour.", next: "romance_mira_1", affinity: { mira: 10 }, trust: { mira: 6 } },
-        { text: "Tell her you care — and that sex would complicate the chain of command tonight.", next: "intimacy_window", affinity: { mira: 8 }, trust: { mira: 8 }, mark: { mira: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "mira", text: `She nods, twice, as if you'd read her out a figure. "That is an answer," says Mira. "It is better than the one that I had ready for you." She pushes the mug across to your side. It's stone cold, and you drink some of it.` }] },
+        { text: "Tell her you care — and that sex would complicate the chain of command tonight.", next: "intimacy_window", affinity: { mira: 8 }, trust: { mira: 8 }, mark: { mira: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "mira", text: `She nods, twice, as if you'd read her out a figure. "That's an answer," says Mira. "It's better than the one that I had ready for you." She pushes the mug across to your side. It's stone cold, and you drink some of it.` }] },
         { text: "Step back. Not her. Not like this.", next: "intimacy_window", mark: { mira: "declined" }, reply: [{ who: "mira", text: `"Good," says Mira. "You said so before." She turns back to the schematic. It's some time before she picks up the pen.` }] }
       ];
     },

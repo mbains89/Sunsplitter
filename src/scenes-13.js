@@ -66,7 +66,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "We're going to get him.", next: "act3_reckoning_heading", reply: [`You've said it before anybody has asked.`, { who: "mira", text: `"Good," says Mira. "I had already started."` }] },
+      { text: "We're going to get him.", next: "act3_reckoning_heading", reply: [`You've said it before anybody has asked.`, { who: "mira", text: `"Good," says Mira. "I'd already started."` }] },
       { text: "Answer him first. Blink the running lights: four, a pause, four more.", next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for nine minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `"That isn't navigation," Mira says. She has her hand flat on the console. "That's hello."` }] }
     ]
   },
