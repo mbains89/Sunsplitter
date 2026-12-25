@@ -163,6 +163,12 @@
   margin: 0.2rem 0;
 }
 
+/* SUN-ONE-EVENING-01: on a first run the form comes in the middle of the story. Then there is only the form, over the ship. */
+#title-screen.commander-signing > :not(.title-actions, #title-ship-bg),
+#title-screen.commander-signing .title-actions > :not(#commander-create) {
+  display: none !important;
+}
+
 /* SUN-FIX-CHARCREATION-UI-01 — one primary start CTA + readable form + stacked import */
 #title-screen:has(#commander-create.visible) #btn-begin,
 #title-screen.commander-create-open #btn-begin {

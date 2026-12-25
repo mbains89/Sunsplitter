@@ -248,7 +248,8 @@ ok(`real play (${RUNS} runs)`);
     finishCinematic();
     const afterFirstView = B.mem();
     const firstViewMatches = B.view(afterFirstView.entries[0]) === B.story();
-    for (let i = 0; i < 12; i++) B.click(B.buttons()[0]);
+    // SUN-ONE-EVENING-01: the Commander form comes in the middle of a first run's opening, and adds no screen of its own.
+    for (let i = 0; i < 12; i++) { B.click(B.buttons()[0]); if (commanderSigning) confirmCommanderCreate(); }
     return { afterCommit, storedAfterCommit, afterFirstView, firstViewMatches, mem: B.mem(), scene: state.scene, savedAt: B.savedAt(1) };
   });
   assert.equal(played.afterCommit.entries.length, 1, "a new run records its first screen once");

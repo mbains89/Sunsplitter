@@ -1580,6 +1580,35 @@ function hasOpenRomanceGates() {
   return ROMANCEABLE.some(romanceOpen);
 }
 
+// SUN-ONE-EVENING-01: one private hour each evening. flags.evening_from is how many hours had been taken when this
+// evening began, and flags.evening_with is whose door was opened. A run saved before this has neither, and keeps the
+// old night, in which there was time for everybody.
+const EVENING_WHO = ["mira", "amara", "sela", "lena"];
+function privateHours() {
+  return EVENING_WHO.filter(who => state.romance[who] || hasMark(who, "held_only")).length +
+    EVENING_WHO.filter(who => state.pursuit[who]).length + (state.romance.amara_tomas ? 1 : 0);
+}
+function eveningCounted() { return typeof state.flags.evening_from === "number"; }
+function eveningSpent() { return eveningCounted() && privateHours() > state.flags.evening_from; }
+// Who would open a door for the first time. Amara's bay is bare once the garden has gone into the air, and nobody is
+// asked for an hour while they are dying of the last order. Lena has been dying since the first day, and has views on it.
+function eveningFirst(who) {
+  return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
+}
+// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+function eveningAgain(who) {
+  if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
+  if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
+  if (who === "lena" && (livesLove() || rescueSettled("jiro"))) return false;
+  if (who === "mira" && livesPaired() && isAlive("jiro")) return false;
+  if (who === "sela" && livesSelaVess()) return false;
+  return !(who === "amara" && (state.flags.trays_dead || state.flags.breath_answer === "garden"));
+}
+function eveningWalkIn() {
+  // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
+  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full";
+}
+
 
 function renderStatus() {
   const set = (id, value, display, classify) => {
