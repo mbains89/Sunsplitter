@@ -71,7 +71,7 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring
     half_second half_left dose spoon`,
-  berths: `cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
+  berths: `chess_board chess_night chess_table chess_right chess_wrong cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela romance_sela_1 pursuit_mira
     pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas prom_r_tomas offshift_tomas
     offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate landfall_night_hour circle_evening_hour
     cards_table cards_hand cards_show cards_private vess_bunk vess_bunk_night file_back turn_watch

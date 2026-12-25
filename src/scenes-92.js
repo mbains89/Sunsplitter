@@ -59,7 +59,7 @@ function shopEndingLine() {
 }
 
 // A run has one small game, so there's one line for it.
-function asideEndingLine() { return lockerEndingLine() || shopEndingLine() || ductEndingLine(); }
+function asideEndingLine() { return lockerEndingLine() || shopEndingLine() || ductEndingLine() || chessEndingLine(); }
 
 registerScenes({
 

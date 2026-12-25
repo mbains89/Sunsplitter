@@ -534,6 +534,7 @@ function beginFreshCampaign(opts) {
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
+  const lastChess = ["chess_who", "chess_was"].map(flag => lastRunFlag(slot, flag, who => Object.keys(CHESS_PLAYERS).includes(who))).find(Boolean); // SUN-CHESS-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   resetRunState();
@@ -542,6 +543,7 @@ function beginFreshCampaign(opts) {
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastAside) state.flags.aside_was = lastAside;
   if (lastLocker) state.flags.locker_was = lastLocker;
+  if (lastChess) state.flags.chess_was = lastChess;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
   if (lastStories) state.flags.lives_was = lastStories;
