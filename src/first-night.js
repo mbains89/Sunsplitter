@@ -97,7 +97,8 @@ const NIGHT_CLUES = {
     not: { wreck: `Nobody lights a lamp for wreckage.`, ship: `Then who lit the lamp?`, crew: `Somebody aboard lit a lamp. That isn't the same thing.` } }
 };
 const NIGHT_IDS = Object.keys(NIGHT_CLUES);
-// A run is given the first of each list that no run has found yet.
+// A run is given the first of each list that no run has found yet. One that the last run was given and did not find lets the
+// others go first, so that a player who never takes Vess aboard is not given her clue in every run, and nothing else.
 const NIGHT_PARTS = [["twelve", "buckle", "hold", "key"], ["bunks", "light", "push"], ["line", "paint", "lamp"]];
 
 // The question on the memory board, its four answers, and what the right one still lacks with nothing or one thing to show for it.
@@ -137,7 +138,12 @@ function nightJoin(ids) { return NIGHT_IDS.filter(id => ids.includes(id)).join("
 function drawNight(runs, day) {
   const known = nightJoin(runs.flatMap(flags => [...nightList(flags.night_known), ...nightList(flags.night_found)]));
   if (known) state.flags.night_known = known;
-  const pick = part => day ? part[Math.floor(chance() * part.length)] : part.find(id => !nightList(known).includes(id));
+  const missed = runs.flatMap(flags => nightList(flags.night));
+  const pick = part => {
+    if (day) return part[Math.floor(chance() * part.length)];
+    const left = part.filter(id => !nightList(known).includes(id));
+    return left.find(id => !missed.includes(id)) || left[0];
+  };
   state.flags.night = nightJoin(NIGHT_PARTS.map(pick)) || "none";
 }
 
