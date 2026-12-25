@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-TWO-ALARMS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-PAIR-WORDS-02); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -281,7 +281,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 773 | SUN-PAIR-WORDS-01 | Wording only (design call 254). The quarrels in `pair_grudge_settle`, `pair_favor_confront`, `pair_shield_cold`, `pair_seal_ledger` and `pair_burn_archive` were abstract, and are told in words that somebody would say; so are `act3_lethal_mira_reserve` and the last line of `arc_future_3`. The same orders, flags, memories and facts; Elias's two minted lines are kept. |
 | 774 | SUN-REMAINS-PAGE-01 | Layout only (design call 255). What Remains had grown to some 760 words in one column. Each person now shows a sentence or two, and a tap opens the rest; the person of the last private hour is open already, and one button opens or shuts all of it. About 460 words show at first. No fact, sentence or order of them changed, and the text of the elements is the same. |
 | 775 | SUN-TEN-MINUTES-01 | L-067, extended (design call 256). The long calm after the crisis had one thing that could go wrong in it (`still_green`), so a second run met the same one. A run told the second way has another: a voice in the ceiling says that there are ten minutes left, and doesn't say to what (`ten_minutes`, `ten_zero`, `src/scenes-106.js`). 508 scenes in all; never in an older save, no deaths, one line in What Remains. No ending gate moved. New check: `scripts/sun-playerflow-ten-minutes-checks.mjs`. |
-| this PR | SUN-TWO-ALARMS-01 | L-067, extended (design call 257). The breach at Station B-four and the welded switch come in every run, and asked the same thing each time. A run told the first way (every other one) now asks something else: Elias has gone in already, without asking, or Mira leaves one way out off her list (`src/late-alarms.js`). The facts, exits, prices and causes of death are the ones there were, so everything later still holds; a run that has brought its own way out (a pair, a room, a wire, a tug) is asked as before. No new scene. New check: `scripts/sun-playerflow-two-alarms-checks.mjs`. |
+| 776 | SUN-TWO-ALARMS-01 | L-067, extended (design call 257). The breach at Station B-four and the welded switch come in every run, and asked the same thing each time. A run told the first way (every other one) now asks something else: Elias has gone in already, without asking, or Mira leaves one way out off her list (`src/late-alarms.js`). The facts, exits, prices and causes of death are the ones there were, so everything later still holds; a run that has brought its own way out (a pair, a room, a wire, a tug) is asked as before. No new scene. New check: `scripts/sun-playerflow-two-alarms-checks.mjs`. |
+| this PR | SUN-PAIR-WORDS-02 | L-067 (design call 258). The last two crew quarrels in the old stiff wording, Lena and Tomas over Rourke (`pair_triage_chart`) and Jiro and Vess over where the ship is (`pair_fix_track`), are in plain talk, with their answers. No choice, flag, price or fact moved. |
 
 ## Open
 
