@@ -28,6 +28,9 @@ const KEEPSAKES = [
   ["pawn", f => ["finished", "galley", "helped"].includes(f.chess), "A black pawn, worn smooth."],
   ["tape", f => f.wakeup === "kept" || f.wakeup === "plain", "A loop of tape. It's your voice, first thing in the morning."],
   ["sock", f => f.wakeup === "knock", "A gray sock, with the shape of a speaker still in it."],
+  // SUN-LOST-PROPERTY-01, src/scenes-103.js
+  ["postcard", f => f.lost_end === "pinned" || f.lost_end === "pocket", "A postcard of this ship, seen from the outside. WISH YOU WERE HERE."],
+  ["lid", f => f.lost_end === "swap", "A lid that says LOST PROPERTY. The LOST has been crossed out."],
   ["king", f => f.chess === "quiet" || f.chess === "resigned", "A white king with a magnet in him. He won't lie down."],
   // L-066, the new branches
   ["leaf", f => !!f.tug_tree, "A leaf from a lemon tree. It still smells."],

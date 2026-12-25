@@ -7,6 +7,7 @@ registerScenes({
   // (interrupt_return names who was waiting); from pursuit_window it follows an hour that happened.
   ship_interrupt: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.ship_interrupt(); // SUN-SECOND-TELLING-05
       const waiting = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
       let t = waiting
         ? `You're nearly at the door when the hull alarm goes.\n\n`

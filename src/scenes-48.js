@@ -129,6 +129,7 @@ registerScenes({
       }
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.lena_last_hour(); // SUN-SECOND-TELLING-05
       let t = `She does not let the hour be quiet.\n\n`;
       t += `"Working if I can stand," she says, and stands. The sterilizer hood comes up. The cabinet comes open. She starts the count you have watched her start from the corridor side of the glass more than once, and then she stops and hands you the slate.\n\n`;
       t += `"You count. I check. If I die on a watch, the ship loses the only person who knows this cabinet by feel. The folders fix that on paper. This fixes it in your hands."\n\n`;

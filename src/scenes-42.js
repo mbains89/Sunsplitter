@@ -62,7 +62,7 @@ registerScenes({
   },
 
   bond_tomas: {
-    text: `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`,
+    text: () => toldAgain() ? TOLD_AGAIN.bond_tomas() : `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`,
     get choices() {
       return [
         { text: "Play until the deck runs out. Be a witness, not a commander.", next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness.", reply: [`You play until the deck runs out, and then he shuffles and it runs out again.`, { who: "tomas", text: `At the end Tomas squares the worn cards. "You watched every hand and wanted nothing from any of them," he says. "That's a witness. I'd forgotten what one looks like from this side of the table."` }] },
@@ -101,6 +101,7 @@ registerScenes({
     get image() { return isAlive("elias") ? "images/quiet_elias.jpg" : "images/onboarding_background.jpg"; },
     text: () => {
       if (!isAlive("elias")) return "The chair is empty. There is no conversation to finish. The ship's work remains.";
+      if (toldAgain()) return TOLD_AGAIN.bond_elias_mending(); // SUN-SECOND-TELLING-05
       // Preserve the already-authored unmended-jacket consequence, not a new reconciliation.
       if (!isAlive("mira") && miraDiedByCommanderCall()) {
         return `A work jacket lies folded beside Elias. The cuff is split. A needle rests across the open seam.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it where it is.`;
@@ -139,6 +140,7 @@ registerScenes({
     // SUN-FLAT-SCREENS-01: he reports what the four of them say, and what they say is the first order given.
     get text() {
       if (!isAlive("elias")) return ABSENT_CAST_TEXT;
+      if (toldAgain()) return TOLD_AGAIN.lead_prompt(); // SUN-SECOND-TELLING-05
       const all = ["lena", "mira", "amara", "sela"].every(isAlive);
       const first = {
         repairs: `One of them says that you'd sooner talk to the hull.`,
@@ -163,6 +165,7 @@ registerScenes({
     },
     get text() {
       if (!isAlive("elias") || !isAlive("amara")) return `You say it at supper, loud enough to carry. The empty chairs stay empty.`;
+      if (toldAgain()) return TOLD_AGAIN.lead_together(); // SUN-SECOND-TELLING-05
       return `You say it at supper, loud enough to carry. It has to carry a long way. The table was built for forty, and people have been sitting as far apart as they can get.
 
 Nobody claps. You hadn't expected anybody to.

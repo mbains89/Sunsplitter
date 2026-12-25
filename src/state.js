@@ -127,7 +127,7 @@ function eventsDrawn(group) {
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
 // SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
-const ASIDES = ["locker", "shop", "duct", "chess", "wakeup"];
+const ASIDES = ["locker", "shop", "duct", "chess", "wakeup", "lost"];
 function drawAside() {
   const open = ASIDES.filter(key => key !== state.flags.aside_was);
   state.flags.aside = open[Math.floor(chance() * open.length)];
@@ -135,19 +135,22 @@ function drawAside() {
   else if (state.flags.aside === "shop") state.flags.shop_limit = SHOP_LIMITS[Math.floor(chance() * SHOP_LIMITS.length)]; // src/scenes-92.js
   else if (state.flags.aside === "chess") drawChess(); // src/scenes-94.js
   else if (state.flags.aside === "wakeup") drawWakeup(); // src/scenes-102.js
+  else if (state.flags.aside === "lost") drawLost(); // src/scenes-103.js
   else state.flags.duct_rule = DUCT_RULES[Math.floor(chance() * DUCT_RULES.length)]; // src/scenes-93.js
 }
-// Called by showScene with the scene that the player is walking into. The locker, the ducts, the chess set and the wake-up call come after the first of the
+// Called by showScene with the scene that the player is walking into. The locker, the ducts, the chess set, the wake-up call and the crate come after the first of the
 // early events, which is over once the run is sent on to another. The shop has its own place (shopHandoff).
 function asideHandoff(id) {
   const now = state.flags.act1_now, entries = EVENT_GROUPS.act1.entries;
   const opens = state.flags.locker_code && !state.flags.locker ? "locker_tag" : state.flags.duct_rule && !state.flags.duct ? "duct_noise"
     : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board"
-    : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box" : "";
+    : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box"
+    : state.flags.lost_bag && !state.flags.lost_end && lostOpen() ? "lost_crate" : "";
   if (!opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
   if (opens === "locker_tag") state.flags.locker = "found";
   else if (opens === "duct_noise") state.flags.duct = "in";
   else if (opens === "wakeup_box") state.flags.wakeup = "in";
+  else if (opens === "lost_crate") state.flags.lost_end = "in";
   else state.flags.chess = "in";
   return opens;
 }
@@ -248,7 +251,7 @@ function eventHandoff(id) {
 //   writes cascade_truth. Later: way_lena "surgery", way_tomas "suits", way_elias "archive" | "suits", way_mira "lathe", breath_answer and
 //   custody_answer "bath", baths_night (a partner's key | "all" | "alone"), cinema_end ("rows" | "light" | "stopped"), rooms_supper ("table" |
 //   "film"). Read by those scenes, the corridor, the endings and What Remains.
-// SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess" | "wakeup"; this run's small game, absent in an older save) and aside_was (last run's).
+// SUN-SMALL-GAMES-01 (L-067): aside ("locker" | "shop" | "duct" | "chess" | "wakeup" | "lost"; this run's small game, absent in an older save) and aside_was (last run's).
 //   src/scenes-91.js: locker_code (the number that opens Rourke's locker) and locker_holds ("pin" | "bottle" | "parcels"), both
 //   drawn at a new run; locker_was (what the last locker held); locker ("found" | "left" |
 //   "cut" | "opened" | "jammed"), locker_asked (who was asked, joined with "-"), locker_end (what was done with it: LOCKER_ENDS).
@@ -259,6 +262,8 @@ function eventHandoff(id) {
 //   ("in", then CHESS_ENDS), chess_notes (what was tried, joined with "-"), chess_asked (who was named). All are read by the endings.
 //   src/scenes-102.js (SUN-WAKE-UP-CALL-01): wakeup_fix ("sponsor" | "cheer" | "clapping"; what the box adds, drawn at a new run), wakeup
 //   ("in", then WAKEUP_ENDS), wakeup_say (how each part of the message was said, joined with "-"). Read by time_pass and the endings.
+//   src/scenes-103.js (SUN-LOST-PROPERTY-01): lost_bag (three LOST_THINGS, joined with "-", drawn at a new run), lost_gave (who was
+//   asked about each, joined with "-") and lost_end ("in", then LOST_ENDS). Read by the endings.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.
@@ -1155,7 +1160,9 @@ function whatRemainsCrisisFact() {
     bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour"
   };
   const custodyClauses = {
-    possession: "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
+    possession: state.flags.vault_sacrifice === "living" // SUN-OPEN-PATHS-01
+      ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
+      : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
     severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
     shared: "the thermal-spine overload ended with Sela holding the second physical key",
@@ -1384,7 +1391,7 @@ function crewEpilogues() {
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once and called it the receipt.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was warm anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias");
     p += lastHour("elias", "his");
