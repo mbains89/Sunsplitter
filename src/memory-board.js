@@ -8,6 +8,7 @@
 //   marked, the rest dim and empty (no text, so an unreached ending is never named);
 // - the five great forks: the branch the last run took (lit), branches earlier runs took (dim),
 //   and one unnamed marker while any branch of that fork has never been taken (D9(a));
+// - the shelf (SUN-SHELF-01): one small object for each thing that finished runs left behind (src/keepsakes.js);
 // - "Forget this ship", only when opened from the title, behind a confirm (D8(a)).
 // A branch is named only once some run has taken it. No count, date or cause of death is printed.
 //
@@ -119,6 +120,19 @@ function renderMemoryBoard(origin) {
     const all = Object.keys(MEMORY_BOARD_ENDING_TITLES).every(id => memory.endings[id]);
     nextEl.textContent = !remembers ? "" : all ? MEMORY_BOARD_NEXT_ALL : MEMORY_BOARD_NEXT[last.ending] || "";
     nextEl.classList.toggle("hidden", !nextEl.textContent);
+  }
+
+  // SUN-SHELF-01: what runs have left behind, this run's first. Nothing says that there is more to find.
+  const shelfEl = document.getElementById("memory-shelf");
+  if (shelfEl) {
+    memoryBoardClear(shelfEl);
+    const left = (remembers && last.kept) || [];
+    for (const id of [...left, ...memory.kept.filter(kept => !left.includes(kept)).reverse()]) {
+      const item = memoryBoardElement("li", `memory-keepsake${left.includes(id) ? " is-lit" : ""}`, KEEPSAKE_WORDS[id]);
+      if (left.includes(id)) item.appendChild(memoryBoardElement("span", "sr-only", ` ${runLabel}.`));
+      shelfEl.appendChild(item);
+    }
+    for (const el of [shelfEl, document.getElementById("memory-shelf-heading")]) if (el) el.classList.toggle("hidden", !memory.kept.length);
   }
 
   let anyUntaken = false;

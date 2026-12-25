@@ -204,6 +204,7 @@ function buildYellowCircleText(vaultSac) {
   if (radioEndingLine()) text += `${radioEndingLine()}\n\n`; // SUN-NIGHT-RADIO-01, for the same reason
   if (courseEndingLine()) text += `${courseEndingLine()}\n\n`; // SUN-COURSE-MAP-01, for the same reason
   if (stopsEndingLine()) text += `${stopsEndingLine()}\n\n`; // SUN-COURSE-STOPS-01, for the same reason
+  if (asideEndingLine()) text += `${asideEndingLine()}\n\n`; // SUN-SMALL-GAMES-01, for the same reason
   if (earlyEventsEndingLine()) text += `${earlyEventsEndingLine()}\n\n`; // SUN-EARLY-EVENTS-01, for the same reason
   if (ringEndingLine()) text += `${ringEndingLine()}\n\n`; // SUN-WEAK-SCENES-01, for the same reason
   if (troubleEndingLine()) text += `${troubleEndingLine()}\n\n`; // SUN-RESCUE-TROUBLE-01, for the same reason
@@ -500,6 +501,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   if (title !== "The Quiet Ship" && dawnEndingLine()) text += `\n\n${dawnEndingLine()}`; // SUN-DAWNBREAK-01 (L-066)
   if (title !== "The Quiet Ship" && courseEndingLine()) text += `\n\n${courseEndingLine()}`; // SUN-COURSE-MAP-01 (L-068)
   if (title !== "The Quiet Ship" && stopsEndingLine(title)) text += `\n\n${stopsEndingLine(title)}`; // SUN-COURSE-STOPS-01 (L-066)
+  if (title !== "The Quiet Ship" && asideEndingLine()) text += `\n\n${asideEndingLine()}`; // SUN-SMALL-GAMES-01 (L-067)
   if (title !== "The Quiet Ship" && earlyEventsEndingLine(title)) text += `\n\n${earlyEventsEndingLine(title)}`; // SUN-EARLY-EVENTS-01 (L-067)
   if (title !== "The Quiet Ship" && ringEndingLine()) text += `\n\n${ringEndingLine()}`; // SUN-WEAK-SCENES-01
   if (title !== "The Quiet Ship" && troubleEndingLine()) text += `\n\n${troubleEndingLine()}`; // SUN-RESCUE-TROUBLE-01 (L-067)

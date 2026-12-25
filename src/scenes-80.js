@@ -61,6 +61,11 @@ function livesHandoff(id) {
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
   let t = "";
+  if (toldAgain()) { // SUN-SECOND-TELLING-01
+    if (isAlive("lena") && isAlive("elias")) t += `\n\nThe pocket of Lena's coat has been torn since the launch. This morning it isn't. She has written THANK YOU on the laundry door, and the laundry has written underneath it, WHAT FOR?`;
+    if (isAlive("sela") && isAlive("mira")) t += `\n\nMira has found a yellow circle on the underside of her console, where nobody but Mira would ever look. She has logged it as a fault. Under ACTION she has written NONE.`;
+    return t;
+  }
   if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has asked for her thanks to be passed on to the laundry. The laundry says it wasn't them.`;
   if (isAlive("sela") && isAlive("mira")) t += `\n\nSela has painted a yellow circle on the underside of Mira's console, where only Mira will ever see it. Mira has logged it as unauthorized and left it there.`;
   return t;

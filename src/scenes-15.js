@@ -23,6 +23,7 @@ registerScenes({
       if (isAlive("lena")) state.flags.clock_known = true;
     },
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.act3_reckoning_briefing(); // SUN-SECOND-TELLING-01
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
       const sweep = state.flags.planet ? ` The first sweep's fourteen months was a figure at the old thrust.` : ``;

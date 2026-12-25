@@ -16,11 +16,11 @@ export function cascadeAllusivePayoffChecks() {
   }
   // SUN-RECAP-HONESTY-01: faction_split, the screen before reckon_summary, already pays the change
   // orders (SUN-MIDGAME-DELAYED-CONSEQUENCE-01), so reckon_summary no longer restates them.
-  if (src.includes("Change orders 4417 and 4491") || src.includes("state.flags.changeorders")) {
+  if (src.includes("4417") || src.includes("state.flags.changeorders")) {
     errors.push("reckon_summary restates the change orders faction_split already paid");
   }
   if (!faction.includes("state.flags.changeorders === \"logged\"") || !faction.includes("state.flags.changeorders === \"buried\"") ||
-      !faction.includes("Change orders 4417 and 4491")) {
+      !faction.includes("change order 4417, and then 4491")) {
     errors.push("faction_split no longer pays the change orders");
   }
   if (!src.includes("SUN-CASCADE-ALLUSIVE-PAYOFF-01")) {
