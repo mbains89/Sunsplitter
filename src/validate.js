@@ -466,7 +466,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these. Crew, Hull, Coh, Sup, and Emb are the only numbers that gate what you can order.";
+  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these five numbers. When one runs low, some choices close.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -701,6 +701,8 @@ function showCommanderCreate() {
   panel.classList.add("visible");
   armTitleDialog(panel);
   focusModalDialog("commander-create");
+  // SUN-IPHONE-POLISH-01: "Begin run" takes the focus and is last, so a phone opened the panel at its end.
+  if (typeof showPanelFromTop === "function") showPanelFromTop(panel);
   return true;
 }
 

@@ -2,7 +2,7 @@
 //   A. Source: no rule sizes the scene picture's box with width: auto (it falls to a few pixels in WebKit).
 //   B. In chromium and in webkit, at phone, tablet and landscape sizes: the scene picture keeps the locked ratio and
 //      a readable size, full and minimized; no field is small enough for Safari to zoom into; and a game file that
-//      did not arrive is noticed, and one press of Reload recovers.
+//      did not arrive is noticed, and one press of Reload recovers. The loading line shows while scripts are on their way.
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -78,6 +78,21 @@ for (const engine of ["chromium", "webkit"]) {
       assert.equal(await fresh.locator("#load-failure").count(), 0, `${engine}: Reload did not recover ${path}`);
       await fresh.close();
     }
+    // SUN-FAST-OPEN-01: the title line shows while the scripts are still on their way, is gone once they have run, and the
+    // game's own typefaces are what the page is drawn in.
+    const slow = await (await browser.newContext({ viewport: { width: 390, height: 664 } })).newPage();
+    let release = null;
+    await slow.route("**/src/engine.js", async route => { await new Promise(go => { release = go; }); await route.continue(); });
+    const opened = slow.goto(url, { waitUntil: "load" });
+    await slow.locator("#boot-line").waitFor({ state: "visible", timeout: 10000 });
+    assert.equal(await slow.locator("#boot-line").evaluate(el => el.getBoundingClientRect().height > 300), true, `${engine}: the loading line does not fill the screen`);
+    while (!release) await new Promise(tick => setTimeout(tick, 20));
+    release();
+    await opened;
+    assert.equal(await slow.locator("#boot-line").count(), 0, `${engine}: the loading line stayed`);
+    assert.equal(await slow.locator("#tone-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
+    assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'", "400 16px 'Share Tech Mono'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
+    await slow.close();
     console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, a missing file recovers`);
   } finally { await browser.close(); }
 }
