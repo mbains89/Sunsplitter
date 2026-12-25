@@ -173,7 +173,7 @@ const LANDFALL_SAID = {
   jiro: {
     open: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice, and then I had Tomas check it, because he wants it more than I do."`,
     openAlone: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice."`,
-    vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since the airlock. I don't get to six."`,
+    vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since I came aboard. I don't get to six."`,
     hands: n => `"I can point us at it," Jiro says. "Landing is six stations, all manned. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
     spent: () => `"I can point us at it," Jiro says. "There's nothing to put down there. The town in the plan starts with sixty-five percent of a vault, and we burned that keeping this room warm. I'm in this room. I'm only giving you the figure."`,
     embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. The plan starts with sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
@@ -196,7 +196,7 @@ const LANDFALL_SAID = {
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
     vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
-    hands: n => `The landing plan is on the board, in six columns, one for each station. There are ${n} of you.`,
+    hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
     spent: () => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
