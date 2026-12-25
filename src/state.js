@@ -140,7 +140,8 @@ function eventHandoff(id) {
 }
 
 // SUN-RUN-TERMS-01 (L-065), how a run starts, chosen in the Commander panel: terms ("hull" | "stores" | "all" | "every";
-//   absent in a usual run) and terms_broken (the crew key of the first death after the promise). Read by RUN_TERMS code below.
+//   absent in a usual run), terms_broken (the crew key of the first death after the promise) and terms_broken_at (the scene
+//   that said so, so a resume there says it again). Read by RUN_TERMS code below.
 // L-066 (2026-12-24, new branches), the tug behind the chased signal in src/scenes-70.js: tug ("berthed" | "stripped" |
 //   "answered" | "shut"), tug_with (who crossed with you), tug_tree ("bay" | "table" | "bunk"). Read by vault_voice, the
 //   tether, Jiro's pattern, Vess's signal, reckon_summary, file_spent and the ending footer.
@@ -539,7 +540,7 @@ const RUN_TERMS_STORES = {
   act3_reckoning_pattern: "You have stopped being hungry at mealtimes. You are a little hungry the rest of the time instead.",
   act3_vault_face: "A crate that was marked full is not. It was packed that way on Earth, by somebody in a hurry.",
   vess_boarding: "One more bowl comes down off the shelf. The pot stays the same size.",
-  tomas_break: "The last of the salt went at breakfast. There was a short silence for it.",
+  tomas_break: "The last of the coffee went at breakfast. There was a short silence for it.",
   aftermath_seal: "The shelves have been taken out of the dry store and put to other work. They were not holding anything.",
   offshift_open: "The galley light went off early. There was nothing left to do in there."
 };
@@ -572,7 +573,7 @@ function runTermsDeath(key) {
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.
-function runTermsText(id, raw) {
+function runTermsText(id, raw, resumed) {
   const terms = runTerms();
   if (!terms) return raw;
   const lines = [String(raw)];
@@ -580,7 +581,8 @@ function runTermsText(id, raw) {
   if (terms.slip.integrity && RUN_TERMS_HULL[id]) slip.push(RUN_TERMS_HULL[id]);
   if (terms.slip.supplies && RUN_TERMS_STORES[id]) slip.push(RUN_TERMS_STORES[id]);
   if (slip.length) lines.push(slip.join(" "));
-  if (runTermsBreaking) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
+  if (runTermsBreaking) state.flags.terms_broken_at = id;
+  if (runTermsBreaking || (resumed && state.flags.terms_broken_at === id)) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
   runTermsBreaking = false;
   return lines.join("\n\n");
 }
@@ -656,7 +658,10 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Mira told you about the weld", "Amara offered absolution", "Amara withheld absolution",
   "You took the course numbers privately", "You attended the ritual performed for one person",
   "You heard the beacon Vess was holding", "Vess brought you the beacon alone", "You kept the orphan beacon between the two of you",
-  "Elias said she was what the job was for", "Spent the last night before landing with", "Spent an ordinary night with"
+  "Elias said she was what the job was for", "Spent the last night before landing with", "Spent an ordinary night with",
+  // SUN-NEW-CODE-REVIEW-01: the private hours added since, so they are kept and cited like the others.
+  "Spent a night with", "Played one more hand with", "Nine minutes in the outer lock with", "One spool with Vess",
+  "Forty minutes with", "Jiro showed you the one fix he never took"
 ];
 function isPrivateMemory(text) {
   const t = String(text || "");
