@@ -174,6 +174,7 @@ registerScenes({
       remember("You heard the beacon Vess was holding.");
     },
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.offshift_vess(); // SUN-SECOND-TELLING-04
       let t = lateHour("vess") ? `${lateHourOpener("vess")}, the relay bay light is still on when you pass. The bay pings once, log-flat: "Query, non-urgent, still open. The item kept."\n\n` : ``;
       t += `The relay bay runs on console light, cyan off the racks, and her chair is worn pale on one arm where six years of one elbow rested. She gives you the other seat.${state.flags.vess_bunk ? ` She doesn't sleep in hers anymore. The blanket has gone to berth fourteen.` : ``} The hour smells of cold solder and old plastic — the smell of equipment kept alive past its design life by somebody who had to.\n\n`;
       t += `"Item one. Logged receipt forty-one cycles ago, oh-two-hundred. Automated. Ark-band handshake, station-keeping power signature. Verified eleven times."\n\n`;
