@@ -115,7 +115,7 @@ assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.include
 assert.ok(t.rourkeStayed.includes("somebody sat with him") && t.rourkeStayed.includes("it isn't medical"), "triage: stayed branch missing");
 assert.ok(t.rourkeNone.includes("sorting out who was in charge") && !t.rourkeNone.includes("by order"), "triage: no-order branch wrong");
 assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("I've checked it twice today."), "seal: proper branch missing");
-assert.ok(t.sealWound.includes("ate the ten days") && t.sealWound.includes("I don't say things twice"), "seal: open-wound branch missing");
+assert.ok(t.sealWound.includes("ate the ten days") && t.sealWound.includes("I slept next to it"), "seal: open-wound branch missing");
 assert.ok(t.sealThin.includes("half a patch") && t.sealThin.includes("Somebody pays for the halves"), "seal: jury-rig branch missing");
 assert.ok(t.sealDeferred.includes("Somebody was late answering") && !t.sealProper.includes("Somebody was late answering"), "seal: deferred interrupt line gated wrong");
 assert.ok(t.burnStale.includes("finished after we'd flown it") && t.burnStale.includes("I need to know how far"), "burn: stale branch missing");

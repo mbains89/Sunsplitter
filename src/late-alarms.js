@@ -104,8 +104,8 @@ function miraLeftOneOutText() {
   let t = `${{ kept: `"Ours" includes the next fault.\n\n`, broken: `Eleven percent less often is not never.\n\n` }[state.promises.mira] || ""}Something in the drive loop has started to knock. You can feel it in the deck, and then in your back teeth.
 
 "It's welded," says Mira. "The switch between the two pumps. They're pushing against each other, and the heat hasn't got anywhere to go. ${{
-    loop: "I had a tank for this loop. You gave it to me, and I used it. ",
-    medical: "The tank that would've cooled it went to medical. ",
+    loop: "I had a tank for this loop. You gave it to me, and you held my arm. I used it. ",
+    medical: "The tank that would've cooled it went on my arm. ",
     split: "I had half a tank for it. That's gone. "
   }[f.coolant] || (f.coolant ? "" : "There was never a tank for it. ")}${{
     burn: "The capacitors would've kicked it open, and we burned the capacitors. ",

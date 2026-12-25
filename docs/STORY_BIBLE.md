@@ -148,6 +148,9 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
+| The sunrise panels | The ship runs one every day at six, on Earth time. If you cut the power, Sela turns them off herself (`power_crisis`) |
+| The wire in Mira's arm | Above the left wrist, from the breach. It comes out when you settle the coolant tank, warm or cold. She keeps all her fingers either way (`coolant_trade`) |
+| The blanket on Deck 4 | Elias sleeps against the bad seal, on the wrong side of the next door. In the same weeks Amara gives her food away, mostly to Sela (`seal_or_food`) |
 | The complaints box | Vess's crew's, 206 slips. The next is number 207 |
 | The relay chair | Vess has worn one arm of it pale. That took six years, so it was hers on Dawnbreak |
 | The beacon | Ark band, forty-one cycles old when Vess reports it. A machine saying its own name. Nobody learns whose |
