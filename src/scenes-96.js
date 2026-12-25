@@ -55,7 +55,7 @@ function fartherPlacesEndingLine(title) {
   else if (f.probe === "stripped") lines.push(`One of the lamps on the bridge burns very steadily, and never needs seeing to. It used to be the first thing that people ever sent out this far.`);
   if (f.mirror === "lit") lines.push(`People leave a light on in their windows now when they go out. Everyone has seen what it looks like from outside.`);
   else if (f.mirror === "hull") lines.push(`Mira's drawing of the outside of the ship is up in the drive gallery, with every mark on it.`.replace("Mira's drawing", isAlive("mira") ? "Mira's drawing" : "The drawing"));
-  else if (f.mirror === "home") lines.push(back ? `There's a bright point in the window behind you that isn't a star. It's a mirror. It has been shining on the place where you're going the whole time.` : `Behind you there's a mirror as big as a field, turned toward home. If anybody there has looked up, they have had one more star than they used to.`);
+  else if (f.mirror === "home" && !(turnMet("mirror") && f.turn_did === "first")) lines.push(back ? `There's a bright point in the window behind you that isn't a star. It's a mirror. It has been shining on the place where you're going the whole time.` : `Behind you there's a mirror as big as a field, turned toward home. If anybody there has looked up, they have had one more star than they used to.`);
   else if (f.mirror === "cut") lines.push(`The growing beds are lined with mirror. You can see yourself in the lettuces.`);
   return lines.join(" ");
 }
