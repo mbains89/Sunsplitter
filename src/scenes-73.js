@@ -24,6 +24,12 @@ const LEFT_CAUSE = { tomas: "left on the annex", jiro: "left in the blister", ve
 
 function leftBehind(who) { return who in LEFT_CAUSE && (state.dead || []).includes(who) && !isRecovered(who); }
 
+// What it does to the crew, said in the scene that it happens in: cohesionRoom() in src/state.js (SUN-LEFT-WEIGHT-01).
+function leftWeightLine() {
+  return leftWeights() > 1 ? `\n\nThis time nobody asks you about it.`
+    : `\n\nPeople are careful with each other for a while afterward. That part wears off. They're careful with you too, and that part doesn't.`;
+}
+
 // The rescue is over, one way or the other.
 function rescueSettled(who) { return isRecovered(who) || leftBehind(who); }
 function anyLeftBehind() { return Object.keys(LEFT_CAUSE).some(leftBehind); }
@@ -87,6 +93,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     onEnter: () => {
       if (isRecovered("tomas")) return "act2_spine_next";
       kill("tomas", LEFT_CAUSE.tomas);
+      leftWeighs();
       remember("Held course, and left Tomas on the agri-annex.");
     },
     text: () => {
@@ -96,6 +103,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
       if (isAlive("elias")) t += `\n\nElias has stood there for the whole nine hours. "Suit prep takes one," he says, to nobody. He has had the suit on since the first.`;
       if (isAlive("amara")) t += `\n\nAmara left when the last rack went dark. You can hear her in hydroponics, moving trays about that didn't need to be moved.`;
       t += `\n\nThe roster by the hatch has a line on it for Brother Tomas, grower. There is nothing after his name. Nobody ever got as far as filling it in.`;
+      t += leftWeightLine();
       return t;
     },
     choices: [
@@ -139,6 +147,7 @@ Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour 
     onEnter: () => {
       if (isRecovered("jiro")) return "act3_lethal_lena_clock";
       kill("jiro", LEFT_CAUSE.jiro);
+      leftWeighs();
       remember("Kept the insertion margin, and left Jiro in the astrogation blister.");
     },
     text: () => {
@@ -160,6 +169,7 @@ You wait. So does everybody else who is awake.
 It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. "The second four is only the check." She writes it up as complete. She has to do it twice.` : ``}`;
       if (isAlive("lena")) t += `\n\n"It would have been the air," says Lena. "It's like falling asleep over a chart. I'm not telling you that to be kind. If it was bad, I'd tell you."`;
       if (isAlive("tomas")) t += `\n\nTomas had things to say to Jiro. He says them that night to the locked hatch at the end of the spine, with nobody there, and it takes him a while.`;
+      t += leftWeightLine();
       return t;
     },
     choices: [
@@ -204,6 +214,7 @@ She asks again. She leaves the full interval first, to the second, as you would 
       // Vess was never in the count of survivors (vess_boarding adds her), so her death does not lower it.
       if (!state.dead.includes("vess")) state.survivors += 1;
       kill("vess", LEFT_CAUSE.vess);
+      leftWeighs();
       remember("Held course, and left the sole survivor of Dawnbreak aboard her ship.");
     },
     text: () => {
@@ -222,6 +233,7 @@ She does it every night. People find that they are awake. Somebody has started t
 On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
       if (isAlive("jiro")) t += `\n\n"It could be range," Jiro says. "Insufficient data." You have seen the range. So has he.`;
       else if (isAlive("lena")) t += `\n\n"It could be range," Lena says. She's a doctor. She says it to the board, and not to any of you.`;
+      t += leftWeightLine();
       return t;
     },
     choices: [

@@ -92,7 +92,8 @@ The pocket re-fouls the margin it was going to buy. The boards show it without c
       if (state.promises.amara === "made") {
         state.promises.amara = "broken";
         if (state.flags.prom_line_other) {
-          kill(state.flags.prom_line_other, "vented breathing in the service pocket");
+          kill(state.flags.prom_line_other, VENTED_CAUSE);
+          leftWeighs(); // SUN-LEFT-WEIGHT-01
         }
       }
     },
@@ -109,6 +110,7 @@ ${name}'s suit tag stops before the pressure does.`;
 
 She logs the vent herself, every field, exact. "The next time you say 'living' to me, I'll show you that page." She does not stay near you after.`;
       }
+      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. People move their chairs in a little, away from yours.`;
       return t;
     },
     choices: [ { text: "Close the log. Continue.", next: "prom_deck4" } ]
