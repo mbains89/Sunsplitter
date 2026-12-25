@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SUN-FIRST-NIGHT-01 (a test version, not ruled): what tore the docking ring open, found out over several runs.
+// SUN-FIRST-NIGHT-01 (L-070): what tore the docking ring open, found out over several runs.
 //   A. played through: a run has up to three things to notice, each after the scene's own text and orders, free, and leaving by the
 //      scene's own free exit, so no screen is added; none comes back once it was found; a player who always looks can show the answer by the end of the fourth run at the latest;
 //   B. nobody dead speaks a clue; an older save shows nothing; today's ship has the same three for everybody and forgets nothing; imports are checked;

@@ -56,23 +56,23 @@ ${{
       watch: `He gave you a list when you asked him for one. It turns out that there was a page he didn't mention.`
     }[state.flags.leadership] || `He does not raise his voice. He never needs to.`}
 
-"I know what you did to get your place on this ship. The people who should have been in your seat are not here because of a decision you made on the ground. I have the records. I have kept them quiet because a ship without a commander is worse than a ship with a compromised one.${{
-      vent: ` And because when the lower ring had to be vented, you gave the order yourself and did not look for someone to share it.`,
-      cut: ` I kept them quiet on the lower ring too, while you spent the hull on people the numbers had already let go.`,
-      self: ` Then you went in after them yourself. I helped you force the access, so I know what it cost. I put that on the other side of the page. It does not fill it.`
+"I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records. I've kept them quiet. A ship with no commander is worse than a ship with you.${{
+      vent: ` And when the lower ring had to be vented, you gave the order yourself. You didn't look round for help.`,
+      cut: ` I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
+      self: ` Then you went in after them yourself. I helped you force the access. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
     }[state.flags.crisis] || ``}"
 
 He lets that sit.
 
 "${{
-      high: `I am not asking for a confession. You gave me this ship's security, so you should know what I hold.`,
-      limited: `I am not asking for a confession. You kept security in your own hands. This part of it was never in them.`
-    }[state.flags.elias_power] || `I am not asking for a confession. I am telling you.`} The truth is a resource. If cohesion keeps falling, I will spend it."`;
+      high: `I'm not asking for a confession. You gave me this ship's security. You should know what I hold.`,
+      limited: `I'm not asking for a confession. You kept security in your own hands. You never had this part.`
+    }[state.flags.elias_power] || `I'm not asking for a confession. I'm telling you.`} If this crew comes apart, I'll use them."`;
     },
     choices: [
-      { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it is yours instead of mine," he says. "That is worth something. Less than you think." The records stay where they are.` }] },
+      { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it's yours instead of mine," he says. "That's worth something. Less than you think." The records stay where they are.` }] },
       { text: "Tell him that the past is dead and the only ledger that matters is the living.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," Elias repeats. "The living are the ones who will read the records, Commander." He does not argue further. He has the records.` }] },
-      { text: "Ask what he wants in exchange for silence.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing yet," Elias says. "Good order. Quiet corridors. When I want something, I will ask in a way you cannot misread." He leaves the price unnamed, which is the price.` }] },
+      { text: "Ask what he wants in exchange for silence.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing yet," Elias says. "Good order. Quiet corridors. When I want something, I'll ask. You won't misread it." He leaves the price unnamed, which is the price.` }] },
       { text: "End the conversation. Give him nothing else tonight.", next: "transmission", reply: [{ who: "elias", text: `Elias steps aside to let you pass. "Tonight," he agrees.` }] }
     ],
     onEnter: () => { state.past_known = true; }
@@ -90,11 +90,11 @@ He lets that sit.
       if (isAlive("jiro")) {
         return `Jiro intercepts you with a tablet.
 
-"There is a signal. Faint. Repeating. It is not natural and it is not from the vault. It appears to be a human carrier wave, degraded, looping a short identification string and coordinates that do not match any known system."
+"There's a signal. Faint. Repeating. It isn't natural and it isn't from the vault. It appears to be a human carrier wave, degraded, looping a short identification string and coordinates that don't match any known system."
 
 He looks at you without expression.
 
-"Investigating it will cost fuel and time we may not recover. Ignoring it means we accept that we are the only ones left. Or that we are being hunted."`;
+"Investigating it will cost fuel and time we may not recover. Ignoring it means we accept that we're the only ones left. Or that we're being hunted."`;
       }
       if (isAlive("mira")) {
         return `${{
@@ -102,11 +102,11 @@ He looks at you without expression.
           risk: `Mira finds you with a tablet, on her way between two checks of the cross-tie.`
         }[state.flags.power] || `Mira finds you with a tablet and a face that has not slept.`}
 
-"There is a signal. Faint. Repeating. Not natural, not from the vault. Human carrier wave, degraded — short identification string and coordinates that do not match any known system."
+"There's a signal. It's faint, and it repeats. It isn't natural, and it isn't the vault. It's a carrier wave with a short string on it, and a position. I've checked the position. There's nothing there."
 
 She does not soften it.
 
-"${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time we may not recover. Ignoring it means we accept that we are the only ones left. Or that we are being hunted."`;
+"${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time. I can give you both figures. I can't give you one for leaving it alone."`;
       }
       return `A repeating carrier wave surfaces on the passive array. Faint. Degraded. Human-shaped identification string and coordinates that match no known system.
 
@@ -115,7 +115,7 @@ No one living claims the discovery as a conversation. The board simply reports t
     get choices() {
       const heardElias = !!(state.past_known_by && state.past_known_by.elias);
       return [
-        { text: "Change course enough to investigate. We have to know.", next: "tug_lamps", effects: { supplies: -8, cohesion: 3, integrity: -3 }, flag: { signal: "chase" }, requires: { supplies: { min: 15 }, integrity: { min: 35 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward coordinates that match nothing, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't. I'll watch the welds. You watch the fuel."` }] },
+        { text: "Change course enough to investigate. We have to know.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward coordinates that match nothing, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't. I'll watch the welds. You watch the fuel."` }] },
         ...(heardElias ? [] : [{ text: "Before the signal — hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
         { text: "Log it and hold course. We cannot afford ghosts.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier and hold course. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
         { text: "Have Mira try to decode more before we decide.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }

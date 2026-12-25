@@ -27,6 +27,7 @@ const RETIRED = {
   act3_lethal_elias_brace: "act3_lethal_mira_board", act3_lethal_mira_collar: "faction_split|mira_root_cause",
   // SUN-DIET-MEMORY-FOLD-01 (C04): the memory pass-through's text is final_choice's first-arrival preamble.
   ship_memory_payoff: "final_choice",
+  pair_triage_after: "act3_reckoning_pattern", pair_seal_after: "act3_spine_next", pair_burn_after: "act3_spine_next", pair_fix_after: "act3_spine_next", // SUN-OPEN-PATHS-01; the folds are pinned in crew-friction
   vess_cost: "vess_signal" // SUN-DIET-VESS-MERGE-01: merged, not folded; the exit is the merged screen itself
 };
 const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });";
@@ -34,11 +35,11 @@ const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: 
 //  state writes besides the choice's declared effects/lean/affinity/trust/mark]
 const FOLDS = [
   ["bolts again", ABOARD, "hold_bolts", "You'd sign it again?", "act3_spine_next",
-    [`"Ask me on a day the trays are full," Tomas says. "You will get a cleaner answer, and it will be worth less."`], {}],
+    [`"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."`], {}],
   ["bolts silent", ABOARD, "hold_bolts", "Say nothing.", "act3_spine_next",
     [`"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."`], {}],
   ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
-    [`Tomas nods once. The public word is given.`, `"Then we hold the line together. I'll prep the crisis options. None of them are clean."`], { breath_word: "given" }],
+    [`Tomas nods once. The public word is given.`, `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."`], { breath_word: "given" }],
   ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
     [`The public word is given into the rumor. No one stands beside it to make it heavier.`, `The crisis options still have to be prepped. None of them are clean.`], { breath_word: "given" }],
   ["word refused, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",
@@ -64,7 +65,7 @@ const FOLDS = [
   ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Cut the transfer collar", "mira_root_cause",
     [`The collar separates on the third charge. A section of transfer hardware turns slowly beyond the observation strip, still glowing at the cut.`, `The cross-feed vanishes because half the system no longer exists. The drive returns inside a smaller envelope.`, `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."`], {}],
   // Not a partner: faction_split's entry routes on (here to the open crisis); the reply rides the redirect.
-  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Cut the transfer collar", "breath_onset",
+  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Cut the transfer collar", "act3_crisis_declare",
     [`The collar separates on the third charge. A section of transfer hardware turns slowly beyond the observation strip, still glowing at the cut.`, `The cross-feed vanishes because half the system no longer exists. The drive returns inside a smaller envelope.`, `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."`], {}]
 ];
 

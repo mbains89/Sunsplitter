@@ -192,6 +192,59 @@ function backlogEntryHtml(entry) {
     (entry.c ? `<p class="backlog-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</p>` : "") + "</li>";
 }
 
+// SUN-WHERE-YOU-WERE-01: a run is long, and a phone gets put down in the middle of one. Coming back to it three hours
+// later or more, the first screen opens under the last few orders and where each was given. It is read from the backlog,
+// so it says only what the player has already read; it goes at the button, or with the next order. Nothing is saved.
+const WHERE_YOU_WERE_AFTER = 3 * 60 * 60 * 1000;
+const WHERE_YOU_WERE_ORDERS = 3;
+
+function awayFor(ms) {
+  const hours = ms / 3600000, days = Math.round(hours / 24);
+  if (hours < 20) return "a few hours";
+  if (days <= 1) return "a day";
+  if (days < 14) return `${days} days`;
+  return days < 60 ? `${Math.round(days / 7)} weeks` : "a long time";
+}
+
+// The opening words of a screen: its first sentence, or two when the first is very short.
+function screenOpening(text) {
+  const words = String(text).split(/\n\n+/).find(p => p.trim()) || "";
+  const sentences = words.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+["”]?|$)\s*/g) || [];
+  let t = sentences.shift() || "";
+  while (t.length < 40 && sentences.length) t += sentences.shift();
+  t = t.trim();
+  if (t.length <= 150) return t;
+  return t.slice(0, t.lastIndexOf(" ", 147)).replace(/[,;:]$/, "") + "…";
+}
+
+function whereYouWereHtml(savedAt, now) {
+  const away = now - savedAt;
+  if (typeof savedAt !== "number" || !(away >= WHERE_YOU_WERE_AFTER)) return "";
+  const last = backlogPastEntries().filter(entry => entry.c && entry.c !== "Continue.").slice(-WHERE_YOU_WERE_ORDERS);
+  if (!last.length) return "";
+  return `<aside class="where-you-were" id="where-you-were" aria-labelledby="where-you-were-heading">` +
+    `<h2 id="where-you-were-heading">Where you left off</h2><p>It has been ${awayFor(away)}.</p><ul>` +
+    last.map(entry => `<li>${escapeHtml(screenOpening(entry.t))} <span class="where-you-were-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</span></li>`).join("") +
+    `</ul><button type="button" class="btn" id="where-you-were-close">Carry on</button></aside>`;
+}
+
+// Continue and Load, once the saved screen is up.
+function showWhereYouWere(savedAt) {
+  const story = document.getElementById("story"), html = whereYouWereHtml(savedAt, Date.now());
+  if (!html || !story || typeof story.insertAdjacentHTML !== "function") return false;
+  story.insertAdjacentHTML("afterbegin", html);
+  const close = document.getElementById("where-you-were-close");
+  if (close) close.onclick = () => {
+    const box = document.getElementById("where-you-were");
+    if (box) box.remove();
+    const first = document.querySelector("#story .scene-text");
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+    const main = document.getElementById("main"); // what scrolls is #main, not the page
+    if (main) main.scrollTop = 0;
+  };
+  return true;
+}
+
 // Swaps the sheet between the Menu and the Backlog. Leaving the Backlog drops its markup.
 function showBacklogView(on) {
   const ids = { view: "backlog-view", body: "menu-body", back: "backlog-back", heading: "menu-heading", list: "backlog-list", note: "backlog-note" };

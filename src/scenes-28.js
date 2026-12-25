@@ -17,7 +17,7 @@ registerScenes({
       } else {
         t += `There are yellow circles all over the ship, and there's nobody to draw any more of them. They've started to wear away at the height where people put a hand out.\n\n`;
       }
-      if (isAlive("jiro")) t += `"They are not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
+      if (isAlive("jiro")) t += `"They're not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
       // SUN-CREW-LIVES-04: if he has come to look after one of them, he no longer wants them gone.
       if (isAlive("elias")) t += `Elias has brought a tin of gray paint. ${{
         held: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`,
@@ -31,10 +31,11 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 } });
+        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
+          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 } });
-      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 } });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes two people a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.` }] });
+      opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. By evening everybody has worked out what you meant by it. There are four versions.`] });
       return opts;
     },
     get image() {
@@ -48,7 +49,7 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring and a crew that watched the schematic predict this.`,
     choices: [
       { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
@@ -121,7 +122,7 @@ registerScenes({
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
         if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
-        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
+        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;

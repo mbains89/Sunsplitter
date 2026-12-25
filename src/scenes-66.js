@@ -67,7 +67,7 @@ It left the pads on time. On that day everything else went late, or didn't go. T
 
 The ship's radio clicks on by itself. "Good morning," says the tender. It has a cheerful voice, and somebody recorded it a long time ago. "I have a delivery for the docking ring. For the attention of: M. Rourke. Please sign."`;
       if (isAlive("elias")) t += `\n\n"He'd have made it wait," Elias says. "He made everything wait until he'd read the form."`;
-      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "I could ask it with a saw. We would lose what is in the tank, and keep whatever is in the walls."`;
+      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "I could ask it with a saw. We'd lose what's in the tank, and keep whatever is in the walls."`;
       else t += `\n\nIt won't open the valve without a signature. The other way in is a saw. That would lose what is in the tank, and keep whatever is in the walls.`;
       return t;
     },

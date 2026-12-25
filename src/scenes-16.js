@@ -68,7 +68,7 @@ const SPINE_RETURNS = [
 ];
 // SUN-SPINE-LINES-01: the same walk in a run told the second way. These were the most repeated words in the game.
 const SPINE_RETURNS_AGAIN = [
-  `You come back along the spine with one hand on the rail, out of habit. The ship hasn't moved.`,
+  `You come back along the spine with one hand on the rail, out of habit. The deck hasn't so much as twitched all day.`,
   `Somebody has gone past here with soup. You can follow it for eleven meters.`,
   `The third hatch says PUSH. Everybody pulls it. You pull it.`,
   `There's a sock on the ventilator grille, drying. It has been there long enough to have a side that people hang things on.`,
@@ -343,19 +343,19 @@ registerScenes({
       }[state.flags.signal] || ``;
       t += `\n\nAuthentication request. Protocol three. Dawnbreak fragment. Sole survivor. Docking on your aft collar. Acknowledge.\n\nThe voice is flat, timestamped, log-trained — a woman who has been her own captain for six years.`;
       if (isAlive("mira")) {
-        t += `\n\nThe board shows the intercept geometry: relative velocity is matchable, and there is no second window on this heading. Mira does not look away from the board. "Reaction-mass cost is not optional. The bus will have to run degraded to keep her relay core online."`;
+        t += `\n\nThe board shows the intercept geometry: relative velocity is matchable, and there is no second window on this heading. Mira does not look away from the board. "Reaction-mass cost isn't optional. The bus will have to run degraded to keep her relay core online."`;
       } else {
         t += `\n\nThe geometry is clear from the boards: matchable, but the environmental bus will run degraded to power her relay core. No second window.`;
       }
       if (isAlive("elias")) {
-        t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that is a gift or a problem after she is aboard."`;
+        t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that's a gift or a problem after she's aboard."`;
       }
       t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${anyLeftBehind() ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
       return t;
     },
     choices: [
       { text: "Dock the fragment.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I will check it at oh-four-hundred."` }] },
+      { text: "Dock on dead systems. Accept the rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I'll check it at oh-four-hundred."` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't acknowledge. Hold course.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ]

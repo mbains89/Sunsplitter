@@ -10,7 +10,7 @@ function debtNoticeAnswer(who) {
   const went = state.flags.ship_interrupt === "answered";
   return {
     lena: `"Deck 4," says Lena, before you've opened your mouth. "I know. I could hear it." She takes her feet off the other chair. There are six minutes before her next round. They're good ones.`,
-    mira: went ? `"I saw the pressure trace," says Mira. "You were at that bulkhead for thirty-one minutes. If it had been thirty I would have been angry." She thinks. "I kept the mug warm. It did not work."`
+    mira: went ? `"I saw the pressure trace," says Mira. "You were at that bulkhead for thirty-one minutes. If it had been thirty I'd have been angry." She thinks. "I kept the mug warm. It didn't work."`
       : `"I saw the pressure trace," says Mira. "You settled it from the corridor. It took nine seconds." She thinks. "There was some of the hour left." She isn't angry. She only wants the figure to be right.`,
     amara: `"I'd a whole speech ready," says Amara. "It was very dignified. And now you've ruined it, coming down here with a face on you like that." She shoves along the bench to make room.`,
     sela: `"I waited until yellow," says Sela. "Then I painted. It was not time wasted. I would have liked it better with you in it." She gives you a rag, and the other end of the plate to hold.`

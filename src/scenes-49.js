@@ -12,13 +12,13 @@ registerScenes({
     },
     get text() {
       let t = `Junction seventeen, deck two. The access panel is already off, her worklight clipped to her collar, and the hour smells of hot flux and cold metal — solder smoke curling up through the lamp beam, unhurried, the first smoke on this ship in weeks that doesn't mean anything. She works the iron with the hand that still reads temperature. The other one she uses for holding things now. She doesn't mention it, so neither do you.\n\n`;
-      t += `"The weld behind this panel. I rebuilt it in the dark during the crisis with forty percent of the correct filler and one hundred percent of the available time. Sixty percent it holds to landfall, error of ten either side. Sixty is not a number I log. A number without a root cause is a rumor in a uniform."\n\n`;
+      t += `"The weld behind this panel. I rebuilt it in the dark during the crisis with forty percent of the correct filler and one hundred percent of the available time. Sixty percent it holds to landfall, error of ten either side. Sixty isn't a number I log. I don't have a root cause for it. I don't log what I can't explain."\n\n`;
       t += `She hands you the worklight so you'll look where she's looking. "Nobody else knows the panel comes off in one move. Now two people do. You're the only redundancy I've got that isn't made of the same alloy as me. If it lets go, you'll know what's behind the alarm before the alarm does."`;
       if (state.romance.mira) {
         // SUN-ROMANCE-ARC-02 (L-050): the answer she filed at the board is still open. Text only.
-        if (state.flags.mira_root_cause === "you") t += `\n\n"The fault I filed at the phase board is still open. No corrective action found. I have stopped looking for one."`;
-        else if (state.flags.mira_root_cause === "both") t += `\n\n"The variance from the phase board is still posted. Nobody has resolved it. I did not expect anyone to."`;
-        else if (state.flags.mira_root_cause === "drive") t += `\n\n"The sixty I logged at the phase board had a root cause. You gave it. That is the difference."`;
+        if (state.flags.mira_root_cause === "you") t += `\n\n"The fault I filed at the phase board is still open. No corrective action found. I've stopped looking for one."`;
+        else if (state.flags.mira_root_cause === "both") t += `\n\n"The variance from the phase board is still posted. Nobody has resolved it. I didn't expect anyone to."`;
+        else if (state.flags.mira_root_cause === "drive") t += `\n\n"The sixty I logged at the phase board had a root cause. You gave it. That's the difference."`;
         t += `\n\n"Your pulse is down eight from the hatch. Mine isn't. Noted for the record. Stay while I close this up, or don't — but decide before I re-solder, I only heat this once."`;
       }
       const close = closingPartnerLine();
@@ -71,7 +71,7 @@ registerScenes({
         const named = priority.find(p => made.includes(p) && isAlive(p));
         if (named) {
           const names = { lena: "Lena", sela: "Sela", elias: "Elias", mira: "Mira" };
-          t += `He sets his bowl down. "You made a promise once, with witnesses. I've been running the cost of keeping it, and the cost lands on somebody breathing. ${names[named]}. A promise kept at the wrong price is pride with a receipt. If it comes to that, break it in daylight, with me standing there, and I'll carry my share of the breaking. That's the ask. Nobody makes it twice."`;
+          t += `He sets his bowl down. "You made a promise once, with witnesses. To ${names[named]}. I've been working out what it costs to keep, and it lands on somebody breathing. I've kept one like that. You feel very clean, and somebody else is dead. If it comes to it, break it in daylight, with me standing there, and I'll carry my share of the breaking."`;
         } else {
           t += `He doesn't ask for anything. He counts the room the way he counts trays, names not numbers, and puts yours last so the count ends on someone still deciding things. "That's the whole meal," he says. "Eat."`;
         }

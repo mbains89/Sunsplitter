@@ -1,7 +1,7 @@
 // SUN-CREW-FRICTION-01 (ROADMAP §14A Wave 1, workstream 3) — four one-shot pair scenes where crew
 // disagree with each other. Each is offered only while both speakers are alive (and the run fact it
-// argues about exists), renders its branch from run facts, writes one flag and an affinity nudge
-// per answer, moves no resource, shows the reply, exits to its host, and is never offered again.
+// argues about exists), renders its branch from run facts, writes one flag, one memory and an affinity nudge
+// per answer, moves no resource, exits to its host with the reply on top, and is never offered again.
 // Dead or unrecovered crew never render the pair. The hub and act2_spine_next keep their other exits.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
@@ -11,13 +11,13 @@ import { loadGame } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const PAIRS = [
-  { id: "triage", scene: "pair_triage_chart", reply: "pair_triage_after", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",
+  { id: "triage", scene: "pair_triage_chart", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",
     offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "The count is open.", fact: "" },
-  { id: "seal", scene: "pair_seal_ledger", reply: "pair_seal_after", flag: "pair_seal", cast: ["elias", "tomas"], host: "act3_spine_next", exit: "act3_spine_next",
+  { id: "seal", scene: "pair_seal_ledger", flag: "pair_seal", cast: ["elias", "tomas"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the Deck 4 dog.", answers: ["bulkhead", "names", "both"], needle: "The slate is full.", fact: "state.flags.ship_memory = 'proper_seal'; state.flags.feedstock = 'seal';" },
-  { id: "burn", scene: "pair_burn_archive", reply: "pair_burn_after", flag: "pair_burn", cast: ["mira", "jiro"], host: "act3_spine_next", exit: "act3_spine_next",
+  { id: "burn", scene: "pair_burn_archive", flag: "pair_burn", cast: ["mira", "jiro"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the records bay.", answers: ["finding", "width", "both"], needle: "which log it goes in", fact: "state.flags.margin_committed = true; state.flags.burn_unverified = true;" },
-  { id: "fix", scene: "pair_fix_track", reply: "pair_fix_after", flag: "pair_fix", cast: ["jiro", "vess"], host: "act3_spine_next", exit: "act3_spine_next",
+  { id: "fix", scene: "pair_fix_track", flag: "pair_fix", cast: ["jiro", "vess"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one does the ship fly?", fact: "state.flags.position_certain = true;" }
 ];
 
@@ -46,10 +46,12 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       fresh(); new Function(p.fact)(); showScene(p.scene);
       const before = resources(), text = story();
       const r = { scene: state.scene, entryClean: resources() === before && !state.flags[p.flag], text: text.includes(p.needle), pure: text === story() };
-      makeChoice(scenes[p.scene].choices[i]);
-      r.flag = state.flags[p.flag]; r.reply = state.scene; r.replyLen = story().length; r.resourcesUnchanged = resources() === before;
-      makeChoice(scenes[p.reply].choices[0]);
-      r.after = state.scene;
+      const answered = scenes[p.scene].choices[i];
+      makeChoice(answered);
+      // SUN-OPEN-PATHS-01: the answer is the reply on the next screen, and the memory is written with it.
+      const lines = [].concat(answered.reply).map(line => typeof line === "string" ? line : line.text);
+      r.flag = state.flags[p.flag]; r.after = state.scene; r.replyLen = lines.join("").length; r.resourcesUnchanged = resources() === before;
+      r.replied = lines.every(line => story().includes(line)); r.remembered = !!answered.remember && state.memories.includes(answered.remember);
       row.answers[answer] = r;
     }
     // Never rendered: each speaker dead or unrecovered; reply without an answer.
@@ -58,7 +60,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       fresh(); new Function(p.fact)(); if (who === "tomas" || who === "jiro" || who === "vess") state.recovered[who] = false; else kill(who, "friction fixture");
       showScene(p.scene); row.dead[who] = { scene: state.scene, text: story().includes(p.needle), flag: !!state.flags[p.flag] };
     }
-    fresh(); new Function(p.fact)(); showScene(p.reply); row.replyWithoutAnswer = state.scene;
+    row.retired = !scenes["pair_" + p.id + "_after"] && retiredSceneExit("pair_" + p.id + "_after") === p.exit;
     rows[p.id] = row;
   }
   // Branch text follows run facts.
@@ -95,8 +97,8 @@ for (const p of PAIRS) {
     assert.ok(r.entryClean, `${p.id}/${answer}: entry wrote the flag or a resource`);
     assert.ok(r.text && r.pure, `${p.id}/${answer}: text missing or impure`);
     assert.equal(r.flag, answer, `${p.id}/${answer}: flag not written`);
-    assert.equal(r.reply, p.reply, `${p.id}/${answer}: did not reach the reply`);
-    assert.ok(r.replyLen > 120, `${p.id}/${answer}: reply text missing`);
+    assert.ok(r.replyLen > 120 && r.replied, `${p.id}/${answer}: reply text missing`);
+    assert.ok(r.remembered, `${p.id}/${answer}: the memory was not written`);
     assert.ok(r.resourcesUnchanged, `${p.id}/${answer}: a resource changed`);
     assert.equal(r.after, p.exit, `${p.id}/${answer}: exit did not reach ${p.exit}`);
   }
@@ -105,15 +107,15 @@ for (const p of PAIRS) {
     assert.ok(!row.dead[who].text, `${p.id}: text rendered with ${who} dead or unrecovered`);
     assert.ok(!row.dead[who].flag, `${p.id}: flag written with ${who} dead or unrecovered`);
   }
-  assert.notEqual(row.replyWithoutAnswer, p.reply, `${p.id}: reply rendered without an answer`);
+  assert.ok(row.retired, `${p.id}: the old answer screen is not retired to ${p.exit}`);
 }
 const t = out.text;
 assert.ok(t.rourkeStopped.includes("Treatment stopped. By order.") && t.rourkeStopped.includes("The order moved the time of death"), "triage: stopped branch missing");
 assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.includes("minute one"), "triage: tried branch missing");
 assert.ok(t.rourkeStayed.includes("Died with company") && t.rourkeStayed.includes("I don't chart the room"), "triage: stayed branch missing");
 assert.ok(t.rourkeNone.includes("getting itself a Commander") && !t.rourkeNone.includes("By order"), "triage: no-order branch wrong");
-assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("The seal holds. That's the account."), "seal: proper branch missing");
-assert.ok(t.sealWound.includes("Eaten.") && t.sealWound.includes("I don't hold it twice"), "seal: open-wound branch missing");
+assert.ok(t.sealProper.includes("went into that patch") && t.sealProper.includes("The seal holds. I've checked it twice today."), "seal: proper branch missing");
+assert.ok(t.sealWound.includes("Eaten.") && t.sealWound.includes("I don't have them twice"), "seal: open-wound branch missing");
 assert.ok(t.sealThin.includes("paid in halves") && t.sealThin.includes("Somebody eats the halves"), "seal: jury-rig branch missing");
 assert.ok(t.sealDeferred.includes("Somebody answered late") && !t.sealProper.includes("Somebody answered late"), "seal: deferred interrupt line gated wrong");
 assert.ok(t.burnStale.includes("The solution is archived") && t.burnStale.includes("I log where"), "burn: stale branch missing");

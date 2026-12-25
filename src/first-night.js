@@ -1,5 +1,5 @@
 // Sunsplitter — first-night.js
-// SUN-FIRST-NIGHT-01 (a test version, not ruled: docs/SUN_FIRST_NIGHT_PROPOSAL_01.md): what tore the docking ring open on the first night. One truth, the same
+// SUN-FIRST-NIGHT-01 (L-070): what tore the docking ring open on the first night. One truth, the same
 // in every run, that no run can show on its own. The game has never said what the breach was, and nobody aboard knows.
 //
 // A run has three things to notice, one from each NIGHT_PARTS list: a paragraph at the end of a scene that every run (or nearly
@@ -16,7 +16,7 @@
 //   ship. It changes no outcome (L-054).
 // The board learns what a run found when the run ends, from the run's own flags. So a run that is given up passes it on to the
 //   next one, a save brought over from another device brings it along, and "Forget this ship" loses it until a saved run ends.
-// CANON: settles the breach only. It says nothing about the cascade, who was given a berth, why the tube shut when it did, or how
+// CANON: the late boat, chosen by Manraj from three (docs/SUN_FIRST_NIGHT_PROPOSAL_01.md). It settles the breach only. It says nothing about the cascade, who was given a berth, why the tube shut when it did, or how
 //   the Commander came aboard (ROADMAP §2). Nobody says what Rourke was trying to tell anyone. The twelve are never named.
 // DEATH: none. DEAD SPEECH: each clue names who must be alive in `who`.
 

@@ -27,10 +27,10 @@ const FILE_CREW = ["lena", "mira", "tomas", "amara", "jiro", "sela", "vess"];
 const FILE_SIDES = {
   lena: {
     yes: `Lena, with her arms folded. "I've worked for worse," she says. "I've buried better. You'll do."`,
-    no: `Lena. "I have spent this whole voyage writing down what your orders did to people," she says. "I'd like to put the pen down."`
+    no: `Lena. "I've spent this whole voyage writing down what your orders did to people," she says. "I'd like to put the pen down."`
   },
   mira: {
-    yes: `Mira. "He is right about the fault and wrong about the repair," she says. "You don't change the drive over one loud bearing."`,
+    yes: `Mira. "He's right about the fault and wrong about the repair," she says. "You don't change the drive over one loud bearing."`,
     no: `Mira. "I've watched you at full load for long enough to know where you fail," she says. "You fail here."`
   },
   tomas: {
@@ -42,8 +42,8 @@ const FILE_SIDES = {
     no: `Amara. "They'd have had the best hands on this ship," she says. "I'd have been glad of them. I'd have been glad to be told, too."`
   },
   jiro: {
-    yes: `Jiro. He has thought about it for four minutes, and he says so. "I would prefer not to change two things at once," he says. "We already changed the heading."`,
-    no: `Jiro. "The list was altered, and the alteration was not logged," he says. "I cannot run a fix from a chart like that. Nobody can."`
+    yes: `Jiro. He has thought about it for four minutes, and he says so. "I'd prefer not to change two things at once," he says. "We already changed the heading."`,
+    no: `Jiro. "The list was altered, and the alteration wasn't logged," he says. "I can't run a fix from a chart like that. Nobody can."`
   },
   sela: {
     yes: `Sela sits down on the table itself, exactly in the middle. Then she moves four inches toward you. "That is a side," she says.`,
@@ -58,10 +58,10 @@ const FILE_SIDES = {
 // The other name on the laundry list, 0400, for six days.
 const FILE_LAUNDRY = {
   lena: `You are on laundry at 0400, with Lena. She does hospital corners on everything, including the socks. "Your blood pressure's down," she says on the third morning, without having touched you.`,
-  mira: `You are on laundry at 0400, with Mira. By the second morning she has the back off the dryer. "It has been running eleven percent hot since launch," she says. "Nobody told me. Nobody who does laundry had ever met anybody who does drives."`,
+  mira: `You are on laundry at 0400, with Mira. By the second morning she has the back off the dryer. "It's been running eleven percent hot since launch," she says. "Nobody told me. Nobody who does laundry had ever met anybody who does drives."`,
   tomas: `You are on laundry at 0400, with Tomas. He sings while he folds, and stops when he remembers who he's folding with. On the third morning he forgets to stop.`,
   amara: `You are on laundry at 0400, with Amara. "I was going to say I told you so," she says, from behind a sheet. "Then I remembered I never told you. I only thought it, very loudly."`,
-  jiro: `You are on laundry at 0400, with Jiro. He pairs the socks by wear. "Left and right do not exist," he says. "Older and newer do."`,
+  jiro: `You are on laundry at 0400, with Jiro. He pairs the socks by wear. "Left and right don't exist," he says. "Older and newer do."`,
   sela: `You are on laundry at 0400, with Sela. She wears each sheet like a cloak, once, before she folds it. She says this is how you check for holes. It is not how you check for holes.`,
   vess: `You are on laundry at 0400, with Vess. "Six years, one set of sheets," she says, with her arms full of clean ones. "This is a holiday. Don't tell him."`
 };

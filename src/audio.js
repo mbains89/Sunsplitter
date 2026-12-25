@@ -27,15 +27,15 @@ const SOUND_SCENE_BEDS = {
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three`,
-  corridor: `duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
     act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds reckon_public reckon_memory
     sun_payoff boarding_stories pursuit_window debt_notice favor_mira coolant_trade seal_or_food history_elias
-    tomas_break offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
-    prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart pair_triage_after pair_seal_ledger
-    pair_seal_after warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music
+    offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
+    prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart pair_seal_ledger
+    warmth_laughter outside_lock file_watch drift_bell spine_late warmth_music
     act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela prom_make_sela prom_r_sela
     circle_count circle_brush circle_evening filters_stencil offshift_sela arc_living_2 names_up lives_back
     later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row sunlamp
@@ -47,7 +47,7 @@ const SOUND_SCENE_BEDS = {
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_summary final_choice ending_check
     intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro pair_grudge_settle pair_burn_archive
-    pair_burn_after pair_fix_track pair_fix_after landfall_window landfall_night circle_log jiro_gap
+    pair_fix_track landfall_window landfall_night circle_log jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
     left_fact file_second file_drawer half_after plate_left request request_left turn_pass`,
@@ -55,7 +55,7 @@ const SOUND_SCENE_BEDS = {
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
-    eaten_row hive_telling spoon_left spoon_late`,
+    eaten_row hive_telling spoon_left spoon_late bond_tomas`,
   vault: `vault_reveal vault_voice vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared eaten`,
@@ -66,7 +66,7 @@ const SOUND_SCENE_BEDS = {
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left dose spoon`,
-  berths: `chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_tomas bond_sela
+  berths: `chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
     romance_sela_1 pursuit_mira pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas offshift_tomas offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
@@ -86,7 +86,7 @@ const SOUND_SCENE_BEDS = {
   galley: `faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips`,
+    file_count dawn_slips tomas_break`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`
 };
@@ -118,7 +118,7 @@ const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onse
   act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk`.trim().split(/\s+/));
 // The play cue: a puzzle, a joke or a small mystery, with nobody in any danger from it.
 const SOUND_PLAY_SCENES = new Set(`event_mouse event_course course_test locker_ask locker_try shop_open shop_crate shop_bill
-  duct_noise duct_fork chess_board chess_night chess_table book_slate book_pinned cat cat_late sill
+  duct_noise duct_fork chess_board chess_night chess_table wakeup_box wakeup_more wakeup_last wakeup_play book_slate book_pinned cat cat_late sill
   minutes`.trim().split(/\s+/));
 
 // Short sounds the text names. Each waits until its own words are on the screen and there has been
@@ -143,6 +143,7 @@ const SOUND_TOUCHES = [
   ["radio clicks on by itself", "click"],
   ["a click on the radio", "click"],
   ["The medbay channel clicks once", "click"],
+  ["The medbay channel opens", "click"],
   ["The all-ship speaker wakes you", "click"],
   ["a small wet scraping sound", "brush"],
   ["a scrape, a stop", "scrape"],
@@ -168,17 +169,21 @@ const SOUND_TOUCHES = [
   ["Mind the third plate", "plate"],
   ["Condensation ticks off the", "drip"],
   ["in the dark part of the ship knocks", "hull"],
+  ["Somewhere under the deck the hull knocks twice", "hull"],
+  ["like somebody putting down a suitcase", "hull"],
   ["like somebody putting down a cup", "kiss"],
   ["Four taps, and a rest, and four taps", "taps"],
   ["a groan that goes from one end to the other", "complain"],
   ["The speakers over your head are all talking", "click"],
   ["lets go one bolt at a time", "spoons"],
   ["separates one fastener at a time", "spoons"],
+  ["politely, one rivet after another", "spoons"],
   ["Two pumps begin driving against each other", "pumps"],
   ["Then it's a beat. Then it's in your teeth", "pumps"],
   ["The treatment-bay alarm is not a patient call", "monitor"],
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
+  ["It's ticking, like a car that's just been switched off", "cooling"],
   ["is trying door handles", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
@@ -214,10 +219,18 @@ const SOUND_TOUCHES = [
   ["tapped it on every pipe", "jam"],
   ["drops a spoon outside your door", "spoon"],
   ["Then a hatch bangs", "bang"],
+  ["with a bang that puts out a lamp on the bridge", "bang"],
   ["the power dips", "powerdip"],
   ["\"She tapped,\" says Vess", "pencil"],
   ["give each valve a quarter turn", "valve"],
   ["gives each of them a quarter turn", "valve"],
+  ["The wheel takes a quarter turn it did not have to give", "wheel"],
+  ["He gets another quarter turn out of it", "wheel"],
+  ["two kettles, coming to the boil", "kettles"],
+  ["while the kettle's going, and you have to wait", "kettles"],
+  ["The kettle works. It has a whistle", "kettles"],
+  ["There's a tone, and a ship's name in numbers", "designator"],
+  ["It's one note, very quiet, and it never stops for breath", "note"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
   ["The thermal spine ticks as it cools", "cooling"]
@@ -1344,6 +1357,19 @@ const shipSound = (() => {
           strike(p, at + t + 0.62, 0.08, 240, -0.2);
         }
         puff(p, at + 0.7, "bandpass", 1900, 0.8, 0.07, 0.3, 7, { pan: 0.1 });
+      }],
+      // A seal that was shut already, and Elias leaning on it.
+      wheel: [4, 0.6, 0.45, (p, at) => {
+        tone(p, at, 190, 0.05, 0.5, 0.5, { type: "sawtooth", cut: 1300, hold: 0.7, glide: 0.88, glideTime: 1.4, pan: 0.15 });
+        tone(p, at + 0.2, 612, 0.02, 0.4, 0.4, { type: "sawtooth", cut: 2100, hold: 0.6, glide: 0.93, glideTime: 1.2, pan: 0.15 });
+        strike(p, at + 1.9, 0.12, 210, 0.15);
+      }],
+      // Two tables, two kettles, a little out of time.
+      kettles: [8, 0.5, 0.6, (p, at) => {
+        for (const [t, pitch, pan] of [[0, 1180, -0.35], [0.9, 1320, 0.35]]) {
+          puff(p, at + t, "bandpass", 700, 0.8, 0.05, 1.6, 4.5, { pan });
+          tone(p, at + t + 1.4, pitch * 0.8, 0.03, 1.2, 0.9, { hold: 2.4, glide: 1.25, glideTime: 1.6, pan });
+        }
       }],
       // Wait for it to scream first.
       scream: [9, 0.6, 0.5, (p, at) => {

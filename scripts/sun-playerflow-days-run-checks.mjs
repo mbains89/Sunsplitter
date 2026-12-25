@@ -76,6 +76,6 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.wrong, []);
 assert.equal(out.ships, 30);
 assert.equal(out.usual, 12);
-assert.deepEqual(out.seen, { aside: 4, secret: 5, matter: 3, annex_trouble: 3, blister_trouble: 3 });
+assert.deepEqual(out.seen, { aside: 6, secret: 5, matter: 3, annex_trouble: 3, blister_trouble: 3 });
 assert(out.ends >= 2);
 console.log(`PASS sun-playerflow-days-run (30 days, 30 ships, 24 runs to ${out.ends} endings)`);

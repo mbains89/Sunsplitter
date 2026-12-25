@@ -29,14 +29,14 @@ registerScenes({
         t += `A maintenance-layer bypass opens them anyway. What comes up is not engineering data.\n\n`;
       }
       t += `Boarding windows. Priority lists. Atmospheric collapse projections dated before the public alerts. The official story — hours, maybe two days — was the story given to the people on the pads. The people who wrote the manifests had longer.\n\n`;
-      if (isAlive("jiro")) t += `Jiro reads without blinking. "They knew enough to choose who the ark was for. We were not a rescue. We were a sample."\n\n`;
-      if (isAlive("elias")) t += `Elias: "Then stop mourning the empty bunks as an accident. Treat them as a design."\n\n`;
-      if (isAlive("lena")) t += `Lena's voice is flat. "Design or not, the people who did board still bleed."\n\n`;
+      if (isAlive("jiro")) t += `Jiro reads without blinking. "They knew enough to choose who the ark was for. We weren't a rescue. We were a sample."\n\n`;
+      if (isAlive("elias")) t += `Elias: "Then the empty bunks weren't bad luck. Somebody counted them first."\n\n`;
+      if (isAlive("lena")) t += `Lena's voice is flat. "They had the diagnosis, and they left us in the waiting room."\n\n`;
       t += `The vault framing suddenly looks less like hope and more like the reason the ship existed at all.`;
       return t;
     },
     choices: [
-      { text: "Seal the records. The crew cannot use this truth yet.", next: "records_changeorders", effects: { cohesion: 2, integrity: 1 }, flag: { cascade_truth: "sealed" }, lean: { future: 2 }, affinity: { elias: 5 }, reply: [{ who: "elias", text: `Elias locks the archive himself and hands you the only key. "Good," he says. "Truth is a resource. You put it in the vault with the rest."` }] },
+      { text: "Seal the records. The crew cannot use this truth yet.", next: "records_changeorders", effects: { cohesion: 2, integrity: 1 }, flag: { cascade_truth: "sealed" }, lean: { future: 2 }, affinity: { elias: 5 }, reply: [{ who: "elias", text: `Elias locks the archive himself and hands you the only key. "Good," he says. "One key. If anybody asks you for it, I want the name."` }] },
       { text: "Tell the senior crew. No more official stories between us.", next: "records_changeorders", effects: { cohesion: -5, supplies: -1 }, flag: { cascade_truth: "senior" }, lean: { living: 1 }, affinity: { lena: 4, tomas: 4, jiro: 3 }, reply: [`You tell them in the wardroom with the hatch shut.`, { who: "lena", text: `Lena hears it a second time, on the record, and says, "Thank you for putting it on the chart." That is all she says.` }, { who: "mira", text: `Mira asks for a copy of the projection timestamps, and gets it, and reads it twice before she leaves.` }] },
       { text: "Broadcast it. The empty ship already knows. The living should too.", next: "records_changeorders", effects: { cohesion: -10, integrity: -2 }, flag: { cascade_truth: "open" }, lean: { living: 2 }, affinity: { tomas: 6, elias: -6 }, trust: { elias: -8, tomas: 6 }, reply: [`It goes out on every screen at once: boarding windows, priority lists, projections dated before the alerts. The ship reads it in silence. Then someone in the habitation ring laughs, once, the wrong kind of laugh, and someone else tells them to stop.`, { who: "elias", text: `Elias finds you afterward. "You told them they were chosen," he says. "Not saved. Chosen. Watch what that does to a ration line." He is gone before you can answer.` }] }
     ]
@@ -49,7 +49,7 @@ registerScenes({
       if (bounce) return bounce;
       if (!isAlive("mira") || state.flags.changeorders) return "arc_future_4";
     },
-    text: `Mira has the commissioning log open — to the unsigned pages, the way she keeps it.\n\n"Schedule compressed twice in the last month. Change orders 4417 and 4491. Justification field empty on both. That is not a conclusion. It is a gap where a reason should be."\n\nShe sets the log where the record terminal can image it, or not. Her hands wait.`,
+    text: () => toldAgain() ? TOLD_AGAIN.records_changeorders() : `Mira has the commissioning log open — to the unsigned pages, the way she keeps it.\n\n"Schedule compressed twice in the last month. Change orders 4417 and 4491. Justification field empty on both. That isn't a conclusion. It's a gap where a reason should be."\n\nShe sets the log where the record terminal can image it, or not. Her hands wait.`,
     choices: [
       { text: "Enter it into the record.", next: "records_changeorders_after", flag: { changeorders: "logged" }, reply: [{ who: "mira", text: `Mira images the unsigned pages into the record and checks the entry twice. "Entered. It proves the schedule moved. Nothing else. I want that on the same line."` }] },
       { text: "Leave it out.", next: "records_changeorders_after", flag: { changeorders: "buried" }, reply: [{ who: "mira", text: `"Understood." Mira closes the log. She does not close it all the way.` }] }
@@ -72,6 +72,7 @@ registerScenes({
   arc_future_4: {
     onEnter: () => doctrinePackRedirect("future"),
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.arc_future_4(); // SUN-SECOND-TELLING-04
       let t = `A pressure fault opens in the sealed cargo spine`;
       if (isAlive("mira")) t += ` — the abandoned section Mira has been warning about`;
       else t += ` — the abandoned section the board has been flagging`;
@@ -79,10 +80,10 @@ registerScenes({
       t += `If you put your ear to the door you can hear it. It sounds like somebody breathing in, and not breathing out.\n\n`;
       t += `There could be parts behind it, or sealed stores, or transit gear for the vault. There is certainly a corridor in front of it, and people use that corridor to get to bed.\n\n`;
       if (state.flags.cascade_truth === "open" && isAlive("tomas")) {
-        t += `Tomas finds you before you reach the hatch. "If you open that door to feed the vault, say so. Do not call it safety."\n\n`;
+        t += `Tomas finds you before you reach the hatch. "If that door's for the vault, say it's for the vault. Then people can be cross with you honestly."\n\n`;
       }
       if (state.flags.leadership === "hard" && isAlive("mira")) {
-        t += `Mira: "Under your rules I should already be cutting. Give the order or someone else will."\n\n`;
+        t += `Mira: "Under your rules I don't need an order to cut that. I'd like one anyway. In writing."\n\n`;
       }
       if (hasMark("mira", "people_first") && isAlive("mira")) {
         t += `Mira has already had everybody's things moved out of that corridor. "You said people come first," she says. "I wrote it down."\n\n`;

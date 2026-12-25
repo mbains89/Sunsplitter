@@ -168,7 +168,7 @@ ${{
     mira: `Mira picks it up and looks underneath it. "There's nothing wrong with it," she says, and gives it back.`,
     lena: `"No," says Lena. "I've seen your blood pressure."`,
     amara: `"Oh, thank you," says Amara. She puts some on her beans.`,
-    sela: `Sela moves it back. "That's where it lives," she says.`
+    sela: `Sela moves it back. "That is where it lives," she says.`
   }[asked]}
 
 Somebody else at the table has stopped chewing, and is looking very hard at a spoon. By the time you turn round, nobody is.

@@ -29,7 +29,7 @@ ${noLateArrivals() ? "The rumor has stopped at one name." : "The rumor has moved
 Three of the crew came to you separately inside one watch. A petition is on the mess board by second shift: marks, not signatures. The ask never uses the word, but it has a shape, and the shape is Sela. Put the vault's keeper out of its keeping. Give fear a body it can spend.`;
       if (isAlive("vess")) t += `\n\n"Dawnbreak had a petition like this once," Vess says. "I have it filed under: before."`;
       if (isAlive("tomas")) t += `\n\n"They're not wrong that somebody pays," Tomas says. "They're wrong about the somebody."`;
-      if (isAlive("jiro")) t += `\n\n"We are a long way from any court but this room," Jiro says. "I can give you the distance in months. It won't help."`;
+      if (isAlive("jiro")) t += `\n\n"We're a long way from any court but this room," Jiro says. "I can give you the distance in months. It won't help."`;
       t += `\n\nSela reads the petition once, completely. "They have decided the vault must cost someone who can feel it. That is not mathematics. That is liturgy. I recognize liturgy."`;
       // SUN-ROMANCE-ARC-05 (L-050): the vow lands inside the hard decision. Text only, partner-gated.
       if (state.romance.sela && state.flags.pursuit_sela_cost === "vow") {

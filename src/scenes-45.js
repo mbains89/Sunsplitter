@@ -107,7 +107,7 @@ ${name}'s suit tag stops before the pressure does.`;
 
 "You said: I will not vent anyone who is still breathing."
 
-She logs the vent herself, every field, exact. "The next time you say living to me, I will show you this entry." She does not stay near you after.`;
+She logs the vent herself, every field, exact. "The next time you say 'living' to me, I'll show you that page." She does not stay near you after.`;
       }
       return t;
     },

@@ -1,6 +1,6 @@
-# SUN-FIRST-NIGHT-01: a mystery across runs (proposal and test version)
+# SUN-FIRST-NIGHT-01: a mystery across runs (three proposals, and the one that was chosen)
 
-Status: **not ruled.** Manraj hasn't chosen this feature. The code is on a draft PR and isn't merged. Written against `44c39fe`.
+Status: **ruled 2026-12-25.** Manraj chose the late boat (L-070). The other two are kept here as a record. Written against `44c39fe`.
 
 ## The gap
 
@@ -40,7 +40,7 @@ The twin came alongside in the dark. It has the same paint, the same number and 
 - **For it:** it's the strangest, and it ties up with the twin that's already on the course map.
 - **Against it:** it leans on two of the five accounts that are locked as never settled. You'd have to reopen that lock.
 
-## What the test version does
+## What it does
 
 - **In a run:** three things to notice, one in each third of the run. Each is a paragraph at the end of a scene that nearly every run passes, and one more order there, to look closer. Looking is free. It takes the place of another order, so there are no new scenes and no added screens.
 - **Between runs:** what was found is kept on the memory board under "The first night". The board asks what tore the ring open and gives four answers. A wrong answer meets something that you've already found. The right one has to be shown, with two clues of each kind. Then the whole account is printed, over an existing picture of the ship.
@@ -58,10 +58,6 @@ The twin came alongside in the dark. It has the same paint, the same number and 
 6. The twelve aren't named or counted among the dead.
 7. "Forget this ship" clears the page. Clues that belong to a saved run come back when a run from that save ends.
 
-## Needs Manraj
-
-1. Is this feature wanted at all?
-2. Which truth?
-3. If it's the late boat: may the clues show what Rourke did that night?
+## If it ever changes
 
 Changing the truth later means new clue texts and answers in `src/first-night.js`. The clue-keeping, the board page and the checks stay.

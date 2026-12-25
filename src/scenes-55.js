@@ -15,7 +15,9 @@ registerScenes({
       else t += `The thermal spine is saturated. The vault is nine degrees over hold and climbing. Nothing in there will look different. The embryos will stop being viable, in order, from the outside in.\n\n`;
       t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. That was the order. This is the receipt."`;
+      // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
+      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. I put the lights out for you. It's warm anyway."`;
       return t;
     },
     choices: [
@@ -82,7 +84,7 @@ registerScenes({
     },
     text: () => {
       let t = `The dump valves open and the ring takes it. Paint lifts off the pipes. The deck is too hot for bare feet, and then for boots. People carry out what they can hold: a blanket, a pan, somebody else's shoes.\n\n`;
-      t += `The vault stays sealed and whole.\n\n`;
+      t += state.flags.vault_sacrifice === "living" ? `The vault stays sealed. It keeps what you'd left it.\n\n` : `The vault stays sealed and whole.\n\n`; // SUN-OPEN-PATHS-01
       if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up, and she goes down the row. She does not look at you when she gets to the end of it.\n\n`;
       t += `You can spend stores and hull margin to treat the burns and make the ring fit to live in. Or you can seal it, and they can sleep in the corridor and know why.`;
       return t;
@@ -165,7 +167,7 @@ registerScenes({
     text: () => {
       let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key. She closes her hand round it and waits until it is as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
-      t += `"No unilateral triage after this," she says. "If the future is to be spent, it is spent with both names on the order."\n\n`;
+      t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
       if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
       t += `Command retains power. It no longer owns the vault alone.`;
@@ -333,10 +335,10 @@ requireLivingCast("amara_page amara_page_reply", ["amara"], "faction_split");
 // SUN-ROMANCE-ARC-05 (L-050): past amber, after the ritual for one person; same cast and exit as offshift_sela.
 requireLivingCast("sela_past_amber sela_past_amber_reply", ["sela"], "faction_split");
 // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): the four pair scenes and their replies.
-requireLivingCast("pair_triage_chart pair_triage_after", ["lena", "tomas"], "act3_reckoning_pattern");
-requireLivingCast("pair_seal_ledger pair_seal_after", ["elias", "tomas"], "act3_spine_next");
-requireLivingCast("pair_burn_archive pair_burn_after", ["mira", "jiro"], "act3_spine_next");
-requireLivingCast("pair_fix_track pair_fix_after", ["jiro", "vess"], "act3_spine_next");
+requireLivingCast("pair_triage_chart", ["lena", "tomas"], "act3_reckoning_pattern");
+requireLivingCast("pair_seal_ledger", ["elias", "tomas"], "act3_spine_next");
+requireLivingCast("pair_burn_archive", ["mira", "jiro"], "act3_spine_next");
+requireLivingCast("pair_fix_track", ["jiro", "vess"], "act3_spine_next");
 // L-026 fresh zero/one/many entry behavior remains untouched. A marked saved
 // zero-invitation selector needs an exit without replaying junctionChoice.
 requireLivingCast("offshift_open", [], "faction_split", {
