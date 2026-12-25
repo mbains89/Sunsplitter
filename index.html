@@ -476,6 +476,12 @@
       <div class="ending-text" id="what-remains-text"></div>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <div class="ending-text" id="what-remains-crew"></div>
+      <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
+        <label for="log-line-text">Leave a line in the log</label>
+        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" aria-describedby="log-line-chip" />
+        <button class="btn" type="submit">Write it down</button>
+        <p id="log-line-chip" class="report-chip" role="status"></p>
+      </form>
       <button id="btn-run-log" class="btn hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
       <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
       <img id="ending-card-preview" class="hidden" alt="" />
@@ -672,6 +678,7 @@
 <script src="src/scenes-99.js"></script>
 <script src="src/scenes-100.js"></script>
 <script src="src/scenes-101.js"></script>
+<script src="src/scenes-102.js"></script>
 <script src="src/scenes-120.js"></script>
 <script src="src/scenes-121.js"></script>
 <script src="src/scenes-122.js"></script>

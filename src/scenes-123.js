@@ -174,7 +174,7 @@ Then the screen goes white.
 
 Nobody moves. The end of the film goes round and round.`;
       const says = [];
-      if (isAlive("mira")) says.push(`"She should mend the lamp," says Mira. "It is only the wick. I could see it from here."`);
+      if (isAlive("mira")) says.push(`"She should mend the lamp," says Mira. "It's only the wick. I could see it from here."`);
       if (isAlive("tomas")) says.push(`"He knew," says Tomas. "He'd known since the second can. Nobody's father says 'cheerio.'"`);
       if (isAlive("lena")) says.push(`"They both drown," says Lena. She blows her nose. "I'm not upset. I'm telling you what happens."`);
       if (isAlive("vess")) says.push(`"She did all the voices," says Vess. She hasn't taken her eyes off the screen. "I didn't know that other people did that."`);

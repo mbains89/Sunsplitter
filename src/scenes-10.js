@@ -58,7 +58,7 @@ ${{
         }
       }
       // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.
-      if (isAlive("jiro")) t += `\n\nJiro has hardly sat down since you cut him out of the wall. "It should be ninety kilometers back," he says. "We burned, and it followed. Somebody has been venting his own water to keep up with us. He has just run out." He puts a finger on the plot. "Let me fly the match. I can do it on half of what you were quoted."`;
+      if (isAlive("jiro")) t += `\n\nJiro has hardly sat down since you cut him out of the wall. "It should be ninety kilometers back," he says. "We burned, and it followed. Somebody has been venting his own water to keep up with us. He's just run out." He puts a finger on the plot. "Let me fly the match. I can do it on half of what you were quoted."`;
       if (isAlive("sela")) t += `\n\n"The annex was built to carry seeds through the death of a world," Sela says. "It may have carried a man instead. I would like to know which."`;
       return t;
     },
@@ -95,11 +95,11 @@ ${{
         t += `\n\nMatch in forty minutes. Whoever rides the tether launches in twenty.`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara is already rewriting the ration boards. She does it in front of everyone, which is the point. "New ceiling's posted. No one gets to be surprised at dinner."`;
+        t += `\n\nAmara is already rewriting the ration boards. She does it in front of everyone, which is the point. "There's the new ceiling, now. Nobody's to look surprised at dinner."`;
       }
       // SUN-CALLBACKS-01: the vented ring, cited by the man who approved it. Text only.
       if (isAlive("elias") && state.flags.crisis === "vent") {
-        t += `\n\nElias watches the fog go. "The last thing this ship vented had people in it. This is water. I want the room to hear the difference. I am not asking it to forgive the first."`;
+        t += `\n\nElias watches the fog go. "The last thing we vented had people in it. This is water." He looks round, to see who heard him.`;
       }
       t += `\n\nThe catch needs a hand on the line. Someone goes out.`;
       return t;
@@ -125,7 +125,7 @@ ${{
     text: () => {
       let t = `The water stays in the tanks. The closing rate stays at eleven meters a second.`;
       if (isAlive("mira")) {
-        t += `\n\n"A hard catch puts fourteen millibars a second across that collar," Mira says. "The seals hold. I cannot give you a number for anything soft inside, and I'm not allowed to dress that up."`;
+        t += `\n\n"A hard catch puts fourteen millibars a second across that collar," Mira says. "The seals hold. I can't give you a number for anything soft inside, and I'm not allowed to dress that up."`;
       }
       if (isAlive("amara")) {
         t += `\n\n"You're saving water by shaking a greenhouse," Amara says, quietly, so it lands. "Say that back to yourself once before you give the order."`;

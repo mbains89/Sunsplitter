@@ -153,9 +153,9 @@ const ROOMS_TOLD = {
 You live in about a third of it. The rest was shut on the day that you left. An empty room wants as much heating as a full one, and there were two hundred and fourteen berths, and you.
 
 `;
-      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "I have been round them with a meter. The other two are only doors. The money ran out. There is a wall behind them, and the wall has been painted."
+      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "I've been round them with a meter. The other two are only doors. The money ran out. There's a wall behind them, and the wall's been painted."
 
-She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "It does not open one and a bit. I counted twice, because I knew that you would ask."`
+She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "It doesn't open one and a bit. I counted twice, because I knew that you'd ask."`
         : `Seven of the doors have a cross on them. Five of those are rooms. The other two are only doors. The money ran out, and there's a wall behind them, and the wall has been painted.
 
 The parts are out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. That opens one.`;
@@ -164,7 +164,7 @@ The parts are out on the deck, in a row: a heater, a motor for a door, and forty
     b: () => {
       let t = `Behind a panel in the spine there are seven light switches in a row, each with a label. Five of them do something.
 
-${isAlive("mira") ? `"That is most of the ship," says Mira. "We shut it on the first day, to keep the heat in. I had stopped thinking of it as rooms." She tries the other two, up and down. "These were never built. There is a label, and there is a wire, and then there is a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
+${isAlive("mira") ? `"That's most of the ship," says Mira. "We shut it on the first day, to keep the heat in. I'd stopped thinking of it as rooms." She tries the other two, up and down. "These were never built. There's a label, and there's a wire, and then there's a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
 
 To open one of them you would need a heater, a motor for the door, and a great deal of pipe. You have a heater, a motor for a door, and a great deal of pipe. You have one of each.`;
       return t;
@@ -174,7 +174,7 @@ To open one of them you would need a heater, a motor for the door, and a great d
   second: {
     a: () => `${roomsLast() ? roomText(ROOMS[roomsLast()].seen) : `The parts that you gave to the hull are doing it good. You can't see that from here. What you can see is five shut doors.`}
 
-There's enough for one more. ${isAlive("mira") ? `"These are the parts that I was keeping for something terrible," says Mira. "I have been through my list of terrible things. I would rather have the room."` : `They're the parts that were being kept for something terrible. It hasn't come yet, and the parts are here.`}`,
+There's enough for one more. ${isAlive("mira") ? `"These are the parts that I was keeping for something terrible," says Mira. "I've been through my list of terrible things. I'd rather have the room."` : `They're the parts that were being kept for something terrible. It hasn't come yet, and the parts are here.`}`,
     b: () => `${roomsLast() ? roomText(ROOMS[roomsLast()].seen) : `Nobody has said anything about the five doors. They've only started walking past them more slowly.`}
 
 ${isAlive("mira") ? `Mira has taken the heater out of her own cabin. She has it under one arm. "I was too warm," she says. There's ice on her collar. "That makes one more."` : `Somebody has left a heater on the deck outside engineering, with a blanket folded on top of it. There isn't a note. That makes one more.`}`
@@ -183,10 +183,10 @@ ${isAlive("mira") ? `Mira has taken the heater out of her own cabin. She has it 
   third: {
     a: () => `${roomsLast() ? roomText(ROOMS[roomsLast()].seen) : `There are five shut doors in the spine, and by now everybody has a favorite.`}
 
-A rescue leaves things over. There are brackets, and a length of pipe, and a motor that nobody remembers bringing. ${isAlive("mira") ? `Mira has put them out in a row again. "One more," she says. "After this there isn't anything to find. I have looked inside the walls."` : `Somebody has put them out in a row on the deck, the way that Mira used to. It comes to one more room, and after that there isn't anything left to find.`}`,
+A rescue leaves things over. There are brackets, and a length of pipe, and a motor that nobody remembers bringing. ${isAlive("mira") ? `Mira has put them out in a row again. "One more," she says. "After this there isn't anything to find. I've looked inside the walls."` : `Somebody has put them out in a row on the deck, the way that Mira used to. It comes to one more room, and after that there isn't anything left to find.`}`,
     b: () => `${roomsLast() ? roomText(ROOMS[roomsLast()].seen) : `Somebody has knocked on all five of the shut doors, on the way past, for luck.`}
 
-${isAlive("mira") ? `"I have good news, and it is small," says Mira. She turns out her pockets on the bench. It's fittings, mostly, from the last job. She pushes them into a heap, and then she pushes the heap toward you. "One. That is all there will ever be. I would like you to know that before you point at anything."` : `The last job has left a heap of fittings on the bench in engineering. Everybody who goes by adds to it, out of their pockets. It comes to one more room. There won't be another heap.`}`
+${isAlive("mira") ? `"I've got good news, and it's small," says Mira. She turns out her pockets on the bench. It's fittings, mostly, from the last job. She pushes them into a heap, and then she pushes the heap toward you. "One. That's all there'll ever be. I'd like you to know that before you point at anything."` : `The last job has left a heap of fittings on the bench in engineering. Everybody who goes by adds to it, out of their pockets. It comes to one more room. There won't be another heap.`}`
   }
 };
 

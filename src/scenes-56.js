@@ -93,13 +93,13 @@ registerScenes({
         : `The window is open. It will not stay open.\n\n`;
       t += `The planet stops being a number. It comes up in the glass as an absence, a round place with no stars in it, and by second shift it has an edge.\n\n`;
       if (state.flags.patch === "failed") t += `Deck 4 is still open from the burn that aimed you here. The ring groans whenever the attitude jets fire.\n\n`;
-      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the centre, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There is no third number."\n\n`;
+      if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the centre, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There's no third number."\n\n`;
       else if (isAlive("vess")) t += `${isRecovered("jiro") ? `Jiro's corridor is on the board in his own figures. ` : ``}"Corridor's good," Vess says. "Centre brakes hard, and we choose our ground. Shallow edge is easy, and the ground chooses us. I've flown a ship alone. I can fly this one with help. Say which."\n\n`;
       else t += `Nobody left aboard is a navigator. The corridor is on the board all the same. Down the centre the braking is hardest and you choose your ground. Along the shallow edge it is gentler, and the ground chooses you.\n\n`;
-      if (isAlive("mira")) t += `"The centre loads the frame past its last inspection," Mira says. "Or we throw stores forward as reaction mass and spare the frame. Mass is mass. It does not matter to the drive that some of it was supper."\n\n`;
+      if (isAlive("mira")) t += `"The centre loads the frame past its last inspection," Mira says. "Or we throw stores forward as reaction mass and spare the frame. Mass is mass. It doesn't matter to the drive that some of it was supper."\n\n`;
       else t += `There is one other way to brake down the centre: throw stores forward as reaction mass, and spare the frame.\n\n`;
       if (isAlive("elias")) t += `Elias has already cleared the outer ring. "Strapped or sealed," he says. "Nobody stands."\n\n`;
-      if (isAlive("lena")) t += `Lena is laying out slings by size. "Collarbones go first," she says. "I have eleven. I would like to finish the day with eleven."\n\n`;
+      if (isAlive("lena")) t += `Lena is laying out slings by size. "Collarbones go first," she says. "I have eleven. I'd like to finish the day with eleven."\n\n`;
       t += `One pass. Give the order.`;
       return t;
     },
@@ -151,7 +151,7 @@ registerScenes({
       ];
       return [
         { text: "The basin. Put us down near the heat.", next: "landfall_night", requires: { integrity: { min: 38 } }, effects: { integrity: -3 }, flag: { landfall_site: "basin" },
-          reply: isAlive("mira") ? [{ who: "mira", text: `"Thin ice wants a slow ship, and slow is hard on the tanks," Mira says. "I am venting two of them now. That is the price, and it is already paid."` }]
+          reply: isAlive("mira") ? [{ who: "mira", text: `"Thin ice wants a slow ship, and slow is hard on the tanks," Mira says. "I'm venting two of them now. That's the price, and it's already paid."` }]
             : [`Thin ice wants a slow ship, and slow is hard on the hull. Two tanks are vented before the shift is out.`] },
         { text: "The shelf. Put us down on something that holds.", next: "landfall_night", flag: { landfall_site: "shelf" },
           reply: isAlive("amara") ? [{ who: "amara", text: `"The rock, so," Amara says. She does not argue it. She goes below to count grow lamps, and she counts them twice.` }]

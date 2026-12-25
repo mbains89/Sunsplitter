@@ -27,7 +27,7 @@ registerScenes({
         t += `When it's finished, Mira stands up.\n\n`;
         if (state.promises.mira === "kept") t += `"The old rules were refused. The living kept the vote. I check that against the drive every watch. It holds."\n\n`;
         else if (state.promises.mira === "broken") t += `"The old rules are back. The hull fails eleven percent less often. We get zero votes. I said both numbers were load-bearing. One of them is bearing more."\n\n`;
-        t += `"We are still here," she says. "I checked."\n\nThe others get up after her, not all at once.`;
+        t += `"We're still here," she says. "I checked."\n\nThe others get up after her, not all at once.`;
       } else {
         t += `When it's finished, nobody makes a speech. They get up, not all at once.`;
       }

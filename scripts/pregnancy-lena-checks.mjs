@@ -8,7 +8,7 @@ export function pregnancyLenaChecks(runtime) {
       assert.equal(runtime.evaluate(`(() => {
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const participant = "We crossed that line together. We need to talk about the medical reality.";
-        const generic = "If you have been with anyone, we need to talk about the medical reality.";
+        const generic = "If you've been with anyone, we need to talk about the medical reality.";
         const snapshot = () => JSON.stringify(state);
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const html = () => document.getElementById("story").innerHTML;

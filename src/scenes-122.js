@@ -36,7 +36,7 @@ function roomsWayLine(call) {
       archive: `\n\nOn the drawings that everybody uses, there's nothing on this side of the wall but wall. Those aren't the drawings of this ship.`,
       suits: `\n\nThe station suit has nine minutes in it. There's a row of suits down the corridor with sixty.`
     },
-    mira: { lathe: `\n\n"There is a machine shop," says Mira. She says it slowly, as if somebody might be listening. "The remote only needs its gear."` }
+    mira: { lathe: `\n\n"There's a machine shop," says Mira. She says it slowly, as if somebody might be listening. "The remote only needs its gear."` }
   }[call][way] || "";
 }
 
@@ -58,8 +58,8 @@ function roomsWayChoice(call, next) {
     { who: "elias", text: `He goes in without hurrying. You can hear him through the wall, getting comfortable on the handle. At nine minutes the old suit would have been finished. At ten he starts to hum.` },
     { who: "elias", text: `Nobody has ever heard Elias hum. It's a waltz. He gets the middle part wrong every time, and goes back for it. "Pressure's flat," he says, at fourteen minutes. "I can stop whenever you like." Nobody says anything, so he does the middle part again.` }] }];
   return [{ ...base, text: "Open the machine shop, and cut a new gear for the remote.", effects: { supplies: -4, integrity: -2 }, requires: { supplies: { min: 4 }, integrity: { min: 12 } }, reply: [
-    { who: "mira", text: `"It has forty teeth," says Mira. "That is a morning's work, and I have eleven minutes." She pulls the cloth off the lathe. She looks at the brass thing that's still in it. She counts round the edge with her fingernail, and stops, and goes round again.` },
-    { who: "mira", text: `"Thirty-one," she says. "He had done thirty-one. It is this gear. It was always for this." She cuts the other nine. It's ugly on one side, and beautiful on the other, and it goes on the remote as if it had been expected.` },
+    { who: "mira", text: `"It's got forty teeth," says Mira. "That's a morning's work, and I've got eleven minutes." She pulls the cloth off the lathe. She looks at the brass thing that's still in it. She counts round the edge with her fingernail, and stops, and goes round again.` },
+    { who: "mira", text: `"Thirty-one," she says. "He'd done thirty-one. It's this gear. It was always for this." She cuts the other nine. It's ugly on one side, and beautiful on the other, and it goes on the remote as if it had been expected.` },
     `The traces lie down flat, with nobody in the bay at all. Mira pins the note up over the board. BACK AFTER LUNCH.`] }];
 }
 
@@ -74,10 +74,10 @@ const ROOMS_WAY_REMAINS = {
 // The baths in the crisis. Read by CRISIS_WAYS (src/scenes-101.js).
 const ROOMS_CRISIS_WAY = {
   due: () => roomsOn() && roomFixed("baths"),
-  breath: { line: () => isAlive("mira") ? `"Air will go through water," says Mira. "The film will not. We have got rather a lot of water. It has a beach on it."`
+  breath: { line: () => isAlive("mira") ? `"Air will go through water," says Mira. "The film won't. We've got rather a lot of water. It's got a beach on it."`
       : `The air's bad everywhere except in the baths. Nobody noticed at first. They only noticed that everybody was in the baths.`,
     choice: { text: "Put all the ship's air through the baths.", next: "breath_bath", effects: { supplies: -4 }, lean: { living: 1 } } },
-  custody: { line: () => isAlive("mira") ? `"I would like to point out," says Mira, "that we own four hundred tons of cold water. I have been waiting for somebody else to say it."`
+  custody: { line: () => isAlive("mira") ? `"I'd like to point out," says Mira, "that we own four hundred tons of cold water. I've been waiting for somebody else to say it."`
       : `Nobody has mentioned the baths. It's four hundred tons, and it's the coldest thing on the ship.`,
     choice: { text: "Run the vault's heat into the baths.", next: "custody_bath", effects: { integrity: -3, supplies: -2 }, lean: { living: 1 } } }
 };

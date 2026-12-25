@@ -34,11 +34,11 @@ const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: 
 //  state writes besides the choice's declared effects/lean/affinity/trust/mark]
 const FOLDS = [
   ["bolts again", ABOARD, "hold_bolts", "You'd sign it again?", "act3_spine_next",
-    [`"Ask me on a day the trays are full," Tomas says. "You will get a cleaner answer, and it will be worth less."`], {}],
+    [`"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."`], {}],
   ["bolts silent", ABOARD, "hold_bolts", "Say nothing.", "act3_spine_next",
     [`"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."`], {}],
   ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
-    [`Tomas nods once. The public word is given.`, `"Then we hold the line together. I'll prep the crisis options. None of them are clean."`], { breath_word: "given" }],
+    [`Tomas nods once. The public word is given.`, `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."`], { breath_word: "given" }],
   ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
     [`The public word is given into the rumor. No one stands beside it to make it heavier.`, `The crisis options still have to be prepped. None of them are clean.`], { breath_word: "given" }],
   ["word refused, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",

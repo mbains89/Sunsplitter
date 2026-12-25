@@ -189,7 +189,7 @@
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela", "lighter", "barge",
       "course_was", "suite", "suite_with", "sail", "customs", "knock",
-      "day", "again", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
+      "day", "again", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "wakeup", "wakeup_fix", "wakeup_say", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
       "act1_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
       "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",

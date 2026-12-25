@@ -57,7 +57,7 @@ It's twenty meters long, and quite dry. There's a row of showers down one side o
 
 Mira finds the valve. There's a cough, a long way down, and then a brown noise, and then it runs clear.
 
-"It will take two days to fill," she says. "It is the same water that we have always had. It is only going to stand somewhere else." She watches it come up over the first line of tiles. She doesn't seem to be in a hurry to get back.`;
+"It'll take two days to fill," she says. "It's the same water that we've always had. It's only going to stand somewhere else." She watches it come up over the first line of tiles. She doesn't seem to be in a hurry to get back.`;
       else t += `
 
 You find the valve yourself. There's a cough, a long way down, and then a brown noise, and then it runs clear. It'll take two days to fill. It's the same water that you've always had, standing somewhere else.`;
@@ -137,7 +137,7 @@ There's something still in the lathe. It's brass, about as big as your palm, and
 
 Mira reads the note. She takes the cloth off, and folds it in four, and puts it on the bench. Then she stands there with one hand on the wheel, and she doesn't turn it.
 
-"He was called Aldo," she says. "They brought the launch forward. He went for a sandwich." She squares up the edge of the cloth. "He would have hated somebody to move that. I am not going to move it."`;
+"He was called Aldo," she says. "They brought the launch forward. He went for a sandwich." She squares up the edge of the cloth. "He'd have hated somebody to move that. I'm not going to move it."`;
       else t += `
 
 Nobody moves the note. People work around it.`;
@@ -182,7 +182,7 @@ M. DAS is about as high as your elbow.`;
       let t = `It's a library, and every book in it is about the ship. There are drawings of her as she was sold. In the cabinet behind those, there are drawings of her as she was built. They're not the same ship.`;
       if (isAlive("mira")) t += `
 
-"I have been mending this one," says Mira. She has the first set under one hand and the second set under the other. She says it perfectly calmly. "For the whole voyage. I have been mending a brochure."`;
+"I've been mending this one," says Mira. She has the first set under one hand and the second set under the other. She says it perfectly calmly. "For the whole voyage. I've been mending a brochure."`;
       t += `
 
 At the bottom of the last cabinet there's a gray box with two locks on it. Somebody has already been at it with a chisel, and given up. You've got a better chisel.
