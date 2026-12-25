@@ -184,7 +184,7 @@ const SOUND_TOUCHES = [
   ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
   ["makes the whole cylinder complain", "complain"],
-  ["a sound like a metal animal losing an argument", "complain"],
+  ["a noise like a tin animal losing an argument", "complain"],
   ["Four adjustments, a pause, four more", "fourfour"],
   ["the ring twitches: four, a pause, four more", "fourfour"],
   ["the ring twitches four times, and pauses", "four"],
