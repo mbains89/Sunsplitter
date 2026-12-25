@@ -31,9 +31,10 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [`Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
+        opts.push({ text: "Let the yellow marks stand as unofficial doctrine.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
+          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. Nobody will say who did it.`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
       }
-      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes two people a whole shift, with solvent. The yellow comes off. A clean round patch stays behind where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the rags. "They are still yellow," she says.` }] });
+      opts.push({ text: "Order them removed. One ship, one visual language.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes two people a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.` }] });
       opts.push({ text: "Leave them without a speech. Neither doctrine nor ban.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. By evening everybody has worked out what you meant by it. There are four versions.`] });
       return opts;
     },
@@ -121,7 +122,7 @@ registerScenes({
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
         if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. People orient by them without being told to.\n\n`;
-        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only primer and the ghost of a circle.\n\n`;
+        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         if (state.flags.departure_truth === "plural") t += `No single boarding story won. The crew lives with the friction.\n\n`;
         else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;

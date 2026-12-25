@@ -127,7 +127,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
       if (!state.scene.startsWith("wakeup_")) { const f = state.flags; if (state.scene !== "seal_or_food") errors.push("the wake-up call leads to " + state.scene); wake[f.wakeup] = 1;
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a wake-up run does not import"); if (!wakeupEndingLine() || !buildEndingFooter([], "Still Burning", "lena").includes(wakeupEndingLine().replace(/"/g, "&quot;")) && !buildEndingFooter([], "Still Burning", "lena").includes(wakeupEndingLine())) errors.push("the ending leaves out " + f.wakeup);
-        const heard = ["kept", "plain"].includes(f.wakeup); if (heard !== scenes.time_pass.text.includes("At six every morning your own voice")) errors.push("time_pass, " + f.wakeup); return; }
+        const heard = ["kept", "plain"].includes(f.wakeup); if (heard !== scenes.time_pass.text.includes("At half past six every morning your own voice")) errors.push("time_pass, " + f.wakeup); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
       if (state.scene === "wakeup_play") { const say = state.flags.wakeup_say; messages[say] = 1; for (const line of wakeupWords()) if (!text.includes(line)) errors.push(say + " is not played back");
         if (text.includes("SPONSOR") || (fix === "sponsor") !== text.includes("BROUGHT TO YOU") || (fix === "cheer") !== text.includes("PIONEERS") || (fix === "clapping") !== text.includes("clapping")) errors.push("the box adds the wrong thing for " + fix);
