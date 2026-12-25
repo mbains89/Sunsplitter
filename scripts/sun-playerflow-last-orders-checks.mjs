@@ -24,7 +24,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const formRead = flags.form && flags.patch !== "aborted"; n += !formRead;
     if (orders !== same) errors.push("the orders differ: " + where); if (old !== a) errors.push("an older save reads something else: " + where);
     if (formRead ? a !== b : !new RegExp(NEW).test(b) || new RegExp(NEW).test(a)) errors.push("the wrong telling: " + where);
-    if (/undefined|null|  |\\\\n\\\\n\\\\n|—/.test(b) && !formRead) errors.push("a gap: " + where); if (!b.endsWith("What do you order?")) errors.push("it doesn't end on the question: " + where);
+    if (/undefined|null|  |\\\\n\\\\n\\\\n|—/.test(b) && !formRead) errors.push("a gap: " + where); if (!b.endsWith(formRead ? "What do you order?" : "So what do you write?")) errors.push("it doesn't end on the question: " + where);
     if (!formRead) {
       if (/hard burn/.test(b) !== (flags.patch === "aborted")) errors.push("the failed burn: " + where); if (/She's (still )?p/.test(b) !== (flags.planet === "committed")) errors.push("the course: " + where);
       if (/won't be a last message/.test(b) !== !!flags.last_tx_spent) errors.push("the last message: " + where); if (flags.patch !== "aborted" && !b.includes(landfallSaid(holdOrder().cost, holdOrder().need))) errors.push("the price of landing: " + where);

@@ -1241,7 +1241,7 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
     if (f.last_tx_spent) parts.push(!f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
     if (!again) parts.push(beforeLastOrderLine().trim());
-    parts.push(`What do you order?`);
+    parts.push(`So what do you write?`);
     return parts.filter(Boolean).join("\n\n");
   },
 
