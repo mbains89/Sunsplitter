@@ -612,10 +612,10 @@
 <script>
 // SUN-LIGHT-LOAD-01: someone new reads the content notice while the game arrives, instead of a loading
 // line. src/engine.js brings the real acknowledgeTone(); a tap before then is kept until it is here.
-var tonePressedEarly = false;
+var tonePressedEarly = ""; // the words on the button that was tapped
 function acknowledgeTone() {
-  tonePressedEarly = true;
   var button = document.querySelector("#tone-screen .btn");
+  if (!tonePressedEarly) tonePressedEarly = button.textContent;
   button.setAttribute("aria-disabled", "true");
   button.textContent = "Loading";
 }
@@ -764,7 +764,7 @@ function acknowledgeTone() {
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.querySelector("#tone-screen .btn");
     button.removeAttribute("aria-disabled");
-    button.textContent = "I am 18 or over — continue";
+    button.textContent = tonePressedEarly;
     acknowledgeTone();
   });
 })();
