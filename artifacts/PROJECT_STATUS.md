@@ -237,6 +237,10 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 
 ## Open
 
+**Held for Manraj, not on the lane:**
+
+- **SUN-COMMANDER-PAST-01, draft PR from `ticket/0.30.1-sun-commander-past-01`.** A playable test: the Commander panel asks who you were before the ship (a judge, a strike leader, a captain who lost a ship, or a bus driver in the wrong jacket). It would reopen L-025 (Commander identity) and ROADMAP §2 ("The Commander's boarding remains unspecified"), so it does not merge without his ruling. With nothing picked, the game is unchanged.
+
 **Lead queue (no owner decision needed):**
 
 - **Wave 1, 0.37 Deeper Crew (ROADMAP §14A): written.** It covers the five romance arcs (#499–#503), callbacks (#506), crew friction (#508) and per-crew epilogues (#509). Since the deep dive it also carries "orders get answers" (L-057: #514, #516, #521) and reader staging (L-058 #515, L-059 #520/#522). Gate 1 (Manraj's full run plus one stranger's full read) is next.

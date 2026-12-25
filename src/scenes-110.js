@@ -37,9 +37,9 @@ function setBefore(key) {
   if (!BEFORE_KEYS.includes(key)) return;
   state.flags.before = key;
   for (const [who, amount] of Object.entries(BEFORE[key].trust)) addTrust(who, amount);
-  // The last of the drawn early events, other than the seal, gives its place to event_before.
-  const left = eventsLeft(EVENT_GROUPS.act1), last = left.filter(event => !EVENT_GROUPS.act1.always.includes(event)).pop();
-  if (last) state.flags.act1_left = left.map(event => event === last ? "before" : event).join("-");
+  // The first of the drawn early events, other than the seal, gives its place to event_before.
+  const left = eventsLeft(EVENT_GROUPS.act1), first = left.find(event => !EVENT_GROUPS.act1.always.includes(event));
+  if (first) state.flags.act1_left = left.map(event => event === first ? "before" : event).join("-");
 }
 
 // A sentence for each of them who is living, one to a paragraph.

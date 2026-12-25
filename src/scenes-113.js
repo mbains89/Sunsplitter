@@ -62,7 +62,7 @@ Elias hasn't been watching the table. He has been watching your hands.
   },
 
   event: {
-    image: "images/corridor_pressure_5.jpg",
+    image: "images/corridor_pressure_4.jpg",
     text: () => `At three in the morning the alarm goes off, on every deck. It's you. You did it. You're standing at the end of the corridor with a stopwatch.
 
 There are nine pressure doors between the berths and the bow. You want every one of them shut, with everybody on the right side of it.${beforeCrew({
@@ -106,7 +106,7 @@ He takes a sheet out of the folder. You can see that it's a transcript. There's 
   },
 
   breath: {
-    answer: "doors", image: "images/corridor_pressure_5.jpg",
+    answer: "doors", image: "images/corridor_variant_3.jpg",
     line: () => `You look at the chalk. They've all been looking at a loop. You can only see nine doors, and the air on each side of them.`,
     choice: { text: "Do it door by door. Empty a room, shut it, kill what's in it, and count everybody through.", effects: { integrity: -3, supplies: -4 } },
     text: () => {
