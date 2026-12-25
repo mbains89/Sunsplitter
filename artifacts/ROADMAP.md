@@ -794,6 +794,15 @@ The game was played through as five new players. Four questions went to Manraj w
 - **Fewer doors on a first run.** Four at a time, seven hours at the first stop and ten in all. The rest wait for the next run.
 - **Kept as it was:** saving the living at the vault still rules out a landing.
 
+### Eight endings worth reaching, 2026-12-25
+
+What an ending means and what it takes to reach it are unchanged. No new ending.
+
+- **A last scene for each of the five that had none** (SUN-ENDINGS-EARNED-01, `src/scenes-115.js`): The Living Ship, Still Burning, The Quiet Ship, Fracture and The Long Dark. Three answers each, none with a cost, and the ending says what came of it.
+- **No longer runs.** The form with the figures on it no longer stands in front of every last order. The player may ask for it.
+- **Every ending answers the air or the heat crisis.** Small mementos of the run moved from the ending to What Remains, under "About the ship".
+- **Something else was possible.** One line on What Remains says what stood in the way of another way out, without naming it.
+
 ### 0.41 — External Review Pilot (was 0.37)
 
 **Purpose:** put the private candidate in front of two strangers who have never seen the code or prior reports.
