@@ -62,7 +62,10 @@ registerScenes({
       const names = ["Amara"];
       if (isAlive("jiro") || isRecovered("jiro")) names.push("Jiro");
       names.push("Sela");
-      let t = `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.\n\nThen only the sound of the ship.\n\n${names.join(". ")}.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+      // SUN-RING-VOICES-01: she had asked to be told.
+      let t = (state.flags.said_wall === "asked"
+        ? `You say it to them first. It takes five words. Then you give the order.\n\nThe section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
+        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${names.join(". ")}.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
       if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there. "It wants writing up," he says, after a while. "I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}"`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
