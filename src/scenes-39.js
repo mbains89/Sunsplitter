@@ -36,6 +36,7 @@ She glances once at the empty recovery racks.
   },
   intro_elias: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.intro_elias(); // SUN-SECOND-TELLING-01
       const verdict = {
         stayed: `You gave Rourke twelve minutes. He was always going to die. I am not saying it was wrong. I am saying there will be another one, on a shift that needs those twelve minutes.`,
         stopped: `You stopped her. Most people would have let it run and called that kindness. He was always going to die. The question is whether you can give the same order when it is somebody you know.`,
@@ -63,11 +64,14 @@ He studies you.
   // DEATH: none | DEAD SPEECH/APPEARANCE: all named speakers are present at this early fixed-roster beat
   // IMAGE: REUSE images/vault_reveal.jpg; ART-R2 remains separate
   vault_reveal: {
-    get text() { return `${isAlive("mira") ? `${["stayed", "stopped", "tried"].includes(state.flags.rourke) ? "Mira" : "Mira Solis, the drive engineer,"} stops you in the corridor outside the sealed cargo section.\n\n${{
+    get text() {
+      if (toldAgain()) return TOLD_AGAIN.vault_reveal(); // SUN-SECOND-TELLING-01
+      return `${isAlive("mira") ? `${["stayed", "stopped", "tried"].includes(state.flags.rourke) ? "Mira" : "Mira Solis, the drive engineer,"} stops you in the corridor outside the sealed cargo section.\n\n${{
       stayed: `"I saw you with Rourke. You need to see this before you give any more orders."`,
       stopped: `She says it to the hatch, not to you. "You need to see this before you stop anything else."`,
       tried: `"You spent the last of it on him. I would have too. Now you need to see what else is on the books."`
-    }[state.flags.rourke] || `"You need to see this before you give any more orders."`}` : ""}\n\n${isAlive("mira") ? `She opens a secondary hatch.` : ""} Cold air rolls out. Rows of cryogenic cylinders line the walls, each one marked with a genetic code and a viability percentage. Below them, sealed containers of soil starters, fertilizer compounds, and genetic archives.\n\n${isAlive("mira") ? `"This is what the Sunsplitter was actually built for. Restart package first — embryos, archives, soil starters."` : ""}\n\nThe monitoring panel still cycles: EMBRYOS VIABLE — 100%. POWER DRAW — STABLE. Empty crew manifests scroll in a side pane and nobody has had the nerve to clear them.\n\n${isAlive("elias") ? `${state.flags.elias_power === "high" ? `Elias stands in the doorway with the locker keys on his belt. "Now you know what I am guarding.` : state.flags.elias_power === "limited" ? `Elias stops at the threshold and does not come in. "Your corridors, Commander. Your cargo. Now you know what it is.` : `Elias stands in the doorway, arms folded. "Now you know what the real cargo is.`} Every decision from here on is about which future we feed."` : ""}\n\n${isAlive("lena") ? `Lena, from behind you: "${state.flags.lena_authority === true ? "You gave me the living. I intend to keep them." : state.flags.lena_authority === false ? "We are also still alive. I assume that needs your approval too." : "We are also still alive."} Do not forget which side of the glass you are on."` : ""}\n\nThe order is not a virtue test. It is a declaration of which reserve takes the first loss.`; },
+    }[state.flags.rourke] || `"You need to see this before you give any more orders."`}` : ""}\n\n${isAlive("mira") ? `She opens a secondary hatch.` : ""} Cold air rolls out. Rows of cryogenic cylinders line the walls, each one marked with a genetic code and a viability percentage. Below them, sealed containers of soil starters, fertilizer compounds, and genetic archives.\n\n${isAlive("mira") ? `"This is what the Sunsplitter was actually built for. Restart package first — embryos, archives, soil starters."` : ""}\n\nThe monitoring panel still cycles: EMBRYOS VIABLE — 100%. POWER DRAW — STABLE. Empty crew manifests scroll in a side pane and nobody has had the nerve to clear them.\n\n${isAlive("elias") ? `${state.flags.elias_power === "high" ? `Elias stands in the doorway with the locker keys on his belt. "Now you know what I am guarding.` : state.flags.elias_power === "limited" ? `Elias stops at the threshold and does not come in. "Your corridors, Commander. Your cargo. Now you know what it is.` : `Elias stands in the doorway, arms folded. "Now you know what the real cargo is.`} Every decision from here on is about which future we feed."` : ""}\n\n${isAlive("lena") ? `Lena, from behind you: "${state.flags.lena_authority === true ? "You gave me the living. I intend to keep them." : state.flags.lena_authority === false ? "We are also still alive. I assume that needs your approval too." : "We are also still alive."} Do not forget which side of the glass you are on."` : ""}\n\nThe order is not a virtue test. It is a declaration of which reserve takes the first loss.`;
+    },
     get choices() {
       const mandates = [
         { text: "Living priority — divert vault power to habitation now. Cohesion rises; embryo viability takes the first loss.", next: "status", effects: { cohesion: 4, embryos: -5 }, flag: { vault_priority: "living" }, lean: { living: 6 }, affinity: { lena: 8, tomas: 10, elias: -6 }, trust: { lena: 10, tomas: 12, elias: -8, jiro: -4 }, reply: [{ who: "mira", text: `Mira logs the reallocation without looking up. "Vault draw down twelve percent. Viability takes the loss first. I will post the number daily, so nobody has to ask."` }, { who: "lena", text: `Behind you, Lena lets out a breath she has been holding since the hatch opened.` }] },
@@ -82,6 +86,7 @@ He studies you.
   },
   status: {
     get text() {
+      if (toldAgain()) return TOLD_AGAIN.status(); // SUN-SECOND-TELLING-01
       const n = visibleLivingCrewCount();
       // SUN-RUN-TERMS-01: the report is the run's own, and the promise is made here.
       const terms = runTerms();

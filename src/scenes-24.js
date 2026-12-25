@@ -15,6 +15,7 @@ act3_lethal_mira_board: {
   },
   get text() {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_mira_board(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
     const seam = state.promises.mira === "kept" ? `"Ours" includes the next fault.\n\n`

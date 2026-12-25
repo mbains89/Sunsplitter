@@ -22,6 +22,7 @@ act3_lethal_elias_order: {
   },
   get text() {
     if (!isAlive("elias")) return `Security is a set of permissions with no living holder.`;
+    if (toldAgain()) return TOLD_AGAIN.act3_lethal_elias_order(); // SUN-SECOND-TELLING-01
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
     let t = (state.promises.elias === "kept" || state.promises.elias === "broken")

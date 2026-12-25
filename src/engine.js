@@ -523,12 +523,15 @@ function beginFreshCampaign(opts) {
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
+  // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
+  const telling = nextTelling(lastRunFlag(slot, "telling", v => v === "a" || v === "b"), !!lastRunFlag(slot, "priority", v => typeof v === "string"));
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   resetRunState();
   for (const [place, was] of lastTroubles) if (was) state.flags[`${place}_was`] = was;
   if (lastSecret) state.flags.secret_was = lastSecret;
   if (lastMarks) state.flags.course_was = lastMarks;
   drawEventOrder(); // SUN-EVENT-ORDER-01 (L-067)
+  state.flags.telling = telling;
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
   // SUN-BLOCKED-STORAGE-01 (O-7(A)): when the browser keeps nothing, the run starts anyway, unsaved,

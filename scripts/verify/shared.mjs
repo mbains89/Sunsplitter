@@ -22,6 +22,7 @@ export const EXPECTED_SCRIPTS = [
   "src/ending-card.js",
   "src/run-log.js",
   "src/private-hours.js",
+  "src/second-telling.js",
   "src/hitl-unshadow.js",
   "src/audio.js",
   "src/review-build-stamp.js"

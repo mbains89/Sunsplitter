@@ -281,6 +281,7 @@ registerScenes({
   vess_signal: {
     image: "images/transmission.jpg",
     text: () => {
+      if (toldAgain()) return TOLD_AGAIN.vess_signal(); // SUN-SECOND-TELLING-01
       let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
       if (isAlive("mira")) {
         t += `Mira's filters finally pull a clean string.`;
