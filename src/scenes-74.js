@@ -105,7 +105,7 @@ For a while there is only the sound of the fans. Then people start to come up to
             : [`It's a small enough thing to be asked. You can see people pick it up and find that they can carry it.`] },
         { text: `"I want to go home. I don't have a better reason."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "home" },
           reply: isAlive("tomas") ? [`Somebody at the back sits down on the deck and puts a sleeve across their face.`, { who: "tomas", text: `"There isn't a better one," says Tomas.` }]
-            : [`Nobody has used the word aboard since the breach. Somebody at the back sits down on the deck and puts a sleeve across their face.`] },
+            : [`Somebody at the back sits down on the deck and puts a sleeve across their face.`] },
         { text: `"I don't know what's there. I won't guess, and I won't let you think I'm not guessing."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "unknown" },
           reply: isAlive("jiro") ? [{ who: "jiro", text: `"Insufficient data," says Jiro. It is the kindest that you have ever heard him sound. "Thank you, Commander. I was going to have to say it if you didn't."` }]
             : [`It isn't what they came up here for. All the same, nobody goes back down until you do.`] }
