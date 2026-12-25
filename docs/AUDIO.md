@@ -17,25 +17,40 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 | vault | The embryo vault | A slow compressor, a hiss, a cold chord |
 | engine | Drive, Deck 4, breaches | A turning pulse, pressure letting go |
 | berths | Quarters, the card table | Small rooms, the ship through a wall |
-| outside | Tether, hull, landing, and every screen outside a run | Suit and hull, no air |
+| outside | Tether, hull, landing, and every screen outside a run | The hull from outside, no air |
+| suit | Out on a line, at a valve, in a cabin with no air | Your own breath, a small fan, the hull through your gloves |
+| derelict | Dawnbreak, the barge, the hospital lighter, the customs post | No idle under the floor. Frost ticking, a hollow draft, something loose |
+| adrift | The hour without weight, and any hour with the drive shut down | The hum is gone. Soft bumps, small things turning over |
+| relay | Radio scenes and voices from outside | Hiss, a carrier that comes and goes, fragments that spell nothing |
 
-Seven emergency scenes add a far-off two-note alarm, which stops insisting after half a minute.
+Nine emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
 
 ## Music
 
-Three cues share one figure (A, D, E).
+The cues share one figure (A, D, E).
 
 | Cue | When |
 |---|---|
 | theme | Title, intro, every ending, What Remains, gallery, memory board |
-| close | Private hours, while the partner is alive and aboard |
+| close | Private hours, while the partner is alive and aboard. Tempo, pitch and lead instrument depend on who it is |
+| company | The crew in one room with nothing on fire, while at least three of them are left. Through a small speaker in `warmth_music` |
+| far | Stopped beside something that is not the ship, or looking a very long way |
+| strain | An order is wanted and every answer costs somebody. On the asking, never on the result |
 | loss | Once, after a scene in which someone dies, when its last paragraph is on screen |
+
+A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
+
+## Named sounds
+
+`SOUND_TOUCHES` pairs a few words of story text with one short sound: a knock, a radio clicking on, the drive winding down. The sound waits until those words are on the screen and there has been time to read as far as them. It plays once, not on a resume, and one at a time. Words that a run does not print make no sound, and the words may be in a reply.
+
+If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them.
 
 ## Rules
 
 - Every ending gets the same music. Sound never grades a run.
-- No sound tells the player something before the text does: the loss cue waits for the last paragraph.
-- The dead are not scored as present: an empty room gets its bed and no music.
+- No sound tells the player something before the text does: the loss cue waits for the last paragraph, a named sound waits for its words, and the strain cue does not depend on who will live.
+- The dead are not scored as present: an empty room gets its bed and no music, and two survivors do not get the company tune.
 - Nothing about sound enters run state, a save or an export. It has its own random numbers, so seeded runs do not move.
 
 ## The setting

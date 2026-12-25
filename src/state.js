@@ -54,7 +54,10 @@ const VERSION = "0.36";
 const EVENT_GROUPS = {
   // Before the lower ring fails: the power bus, the private stores, the coolant, the Deck 4 seal.
   act1: { left: "act1_left", now: "act1_now", exit: "time_pass",
-    entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food" } },
+    entries: { power: "power_crisis", stores: "private_stores", coolant: "coolant_trade", seal: "seal_or_food",
+      // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
+      mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum" },
+    always: ["seal"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -65,7 +68,8 @@ const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 // Every order any part of a group can be left in, for the import check.
 const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
 function eventOrders(group) {
-  return ["none", ...orderedPicks(Object.keys(EVENT_GROUPS[group].entries))];
+  const { entries, draw } = EVENT_GROUPS[group];
+  return ["none", ...orderedPicks(Object.keys(entries), draw)];
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
@@ -82,8 +86,16 @@ function drawnOrder(keys) {
   }
   return keys.join("-");
 }
+// SUN-EARLY-EVENTS-01: which events of a group this run has. act1_was holds last run's, which are passed over.
+function eventsDrawn(group) {
+  const keys = Object.keys(group.entries);
+  if (!group.draw) return keys;
+  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !was.includes(key));
+  return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
+}
 function drawEventOrder() {
-  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(Object.keys(group.entries));
+  for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(eventsDrawn(group));
+  if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
@@ -136,6 +148,10 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
+//   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
+//   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
+//   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
+//   time_pass and the endings.
 // L-066, Elias spends the file in src/scenes-71.js: file ("yielded" | "held" | "outvoted"; also the one-shot gate on
 //   faction_split), file_call ("stood" | "corridor"; how the count was asked), file_days ("work" | "table" | "watch"),
 //   file_end ("post" | "keys" | "back" | "shared" | "wall"). Read by faction_split, reckon_summary and the ending footer.

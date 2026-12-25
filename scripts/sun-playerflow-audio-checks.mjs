@@ -1,16 +1,18 @@
 // SUN-AUDIO-01 (L-063) — ambient beds, music cues and the Sound setting.
 //
 //   A. The scene tables: every live scene has exactly one bed, no table names a retired scene, a private
-//      hour with its partner dead gets no music, and every ending screen sounds the same.
+//      hour with its partner gone gets no music, a room with nobody left in it gets no company tune, no
+//      scene is in two music tables, and every ending screen sounds the same. Every named sound's words
+//      are still in the story, so an edited line cannot leave its sound behind.
 //   B. The setting: on > low > off, remembered, holds for the session when storage is blocked, and never
 //      in run state, a save or an export. With no Web Audio nothing is wrapped.
 //   C. Chromium: silent until the first tap; beds follow the scene; a death is scored once its last
-//      paragraph is up and never on a resume; off and a hidden tab stop the audio clock; off after a
+//      paragraph is up and never on a resume; a named sound waits for its words; off and a hidden tab stop the audio clock; off after a
 //      reload creates no audio at all; fast scene changes do not pile up.
-//   D. Chromium: every bed and cue is rendered and measured: audible, on a phone speaker too, and never
+//   D. Chromium: every bed, cue and named sound is rendered and measured: audible, on a phone speaker too, and never
 //      near clipping, with the beds under the music.
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, extname, normalize, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,13 +20,15 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_sound_v1";
-const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside"];
+const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay"];
+const PARTNERS = ["lena", "mira", "amara", "amara_tomas", "sela", "vess"];
 
 function tableChecks(errors, summary) {
   const game = loadGame(ROOT);
   const tables = JSON.parse(game.evaluate(`JSON.stringify({
     beds: Object.fromEntries(Object.entries(SOUND_SCENE_BEDS).map(([bed, ids]) => [bed, ids.trim().split(/\\s+/)])),
-    alarm: [...SOUND_ALARM_SCENES], close: [...SOUND_CLOSE_SCENES], synth: shipSound.beds })`));
+    alarm: [...SOUND_ALARM_SCENES], close: [...SOUND_CLOSE_SCENES], company: [...SOUND_COMPANY_SCENES],
+    far: [...SOUND_FAR_SCENES], strain: [...SOUND_STRAIN_SCENES], touches: SOUND_TOUCHES, private: Object.keys(PRIVATE_HOURS) })`));
   if (Object.keys(tables.beds).join() !== BEDS.join()) errors.push(`A: the beds are ${Object.keys(tables.beds).join()}; expected ${BEDS.join()}`);
   const live = new Set(game.sceneIds);
   const seen = new Map();
@@ -34,7 +38,12 @@ function tableChecks(errors, summary) {
     if (!live.has(id)) errors.push(`A: ${bed} names ${id}, which is not a live scene`);
   }
   for (const id of live) if (!seen.has(id)) errors.push(`A: ${id} has no bed; add it to SOUND_SCENE_BEDS in src/audio.js`);
-  for (const id of [...tables.alarm, ...tables.close]) if (!live.has(id)) errors.push(`A: a cue table names ${id}, which is not a live scene`);
+  const music = [...tables.close, ...tables.company, ...tables.far, ...tables.strain];
+  for (const id of new Set(music.filter((id, i) => music.indexOf(id) !== i))) errors.push(`A: ${id} is in two music tables`);
+  for (const id of tables.close) if (!tables.private.includes(id)) errors.push(`A: ${id} has the close cue but no row in PRIVATE_HOURS (src/private-hours.js)`);
+  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^scenes-\d+\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
+  for (const [words, touch] of tables.touches) if (!story.includes(words)) errors.push(`A: no scene says "${words}" any more; fix or drop its ${touch} sound in SOUND_TOUCHES (src/audio.js)`);
+  for (const id of [...tables.alarm, ...music]) if (!live.has(id)) errors.push(`A: a cue table names ${id}, which is not a live scene`);
 
   // Each partner's private hours lose their music when that partner is dead, and only then.
   const wrong = JSON.parse(game.evaluate(`(() => {
@@ -50,12 +59,34 @@ function tableChecks(errors, summary) {
         state.dead = [];
       }
     }
+    // Hours that keep their partner in state: nobody chosen, then somebody who has died since.
+    const kept = { landfall_night_hour: "landfall_night", circle_evening_hour: "circle_evening", cards_private: "cards_private",
+      outside_cycle: "outside_with", turn_watch_hour: "turn_watch", suite_night: "suite_with", drift_private: "drift_place" };
+    for (const [id, flag] of Object.entries(kept)) {
+      if (soundPlanForScreen("game", id).music) out.push(id + " with nobody chosen");
+      state.flags[flag] = "lena"; state.romance.lena = true;
+      const plan = soundPlanForScreen("game", id);
+      if (plan.music !== "close" || plan.tint !== "lena") out.push(id + " lost its music with Lena there");
+      state.dead = ["lena"];
+      if (soundPlanForScreen("game", id).music) out.push(id + " with Lena dead");
+      state.dead = []; delete state.flags[flag];
+    }
+    if (soundPlanForScreen("game", "cards_table").music !== "company") out.push("no company tune at a full table");
+    state.dead = ["lena", "elias", "mira", "tomas", "amara", "jiro"];
+    if (soundPlanForScreen("game", "cards_table").music) out.push("the company tune with two people left");
+    state.dead = [];
+    state.integrity = 30;
+    if (!soundPlanForScreen("game", "status").worn || soundPlanForScreen("game", "barge_aisle").worn) out.push("a spent hull must be heard aboard this ship and on no other");
+    state.integrity = 31;
+    if (soundPlanForScreen("game", "status").worn) out.push("a hull above 30 must not rattle");
     return JSON.stringify(out);
   })()`));
-  for (const line of wrong) errors.push(`A: music over an empty room: ${line}`);
+  for (const line of wrong) errors.push(`A: music that does not fit the room: ${line}`);
+  const knocks = JSON.parse(game.evaluate(`JSON.stringify(KNOCK_COUNT.map(said => soundKnocks("again. It knocks " + said + ". That's one")))`));
+  if (knocks.some((n, i) => n !== i)) errors.push(`A: the counted knocks do not match the page: ${knocks.join()}`);
   const plans = JSON.parse(game.evaluate(`JSON.stringify(["title", "tone", "cinematic", "ending", "what-remains", "gallery", "memory"].map(s => JSON.stringify(soundPlanForScreen(s, "wake"))))`));
   if (new Set(plans).size !== 1) errors.push("A: every screen outside the run, endings included, must sound the same");
-  summary.push(`A: ${live.size} live scenes, one bed each (${BEDS.map(b => `${b} ${(tables.beds[b] || []).length}`).join(", ")}); ${tables.close.length} private-hour scenes, none scored once the partner is dead`);
+  summary.push(`A: ${live.size} live scenes, one bed each (${BEDS.map(b => `${b} ${(tables.beds[b] || []).length}`).join(", ")}); ${tables.close.length} private-hour scenes, none scored once the partner is gone; ${tables.company.length} company, ${tables.far.length} far and ${tables.strain.length} strain scenes; ${tables.touches.length} named sounds, every one still in the story`);
 }
 
 function settingChecks(errors, summary) {
@@ -138,6 +169,32 @@ async function playChecks(browser, base, errors, summary) {
   await scene("pursuit_lena", `state.dead = ["lena"]`);
   await until("no close cue once she is dead", r => !r.music);
 
+  // The music follows who is there; the hull is heard once it is nearly spent.
+  await scene("pursuit_lena", `state.dead = []`);
+  await until("Lena's hour plays as hers", r => r.music === "close" && r.tint === "lena");
+  await scene("pursuit_mira");
+  await until("Mira's hour plays as hers", r => r.music === "close" && r.tint === "mira");
+  await scene("breath_hub", `state.integrity = 20`);
+  await until("an order nobody wants to give plays the strain cue over a spent hull", r => r.music === "strain" && r.worn);
+  await scene("lighter_ward");
+  await until("another ship has its own bed, and none of this hull's rattle", r => r.bed === "derelict" && !r.worn && !r.music);
+
+  // A named sound waits for its words, and is not owed again on a resume.
+  await scene("file_back", `state.integrity = 62; state.flags.file = "outvoted"; setTextPace("full")`);
+  await until("the knock at the door is heard once it is written", r => r.touch);
+  await scene("file_back", "", "{ skipOnEnter: true, resume: true }");
+  await page.waitForTimeout(1500);
+  const again = await report();
+  if (again.touch || again.touches.length) errors.push(`C: a resume replayed a named sound: ${JSON.stringify(again)}`);
+  await scene("landfall_threshold", `setTextPace("paced")`);
+  const folded = await page.evaluate(() => !!document.querySelector("#story .reveal-hidden"));
+  await page.waitForTimeout(1300);
+  const early = await report();
+  if (!folded) errors.push("C: landfall_threshold no longer arrives a paragraph at a time; use another scene here");
+  if (early.touch || early.touches.length) errors.push(`C: the drive wound down before the page said so: ${JSON.stringify(early)}`);
+  await page.evaluate(() => finishSceneReveal("setting"));
+  await until("the drive winds down once the page has said so", r => r.touch || r.touches.includes("winddown"));
+
   // A death inside a paced scene waits for the last paragraph.
   await scene("rourke_end", `state.dead = []`);
   const paced = await page.evaluate(() => !!sceneReveal);
@@ -178,16 +235,22 @@ async function playChecks(browser, base, errors, summary) {
   if ((await page.textContent("#btn-sound")) !== "Sound: off") errors.push("C: the title does not show the remembered setting");
   for (const failure of failures) errors.push(`C: page error: ${failure}`);
   await context.close();
-  summary.push("C: silent until the first tap; beds, alarm and close cue follow the scene; the loss cue waits for the last paragraph and never replays; off and a hidden tab stop the clock; off is remembered");
+  summary.push("C: silent until the first tap; beds, alarm and music follow the scene and who is in it; a named sound waits for its words; the loss cue waits for the last paragraph and never replays; off and a hidden tab stop the clock; off is remembered");
 }
 
 // RMS in dBFS of the whole signal and of what a phone speaker can carry (above about 250 Hz).
 async function levelChecks(browser, base, errors, summary) {
-  const page = await browser.newPage();
-  await page.goto(base);
-  const plans = [...BEDS.map(bed => [bed, { bed }, 12]), ["theme", { bed: "", music: "theme" }, 20], ["close", { bed: "", music: "close" }, 20], ["loss", { bed: "" }, 16]];
+  const first = await browser.newPage();
+  await first.goto(base);
+  const touches = await first.evaluate(() => shipSound.touches);
+  const plans = [...BEDS.map(bed => [bed, { bed }, 12]), ["worn", { bed: "corridor", worn: true }, 12],
+    ...["theme", "company", "far", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20],
+    ...PARTNERS.map(tint => [`close ${tint}`, { bed: "", music: "close", tint }, 20]), ["loss", { bed: "" }, 16], ...touches.map(touch => [`(${touch})`, { bed: "", touch }, 8])];
   const lines = [];
-  for (const [name, plan, seconds] of plans) {
+  await Promise.all([0, 1, 2].map(async lane => {
+   const page = lane ? await browser.newPage() : first;
+   if (lane) await page.goto(base);
+   for (const [name, plan, seconds] of plans.filter((_, i) => i % 3 === lane)) {
     const m = await page.evaluate(async ([name, plan, seconds]) => {
       const rate = 32000, ctx = new OfflineAudioContext(2, rate * seconds, rate);
       const phone = ctx.createBiquadFilter();
@@ -202,19 +265,25 @@ async function levelChecks(browser, base, errors, summary) {
       mixer.setLevel(1, 0.05);
       mixer.play(plan);
       if (name === "loss") mixer.playLoss();
+      if (plan.touch) { mixer.setLevel(1, 0.001); mixer.playTouch(plan.touch); }
       mixer.pump(seconds);
       const out = await ctx.startRendering();
       const rms = (ch, from) => { const d = out.getChannelData(ch); let sum = 0, peak = 0; for (let i = from; i < d.length; i++) { sum += d[i] * d[i]; peak = Math.max(peak, Math.abs(d[i])); } return { db: 10 * Math.log10(sum / (d.length - from) + 1e-12), peak }; };
-      return { full: rms(0, rate * 3), phone: rms(1, rate * 3) };
+      const from = plan.touch ? 0 : rate * 3; // a bed or a cue is measured once it has faded in
+      return { full: rms(0, from), phone: rms(1, from) };
     }, [name, plan, seconds]);
     lines.push([name, m]);
-    const bed = BEDS.includes(name);
+    const bed = BEDS.includes(name) || name === "worn";
     if (!Number.isFinite(m.full.db)) errors.push(`D: ${name} rendered something that is not sound`);
     if (m.full.peak > 0.6) errors.push(`D: ${name} peaks at ${m.full.peak.toFixed(2)}; keep it under 0.6`);
-    if (m.phone.db < (bed ? -46 : -42)) errors.push(`D: ${name} is ${m.phone.db.toFixed(1)} dB above 250 Hz; a phone speaker would lose it`);
+    // A named sound is short, so it is judged by its loudest moment and not by the silence after it.
+    if (plan.touch) { if (m.phone.peak < 0.03) errors.push(`D: ${name} peaks at ${m.phone.peak.toFixed(3)} above 250 Hz; a phone speaker would lose it`); }
+    else if (m.phone.db < (bed ? -46 : -42)) errors.push(`D: ${name} is ${m.phone.db.toFixed(1)} dB above 250 Hz; a phone speaker would lose it`);
     if (bed && m.full.db > -24) errors.push(`D: the ${name} bed is ${m.full.db.toFixed(1)} dB; beds stay under -24 so they sit under reading`);
-  }
-  await page.close();
+   }
+   await page.close();
+  }));
+  lines.sort((a, b) => plans.findIndex(p => p[0] === a[0]) - plans.findIndex(p => p[0] === b[0]));
   summary.push(`D: rendered levels, dB (all / above 250 Hz): ${lines.map(([n, m]) => `${n} ${m.full.db.toFixed(0)}/${m.phone.db.toFixed(0)}`).join(", ")}`);
 }
 
