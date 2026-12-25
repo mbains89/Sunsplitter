@@ -167,7 +167,8 @@ export function shipMemoryIsolationStaticChecks(root = ROOT) {
     if (body && /shipRemembers|wakeRemembersArmed/.test(body)) errors.push(`${name} (${owner}) places a ship-remembers line`);
   }
   for (const hook of ENGINE_LINE_HOOKS) {
-    const calls = [...engineCode.matchAll(new RegExp(`\\b${hook}\\s*\\(`, "g"))].length;
+    // One place prints the line. `!!hook()` only asks whether there is one (runKnown, src/engine-dialogs.js) and prints nothing.
+    const calls = [...engineCode.matchAll(new RegExp(`(?<!!!)\\b${hook}\\s*\\(`, "g"))].length;
     const guards = [...engineCode.matchAll(new RegExp(`typeof\\s+${hook}\\s*===\\s*"function"\\s*\\?\\s*${hook}\\s*\\(`, "g"))].length;
     if (calls !== 1) errors.push(`engine calls ${hook} ${calls} times, expected once`);
     else if (guards !== 1) errors.push(`engine calls ${hook} without the typeof guard`);
