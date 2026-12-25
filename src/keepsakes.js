@@ -14,7 +14,7 @@ const KEEPSAKES = [
   ["screws", f => f.course_done === "broken", "Two screws from a door that wouldn't open."],
   ["fuse", f => f.birthday === "cake", "A birthday candle. It's really a fuse."],
   ["pipe", f => f.hum === "kept", "A length of pipe that plays one note."],
-  // SUN-SMALL-GAMES-01, src/scenes-91.js to 93
+  // SUN-SMALL-GAMES-01, src/scenes-91.js to 94
   ["tag", f => f.locker_end === "straight" || f.locker_end === "red", "A steel locker tag, number 16."],
   ["letter", f => f.locker_end === "supper", "A letter that starts COMMANDER and ends SORRY."],
   ["bottle", f => f.locker_end === "poured", "An empty bottle. The skull on the label is smiling."],
@@ -25,6 +25,8 @@ const KEEPSAKES = [
   ["brush", f => f.duct === "free" || f.duct === "job", "A worn-out little brush."],
   ["switch", f => f.duct === "parts", "A switch, with a label that says THANK YOU."],
   ["saucer", f => f.duct === "stuck", "A very clean saucer."],
+  ["pawn", f => ["finished", "galley", "helped"].includes(f.chess), "A black pawn, worn smooth."],
+  ["king", f => f.chess === "quiet" || f.chess === "resigned", "A white king with a magnet in him. He won't lie down."],
   // L-066, the new branches
   ["leaf", f => !!f.tug_tree, "A leaf from a lemon tree. It still smells."],
   ["complaint", f => f.dawn_box === "kept", "A complaint about the soup, with an answer."],
