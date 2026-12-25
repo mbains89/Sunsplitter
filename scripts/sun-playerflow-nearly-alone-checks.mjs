@@ -1,0 +1,42 @@
+// SUN-STORY-BIBLE-01 — a run can lose everybody but one, or everybody. Drives the real scripts through simulate.loadGame.
+// Checks that, with one person left and with nobody left:
+//   1. the late scenes that used to have a crowd in them no longer do, in either telling;
+//   2. each of them still has an order that can be given, and the orders keep the flags that the endings read;
+//   3. with three people left, the crowd is back.
+import assert from "node:assert/strict";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadGame } from "./simulate.mjs";
+
+const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  const ids = ["faction_split", "reckon_suppress", "reckon_memory", "reckon_truth", "sun_payoff", "breath_trunks"];
+  const value = v => typeof v === "function" ? v() : v;
+  const read = (id, left, telling, before) => {
+    resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
+    for (const who of ["rourke", ...WHO.filter(who => !left.includes(who))]) kill(who, "test");
+    state.flags.telling = telling; state.flags.crisis = "vent"; if (before) state.flags.before = before;
+    state.crisisPath = "breath"; state.flags.junctionChoice = "none"; state.supplies = 30; state.cohesion = 30;
+    const s = scenes[id];
+    return { id, left, text: beforeText(id, value(s.text)), choices: value(s.choices).map(c => ({
+      text: value(c.text), next: c.next, reckon: (c.flag || {}).reckon, open: meetsRequirements(c.requires) && canAffordEffects(c.effects),
+      reply: [].concat(value(c.reply) || []).filter(line => typeof line === "string").join(" ") })) };
+  };
+  const rows = [];
+  for (const left of [[], ...WHO.map(who => [who])]) for (const id of ids) for (const telling of ["a", "b"]) rows.push(read(id, left, telling));
+  for (const before of ["bench", "yard", "boat", "coat"]) rows.push(read("faction_split", ["vess"], "a", before));
+  return { rows, crowd: ids.map(id => read(id, ["lena", "mira", "jiro"], "a")) };
+})())`));
+
+const CROWD = /two kettles|everybody|each table|both of the kettles|They go in|survivors|You tell them|other people standing|Nobody has gone back|a few people|two people a whole shift|People say/i;
+for (const { id, left, text, choices } of out.rows) {
+  const at = `${id}, ${left[0] || "nobody"} left`, all = [text, ...choices.flatMap(c => [c.text, c.reply])].join("\n");
+  assert.ok(!/undefined|null|\[object/.test(all), `${at}: ${all}`);
+  assert.doesNotMatch(all, CROWD, `${at}: there is still a crowd in it`);
+  assert.ok(choices.some(c => c.open && c.next), `${at}: no order can be given`);
+  if (id === "faction_split") assert.deepEqual(choices.map(c => c.reckon), ["suppress", "memory", "truth"], at);
+}
+for (const { id, text, choices } of out.crowd) assert.match([text, ...choices.flatMap(c => [c.text, c.reply])].join("\n"), CROWD, `${id}: three people are left, and the scene reads as if they were not`);
+
+console.log(`Nearly-alone checks passed (${out.rows.length} screens).`);

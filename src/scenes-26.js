@@ -40,6 +40,11 @@ registerScenes({
   },
   reckon_suppress: {
     get text() {
+      if (nearlyAlone()) { // SUN-STORY-BIBLE-01
+        const name = lastOneName();
+        return name ? `You don't talk about it, and neither does ${name}. It's an easy order to keep, with two of you. You say "before," and "since," and you don't say what.\n\nThere's a place at the table that ${name} always walks round. You've started doing it as well.\n\nThe order holds. You can hear it holding.`
+          : `You don't talk about it. There's nobody to talk about it to. You keep the order anyway, and once or twice you catch yourself about to break it.\n\nThe order holds. You can hear it holding.`;
+      }
       let t = `You give the order at supper: nobody is to discuss the crisis. Then there's the rest of supper to get through.\n\n`;
       if (isAlive("elias")) {
         t += `Elias enforces it. He only has to clear his throat.\n\n`;
@@ -64,6 +69,11 @@ registerScenes({
   },
   reckon_memory: {
     get text() {
+      if (nearlyAlone()) { // SUN-STORY-BIBLE-01
+        const name = lastOneName(), list = whatRemainsJoinNames((state.dead || []).slice());
+        return name ? `You and ${name} decide how they're remembered. You take turns to read a name, ${list}, and after each one somebody says something. Some of the things are very small. ${name} writes them all down.\n\nThen the page goes up on the wall, where the whole ship passes it. The whole ship is the two of you.`
+          : `You read the names, ${list}, and after each one you say something. Some of the things are very small. You write them all down.\n\nThen you put the page up on the wall, where the whole ship passes it. That's you.`;
+      }
       if (state.flags.crisis === "vent") {
         let t = `You give the remaining survivors the right to decide how the dead are remembered.\n\nThey keep Sela's last circle on the bulkhead. They keep Amara's key on a shelf in the common area.`;
         // SUN-DEATH-REACTIONS-01: every crew death, in order of death. Tomas knows the ones before his
@@ -88,10 +98,10 @@ registerScenes({
           ? ` Tomas speaks the names of the dead once — ${whatRemainsJoinNames(named)} — and then does not speak them again.`
           : ` The names of the dead are read off the manifest once — ${whatRemainsJoinNames(named)} — and then not again.`;
       }
-      return `You give the survivors the right to decide how the near-loss${dead ? " and the dead are" : " is"} remembered.\n\nThey do not make a ceremony. They simply refuse to pretend it did not happen.${dead} Sela's yellow circle stays where it is — a quiet adult mark no one has asked to take down.\n\nThe ship continues.`;
+      return `You give the survivors the right to decide how the near-loss${dead ? " and the dead are" : " is"} remembered.\n\nThey do not make a ceremony. They simply refuse to pretend it did not happen.${dead} Sela's yellow circle stays where it is — a quiet adult mark that nobody has asked to take down yet.\n\nThe ship continues.`;
     },
     choices: [
-      { text: "Let the memory stand.", next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`] },
+      { text: "Let the memory stand.", next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },
       { text: "Close it. The mission still needs a decision.", next: "sun_payoff", reply: [`You close it with one sentence and the next duty roster. Nothing is taken down, and nobody adds to it while you are watching.`] }
     ]
   },
@@ -102,11 +112,19 @@ registerScenes({
       const destination = state.flags.course_briefed || state.flags.position_certain
         ? `There may be water under the ice on that planet, and there may be nothing. There's one pass at it, from day 181 to day 184, and the ship has to be in one piece by then.`
         : `There may be water under the ice on that planet, and there may be nothing. It's fourteen months away, and the ship has to last that long in one piece.`;
+      if (nearlyAlone()) { // SUN-STORY-BIBLE-01
+        const name = lastOneName();
+        return name ? `You tell ${name} what you've been carrying about by yourself.\n\n${destination}\n\nThere isn't any shouting. You had got ready for shouting. So you ask what ${name} wants to do with the time.\n\nIt's a while before you get an answer. It has a hot supper in it, and a window, and somebody else to talk to. You write it all down. It doesn't add up to a course.`
+          : `You say it out loud, in the galley, to the chairs.\n\n${destination}\n\nNobody shouts. So you ask yourself what you want to do with the time, and you wait, politely, for as long as you would have waited for anybody else.\n\nYou write it down. It doesn't add up to a course.`;
+      }
       return `You tell them what you've been carrying about by yourself.\n\n${destination}\n\nNobody shouts. You had got ready for shouting. So you ask them what they want to do with the time.\n\nSomebody wants the planet, water or no water. Somebody wants the heating on and a proper supper, and says it very quickly, in case it isn't allowed. Somebody wants to send one more message, and when you ask who to, there's a shrug.\n\nYou write it all down. It doesn't add up to a course.`;
     },
-    choices: [
+    get choices() { return nearlyAlone() ? [
+      { text: "That's enough. Close it there.", next: "sun_payoff", reply: [`You close it there. There was more. It can wait for another evening.`] },
+      { text: "Write down what you still want, too.", next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`It's small and specific, and it has nothing to do with the planet. You write it down as carefully as an order.`] }
+    ] : [
       { text: "You have heard enough. Close it there.", next: "sun_payoff", reply: [`You close it there. Not everyone was finished. You watch them fold the rest away for later, and you let them.`] },
       { text: "Ask one more person what they still want.", next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`You ask one more. The answer is small and specific and has nothing to do with the planet, and you write it down as carefully as an order.`] }
-    ]
+    ]; }
   },
 });

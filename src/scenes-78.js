@@ -147,7 +147,7 @@ It has kept a list. The ring refused every correction that came in from the blis
 ${mira ? `"They were right," Mira says. "I've checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she'll come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
       return `At the top of the sixth hour, the ring moves. Four, a pause, four.
 
-It hasn't done that since the fifth day after you left him there. All along the row people sit up in their bunks. By the time you have your boots on, there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it.
+It hasn't done that since the fifth day after you left him there. ${nearlyAlone() ? `You sit up in your bunk.` : `All along the row people sit up in their bunks.`} By the time you have your boots on, ${nearlyAlone() ? `it's over, and you stand in the corridor, not saying it` : `there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it`}.
 
 It isn't him.
 
@@ -160,7 +160,7 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
         { text: "Unlock the ring. Play them back, on the hour, from the first one.", next: "later_back", effects: { integrity: 5 }, flag: { left_heading: "played" }, trust: { mira: 5, tomas: 5, sela: 3 },
           reply: `Four, a pause, four. It goes on for four days. Nobody was told when it would start, and nobody asks what it is. On the last one, everyone who can be is standing in the corridor. It is inside a tenth of a degree.` },
         { text: "Do our own sums. It'll cost fuel.", next: "later_back", effects: { supplies: -3, integrity: 3 }, flag: { left_heading: "own" }, trust: { elias: 3 },
-          reply: `It takes a day and a half, and three people checking each other. When it's done, you compare it with the last number on the list. You were out by a sixth of a degree. You put the difference right, and don't write down where you got it.` },
+          reply: `It takes a day and a half, and ${visibleLivingCrewCount() > 2 ? `three people checking each other` : `you do every line of it twice`}. When it's done, you compare it with the last number on the list. You were out by a sixth of a degree. You put the difference right, and don't write down where you got it.` },
         { text: "Leave it. Two degrees won't kill us this week.", next: "later_back", flag: { left_heading: "off" }, trust: { mira: -4 },
           reply: `The board says NO FAULTS. You've started to dislike the way it says it.` }
       ];

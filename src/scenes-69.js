@@ -83,7 +83,7 @@ function troubleLateLine() {
   if (f.blister_end === "wrote" && isAlive("jiro")) return `There's a comma drawn on the inside of the bridge window, where somebody has breathed on it. You know whose finger that was.`;
   if (f.blister_end === "dark") return `There are still blankets along the wall by the spine hatch, folded. Nobody has liked to put them away.`;
   if (f.collar_end === "supper" && isAlive("vess")) return `Somebody has chalked the word of the day outside the galley. It says SUPPER. It said that yesterday.`;
-  if (f.collar_end === "everyone") return `Two people pass each other at the far hatch, and stop, and say hello. They've both got a lot better at it.`;
+  if (f.collar_end === "everyone" && visibleLivingCrewCount() > 2) return `Two people pass each other at the far hatch, and stop, and say hello. They've both got a lot better at it.`;
   if (f.blister_end === "tapped") return `Somebody is practicing, a long way off, on a pipe. Four, a pause, four. They've nearly got it.`;
   return "";
 }

@@ -61,6 +61,29 @@ function factionStanding() {
   return t.trimEnd();
 }
 
+// SUN-STORY-BIBLE-01: the same supper when there is one person left to have it with, or none.
+function lastTableText() {
+  const sac = state.flags.vault_sacrifice, name = lastOneName();
+  const cold = name ? `You've both got your coats on, because the power went to the vault.` : `You've got your coat on, because the power went to the vault.`;
+  let t = name ? `There's one kettle on in the galley, and there are two cups. ${name} has put them on the same table.\n\nAll the other chairs are still out. It would take ten minutes to stack them. Neither of you has said so.\n\n`
+    : `There's one kettle in the galley, and one cup. You still look round before you sit down.\n\nAll the other chairs are out. It would take ten minutes to stack them.\n\n`;
+  if (sac === "future") t += `${cold}\n\n`;
+  else if (sac === "living") t += `It's warm in here. You took that from the vault, for the people who used to fill the room.\n\n`;
+  return t + (name ? `${name} looks at you over the top of a cup. Whatever you say next, that's the whole crew that is going to hear it.` : `Whatever you say next, nobody is going to hear it. You find that you want to get it right all the same.`);
+}
+// The three orders that never needed a crowd, at the same prices.
+function lastTableOrders() {
+  const name = lastOneName();
+  return [
+    { text: "Keep the work moving. Don't talk about the rest of it.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" },
+      reply: [name ? `You write out the rota. It has two names on it, and they take turns. All of the work gets done on time.` : `You write out the rota. It has one name on it, all the way down. The work gets done on time.`] },
+    { text: "Read out the names of the dead. Say something about each of them.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 },
+      reply: [name ? `It takes most of the evening. For some of them you both start talking at once.` : `It takes most of the evening. You say it aloud, because it seems rude not to.`] },
+    { text: name ? `Tell ${name} what you've been carrying: the planet, the odds, and what's left.` : "Say out loud what you've been carrying: the planet, the odds, and what's left.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 },
+      reply: [`You spend a shift writing it down first, so that nothing gets rounded off in the telling.`] }
+  ];
+}
+
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════
@@ -95,14 +118,14 @@ registerScenes({
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     text: `"Flagged station command. Station command had been dead an hour by the debris log. So whose order did I follow."\n\nHe sets the wheel.\n\n"Standing question."`,
-    choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
+    choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
-    choices: [ { text: "Let the private hour begin.", next: "offshift_open" } ]
+    choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   // SUN-V035-PLAYTEST-JOIN-TYPO-01: paragraph boundary only; no prose/mechanics changes.
@@ -123,6 +146,7 @@ registerScenes({
     // SUN-LAST-TABLE-01: told as one supper at two tables. It used to be a list of what the run had recorded, a line for
     // each; the same facts are here, as things that somebody says or does.
     get text() {
+      if (nearlyAlone()) return lastTableText(); // SUN-STORY-BIBLE-01
       if (toldAgain()) return TOLD_AGAIN.faction_split(); // SUN-SECOND-TELLING-04
       const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
       let t = visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
@@ -199,7 +223,7 @@ registerScenes({
       if (isAlive("elias")) t += f.file ? `Elias checks the seals at the same hours as before.\n\n` : `Elias has started to keep a list. He doesn't say what it's a list of.\n\n`;
       return t + factionStanding();
     },
-    choices: [
+    get choices() { return nearlyAlone() ? lastTableOrders() : [
       { text: "Call them together and force the fracture into the open.", next: "reckon_summary", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias takes the common-area hatch himself, an hour early. "Even this one's a crowd, Commander," he says. "Sit near the hatch."` }] },
       { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_summary", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira signs her section of the roster and adds one line under it: "Fault deferred, not cleared. Load still rising."` }] },
       // SUN-WEAK-SCENES-01: this order never said which side, and always counted as the vault's. Now it is two orders.
@@ -207,6 +231,6 @@ registerScenes({
       { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_summary", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public" }, reply: [`You say it at the evening meal: if it comes to it again, it will be the ones who can't ask. You say that it isn't up for a vote. Some of them look at you. More of them look at each other.`, { who: "amara", text: `"There it is," Amara says quietly. "Now everyone knows whose shade they're standing in."` }] },
       { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_summary", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 }, reply: [`You post it where the whole ship passes: the dead and the near-loss are the crew's to remember, in their own words, and no one will edit them.`, { who: "tomas", text: `Tomas reads the notice twice. Then, under it, he writes the first name himself.` }] },
       { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_summary", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 }, reply: [`You decide to give them all of it, and you spend a shift writing it down first, so nothing gets rounded off in the telling.`, { who: "jiro", text: `Jiro reads your draft and strikes one word: "approximately." "You have the number," he says. "Use it."` }] }
-    ]
+    ]; }
   },
 });

@@ -309,7 +309,7 @@ registerScenes({
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
         if (onlySatUp()) t += again ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.` : `\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`;
         else if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
-        else t += privateHourTaken() ? `\n\nThere is still work. There is still the fracture the private hours left in the corridor.` : `\n\nThere is still work.`;
+        else t += privateHourTaken() ? `\n\nThere is still work. People have noticed whose hatch you were behind.` : `\n\nThere is still work.`;
         if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)

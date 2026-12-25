@@ -111,7 +111,7 @@ registerScenes({
       const who = vessBunkSleeper();
       t += `\n\nWhen the watch turns, you go back along the row. The lamp over fourteen is buzzing. `;
       t += who ? `Two bunks down, ${crewFirstName(who)} is snoring. Vess is on her back with her eyes wide open.` : `Vess is on her back with her eyes wide open.`;
-      t += `\n\n"I can hear everybody breathing," she whispers. "I keep counting them. I get the same number every time."`;
+      t += `\n\n"I can hear ${nearlyAlone() ? "you" : "everybody"} breathing," she whispers. "I keep counting them. I get the same number every time."`;
       return t;
     },
     choices: [

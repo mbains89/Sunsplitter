@@ -857,7 +857,7 @@ She looks at the racks where people are meant to lie down and get better. There'
       his: `"It's the regulation color," he says. He has put the tin down a good way behind him.`,
       both: `"It's the regulation color," he says. He has put the tin down a good way behind him.`
     }[f.stripe_end] || `"It starts with a circle," he says. "Then somebody's told off for walking on the wrong side of it. I've seen that ship."`}\n\n`;
-    return t + `There are a few other people standing about who say that they were just passing. They all want to know.`;
+    return t + (nearlyAlone() ? paintAloneLine() : `There are a few other people standing about who say that they were just passing. They all want to know.`);
   },
 
   tomas_break: () => {

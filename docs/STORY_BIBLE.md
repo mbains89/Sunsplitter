@@ -84,7 +84,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 | **Brother Tomas**, grower | Hospital chaplain first, grower after. Both, never one. Alone in the annex from the breach. Ate a third of the seed stock, 31 kinds. Deals the cards. No rank, no console | — |
 | **Jiro Okada**, navigation | Alone in the blister for nineteen days. A fix every four hours by hand, and a correction against the ring every six. Reads as a man with no opinion, and has one. A library book very overdue | — |
 | **Vess**, twenty-two | Born on a ship, never on Earth. Tall, all elbows, long hair nearly white. Read Dawnbreak's dead aloud every night. Two logs, one for the ship and one for what she heard. Her mother's "Stand up straight" | — |
-| **Marcus Rourke**, docking | Dies in the first hour in every run. Couldn't keep a number in his head, and wrote them on his arm. Opened door six (§6). Tomas and Jiro differ over whether he could have been saved, until the Commander settles it | What was in locker sixteen: a bent pin, a bottle and a list, or eleven parcels for Junie |
+| **Marcus Rourke**, docking | Dies in the first hour in every run. Couldn't keep a number in his head, and wrote them on his arm. Whistled in the docking tube, and drove everyone mad. Opened door six (§6). Tomas and Jiro differ over whether he could have been saved, until the Commander settles it | What was in locker sixteen: a bent pin, a bottle and a list, or eleven parcels for Junie |
 
 **Who is aboard when.** At the start: Lena, Elias, Mira, Amara, Sela. Tomas, Jiro and Vess count as absent until they are
 brought in, and must not speak, appear, vote or be named as present. Jiro's gate names him as missing, not as dead.
@@ -204,10 +204,12 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 5. **The ration order is about food and water.** It does not touch the air.
 6. **The vault order and the late crisis are separate.** Any pair of the two can happen in a run.
 7. **Dreams, circles and machines** may be strange. No line confirms anything supernatural.
-8. **No sun.** The planet has none. Nothing rises there, and light is what they brought.
-9. **Numbers that must not drift:** 04:19:07 · Tube 3 · 214 · 341 · 140,006 · E-6103 Noor, Jakarta · nine through the hatch · nineteen
+8. **Count who is left.** A run can lose everybody but one, or everybody. Before "everybody", "they" or "somebody" in a late scene, ask
+   `nearlyAlone()` (`src/state.js`).
+9. **No sun.** The planet has none. Nothing rises there, and light is what they brought.
+10. **Numbers that must not drift:** 04:19:07 · Tube 3 · 214 · 341 · 140,006 · E-6103 Noor, Jakarta · nine through the hatch · nineteen
    days · 181 to 184 · 90 to 120 cycles · six years · change orders 4417 and 4491 · 61, 19 and 42 systems · 11 strikes and door six.
-10. **Endings cite only this run.** Nothing about what another choice would have done.
+11. **Endings cite only this run.** Nothing about what another choice would have done.
 
 ## 10. The eight endings
 
