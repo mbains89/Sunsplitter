@@ -164,6 +164,11 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
 | The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 
+**Before a first night** (drawn, `src/scenes-124.js`): four notes in the clip on your door, and an hour for one of them. Lena takes your pulse over
+two medicine cups of whiskey. Mira has a list on the back of her hand, with number three left blank. Amara gets soil on your face. Sela has a yellow
+circle under the stairs that only two can see. Then a first date, or, if she died, her note in your pocket. The hull sings one low note at ten past
+three every night, for eleven seconds, when the sun side cools. Nobody but Mira knew.
+
 **Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.

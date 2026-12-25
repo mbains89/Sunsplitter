@@ -24,7 +24,7 @@ const CLOSE_NOTHING_LOST = ["request", "half", "noise", "bearing", "phrases", "m
 // Whose story it is: the one already begun, or the partner who came back a second time, or the one who trusts you most.
 function closeWho() {
   if (state.flags.close) return state.flags.close;
-  const weight = who => (state.pursuit[who] ? 1000 : 0) + (state.trust[who] || 0);
+  const weight = who => (state.pursuit[who] ? 1000 : 0) + (state.flags.almost === who && state.flags.almost_end !== "friend" ? 200 : 0) + (state.trust[who] || 0);
   return CLOSE_PARTNERS.filter(who => state.romance[who] && isAlive(who) && !closeCold(who)).sort((a, b) => weight(b) - weight(a))[0] || null;
 }
 // The late crew story that gives up its place: one that this romance has already shut, or one that no deadly order turns on.

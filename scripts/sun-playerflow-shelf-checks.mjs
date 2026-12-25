@@ -41,7 +41,7 @@ for (let from = 1; from <= 360; from += 30) {
     for (let seed = ${from}; seed < ${from} + 30; seed++) {
       const rnd = seededRandom(seed * 7919);
       cancelCinematic(); localStorage.clear(); shipMemoryForget(); resetRunState(); document.getElementById("ending-title").textContent = "";
-      Math.random = rnd; beginFreshCampaign({ persist: false, before: seed > 240 ? BEFORE_KEYS[seed % 4] : "" }); // SUN-COMMANDER-PAST-01: the last thirty were somebody before
+      Math.random = rnd; beginFreshCampaign({ persist: false, before: seed > 240 ? BEFORE_KEYS[seed % 4] : "" }); if (seed % 2) { state.flags.lives_was = seed % 4 > 1 ? "almost-eaten-half" : "almost-noise-bearing"; state.flags.lives_draw = drawLives(); } /* half have been played before (SUN-SLOW-BURN-01) */ // SUN-COMMANDER-PAST-01: the last thirty were somebody before
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
         const buttons = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
         if (!buttons.length) break;
