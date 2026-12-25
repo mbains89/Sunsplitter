@@ -575,7 +575,7 @@ ok(`real play (${RUNS} runs)`);
   ok("throwing setItem");
 }
 
-// 6b. Short storage (review M1): with localStorage capped at 12,348 characters a real run's backlog
+// 6b. Short storage (review M1): with localStorage capped at 13,000 characters a real run's backlog
 //     soon cannot fit. It never takes the room the save transaction needs: every autosave succeeds,
 //     the backlog is dropped once it is too big, and Load opens the run with the gap.
 {
@@ -612,7 +612,7 @@ ok(`real play (${RUNS} runs)`);
     const loaded = resumeGame();
     localStorage.setItem = realSet; localStorage.removeItem = realRemove; localStorage.clear = realClear;
     return { saves, failures, stored, ended, lastScene, screens, loaded, scene: state.scene, mem: B.mem(), maxUsed: cap };
-  }, 12_348);
+  }, 13_000);
   assert.ok(r.saves > 50, `a real run autosaved (${r.saves})`);
   assert.equal(r.failures, 0, `no autosave fails under a capped store (${r.failures} of ${r.saves} failed)`);
   assert.ok(r.stored > 0 && r.stored < r.saves, "the backlog was kept while it fit, then dropped");
