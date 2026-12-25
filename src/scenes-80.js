@@ -65,6 +65,8 @@ function livesCupLine() {
   const lost = livesLost(true).map(who => crew[who].first);
   if (!lost.length) return "";
   const many = ["Three", "Four", "Five", "Six", "Seven", "Eight"][lost.length - 3];
+  if (toldThird()) return lost.length === 1 ? `They've set out one cup too many. It's ${lost[0]}'s. Whoever did it has gone red, and nobody says a word.\n\n`
+    : `They've set out ${lost.length === 2 ? `two cups too many, ${lost[0]}'s and ${lost[1]}'s` : `${many.toLowerCase()} cups too many`}. Whoever did it has gone red, and nobody says a word.\n\n`;
   if (toldAgain()) return lost.length === 1 ? `There's a cup on the rack that nobody takes down. It's ${lost[0]}'s. Somebody has washed it.\n\n`
     : `There are cups on the rack that nobody takes down. ${lost.length === 2 ? `One was ${lost[0]}'s, and one was ${lost[1]}'s.` : `${many} of them.`} Somebody has washed them.\n\n`;
   return lost.length === 1 ? `${lost[0]}'s cup is on its hook. Everybody reaches round it.\n\n`
@@ -75,6 +77,7 @@ function livesOwnCircle() {
   const lost = livesLost().map(who => crew[who].first);
   if (!lost.length) return "";
   const names = whatRemainsJoinNames(lost), one = lost.length === 1;
+  if (toldThird()) return `\n\nBefore you ever heard the reading, you'd passed ${one ? `a circle` : `some circles`} on the other wall. "${names}," says Sela. "I did ${one ? `that one` : `those`} at the time. I did not wait for a list."`;
   return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking. "${one ? `That is` : `Those are`} ${names}," says Sela. "${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end."`
     : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry. "That is ${names}," says Sela. "Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did."`;
 }
@@ -444,7 +447,8 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
     image: "images/sela_ritual.jpg",
     onEnter: () => { if (!livesCast("names_up")) return "lives_back"; },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.names_up(); // SUN-SECOND-TELLING-02
+      const told = toldOtherwise("names_up"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
+      if (told) return told;
       const f = state.flags;
       let t = `The all-ship speaker wakes you. It is Vess, reading a list.
 

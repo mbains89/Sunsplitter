@@ -52,7 +52,7 @@ const played = run(`
         if (said.includes(now)) wrong.push(where + ": twice"); said.push(now); seen[now] = 1;
         if (!line || !html().includes(sceneTextHtml(line.text))) wrong.push(where + ": not on the screen");
         if (!(since[now] < i)) wrong.push(where + ": straight after the answer");
-        if (state.scene === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN].some(text => html().includes(text))) wrong.push(where + ": the corridor is longer for it");
+        if (state.scene === "act3_spine_next" && [...SPINE_RETURNS, ...SPINE_RETURNS_AGAIN, ...SPINE_RETURNS_THIRD].some(text => html().includes(text))) wrong.push(where + ": the corridor is longer for it");
         const kept = JSON.stringify(state.flags), before = html().replace(/<p class="choice-reply">.*?<\\/p>/g, "");
         showScene(state.scene, { resume: true, skipOnEnter: true });
         if (JSON.stringify(state.flags) !== kept) wrong.push(where + ": a resume writes");

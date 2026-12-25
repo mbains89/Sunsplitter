@@ -135,6 +135,27 @@ const SPINE_RETURNS_AGAIN = [
   `The fans drop to their night speed all together, and for a second it's as if the ship had sat down.`,
   `You've stopped counting the steps along here. Your feet haven't. They slow down by themselves at the end.`
 ];
+// SUN-THIRD-RUN-03: and on every third run.
+const SPINE_RETURNS_THIRD = [
+  `The spine again. Somebody has swept it, and they've left the broom out so that you'd know.`,
+  `There's a smell of hot dust along here. The heating must have come on somewhere that you can't see.`,
+  `A ladder has been left under the big pipe, with nobody on it. You go round it, and not under.`,
+  `The lamps along here take it in turns to be the one that buzzes.`,
+  `You pass the place where the paint changes color. They'd started from both ends, back in the yard, with different tins.`,
+  `There's a glove on the rail, palm up, as if it were waiting for its change.`,
+  `A pump starts up below you. It runs for about as long as it takes to notice it, and then it stops.`,
+  `There's a row of pencil marks beside the fifth hatch. They're people's heights, with the dates. They were all grown up, and they'd still wanted to know.`,
+  `The little window in the fourth hatch has frosted over. There's a hole rubbed in it, about as big as an eye.`,
+  `An arrow on the wall says THIS WAY. A bit farther on there's another arrow, and it says NO.`,
+  `You tread on something that squeaks. You go back and try to do it again, and you can't.`,
+  `Somebody has hung a coat over the loudest vent. The spine sounds as if it had its mouth full.`,
+  `There's a cable that has hung down here since the breach. It's been tied up out of the way, in a bow.`,
+  `You let the hatch close by itself, and wait for the click. It's a good click. You've got fond of it.`,
+  `There's a clean square on the deck where a toolbox has stood for weeks. Somebody must have needed it.`,
+  `The cold comes up through the gratings in patches. You learn where they are, the way you would in a lake.`,
+  `Somebody has chalked a hopscotch on the deck plates, as far as six. It's scuffed, so it's been tried.`,
+  `You've come past so many times today that the lamps have stopped going out behind you.`
+];
 
 function act3SpineShown(offers) {
   const room = Object.assign({}, firstRun() ? FIRST_ROOM : SPINE_ROOM);
@@ -297,6 +318,14 @@ const LATE_RETURNS_AGAIN = [
   `There's a blanket folded on the bottom step, in case anybody sits down there. People do.`,
   `Nothing is dripping. You stand there for a while and enjoy it.`
 ];
+const LATE_RETURNS_THIRD = [
+  `There's a light under one of the hatches, and it goes out as you pass. Somebody had been waiting to hear that it was only you.`,
+  `The watch log has four entries running that say NOTHING, in four different hands. They've begun to decorate them.`,
+  `There's a cup of hot water on the warm pipe, with a saucer over it, and LATE WATCH on a bit of tape.`,
+  `The spine creaks, from one end right to the other, and then it's finished, like a house.`,
+  `You find that you're walking on the outsides of your boots, so as not to ring the plates.`,
+  `You've been listening for so long that you can hear your own collar.`
+];
 
 registerScenes({
 
@@ -311,9 +340,11 @@ registerScenes({
       if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
     },
     text: () => {
-      if (!state.flags.spine_late) return `It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
-      if (!lateSpineOffers().length) return `The quiet has held for as long as it is going to.`;
-      return (toldAgain() ? LATE_RETURNS_AGAIN : LATE_RETURNS)[act3SpineSpent() % LATE_RETURNS.length];
+      if (!state.flags.spine_late) return `${inTelling(`It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`,
+        `You go the whole length of the spine with one hand out, ready for something. It's late, and nothing rings.\n\nIt's all as you left it. There are some hours here, and nobody has put their name on them.`,
+        `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
+      if (!lateSpineOffers().length) return inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
+      return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[act3SpineSpent() % LATE_RETURNS.length];
     },
     get choices() {
       return [...lateSpineOffers(), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
@@ -351,29 +382,41 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = toldAgain() ? `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.` : `Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`; // SUN-LATE-ALARMS-01
-        else if (!offersLeft && act3SpineDoors().length) t = `Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`; // SUN-ONE-EVENING-01
-        else if (!offersLeft) t = toldAgain() ? `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.` : `Every door along the spine has had its hour. What is left is the work.`;
-        else if (spent === 1) t = toldAgain() ? `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.` : `The vault light is still on. The work order under it hasn't gotten any shorter.`;
+        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
+          `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
+        else if (!offersLeft && act3SpineDoors().length) t = inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
+          `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
+        else if (!offersLeft) t = inTelling(`Every door along the spine has had its hour. What is left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
+          `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
+        else if (spent === 1) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.`,
+          `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
-        else t = (toldAgain() ? SPINE_RETURNS_AGAIN : SPINE_RETURNS)[(spent - 2) % SPINE_RETURNS.length];
+        else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spent - 2) % SPINE_RETURNS.length];
       } else {
         // SUN-HUB-REPEAT-01: the first visit follows Vess's arrival, not the vault, so the light is
         // placed down the corridor rather than behind the player.
-        const again = toldAgain();
-        t = again ? `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.` : `At the far end of the spine, the vault light stays on.`;
-        if (isAlive("tomas") && isAlive("jiro")) t += again ? ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.` : ` The ship has two men back who were written off, and a list of names that is no longer only numbers.`;
+        t = inTelling(`At the far end of the spine, the vault light stays on.`, `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.`,
+          `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
+        if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` The ship has two men back who were written off, and a list of names that is no longer only numbers.`,
+          ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
+          ` Two men have come off the list of the dead, and they've both been round to ask who's got their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;
-          t += again ? `\n\nVess is the ${["first", "second", "third"][back]} new name on the board, in chalk. She goes along the spine knocking on the walls, to find out which ones have somebody behind them.`
-            : `\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`;
+          t += inTelling(`\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`,
+            `\n\nVess is the ${["first", "second", "third"][back]} new name on the board, in chalk. She goes along the spine knocking on the walls, to find out which ones have somebody behind them.`,
+            `\n\nSomebody has chalked ${["a new name", "a second name", "a third name"][back]} on the board. It's Vess's, with a question mark after it, about the spelling. She's gone off along the spine with a flashlight, reading what it says on the doors.`);
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
-        if (onlySatUp()) t += again ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.` : `\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`;
-        else if (again) t += privateHourTaken() ? `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.` : `\n\nThere's a list of work.`;
-        else t += privateHourTaken() ? `\n\nThere is still work. People have noticed whose hatch you were behind.` : `\n\nThere is still work.`;
-        if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += again ? ` Half the hatches are open, and you can't stand in all of them.` : ` There are more hatches open along here than you can look into at once.`;
+        if (onlySatUp()) t += inTelling(`\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`,
+          `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.`,
+          `\n\nThe work's all down on a sheet by the ladder. People give you a look over the top of it. You'd only sat up talking, and there isn't a box on the sheet for that.`);
+        else if (privateHourTaken()) t += inTelling(`\n\nThere is still work. People have noticed whose hatch you were behind.`,
+          `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.`,
+          `\n\nThe work's all down on a sheet by the ladder. People give you a look over the top of it. It's quite a friendly look, and it knows where you've been.`);
+        else t += inTelling(`\n\nThere is still work.`, `\n\nThere's a list of work.`, `\n\nThe work's all down on a sheet by the ladder.`);
+        if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += inTelling(` There are more hatches open along here than you can look into at once.`, ` Half the hatches are open, and you can't stand in all of them.`,
+          ` There's somebody in every other hatch who'd like a word. You won't get to them all.`);
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {

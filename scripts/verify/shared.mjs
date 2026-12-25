@@ -33,6 +33,7 @@ export const EXPECTED_SCRIPTS = [
   "src/read-before.js",
   "src/offline.js",
   "src/second-telling.js",
+  "src/third-telling.js",
   "src/hitl-unshadow.js",
   "src/picture-words.js",
   "src/phone-view.js",
