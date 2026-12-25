@@ -17,6 +17,13 @@ function debtNoticeAnswer(who) {
   }[who];
 }
 
+// 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
+// SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
+// SUN-FIRST-NIGHT-03: what there is to notice here (the warm bunks, src/first-night.js) leaves by the same way.
+function debtNoticeNext() {
+  return !rescueSettled("tomas") ? "act2_tether_sighting" : rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern";
+}
+
 registerScenes({
 
   pursuit_lena: {
@@ -153,9 +160,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      // 0.23: after private hours close → Tomas recovery (Green Tether) if not yet recovered
-      // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
-      const next = rescueSettled("tomas") ? (rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern") : "act2_tether_sighting";
+      const next = debtNoticeNext();
       const eliasCool = typeof relationshipDebtors === "function" && relationshipDebtors().includes("elias");
       // SUN-PRIVATE-HOURS-01: same two exits on a later return (pinned); the replies are new.
       if (rescueSettled("tomas")) {
