@@ -56,7 +56,8 @@ for (let from = 1; from <= 60; from += 10) {
 assert.deepEqual(played.lost, []);
 assert.equal(played.sizes.length, 60);
 const middle = [...played.sizes].sort((a, b) => a - b)[30];
-assert.ok(middle <= 18 && Math.max(...played.sizes) <= 24, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
+// SUN-REBUILD-SHIP-01: 25, for the paragraph about the rooms.
+assert.ok(middle <= 18 && Math.max(...played.sizes) <= 25, `an ending is ${middle} paragraphs, and at most ${Math.max(...played.sizes)}`);
 assert.ok(Object.keys(played.titles).length >= 4, `only ${Object.keys(played.titles)}`);
 
 const told = run(`
