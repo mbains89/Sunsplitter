@@ -12,7 +12,8 @@ import { createHash } from "node:crypto";
 // unchanged).
 // SUN-LAST-TABLE-01: the screen is one supper at two tables (text of all 188 rows; choices, image and state unchanged).
 // SUN-STORY-BIBLE-01: moved for the two rosters with nobody left; every other row is unchanged.
-const BASELINE_FINGERPRINT = "cb0c319687760a2fb59266c4c054e1d1c4ea4722a7695be32c51021c8a8b2f90";
+// SUN-EMPTY-PLACE-01: one sentence about the cup of anybody who has died (text only; without it the digest is the one before).
+const BASELINE_FINGERPRINT = "f61e46f9fa6c9645454777939ce1b7b9b74e30b6c33cee4c844e11b8aa8aaf37";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])

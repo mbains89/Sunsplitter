@@ -484,6 +484,7 @@ You go past a yellow circle on the wall, and another one, and another. You stop 
 There's a requisition taped to the wall, for one handset, some power from the relay, and all the yellow. There's room on it for one signature, and there are two. Under PURPOSE it says CREW.
 
 "I've only ever done it alone," says Vess. "I thought it'd go quicker with help. It's going a lot slower." She puts her hand over the handset. "I don't mind."`;
+    t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
     if (state.romance.sela && state.romance.vess) t += `\n\n"We have also discussed you," says Sela. "It took most of a deck."\n\n"There was a diagram," says Vess.`;
     return t + (["measured", "carried", "waited"].includes(f.dawn_door)
       ? `\n\nThen there's only one to go. Vess takes her hand away. "My mother," says every speaker on the ship. "Stand up straight." Sela gets up off her knees to paint that one, and puts it at eye level.`
@@ -960,6 +961,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (roomFixed("kitchen")) t += `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
     if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
     else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;
+    t += livesCupLine(); // SUN-EMPTY-PLACE-01
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
     const listed = names => names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
     const future = seated("future"), living = seated("living");
