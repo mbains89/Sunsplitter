@@ -81,7 +81,7 @@ assert.ok(out.buttons.length >= 4 && out.buttons.every(([order, lines]) => lines
 assert.equal(out.up[0], true); for (const name of Object.values(NAMES)) assert.match(out.up[1], new RegExp(name));
 assert.deepEqual([out.down, out.few], ["", ""]);
 assert.doesNotMatch(out.some, /Amara|Vess/); assert.match(out.some, /Elias's says BACK/);
-assert.ok(out.up[1].split(/\s+/).length <= 80, "the list is too long to walk past"); assert.match(out.up[1], /Amara's says BACK\. Elias has put his initials next to it/);
+assert.ok(out.up[1].split(/\s+/).length <= 80, `the list is too long to walk past: ${out.up[1].split(/\s+/).length}`); assert.match(out.up[1], /Amara's says BACK\. Elias has put his initials next to it/);
 
 assert.deepEqual(out.saves, [], "a save lost what was said at the supper");
 assert.equal(new Set(Object.values(out.ends)).size, 7, "two answers leave the same line in the ending");

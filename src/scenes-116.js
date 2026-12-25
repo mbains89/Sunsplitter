@@ -32,8 +32,8 @@ function berthUntold() {
 // galley door, `says` is out loud at the supper, and `other` answers an order that isn't theirs.
 const WHERE_TO = {
   jiro: { order: "hold",
-    put: `Jiro's says DAY 181, and then NOT A PREFERENCE.`,
-    says: `"I put that it wasn't a preference," says Jiro. He turns his pencil over. "It is one. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
+    put: `Jiro's says DAY 181.`,
+    says: `"I put a date," says Jiro. He turns his pencil over. "I'd like it noted that it's also a preference. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
     other: {
       comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd like it noted that it was a good one."`,
       transmission: `"Day 181 will still happen," says Jiro. "I'll go up and look at it go by. There'll be a second chair. I'd draw no conclusion from the chair."`,
@@ -96,7 +96,7 @@ const WHERE_ORDER = Object.keys(WHERE_TO);
 function whereToList() {
   if (!supperBriefed() || WHERE_ORDER.filter(isAlive).length < 3) return "";
   const put = ["jiro", "tomas", "amara", "elias", "lena", "vess", "sela", "mira"].filter(isAlive).map(who => WHERE_TO[who].put); // Elias's leans on Amara's
-  return `You go past the galley on your way up. By now there's a list by the door, for where the ship ought to go. ${put.join(" ")} There's a space at the bottom, and a pen on a string.\n\n`;
+  return `There's a list by the galley door now, for where the ship ought to go. ${put.join(" ")} There's a space at the bottom, and a pen.\n\n`;
 }
 
 // final_choice: whoever is nearest to the Commander, of the people who asked for something else, answers the order. The one
