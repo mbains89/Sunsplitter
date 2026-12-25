@@ -249,7 +249,22 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | Fracture | Two suppers, or one crew that has stopped answering back |
 | The Long Dark | Alive. One day at a time |
 
-The exact conditions are in `resolveEnding` in `src/engine-endings.js`.
+The exact conditions are in `endingAhead` in `src/engine-endings.js`.
+
+Every ending has a last stretch between the order and the end. Landfall, The Yellow Circle and The Way Back have a route of
+several screens (`src/scenes-56.js`, `57`, `74` and `79`). The other five have one last scene each (`src/scenes-115.js`). Its
+three answers cost nothing, and the ending says which was given:
+
+| Ending | The last scene |
+|---|---|
+| The Living Ship | The lit number outside the vault takes four watts, and the galley wants the bulb |
+| Still Burning | Your name has been ruled off the watch rota for one night, by all of them. Elias thought of the ruler |
+| The Quiet Ship | Power until morning for one thing more: the heater, the radio, or the little speaker with three songs on it. The vault and the fans are still running |
+| Fracture | Two suppers in one galley, with a plate for you at both. If they still obey, one supper, and nobody talks |
+| The Long Dark | The printed calendar runs out |
+
+The Quiet Ship can be reached with one person left, or with nobody. It is told to two people, or to one, and nobody in it is
+"all of you".
 
 ## 11. How to keep this file
 
