@@ -1,6 +1,6 @@
 # Sunsplitter — Story Bible
 
-`READ AGAINST 10ba68d5 · every scene in src/scenes-01.js to 123.js, both tellings, src/small-answers.js, the endings and the memory board · 2026-12-25`
+`READ AGAINST 2ad3b878 · every scene in src/scenes-01.js to 123.js, both tellings, src/small-answers.js, the endings and the memory board · 2026-12-25`
 
 What is true in this story, in one place, for anyone who writes a line of it. It records what the game already says. It
 rules nothing. If the game and this file disagree, the game is right until somebody changes it on purpose, and then this
@@ -154,11 +154,11 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The pepper, the poppies, the barley | Amara's |
 | The queen with the missing corner | From Tomas's deck |
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
-| The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more. It is not the house that everybody dreams about, which has nineteen |
+| The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 
 **Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
-Sela puts down an argument for nineteen hundred. Vess talks to you by radio from eleven meters away.
+Sela puts down an argument for nineteen hundred. Vess talks to you by radio from eleven meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that
