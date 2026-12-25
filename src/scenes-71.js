@@ -113,6 +113,7 @@ function fileReckonLine() {
 // The endings. Text only.
 function fileEndingLine() {
   const f = state.flags, elias = isAlive("elias");
+  if (fileLaterLine()) return fileLaterLine(); // SUN-BRANCHES-LATER-01: what it came to stands for how it was left
   return {
     wall: `The page is still up in the common area. The tape over the two names has been changed twice.`,
     shared: elias ? `The ship still has two keys. Elias has the other one. It was cut out of a spoon, and it works.`

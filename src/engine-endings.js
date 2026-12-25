@@ -493,6 +493,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   if (title !== "The Quiet Ship" && tugEndingLine(title)) text += `\n\n${tugEndingLine(title)}`; // SUN-TUG-BRANCH-01 (L-066)
   if (title !== "The Quiet Ship" && livesEndingLine()) text += `\n\n${livesEndingLine()}`; // SUN-CREW-LIVES-01 (L-069)
   if (title !== "The Quiet Ship" && fileEndingLine()) text += `\n\n${fileEndingLine()}`; // SUN-ELIAS-FILE-01 (L-066)
+  if (title !== "The Quiet Ship" && leftSignLine()) text += `\n\n${leftSignLine()}`; // SUN-BRANCHES-LATER-01 (L-066)
   if (title !== "The Quiet Ship" && dawnEndingLine()) text += `\n\n${dawnEndingLine()}`; // SUN-DAWNBREAK-01 (L-066)
   if (title !== "The Quiet Ship" && courseEndingLine()) text += `\n\n${courseEndingLine()}`; // SUN-COURSE-MAP-01 (L-068)
   if (title !== "The Quiet Ship" && stopsEndingLine(title)) text += `\n\n${stopsEndingLine(title)}`; // SUN-COURSE-STOPS-01 (L-066)

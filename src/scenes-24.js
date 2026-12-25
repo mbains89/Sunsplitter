@@ -88,6 +88,7 @@ The sealed reserve can flood the bay and force the contactor open. The transfer 
           { who: "mira", text: `Mira reads the limit twice. "Cross-feed gone. Post the lower ceiling."` }
         ]
       },
+      ...(tugTanksAboard() ? [tugTanksOrder(state.romance.mira ? "mira_root_cause" : "faction_split")] : []), // SUN-BRANCHES-LATER-01
       {
         text: volunteer
           ? "Accept her decision. Seal the bay behind her."

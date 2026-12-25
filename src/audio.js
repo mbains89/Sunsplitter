@@ -36,7 +36,7 @@ const SOUND_SCENE_BEDS = {
     book_slate book_pinned book_bet file_spent file_count file_watch drift_bell drift_loose drift_race spine_late
     warmth_music act3_crisis_router act3_crisis_declare breath_after custody_after quiet_sela
     prom_make_sela prom_r_sela circle_count circle_brush circle_evening filters_stencil offshift_sela
-    arc_living_2 names_up lives_back`,
+    arc_living_2 names_up lives_back later_back tug_row tug_radio dawn_marks dawn_hum left_sign file_small file_page file_row`,
   bridge: `status priority_planet commit_planet lead_prompt lead_together competence_watch transmission
     arc_fork arc_future_3 records_changeorders records_changeorders_after act2_tether_truth
     act2_tether_lie act3_reckoning_pattern act3_reckoning_heading act3_reckoning_delay
@@ -49,7 +49,7 @@ const SOUND_SCENE_BEDS = {
     jiro_gap jiro_gap_watch tug_lamps dawn_hatch dawn_box course_men course_open course_back stop_relay relay_read stop_sail sail_talk sail_tin
     left_tomas
     left_tomas_dark left_jiro left_jiro_quiet left_vess left_vess_night
-    turn_count turn_light stop_lighter`,
+    turn_count turn_light stop_lighter tug_trunks tug_tape dawn_slips dawn_leave left_crate left_heading left_fact file_second file_drawer`,
   garden: `hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara
     prom_r_amara prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply

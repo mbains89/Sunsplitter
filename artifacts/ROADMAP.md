@@ -711,6 +711,8 @@ Branches leave from one existing choice and come back at one existing scene, eac
 4. **Leaving someone behind.** A rescue can be refused.
 5. **Turning back for Earth.** An eighth ending.
 
+SUN-BRANCHES-LATER-01 (2026-12-25, `src/scenes-77.js` and `78`) lets the branches come back: each owes the run one more scene, picked by what was done there, and what was stripped from the tug and from Dawnbreak is a way out of the two disasters that kill Mira and Elias.
+
 ### The crew secret, 2026-12-24 (L-067)
 
 Manraj answered "Yes to each" on 2026-12-24 to a secret that changes each run: one crew member is hiding something, and it is a different person each time. SUN-CREW-SECRET-01 builds it in `src/scenes-64.js`.
