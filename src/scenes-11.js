@@ -64,7 +64,8 @@ On the line she does not fill the silence. Range calls only, exact, unhurried. A
       }
     },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act2_tether_dock(); // SUN-SECOND-TELLING-02
+      const told = toldOtherwise("act2_tether_dock"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-04
+      if (told) return told;
       let t;
       if (state.flags.tether_rushed) {
         t = `The catch bangs. The whole spine rings with it, and through the observation strip the green goes over in one motion — rack after rack of sprouting trays slapping flat, soil and water sheeting off the walls. The collar seals. The seals were never the question.

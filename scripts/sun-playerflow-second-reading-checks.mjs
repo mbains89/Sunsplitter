@@ -19,7 +19,7 @@ const out = run(`
   const start = ({ stats = {}, dead = [], old = false, flags = {}, crisis = null } = {}) => {
     cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
     if (!old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lamp: "left" });
-    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60, crisisPath: crisis }, stats); Object.assign(state.flags, flags); for (const who of dead) kill(who, "test"); state.scene = "act3_lethal_mira_board";
+    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60, crisisPath: crisis }, stats); Object.assign(state.flags, { farewell: "names" }, flags); for (const who of dead) kill(who, "test"); state.scene = "act3_lethal_mira_board";
   };
   const go = id => { showScene(id); cancelCinematic(); return state.scene; };
   const html = () => document.getElementById("story").innerHTML;

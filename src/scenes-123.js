@@ -110,9 +110,9 @@ function roomsSupperChoices() {
   if (roomFixed("kitchen")) opts.push({ text: "Take away both kettles. Everybody to the long table, and a place laid for each of the dead.", next: "reckon_memory", effects: { supplies: -3, cohesion: 5 }, requires: { supplies: { min: 3 } }, flag: { reckon: "memory", rooms_supper: "table" }, lean: { living: 1 },
     reply: [`It takes some time to carry it all down there. There's hot bread, and there are more places than there are people. Nobody says who the extra ones are for. They sit down round them, with a gap here and a gap there, and somebody puts bread on those plates as well.`,
       `You never do find out who sat on which side. It's a long table.`] });
-  if (cinemaDue()) opts.push({ text: "Show them the film. When it runs out, stand up and tell them the rest.", next: "reckon_truth", effects: { cohesion: 5 }, flag: { reckon: "truth", rooms_supper: "film", cinema_end: "stopped" }, lean: { living: 1 },
+  if (cinemaDue()) opts.push(supperFilmOrder({ text: "Show them the film. When it runs out, stand up and tell them the rest.", next: "reckon_truth", effects: { cohesion: 5 }, flag: { reckon: "truth", rooms_supper: "film", cinema_end: "stopped" }, lean: { living: 1 },
     reply: [`They've all got their feet up when the last can runs out. She's in the boat, in the dark, with one oar. Then the screen goes white, and there's only the noise of the end of the film going round.`,
-      `You stand up in the light. "That's all we've got," you say. "Nobody knows how it ends." Then you tell them the rest of it. It takes them a moment to see that you've stopped talking about the film.`] });
+      `You stand up in the light. "That's all we've got," you say. "Nobody knows how it ends." Then you tell them the rest of it. It takes them a moment to see that you've stopped talking about the film.`] })); // SUN-LAST-SUPPER-01
   return opts;
 }
 

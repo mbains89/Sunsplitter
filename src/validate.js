@@ -164,7 +164,7 @@
     }
     const deadWrites = [...writtenFlags].filter(f => !readFlags.has(f) && !f.startsWith("mark:"));
     const engineFlags = new Set([
-      "crisis", "vault_sacrifice", "mid_arc", "final", "planet", "leadership", "reckon",
+      "crisis", "vault_sacrifice", "mid_arc", "final", "planet", "leadership", "reckon", "berth_told", "course_heard",
       "hydro", "power", "stores", "signal", "past", "cascade_truth", "ship_memory",
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
@@ -202,10 +202,10 @@
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
-      "lives_draw", "lives_was", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
+      "lives_draw", "lives_was", "almost", "almost_did", "almost_end", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
-      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "cat", "cat_end", "ifme", "ifme_end",
+      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by",
       "close", "close_for", "close_did", "close_end", "close_told",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end", "ten", "ten_end"
     ]);

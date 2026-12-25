@@ -180,7 +180,7 @@ function drawEventOrder() {
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.
 const LIVES_STORIES = {
-  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon", "cat"] },
+  early: { take: 1, of: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon", "cat", "almost"] },
   late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes", "ifme"] }
 };
 function drawLives() {
@@ -188,6 +188,8 @@ function drawLives() {
   return Object.values(LIVES_STORIES).flatMap(({ take, of }) => {
     const drawn = drawnOrder([...of]).split("-");
     const picked = [...drawn.filter(key => !was.includes(key)), ...drawn.filter(key => was.includes(key))].slice(0, take);
+    // SUN-SLOW-BURN-01: a first run has the notes on the door, and so has every second run after that, or near it.
+    if (of.includes("almost") && !was.includes("almost") && (chance() < 0.5 || !state.flags.lives_was)) return ["almost"];
     return of.filter(key => picked.includes(key)); // written order, so that a draw has one spelling
   }).join("-");
 }
@@ -274,6 +276,9 @@ function eventHandoff(id) {
 //   Commander panel and absent when nobody said), before_did (the answer in event_before), before_told ("elias"; the bus driver told
 //   him), before_end (the answer in before_late) and before_with (who it was given to). Read by that group, the crises and the endings.
 // SUN-DAYS-RUN-01: day (the date of a run started as today's ship, "2026-12-25"; absent in any other run).
+// SUN-SLOW-BURN-01, src/scenes-124.js: almost ("lena" | "mira" | "amara" | "sela" | "none"; whose note was answered), almost_did ("near" |
+//   "talk" | "slow"), almost_end ("kiss" | "wait" | "friend", or "kept" | "given" when she's dead). Read by the endings and closeWho.
+// SUN-NOTEBOOK-01: notebook (whose notebook was read after the ending, src/notebooks.js; it changes nothing).
 // SUN-SEND-A-SHIP-01: ship_sent (true: a run that flies a ship that somebody sent, src/ship-link.js; again is set with it).
 // SUN-SAME-SHIP-01: again (a run that flies the last one's ship again: who had the secret in it, or "same" when nobody did yet).
 //   Written by beginFreshCampaign; read by drawSecret and What Remains. Absent in any other run.
@@ -373,7 +378,7 @@ function eventHandoff(id) {
 //   and sill_end; minutes ("left" | "joined" | "moved"), minutes_with (who was at that meeting, besides Vess) and minutes_end.
 //   SUN-CREW-LIVES-05, src/scenes-87.js and 88: way_lena, way_tomas, way_elias, way_mira (who found another way out of the
 //   order that would have killed them); cat ("fed" | "hunted" | "denied") and cat_end;
-//   ifme ("wrote" | "left" | "down") and ifme_end.
+//   ifme ("wrote" | "left" | "down") and ifme_end. farewell ("names" | "lamps" | "kept"), src/scenes-117.js. order_by ("wait" | "kane" | "told"), src/scenes-118.js.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // SUN-ROMANCES-01 (L-050), src/scenes-89.js, what goes on between the private hours: close (whose story it is), close_for

@@ -146,7 +146,8 @@ function exerciseDestination(fixtures, mode) {
         const list = scenes.final_choice.choices, turnAt = list.findIndex(c => c.flag && c.flag.final === "turn"), formAt = list.findIndex(c => c.next === "reckon_summary");
         expect(formAt === list.length - 1 && !list[formAt].flag && !list[formAt].effects, "the form is not a free look, after the orders");
         expect(turnAt > 0 && scenes.final_choice.choices[turnAt].next === "turn_count", "final orders lost the turn for Earth");
-        const choices = list.filter((c, i) => i !== turnAt && i !== formAt).map(c =>
+        const choices = list.filter((c, i) => i !== turnAt && i !== formAt).map(({ reply, ...c }) => // SUN-LAST-SUPPER-01: an answer to an order is words only
+         
           ["hold", "comfort"].includes(c.flag.final) ? { ...c, text: "<destination label>" } : c).map(c =>
           ROUTE_ENTRY[c.flag.final] === c.next ? { ...c, next: "ending_check" } : c);
         rows.push([f, before, html(), choices, gameplayChoiceButtons().filter((b, i) => i !== turnAt && i !== formAt).map(b => b.disabled),

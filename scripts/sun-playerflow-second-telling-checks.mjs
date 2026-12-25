@@ -62,7 +62,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The last off-shift, with everybody asking for the hour, and with nobody.
   const real = [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess];
   const asking = yes => { eligLena = eligElias = eligMira = eligTomas = eligAmara = eligJiro = eligSela = eligVess = () => yes; };
-  asking(true); r.hour = [false, true].map(dead => ["a", "b"].map(t => read("offshift_open", t, () => { state.flags.trays_dead = dead; })));
+  asking(true); r.hour = [false, true].map(dead => ["a", "b", "third"].map(t => read("offshift_open", t, () => { state.flags.trays_dead = dead; })));
   [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess] = real;
   resetRunState(); localStorage.clear();
   for (let i = 0; i < 4; i++) { beginFreshCampaign({ persist: true }); r.runs.push(state.flags.telling); }
@@ -88,10 +88,17 @@ for (const [id, [a, b]] of Object.entries(out.plain)) {
   assert.ok(!/undefined|null|\[object|NaN/.test(b), `${id}: ${b}`);
 }
 
-assert.deepEqual(Object.keys(out.thirds).sort(), ["aftermath", "course_open", "lamp_on", "status", "vault_reveal", "vess_boarding", "vess_offer", "vess_signal", "wake"]);
+assert.deepEqual(Object.keys(out.thirds).sort(), [
+  "act2_tether_dock", "act2_tether_manifest", "act2_tether_sighting", "act3_crisis_declare", "act3_lethal_elias_order", "act3_lethal_lena_clock",
+  "act3_lethal_mira_board", "act3_reckoning_briefing", "act3_reckoning_cut", "act3_reckoning_heading", "act3_reckoning_pattern", "act3_vault_face",
+  "aftermath", "course_men", "course_open", "crew_walk", "crisis", "faction_split", "final_choice", "intro_elias", "intro_lena", "lamp_on",
+  "lead_prompt", "names_up", "offshift_open", "past_leak", "seal_or_food", "status", "sun_payoff", "time_pass", "tomas_break", "transmission",
+  "vault_reveal", "vault_sacrifice", "vault_voice", "vess_boarding", "vess_offer", "vess_signal", "wake"
+]);
 for (const [id, third] of Object.entries(out.thirds)) {
-  const others = new Set(out.plain[id].flatMap(sentences));
-  assert.deepEqual(sentences(third).filter(s => others.has(s)), [], `${id}: the third telling shares a sentence`);
+  const figures = id === "final_choice" ? sentences(out.figures) : [];
+  const others = new Set(out.plain[id].flatMap(sentences).filter(s => !figures.some(said => s.includes(said) || said.includes(s))));
+  assert.deepEqual(sentences(third).filter(s => others.has(s) && s !== "Then the alarm sounds."), [], `${id}: the third telling shares a sentence`);
   assert.ok(!/undefined|null|\[object|NaN/.test(third), `${id}: ${third}`);
   out.plain[id].push(third); // the figures below
 }
@@ -103,11 +110,12 @@ for (const [how, a, b, c] of out.lamp) {
   assert.ok(c !== out.plain.lamp_on[2] && a !== out.plain.lamp_on[0] && b !== out.plain.lamp_on[1], `lamp_on, ${how}: not answered in both tellings`);
 }
 
-for (const [a, b] of out.hour) {
+for (const [a, b, c] of out.hour) {
   const first = new Set(sentences(a));
+  assert.deepEqual(sentences(c).filter(s => [a, b].flatMap(sentences).includes(s)), [], "offshift_open: the third telling shares a sentence");
   assert.deepEqual(sentences(b).filter(s => first.has(s)), [], "offshift_open: the two tellings share a sentence");
   // Each button answers something that was said: the channel, the knocks, the junction, the food, the light, the chair, yellow and the item.
-  for (const t of [a, b]) for (const re of [/medbay channel/i, /knock/i, /junction seventeen/i, /nine minutes/i, /grow deck/i, /light|lamp/i, /sitting|chair/i, /at yellow/i, /one item/i]) assert.match(t, re);
+  for (const t of [a, b, c]) for (const re of [/medbay channel/i, /knock/i, /junction seventeen/i, /nine minutes/i, /grow deck/i, /light|lamp/i, /sitting|chair/i, /at yellow/i, /one item/i]) assert.match(t, re);
 }
 assert.notEqual(out.hour[0][1], out.hour[1][1], "the dead trays are in the second telling too");
 
@@ -125,7 +133,7 @@ for (const [id, who, a, b] of out.dead) {
   assert.ok(!speaks.test(b), `${id}: ${who} is dead and is still in it`);
 }
 // SUN-TWO-ALARMS-01: with Dawnbreak's wire aboard, the first telling goes back to asking as it did; both tellings then have the wire as an answer.
-const wire = ([id, order]) => id === "act3_lethal_elias_order" && order === "dawn_end=stripped";
+const wire = ([id, order]) => id === "act3_lethal_elias_order" && order.startsWith("dawn_end=stripped");
 assert.deepEqual(out.orders.filter(([, , first]) => first).filter(o => !wire(o)), [], "an order is answered in the first telling and not in the second");
 
 const FIGURES = {

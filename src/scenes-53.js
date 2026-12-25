@@ -15,7 +15,8 @@ registerScenes({
   act3_crisis_declare: {
     image: "images/corridor_pressure_1.jpg",
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act3_crisis_declare(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("act3_crisis_declare"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
+      if (told) return told;
       const sac = state.flags.vault_sacrifice;
       let t = `Two alarms go off inside the same hour, at opposite ends of the ship.\n\n`;
       t += `One is the air. Something is growing in the scrubber trunks, and it's eating the filters. The other is the vault. The spine that carries the heat away from it is full, and the hatch is getting warm.\n\n`;

@@ -165,6 +165,7 @@ function showWhatRemains() {
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
+  if (typeof renderNotebooks === "function") renderNotebooks(); // SUN-NOTEBOOK-01
   if (typeof renderShipLink === "function") renderShipLink(); // SUN-SEND-A-SHIP-01
   if (typeof showLogLineForm === "function") showLogLineForm(); // SUN-LOG-LINE-01
   showScreen("what-remains");
@@ -624,6 +625,8 @@ function endingFeatureLines(title) {
   return [
     tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
+    farewellEndingLine(), // SUN-FAREWELL-01
+    replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
@@ -691,7 +694,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
       suppress: `Nobody speaks of the crisis. That was your order, and it has outlasted the reason for it.`,
       memory: new Set(state.dead).size === 1 ? `${crewFirstName(state.dead[0])}'s name hangs where the whole ship passes, in somebody else's handwriting. Nobody has edited it.`
         : `The names of the dead hang where the whole ship passes, in other people's handwriting. Nobody has edited them.`,
-      truth: `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
+      truth: supperTruthEndingLine() || `The odds are up on the wall of the common area, exactly as you gave them. People touch the corner of the page on their way past.`
     }[f.reckon]),
     vault && {
       on: `The voice in the vault still talks at night, and there is usually somebody there to hear it.`,

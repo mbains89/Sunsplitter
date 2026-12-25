@@ -65,7 +65,7 @@ registerScenes({
   time_pass: {
     onEnter: (entry = {}) => { if (!entry.resume) drawSecret(); }, // SUN-CREW-SECRET-01 (L-067)
     get text() {
-      let base = toldAgain() ? TOLD_AGAIN.time_pass() : daysPassText(); // SUN-SECOND-TELLING-01
+      let base = toldOtherwise("time_pass") || daysPassText(); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
 
       // SUN-DIET-TRIMS-01: the remembered-choice lines below open their own paragraph; the alarm closes the scene.
       base += `\n\n`;
@@ -102,7 +102,8 @@ registerScenes({
   // IMAGE: REUSE images/crisis.jpg via the engine's crisis guards; no new art request
   crisis: {
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.crisis(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("crisis"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
+      if (told) return told;
       // 0.22.0: Jiro/Tomas may still be missing; name only the living trapped
       const trapped = [];
       if (isAlive("amara")) trapped.push("Amara Vale");

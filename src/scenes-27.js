@@ -37,6 +37,7 @@ registerScenes({
       rest.push(...closeFormLines()); // SUN-ROMANCES-01
       if (state.flags.pregnancy_risk === true) rest.push(`A living pregnancy is possible.`);
       if (fileReckonLine()) rest.push(fileReckonLine()); // SUN-ELIAS-FILE-01
+      else if (f.berth_told) rest.push(`The Commander's berth was two other people's. Everybody has been told.`); // SUN-LAST-SUPPER-01
       else if (state.past_known && isAlive("elias")) rest.push(`Elias knows how you got your seat.`);
       // SUN-BLEAK-ENDING-HONESTY-01: past_known is written only when Elias tells you he holds the file
       // (past_leak, history_elias). Only file_spent has him spend it, and it sets flags.file.

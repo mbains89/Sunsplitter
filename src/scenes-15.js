@@ -23,7 +23,8 @@ registerScenes({
       if (isAlive("lena")) state.flags.clock_known = true;
     },
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act3_reckoning_briefing(); // SUN-SECOND-TELLING-01
+      const told = toldOtherwise("act3_reckoning_briefing"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
+      if (told) return told;
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
       const sweep = state.flags.planet ? ` The first sweep's fourteen months was a figure at the old thrust.` : ``;
@@ -73,7 +74,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
     text: () => {
-      let t = `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name isn't in the header."`;
+      let t = whereToList(); // SUN-LAST-SUPPER-01: src/scenes-116.js
+      t += `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name isn't in the header."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
       if (first && leftBehind(first.who)) t += `\n\nHe turns one chart over before he goes on. "${first.name}: last position logged, four kilometers aft of a heading we no longer hold. The bar on that one opens a little every day. I keep it current."`; // SUN-LEFT-BEHIND-01
@@ -123,7 +125,8 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   act3_vault_face: {
     image: "images/bridge_briefing_charts.jpg",
     text: () => {
-      if (toldAgain()) return TOLD_AGAIN.act3_vault_face(); // SUN-SECOND-TELLING-02
+      const told = toldOtherwise("act3_vault_face"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
+      if (told) return told;
       let t = `Third watch. You take the long way back. ${leftBehind("tomas") ? "Two decks up there is a collar with nothing on the other side of it" : "Two decks up the annex still smells of soil"}; down here the vault is odorless, ${{
         living: `some of the gauges have stood lower since your order, and a light is on that shouldn't be.`,
         future: `the gauges have not dropped since your order, and a light is on that shouldn't be.`

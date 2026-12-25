@@ -96,6 +96,9 @@ Tomas, in the late danger with his suit. Lena, at her red limit. Elias, at Stati
 player can lose nobody but Rourke.
 
 **The dead** stay in the story as things and habits: a mug, a folded page, a card tied to a weld. They never speak again.
+They lie in the cold section, with Rourke, until the ship is stopped for them once, late in the run (`farewell`, src/scenes-117.js). Then they
+are let go from the aft lock. Let go from a ship that isn't turning, they keep its speed, and stay beside it until the drive is lit. Whoever
+was vented with the lower ring is still in there, unless you went in for them. Whoever was left behind was never aboard.
 
 ## 4. The ship
 
@@ -114,7 +117,7 @@ player can lose nobody but Rourke.
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
-- **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything.
+- **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
   It speaks in capitals.
 - The shop on the habitation deck opens at ten. The wake-up call is at 0630. The inventory asks for the missing at six.
 
@@ -164,6 +167,11 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
 | The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 
+**Before a first night** (drawn, `src/scenes-124.js`): four notes in the clip on your door, and an hour for one of them. Lena takes your pulse over
+two medicine cups of whiskey. Mira has a list on the back of her hand, with number three left blank. Amara gets soil on your face. Sela has a yellow
+circle under the stairs that only two can see. Then a first date, or, if she died, her note in your pocket. The hull sings one low note at ten past
+three every night, for eleven seconds, when the sun side cools. Nobody but Mira knew.
+
 **Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
@@ -204,7 +212,8 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 
 | Fact | Known by | From |
 |---|---|---|
-| The Commander's berth cost two people theirs | Elias, always. The Commander, from `past_leak`. The crew, only if it is told or taken | After the lower ring |
+| The Commander's berth cost two people theirs | Elias, always. The Commander, from `past_leak`. The crew, only if it is told or taken: Elias reads it out (scenes-71), or the Commander says it at the last supper (`reckon_confess`, scenes-116) | After the lower ring |
+| What is on the planet, and the odds | Everybody, from Jiro's briefing, once he's cut out. It isn't a secret after that | scenes-14 |
 | The two in the tug are those two | The Commander and whoever crossed over, and Elias | The tug |
 | Lena is dying, and of what | Lena, from the first hour. The Commander, and then the crew, from `aftermath` | After the lower ring |
 | Tomas ate the seed stock | Tomas and the Commander, at the manifest. Amara, two days later if the Commander lies | Tomas aboard |
@@ -212,7 +221,12 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | Jiro missed one fix | Jiro, and then the Commander | `jiro_gap` |
 | The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
+| Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
 | What tore the ring | Nobody aboard | §6 |
+
+**Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
+something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who
+gave him the order to seal, until the ship tells him. Then it is anywhere with a door that opens from the outside. Lena: warm, anywhere. Vess: anywhere that answers a call. Sela: here. Mira: nowhere that the ship has to be cut up for.
 
 **Left unsaid, on purpose.** Do not answer these in passing. An answer to any of them is Manraj's to give.
 
@@ -230,7 +244,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 
 ## 9. Rules that keep lines true
 
-1. **Two tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts. A new fact goes in both.
+1. **Two or three tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts, and one listed in `TOLD_THIRD` (there, and in `src/third-telling.js`) has a third, for every third run. A new fact goes in all of them.
 2. **Sela never shortens a word.** "I will not", always. Exceptions: her bluff at cards, words quoted back, and the adult scenes.
 3. **Lena** gives the verdict first. **Elias** gives short facts. **Mira** never says "probably" without a figure. **Tomas** speaks plainly and at more
    length, and has no sayings. **Amara** teases, and says "love". **Jiro** gives numbers and draws no conclusion. **Vess** talks like a log, and her joke comes half a beat late.

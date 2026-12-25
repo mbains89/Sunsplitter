@@ -183,7 +183,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 
 ### Cascade and voice locks
 
-- The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane.
+- The cascade background spine and its five contested lanes remain plural forever. Artifacts corroborate; no scene or ending proves or collapses a lane. L-075 answers one question inside the security lane, whose order sealed the tube, and nothing else.
 - Mira's change orders and Jiro's contingency file are independent projections-lane artifacts and are never presented as mutual confirmation.
 - Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
 - The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
@@ -704,6 +704,7 @@ Manraj, 2026-12-24: "I need you to continue extra blasting this game. What other
 5. **The last ship, over again.** After a run, the player can fly the same ship again and choose differently: the same early events, places, troubles, stories, small game and secret, told the other way. The Commander panel lists it when there is a last run, and What Remains has a button for it. Nothing is compared or scored (SUN-SAME-SHIP-01, 2026-12-25).
 6. **Only what's new waits.** With the text on "paced", a paragraph that this browser has shown before comes up with the one before it, so on a later run the taps go to what is new. Nothing is left out, and nothing on screen says how much has been read. The device keeps a mark for each paragraph, never its words (SUN-READ-BEFORE-01, 2026-12-25).
 7. **A ship to send.** What Remains can send the ship that the player had to somebody else, as a link. Whoever opens it is offered the same early events, places, troubles, stories, small game and secret for their next new run, and chooses for themselves. The link holds only what the run drew: no choice, no name and nothing about the player. It stands after the `#`, so no server is sent it. Nothing is compared or scored (SUN-SEND-A-SHIP-01, 2026-12-25).
+8. **Two notebooks.** On What Remains, two of the living have left their notebooks out: the one who ended closest to the Commander, and the one who trusts the Commander least. One of them can be read, and then the other is gone. Each tells the same run as that person saw it, from what this run did. Nothing in it is a grade, and reading changes nothing (SUN-NOTEBOOK-01, 2026-12-25). The last one read from each person is kept in the gallery with the private hours and endings, and is cleared with them (SUN-NOTEBOOK-02).
 
 ### Additions, 2026-12-24 (L-066): new branches
 
@@ -857,6 +858,16 @@ Manraj saw a playable draft and chose "Yes, put it in".
 - **No longer runs.** It stands in the place of `arc_fork` and the screens behind it. A save from before plays those.
 - No meter and no parts to collect. Nothing says which rooms were the right ones.
 
+### A slower build-up, 2026-12-25 (L-080)
+
+Manraj chose this from five ideas for the romances: flirting, near misses and a first date early on, so that the first night is earned.
+
+- **Four notes on the door** (SUN-SLOW-BURN-01, `src/scenes-124.js`), a few screens before the lower ring fails: Lena, Mira, Amara and Sela have each asked for an hour. The Commander answers one, or sleeps.
+- **The hour** is a near miss, and it's broken off.
+- **The date** comes after the first rescue. It ends in a kiss, in another date, or in a friendship that both of them have said out loud. If she has died, her note is found instead.
+- It starts no romance and shuts no door. The private hours open as they did, and none of their words changed.
+- It's one of the run's early crew stories, so runs don't get longer by more than a screen. A first run always has it, and later runs a little over half the time, never twice running.
+
 ### The first winter, 2026-12-25 (L-074)
 
 Manraj chose "The first winter after Landfall" from three ideas for the next big thing.
@@ -868,6 +879,16 @@ Manraj chose "The first winter after Landfall" from three ideas for the next big
 - **Noor.** The book that came with the vault says to begin with one. The Commander begins with her, or leaves it to the crew, or waits. She isn't born in the game.
 - **The ending changes with it:** what was built, the name, the cold and the vault, and a new last picture of the person the Commander is closest to.
 - No order there has a price, and nobody can die, so a landing can't be lost once it's made. The old Landfall text stays for saves that ended before this.
+
+### Who ordered the launch, 2026-12-25 (L-075)
+
+Manraj chose "Yes: the ship did, by mistake" when asked if the game should finally answer it.
+
+- **One scene, late** (SUN-WHOSE-ORDER-01, `src/scenes-118.js`): the ship answers the question that Elias typed in on the first day. If he's dead, the Commander reads it for him.
+- **What it says:** there was a draft in the tube. It asked if it could shut the door for a moment, and nobody answered.
+- **Three answers:** that it should have waited longer; Elias's own, or his signature; or that nobody else is coming. Each is in the endings.
+- **Elias changes his mind.** Once he knows, he doesn't ask to go back.
+- It settles whose order he followed. The five accounts of the cascade stay plural in everything else.
 
 ---
 

@@ -41,10 +41,12 @@ function bareShipEndingLine() {
 // SUN-SECOND-READING-01. faction_split: the supper after there wasn't one, or a ship that lets the sound in.
 function bareSupperLine() {
   const { stores_end: stores, hull_end: hull } = state.flags;
-  if (stores) return toldAgain() ? `They all wipe out the bowl with a finger, and they don't look to see who's watching. It's been like that since the night there was nothing in it.\n\n`
-    : `Everybody scrapes the bowl. They've done it ever since the night that there wasn't anything in it.\n\n`;
-  if (hull && hull !== "jacket") return toldAgain() ? `Something ticks along the outside of the wall. The talk stops until it has gone by, and then it picks up in the middle of the same word.\n\n`
-    : `Now and then there's some dust against the plates outside. Every spoon in the room stops halfway, and then they all go on.\n\n`;
+  if (stores) return inTelling(`Everybody scrapes the bowl. They've done it ever since the night that there wasn't anything in it.\n\n`,
+    `They all wipe out the bowl with a finger, and they don't look to see who's watching. It's been like that since the night there was nothing in it.\n\n`,
+    `There's a bit left in the pan, and they all know how much. Nobody will be the one to take it. They used to, before the night when it was empty.\n\n`);
+  if (hull && hull !== "jacket") return inTelling(`Now and then there's some dust against the plates outside. Every spoon in the room stops halfway, and then they all go on.\n\n`,
+    `Something ticks along the outside of the wall. The talk stops until it has gone by, and then it picks up in the middle of the same word.\n\n`,
+    `There's a patter on the plates outside. Somebody puts a hand flat on the wall until it's done, the way you'd quiet a dog.\n\n`);
   return "";
 }
 // A crew that is close: they still want two things, but they don't sit at two tables. Only on a run that draws its events.
