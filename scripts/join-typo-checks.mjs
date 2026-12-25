@@ -11,7 +11,8 @@ import { createHash } from "node:crypto";
 // SUN-WEAK-SCENES-01: "Pick a side" is two orders, one for each side (choices of all 188 rows; text, image and state
 // unchanged).
 // SUN-LAST-TABLE-01: the screen is one supper at two tables (text of all 188 rows; choices, image and state unchanged).
-const BASELINE_FINGERPRINT = "98673b6016ac60bd79b3901065c78bc85f61029852137d6f78cf7cc264d39e38";
+// SUN-EMPTY-PLACE-01: one sentence about the cup of anybody who has died (text only; without it the digest is the one before).
+const BASELINE_FINGERPRINT = "9a45003922d490cfc417587527b7901ecbe362ea31eb0f079b98d828e1895bbf";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
