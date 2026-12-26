@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-REVIEW-GPT-SAVES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-BEING-A-COUPLE-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -339,6 +339,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 839 | SUN-PLAIN-BUTTONS-02 | Fifty more old button labels in plain words, and six scenes that a second run is told from the scene files (`status`, `bond_elias`, `bond_elias_mending`, `time_pass`, `crisis`, `act3_vault_face`), with `favor_mira`. Same choices, prices and exits; the first and second nights untouched. Story calls 517 and 518. |
 | 840 | SUN-ENDINGS-PLAIN-01 | the endings in plain words: a sentence of its own for each of the fifty private memories instead of a pasted log entry, plainer lines for the dead and for each romance, a second wording on a second run for The Living Ship, Still Burning and the six partner closings; no gate, title or fact moved (calls 519 to 521) |
 | 841 | SUN-REVIEW-GPT-SAVES-01 | Seven faults in saving and in what the ship remembers, from a second outside review (of `e9da43d`), checked against today's build. A slot that can't be read for a moment isn't written over. "Saved", "The ship has forgotten", "It's in the log" and "Continue to load" are only said when they're true. A save or a finished run from another tab stays. An old ending opened again isn't counted as another run, and the memory board doesn't call the last run "this run" under it. Check: `scripts/sun-playerflow-review-gpt-saves-checks.mjs`. |
+| this PR | SUN-BEING-A-COUPLE-01 | L-050, extended (story calls 293 to 296). A partner has an ordinary morning and a real quarrel with the Commander before the late crisis, about something small at home that leans on something this run did, and the two of them make it up afterward, or do not. It shares the place of the late crew story that the hour may have; a run with a partner is about two screens longer. Her last moment and What Remains know how it ended |
 
 ## Open
 

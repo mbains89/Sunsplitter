@@ -84,5 +84,5 @@ assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");
 const spans = parts.flatMap(p => p.spans).sort((a, b) => a - b), middle = spans[Math.floor(spans.length / 2)];
-assert.ok(middle <= 67, `from the corridor to the supper is ${middle} screens in the middle warm run`); // was 66: the hour has three screens in the place of two (SUN-AN-HOUR-AS-01)
+assert.ok(middle <= 69, `from the corridor to the supper is ${middle} screens in the middle warm run`); // was 67: a quarrel and making up, which share the place of a crew story that the hour may have (SUN-BEING-A-COUPLE-01); before that 66
 console.log(`PASS sun-playerflow-warm-middle: ${spans.length} warm runs, ${middle} screens from the corridor to the supper (median); evenings two doors apart, one limit, every private hour still reached`);
