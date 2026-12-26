@@ -72,7 +72,7 @@ const OTHER_ROADS = [
     return {
       vent: `The landing plan is still up on the board. It wants six stations, and people who answer when somebody calls them. It was never the hull that was short of that. It was the first day.`,
       hands: `The landing plan is still up on the board. It wants six people, one to a column. There were more than enough of you, once.`,
-      spent: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault. It had that, until the night when there was power for only one of them.`,
+      spent: `The landing plan is still up on the board. The first line of it asks for the restart package. There was one, until the night when there was power for only one of them.`,
       embryos: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault, and you had ${numberWord(state.embryos)}.`,
       hull: `The landing plan is still up on the board. Everything on it has a tick, down as far as the hull. It asks for thirty-five percent, and a bit over for the braking.`,
       crew: `The landing plan is still up on the board. There was enough of the vault, and there was enough of the hull. It says that everybody has to do what the next person tells them, for nineteen minutes.`,

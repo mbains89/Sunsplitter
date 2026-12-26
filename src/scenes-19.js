@@ -48,7 +48,7 @@ There's only one trace up on the wall. It has gone over the red line. She drew t
       t += `\n\nShe says the next part quietly. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart," says Lena. "If you spend anything on me, spend it on the doctor. I don't want it as a present."`;
     }
 
-    t += `\n\nThere are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
+    t += `\n\n${state.supplies >= 8 ? `There are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off` : `A sealed trauma circuit would keep her on her feet. It wouldn't mend her. There aren't enough sterile packs left to build one, but you could run it off`} the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
 
 If you don't do either, Lena can finish the watch. She won't be starting another one.`;
     return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01

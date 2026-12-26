@@ -313,7 +313,7 @@ Or she can burn the drive capacitors, and everybody keeps their lights. "Those c
       const last = {
         together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,
         hard: `There are six rules on the wall, and your name is under them.`,
-        watch: who.some(k => k !== "mira") ? `One of the two was on his list already. He hasn't said so. He has only waited a moment, in case you do.` : ``
+        watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One" : "Each"} of the two was on his list already. He hasn't said so. He has only waited a moment, in case you do.` : ``
       }[f.leadership];
       return last ? `${t}\n\n${last}` : t;
     },

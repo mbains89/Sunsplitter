@@ -147,7 +147,7 @@ You're the only one who has it. There's a small light on the panel, to tell you 
         next: "prom_deck4_keep",
         effects: { cohesion: -2 },
         remember: "You brought the Deck Four record to Elias first, whole." },
-      { text: "Release it to the general log. After review.",
+      { text: "Release it to the general log. Take out the worst of it first.",
         next: "prom_deck4_break",
         flag: { prom_deck4_edited: true },
         remember: "You released the Deck Four record edited." },

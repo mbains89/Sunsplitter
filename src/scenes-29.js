@@ -128,7 +128,7 @@ registerScenes({
 
   boarding_stories: {
     get text() {
-      let t = `There are three accounts of the same few hours, and they don't agree.\n\n`;
+      let t = `There's more than one account of the same few hours, and they don't agree.\n\n`;
       t += `The official one is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning and luck.\n\n`;
       if (isAlive("elias") || state.past_known) {
         t += `Elias says that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it. He says that it's only luck if nobody showed you the list.\n\n`;

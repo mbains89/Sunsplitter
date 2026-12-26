@@ -396,7 +396,7 @@ After the last roll there's a man. Jiro looks at the edge of the hole, and runs 
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nSomebody went to tell Tomas, and he hasn't come. Everybody has left a space where he'd be standing.`;
     return t + `\n\nHis name goes up on the board. He checks the spelling.
 
-"I can tell you where we are," says Jiro. "I can tell you to within the length of this corridor. I think that you should sit down first."`;
+"I can tell you where we are," says Jiro. "I can tell you to inside forty kilometers. I think that you should sit down first."`;
   },
 
   // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.
@@ -471,7 +471,7 @@ She feeds the sample in, and an alarm goes off. She reaches up and stops it with
     if (state.romance.lena) t += `\n\nShe says the next part to the slate. "If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}. I'd know. Then I'd have to be grateful."`;
     t += `
 
-She tells you the rest the way she'd tell anybody's family. There are enough sterile packs left, and enough stabilizer, to build a sealed trauma circuit. It wouldn't cure her. It would keep her on her feet. Or there's the power line to the vault cradles, which is clean enough to do it without the packs. The vault's viability would drop by ten while you borrowed it.
+She tells you the rest the way she'd tell anybody's family. ${state.supplies >= 8 ? `There are enough sterile packs left, and enough stabilizer, to build a sealed trauma circuit. It wouldn't cure her. It would keep her on her feet. Or there's` : `A sealed trauma circuit wouldn't cure her, but it would keep her on her feet. There aren't enough sterile packs left to build one. There's`} the power line to the vault cradles, which is clean enough to do it without the packs. The vault's viability would drop by ten while you borrowed it.
 
 "Or neither," says Lena. "Then I finish the watch, and that's what I finish. It's a perfectly good watch."`;
     return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
@@ -564,7 +564,7 @@ Lena has the chair, and she has her bare feet up on the edge of his mattress. Sh
 "If you wake him I'll have you arrested," says Lena, "and he'd have to do it. He's been asleep since ten."\n\n`;
     t += {
       self: `"It was when you were in that bed," she says. "I couldn't get him out of the room. He'd been carrying your ship about all day, and he didn't know where to put it down. I said that he could put it down there."`,
-      vent: `"It was the lower ring," she says. "Mira wouldn't eat with him, and she wouldn't eat with me. You weren't eating. He put his tray down across from mine, and said that somebody had to. He didn't say what."`,
+      vent: `"It was the lower ring," she says. "Mira wouldn't eat with him, and she wouldn't eat with me. You were eating in your quarters. He put his tray down across from mine, and said that somebody had to. He didn't say what."`,
       cut: `"It was after the wall," she says. "He brought me the hull figure, at three in the morning. I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`
     }[f.crisis] || `"He brought me the hull figure one night, at three in the morning," she says. "I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`;
     if (mira) t += `\n\nShe caps her pen. "He stops outside engineering first. He does it every night. He waits there until he hears Mira drop something, and then he comes along here. I've decided that I like it."`;
@@ -882,7 +882,7 @@ She looks at the racks where people are meant to lie down and get better. There'
       living: `"You picked us," he says. His voice cracks on it, and he lets it. "I looked at the vault board, after. It used to be a bigger number. There's people here who'll never say thank you for it, and I went to say it myself, and I couldn't. I don't know what that makes me."`
     }[f.vault_sacrifice] || `"They tell me things," he says. His voice cracks on it, and he lets it. "The ones who are dying, and the ones who did it, and the ones who'd just like to be let off. I say the right thing. I've a cupboard of it. I went to the cupboard this morning, and I could see the back."`;
     t += `\n\n`;
-    const table = deadSinceTether(), names = whatRemainsJoinNames(table);
+    const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There are more bowls out than there are people. "That's Amara's, and that's Sela's," he says. "I never sat down with either of them.${table.length ? ` I did with ${names}. I put ${table.length > 1 ? "those" : "that one"} out last.` : ``} It's only a bowl. You'd be amazed what you can hold up with a bowl."\n\n`;
     else if (table.length) t += `There are more bowls out than there are people. "${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}," he says. "Same ${table.length > 1 ? "places" : "place"} as always. It's only a bowl. You'd be amazed what you can hold up with a bowl."\n\n`;
     return t + `He dries his hands, one finger at a time.
@@ -1366,7 +1366,7 @@ So the two of you do the stocktake. It isn't due until the end of the week. She 
 
 You call it out by lot and she says yes, or she says nothing until you've looked again. Sutures. Saline. A box marked DO NOT USE that she tells you to count as well. "It's not a warning," she says. "It's a lot number with an opinion."
 
-On the third shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
+On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
 
 ${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
 

@@ -243,6 +243,7 @@ function secretExit() {
 function secretEndingLine() {
   const who = secretHolder(), end = state.flags.secret_end;
   if (!who || !SECRETS[who].after[end]) return "";
+  if (who === "sela" && state.flags.turn_stop === "vault") return ""; // SUN-REVIEW-GPT-STORY-01: the vault went on without them
   if (state.flags.secret_how === "found") return SECRETS[who].gone[end] || "";
   return isAlive(who) ? SECRETS[who].after[end] : ""; // someone who died later is not said to be doing it still
 }

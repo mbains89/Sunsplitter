@@ -35,6 +35,9 @@ for (const [end, scene] of Object.entries(FILE_LATER)) {
 function leftLaterLine(who) {
   const f = state.flags;
   if (who === "tomas") return { planted: ` His beans went in on a Sunday.`, vault: ` His seeds are in the vault, in a drawer with no name on it.`, read: ` People still say "not with the beans" when they mean something else.` }[f.left_crate] || "";
+  if (who === "jiro" && endingAhead() === "Landfall") return { // SUN-REVIEW-GPT-STORY-01: she isn't flying anymore
+    played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It was nearly as good.`, off: ` The ship was two degrees off, all the way down, from where he would have had it.`,
+    kept: ` The ship flew his four and four, every six hours, all the way down.`, muffled: ` The ship flew his pattern in silence, all the way down.`, moved: ` The ship flew his pattern ten minutes late, all the way down, so that nobody had to look up.` }[f.left_heading] || "";
   if (who === "jiro") return { played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It is nearly as good.`, off: ` The ship is still two degrees off where he would have had it.`,
     kept: ` The ship still flies his four and four, every six hours.`, muffled: ` The ship flies his pattern in silence now.`, moved: ` The ship flies his pattern ten minutes late, so that nobody has to look up.` }[f.left_heading] || "";
   return { asked: ` On the list, her fact is that she asked politely, and waited.`, kept: ` On the list, her fact is that she kept a ship going for six years by herself.`, me: ` On the list, her fact is that you heard her.` }[f.left_fact] || "";

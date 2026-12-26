@@ -319,7 +319,7 @@ SAY AGAIN, says the pipe, from the other end. SAY AGAIN. SAY AGAIN.
 You turned down the form. It asked for leave to hold hands. They've kept to that. As far as you know, they haven't touched each other since.`
       : `Sela is late.
 
-It has never happened before. ${sunWhite() ? `It's the hour, in the ordinary white light,` : `The deck lights have gone yellow,`} and there's nobody at the bulkhead. There are three people in the corridor pretending that they were only passing.
+It has never happened before. ${sunWhite() ? `It's the hour, in the ordinary white light,` : `The deck lights have gone yellow,`} and there's nobody at the bulkhead.${[``, ` There's somebody in the corridor, pretending that they were only passing.`, ` There are two people in the corridor pretending that they were only passing.`][visibleLivingCrewCount() - 2] ?? ` There are three people in the corridor pretending that they were only passing.`}
 
 Two minutes. Three.
 
@@ -345,7 +345,7 @@ At the corner there's a second person, in a blanket, with her white hair standin
         { text: "Start it for her. Say the first name yourself.", next: "lives_back", effects: { cohesion: 3 }, flag: { request_end: "started" }, affinity: { sela: 4 },
           reply: [`You say Rourke, because that's the one you know.`, { who: "sela", text: `Sela gets her breath back somewhere around the third name. She does the rest in five minutes, and she doesn't drop a word. Then she turns round, in one boot, with great dignity. "Thank you," she says. "I was detained."` }] },
         { text: "Look at the ceiling until she's ready.", next: "lives_back", effects: { cohesion: 2 }, flag: { request_end: "quiet" }, trust: { sela: 4, vess: 3 },
-          reply: [{ who: "vess", text: `Four people look at the ceiling. "Good ceiling," says Vess, from inside the blanket. She has been practicing jokes. It arrives about a second late, and it's perfect.` }] },
+          reply: [{ who: "vess", text: `${["You look", "Two people look", "Three people look"][visibleLivingCrewCount() - 2] || "Four people look"} at the ceiling. "Good ceiling," says Vess, from inside the blanket. She has been practicing jokes. It arrives about a second late, and it's perfect.` }] },
         { text: "\"Vess. You might as well come and stand with her.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { request_end: "joined" }, affinity: { vess: 4 },
           reply: [{ who: "vess", text: `Vess comes, holding the blanket shut with one hand. She puts the other one flat on the wall. Sela looks at it, and moves her own along until the little fingers are touching. "That's hand-holding," Vess tells you, over her shoulder. "I've got the paperwork."` }] }
       ];

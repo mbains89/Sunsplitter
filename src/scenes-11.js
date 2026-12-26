@@ -57,6 +57,8 @@ On the line she gives you the range, and nothing else. At two hundred meters she
     image: "images/bulkhead.jpg",
     onEnter: () => {
       if (!isRecovered("tomas")) {
+        const missed = LIVING_CREW_KEYS.filter(who => deadSinceTether().includes(who)).join("_");
+        if (missed) state.flags.tomas_missed = missed;
         state.recovered.tomas = true;
         if (state.flags.tether_rushed) state.flags.trays_dead = true;
         remember("Recovered Tomas alive from the agri-annex.");

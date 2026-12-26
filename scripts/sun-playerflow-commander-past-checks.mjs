@@ -86,7 +86,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
     // The scene's own words that this past would contradict are found and changed, in both tellings.
     for (const [id, s] of Object.entries(P.says)) if (s.fix) for (const telling of ["a", "b"]) for (const flags of id === "file_spent" ? [{ past: "denied" }, { past: "owned", before_told: "elias" }] : [{ rourke: P.wake.rourke }]) {
-      start(past, { telling, flags }); const raw = scenes[id].text, was = typeof raw === "function" ? raw() : raw, now = s.fix(was); if (now === was || flags.before_told && now.includes("owned it when I asked")) errors.push(past + " " + id + telling + ": the words to change have moved"); }
+      start(past, { telling, flags }); if (flags.rourke) state.memories = [P.wake.memory]; const raw = scenes[id].text, was = typeof raw === "function" ? raw() : raw, now = s.fix(was); if (now === was || flags.before_told && now.includes("owned it when I asked")) errors.push(past + " " + id + telling + ": the words to change have moved"); }
     // 4. late in the run, once, and in the place of the place that comes back
     start(past, { flags: { act1_left: "none", act1_drawn: "seal-power-stores-coolant", junctionChoice: "none", course_seen: "tender", tender: "signed" } }); state.crisisPath = "breath"; show("offshift_open"); if (state.scene !== "before_late") errors.push(past + ": the late scene did not come: " + state.scene); else { pick(list("before_late")[0]); if (state.scene === "before_late" || !state.flags.before_end || !state.flags.before_with) errors.push(past + ": the late scene comes twice"); if (state.scene === "place_back") errors.push(past + ": two owed scenes"); }
   }
