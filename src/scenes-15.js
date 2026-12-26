@@ -43,10 +43,10 @@ registerScenes({
       if (state.flags.planet === "deferred") {
         t += `\n\nNobody asks where. Everyone already knows: the rogue planet from the first sweep, the one you told to wait. Now it has a window. Going through it is still an order, and nobody has given that one.`;
       } else if (state.flags.planet !== "committed") {
-        t += `\n\nNobody asks where. The charts answer anyway: one body inside the corridor, a rogue planet, starless, ice over rock. A window is a fact. Going through it is an order, and nobody has given that one.`;
+        t += `\n\nNobody asks where. The charts answer anyway: one body inside the corridor, a rogue planet, starless, ice over rock. Going there would be an order, and nobody has given that one.`;
       }
-      if (state.flags.planet === "committed") t += `\n\nThe room is quiet in a new way. You gave them that world when it was a smudge on a sweep and the date was a guess. Now there is a window three days wide, and three days can be missed.`;
-      else t += `\n\nThe room is quiet in a new way. For weeks every plan aboard has been built on fog. The fog is gone, and it turns out fog was doing some work: nobody can round anything off anymore.`;
+      if (state.flags.planet === "committed") t += `\n\nThe room goes quiet. You picked that planet when it was a smudge on a sweep and the date was a guess. Now there's a window three days wide, and three days can be missed.`;
+      else t += `\n\nThe room goes quiet. For weeks every plan aboard has been a guess, and you could be generous with a guess. Nobody can round anything off anymore.`;
       if (isAlive("lena")) {
         t += `\n\nLena breaks it, because of course she does. "He did my math while he was at it. I asked — don't make faces. Ninety to a hundred twenty cycles, and he refused to give me the kind number. First honest prognosis I've had that I didn't write myself."
 
