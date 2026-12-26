@@ -123,7 +123,7 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.bond_elias_mending(); // SUN-SECOND-TELLING-05
       // Preserve the already-authored unmended-jacket consequence, not a new reconciliation.
       if (!isAlive("mira") && miraDiedByCommanderCall()) {
-        return `There's a work jacket folded up next to Elias. The cuff is torn, and there's a needle in it.\n\nHe sees you looking.\n\n"Not tonight, Commander," he says.\n\nHe folds the jacket over the needle. You leave it there.`;
+        return `There's a work jacket folded up next to Elias. The cuff is torn, and there's a needle in it.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it there.`;
       }
       return `You're getting up to go when Elias pulls somebody's work jacket across his knees. The cuff has come open along the old stitches.\n\n"Hold that edge, Commander."\n\nYou hold it. He puts the needle back through the same holes. His stitches are very small, and he hides the knot on the inside, where it won't catch on a hatch. Then he pulls at it with both thumbs, to see.\n\n"Do you do everybody's?" you ask him.\n\n"Only the torn ones."\n\nYou look for the list. There's always a list. There isn't one for this.\n\nHe folds the jacket with the good cuff on top. "Leave it on the chair," he says. "They'll know where to look."\n\nIt's the only job that anybody has given you lately that was finished when you'd finished it.`;
     },

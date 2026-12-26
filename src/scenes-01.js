@@ -7,7 +7,7 @@ function daysPassText() {
     together: ` People have started to turn up for meals at the same time. Nobody told them to.`,
     hard: ` Every shift starts on the minute. Nobody stays at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
     watch: ` People stop talking a little before you come in, and start again a little after you've gone.`
-  }[state.flags.leadership] || ``}\n\nSomething in the dark part of the ship goes knock, now and then. It's only the hull. Everybody has been to see who it was, once.`;
+  }[state.flags.leadership] || ``}\n\nSomething in the dark part of the ship goes knock, now and then. It's the metal, getting cold. Everybody has been to see who it was, once.`;
 
   if (state.flags.priority === "repairs") {
     base += `\n\nThe seals that Mira did first are still holding. You notice it mostly because nothing happens.`;
