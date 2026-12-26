@@ -136,7 +136,7 @@ registerScenes({
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
-      return `Elias is re-checking a seal that does not need checking. He hears you and does not stop.\n\n"The countdown said ninety. I sealed at eighty."\n\nThe wheel takes a quarter turn it did not have to give.\n\n"There were faces in the tube glass. I knew four of them. That's the whole report."`;
+      return `Elias is checking a seal that doesn't need it. He hears you come up behind him, and he doesn't stop.\n\n"They gave me ninety seconds," he says. "I shut it at eighty."\n\nThe wheel goes round another quarter turn. It had been as tight as it goes.\n\n"It has a window in it, that hatch. There were people at the window. I knew four of them." He wipes the wheel. "That's the whole report."`;
     },
     choices: [
       { text: "Whose order was it?", flag: { said_order: "asked" }, next: "aftermath_seal_order", alive: "elias" },
@@ -147,14 +147,14 @@ registerScenes({
   aftermath_seal_order: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"Flagged station command. Station command had been dead an hour by the debris log. So whose order did I follow."\n\nHe sets the wheel.\n\n"Standing question."`,
+    text: `"It said STATION COMMAND," says Elias. "Station command had been dead for an hour. It's in the debris log. So whose order did I follow?"\n\nHe sets the wheel.\n\n"Standing question."`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
   aftermath_seal_holds: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"The seal held. That's what I'm for."\n\nHe moves to the next seal that does not need him.`,
+    text: `"It held," says Elias. "That's what I'm for." He goes on to the next one. There's nothing wrong with that one, either.`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 

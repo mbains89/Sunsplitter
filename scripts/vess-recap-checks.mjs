@@ -69,8 +69,8 @@ function exerciseVessRecap(fixtures, mode) {
         if (f.phase === "declined") click("Decline. Log it clean.");
         else {
           click("Accept the offer");
-          if (f.phase === "complete") { click("Give her the window"); click("Let the hour end"); }
-          else click("Keep the window for the ship");
+          if (f.phase === "complete") { click("Let her send them"); click("Let the hour end"); }
+          else click("Keep it for the ship");
         }
         click("Walk in on Amara and Tomas"); click("Stay. Join"); click("Dress and leave");
         expect(state.scene === "pursuit_window", "actual route missed recap");

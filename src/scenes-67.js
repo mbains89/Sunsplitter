@@ -174,14 +174,14 @@ You won't be able to stop beside it. There'll be about five minutes when the two
   sail_talk: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `She is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has nineteen weeks to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
+      let t = `She is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has seventeen weeks to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
 
 "My receiver's no good," she says. "It went very quiet all at once, a while ago. I thought, well, that's the end of that. I can only hear you because you're on top of me." There's a clink, like a cup being put down. "So go on. What have I missed?"
 
 Everyone on the bridge has turned round to look at you.`;
       if (isAlive("lena")) t += `\n\n"I'd tell her," Lena says quietly, with her hand over the microphone. "You don't let people walk into that room without telling them what's in it."`;
-      if (isAlive("tomas")) t += `\n\n"I'd not," says Tomas. "She's nineteen weeks by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
-      else if (isAlive("amara")) t += `\n\n"Nineteen weeks on her own with that, though," says Amara. "You can't even hand her a cup of tea."`;
+      if (isAlive("tomas")) t += `\n\n"I'd not," says Tomas. "She's seventeen weeks by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
+      else if (isAlive("amara")) t += `\n\n"Seventeen weeks on her own with that, though," says Amara. "You can't even hand her a cup of tea."`;
       if (isAlive("elias")) t += `\n\n"Three minutes," says Elias.`;
       return t;
     },

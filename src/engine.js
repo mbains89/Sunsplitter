@@ -791,7 +791,7 @@ function choiceReplyHtml(lines) {
 // with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody, nor one that
 // stands between two alarms (SUN-SECOND-READING-01: act3_lethal_elias_sealant is a breath, so it is a screen again).
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
-  observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
+  observation_nightshift_ask observation_nightshift_leave berths_manifest aftermath_seal_order aftermath_seal_holds mira_root_cause_logged vault_sacrifice act3_vault_face_read
   act3_lethal_lena_sterile act3_lethal_lena_power breath_after custody_after pregnancy_check`.split(/\s+/));
 const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late", "pursuit_window"]);
 
@@ -801,7 +801,7 @@ function foldedExit(id) {
   const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
-  if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
+  if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
   if (only && only.flag && !["spine_late", "vault_sacrifice"].includes(id)) return null;
   return only && Object.keys(only).every(key => ["text", "next", "flag"].includes(key)) ? only : null;
 }
@@ -1819,7 +1819,11 @@ function resolveSceneImage(id, scene) {
   return chosen;
 }
 
+// SUN-FEWER-TAPS-01: three screens whose second one is folded away show its picture on every other run, so that it is still seen.
+const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
+
 function resolveSceneImageUngated(id, scene) {
+  if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
   const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.
   // PRE: existing scene admission / saved-scene render, unchanged.

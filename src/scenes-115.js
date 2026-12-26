@@ -131,7 +131,7 @@ They've all found some reason to be on the bridge. `;
         elias: `"The ruler was my idea," says Elias.`,
         sela: `"I have four until five," says Sela. "I will not touch anything. I have been told that this is the whole of the job."`,
         mira: `"I've moved the ${state.flags.final === "comfort" ? "hull" : "drive"} alarm off your bunk," says Mira. "It goes to mine now. I've tested it twice. I enjoyed the second time."`,
-        lena: `"You've been up for nineteen hours," says Lena. "I'm not being kind. I'm reading it off your eyes."`,
+        lena: `"You've been up for twenty-two hours," says Lena. "I'm not being kind. I'm reading it off your eyes."`,
         tomas: `"I made something for whoever's up," says Tomas, "and I made too much of it, so there'll have to be a few of us."`,
         jiro: `"Two until three," says Jiro. "I asked for it. Nothing has ever happened between two and three. I've looked."`,
         vess: `"Relieving the watch," says Vess. She leaves a gap. "I've only ever read about it."`

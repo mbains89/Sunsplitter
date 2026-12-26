@@ -122,7 +122,7 @@ You count them. It doesn't take long. There ${n === 1 ? "is" : "are"} ${["none",
     if (elias && amara) t += `Elias comes to see you. It's about Amara. "She isn't eating," he says. "She says she ate earlier. I've checked. She gives it to ${isAlive("sela") ? "Sela" : "whoever's nearest"}." He puts a hand on the last drum of feedstock. "That's ten days of paste. Make it into paste."\n\n`;
     if (amara) t += `${elias ? `An hour later it's Amara, and it's about Elias.` : `Amara comes to see you about the last drum of feedstock.`} "${elias ? `He's sleeping up against the Deck 4 door, love. The board says that seal's fine, and he says it isn't. If it goes, he'll hear it, and he'll shut the next door. I went and looked. The next door's on our side of him.` : `The board says the Deck 4 seal's fine, love, and it isn't.`} That drum would make a patch, and a patch would hold for months." ${{
       full: `You ask her about the food. "The trays are coming up lovely," she says.`,
-      minimal: `You ask her about the food. "I've nineteen beans, love," she says. "We'll be grand."`,
+      minimal: `You ask her about the food. "I've fourteen beans, love," she says. "We'll be grand."`,
       rebuild: `You ask her about the food. "It's growing," she says. "I've had words with it."`
     }[f.hydro] || `You ask her when she last ate. "Earlier," she says.`}\n\n`;
     if (!elias && !amara) t += `There's one drum of feedstock left. It would make a patch, and that would hold the Deck 4 seal for months. Or it would make paste, and that's another ten days of food.\n\n`;
