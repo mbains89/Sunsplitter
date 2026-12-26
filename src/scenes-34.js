@@ -168,7 +168,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       if (rescueSettled("tomas")) {
         return [
           { text: "It's a bit colder. Leave it at that.", flag: { said_door: "data" }, next, reply: [`You keep walking. The ship reads no warmer than it did the last time you checked.`] },
-          { text: "Spend an hour mending something, where everybody can see you.", next, flag: { said_door: "door" }, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart in plain view, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you with the rest and does not slow.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
+          { text: "Spend an hour mending something, where everybody can see you.", next, flag: { said_door: "door" }, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart out in the open, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you like everybody else, and he doesn't slow down.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
         ];
       }
       const meant = privateHourTaken() ? null : debtNoticeMeant();
