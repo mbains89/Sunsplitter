@@ -495,7 +495,7 @@ function validImportedSnapshot(data) {
     // SUN-DAWNBREAK-01 (L-066)
     dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     // SUN-LEFT-BEHIND-01 (L-066)
-    left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
+    vess_logs: ["sent"], left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
