@@ -10,7 +10,8 @@ import { createHash } from "node:crypto";
 // SUN-YELLOW-CIRCLE-ROUTE-01: comfort's and endure's is circle_count; the matrix reads that one field as its old value.
 // SUN-ENDINGS-01: the closest person speaks before the last order (text of 27 of 81 rows; nothing else moved).
 // SUN-NEW-PLAYER-01: final_choice says whether setting the course can end on the ground (one paragraph more in all 81 rows; nothing else moved).
-const BASELINE_FINGERPRINT = "dc496ed95ad3176e429a75b960eb9d0f3f51357b8661a42f14bfd036a0251f73";
+// SUN-LAST-CHOICE-01: final_choice's first telling is in plain words (text of all 81 rows, and three labels); compared row by row with the base, the state, setup, orders, prices and image of none moved.
+const BASELINE_FINGERPRINT = "e1501068199204c496688eb40fe538f82d5cf57d427526c0a0fdf140b227ac63";
 const planets = ["unset", "deferred", "committed"];
 export const jiroVoiceFixtures = planets.flatMap(planet =>
   ["alive", "dead", "missing"].flatMap(life =>
@@ -36,7 +37,7 @@ function exerciseJiroVoice(fixtures, mode) {
     const hold = choices.find(c => c.flag && c.flag.final === "hold");
     if (hold.alive === "mira") {
       const prefix = state.flags.planet === "committed" ? "Hold course" : "Set course for the rogue planet";
-      expect(hold.text === prefix + " — Mira can keep the drive honest.", "Mira capability or destination label changed");
+      expect(hold.text === prefix + ". Mira can keep the drive honest.", "Mira capability or destination label changed");
     }
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable exit");
   };
@@ -81,7 +82,7 @@ function exerciseJiroVoice(fixtures, mode) {
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
         display("sun_payoff"); click("Leave them without a speech.");
-        expect(state.scene === "final_choice" && html().includes("Before the last orders, the ship collects its debts."),
+        expect(state.scene === "final_choice" && html().includes("You walk the ship once, before the last order."),
           "doctrine order did not open the final orders with the memory preamble");
         expect(state.recovered.jiro && isAlive("jiro") && !relationshipDebtors().includes("jiro"),
           "reproduction invented absence or debt");

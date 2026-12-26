@@ -323,7 +323,7 @@ export function vaultRevealTradeoffChecks(runtime) {
       errors.push(`vault_reveal does not render immediate tradeoff label ${label} with Show costs ON`);
     }
   }
-  for (const phrase of ["Living priority", "Future priority", "Dual mandate", "not a virtue test", "which reserve takes the first loss"]) {
+  for (const phrase of ["Living priority", "Future priority", "Dual mandate", "isn't enough to go round", "go short first"]) {
     const source = phrase.includes("priority") || phrase === "Dual mandate"
       ? [fixture.living.text, fixture.future.text, fixture.both.text].join(" ")
       : fixture.sceneText;

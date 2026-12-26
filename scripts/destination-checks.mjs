@@ -18,7 +18,8 @@ import { createHash } from "node:crypto";
 // SUN-ENDINGS-EARNED-01: an order that ends in one of the five endings with no route meets one last scene first, and every ending
 // is told anew (ending text, flags.last_night and the crisis line of the outcome rows; titles, resources and What Remains unchanged).
 // SUN-LAST-ORDER-01: the order is carried out first (order_out), and the ending says how: flags.last_order and one paragraph of each row; titles, resources and What Remains unchanged.
-const BASELINE_MATRIX = "6a1821c80a935fd3133dc82c5ebf8eb6a5e5e6da66b50b11d48313cd5d107bc8";
+// SUN-LAST-CHOICE-01: final_choice's first telling is in plain words (text of all 480 rows); compared row by row with the base, the state, setup, orders, prices and image of none moved.
+const BASELINE_MATRIX = "f581b22714ea4723225ee41c6d2e1894dd85e48ac0ec8714f6ff8c655448a8cc";
 const BASELINE_OUTCOMES = "8822f83beb6624f78e457c80ce9ad8bdfa444a0c6f95807c09adf84dc8d16d74";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
@@ -78,23 +79,23 @@ function exerciseDestination(fixtures, mode) {
       "setup lost committed-course truth");
     // SUN-DIET-MEMORY-FOLD-01: the folded ship_memory_payoff text opens the first arrival only; the
     // aborted-burn return has already collected those debts.
-    expect(html().includes("Before the last orders, the ship collects its debts.") === (state.flags.patch !== "aborted"),
+    expect(html().includes("You walk the ship once, before the last order.") === (state.flags.patch !== "aborted"),
       "memory preamble printed on the wrong arrival");
     // SUN-RECAP-HONESTY-01: from 0.25 the run has met the B-four breach, and the preamble says so.
     const memoryLines = { proper_seal: "Deck 4's proper seal still holds.", jury_rig: "Deck 4's thin patch has already let go once, at B-four.",
-      open_wound: "Deck 4 has already opened once along the underfunded seam." };
-    const memoryLine = memoryLines[state.flags.ship_memory] || "Structural memory is quiet for once.";
+      open_wound: "Deck 4 has already opened once, along the seam that was never finished." };
+    const memoryLine = memoryLines[state.flags.ship_memory] || "Nothing on Deck 4 is complaining, for once.";
     expect(html().includes(memoryLine) === (state.flags.patch !== "aborted"), "memory preamble lost the Deck 4 state");
     const hold = choices.find(c => c.flag && c.flag.final === "hold");
     const oldLabels = {
       jiro: "Hold course for the rogue planet. We finish what we started.",
-      mira: "Hold course — Mira can keep the drive honest.",
-      rough: "Hold course anyway. Navigation will be rougher without full crew buy-in."
+      mira: "Hold course. Mira can keep the drive honest.",
+      rough: "Hold course anyway. You're short of the hands you need, and it will be a rougher ride."
     };
     const newLabels = {
       jiro: "Set course for the rogue planet.",
-      mira: "Set course for the rogue planet — Mira can keep the drive honest.",
-      rough: "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in."
+      mira: "Set course for the rogue planet. Mira can keep the drive honest.",
+      rough: "Set course for the rogue planet anyway. You're short of the hands you need, and it will be a rougher ride."
     };
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
@@ -103,7 +104,7 @@ function exerciseDestination(fixtures, mode) {
     if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
       expect(comfort.text === (committed ? "Abandon the destination." : "Leave the destination unset.") +
         " Spend the remaining fuel on speed and comfort.", "comfort label invents an existing destination");
-    else expect(comfort.text === "Push for comfort anyway — even if some of the living will not thank you.",
+    else expect(comfort.text === "Spend the remaining fuel on comfort anyway. Some of them won't thank you for it.",
       "existing debt wording changed");
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable final exit");
   };
