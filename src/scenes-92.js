@@ -50,7 +50,7 @@ function shopEndingLine() {
   return {
     one: `The shop still has you down as a new customer. There's an offer on.`,
     early: `The shop opens every night at ten, and asks after you by name.`,
-    last: `The shop opens every night at ten. You've never seen another customer do as well, it says, and it has looked.`,
+    last: `The shop opens every night at ten. It has never seen another customer do as well, it says, and it has looked.`,
     paid: `The shop opens every night at ten. Your credit is good there. It isn't good anywhere else.`,
     worked: `There's a badge on a hook by the shop. It says HELLO! I'M NEW HERE!, and people take turns.`,
     owed: `Your account at the shop is overdue. It mentions it every morning, very politely, and it has begun to add a kiss.`,

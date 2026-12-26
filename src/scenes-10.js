@@ -32,8 +32,8 @@ registerScenes({
 
 ${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
-        future: `You have ${isAlive("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
-        living: `You have ${isAlive("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
+        future: `You have ${rescueSettled("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
+        living: `You have ${rescueSettled("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
       }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${isAlive("jiro") ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
       if (isAlive("mira")) {
         t += `\n\nMira reads the drift twice before she says it. "We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling. I can match it if I throw out reserve water. Eleven hundred liters. It won't get cheaper while we talk."`;

@@ -1,7 +1,7 @@
 // SUN-NEW-PLAYER-01 — what five new players tripped over.
 //   A. what is said before the last order is true: an order to set the course reaches the planet when somebody says the
 //      ship can be landed, and never when they say that it can't; so does going hungry, which is offered only then;
-//   B. whoever says it is alive and aboard, and both briefings name the ten from the stores;
+//   B. whoever says it is alive and aboard, and both briefings name the ten in the stores;
 //   C. Lena and Mira speak of the airlock when it was opened, and never otherwise; a partner is named only when she is alive.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
@@ -51,7 +51,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.wrong.slice(0, 5), [], `${out.wrong.length} wrong`);
 assert.ok(out.tally.open > 50 && out.tally.blocked > 50 && out.tally.hungry > 20, JSON.stringify(out.tally));
 for (const [split, living] of out.brief) {
-  assert.match(split, /ten from the stores/); assert.match(living, /ten from the stores/);
+  assert.match(split, /ten in the stores/); assert.match(living, /ten in the stores/);
   assert.ok(living !== split, "a spent vault is not named in the briefing");
 }
 for (const text of out.hours[0]) assert.doesNotMatch(text, /You gave that order|airlock log/);

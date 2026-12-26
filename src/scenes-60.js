@@ -137,7 +137,7 @@ registerScenes({
     },
     get choices() {
       const opts = [{ text: "Fold it. Pin it. Say nothing, ever.", next: "book_slate" }];
-      if (ROMANCEABLE.some(who => state.romance[who] && isAlive(who))) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
+      if (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) || (state.flags.vess_intimate && isAlive("vess"))) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
         reply: [{ who: "jiro", text: `Jiro looks at the correction for some time. "That'll move the market," he says.` }] });
       return opts;
     }

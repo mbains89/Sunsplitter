@@ -127,7 +127,7 @@ Afterward she draws nothing on your skin. She folds the blanket, once, and puts 
         state.pursuit.sela = true;
         addAffinity("sela", 24);
         if (isAlive("jiro")) addAffinity("jiro", -5);
-        if (state.flags.sela_vault_vow === "accepted") {
+        if (state.flags.sela_vault_vow === "accepted" && state.flags.pursuit_sela_cost !== "private_vow") {
           remember("Sela chose a second series and logged an irrevocable vow: no command privilege for vault places between you.");
         } else {
           remember("Sela chose a second series under a private vow only.");

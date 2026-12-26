@@ -10,7 +10,7 @@ Object.assign(LIVES_BEATS, {
   cat: { cast: ["amara", "elias"], due: id => id === "time_pass" && livesHas("cat") && !state.flags.cat },
   cat_late: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.cat && !state.flags.cat_end && livesOthers("").length > 2 },
   ifme: { cast: [], due: id => CALL_SCENES.includes(id) && livesHas("ifme") && !state.flags.ifme && !ifmeFor() && livesOthers("").length > 3 },
-  ifme_read: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.ifme && !state.flags.ifme_end && !!ifmeFor() },
+  ifme_read: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.ifme && !state.flags.ifme_end && !!ifmeFor() && livesOthers("").length > 1 },
   ifme_back: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.ifme && !state.flags.ifme_end && !ifmeFor() && livesOthers("").length > 2 }
 });
 
@@ -160,7 +160,7 @@ There's a pencil on a string. Down at the bottom, somebody has ruled one more li
   // Five versions, by who. Only their one written line is quoted. IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   ifme_read: {
     image: "images/corridor_variant_2.jpg",
-    onEnter: () => { if (!ifmeFor()) return "lives_back"; },
+    onEnter: () => { if (!ifmeFor() || livesOthers("").length < 2) return "lives_back"; }, // two of them speak
     text: () => {
       const who = ifmeFor();
       if (!who) return `The sheet is on the galley wall.`;

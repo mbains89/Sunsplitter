@@ -813,15 +813,16 @@ function whatRemainsTermsFact() {
   return parts.join(" ");
 }
 
+// SUN-REVIEW-STORY-01: the board shows what the dead last felt about you, so nothing moves it afterward.
 function addAffinity(who, amount) {
-  if (state.affinity[who] !== undefined) {
+  if (state.affinity[who] !== undefined && !state.dead.includes(who)) {
     const cap = STAT_CAPS.affinity;
     state.affinity[who] = clamp(state.affinity[who] + amount, cap.min, cap.max);
   }
 }
 
 function addTrust(who, amount) {
-  if (state.trust[who] !== undefined) {
+  if (state.trust[who] !== undefined && !state.dead.includes(who)) {
     const cap = STAT_CAPS.trust;
     state.trust[who] = clamp(state.trust[who] + amount, cap.min, cap.max);
   }
@@ -1090,6 +1091,9 @@ function visibleLivingCrewCount() {
 
 // SUN-STORY-BIBLE-01: a run can lose everybody but one, or everybody. The scenes that take a crowd for granted ask
 // here first. lastOneName is empty when nobody is left.
+// A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
+function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
+
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1538,8 +1542,9 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    if (dead("tomas")) p = `${gone("tomas")} ${f.trays_dead ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
-    else if (f.trays_dead) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
+    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
+    else if (bare) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
     else p = `Tomas was alive when the run ended. He still tastes the soil bare-handed before planting; nobody comments.`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` The trays died in the rushed catch, and the room held him responsible.`;
     else if (f.trays_dead && f.manifest_lie) p += ` The trays died in the rushed catch; the manifest logged what he ate as breach loss.`;
@@ -1633,7 +1638,7 @@ function crewEpilogues() {
     if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;
     if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` The vault vow was spoken to her and not to the ship.` : ` The vault vow was spoken where the ship could log it: neither of you secures the other a place.`;
     else if (f.sela_vault_vow === "refused") p += ` The vault vow was refused.`;
-    if (f.custody_answer === "shared") p += dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
+    if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She held the second physical key to the vault for as long as there was a vault.` : dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
     if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
     else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
     if (state.romance.sela) p += ` She chose you without an audience.`;
@@ -1859,6 +1864,11 @@ function miraDiedByCommanderCall() {
   return attributableDeath("mira") ||
     !!(state.deathCause && state.deathCause.mira === "lost the shared medical line to Lena");
 }
+// SUN-REVIEW-STORY-01: the same, and then the late orders that the endings count (ORDERED_DEATH_CAUSES). What Amara asks about.
+function firstDeathOnYou() {
+  const who = (state.dead || []).find(k => ORDERED_DEATH_CAUSES.includes(state.deathCause && state.deathCause[k]));
+  return firstAttributableDeath() || (who ? { who, name: (crew[who] && crew[who].name) || who, cause: state.deathCause[who] } : null);
+}
 function firstAttributableDeath() {
   for (const k of (state.dead || [])) {
     if (attributableDeath(k)) return { who: k, name: (crew[k] && crew[k].name) || k, cause: state.deathCause[k] };
@@ -1876,7 +1886,7 @@ function eligLena()  { return isAlive("lena"); }
 function eligElias() { return isAlive("elias") && !isAlive("mira"); } // LOCK 4: alive-Mira branch cut
 function eligMira()  { return isAlive("mira") && state.crisisPath === "custody" && state.flags.custody_answer === "severed"; }
 function eligTomas() { return isAlive("tomas") && (leansLiving() || state.crisisPath === "breath"); }
-function eligAmara() { return isAlive("amara") && anyAttributableDeath(); }
+function eligAmara() { return isAlive("amara") && !!firstDeathOnYou(); }
 function eligJiro()  { return isAlive("jiro"); }
 function eligSela()  { return isAlive("sela"); }
 function eligVess()  { return isAlive("vess"); }
