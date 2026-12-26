@@ -26,7 +26,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (formRead ? !/one blank line in each/.test(b) : !new RegExp(NEW).test(b) || new RegExp(NEW).test(a)) errors.push("the wrong telling: " + where);
     if (/undefined|null|  |\\\\n\\\\n\\\\n|—/.test(b) && !formRead) errors.push("a gap: " + where); if (!b.endsWith("So what do you write?")) errors.push("it doesn't end on the question: " + where);
     if (!formRead) {
-      if (/hard burn/.test(b) !== (flags.patch === "aborted")) errors.push("the failed burn: " + where); if (/She's (still )?p/.test(b) !== (flags.planet === "committed")) errors.push("the course: " + where);
+      if (/hard turn/.test(b) !== (flags.patch === "aborted")) errors.push("the failed burn: " + where); if (/She's (still )?p/.test(b) !== (flags.planet === "committed")) errors.push("the course: " + where);
       if (/won't be a last message/.test(b) !== !!flags.last_tx_spent) errors.push("the last message: " + where); if (flags.patch !== "aborted" && !b.includes(landfallSaid(holdOrder().cost, holdOrder().need))) errors.push("the price of landing: " + where);
       for (const who of dead) if (new RegExp("says " + crewFirstName(who) + "|" + crewFirstName(who) + " (says|told|is|has)").test(b)) errors.push(who + " is dead: " + where);
       if (nearlyAlone() && /Everybody|[Pp]eople|[Ss]omebody/.test(b.replace(/everybody aboard knows/g, ""))) errors.push("a crowd: " + where);

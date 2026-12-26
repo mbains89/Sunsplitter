@@ -117,6 +117,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
+- **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of eleven minutes. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
   It speaks in capitals.

@@ -384,7 +384,10 @@ function buildWayBackText() {
   return text;
 }
 
+// SUN-LAST-ORDER-01: once the order has been seen carried out (src/scenes-125.js), the ending says how that went instead.
 function buildFinalOrderText(final) {
+  const done = orderEndingLine();
+  if (done) return `${final === "hold" ? `The course for the rogue planet is still up on the board. ` : ""}${done}\n\n`;
   return {
     turn: `You ordered the ship turned around for Earth. There was not enough left of her to finish the turn.\n\n`,
     hold: `The course for the rogue planet is still up on the board. You gave the order, and nobody has taken it down.\n\n`,
@@ -496,11 +499,14 @@ function buildStillBurningText(crisis, shape, final, planet) {
   else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. The galley is a good deal louder.\n\n`;
   else text += `You never did say which side you were on. People have given up asking. Some of them think that it was both.\n\n`;
   text += buildShipAfterText();
+  const done = orderEndingLine();
   if (final === "hold") {
     text += state.flags.course_briefed || state.flags.position_certain
       ? `The course remains locked on the rogue planet. The window is day 181 through day 184, and there's one pass at it. People have started to say "after the window," as if it were a holiday.\n\n`
       : `The course remains locked on the rogue planet. Fourteen months. No guarantee. Somebody has begun to cross them off.\n\n`;
+    if (done) text += `${done}\n\n`;
   }
+  else if (done) text += `${done}\n\n`;
   else if (final === "comfort") text += `You gave up on getting there, and spent the difference on heat and supper. Nobody has complained about supper.\n\n`;
   else if (final === "transmission") text += `One last message went out. For a few days everybody listened for an answer. Then somebody needed the headset for something else.\n\n`;
   else text += `There's nowhere in particular that you're going. There's a rota.\n\n`;
@@ -536,7 +542,9 @@ function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, l
 function buildLongDarkText(final, planet, emb, preg, shape, integ, sup) {
   let text = `You keep them alive${new Set(state.dead).size > 1 ? ", the ones who are left" : ""}. It has to be done again every morning.\n\n`;
   if (state.flags.crisis === "vent") text += `You don't use the word "all."\n\n`;
-  if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
+  const done = orderEndingLine();
+  if (done) text += `${final === "hold" ? `There may be a planet at the end of this. ` : ""}${done}\n\n`;
+  else if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
   else if (final === "hold") text += `You ordered the course held. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
   else if (final === "transmission") text += `You sent one last message into the dark. Nobody expects an answer. Somebody keeps the headset charged anyway.\n\n`;
   else if (final === "comfort") text += `You spent the fuel on being warm, and it was. You can't see as far ahead as you used to.\n\n`;

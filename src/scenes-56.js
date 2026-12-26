@@ -92,7 +92,7 @@ registerScenes({
         ? `Day one hundred eighty-one. The window is open. It shuts on day one hundred eighty-four.\n\n`
         : `The window is open. It will not stay open.\n\n`;
       t += `The planet stops being a number. It comes up in the glass as an absence, a round place with no stars in it, and by second shift it has an edge.\n\n`;
-      if (state.flags.patch === "failed") t += `Deck 4 is still open from the burn that aimed you here. The ring groans whenever the attitude jets fire.\n\n`;
+      if (state.flags.patch === "failed") t += `Deck 4 is still open from the turn that aimed you here. The ring groans whenever the attitude jets fire.\n\n`;
       if (isAlive("jiro")) t += `"One corridor, one pass," Jiro says. "I can put us down the center, where the braking is hardest and we choose our ground. Or I can take the shallow edge, where it's gentler and the ground chooses us. I've run it nine times. There's no third number."\n\n`;
       else if (isAlive("vess")) t += `${isRecovered("jiro") ? `Jiro's corridor is on the board in his own figures. ` : ``}"Corridor's good," Vess says. "Centre brakes hard, and we choose our ground. Shallow edge is easy, and the ground chooses us. I've flown a ship alone. I can fly this one with help. Say which."\n\n`;
       else t += `Nobody left aboard is a navigator. The corridor is on the board all the same. Down the center the braking is hardest and you choose your ground. Along the shallow edge it is gentler, and the ground chooses you.\n\n`;
