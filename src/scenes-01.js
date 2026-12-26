@@ -98,7 +98,7 @@ registerScenes({
   // PRE: from time_pass | WRITES: choice flags/effects/affinity only; nothing on entry
   // DEATH: none here (vent kills on its own entry) | DEAD SPEECH/APPEARANCE: trapped names, Elias/Lena/Tomas lines
   //   and the SUN-PROMISE-AT-STAKE-01 intercom lines are isAlive-gated
-  // IMAGE: REUSE images/crisis.jpg via the engine's crisis guards; no new art request
+  // IMAGE: images/mira_warped_hatch.jpg while Mira is alive, via the engine's crisis guards
   crisis: {
     get text() {
       const told = toldOtherwise("crisis"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04

@@ -283,7 +283,7 @@ Or she can burn the drive capacitors, and everybody keeps their lights. "Those c
   // PRE: after power_crisis, before time_pass; the original early living roster
   // WRITES: only the existing stores choice flag/effects; entry only orders events
   // DEATH: none | DEAD SPEECH/APPEARANCE: unchanged early roster, before lethal beats
-  // IMAGE: unchanged private_stores binding; no art work
+  // IMAGE: images/hidden_rations.jpg (people-free), by the sceneImages map
   // L-046 reopened narrowly by SUN-V035-PLAYTEST-MIDGAME-VARIETY-01.
   // Roll only before an offer is rendered. state.scene persists the selected
   // offer; sceneEntered resumes it without rolling or replaying a paid choice.

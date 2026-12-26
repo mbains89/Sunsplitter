@@ -128,9 +128,10 @@ At the far end she gives you one of the biscuits. She has been wanting to eat he
 
 registerScenes({
 
-  // PRE: before time_pass, two or more of the four living | WRITES: almost by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_4.jpg
+  // PRE: before time_pass, two or more of the four living | WRITES: almost by choice | DEATH: none
+  // IMAGE: images/four_notes_door.jpg when there are four notes, or REUSE images/corridor_pressure_4.jpg
   almost: {
-    image: "images/corridor_pressure_4.jpg",
+    get image() { return almostAsked().length === 4 ? "images/four_notes_door.jpg" : "images/corridor_pressure_4.jpg"; },
     onEnter: () => { if (almostAsked().length < 2) return "lives_back"; },
     text: () => {
       const asked = almostAsked(), many = numberWord(asked.length);

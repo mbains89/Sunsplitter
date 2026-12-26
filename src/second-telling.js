@@ -411,7 +411,7 @@ Somebody is talking in there. You stop to listen, because it's only one side of 
 
 "E-6103," says the voice. "Female. Both donors deceased. Jakarta arcology. Name, Noor." Then there's a gap, about as long as it would take somebody to answer.
 
-It's Sela. She has a blanket round her, and the manifest terminal on her knees. "You may come in," she says. "I have got to the end of her."
+It's Sela. She's on a crate at the manifest terminal, with a blanket round her. "You may come in," she says. "I have got to the end of her."
 
 She makes a small mark next to the line.
 

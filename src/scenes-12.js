@@ -4,7 +4,7 @@
 registerScenes({
 
   act2_tether_manifest: {
-    image: "images/medbay_dim.jpg",
+    image: "images/tomas_medbay_confession.jpg",
     onEnter: () => {},
     text: () => {
       const told = toldOtherwise("act2_tether_manifest"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-04
@@ -105,8 +105,9 @@ registerScenes({
   },
 
   // Spine placeholder after Tomas recovery → Jiro recovery
+  // IMAGE: the annex on its collar, its trays alive (SUN-NEW-PICTURES-01), or the corridor when it was lost
   act2_spine_next: {
-    image: "images/corridor.jpg",
+    get image() { return isAlive("tomas") && !state.flags.trays_dead ? "images/annex_green_hatch.jpg" : "images/corridor.jpg"; },
     onEnter: () => { if (secretComesDue()) return "dark_named"; }, // SUN-CREW-SECRET-01: nobody asked in time
     text: () => `${isAlive("tomas") ? "Somebody has found Tomas a berth, and a cup, and a pair of boots that nearly match.\n\n" : ""}It's the middle of a shift. There's a list of things to mend, and nobody has crossed anything off it yet.`,
     get choices() {

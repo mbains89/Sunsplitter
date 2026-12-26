@@ -12,7 +12,7 @@
 // STATE WRITES: flags.last_order, one of LAST_ORDERS[final]. The ending says what came of it (orderEndingLine). Unset in a
 //   save from past this scene, and then the ending reads as it did.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes from lastVoices, which asks isAlive.
-// IMAGE: REUSE of people-free plates only. Wanted: a small key in a glass-fronted panel; a dark planet crossing the stars.
+// IMAGE: images/drive_key.jpg for holding course; REUSE of people-free plates for the rest. Wanted: a dark planet crossing the stars.
 // CHRONOLOGY: VC-11. The drive is lit, or not lit, on the day after the order. The planet goes by within the week.
 // ═════════════════════════════════════════════════════════════════
 
@@ -29,7 +29,7 @@ const orderApart = () => endingAhead() === "Fracture"; // two suppers, or a crew
 
 const ORDER_OUT = {
   hold: {
-    image: "images/corridor_pressure_5.jpg",
+    image: "images/drive_key.jpg",
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       let t = `The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once. There's enough for one burn.\n\n`;
@@ -183,7 +183,7 @@ function orderEndingLine() {
 registerScenes({
 
   // PRE: orderScene() | WRITES: last_order by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_5.jpg, corridor_pressure_3.jpg, corridor_variant_3.jpg, rogue_planet.jpg (people-free)
+  // IMAGE: images/drive_key.jpg, or REUSE corridor_pressure_3.jpg, corridor_variant_3.jpg, rogue_planet.jpg (people-free)
   order_out: {
     get image() { return (ORDER_OUT[state.flags.final] || ORDER_OUT.hold).image; },
     onEnter: () => orderScene() ? undefined : lastScene(),

@@ -97,9 +97,9 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("act2_tether_dock", scenes.act2_tether_dock) !== "images/tether_dock_ruined.jpg") fallbackErrors.push("act2_tether_dock with trays dead and Tomas aboard no longer shows the ruined dock");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("mira");
   if (resolveSceneImage("crisis", scenes.crisis) !== "images/corridor_variant_2.jpg") fallbackErrors.push("crisis without Mira did not use corridor_variant_2");
-  // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in crisis.jpg, so her death leaves the plate up.
+  // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in the plate, so her death leaves it up. SUN-NEW-PICTURES-01: it is Mira's now.
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
-  if (resolveSceneImage("crisis", scenes.crisis) !== "images/crisis.jpg") fallbackErrors.push("crisis without Sela no longer shows crisis.jpg");
+  if (resolveSceneImage("crisis", scenes.crisis) !== "images/mira_warped_hatch.jpg") fallbackErrors.push("crisis without Sela no longer shows its own plate");
   // SUN-HIDDEN-PLATES-01: these approved plates render at the roster their scene really has (Jiro and
   // Vess, and for lead_together Tomas, not aboard yet), and give way when anyone they show has died.
   for (const [id, aboard, faces, fallback] of [
@@ -126,7 +126,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   // SUN-MEDBAY-EMPTY-01: the treatment bay is empty, not a corridor, when Lena or Jiro is not there.
   resetRunState(); state.recovered.tomas = true;
-  if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act2_tether_manifest before Jiro's recovery did not use the empty treatment bay");
+  if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/tomas_medbay_confession.jpg") fallbackErrors.push("act2_tether_manifest lost its Tomas plate");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
   if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_clock with Lena and Jiro aboard lost medbay_dim.jpg");
   state.dead.push("jiro");

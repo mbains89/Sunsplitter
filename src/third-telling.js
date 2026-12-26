@@ -540,7 +540,7 @@ The card's on the table, with one hundred and eighty-one on it. They all look at
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + `
 
-It's Sela. She's sitting on an upturned seed drum, with the lamp between her feet and the manifest terminal in her lap. She holds up one finger, without turning round. You wait.
+It's Sela. She's sitting on a crate at the manifest terminal, with the lamp beside her. She holds up one finger, without turning round. You wait.
 
 "E-6103," she reads. "Female. Both donors deceased. Jakarta arcology. Name, Noor." The finger comes down. "Thank you," she says. "I do not like to stop in the middle of a person."
 
@@ -548,7 +548,7 @@ She has a pencil on a string, and she makes a tick with it.
 
 "I read one out every day, so that somebody has," says Sela. "There are one hundred forty thousand and six, and I know how that will end. So I started close to Noor. I wanted to be sure of meeting one who was called something. There is a box for it, and nearly everybody has left it empty. I think that they were being kind. These two could not manage to be kind. They had a daughter for the length of one form."
 
-She moves along the drum. There's room on it for somebody else.`;
+She moves the lamp, and shifts along. There's room on the crate for somebody else.`;
     if (isAlive("elias")) return t + `
 
 "Twenty-seven," somebody is saying. "Present."
