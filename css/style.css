@@ -776,7 +776,7 @@ body::before {
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: #a04545; /* white on it reads at 6:1; on --accent it was 3.5:1 */
   border-color: var(--accent);
 }
 

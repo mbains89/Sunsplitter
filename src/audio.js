@@ -1833,6 +1833,8 @@ const shipSoundPlayer = (() => {
   // Called on a tap or a key, and whenever something that matters changed.
   function wake(fromGesture) {
     if (broken || !wanted() || hidden()) return;
+    // SUN-REVIEW-SCREENS-01: silence until the player has answered the notice for adults. Scrolling it is a touch, too.
+    if (!ctx && screen === "tone") return;
     if (!ctx) { if (!fromGesture) return; start(); }
     if (!ctx) return;
     if (fromGesture && timer !== null && ctx.state === "running" && level === readSound()) return;
@@ -1896,7 +1898,9 @@ const shipSoundPlayer = (() => {
     available: !!Context,
     wake,
     screenShown(id) {
+      const answered = screen === "tone" && id !== "tone";
       screen = id;
+      if (answered) wake(true); // still inside the tap that answered it, which is what a browser asks for
       if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
     },

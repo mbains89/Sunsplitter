@@ -72,12 +72,12 @@ function crewPanelIsOpen(panel) {
     }
     if (panel.__ssCrewPlateWatch) return;
     panel.__ssCrewPlateWatch = true;
-    var wasOpen = crewPanelIsOpen(panel);
+    var wasOpen = panel.__ssCrewWasOpen = crewPanelIsOpen(panel);
     var observer = new MutationObserver(function () {
       var nowOpen = crewPanelIsOpen(panel);
       if (wasOpen && !nowOpen) restoreScenePlateAfterCrewClose();
       if (!wasOpen && nowOpen) rebindScenePlate();
-      wasOpen = nowOpen;
+      wasOpen = panel.__ssCrewWasOpen = nowOpen;
     });
     observer.observe(panel, { attributes: true, attributeFilter: ["class"] });
   }
@@ -91,6 +91,7 @@ function crewPanelIsOpen(panel) {
       if (!event || event.key !== "Escape") return;
       var panel = document.getElementById("crew-panel");
       if (crewPanelIsOpen(panel)) return;
+      if (!panel || !panel.__ssCrewWasOpen) return; // SUN-REVIEW-SCREENS-01: no crew list was open, and the picture stays as the player left it
       var wrap = document.getElementById("scene-image-wrap");
       if (wrap && wrap.classList.contains("minimized")) restoreScenePlateAfterCrewClose();
     });

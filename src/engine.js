@@ -1650,7 +1650,7 @@ function canAffordEffects(effects) {
 
 function formatUnpaidEffectsReason(effects) {
   if (!effects || typeof effects !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const delta = effects[key];
     if (typeof delta !== "number" || delta >= 0) continue;
@@ -1663,7 +1663,7 @@ function formatUnpaidEffectsReason(effects) {
 
 function formatRequiresReason(req) {
   if (!req || typeof req !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
     const need = typeof rule === "number" ? rule : (rule && rule.min);
@@ -1740,7 +1740,7 @@ function formatEffectsHtml(effects) {
     cohesion: "Cohesion",
     supplies: "Supplies",
     embryos: "Embryos",
-    survivors: "Survivors"
+    survivors: "Crew"
   };
   const caps = {
     integrity: [0, 100],

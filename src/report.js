@@ -43,7 +43,7 @@ function reportFacts() {
     if (over && ending && ending.textContent) lines.push(`Ending: ${ending.textContent}`);
     lines.push(`Scene: ${state.scene}`,
       `Screens so far: ${runBacklog.gap ? "more than " : ""}${entries.length}${state.flags.telling ? `, telling ${state.flags.telling}` : ""}`,
-      `Ship: crew ${state.survivors}, hull ${state.integrity}, cohesion ${state.cohesion}, supplies ${state.supplies}, embryos ${state.embryos}`,
+      `Ship: crew ${visibleLivingCrewCount()}, hull ${state.integrity}, cohesion ${state.cohesion}, supplies ${state.supplies}, embryos ${state.embryos}`,
       `Dead: ${(state.dead || []).join(", ") || "none"}`);
     const forks = over ? reportRunForks() : [];
     if (forks.length) lines.push("This run:", ...forks);
