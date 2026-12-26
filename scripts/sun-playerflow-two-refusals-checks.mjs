@@ -35,7 +35,7 @@ const out = run(`
         start(o); if (go(id) !== id) { errors.push(id + " went to " + state.scene); continue; }
         persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id) errors.push(id + ": Continue"); cancelCinematic();
         const c = scenes[id].choices[i], was = { ...state }; makeChoice(c); cancelCinematic();
-        for (const k of ["supplies", "integrity", "embryos"]) if (state[k] !== was[k] + ((c.effects || {})[k] || 0)) errors.push(c.text + ": pays " + k);
+        for (const k of ["supplies", "integrity", "embryos"]) if (state[k] !== was[k] + statChange(k, (c.effects || {})[k] || 0, was[k])) errors.push(c.text + ": pays " + k);
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(c.text + ": can't be imported");
         if (isAlive(who) === /_end$/.test(c.next)) errors.push(c.text + ": " + who + " alive " + isAlive(who));
         if (who === "lena" && isAlive("lena") && state.dying.lena) errors.push(c.text + ": she is still dying");

@@ -30,6 +30,8 @@ const GALLERY_TILE_NAME = "Open picture";
 // until its scene was rewired; the romance_*_1 plates are the face-revealing Commander plates the
 // identity check (commanderIdentityChecks, scripts/verify/story.mjs) forbids at runtime.
 const GALLERY_WITHHELD = new Set(["lead_prompt", "romance_amara_1", "romance_mira_1", "romance_sela_1", "romance_vess_1"]);
+// SUN-NEW-PICTURES-01: no scene shows these any more, and a player who has already seen one keeps it.
+const GALLERY_KEPT = ["ending_landfall", "offshift_elias"];
 
 let galleryStems = [];
 let galleryPageStart = 0;
@@ -77,7 +79,7 @@ function galleryStripComments(text) {
 // tables do not change while the page is open.
 function galleryRenderableStems() {
   if (galleryRenderableCache) return galleryRenderableCache;
-  const stems = new Set();
+  const stems = new Set(GALLERY_KEPT);
   const addPath = src => {
     if (typeof src !== "string") return;
     const match = /(?:^|\/)images\/([a-z0-9_]+)\.jpg$/.exec(src.split(/[?#]/)[0]);
@@ -101,6 +103,8 @@ function galleryRenderableStems() {
     }
   } catch (e) { /* none */ }
   try { if (typeof PLATE_FACE_FALLBACK === "object" && PLATE_FACE_FALLBACK) Object.values(PLATE_FACE_FALLBACK).forEach(addPath); } catch (e) { /* none */ }
+  try { [SPINE_PLATES, SPINE_PLATES_HURT, SPINE_PLATES_LATE].forEach(list => list.forEach(addPath)); } catch (e) { /* none */ }
+  try { Object.values(ORDER_OUT).forEach(order => addPath(order.image)); } catch (e) { /* none */ }
   if (typeof resolveSceneImage === "function") addCode(resolveSceneImage);
   if (typeof resolveSceneImageUngated === "function") addCode(resolveSceneImageUngated);
   if (typeof resolveEnding === "function") addCode(resolveEnding);

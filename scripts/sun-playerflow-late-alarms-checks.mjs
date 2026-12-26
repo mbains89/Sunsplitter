@@ -1,7 +1,8 @@
 // SUN-LATE-ALARMS-01: the first of the three late calls breaks into the corridor, and the corridor goes on afterward.
 // Checks, through the real engine:
 //   1. it comes once enough doors have been opened, never before, never without its person, never twice, and never in a run
-//      without a drawn order; the other two calls still wait for the way out;
+//      without a drawn order; SUN-SPACED-ALARMS-01: the second comes CALL_AGAIN doors later, by the same rules, and the third
+//      waits for the way out;
 //   2. coming back has its own line once, in both tellings, and a save made then can be brought in again;
 //   3. a later run's corridor goes quiet after its limit, and a private evening is still offered then;
 //   4. the four deaths: nobody dead speaks in them, and each names what it leaves behind;
@@ -26,6 +27,10 @@ const out = run(`
   showScene("act3_lethal_mira_board"); r.back = [state.scene, state.flags.call_back === act3SpineSpent(), state.flags.call_now === undefined, state.flags.calls_left];
   r.line = scenes.act3_spine_next.text(); state.flags.telling = "b"; r.lineAgain = scenes.act3_spine_next.text(); state.flags.telling = "a";
   r.once = go("act3_spine_next"); r.then = go("tomas_break"); showScene("act3_lethal_elias_order"); r.last = state.scene; showScene("faction_split"); r.after = state.scene !== "act3_spine_next";
+  const second = (order, more = 0, set = () => {}) => { start(order, CALL_AFTER + more, { calls_left: order, call_back: CALL_AFTER }); set(); const at = go("act3_spine_next"); return [at, state.flags.call_back]; };
+  r.second = [second("mira-tomas", CALL_AGAIN - 1), second("mira-tomas", CALL_AGAIN), second("mira-tomas", CALL_AGAIN, () => kill("mira", "test")), second("tomas", CALL_AGAIN), second("mira-tomas", CALL_AGAIN, () => { state.crisisPath = "breath"; })].map(([at]) => at === "act3_lethal_mira_board");
+  second("mira-tomas", CALL_AGAIN); showScene("tomas_break"); r.secondBack = [state.scene, state.flags.call_back === act3SpineSpent(), state.flags.calls_left, go("act3_spine_next")];
+  r.secondLines = ["a", "b"].map(telling => { state.flags.telling = telling; return scenes.act3_spine_next.text(); }); state.flags.telling = "a"; r.third = go("tomas_break");
   start("mira-elias-tomas", CALL_AFTER); kill("mira", "test"); r.dead = go("act3_spine_next");
   start("elias-mira-tomas", CALL_AFTER); delete state.flags.calls_left; r.older = go("act3_spine_next");
   start("elias-mira-tomas", CALL_AFTER); state.crisisPath = "breath"; r.crisis = go("act3_spine_next") !== "act3_lethal_elias_order";
@@ -49,6 +54,10 @@ assert.equal(out.once, "act3_spine_next", "one call only");
 assert.equal(out.then, "act3_lethal_mira_board", "the way out goes on with the calls that are left");
 assert.equal(out.last, "tomas_break");
 assert.equal(out.after, true);
+assert.deepEqual(out.second, [false, true, false, false, false], "the second call: two doors later, with its person there, never the third, never in a crisis");
+assert.deepEqual(out.secondBack, ["act3_spine_next", true, "tomas", "act3_spine_next"]);
+assert.ok(/crackers/.test(out.secondLines[0]) && /slept in them/.test(out.secondLines[1]));
+assert.equal(out.third, "tomas_break", "the third waits for the way out");
 assert.deepEqual([out.dead, out.older, out.crisis], ["act3_spine_next", "act3_spine_next", true]);
 assert.deepEqual(out.quiet, ["intimacy_window"], "a quiet corridor still has its private evening");
 assert.ok(out.doors > 0 && out.open > 1);
@@ -56,12 +65,12 @@ assert.equal(Object.keys(out.deaths).length, 6);
 for (const [id, [dead, words, speech]] of Object.entries(out.deaths)) assert.ok(dead && words >= 45 && words <= 110 && !speech, `${id}: ${words} words`);
 
 const part = from => run(`
-  const problems = [], CALLS = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"]; let broke = 0;
+  const problems = [], CALLS = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"]; let broke = 0, close = 0;
   for (let r = ${from}; r < ${from} + 12; r++) {
-    Math.random = seededRandom(7300 + r * 131); beginFreshCampaign({}); const met = []; let steps = 0;
+    Math.random = seededRandom(7300 + r * 131); beginFreshCampaign({}); const met = [], at = []; let steps = 0;
     for (; steps < 500 && state.scene !== "ending_check"; steps++) {
-      if (CALLS.includes(state.scene)) met.push(state.scene);
-      const at = scenes[state.scene], open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(choiceIsOpen);
+      if (CALLS.includes(state.scene)) { met.push(state.scene); at.push(steps); }
+      const here = scenes[state.scene], open = (typeof here.choices === "function" ? here.choices() : here.choices).filter(choiceIsOpen);
       if (!open.length) { problems.push("stuck at " + state.scene); break; }
       makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
@@ -69,10 +78,13 @@ const part = from => run(`
     if (new Set(met).size !== met.length) problems.push("run " + r + " repeats a call: " + met);
     if (state.flags.call_back === "out") problems.push("run " + r + " never came back");
     if (state.flags.call_back !== undefined) broke++;
+    if (at.some((step, i) => i && step - at[i - 1] <= 3)) close++;
   }
-  return { problems, broke };`);
+  return { problems, broke, close };`);
 const parts = [0, 12, 24].map(part);
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const broke = parts.reduce((sum, p) => sum + p.broke, 0);
 assert.ok(broke >= 8, `the first call breaks into ${broke} of 36 corridors`);
-console.log(`PASS sun-playerflow-late-alarms: the first call breaks into the corridor in ${broke} of 36 runs and the corridor goes on; the limit keeps the private evening; four deaths, nobody dead speaks`);
+const close = parts.reduce((sum, p) => sum + p.close, 0);
+assert.ok(close <= 24, `two calls within three screens in ${close} of 36 runs`); // nearly every run, before SUN-SPACED-ALARMS-01
+console.log(`PASS sun-playerflow-late-alarms: two calls close together in ${close} of 36 runs; the first call breaks into the corridor in ${broke} of 36 runs and the corridor goes on; the limit keeps the private evening; four deaths, nobody dead speaks`);

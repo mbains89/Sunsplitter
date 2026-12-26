@@ -20,7 +20,7 @@
 registerScenes({
 
   room_surgery: {
-    image: "images/medbay_dim_empty.jpg",
+    image: "images/room_surgery.jpg",
     text: () => {
       let t = `It's the cleanest room that you have been in since the ground. Everything is still in its wrapper. The lamp over the table comes on by itself, and finds the middle of the table, and waits.
 
@@ -47,7 +47,7 @@ The instruments are in the top drawer, in order of size. They're all left-handed
   },
 
   room_baths: {
-    image: "images/custody_onset.jpg",
+    image: "images/room_baths.jpg",
     onEnter: () => { if (isAlive("sela")) mark("sela", "spoken"); }, // as in arc_living_2: she speaks to you at her yellow circle
     text: () => {
       let t = `It's a swimming bath. Nobody ever told you that you had a swimming bath.
@@ -78,7 +78,7 @@ Sela is standing with her nose almost against the painted sand. "They have not p
   },
 
   room_kitchen: {
-    image: "images/hydroponics.jpg",
+    image: "images/room_kitchen.jpg",
     text: () => {
       let t = `It was built to feed two hundred and fourteen people, three times a day. There's a hatch in one wall that goes straight through to the growing bay. There's a mixer that you could bathe a child in. There's one table, all in a single piece, and it goes on for so long that the far end stays dark until the lamps have warmed up.
 
@@ -128,7 +128,7 @@ When she takes her hand away there's a small yellow circle in the corner of the 
   },
 
   room_lathe: {
-    image: "images/power_stress_2.jpg",
+    image: "images/room_lathe.jpg",
     text: () => {
       let t = `Everything in the machine shop is under a cloth, and every cloth has been tucked in. There's a lathe as long as a man is tall. There are files hung up on the wall by size, like a family having its picture taken.
 
@@ -152,7 +152,7 @@ Nobody moves the note. People work around it.`;
   },
 
   room_suits: {
-    image: "images/arc_future_2.jpg",
+    image: "images/room_suits.jpg",
     text: () => {
       let t = `There are glass cases down both sides of the room, and each of them has got its own light. There's somebody standing in every one. It takes you a moment to see that it's only suits.
 

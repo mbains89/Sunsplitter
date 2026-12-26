@@ -26,7 +26,8 @@ const list = run(`
     missing: all.filter(id => !scenes[id]),
     adult: all.filter(id => isIntimateScene(id, scenes[id]) || /sex|romance|rear|intimate/.test(id)),
     deaths: all.filter(id => /_end$/.test(id)),
-    alone: all.filter(id => id !== "vault_sacrifice" && uses[resolveSceneImage(id, scenes[id])].every(other => all.includes(other))), // the vault order shows its own plate first
+    // A corridor is passed only when nothing in it is open, so its own picture shows on every other visit (SUN-NEW-PICTURES-01).
+    alone: all.filter(id => id !== "vault_sacrifice" && !["act2_spine_next", "act3_spine_next", "spine_late"].includes(id) && uses[resolveSceneImage(id, scenes[id])].every(other => all.includes(other))), // the vault order shows its own plate first
     older: all.filter(id => { resetRunState(); return foldedExit(id) !== null; })
   };`);
 assert.deepEqual(list, { missing: [], adult: [], deaths: [], alone: [], older: [] });

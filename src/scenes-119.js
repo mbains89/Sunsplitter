@@ -97,9 +97,9 @@ function bothEndingLine() {
 registerScenes({
 
   // PRE: before spine_late or faction_split, after the late crisis, a warm crew | WRITES: both by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg or images/medbay_dim_empty.jpg
+  // IMAGE: images/berth_door_ajar.jpg for the door, or REUSE images/medbay_dim_empty.jpg, images/corridor_variant_2.jpg
   both_right: {
-    get image() { return bothPair() === "sit" ? "images/medbay_dim_empty.jpg" : "images/corridor_variant_2.jpg"; },
+    get image() { return bothPair() === "sit" ? "images/medbay_dim_empty.jpg" : bothPair() === "count" ? "images/corridor_variant_2.jpg" : "images/berth_door_ajar.jpg"; },
     onEnter: () => { if (!bothPair()) return "lives_back"; },
     get text() { return BOTH_TEXT[bothPair() || "door"](); },
     get choices() {

@@ -67,9 +67,9 @@ function tugEndingLine(title) {
 registerScenes({
 
   // PRE: the chase order in transmission | WRITES: tug_with, or tug = "shut", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_2.jpg (people-free)
+  // IMAGE: images/tug_one_lamp.jpg (people-free)
   tug_lamps: {
-    image: "images/debris_field_2.jpg",
+    image: "images/tug_one_lamp.jpg",
     text: () => {
       let t = `It takes eleven hours to reach, and then it is small.
 

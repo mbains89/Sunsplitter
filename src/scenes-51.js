@@ -237,7 +237,7 @@ registerScenes({
       if (state.flags.vess_intimate) {
         t += `"I said I would not ask again. I'm not asking. I'm stating a load rating and an occupancy of one, and I'm not moving." Half a beat late: "Procedure for this is a rota. A rota needs two shifts. Solve it."\n\n`;
       } else {
-        t += `"Attempt accepted. Window kept by the ship. Status: pending. I don't reopen pending items. I state them." Half a beat late: "Load rating one. Occupancy one. Not moving. Solve it."\n\n`;
+        t += `"Attempt accepted. ${state.flags.vess_logs ? `Logs sent.` : `Window kept by the ship.`} Status: pending. I don't reopen pending items. I state them." Half a beat late: "Load rating one. Occupancy one. Not moving. Solve it."\n\n`;
       }
       t += `"Captain—" She hears it a beat after you do. "Commander."`;
       return t;

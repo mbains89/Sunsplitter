@@ -540,7 +540,7 @@ The card's on the table, with one hundred and eighty-one on it. They all look at
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + `
 
-It's Sela. She's sitting on an upturned seed drum, with the lamp between her feet and the manifest terminal in her lap. She holds up one finger, without turning round. You wait.
+It's Sela. She's sitting on a crate at the manifest terminal, with the lamp beside her. She holds up one finger, without turning round. You wait.
 
 "E-6103," she reads. "Female. Both donors deceased. Jakarta arcology. Name, Noor." The finger comes down. "Thank you," she says. "I do not like to stop in the middle of a person."
 
@@ -548,7 +548,7 @@ She has a pencil on a string, and she makes a tick with it.
 
 "I read one out every day, so that somebody has," says Sela. "There are one hundred forty thousand and six, and I know how that will end. So I started close to Noor. I wanted to be sure of meeting one who was called something. There is a box for it, and nearly everybody has left it empty. I think that they were being kind. These two could not manage to be kind. They had a daughter for the length of one form."
 
-She moves along the drum. There's room on it for somebody else.`;
+She moves the lamp, and shifts along. There's room on the crate for somebody else.`;
     if (isAlive("elias")) return t + `
 
 "Twenty-seven," somebody is saying. "Present."
@@ -791,7 +791,7 @@ She looks back down the spine, the way that they've come.
           : f.planet === "deferred" ? `She's not on the way to anywhere. You told a planet to wait, after the first sweep, and it's still there. You could send her to it. You could also decide that this is a place, and that you've been living in it.`
             : `She's not on the way to anywhere. There's a planet on the chart, ice over rock, without a star, and nobody has ever told it yes or no. You could send her there. You could also decide that this is a place, and that you've been living in it.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent) parts.push(!f.vess_intimate ? `You've no last message to send with it. You used up the window on a beacon. It was a dead ship, telling nobody its name, and you thought that somebody ought to answer.`
+    if (f.last_tx_spent) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs. You said yes to that, and you'd say it again.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a beacon. It was a dead ship, telling nobody its name, and you thought that somebody ought to answer.`
       : isAlive("vess") ? `You've no last message to send with it. Vess had the window. She got one burst out of it, and she said what she'd wanted to.` : `You've no last message to send with it. Vess had the window. She got one burst out of it. It's in the record, and so is her voice.`);
     if (!again) parts.push(beforeLastOrderLine().trim());
     parts.push(`What goes up on the board?`);

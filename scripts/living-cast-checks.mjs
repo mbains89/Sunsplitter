@@ -266,7 +266,7 @@ export function livingCastChecks(runtime) {
     // Elias alone at a seal), checked separately below.
     const guarded = ["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
       "prom_vent", "prom_vent_keep"];
-    const alwaysEmpty = ["coolant_trade", "seal_or_food", "prom_vent_break"];
+    const alwaysEmpty = ["coolant_trade", "prom_vent_break"];
     const statuses = {
       bothAlive: () => {},
       amaraDead: () => kill("amara", "corridor presence fixture"),

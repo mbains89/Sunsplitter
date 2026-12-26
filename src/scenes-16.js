@@ -32,11 +32,16 @@ function act3SpineHours() {
 // Each return now shows the next stretch of it, all people-free plates already in the tree, and a badly hurt
 // hull shows its damage. Counted from the same offers as the words, so a reload shows the same stretch.
 // corridor_variant_3 stays out: debt_notice, which leads here, shows it.
-const SPINE_PLATES = ["corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4"];
-const SPINE_PLATES_HURT = ["corridor_variant_2", "onboarding_background", "corridor_pressure_4", "power_stress_1", "corridor_pressure_3"];
+// SUN-NEW-PICTURES-01: four new stretches. The first visit talks about the light at the vault end, so it shows that.
+const SPINE_PLATES = ["images/corridor_vault_ajar.jpg", "images/corridor_growing_light.jpg", "images/corridor_bunks_music.jpg",
+  "images/corridor_variant_2.jpg", "images/observation_reckon_3.jpg", "images/corridor_pressure_3.jpg", "images/corridor_pressure_4.jpg"];
+const SPINE_PLATES_HURT = ["images/corridor_vault_ajar.jpg", "images/corridor_half_dark.jpg", "images/onboarding_background.jpg",
+  "images/corridor_pressure_4.jpg", "images/power_stress_1.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_3.jpg"];
+// After the crises: spine_late opens on its own picture, and every return to it shows the next one here.
+const SPINE_PLATES_LATE = ["images/corridor_half_dark.jpg", "images/corridor_vault_ajar.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_4.jpg"];
 function spinePlate() {
-  const plates = state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
-  return `images/${plates[act3SpineSpent() % plates.length]}.jpg`;
+  const plates = state.scene === "spine_late" ? SPINE_PLATES_LATE : state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
+  return plates[act3SpineSpent() % plates.length];
 }
 
 // SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
@@ -71,7 +76,7 @@ const SPINE_KINDS = {
   cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
-const SPINE_SHOWN = 6;
+const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that was seven buttons under a short paragraph
 // SUN-ONE-EVENING-01: a first run sees four doors at a time, and its evenings (the cards, the hull, the Book, the radio)
 // wait for the second stop.
 const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
@@ -101,9 +106,9 @@ const SPINE_RETURNS = [
   `One of the corridor lamps has started to flicker. By the time you reach it, it has stopped.`,
   `This stretch of the spine is empty. Your boots ring on the deck plates.`,
   `Somewhere under the deck the hull knocks twice, and leaves it at that.`,
-  `Somebody has left a mug on a pipe bracket. It is still warm.`,
-  `It is colder at this end of the spine than at the other. Nobody has ever found out why.`,
-  `There is a boot print on the wall, at knee height. It was not there this morning.`,
+  `Somebody has left a mug on a pipe bracket. It's still warm.`,
+  `It's colder at this end of the spine than at the other. Nobody has ever found out why.`,
+  `There is a boot print on the wall, at knee height. It wasn't there this morning.`,
   `A fan changes pitch, thinks better of it, and changes back.`,
   `Strips of tape on the deck show where a crate used to stand. People still walk around it.`,
   `The next lamp comes on as you pass under it, a second late, the way it always does.`,
@@ -159,8 +164,13 @@ const SPINE_RETURNS_THIRD = [
 
 function act3SpineShown(offers) {
   const room = Object.assign({}, firstRun() ? FIRST_ROOM : SPINE_ROOM);
-  const shown = new Set(offers.filter(c => room[SPINE_KINDS[c.next]]-- > 0));
-  for (const c of offers) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN)) shown.add(c);
+  // SUN-CORRIDOR-01: when several crew or several evenings are waiting, they take turns, a different one at each visit, so
+  // that the same buttons don't stand here all the way through. Read from the count of visits, so a reload shows the same.
+  const turn = act3SpineSpent();
+  const rota = kind => { const list = offers.filter(c => SPINE_KINDS[c.next] === kind); return list.map((_, i) => list[(i + turn) % list.length]); };
+  const queue = [...offers.filter(c => !["bond", "evening"].includes(SPINE_KINDS[c.next])), ...rota("bond"), ...rota("evening")];
+  const shown = new Set(queue.filter(c => room[SPINE_KINDS[c.next]]-- > 0).slice(0, SPINE_SHOWN));
+  for (const c of queue) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN)) shown.add(c);
   return offers.filter(c => shown.has(c));
 }
 
@@ -199,7 +209,7 @@ function act3SpineDoors() {
   // 0.23.3: post-recovery bond reachability (early crew_walk could not offer Tomas/Jiro while missing)
   // One-shot: only if alive and not already bonded/skipped. Reuses existing bond_* scenes.
   if (isAlive("elias") && !hasMark("elias", "bonded") && !hasMark("elias", "bond_skipped")) {
-    opts.push({ text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
+    opts.push({ text: "Share a quiet hour with Elias. No orders.", next: "bond_elias", effects: { cohesion: 1 }, flag: { hub_elias_hour: true }, alive: "elias", tag: "bond" });
   }
   // SUN-WARM-MIDDLE-01: an hour with Tomas over the cards, or one that says nothing at all. Either stands in for the other.
   const oneTomas = spinePaced(), tomasDealt = hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped");
@@ -222,7 +232,7 @@ function act3SpineDoors() {
   // 0.28: pair settle + warmth optional one-shots (gated)
   // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
   if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
-    opts.push({ text: "Elias is still at the board after Mira. The argument is not finished.", next: "pair_shield_cold" });
+    opts.push({ text: "Elias is still at the board, after Mira. He hasn't finished arguing.", next: "pair_shield_cold" });
   }
   if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
     opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
@@ -264,7 +274,7 @@ function act3SpineDoors() {
 function eveningOffers() {
   const f = state.flags, opts = [];
   if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
-    opts.push({ text: "There is a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
+    opts.push({ text: "There's a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
   if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
@@ -279,7 +289,7 @@ function eveningOffers() {
   }
   // SUN-CREW-ARCS-01: one hour each. His follows the stool he pulled out for you; hers waits until she has been aboard a while.
   if (isAlive("jiro") && !f.jiro_gap && hasMark("jiro", "bonded") && act3SpineSpent() >= 3) {
-    opts.push({ text: "It is past three in the morning by the board, and Jiro's lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
+    opts.push({ text: "It's past three in the morning by the board, and Jiro's lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
   }
   if (isAlive("vess") && !f.vess_bunk && act3SpineSpent() >= 2) {
     opts.push({ text: "Somebody is standing in the berth row, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
@@ -332,9 +342,9 @@ registerScenes({
   // PRE: the crises are resolved and at least one evening is left; faction_split sends the run here once
   // WRITES: spine_late by choice ("open" with an evening, "done" on leaving) | DEATH: none
   // DEAD SPEECH/APPEARANCE: nobody speaks; each offer is gated on its people
-  // IMAGE: REUSE, one of SPINE_PLATES (people-free)
+  // IMAGE: images/spine_late_night.jpg on the first visit, then one of SPINE_PLATES_LATE (people-free)
   spine_late: {
-    get image() { return spinePlate(); },
+    get image() { return state.flags.spine_late ? spinePlate() : "images/spine_late_night.jpg"; },
     onEnter: () => {
       delete state.flags.evening_with;
       if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
@@ -382,11 +392,14 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
+        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
+          `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
+          `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
+        else if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
           `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
         else if (!offersLeft && act3SpineDoors().length) t = inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
-        else if (!offersLeft) t = inTelling(`Every door along the spine has had its hour. What is left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
+        else if (!offersLeft) t = inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
         else if (spent === 1) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
@@ -397,24 +410,24 @@ registerScenes({
         // placed down the corridor rather than behind the player.
         t = inTelling(`At the far end of the spine, the vault light stays on.`, `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.`,
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
-        if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` The ship has two men back who were written off, and a list of names that is no longer only numbers.`,
+        if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
           ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
           ` Two men have come off the list of the dead, and they've both been round to ask who's got their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;
-          t += inTelling(`\n\n${["There is a new name", "A second name is", "A third name is"][back]} on the board now. Vess is still finding which bulkheads answer.`,
+          t += inTelling(`\n\n${["There's a new name", "There's a second new name", "There's a third new name"][back]} on the board now. It's Vess's. She's going along the walls, to find out which ones answer.`,
             `\n\nVess is the ${["first", "second", "third"][back]} new name on the board, in chalk. She goes along the spine knocking on the walls, to find out which ones have somebody behind them.`,
             `\n\nSomebody has chalked ${["a new name", "a second name", "a third name"][back]} on the board. It's Vess's, with a question mark after it, about the spelling. She's gone off along the spine with a flashlight, reading what it says on the doors.`);
         }
         // SUN-RECAP-HONESTY-01: the fracture is named only when a private hour was spent.
-        if (onlySatUp()) t += inTelling(`\n\nThere is still work. You only talked, in the private hours, and nobody in this corridor believes it.`,
+        if (onlySatUp()) t += inTelling(`\n\nThere's still work. You only talked, in the private hours, and nobody in this corridor believes it.`,
           `\n\nThere's a list of work. People stop talking about something else when you come along to read it. They have quite the wrong idea, and there's no good way to bring that up.`,
           `\n\nThe work's all down on a sheet by the ladder. People give you a look over the top of it. You'd only sat up talking, and there isn't a box on the sheet for that.`);
-        else if (privateHourTaken()) t += inTelling(`\n\nThere is still work. People have noticed whose hatch you were behind.`,
+        else if (privateHourTaken()) t += inTelling(`\n\nThere's still work. People have noticed whose hatch you were behind.`,
           `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.`,
           `\n\nThe work's all down on a sheet by the ladder. People give you a look over the top of it. It's quite a friendly look, and it knows where you've been.`);
-        else t += inTelling(`\n\nThere is still work.`, `\n\nThere's a list of work.`, `\n\nThe work's all down on a sheet by the ladder.`);
+        else t += inTelling(`\n\nThere's still work.`, `\n\nThere's a list of work.`, `\n\nThe work's all down on a sheet by the ladder.`);
         if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += inTelling(` There are more hatches open along here than you can look into at once.`, ` Half the hatches are open, and you can't stand in all of them.`,
           ` There's somebody in every other hatch who'd like a word. You won't get to them all.`);
       }

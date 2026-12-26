@@ -188,6 +188,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       if (state.flags.last_tx_spent && !formRead) {
         t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She has the window. You have the record.\n\n`
           : state.flags.vess_intimate ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She had the window. The record is yours now.\n\n`
+          : state.flags.vess_logs ? `There is no final transmission left to send. Vess's logs went out through the last window: six years of them, and every name.\n\n`
           : `There is no final transmission left to send. The last window went to a dead ship's beacon, which had been saying its own name to nobody, on schedule.\n\n`;
       }
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.

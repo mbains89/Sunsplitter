@@ -77,8 +77,8 @@ const placed = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const board = (...back) => { resetRunState(); ["vess", ...back].forEach(who => { state.recovered[who] = true; }); return /[^\\n]* on the board now/.exec(scenes.act3_spine_next.text())[0]; };
   return { first: !!first, again, none: board(), tomas: board("tomas"), jiro: board("jiro"), both: board("tomas", "jiro") };
 })())`));
-assert.deepEqual(placed, { first: true, again: "", none: "There is a new name on the board now", tomas: "A second name is on the board now",
-  jiro: "A second name is on the board now", both: "A third name is on the board now" });
+assert.deepEqual(placed, { first: true, again: "", none: "There's a new name on the board now", tomas: "There's a second new name on the board now",
+  jiro: "There's a second new name on the board now", both: "There's a third new name on the board now" });
 
 // E. A memory written with someone's name in it, in a scene that is private, is a private memory.
 const src = readdirSync(resolve(ROOT, "src")).filter(f => /^scenes-\d+\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");

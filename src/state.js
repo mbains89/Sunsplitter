@@ -218,17 +218,20 @@ function eventOrderDrawn(name) {
 // SUN-LATE-ALARMS-01: three calls and a crisis used to come one straight after another, behind a long quiet stretch. The first
 // call now breaks in once CALL_AFTER doors of the corridor have been opened, if there are more to open afterward and if
 // whoever it is about is there to be called. Nothing is added: the other two still wait for the way out.
-const CALL_AFTER = 3;
-function firstCallDue() {
+// SUN-SPACED-ALARMS-01: the second one breaks in too, CALL_AGAIN doors after the first. It used to come right behind the third, so
+// that a run could lose two people in three screens. Only the third waits for the way out now.
+const CALL_AFTER = 3, CALL_AGAIN = 2;
+function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  if (state.crisisPath != null || f.call_back !== undefined || f[group.now] || left.length < Object.keys(group.entries).length) return false;
-  return act3SpineHours() >= CALL_AFTER && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  const late = Object.keys(group.entries).length - left.length; // how many have been
+  if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function eventHandoff(id) {
-  // SUN-LATE-ALARMS-01: the first of the three calls comes while there are still doors open in the corridor.
-  if (id === "act3_spine_next" && firstCallDue()) {
+  // SUN-LATE-ALARMS-01, SUN-SPACED-ALARMS-01: the first two of the three calls come while there are still doors open in the corridor.
+  if (id === "act3_spine_next" && corridorCallDue()) {
     state.flags.call_back = "out";
     id = EVENT_GROUPS.calls.entries[eventNext("calls")];
   }
@@ -267,7 +270,7 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
-//   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
+//   SUN-LATE-ALARMS-01: call_back ("out" while a call has broken into the corridor, then how much of the corridor had
 //   been spent when the player came back to it). Read by act3_spine_next.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
@@ -356,6 +359,8 @@ function eventHandoff(id) {
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
 //   minutes left; ten_end ("cut" | "kept"), what became of the voice. Read by What Remains.
 // SUN-REVIEW-GPT-STORY-01, src/scenes-11.js: tomas_missed (who had died aboard before Tomas came, joined with _). Read by diedAtTomasTable.
+// SUN-VESS-LOGS-ONLY-01, src/scenes-18.js: vess_logs ("sent"), the last window went to Vess's logs and the evening ended there. Read by
+//   vess_item_two, final_choice in its three tellings, and What Remains.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"; "turned" when you went back for him), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -487,7 +492,7 @@ const sceneImages = {
 
   // Early / status
   vault_reveal:    "images/vault_reveal.jpg",
-  status:          "images/observation_bridge_alt.jpg",
+  status:          "images/roll_outside_medical.jpg",
   priority_repairs:"images/crisis.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/rogue_planet.jpg",
@@ -503,12 +508,13 @@ const sceneImages = {
   // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
   // audited empty, damaged blister instead of the wreck, because lead_together resolves to the wreck
   // on fresh-run state and the same plate showed twice in a row (Muse, 66 of 200 runs).
-  lead_prompt:     "images/observation_bridge_alt_2.jpg",
+  // SUN-NEW-PICTURES-01: that blister is the fallback now, for a run without Elias (PLATE_FACE_FALLBACK).
+  lead_prompt:     "images/elias_asks_ship.jpg",
   lead_together:   'images/lead_together.jpg',
   lead_hard:       "images/corridor_pressure_1.jpg",
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
-  private_stores:  "images/private_stores.jpg",
+  private_stores:  "images/hidden_rations.jpg",
   time_pass:       "images/time_pass.jpg",
 
   // Crisis family
@@ -535,7 +541,7 @@ const sceneImages = {
   arc_living_2:     "images/sela_ritual.jpg",
   arc_living_3:     'images/arc_living_3.jpg',
   arc_living_4:     "images/corridor_pressure_2.jpg",
-  vault_voice:     "images/vault_voice.jpg",
+  vault_voice:     "images/vault_panel_speaking.jpg",
   vault_sacrifice: "images/vault_sacrifice.jpg",
   transmission:    "images/transmission.jpg",
   tomas_break:     "images/tomas_break.jpg",
@@ -562,7 +568,7 @@ const sceneImages = {
 
   // Romance
 
-  intimacy_window:  "images/observation_bridge_alt.jpg",
+  intimacy_window:  "images/evening_four_doors.jpg",
   pursuit_window:   "images/corridor_pressure_3.jpg",
   pursuit_mira:     "images/lingerie_mira.jpg",
   pursuit_mira_sex: "images/afterglow_mira.jpg",
@@ -573,10 +579,10 @@ const sceneImages = {
   pursuit_lena:     "images/lingerie_lena.jpg",
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/corridor_variant.jpg",
-  seal_or_food:     "images/corridor_variant.jpg",
+  seal_or_food:     "images/elias_amara_seal.jpg",
   history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
-  debt_notice:      "images/corridor_pressure_4.jpg",
+  debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
   act2_tether_sighting: "images/debris_field.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
@@ -585,7 +591,7 @@ const sceneImages = {
   act2_tether_hand_mira:  "images/self_risk.jpg",
   act2_tether_hand_sela:  "images/self_risk.jpg",
   act2_tether_dock:     "images/act2_tether_dock.jpg",
-  act2_tether_manifest: "images/medbay_dim.jpg",
+  act2_tether_manifest: "images/tomas_medbay_confession.jpg",
   act2_tether_truth:    "images/act2_tether_truth.jpg",
   act2_tether_lie:      "images/act2_tether_lie.jpg",
   act2_spine_next:      "images/corridor.jpg",
@@ -596,9 +602,9 @@ const sceneImages = {
   act3_reckoning_delay: 'images/act3_reckoning_delay.jpg',
   act3_reckoning_cut:   "images/act3_reckoning_cut.jpg",
   act3_reckoning_briefing: "images/act3_reckoning_briefing.jpg",
-  act3_vault_face:      "images/bridge_briefing_charts.jpg",
+  act3_vault_face:      "images/sela_reads_names.jpg",
   act3_vault_face_read: "images/vault.jpg",
-  act3_spine_next:      "images/corridor_variant_2.jpg",
+  act3_spine_next:      "images/corridor_vault_ajar.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
   act3_lethal_elias_sealant: "images/work_elias.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
@@ -635,7 +641,7 @@ const sceneImages = {
 
   // Character beats
   lena_dying:      "images/lena.jpg",
-  past_leak:       "images/offshift_elias.jpg",
+  past_leak:       "images/elias_waiting_hatch.jpg",
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",
@@ -704,11 +710,26 @@ function leavingCosts(effects = {}) {
   return { effects: over > 0 ? { ...effects, cohesion: -over } : effects };
 }
 
+// SUN-TENSER-NUMBERS-01 (L-082): it's harder to mend a ship that is nearly whole. From 65 up, each point of hull, trust or
+// food that a choice gives counts for 0.6, and from 80 up for 0.35, never less than one point in all. A loss is always
+// a whole loss. The button prints what this returns, so what it says is what the player gets.
+const GAIN_TAPER = [[80, 0.35], [65, 0.6]];
+const TAPERED_STATS = ["integrity", "cohesion", "supplies"];
+function statChange(k, amount, from = state[k]) {
+  if (!(amount > 0) || !TAPERED_STATS.includes(k)) return amount;
+  let gained = 0;
+  for (let i = 0; i < amount; i++) {
+    const step = GAIN_TAPER.find(([at]) => from + gained >= at);
+    gained += step ? step[1] : 1;
+  }
+  return Math.max(1, Math.round(gained));
+}
+
 function updateStats(changes = {}) {
   for (const k of ["survivors", "integrity", "cohesion", "supplies", "embryos"]) {
     if (changes[k] !== undefined) {
       const cap = STAT_CAPS[k];
-      state[k] = clamp(state[k] + changes[k], cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
+      state[k] = clamp(state[k] + statChange(k, changes[k]), cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
     }
   }
   renderStatus();
@@ -724,16 +745,16 @@ function kill(key, cause) {
 }
 
 // ─── SUN-RUN-TERMS-01 (L-065): how a run starts, chosen in the Commander panel ───
-// Four harder starts for a player who wants one. The usual run is untouched: with no terms, nothing
-// here does anything. "hull" and "stores" start lower and lose a little more at ten places that every
+// Four harder starts for a player who wants one. With no terms, nothing in this block does anything
+// (every run has the wear below it). "hull" and "stores" start lower and lose a little more at ten places that every
 // route passes, each with its own line, so a drop is never silent. "all" is a promise made to the
 // crew: they pull together for it, and take the first death after it harder. "every" is all three.
 // Nothing is graded; What Remains says what was started with and what came of it.
 const RUN_TERMS = {
-  hull: { start: { integrity: 46 }, slip: { integrity: -6 } },
-  stores: { start: { supplies: 46 }, slip: { supplies: -4 } },
+  hull: { start: { integrity: 46 }, slip: { integrity: -4 } },
+  stores: { start: { supplies: 46 }, slip: { supplies: -3 } },
   all: { start: {}, slip: {}, promise: true },
-  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -5, supplies: -4 }, promise: true }
+  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, promise: true }
 };
 const RUN_TERMS_PROMISE = { made: 6, broken: -12 };
 const RUN_TERMS_HULL = {
@@ -786,6 +807,50 @@ function runTermsDeath(key) {
   state.flags.terms_broken = key;
   runTermsBreaking = true;
   updateStats({ cohesion: RUN_TERMS_PROMISE.broken });
+}
+
+// ─── SUN-TENSER-NUMBERS-01 (L-082): what the second half of every run costs ───
+// Five screens that every route passes once. Each takes a share of the hull and the food that are left, so a rich ship
+// feels it, a poor one hardly does, and it can never take the last of anything. The last one also takes a share of the
+// trust above 55. A harder start that already loses hull or food at its own places isn't charged twice for it.
+// Each has its line, in all three tellings, so a drop is never silent. A save from before runs had a drawn map has none.
+const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
+const LATE_WEAR_LINES = {
+  act3_vault_face: () => inTelling(
+    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `The cold down here gets into the frames, and they've started to say so. There's less on the supper list this week, too.`,
+    `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
+  act3_lethal_mira_board: () => inTelling(
+    `The shaking has already warped two doors, and it has had half a shelf of the food down onto the deck.`,
+    `The shaking has been at the dry store. There's food all along the corridor, and a long new crack in the wall above it.`,
+    `Behind you something heavy comes off the wall of the galley, and then several lighter things that sound like supper.`),
+  act3_lethal_elias_order: () => inTelling(
+    `The cold has got in behind the dry store as well. You'll be eating around that for a while.`,
+    `It isn't only this wall. There's frost on the inside of the dry store, and the crates down that side are ruined.`,
+    `The next frame along has started to tick. The one after that is where you keep the food.`),
+  act3_crisis_declare: () => inTelling(
+    `Some of it is gone whatever you choose. There's a frame at the bow that has already warped, and nobody's going to finish that supper.`,
+    `The heat has got into the frames, and into the dry store behind them. You can smell which crates.`,
+    `By the time that you've read both of them, a frame at the bow has gone soft, and the dry store smells wrong.`),
+  faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
+    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
+    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
+    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+};
+
+function wearsAt(id) { return state.flags.course_marks !== undefined && Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id); }
+
+function lateWear(id) {
+  if (!wearsAt(id)) return;
+  const slip = (runTerms() || { slip: {} }).slip;
+  const worn = {};
+  for (const k of ["integrity", "supplies"]) if (!slip[k]) worn[k] = -Math.round(state[k] * LATE_WEAR[k]);
+  if (id === "faction_split") worn.cohesion = -Math.round(Math.max(0, state.cohesion - LATE_WEAR.trustFrom) * LATE_WEAR.cohesion);
+  updateStats(worn);
+}
+
+function lateWearText(id, raw) {
+  return wearsAt(id) ? `${raw}\n\n${LATE_WEAR_LINES[id]()}` : raw;
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.
@@ -1663,6 +1728,7 @@ function crewEpilogues() {
     else p = `Vess kept the Dawnbreak registry exact, in order of loss, to the end of the run.`;
     if (f.busDowngraded) p += ` The environmental bus ran degraded to keep her relay core online.`;
     if (f.vess_intimate && f.last_tx_spent) p += ` The last outward window was hers: one directed burst, and then the external lane closed.`;
+    else if (f.vess_logs) p += ` The last outward window carried her logs: all six years, and every name.`;
     else if (f.last_tx_spent) p += ` The last outward window went to the orphan beacon she had held for review.`;
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
