@@ -176,7 +176,7 @@ It's a very polite machine. It'll wait all day.`;
     },
     choices: [
       { text: "\"Here,\" for each of them. Out loud.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "here" }, lean: { living: 1 },
-        get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. For the next, ${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
+        get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. ${new Set(state.dead).size > 1 ? "For the next, " : "It asks you to say again. This time "}${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
           : `You say your own first. Then you say it for each of the others, and the ship waits for you every time. THANK YOU, it says. THAT'S EVERYONE.`; } },
       { text: "\"They've died. Take them off, please.\"", next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
         get reply() { return `It asks you to spell them. You had thought that it was a mistake, but it only wants to be certain which ones it's never to say again. You spell them. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },

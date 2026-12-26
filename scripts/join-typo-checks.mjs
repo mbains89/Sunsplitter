@@ -15,7 +15,8 @@ import { createHash } from "node:crypto";
 // SUN-EMPTY-PLACE-01: one sentence about the cup of anybody who has died (text only; without it the digest is the one before).
 // SUN-SHORTER-SUPPER-01: at most three things from the run and three standing lines (text only; with both caps back where they were the
 // digest is the one before).
-const BASELINE_FINGERPRINT = "670142e38802fd71ec557be209e84f5bacb5101fa8f55cc3b5d1cc4c9644f235";
+// SUN-PLAIN-BUTTONS-02: two choice labels reworded (with the old two put back the digest is the one before).
+const BASELINE_FINGERPRINT = "c7893d5371b6056522ab80c327382979e4558d975a8bb4aeab8a9f164ffffeb3";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
@@ -111,11 +112,11 @@ function runJoinFixtures(fixtures, mode) {
         display("faction_split");
         const original = [
           { text: "Call them together and force the fracture into the open.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" } },
-          { text: "Keep the work moving. Ignore the sides until you cannot.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
+          { text: "Keep everybody working, and don't mention the sides.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" } },
           { text: "Pick a side, in front of everyone. The people in this room.", next: "reckon_public", effects: { cohesion: -4 }, lean: { living: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", side: "room" } },
           { text: "Pick a side, in front of everyone. The ones in the vault.", next: "reckon_public", effects: { cohesion: -6, integrity: 1 }, lean: { future: 3 }, requires: { survivors: { min: 5 }, cohesion: { min: 15 } }, flag: { reckon: "public", side: "vault" } },
           { text: "Give them the right to remember the dead and the near-loss in their own words.", next: "reckon_memory", effects: { cohesion: 2 }, flag: { reckon: "memory" }, lean: { living: 1 } },
-          { text: "Tell them the truth you have been carrying — planet, odds, and what remains.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
+          { text: "Tell them all of it. The planet, the odds, and what there is left.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 } }
         ];
         expect(JSON.stringify(scenes.faction_split.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(original), "choice descriptor changed");
         const choice = original[f.pick], expected = JSON.parse(snapshot());

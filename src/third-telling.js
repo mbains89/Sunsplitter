@@ -409,7 +409,7 @@ He shuts the door of the grow bay behind you both. His hands aren't steady. He l
       living: `"You kept us warm," he says. "I had a hot dinner on Tuesday, and I enjoyed it. Then I thought about what had paid for it, and I went on enjoying it. I've not been right since. It wasn't the dinner."`
     }[f.vault_sacrifice] || `"Somebody came and cried at me last night," he says, "and I said the thing that I say. I was listening to them, and I was listening to me, and I thought, he's very good at this. I don't believe that he means a word of it."`;
     t += `\n\n`;
-    const table = deadSinceTether(), names = whatRemainsJoinNames(table);
+    const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There's a crate by the door with cups on it, and there's tea in them, and they've gone cold. "One's for Amara, and one's for Sela," he says. "We were never at a table together, not on this ship.${table.length ? ` I was with ${names}. I pour ${table.length > 1 ? "theirs" : "that one"} last, and I don't watch myself do it.` : ``} It's somewhere to put the tea."\n\n`;
     else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it, and there's tea in ${table.length > 1 ? "them, and they've" : "it, and it's"} gone cold. "I still pour for ${names}," he says. "It's somewhere to put the tea."\n\n`;
     return t + `He sits down on a drum, all at once.
@@ -583,7 +583,7 @@ It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd pi
     if (state.romance.lena) t += `\n\nShe waits until your head's down next to hers. "I won't have it be on account of the ${state.pursuit.lena ? "nights" : "night"}," she says. "Do it for the ship's doctor, or leave it. The other one couldn't stand to be a reason."`;
     t += `
 
-She goes through what there is with her eyes shut, to keep it in order. You could open all of the sterile packs that are left, and the last of the stabilizer, and build a sealed circuit out of them. It would keep her working. It wouldn't make her well. Or you could run her off the line to the vault cradles. That's clean power, and it would take ten off what the vault can keep alive.
+She goes through what there is with her eyes shut, to keep it in order. ${state.supplies >= 8 ? `You could open all of the sterile packs that are left, and the last of the stabilizer, and build a sealed circuit out of them. It would keep her working. It wouldn't make her well. Or you could` : `A sealed circuit would keep her working. It wouldn't make her well. It takes more sterile packs than there are. You could`} run her off the line to the vault cradles. That's clean power, and it would take ten off what the vault can keep alive.
 
 "Or you could let me be," says Lena. "I'd get to the end of the watch. I'd like that to be on your list, so I've put it on."`;
     return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01

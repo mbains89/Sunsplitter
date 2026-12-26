@@ -200,13 +200,13 @@
       "file", "file_call", "file_days", "file_end",
       "before", "before_did", "before_told", "before_end", "before_with",
       "dawn_box", "dawn_door", "dawn_end",
-      "left_tomas", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
+      "left_tomas", "tomas_missed", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
       "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
       "lives_draw", "lives_was", "almost", "almost_did", "almost_end", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
       "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "alarm_lena", "alarm_tomas", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by", "both",
-      "close", "close_for", "close_did", "close_end", "close_told", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end",
+      "close", "close_for", "close_did", "close_end", "close_told", "quarrel_for", "quarrel", "mend", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end", "ten", "ten_end"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

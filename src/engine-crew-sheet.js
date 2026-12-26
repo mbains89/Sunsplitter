@@ -63,7 +63,7 @@ function openCrewSheet(key) {
     "Condition: " + condition
   ];
   if (factsEl) factsEl.textContent = factLines.join("\n");
-  if (bioEl) bioEl.textContent = c.bio || "";
+  if (bioEl) bioEl.textContent = (dead && c.bioDead) || c.bio || "";
   paintCrewWords(key);
   const img = document.getElementById("crew-sheet-image");
   const wrap = document.getElementById("crew-sheet-portrait-wrap");

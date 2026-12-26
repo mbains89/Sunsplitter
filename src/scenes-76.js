@@ -27,7 +27,7 @@ registerScenes({
 
 "Challenge," says a voice on the other side of it. "Protocol three. State the word of the day."
 
-Nobody aboard has ever heard of a word of the day.
+Nobody aboard has any idea what it is today.
 
 "I know who you are," says the voice. "I've known for eleven months. I still need the word."`;
       if (isAlive("elias")) t += `\n\n"She's right," says Elias. He looks more cheerful than he has in weeks. "I wouldn't open it either."`;

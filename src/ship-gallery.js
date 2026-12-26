@@ -290,7 +290,7 @@ function closeGalleryViewer() {
   releaseGalleryViewer();
   const size = galleryPageSize();
   const start = index - (index % size);
-  if (start !== galleryPageStart) {
+  if (start !== galleryPageStart || galleryTiles.length !== Math.min(size, galleryStems.length - start)) { // the phone may have been turned
     galleryPageStart = start;
     renderGalleryPage();
   }

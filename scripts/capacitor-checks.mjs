@@ -37,7 +37,7 @@ export function capacitorChecks(runtime) {
     expect(!button.disabled, "fresh route cannot select burn");
     document.getElementById("choices").children = []; button.onclick();
     expect(state.flags.power === "burn", "fresh selection did not commit");
-    expect(scenes.time_pass.text.includes("written off any realistic chance of restoring full drive power"), "existing delayed cost missing");
+    expect(scenes.time_pass.text.includes("doesn't expect to get the main drive back to full power now"), "existing delayed cost missing");
   `);
 
   check("original choices, one-time payment and both existing event orders", `
@@ -90,9 +90,9 @@ export function capacitorChecks(runtime) {
         !gameplayChoiceButtons().some(b => b.innerHTML.includes("Ask Mira")), "dead-Mira guard changed");
       state.flags.power = "burn";
       const before = JSON.stringify(state), later = scenes.time_pass.text;
-      expect(later.includes("Systems remain online") && later.includes("written off"), "delayed cost disappeared");
-      if (dead) expect(!later.includes("Mira has already"), "dead Mira speaks in delayed cost");
-      else expect(later.includes("Mira has already") && later.includes("without a miracle"), "living consequence changed");
+      expect(later.includes("Everything's still running") && later.includes("back to full power now"), "delayed cost disappeared");
+      if (dead) expect(!later.includes("Mira"), "dead Mira speaks in delayed cost");
+      else expect(later.includes("Mira has told you") && later.includes("off her list"), "living consequence changed");
       expect(JSON.stringify(state) === before, "delayed text mutates state");
     }
   `);
@@ -118,7 +118,7 @@ export function capacitorChecks(runtime) {
           if (repeat) expect(readRawSave() === adopted, "repeated Continue rewrote slot");
           adopted = readRawSave();
           if (id === "power_crisis") expect(burnButton().innerHTML.includes(label), "restored label contradicts setup");
-          if (id === "time_pass") expect(story().includes("written off"), "restored burn cost missing");
+          if (id === "time_pass") expect(story().includes("back to full power now"), "restored burn cost missing");
         }
       }
     } finally { window.confirm = confirm; }

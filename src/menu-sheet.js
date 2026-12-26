@@ -185,9 +185,16 @@ function backlogPastEntries() {
   return last && last.c === null && last.s === state.scene ? entries.slice(0, -1) : entries.slice();
 }
 
+// SUN-REVIEW-GPT-STORY-01: the answer to the last order is printed once, over the screen it led to, and a reload takes it off.
+// It can be read here until the next order, when it joins that screen.
+function backlogLastAnswer() {
+  const entries = typeof runBacklog === "object" && runBacklog && Array.isArray(runBacklog.entries) ? runBacklog.entries : [], last = entries[entries.length - 1];
+  return last && last.c === null && last.s === state.scene && last.r && last.r.length && !/class="choice-reply"/.test(document.getElementById("story").innerHTML) ? [{ r: last.r, t: "", c: null }] : [];
+}
+
 // Stored text is shape-checked on load but not trusted: everything is escaped before it becomes markup.
 function backlogEntryHtml(entry) {
-  return "<li>" + choiceReplyHtml((entry.r || []).map(escapeHtml)) + rememberedTextHtml(escapeHtml(entry.t), entry.m) +
+  return "<li>" + choiceReplyHtml((entry.r || []).map(escapeHtml)) + (entry.t ? rememberedTextHtml(escapeHtml(entry.t), entry.m) : "") +
     (entry.c ? `<p class="backlog-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</p>` : "") + "</li>";
 }
 
@@ -252,7 +259,7 @@ function showBacklogView(on) {
     el[key] = document.getElementById(ids[key]);
     if (!el[key]) return false;
   }
-  const entries = on ? backlogPastEntries() : [];
+  const entries = on ? [...backlogPastEntries(), ...backlogLastAnswer()] : [];
   const gap = on && !!runBacklog.gap;
   const note = !on ? "" : gap ? BACKLOG_NOTE_GAP : entries.length ? "" : BACKLOG_NOTE_EMPTY;
   el.list.innerHTML = entries.map(backlogEntryHtml).join("");

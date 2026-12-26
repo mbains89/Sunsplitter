@@ -69,19 +69,19 @@ function exerciseJiroVoice(fixtures, mode) {
       } else {
         // Actual relevant buttons, controlled intervening milestone contexts.
         display("vault_reveal"); click("Living priority");
-        if (f.planet === "unset") click("Ration immediately.");
+        if (f.planet === "unset") click("Ration everything, from now.");
         else {
           click("We need a destination.");
           click(f.planet === "committed" ? "Set course. We go there" : "Not yet. Stabilize");
         }
-        display("vault_sacrifice"); click("Divert everything to life support");
+        display("vault_sacrifice"); click("Everything to the people who are breathing.");
         expect(state.trust.jiro === 24 && state.trust.mira === 45, "authored trust changes drifted");
         display("act3_reckoning_cut"); click("Briefing. One hour.");
         expect(isAlive("jiro") && html().includes("Arrival window: opens day one hundred eighty-one"),
           "recovered Jiro did not actually brief");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
-        display("sun_payoff"); click("Leave them without a speech.");
+        display("sun_payoff"); click("Say nothing about it, either way.");
         expect(state.scene === "final_choice" && html().includes("You walk the ship once, before the last order."),
           "doctrine order did not open the final orders with the memory preamble");
         expect(state.recovered.jiro && isAlive("jiro") && !relationshipDebtors().includes("jiro"),

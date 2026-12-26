@@ -88,9 +88,9 @@ registerScenes({
     get choices() {
       const waiting = !!{ bond_mira: 1, bond_amara: 1, bond_sela: 1, bond_lena: 1 }[state.flags.interrupt_return];
       return [
-        { text: waiting ? "Turn around. Get to the section with tools." : "Break the moment. Get to the section with tools.", next: "ship_interrupt_resolve", effects: { integrity: 4, cohesion: -2 }, flag: { ship_interrupt: "answered" } },
-        { text: waiting ? "Send the nearest crew and keep going. The private line matters too." : "Send the nearest crew and stay. The private line matters too.", next: "ship_interrupt_resolve", effects: { integrity: -5, cohesion: 3 }, flag: { ship_interrupt: "deferred" }, lean: { living: 1 } },
-        { text: "Order a remote lockout from here. Cold, fast, imperfect.", next: "ship_interrupt_resolve", effects: { integrity: 1, supplies: -2 }, flag: { ship_interrupt: "remote" }, lean: { future: 1 } }
+        { text: waiting ? "Turn around. Get your tools." : "Get up. Get your tools.", next: "ship_interrupt_resolve", effects: { integrity: 4, cohesion: -2 }, flag: { ship_interrupt: "answered" } },
+        { text: waiting ? "Send whoever's nearest, and keep going." : "Send whoever's nearest, and stay.", next: "ship_interrupt_resolve", effects: { integrity: -5, cohesion: 3 }, flag: { ship_interrupt: "deferred" }, lean: { living: 1 } },
+        { text: "Shut it off from here. It's quick, and it won't be a good job.", next: "ship_interrupt_resolve", effects: { integrity: 1, supplies: -2 }, flag: { ship_interrupt: "remote" }, lean: { future: 1 } }
       ];
     },
     onEnter: () => {
@@ -120,15 +120,15 @@ registerScenes({
       const ret = state.flags.interrupt_return;
       const canReturn = ret && scenes[ret] && (!scenes[ret].onEnter || true);
       return [
-        { text: "Return to what was interrupted — if it can still be returned to.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
-        { text: "Let the private hour stay broken. Move on.", next: "debt_notice" }
+        { text: "Go back. The door might still be open.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
+        { text: "Leave it for tonight.", next: "debt_notice" }
       ];
     }
   },
 
   boarding_stories: {
     get text() {
-      let t = `There are three accounts of the same few hours, and they don't agree.\n\n`;
+      let t = `There's more than one account of the same few hours, and they don't agree.\n\n`;
       t += `The official one is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning and luck.\n\n`;
       if (isAlive("elias") || state.past_known) {
         t += `Elias says that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it. He says that it's only luck if nobody showed you the list.\n\n`;
@@ -148,7 +148,7 @@ registerScenes({
     choices: [
       { text: "Keep all of them. None of them has to win.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
       { text: "Go by the records. Somebody wrote them down at the time.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
-      { text: "Leave it alone. The dead can't answer, and the living have work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
+      { text: "Leave it alone. The dead can't answer, and there's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
   },

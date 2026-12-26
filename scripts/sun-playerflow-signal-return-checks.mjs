@@ -1,5 +1,5 @@
 // SUN-SIGNAL-RETURN-01 — hearing Elias out first does not skip the signal decision.
-// At `transmission` the choice "Before the signal — hear Elias out on the ground-side file." leads to
+// At `transmission` the choice "Let the signal wait. Hear what else is in Elias's folder." leads to
 // history_elias, prom_make_elias and prom_r_elias. Those used to exit to vault_voice, so a player who
 // took the detour never chose on the signal and flags.signal stayed unset for the rest of the run.
 // The detour now comes back to `transmission` while flags.signal is unset. The return is read from
@@ -24,9 +24,9 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RETURN_LINE = "The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.";
-const DETOUR_LABEL = "Before the signal — hear Elias out on the ground-side file.";
+const DETOUR_LABEL = "Let the signal wait. Hear what else is in Elias's folder.";
 const BRIEFING = ["There's a signal. Faint. Repeating.", "There's a signal. It's faint, and it repeats.", "A repeating carrier wave surfaces on the passive array."];
-const SIGNALS = { chase: "Change course enough to investigate.", ignore: "Log it and hold course.", study: "Have Mira try to decode more" };
+const SIGNALS = { chase: "Change course enough to investigate.", ignore: "Log it, and hold course.", study: "Have Mira try to decode more" };
 const DETOUR = ["history_elias", "prom_make_elias", "prom_r_elias"];
 const RUNS = 400;
 const CHUNK = 20;

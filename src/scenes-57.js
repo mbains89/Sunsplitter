@@ -93,7 +93,7 @@ registerScenes({
         reply: [`It goes up on the duty board as one line. By the end of the shift somebody has drawn a circle around it.`] },
       { text: "Leave the circle where it is. Cut a new label beside it.", next: "circle_brush", requires: { supplies: { min: 1 } }, effects: { supplies: -1 }, flag: { circle_rule: "label" },
         reply: [`The new plate is cut deep enough to read with a thumb. The circle stays. For the rest of the cycle people find reasons to use that corridor.`] },
-      { text: "That is not an order I give.", next: "circle_brush", flag: { circle_rule: "none" },
+      { text: "That isn't an order that I give.", next: "circle_brush", flag: { circle_rule: "none" },
         reply: [`Nobody says anything. In the morning the label has been scraped clean, letter by letter, with something like a needle. The circle has been painted again around it, like a frame.`] }
     ]
   },
@@ -108,7 +108,8 @@ registerScenes({
       if (isAlive("tomas")) t += `Tomas has a go. His comes out wide and low, like a loaf. "That'll do," he says, very satisfied, and passes the brush on.\n\n`;
       if (isAlive("lena")) t += `Lena watches the hands, not the paint. "Two tremors, one old fracture, and nobody hiding any of it," she says to you quietly. "I should have held clinic this way from the start."\n\n`;
       t += `When they have all had a turn, Sela rinses the brush, loads it, and holds it out to you, handle first.\n\n`;
-      t += `"You have ordered a great many things on this ship, Commander," she says. "I do not think you have made one."`;
+      t += state.flags.names_up === "helped" ? `"You made half of one, Commander," she says. "I made the other half. I had your wrist. I would like to see where it goes by itself."` // SUN-REVIEW-GPT-STORY-01
+        : `"You have ordered a great many things on this ship, Commander," she says. "I do not think you have made one."`;
       if (state.dead.length) t += `\n\nThe lamp beside her is climbing toward yellow. She has not said the names yet. She is waiting to see what you do.`;
       return t;
     },
@@ -149,7 +150,7 @@ registerScenes({
     get choices() { return [
       { text: "Open the good stores. One meal, all of it, tonight.", next: "circle_evening", requires: { supplies: { min: 6 } }, effects: { supplies: -6, cohesion: 2 }, flag: { circle_table: "feast" },
         reply: [`There are peaches. There have been peaches the whole time. For most of a minute nobody can speak, and then everybody does.`] },
-      { text: "Say the vault count out loud, at the table, before anyone eats.", next: "circle_evening", flag: { circle_table: "said" },
+      { text: "Say the vault count out loud, at the table, in the middle of supper.", next: "circle_evening", flag: { circle_table: "said" },
         reply: [`You say it. ${state.embryos} percent. It sits there among the bowls. After a while somebody passes the salt around it.`] },
       { text: "Sit down. Eat the paste. Take a side.", next: "circle_evening", effects: { cohesion: 1 }, flag: { circle_table: "paste" },
         reply: [`You take the side of the paste, on its merits. You are shouted down inside a minute. You cannot remember the last time anyone on this ship shouted you down for nothing.`] }

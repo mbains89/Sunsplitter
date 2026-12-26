@@ -371,7 +371,7 @@ function buildContentNotice({ commit, tree, root }) {
     {
       path: "src/scenes-42.js",
       supports: ["brief-unspecified-drink-use"],
-      requiredStatements: ["He pours two measures"]
+      requiredStatements: [["He pours two measures", "and he pours out two without asking"]]
     },
     {
       path: "artifacts/ART_REQUESTS.md",

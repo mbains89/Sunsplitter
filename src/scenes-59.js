@@ -62,7 +62,7 @@ She hums while she works, a little flat, and forgets that the radio carries it. 
   jiro: {
     hull: `Jiro stops with one boot out of the lock. He had nineteen days of this through a window. You wait. "It's the same sky," he says finally. "I was checking."
 
-Then he climbs out into it, and he is neat. Every plate goes down square to the one before. Between the fifth and the sixth he points his torch, without looking down, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
+Then he climbs out into it, and he is neat. Every plate goes down square to the one before. With the next one ready in his other hand he points his torch, without looking down, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
     dark: `"I reported to it," Jiro says. "The star. Every four hours I gave it our position. It was the only other party on the channel." A pause, with error bars. "On day twelve I told it we'd be fine. I had no data for that."`,
     say: { text: "\"You weren't wrong.\"", reply: `"I was early," Jiro says. "That's a separate category of error." And then, after a second or two: "Thank you."` },
     hush: `In the dark, quietly, Jiro gives the star your position. He gives the heading and the spin. At the end he adds one item that was never in the old reports: "Two aboard this section."`

@@ -74,14 +74,14 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
     if (pureFuture) {
       const stranded = tomasStranded();
       if (!stranded || !crew[stranded]) {
-        return [{ text: "The throat has no living tag. Continue.", next: "act3_lethal_elias_order" }];
+        return [{ text: "There's nobody in there. Let it shut.", next: "act3_lethal_elias_order" }];
       }
       const name = crew[stranded].first;
       // SUN-DIET-REPLY-FOLD-01 (L-057): the non-lethal results are the replies; act3_lethal_tomas_stores
       // and act3_lethal_tomas_structure retired. ${name} lines are gated on the stranded crew member.
       return [
         {
-          text: `Spend reserve oxygen and patch compound. Bring ${name} through.`,
+          text: `Use the spare oxygen and most of the patch. Bring ${name} through.`,
           next: "act3_lethal_elias_order",
           effects: { supplies: -8 },
           requires: { supplies: { min: 8 } },
@@ -93,7 +93,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
           ]
         },
         {
-          text: "Quench the outer embryo rack. Use its nitrogen to hold the throat.",
+          text: "Use the nitrogen from the outer rack. What's in the rack is lost.",
           next: "act3_lethal_elias_order",
           effects: { embryos: -8 },
           requires: { embryos: { min: 8 } },
@@ -105,7 +105,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
           ]
         },
         {
-          text: "Confirm the seal. Tomas has told you he will open the throat from the vented side.",
+          text: "Shut it. Tomas has told you that he's going through.",
           next: "act3_lethal_tomas_end",
           alive: "tomas"
         }
@@ -113,13 +113,13 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
     }
 
     if (state.flags.trays_dead) {
-      return [{ text: "The recovered stock is already dead. Continue.", next: "act3_lethal_elias_order" }];
+      return [{ text: "The trays are dead already. Let it go.", next: "act3_lethal_elias_order" }];
     }
     if (tomasSaysNo()) return tomasSaysNoChoices(); // SUN-TWO-REFUSALS-01
 
     return [
       {
-        text: "Cut the annex loose. Lose the viable stock and keep Tomas inside.", flag: { said_tomas: "annex" },
+        text: "Cut the annex loose. The green goes, and Tomas stays.", flag: { said_tomas: "annex" },
         next: "act3_lethal_elias_order",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -131,7 +131,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
         ]
       },
       {
-        text: "Torque the hull. Let the spine pay and reseat the collar remotely.", flag: { said_tomas: "hull" },
+        text: "Twist the whole hull until it seats. The spine pays.", flag: { said_tomas: "hull" },
         next: "act3_lethal_elias_order",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
@@ -144,7 +144,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
       {
-        text: "Preserve the stock and the hull. Let Tomas enter with nine minutes of feed for a twelve-minute reseat.",
+        text: "Keep the green and the hull. Let Tomas go in. It's twelve minutes' work, on nine minutes of air.",
         next: "act3_lethal_tomas_end",
         alive: "tomas"
       }

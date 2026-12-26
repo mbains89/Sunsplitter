@@ -48,7 +48,7 @@ There's only one trace up on the wall. It has gone over the red line. She drew t
       t += `\n\nShe says the next part quietly. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart," says Lena. "If you spend anything on me, spend it on the doctor. I don't want it as a present."`;
     }
 
-    t += `\n\nThere are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
+    t += `\n\n${state.supplies >= 8 ? `There are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off` : `A sealed trauma circuit would keep her on her feet. It wouldn't mend her. There aren't enough sterile packs left to build one, but you could run it off`} the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
 
 If you don't do either, Lena can finish the watch. She won't be starting another one.`;
     return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
@@ -61,14 +61,14 @@ If you don't do either, Lena can finish the watch. She won't be starting another
     if (lenaSaysNo()) return lenaSaysNoChoices(); // SUN-TWO-REFUSALS-01
     const opts = [
       {
-        text: "Open the sterile packs. Build the trauma circuit and keep Lena functional.", flag: { said_lena: "sterile" },
+        text: "Open the sterile packs, and build it. Lena stays on her feet.", flag: { said_lena: "sterile" },
         next: "act3_lethal_lena_sterile",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
         alive: "lena"
       },
       {
-        text: "Take the vault cradle bus. Keep Lena alive and accept the viability loss.", flag: { said_lena: "power" },
+        text: "Take the power from the vault. Lena lives, and the vault pays.", flag: { said_lena: "power" },
         next: "act3_lethal_lena_power",
         effects: { embryos: -10 },
         requires: { embryos: { min: 10 } },
@@ -79,7 +79,7 @@ If you don't do either, Lena can finish the watch. She won't be starting another
     opts.push(...livesBloodChoice(), ...roomsWayChoice("lena")); // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     opts.push({
       text: state.flags.vault_sacrifice === "future"
-        ? "Keep the cradle bus on the vault. Let Lena finish the watch on the time left."
+        ? "Leave the power where it is. Let Lena finish her watch."
         : "Keep the packs and power committed elsewhere. Let Lena finish the watch on the time left.",
       next: "act3_lethal_lena_end",
       alive: "lena"
@@ -126,7 +126,7 @@ She counts the empty wrappers before she'll sit down.
 "I'm not mended," she says. "I'll do. Who's next?"`;
   },
   choices: [
-    { text: "Leave the empty shelf visible. Continue.", next: "act3_vault_face" }
+    { text: "Leave the shelf empty, where people can see it.", next: "act3_vault_face" }
   ],
   image: "images/medbay_dim.jpg"
 },

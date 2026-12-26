@@ -85,6 +85,6 @@ assert.ok(out.final.logs.text.includes("Vess had the last window: one burst") &&
 assert.ok(out.final.logsDead.text.includes("She had the window") && !out.final.logsDead.tx, "final: dead-partner line wrong");
 assert.ok(out.final.beacon.text.includes("dead ship's beacon") && !out.final.beacon.tx, "final: beacon line wrong");
 assert.ok(!out.final.unspent.text.includes("no final transmission left") && out.final.unspent.tx, "final: unspent window lost its order");
-assert.ok(out.footer.floor.includes("took the deck") && out.footer.chair.includes("occupancy two") && out.footer.floor.includes("let it stand"), "footer: answer not cited");
-assert.ok(!out.footer.none.includes("kept her chair"), "footer: cited without a run fact");
+assert.ok(out.footer.floor.includes("sat on the deck") && out.footer.chair.includes("shared it") && out.footer.floor.includes("didn't correct it"), "footer: answer not cited");
+assert.ok(!out.footer.none.includes("give up her chair"), "footer: cited without a run fact");
 console.log("PASS sun-playerflow-vess-item-two: partner-only Solve it.; two answers, one flag, no resources; unrecovered, dead and unpartnered never render; final_choice names the spent window; footer cites the answer");

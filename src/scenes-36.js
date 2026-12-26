@@ -12,7 +12,7 @@ He hasn't brought it with him. He doesn't need it.
 
 "Two specialists. Hydroponics. They never got to the ring, because somebody was holding a berth for a commander. That's the file. I'm still not spending it."`,
     choices: [
-      { text: "Thank him for the silence without pretending it is free.", next: "prom_make_elias", flag: { past: "owned" }, affinity: { elias: 4 }, trust: { elias: 6 }, reply: [{ who: "elias", text: `"Not free," Elias agrees. "Deferred." He looks at the docking ring a moment longer. "That's the most you get from me, Commander. It's more than the two specialists got."` }] },
+      { text: "Thank him. Say that you know it isn't free.", next: "prom_make_elias", flag: { past: "owned" }, affinity: { elias: 4 }, trust: { elias: 6 }, reply: [{ who: "elias", text: `"Not free," Elias agrees. "Deferred." He looks at the docking ring a moment longer. "That's the most you get from me, Commander. It's more than the two specialists got."` }] },
       { text: "Tell him if he spends it, he had better be ready for what comes after.", next: "prom_make_elias", effects: { cohesion: -3 }, affinity: { elias: -2 }, flag: { past: "threatened" }, reply: [{ who: "elias", text: `"Noted, Commander." Elias does not move. "I don't spend things because I'm threatened. I spend them when they buy something." He goes back to watching the ring.` }] },
       { text: "Ask him to tell Lena, and nobody else. She may need it more than security does.", next: "prom_make_elias", flag: { past: "lena_only" }, affinity: { lena: 4 }, trust: { lena: 4 }, alive: "lena", reply: [{ who: "elias", text: `It takes him a moment to agree. "Lena, then," says Elias. "Once, in private, the whole file. After that it's hers to carry too."` }] }
     ],
@@ -89,7 +89,7 @@ She waits.
       }
       // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
       // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
-      const table = deadSinceTether();
+      const table = diedAtTomasTable();
       const tableNames = whatRemainsJoinNames(table);
       if (state.flags.crisis === "vent") {
         t += `"I set a plate for Amara and one for Sela at the evening meal. I never got to eat with them here.`;

@@ -68,7 +68,7 @@ It takes longer to bring them together than a suit will last.`;
     const volunteer = state.romance.mira && state.pursuit.mira;
     return [
       {
-        text: "Crack the sealed reserve. Flood the hot bay and force the contactor open.", flag: { said_mira: "reserve" },
+        text: "Open the sealed reserve, and flood the bay with it.", flag: { said_mira: "reserve" },
         next: "act3_lethal_mira_reserve",
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
@@ -77,7 +77,7 @@ It takes longer to bring them together than a suit will last.`;
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
       {
-        text: "Cut the transfer collar loose. Save Mira and accept a permanently weaker drive.", flag: { said_mira: "collar" },
+        text: "Cut the collar loose. Mira stays out of there, and the drive is weaker for good.", flag: { said_mira: "collar" },
         next: state.romance.mira ? "mira_root_cause" : "faction_split",
         effects: { integrity: -8 },
         requires: { integrity: { min: 18 } },
@@ -94,7 +94,7 @@ It takes longer to bring them together than a suit will last.`;
       {
         text: volunteer
           ? "Accept her decision. Seal the bay behind her."
-          : "Order Mira to local. Seal the bay behind her.",
+          : "Order Mira in, and seal the bay behind her.",
         next: "act3_lethal_mira_end",
         alive: "mira"
       }
@@ -176,9 +176,9 @@ mira_root_cause: {
   get choices() {
     if (!isAlive("mira")) return [{ text: "Continue without engineering.", next: "faction_split" }];
     return [
-      { text: "The drive. The ship needs its engineer.", next: "mira_root_cause_logged", flag: { mira_root_cause: "drive" }, trust: { mira: 4 } },
+      { text: "The drive. We need our engineer.", next: "mira_root_cause_logged", flag: { mira_root_cause: "drive" }, trust: { mira: 4 } },
       { text: "You.", next: "mira_root_cause_logged", flag: { mira_root_cause: "you" }, affinity: { mira: 8 } },
-      { text: "Both. The variance is unresolved.", next: "mira_root_cause_logged", flag: { mira_root_cause: "both" }, affinity: { mira: 4 }, trust: { mira: 2 } }
+      { text: "Both. I haven't worked out how much of each.", next: "mira_root_cause_logged", flag: { mira_root_cause: "both" }, affinity: { mira: 4 }, trust: { mira: 2 } }
     ];
   },
   image: "images/quiet_mira.jpg"
@@ -278,7 +278,7 @@ The door to the bay is too hot to open, and it goes on being too hot for longer 
       : "faction_split";
     // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
     // Elias answers it himself in pair_shield_cold, so that route carries no reply.
-    if (next === "pair_shield_cold") return [{ text: "Leave the completed trace on the board. Continue.", next }];
+    if (next === "pair_shield_cold") return [{ text: "Leave COMPLETE up on the screen.", next }];
     const reply = isAlive("jiro") && livesPaired() // SUN-CREW-LIVES-02
       ? { who: "jiro", text: `"Mira Solis," says Jiro. "Cross-feed bay, local station. Final position." He writes down the time. It is half a second out. He looks at it, and he leaves it.` }
       : isAlive("jiro")
@@ -287,7 +287,7 @@ The door to the bay is too hot to open, and it goes on being too hot for longer 
         ? { who: "tomas", text: `Tomas waits at the door of the bay until it's cool enough to touch. "She kept that drive going," he says, "and she never once told us that it was for us."` }
         : `The board says that the two lines match. There's a box next to it for who did that. Nobody fills it in.`;
     return [
-      { text: "Leave the completed trace on the board. Continue.", next, reply: [reply] }
+      { text: "Leave COMPLETE up on the screen.", next, reply: [reply] }
     ];
   },
   image: "images/corridor_variant.jpg"

@@ -18,7 +18,7 @@ const out = run(`
   const start = ({ flags = {}, stats = {}, trust = 40, dead = [], love = false } = {}) => {
     cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
     Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, stats); Object.assign(state.flags, { telling: "a", act1_left: "none", calls_left: "none", lull: "sat" }, flags);
-    state.trust.elias = state.trust.mira = trust; if (love) { state.romance.mira = state.pursuit.mira = true; state.flags.close = "mira"; state.flags.close_did = "window"; state.flags.close_end = "why"; } for (const who of dead) kill(who, "test"); state.scene = "act3_spine_next";
+    state.trust.elias = state.trust.mira = trust; if (love) { state.romance.mira = state.pursuit.mira = true; state.flags.close = "mira"; state.flags.close_did = "window"; state.flags.close_end = "why"; state.flags.quarrel = "said"; } for (const who of dead) kill(who, "test"); state.scene = "act3_spine_next";
   };
   const go = id => { state.flags.call_now = id === "${ORDER}" ? "elias" : "mira"; showScene(id); cancelCinematic(); return state.scene; };
   const html = () => document.getElementById("story").innerHTML, texts = id => scenes[id].choices.map(c => c.text);

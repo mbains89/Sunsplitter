@@ -195,7 +195,7 @@ She has a page of notes. She reads it to you standing up.
 
 Lena is behind her, with her hands in her coat pockets. The pocket on the left has come away at the corner.
 
-"Nineteen hours' sleep in eleven days," says Lena. "She was seeing things at the edges. On Tuesday I heard her apologize to a pump."
+"Twenty-one hours' sleep in eleven days," says Lena. "She was seeing things at the edges. On Tuesday I heard her apologize to a pump."
 
 "I'd been short with it," says Mira.
 

@@ -1,7 +1,8 @@
 // SUN-TIGHT-RUN-01: screens that only finish what the last order started are told on the next screen.
 // Checks, through the real engine:
 //   1. the list: every folded screen exists, is written without an ending, and none is an adult scene or a
-//      death; each plate one would have shown is shown by a scene that keeps its screen;
+//      death; each plate one would have shown is shown by a scene that keeps its screen,
+//      on this run or on every other (SHARED_PLATES, SUN-FEWER-TAPS-01);
 //   2. an older run (event order never drawn) shows every one of them as its own screen, and so does a save made on one;
 //   3. a folded screen's entry writes, its words and the words of the order before it all reach the next screen, in order;
 //   4. a real choice, a broken promise to Tomas, and a corridor about to quote him always get the screen;
@@ -19,7 +20,7 @@ const run = (code, ms = 110000) => JSON.parse(loadGame(ROOT).evaluate(`JSON.stri
 const list = run(`
   beginFreshCampaign({}); state.dead = []; Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
   const uses = {};
-  for (const [id, scene] of Object.entries(scenes)) (uses[resolveSceneImage(id, scene)] ||= []).push(id);
+  for (const telling of ["b", "a"]) for (const [id, scene] of (state.flags.telling = telling, Object.entries(scenes))) (uses[resolveSceneImage(id, scene)] ||= []).push(id);
   const all = [...FOLDED_SCREENS, ...PASSED_SCREENS];
   return {
     missing: all.filter(id => !scenes[id]),

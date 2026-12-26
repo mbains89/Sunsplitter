@@ -178,6 +178,10 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
+**A real quarrel** (same partner, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
+made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
+forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
+vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees

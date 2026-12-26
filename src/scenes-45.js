@@ -83,7 +83,7 @@ The bad air gets back into everything else. The needle goes down to about where 
       }
       return t;
     },
-    choices: [ { text: "Log the cost. Continue.", next: "prom_deck4" } ]
+    choices: [ { text: "Put down what it cost.", next: "prom_deck4" } ]
   },
 
   // PRE: from prom_vent choice 2 | WRITES: onEnter kill(victim) + promises.amara="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse
@@ -124,7 +124,7 @@ She gets out her book, and puts all of it down, with the time, and who. "The nex
       if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. People move their chairs in a little, away from yours.`;
       return t;
     },
-    choices: [ { text: "Close the log. Continue.", next: "prom_deck4" } ]
+    choices: [ { text: "Let her keep the page.", next: "prom_deck4" } ]
   },
 
   // PRE: promises.elias made && isAlive(elias); any ship_memory (SUN-PROMISE-FORWARD-01, decision 27b dropped
@@ -147,7 +147,7 @@ You're the only one who has it. There's a small light on the panel, to tell you 
         next: "prom_deck4_keep",
         effects: { cohesion: -2 },
         remember: "You brought the Deck Four record to Elias first, whole." },
-      { text: "Release it to the general log. After review.",
+      { text: "Release it to the general log. Take out the worst of it first.",
         next: "prom_deck4_break",
         flag: { prom_deck4_edited: true },
         remember: "You released the Deck Four record edited." },
@@ -174,7 +174,7 @@ By second shift everybody has heard it. He plays it in the mess, once, as loud a
 
 Nobody gets much done that day.`;
     },
-    get choices() { return [ { text: "Let the ship carry it. Continue.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
+    get choices() { return [ { text: "Let it be a quiet day.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
 
   // PRE: from prom_deck4 choices 2/3 | WRITES: onEnter promises.elias="broken" (idempotent) | DEATH: none | IMG: reuse
@@ -201,7 +201,7 @@ Elias is in the mess when it plays. He hears it standing up, holding a tray, wit
 
 "You said: if Deck Four comes back, I hear it from you first." He isn't loud about it. "I heard it from the wall."`;
     },
-    get choices() { return [ { text: "Take the report. Continue.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
+    get choices() { return [ { text: "Take it. He's right.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
 
   // PRE: promises.lena made && isAlive(lena) && ladder(mira-if-severed→jiro→vess) | WRITES: onEnter prom_line_other (deterministic recompute) | DEATH: none here | IMG: reuse

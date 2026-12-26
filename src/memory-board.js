@@ -72,7 +72,7 @@ const OTHER_ROADS = [
     return {
       vent: `The landing plan is still up on the board. It wants six stations, and people who answer when somebody calls them. It was never the hull that was short of that. It was the first day.`,
       hands: `The landing plan is still up on the board. It wants six people, one to a column. There were more than enough of you, once.`,
-      spent: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault. It had that, until the night when there was power for only one of them.`,
+      spent: `The landing plan is still up on the board. The first line of it asks for the restart package. There was one, until the night when there was power for only one of them.`,
       embryos: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault, and you had ${numberWord(state.embryos)}.`,
       hull: `The landing plan is still up on the board. Everything on it has a tick, down as far as the hull. It asks for thirty-five percent, and a bit over for the braking.`,
       crew: `The landing plan is still up on the board. There was enough of the vault, and there was enough of the hull. It says that everybody has to do what the next person tells them, for nineteen minutes.`,
@@ -172,7 +172,7 @@ function renderMemoryBoard(origin) {
     if (button) button.classList.toggle("hidden", !remembers);
   }
   const where = origin === "what-remains" ? "what-remains" : "title";
-  const runLabel = MEMORY_BOARD_RUN_LABEL[where];
+  const runLabel = MEMORY_BOARD_RUN_LABEL[where === "what-remains" && !shipMemoryLastIsThisRun() ? "title" : where];
 
   const endingsEl = document.getElementById("memory-endings");
   if (endingsEl) {
@@ -340,17 +340,21 @@ function cancelMemoryForget() {
 // Clears the memory key, the kept private hours and the marks of what has been read, then returns to the title, where the board's entry is now hidden.
 function confirmMemoryForget() {
   hideMemoryForgetConfirm(false);
-  if (typeof shipMemoryForget === "function") shipMemoryForget();
-  if (typeof privateHoursForget === "function") privateHoursForget(); // SUN-READ-AGAIN-01
-  if (typeof readBeforeForget === "function") readBeforeForget(); // SUN-READ-BEFORE-01
+  const forgot = [
+    typeof shipMemoryForget !== "function" || shipMemoryForget(),
+    typeof privateHoursForget !== "function" || privateHoursForget(), // SUN-READ-AGAIN-01
+    typeof readBeforeForget !== "function" || readBeforeForget() // SUN-READ-BEFORE-01
+  ].every(Boolean);
   memoryBoardOrigin = "title";
   closeMemoryBoard();
   const status = document.getElementById("title-save-status");
   if (status) {
-    status.classList.remove("error");
-    status.textContent = "The ship has forgotten. Saved runs and settings are kept.";
+    // SUN-REVIEW-GPT-SAVES-01: it says so only when all three are gone.
+    status.classList.toggle("error", !forgot);
+    status.textContent = forgot ? "The ship has forgotten. Saved runs and settings are kept."
+      : "Some of what the ship remembers is still on this device. Try again.";
   }
-  return true;
+  return forgot;
 }
 
 // Reuse the title dialogs' keyboard handling (SUN-TUTORIAL-DIALOG-01): Tab stays inside the
@@ -393,7 +397,8 @@ function showLogLineForm() {
   const last = shipMemoryRead().last;
   form.classList.toggle("hidden", !last);
   input.value = (last && last.line) || "";
-  chip.textContent = "Whoever commands this ship next will find it. It stays on this device";
+  // SUN-REVIEW-GPT-SAVES-01: there is one line for the ship, and it goes with the last run that finished.
+  chip.textContent = `${shipMemoryLastIsThisRun() ? "" : "This goes with the last run that you finished, not this one. "}Whoever commands this ship next will find it. It stays on this device`;
 }
 function writeLogLine() {
   const input = document.getElementById("log-line-text"), chip = document.getElementById("log-line-chip");

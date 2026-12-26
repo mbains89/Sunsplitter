@@ -109,6 +109,9 @@ function revisitTone() {
 // blocked or full localStorage still leaves a working toggle.
 let showCostsSessionValue = null;
 
+// SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
   try {
@@ -791,7 +794,7 @@ function choiceReplyHtml(lines) {
 // with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody, nor one that
 // stands between two alarms (SUN-SECOND-READING-01: act3_lethal_elias_sealant is a breath, so it is a screen again).
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
-  observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
+  observation_nightshift_ask observation_nightshift_leave berths_manifest aftermath_seal_order aftermath_seal_holds mira_root_cause_logged vault_sacrifice act3_vault_face_read
   act3_lethal_lena_sterile act3_lethal_lena_power breath_after custody_after pregnancy_check`.split(/\s+/));
 const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late", "pursuit_window"]);
 
@@ -801,7 +804,7 @@ function foldedExit(id) {
   const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
-  if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
+  if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
   if (only && only.flag && !["spine_late", "vault_sacrifice"].includes(id)) return null;
   return only && Object.keys(only).every(key => ["text", "next", "flag"].includes(key)) ? only : null;
 }
@@ -819,8 +822,8 @@ function foldScreen(id, exit) {
 // Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
-  time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
-    "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works.",
+  time_pass: [230, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+    "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
@@ -991,7 +994,7 @@ function showScene(id, opts) {
       // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
       // show only when the reader turns on "Show costs on choices".
       const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
-      const effectsHtml = formatEffectsHtml(c.effects);
+      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
       btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");
@@ -1819,7 +1822,11 @@ function resolveSceneImage(id, scene) {
   return chosen;
 }
 
+// SUN-FEWER-TAPS-01: three screens whose second one is folded away show its picture on every other run, so that it is still seen.
+const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
+
 function resolveSceneImageUngated(id, scene) {
+  if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
   const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.
   // PRE: existing scene admission / saved-scene render, unchanged.

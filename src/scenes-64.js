@@ -108,7 +108,7 @@ She turns up the rig so that you can hear it. There is a tick, very small. There
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
       reply: `She reads it out at the change of watch. "Mira. Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help." It is quiet for a moment. Then people start asking her which tools to bring.` },
     ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
-      reply: `It takes her nineteen hours and most of the welding stock. She does the first test, and then she does the second one. Then she does the second one again. "Two," she says to the log, and she holds the key down for longer than the word needs.` },
+      reply: `It takes her two shifts and most of the welding stock. She does the first test, and then she does the second one. Then she does the second one again. "Two," she says to the log, and she holds the key down for longer than the word needs.` },
     found: `Nobody has touched the breaker since Mira died. You follow the spine trunk to the aft frame, and a weld as long as your arm. There is a rig clamped over it, still listening, on its own cell. It ticks. After a long wait it ticks again.
 
 There is a card tied to the clamp, in her printing. MIRA. ERROR. ONE TEST PERFORMED, TWO RECORDED. ROOT CAUSE: NINE MINUTES. The line for corrective action has a lot of dates beside it, every third night, and nothing else. Under them she has written how to fix it.`,
@@ -243,6 +243,7 @@ function secretExit() {
 function secretEndingLine() {
   const who = secretHolder(), end = state.flags.secret_end;
   if (!who || !SECRETS[who].after[end]) return "";
+  if (who === "sela" && state.flags.turn_stop === "vault") return ""; // SUN-REVIEW-GPT-STORY-01: the vault went on without them
   if (state.flags.secret_how === "found") return SECRETS[who].gone[end] || "";
   return isAlive(who) ? SECRETS[who].after[end] : ""; // someone who died later is not said to be doing it still
 }

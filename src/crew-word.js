@@ -120,7 +120,7 @@ const CREW_WORDS = {
       [null, `"Eighty percent," said Mira. You asked her eighty percent of what. "I don't know," she said. "Nobody has asked me before. I'd need a baseline."`]
     ],
     worry: [
-      [c => c.torn, `"There are nineteen places where the hull is thinner than my thumb," said Mira. She held up her thumb. "I've got quite small thumbs."`],
+      [c => c.torn, `"There are thirty places where the hull is thinner than my thumb," said Mira. She held up her thumb. "I've got quite small thumbs."`],
       [c => c.hungry, `"We're running people at half load," said Mira. "You can do that with a pump. A pump doesn't get sad about it."`],
       [c => c.over, `"What comes next," said Mira. "I've mended everything that was going to kill us this week. Nobody has ever let me get to the end of a list before."`],
       [c => c.late, `"That everything I've mended was mended by me," said Mira. "If I've got one bad habit, it's in every weld on this ship."`],

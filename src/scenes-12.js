@@ -31,7 +31,7 @@ registerScenes({
     },
     choices: [
       { text: "The crew hears it. All of it, from me.", next: "act2_tether_truth", effects: { cohesion: -3 } },
-      { text: "It logs as breach loss. This stays in this room.", next: "act2_tether_lie", effects: { cohesion: 1 } }
+      { text: "It goes down as breach loss. This stays in this room.", next: "act2_tether_lie", effects: { cohesion: 1 } }
     ]
   },
 

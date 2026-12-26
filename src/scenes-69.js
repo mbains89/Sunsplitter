@@ -97,7 +97,10 @@ registerScenes({
     image: "images/tether_ride.jpg",
     text: () => {
       const rider = tetherRider();
-      let t = `Two hundred meters out, the green light goes off.
+      const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
+      let t = turned ? `Two hundred meters out, the last lamp goes off. It's the one by the hatch.
+
+It doesn't flicker. It goes the way a lamp does when somebody has finished their page.` : `Two hundred meters out, the green light goes off.
 
 It doesn't flicker. It goes from one end of the strip to the other, a row at a time, the way you'd do it if you were on your way to bed.`;
       t += `\n\n${{
@@ -105,7 +108,8 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
         mira: `"I was steering by that," says Mira, on the line. You hear her tap something. "It isn't a power fault. A power fault wouldn't be so tidy."`,
         sela: `"It has gone," says Sela, on the line. "I told you what color it was. I am glad now that I did."`
       }[rider] || `You're on the line yourself, with your arms out in front of you, and there's nothing there anymore.`}`;
-      if (isAlive("amara")) t += `\n\n${rider ? `Everybody looks at Amara. She has her hand over her mouth. It takes you a moment to see that she's laughing.` : `There's a noise on the radio. It takes you a moment to work out that it's Amara, and that she's laughing.`} "It's their night," she says. "They won't do a thing for you unless they get their dark. He has no notion that there's anybody at the door. He's after putting them to bed."`;
+      if (isAlive("amara")) t += `\n\n${rider ? `Everybody looks at Amara. She has her hand over her mouth. It takes you a moment to see that she's laughing.` : `There's a noise on the radio. It takes you a moment to work out that it's Amara, and that she's laughing.`} ${turned ? `"He's away to bed himself," she says. "He put the plants down hours ago. He has no notion that there's anybody at the door."` : `"It's their night," she says. "They won't do a thing for you unless they get their dark. He has no notion that there's anybody at the door. He's after putting them to bed."`}`;
+      else if (turned) t += `\n\nIt's a while before anybody thinks of it. He put the plants to bed hours ago. Now he has gone himself.`;
       else t += `\n\nIt's a while before anybody thinks of it. Plants need a night. Whoever is in there has just given them one.`;
       return t;
     },
@@ -197,7 +201,7 @@ It doesn't come.`;
       { text: "Straight through. Never mind the frame.", next: "act3_reckoning_cut", effects: { integrity: -4, cohesion: 2 }, flag: { blister_end: "cut" },
         reply: [`It's the ugliest cut that anyone aboard has ever seen. Two hours in, something moves on the other side. It's only a chair. You've never been so pleased to hear a chair.`] },
       { text: "Do it for him. Four, a pause, four.", next: "act3_reckoning_cut", flag: { blister_end: "tapped" },
-        reply: [`Somebody works the ring from this end, by hand, and makes a mess of it. It's four, and a pause, and then five. Nothing happens for nineteen seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
+        reply: [`Somebody works the ring from this end, by hand, and makes a mess of it. It's four, and a pause, and then five. Nothing happens for twelve seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
       { text: "Air first. A hole as wide as a finger, and a hose.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 4 }, flag: { blister_end: "air" }, lean: { living: 1 },
         reply: [`The hose goes in as far as the tape on it, and stops. Then it's pulled. It's pulled quite hard, and somebody has to hold on to this end.`] }
     ]

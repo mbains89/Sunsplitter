@@ -495,7 +495,7 @@ function validImportedSnapshot(data) {
     // SUN-DAWNBREAK-01 (L-066)
     dawn_box: ["filed", "answered", "kept"], dawn_door: ["left", "measured", "carried", "waited"], dawn_end: ["hand", "stripped", "relieved"],
     // SUN-LEFT-BEHIND-01 (L-066)
-    left_tomas: ["watched", "logged", "shut"], left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
+    left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
@@ -531,6 +531,7 @@ function validImportedSnapshot(data) {
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
@@ -777,14 +778,14 @@ function commitImportedSave(raw, slot) {
   if (slot === activeSaveSlot) preserveCompletedSlotUntilChoice = false;
   // SUN-SECOND-TAB-GUARD-01: the slot holds this tab's own import now, not another tab's run.
   noteSaveSlotSeen(slot, raw);
-  writeCurrentSlotPointer(slot);
+  const pointed = writeCurrentSlotPointer(slot);
   // SUN-MEMORY-STORE-01 (L-054): the imported run has faced no hard calls in this slot yet.
   if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot);
   // L-062: the imported save replaced this slot's save, so the slot's backlog goes with it.
   if (typeof backlogClear === "function") backlogClear(slot);
   updateMetaSaveHint();
   refreshTitleResumeUI();
-  flashSaveStatus("Imported · Continue to load");
+  flashSaveStatus(pointed ? "Imported · Continue to load" : `Imported into Slot ${slot} · open it from Saved runs`);
   return true;
 }
 
@@ -1252,6 +1253,7 @@ function persistSave(opts) {
   const snap = snapshotState();
   let previousRaw = null;
   let previousValid = false;
+  let liveBefore = null;
   let previousLegacyRaw = null;
   let previousLegacyValid = false;
   let json;
@@ -1277,7 +1279,7 @@ function persistSave(opts) {
     return false;
   }
   try {
-    const liveRaw = localStorage.getItem(slotKeys.live);
+    const liveRaw = liveBefore = localStorage.getItem(slotKeys.live);
     const recoveryRaw = localStorage.getItem(slotKeys.backup);
     // SUN-SAVE-VERSION-GUARD-01: a committed newer-format live save is the slot's prior bytes, as
     // readRawSave reads it, not a backup beside it, so a failed write puts the newer save back.
@@ -1286,7 +1288,11 @@ function persistSave(opts) {
       ? liveRaw
       : (validRawSnapshot(recoveryRaw) ? recoveryRaw : liveRaw);
     previousValid = validRawSnapshot(previousRaw);
-  } catch (e) { /* storage access or malformed prior slot */ }
+  } catch (e) {
+    // SUN-REVIEW-GPT-SAVES-01: a slot that can't be read isn't an empty one. Nothing is written over it.
+    reportSaveWriteFailure(silent, hasSave(slot));
+    return false;
+  }
   try {
     json = JSON.stringify(snap);
   } catch (e) {
@@ -1307,12 +1313,23 @@ function persistSave(opts) {
     } else {
       localStorage.removeItem(slotKeys.backup);
     }
+    // SUN-REVIEW-GPT-SAVES-01: another tab may have finished a save here since the check above. Its run stays.
+    if (guarded && localStorage.getItem(slotKeys.live) !== liveBefore) {
+      if (localStorage.getItem(slotKeys.staging) === json) localStorage.removeItem(slotKeys.staging);
+      if (saveSlotTakenElsewhere(slot)) {
+        reportSaveSlotTaken(slot);
+        return false;
+      }
+    }
     putSaveBytes(slotKeys.live, json);
     if (localStorage.getItem(slotKeys.live) !== json) throw new Error("save verification failed");
     if (retireLegacy && previousLegacyRaw !== null) {
       localStorage.removeItem(slotKeys.legacy);
       if (localStorage.getItem(slotKeys.legacy) !== null) throw new Error("legacy retirement failed");
     }
+    // SUN-REVIEW-GPT-SAVES-01: while staging still holds the same bytes, Continue opens the run in backup. "Saved" waits for it to go.
+    localStorage.removeItem(slotKeys.staging);
+    if (localStorage.getItem(slotKeys.staging) !== null) throw new Error("staging cleanup failed");
   } catch (e) {
     let priorRecoverable = false;
     try {
@@ -1348,7 +1365,6 @@ function persistSave(opts) {
     return false;
   }
   try {
-    localStorage.removeItem(slotKeys.staging);
     localStorage.removeItem(slotKeys.backup);
   } catch (e) { /* committed live slot already verified */ }
   noteSaveSlotSeen(slot, json);

@@ -107,8 +107,8 @@ registerScenes({
       const mira = isAlive("mira"), jiro = isAlive("jiro");
       return [
         { text: "Down the center. Let the frame carry it.", next: "landfall_ground", requires: { integrity: { min: 40 } }, effects: { integrity: -5 }, flag: { landfall_pass: "centre" },
-          reply: mira ? [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops.`, { who: "mira", text: `"Four ribs buckled," Mira says. "All four where I said. The keel is straight."` }]
-            : [`It lasts nineteen minutes. Somewhere aft, metal says one long vowel and stops. The keel is still straight.`] },
+          reply: mira ? [`It lasts eleven minutes. Somewhere aft, metal says one long vowel and stops.`, { who: "mira", text: `"Four ribs buckled," Mira says. "All four where I said. The keel is straight."` }]
+            : [`It lasts eleven minutes. Somewhere aft, metal says one long vowel and stops. The keel is still straight.`] },
         { text: "Down the center, on stores. Throw them forward and spare the frame.", next: "landfall_ground", requires: { supplies: { min: 8 } }, effects: { supplies: -8 }, flag: { landfall_pass: "stores" },
           reply: isAlive("tomas") ? [`The stores go out ahead of you in one bright line.`, { who: "tomas", text: `"I've counted that every week since I came aboard, and now I've counted it out," Tomas says. "Best use anyone ever made of the paste."` }]
             : [`The stores go out ahead of you in one bright line. The frame does not make a sound.`] },

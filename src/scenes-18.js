@@ -12,20 +12,20 @@ registerScenes({
       state.romance.vess = true;
     },
     text: () => {
-      let t = `Vess does not celebrate the yes. She opens a second request the same way she opened the first — as procedure.
+      let t = `Vess writes down that you said yes. She puts the time. Then she gets out another form.
 
-"There's one long-range window left on this bus before the high-gain goes for good. I want it. One burst, at the Dawnbreak debris field, or at Earth, if the geometry's still there. After that the lane's closed. I've got six years of logs, and I'm the only one who's read them. I'd like there to be two."
+"There's a second request," she says. "I didn't want you to think that it was why I'd made the first one." She clears her throat. "I can send one more message a long way, before the big dish goes for good. It could go to what's left of Dawnbreak, or it could go to Earth, if Earth's still on that side of us. After that we're out of reach. I've got six years of logs, and I'm the only one who's read them. I'd like there to be two."
 
-That burst would be the last that anybody so far away ever hears from this ship.`;
+Nobody that far away would ever hear from this ship again.`;
       if (isAlive("mira")) {
-        t += `\n\nMira, if she is listening on the secondary, does not interrupt. The board already shows the window count.`;
+        t += `\n\nMira has the other half of the headset on. She has heard all of it. She doesn't say anything. She writes how many minutes are left on the board, and turns it so that you can see.`;
       }
       return t;
     },
     choices: [
-      { text: "Give her the window. Last outward voice.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
-      { text: "Keep the window for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 },
-        reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting," she says. "They've got very good at it." She stays, though. She'd only asked for the window because she didn't know what else to ask for.` }] }
+      { text: "Let her send them. All six years.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
+      { text: "Keep it for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 },
+        reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting," she says. "They've got very good at it." She stays, though. She'd only asked for that because she didn't know what else to ask for.` }] }
     ]
   },
 

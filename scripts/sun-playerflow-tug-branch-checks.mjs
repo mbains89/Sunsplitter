@@ -23,7 +23,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const reload = at => { const seen = text().replace(/\\s+/g, " "), raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
     if (!resumeGame()) errors.push(at + ": Continue failed"); const now = text().replace(/\\s+/g, " "); if (!seen.includes(now.trim())) errors.push(at + ": Continue changed the screen"); };
   const r = { orders: {} };
-  for (const [k, m] of [["chase", "Change course enough"], ["ignore", "Log it and hold"], ["study", "Have Mira try"]]) { start(); show("transmission"); take(m); r.orders[k] = [state.scene, state.flags.signal]; }
+  for (const [k, m] of [["chase", "Change course enough"], ["ignore", "Log it, and hold"], ["study", "Have Mira try"]]) { start(); show("transmission"); take(m); r.orders[k] = [state.scene, state.flags.signal]; }
   for (const heard of [false, true]) for (const dead of [[], ["amara", "sela"]]) for (const who of WHO.filter(w => !dead.includes(w))) for (const order of ["Bring them across", "Strip the tug", "Answer them"]) for (const place of ["In hydroponics", "On the common table", "Beside your own bunk"]) {
     const at = [who, dead.length, order, place].join("/");
     start({ dead }); if (heard) state.past_known_by.elias = true; show("transmission"); take("Change course enough");

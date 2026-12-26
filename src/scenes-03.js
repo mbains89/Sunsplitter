@@ -130,9 +130,9 @@ registerScenes({
       const out = [];
       if (isAlive("lena")) {
         out.push({ text: "Stay with Lena. Ask what she needs.", next: "lena_dying", effects: { cohesion: 3 }, affinity: { lena: 10 } });
-        out.push({ text: "Acknowledge it and move to the larger accounting.", flag: { said_months: "moved" }, next: "past_leak", effects: { cohesion: 1, integrity: 3 }, reply: [{ who: "lena", text: `"Good," says Lena. "That's how I'd like everybody to take it." She holds on to the chart a moment longer, and then she puts it in with the others.` }, `You've got to the bottom of the repair list before the shift is out.`] });
+        out.push({ text: "Tell her that you've heard it. Go back to work.", flag: { said_months: "moved" }, next: "past_leak", effects: { cohesion: 1, integrity: 3 }, reply: [{ who: "lena", text: `"Good," says Lena. "That's how I'd like everybody to take it." She holds on to the chart a moment longer, and then she puts it in with the others.` }, `You've got to the bottom of the repair list before the shift is out.`] });
       } else {
-        out.push({ text: "Medical is empty. Move to the larger accounting.", next: "past_leak", effects: { cohesion: -2 } });
+        out.push({ text: "Medical is empty. Go back to work.", next: "past_leak", effects: { cohesion: -2 } });
       }
       return out;
     },

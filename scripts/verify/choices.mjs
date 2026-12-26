@@ -182,8 +182,8 @@ export function custodyPossessionTradeoffChecks(runtime) {
     const fallbackScene = state.scene;
 
     return {
-      treatment: inspectRoute(/Treat the exposed crew/),
-      sealing: inspectRoute(/let cohesion carry/),
+      treatment: inspectRoute(/^Treat the burns/),
+      sealing: inspectRoute(/^Seal the ring\. They can sleep/),
       defaultButtons,
       singlePaidChoiceCount,
       depleted: {
@@ -220,7 +220,7 @@ export function custodyPossessionTradeoffChecks(runtime) {
     errors.push("custody_possession exposed the degraded floor while a paid route remained affordable");
   }
   if (fixture.depleted.choiceCount !== 3 || fixture.depleted.enabledCount !== 1 ||
-      !/No reserve remains/i.test(fixture.depleted.fallbackText || "") ||
+      !/nothing left to treat them with/i.test(fixture.depleted.fallbackText || "") ||
       fixture.depleted.fallbackNext !== "custody_after" ||
       !same(fixture.depleted.fallbackDelta, [0, 0, 0, 0]) || fixture.depleted.scene !== "custody_after") {
     errors.push(`custody_possession depleted-state L-021 fallback mismatch: ${JSON.stringify(fixture.depleted)}`);
@@ -330,7 +330,7 @@ export function vaultRevealTradeoffChecks(runtime) {
     if (!source.includes(phrase)) errors.push(`vault_reveal tradeoff framing missing: ${phrase}`);
   }
   if (fixture.depleted.choiceCount !== 4 || fixture.depleted.enabledCount !== 1 ||
-      !/No reserve can move/i.test(fixture.depleted.fallbackText || "") ||
+      !/There's nothing to move/i.test(fixture.depleted.fallbackText || "") ||
       fixture.depleted.fallbackNext !== "status" || !same(fixture.depleted.fallbackDelta, [0, 0, 0, 0]) ||
       fixture.depleted.scene !== "status" || fixture.depleted.priority !== "both") {
     errors.push(`vault_reveal depleted-state L-021 fallback mismatch: ${JSON.stringify(fixture.depleted)}`);
@@ -541,24 +541,24 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 0;
-    const vaultUnpaid = reasonForChoice("vault_voice", "Restrict access.");
+    const vaultUnpaid = reasonForChoice("vault_voice", "Keep people out.");
 
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 1;
-    const vaultExact = reasonForChoice("vault_voice", "Restrict access.");
+    const vaultExact = reasonForChoice("vault_voice", "Keep people out.");
 
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const vaultTrust = reasonForChoice("vault_voice", "Restrict access.");
+    const vaultTrust = reasonForChoice("vault_voice", "Keep people out.");
 
     resetRunState();
     state.embryos = 55;
     state.integrity = 3;
     state.cohesion = 8;
     state.supplies = 2;
-    const conservation = reasonForChoice("arc_future_2", "Lock conservation mode.");
+    const conservation = reasonForChoice("arc_future_2", "The vault stays on.");
 
     resetRunState();
     state.cohesion = 98;
@@ -603,12 +603,12 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOff = reasonForChoice("vault_voice", "Restrict access.");
+    const trustOff = reasonForChoice("vault_voice", "Keep people out.");
     setShowCostsOnChoices(true);
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOn = reasonForChoice("vault_voice", "Restrict access.");
+    const trustOn = reasonForChoice("vault_voice", "Keep people out.");
     localStorage.removeItem(SHOW_COSTS_KEY);
     showCostsSessionValue = null;
 
@@ -671,14 +671,14 @@ export function resourceFeedbackChecks(runtime) {
   }
   // Setting ON (fresh render and in-place toggle): every enabled costed button shows the honest label.
   for (const [label, buttons] of [["fresh render", fixture.costsOn], ["in-place toggle", fixture.costsToggledOn]]) {
-    const disable = byText(buttons, "Disable the voice.");
-    const restrict = byText(buttons, "Restrict access.");
-    const untouched = byText(buttons, "Leave the panel untouched.");
+    const disable = byText(buttons, "Turn it off.");
+    const restrict = byText(buttons, "Keep people out.");
+    const untouched = byText(buttons, "Don't touch it.");
     if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>]</span>')) {
-      errors.push(`setting ON (${label}): Disable the voice lost its honest cost label: ${JSON.stringify(disable)}`);
+      errors.push(`setting ON (${label}): Turn it off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
     if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>')) {
-      errors.push(`setting ON (${label}): Restrict access lost its honest cost label: ${JSON.stringify(restrict)}`);
+      errors.push(`setting ON (${label}): Keep people out lost its honest cost label: ${JSON.stringify(restrict)}`);
     }
     if (!untouched || effectsMarkup.test(untouched.html)) {
       errors.push(`setting ON (${label}): a choice with no effects grew a cost label: ${JSON.stringify(untouched)}`);

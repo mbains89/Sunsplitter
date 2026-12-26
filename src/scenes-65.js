@@ -216,7 +216,8 @@ function courseStations() {
   if (f.signal === "chase") past.push(f.tug ? { kind: "reached", label: "The pad tug", note: f.tug === "shut" ? "Hatch left shut" : "You went aboard" } : { kind: "reached", label: "The looping signal" });
   else if (f.signal) past.push({ kind: "missed", label: "The looping signal", note: "Never followed" });
 
-  const openMarks = state.scene === "course_open" ? courseReach() : [];
+  // SUN-REVIEW-GPT-SCREENS-01: with the tender's fuel aboard, the marks that are left stay in reach until the choice comes round again.
+  const openMarks = state.scene === "course_open" || (f.course_spare === "yes" && state.scene.split("_")[0] === "tender") ? courseReach() : [];
   const legs = ["first", "second"], done = f.course_leg ? legs.indexOf(f.course_leg) + 1 : 0;
   (f.course === "blister" ? ["blister", "annex"] : ["annex", "blister"]).forEach((key, i) => {
     const place = COURSE_RESCUES[key], name = crew[place.who].first;
