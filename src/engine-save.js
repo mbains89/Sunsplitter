@@ -778,14 +778,14 @@ function commitImportedSave(raw, slot) {
   if (slot === activeSaveSlot) preserveCompletedSlotUntilChoice = false;
   // SUN-SECOND-TAB-GUARD-01: the slot holds this tab's own import now, not another tab's run.
   noteSaveSlotSeen(slot, raw);
-  writeCurrentSlotPointer(slot);
+  const pointed = writeCurrentSlotPointer(slot);
   // SUN-MEMORY-STORE-01 (L-054): the imported run has faced no hard calls in this slot yet.
   if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot);
   // L-062: the imported save replaced this slot's save, so the slot's backlog goes with it.
   if (typeof backlogClear === "function") backlogClear(slot);
   updateMetaSaveHint();
   refreshTitleResumeUI();
-  flashSaveStatus("Imported · Continue to load");
+  flashSaveStatus(pointed ? "Imported · Continue to load" : `Imported into Slot ${slot} · open it from Saved runs`);
   return true;
 }
 
@@ -1253,6 +1253,7 @@ function persistSave(opts) {
   const snap = snapshotState();
   let previousRaw = null;
   let previousValid = false;
+  let liveBefore = null;
   let previousLegacyRaw = null;
   let previousLegacyValid = false;
   let json;
@@ -1278,7 +1279,7 @@ function persistSave(opts) {
     return false;
   }
   try {
-    const liveRaw = localStorage.getItem(slotKeys.live);
+    const liveRaw = liveBefore = localStorage.getItem(slotKeys.live);
     const recoveryRaw = localStorage.getItem(slotKeys.backup);
     // SUN-SAVE-VERSION-GUARD-01: a committed newer-format live save is the slot's prior bytes, as
     // readRawSave reads it, not a backup beside it, so a failed write puts the newer save back.
@@ -1287,7 +1288,11 @@ function persistSave(opts) {
       ? liveRaw
       : (validRawSnapshot(recoveryRaw) ? recoveryRaw : liveRaw);
     previousValid = validRawSnapshot(previousRaw);
-  } catch (e) { /* storage access or malformed prior slot */ }
+  } catch (e) {
+    // SUN-REVIEW-GPT-SAVES-01: a slot that can't be read isn't an empty one. Nothing is written over it.
+    reportSaveWriteFailure(silent, hasSave(slot));
+    return false;
+  }
   try {
     json = JSON.stringify(snap);
   } catch (e) {
@@ -1308,12 +1313,23 @@ function persistSave(opts) {
     } else {
       localStorage.removeItem(slotKeys.backup);
     }
+    // SUN-REVIEW-GPT-SAVES-01: another tab may have finished a save here since the check above. Its run stays.
+    if (guarded && localStorage.getItem(slotKeys.live) !== liveBefore) {
+      if (localStorage.getItem(slotKeys.staging) === json) localStorage.removeItem(slotKeys.staging);
+      if (saveSlotTakenElsewhere(slot)) {
+        reportSaveSlotTaken(slot);
+        return false;
+      }
+    }
     putSaveBytes(slotKeys.live, json);
     if (localStorage.getItem(slotKeys.live) !== json) throw new Error("save verification failed");
     if (retireLegacy && previousLegacyRaw !== null) {
       localStorage.removeItem(slotKeys.legacy);
       if (localStorage.getItem(slotKeys.legacy) !== null) throw new Error("legacy retirement failed");
     }
+    // SUN-REVIEW-GPT-SAVES-01: while staging still holds the same bytes, Continue opens the run in backup. "Saved" waits for it to go.
+    localStorage.removeItem(slotKeys.staging);
+    if (localStorage.getItem(slotKeys.staging) !== null) throw new Error("staging cleanup failed");
   } catch (e) {
     let priorRecoverable = false;
     try {
@@ -1349,7 +1365,6 @@ function persistSave(opts) {
     return false;
   }
   try {
-    localStorage.removeItem(slotKeys.staging);
     localStorage.removeItem(slotKeys.backup);
   } catch (e) { /* committed live slot already verified */ }
   noteSaveSlotSeen(slot, json);
