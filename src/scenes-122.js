@@ -48,7 +48,7 @@ function roomsWayChoice(call, next) {
   if (call === "tomas") return [{ ...base, text: "Give him one of the suits with an hour in it.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
     { who: "tomas", text: state.flags.room_suits === "ours" ? `There isn't one with his name on it yet, and the only one that fits him is yours. He goes out as COMMANDER. "Don't get used to it," says Tomas. He might be saying it to the suit.`
       : `"Mr. Lindqvist," says Tomas, to the front of the suit. "I'll have him back by supper."` },
-    `It's twelve minutes' work, and he takes nineteen. He seats the collar, and he goes round it again to be sure of it. Nobody has ever had the time to do that before. It goes home straight.`,
+    `It's twelve minutes' work, and he takes half an hour. He seats the collar, and he goes round it again to be sure of it. Nobody has ever had the time to do that before. It goes home straight.`,
     { who: "tomas", text: `When he comes in there are forty-one minutes left in the tank. He sits down on the bench with the helmet in his lap, and he just breathes some of them.` }] }];
   if (call === "elias" && way === "archive") return [{ ...base, text: "Get out the drawings of the ship as she was built.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
     `It's on the last sheet, very small, in pencil. Behind the paneling, on this side of the wall, there's a handle. You take the panel off, and there it is, painted the same gray as everything else. It's got a paper tag on it. IN CASE.`,

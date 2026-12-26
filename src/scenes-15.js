@@ -75,15 +75,15 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
     text: () => {
       let t = whereToList(); // SUN-LAST-SUPPER-01: src/scenes-116.js
-      t += `Jiro has charts spread under the observation glass, working by less light than the work needs.\n\n"Alignment sims run at night. Still do. The sky picked the night shift once; I keep the shift out of superstition."\n\nHe squares a printout without looking up.\n\n"The burn we flew was computed nine weeks before the cascade. Contingency file. Somebody asked for it in June. Name isn't in the header."`;
+      t += `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.\n\n"I always had the night shift," he says. "You could trust the instruments more when nobody was walking about. I've kept it. It's only habit."\n\nHe squares up a sheet of paper. He doesn't look at you.\n\n"I've found the burn that got us off the pad," he says. "It was worked out nine weeks before the cascade. Somebody asked for it in June. There's a line for the name, and there isn't a name on it."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
-      if (first && leftBehind(first.who)) t += `\n\nHe turns one chart over before he goes on. "${first.name}: last position logged, four kilometers aft of a heading we no longer hold. The bar on that one opens a little every day. I keep it current."`; // SUN-LEFT-BEHIND-01
-      else if (first) t += `\n\nHe turns one chart over before he goes on. "${first.name}: final position logged. Error bar zero. The one fix aboard I can certify to the centimeter. I keep the dead where they are."`;
+      if (first && leftBehind(first.who)) t += `\n\nHe turns over one more chart. "${first.name}," he says. "Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date."`; // SUN-LEFT-BEHIND-01
+      else if (first) t += `\n\nHe turns over one more chart. "${first.name}," he says. "Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter." He puts it back exactly where it was.`;
       return t;
     },
     choices: [
-      { text: "Then ask. Out loud. Now.", flag: { said_june: "ask" }, next: "observation_nightshift_ask", alive: "jiro" },
+      { text: "Ask him who he thinks it was.", flag: { said_june: "ask" }, next: "observation_nightshift_ask", alive: "jiro" },
       { text: "Let it lie.", flag: { said_june: "lie" }, next: "observation_nightshift_leave", alive: "jiro" }
     ]
   },
@@ -91,14 +91,14 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `"Not tonight," says Jiro. "Position I can give you inside forty kilometers. Cause isn't my column."\n\nA beat.\n\n"Not tonight."`,
+    text: `"Where we are, I can give you to forty kilometers," says Jiro. "Why, I can't give you at all. There isn't a column for it." He moves the lamp an inch, and it isn't any better. "Not tonight."`,
     choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
   },
 
   observation_nightshift_leave: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `He rolls the chart. The tube of it makes a sound like a door that closes politely.`,
+    text: `Jiro rolls up the chart. It makes a small sound, like a door being shut by somebody polite.`,
     choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
   },
 

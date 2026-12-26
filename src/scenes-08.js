@@ -72,7 +72,7 @@ registerScenes({
         { text: "Ask what she would spend to keep a warm world possible.", next: "arc_living_3", effects: { cohesion: 2 }, lean: { living: 2 }, affinity: { sela: 8 }, trust: { sela: 8 }, mark: { sela: "spoken" }, alive: "sela",
           reply: [{ who: "sela", text: `Sela answers.` }, { who: "sela", text: `"I would spend all that is mine. It is a short list: the pigment, the hours, the word no. I will not spend what belongs to someone else."` }] },
         { text: "Tell her the ship runs on numbers, not pigment.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela",
-          reply: [{ who: "sela", text: `"It does," says Sela. "This one is nineteen centimeters across." She goes back to work.` }] }
+          reply: [{ who: "sela", text: `"It does," says Sela. "This one is twenty-two centimeters across." She goes back to work.` }] }
       ];
       if (!isAlive("sela")) {
         return [{ text: "Leave the marks where they are.", next: "arc_living_3" }];

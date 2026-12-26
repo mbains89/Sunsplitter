@@ -452,7 +452,7 @@ She turns the page over. "There is a second item," says Sela. "It is ${crew[othe
     },
     choices: [
       { text: "Argue. You were only trying to help.", next: "lives_back", flag: { close_did: "argued" }, affinity: { sela: 6 },
-        reply: [{ who: "sela", text: `It lasts for nineteen minutes. She never raises her voice, and she remembers everything you've said, in order. She wins. "That was horrible," says Sela. Her face is very bright. "Are we still," she says, and she can't finish it. You say yes. You are.` }] },
+        reply: [{ who: "sela", text: `It lasts for twenty-five minutes. She never raises her voice, and she remembers everything you've said, in order. She wins. "That was horrible," says Sela. Her face is very bright. "Are we still," she says, and she can't finish it. You say yes. You are.` }] },
       { text: "\"You're right. I shouldn't have.\"", next: "lives_back", flag: { close_did: "owned" }, trust: { sela: 6 },
         reply: [{ who: "sela", text: `"That is not an argument," says Sela. "That is only you being wrong." She looks at the paper. There are three pages of it. "May I read it to you anyway?" she says. "I was up quite late." You put your feet up, and she reads it to you.` }] },
       { text: "Ask her whether she's cold now.", next: "lives_back", flag: { close_did: "asked" }, trust: { sela: 5 }, affinity: { sela: 3 },

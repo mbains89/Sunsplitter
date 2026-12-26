@@ -282,7 +282,7 @@ function tomasSaysNoChoices() {
       effects: { supplies: -4, integrity: -3 }, requires: { supplies: { min: 4 }, integrity: { min: 13 } }, alive: "tomas", affinity: { tomas: 4 }, reply: [
         `You prop the hatch open with his bucket, and stand all down the corridor, and pass things. There's a tray of something purple. There's soil in somebody's hat. The deck has begun to tip.`,
         { who: "tomas", text: `Tomas is at the far end. He has to say what goes into the next pair of hands, and he hasn't got time to think, and you can see his face while he does it.` },
-        { who: "tomas", text: `At five minutes you shut the hatch and let it go. He counts what's on the floor. "Nineteen kinds," he says. There were more than that. "Nineteen's a garden," says Tomas.` }] }] : []),
+        { who: "tomas", text: `At five minutes you shut the hatch and let it go. He counts what's on the floor. "Fourteen kinds," he says. There were more than that. "Fourteen's a garden," says Tomas.` }] }] : []),
     { text: "\"It's an order, Tomas. The ship has to eat.\"", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", alive: "tomas" },
     { text: "Roll the whole ship until the collar drops back on. The hull can pay.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "tomas", reply: [

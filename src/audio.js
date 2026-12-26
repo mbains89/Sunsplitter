@@ -276,7 +276,7 @@ const SOUND_TOUCHES = [
   ["\"She tapped,\" says Vess", "pencil"],
   ["give each valve a quarter turn", "valve"],
   ["gives each of them a quarter turn", "valve"],
-  ["The wheel takes a quarter turn it did not have to give", "wheel"],
+  ["The wheel goes round another quarter turn", "wheel"],
   ["He gets another quarter turn out of it", "wheel"],
   ["two kettles, coming to the boil", "kettles"],
   ["while the kettle's going, and you have to wait", "kettles"],

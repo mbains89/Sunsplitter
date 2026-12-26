@@ -11,7 +11,7 @@ const runtime = loadGame(ROOT);
 // [name, scene, speaker, needle, setup that makes the fact true]
 const CASES = [
   ["tether vent / Elias / vented ring", "act2_tether_vent", "elias", "The last thing we vented had people in it", "state.flags.crisis = 'vent';"],
-  ["nightshift / Jiro / final position", "observation_nightshift", "jiro", "final position logged", "kill('lena', 'resources diverted to the vault');"],
+  ["nightshift / Jiro / final position", "observation_nightshift", "jiro", "Final position logged", "kill('lena', 'resources diverted to the vault');"],
   ["briefing / Lena / Rourke's chart", "act3_reckoning_briefing", "lena", "I haven't amended it", "state.flags.rourke = 'stopped';"],
   ["tomas break / Tomas / plates for the ring", "tomas_break", "tomas", "a plate for Amara and one for Sela", "state.flags.crisis = 'vent'; mark('tomas', 'warned');"],
   ["tomas cost / Tomas / stores seized", "act3_lethal_tomas_cost", "tomas", "before I came aboard", "state.flags.stores = 'seize';"],

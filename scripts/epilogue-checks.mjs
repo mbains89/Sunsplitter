@@ -39,7 +39,7 @@ export function epilogueChecks(runtime) {
     state.recovered.tomas = state.recovered.jiro = true;
     display("vess_boarding");
     for (const label of ["Get her through the collar", "Accept the offer",
-      "Give her the window", "Let the hour end", "Walk in on Amara and Tomas",
+      "Let her send them", "Let the hour end", "Walk in on Amara and Tomas",
       "Stay. Join", "Dress and leave", "Amara locks the bay", "Negotiate: delay half",
       "Match her honesty"]) click(label);
     for (let i = 0; i < 12 && state.scene !== "debt_notice"; i++) {
@@ -98,7 +98,7 @@ export function epilogueChecks(runtime) {
     expect(state.scene === "debt_notice" && !html().includes(group) && !html().includes("Vess offered") &&
       !html().includes(intimate), "decline/privacy fabricated a relationship");
     resetRunState(); state.recovered.vess = true;
-    display("vess_offer"); click("Accept the offer"); click("Keep the window for the ship");
+    display("vess_offer"); click("Accept the offer"); click("Keep it for the ship");
     display("debt_notice");
     expect(html().includes(accepted) && !html().includes(intimate), "accepted offer fabricated a completed hour");
   `);
