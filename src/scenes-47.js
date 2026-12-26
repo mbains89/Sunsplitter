@@ -41,10 +41,10 @@ ${signed}` : `Somebody has pinned a page to the mess board, between the ration s
 It says that the vault is taking heat out of the berths, and that one person has the keeping of it, and that she has never once said she was sorry. It asks for her key, and for somebody else to have the job. It doesn't say Sela. It says "the keeper".
 
 ${signed}`;
-      if (isAlive("vess")) t += `\n\n"Dawnbreak had a petition like this once," Vess says. "I have it filed under: before."`;
-      if (isAlive("tomas")) t += `\n\n"They're not wrong that somebody pays," Tomas says. "They're wrong about the somebody."`;
-      if (isAlive("jiro")) t += `\n\n"We're a long way from any court but this room," Jiro says. "I can give you the distance in months. It won't help."`;
-      t += `\n\nSela reads the page once, completely, with her hands behind her back. "They have decided the vault must cost someone who can feel it. That is not mathematics. That is liturgy. I recognize liturgy."`;
+      if (isAlive("vess")) t += `\n\n"We had one of these on Dawnbreak," says Vess. "It's in the log. It's the page before the bad pages."`;
+      if (isAlive("tomas")) t += `\n\n"They've got hold of one true thing, that somebody has to pay," says Tomas. "It's only that they've got hold of the wrong somebody."`;
+      if (isAlive("jiro")) t += `\n\n"There isn't a court," says Jiro. "I can tell you how far away the last one was. I don't think that it would help."`;
+      t += `\n\nSela reads it once, all the way down, with her hands behind her back. "They are frightened, and the vault does not mind," she says. "It is no use to be angry with a thing that does not mind. So they have found somebody who does."`;
       // SUN-ROMANCE-ARC-05 (L-050): the vow lands inside the hard decision. Text only, partner-gated.
       if (state.romance.sela && state.flags.pursuit_sela_cost === "vow") {
         t += `\n\nShe does not look at the board when she adds, "The vow is in the log. Neither of us uses command authority to place the other in the vault. This is the room placing me out of it. It is not the same sentence. Do not let them tell you it is."`;
@@ -78,7 +78,7 @@ ${signed}`;
 
 Sela steps up beside you. Not behind.
 
-"I keep your future at temperature," she says to the room. "I will keep your fear there also. It will last longer than you want it to."${state.romance.sela && state.crisisPath !== "breath" ? `\n\nWhen the room has gone back to its meal, she speaks lower, to you alone. "When the heat question is answered, I will offer you shared custody of what I keep. I did not say that to them. My people do not make that offer in front of a room."` : ""}`;
+"I keep your future cold," she says to the room. "I will keep your fear there also. It will last longer than you want it to."${state.romance.sela && state.crisisPath !== "breath" ? `\n\nWhen the room has gone back to its meal, she speaks lower, to you alone. "When the heat question is answered, I will offer you shared custody of what I keep. I did not say that to them. My people do not make that offer in front of a room."` : ""}`;
     },
     get choices() { return [ priceTestExit() ]; }
   },
@@ -93,11 +93,11 @@ Sela steps up beside you. Not behind.
       if (!isAlive("sela")) return `The petition stands unanswered. The room takes that as its answer.`;
       return `You leave it on the board. Nobody goes to take her key. It turns out that nobody wants to be the one to ask her for it. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
 
-"Spent, then."
+"Spent, then," says Sela.
 
-Not a sentence. From her, that is an alarm. Then complete ones, exact.
+It isn't a whole sentence. You've never heard her leave one unfinished. She hears it too, and she stops, and begins again properly.
 
-"You said: no one will use you as the price of their fear. The sentence is spent. I will be precise for you from now on, Commander. Precision is what I have left to give. You will receive all of it."`;
+"You said: no one will use you as the price of their fear. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
     },
     get choices() { return [ priceTestExit() ]; }
   }

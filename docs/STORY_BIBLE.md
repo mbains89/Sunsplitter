@@ -86,7 +86,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 | **Brother Tomas**, grower | Hospital chaplain first, grower after. Both, never one. Alone in the annex from the breach. Ate a third of the seed stock, 31 kinds. Deals the cards. No rank, no console | — |
 | **Jiro Okada**, navigation | Alone in the blister for nineteen days. A fix every four hours by hand, and a correction against the ring every six. Reads as a man with no opinion, and has one. A library book very overdue | — |
 | **Vess**, twenty-two | Born on a ship, never on Earth. Tall, all elbows, long hair nearly white. Read Dawnbreak's dead aloud every night. Two logs, one for the ship and one for what she heard. Her mother's "Stand up straight" | — |
-| **Marcus Rourke**, docking | Dies in the first hour in every run. Couldn't keep a number in his head, and wrote them on his arm. Whistled in the docking tube, and drove everyone mad. Opened door six (§6). Tomas and Jiro differ over whether he could have been saved, until the Commander settles it | What was in locker sixteen: a bent pin, a bottle and a list, or eleven parcels for Junie |
+| **Marcus Rourke**, docking | Dies in the first hour in every run. Couldn't keep a number in his head, and wrote them on his arm (seen in `dying`). Lena's card says to give up after twenty minutes; she went on for forty-three. Whistled in the docking tube, and drove everyone mad. Opened door six (§6). Tomas and Jiro differ over whether he could have been saved, until the Commander settles it | What was in locker sixteen: a bent pin, a bottle and a list, or eleven parcels for Junie |
 
 **Who is aboard when.** At the start: Lena, Elias, Mira, Amara, Sela. Tomas, Jiro and Vess count as absent until they are
 brought in, and must not speak, appear, vote or be named as present. Jiro's gate names him as missing, not as dead.
@@ -116,6 +116,8 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **Two later questions, first telling:** somebody has written WHO SAID YOU COULD on the window of the observation blister, in grease pencil. Nobody learns who. Over the radio, Vess asks what she'd cost before anybody answers her; the spare reaction mass is spent either way, and she has read the tables since.
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
+- **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
+- **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of eleven minutes. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday.
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
   It speaks in capitals.
@@ -175,6 +177,12 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 **Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
+
+**The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
+and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
+the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and
+planted carrots in the shape of the two of you; the second time you had to confirm the delay to the panel by voice. Sela tells one true thing for each
+thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night.
 
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that

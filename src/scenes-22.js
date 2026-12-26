@@ -57,6 +57,7 @@ One person comes back through, on hands and knees, and is alive. There were two.
 It will go down in one report as a disobeyed order, and in another as exposure. Neither of the forms has a box for what it was.`;
     }
 
+    if (state.flags.alarm_tomas === "ordered") return tomasOrderedText(); // SUN-TWO-REFUSALS-01
     return `The collar goes home. You hear it all along the hull, like a cork going back into a bottle. The annex is still there, with everything green in it, and the ship hasn't paid for it with anything on the board.
 
 It had to be pushed the last part of the way, by hand, from the outside. That took twelve minutes, and there were nine in the suit.
@@ -67,9 +68,9 @@ There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on 
   get choices() {
     const where = state.dying && state.dying.tomas === "refused the order and paid for it" ? "Service throat, past the inner line" : "Annex collar, beyond the hatch";
     const reply = isAlive("amara")
-      ? { who: "amara", text: `Amara opens her ledger to his page and leaves it open. "He kept the books on everyone else. Somebody has to keep his."` }
+      ? { who: "amara", text: `Amara opens her book at his page, and she leaves it open. "He kept everybody else's," she says. "Somebody has to keep his."` }
       : isAlive("lena")
-        ? { who: "lena", text: `Lena closes his chart herself. "Exposure. He was the only patient I ever had who asked who else was waiting."` }
+        ? { who: "lena", text: `Lena shuts his chart. "He's the only patient I ever had who asked who else was waiting," she says.` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Brother Tomas. ${where}. Final position."` }
           : `The meal rota prints with one name fewer. Nobody sets the table.`;

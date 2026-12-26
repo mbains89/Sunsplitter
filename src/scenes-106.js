@@ -29,7 +29,7 @@ const TEN_MINUTES = {
   vess: `"For the log," says Vess, "I've done this once on my own." There's a gap. "This is better."`
 };
 
-// What Remains, under "About the ship".
+// What Remains, under "Also aboard".
 function tenEndingLine() {
   return {
     cut: `There's a red wire hanging out of the galley ceiling, with a knot tied in it.`,

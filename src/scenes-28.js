@@ -66,10 +66,14 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The course change loads Deck 4.\n\n${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a sound like a metal animal losing an argument. Remote valves slam. Hull numbers step down in public view.\n\nYou can still hold the destination. You will hold it with a wounded ring${!nearlyAlone() ? ` and a crew that watched the schematic predict this` : lastOneName() ? `, and you both watched the schematic predict this` : `, and you watched the schematic predict this`}.`,
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The ship has to be turned before the drive is lit, and she turns on Deck 4.
+
+${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} makes a noise like a tin animal losing an argument. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
+
+You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [
       { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
-      { text: "Abort the hard burn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
+      { text: "Stop the turn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
   },
@@ -164,9 +168,9 @@ registerScenes({
       else if (state.flags.patch === "aborted") {
         // SUN-FINAL-HOLD-ONCE-01: destination truth stays; the failed burn closes the hold.
         t += state.flags.planet === "committed"
-          ? `The course is still locked on the rogue planet. The hard burn to hold it has already failed once, and Deck 4 will not carry it again.\n\n`
-          : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard burn toward it has already failed once. Deck 4 will not carry it again.\n\n`
-          : `You still have no destination. The hard burn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
+          ? `The course is still locked on the rogue planet. The hard turn toward it has already failed once, and Deck 4 will not carry it again.\n\n`
+          : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard turn toward it has already failed once. Deck 4 will not carry it again.\n\n`
+          : `You still have no destination. The hard turn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
       } else if (state.flags.planet === "committed") {
         t += `The course is still locked on the rogue planet. You can hold it, alter it, or abandon it.\n\n`;
       } else if (postedWindow) {
@@ -200,7 +204,7 @@ registerScenes({
       // Hold course needs Jiro or Mira trusting enough — structural dependence
       const order = holdOrder();
       const holdNext = order.deck4 ? "patch_fails" : "landfall_window"; // SUN-LANDFALL-ROUTE-01: redirects unless Landfall is ahead
-      // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): once the hard burn is aborted at
+      // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): once the hard turn is given up at
       // patch_fails, Hold is not offered again. Re-offering it made hold -> abort a repeatable lap
       // (+2 cohesion and hold lean per lap for 3 integrity).
       const holdOffered = state.flags.patch !== "aborted";

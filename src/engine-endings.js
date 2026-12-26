@@ -80,8 +80,8 @@ function resolveEnding() {
 
   const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
   if (debt.length) {
-    const names = debt.map(k => crew[k] ? crew[k].name : k);
-    text += (names.length === 1 ? "\n\nOne of the living" : "\n\nSome of the living") + " never stopped measuring who got your private hours: " + names.join(", ") + ".";
+    // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
+    text += `\n\n${whatRemainsJoinNames(debt)} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
   }
   if (endingLastWords(title)) text += `\n\n${endingLastWords(title)}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle has one thing after that.
@@ -137,7 +137,7 @@ function toggleRemainsFolds() {
 function remainsPart(id, text) {
   const box = document.getElementById(id), head = document.getElementById(id + "-heading");
   if (box) { box.textContent = text; box.classList.toggle("hidden", !text); }
-  if (id === "what-remains-ship") foldRemains(box, text ? [text] : [], () => false);
+  if (id === "what-remains-ship") foldRemains(box, text ? text.split("\n\n") : [], () => false);
   if (head) head.classList.toggle("hidden", !text);
 }
 
@@ -280,7 +280,7 @@ function buildYellowCircleText(vaultSac) {
   }
   text += `\n\n`;
   text += yellowCircleRouteLines();
-  const later = [...endingFeatureLines("The Yellow Circle"), bareShipEndingLine()].filter(Boolean); // this ending skips the footer
+  const later = endingShares("The Yellow Circle").here; // this ending skips the footer
   if (later.length) text += `${endingLaterText(later).trim()}\n\n`;
   const crisis = crisisAfterLine();
   if (crisis) text += `${crisis}\n\n`;
@@ -384,7 +384,10 @@ function buildWayBackText() {
   return text;
 }
 
+// SUN-LAST-ORDER-01: once the order has been seen carried out (src/scenes-125.js), the ending says how that went instead.
 function buildFinalOrderText(final) {
+  const done = orderEndingLine();
+  if (done) return `${final === "hold" ? `The course for the rogue planet is still up on the board. ` : ""}${done}\n\n`;
   return {
     turn: `You ordered the ship turned around for Earth. There was not enough left of her to finish the turn.\n\n`,
     hold: `The course for the rogue planet is still up on the board. You gave the order, and nobody has taken it down.\n\n`,
@@ -496,11 +499,14 @@ function buildStillBurningText(crisis, shape, final, planet) {
   else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. The galley is a good deal louder.\n\n`;
   else text += `You never did say which side you were on. People have given up asking. Some of them think that it was both.\n\n`;
   text += buildShipAfterText();
+  const done = orderEndingLine();
   if (final === "hold") {
     text += state.flags.course_briefed || state.flags.position_certain
       ? `The course remains locked on the rogue planet. The window is day 181 through day 184, and there's one pass at it. People have started to say "after the window," as if it were a holiday.\n\n`
       : `The course remains locked on the rogue planet. Fourteen months. No guarantee. Somebody has begun to cross them off.\n\n`;
+    if (done) text += `${done}\n\n`;
   }
+  else if (done) text += `${done}\n\n`;
   else if (final === "comfort") text += `You gave up on getting there, and spent the difference on heat and supper. Nobody has complained about supper.\n\n`;
   else if (final === "transmission") text += `One last message went out. For a few days everybody listened for an answer. Then somebody needed the headset for something else.\n\n`;
   else text += `There's nowhere in particular that you're going. There's a rota.\n\n`;
@@ -536,7 +542,9 @@ function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, l
 function buildLongDarkText(final, planet, emb, preg, shape, integ, sup) {
   let text = `You keep them alive${new Set(state.dead).size > 1 ? ", the ones who are left" : ""}. It has to be done again every morning.\n\n`;
   if (state.flags.crisis === "vent") text += `You don't use the word "all."\n\n`;
-  if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
+  const done = orderEndingLine();
+  if (done) text += `${final === "hold" ? `There may be a planet at the end of this. ` : ""}${done}\n\n`;
+  else if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
   else if (final === "hold") text += `You ordered the course held. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
   else if (final === "transmission") text += `You sent one last message into the dark. Nobody expects an answer. Somebody keeps the headset charged anyway.\n\n`;
   else if (final === "comfort") text += `You spent the fuel on being warm, and it was. You can't see as far ahead as you used to.\n\n`;
@@ -569,7 +577,12 @@ function buildEndingFooter(deadNames, title, fav, shape) {
     // SUN-ENDINGS-01: how that person is with you now is the closing (endingClosing), not a line here.
     text += `\n\nThe others noticed how often you turned toward ${crew[fav.favored].name}. Not everyone is glad of it.`;
   }
-  // SUN-ENDING-SHAPE-01: what else the run left behind. Each line is still its own feature's; they are read out by person.
+  // No raw ideology debug dump in player-facing text (0.20.2)
+  return text + endingLaterText(endingShares(title).here);
+}
+
+// What is between the player and the people they were close to, one line for each.
+function endingArcLines() {
   const later = [];
   // SUN-ROMANCE-ARC-01 (L-050): the arc's end state is cited from run facts only. lena_last_hour
   // is written after her only death site, so it always describes a living Lena.
@@ -580,7 +593,7 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked for presence without the rest, and had it.`);
   else if (hasMark("lena", "held_only")) later.push(`Lena asked for presence without the rest, and had it. That fact outlived her.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) later.push(`You told Tomas the future is what justifies this. He took it like a ration cut, and did not argue. That fact does not leave the ship.`);
+  if (hasMark("tomas", "broke")) later.push(`You told Tomas that the future was what made it right. He took it the way he'd take a ration cut, and he didn't argue. Nobody has brought it up since.`);
   else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
@@ -611,35 +624,54 @@ function buildEndingFooter(deadNames, title, fav, shape) {
   if (hasMark("mira", "drive_first") && isAlive("mira")) later.push(`Mira still believes the drive can be saved because you once let her try.`);
   // SUN-CARD-NIGHT-01 (L-064): the queen Tomas buttons into your pocket after three hands read right.
   if (cardsWon() === 3) later.push(`The queen with the missing corner is still in your shirt pocket. ${isAlive("tomas") ? "Tomas has not asked for it back." : "Tomas never asked for it back."}`);
-  if (title !== "The Quiet Ship") later.push(...endingFeatureLines(title));
-  else if (beforeQuietLine()) later.push(beforeQuietLine()); // SUN-COMMANDER-PAST-01
-  // No raw ideology debug dump in player-facing text (0.20.2)
-  return text + endingLaterText(later);
+  return later;
 }
 
 // What each part of the game says about the way it was left. A new part adds one line to one of these two lists, and every
 // ending but The Quiet Ship has it. SUN-ENDINGS-EARNED-01: together they came to fifteen or twenty lines, the same ones in
 // every ending, and the ending got lost among them. What people are to each other, and what a big order cost, is said in the
-// ending. What was picked up on the way is on the next page, What Remains, under "About the ship".
+// ending. What was picked up on the way is on the next page, What Remains, under "Also aboard".
+// The first of them are the first to be told in the ending (endingShares).
 function endingFeatureLines(title) {
   return [
-    tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
-    livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
-    farewellEndingLine(), // SUN-FAREWELL-01
-    replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
-    fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
-    leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
-    dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
+    beforeEndingLine(title), // SUN-COMMANDER-PAST-01
     childEndingLine(title), // SUN-THIRD-READING-01
     ringEndingLine(), // SUN-WEAK-SCENES-01
-    secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
-    beforeEndingLine(title), // SUN-COMMANDER-PAST-01
+    replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
+    farewellEndingLine(), // SUN-FAREWELL-01
+    livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
+    fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
+    leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
     roomsEndingLine(title), // SUN-REBUILD-SHIP-01
+    secretEndingLine(), // SUN-CREW-SECRET-01 (L-067)
+    tugEndingLine(title), // SUN-TUG-BRANCH-01 (L-066)
+    dawnEndingLine(), // SUN-DAWNBREAK-01 (L-066)
     bookEndingLine(title) // SUN-THE-BOOK-01 (L-064): the last order settles the crew's last bet
   ].filter(Boolean);
 }
+
+// SUN-SHORT-ENDINGS-01: two thirds of an ending was this list, and what the ending came to was under it. The ending has about
+// a hundred and thirty words of it now: one line from each part of the run, and then a second from each, until it's full. All
+// the rest is under "Also aboard". The Quiet Ship keeps its own, which are few, and has no such page.
+const ENDING_SHARE = 130;
+function endingShares(title) {
+  if (title === "The Quiet Ship") return { here: [...endingArcLines(), beforeQuietLine()].filter(Boolean), aboard: [] };
+  const lines = text => text.split("\n\n").map(line => line.trim()).filter(Boolean);
+  // Whoever the private line above is about has been spoken of already. The Yellow Circle has no such lines (it skips the footer).
+  const memory = lastEndingMemory() || "", spoken = line => Object.keys(crew).some(who => memory.includes(crewFirstName(who)) && line.startsWith(crewFirstName(who)));
+  const arcs = title === "The Yellow Circle" ? [] : endingArcLines();
+  const parts = [arcs.filter(line => !spoken(line)), ...endingFeatureLines(title).map(lines)], here = [];
+  let words = 0;
+  for (let turn = 0; turn < Math.max(...parts.map(part => part.length)); turn++) for (const part of parts) {
+    const line = part[turn], size = line ? line.split(/\s+/).length : 0;
+    if (line && words + size <= ENDING_SHARE) { here.push(line); words += size; }
+  }
+  return { here, aboard: [...arcs, ...endingFeatureLines(title).flatMap(lines)].filter(line => !here.includes(line)) };
+}
 function aboardFeatureLines(title) {
   return [
+    daysLeftEndingLine(title), // SUN-DAYS-LEFT-01
+    bothEndingLine(), // SUN-BOTH-RIGHT-01
     courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
     stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
     earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
@@ -658,7 +690,7 @@ function aboardFeatureLines(title) {
   ].filter(Boolean);
 }
 // The Quiet Ship takes none of them, and never did.
-function endingLeftAboard(title) { return title && title !== "The Quiet Ship" ? endingLaterText(aboardFeatureLines(title)).trim() : ""; }
+function endingLeftAboard(title) { return title && title !== "The Quiet Ship" ? endingLaterText([...endingShares(title).aboard, ...aboardFeatureLines(title)]).trim() : ""; }
 
 // SUN-ENDING-SHAPE-01: a long run earns fifteen or twenty of these lines, and each was a paragraph alone. They are put
 // together by whoever each one names first, the ones about the ship at the end, in paragraphs of about fifty words. No

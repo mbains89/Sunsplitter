@@ -44,7 +44,7 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on reply_ready`,
+    rooms_plan rooms_on reply_ready both_right order_out`,
   bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -181,10 +181,10 @@ const SOUND_TOUCHES = [
   ["The ship still makes the same metallic knock", "hull"],
   ["the tether singing once as it loads", "catch"],
   ["a long shudder through the deck", "burn"],
-  ["Ninety seconds of thrust", "burn"],
+  ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
   ["makes the whole cylinder complain", "complain"],
-  ["a sound like a metal animal losing an argument", "complain"],
+  ["a noise like a tin animal losing an argument", "complain"],
   ["Four adjustments, a pause, four more", "fourfour"],
   ["the ring twitches: four, a pause, four more", "fourfour"],
   ["the ring twitches four times, and pauses", "four"],
@@ -285,7 +285,7 @@ const SOUND_TOUCHES = [
   ["It's one note, very quiet, and it never stops for breath", "note"],
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
-  ["The thermal spine ticks as it cools", "cooling"],
+  ["The pipes tick all night", "cooling"],
   // the third tellings (src/third-telling.js), and the corridor on a third run
   ["There are two knocks. You open the hatch", "door"],
   ["Something over the bench has started to ring", "monitor"],

@@ -28,33 +28,31 @@ registerScenes({
     ]
   },
   priority_planet: {
-    get text() { return `You order a full sweep of every remaining sensor and archive.
+    get text() { return `You ask for anywhere at all. Everything on the ship that can still look gets pointed outward, and for nine hours people find reasons to walk past the navigation board.
 
-${isAlive("mira") ? `Hours later Mira returns with a single file.
+${isAlive("mira") ? `"I have one," says Mira. She has printed it, so that it'll be harder to argue with. "It's a planet, and it hasn't got a star. It came loose from wherever it was made, and it's been going along in the dark by itself ever since. It says 'possible subsurface ocean.' It doesn't say how possible. It's fourteen months at current thrust, if I ever get you any."` : ""}
 
-"There's a candidate. A rogue planet. No star. It says 'possible subsurface ocean.' It doesn't say how possible. Fourteen months at current thrust, if I ever get you any."` : ""}
+${isAlive("elias") ? `Elias thinks about it. "I've had worse postings," he says. "Not many."` : ""}
 
-${isAlive("elias") ? `Elias laughs once, without humor. "I've had worse postings," he says. "Not many."` : ""}
+${isAlive("lena") ? `"Fourteen months," says Lena. "That's a prognosis. I can work with a prognosis."` : ""}
 
-${isAlive("lena") ? `Lena: "Fourteen months is a prognosis. I can work with a prognosis."` : ""}
+${isAlive("sela") ? `"It has no sun," says Sela. She looks at the yellow paint on her thumb. "Then it is as well that somebody is bringing one."
 
-${isAlive("sela") ? `Sela watches the schematic as if it might become a sun.` : ""} The navigation board is still empty of the man who was supposed to own it.`; },
+` : ""}There's nobody in the chair at the navigation board. It's still turned the way that its owner left it.`; },
     choices: [
       { text: "Set course. We go there or we die trying.", next: "commit_planet", effects: { cohesion: 7 }, flag: { planet: "committed" } },
       { text: "Not yet. Stabilize the ship first.", next: "hydroponics", effects: { cohesion: -3 }, flag: { planet: "deferred" } }
     ]
   },
   commit_planet: {
-    text: `You give the order.
+    get text() { return `You say it out loud, and it gets written down${isAlive("mira") ? `, in the place on Mira's clipboard where there wasn't anything` : ""}. It's only a catalog number. It has fourteen figures in it.
 
-The Sunsplitter turns, slowly, toward a world that has never known sunlight.
+The Sunsplitter comes round so slowly that nobody feels it. You can see it in the cups. The tea leans over to one side, and stays there for a minute, and then it's level again.
 
-For the first time since the escape, something like purpose settles over the group.
-
-It will not last. But for a few hours, no one argues.`,
+Nobody cheers. But somebody sets the table, all of it, with a fork at every place, and for a few hours nobody has an argument.`; },
     choices: [
       { text: "Check the hydroponics bay. Food is the next crisis.", next: "hydroponics" },
-      { text: "Walk the ship. Let the purpose settle before the next crisis.", next: "crew_walk", effects: { cohesion: 2 } }
+      { text: "Walk the ship. Nobody is arguing, and it won't last.", next: "crew_walk", effects: { cohesion: 2 } }
     ]
   },
   hydroponics: {

@@ -80,7 +80,7 @@ const others = run((route) => {
   return out;
 }, ROUTE);
 for (const r of others) {
-  assert.match(r.scene, /^last_/, `${r.name}: a run that ends elsewhere stopped at ${r.scene}`);
+  assert.equal(r.scene, "order_out", `${r.name}: a run that ends elsewhere stopped at ${r.scene}`);
   assert.notEqual(r.title, "The Yellow Circle", `${r.name}: ended in The Yellow Circle`);
   assert.ok(r.same, `${r.name}: the redirect changed the run`);
   assert.deepEqual(r.visited, [], `${r.name}: a route screen was recorded`);

@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SLOW-BURN-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-THE-TURN-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -314,7 +314,17 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 810 | SUN-NOTEBOOK-03 | the notebooks of 40 whole runs, read: everybody who was lost aboard is named (only the three who come late were), Tomas tells an answer from a broken promise, and there are 21 more entries, most of them for Tomas, Jiro and Vess |
 | 811 | SUN-FAREWELL-01 | in a run where somebody besides Rourke has died aboard, the ship is stopped once, late, and they are let go from the aft lock: with their names, with a lamp each (four supplies), or without their coats. The endings remember it. `src/scenes-117.js`, decision calls 325 to 327 |
 | 812 | SUN-WHOSE-ORDER-01 | the ship answers who gave the order to seal Tube 3: it did, by mistake (L-075). One late scene, to Elias, or to the Commander if he is dead; the endings and the last supper know. `src/scenes-118.js`, decision calls 328 and 329 |
-| this PR | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
+| 813 | SUN-SLOW-BURN-01 | four notes on the door before the lower ring fails, an hour with one of them that ends in a near miss, and a first date after the first rescue (L-080, Manraj chose it 2026-12-25) |
+| 814 | SUN-SHORT-ENDINGS-01 | an ending has about 130 words of what the run left behind, one line from each part of it first; the rest is on What Remains, under "Also aboard". `endingShares` in `src/engine-endings.js`, decision calls 450 and 451 |
+| 817 | SUN-DAYS-LEFT-01 | the days until the window are chalked on the galley door on three late screens (44, 16, 5) and in What Remains. Text only: `DAYS_LEFT` in `src/scenes-116.js`, check `scripts/sun-playerflow-days-left-checks.mjs`, decision calls 452 and 453 |
+| 816 | SUN-OLDER-NIGHTS-01 | the older first and second nights, each told so that it could only be hers: Lena, Mira, Amara and Sela, the asks before the second nights and the quiet minute after. The asks now fit their pictures. Same pictures, choices, prices and effects; nothing removed or toned down (Manraj read Mira's first and chose the rest, 2026-12-25) |
+| 819 | SUN-BOTH-RIGHT-01 | once, late, in a warm crew, two people ask the Commander for opposite things and both are right: Vess and Elias (a door), Lena and Tomas (a chair), or Amara and Jiro (the number on the galley door). Every answer costs cohesion and hurts one of them. `src/scenes-119.js`, check `scripts/sun-playerflow-both-right-checks.mjs`, decision calls 454 to 456 |
+| 820 | SUN-TWO-REFUSALS-01 | the other two late alarms, asked another way in a run told the second way: Lena won't be treated, and Tomas has locked up the suits so that nobody dies for food. Same limits, prices, deaths and causes. `src/late-alarms.js`, check `scripts/sun-playerflow-two-refusals-checks.mjs`, decision calls 457 to 459 |
+| 818 | SUN-OLD-SCENES-01 | Twenty-three of the oldest scenes are told in plain words: the planet, Lena's months, five promises, the annex, the burn, and the start of both late crises. Same choices, prices and facts. |
+| 821 | SUN-OLD-SCENES-02 | The scenes where a promise is kept or broken are told in plain words, with the call about Tomas and the annex, and the hour after each late crisis. Same choices, prices and facts. |
+| 822 | SUN-FIRST-ROOM-01 | The first room of the game is told in plain words: waking in medical, Marcus Rourke on the table and the four ways that he dies, the silence, the first answers from Lena, Elias and Mira, and the four quiet visits. The choices, prices, flags and memories are the same. Call 286. |
+| 823 | SUN-LAST-ORDER-01 | each of the four last orders is carried out in a moment of its own before the last scene of an ending without a route: the key, the key that opens nothing, what was in the message, the planet going by. No effects; the ending says how it went, in place of its general line about that order. `src/scenes-125.js`, check `scripts/sun-playerflow-last-order-checks.mjs`, decision calls 460 to 462 |
+| this PR | SUN-THE-TURN-01 | Before the drive is lit the ship is turned, and the turn is what the thin Deck 4 patch cannot take. The leak scene and the lines that recall it used to say that the drive was already burning, which contradicts SUN-LAST-ORDER-01, where the key is turned afterward. Call 287. |
 
 ## Open
 

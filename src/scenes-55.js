@@ -11,13 +11,13 @@ registerScenes({
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people standing in it. Each voice only while alive.
       let t = `The vault hatch is warm. You put your palm on it, and take it away again.\n\n`;
-      if (isAlive("mira")) t += `"The thermal spine is saturated," Mira says. "Vault's nine degrees over hold and climbing one a shift. Nothing in there will look different. They stop being viable, in order, from the outside in."\n\n`;
-      else t += `The thermal spine is saturated. The vault is nine degrees over hold and climbing. Nothing in there will look different. The embryos will stop being viable, in order, from the outside in.\n\n`;
-      t += `There is no clean radiator left that does not touch an occupied section or the vault itself. The question is no longer technical. It is custody: who decides what the future is allowed to cost.`;
+      if (isAlive("mira")) t += `"It's the pipe that takes the heat away," says Mira. "It's full. The vault is nine degrees over, and it's climbing one a shift. You won't see anything. They'll just stop being any good, one row after another, starting from the outside."\n\n`;
+      else t += `The pipe that takes the heat away is full. The vault is nine degrees over, and it's climbing. You won't see anything. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
+      t += `The heat has to go somewhere. Every other pipe that could take it runs through a place where somebody sleeps, or back into the vault. It isn't a question for an engineer any more. It's about who has to live next to it, and who gets to say so.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
       // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
       if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\nElias counts the occupied sections once. "You put habitation in the dark to keep the vault cold. I put the lights out for you. It's warm anyway."`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\n"You put the berths in the dark to keep this cold," says Elias. "I put the lights out for you. It's warm anyway."`;
       return t;
     },
     choices: [
@@ -202,11 +202,11 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The thermal spine ticks as it cools. The answer is on the record.\n\n`;
-      if (state.flags.custody_answer === "possession") t += `The vault was kept as possession. The living paid in heat and trust.\n\n`;
-      else if (state.flags.custody_answer === "thawed") t += `Outer racks were thawed. The count is lower and permanent.\n\n`;
-      else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She carries the cold.\n\n`;
-      else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela holds the second key. Unilateral control is over.\n\n`;
+      let t = `The heat goes out of the walls a little at a time. The pipes tick all night.\n\n`;
+      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. The people in the ring haven't.\n\n`;
+      else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty. The number over the hatch has gone down, and it isn't going to go up again.\n\n`;
+      else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
+      else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
       else t += crisisWayAfter("custody"); // SUN-CRISIS-BRANCHES-01
       // SUN-SELA-OFFER-PAYOFF-01: a partner heard the private custody offer in prom_price_keep, the
       // only writer of promises.sela "kept" (custody_onset > prom_price > prom_price_keep > custody_hub,
@@ -217,9 +217,9 @@ registerScenes({
           state.flags.custody_answer && state.flags.custody_answer !== "shared")
         t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
-        t += `Tomas reads the exposure log once. "You said: if the vault and the living need the same mercy, the living get it. The ring paid. Noted, Commander."\n\n`;
+        t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says. He hangs the list up again where everybody can see it.\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
-        t += `Tomas counts the cost without flinching from it. "Whatever the next order is, you won't have to give it twice."\n\n`;
+        t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
       t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
         : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;

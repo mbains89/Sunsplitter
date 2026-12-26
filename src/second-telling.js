@@ -1301,9 +1301,9 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
       else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The records still say who got aboard, and how. There's nobody left to read them out to.` : `When somebody wants to end an argument about who got aboard, they still say what the records say.`);
       parts.push(`There's one more order to write down. You turn back a page, to look at the others. It's the same handwriting all the way down.`);
     }
-    parts.push(again ? (f.planet === "committed" ? `She's still pointed at the planet. You've tried the hard burn once, and Deck 4 won't carry another.`
-      : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard burn for it once, and Deck 4 won't carry another.`
-        : `She isn't pointed at anything. You've tried the hard burn for the planet once, and Deck 4 won't carry another.`)
+    parts.push(again ? (f.planet === "committed" ? `She's still pointed at the planet. You've tried the hard turn once, and Deck 4 won't carry another.`
+      : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard turn for it once, and Deck 4 won't carry another.`
+        : `She isn't pointed at anything. You've tried the hard turn for the planet once, and Deck 4 won't carry another.`)
       : f.planet === "committed" ? `She's pointed at the planet, where you put her. You can leave her that way, or turn her, or let it go by.`
         : window ? `She isn't pointed at anything. Jiro's window is on the board: one corridor, one pass, at a planet that hasn't got a star. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`
           : f.planet === "deferred" ? `She isn't pointed at anything. The planet from the first sweep is still on the chart. You told it to wait, and it's good at that. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`
@@ -1428,7 +1428,7 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
     return t;
   },
 
-  patch_fails: () => `The drive leans on the ship, the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
+  patch_fails: () => `She has to be turned before the drive is lit. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
 ${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 

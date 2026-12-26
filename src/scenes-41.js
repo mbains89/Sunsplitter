@@ -92,21 +92,21 @@ There's no mystery about it. The ship was built for one launch day, and left on 
   },
 
   quiet_sela: {
-    text: `Sela works at the bulkhead that no longer opens — the one the crew walks past without looking.
+    text: `Sela is sitting by the bulkhead that doesn't open any more. The others go past it quickly, and look at the other wall.
 
-Yellow pigment on salvaged plating. The same circle, tightened, revised. A sun that has no right to exist out here.
+She has a loose piece of plating on her knees, and she's painting a yellow circle on it. It's round already. She's making it rounder.
 
-She does not startle when you sit. After a stretch of silence she speaks without looking up, voice low and exact:
+You sit down. She isn't surprised. After a while she begins to talk, and she doesn't look up to do it.
 
-"The daylight panels are still running an Earth schedule. Nobody has told them the truth. I have not liked to do it myself."
+"The daylight panels are still keeping Earth time," she says. "They think that it is a morning in spring. Nobody has told them. I have not liked to do it myself."
 
-She turns the plate so you can see the latest version.
+She turns the plate round, so that you can see.
 
-"It was warm. It got in my eyes, and I complained. Those are facts. If we only keep what the dark allows, we will forget that there was ever anything to complain of."`,
+"It was warm," says Sela. "It got in my eyes, and I complained. Those are facts. If we only keep what is useful in the dark, we will forget that there was ever anything to complain of."`,
     choices: [
-      { text: "Tell her the yellow is a fact worth protecting.", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `Sela lowers the brush. "Thank you, Commander. A fact worth protecting needs more than one person who remembers it." She does not look up again. The next line she paints is slower.` }] },
-      { text: "Ask what she would refuse to optimize away.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," Sela says, without hesitating. "At yellow I say the name of each of our dead, in full. It is slow. It will become slower. I will not shorten it to save time."` }] },
-      { text: "Say nothing. Leave the plate where it is.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `Sela does not fill the silence either. When you stand to go, she turns the plate an inch toward the light, so it will be the first thing the next person sees.` }] }
+      { text: "Tell her the yellow is a fact worth protecting.", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `Sela puts down the brush. "Thank you," she says. "It needs two of us. If only one person remembers a thing, it is an opinion." She picks the brush up again, and she does the next part more slowly.` }] },
+      { text: "Ask what she would refuse to optimize away.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
+      { text: "Say nothing. Leave the plate where it is.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She doesn't mind. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
       remember("Sela called the Earth sunrise panels a system that has not been told the truth.");
@@ -119,19 +119,19 @@ She turns the plate so you can see the latest version.
 
 
   quiet_mira: {
-    text: `You touch her shoulder. Mira jerks awake with a sound that is almost a word.
+    text: `You put a hand on her shoulder. Mira wakes up in the middle of a word, and you never find out which.
 
-Drive systems specialist. The patch on her suit is the only clean thing on the woman who has been keeping the boards from going dark.
+DRIVE SYSTEMS, says the patch on her sleeve. It's the only clean thing about her.
 
-"How long?" she asks. Then she sees the fault light still open and answers herself.
+"How long?" she says. Then she sees the light that's still blinking, and works it out for herself. "Eleven minutes," she says. "That's too long."
 
 "I can chase the drive, or I can patch the things that keep people breathing. I've tried both. I fell asleep holding a cable. I'd like somebody to tell me which one I'm allowed to put down."
 
 She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [
-      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"Life support first. The drive gets the remainder," Mira says, already re-sorting the fault queue. "That's a priority order. I can work a priority order."` }] },
-      { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"Drive and structure first. Life support at minimum spec," Mira says. "Minimum spec is a number, not a mood. I'll hold it to the decimal."` }] },
-      { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits four seconds, which for her is a long time. Then she picks a failure herself and goes back to work without saying which.`] }
+      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
+      { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"The ship, and the air as low as it'll go," says Mira. "There's a number for as low as it'll go. I'd much rather have a number than be told to do my best."` }] },
+      { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits for four seconds. For her that's a long time. Then she picks one of them herself, and goes back to work, and doesn't tell you which.`] }
     ]
   },
   // PRE: entry choices in crew_walk / act3_spine_next require isAlive("tomas")
@@ -139,31 +139,31 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
   // DEATH: none | DEAD SPEECH: entry gates require living, recovered Tomas | IMAGE: REUSE quiet_tomas.jpg
   quiet_tomas: {
     onEnter: () => { state.flags.quiet_tomas_done = true; },
-    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas sits where the common area still has a shadow that feels intentional.
+    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap.
 
-Still no rank, still no console. On this ship he grows food, and he keeps the human cost on the ledger when everyone else is trying to close it.
+He still hasn't got a rank, or a screen to look at. He grows the food. In between, he goes round and finds out how everybody is, and then he remembers it.
 
 "They'll come to you with numbers," he says. "I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other."
 
-He does not ask for a promise. He waits to see whether you can sit without filling the silence with orders.`,
+That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`,
     choices: [
-      { text: "Tell him you heard him.", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll keep bringing them," Tomas says. "Not every day. On the days the numbers get loud." After that the silence is easier to sit in, for both of you.` }] },
-      { text: "Leave the silence unbroken.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you fills it. When Tomas finally stands, he says, "You can sit. That's rarer on this ship than you'd think." Then he goes back to work.` }] }
+      { text: "Tell him you heard him.", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
+      { text: "Leave the silence unbroken.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to the beans.` }] }
     ]
   },
 
 
   quiet_amara: {
-    text: `Amara is on her knees between the trays, checking root systems by hand. When she sees you she does not stand.
+    text: `Amara is on her knees between the trays, feeling along the roots with her fingers. She sees you, and she doesn't get up.
 
 "The paste will keep us alive," she says. "I've seen people a year on it, love. First they forget what a tomato's like. Then they forget to ask how you are."
 
-She presses a small leaf into your palm. It is pale and not much, but it is alive.
+She puts a small leaf in your hand. It's pale, and there isn't much of it, but it's alive.
 
-"If you decide the plants are a luxury, say so clearly. I'd rather know."`,
+"If you're going to call the plants a luxury, say it out loud," says Amara. "I'd rather know."`,
     choices: [
-      { text: "Promise the living things still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"Said clearly. Good," Amara says, and closes your fingers over the leaf. "Keep that somewhere it'll get light."` }] },
-      { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Clear enough," Amara says. She does not take the leaf back. "The math and I'll get on fine, love. It's the people doing it I worry about."` }] }
+      { text: "Promise the living things still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
+      { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Right so," says Amara. She doesn't take the leaf back. "The math and I will get on grand, love. It's whoever's doing it that I'd worry about."` }] }
     ],
     onEnter: () => remember("Amara put a living leaf in your hand.")
   },

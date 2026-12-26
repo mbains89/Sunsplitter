@@ -32,7 +32,7 @@ rt.evaluate(`
     cancelCinematic(); resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true;
     if (!state.dead.includes("rourke")) kill("rourke", "test");
     for (const k of dead) kill(k, "test");
-    const { flags: own, ...stats } = RUNS[name]; Object.assign(state, stats, { supplies: 60 }); Object.assign(state.flags, { crisis: "cut", sun_doctrine: "silent" }, own, flags, { final });
+    const { flags: own, ...stats } = RUNS[name]; Object.assign(state, stats, { supplies: 60 }); Object.assign(state.flags, { crisis: "cut", sun_doctrine: "silent", last_order: "seen" }, own, flags, { final }); // SUN-LAST-ORDER-01: its scene has been met
   };
   globalThis.go = id => { showScene(id); return state.scene; };
   globalThis.screen = () => String(document.getElementById("story").innerHTML).replace(/<[^>]*>/g, "\\n");

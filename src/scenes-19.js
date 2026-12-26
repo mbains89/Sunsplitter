@@ -16,6 +16,7 @@ act3_lethal_lena_clock: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The watch continues.`;
+    if (lenaSaysNo()) return lenaSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     const told = toldOtherwise("act3_lethal_lena_clock"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
     if (told) return told;
 
@@ -57,6 +58,7 @@ Without either, Lena can finish the watch. The clock will finish with her.`;
       return [{ text: "Continue without medical.", next: "act3_vault_face" }];
     }
 
+    if (lenaSaysNo()) return lenaSaysNoChoices(); // SUN-TWO-REFUSALS-01
     const opts = [
       {
         text: "Open the sterile packs. Build the trauma circuit and keep Lena functional.", flag: { said_lena: "sterile" },
@@ -113,6 +115,7 @@ act3_lethal_lena_sterile: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The expenditure remains on the board.`;
+    if (state.flags.alarm_lena) return lenaTreatedText(); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_sterile(); // SUN-AFTER-THE-RING-01
     return `The stores board drops by eight as sealed packs come open.
 

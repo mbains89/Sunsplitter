@@ -29,7 +29,7 @@ const NEWS_KEPT = {
 };
 function newsKept(way) { return Object.keys(NEWS_KEPT).filter(isAlive).slice(0, 3).map(who => NEWS_KEPT[who][way]); }
 
-// What Remains, under "About the ship".
+// What Remains, under "Also aboard".
 function newsEndingLine() {
   const alone = nearlyAlone();
   return {

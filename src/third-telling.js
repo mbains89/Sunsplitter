@@ -782,9 +782,9 @@ She looks back down the spine, the way that they've come.
       else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The boarding records are in their drawer, and they're still correct. It has stopped making any difference.` : `There's only the one story about the boarding now. It's the one in the records. People say it the way you'd say a date.`);
       parts.push(`There's room up there for one more. It doesn't have to be long. The long ones never did as much as you'd thought.`);
     }
-    parts.push(again ? (f.planet === "committed" ? `She's still on the line for the planet. You've had one go at holding her to it with the hard burn, and Deck 4 nearly went. It won't give you another.`
-      : window ? `She's not on the way to anywhere. There's Jiro's window at the planet, and you've had one go at the hard burn for it. Deck 4 won't give you another.`
-        : `She's not on the way to anywhere. You've had one go at the hard burn for the planet, and Deck 4 won't give you another.`)
+    parts.push(again ? (f.planet === "committed" ? `She's still on the line for the planet. You've had one go at holding her to it with the hard turn, and Deck 4 nearly went. It won't give you another.`
+      : window ? `She's not on the way to anywhere. There's Jiro's window at the planet, and you've had one go at the hard turn for it. Deck 4 won't give you another.`
+        : `She's not on the way to anywhere. You've had one go at the hard turn for the planet, and Deck 4 won't give you another.`)
       : f.planet === "committed" ? `She's on the line for the planet. That was one of yours, a long time ago, and if you put the chalk down now it'll still be true. You can hold her to it. You can put something else.`
         : window ? `She's not on the way to anywhere. Jiro's window is chalked up in the corner, where nobody would dare to wipe it: one corridor, one pass, and at the end of it a planet without a star. You could send her there. You could also decide that this is a place, and that you've been living in it.`
           : f.planet === "deferred" ? `She's not on the way to anywhere. You told a planet to wait, after the first sweep, and it's still there. You could send her to it. You could also decide that this is a place, and that you've been living in it.`

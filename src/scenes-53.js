@@ -52,24 +52,24 @@ registerScenes({
     text: () => {
       // SUN-DEATH-REACTIONS-01: the load line and the rumor are true only while their people exist.
       let t = deadSinceTether().length
-        ? `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load anyway. The empty berths have bought them no slack.\n\n`
-        : state.flags.vault_sacrifice === "future" ? `A corrosive biofilm has bloomed through the primary air loop. The scrubbers have run slow since the vault took their power, and now they're choking.\n\n` // SUN-OPEN-PATHS-01
-        : `A corrosive biofilm has bloomed through the primary air loop. The scrubbers are choking on the load of every body you insisted on keeping alive.\n\n`;
+        ? `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. There are fewer of you to breathe than there were, and it hasn't helped.\n\n`
+        : state.flags.vault_sacrifice === "future" ? `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. The scrubbers have run slow since the vault took their power, and now they can't keep up at all.\n\n` // SUN-OPEN-PATHS-01
+        : `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. The scrubbers can't keep up. They have to do it for everybody you insisted on keeping alive.\n\n`;
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       if (isAlive("tomas")) {
-        t += `Tomas meets you at the bulkhead. His voice is steady and public.\n\n`;
+        t += `Tomas has come to find you, and he has picked a place where people can hear.\n\n`;
         t += accusers
-          ? `"Commander. There's people saying we should vent whoever came aboard last, so the rest can breathe. I came aboard last, or near enough. I need to hear you say the rescued won't be treated as the cause."`
-          : `"Commander. Everyone left aboard but you came in through a rescue hatch. When the air runs short, that's an easy line to draw. I need to hear you say the rescued won't be treated as the cause."`;
+          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's me, or near enough. I'd like to hear you say that nobody's to blame for having been rescued."`
+          : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
-        if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night. Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. The air is about to stop me."`; // SUN-LEFT-BEHIND-01
-        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths. I haven't stopped. The air is about to stop me."`;
+        if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
+        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
       } else {
-        t += accusers && noLateArrivals() ? `The rumor is already moving. There are no late arrivals to point it at, so it is going round the rest of you by name. No one stands in front of it.` // SUN-LEFT-BEHIND-01
+        t += accusers && noLateArrivals() ? `There's talk already. There are no late arrivals to point it at, so it's going round the rest of you, one name at a time. Nobody has told it to stop.` // SUN-LEFT-BEHIND-01
           : accusers
-          ? `The rumor is already moving: vent the late arrivals, save the filters. No one stands in front of it.`
-          : `Everyone left aboard but you came in through a rescue hatch. When the air runs short, that is an easy line to draw, and no one is left to stand in front of it.`;
+          ? `There's talk already: put out whoever came last, and save the filters. Nobody has told it to stop.`
+          : `Everybody who's left came in through a rescue hatch, except you. When the air gets short that's an easy line to draw, and there's nobody left to stand in front of it.`;
       }
       return t;
     },
@@ -82,11 +82,11 @@ registerScenes({
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
       const given = isAlive("tomas")
-        ? [{ who: "tomas", text: `Tomas nods once. The public word is given.` },
+        ? [{ who: "tomas", text: `Tomas nods. He looks round, to see that everybody got that.` },
            { who: "tomas", text: `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."` }]
-        : [accusers ? `The public word is given into the rumor. No one stands beside it to make it heavier.`
-             : `The public word is given into the quiet. No one stands beside it to make it heavier.`,
-           `The crisis options still have to be prepped. None of them are clean.`];
+        : [accusers ? `You say it where people can hear. Nobody comes and stands next to you while you do.`
+             : `You say it out loud. It's very quiet afterward.`,
+           `There are still some ways to do this. None of them is a nice one.`];
       return [
         {
           text: noLateArrivals() ? '"Nobody aboard will be treated as the cause. We find another way."' : '"The rescued will not be treated as the cause. We find another way."',
@@ -99,8 +99,8 @@ registerScenes({
           next,
           flag: { breath_word: "refused" },
           reply: [accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
-            { who: "tomas", text: `Tomas does not argue. "Understood, Commander. The math is yours."` },
-            accusers ? `The rumor does not die. It only goes quieter.` : `Nobody says anything else. It's not a hard sum.`]
+            { who: "tomas", text: `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."` },
+            accusers ? `People go on saying it. They only say it more quietly.` : `Nobody says anything else. It's not a hard sum.`]
         }
       ];
     }

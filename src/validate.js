@@ -183,7 +183,7 @@
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
       "landfall_pass", "landfall_site", "landfall_night", "landfall_first", "winter_built", "winter_name", "winter_cold", "winter_cradle",
-      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "side", "last_night",
+      "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "side", "last_night", "last_order",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
       "radio", "radio_one", "radio_two", "radio_voices", "drift", "drift_place", "spine_late", "jiro_gap", "vess_bunk", "amara_rows", "tug", "tug_with", "tug_tree",
@@ -205,7 +205,7 @@
       "lives_draw", "lives_was", "almost", "almost_did", "almost_end", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
-      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by",
+      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "alarm_lena", "alarm_tomas", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by", "both",
       "close", "close_for", "close_did", "close_end", "close_told",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end", "ten", "ten_end"
     ]);

@@ -230,3 +230,38 @@ registerScenes({
     ]
   }
 });
+
+// ─── SUN-DAYS-LEFT-01: the days until the window, chalked on the galley door. Text only. ───
+// After the last alarm nothing pressed on anybody. Three screens that every run shows anyway now have the number on them, and
+// the last order has a reason to be given today. Only in a run where Jiro has told everybody the date (day 181, scenes-15).
+
+const DAYS_LEFT = {
+  offshift_open: () => {
+    const jiro = isAlive("jiro"), chalk = toldAgain() ? `The galley door says 44, in chalk. That's the days until the window.` : `There's a number chalked on the galley door, for the days until the window. Tonight it's 44.`;
+    if (nearlyAlone() && !jiro) return `${chalk} You take one off every morning.`;
+    return `${chalk} ${jiro ? `Jiro takes one off every morning, before anybody's up.` : `Jiro used to take one off every morning. Somebody else does it now, and they've tried to copy his fours.`}`;
+  },
+  faction_split: () => nearlyAlone() ? `The number on the galley door is 16.` : inTelling(
+    `The number on the galley door is 16. People have stopped saying "when we get there." They say "if," and then they talk about something else.`,
+    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.`,
+    `It's 16 on the galley door. People used to stand in the kettle queue and say what they'd do when they got there. Nobody has for a week.`),
+  final_choice: () => state.flags.form || state.flags.patch ? "" : inTelling(
+    `The number on the galley door is 5. If this ship is going to be there for the window, the drive has to be lit by tomorrow.`,
+    `It's 5 on the galley door. Tomorrow's the last day for lighting the drive. After that the planet goes by, whatever you've written.`,
+    `Somebody has gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
+};
+// In front of the last paragraph, which is the one that asks for an answer.
+function daysLeftText(id, text) {
+  const line = supperBriefed() && eventOrderDrawn("act1") && state.crisisPath != null ? daysLeftMoved(id, DAYS_LEFT[id]()) : "", at = text.lastIndexOf("\n\n");
+  return line && at > 0 ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
+}
+for (const id of Object.keys(DAYS_LEFT)) {
+  const scene = scenes[id], told = Object.getOwnPropertyDescriptor(scene, "text");
+  Object.defineProperty(scene, "text", { ...told, get() { return daysLeftText(id, told.get.call(scene)); } });
+}
+// What Remains, under "Also aboard".
+function daysLeftEndingLine(title) {
+  if (title === "Landfall" || ["count_off", "count_in"].includes(state.flags.both) || !supperBriefed() || !eventOrderDrawn("act1")) return "";
+  if (state.flags.final === "hold") return nearlyAlone() ? `The number on the galley door is 3. You go and look at it about once an hour.` : `The number on the galley door is 3. Somebody goes to look at it about once an hour, as if it might have changed.`;
+  return `The number on the galley door is 0. It has been for some time. ${nearlyAlone() ? `You haven't liked to wipe it off.` : `Nobody has liked to wipe it off.`}`;
+}

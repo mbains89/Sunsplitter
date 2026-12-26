@@ -21,13 +21,13 @@ const CASES = [
   ["breath onset / Tomas / share in the count", "breath_onset", "tomas", "when I count the mouths", "kill('lena', 'resources diverted to the vault');"],
   ["custody onset / Elias / vault kept cold", "custody_onset", "elias", "I put the lights out for you", "state.flags.vault_sacrifice = 'future';"],
   ["reckon public / Mira / binding refused", "reckon_public", "mira", "The living kept the vote", "state.promises.mira = 'kept';"],
-  ["reckon public / Mira / binding accepted", "reckon_public", "mira", "One of them is bearing more", "state.promises.mira = 'broken';"],
+  ["reckon public / Mira / binding accepted", "reckon_public", "mira", "nobody gets a vote. I still can't", "state.promises.mira = 'broken';"],
   ["reckon public / Amara's plate / vented pocket", "reckon_public", "tomas", "has not set a plate for you", "state.promises.amara = 'broken';"],
   ["reckon suppress / Elias / Deck Four kept", "reckon_suppress", "elias", "I had it from you first", "state.promises.elias = 'kept';"],
   ["reckon suppress / Elias / Deck Four edited", "reckon_suppress", "elias", "I enforce orders", "state.promises.elias = 'broken';"],
   ["sun payoff / Sela / petition kept", "sun_payoff", "sela", "stood between me and the room", "state.promises.sela = 'kept';"],
   ["sun payoff / Sela / petition broken", "sun_payoff", "sela", "They were never the room's to take", "state.promises.sela = 'broken';"],
-  ["prom direct / Mira / Lena's diversion", "prom_direct", "mira", "Lena died on that diversion", "state.promises.mira = 'made'; kill('lena', 'resources diverted to the vault');"]
+  ["prom direct / Mira / Lena's diversion", "prom_direct", "mira", "Lena died because the power stayed on the vault", "state.promises.mira = 'made'; kill('lena', 'resources diverted to the vault');"]
 ];
 
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
