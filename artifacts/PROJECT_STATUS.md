@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-REVIEW-SAVES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-REVIEW-SCREENS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -331,6 +331,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 829 | SUN-LAST-CORNERS-01 | The last old scenes outside the private hours are in plain words: the three boarding stories, the water vent for the annex, Elias on whose names came off the list, and the start of the talk with Lena about pregnancy. Two slips on the way down are fixed ("Centre", and numbers in digits). Words only. Call 291. |
 | 830 | SUN-SECOND-RUN-WORDS-01 | The rescues of Tomas and Jiro, the vault fault and Vess at the hatch are in plain words as they are told on a second run (the text inside each scene). Words only. Call 292. |
 | 832 | SUN-REVIEW-SAVES-01 | Nine faults in saving and in starting a run, found by an outside code review of `e9da43d` and checked against today's build. A slot whose import was cut short keeps its old run through a failed save, and a failed save that can't put the old run back still opens it. The first save of a run has the Commander, the harder start and the form still to sign. A reload on the form leaves no hole in the Backlog. "Fly this ship again" and ship links keep the order of the late alarms (`calls_drawn`, last in `SHIP_DRAWS`). Check: `scripts/sun-playerflow-review-saves-checks.mjs`. |
+| 833 | SUN-REVIEW-SCREENS-01 | Eight faults on the screens, from the same outside code review. On a phone held sideways the Menu has its settings beside everything else again, and the report is one column. No sound starts while the notice for adults is up. The first intro slide, which waits, no longer offers "Pause". "Needs 5 Crew" says Crew, as the top bar does. Escape leaves a small picture small. Clearer names on the ship plan, Mira's last scene is kept with the private hours, and kept words are never read as markup. Check: `scripts/sun-playerflow-review-screens-checks.mjs`. |
 
 ## Open
 
