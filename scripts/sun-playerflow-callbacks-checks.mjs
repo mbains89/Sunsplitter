@@ -16,7 +16,7 @@ const CASES = [
   ["tomas break / Tomas / plates for the ring", "tomas_break", "tomas", "a plate for Amara and one for Sela", "state.flags.crisis = 'vent'; mark('tomas', 'warned');"],
   ["tomas cost / Tomas / stores seized", "act3_lethal_tomas_cost", "tomas", "before I came aboard", "state.flags.stores = 'seize';"],
   ["tomas cost / Tomas / stores voted", "act3_lethal_tomas_cost", "tomas", "didn't get a vote", "state.flags.stores = 'vote';"],
-  ["mira board / Mira / drive first", "act3_lethal_mira_board", "mira", "Still on the board. Apply it", "mark('mira', 'drive_first');"],
+  ["mira board / Mira / drive first", "act3_lethal_mira_board", "mira", "I'm only pointing out that it's written down", "mark('mira', 'drive_first');"],
   ["mira board / Mira / people first", "act3_lethal_mira_board", "mira", "I'm a person. I'm also the repair", "mark('mira', 'people_first');"],
   ["breath onset / Tomas / share in the count", "breath_onset", "tomas", "when I count the mouths", "kill('lena', 'resources diverted to the vault');"],
   ["custody onset / Elias / vault kept cold", "custody_onset", "elias", "I put the lights out for you", "state.flags.vault_sacrifice = 'future';"],
