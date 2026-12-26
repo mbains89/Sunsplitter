@@ -218,17 +218,20 @@ function eventOrderDrawn(name) {
 // SUN-LATE-ALARMS-01: three calls and a crisis used to come one straight after another, behind a long quiet stretch. The first
 // call now breaks in once CALL_AFTER doors of the corridor have been opened, if there are more to open afterward and if
 // whoever it is about is there to be called. Nothing is added: the other two still wait for the way out.
-const CALL_AFTER = 3;
-function firstCallDue() {
+// SUN-SPACED-ALARMS-01: the second one breaks in too, CALL_AGAIN doors after the first. It used to come right behind the third, so
+// that a run could lose two people in three screens. Only the third waits for the way out now.
+const CALL_AFTER = 3, CALL_AGAIN = 2;
+function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  if (state.crisisPath != null || f.call_back !== undefined || f[group.now] || left.length < Object.keys(group.entries).length) return false;
-  return act3SpineHours() >= CALL_AFTER && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  const late = Object.keys(group.entries).length - left.length; // how many have been
+  if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function eventHandoff(id) {
-  // SUN-LATE-ALARMS-01: the first of the three calls comes while there are still doors open in the corridor.
-  if (id === "act3_spine_next" && firstCallDue()) {
+  // SUN-LATE-ALARMS-01, SUN-SPACED-ALARMS-01: the first two of the three calls come while there are still doors open in the corridor.
+  if (id === "act3_spine_next" && corridorCallDue()) {
     state.flags.call_back = "out";
     id = EVENT_GROUPS.calls.entries[eventNext("calls")];
   }
@@ -267,7 +270,7 @@ function eventHandoff(id) {
 // SUN-EVENT-ORDER-01 (L-067, reopening L-046), written only by the EVENT_GROUPS code below: act1_left and calls_left (the
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
-//   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
+//   SUN-LATE-ALARMS-01: call_back ("out" while a call has broken into the corridor, then how much of the corridor had
 //   been spent when the player came back to it). Read by act3_spine_next.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From

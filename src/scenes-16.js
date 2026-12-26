@@ -382,7 +382,10 @@ registerScenes({
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
         const offersLeft = act3SpineOffers().length;
-        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
+        if (state.flags.call_back === spent && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
+          `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
+          `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
+        else if (state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
           `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
         else if (!offersLeft && act3SpineDoors().length) t = inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
