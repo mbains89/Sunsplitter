@@ -115,7 +115,7 @@ She holds the torch out to you.
         opts.push({ text: "Step into the trunk. Tomas and Jiro are already in each other's way.", next: "pair_grudge_settle", aliveAll: ["tomas", "jiro"] });
       }
       opts.push(
-        { text: "Share a quiet hour with Elias — no orders.", next: "bond_elias", effects: { cohesion: 1 }, alive: "elias", tag: "bond" },
+        { text: "Share a quiet hour with Elias. No orders.", next: "bond_elias", effects: { cohesion: 1 }, alive: "elias", tag: "bond" },
         { text: "Play cards with Tomas for very small stakes, if he'll have you.", next: "bond_tomas", effects: { cohesion: 1 }, alive: "tomas", tag: "bond" },
         { text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" },
         { text: "Walk the empty berths before you take any more orders.", next: "empty_berths", effects: { cohesion: 1 } },

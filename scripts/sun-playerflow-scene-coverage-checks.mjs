@@ -26,6 +26,7 @@ const NOT_RENDERED = {
 const RARE = {
   request_left: "Vess dies only when a promise to Amara or Lena is broken over the air; sun-playerflow-crew-lives-checks plays it",
   phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
+  bearing_left: "Jiro seldom dies once that story has begun: seeds 13 and 15 meet it, 12 and 14 don't in 4,000 runs; sun-playerflow-crew-lives-checks plays it",
   hull_spent: "needs a player who spends the hull on purpose, and choosing at random never does; sun-playerflow-bare-ship-checks plays whole runs that reach it"
 };
 

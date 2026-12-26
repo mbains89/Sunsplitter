@@ -412,7 +412,7 @@ Jiro looks at his line for a while.
     },
     choices: [
       { text: "Listen one more minute from the dark.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There is a second joke, worse than the first, and it gets a laugh too. When you walk on, you take the long way round, so they never learn they had an audience.`] },
-      { text: "Move on.", flag: { said_joke: "moved" }, next: "act3_spine_next", reply: [`You go back the way you came. The laugh follows you a few hatches down the corridor, then drops below hearing, which is not the same as stopping.`] }
+      { text: "Move on.", flag: { said_joke: "moved" }, next: "act3_spine_next", reply: [`You go back the way you came. You can hear them laughing for the next three hatches. Then you can't, but you don't think that they've stopped.`] }
     ]
   },
 
@@ -436,7 +436,7 @@ Jiro looks at his line for a while.
       return t;
     },
     choices: [
-      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until the track ends. It ends on a held note the little speaker cannot quite carry, and then the next one starts, and nobody moves to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, a half-beat late. "Logged. Not as a complaint."` }] },
+      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until the track ends. It ends on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },
       { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you the music keeps playing to the empty berths at the same half volume, as if it expected nothing else.`] }
     ]
   }
