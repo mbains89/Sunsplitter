@@ -369,6 +369,10 @@ function replaceRunState(next) {
 function lastSecretHolder(slot) {
   return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
 }
+// SUN-AN-HOUR-AS-01: who had the chair for an hour in that run.
+function lastHourWho(slot) {
+  return lastRunFlag(slot, "hour", who => HOUR_KEYS.includes(who));
+}
 // SUN-MORE-PLACES-01 (L-068): the marks on that run's map, in the same way.
 function lastCourseMarks(slot) {
   return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
@@ -390,7 +394,7 @@ function lastRunFlag(slot, flag, known) {
 // middle one it forgot what the last run had, and could repeat it.
 function lastRuns(slot) {
   const saved = [continueSlot(), slot].map(from => {
-    try { return JSON.parse(localStorage.getItem(saveSlotKeys(from).live)).flags; } catch (e) { return null; }
+    try { return JSON.parse(readRawSave(from)).flags; } catch (e) { return null; }
   });
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
@@ -399,13 +403,18 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
   const ship = Object.fromEntries(SHIP_DRAWS.filter(key => flags[key] !== undefined).map(key => [key, flags[key]]));
   const again = [flags.secret, flags.again].find(who => SECRET_HOLDERS.includes(who)) || "same";
-  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, act1_left: ship.act1_drawn, again } };
+  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, ...shipOrders(ship), again } };
+}
+// The two orders that a run uses up as it goes, from what was drawn. A run or a link from before SUN-REVIEW-SAVES-01
+// says nothing about the late alarms, and gets an order of its own.
+function shipOrders(ship) {
+  return { act1_left: ship.act1_drawn, ...(ship.calls_drawn ? { calls_left: ship.calls_drawn } : {}) };
 }
 
 function beginFreshCampaign(opts) {
@@ -431,6 +440,7 @@ function beginFreshCampaign(opts) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const lastHour = lastHourWho(slot); // SUN-AN-HOUR-AS-01, the same
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
@@ -459,6 +469,7 @@ function beginFreshCampaign(opts) {
     if (lastLocker) state.flags.locker_was = lastLocker;
     if (lastChess) state.flags.chess_was = lastChess;
     if (lastSecret) state.flags.secret_was = lastSecret;
+    if (lastHour) state.flags.hour_was = lastHour;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastRooms) state.flags.rooms_was = lastRooms;
@@ -467,12 +478,15 @@ function beginFreshCampaign(opts) {
   if (again && !day) {
     const drawn = { ...state.flags };
     for (const key of Object.keys(state.flags)) if (SHIP_DRAWS.includes(key) || /_was$/.test(key)) delete state.flags[key];
-    Object.assign(state.flags, again.flags);
+    Object.assign(state.flags, { calls_drawn: drawn.calls_drawn }, again.flags);
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   if (opts.ship && (day || state.flags.again)) state.flags.ship_sent = true;
   state.flags.telling = telling; state.flags.round = round;
   drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  if (opts.terms) applyRunTerms(opts.terms); // SUN-RUN-TERMS-01
+  if (opts.unsigned) state.flags.first = "unsigned"; // SUN-ONE-EVENING-01
+  if (opts.commander) applyCommanderTokens(opts.commander); // SUN-REVIEW-SAVES-01: all of it is in the first save
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -1642,7 +1656,7 @@ function canAffordEffects(effects) {
 
 function formatUnpaidEffectsReason(effects) {
   if (!effects || typeof effects !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const delta = effects[key];
     if (typeof delta !== "number" || delta >= 0) continue;
@@ -1655,7 +1669,7 @@ function formatUnpaidEffectsReason(effects) {
 
 function formatRequiresReason(req) {
   if (!req || typeof req !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
     const need = typeof rule === "number" ? rule : (rule && rule.min);
@@ -1671,7 +1685,7 @@ function formatRequiresReason(req) {
       const have = (state.trust && state.trust[who]) || 0;
       // SUN-PRICE-TAGS-01: one generic line in plain words, not a meter reading.
       // A dead or unrecovered person is never voiced; the generic reason covers that case.
-      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you yet.`;
+      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you${state.promises[who] === "broken" ? `` : ` yet`}.`;
     }
   }
   return "";
@@ -1732,7 +1746,7 @@ function formatEffectsHtml(effects) {
     cohesion: "Cohesion",
     supplies: "Supplies",
     embryos: "Embryos",
-    survivors: "Survivors"
+    survivors: "Crew"
   };
   const caps = {
     integrity: [0, 100],

@@ -33,11 +33,11 @@
 .deck-shut[data-room] { cursor: pointer; }
 
 .deck-none rect { fill: url(#deck-hatch); stroke: #2a323c; }
-.deck-none text { fill: #6d7885; }
+.deck-none text { fill: #9aa6b3; }
 .deck-hatch { stroke: #2a323c; stroke-width: 2; }
 
 .deck-gone rect { fill: #101418; stroke: #55606c; }
-.deck-gone text { fill: #6d7885; }
+.deck-gone text { fill: #9aa6b3; }
 .deck-cross { stroke: #9fb4c6; stroke-width: 1.4; opacity: 0.7; }
 
 .deck-pointed rect { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: none; }

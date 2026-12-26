@@ -74,6 +74,8 @@ export async function sunPlayerflowCostsChecks(opts = {}) {
       const choicesEl = document.getElementById("choices");
       if (choicesEl && choicesEl.children) choicesEl.children.length = 0;
       const choice = scenes[sample.id].choices[sample.i];
+      // SUN-REVIEW-STORY-01: a button that has to stay open drops its price when there's nothing to take it from (spareable).
+      if (!(choice.effects && choice.effects[sample.key] < 0)) continue;
       if (choice.forceOffer) canAffordEffects = function () { return true; };
       showScene(sample.id, { skipOnEnter: true });
       canAffordEffects = realAfford;

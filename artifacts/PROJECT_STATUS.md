@@ -1,9 +1,9 @@
 # Sunsplitter — Current Status
 
 `schema_version: 3`
-`updated_utc: 2026-12-25`
+`updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-THE-TURN-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-REVIEW-STORY-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -324,7 +324,16 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 821 | SUN-OLD-SCENES-02 | The scenes where a promise is kept or broken are told in plain words, with the call about Tomas and the annex, and the hour after each late crisis. Same choices, prices and facts. |
 | 822 | SUN-FIRST-ROOM-01 | The first room of the game is told in plain words: waking in medical, Marcus Rourke on the table and the four ways that he dies, the silence, the first answers from Lena, Elias and Mira, and the four quiet visits. The choices, prices, flags and memories are the same. Call 286. |
 | 823 | SUN-LAST-ORDER-01 | each of the four last orders is carried out in a moment of its own before the last scene of an ending without a route: the key, the key that opens nothing, what was in the message, the planet going by. No effects; the ending says how it went, in place of its general line about that order. `src/scenes-125.js`, check `scripts/sun-playerflow-last-order-checks.mjs`, decision calls 460 to 462 |
-| this PR | SUN-THE-TURN-01 | Before the drive is lit the ship is turned, and the turn is what the thin Deck 4 patch cannot take. The leak scene and the lines that recall it used to say that the drive was already burning, which contradicts SUN-LAST-ORDER-01, where the key is turned afterward. Call 287. |
+| 824 | SUN-THE-TURN-01 | Before the drive is lit the ship is turned, and the turn is what the thin Deck 4 patch cannot take. The leak scene and the lines that recall it used to say that the drive was already burning, which contradicts SUN-LAST-ORDER-01, where the key is turned afterward. Call 287. |
+| 826 | SUN-OLD-ALARMS-01 | The late alarms for Lena, Elias and Mira are told in plain words in the runs told the first way, with their results and what the others say afterward. The choices, prices, deaths and causes are the same. Call 288. |
+| 827 | SUN-SHORTER-SUPPER-01 | The supper before the reckoning brings up at most three things that the run did and three lines about how the Commander stands with the crew, the heaviest first. It had a line for nearly everything and ran to 22 paragraphs. Call 289. |
+| 828 | SUN-LAST-CHOICE-01 | The last-order screen (final_choice, first telling) is in plain words and shorter, with three order labels said plainly; so are the end of vault_reveal and two passages of the arrival briefing. Words only. Call 290. |
+| 829 | SUN-LAST-CORNERS-01 | The last old scenes outside the private hours are in plain words: the three boarding stories, the water vent for the annex, Elias on whose names came off the list, and the start of the talk with Lena about pregnancy. Two slips on the way down are fixed ("Centre", and numbers in digits). Words only. Call 291. |
+| 830 | SUN-SECOND-RUN-WORDS-01 | The rescues of Tomas and Jiro, the vault fault and Vess at the hatch are in plain words as they are told on a second run (the text inside each scene). Words only. Call 292. |
+| 832 | SUN-REVIEW-SAVES-01 | Nine faults in saving and in starting a run, found by an outside code review of `e9da43d` and checked against today's build. A slot whose import was cut short keeps its old run through a failed save, and a failed save that can't put the old run back still opens it. The first save of a run has the Commander, the harder start and the form still to sign. A reload on the form leaves no hole in the Backlog. "Fly this ship again" and ship links keep the order of the late alarms (`calls_drawn`, last in `SHIP_DRAWS`). Check: `scripts/sun-playerflow-review-saves-checks.mjs`. |
+| 833 | SUN-REVIEW-SCREENS-01 | Eight faults on the screens, from the same outside code review. On a phone held sideways the Menu has its settings beside everything else again, and the report is one column. No sound starts while the notice for adults is up. The first intro slide, which waits, no longer offers "Pause". "Needs 5 Crew" says Crew, as the top bar does. Escape leaves a small picture small. Clearer names on the ship plan, Mira's last scene is kept with the private hours, and kept words are never read as markup. Check: `scripts/sun-playerflow-review-screens-checks.mjs`. |
+| 834 | SUN-AN-HOUR-AS-01 | **L-081, new (story calls 297 to 299).** An hour as somebody else: once a run the Commander sleeps, and the player is one of the crew with the chair. What they think of the Commander goes by the run, something small happens, and the Commander wakes up to one line in the log. It takes the place of one late crew story, so runs stay as long as they were |
+| 835 | SUN-REVIEW-STORY-01 | Seventeen places where the words and the run disagreed, from the outside story and code reviews: "just darkened" after another rescue, a landing cost that was never charged, a crowd of one at the vault hatch, a child in the endings when no partner is alive, what the board says when you went in for the dead, and others. Amara's hour now also comes after the four late orders, and the smallest burn for Jiro costs two cohesion when there's enough. Calls 500 to 507. Check: `scripts/sun-playerflow-review-story-checks.mjs`. |
 
 ## Open
 

@@ -32,24 +32,24 @@ registerScenes({
           study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
         }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}
 
-"The ring's been micro-correcting for nineteen days. I logged it as sensor drift. It isn't. Four adjustments, a pause, four more — repeating every six hours to within a second. Drift doesn't keep a schedule. Somebody in the severed blister is flying it by hand."`;
+"The ring's been correcting itself for nineteen days. I logged it as a bad sensor, and it isn't. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.mira === "made" &&
             (act3ReckoningAllusionsOnEntry.mira || (renderingSavedScene && state.flags.prom_mira_alluded))) {
           t += `\n\n"Junction eleven quoted the dead at me again. I quoted you back. It complied. Precedent noted."`;
         }
       } else if (isAlive("elias")) {
-        t = `It's Elias who catches it, running the ring-wear audit nobody else had time for. "Four corrections. Pause. Four more. Every six hours, to the second." He sets the tablet down. "Drift doesn't drill. This does."`;
+        t = `It's Elias who finds it, checking the ring for wear, because nobody else had the time. "Four corrections. A pause. Four more. Every six hours, to the second." He puts the tablet down. "That's a drill. A fault doesn't drill."`;
       } else {
-        t = `The ring-wear audit flags it: four micro-corrections, a pause, four more, repeating every six hours to the second. Drift does not keep a schedule. Someone in the severed astrogation blister is flying it by hand.`;
+        t = `It turns up when you check the ring for wear: four small corrections, a pause, four more, every six hours, to the second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
       }
-      t += `\n\nThe blister sheared off with the spine section in the breach. No comms, its own air loop, written off in the first casualty count. Jiro's station.`;
+      t += `\n\nThe astrogation blister went in the breach, on the end of a piece of the spine. It has its own air and no radio, and it was crossed off in the first count. It was Jiro's station.`;
       if (leftBehind("tomas")) t += `\n\nFor a moment nobody looks at anybody. The last one was four kilometers away.`; // SUN-LEFT-BEHIND-01
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\n"Jiro." Tomas says the name like it has a hole burned through it. "If that's him, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. I'll keep the rest of what I think until he can hear it. He's earned that much and exactly that much."`;
+        t += `\n\n"Jiro," says Tomas. It isn't easy for him to say. "If that's him, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. There's more that I think about it, and he can be the one to hear it, when he's well enough to be told."`;
       }
       if (isAlive("lena")) {
-        t += `\n\n"Nineteen days on a closed air loop," Lena says. "${state.flags.crisis === "self" ? "You had four minutes of bad air, and I kept you a day. " : ""}He'll be hypercapnic, dehydrated, and right about everything. Bring him in before the first two finish the job the breach started."`;
+        t += `\n\n"Nineteen days of the same air," Lena says. "${state.flags.crisis === "self" ? "You had four minutes of bad air, and I kept you a day. " : ""}He'll be half poisoned with his own breath, dried out, and right about everything. Bring him in before the first two kill him."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.lena === "made" &&
             (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
@@ -57,7 +57,7 @@ registerScenes({
         }
       }
       if (isAlive("sela")) {
-        t += `\n\n"He kept correcting our course," Sela says. "For nineteen days, with no reason to believe anyone would notice. That is either faith or arithmetic. With Jiro I am not certain there is a difference."`;
+        t += `\n\n"He has corrected our course for nineteen days," Sela says, "and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.sela === "made" &&
             (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
@@ -81,13 +81,13 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `The geometry is unforgiving. The blister rides a buckled spine section that can't be flown to twice — reaching it takes a correction burn, and the burn spends most of the propellant margin held back for orbital insertion at the end of everything. Arrival stops being a landing and becomes a threading problem.
+      let t = `You can only go there once. The blister is on the end of a piece of the spine that has buckled, and it takes a burn to reach it. The burn uses most of the fuel that you've been keeping to stop with, at the other end. Without that, you don't get to choose how you arrive. There's one way in, and it's narrow.
 
-Worse: the heading has to be committed now, publicly, logged — before Jiro's hand-run data is in anyone's hands. ${state.flags.planet === "committed"
-        ? `You promised this crew a landing. You would be betting it on numbers you haven't seen.`
-        : `You are betting the insertion margin on numbers you haven't seen.`}`;
+And you have to say so now, in front of everybody, before anyone has seen one of Jiro's figures. ${state.flags.planet === "committed"
+        ? `You promised these people a landing. You'd be betting it on numbers that you haven't seen.`
+        : `You'd be betting the arrival on numbers that you haven't seen.`}`;
       if (isAlive("mira")) {
-        t += `\n\n"Give me forty minutes," Mira says, "and I turn the blister's last telemetry into a solution with a confidence figure attached. Burn before that and you're steering on eleven-day-old numbers I never checked. I can't put a percentage on that, which is my entire objection."`;
+        t += `\n\n"Give me forty minutes," Mira says, "and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, we're steering by numbers that are eleven days old, and I never checked them. I can't even tell you how wrong they are. That's what I don't like."`;
       }
       if (isAlive("elias")) {
         t += state.flags.tether_rushed
@@ -99,7 +99,7 @@ Worse: the heading has to be committed now, publicly, logged — before Jiro's h
               : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
       }
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += state.flags.trays_dead ? `\n\nTomas puts it on the record, by your rank, in front of everyone. "Commander, that margin is the difference between setting down in soil and starving in orbit above it. You've already broken one garden to bring a man home. I was the man, so I may say it: the stars will keep, and the food won't, and I've counted the mouths at every table on this ship including his."` : `\n\nTomas puts it on the record, by your rank, in front of everyone, the way a man plants a marker he expects to be judged beside later. "Commander, that margin is the difference between setting down in soil and starving in orbit above it, and I want it logged that you're proposing to eat the seed corn to bring home one man who reads stars — and the stars will keep, Commander, and the food won't, and I've counted the mouths at every table on this ship including his."`;
+        t += state.flags.trays_dead ? `\n\nTomas says it in front of everyone, and he uses your rank. "Commander, that fuel is the difference between landing on soil and starving in orbit over it. You've already broken one garden to bring a man home, and I was the man, so I can say it. The stars will still be there. The food won't, and I've counted the mouths on this ship, and I've counted his."` : `\n\nTomas says it in front of everyone, and he uses your rank. "Commander, I'd like this in the log. That fuel is the difference between landing on soil and starving in orbit over it, and you mean to spend it to bring home one man who reads stars. The stars will still be there. The food won't, and I've counted the mouths on this ship, and I've counted his."`;
       }
       return t;
     },
@@ -113,7 +113,8 @@ Worse: the heading has to be committed now, publicly, logged — before Jiro's h
       if (isAlive("tomas") && state.recovered.tomas) {
         opts.push({ text: "One full cycle. We argue it properly, then we go.", next: "act3_reckoning_delay", effects: { supplies: -4, cohesion: -1 } });
       }
-      opts.push({ text: "Make the minimum burn. Accept the wider intercept.", next: "act3_reckoning_burn_stale" });
+      // SUN-REVIEW-STORY-01: it was free, and came to the same as the burn that wasn't. The wait costs something, and never the way out (L-021).
+      opts.push({ text: "Make the minimum burn. Accept the wider intercept.", next: "act3_reckoning_burn_stale", effects: spareable("cohesion", 2) });
       // SUN-LEFT-BEHIND-01 (L-066)
       opts.push({ text: "Hold the margin. It can't be spent on one man.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;

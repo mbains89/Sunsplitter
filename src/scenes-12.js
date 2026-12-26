@@ -9,11 +9,11 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act2_tether_manifest"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-04
       if (told) return told;
-      let t = `Medbay, after. `;
+      let t = `Medbay, afterward. `;
       if (isAlive("lena")) {
-        t += `Lena has him on fluids and has already told him he'll live, in the tone she uses for things that are true and therefore boring.`;
+        t += `Lena has put him on a drip and told him that he'll live, in the voice she keeps for things that are true and not very interesting.`;
       } else {
-        t += `He's on fluids, propped half-upright, refusing the bed's angle like it's a personal opinion.`;
+        t += `He's on a drip, and he's sitting up, because he won't lie down.`;
       }
       if (state.flags.tether_hand_elias && isAlive("elias")) t += ` Elias is still in decon.`;
       else if (state.flags.tether_hand_mira && isAlive("mira")) t += ` Mira is still in decon.`;
@@ -22,10 +22,11 @@ registerScenes({
         ? `Your doctor says you let the corridors go dark to keep the vault whole. So you'd better hear what I did to mine.`
         : isAlive("lena") && state.flags.vault_sacrifice === "living"
           ? `Your doctor says you let some of your vault go so that people could breathe. So perhaps you'll follow what I did with mine.`
-          : `I need you to hear this before you read it off a manifest.`} I ate the vault. Not all of it — a third, near enough. Sprouted it in trays and ate the future one species at a time, because the future doesn't chew itself and I wasn't ready to stop being somebody's present. I kept a list. Every name I ate. One of them was Hokkaidō cold-line rice — the variety that would have grown in the first soil they planned to break. I ate it on day six because the protein was clean and the list had to start somewhere. It tasted like nothing. That was the point. You'll have it, all of it, because they were seeds with names and they deserve better than a number."\n\nHe turns his head from the ceiling and looks at you.\n\n"What you tell the others is command. What I just told you is true. Those don't have to match. I'd rather they did."`;
+          : `I need you to hear this before you read it off a manifest.`} I ate the vault. Not all of it, but a third, near enough. I sprouted it in the trays and ate it one kind at a time, because I was hungry, and I found I wasn't ready to die. I kept a list, with every name on it. The first is Hokkaidō cold-line rice, which was going to be planted in the first soil that anybody broke. I ate it on the sixth day, because the protein was clean and I had to begin somewhere, and it didn't taste of anything. You'll have the list, all of it. They were seeds and they had names, and I don't want them written down as a number."\n\nHe turns his head from the ceiling and looks at you.\n\n"What you tell the others is up to you, Commander, and what I've told you is true. I know that those two don't have to match. I'd rather they did."`;
       // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
       if (state.flags.ring === "fault") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure."`;
-      else if (state.flags.ring === "named" || state.flags.ring === "carried") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down."`;
+      else if (state.flags.ring === "carried") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names. Somebody has put underneath that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back."`; // SUN-REVIEW-STORY-01
+      else if (state.flags.ring === "named") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down."`;
       return t;
     },
     choices: [
@@ -85,12 +86,12 @@ registerScenes({
     },
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.act2_tether_lie(); // SUN-SECOND-TELLING-05
-      let t = `You write it yourself: GERMPLASM SHORTFALL — BREACH LOSS, ATTRIB. STRUCTURAL. Four words that cost nothing to type.`;
+      let t = `You write it yourself: GERMPLASM SHORTFALL — BREACH LOSS, ATTRIB. STRUCTURAL. It doesn't take long to type.`;
       if (isAlive("tomas")) {
-        t += `\n\nTomas watches you file it. He uses your name — quietly, for the first time since the dock — and says nothing else about it, which is its own kind of weight handed across a table.`;
+        t += `\n\nTomas watches you file it. He says your name, quietly, for the first time since he came aboard. He doesn't say anything else about it.`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara finds you two days later, alone, with a tablet she doesn't show you.\n\n"I count every living thing on this ship, and I count what feeds them. The vault manifest and the breach report don't shake hands." She lets that sit exactly as long as it needs to. "I'm not asking you anything. I'm telling you I noticed, so you know precisely what it weighs and who else can lift it. Don't make me your only confessor. I haven't the shelf space."`;
+        t += `\n\nAmara finds you two days later, alone, with a tablet she doesn't show you.\n\n"I count every living thing on this ship, and I count what feeds them. The vault manifest and the breach report don't shake hands." She gives you time to say something. "I'm not asking you anything, love. I'm telling you that I noticed, so that you know there's two of us carrying it. Don't leave it at two."`;
       }
       return t;
     },

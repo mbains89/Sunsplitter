@@ -62,7 +62,7 @@ export function pregnancyLenaChecks(runtime) {
       state.memories = []; display("pregnancy_check");
       const before = snapshot(), text = scenes.pregnancy_check.text;
       if (life === "dead") {
-        expect(text.startsWith("There is no medical officer left") && !text.includes(participant) &&
+        expect(text.startsWith("There's nobody left in medical") && !text.includes(participant) &&
           !text.includes(generic), "unavailable Lena speaks");
         expect(JSON.stringify(scenes.pregnancy_check.choices) === JSON.stringify([
           { text: "Move on. Medical is empty.", next: "tomas_break" }

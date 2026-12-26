@@ -111,7 +111,7 @@ const paths = run((route, plates) => {
   let arrivals = 0, count = 0, screens = 0;
   const NAME = { lena: "Lena", mira: "Mira", jiro: "Jiro", elias: "Elias", amara: "Amara", tomas: "Tomas", sela: "Sela", vess: "Vess" };
   // The lines where an absent person may be named: a possession, and the roll of the dead.
-  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|\d+ times) and say [^.]*\./g];
+  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|[a-z]+ times) and say [^.]*\./g];
   const absent = (html, where, gone) => {
     let t = html; for (const re of allowed) t = t.replace(re, "");
     for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);

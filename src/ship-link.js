@@ -27,7 +27,7 @@ function shipFromCode(code) {
     const flags = { again };
     SHIP_DRAWS.forEach((key, i) => { if (typeof draws[i] === "string") flags[key] = draws[i]; });
     if (!flags.act1_drawn) return null;
-    flags.act1_left = flags.act1_drawn;
+    Object.assign(flags, shipOrders(flags));
     // Every draw has to be one that this game could have made, by the same rules as a save.
     if (!validImportedSnapshot({ ...JSON.parse(JSON.stringify(snapshotState())), flags })) return null;
     return { day: isRunDay(day) ? day : "", flags };

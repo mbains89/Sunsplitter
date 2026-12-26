@@ -445,7 +445,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
-    act1_drawn: eventOrders("act1"), act1_was: eventOrders("act1"),
+    act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
     birthday: ["off", "cake", "answered"], hum: ["mended", "kept", "tuned"], // SUN-EARLY-EVENTS-01
     locker_code: LOCKER_CODES, locker_holds: LOCKER_HOLDS, locker_was: LOCKER_HOLDS, locker: ["found", "left", "cut", "opened", "jammed"],
@@ -531,6 +531,8 @@ function validImportedSnapshot(data) {
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
+    hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
     close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
@@ -716,15 +718,15 @@ function commitImportedSave(raw, slot) {
   let priorRaw = null;
   try {
     priorRaw = readRawSave(slot);
-    localStorage.setItem(slotKeys.staging, raw);
+    putSaveBytes(slotKeys.staging, raw);
     if (localStorage.getItem(slotKeys.staging) !== raw || !validRawSnapshot(raw)) throw new Error("staging verification failed");
     if (validRawSnapshot(priorRaw)) {
-      localStorage.setItem(slotKeys.backup, priorRaw);
+      putSaveBytes(slotKeys.backup, priorRaw);
       if (localStorage.getItem(slotKeys.backup) !== priorRaw) throw new Error("backup verification failed");
     } else {
       localStorage.removeItem(slotKeys.backup);
     }
-    localStorage.setItem(slotKeys.live, raw);
+    putSaveBytes(slotKeys.live, raw);
     if (localStorage.getItem(slotKeys.live) !== raw || !validRawSnapshot(localStorage.getItem(slotKeys.live))) {
       throw new Error("import verification failed");
     }
@@ -859,6 +861,12 @@ async function handleSaveImportSelection(input) {
   }
 }
 
+// A write into this slot stopped halfway: live still matches staging, which goes only once the write is done.
+function saveSlotUncommitted(keys) {
+  const staging = localStorage.getItem(keys.staging);
+  return validRawSnapshot(staging) && localStorage.getItem(keys.live) === staging;
+}
+
 function readRawSave(slot) {
   const keys = saveSlotKeys(saveSlotArg(slot));
   if (!keys) return null;
@@ -870,7 +878,7 @@ function readRawSave(slot) {
     // backup nor legacy v2 stands in for it, so nothing older is loaded here and then autosaved
     // over it. (A live value that still matches staging never committed: it reads on as below.)
     if (raw !== staging && rawSnapshotFormatIsNewer(raw)) return null;
-    if (validRawSnapshot(staging) && raw === staging) {
+    if (saveSlotUncommitted(keys)) {
       // A live value that still matches staging never completed its
       // transaction. Prefer the preserved prior slot, or fail closed.
       raw = validRawSnapshot(backup) ? backup : null;
@@ -1049,8 +1057,13 @@ function clearSaveSlotTakenNotice() {
     `A newer version saved Slot ${slot} · not saving here · reopen the game to play it`,
     saveSlotDeletedNotice(slot)
   ];
+  clearSaveStatusLines(line => lines.includes(line));
+}
+
+// Takes a line that is no longer true off the save status, wherever it stands.
+function clearSaveStatusLines(isStale) {
   const targets = SAVE_STATUS_TARGETS.map(id => document.getElementById(id))
-    .filter(el => el && lines.includes(String(el.textContent || "")));
+    .filter(el => el && isStale(String(el.textContent || "")));
   if (!targets.length) return;
   clearTimeout(window.__ssSaveFlash);
   targets.forEach(el => {
@@ -1251,6 +1264,18 @@ function persistSave(opts) {
       return false;
     }
   }
+  // SUN-REVIEW-SAVES-01: an import or a save that was cut short is still in live, with the run it was going to replace in
+  // backup. That run goes back first: written over from here, both of its copies would be gone.
+  try {
+    const recoveryRaw = localStorage.getItem(slotKeys.backup);
+    if (saveSlotUncommitted(slotKeys) && validRawSnapshot(recoveryRaw)) {
+      putSaveBytes(slotKeys.live, recoveryRaw);
+      if (localStorage.getItem(slotKeys.live) !== recoveryRaw) throw new Error("recovery failed");
+    }
+  } catch (e) {
+    reportSaveWriteFailure(silent, hasSave(slot));
+    return false;
+  }
   try {
     const liveRaw = localStorage.getItem(slotKeys.live);
     const recoveryRaw = localStorage.getItem(slotKeys.backup);
@@ -1307,8 +1332,12 @@ function persistSave(opts) {
         )) || (previousLegacyValid && localStorage.getItem(slotKeys.legacy) === previousLegacyRaw);
     } catch (readError) { /* status fails closed when custody cannot be read */ }
     try {
-      localStorage.removeItem(slotKeys.staging);
-      if (localStorage.getItem(slotKeys.live) === previousRaw) localStorage.removeItem(slotKeys.backup);
+      // SUN-REVIEW-SAVES-01: staging goes only once live is back to what it was. Beside a live value that couldn't be put
+      // back it is the mark that tells readRawSave to use the backup.
+      if (localStorage.getItem(slotKeys.live) === previousRaw) {
+        localStorage.removeItem(slotKeys.staging);
+        localStorage.removeItem(slotKeys.backup);
+      }
     } catch (cleanupError) { /* keep any verified backup for readRawSave recovery */ }
     // Whatever the slot holds now is what this tab's own write left there, readable or not. A failed
     // new run keeps what this tab held before: it did not take the slot.
@@ -1507,7 +1536,9 @@ function flashSaveStatus(msg, isError, sticky) {
     if (isError) try { window.alert(msg); } catch (e) {}
     return;
   }
+  const behind = savedRunsDialogOpen() ? "title-save-status" : ""; // the dialog says the same line, and once is enough
   targets.forEach(el => {
+    el.setAttribute("aria-live", el.id === behind ? "off" : "polite");
     el.textContent = msg;
     el.classList.toggle("error", !!isError);
     el.classList.add("visible");
@@ -2079,6 +2110,9 @@ function paintTitleSaveState() {
       ? `A saved run in ${saveSlotList(unreadable)} can't be read by this version · open Saved runs to download it`
       : `The runs in ${saveSlotList(unreadable)} can't be read by this version · open Saved runs to download them`;
     flashSaveStatus(message, true, true);
+  } else {
+    // SUN-REVIEW-SAVES-01: another tab deleted that run or saved over it, so the line is no longer true.
+    clearSaveStatusLines(line => /can't be read by this version · open Saved runs/.test(line));
   }
   const saveChip = document.getElementById("title-save-chip");
   if (saveChip) {

@@ -50,7 +50,7 @@ export function artEventChecks(runtime) {
       if (roster === "depleted") state.dead.push("lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess");
       const before = JSON.stringify(state);
       if (resolveSceneImage("final_choice", scenes.final_choice) !== "images/final_choice.jpg") return false;
-      if (scenes.final_choice.text.includes("Before the last orders, the ship collects its debts.") !== !patch) return false;
+      if (scenes.final_choice.text.includes("You walk the ship once, before the last order.") !== !patch) return false;
       if (JSON.stringify(state) !== before) return false;
     }
     return true;

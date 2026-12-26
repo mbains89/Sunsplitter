@@ -27,28 +27,26 @@ act3_lethal_elias_order: {
 
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
     let t = (state.promises.elias === "kept" || state.promises.elias === "broken")
-      ? `The ship is not finished with Deck 4.\n\n` : ``;
+      ? `The ship hasn't finished with Deck 4.\n\n` : ``;
     if (state.flags.ship_memory === "proper_seal") {
-      t += `The Deck 4 seal stays shut. The frame beside it does not.
+      t += `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes.
 
-Metal folds around Station B-four and leaves the pressure dog reporting CLOSED while pressure keeps falling. The feedstock held. The adjacent frame failed.`;
+The wall folds up round Station B-four, quite slowly, like somebody shutting a book. The board says that the door there is CLOSED. The air's still going out of it.`;
     } else if (state.flags.ship_memory === "open_wound") {
-      t += `Deck 4 opens along the seam left underfunded. First a white line of frost. Then the inner plate bows far enough for Station B-four to report CLOSED while pressure keeps falling.`;
+      t += `Deck 4 opens along the seam that never got its patch. First there's a white line of frost. Then the plate behind it begins to lean. The board says that the door at Station B-four is CLOSED, and the air's still going out of it.`;
     } else {
-      t += `Deck 4's thin patch separates one fastener at a time. The jury-rig keeps its shape and loses its seal. Station B-four reports CLOSED while pressure keeps falling.`;
+      t += `The thin patch on Deck 4 comes off one bolt at a time. It still has the shape of a patch. It just isn't keeping anything in. The board says that the door at Station B-four is CLOSED, and the air's still going out of it.`;
     }
 
-    t += `\n\nElias reads the access map before the gauge.
+    t += `\n\nElias looks at the map before he looks at the gauge. "Six minutes," he says. "Then it's in with the berths. That door isn't shut. The board's lying."
 
-"What's the threat? The pressure front behind it. Six minutes to habitation. Remote is lying."
+You could force it home from this side, with the last of the sealant that's rated for it. You could blow the brace off the outside of the hull, and let the leak go out that way, and you'd never get that piece of the ship back. Or it can be done by hand. There's a wheel, and it's on the inside.
 
-The last pressure-rated sealant cartridges can force the dog from this side. The exterior brace can be blown clear, taking a permanent piece of the ship's structural envelope with it. The remaining control is inside the failing section.
+By hand, it takes longer than there's air in the suit.
 
-A manual hold takes longer than the station suit feed.
+Elias has put one finger on B-four, on the map, and he leaves it there.
 
-Elias keeps one finger on B-four.
-
-"No retrieval until pressure is flat."`;
+"If somebody goes in, nobody goes in after him," he says. "Not till the gauge is flat."`;
     return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias"); // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {
@@ -75,9 +73,9 @@ Elias keeps one finger on B-four.
         requires: { integrity: { min: 17 } },
         alive: "elias",
         reply: [
-          `The brace charges fire in order. Hull integrity drops by seven as the exterior frame turns away into the dark.`,
-          `The pressure front follows it out instead of moving toward habitation. B-four seats without anyone crossing the access line.`,
-          { who: "elias", text: `Elias reads the narrower structural envelope once. "Threat contained. That side of the ship is no longer ours to spend."` }
+          `The charges go off in order. The brace turns away into the dark, with a good deal of the frame still on it, and the hull drops by seven.`,
+          `The leak goes out after it. B-four bangs shut by itself, and nobody has had to go near it.`,
+          { who: "elias", text: `Elias gets out his map of the ship, and rubs out a corner of it. "We don't go down that side anymore," he says.` }
         ]
       },
       {
@@ -136,13 +134,11 @@ act3_lethal_elias_sealant: {
   get text() {
     if (!isAlive("elias")) return `The sealant rack is empty. Security is gone.`;
     if (state.flags.alarm_elias === "sealant") return eliasSealedText(); // SUN-TWO-ALARMS-01
-    return `The cartridges fire together. Grey compound crosses the seam, expands, and hardens around the lying dog.
+    return `The cartridges all go off at once. A lot of gray stuff comes through the seam, and swells up, and sets hard, with the door stuck in the middle of it.
 
-Pressure falls for another four seconds, then stops. The rack now reads empty.
+The pressure goes on dropping for another four seconds. Then it stops. The rack's empty.
 
-Elias watches every downstream compartment hold before he releases the board.
-
-"Threat contained. Next breach gets a different answer."`;
+Elias looks at every other door on the deck until he's sure of it. "That's that one," he says. "There isn't any for the next one."`;
   },
   choices: [
     { text: "Log the empty rack. Continue.", next: "act3_lethal_mira_board" }
@@ -196,12 +192,12 @@ It was his own rule. You stand there for all eleven.`;
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
     const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01
-      ? { who: "mira", text: `Mira reads B-four's suit feed down to zero twice before she clears it. "The door held. He checked it three times. It held with him on the wrong side of it."` }
+      ? { who: "mira", text: `Mira has read the small gauge down to nothing twice. "The door held," she says. "He'd checked it three times. It held, and he was on the wrong side of it."` }
       : isAlive("tomas")
-        ? { who: "tomas", text: `Tomas looks at the hatch Elias always ate facing. "He stood there every meal so the rest of us could sit. Somebody tell me who stands there now."` }
+        ? { who: "tomas", text: `Tomas is looking at the hatch that Elias always sat facing. "He watched that at every meal, so that the rest of us could eat," he says. "Who's going to watch it now?"` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
-          : `The security rota prints with a blank where his name was. Nobody fills it.`);
+          : `The next roster has a gap in it where his name was. Nobody writes in it.`);
     return [
       { text: "Mark the station sealed. Continue.", next: "act3_lethal_mira_board", reply: [reply] }
     ];

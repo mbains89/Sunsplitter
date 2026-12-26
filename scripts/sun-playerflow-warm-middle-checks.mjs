@@ -18,7 +18,7 @@ const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ pe
 const out = run(`
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "hub_elias_hour", "book", "radio", "outside_with"];
   const start = (doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
-    Object.assign(state.flags, { hydro: "full", vault_sacrifice: "future", ship_memory: "proper_seal", margin_committed: true, position_certain: true, act1_left: "none", calls_left: "none", telling: "a", lives_draw: "poppies-eaten-half", course_marks: "hive-diner-probe-mirror", matter_two: "none", matter_end: "none", evening_from: 0, evening: 0, evening_at: 0 }, more);
+    Object.assign(state.flags, { hydro: "full", hour: "lena", vault_sacrifice: "future", ship_memory: "proper_seal", margin_committed: true, position_certain: true, act1_left: "none", calls_left: "none", telling: "a", lives_draw: "poppies-eaten-half", course_marks: "hive-diner-probe-mirror", matter_two: "none", matter_end: "none", evening_from: 0, evening: 0, evening_at: 0 }, more);
     delete state.flags.first; delete state.flags.act1_now; delete state.flags.rooms_draw; for (const key of DOORS.slice(0, doors)) state.flags[key] = "done"; };
   const lit = () => act3SpineOffers().filter(c => c.tag === "private").map(c => c.next), late = () => lateSpineOffers().filter(c => c.tag === "private").map(c => c.next);
   const doors = () => act3SpineOffers().filter(c => c.tag !== "private").length;
@@ -84,5 +84,5 @@ assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");
 const spans = parts.flatMap(p => p.spans).sort((a, b) => a - b), middle = spans[Math.floor(spans.length / 2)];
-assert.ok(middle <= 66, `from the corridor to the supper is ${middle} screens in the middle warm run`);
+assert.ok(middle <= 67, `from the corridor to the supper is ${middle} screens in the middle warm run`); // was 66: the hour has three screens in the place of two (SUN-AN-HOUR-AS-01)
 console.log(`PASS sun-playerflow-warm-middle: ${spans.length} warm runs, ${middle} screens from the corridor to the supper (median); evenings two doors apart, one limit, every private hour still reached`);

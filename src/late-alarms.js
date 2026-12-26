@@ -101,7 +101,7 @@ When the big one goes flat, the door opens. The handle hasn't moved at all. He h
 
 function miraLeftOneOutText() {
   const f = state.flags;
-  let t = `${{ kept: `"Ours" includes the next fault.\n\n`, broken: `Eleven percent less often is not never.\n\n` }[state.promises.mira] || ""}Something in the drive loop has started to knock. You can feel it in the deck, and then in your back teeth.
+  let t = `${{ kept: `It's all yours now, and so is the next thing that breaks.\n\n`, broken: `The hull fails eleven percent less often now. That isn't the same as never.\n\n` }[state.promises.mira] || ""}Something in the drive loop has started to knock. You can feel it in the deck, and then in your back teeth.
 
 "It's welded," says Mira. "The switch between the two pumps. They're pushing against each other, and the heat hasn't got anywhere to go. ${{
     loop: "I had a tank for this loop. You gave it to me, and you held my arm. I used it. ",

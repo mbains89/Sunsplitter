@@ -45,11 +45,12 @@ export function sunPlayerflowPausePressedChecks() {
     window.matchMedia = () => ({ matches: false });
     resetRunState();
     showCinematic("intro");
-    toggleCinematicPause();
-    const pause = document.getElementById("cinematic-pause");
-    return { pressed: pause && pause.getAttribute("aria-pressed"), label: pause && pause.textContent };
+    const pause = document.getElementById("cinematic-pause"), said = () => pause.textContent + " " + pause.getAttribute("aria-pressed");
+    // SUN-REVIEW-SCREENS-01: the first slide waits for the player, and says so; one press starts it, and the next one stops it.
+    const waits = said(); toggleCinematicPause(); const runs = said() + " " + (cinematicTimer !== null); toggleCinematicPause();
+    return { waits, runs, pressed: pause && pause.getAttribute("aria-pressed"), label: pause && pause.textContent };
   })()`);
-  if (!result || result.pressed !== "true" || result.label !== "Resume") {
+  if (!result || result.waits !== "Resume true" || result.runs !== "Pause false true" || result.pressed !== "true" || result.label !== "Resume") {
     errors.push("case 2/3 failed: pause toggle " + JSON.stringify(result));
   }
   if (hasSelector && outsideForcedColors(css, SELECTOR) && errors.some(item => item.startsWith("case 3"))) {

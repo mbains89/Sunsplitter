@@ -128,13 +128,13 @@ registerScenes({
 
   boarding_stories: {
     get text() {
-      let t = `Three accounts of the same hours refuse to match.\n\n`;
-      t += `Official briefing language still in the pads: sudden cascade, hours to two days, colonization ark, nine cleared the hatch by logistics and luck.\n\n`;
+      let t = `There are three accounts of the same few hours, and they don't agree.\n\n`;
+      t += `The official one is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning and luck.\n\n`;
       if (isAlive("elias") || state.past_known) {
-        t += `Elias's version: selection was already political before the sky failed. Names struck so other names could clear. "Luck" is what you call a list you did not see.\n\n`;
+        t += `Elias says that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it. He says that it's only luck if nobody showed you the list.\n\n`;
       }
       if (state.flags.cascade_truth) {
-        t += `The maintenance-layer records: atmospheric projections dated before public alerts. The people who wrote the manifests had longer than the people on the pads were told.\n\n`;
+        t += `The maintenance records have the forecasts in them, and they're dated before any warning went out. Whoever wrote the passenger lists had longer than the people on the pads were told.\n\n`;
       }
       if (isAlive("amara")) {
         t += `Amara: "I was on the station's secondary ring with the manifest in my hands. There was still a line, love, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge."\n\n`;
@@ -142,13 +142,13 @@ registerScenes({
       if (isAlive("tomas")) {
         t += `Tomas will not call anyone evil. "I've sat with families," he says. "There'd be three stories of the one night, and nobody lying."\n\n`;
       }
-      t += `No one can give you a single clean official truth. The ship launched incomplete. Why, exactly, depends on who is allowed to finish the sentence.`;
+      t += `The ship left with most of its people missing. Why it did depends on who you ask.`;
       return t;
     },
     choices: [
-      { text: "Hold all accounts without forcing a winner.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
-      { text: "Treat the records as the only adult version.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
-      { text: "Refuse to litigate the dead. The living are the only ledger left.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
+      { text: "Keep all of them. None of them has to win.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
+      { text: "Go by the records. Somebody wrote them down at the time.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
+      { text: "Leave it alone. The dead can't answer, and the living have work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
   },

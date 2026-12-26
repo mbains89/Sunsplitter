@@ -167,6 +167,7 @@ function asideExit() { return state.flags.act1_now === "seal" ? "power_crisis" :
 function drawEventOrder() {
   for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(eventsDrawn(group));
   if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
+  if (state.flags.calls_left) state.flags.calls_drawn = state.flags.calls_left; // SUN-REVIEW-SAVES-01: for "Fly this ship again"
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
@@ -268,6 +269,7 @@ function eventHandoff(id) {
 //   call_now (the one being played). All four are absent in a run that plays the written order.
 //   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
 //   been spent when the player came back to it). Read by act3_spine_next.
+//   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
@@ -388,6 +390,9 @@ function eventHandoff(id) {
 //   window, light, none; argued, owned, asked; line, knock, backs) and close_end (quiet, told; one, spare; held, kept; why,
 //   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
+// SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
+//   (the late crew story whose place it takes), hour_first, hour_did and hour_end ("asked" | "signed"). Read by that file, livesHas and
+//   What Remains.
 // ROADMAP §14A Wave 1 workstream 3 (growth ruling 2026-11-05, crew friction): one flag per pair scene,
 //   written by the Commander's answer, read by the pair's reply scene. No meters.
 //   pair_triage ("chart" | "count" | "open"; Lena and Tomas on Rourke, from act2_spine_next).
@@ -808,15 +813,16 @@ function whatRemainsTermsFact() {
   return parts.join(" ");
 }
 
+// SUN-REVIEW-STORY-01: the board shows what the dead last felt about you, so nothing moves it afterward.
 function addAffinity(who, amount) {
-  if (state.affinity[who] !== undefined) {
+  if (state.affinity[who] !== undefined && !state.dead.includes(who)) {
     const cap = STAT_CAPS.affinity;
     state.affinity[who] = clamp(state.affinity[who] + amount, cap.min, cap.max);
   }
 }
 
 function addTrust(who, amount) {
-  if (state.trust[who] !== undefined) {
+  if (state.trust[who] !== undefined && !state.dead.includes(who)) {
     const cap = STAT_CAPS.trust;
     state.trust[who] = clamp(state.trust[who] + amount, cap.min, cap.max);
   }
@@ -1085,6 +1091,9 @@ function visibleLivingCrewCount() {
 
 // SUN-STORY-BIBLE-01: a run can lose everybody but one, or everybody. The scenes that take a crowd for granted ask
 // here first. lastOneName is empty when nobody is left.
+// A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
+function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
+
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1467,7 +1476,7 @@ function crewEpilogues() {
     p += closeRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
-    p += secretRemainsLine("lena");
+    p += secretRemainsLine("lena"); p += hourRemainsLine("lena");
     p += lastHour("lena", "hers");
     out.push(p);
   }
@@ -1493,7 +1502,7 @@ function crewEpilogues() {
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
     if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was warm anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
-    p += secretRemainsLine("elias");
+    p += secretRemainsLine("elias"); p += hourRemainsLine("elias");
     p += lastHour("elias", "his");
     out.push(p);
   }
@@ -1523,7 +1532,7 @@ function crewEpilogues() {
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
-    p += secretRemainsLine("mira");
+    p += secretRemainsLine("mira"); p += hourRemainsLine("mira");
     p += lastHour("mira", "hers");
     out.push(p);
   }
@@ -1533,8 +1542,9 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    if (dead("tomas")) p = `${gone("tomas")} ${f.trays_dead ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
-    else if (f.trays_dead) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
+    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
+    else if (bare) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
     else p = `Tomas was alive when the run ended. He still tastes the soil bare-handed before planting; nobody comments.`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` The trays died in the rushed catch, and the room held him responsible.`;
     else if (f.trays_dead && f.manifest_lie) p += ` The trays died in the rushed catch; the manifest logged what he ate as breach loss.`;
@@ -1552,7 +1562,7 @@ function crewEpilogues() {
     if (f.pair_triage === "count") p += ` Rourke went into his count by name.`;
     else if (f.pair_seal === "names") p += ` The Deck 4 feedstock went on his slate under names.`;
     else if (f.pair_grudge) p += ` He and Jiro settled the aft-trunk account without an apology.`;
-    p += livesRemainsLine("tomas"); // SUN-CREW-LIVES-01
+    p += livesRemainsLine("tomas"); p += hourRemainsLine("tomas"); // SUN-CREW-LIVES-01
     p += lastHour("tomas", "his");
     out.push(p);
   }
@@ -1577,7 +1587,7 @@ function crewEpilogues() {
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
-    p += secretRemainsLine("amara");
+    p += secretRemainsLine("amara"); p += hourRemainsLine("amara");
     p += lastHour("amara", "hers");
     out.push(p);
   }
@@ -1596,7 +1606,7 @@ function crewEpilogues() {
     if (f.jiro_gap === "marked") p += ` One fix in his log is marked "estimated," in his own hand.`;
     else if (f.jiro_gap === "kept") p += ` He told you about the one fix he never took, and it went no further.`;
     else if (f.jiro_gap === "watch") p += ` You ran the four o'clock fix, badly, so that he could sleep.`;
-    p += livesRemainsLine("jiro"); // SUN-CREW-LIVES-02
+    p += livesRemainsLine("jiro"); p += hourRemainsLine("jiro"); // SUN-CREW-LIVES-02
     p += lastHour("jiro", "his");
     out.push(p);
   }
@@ -1628,7 +1638,7 @@ function crewEpilogues() {
     if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;
     if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` The vault vow was spoken to her and not to the ship.` : ` The vault vow was spoken where the ship could log it: neither of you secures the other a place.`;
     else if (f.sela_vault_vow === "refused") p += ` The vault vow was refused.`;
-    if (f.custody_answer === "shared") p += dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
+    if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She held the second physical key to the vault for as long as there was a vault.` : dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
     if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
     else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
     if (state.romance.sela) p += ` She chose you without an audience.`;
@@ -1636,7 +1646,7 @@ function crewEpilogues() {
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
     p += closeRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
-    p += secretRemainsLine("sela");
+    p += secretRemainsLine("sela"); p += hourRemainsLine("sela");
     p += lastHour("sela", "hers");
     out.push(p);
   }
@@ -1654,7 +1664,7 @@ function crewEpilogues() {
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
-    p += closeRemainsLine("vess");
+    p += closeRemainsLine("vess"); p += hourRemainsLine("vess");
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
@@ -1854,6 +1864,11 @@ function miraDiedByCommanderCall() {
   return attributableDeath("mira") ||
     !!(state.deathCause && state.deathCause.mira === "lost the shared medical line to Lena");
 }
+// SUN-REVIEW-STORY-01: the same, and then the late orders that the endings count (ORDERED_DEATH_CAUSES). What Amara asks about.
+function firstDeathOnYou() {
+  const who = (state.dead || []).find(k => ORDERED_DEATH_CAUSES.includes(state.deathCause && state.deathCause[k]));
+  return firstAttributableDeath() || (who ? { who, name: (crew[who] && crew[who].name) || who, cause: state.deathCause[who] } : null);
+}
 function firstAttributableDeath() {
   for (const k of (state.dead || [])) {
     if (attributableDeath(k)) return { who: k, name: (crew[k] && crew[k].name) || k, cause: state.deathCause[k] };
@@ -1871,7 +1886,7 @@ function eligLena()  { return isAlive("lena"); }
 function eligElias() { return isAlive("elias") && !isAlive("mira"); } // LOCK 4: alive-Mira branch cut
 function eligMira()  { return isAlive("mira") && state.crisisPath === "custody" && state.flags.custody_answer === "severed"; }
 function eligTomas() { return isAlive("tomas") && (leansLiving() || state.crisisPath === "breath"); }
-function eligAmara() { return isAlive("amara") && anyAttributableDeath(); }
+function eligAmara() { return isAlive("amara") && !!firstDeathOnYou(); }
 function eligJiro()  { return isAlive("jiro"); }
 function eligSela()  { return isAlive("sela"); }
 function eligVess()  { return isAlive("vess"); }

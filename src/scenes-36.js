@@ -4,17 +4,17 @@
 registerScenes({
 
   history_elias: {
-    text: `Elias finds you alone near the docking ring — where Rourke took the shrapnel.
+    text: `Elias finds you by yourself near the docking ring. This is where Rourke was hit.
 
-"I have the ground-side file. You know that. You don't know whose names came off the boarding list so yours could clear."
+"You know I've got the ground-side file," he says. "You don't know whose names came off the boarding list so that yours could go on."
 
-He does not open a tablet. He does not need to.
+He hasn't brought it with him. He doesn't need it.
 
-"Two specialists. Hydroponics. They never made the ring, because somebody was holding a berth for a commander. That's the file. I'm still not spending it."`,
+"Two specialists. Hydroponics. They never got to the ring, because somebody was holding a berth for a commander. That's the file. I'm still not spending it."`,
     choices: [
       { text: "Thank him for the silence without pretending it is free.", next: "prom_make_elias", flag: { past: "owned" }, affinity: { elias: 4 }, trust: { elias: 6 }, reply: [{ who: "elias", text: `"Not free," Elias agrees. "Deferred." He looks at the docking ring a moment longer. "That's the most you get from me, Commander. It's more than the two specialists got."` }] },
       { text: "Tell him if he spends it, he had better be ready for what comes after.", next: "prom_make_elias", effects: { cohesion: -3 }, affinity: { elias: -2 }, flag: { past: "threatened" }, reply: [{ who: "elias", text: `"Noted, Commander." Elias does not move. "I don't spend things because I'm threatened. I spend them when they buy something." He goes back to watching the ring.` }] },
-      { text: "Ask him to tell Lena only — medical may need the truth more than security.", next: "prom_make_elias", flag: { past: "lena_only" }, affinity: { lena: 4 }, trust: { lena: 4 }, alive: "lena", reply: [{ who: "elias", text: `Elias takes exactly as long as it takes to agree. "Medical, then. Once, in private, the whole file. After that it's hers to carry too."` }] }
+      { text: "Ask him to tell Lena, and nobody else. She may need it more than security does.", next: "prom_make_elias", flag: { past: "lena_only" }, affinity: { lena: 4 }, trust: { lena: 4 }, alive: "lena", reply: [{ who: "elias", text: `It takes him a moment to agree. "Lena, then," says Elias. "Once, in private, the whole file. After that it's hers to carry too."` }] }
     ],
     onEnter: () => {
       state.past_known = true;
@@ -32,12 +32,12 @@ He does not open a tablet. He does not need to.
   pregnancy_check: {
     get text() {
       if (!isAlive("lena")) {
-        return `There is no medical officer left to translate private risk into protocol. Whatever has happened between people on this ship will have to surface some other way — or not at all.`;
+        return `There's nobody left in medical to ask you about it. If anything has come of what people do in private on this ship, you'll find out some other way, or you won't.`;
       }
       const opening = state.romance.lena
         ? "We crossed that line together. We need to talk about the medical reality."
         : "If you've been with anyone, we need to talk about the medical reality.";
-      return `Lena stops you in the corridor. Her expression is clinical and something else underneath.
+      return `Lena stops you in the corridor. She has her work face on, and there's something else under it.
 
 "${opening} This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats."
 

@@ -22,35 +22,35 @@ act3_lethal_lena_clock: {
 
     // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
     const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
-      ? `The shared line was the first crash. Her chart always listed a second.\n\n` : ``;
-    let t = seam + `The treatment-bay alarm is not a patient call. It is Lena's blood chemistry crossing the red limit she posted ${leftBehind("jiro") ? "for herself" : "after Jiro's prognosis"}.
+      ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``;
+    let t = seam + `An alarm goes off in medbay. It's the one for patients, and there aren't any patients.
 
-She catches herself on the sterile-field frame, looks past the red trace, and reaches for the triage slate.
+Lena has got hold of the edge of the bench. She looks round the room for whoever it is, and she picks up the slate, so as to be ready.
 
-"Who's hurt?"
+"Who's hurt?" she says.
 
-She reads the trace again.
+There's only one trace up on the wall. It has gone over the red line. She drew that line herself, ${leftBehind("jiro") ? "and she wouldn't say what it was for" : "on the day that Jiro did her sum for her"}. She looks at it for about as long as it takes to read a name.
 
-"Me. Put it under my name."`;
+"Oh," says Lena. "It's me. Well, put me down."`;
 
     // SUN-OPENING-01: the first order you gave her comes back on her own chart. Text only.
     if (state.flags.lena_authority === true) {
-      t += `\n\nShe signs the line herself. You gave her that on the first day, without question, and she does not look up to see whether you still mean it.`;
+      t += `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask. She doesn't look up to see whether you still mean it.`;
     } else if (state.flags.lena_authority === false) {
-      t += `\n\nShe fills in the line, turns the slate around and holds out the stylus.\n\n"You wanted your name on every major intervention. If it were anyone else bleeding, I wouldn't wait for it. This one is me. Sign."`;
+      t += `\n\nShe fills in the line. Then she turns the slate round, and holds out the stylus.\n\n"You wanted your name on anything big," she says. "If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign."`;
     }
 
     if (state.flags.lena_regen) {
-      t += `\n\nThe last regenerative bought months. It did not become a second dose. The cold drawer is empty.`;
+      t += `\n\nThere was one dose of the stuff that buys months, and she has had it. The drawer that it was in is still cold.`;
     }
     // SUN-ROMANCE-ARC-01 (L-050): the private debt lands inside the hard decision. Text only.
     if (state.romance.lena) {
-      t += `\n\nShe lowers her voice for two sentences, the way she does when they are for you and not for the board. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. The packs are for a physician the ship still needs, or they're for nobody."`;
+      t += `\n\nShe says the next part quietly. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart," says Lena. "If you spend anything on me, spend it on the doctor. I don't want it as a present."`;
     }
 
-    t += `\n\nA sealed trauma circuit can be built from the remaining sterile packs and light stabilizer ampoules. It will keep her functional; it will not reverse the exposure. The other clean power source is the vault cradle bus. The vault's viability figure will lose ten in the transfer.
+    t += `\n\nThere are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
 
-Without either, Lena can finish the watch. The clock will finish with her.`;
+If you don't do either, Lena can finish the watch. She won't be starting another one.`;
     return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
   },
   get choices() {
@@ -117,13 +117,13 @@ act3_lethal_lena_sterile: {
     if (!isAlive("lena")) return `Medical is empty. The expenditure remains on the board.`;
     if (state.flags.alarm_lena) return lenaTreatedText(); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_sterile(); // SUN-AFTER-THE-RING-01
-    return `The stores board drops by eight as sealed packs come open.
+    return `The number for the stores goes down by eight. There's paper all over the floor.
 
-The circuit takes two attempts to hold pressure. On the third, Lena's blood trace comes back under the red line and stays there.
+The circuit won't hold its pressure, and then it won't again, and then it does. On the wall, Lena's trace comes back under the red line. You both watch it for a while, in case it was only being polite.
 
-She inventories the empty wrappers before she sits down.
+She counts the empty wrappers before she'll sit down.
 
-"Functional," she says. "Not cured. Who's next?"`;
+"I'm not mended," she says. "I'll do. Who's next?"`;
   },
   choices: [
     { text: "Leave the empty shelf visible. Continue.", next: "act3_vault_face" }

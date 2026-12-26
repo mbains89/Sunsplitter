@@ -122,22 +122,22 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         t += `The form is on the desk, with one line of it blank. ${!nearlyAlone() ? `Everybody has found something to do that's near enough to hear you.` : lastOneName() ? `${lastOneName()} has found something to do that's near enough to hear you.` : `There's nobody near enough to hear you.`}\n\n`;
       } else if (state.flags.patch !== "aborted") {
         const mem = state.flags.ship_memory;
-        t += `Before the last orders, the ship collects its debts.\n\n`;
+        t += `You walk the ship once, before the last order.\n\n`;
         // SUN-RECAP-HONESTY-01: from 0.25 every run has met the B-four breach (act3_lethal_elias_order),
         // where the patch or the seam let go and was closed by cartridges, the brace or Elias; say so.
         const breached = !isGameVersionBefore(loadedGameVersion, "0.25");
         if (mem === "jury_rig") {
           t += breached
-            ? `Deck 4's thin patch has already let go once, at B-four. Any hard course change or full burn will ask that section to hold under stress it was never given material for.\n\n`
-            : `Deck 4's thin patch has been humming at the edge of tolerance for days. Any hard course change or full burn will ask it to hold under stress it was never given material for.\n\n`;
+            ? `Deck 4's thin patch has already let go once, at B-four. A hard turn or a long burn would ask it to hold again.\n\n`
+            : `Deck 4's thin patch has been humming for days. A hard turn or a long burn would ask it for more than it has.\n\n`;
         } else if (mem === "open_wound") {
           t += breached
-            ? `Deck 4 has already opened once along the underfunded seam. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A destination burn will find the soft place.\n\n`
-            : `Deck 4 never got its seal. The section is living on pressure luck and remote valves. A destination burn will find the soft place.\n\n`;
+            ? `Deck 4 has already opened once, along the seam that was never finished. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A long burn will find the soft place.\n\n`
+            : `Deck 4 was never sealed. It's holding on remote valves and luck. A long burn will find the soft place.\n\n`;
         } else if (mem === "proper_seal") {
-          t += `Deck 4's proper seal still holds. That feedstock is gone from the galley math — but the bulkhead does not argue when the drive spins up.\n\n`;
+          t += `Deck 4's proper seal still holds. It was made out of what should have been food, and it doesn't make a sound when the drive runs.\n\n`;
         } else {
-          t += `Structural memory is quiet for once. Other debts are louder.\n\n`;
+          t += `Nothing on Deck 4 is complaining, for once.\n\n`;
         }
         // SUN-CANON-FIXES-01 (item 17): offshift_mira's sixty-percent weld pays off as holding. Text only;
         // the dead fallback leaves her name out.
@@ -148,17 +148,16 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         if (state.flags.outside_weld === "nine") t += `Between frame twenty and frame twenty-eight there are nine good plates, and nothing behind them ticks.\n\n`;
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
-        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks remain. ${nearlyAlone() ? `You go by them without thinking about it.` : `People orient by them without being told to.`}\n\n`;
-        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was, there is only gray paint and the ghost of a circle.\n\n`;
+        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks are still up. ${nearlyAlone() ? `You go by them without thinking about it.` : `People go by them without being told to.`}\n\n`;
+        else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was there's gray paint, and in some lights you can still see a circle through it.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         t += roomsFinalLine(); // SUN-REBUILD-SHIP-01
-        if (state.flags.departure_truth === "plural") t += `No single boarding story won. ${nearlyAlone() ? `Nobody argues about it anymore.` : `The crew lives with the friction.`}\n\n`;
-        else if (state.flags.departure_truth === "records") t += `The records version of boarding is the one the officers cite when they need a hard sentence.\n\n`;
-        t += `The last choice is still yours. The ship has already made some of them permanent.\n\n`;
+        if (state.flags.departure_truth === "plural") t += `Nobody ever did settle how everyone got aboard. ${nearlyAlone() ? `Nobody argues about it anymore.` : `People have learned to eat next to somebody who tells it differently.`}\n\n`;
+        else if (state.flags.departure_truth === "records") t += `${nearlyAlone() ? `The records still say who got aboard, and how. Nobody asks them.` : `When people argue about who got aboard, somebody still quotes the records, and the argument stops.`}\n\n`;
       } else {
         // The hinge above already frames the final orders on first arrival; the abort return keeps
         // this opener so its screen does not start cold (Myth read, SUN-DIET-MEMORY-FOLD-01).
-        t += `The remaining decisions are the ones that will define what the Sunsplitter becomes.\n\n`;
+        t += `You're back on the bridge, and there's still an order to give.\n\n`;
       }
       // SUN-FINAL-DESTINATION-READ-01: an uncommitted run still has no destination, but it may have
       // Jiro's posted window (position_certain) or a deferred survey; say which, and name the planet
@@ -172,13 +171,13 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
           : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard turn toward it has already failed once. Deck 4 will not carry it again.\n\n`
           : `You still have no destination. The hard turn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
       } else if (state.flags.planet === "committed") {
-        t += `The course is still locked on the rogue planet. You can hold it, alter it, or abandon it.\n\n`;
+        t += `The course is still locked on the rogue planet. You can hold it, change it, or give it up.\n\n`;
       } else if (postedWindow) {
-        t += `You still have no destination. Jiro's arrival window is on the board: one corridor, one pass, at the rogue planet. A window is not an order. You can give one, or refuse the idea that a destination is required.\n\n`;
+        t += `You still have no destination. Jiro's arrival window is on the board: one corridor, one pass, at the rogue planet. You can order the ship through it, or decide that you don't need a destination.\n\n`;
       } else if (state.flags.planet === "deferred") {
-        t += `You still have no destination. The rogue planet from the first sweep is still on the charts, where you told it to wait. You can set course, or refuse the idea that a destination is required.\n\n`;
+        t += `You still have no destination. The rogue planet from the first sweep is still on the charts, where you told it to wait. You can set course for it, or decide that you don't need a destination.\n\n`;
       } else {
-        t += `You still have no destination. The charts hold one candidate nobody has ordered the ship toward: a rogue planet, starless, ice over rock. You can set course, or refuse the idea that a destination is required.\n\n`;
+        t += `You still have no destination. There's one place on the charts, and nobody has ordered the ship toward it: a rogue planet, starless, ice over rock. You can set course for it, or decide that you don't need a destination.\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
       if (state.flags.patch !== "aborted" && !formRead) {
@@ -187,9 +186,9 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
       if (state.flags.last_tx_spent && !formRead) {
-        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She has the window. You have the record.\n\n`
-          : state.flags.vess_intimate ? `There is no final transmission left to send. The last outward window was Vess's: one directed burst, and then the external lane closed. She had the window. The record is yours now.\n\n`
-          : `There is no final transmission left to send. The last outward window went to a dead ship's beacon, answering a name that had been saying itself to nobody, on schedule.\n\n`;
+        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She has the window. You have the record.\n\n`
+          : state.flags.vess_intimate ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She had the window. The record is yours now.\n\n`
+          : `There is no final transmission left to send. The last window went to a dead ship's beacon, which had been saying its own name to nobody, on schedule.\n\n`;
       }
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
       if (state.flags.patch !== "aborted" && !formRead) t += beforeLastOrderLine();
@@ -215,9 +214,9 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       } else if (order.by === "jiro") {
         opts.push({ text: committed ? "Hold course for the rogue planet. We finish what we started." : "Set course for the rogue planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
       } else if (order.by === "mira") {
-        opts.push({ text: committed ? "Hold course — Mira can keep the drive honest." : "Set course for the rogue planet — Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
+        opts.push({ text: committed ? "Hold course. Mira can keep the drive honest." : "Set course for the rogue planet. Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
       } else {
-        opts.push({ text: committed ? "Hold course anyway. Navigation will be rougher without full crew buy-in." : "Set course for the rogue planet anyway. Navigation will be rougher without full crew buy-in.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
+        opts.push({ text: committed ? "Hold course anyway. You're short of the hands you need, and it will be a rougher ride." : "Set course for the rogue planet anyway. You're short of the hands you need, and it will be a rougher ride.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
       }
       // SUN-NEW-PLAYER-01: a crew that holds together can land on empty stores. Offered only when the stores are all that
       // is in the way, and it pays with what is left of them.
@@ -235,7 +234,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       if (!debt.includes("amara") && !debt.includes("tomas")) {
         opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Push for comfort anyway — even if some of the living will not thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
+        opts.push({ text: "Spend the remaining fuel on comfort anyway. Some of them won't thank you for it.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn the ship around. Take them back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });

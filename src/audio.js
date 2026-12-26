@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
     rooms_plan rooms_on reply_ready both_right order_out`,
-  bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
+  bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
@@ -179,13 +179,13 @@ const SOUND_TOUCHES = [
   ["It ticks, and it cracks, and it begins to drip", "ice"],
   ["recurring metallic knock", "hull"],
   ["The ship still makes the same metallic knock", "hull"],
-  ["the tether singing once as it loads", "catch"],
-  ["a long shudder through the deck", "burn"],
+  ["The tether hums once as it takes the weight", "catch"],
+  ["The whole ship shudders, all the way along", "burn"],
   ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
-  ["makes the whole cylinder complain", "complain"],
+  ["of its own that work. The pressure evens out", "complain"],
   ["a noise like a tin animal losing an argument", "complain"],
-  ["Four adjustments, a pause, four more", "fourfour"],
+  ["four small pushes, a pause, and four more", "fourfour"],
   ["the ring twitches: four, a pause, four more", "fourfour"],
   ["the ring twitches four times, and pauses", "four"],
   ["the ring moves. Four, a pause, four", "fourfour"],
@@ -228,11 +228,11 @@ const SOUND_TOUCHES = [
   ["a groan that goes from one end to the other", "complain"],
   ["The speakers over your head are all talking", "click"],
   ["lets go one bolt at a time", "spoons"],
-  ["separates one fastener at a time", "spoons"],
+  ["comes off one bolt at a time", "spoons"],
   ["politely, one rivet after another", "spoons"],
-  ["Two pumps begin driving against each other", "pumps"],
+  ["they've started to push against each other", "pumps"],
   ["Then it's a beat. Then it's in your teeth", "pumps"],
-  ["The treatment-bay alarm is not a patient call", "monitor"],
+  ["the one for patients, and there aren't any patients", "monitor"],
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
   ["It's ticking, like a car that's just been switched off", "cooling"],
@@ -1833,6 +1833,8 @@ const shipSoundPlayer = (() => {
   // Called on a tap or a key, and whenever something that matters changed.
   function wake(fromGesture) {
     if (broken || !wanted() || hidden()) return;
+    // SUN-REVIEW-SCREENS-01: silence until the player has answered the notice for adults. Scrolling it is a touch, too.
+    if (!ctx && screen === "tone") return;
     if (!ctx) { if (!fromGesture) return; start(); }
     if (!ctx) return;
     if (fromGesture && timer !== null && ctx.state === "running" && level === readSound()) return;
@@ -1896,7 +1898,9 @@ const shipSoundPlayer = (() => {
     available: !!Context,
     wake,
     screenShown(id) {
+      const answered = screen === "tone" && id !== "tone";
       screen = id;
+      if (answered) wake(true); // still inside the tap that answered it, which is what a browser asks for
       if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
     },

@@ -45,7 +45,7 @@ registerScenes({
         else if (seized) t += `"You took food off two people to teach them something. What they've learned is to hide it better."\n\n`;
         else t += `"You said the future was worth it. Come and say it at supper, to the ones it's being charged to."\n\n`;
         if (vented) t += `He does not mention the bulkhead. He does not have to. Everyone still feels the missing air.\n\n`;
-        t += `Elias, if he is present, waits to see whether you treat this as mutiny or information.`;
+        t += `${isAlive("elias") ? `Elias waits` : `Everybody waits`} to see whether you treat this as mutiny or information.`;
       } else if (isAlive("amara") && hasMark("amara", "plants_matter") && state.flags.hydro === "minimal") {
         t += `Amara has taken a recycler branch apart, without asking, to keep one tray alive. She is sitting beside it with the wrench in her lap, in case anybody would like to discuss it.\n\n`;
         t += `"You told me living things matter. Then you starved them. I chose the tray. Write me up or live with it."\n\n`;
@@ -140,24 +140,24 @@ registerScenes({
       if (told) return told;
       const hat = state.flags.vault_sacrifice;
       if (hat === "living") {
-        return `The habitation ring holds. Vault viability will not recover the points this divert spent. The board still shows the package. The air does not.`;
+        return `The lights in the ring stay on. The number on the vault board has gone down, and it won't be going up again.`;
       }
       if (hat === "future") {
-        return `The restart package holds. Habitation takes the dark. The cylinders keep their count. The corridors will not forget which grid won.`;
+        return `The number on the vault board holds. In the ring the lights go out, one corridor after another, and they won't all be coming back.`;
       }
       if (hat === "split") {
-        return `Neither grid took a full divert. Both degrade from here. The vault face shows two wounded numbers and no third option.`;
+        return `Neither of them gets enough. There are two numbers on the vault board, and they're both going down.`;
       }
       const pri = state.flags.vault_priority || "both";
-      let t = `A power fault hits the vault and habitation ring at the same time.\n\n${isAlive("mira") ? `Mira can stabilize only one grid fully.` : ""} The other will take irreversible damage. The embryo count will not recover from a living choice; the living will not recover from a full vault divert.\n\n`;
+      let t = `A power fault hits the vault and habitation ring at the same time.\n\n${isAlive("mira") ? `Mira can only hold one of them.` : ""} The other one will be damaged, and it can't be mended. If you save the ring, some of the embryos are gone for good. If you save the vault, the ring will be cold and dark for as long as you live in it.\n\n`;
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
-      if (state.flags.embryo_ceiling === "lowered") t += `The vault comes into this fault already bleeding: the lower ceiling you accepted is still on the board, and anything the vault loses now comes off it.\n\n`;
+      if (state.flags.embryo_ceiling === "lowered") t += `The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.\n\n`;
       if (pri === "future") {
-        t += `You already said the future is what matters. ${isAlive("elias") ? `Elias watches to see if you meant it.` : ""}\n\n`;
+        t += `You've already said that the vault comes first. ${isAlive("elias") ? `Elias is watching to see if you meant it.` : ""}\n\n`;
       } else if (pri === "living") {
-        t += `You already said the living come first. The vault panel is still cycling viability percentages in the corner of your vision.\n\n`;
+        t += `You've already said that the living come first. The vault panel is next to you, and it's still counting the others.\n\n`;
       } else {
-        t += `You tried to protect both. The ship is no longer offering that luxury.\n\n`;
+        t += `You've tried to keep both of them going. You can't do that anymore.\n\n`;
       }
       if (isAlive("elias")) t += `Elias: "${state.flags.elias_power === "high" ? "I have kept this ship quiet so that there would be something left to deliver. " : ""}If the vault dies, every death so far bought nothing. Feed the future."\n\n`;
       if (isAlive("jiro")) t += `Jiro: "The trajectory was always for the package. We were the escort."\n\n`;

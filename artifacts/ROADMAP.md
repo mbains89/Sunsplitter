@@ -868,6 +868,16 @@ Manraj chose this from five ideas for the romances: flirting, near misses and a 
 - It starts no romance and shuts no door. The private hours open as they did, and none of their words changed.
 - It's one of the run's early crew stories, so runs don't get longer by more than a screen. A first run always has it, and later runs a little over half the time, never twice running.
 
+### An hour as somebody else, 2026-12-26 (L-081)
+
+Manraj chose this from four ideas for the next big thing: once a run, you play one of the crew for an hour and see what they think of you.
+
+- **The Commander falls asleep, and somebody else has the chair** (SUN-AN-HOUR-AS-01, `src/scenes-127.js`). It's any one of the eight who is alive and aboard, and never the same one two runs in a row. It comes once in a run, before the late crisis, when Vess has been aboard for a while or has been left.
+- **What they think of you** goes by the order at the vault, by a promise broken, by a romance and by how you stand with them.
+- **Something small happens,** and they settle it in their own way. The Commander wakes up to one line in the log, and may ask about it or not. Only the player knows the rest. What Remains says what they did.
+- **In the place of one late crew story,** so runs stay as long as they were. Nobody can die in it, and no meter is added.
+- The Commander stays faceless, and is only ever "they". Nothing in the hour says who the Commander was.
+
 ### The first winter, 2026-12-25 (L-074)
 
 Manraj chose "The first winter after Landfall" from three ideas for the next big thing.
