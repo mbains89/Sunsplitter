@@ -1310,7 +1310,7 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
           : f.planet === "deferred" ? `She isn't pointed at anything. The planet from the first sweep is still on the chart. You told it to wait, and it's good at that. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`
             : `She isn't pointed at anything. There's one thing on the chart that she could be pointed at, and nobody has ever given the order: a planet that hasn't got a star, ice over rock. You could set a course for it. You could also say that a ship doesn't have to be going anywhere.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent) parts.push(!f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
+    if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them. Somebody out there might be reading them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
     if (!again) parts.push(beforeLastOrderLine().trim());
     parts.push(`So what do you write?`);

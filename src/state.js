@@ -356,6 +356,8 @@ function eventHandoff(id) {
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
 //   minutes left; ten_end ("cut" | "kept"), what became of the voice. Read by What Remains.
 // SUN-REVIEW-GPT-STORY-01, src/scenes-11.js: tomas_missed (who had died aboard before Tomas came, joined with _). Read by diedAtTomasTable.
+// SUN-VESS-LOGS-ONLY-01, src/scenes-18.js: vess_logs ("sent"), the last window went to Vess's logs and the evening ended there. Read by
+//   vess_item_two, final_choice in its three tellings, and What Remains.
 // L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"; "turned" when you went back for him), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
@@ -1663,6 +1665,7 @@ function crewEpilogues() {
     else p = `Vess kept the Dawnbreak registry exact, in order of loss, to the end of the run.`;
     if (f.busDowngraded) p += ` The environmental bus ran degraded to keep her relay core online.`;
     if (f.vess_intimate && f.last_tx_spent) p += ` The last outward window was hers: one directed burst, and then the external lane closed.`;
+    else if (f.vess_logs) p += ` The last outward window carried her logs: all six years, and every name.`;
     else if (f.last_tx_spent) p += ` The last outward window went to the orphan beacon she had held for review.`;
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;

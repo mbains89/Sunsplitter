@@ -24,6 +24,11 @@ Nobody that far away would ever hear from this ship again.`;
     },
     choices: [
       { text: "Let her send them. All six years.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
+      // SUN-VESS-LOGS-ONLY-01: the window without the private hour. The other two orders are as they were.
+      { text: "Let her send them, and then say good night.", next: "act3_spine_next", effects: { cohesion: 1 }, flag: { last_tx_spent: true, vess_logs: "sent" }, affinity: { vess: 3 }, trust: { vess: 2 },
+        remember: "Vess sent all six years of her logs through the last long-range window.",
+        reply: [`Vess sends them while you stand there. Every name goes first, in the order that she lost them, and then all six years. It takes four minutes. The dish holds until the last page, and after that it's only a dish.`,
+          { who: "vess", text: `"Sent," says Vess. She watches the light until it goes out. "There's a copy for you. It's long. It isn't due back." She walks you as far as the hatch. "Good night, Commander," she says, and then, half a beat late, "I haven't had anybody to say that to."` }] },
       { text: "Keep it for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 },
         reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting," she says. "They've got very good at it." She stays, though. She'd only asked for that because she didn't know what else to ask for.` }] }
     ]

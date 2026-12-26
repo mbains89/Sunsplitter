@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-REVIEW-GPT-STORY-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-VESS-LOGS-ONLY-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -341,6 +341,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 841 | SUN-REVIEW-GPT-SAVES-01 | Seven faults in saving and in what the ship remembers, from a second outside review (of `e9da43d`), checked against today's build. A slot that can't be read for a moment isn't written over. "Saved", "The ship has forgotten", "It's in the log" and "Continue to load" are only said when they're true. A save or a finished run from another tab stays. An old ending opened again isn't counted as another run, and the memory board doesn't call the last run "this run" under it. Check: `scripts/sun-playerflow-review-gpt-saves-checks.mjs`. |
 | 842 | SUN-REVIEW-GPT-SCREENS-01 | ChatGPT's review, the screens: after a first run, Begin run and Cancel could not be reached on a phone held sideways or on a small laptop; where one answer is right the price tag gave it away; the first card stayed up over the next screen; Rourke's page said that he had died before he had; the crew sheet ignored the text size; the gallery lost its place when the phone was turned; marks in reach of the tender were written off; two knocks sounded as three; the promise says what breaking it costs |
 | 843 | SUN-REVIEW-GPT-STORY-01 | ChatGPT's review, the story, checked against today's game: about twenty lines that counted people who weren't there or remembered what didn't happen (Tomas eating with somebody who died before he came, a vault cut loose and still visited, Jiro's ship still flying after it has landed, two people trapped and three remembered); why the ship can't land when the restart package was burned; the suit is offered when the drawings cost too much; Still Burning has a bridge picture with no painted hull figure |
+| 844 | SUN-VESS-LOGS-ONLY-01 | Vess can have the last long-range window without the private hour: a third order in vess_transmission, "Let her send them, and then say good night." The private hour, its words and the order that leads to it are as they were. Item two, the last order in its three tellings and What Remains say that the window went to her logs. |
 | this PR | SUN-BEING-A-COUPLE-01 | L-050, extended (story calls 293 to 296). A partner has an ordinary morning and a real quarrel with the Commander before the late crisis, about something small at home that leans on something this run did, and the two of them make it up afterward, or do not. It shares the place of the late crew story that the hour may have; a run with a partner is about two screens longer. Her last moment and What Remains know how it ended |
 
 ## Open
