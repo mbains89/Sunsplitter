@@ -1,6 +1,22 @@
 // Sunsplitter — scenes-26.js
 // 0.28.1c size hygiene. Pure mechanical. late: reckon public + suppress + memory + truth
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-REVIEW-GPT-STORY-01: the one more answer, in the words of whoever gives it. Whoever is first here and living.
+const RECKON_WANTS = {
+  amara: `You ask Amara last. She's rubbing at a mark on the table with her sleeve. "A morning off," says Amara. You write it down. "Put which morning, love. I've had a great many of those on paper." You put down tomorrow. She leans across, to see that you've done it.`,
+  jiro: `You ask Jiro last. "I'd like to be late for something," says Jiro. He looks rather shocked. "Only once. And not by much."`,
+  mira: `You ask Mira last. "A door that shuts by itself," says Mira. "I've mended eleven of them. I'd like one that I haven't." She watches you write it down. "It needn't be a big door."`,
+  tomas: `You ask Tomas last. "An egg," says Tomas. He hasn't had to think about it. "Boiled. I'd sit down to it." He watches you write. "You might put 'salt,'" he says.`,
+  vess: `You ask Vess last. "I'd like somebody to borrow something of mine, and forget to give it back," says Vess. She waits while you write. "You can't ask them to. It's got to be an accident."`,
+  elias: `You ask Elias last. He says that he's all right. You wait. "A chair with its back to the wall," says Elias, "and somebody else on the hatch. An hour would do."`,
+  lena: `You ask Lena last. "I'd like somebody to come and see me with nothing the matter with them," says Lena. She thinks about it. "They could stay for ten minutes."`,
+  sela: `You ask Sela last. "I would like to be wrong about a color," says Sela. "I mix them from memory. I would like to hold one up beside the real thing, and be wrong, and see by how much."`
+};
+function reckonOneMore() {
+  const who = Object.keys(RECKON_WANTS).find(isAlive);
+  return [who ? { who, text: RECKON_WANTS[who] } : `You ask one more, and you write it down as carefully as an order.`];
+}
+
 registerScenes({
 
   reckon_public: {
@@ -124,7 +140,7 @@ registerScenes({
       { text: "Write down what you still want, too.", next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`It's small and specific, and it has nothing to do with the planet. You write it down as carefully as an order.`] }
     ] : [
       { text: "You have heard enough. Close it there.", flag: { said_room: "enough" }, next: "sun_payoff", reply: [`You close it there. Not everyone was finished. You watch them fold the rest away for later, and you let them.`] },
-      { text: "Ask one more person what they still want.", flag: { said_room: "asked" }, next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, reply: [`You ask one more. The answer is small and specific and has nothing to do with the planet, and you write it down as carefully as an order.`] }
+      { text: "Ask one more person what they still want.", flag: { said_room: "asked" }, next: "sun_payoff", effects: { cohesion: 2, supplies: -1 }, get reply() { return reckonOneMore(); } }
     ]; }
   },
 });

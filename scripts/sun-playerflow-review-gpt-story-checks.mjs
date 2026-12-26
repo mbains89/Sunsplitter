@@ -55,6 +55,10 @@ const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)
   // What is offered.
   const rooms = roomFixed; roomFixed = () => true; const on = roomsOn; roomsOn = () => true;
   start(all, {}, { integrity: 10, supplies: 6 }); say(roomsWay("elias") === "suits", "the suit that can be paid for isn't offered"); start(all); say(roomsWay("elias") === "archive", "the drawings come first"); start(all, {}, { integrity: 10, supplies: 1 }); say(roomsWay("elias") === "archive", "neither can be paid for");
+  for (const who of all) { start([who, all.find(k => k !== who)]); const said = reply(order("reckon_truth", "Ask one more person")); say(all.some(k => isAlive(k) && said.includes("You ask " + crewFirstName(k) + " last")), "nobody says what they want: " + said); }
+  start(all, { final: "turn", turn_why: "look", turn_last: "dark" }); say(buildWayBackText().startsWith("The lights go out all along the ship") && !/lights go out/.test(wayBackClosing(null)), "the last order waits for the recap");
+  start(all); showScreen("game"); showScene("hive_wall"); const cut = order("hive_wall", "Knock on the glass"); makeChoice(cut); const list = () => { openMenuSheet(); showBacklogView(true); const t = document.getElementById("backlog-list").innerHTML; closeMenuSheet(); return t; };
+  say(!list().includes("You knock first"), "the answer is on the page and in the backlog"); showScene(state.scene, { resume: true }); say(list().includes("You knock first"), "the answer is lost by a reload");
   roomFixed = rooms; roomsOn = on;
   return wrong;
 })())`));

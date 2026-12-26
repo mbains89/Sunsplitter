@@ -435,7 +435,8 @@ function buildLandfallRouteText(shape, planet) {
 // anywhere else; endingClosing keeps the last twenty minutes for the person beside you.
 function buildWayBackText() {
   const f = state.flags, sent = f.turn_stop === "vault";
-  let text = `You turned the ship around.\n\n`;
+  const order = wayBackOrder();
+  let text = `${order ? `${order}\n\nThat still leaves some of the twenty minutes.\n\n` : ""}You turned the ship around.\n\n`;
   text += f.turn_why === "look" ? `You told them that somebody ought to go and look. People have been saying it to each other ever since, over the washing-up, in your voice.\n\n`
     : f.turn_why === "home" ? `You told them that you wanted to go home, and that you didn't have a better reason. In all this time nobody has come up with one.\n\n`
     : `You told them that you didn't know what was there. You've been asked again since, most days. You have never once guessed.\n\n`;
@@ -952,18 +953,21 @@ const CLOSING_BACK = {
   sela: `Sela has let the lamp go out. "We will not need it for this," she says. Her hand finds yours without her looking down. "In either case."`,
   vess: `Vess has her nose almost on the glass. "It's enormous," she says. "Nobody said. All those logs, and nobody ever said." She reaches back for you without turning round, and gets you by the collar.`
 };
-function wayBackClosing(near) {
+// SUN-REVIEW-GPT-STORY-01: the last order is carried out first thing in the ending, and not after everything it remembers.
+function wayBackOrder() {
   const f = state.flags, dead = [...new Set(state.dead)].map(crewFirstName);
-  const order = {
+  return {
     call: `You say who you are on the old channel: the name of the ship, and then all of your names, one at a time. You say that you're sorry it took so long. Then you leave the channel open, and it hisses.`,
     names: `${dead.length > 1 ? `You say the names. ${dead.join(". ")}. It doesn't take long, and nobody moves until you've finished.` : `You say one name. ${dead[0]}. Nobody moves until you've finished.`}`,
     dark: `The lights go out all along the ship, one deck after another, and then the consoles, and then somebody puts a hand over the last green lamp. It's as dark in here as it is out there.`,
     quiet: `You move over. People come up to the glass, and then more of them, until everyone who is left of you is standing in a space made for three.`
-  }[f.turn_last] || `Everyone who is left of you comes up to the glass.`;
+  }[f.turn_last] || "";
+}
+function wayBackClosing(near) {
   const beside = !near ? `There is a little room on either side of you. You notice it, and so do they.`
     : near.away ? `${crewFirstName(near.who)} is at the other end of the glass. You look at each other once, for about a second, and it's nearly all right.`
     : CLOSING_BACK[near.who];
-  return `${order}\n\n${beside}\n\nThe bright edge gets thinner and thinner, and then it's gone. The dark comes up over the bottom of the window with all the stars going out behind it. It's very big. You had forgotten that.\n\n"There," somebody says.\n\nYou look.`;
+  return `${wayBackOrder() ? "" : `Everyone who is left of you comes up to the glass.\n\n`}${beside}\n\nThe bright edge gets thinner and thinner, and then it's gone. The dark comes up over the bottom of the window with all the stars going out behind it. It's very big. You had forgotten that.\n\n"There," somebody says.\n\nYou look.`;
 }
 const CLOSING_AMARA_SEED = {
   partner: `Amara has put a pot beside your bunk with nothing showing in it yet, and a card in the soil. "It needs water and company," she says. "I'm not saying which of you I mean."`,
