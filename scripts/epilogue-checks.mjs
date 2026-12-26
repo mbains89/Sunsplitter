@@ -33,7 +33,7 @@ export function epilogueChecks(runtime) {
     display("debt_notice");
     expect(html().includes("says Lena") && html().includes("says Amara"), "early recap lost");
     expect(!html().includes(group) && !html().includes("Vess"), "future encounter invented");
-    click("Take the temperature change");
+    click("It's a bit colder");
     expect(state.scene === "act2_tether_sighting", "early onward route changed");
     // Admit the recovered-Tomas/Jiro context; exercise Vess's actual boarding.
     state.recovered.tomas = state.recovered.jiro = true;
@@ -63,7 +63,7 @@ export function epilogueChecks(runtime) {
     expect(!scenes.intimacy_window.choices.some(c => c.next === "romance_amara_tomas"), "used group restored in private window");
     expect(!scenes.act3_spine_next.choices.some(c => c.next === "romance_amara_tomas"), "used group restored on spine");
     expect(!scenes.vess_offer.choices.some(c => c.next === "vess_transmission"), "used Vess offer restored");
-    click("Take the temperature change");
+    click("It's a bit colder");
     expect(state.scene === "act3_spine_next", "later onward Continue failed");
     const after = JSON.parse(before); after.scene = "act3_spine_next";
     expect(snapshot() === JSON.stringify(after), "free onward choice replayed encounter state");
@@ -125,8 +125,8 @@ export function epilogueChecks(runtime) {
         const before = snapshot(), text = html(), saved = snapshotState();
         const next = recovered === 2 ? "act3_spine_next" : recovered === 1 ? "act3_reckoning_pattern" : "act2_tether_sighting";
         const expectedChoices = [
-          { text: "Take the temperature change as data. Move on.", next },
-          { text: "Spend one public hour fixing something with your own hands.", next, effects: { cohesion: 3, integrity: 1 } }
+          { text: "It's a bit colder. Leave it at that.", next },
+          { text: "Spend an hour mending something, where everybody can see you.", next, effects: { cohesion: 3, integrity: 1 } }
         ];
         // exits and effects are pinned; the reply line (L-057) is prose, and flag holds only what was said (SUN-SMALL-ANSWERS-01)
         expect(JSON.stringify(scenes.debt_notice.choices.map(({ reply, flag, ...choice }) => choice)) === JSON.stringify(expectedChoices)

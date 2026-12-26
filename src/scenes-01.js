@@ -3,58 +3,57 @@
 // Strict scene shape only: text | choices | onEnter | image
 // time_pass, the first telling: the days, and what your orders have made of them. The second is in src/second-telling.js.
 function daysPassText() {
-  let base = `Days pass. Or what pass for days on a ship with no sun.${{
-    together: ` People have started eating at the same hour, though nobody told them to.`,
-    hard: ` Shifts start on the mark. Nobody sits on at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
-    watch: ` Conversations stop a little before you arrive and start again a little after.`
-  }[state.flags.leadership] || ``}\n\nThe hull produces a recurring metallic knock that people initially mistake for another person moving in the dark sections.`;
+  let base = `The days go by. There isn't any sun, so you have to take the clock's word for it.${{
+    together: ` People have started to turn up for meals at the same time. Nobody told them to.`,
+    hard: ` Every shift starts on the minute. Nobody stays at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
+    watch: ` People stop talking a little before you come in, and start again a little after you've gone.`
+  }[state.flags.leadership] || ``}\n\nSomething in the dark part of the ship goes knock, now and then. It's the metal, getting cold. Everybody has been to see who it was, once.`;
 
   if (state.flags.priority === "repairs") {
-    if (isAlive("mira")) base += `\n\nMira's early work on the seals pays off in small ways.`;
-    else base += `\n\nMira's early seal work pays off in small ways. Engineering stays occupied even without her.`;
+    base += `\n\nThe seals that Mira did first are still holding. You notice it mostly because nothing happens.`;
   } else if (state.flags.priority === "ration") {
-    base += `\n\nThe rationing is working.`;
+    base += `\n\nThe rations are holding out.`;
     if (isAlive("sela")) base += ` Sela has stopped asking for more paste.`;
-    if (isAlive("amara")) base += ` Amara has started weighing every tray twice.`;
+    if (isAlive("amara")) base += ` Amara weighs every tray twice.`;
   } else if (state.flags.priority === "planet") {
-    if (isAlive("jiro") && isAlive("sela")) base += `\n\nJiro spends hours with the planetary data. He has begun teaching Sela the orbital mechanics of a world without a star. She listens as if the numbers might become a sky.`;
-    else if (isAlive("jiro")) base += `\n\nJiro spends hours with the planetary data. The orbital mechanics of a world without a star fill the quiet cycles.`;
-    else base += `\n\nThe planetary data keeps updating. Someone still reads the orbital mechanics of a world without a star.`;
+    if (isAlive("jiro") && isAlive("sela")) base += `\n\nJiro has the planet's numbers out at every meal. He has started to teach Sela how you go round something that hasn't got a sun. She listens as if it might turn into a sky.`;
+    else if (isAlive("jiro")) base += `\n\nJiro has the planet's numbers out at every meal. Nobody has asked him to put them away.`;
+    else base += `\n\nThe planet's numbers keep coming in. Somebody reads them every day, and there's nobody aboard who can check them.`;
   }
 
   if (state.flags.hydro === "full") {
-    base += `\n\nThe hydroponics trays have begun to green again. People stop by the bay just to look at something living.`;
-    if (isAlive("amara")) base += ` Amara sleeps less and talks more.`;
+    base += `\n\nThe trays in hydroponics are coming up green again. People stop at the bay on their way to somewhere else, and stand there.`;
+    if (isAlive("amara")) base += ` Amara isn't sleeping much. She's talking a lot.`;
   } else if (state.flags.hydro === "minimal") {
-    base += `\n\nThe remaining plants are barely surviving. The bay smells of damp failure.`;
-    if (isAlive("amara")) base += ` Amara works in silence.`;
+    base += `\n\nThere isn't much left alive in hydroponics, and what there is doesn't look well. The bay smells of wet cardboard.`;
+    if (isAlive("amara")) base += ` Amara works without singing.`;
   }
 
   if (state.flags.power === "cut") {
-    base += `\n\nLarge sections of the ship remain dark. People stay closer together in the lit areas.`;
+    base += `\n\nHalf the ship's still dark. People keep to the half with the lights on, and sit closer together than they need to.`;
   } else if (state.flags.power === "burn") {
-    if (isAlive("mira")) base += `\n\nSystems remain online, but Mira has already written off any realistic chance of restoring full drive power without a miracle.`;
-    else base += `\n\nSystems remain online, but any realistic chance of restoring full drive power has already been written off.`;
+    if (isAlive("mira")) base += `\n\nEverything's still running. Mira has told you what that cost. She doesn't expect to get the main drive back to full power now, and she has taken it off her list.`;
+    else base += `\n\nEverything's still running. Nobody expects to get the main drive back to full power now. It has been taken off the list.`;
   }
 
   if (state.flags.planet === "committed") {
-    base += `\n\nThe course remains locked on the rogue planet. Fourteen months. No one speaks of turning back, but no one speaks of arrival either.`;
+    base += `\n\nYou're still on course for the planet with no sun. It's fourteen months. Nobody talks about turning back, and nobody talks about getting there.`;
   } else {
-    base += `\n\nYou still have no destination. Purpose is a resource you have not yet spent.`;
+    base += `\n\nYou still haven't said where the ship's going. Nobody has brought it up. They leave a little gap in the conversation, where it would go.`;
   }
 
   // v0.08 delayed personal echoes
   if (hasMark("sela", "spoken") && isAlive("sela")) {
-    base += `\n\nSela has fixed a second yellow circle beside the first — same diameter, cleaner line. No one has taken either down.`;
+    base += `\n\nSela has painted another yellow circle next to the first one. It's the same size, and the edge is better. Nobody has taken either of them down.`;
   }
   if (hasMark("mira", "drive_first") && isAlive("mira")) {
-    base += `\n\nMira has begun leaving short technical notes for you on the engineering hatch. They are not requests. They are facts she wants on the record.`;
+    base += `\n\nMira has started to leave you notes on the engineering hatch. They don't ask for anything. They say things like PUMP 2 IS LOUDER THAN PUMP 1, and the time.`;
   }
   if (hasMark("amara", "plants_matter") && isAlive("amara")) {
-    base += `\n\nAmara left a second leaf on the common-area table. It is already browning. No one has thrown it away.`;
+    base += `\n\nAmara has left another leaf on the table in the common area. It's going brown already. Nobody likes to throw it away.`;
   }
   if (state.deathCause.rourke) {
-    base += `\n\nSomeone has moved Rourke's body bag to a colder section.`;
+    base += `\n\nSomebody has moved Rourke to a colder part of the ship.`;
   }
   return base;
 }
@@ -70,19 +69,19 @@ registerScenes({
       // SUN-DIET-TRIMS-01: the remembered-choice lines below open their own paragraph; the alarm closes the scene.
       base += `\n\n`;
       if (isAlive("mira") && state.flags.power === "risk") {
-        base += ` Mira's risky grid still holds. Competence without applause.`;
+        base += ` The grid that Mira wasn't sure about is still holding. She hasn't said anything. She has stopped sleeping next to it.`;
       }
       if (storesPassedText()) base += `\n\n${storesPassedText()}\n\n`; // SUN-WEAK-SCENES-01
       else if (state.flags.stores === "seize") {
-        if (isAlive("elias")) base += ` The seized private stores sit in a locked cabinet Elias checks twice a cycle.`;
-        else base += ` The seized private stores sit in a locked cabinet someone still checks twice a cycle.`;
+        if (isAlive("elias")) base += ` What was taken out of people's lockers is in a cabinet, with a lock on it. Elias checks the lock twice a day.`;
+        else base += ` What was taken out of people's lockers is in a cabinet, with a lock on it. Somebody still checks the lock twice a day.`;
       } else if (state.flags.stores === "ignore") {
-        base += ` Somewhere, small private stores remain. The ship has not forgotten the exception.`;
+        base += ` Somewhere aboard there are still a few private lockers with food in them. Everybody knows whose.`;
       }
       if (state.flags.ship_memory === "open_wound") {
-        base += ` Deck 4's soft seal still appears on every status walk-through. Someone always notices.`;
+        base += ` Deck 4's soft seal is on the list every morning, and somebody always reads it out.`;
       } else if (state.flags.ship_memory === "jury_rig") {
-        base += ` The jury-rigged Deck 4 seal holds for now. Mira's notes call it provisional.`;
+        base += ` The seal on Deck 4 is holding. Mira has labeled it TEMPORARY, and underlined it.`;
       }
 
       base += earlyEventsText(); // SUN-EARLY-EVENTS-01
@@ -110,30 +109,30 @@ registerScenes({
       if (isAlive("jiro")) trapped.push("Jiro Okada");
       if (isAlive("sela")) trapped.push("Sela");
       const countWord = ["No", "One", "Two", "Three"][trapped.length];
-      let t = `The alarm is not loud. It does not need to be.\n\nLife support on the lower habitation ring is failing. CO₂ climbing.${{
-        loop: ` The secondary loop is holding. It is the only thing down there that is.`,
-        medical: ` The secondary loop tripped first. The coolant that would have held it is in Lena's sterile field.`,
-        split: ` The secondary loop tripped first, on half a tank.`
-      }[state.flags.coolant] || ``} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} trapped behind a warped bulkhead: ${trapped.join(", ")}.\n\n${isAlive("mira") ? "Mira is already at the panel." : ""}`;
+      let t = `It isn't a loud alarm. Everybody's on their feet before you've heard it properly.\n\nLife support has gone on the lower habitation ring, and the CO₂ is climbing.${{
+        loop: ` The loop that got the coolant is holding. Nothing else down there is.`,
+        medical: ` The secondary loop went first. The coolant that it needed is in Lena's sterile field.`,
+        split: ` The secondary loop went first. It was running on half a tank.`
+      }[state.flags.coolant] || ``} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped.join("")}.\n\n${isAlive("mira") ? "Mira has got to the panel first." : ""}`;
 
       if (isAlive("mira") && state.flags.priority === "repairs") {
-        t += `\n\n"The seals we reinforced earlier are buying us minutes. I can try to cut them out. The risk of cascade is lower than it would have been."`;
+        t += `\n\n"We did those seals early," she says, "and that gives us a few minutes. I can try to cut them out. It isn't as likely to run as it would have been."`;
       } else if (isAlive("mira")) {
-        t += `\n\n"I can vent the section, and everyone outside it lives. Or I can try to cut them out. A cut can run. If it runs, we lose more than ${countWord.toLowerCase()}."`;
+        t += `\n\n"I can vent the section, and nobody out here gets hurt," she says. "Or I can try to cut them out. A cut can run. If it runs, we lose more than ${countWord.toLowerCase()}."`;
       }
 
       if (state.flags.priority === "ration") {
-        t += `\n\nThe trapped have been on short rations for two days. They have less in them than they should, and they will not last as long.`;
+        t += `\n\nThey've been on short rations for two days, in there as well. They haven't got as much to last on.`;
       }
 
       if (isAlive("elias")) t += state.flags.elias_power === "high"
-        ? `\n\nElias: "Vent it. Now. I can have the section sealed before you finish the sentence."\n\n`
+        ? `\n\n"Vent it," says Elias. He has moved everybody back from the door already. "It takes me nine seconds."\n\n`
         : state.flags.elias_power === "limited"
-          ? `\n\nElias, with his hands well clear of the panel: "Vent it. Now. I'm waiting on your order."\n\n`
-          : `\n\nElias: "Vent it. Now."\n\n`;
+          ? `\n\n"Vent it," says Elias. He's standing well away from the panel. "I'm waiting on your order."\n\n`
+          : `\n\n"Vent it," says Elias. "Quickly."\n\n`;
       if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
-        ? `Lena: "Sela is in there. Do you need that in writing?"\n\n`
-        : `Lena: "Sela is in there."\n\n`;
+        ? `"Sela's in there," says Lena. "Do you need that in writing?"\n\n`
+        : `"Sela's in there," says Lena.\n\n`;
       // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.
@@ -143,8 +142,8 @@ registerScenes({
       if (isAlive("sela") && state.promises.sela === "made") {
         t += `Sela, on the intercom, each word complete: "Commander. The fear on your side of the bulkhead has found its nearest shape. Your sentence is still with the seeds."\n\n`;
       }
-      if (isAlive("tomas")) t += `Tomas looks only at you.\n\n`;
-      t += `You have less than four minutes.`;
+      if (isAlive("tomas")) t += `Tomas looks at you, and at nobody else.\n\n`;
+      t += `You've got less than four minutes.`;
       return t;
     },
     get choices() { return [

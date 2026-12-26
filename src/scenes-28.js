@@ -72,8 +72,8 @@ ${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" 
 
 You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [
-      { text: "Hold course anyway. Pay the structural cost.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
-      { text: "Stop the turn. Choose a softer final path.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
+      { text: "Hold the turn. The hull pays for it.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
+      { text: "Stop the turn. Find some other way to finish.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
   },

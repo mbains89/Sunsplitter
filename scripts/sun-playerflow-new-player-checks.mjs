@@ -29,7 +29,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (f.pilot === "nobody") { kill("jiro", "a check"); kill("mira", "a check"); }
     for (const k of ["survivors", "embryos", "integrity", "cohesion", "supplies"]) state[k] = f[k];
   };
-  const land = (f, text) => { start(f); go("final_choice"); if (!click(text)) return null; if (state.scene === "patch_fails") click("Hold course anyway."); return state.scene === "landfall_window"; };
+  const land = (f, text) => { start(f); go("final_choice"); if (!click(text)) return null; if (state.scene === "patch_fails") click("Hold the turn."); return state.scene === "landfall_window"; };
   let v = 7; const pick = list => { v = (v * 48271) % 2147483647; return list[v % list.length]; };
   for (let i = 0; i < 1500; i++) {
     const f = {}; for (const [k, list] of fits) f[k] = pick(i % 2 ? list.slice(0, Math.max(1, list.length - 1)) : list);

@@ -91,7 +91,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
     },
     get choices() {
       if (!isAlive("vess") || state.romance.vess || hasMark("vess", "declined")) {
-        return [{ text: "Return to the watch.", next: "act3_spine_next" }];
+        return [{ text: "Go back to your watch.", next: "act3_spine_next" }];
       }
       return [
         { text: "Accept the offer. Power stays with her.", next: "vess_transmission", tag: "private", mark: { vess: "accepted" }, affinity: { vess: 6 }, trust: { vess: 4 } },

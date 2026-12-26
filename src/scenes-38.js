@@ -53,7 +53,7 @@ ${isAlive("elias") ? `Elias has been standing on the other side of the hatch, so
 ${isAlive("mira") ? `Mira Solis, the drive engineer, is behind him, and she flinches.` : ""} ${isAlive("sela") ? `Sela has come as well. She's twenty. She looks at Rourke, and she doesn't look away.` : ""}`; },
     choices: [
       { text: "Stay a moment longer. Then find Lena.", flag: { said_bay: "stay" }, alive: "lena", next: "intro_lena", affinity: { lena: 8 }, effects: { cohesion: 2 } },
-      { text: "Leave him covered. The living need you.", flag: { said_bay: "covered" }, next: "intro_lena", affinity: { elias: 5 }, effects: { cohesion: -2 } }
+      { text: "Leave him covered. There are people who need you.", flag: { said_bay: "covered" }, next: "intro_lena", affinity: { elias: 5 }, effects: { cohesion: -2 } }
     ],
     onEnter: () => {
       kill("rourke", "died with company");
@@ -72,7 +72,7 @@ ${isAlive("elias") ? `Elias nods, once, as if you'd got a sum right.` : ""}
 There's a chart on the end of the table. TREATMENT STOPPED, it says now, BY ORDER, and the time.`; },
     choices: [
       { text: "Face Lena. Own the order.", flag: { said_bay: "owned" }, alive: "lena", next: "intro_lena", affinity: { lena: -4 }, effects: { cohesion: -2 }, reply: [{ who: "lena", text: `She's taking her gloves off, a finger at a time, and laying them flat on the tray. "I heard you the first time, Commander," says Lena.` }] },
-      { text: "Do not linger. Move to the living.", flag: { said_bay: "walked" }, next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 }, reply: [`You're out in the corridor before anybody has closed his eyes for him.`, { who: "elias", text: `"I'll see to it," says Elias.` }] }
+      { text: "Don't stay. Go and see to the others.", flag: { said_bay: "walked" }, next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 }, reply: [`You're out in the corridor before anybody has closed his eyes for him.`, { who: "elias", text: `"I'll see to it," says Elias.` }] }
     ],
     onEnter: () => {
       kill("rourke", "ordered to stop treatment");

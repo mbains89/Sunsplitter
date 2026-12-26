@@ -92,7 +92,7 @@ const loop = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   choose("Follow the smell of green"); choose("Take yours and go."); v.push(visit());
   choose("Play cards with Tomas for very small stakes"); choose("Play until the deck runs out");
   choose('"If the vault'); choose("Leave him to the trays."); v.push(visit());
-  choose("Share a quiet hour with Elias"); choose("Leave the bulb untouched"); v.push(visit());
+  choose("Share a quiet hour with Elias"); choose("Leave the bulb where it is"); v.push(visit());
   return v;
 })())`));
 

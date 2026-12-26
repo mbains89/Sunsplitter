@@ -177,7 +177,7 @@ const SOUND_TOUCHES = [
   ["you could swear that you felt her pull out", "bus"],
   ["takes the keys to Deck 3 off his belt", "bunch"],
   ["It ticks, and it cracks, and it begins to drip", "ice"],
-  ["recurring metallic knock", "hull"],
+  ["goes knock, now and then", "hull"],
   ["The ship still makes the same metallic knock", "hull"],
   ["The tether hums once as it takes the weight", "catch"],
   ["The whole ship shudders, all the way along", "burn"],

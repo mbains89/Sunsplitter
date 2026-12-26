@@ -77,7 +77,7 @@ registerScenes({
     },
     choices: [
       { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you are sure that you will know it again, and then you hand it over.`] },
-      { text: "Accept the count and move on.", flag: { said_work: "counted" }, next: "breath_after" }
+      { text: "Hand it over, and go.", flag: { said_work: "counted" }, next: "breath_after" }
     ]
   },
 
@@ -168,7 +168,7 @@ registerScenes({
     },
     choices: [
       { text: "Sit up with her.", flag: { said_work: "bones" }, next: "breath_after", reply: [`You take the other stool. Around the sixth hour she tells you the name of every bone in the hand, to keep herself awake, and then she makes you say them back.`] },
-      { text: "Accept her terms.", flag: { said_work: "terms" }, next: "breath_after" }
+      { text: "Tell her that you will.", flag: { said_work: "terms" }, next: "breath_after" }
     ]
   },
 
