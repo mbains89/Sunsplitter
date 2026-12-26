@@ -178,6 +178,11 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
+**A real quarrel** (same partner, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
+made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
+forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
+vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+
 **The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
 and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
 the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and

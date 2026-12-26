@@ -41,7 +41,7 @@ function livesLate() {
 }
 function livesHas(story) {
   if (!LIVES_STORIES.late.of.includes(story)) return String(state.flags.lives_draw || "").split("-").includes(story);
-  return story !== closeTakes() && livesLate().includes(story); // SUN-ROMANCES-01: a romance has the place of one of them
+  return story !== closeTakes() && story !== quarrelTakes() && livesLate().includes(story); // SUN-ROMANCES-01, SUN-BEING-A-COUPLE-01: a romance has their places
 }
 
 // The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.
