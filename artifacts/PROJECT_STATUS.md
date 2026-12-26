@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-PLAIN-BUTTONS-02); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-ENDINGS-PLAIN-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -336,7 +336,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 835 | SUN-REVIEW-STORY-01 | Seventeen places where the words and the run disagreed, from the outside story and code reviews: "just darkened" after another rescue, a landing cost that was never charged, a crowd of one at the vault hatch, a child in the endings when no partner is alive, what the board says when you went in for the dead, and others. Amara's hour now also comes after the four late orders, and the smallest burn for Jiro costs two cohesion when there's enough. Calls 500 to 507. Check: `scripts/sun-playerflow-review-story-checks.mjs`. |
 | 837 | SUN-FEWER-TAPS-01 | Four screens that were only a tap (the end of Jiro's night shift, of the manifest, and of Elias at the seal) are told at the top of the next one, and their pictures are shown on every other run. The empty berths, the night shift, the seal and Vess asking to send her logs are in plain words. About twenty incidental numbers that were all nineteen are different ones. A run is about three screens shorter. Calls 513 to 515. |
 | 838 | SUN-PLAIN-BUTTONS-01 | About sixty-five old button labels that read like a computer log, and four crisis passages (`custody_severed`, `custody_shared`, `breath_hub`, `breath_trunks`), in plain words. Same choices, prices and exits. Story call 516. |
-| this PR | SUN-PLAIN-BUTTONS-02 | Fifty more old button labels in plain words, and six scenes that a second run is told from the scene files (`status`, `bond_elias`, `bond_elias_mending`, `time_pass`, `crisis`, `act3_vault_face`), with `favor_mira`. Same choices, prices and exits; the first and second nights untouched. Story calls 517 and 518. |
+| 839 | SUN-PLAIN-BUTTONS-02 | Fifty more old button labels in plain words, and six scenes that a second run is told from the scene files (`status`, `bond_elias`, `bond_elias_mending`, `time_pass`, `crisis`, `act3_vault_face`), with `favor_mira`. Same choices, prices and exits; the first and second nights untouched. Story calls 517 and 518. |
+| this PR | SUN-ENDINGS-PLAIN-01 | the endings in plain words: a sentence of its own for each of the fifty private memories instead of a pasted log entry, plainer lines for the dead and for each romance, a second wording on a second run for The Living Ship, Still Burning and the six partner closings; no gate, title or fact moved (calls 519 to 521) |
 
 ## Open
 
