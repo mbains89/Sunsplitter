@@ -132,8 +132,11 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   state.dead.push("jiro");
   if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act3_lethal_lena_clock without Jiro did not use the empty treatment bay");
   resetRunState();
+  if (sceneImages.vess_signal !== "images/transmission.jpg" || scenes.vess_signal.image !== "images/transmission.jpg" ||
+      resolveSceneImage("vess_signal", scenes.vess_signal) !== "images/transmission.jpg") fallbackErrors.push("vess_signal lost the transmission plate");
   if (resolveSceneImage("transmission", scenes.transmission) !== "images/transmission.jpg") fallbackErrors.push("transmission with Elias alive lost its plate");
   state.dead.push("elias");
+  if (resolveSceneImage("vess_signal", scenes.vess_signal) !== "images/corridor_variant_3.jpg") fallbackErrors.push("vess_signal without Elias lost the empty corridor");
   if (resolveSceneImage("transmission", scenes.transmission) === "images/transmission.jpg") fallbackErrors.push("transmission still shows a dead Elias");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("lena");
   if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
@@ -141,6 +144,16 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("status", scenes.status) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("status with Tomas unrecovered did not use the observation wreck");
   resetRunState(); state.recovered.tomas = state.recovered.vess = true;
   if (resolveSceneImage("competence_watch", scenes.competence_watch) !== "images/observation_bridge_alt_2.jpg") fallbackErrors.push("competence_watch with Jiro unrecovered did not use observation_bridge_alt_2");
+  state.recovered.jiro = true;
+  if (sceneImages.competence_watch !== "images/observation_bridge_alt.jpg" ||
+      resolveSceneImage("competence_watch", scenes.competence_watch) !== "images/observation_bridge_alt.jpg") fallbackErrors.push("competence_watch lost the bridge plate");
+  for (const absent of ["amara", "elias"]) {
+    state.dead.push(absent);
+    if (resolveSceneImage("competence_watch", scenes.competence_watch) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("competence_watch without " + absent + " lost the empty wreck");
+    state.dead.pop();
+  }
+  state.dead.push("lena");
+  if (resolveSceneImage("romance_lena_1", scenes.romance_lena_1) !== "images/observation_bridge_alt_2.jpg") fallbackErrors.push("romance_lena_1 without Lena lost the empty blister");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
   // sun_payoff renders its HITL event plate (face-gated on Sela); its own dead-Sela image string is pinned too.
   if (scenes.sun_payoff.image !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("sun_payoff dead-Sela image is not the observation wreck");

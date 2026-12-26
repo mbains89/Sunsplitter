@@ -48,9 +48,8 @@ export function rourkeDyingImageHonestyChecks(runtime) {
 
 export function romanceLena1ImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; shower stays later-only.
-  const expected = "images/romance_lena_1.jpg";
-  const forbidden = "images/shower_lena.jpg";
+  const expected = "images/shower_lena.jpg";
+  const forbidden = "images/romance_lena_1.jpg";
   const oldStandIn = "images/observation_bridge_alt_2.jpg";
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -69,7 +68,7 @@ export function romanceLena1ImageTruthChecks(runtime) {
   if (fixture.wroteState) errors.push("romance_lena_1 image resolve wrote run state");
   for (const field of ["mapped", "declared", "resolved"]) {
     if (fixture[field] === forbidden) {
-      errors.push(`romance_lena_1 ${field} still uses the premature shower plate ${forbidden}`);
+      errors.push(`romance_lena_1 ${field} still uses the superseded plate ${forbidden}`);
     }
     if (fixture[field] === oldStandIn) {
       errors.push(`romance_lena_1 ${field} still uses the pre-HITL blister stand-in ${oldStandIn}`);
@@ -78,7 +77,7 @@ export function romanceLena1ImageTruthChecks(runtime) {
       errors.push(`romance_lena_1 ${field} image is ${fixture[field] || "missing"}; expected ${expected}`);
     }
   }
-  if (fixture.showerMapped !== forbidden || fixture.showerResolved !== forbidden) {
+  if (fixture.showerMapped !== expected || fixture.showerResolved !== expected) {
     errors.push("lena_shower lost its later rinse plate");
   }
   if (fixture.sexResolved !== "images/afterglow_lena.jpg") {
@@ -137,9 +136,8 @@ export function romanceAmara1ImageTruthChecks(runtime) {
 
 export function tetherHandEliasImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; Mira/Sela keep tether_ride.
-  const expected = "images/act2_tether_hand_elias.jpg";
-  const forbidden = "images/self_risk.jpg";
+  const expected = "images/self_risk.jpg";
+  const forbidden = "images/act2_tether_hand_elias.jpg";
   const oldStandIn = "images/tether_ride.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
@@ -169,7 +167,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   }
   for (const field of ["mapped", "declared", "resolved"]) {
     if (fixture[field] === forbidden) {
-      errors.push(`act2_tether_hand_elias ${field} still uses the interior corridor-wheel plate ${forbidden}`);
+      errors.push(`act2_tether_hand_elias ${field} still uses the superseded plate ${forbidden}`);
     }
     if (fixture[field] === oldStandIn) {
       errors.push(`act2_tether_hand_elias ${field} still uses the pre-HITL tether_ride stand-in ${oldStandIn}`);
@@ -198,9 +196,8 @@ export function tetherHandEliasImageTruthChecks(runtime) {
 
 export function lethalEliasOrderImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; sealant keeps work_elias.
-  const expected = "images/act3_lethal_elias_order.jpg";
-  const forbidden = "images/bond_elias.jpg";
+  const expected = "images/bond_elias.jpg";
+  const forbidden = "images/act3_lethal_elias_order.jpg";
   const quietCup = "images/quiet_elias.jpg";
   const oldStandIn = "images/work_elias.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
@@ -237,7 +234,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
   }
   for (const field of ["mapped", "declared", "resolved"]) {
     if (fixture[field] === forbidden) {
-      errors.push(`act3_lethal_elias_order ${field} still uses the quiet seated cup plate ${forbidden}`);
+      errors.push(`act3_lethal_elias_order ${field} still uses the superseded plate ${forbidden}`);
     }
     if (fixture[field] === quietCup) {
       errors.push(`act3_lethal_elias_order ${field} still uses the seated rest plate ${quietCup}`);
@@ -250,8 +247,8 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
     }
   }
   for (const field of ["bondMapped", "bondDeclared", "bondResolved"]) {
-    if (fixture[field] !== forbidden) {
-      errors.push(`bond_elias ${field} is ${fixture[field] || "missing"}; expected ${forbidden}`);
+    if (fixture[field] !== expected) {
+      errors.push(`bond_elias ${field} is ${fixture[field] || "missing"}; expected ${expected}`);
     }
   }
   const dead = runtime.evaluate(`(() => {
@@ -348,19 +345,18 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
     }
   }
   const prior = {
-    // HITL wire priors (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
-    lenaMapped: "images/romance_lena_1.jpg",
-    lenaDeclared: "images/romance_lena_1.jpg",
-    lenaResolved: "images/romance_lena_1.jpg",
+    lenaMapped: "images/shower_lena.jpg",
+    lenaDeclared: "images/shower_lena.jpg",
+    lenaResolved: "images/shower_lena.jpg",
     amaraMapped: "images/hydroponics.jpg",
     amaraDeclared: "images/hydroponics.jpg",
     amaraResolved: "images/hydroponics.jpg",
-    eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
-    eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
-    eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
-    eliasLethalMapped: "images/act3_lethal_elias_order.jpg",
-    eliasLethalDeclared: "images/act3_lethal_elias_order.jpg",
-    eliasLethalResolved: "images/act3_lethal_elias_order.jpg",
+    eliasTetherMapped: "images/self_risk.jpg",
+    eliasTetherDeclared: "images/self_risk.jpg",
+    eliasTetherResolved: "images/self_risk.jpg",
+    eliasLethalMapped: "images/bond_elias.jpg",
+    eliasLethalDeclared: "images/bond_elias.jpg",
+    eliasLethalResolved: "images/bond_elias.jpg",
     miraMapped: "images/quiet_mira.jpg",
     miraDeclared: "images/quiet_mira.jpg",
     miraResolved: "images/quiet_mira.jpg"
@@ -450,19 +446,18 @@ export function romanceMira1ImageTruthChecks(runtime) {
     }
   }
   const prior = {
-    // HITL wire priors (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
-    lenaMapped: "images/romance_lena_1.jpg",
-    lenaDeclared: "images/romance_lena_1.jpg",
-    lenaResolved: "images/romance_lena_1.jpg",
+    lenaMapped: "images/shower_lena.jpg",
+    lenaDeclared: "images/shower_lena.jpg",
+    lenaResolved: "images/shower_lena.jpg",
     amaraMapped: "images/hydroponics.jpg",
     amaraDeclared: "images/hydroponics.jpg",
     amaraResolved: "images/hydroponics.jpg",
-    eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
-    eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
-    eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
-    eliasLethalMapped: "images/act3_lethal_elias_order.jpg",
-    eliasLethalDeclared: "images/act3_lethal_elias_order.jpg",
-    eliasLethalResolved: "images/act3_lethal_elias_order.jpg"
+    eliasTetherMapped: "images/self_risk.jpg",
+    eliasTetherDeclared: "images/self_risk.jpg",
+    eliasTetherResolved: "images/self_risk.jpg",
+    eliasLethalMapped: "images/bond_elias.jpg",
+    eliasLethalDeclared: "images/bond_elias.jpg",
+    eliasLethalResolved: "images/bond_elias.jpg"
   };
   for (const [field, image] of Object.entries(prior)) {
     if (fixture[field] !== image) {
@@ -648,8 +643,8 @@ export function act3SpineImageRepeatChecks(runtime) {
       errors.push(`debt return repeats hub plate or changes exit: ${JSON.stringify(row)}`);
     }
   }
-  // SUN-HITL-SHADOW-02: vess_signal renders its owner-approved plate (Mira and Elias at the signal, no Vess).
-  if (fixture.unrecoveredEntry.id !== "vess_signal" || fixture.unrecoveredEntry.image !== "images/vess_signal.jpg") {
+  // The signal precedes recovery. Vess must stay off the transmission plate.
+  if (fixture.unrecoveredEntry.id !== "vess_signal" || fixture.unrecoveredEntry.image !== "images/transmission.jpg") {
     errors.push("unrecovered Vess hub entry no longer redirects before painting the hub");
   }
   const hash = createHash("sha256").update(readFileSync(resolve(ROOT, expected))).digest("hex");

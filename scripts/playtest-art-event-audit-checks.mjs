@@ -94,7 +94,6 @@ const GROK_STUBS = [
   "past_leak", "ending_landfall",
   "cinematic_intro_1", "cinematic_intro_2", "cinematic_intro_3"
 ];
-// romance_lena_1.jpg is the landed HITL living map (MEASURE_LIVE_VS_HITL_88 + OWNER).
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
@@ -154,8 +153,8 @@ function sourceErrors() {
     errors.push("romance_amara_1 living stand-in must stay hydroponics.jpg until Grok PASS");
   }
   // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
-  if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
-    errors.push("romance_lena_1 map drifted off HITL staged plate");
+  if (!/romance_lena_1:\s+['"]images\/shower_lena\.jpg['"]/.test(stateSource)) {
+    errors.push("romance_lena_1 map drifted off shower_lena.jpg");
   }
   if (!stateSource.includes('vess_boarding:        "images/vess_boarding.jpg"')) {
     errors.push("vess_boarding unwired; discarded-plate campaign is forbidden on this ticket");
@@ -303,8 +302,7 @@ function runtimeErrors(runtime) {
     const expectedBond = "images/quiet_mira.jpg";
     const deadFallback = "images/corridor_variant_2.jpg";
     const prior = {
-      // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
-      romance_lena_1: "images/romance_lena_1.jpg",
+      romance_lena_1: "images/shower_lena.jpg",
       romance_amara_1: "images/hydroponics.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",

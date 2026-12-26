@@ -5,13 +5,12 @@ function exerciseRemainsLean() {
   const FUTURE_LINE = "Across the recorded orders, Future carried more weight.";
   const LIVING_LINE = "Across the recorded orders, Living carried more weight.";
   const SPLIT_LINE = "The recorded orders remained split between Future and Living.";
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
   const ART_R2 = {
-    romance_lena_1: "images/romance_lena_1.jpg",
+    romance_lena_1: "images/shower_lena.jpg",
     romance_amara_1: "images/hydroponics.jpg",
     romance_mira_1: "images/quiet_mira.jpg",
-    act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",
-    act3_lethal_elias_order: "images/act3_lethal_elias_order.jpg",
+    act2_tether_hand_elias: "images/self_risk.jpg",
+    act3_lethal_elias_order: "images/bond_elias.jpg",
     act3_lethal_elias_sealant: "images/work_elias.jpg"
   };
   const errors = [];

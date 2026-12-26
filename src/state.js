@@ -494,7 +494,7 @@ const sceneImages = {
   bond_elias:       "images/bond_elias.jpg",
   bond_tomas:       "images/bond_tomas.jpg",
   bond_jiro:        "images/bond_jiro.jpg",
-  competence_watch: "images/competence_watch.jpg",
+  competence_watch: "images/observation_bridge_alt.jpg",
   crew_walk:       "images/corridor_pressure_4.jpg",
   // SUN-ART-RULINGS-01 (Decision 30, ruled 2026-11-25): the old lead_prompt plate showed a full face
   // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
@@ -578,7 +578,7 @@ const sceneImages = {
   act2_tether_sighting: "images/debris_field.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
   act2_tether_rush:     "images/tether_ride.jpg",
-  act2_tether_hand_elias: 'images/act2_tether_hand_elias.jpg',
+  act2_tether_hand_elias: 'images/self_risk.jpg',
   act2_tether_hand_mira:  "images/self_risk.jpg",
   act2_tether_hand_sela:  "images/self_risk.jpg",
   act2_tether_dock:     "images/act2_tether_dock.jpg",
@@ -596,10 +596,10 @@ const sceneImages = {
   act3_vault_face:      "images/bridge_briefing_charts.jpg",
   act3_vault_face_read: "images/vault.jpg",
   act3_spine_next:      "images/corridor_variant_2.jpg",
-  act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
+  act3_lethal_elias_order: 'images/bond_elias.jpg',
   act3_lethal_elias_sealant: "images/work_elias.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
-  vess_signal:          "images/vess_signal.jpg",
+  vess_signal:          "images/transmission.jpg",
   // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.
   vess_boarding:        "images/vess_boarding.jpg",
   vess_offer:           "images/vess_offer.jpg",
@@ -620,7 +620,7 @@ const sceneImages = {
   romance_amara_tomas_sex: "images/romance_amara_tomas.jpg",
   romance_mira_1:      "images/quiet_mira.jpg",
   romance_amara_tomas: "images/romance_amara_tomas.jpg",
-  romance_lena_1:      'images/romance_lena_1.jpg',
+  romance_lena_1:      'images/shower_lena.jpg',
 
   // 0.22.1 explicit art utilization (one-shot aftermath variants)
   lena_shower:     "images/shower_lena.jpg",

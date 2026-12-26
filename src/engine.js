@@ -1849,19 +1849,15 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "vent" || (["aftermath", "crisis", "priority_repairs"].includes(id) && state.flags.crisis === "vent")) {
     return "images/aftermath.jpg";
   }
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living romance_lena_1 uses staged event_id plate;
-  // dead/empty blister keeps the prior person-free observation stand-in.
   if (id === "romance_lena_1") {
-    return isAlive("lena") ? "images/romance_lena_1.jpg" : "images/observation_bridge_alt_2.jpg";
+    return isAlive("lena") ? "images/shower_lena.jpg" : "images/observation_bridge_alt_2.jpg";
   }
   if (["private_stores", "prom_deck4_keep", "prom_deck4_break"].includes(id)) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";
   }
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living order uses staged event_id plate;
-  // sealant keeps work_elias.jpg. Dead fallback unchanged.
   if (id === "act3_lethal_elias_order") {
     if (eliasInside()) return "images/corridor_pressure_3.jpg"; // SUN-TWO-ALARMS-01: he is on the far side of the door
-    return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg";
+    return isAlive("elias") ? "images/bond_elias.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (id === "act3_lethal_elias_sealant") {
     return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg";
@@ -1874,10 +1870,8 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "filters_stencil") {
     return isAlive("sela") ? "images/sela.jpg" : "images/corridor_pressure_3.jpg";
   }
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living Elias tether uses staged event_id plate;
-  // Mira/Sela keep tether_ride.jpg. Dead fallback unchanged.
   if (id === "act2_tether_hand_elias") {
-    return isAlive("elias") ? "images/act2_tether_hand_elias.jpg" : "images/corridor_pressure_3.jpg";
+    return isAlive("elias") ? "images/self_risk.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (["act2_tether_hand_mira", "act2_tether_hand_sela"].includes(id)) {
     return isAlive(id.slice("act2_tether_hand_".length)) ? "images/tether_ride.jpg" : "images/corridor_pressure_3.jpg";
@@ -2104,7 +2098,7 @@ const HITL_EVENT_PLATE_IDS = new Set([
   "records_changeorders", "records_changeorders_after", "act2_tether_vent", "act2_tether_dock",
   "act2_tether_truth", "act2_tether_lie", "act3_reckoning_heading", "act3_reckoning_burn_stale",
   "act3_reckoning_burn_verified", "act3_reckoning_delay", "act3_reckoning_cut", "act3_reckoning_briefing",
-  "observation_nightshift", "observation_nightshift_ask", "observation_nightshift_leave", "vess_signal",
+  "observation_nightshift", "observation_nightshift_ask", "observation_nightshift_leave",
   // SUN-DIET-VESS-MERGE-01: vess_cost is retired (merged into vess_signal); its plate stays on disk
   // and in PLATE_FACES, referenced by no scene.
   "vess_transmission", "act3_lethal_mira_board", "act3_lethal_mira_reserve", "aftermath_seal",

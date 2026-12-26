@@ -13,10 +13,10 @@ import { readEngineSource } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const ART_R2_PLAYTEST_CLOSE_SCENES = {
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plates for Lena/Elias living paths.
+  // Muse MEASURE remaps apply to the living paths only.
   romance_lena_1: {
-    expected: "images/romance_lena_1.jpg",
-    forbidden: ["images/shower_lena.jpg", "images/observation_bridge_alt_2.jpg"],
+    expected: "images/shower_lena.jpg",
+    forbidden: ["images/romance_lena_1.jpg", "images/observation_bridge_alt_2.jpg"],
     textNeedle: "observation blister",
     leftover: { id: "lena_shower", image: "images/shower_lena.jpg" }
   },
@@ -33,14 +33,14 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
     leftover: { id: "mira_shower", image: "images/shower_mira.jpg" }
   },
   act2_tether_hand_elias: {
-    expected: "images/act2_tether_hand_elias.jpg",
-    forbidden: ["images/self_risk.jpg", "images/tether_ride.jpg"],
+    expected: "images/self_risk.jpg",
+    forbidden: ["images/act2_tether_hand_elias.jpg", "images/tether_ride.jpg"],
     textNeedle: "Elias suits up",
     deadFallback: "images/corridor_pressure_3.jpg"
   },
   act3_lethal_elias_order: {
-    expected: "images/act3_lethal_elias_order.jpg",
-    forbidden: ["images/bond_elias.jpg", "images/quiet_elias.jpg", "images/work_elias.jpg"],
+    expected: "images/bond_elias.jpg",
+    forbidden: ["images/act3_lethal_elias_order.jpg", "images/quiet_elias.jpg", "images/work_elias.jpg"],
     textNeedle: "Station B-four",
     leftover: { id: "bond_elias", image: "images/bond_elias.jpg" },
     deadFallback: "images/corridor_pressure_3.jpg"
@@ -75,7 +75,6 @@ const LOCKED_HASHES = {
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
 const IMAGES_TREE = "137445048d56d60b1944c3c201b4dac4c220471b"; // + SUN-MEDBAY-EMPTY-01 medbay_dim_empty.jpg (was 04466461 after SUN-HITL-LATE-SIX-01)
-// romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
@@ -123,15 +122,15 @@ function sourceErrors() {
     }
   }
 
-  // HITL split: order → staged plate; sealant keeps work_elias; Mira/Sela tether keep tether_ride.
-  if (!engineSource.includes('return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg"')) {
-    errors.push("engine no longer resolves living Elias lethal-order to act3_lethal_elias_order.jpg");
+  // HITL split: order → bond_elias; sealant keeps work_elias; Mira/Sela tether keep tether_ride.
+  if (!engineSource.includes('return isAlive("elias") ? "images/bond_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
+    errors.push("engine no longer resolves living Elias lethal-order to bond_elias.jpg");
   }
   if (!engineSource.includes('return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias sealant to work_elias.jpg");
   }
-  if (!engineSource.includes('return isAlive("elias") ? "images/act2_tether_hand_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
-    errors.push("engine no longer resolves living Elias tether-hand to act2_tether_hand_elias.jpg");
+  if (!engineSource.includes('return isAlive("elias") ? "images/self_risk.jpg" : "images/corridor_pressure_3.jpg"')) {
+    errors.push("engine no longer resolves living Elias tether-hand to self_risk.jpg");
   }
   if (!engineSource.includes('return isAlive(id.slice("act2_tether_hand_".length)) ? "images/tether_ride.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Mira/Sela tether-hand riders to tether_ride.jpg");

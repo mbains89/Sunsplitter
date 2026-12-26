@@ -452,9 +452,8 @@ registerScenes({
   // scenes-55 living-cast contract exits to the hub if she is recorded dead)
   // WRITES: none on entry. SUN-LEFT-BEHIND-01: the docking cost is the docking choices' (busDowngraded,
   // reaction_mass_spent), and its two memories are written at vess_boarding, since she can now be refused.
-  // DEATH: none | DEAD SPEECH/APPEARANCE: Mira's and Elias's lines are living-gated; the plate shows
-  // Mira and Elias and is face-gated by PLATE_FACES | IMAGE: images/vess_signal.jpg via the HITL
-  // event-plate map (scene.image transmission.jpg is the pre-HITL default it shadows)
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Mira's and Elias's lines are living-gated; PLATE_FACES gates Elias.
+  // IMAGE: images/transmission.jpg for the signal and saves resumed from vess_cost.
   // SUN-DIET-VESS-MERGE-01 (D11 Deep step 1, item C10; Manraj, decision 25, 2026-11-25): the
   // vess_cost screen is merged in below the signal. Its only exit ("Prepare the intercept. Bring her
   // in.") carried no effect, so the two docking choices sit on this screen now, unchanged. The cost
