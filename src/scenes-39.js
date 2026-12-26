@@ -198,7 +198,7 @@ There's blood on his cuff. He has tried to get it out with cold water.
       if (isAlive("mira")) roll.push(`Mira Solis, the drive.`);
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
       if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
-      if (roll.length) t += `You go through them in your head, the way you'd check your pockets. ${roll.join(" ")}\n\n`;
+      if (roll.length) t += `You go through them in your head, the way you'd go round a house last thing at night. ${roll.join(" ")}\n\n`;
       if (isAlive("mira")) {
         t += `Mira does the report. She does it quite fast, as if that would help.\n\n"The main drive's off," she says. "We're on auxiliary. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations. The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. Navigation sees about half of what it should. And we aren't going anywhere. I mean that there isn't anywhere that we've said."\n\n`;
       } else {
