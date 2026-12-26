@@ -1536,7 +1536,9 @@ function flashSaveStatus(msg, isError, sticky) {
     if (isError) try { window.alert(msg); } catch (e) {}
     return;
   }
+  const behind = savedRunsDialogOpen() ? "title-save-status" : ""; // the dialog says the same line, and once is enough
   targets.forEach(el => {
+    el.setAttribute("aria-live", el.id === behind ? "off" : "polite");
     el.textContent = msg;
     el.classList.toggle("error", !!isError);
     el.classList.add("visible");
