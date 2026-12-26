@@ -30,7 +30,7 @@ const out = run(`
     start({ telling }); makeChoice({ text: "On.", next: "faction_split" }); cancelCinematic(); const raw = localStorage.getItem(SAVE_KEY);
     resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== "good_news") errors.push("Continue");
     cancelCinematic(); const was = { ...state }, c = scenes.good_news.choices[n]; makeChoice(c); cancelCinematic();
-    for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + (c.effects[k] || 0)) errors.push(n + " pays " + k);
+    for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + statChange(k, c.effects[k] || 0, was[k])) errors.push(n + " pays " + k);
     if (["good_news", "later_back", "lull"].includes(state.scene) || state.flags.later_next || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(n + " went to " + state.scene);
     const line = newsEndingLine(); if (!line || !endingLeftAboard("The Living Ship").includes(line)) errors.push("no line in What Remains"); ends.push(line);
 const said = SMALL_ANSWERS.news.lines[state.flags.said_news], text = said.text || said; delete state.flags.said_back; smallAnswersText("lab", "One.", false);

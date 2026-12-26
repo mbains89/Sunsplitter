@@ -898,6 +898,7 @@ function showScene(id, opts) {
     }
   }
   if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
+  if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
@@ -937,7 +938,7 @@ function showScene(id, opts) {
     renderingSavedScene = false;
   }
   raw = tightText(id, raw); // SUN-TIGHT-RUN-01
-  raw = runTermsText(id, beforeText(id, raw), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01
+  raw = lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
@@ -1759,8 +1760,9 @@ function formatEffectsHtml(effects) {
     survivors: [0, 20]
   };
   const parts = [];
-  for (const [k, v] of Object.entries(effects)) {
-    if (!labels[k] || !v) continue;
+  for (const [k, asked] of Object.entries(effects)) {
+    if (!labels[k] || !asked) continue;
+    const v = statChange(k, asked); // SUN-TENSER-NUMBERS-01
     const cur = typeof state[k] === "number" ? state[k] : 0;
     const [lo, hi] = caps[k] || [0, 100];
     const applied = Math.max(lo, Math.min(hi, cur + v)) - cur;

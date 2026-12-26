@@ -40,7 +40,7 @@ const out = run(`
       start({ stats }); makeChoice({ text: "On.", next: "spine_late" }); cancelCinematic(); const raw = localStorage.getItem(SAVE_KEY);
       resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== scene) errors.push(scene + ": Continue");
       cancelCinematic(); const c = scenes[scene].choices[n], was = { ...state }; makeChoice(c); cancelCinematic();
-      for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + (c.effects[k] || 0)) errors.push(scene + "/" + n + ": pays " + k + " wrongly");
+      for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + statChange(k, c.effects[k] || 0, was[k])) errors.push(scene + "/" + n + ": pays " + k + " wrongly");
       if (state.flags[flag] !== c.flag[flag] || state.flags.later_next !== undefined || LATER_SCENES[state.scene]) errors.push(scene + "/" + n + ": went to " + state.scene);
       if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(scene + "/" + n + ": does not import");
       const line = bareShipEndingLine(); if (!line || !endingLeftAboard("The Living Ship").includes(line)) errors.push(scene + "/" + n + ": no line in What Remains"); lines.push(line);

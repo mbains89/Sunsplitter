@@ -33,7 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     Object.assign(state.flags, { locker_code: "6050", locker_holds: "pin" }, o.flags); document.getElementById("choices").children = []; showScene("power_crisis"); };
   const list = () => scenes[state.scene].choices.filter(c => !c.alive || isAlive(c.alive));
   const pick = c => { const was = METERS.map(k => state[k]), from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
-    METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + ((c.effects || {})[k] || 0)))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
+    METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + statChange(k, (c.effects || {})[k] || 0, was[i])))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
   // 2. after whichever event is first
   for (const first of Object.keys(EVENT_GROUPS.act1.entries)) { start(first); if (state.scene !== EVENT_GROUPS.act1.entries[first]) errors.push("the locker came before " + first);
     let met = 0; for (let i = 0; i < 40 && state.scene !== "time_pass"; i++) { if (state.scene === "locker_tag") met++; pick(list().find(c => canAffordEffects(c.effects))); }

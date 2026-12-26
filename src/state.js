@@ -710,11 +710,26 @@ function leavingCosts(effects = {}) {
   return { effects: over > 0 ? { ...effects, cohesion: -over } : effects };
 }
 
+// SUN-TENSER-NUMBERS-01 (L-082): it's harder to mend a ship that is nearly whole. From 65 up, each point of hull, trust or
+// food that a choice gives counts for 0.6, and from 80 up for 0.35, never less than one point in all. A loss is always
+// a whole loss. The button prints what this returns, so what it says is what the player gets.
+const GAIN_TAPER = [[80, 0.35], [65, 0.6]];
+const TAPERED_STATS = ["integrity", "cohesion", "supplies"];
+function statChange(k, amount, from = state[k]) {
+  if (!(amount > 0) || !TAPERED_STATS.includes(k)) return amount;
+  let gained = 0;
+  for (let i = 0; i < amount; i++) {
+    const step = GAIN_TAPER.find(([at]) => from + gained >= at);
+    gained += step ? step[1] : 1;
+  }
+  return Math.max(1, Math.round(gained));
+}
+
 function updateStats(changes = {}) {
   for (const k of ["survivors", "integrity", "cohesion", "supplies", "embryos"]) {
     if (changes[k] !== undefined) {
       const cap = STAT_CAPS[k];
-      state[k] = clamp(state[k] + changes[k], cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
+      state[k] = clamp(state[k] + statChange(k, changes[k]), cap.min, k === "cohesion" ? Math.max(state.cohesion, cohesionRoom()) : cap.max);
     }
   }
   renderStatus();
@@ -730,16 +745,16 @@ function kill(key, cause) {
 }
 
 // ─── SUN-RUN-TERMS-01 (L-065): how a run starts, chosen in the Commander panel ───
-// Four harder starts for a player who wants one. The usual run is untouched: with no terms, nothing
-// here does anything. "hull" and "stores" start lower and lose a little more at ten places that every
+// Four harder starts for a player who wants one. With no terms, nothing in this block does anything
+// (every run has the wear below it). "hull" and "stores" start lower and lose a little more at ten places that every
 // route passes, each with its own line, so a drop is never silent. "all" is a promise made to the
 // crew: they pull together for it, and take the first death after it harder. "every" is all three.
 // Nothing is graded; What Remains says what was started with and what came of it.
 const RUN_TERMS = {
-  hull: { start: { integrity: 46 }, slip: { integrity: -6 } },
-  stores: { start: { supplies: 46 }, slip: { supplies: -4 } },
+  hull: { start: { integrity: 46 }, slip: { integrity: -4 } },
+  stores: { start: { supplies: 46 }, slip: { supplies: -3 } },
   all: { start: {}, slip: {}, promise: true },
-  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -5, supplies: -4 }, promise: true }
+  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, promise: true }
 };
 const RUN_TERMS_PROMISE = { made: 6, broken: -12 };
 const RUN_TERMS_HULL = {
@@ -792,6 +807,50 @@ function runTermsDeath(key) {
   state.flags.terms_broken = key;
   runTermsBreaking = true;
   updateStats({ cohesion: RUN_TERMS_PROMISE.broken });
+}
+
+// ─── SUN-TENSER-NUMBERS-01 (L-082): what the second half of every run costs ───
+// Five screens that every route passes once. Each takes a share of the hull and the food that are left, so a rich ship
+// feels it, a poor one hardly does, and it can never take the last of anything. The last one also takes a share of the
+// trust above 55. A harder start that already loses hull or food at its own places isn't charged twice for it.
+// Each has its line, in all three tellings, so a drop is never silent. A save from before runs had a drawn map has none.
+const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
+const LATE_WEAR_LINES = {
+  act3_vault_face: () => inTelling(
+    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `The cold down here gets into the frames, and they've started to say so. There's less on the supper list this week, too.`,
+    `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
+  act3_lethal_mira_board: () => inTelling(
+    `The shaking has already warped two doors, and it has had half a shelf of the food down onto the deck.`,
+    `The shaking has been at the dry store. There's food all along the corridor, and a long new crack in the wall above it.`,
+    `Behind you something heavy comes off the wall of the galley, and then several lighter things that sound like supper.`),
+  act3_lethal_elias_order: () => inTelling(
+    `The cold has got in behind the dry store as well. You'll be eating around that for a while.`,
+    `It isn't only this wall. There's frost on the inside of the dry store, and the crates down that side are ruined.`,
+    `The next frame along has started to tick. The one after that is where you keep the food.`),
+  act3_crisis_declare: () => inTelling(
+    `Some of it is gone whatever you choose. There's a frame at the bow that has already warped, and nobody's going to finish that supper.`,
+    `The heat has got into the frames, and into the dry store behind them. You can smell which crates.`,
+    `By the time that you've read both of them, a frame at the bow has gone soft, and the dry store smells wrong.`),
+  faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
+    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
+    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
+    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+};
+
+function wearsAt(id) { return state.flags.course_marks !== undefined && Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id); }
+
+function lateWear(id) {
+  if (!wearsAt(id)) return;
+  const slip = (runTerms() || { slip: {} }).slip;
+  const worn = {};
+  for (const k of ["integrity", "supplies"]) if (!slip[k]) worn[k] = -Math.round(state[k] * LATE_WEAR[k]);
+  if (id === "faction_split") worn.cohesion = -Math.round(Math.max(0, state.cohesion - LATE_WEAR.trustFrom) * LATE_WEAR.cohesion);
+  updateStats(worn);
+}
+
+function lateWearText(id, raw) {
+  return wearsAt(id) ? `${raw}\n\n${LATE_WEAR_LINES[id]()}` : raw;
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.

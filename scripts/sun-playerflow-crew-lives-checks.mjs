@@ -126,7 +126,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (enabled() < 1) errors.push(name + ": nothing to press with nothing left");
       const c = list()[n], before = [state.supplies, state.cohesion, state.integrity]; if (!canAffordEffects(c.effects)) continue;
       clear(); makeChoice(c); r.ways++;
-      ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== before[i] + ((c.effects || {})[k] || 0)) errors.push(name + ": paid " + k + " wrong for " + c.text); });
+      ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== before[i] + statChange(k, (c.effects || {})[k] || 0, before[i])) errors.push(name + ": paid " + k + " wrong for " + c.text); });
       if (state.flags.lives_next !== undefined) errors.push(name + ": bookmark left behind");
       if (LIVES_BEATS[state.scene]) errors.push(name + ": ran straight into " + state.scene);
       if (!poor && n === 0) r[name + "To"] = state.scene; if (!poor && state.scene !== r[name + "To"]) errors.push(name + ": answers land in different places");
@@ -147,7 +147,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const c = way(); if (!c) { errors.push(key + ": no way out"); continue; } reload(key); const before = [state.supplies, state.cohesion, state.integrity], n = state.dead.length;
     clear(); makeChoice(c); if (lands ? state.scene !== lands : state.scene === at) errors.push(key + ": landed on " + state.scene); if (state.flags["way_" + call] !== who) errors.push(key + ": helped by " + state.flags["way_" + call]);
     if (state.dead.length !== n || !isAlive(call)) errors.push(key + ": somebody died"); if (call === "lena" && state.dying.lena) errors.push(key + ": her clock is still running"); if (/undefined/.test(text())) errors.push(key + ": broken text");
-    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== before[i] + ((c.effects || {})[k] || 0)) errors.push(key + ": paid wrong"); }); reload(key + " after");
+    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== before[i] + statChange(k, (c.effects || {})[k] || 0, before[i])) errors.push(key + ": paid wrong"); }); reload(key + " after");
     if (!crewEpilogues().join("").includes(livesWayRemains(call))) errors.push(key + ": What Remains forgets it");
     start(o); kill(who, "test"); show(at); if (state.scene === at && way()) errors.push(key + ": the dead help"); start({ ...o, stats: { integrity: 13, supplies: 4 } }); show(at);
     if (state.scene === at && way() && meetsRequirements(way().requires)) errors.push(key + ": can be had for nothing"); r.waysOut[key] = c.text;

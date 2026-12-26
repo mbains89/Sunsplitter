@@ -43,7 +43,7 @@ const out = run(`
   for (const o of [{ flags: { spine_late: "done" } }, { flags: { evening: LONG_CALM } }, { flags: late, old: true }, { flags: late, stats: { embryos: 0 } }, { flags: late, dead: ALL.slice(2) }]) { start({ crisis: "breath", ...o }); if (go("offshift_open") === "still_green") errors.push("still_green too soon: " + JSON.stringify(o)); }
   for (let n = 0; n < 4; n++) {
     start({ crisis: "breath", flags: late }); go("offshift_open"); const c = scenes.still_green.choices[n], was = { ...state }; makeChoice(c); cancelCinematic();
-    for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + (c.effects[k] || 0)) errors.push("still_green/" + n + " pays " + k);
+    for (const k of ["supplies", "integrity", "cohesion", "embryos"]) if (state[k] !== was[k] + statChange(k, c.effects[k] || 0, was[k])) errors.push("still_green/" + n + " pays " + k);
     if (LATER_SCENES[state.scene] || state.flags.later_next || !imports()) errors.push("still_green/" + n + " went to " + state.scene);
     const line = greenEndingLine(); ends.push(line); if (!line || !endingLeftAboard("The Living Ship").includes(line)) errors.push("still_green/" + n + ": no line in What Remains");
     if (go("offshift_open") === "still_green") errors.push("still_green twice");

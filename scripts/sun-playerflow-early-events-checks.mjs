@@ -28,7 +28,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         // Below the floor the first event in the written order comes first, so the seal is taken out of the way.
         state.flags.act1_left = key; show("power_crisis");
         for (const n of trail) { const c = list()[n], was = METERS.map(k => state[k]), from = state.scene; document.getElementById("choices").children = []; makeChoice(c); answers++;
-          METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + ((c.effects || {})[k] || 0)))) errors.push(from + " paid " + k + " wrong for " + c.text); });
+          METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + statChange(k, (c.effects || {})[k] || 0, was[i])))) errors.push(from + " paid " + k + " wrong for " + c.text); });
           const seen = flat(), raw = (persistSave({ silent: true }), localStorage.getItem(SAVE_KEY)), at = state.scene; resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
           if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
         if (!ids.includes(state.scene)) { if (state.scene !== "time_pass") errors.push(key + " leads to " + state.scene); if (!state.flags[FLAG[key] || key]) errors.push(key + " left no answer");
