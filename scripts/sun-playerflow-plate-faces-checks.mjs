@@ -126,7 +126,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   // SUN-MEDBAY-EMPTY-01: the treatment bay is empty, not a corridor, when Lena or Jiro is not there.
   resetRunState(); state.recovered.tomas = true;
-  if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act2_tether_manifest before Jiro's recovery did not use the empty treatment bay");
+  if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/tomas_medbay_confession.jpg") fallbackErrors.push("act2_tether_manifest lost its Tomas plate");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
   if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_clock with Lena and Jiro aboard lost medbay_dim.jpg");
   state.dead.push("jiro");

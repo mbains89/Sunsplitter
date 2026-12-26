@@ -125,9 +125,9 @@ It's said quite kindly. It's a good question. In all these weeks nobody has ment
   },
 
   // PRE: matter "dream", matter_two | WRITES: matter_end by choice | DEATH: none
-  // A dream. Only living crew are in it. IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // A dream. Only living crew are in it. IMAGE: images/dream_landing.jpg (people-free)
   dream_three: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/dream_landing.jpg",
     text: () => {
       const f = state.flags, coat = [...new Set(state.dead)].length > 1;
       let t = `You go in at the back.

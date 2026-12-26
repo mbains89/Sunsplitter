@@ -1845,8 +1845,7 @@ function resolveSceneImageUngated(id, scene) {
     patch_fails: "images/power_stress_2.jpg",
     // SUN-CREW-ARCS-01: the ring takes the heat; the people-free hot corridor fits it, a portrait did not.
     custody_possession: "images/custody_onset.jpg",
-    prom_deck4: "images/corridor_pressure_3.jpg",
-    vault_voice: "images/vault.jpg"
+    prom_deck4: "images/corridor_pressure_3.jpg"
   };
   if (Object.prototype.hasOwnProperty.call(eventArt, id)) return eventArt[id];
   if (id === "vent" || (["aftermath", "crisis", "priority_repairs"].includes(id) && state.flags.crisis === "vent")) {
@@ -1857,7 +1856,7 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "romance_lena_1") {
     return isAlive("lena") ? "images/romance_lena_1.jpg" : "images/observation_bridge_alt_2.jpg";
   }
-  if (["private_stores", "prom_deck4_keep", "prom_deck4_break"].includes(id)) {
+  if (["prom_deck4_keep", "prom_deck4_break"].includes(id)) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";
   }
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living order uses staged event_id plate;
@@ -1905,6 +1904,8 @@ function resolveSceneImageUngated(id, scene) {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
     if (state.flags.crisis === "cut" && map.cut_out) return map.cut_out;
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
+    // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
+    if (id === "crisis" && isAlive("mira")) return "images/mira_warped_hatch.jpg";
     // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in the plate, so her death no longer hides it.
     if (!isAlive("amara") || !isAlive("jiro") || !isAlive("mira")) {
       return "images/corridor_variant_2.jpg";
@@ -1952,29 +1953,32 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-HIDDEN-PLATES-01: lead_together (Elias, Amara) and act2_tether_truth (Tomas, Sela, Mira, Amara,
   // Elias) left this guard. Their own approved plates do not show whoever is not aboard yet; the face
   // gate still swaps in this same wreck when anyone they do show is gone.
-  if (id === "status" || id === "arc_fork" || id === "reckon_truth" || id === "observation_crew") {
+  // SUN-NEW-PICTURES-01: status left this guard too. Its plate shows nobody but Rourke, under a sheet.
+  if (id === "status" && isAlive("rourke")) return "images/art_r2_observation_wreck.jpg";
+  if (id === "arc_fork" || id === "reckon_truth" || id === "observation_crew") {
     if (!isAlive("tomas") || !isAlive("jiro")) {
       return "images/art_r2_observation_wreck.jpg";
     }
   }
 
   // Faction / debt / group plates: substitute whenever ANY of the eight named crew is not alive (0.25 Edit H).
-  // Enumerated against live sceneImages map at implementation. When any of the eight is gone, debt_notice and
+  // Enumerated against live sceneImages map at implementation. When any of the eight is gone,
   // faction_split(_alt) fall back to the empty corridor_variant_3.jpg (corridor_variant.jpg shows Amara + Jiro);
   // reckon_public / reckon_summary fall back to the people-free art_r2_observation_wreck.jpg (SUN-PLATE-FACES-07).
-  if (id === "faction_split" || id === "faction_split_alt" || id === "debt_notice" ||
+  // SUN-NEW-PICTURES-01: debt_notice left this guard; its own plate is an empty table.
+  if (id === "faction_split" || id === "faction_split_alt" ||
       id === "reckon_public" || id === "reckon_summary") {
     const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
     const anyMissing = eight.some(k => !isAlive(k));
     if (anyMissing) {
-      if (id === "debt_notice" || id === "faction_split" || id === "faction_split_alt") {
+      if (id === "faction_split" || id === "faction_split_alt") {
         return "images/corridor_variant_3.jpg";
       }
       return "images/art_r2_observation_wreck.jpg";
     }
   }
 
-  if (id === "crew_walk" || id === "status") {
+  if (id === "crew_walk") {
     // absence felt — prefer corridor / empty capacity plates when depleted
     if (state.survivors <= 5) return "images/corridor_variant_2.jpg";
   }
@@ -1984,7 +1988,8 @@ function resolveSceneImageUngated(id, scene) {
   // Jiro). Always-empty scenes can never have both present, so they always use an empty hall.
   // SUN-HIDDEN-PLATES-01: aftermath_seal(_order, _holds) left this list. They now use their own plates,
   // which show only Elias, and no longer use corridor_variant.jpg.
-  if (["coolant_trade", "seal_or_food", "prom_vent_break"].includes(id)) return "images/corridor_variant_3.jpg";
+  // SUN-NEW-PICTURES-01: seal_or_food left it as well, for its own plate of Elias and Amara.
+  if (["coolant_trade", "prom_vent_break"].includes(id)) return "images/corridor_variant_3.jpg";
   if (["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
       "prom_vent", "prom_vent_keep"].includes(id) &&
       !(isAlive("amara") && isAlive("jiro"))) {
@@ -2099,7 +2104,17 @@ const PLATE_FACES = {
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
   "images/transmission.jpg": ["elias"],
-  "images/bulkhead.jpg": ["elias"]
+  "images/bulkhead.jpg": ["elias"],
+  // SUN-NEW-PICTURES-01: the pictures approved on 2026-12-26 that show somebody, checked against the portraits.
+  "images/elias_waiting_hatch.jpg": ["elias"],
+  "images/elias_amara_seal.jpg": ["elias", "amara"],
+  "images/sela_reads_names.jpg": ["sela"],
+  "images/elias_asks_ship.jpg": ["elias"],
+  "images/tomas_medbay_confession.jpg": ["tomas"],
+  "images/tomas_vault_bolts.jpg": ["tomas"],
+  "images/lena_elias_medbay_lamp.jpg": ["lena", "elias"],
+  "images/mira_warped_hatch.jpg": ["mira"],
+  "images/sela_vess_circles.jpg": ["sela", "vess"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
@@ -2139,7 +2154,12 @@ const PLATE_FACE_FALLBACK = {
   // SUN-HIDDEN-PLATES-01: the same empty plates these scenes showed before their own plates came back.
   "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
   "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
-  "images/act3_reckoning_pattern.jpg": "images/observation_bridge_alt_2.jpg"
+  "images/act3_reckoning_pattern.jpg": "images/observation_bridge_alt_2.jpg",
+  // SUN-NEW-PICTURES-01: the plates these scenes showed before.
+  "images/sela_reads_names.jpg": "images/bridge_briefing_charts.jpg",
+  "images/elias_asks_ship.jpg": "images/observation_bridge_alt_2.jpg",
+  "images/tomas_medbay_confession.jpg": "images/medbay_dim_empty.jpg",
+  "images/tomas_vault_bolts.jpg": "images/vault.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];

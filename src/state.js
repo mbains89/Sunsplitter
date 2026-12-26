@@ -492,7 +492,7 @@ const sceneImages = {
 
   // Early / status
   vault_reveal:    "images/vault_reveal.jpg",
-  status:          "images/observation_bridge_alt.jpg",
+  status:          "images/roll_outside_medical.jpg",
   priority_repairs:"images/crisis.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/rogue_planet.jpg",
@@ -508,12 +508,13 @@ const sceneImages = {
   // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
   // audited empty, damaged blister instead of the wreck, because lead_together resolves to the wreck
   // on fresh-run state and the same plate showed twice in a row (Muse, 66 of 200 runs).
-  lead_prompt:     "images/observation_bridge_alt_2.jpg",
+  // SUN-NEW-PICTURES-01: that blister is the fallback now, for a run without Elias (PLATE_FACE_FALLBACK).
+  lead_prompt:     "images/elias_asks_ship.jpg",
   lead_together:   'images/lead_together.jpg',
   lead_hard:       "images/corridor_pressure_1.jpg",
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
-  private_stores:  "images/private_stores.jpg",
+  private_stores:  "images/hidden_rations.jpg",
   time_pass:       "images/time_pass.jpg",
 
   // Crisis family
@@ -540,7 +541,7 @@ const sceneImages = {
   arc_living_2:     "images/sela_ritual.jpg",
   arc_living_3:     'images/arc_living_3.jpg',
   arc_living_4:     "images/corridor_pressure_2.jpg",
-  vault_voice:     "images/vault_voice.jpg",
+  vault_voice:     "images/vault_panel_speaking.jpg",
   vault_sacrifice: "images/vault_sacrifice.jpg",
   transmission:    "images/transmission.jpg",
   tomas_break:     "images/tomas_break.jpg",
@@ -567,7 +568,7 @@ const sceneImages = {
 
   // Romance
 
-  intimacy_window:  "images/observation_bridge_alt.jpg",
+  intimacy_window:  "images/evening_four_doors.jpg",
   pursuit_window:   "images/corridor_pressure_3.jpg",
   pursuit_mira:     "images/lingerie_mira.jpg",
   pursuit_mira_sex: "images/afterglow_mira.jpg",
@@ -578,10 +579,10 @@ const sceneImages = {
   pursuit_lena:     "images/lingerie_lena.jpg",
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/corridor_variant.jpg",
-  seal_or_food:     "images/corridor_variant.jpg",
+  seal_or_food:     "images/elias_amara_seal.jpg",
   history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
-  debt_notice:      "images/corridor_pressure_4.jpg",
+  debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
   act2_tether_sighting: "images/debris_field.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
@@ -590,7 +591,7 @@ const sceneImages = {
   act2_tether_hand_mira:  "images/self_risk.jpg",
   act2_tether_hand_sela:  "images/self_risk.jpg",
   act2_tether_dock:     "images/act2_tether_dock.jpg",
-  act2_tether_manifest: "images/medbay_dim.jpg",
+  act2_tether_manifest: "images/tomas_medbay_confession.jpg",
   act2_tether_truth:    "images/act2_tether_truth.jpg",
   act2_tether_lie:      "images/act2_tether_lie.jpg",
   act2_spine_next:      "images/corridor.jpg",
@@ -601,9 +602,9 @@ const sceneImages = {
   act3_reckoning_delay: 'images/act3_reckoning_delay.jpg',
   act3_reckoning_cut:   "images/act3_reckoning_cut.jpg",
   act3_reckoning_briefing: "images/act3_reckoning_briefing.jpg",
-  act3_vault_face:      "images/bridge_briefing_charts.jpg",
+  act3_vault_face:      "images/sela_reads_names.jpg",
   act3_vault_face_read: "images/vault.jpg",
-  act3_spine_next:      "images/corridor_variant_2.jpg",
+  act3_spine_next:      "images/corridor_vault_ajar.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
   act3_lethal_elias_sealant: "images/work_elias.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
@@ -640,7 +641,7 @@ const sceneImages = {
 
   // Character beats
   lena_dying:      "images/lena.jpg",
-  past_leak:       "images/offshift_elias.jpg",
+  past_leak:       "images/elias_waiting_hatch.jpg",
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",

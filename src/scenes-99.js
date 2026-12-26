@@ -133,9 +133,9 @@ Nobody looks at you. They're all not looking at you so hard that you can feel it
   },
 
   // PRE: matter "tooth", matter_two | WRITES: matter_end by choice; small trust | DEATH: none
-  // IMAGE: REUSE images/medbay_dim_empty.jpg (people-free)
+  // IMAGE: images/chair_four_am.jpg (people-free)
   tooth_three: {
-    image: "images/medbay_dim_empty.jpg",
+    image: "images/chair_four_am.jpg",
     text: () => {
       if (nearlyAlone()) return toothAloneText();
       let t = `You can't stand it.

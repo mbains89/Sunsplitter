@@ -131,11 +131,11 @@ function resolveEnding() {
   const title = endingAhead();
   const [art, body] = {
     "The Yellow Circle": () => ["images/sela.jpg", buildYellowCircleText(vaultSac)],
-    "Landfall": () => ["images/ending_landfall.jpg", buildLandfallText(shape, planet, final)],
-    "The Way Back": () => ["images/ship_exterior_2.jpg", buildWayBackText()],
-    "The Living Ship": () => ["images/ending_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
-    "The Quiet Ship": () => ["images/ending_ship.jpg", buildQuietShipText(deadNames, shape, final)],
-    "Still Burning": () => ["images/observation_bridge_alt_3.jpg", buildStillBurningText(crisis, shape, final, planet)],
+    "Landfall": () => ["images/ending_landfall_ice.jpg", buildLandfallText(shape, planet, final)],
+    "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
+    "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
+    "The Quiet Ship": () => ["images/ending_quiet_ship.jpg", buildQuietShipText(deadNames, shape, final)],
+    "Still Burning": () => ["images/ending_still_burning.jpg", buildStillBurningText(crisis, shape, final, planet)],
     "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
     "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();

@@ -59,9 +59,9 @@ function earlyEventsEndingLine(title) {
 registerScenes({
 
   // PRE: act1 draw | WRITES: mouse by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  // IMAGE: images/mouse_in_stores.jpg (people-free)
   event_mouse: {
-    image: "images/art_r2_vault_racks.jpg",
+    image: "images/mouse_in_stores.jpg",
     text: () => {
       let t = `There's a hole in the bean sack. It's about as big as your thumbnail, and it's very neat.
 

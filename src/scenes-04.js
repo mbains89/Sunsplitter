@@ -88,7 +88,7 @@ She comes with her head back against the stars and her mouth open, looking furio
 
   // PRE: early Elias confrontation on an Elias-live route | WRITES: onEnter past_known; paid choices affect cohesion/past flag; governed floor writes nothing
   // DEATH: none | DEAD SPEECH/APPEARANCE: Elias is guaranteed living by the route
-  // IMAGE: REUSE images/offshift_elias.jpg; no new art request
+  // IMAGE: images/elias_waiting_hatch.jpg, by the sceneImages map
   past_leak: {
     // SUN-SECOND-RUN-01: how he opens follows your rule (leadership), why he kept quiet follows the lower
     // ring (crisis), and how he ends follows the powers you gave him or kept (elias_power). Text only.

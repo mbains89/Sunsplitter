@@ -169,7 +169,7 @@ function sourceErrors() {
   if (!engineSource.includes('setManagedImageSource(img, "images/onboarding_background.jpg")')) {
     errors.push("intro cinematic bookend plate drifted");
   }
-  if (!engineSource.includes('"Landfall": () => ["images/ending_landfall.jpg"')) {
+  if (!engineSource.includes('"Landfall": () => ["images/ending_landfall_ice.jpg"')) {
     errors.push("Landfall ending art selection drifted");
   }
   for (const plate of FACE_REVEAL) {
@@ -309,9 +309,9 @@ function runtimeErrors(runtime) {
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
       warmth_meal: "images/hydroponics.jpg",
-      past_leak: "images/offshift_elias.jpg",
+      past_leak: "images/elias_waiting_hatch.jpg",
       bond_tomas: "images/bond_tomas.jpg",
-      hold_bolts: "images/vault.jpg", // SUN-DIET-REPLY-FOLD-01: hold_bolts_again is a reply on hold_bolts now
+      hold_bolts: "images/tomas_vault_bolts.jpg", // SUN-DIET-REPLY-FOLD-01: hold_bolts_again is a reply on hold_bolts now
       pursuit_lena: "images/lingerie_lena.jpg",
       pursuit_amara: "images/lingerie_amara.jpg",
       prom_make_lena_ag: "images/afterglow_lena.jpg",

@@ -53,8 +53,9 @@ registerScenes({
   // PRE: post-transmission vault route | WRITES: onEnter may write past_known_by.lena; paid choices affect resources/flag/lean; governed floor writes nothing
   // DEATH: none | DEAD SPEECH/APPEARANCE: Mira/Tomas/Amara/Elias text and Mira choice are living-gated
   // SPEECH TAG: presence-line is Mira if living, else Tomas if living; never unattributed
-  // IMAGE: REUSE images/vault_voice.jpg; no new art request
+  // IMAGE: images/vault_panel_speaking.jpg, with the cutting that Amara left; REUSE images/vault.jpg without her
   vault_voice: {
+    get image() { return isAlive("amara") ? "images/vault_panel_speaking.jpg" : "images/vault.jpg"; },
     get text() {
       if (toldAgain()) return toldOtherwise("vault_voice"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (voiceAsks()) return voiceAsksText(); // SUN-OTHER-QUESTIONS-01

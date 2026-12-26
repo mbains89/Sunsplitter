@@ -54,9 +54,9 @@ function replyEndingLine() {
 registerScenes({
 
   // PRE: before spine_late or faction_split, after the late crisis | WRITES: order_by by choice | DEATH: none
-  // IMAGE: REUSE images/aftermath_seal_holds.jpg (Elias beside the shut hatch), or images/corridor_variant_3.jpg (people-free)
+  // IMAGE: images/fault_panel_reply.jpg (people-free)
   reply_ready: {
-    get image() { return isAlive("elias") ? "images/aftermath_seal_holds.jpg" : "images/corridor_variant_3.jpg"; },
+    image: "images/fault_panel_reply.jpg",
     get text() {
       if (!isAlive("elias")) return `${toldAgain() ? `EXCUSE ME, says the wall. I HAVE A REPLY FOR E. KANE. IS HE THERE?\n\nIt's the panel by the hatch where Tube 3 used to be, the one for reporting faults.`
         : `There's a light on, by the hatch where Tube 3 used to be. It's the panel for reporting faults. It has a reply for E. KANE, it says, and it'll wait.`}

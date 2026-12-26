@@ -80,7 +80,8 @@ registerScenes({
   //   food away. In the first telling you find both of them out; in the second each of them tells you about the other.
   // PRE: both existing stores/coolant decisions completed; if coolant came first, return for stores before this
   // WRITES: existing feedstock/ship_memory choices only | DEATH: none
-  // DEAD SPEECH/APPEARANCE: living guards on Elias, Amara and Sela | IMAGE: unchanged
+  // DEAD SPEECH/APPEARANCE: living guards on Elias, Amara and Sela
+  // IMAGE: images/elias_amara_seal.jpg, or images/corridor_variant_3.jpg when either is gone
   seal_or_food: {
     onEnter: () => { if (!state.flags.stores && !eventOrderDrawn("act1")) return "private_stores"; },
     get text() {
