@@ -17,7 +17,7 @@ const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ pe
 const out = run(`
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix", "quiet_tomas_done", "cards_night", "outside_with", "book", "radio", "drift"];
   const start = (order, doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
-    Object.assign(state.flags, { vault_sacrifice: "future", act1_left: "none", calls_left: order, telling: "a", lives_draw: "poppies-eaten-half", matter_two: "none", matter_end: "none", evening_from: privateHours(), evening: 0 }, more);
+    Object.assign(state.flags, { vault_sacrifice: "future", hour: "lena", act1_left: "none", calls_left: order, telling: "a", lives_draw: "poppies-eaten-half", matter_two: "none", matter_end: "none", evening_from: privateHours(), evening: 0 }, more);
     delete state.flags.first; delete state.flags.act1_now; for (const key of DOORS.slice(0, doors)) state.flags[key] = key === "drift" ? "none" : "done"; };
   const go = id => { state.scene = "warmth_meal"; showScene(id); return state.scene; };
   const text = () => document.getElementById("story").textContent;
