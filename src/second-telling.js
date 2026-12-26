@@ -971,50 +971,50 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     const near = closeSupper(); // SUN-SECOND-READING-01
     let t = near ? `You hear them from the corridor. There are two kettles going, because one was never enough, and everybody's talking at once.\n\nYou stand outside for a minute with your hand on the hatch. It sounds like one supper.${voicesFor("future").length && voicesFor("living").length ? ` If you listen for longer, it's two.` : ``}\n\n` : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
     t += fileFactionLine();
-    if (roomFixed("kitchen") && smallStores()) t += `One loaf has come up from the big kitchen. Everybody has worked out for themselves what a slice of it comes to, and nobody has said.\n\n`; // SUN-THIRD-READING-01
-    else if (roomFixed("kitchen")) t += near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`; // SUN-REBUILD-SHIP-01
+    if (roomFixed("kitchen") && smallStores()) t += supperAside(7, `One loaf has come up from the big kitchen. Everybody has worked out for themselves what a slice of it comes to, and nobody has said.\n\n`); // SUN-THIRD-READING-01
+    else if (roomFixed("kitchen")) t += supperAside(7, near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`); // SUN-REBUILD-SHIP-01
     if (near) { /* they're still at it */ }
-    else if (f.drift && f.drift !== "none") t += `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`;
-    else if (f.cards_night) t += `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`;
+    else if (f.drift && f.drift !== "none") t += supperAside(8, `Not so long ago the whole lot of them hung off one handrail and laughed until it hurt. You'd never know it tonight.\n\n`);
+    else if (f.cards_night) t += supperAside(8, `Someone has left ${isAlive("tomas") ? "Tomas's cards" : "the cards"} on the shelf, exactly halfway between the two. No one has touched them.\n\n`);
     t += livesCupLine(); // SUN-EMPTY-PLACE-01
-    t += bareSupperLine();
+    t += supperAside(6, bareSupperLine());
     const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
     const future = seated("future"), living = seated("living");
     if (future.length) t += `At the one by the hatch you've got ${inWords(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
     if (living.length) t += `At the one by the sink you've got ${inWords(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
     if (!near && !future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
     if (!future.length && !living.length) t += `No one stops at either for longer than it takes to fill a cup. There's hardly any talk at all.\n\n`;
-    if (isAlive("mira") && !near) t += `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`;
+    if (isAlive("mira") && !near) t += supperAside(11, `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`);
     t += (sac === "future" ? `You can see everybody's breath. The heat has gone to the vault, and you're the one who sent it.`
       : sac === "living" ? `You could take your coat off in here. The vault paid for that. The figure is chalked on the wall${isAlive("jiro") ? `, and Jiro has picked the one seat that can't see it` : ``}.`
       : shape === "future" ? `They've kept a place for you on the vault's side, and they haven't asked. The corridors are colder than they were, and people can add.`
       : shape === "living" ? `They've kept a place for you on the living side, and they haven't asked. The vault's figure is chalked on the wall. It has been rubbed out and lowered more than once.`
       : `You take a cup from each, in turn, and you drink both. Everybody watches you do it.`) + `\n\n`;
     if ((state.romance.mira && isAlive("mira")) || (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) || (state.romance.lena && isAlive("lena")))
-      t += `Some of the people here have been in the same bed, and tonight they're saying please and thank you. Nobody is taken in.\n\n`;
-    if (f.changeorders === "logged") t += `Two change orders get read off the log, 4417 and 4491. On both of them, the line for why is blank. ${isAlive("mira")
-      ? `"I left the line in," says Mira, with her back to everybody. "If I'd cut it out, you wouldn't know that there was one."` : `Mira would never have let that go by.`}\n\n`;
-    else if (f.changeorders === "buried") t += `The boarding window comes up, and who moved it. ${isAlive("mira")
+      t += supperAside(4, `Some of the people here have been in the same bed, and tonight they're saying please and thank you. Nobody is taken in.\n\n`);
+    if (f.changeorders === "logged") t += supperAside(2, `Two change orders get read off the log, 4417 and 4491. On both of them, the line for why is blank. ${isAlive("mira")
+      ? `"I left the line in," says Mira, with her back to everybody. "If I'd cut it out, you wouldn't know that there was one."` : `Mira would never have let that go by.`}\n\n`);
+    else if (f.changeorders === "buried") t += supperAside(2, `The boarding window comes up, and who moved it. ${isAlive("mira")
       ? `Mira could tell them something. She has the pages, with no signature on them, and she has your word that they stay out of the log. She waits to see whether you'll take it back.`
-      : `There's a page that has something to say about that. It isn't in the log, because you kept it out.`}\n\n`;
-    if (f.manifest === "read") t += `"Two hundred and fourteen berths," says somebody, as though it were an answer. ${isAlive("amara")
+      : `There's a page that has something to say about that. It isn't in the log, because you kept it out.`}\n\n`);
+    if (f.manifest === "read") t += supperAside(3, `"Two hundred and fourteen berths," says somebody, as though it were an answer. ${isAlive("amara")
       ? `"It's a number, love," says Amara. "I've been down that list. There are codes by some of the names, and not one word to say what they're for. So don't you go telling me that you know."`
-      : `There were codes by some of the names. You saw them yourself. Amara knew that list better than anybody, and she wouldn't guess.`}\n\n`;
-    else if (f.manifest === "declined") t += `The boarding list comes up. ${isAlive("amara")
-      ? `"It's here," says Amara, "and it's shut, because that's how the Commander left it."` : `It's shut, because that's how you left it.`} So they all say what they think is in it, and you wish that they'd stop.\n\n`;
-    if (f.manifest_exposed) t += `The seeds come up, and the third that ${isAlive("tomas")
+      : `There were codes by some of the names. You saw them yourself. Amara knew that list better than anybody, and she wouldn't guess.`}\n\n`);
+    else if (f.manifest === "declined") t += supperAside(3, `The boarding list comes up. ${isAlive("amara")
+      ? `"It's here," says Amara, "and it's shut, because that's how the Commander left it."` : `It's shut, because that's how you left it.`} So they all say what they think is in it, and you wish that they'd stop.\n\n`);
+    if (f.manifest_exposed) t += supperAside(1, `The seeds come up, and the third that ${isAlive("tomas")
       ? `isn't there. Nobody will look at Tomas, so he puts his hand up. "That'd be me," he says. "You can ask me for any of them by name. I know them all."`
       : isAlive("amara") ? `Tomas ate. "He ate one, and he saved two," says Amara. "If you've more to say about him, you can wash up while you say it."`
-      : `Tomas ate. It's an easy thing to say. He can't hear it.`}\n\n`;
-    else if (f.manifest_lie) t += `The seeds come up. A third of them went in the breach, says somebody, because your report says so. ${isAlive("tomas")
+      : `Tomas ate. It's an easy thing to say. He can't hear it.`}\n\n`);
+    else if (f.manifest_lie) t += supperAside(1, `The seeds come up. A third of them went in the breach, says somebody, because your report says so. ${isAlive("tomas")
       ? `Tomas turns his cup all the way round by the handle, and doesn't say anything.`
-      : isAlive("amara") ? `"Is that what it says," says Amara. She isn't asking.` : `Nobody here is going to say different.`}\n\n`;
+      : isAlive("amara") ? `"Is that what it says," says Amara. She isn't asking.` : `Nobody here is going to say different.`}\n\n`);
     const fav = favoritism();
-    if (fav && crew[fav.favored] && isAlive(fav.favored)) t += `There's one of them that you look at first when you come in. You always do. ${crew[fav.favored].name} looks down before you can.\n\n`;
-    if (hasMark("sela", "spoken") && isAlive("sela")) t += `Both of the kettles have a yellow circle on the lid. Sela thought that it was only fair.\n\n`;
-    if (f.crisis === "vent") t += f.ring === "carried" ? `The lower ring is open. You opened it yourself, that night. It's the short way to bed, and nobody takes it.\n\n` : `The lower ring stays shut. It was the short way to bed. Nobody mentions that.\n\n`;
-    if (isAlive("elias")) t += f.file ? `Elias still does his round of the seals, at the same hours as before. You could set a clock by it.\n\n` : `Elias is writing something down. He turns it over when you come past.\n\n`;
-    return t + factionStanding();
+    if (fav && crew[fav.favored] && isAlive(fav.favored)) t += supperAside(5, `There's one of them that you look at first when you come in. You always do. ${crew[fav.favored].name} looks down before you can.\n\n`);
+    if (hasMark("sela", "spoken") && isAlive("sela")) t += supperAside(10, `Both of the kettles have a yellow circle on the lid. Sela thought that it was only fair.\n\n`);
+    if (f.crisis === "vent") t += supperAside(5, f.ring === "carried" ? `The lower ring is open. You opened it yourself, that night. It's the short way to bed, and nobody takes it.\n\n` : `The lower ring stays shut. It was the short way to bed. Nobody mentions that.\n\n`);
+    if (isAlive("elias")) t += supperAside(9, f.file ? `Elias still does his round of the seals, at the same hours as before. You could set a clock by it.\n\n` : `Elias is writing something down. He turns it over when you come past.\n\n`);
+    return supperTrim(t) + factionStanding();
   },
 
   offshift_vess: () => {
