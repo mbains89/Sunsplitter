@@ -219,13 +219,26 @@ function installPaymentProbe(runtime) {
     globalThis.__simulationPaymentProbeInstalled = true;
     globalThis.__simulationPayments = [];
     const originalUpdateStats = updateStats;
+    // SUN-WEAR-AUDIT-01 (L-082): the late wear is a charge of the ship's, not of the choice that led there. It is marked
+    // with the place and with the share that the rule says, and audited against that (wearViolations).
+    let wearing = null;
+    const originalLateWear = lateWear;
+    lateWear = function simulationWearProbe(id) {
+      const due = {}, slip = (runTerms() || { slip: {} }).slip;
+      if (wearsAt(id)) {
+        for (const key of ["integrity", "supplies"]) if (!slip[key]) due[key] = -Math.round(state[key] * LATE_WEAR[key]);
+        if (id === "faction_split") due.cohesion = -Math.round(Math.max(0, state.cohesion - LATE_WEAR.trustFrom) * LATE_WEAR.cohesion);
+      }
+      wearing = { id, due };
+      try { return originalLateWear(id); } finally { wearing = null; }
+    };
     updateStats = function simulationPaymentProbe(changes = {}) {
       const keys = ["survivors", "integrity", "cohesion", "supplies", "embryos"];
       const before = Object.fromEntries(keys.map(key => [key, state[key]]));
       const affordable = canAffordEffects(changes);
       originalUpdateStats(changes);
       const after = Object.fromEntries(keys.map(key => [key, state[key]]));
-      globalThis.__simulationPayments.push({ changes: Object.assign({}, changes), before, after, affordable });
+      globalThis.__simulationPayments.push({ changes: Object.assign({}, changes), before, after, affordable, wear: wearing });
     };
   })()`);
 }
@@ -368,7 +381,8 @@ function economyChoiceRecord(entry, payments, before, after, sceneId) {
       declared: economyVector(payment.changes),
       actual: economyDelta(transactionBefore, transactionAfter),
       before: transactionBefore,
-      after: transactionAfter
+      after: transactionAfter,
+      ...(payment.wear ? { wear: { id: payment.wear.id, due: economyVector(payment.wear.due) } } : {})
     };
   });
   return {
@@ -383,8 +397,19 @@ function economyChoiceRecord(entry, payments, before, after, sceneId) {
   };
 }
 
+// A place charges at most once on the way through, and exactly the share that the rule says. (Once in a whole run:
+// sun-playerflow-tenser-numbers.)
+function wearViolations(record) {
+  const violations = [], places = new Set();
+  for (const { wear, actual } of record.transactions.filter(transaction => transaction.wear)) {
+    if (places.has(wear.id) || !sameEconomyVector(actual, wear.due)) violations.push({ rule: "late_wear_not_as_declared", scene: record.scene, choice: record.choiceText, place: wear.id, expected: wear.due, actual });
+    places.add(wear.id);
+  }
+  return violations;
+}
+
 function economyChoiceViolations(record) {
-  const violations = [];
+  const violations = wearViolations(record);
   const transactionDeclared = economyVector();
   const transactionActual = economyVector();
   let expectedBefore = record.before;
@@ -392,7 +417,7 @@ function economyChoiceViolations(record) {
     if (!sameEconomyVector(transaction.before, expectedBefore)) {
       violations.push({ rule: "economy_transaction_chain_gap", scene: record.scene, choice: record.choiceText, sequence: transaction.sequence });
     }
-    addEconomyVector(transactionDeclared, transaction.declared);
+    if (!transaction.wear) addEconomyVector(transactionDeclared, transaction.declared);
     addEconomyVector(transactionActual, transaction.actual);
     expectedBefore = transaction.after;
   }
@@ -826,6 +851,13 @@ function runSelfTest() {
     "fixture_economy"
   );
   assert.ok(economyChoiceViolations(phantomCredit).some(item => item.rule === "phantom_resource_credit"));
+  // SUN-WEAR-AUDIT-01: wear by the rule passes, more than the rule doesn't, and the same charge with no mark is a hidden one.
+  const none = economyVector(), full = { integrity: 50, cohesion: 50, supplies: 50, embryos: 50 }, worn = { ...full, integrity: 47, supplies: 47 };
+  const wearRecord = wear => ({ scene: "fixture_wear", choiceText: "wear", declared: none, observed: economyDelta(full, worn), before: full, after: worn,
+    transactions: [{ sequence: 0, declared: economyDelta(full, worn), actual: economyDelta(full, worn), before: full, after: worn, ...(wear ? { wear } : {}) }] });
+  assert.deepEqual(economyChoiceViolations(wearRecord({ id: "faction_split", due: economyVector({ integrity: -3, supplies: -3 }) })), []);
+  assert.ok(economyChoiceViolations(wearRecord({ id: "faction_split", due: economyVector({ integrity: -2, supplies: -3 }) })).some(item => item.rule === "late_wear_not_as_declared"));
+  assert.ok(economyChoiceViolations(wearRecord(null)).some(item => item.rule === "economy_transaction_not_declared_by_choice"));
   const injectedV5 = v5Violations({ flags: { final: "comfort", planet: "committed", vault_sacrifice: "split" }, ideology: { future: 0, living: 0 } }, { title: "Landfall", text: "The course remains locked." }, ["The recorded orders remained split between Future and Living."]);
   assert.ok(injectedV5.some(item => item.rule === "landfall_without_final_hold"));
   const weightTrueV5 = v5Violations({ flags: { final: "endure", vault_sacrifice: "split" }, ideology: { future: 11, living: 3 } }, { title: "The Long Dark", text: "The long dark holds." }, ["Across the recorded orders, Future carried more weight."]);
