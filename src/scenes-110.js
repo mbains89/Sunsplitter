@@ -83,7 +83,7 @@ Object.defineProperty(scenes.wake, "choices", {
 function beforeLeakEnd() {
   const ring = {
     vent: `"When the lower ring went, you gave the order, and you didn't look round for anybody to share it," he says. "I put that on the other side of the page. It doesn't come out even."`,
-    cut: `"On the lower ring you spent half the hull on three people," he says. "I put that on the other side of the page. It doesn't come out even."`,
+    cut: `"On the lower ring you spent the hull on two people," he says. "I put that on the other side of the page. It doesn't come out even."`,
     self: `"On the lower ring you went in yourself," he says. "I put that on the other side of the page. It doesn't come out even."`
   }[state.flags.crisis];
   return `${ring ? `\n\n${ring}` : ""}\n\nHe puts the folder back under his arm. "While they hold together, it stays shut. If they stop, I'll open it. They'd pull together against you. That's still together."`;

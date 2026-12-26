@@ -68,7 +68,7 @@ function livesAnnexChoice() {
     { who: "tomas", text: `Jiro goes on reading after the hatch is shut. He's reading out nothing, very steadily. Tomas has to go and take the headset off him. "I'm on this side," says Tomas.` }] }];
   if (way === "sela") return [{ ...base, text: "Put Sela on the channel, with the list of the seeds.", reply: [
     { who: "sela", text: `"He breathes too fast in a suit," says Sela. "He always has. I will read to him, and he will breathe once for each."` },
-    `She reads him all thirty-one kinds, one to a breath, and then she goes back to the beginning. Nine minutes of air lasts for twelve and a half. The collar goes home crooked, and it holds.`,
+    `She reads him the list, one to a breath, and then she goes back to the beginning. Nine minutes of air lasts for twelve and a half. The collar goes home crooked, and it holds.`,
     { who: "tomas", text: `"You left out the rye," says Tomas, when the helmet comes off. He's gray to the lips. "I did not leave it out," says Sela. "I was keeping it for you."` }] }];
   return [];
 }

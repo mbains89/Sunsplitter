@@ -79,7 +79,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
       return t;
     },
     get choices() { return [
-      { text: "Turn the ship. Go and get him, hard and fast.", next: "act2_tether_rush", effects: { integrity: -3, cohesion: 2 }, lean: { living: 1 },
+      { text: "Turn the ship. Go and get him, hard and fast.", next: "act2_tether_rush", effects: { integrity: -3, cohesion: 2 }, flag: { left_tomas: "turned" }, lean: { living: 1 },
         reply: `The whole ship leans. Somewhere aft somebody cheers.` },
       { text: "Hold course.", next: "left_tomas_dark", ...leavingCosts(), lean: { future: 1 } }
     ]; }

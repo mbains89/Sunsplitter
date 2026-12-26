@@ -38,7 +38,7 @@ const ENDING_MEMORIES = [
   [/^Amara put a living leaf/, "Amara put a living leaf in your hand once. It's gone brown, and you've still got it."],
   [/^Elias named the cost of your seat/, "Elias told you once what your seat on this ship had cost. Some days you think about it when you sit down."],
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
-  [/^You held Rourke's hand/, "You held Rourke's hand until it went cold. You still notice when your own are."],
+  [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
   [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
   [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest, and told you Rourke's name, and wanted nothing for either of them."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
@@ -135,7 +135,7 @@ function resolveEnding() {
     "The Way Back": () => ["images/ship_exterior_2.jpg", buildWayBackText()],
     "The Living Ship": () => ["images/ending_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
     "The Quiet Ship": () => ["images/ending_ship.jpg", buildQuietShipText(deadNames, shape, final)],
-    "Still Burning": () => ["images/observation_bridge.jpg", buildStillBurningText(crisis, shape, final, planet)],
+    "Still Burning": () => ["images/observation_bridge_alt_3.jpg", buildStillBurningText(crisis, shape, final, planet)],
     "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
     "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();
@@ -267,7 +267,7 @@ const LANDFALL_SAID = {
     openAlone: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice."`,
     vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since I came aboard. I don't get to six."`,
     hands: n => `"I can point us at it," Jiro says. "Landing is six stations, all manned. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
-    spent: () => `"I can point us at it," Jiro says. "There's nothing to put down there. The town in the plan starts with sixty-five percent of a vault, and we burned that keeping this room warm. I'm in this room. I'm only giving you the figure."`,
+    spent: () => `"I can point us at it," Jiro says. "There's nothing to start a town with. The plan opens with the restart package, and we burned that keeping this room warm. I'm in this room. I'm only reading you the plan."`,
     embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. The plan starts with sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
     hull: () => `"I can point us at it," Jiro says. "The corridor brakes harder than the hull will stand now. We'd get there. I can't give you a position for afterward."`,
     crew: () => `"I can point us at it," Jiro says. "Landing is nineteen minutes of everybody doing what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
@@ -278,7 +278,7 @@ const LANDFALL_SAID = {
     open: () => `"The numbers close," Mira says. "Hull, vault, hands. I've been over them since yesterday, looking for the one that doesn't. We could land this ship."`,
     vent: () => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and each of them has to believe the voice on the loop. I've timed how long people take to answer you since the airlock. It's four seconds too long."`,
     hands: n => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and there are ${n} of us. I tried to automate the rest. It fails in the second minute, every time."`,
-    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. The plan starts at sixty-five percent of the vault, and we spent that on heat. I'm warm, so I can't complain about it accurately."`,
+    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. The plan starts with the restart package, and we spent that on heat. I'm warm, so I can't complain about it accurately."`,
     embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. The plan starts at sixty-five percent of the vault. We're at ${n}."`,
     hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
     crew: () => `"The drive will take us there," Mira says. "Landing is nineteen minutes of people handing each other numbers. This crew isn't handing each other the salt."`,
@@ -289,7 +289,7 @@ const LANDFALL_SAID = {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
     vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
     hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
-    spent: () => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault, and you spent that on keeping people warm.`,
+    spent: () => `The landing plan is on the board. The first line of it asks for the restart package, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
     crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
@@ -395,7 +395,7 @@ function buildLandfallText(shape, planet, final) {
   if (planet === "committed" && final === "hold") {
     text += `You locked the course early and held it when the ship tried to argue. The board still shows the same destination.\n\n`;
   } else if (final === "hold") {
-    text += `You ordered the course held when it mattered. The planet stopped being a file and became a direction.\n\n`;
+    text += `You set the course when it mattered. The planet stopped being a file and became a direction.\n\n`;
   } else {
     text += `Arrival was never guaranteed — only possible.\n\n`;
   }
@@ -623,7 +623,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   const done = orderEndingLine();
   if (done) text += `${final === "hold" ? `There may be a planet at the end of this. ` : ""}${done}\n\n`;
   else if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
-  else if (final === "hold") text += `You ordered the course held. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
+  else if (final === "hold") text += `You set a course. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
   else if (final === "transmission") text += `You sent one last message into the dark. Nobody expects an answer. Somebody keeps the headset charged anyway.\n\n`;
   else if (final === "comfort") text += `You spent the fuel on being warm, and it was. You can't see as far ahead as you used to.\n\n`;
   else text += `There's nowhere that you're going. It's surprising how long it takes for people to stop asking when you'll be there.\n\n`;

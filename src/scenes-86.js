@@ -359,7 +359,7 @@ You ask her what it's a club for.
       const here = clubMembers().filter(isAlive), gone = clubGone().map(crewFirstName), f = state.flags;
       if (!here.length) return `${f.minutes === "moved" ? `It's Thursday. The paper is up on the end table in the galley, where you sent them. MEETING IN PROGRESS.
 
-The lamp is on. There are the chairs, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself. People go round her with their cups, on tiptoe.` : `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
+The lamp is on. There are the chairs, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.${nearlyAlone() ? "" : " People go round her with their cups, on tiptoe."}` : `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
 
 ${f.minutes === "joined" ? `You're late. She has left it off the latch for you.` : `You knock, and nobody comes, so you open it.`} The lamp is on. There are the crates, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.`}
 
@@ -386,13 +386,14 @@ Your name is on the list, at the top. There's a note beside it. It says, "Always
     },
     get choices() {
       const { minutes } = state.flags;
+      const other = LIVING_CREW_KEYS.filter(who => who !== "vess" && isAlive(who)); // SUN-REVIEW-GPT-STORY-01: nobody comes in who isn't there
       if (!clubMembers().some(isAlive)) return [
         { text: minutes === "joined" ? "Sit down on your crate. \"Then change the rules.\"" : minutes === "moved" ? "Sit down in the ring. \"That makes two.\"" : "Sit down on a crate. \"That makes two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "quorum" }, affinity: { vess: 5 },
           reply: [{ who: "vess", text: `${minutes === "joined" ? `"That takes a vote," says Vess. You put your hand up. She looks at it, and she puts up hers. "Carried," she says.` : `She looks up the rule. She takes a good while over it. "You're provisional," says Vess.`} Her voice is all over the place. "Meeting opens at 21:14. Item one." You both listen, and there isn't a sound, and there are two of you hearing it.` }] },
         { text: "\"Read me the minutes. From the start.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes_end: "read" }, trust: { vess: 5 },
           reply: [{ who: "vess", text: `She reads them the way she reads names, with one fact for each. By the third meeting you're both laughing. There is a motion about the pump. It was very close.` }] },
-        { text: minutes === "moved" ? "Stop the next person who tiptoes past. \"Sit down. Don't say anything.\"" : "\"Bring your notebook. We're going to the galley.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes_end: "galley" }, affinity: { vess: 3 },
-          reply: [`${minutes === "moved" ? `They sit down. So does the one after that.` : `You put the lamp in the middle of the table. People come in for water and sit down.`} Nobody asks what it's for.`, { who: "vess", text: `Vess counts heads. "We're quorate," she says. She writes it down, and underlines it.` }] }
+        ...(other.length ? [{ text: minutes === "moved" ? "Stop the next person who tiptoes past. \"Sit down. Don't say anything.\"" : "\"Bring your notebook. We're going to the galley.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes_end: "galley" }, affinity: { vess: 3 },
+          reply: [`${minutes === "moved" ? `They sit down.${other.length > 1 ? " So does the one after that." : ""}` : `You put the lamp in the middle of the table. ${other.length > 1 ? "People come in for water and sit down." : `${crewFirstName(other[0])} comes in for water, and sits down.`}`} Nobody asks what it's for.`, { who: "vess", text: `Vess counts heads. "We're quorate," she says. She writes it down, and underlines it.` }] }] : [])
       ];
       return [
         { text: "\"So that was you. Every night.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "rota" }, affinity: { vess: 4 },

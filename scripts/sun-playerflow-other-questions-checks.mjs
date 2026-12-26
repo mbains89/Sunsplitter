@@ -41,7 +41,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // SUN-OTHER-OPENING-01: the first orders, over a key, a roster and a fuse (src/scenes-39.js).
   const OPENING = { intro_lena: "the drug cabinet", intro_elias: "It's a roster.", vault_reveal: "She gives you a fuse." };
   for (const id of Object.keys(OPENING)) for (const past of ["", ...Object.keys(BEFORE)]) for (const rourke of ["stayed", "stopped", "tried", "ignored"]) for (const lena_authority of [true, false]) for (const elias_power of ["high", "limited"]) {
-    const set = telling => { start({ telling, flags: { rourke, lena_authority, elias_power, ...(past ? { before: past } : {}) } }); state.scene = id; return beforeText(id, scenes[id].text); };
+    const set = telling => { start({ telling, flags: { rourke, lena_authority, elias_power, ...(past ? { before: past } : {}) } }); if (past && rourke === "ignored") state.memories = [BEFORE[past].wake.memory]; state.scene = id; return beforeText(id, scenes[id].text); };
     const mine = set("a"), orders = scenes[id].choices, theirs = set("b") && scenes[id].choices, where = [id, past, rourke, lena_authority, elias_power].join(" ");
     if (!mine.includes(OPENING[id])) errors.push(where + ": not there"); if (set("b").includes(OPENING[id]) || set("").includes(OPENING[id])) errors.push(where + ": there in another telling");
     if (JSON.stringify(orders.map(rule)) !== JSON.stringify(theirs.map(rule))) errors.push(where + ": the orders differ"); if (orders.some((c, i) => c.text === theirs[i].text)) errors.push(where + ": a button reads the same");

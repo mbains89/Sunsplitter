@@ -57,7 +57,7 @@ ${isAlive("mira") ? `Mira Solis, the drive engineer, is behind him, and she flin
     ],
     onEnter: () => {
       kill("rourke", "died with company");
-      remember("You held Rourke's hand until it went cold.");
+      remember("You held Rourke's hand until you were the only one holding on.");
     }
   },
   rourke_stop: {
@@ -102,7 +102,7 @@ ${isAlive("mira") ? `Mira Solis, the drive engineer, has been watching from the 
       if (!alreadyDead) {
         addAffinity("mira", 8);
         // tomas affinity deferred until recovered (0.23)
-        remember("You spent the last stabilizers on a man who died anyway.");
+        remember("You opened the stores for a man who died anyway.");
       }
     }
   },

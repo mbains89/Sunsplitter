@@ -89,7 +89,7 @@ She waits.
       }
       // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
       // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
-      const table = deadSinceTether();
+      const table = diedAtTomasTable();
       const tableNames = whatRemainsJoinNames(table);
       if (state.flags.crisis === "vent") {
         t += `"I set a plate for Amara and one for Sela at the evening meal. I never got to eat with them here.`;

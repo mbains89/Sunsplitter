@@ -355,7 +355,8 @@ function eventHandoff(id) {
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
 //   minutes left; ten_end ("cut" | "kept"), what became of the voice. Read by What Remains.
-// L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"), left_jiro ("open" | "locked"),
+// SUN-REVIEW-GPT-STORY-01, src/scenes-11.js: tomas_missed (who had died aboard before Tomas came, joined with _). Read by diedAtTomasTable.
+// L-066, a rescue refused in src/scenes-73.js: left_tomas ("watched" | "logged" | "shut"; "turned" when you went back for him), left_jiro ("open" | "locked"),
 //   left_vess ("told" | "silent"). Who was left is read from state.dead with recovered unset (leftBehind). Read by What Remains.
 // SUN-BRANCHES-LATER-01 (L-066), what those branches come to later (src/scenes-77.js and 78): later_next (the scene one of these is
 //   standing in front of, cleared by later_back); tug_end, dawn_late, left_sign, left_crate, left_heading, left_fact and
@@ -1880,6 +1881,12 @@ function firstAttributableDeath() {
 function deadSinceTether() {
   const before = ["vented with the lower ring", "vented at twenty"];
   return (state.dead || []).filter(k => k !== "rourke" && !leftBehind(k) && !before.includes(state.deathCause && state.deathCause[k]));
+}
+
+// SUN-REVIEW-GPT-STORY-01: the ones he ate with. Tomas can be fetched late, and somebody can have died in the meantime.
+function diedAtTomasTable() {
+  const missed = String(state.flags.tomas_missed || "").split("_");
+  return deadSinceTether().filter(who => !missed.includes(who));
 }
 
 function eligLena()  { return isAlive("lena"); }

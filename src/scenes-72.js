@@ -93,7 +93,7 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
       { text: "File number two hundred and seven. \"The captain never takes a day off.\"", next: "dawn_door", flag: { dawn_box: "filed" }, affinity: { vess: 4 }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `She takes the pen off you and thinks about it, for about as long as the policy allows. Then she writes "Upheld," and the time.` }] },
       { text: "Take the box off the wall. \"We'll want this.\"", next: "dawn_door", effects: { cohesion: 1 }, flag: { dawn_box: "kept" }, affinity: { vess: 4 },
-        reply: [{ who: "vess", text: `"You get complaints?" says Vess. You tell her she'll have to empty it twice a day. She holds it against her chest with both arms for the rest of the two hours.` }] }
+        reply: [{ who: "vess", text: `"You get complaints?" says Vess. You tell her she'll have to empty it twice a day. She holds it against her chest with both arms, all the way back down the corridor.` }] }
     ]
   },
 

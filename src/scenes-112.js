@@ -203,7 +203,7 @@ He turns his own hands over, and looks at them.
           { end: "told", text: "\"It was. I sold it, in week eleven.\"", trust: { tomas: 5 },
             reply: [{ who: "tomas", text: `Tomas nods for quite a long time. "He went very easy," he says. "I won't be taking it back off him." He pats your knee as he gets up, twice, like somebody testing a loaf.` }] },
           { end: "vote", text: "\"We'll vote on it. This crew votes from now on.\"", affinity: { tomas: 5 },
-            reply: [{ who: "tomas", text: `"On whether I lied to a dying man?" says Tomas. It's the first thing that the ship ever votes on. He's let off, and he's the only one who votes against it.` }] }
+            reply: [{ who: "tomas", get text() { return `"On whether I lied to a dying man?" says Tomas. ${state.flags.room_cinema === "fridays" ? "It's the first thing that the ship has voted on since Friday." : "It's the first thing that the ship ever votes on."} He's let off, and he's the only one who votes against it.`; } }] }
         ]
       }
     }

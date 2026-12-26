@@ -22,7 +22,9 @@
 
 function roomsWay(call) {
   if (!roomsOn() || !isAlive(call)) return null;
-  return ({ lena: ["surgery"], tomas: ["suits"], elias: ["archive", "suits"], mira: ["lathe"] }[call] || []).find(roomFixed) || null;
+  const ways = ({ lena: ["surgery"], tomas: ["suits"], elias: ["archive", "suits"], mira: ["lathe"] }[call] || []).filter(roomFixed);
+  // SUN-REVIEW-GPT-STORY-01: with two of them open, the drawings' price can be too high when the suit's isn't.
+  return (ways.length > 1 && state.integrity < 13 && state.supplies >= 3 ? ways[1] : ways[0]) || null;
 }
 
 // The line in the scene that asks. Text only.

@@ -288,7 +288,7 @@ export function sunPlayerflowShipMemoryStoreChecks() {
     expect(other.ok && other.title === played.title, "reload Continue did not reach the ending");
     expect(other.memory.runs === 1 && other.memory.endings[id] === 1, "reload Continue counted again: " + JSON.stringify(other.memory));
     // The ending art is a recorded plate.
-    const art = { yellow_circle: "sela", landfall: "ending_landfall", living_ship: "ending_ship", quiet_ship: "ending_ship", still_burning: "observation_bridge", fracture: "ending_fracture", long_dark: "ending_ship", way_back: "ship_exterior_2" }[id];
+    const art = { yellow_circle: "sela", landfall: "ending_landfall", living_ship: "ending_ship", quiet_ship: "ending_ship", still_burning: "observation_bridge_alt_3", fracture: "ending_fracture", long_dark: "ending_ship", way_back: "ship_exterior_2" }[id];
     expect(m.plates.includes(art), "ending art " + art + " not recorded");
     return `${played.title} after ${played.path.length} screens, ${m.plates.length} plates`;
   });

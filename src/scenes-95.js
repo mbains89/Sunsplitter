@@ -63,7 +63,7 @@ They've been doing that since the day the power went.`;
     },
     choices: [
       { text: "Cut the frame loose. They're coming home with us.", next: "hive_telling", effects: { integrity: -3, supplies: 3 }, flag: { hive: "aboard" }, lean: { living: 2 }, affinity: { amara: 6 }, trust: { tomas: 5 },
-        reply: [`It takes four people and all the blankets, and you carry it as you'd carry a full bowl. It goes in hydroponics, at the far end, where the light is best. Nobody slams anything.`] },
+        get reply() { return [`It takes ${visibleLivingCrewCount() >= 4 ? "four people" : visibleLivingCrewCount() ? "all of you" : "you most of a day"} and all the blankets, and you carry it as you'd carry a full bowl. It goes in hydroponics, at the far end, where the light is best. Nobody slams anything.`]; } },
       { text: "Take one comb. Leave them the rest.", next: "course_back", effects: { supplies: 9 }, flag: { hive: "honey" }, trust: { mira: 3, elias: 2 },
         reply: [`It weighs as much as a small child. You do it with your bare hands, because gloves are clumsy, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
       { text: "Knock on the glass, and tell them. Then leave them be.", next: "course_back", effects: { cohesion: 5 }, flag: { hive: "told" }, trust: { sela: 4, tomas: 4 },
