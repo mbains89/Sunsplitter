@@ -97,9 +97,9 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("act2_tether_dock", scenes.act2_tether_dock) !== "images/tether_dock_ruined.jpg") fallbackErrors.push("act2_tether_dock with trays dead and Tomas aboard no longer shows the ruined dock");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("mira");
   if (resolveSceneImage("crisis", scenes.crisis) !== "images/corridor_variant_2.jpg") fallbackErrors.push("crisis without Mira did not use corridor_variant_2");
-  // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in crisis.jpg, so her death leaves the plate up.
+  // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in the plate, so her death leaves it up. SUN-NEW-PICTURES-01: it is Mira's now.
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
-  if (resolveSceneImage("crisis", scenes.crisis) !== "images/crisis.jpg") fallbackErrors.push("crisis without Sela no longer shows crisis.jpg");
+  if (resolveSceneImage("crisis", scenes.crisis) !== "images/mira_warped_hatch.jpg") fallbackErrors.push("crisis without Sela no longer shows its own plate");
   // SUN-HIDDEN-PLATES-01: these approved plates render at the roster their scene really has (Jiro and
   // Vess, and for lead_together Tomas, not aboard yet), and give way when anyone they show has died.
   for (const [id, aboard, faces, fallback] of [

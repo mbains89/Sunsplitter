@@ -791,7 +791,7 @@ function choiceReplyHtml(lines) {
 // ever, so its writes, its place in the trail and every hand-off after it are the same. It still opens as a screen of its
 // own when it has a real choice to offer, in an older run, and from a save that was made on it. So does a crisis that
 // broke the promise to Tomas, and a corridor where he is about to be quoted (its way out spends that line). A screen
-// with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody, nor one that
+// with a picture that no other scene shows is never folded (the corridors show theirs whenever they have a door open), and neither is a whole scene with somebody, nor one that
 // stands between two alarms (SUN-SECOND-READING-01: act3_lethal_elias_sealant is a breath, so it is a screen again).
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
   observation_nightshift_ask observation_nightshift_leave berths_manifest aftermath_seal_order aftermath_seal_holds mira_root_cause_logged vault_sacrifice act3_vault_face_read
