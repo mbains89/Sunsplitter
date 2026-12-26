@@ -11,6 +11,7 @@ import { loadGame } from "./simulate.mjs";
 
 const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  lateWear = () => {}; // the vault screen, which every stop leads to, wears the ship: that is sun-playerflow-tenser-numbers' to check
   const errors = [], walks = {}, STOPS = { lighter: ["stop_lighter", "lighter_ward", "lighter_book"], barge: ["stop_barge", "barge_aisle", "barge_lift"] };
   const HOME = "act3_vault_face"; // course_back sends a second stop on to the vault
   const ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"], LATE = ["tomas", "jiro", "vess"];
@@ -26,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const METERS = ["supplies", "cohesion", "integrity", "embryos"];
   const pick = c => { const before = METERS.map(k => state[k]), from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
     if (state.scene === from) { errors.push("stuck on " + from + ": " + c.text); return false; }
-        METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, before[i] + ((c.effects || {})[k] || 0)))) errors.push(from + " paid " + k + " wrong for " + c.text); }); return true; };
+        METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, before[i] + statChange(k, (c.effects || {})[k] || 0, before[i])))) errors.push(from + " paid " + k + " wrong for " + c.text); }); return true; };
   const runs = [{ late: LATE }, {}, { late: LATE, dead: ["mira", "lena", "amara"] }, { dead: ["elias", "sela", "lena"] }, { dead: ["elias", "amara", "sela", "lena"], stats: { supplies: 0, integrity: 3, cohesion: 0, embryos: 0 } }];
   for (const [stop, ids] of Object.entries(STOPS)) { walks[stop] = new Set();
     for (const o of runs) { const aboard = ALL.filter(w => !(o.dead || []).includes(w) && (!LATE.includes(w) || (o.late || []).includes(w)));

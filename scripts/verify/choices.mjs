@@ -561,7 +561,7 @@ export function resourceFeedbackChecks(runtime) {
     const conservation = reasonForChoice("arc_future_2", "The vault stays on.");
 
     resetRunState();
-    state.cohesion = 98;
+    state.cohesion = 99; // SUN-TENSER-NUMBERS-01: five points up here are worth two, and there's room for one
     const clampedPositive = formatEffectsHtml({ cohesion: 5 });
 
     // SUN-PRICE-TAGS-01: cost labels are honest when shown, absent from enabled
@@ -644,7 +644,7 @@ export function resourceFeedbackChecks(runtime) {
   if (!fixture.conservation.disabled || fixture.conservation.reason !== "Needs 4 Hull; 3 available") {
     errors.push(`arc_future_2 deterministic public-resource reason mismatch: ${JSON.stringify(fixture.conservation)}`);
   }
-  if (!fixture.clampedPositive.includes("+2 Cohesion (clamped)")) {
+  if (!fixture.clampedPositive.includes("+1 Cohesion (clamped)")) {
     errors.push(`clamped positive effect display changed: ${JSON.stringify(fixture.clampedPositive)}`);
   }
   if (!fixture.ceilingDirect.includes('<span class="effect-pro">Embryos already at ceiling</span>')) {
@@ -688,8 +688,9 @@ export function resourceFeedbackChecks(runtime) {
       errors.push(`setting ON (${label}) changed a disabled reason: ${JSON.stringify(onDisabled)}`);
     }
   }
+  // SUN-TENSER-NUMBERS-01: four points at 98 are worth one, and the button says one.
   const leaveClamped = byText(fixture.clampedRendered, "Leave it.");
-  if (!leaveClamped || leaveClamped.disabled || !leaveClamped.html.includes('<span class="effect-pro">+2 Cohesion (clamped)</span>')) {
+  if (!leaveClamped || leaveClamped.disabled || !leaveClamped.html.includes('<span class="effect-pro">+1 Cohesion</span>')) {
     errors.push(`setting ON: rendered clamped label changed: ${JSON.stringify(leaveClamped)}`);
   }
   if (JSON.stringify(fixture.costsOffAgain.map(button => button.html)) !== JSON.stringify(fixture.costsOff.map(button => button.html))) {

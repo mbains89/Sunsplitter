@@ -33,7 +33,7 @@ const out = run(`
         start({ trust, love }); if (go(id) !== id) { errors.push(id + " went to " + state.scene); continue; }
         persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id) errors.push(id + ": Continue"); cancelCinematic();
         const c = scenes[id].choices[i], was = { ...state }, who = id === "${ORDER}" ? "elias" : "mira"; makeChoice(c); cancelCinematic();
-        for (const k of ["supplies", "integrity"]) if (state[k] !== was[k] + ((c.effects || {})[k] || 0)) errors.push(c.text + ": pays " + k);
+        for (const k of ["supplies", "integrity"]) if (state[k] !== was[k] + statChange(k, (c.effects || {})[k] || 0, was[k])) errors.push(c.text + ": pays " + k);
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(c.text + ": can't be imported");
         if (isAlive(who) === /_end$/.test(c.next)) errors.push(c.text + ": " + who + " alive " + isAlive(who));
         const key = state.flags["alarm_" + who]; told[who + "/" + (key || i)] = state.dead.includes(who) ? state.deathCause[who] : alarmRemains(who) && livesWayRemains(who) === alarmRemains(who) ? "told" : "";

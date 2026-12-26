@@ -22,7 +22,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const list = () => scenes[state.scene].choices;
   const enabled = () => document.getElementById("choices").children.filter(b => !b.disabled).length;
   const pick = c => { const before = [state.supplies, state.cohesion, state.integrity], from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
-    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== Math.max(0, before[i] + ((c.effects || {})[k] || 0))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
+    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== Math.max(0, before[i] + statChange(k, (c.effects || {})[k] || 0, before[i]))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
   const reload = at => { const seen = text().replace(/\\s+/g, " "), raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
     if (!resumeGame()) errors.push(at + ": Continue failed"); if (!seen.includes(text().replace(/\\s+/g, " ").trim())) errors.push(at + ": Continue changed " + state.scene); };
   const r = {};
