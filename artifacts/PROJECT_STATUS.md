@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-FEWER-TAPS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-PLAIN-BUTTONS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -334,7 +334,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 833 | SUN-REVIEW-SCREENS-01 | Eight faults on the screens, from the same outside code review. On a phone held sideways the Menu has its settings beside everything else again, and the report is one column. No sound starts while the notice for adults is up. The first intro slide, which waits, no longer offers "Pause". "Needs 5 Crew" says Crew, as the top bar does. Escape leaves a small picture small. Clearer names on the ship plan, Mira's last scene is kept with the private hours, and kept words are never read as markup. Check: `scripts/sun-playerflow-review-screens-checks.mjs`. |
 | 834 | SUN-AN-HOUR-AS-01 | **L-081, new (story calls 297 to 299).** An hour as somebody else: once a run the Commander sleeps, and the player is one of the crew with the chair. What they think of the Commander goes by the run, something small happens, and the Commander wakes up to one line in the log. It takes the place of one late crew story, so runs stay as long as they were |
 | 835 | SUN-REVIEW-STORY-01 | Seventeen places where the words and the run disagreed, from the outside story and code reviews: "just darkened" after another rescue, a landing cost that was never charged, a crowd of one at the vault hatch, a child in the endings when no partner is alive, what the board says when you went in for the dead, and others. Amara's hour now also comes after the four late orders, and the smallest burn for Jiro costs two cohesion when there's enough. Calls 500 to 507. Check: `scripts/sun-playerflow-review-story-checks.mjs`. |
-| this PR | SUN-FEWER-TAPS-01 | Four screens that were only a tap (the end of Jiro's night shift, of the manifest, and of Elias at the seal) are told at the top of the next one, and their pictures are shown on every other run. The empty berths, the night shift, the seal and Vess asking to send her logs are in plain words. About twenty incidental numbers that were all nineteen are different ones. A run is about three screens shorter. Calls 513 to 515. |
+| 837 | SUN-FEWER-TAPS-01 | Four screens that were only a tap (the end of Jiro's night shift, of the manifest, and of Elias at the seal) are told at the top of the next one, and their pictures are shown on every other run. The empty berths, the night shift, the seal and Vess asking to send her logs are in plain words. About twenty incidental numbers that were all nineteen are different ones. A run is about three screens shorter. Calls 513 to 515. |
+| this PR | SUN-PLAIN-BUTTONS-01 | About sixty-five old button labels that read like a computer log, and four crisis passages (`custody_severed`, `custody_shared`, `breath_hub`, `breath_trunks`), in plain words. Same choices, prices and exits. Story call 516. |
 
 ## Open
 
