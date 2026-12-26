@@ -45,7 +45,7 @@ registerScenes({
         else if (seized) t += `"You took food off two people to teach them something. What they've learned is to hide it better."\n\n`;
         else t += `"You said the future was worth it. Come and say it at supper, to the ones it's being charged to."\n\n`;
         if (vented) t += `He does not mention the bulkhead. He does not have to. Everyone still feels the missing air.\n\n`;
-        t += `Elias, if he is present, waits to see whether you treat this as mutiny or information.`;
+        t += `${isAlive("elias") ? `Elias waits` : `Everybody waits`} to see whether you treat this as mutiny or information.`;
       } else if (isAlive("amara") && hasMark("amara", "plants_matter") && state.flags.hydro === "minimal") {
         t += `Amara has taken a recycler branch apart, without asking, to keep one tray alive. She is sitting beside it with the wrench in her lap, in case anybody would like to discuss it.\n\n`;
         t += `"You told me living things matter. Then you starved them. I chose the tray. Write me up or live with it."\n\n`;

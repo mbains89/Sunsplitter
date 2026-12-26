@@ -224,7 +224,7 @@ export function finalOrderEndingChecks(runtime) {
   const fixture = runtime.evaluate(`(() => {
     const finals = ["hold", "comfort", "transmission", "endure", "turn"];
     return {
-      living: Object.fromEntries(finals.map(final => [final, buildLivingShipText([], [], false, 52, final)])),
+      living: Object.fromEntries(finals.map(final => [final, buildLivingShipText([], [], 52, final)])),
       quiet: Object.fromEntries(finals.map(final => [final, buildQuietShipText([], "split", final)])),
       fracture: Object.fromEntries(finals.map(final => [final, buildFractureText("split", "watch", "suppress", [], [], [], final)]))
     };

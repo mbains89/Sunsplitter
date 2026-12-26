@@ -17,13 +17,13 @@ registerScenes({
     get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
     onEnter: () => {
       if (!lateHour("amara")) state.flags.junctionChoice = "amara";
-      const first = firstAttributableDeath();
+      const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
       const granted = stillFavoring("amara") || (state.affinity.amara || 0) >= 20;
       if (first) remember(`Amara ${granted ? "offered" : "withheld"} absolution for ${whoName}`);
     },
     get text() {
-      const first = firstAttributableDeath();
+      const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
       let t = lateHour("amara") ? `${lateHourOpener("amara")}, the light in hydroponics is still on, the way she leaves it.\n\n` : ``;
       t += `Night-cycle hydroponics. Condensation ticks off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"} one drop at a time, the only clock she keeps, and the kettle between you is real heat you can hold your hands over — an hour of warmth spent here and nowhere else on the ship. Two cups. She was expecting you or she always sets two.\n\n`;
@@ -53,7 +53,7 @@ registerScenes({
     },
     get choices() {
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
-      if (!firstAttributableDeath()) {
+      if (!firstDeathOnYou()) {
         const c = [ { text: "Say nothing and drink.", next: afterHour("amara") } ];
         if (state.romance.amara) c.push({ text: "Stay past the light.", next: "amara_page", tag: "private" });
         return c;

@@ -288,14 +288,14 @@ The second one says RING MOVED AGAIN. There aren't any words under that. There a
   },
 
   act2_tether_sighting: () => {
-    const f = state.flags, jiro = isAlive("jiro");
+    const f = state.flags, jiro = isAlive("jiro"), lately = rescueSettled("jiro") ? "" : "just ";
     let t = `There's a line on the roster through Brother Tomas. He was the grower in the agri-annex, and he'd been a hospital chaplain before that, and the annex went in the breach.
 
 This morning the scope has found the annex. It's four kilometers astern, all in one piece, and it's drifting. It's lit up green from the inside. Plants don't turn on their own lamps.
 
 ${{
-      future: `You've ${jiro ? "" : "just "}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
-      living: `You've ${jiro ? "" : "just "}spent some of the vault, to keep everybody warm. You'd counted everybody, and you were out by one.`
+      future: `You've ${lately}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
+      living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you were out by one.`
     }[f.vault_sacrifice] || (jiro ? `You've had Jiro home for days. There were two of them out there, and only one of them had a way to knock.` : `From the window it's about as big as the light over a fire exit.`)}`;
     if (isAlive("mira")) t += `\n\n"It's going away from us at eleven meters a second, and that figure's going up," says Mira. "After nine hours it starts to roll, and you can't dock with something that's rolling. To match it, we'd have to throw something out of the back of us. All we've got enough of is water. It's eleven hundred liters, from the reserve. I've been trying to get that number down. That's it down."`;
     else t += `\n\nThe board gives it nine hours. After that it starts to roll, and nothing can dock with it. To match it, you'd have to throw eleven hundred liters of the reserve water out of the back of the ship. That's as low as the number goes.`;
@@ -376,7 +376,8 @@ Then he gives you the names. He does all thirty-one, in order, and he doesn't hu
 "That's the whole of it," says Tomas. "What you say to the rest of them is for you to settle. I'd sooner that they knew. But you know what they can bear, and I don't, and if you ask me to keep it shut, I can do that. I've had the training."`;
     // SUN-WEAK-SCENES-01: how the lower ring was written up
     if (f.ring === "fault") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, pressure failure. Nobody has mentioned it to me. People can't generally stop telling you about a pressure failure."`;
-    else if (f.ring === "named" || f.ring === "carried") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, and next to those there's yours, and ordered. I've nothing to say to you about it yet. But it made this easier to say."`;
+    else if (f.ring === "carried") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, and somebody has written next to them that it was you who went in for them. It doesn't say who gave the order. I've nothing to say to you about it yet. But it made this easier to say."`;
+    else if (f.ring === "named") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, and next to those there's yours, and ordered. I've nothing to say to you about it yet. But it made this easier to say."`;
     return t;
   }
 });

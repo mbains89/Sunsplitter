@@ -65,9 +65,9 @@ const told = run(`
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], ORDERS = ["hold", "comfort", "transmission", "endure"], r = { bad: [], orders: {}, broken: [] };
   const NAMES = Object.fromEntries(WHO.map(k => [k, crewFirstName(k)]));
   const BUILD = {
-    living: final => buildLivingShipText(voicesFor("future"), voicesFor("living"), true, state.embryos, final), quiet: final => buildQuietShipText([], "living", final),
+    living: final => buildLivingShipText(voicesFor("future"), voicesFor("living"), state.embryos, final), quiet: final => buildQuietShipText([], "living", final),
     burning: final => buildStillBurningText("vent", "future", final, null), fracture: final => buildFractureText("future", "watch", "suppress", ["One", "Two"], voicesFor("future"), voicesFor("living"), final),
-    dark: final => buildLongDarkText(final, null, 40, true, "living", 20, 20) };
+    dark: final => buildLongDarkText(final, null, 40, "living", 20, 20) };
   for (const [name, build] of Object.entries(BUILD)) for (const dead of [[], ...WHO.map(k => [k]), ["elias", "jiro", "mira"], ["lena", "tomas", "sela"], WHO]) {
     resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true; for (const k of dead) kill(k, "test");
     const texts = ORDERS.map(final => build(final) + endingLastWords({ living: "The Living Ship", quiet: "The Quiet Ship", burning: "Still Burning", fracture: "Fracture", dark: "The Long Dark" }[name]));

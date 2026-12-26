@@ -130,7 +130,7 @@ The door chimes. Sela rests her forehead on your collarbone and lets it.
 
 She watches you struggle. She comes over to help, and it isn't help. "Checking," she says, and does it with her hands, and then she looks up at you, slowly, and does it with her mouth, and goes on giving you findings for as long as she can still talk.
 
-You pull her up and she goes up the wall as if she weighed nothing, strong and quick, one boot braced on the far wall. She keeps her eyes on the red light over the door the whole time, like the first schedule that she has ever been glad to miss. When it turns green she says a word that she can only have learned from Tomas.
+You pull her up and she goes up the wall as if she weighed nothing, strong and quick, one boot braced on the far wall. She keeps her eyes on the red light over the door the whole time, like the first schedule that she has ever been glad to miss. When it turns green she says a word that she can only have learned aboard this ship.
 
 "Log?" you ask her, once you can.
 

@@ -203,7 +203,7 @@ registerScenes({
       remember(`Spent the last night before landing with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)}.`);
     },
     text: () => landfallPartners().includes(state.flags.landfall_night)
-      ? LANDFALL_HOURS[state.flags.landfall_night] : `The berth is empty. The descent bell is an hour off.`,
+      ? LANDFALL_HOURS[state.flags.landfall_night].replace("She is not fast anymore.", state.flags.vess_intimate ? "She is not fast anymore." : "She is not fast.") : `The berth is empty. The descent bell is an hour off.`,
     choices: [
       { text: "Stay until the descent bell.", next: "landfall_threshold",
         reply: `The bell goes. Nobody in the berth moves for one whole minute, which is the longest you have been late for anything.` },

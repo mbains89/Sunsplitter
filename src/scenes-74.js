@@ -73,7 +73,9 @@ Later he lies looking up with his hand in her hair and his foot against yours.
 // The people this ship put outside, who are still going the way it was going.
 function turnStillOutbound() {
   const vented = ["vented with the lower ring", "vented at twenty"];
-  return [...new Set(state.dead)].filter(who => vented.includes(state.deathCause[who]) || leftBehind(who)).map(crewFirstName);
+  // SUN-REVIEW-STORY-01: not the ones you went in for, who were carried back; and the ones you all let go of are out there too.
+  const aboard = farewellAboard(), released = !!state.flags.farewell;
+  return [...new Set(state.dead)].filter(who => aboard.includes(who) ? released : vented.includes(state.deathCause[who]) || leftBehind(who)).map(crewFirstName);
 }
 
 registerScenes({

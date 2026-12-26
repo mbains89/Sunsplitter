@@ -1679,7 +1679,7 @@ function formatRequiresReason(req) {
       const have = (state.trust && state.trust[who]) || 0;
       // SUN-PRICE-TAGS-01: one generic line in plain words, not a meter reading.
       // A dead or unrecovered person is never voiced; the generic reason covers that case.
-      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you yet.`;
+      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you${state.promises[who] === "broken" ? `` : ` yet`}.`;
     }
   }
   return "";

@@ -168,7 +168,7 @@ After that it's brown, and then it isn't there.`
 
 COMMANDER. CLAMP FOUR ON THE DOCKING RING HAS GOT A BENT PIN. IT WAS ME THAT BENT IT. I WAS GOING TO SORT IT OUT ON TUESDAY AND NOT TELL ANYBODY. IF YOU'RE READING THIS I DIDN'T GET TO TUESDAY. DON'T LET ANYONE COME IN HARD ON FOUR. SORRY. M. ROURKE.
 
-You read the last part twice. So that's what it was.`;
+You read the last part twice. It may be what he was trying to tell you.`;
       else if (f.locker_holds === "bottle") t += cut ? `There was a bottle in here. It had something clear in it, and now it's all over your boots, and a good part of it is on fire. There's about a cupful left in the bottom.
 
 There's a list pinned up inside the door, headed OWED. Everybody aboard is on it, with a number of drinks next to the name. At the bottom it says NEW COMMANDER (ASK NAME), 1.`
