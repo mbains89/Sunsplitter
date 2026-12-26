@@ -79,15 +79,15 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
     text: () => {
       const told = toldOtherwise("act3_reckoning_cut"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `The cut is a one-way decision made of six hours of torch work. Buckled spine doesn't reseal; what opens stays open. `;
+      let t = `It takes six hours with a torch, and it can't be undone. Once the spine has buckled it won't seal again, so whatever you open stays open. `;
       if (isAlive("elias")) {
         t += state.flags.elias_power === "limited"
-          ? `Elias asks for the order, gets it, and then doesn't hand the torch off once.`
-          : `Elias runs the torch himself and doesn't hand it off once.`;
+          ? `Elias asks for the order, and gets it, and then he won't give the torch to anybody.`
+          : `Elias does it himself, and he won't give the torch to anybody.`;
       } else {
-        t += `The torch work goes in shifts, and nobody talks over it.`;
+        t += `The torch is passed round in shifts, and nobody talks.`;
       }
-      t += `\n\nThe blister opens on stale air and a man surrounded by paper. Printed starcharts, margins black with handwritten fixes — nineteen days of positions run by hand, every four hours, in a place with no one to report them to. Jiro comes out on his own, logs first, then himself, in that order.`;
+      t += `\n\nThe air that comes out is stale. Inside there's a man, and a great deal of paper. It's star charts, with the margins black with pencil: nineteen days of positions, one every four hours, worked out by hand, and nobody to report them to. Jiro hands out the logs first. Then he comes out himself.`;
       // SUN-SECOND-RUN-01: he comes back to the crew this run still has. Text only.
       if (state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela")) {
         t += ` He looks along the corridor at who has come to meet him, and then looks along it again. He gets as far as "Where is" and doesn't pick a name.`;
@@ -98,11 +98,11 @@ The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solutio
         t += `\n\nOn the way in he asks for the burn log. He reads it once, top to bottom, at his own pace. "Logged," he says, and nothing else.`;
       }
       if (isAlive("tomas") && state.recovered.tomas && !state.flags.tomas_scapegoated) {
-        t += `\n\nTomas is there when the blister opens. The two of them look at each other across nineteen days and one breach. "Rourke," Tomas says — just the name, the whole accusation and the whole grief in two syllables — and walks away before anyone can make it a conversation.`;
+        t += `\n\nTomas has come down for it. The two of them look at each other. "Rourke," says Tomas. He doesn't say anything else, and he walks away before anybody can.`;
       } else if (isAlive("tomas") && state.recovered.tomas && state.flags.tomas_scapegoated) {
-        t += `\n\nTomas doesn't come down for it. The absence stands in the corridor like a posted notice.`;
+        t += `\n\nTomas doesn't come down for it. Everybody notices, and nobody says so.`;
       }
-      t += `\n\nJiro straightens as much as nineteen days will let him, logs against his chest.\n\n"I know exactly where we are now. You won't like how far that is."`;
+      t += `\n\nJiro stands up as straight as nineteen days will let him, with the logs against his chest.\n\n"I know exactly where we are," he says. "You won't like how far it is."`;
       t += `\n\nHis name is on the board before the briefing starts.`;
       return t;
     },
