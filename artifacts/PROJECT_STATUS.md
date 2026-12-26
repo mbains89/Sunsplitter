@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-THE-TURN-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-OLD-ALARMS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -324,7 +324,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 821 | SUN-OLD-SCENES-02 | The scenes where a promise is kept or broken are told in plain words, with the call about Tomas and the annex, and the hour after each late crisis. Same choices, prices and facts. |
 | 822 | SUN-FIRST-ROOM-01 | The first room of the game is told in plain words: waking in medical, Marcus Rourke on the table and the four ways that he dies, the silence, the first answers from Lena, Elias and Mira, and the four quiet visits. The choices, prices, flags and memories are the same. Call 286. |
 | 823 | SUN-LAST-ORDER-01 | each of the four last orders is carried out in a moment of its own before the last scene of an ending without a route: the key, the key that opens nothing, what was in the message, the planet going by. No effects; the ending says how it went, in place of its general line about that order. `src/scenes-125.js`, check `scripts/sun-playerflow-last-order-checks.mjs`, decision calls 460 to 462 |
-| this PR | SUN-THE-TURN-01 | Before the drive is lit the ship is turned, and the turn is what the thin Deck 4 patch cannot take. The leak scene and the lines that recall it used to say that the drive was already burning, which contradicts SUN-LAST-ORDER-01, where the key is turned afterward. Call 287. |
+| 824 | SUN-THE-TURN-01 | Before the drive is lit the ship is turned, and the turn is what the thin Deck 4 patch cannot take. The leak scene and the lines that recall it used to say that the drive was already burning, which contradicts SUN-LAST-ORDER-01, where the key is turned afterward. Call 287. |
+| this PR | SUN-OLD-ALARMS-01 | The late alarms for Lena, Elias and Mira are told in plain words in the runs told the first way, with their results and what the others say afterward. The choices, prices, deaths and causes are the same. Call 288. |
 
 ## Open
 

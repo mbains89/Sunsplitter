@@ -36,7 +36,7 @@ const LINES = [
   { scene: "status", who: "elias", flag: "elias_power", high: "the quotas already filled in", limited: "He is waiting for you to order one" },
   { scene: "status", who: "lena", flag: "lena_authority", true: "over Lena's signature alone", false: "The line for your signature is blank" },
   { scene: "private_stores", who: "elias", flag: "elias_power", high: "You gave me security", limited: "You said no freelancing" },
-  { scene: "act3_lethal_lena_clock", who: "lena", flag: "lena_authority", true: "She signs the line herself", false: "You wanted your name on every major intervention" }
+  { scene: "act3_lethal_lena_clock", who: "lena", flag: "lena_authority", true: "She signs for it herself", false: "You wanted your name on anything big" }
 ];
 for (const { scene, who, flag, ...lines } of LINES) {
   const all = Object.values(lines);

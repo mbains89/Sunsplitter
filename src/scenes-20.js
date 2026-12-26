@@ -12,13 +12,13 @@ act3_lethal_lena_power: {
     if (!isAlive("lena")) return `The vault transfer remains in the power log. Medical is empty.`;
     if (state.flags.alarm_lena === "vault") return lenaVaultText(); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_power(); // SUN-AFTER-THE-RING-01
-    return `The outer cradle pumps go dark in sequence. The vault's viability figure falls by ten before the medical isolator reaches full current.
+    return `The pumps at the far end of the vault go off, one at a time. You can hear each of them stop. The number goes down by ten, and only after that do the lamps in medbay come all the way up.
 
-Lena's trace falls below the red line. The vault trace does not recover.
+On one screen Lena's trace drops back under the red line. On the other one, the number for the vault stays where it is.
 
-She checks the cradle count first, then her own pulse.
+She looks at the vault's first. Then she takes her own pulse.
 
-"Both patients are on the board," she says. "Keep them there."`;
+"That's two patients," says Lena. "Leave them both up on the wall, where I can see them."`;
   },
   choices: [
     { text: "Keep both numbers visible. Continue.", next: "act3_vault_face" }
@@ -84,12 +84,12 @@ Her coat is on the hook. There are two people sitting outside, waiting to be see
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
     const reply = livesLenaEndReply() || (isAlive("tomas") // SUN-CREW-LIVES-01
-      ? { who: "tomas", text: `"She told me I'd live, in the bored voice she kept for true things," Tomas says at the medical hatch. "Write her in the count as Lena. Not as medical."` }
+      ? { who: "tomas", text: `"She told me that I'd live," says Tomas, at the medbay hatch. "She said it in that bored voice. She kept that one for things that were true. Put her on the board as Lena, would you? Don't put medical."` }
       : isAlive("elias")
-        ? { who: "elias", text: `Elias takes the medical keys off her board and clips them to his belt. "Medical is uncovered. I hold the keys until somebody can use them."` }
+        ? { who: "elias", text: `Elias takes the keys to medbay off her hook, and puts them on his belt. "Until there's somebody," he says. He goes on standing there.` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Lena Voss. Medical, oh-three-seventeen. Final position."` }
-          : `Nobody speaks on the medical channel. At the next watch the duty roster prints without her.`);
+          : `Nobody says anything on the medical channel. The next roster prints without her. Nobody had to tell it.`);
     return [
       { text: "Close the active chart. Continue.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
     ];
