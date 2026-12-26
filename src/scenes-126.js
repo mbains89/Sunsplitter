@@ -8,8 +8,9 @@
 //   close_<name> and close_<name>_late.
 //   quarrel_<name>  before a call or the late crisis, after close_<name>. The crisis breaks it off.
 //   mend_<name>     on a late watch, once the air or the heat has been answered, and before close_<name>_late
-// LENGTH: the two of them take the place of the late crew story that close_<name> had left (quarrelTakes). A run with no
-//   story left to give, because a past has one or because it has already begun, has no quarrel.
+// LENGTH: the two of them take the place of the late crew story that close_<name> had left (quarrelTakes), and share it with the hour
+//   as somebody else. If that story has already begun they come all the same: a romance with Vess starts late, and half of hers
+//   would have had no quarrel. In a run where the Commander's past has that place, there's none.
 // PRECONDITIONS: flags.close and close_did, its partner living, no promise broken to her, and for the quarrel three people or more.
 // STATE WRITES: flags quarrel_for (the crew story it stands in for), quarrel ("said" | "sorry" | "left") and mend ("made" |
 //   "hers" | "not"); affinity and trust.
@@ -31,7 +32,7 @@ const quarrelOn = who => state.flags.close === who && !closeCold(who);
 
 for (const who of CLOSE_PARTNERS) {
   LIVES_BEATS[`quarrel_${who}`] = { cast: [who], due: id => [...CALL_SCENES, "act3_crisis_declare"].includes(id) && quarrelOn(who) && visibleLivingCrewCount() >= 3 &&
-    !!state.flags.quarrel_for && !!state.flags.close_did && !state.flags.quarrel && state.crisisPath == null };
+    (!!state.flags.quarrel_for || !before()) && !!state.flags.close_did && !state.flags.quarrel && state.crisisPath == null };
   // Ahead of her last moment, which is written for two people who are speaking to each other.
   LIVES_BEATS[`mend_${who}`] = { cast: [who], due: id => ["spine_late", ...LATE_WATCH].includes(id) && quarrelOn(who) &&
     !!state.flags.quarrel && !state.flags.mend && !!(state.flags.breath_answer || state.flags.custody_answer) };

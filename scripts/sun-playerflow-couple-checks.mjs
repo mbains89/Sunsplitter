@@ -1,6 +1,6 @@
 // SUN-BEING-A-COUPLE-01 (L-050) — a quarrel with a partner, and making up or not (src/scenes-126.js).
 // Drives the real scripts through simulate.loadGame. Checks that:
-//   1. a romance takes the place of both late crew stories, and a run with only one to give has no quarrel;
+//   1. a romance takes the place of both late crew stories, never of one that has begun, and a run with a past has no quarrel;
 //   2. the quarrel comes after her first moment and before the crisis, once, and never with fewer than three aboard;
 //   3. the making up waits for the crisis, and her last moment waits for the making up, unless a promise to her is broken;
 //   4. every answer writes its flag, lands where the moment stood, survives Continue, and moves nothing but her;
@@ -33,7 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start(who); if (livesHas("half") || livesHas("ifme")) errors.push(who + ": a late crew story still plays"); closeEnter(who);
     if (new Set([state.flags.close_for, state.flags.quarrel_for]).size !== 2 || !state.flags.quarrel_for || livesHas("half") || livesHas("ifme")) errors.push(who + ": the places are not taken");
     start(who, { half: "signed" }); closeEnter(who); if (state.flags.quarrel_for) errors.push(who + ": takes a story that has begun");
-    for (const [why, flags, o] of [["no place", { ...on, quarrel_for: undefined }], ["before her first moment", { ...begun, close: who }], ["said", { ...on, quarrel: "said" }], ["broken", on, { broken: true }], ["dead", on, { dead: [who] }], ["after", on, { after: true }], ["alone", on, { dead: others.slice(1) }]]) {
+    for (const [why, flags, o] of [["a past", { ...on, quarrel_for: undefined, before: BEFORE_KEYS[0] }], ["before her first moment", { ...begun, close: who }], ["said", { ...on, quarrel: "said" }], ["broken", on, { broken: true }], ["dead", on, { dead: [who] }], ["after", on, { after: true }], ["alone", on, { dead: others.slice(1) }]]) {
       start(who, flags, o); if (go(CALL).startsWith("quarrel_")) errors.push(who + ": quarrels when it should not, " + why); }
     for (const dead of [[], ...others.map(w => [w]), others.slice(2)]) { start(who, on, { dead }); if (go(CALL) !== "quarrel_" + who) { errors.push(who + ": no quarrel without " + dead + ", " + state.scene); continue; } read("quarrel " + who, who, dead); }
     for (let i = 0; i < 3; i++) {
