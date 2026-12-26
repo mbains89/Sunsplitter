@@ -330,7 +330,7 @@ export function vaultRevealTradeoffChecks(runtime) {
     if (!source.includes(phrase)) errors.push(`vault_reveal tradeoff framing missing: ${phrase}`);
   }
   if (fixture.depleted.choiceCount !== 4 || fixture.depleted.enabledCount !== 1 ||
-      !/No reserve can move/i.test(fixture.depleted.fallbackText || "") ||
+      !/There's nothing to move/i.test(fixture.depleted.fallbackText || "") ||
       fixture.depleted.fallbackNext !== "status" || !same(fixture.depleted.fallbackDelta, [0, 0, 0, 0]) ||
       fixture.depleted.scene !== "status" || fixture.depleted.priority !== "both") {
     errors.push(`vault_reveal depleted-state L-021 fallback mismatch: ${JSON.stringify(fixture.depleted)}`);
@@ -558,7 +558,7 @@ export function resourceFeedbackChecks(runtime) {
     state.integrity = 3;
     state.cohesion = 8;
     state.supplies = 2;
-    const conservation = reasonForChoice("arc_future_2", "Lock conservation mode.");
+    const conservation = reasonForChoice("arc_future_2", "The vault stays on.");
 
     resetRunState();
     state.cohesion = 98;

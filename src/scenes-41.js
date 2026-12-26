@@ -86,8 +86,8 @@ There's no mystery about it. The ship was built for one launch day, and left on 
     },
     choices: [
       // Forward only — must not re-enter lead_prompt declaration (0.20.2)
-      { text: "Let them work. Do not turn competence into another speech.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
-      { text: "Log the gains. Quiet success still has to be counted.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
+      { text: "Let them work. Don't make a speech about it.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
+      { text: "Write it up on the board. Good days ought to be counted as well.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
     ]
   },
 
@@ -105,7 +105,7 @@ She turns the plate round, so that you can see.
 "It was warm," says Sela. "It got in my eyes, and I complained. Those are facts. If we only keep what is useful in the dark, we will forget that there was ever anything to complain of."`,
     choices: [
       { text: "Tell her the yellow is a fact worth protecting.", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `Sela puts down the brush. "Thank you," she says. "It needs two of us. If only one person remembers a thing, it is an opinion." She picks the brush up again, and she does the next part more slowly.` }] },
-      { text: "Ask what she would refuse to optimize away.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
+      { text: "Ask what else she would never let go of.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
       { text: "Say nothing. Leave the plate where it is.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She doesn't mind. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
@@ -129,7 +129,7 @@ DRIVE SYSTEMS, says the patch on her sleeve. It's the only clean thing about her
 
 She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [
-      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
+      { text: "Tell her it's people first, if it's them or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
       { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"The ship, and the air as low as it'll go," says Mira. "There's a number for as low as it'll go. I'd much rather have a number than be told to do my best."` }] },
       { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits for four seconds. For her that's a long time. Then she picks one of them herself, and goes back to work, and doesn't tell you which.`] }
     ]
@@ -162,7 +162,7 @@ She puts a small leaf in your hand. It's pale, and there isn't much of it, but i
 
 "If you're going to call the plants a luxury, say it out loud," says Amara. "I'd rather know."`,
     choices: [
-      { text: "Promise the living things still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
+      { text: "Promise her that the plants still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
       { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Right so," says Amara. She doesn't take the leaf back. "The math and I will get on grand, love. It's whoever's doing it that I'd worry about."` }] }
     ],
     onEnter: () => remember("Amara put a living leaf in your hand.")

@@ -155,11 +155,11 @@ Mira has already done the sums, twice.
       return t;
     },
     choices: [
-      { text: "Refuse the binding. The living keep authority.",
+      { text: "Say no. Whoever's alive decides.",
         next: "prom_direct_keep",
         effects: { integrity: -1 },
         remember: "You refused the Earth-era binding. The living kept authority." },
-      { text: "Accept the binding. The ark runs safer under the old rules.",
+      { text: "Say yes. The ship's safer under the old rules.",
         next: "prom_direct_break",
         effects: { integrity: 2 },
         remember: "You bound the ark to directives written by the dead." }

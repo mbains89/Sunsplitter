@@ -819,8 +819,8 @@ function foldScreen(id, exit) {
 // Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
-  time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
-    "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works.",
+  time_pass: [230, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+    "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",

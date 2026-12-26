@@ -37,7 +37,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     fresh(); if (miraDead) kill("mira", "finished the repair");
     if (route === "no_parts") { state.embryos = 40; state.supplies = 1; }
     showScene("arc_future_2");
-    const pick = choicesOf("arc_future_2").find(c => c.flag && c.flag.embryo_ceiling && (route === "refuse" ? c.text.startsWith("Refuse") : c.text.startsWith("There are no parts")));
+    const pick = choicesOf("arc_future_2").find(c => c.flag && c.flag.embryo_ceiling && (route === "refuse" ? c.text.startsWith("No brownouts") : c.text.startsWith("There are no parts")));
     if (pick) makeChoice(pick);
     state.supplies = 61; state.embryos = Math.max(state.embryos, 60);
     const flag = state.flags.embryo_ceiling;

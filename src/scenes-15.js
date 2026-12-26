@@ -127,28 +127,28 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     text: () => {
       const told = toldOtherwise("act3_vault_face"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `Third watch. You take the long way back. ${leftBehind("tomas") ? "Two decks up there is a collar with nothing on the other side of it" : "Two decks up the annex still smells of soil"}; down here the vault is odorless, ${{
-        living: `some of the gauges have stood lower since your order, and a light is on that shouldn't be.`,
-        future: `the gauges have not dropped since your order, and a light is on that shouldn't be.`
-      }[state.flags.vault_sacrifice] || `and a light is on that shouldn't be.`}`;
+      let t = `It's the third watch, and you're going the long way back. ${leftBehind("tomas") ? "Two decks up there's a collar with nothing on the other end of it." : "Two decks up, it still smells of soil."} Down here it doesn't smell of anything. ${{
+        living: `Some of the gauges are lower than they were, because of what you ordered. `,
+        future: `The gauges are where you told them to stay. `
+      }[state.flags.vault_sacrifice] || ``}There's a light on in the vault, and there shouldn't be.`;
       if (isAlive("sela")) {
-        t += `\n\nSela is sitting with the manifest terminal, reading aloud to a room of frost and steel. She does not stop when you come in. She finishes the entry first.
+        t += `\n\nSela's sitting on the floor with the manifest terminal, reading aloud. There's nobody in there to read to. There's only frost. She sees you, and she doesn't stop until she has got to the end of the line.
 
-"E-6103. Female. Donor pair deceased, Jakarta arcology. Name field completed at deposit: Noor."
+"E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is Noor."
 
-She looks up. "Most of the name fields are empty. The parents left the naming to whoever will raise them. Some could not bear to choose. This pair could not bear not to." Her finger rests beside the line, not on it. "I read one entry aloud each day. I did not begin at the first. I began a little way before her, because she has a name. There are one hundred forty thousand and six. I will not finish. But each one that I reach has been said once, out loud, by somebody living, inside the ship that carries her."`;
+She looks up. "Most of them do not have a name," she says. "The parents have left it for whoever will bring them up. Some of them could not bear to choose. These two could not bear not to." She has her finger next to the line. She doesn't put it on it. "I read one out each day. I did not start at the first. I started a little before her, because I wanted to get to her. There are one hundred forty thousand and six, and I will not finish. But each one that I do get to has been said out loud, once, by somebody who is alive."`;
       } else if (isAlive("elias")) {
-        t += `\n\nElias is at the manifest terminal. He doesn't startle, because he heard you thirty meters ago.
+        t += `\n\nElias is at the manifest terminal. He doesn't jump. He heard you thirty meters ago.
 
-"Started at one," he says. "E-0001 through E-0027 so far. One a shift." He turns the tablet so you can see today's line. "This one has a name filled in. E-6103 — I skipped ahead once, to check if any did. Noor. Jakarta. Parents dead."
+"I started at one," he says. "I've done twenty-seven. It's one a shift." He turns the tablet round so that you can see. "That one has a name. E-6103. I went on ahead once, to see if any of them had. Noor. Jakarta. The parents are dead."
 
-He sets the tablet down flat. "I count exits. My whole life. These don't have any yet. Somebody should still be counting them."`;
+He puts it down flat. "I count doors," he says. "I always have. These haven't got any doors yet. I thought that somebody had better count them."`;
       } else {
-        t += `\n\nThe terminal is dark and no one is here to read it, so you read it yourself, for the first time — the manifest, entry by entry, one hundred forty thousand and six lines of the argument the vault has never once made out loud.
+        t += `\n\nThere's nobody there. The terminal has been left on, so you sit down and read it. You never have before. There's one line for each of them, and there are one hundred forty thousand and six lines.
 
-Most of the name fields are empty. At E-6103 one isn't. Female. Donor pair deceased, Jakarta arcology. Name field completed at deposit: Noor. Two people on a dying planet filled in a form for a person who does not exist yet, and could not bear to leave that line blank.
+On nearly all of them, the box for a name is empty. At E-6103 it isn't. Female. Both donors deceased. Jakarta arcology. Noor. Two people had a form to fill in, about somebody who didn't exist yet, and they got as far as that box and couldn't leave it.
 
-You say it out loud, once, to the frost. It is the first name anyone has spoken in this room.`;
+You say it out loud, to see what it sounds like. Nobody has ever said a name in here before.`;
       }
       return t;
     },

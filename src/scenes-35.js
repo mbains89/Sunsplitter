@@ -4,10 +4,10 @@
 registerScenes({
 
   favor_mira: {
-    text: `Mira listens to the request without looking up from the board.\n\n"You want me to free sealed maintenance stock that's inventory-locked to a department that doesn't exist on this voyage. That's a favor, not a work order."\n\nShe finally meets your eyes.\n\n"I'll do it once. After that, the next time you need a miracle, the answer is the board."`,
+    text: `Mira goes on reading the board while you ask her.\n\n"There's a cage of spare parts on Deck 2," she says. "It belongs to a department that nobody ever got round to filling. It's locked, and I have the code. That isn't a work order. That's a favor."\n\nShe looks at you, to see whether you know the difference.\n\n"I'll do it once," says Mira. "The next time that you need a miracle, I'll show you the list of parts."`,
     choices: [
-      { text: "Take the favor. Accept that she will remember the debt the other way.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
-      { text: "Withdraw the ask. You will not spend her goodwill on parts.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }
+      { text: "Take the parts. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
+      { text: "Tell her to forget it. It isn't worth a favor.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }
     ],
     onEnter: () => {
       if (!isAlive("mira")) return "pursuit_window";

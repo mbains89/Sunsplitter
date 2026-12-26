@@ -164,7 +164,7 @@ function exerciseDestination(fixtures, mode) {
         click(choice.text);
         if (state.scene === "patch_fails") {
           expect(f.pick === "hold", "non-course action entered patch");
-          click(f.abort ? "Stop the turn." : "Hold course anyway.");
+          click(f.abort ? "Stop the turn." : "Hold the turn.");
           if (f.abort) {
             expect(state.scene === "final_choice" && state.flags.planet === originalPlanet,
               "aborted burn lost destination history");

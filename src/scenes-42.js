@@ -66,15 +66,15 @@ registerScenes({
   bond_elias: {
     get text() {
       if (toldAgain()) return TOLD_AGAIN.bond_elias(); // SUN-SECOND-TELLING-03
-      return `Elias does not do small talk. He does, apparently, keep a sealed bulb of something that was never ship-issue.\n\nHe pours two measures without asking whether you drink. The common area is empty enough that the silence is a choice, not an accident.\n\n"Rourke used to sit here after docking runs," he says. Not a eulogy. A coordinate. "He never stopped talking. I asked him to, once. He did."\n\nHe does not ask for your past. He does not offer his. He lets the shared quiet be the whole transaction — two people who have already made hard calls, not pretending the next ones will be easier.`;
+      return `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he pours out two without asking if you drink.\n\nThere's nobody else in the common area. You could both have found somewhere to be.\n\n"Rourke used to sit here after docking runs," he says. "He never stopped talking. I asked him to, once." He moves his cup a little to the left. "He did, too. It was horrible."\n\nHe doesn't ask you about before. He doesn't tell you about his. You've each done something lately that you won't be telling anybody about, and it's quite restful to sit next to someone in the same position.`;
     },
     get choices() {
       // 0.23.3: early exit stays lead_prompt; post-vault (recovered path) returns to act3_spine_next
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
-        { text: "Drink. Let the quiet stand without turning it into a briefing.", next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back." },
+        { text: "Drink it. Don't turn it into a briefing.", next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back." },
         { text: "Ask one question about what he was before the lists.", next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "Selection security. Pad side. I checked names against berth lists. Long before the cascade." He drinks. "The lists were the job before they were the ship. That was one question, Commander."` }] },
-        { text: "Leave the bulb untouched. You will not soften this chain of command.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" } }
+        { text: "Leave the bulb where it is. You're still the Commander.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" } }
       ];
     },
     image: "images/bond_elias.jpg"
@@ -123,9 +123,9 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.bond_elias_mending(); // SUN-SECOND-TELLING-05
       // Preserve the already-authored unmended-jacket consequence, not a new reconciliation.
       if (!isAlive("mira") && miraDiedByCommanderCall()) {
-        return `A work jacket lies folded beside Elias. The cuff is split. A needle rests across the open seam.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it where it is.`;
+        return `There's a work jacket folded up next to Elias. The cuff is torn, and there's a needle in it.\n\nHe sees you looking.\n\n"Not tonight, Commander," he says.\n\nHe folds the jacket over the needle. You leave it there.`;
       }
-      return `Before you leave, Elias draws a work jacket across his knees. The cuff has opened along an old seam. He puts the needle through where the previous stitches held.\n\n"Hold the edge, Commander."\n\nYou hold it. His stitches are small and close, the knot buried where it will not catch on a hatch. He tests the seam with both thumbs.\n\n"You do all of them?" you ask.\n\n"The torn ones."\n\nThere is no list beside the jacket. You have seen him keep lists for less.\n\nHe folds it with the repaired cuff on top.\n\n"Leave it on the chair. They know where to look."\n\nFor once, he has given you a task that ends when it is done.`;
+      return `You're getting up to go when Elias pulls somebody's work jacket across his knees. The cuff has come open along the old stitches.\n\n"Hold that edge, Commander."\n\nYou hold it. He puts the needle back through the same holes. His stitches are very small, and he hides the knot on the inside, where it won't catch on a hatch. Then he pulls at it with both thumbs, to see.\n\n"Do you do everybody's?" you ask him.\n\n"Only the torn ones."\n\nYou look for the list. There's always a list. There isn't one for this.\n\nHe folds the jacket with the good cuff on top. "Leave it on the chair," he says. "They'll know where to look."\n\nIt's the only job that anybody has given you lately that was finished when you'd finished it.`;
     },
     get choices() {
       return [{ text: "Return to the ship's work.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];
@@ -145,7 +145,7 @@ registerScenes({
       return `As you get up, you ask Jiro how far it is to the common area.\n\n"Forty seconds. Fifty if the hatch sticks."\n\nYou repeat the estimate. He looks up from the chart.\n\n"Most people ask for meters."\n\n"You don't."\n\nHis thumb trembles against the paper. He presses it flat without comment.\n\n"Meters don't tell you whether someone will still be there."\n\nYou leave the second stool pulled out. He reaches to put it away, then stops.\n\n"Forty seconds back," he says. "The hatch only sticks on the way out."\n\nIt's the first time that he has told you the way back as well, without being asked.`;
     },
     get choices() {
-      return [{ text: "Leave the second stool out. Return to duty.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];
+      return [{ text: "Leave the second stool out. Go back to work.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];
     }
   },
 
@@ -172,7 +172,7 @@ registerScenes({
 "${all ? `There are four of them, and I've heard five opinions of you.` : `I've been round everybody. I've got more opinions of you than I have people.`} ${first}" He looks at his boots, and then at you. "They're choosing sides, Commander, and they don't know what the sides are. So tell me what kind of ship this is. Today, if you can."`;
     },
     get choices() { return saidOtherwise([
-      { text: "I will not rule by fear. We hold together or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
+      { text: "Nobody gets ruled by fear. We hold together, or we die together.", next: "lead_together", effects: { cohesion: 10, integrity: -2 }, flag: { leadership: "together" } },
       { text: "Hard rules. Clear consequences. No debate.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
       { text: "Tell me who is already talking against me.", alive: "elias", next: "lead_watch", effects: { cohesion: -11, integrity: 2 }, flag: { leadership: "watch" } }
     ], [
@@ -226,7 +226,7 @@ By the next shift the rules are being kept, all six of them, and it's very quiet
     },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis", effects: { integrity: 1 } },
-      { text: "Enforce the first ration cut yourself. Make the rule real.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it's real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] },
+      { text: "Make the first ration cut yourself, where they can see it.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it's real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] },
       { text: "Leave the seventh one up.", next: "power_crisis", effects: { cohesion: 2 }, flag: { rules: "please" }, lean: { living: 1 }, reply: [`Nobody mentions it, and nobody rubs it out.`, { who: "elias", text: `"I can find out whose writing that is," Elias says. You tell him that you'd rather he didn't. He looks relieved.` }] }
     ]
   },
@@ -253,7 +253,7 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
     },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis" },
-      { text: "Ask Elias to watch those three quietly. Do not act yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, flag: { elias_list: "watched" }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] },
+      { text: "Ask Elias to keep an eye on those three. Nothing more yet.", alive: "elias", next: "power_crisis", effects: { cohesion: -2 }, flag: { elias_list: "watched" }, trust: { elias: 8 }, reply: [{ who: "elias", text: `"Quietly," Elias agrees. He does not write the names down. He never needed to.` }] },
       { text: "Tell him to write down the fourth one as well.", aliveAll: ["elias", "mira"], next: "power_crisis", flag: { elias_list: "four" }, trust: { elias: -2, mira: -2 }, reply: [{ who: "elias", text: `Elias gets out a pencil. He looks at the paper for some time. "How are you spelling that, Commander?" he says. It has four letters.` }] }
     ]
   },
