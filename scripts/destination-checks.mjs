@@ -19,8 +19,10 @@ import { createHash } from "node:crypto";
 // is told anew (ending text, flags.last_night and the crisis line of the outcome rows; titles, resources and What Remains unchanged).
 // SUN-LAST-ORDER-01: the order is carried out first (order_out), and the ending says how: flags.last_order and one paragraph of each row; titles, resources and What Remains unchanged.
 // SUN-LAST-CHOICE-01: final_choice's first telling is in plain words (text of all 480 rows); compared row by row with the base, the state, setup, orders, prices and image of none moved.
+// SUN-TENSER-NUMBERS-01: a gain near the top counts for less (hull, trust and food, from 65 up). With statChange returning the full amount the old
+// outcome print comes back, so nothing else moved.
 const BASELINE_MATRIX = "f581b22714ea4723225ee41c6d2e1894dd85e48ac0ec8714f6ff8c655448a8cc";
-const BASELINE_OUTCOMES = "8822f83beb6624f78e457c80ce9ad8bdfa444a0c6f95807c09adf84dc8d16d74";
+const BASELINE_OUTCOMES = "1b95d920b52c6ad94d09fd68c9e88a346d852a0647df876c3262ed208b653e52";
 const planets = ["unset", "deferred", "committed"];
 const navs = ["jiro", "mira", "rough", "jiro_dead", "jiro_missing", "jiro_debt", "mira_debt", "dead"];
 const memories = ["quiet", "proper_seal", "jury_rig", "open_wound"];

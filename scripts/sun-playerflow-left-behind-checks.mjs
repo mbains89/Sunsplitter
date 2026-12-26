@@ -27,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (!resumeGame()) errors.push(at + ": Continue failed"); if (!seen.includes(text().replace(/\\s+/g, " ").trim())) errors.push(at + ": Continue changed " + state.scene); };
   const pick = c => { const before = [state.supplies, state.cohesion, state.integrity], from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
     if (state.scene === from) { errors.push("stuck on " + from + ": " + c.text); return false; }
-    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== Math.min(100, before[i] + ((c.effects || {})[k] || 0))) errors.push(from + " paid " + k + " wrong for " + c.text); }); return true; };
+    ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== Math.min(100, before[i] + statChange(k, (c.effects || {})[k] || 0, before[i]))) errors.push(from + " paid " + k + " wrong for " + c.text); }); return true; };
   for (const [who, route] of Object.entries(ROUTES)) for (const [label, o] of [["whole", {}], ["few", { dead: ["mira", "lena", "amara", "sela"] }], ["nobody", { dead: ["mira", "lena", "amara", "sela", "elias"] }], ["empty", { stats: { integrity: 1, supplies: 0, cohesion: 4 } }]]) {
     const at = who + "/" + label, set = { ...o, recovered: route.before }; walks[who] = walks[who] || {};
     const go = trail => { start(set); const survivors = state.survivors; show(route.from); if (!pick(list().find(c => c.next === route.first))) return;

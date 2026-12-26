@@ -53,7 +53,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (enabled() < 1) errors.push(name + ": nothing to press with nothing left");
       const c = list()[n]; if (!canAffordEffects(c.effects)) continue; const was = [state.supplies, state.cohesion, state.integrity];
       clear(); makeChoice(c); r.ways++; const flag = Object.keys(c.flag)[0], value = c.flag[flag];
-      ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== was[i] + ((c.effects || {})[k] || 0)) errors.push(name + ": paid " + k + " wrong for " + c.text); });
+      ["supplies", "cohesion", "integrity"].forEach((k, i) => { if (state[k] !== was[i] + statChange(k, (c.effects || {})[k] || 0, was[i])) errors.push(name + ": paid " + k + " wrong for " + c.text); });
       if (state.scene !== landing) errors.push(name + ": landed on " + state.scene + ", not " + landing);
       if (state.flags.later_next !== undefined) errors.push(name + ": bookmark left behind"); if (state.flags[flag] !== value) errors.push(name + ": did not write " + flag);
       (r.flags[flag] = r.flags[flag] || []).push(value); reload(name + " after");
