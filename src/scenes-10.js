@@ -28,17 +28,17 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act2_tether_sighting"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
-      let t = `The contact resolves on the third scope pass: the agri-annex, whole, trailing four kilometers back on nothing but its own dying momentum. The observation strip still glows green. Someone is keeping the grow-lamps fed. The annex roster has one name on it: Brother Tomas, grower. Before the pads he was a hospital chaplain.
+      let t = `On the third pass of the scope there's something there. It's the agri-annex, in one piece, four kilometers back, with no engine of its own. The strip of window along its side is still green, so somebody is keeping the grow lamps fed. The roster for it has a single name, Brother Tomas, grower. Before the pads he was a hospital chaplain.
 
 ${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
-        future: `Four kilometers. You have ${isAlive("jiro") ? "" : "just "}darkened the corridors for people who have not been born. There is a man under that green light who has.`,
-        living: `Four kilometers. You have ${isAlive("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm, and all that time there was one more, back there, keeping his own lamps lit.`
-      }[state.flags.vault_sacrifice] || `Four kilometers. On a living world that was the length of a long walk home. Here it is the distance a green light has ${isAlive("jiro") ? `fallen behind while you went for somebody else` : `been falling while nobody was looking back`}.`}`;
+        future: `You have ${isAlive("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
+        living: `You have ${isAlive("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
+      }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${isAlive("jiro") ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
       if (isAlive("mira")) {
-        t += `\n\nMira reads the drift twice before she says it out loud. "It's falling behind us at eleven meters a second, and the figure is getting worse. In nine hours it starts to tumble, and nothing catches a tumble. We can match it by venting reserve water as reaction mass. Eleven hundred liters. That's the number. It doesn't get smaller by waiting."`;
+        t += `\n\nMira reads the drift twice before she says it. "We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling. I can match it if I throw out reserve water. Eleven hundred liters. It won't get cheaper while we talk."`;
       } else {
-        t += `\n\nThe drift solution comes off the boards the same way either way: nine hours until the annex starts to tumble. Matching it means venting eleven hundred liters of reserve water as reaction mass. The number does not get smaller by waiting.`;
+        t += `\n\nThe board has worked it out: nine hours until the annex starts to tumble. To match it you would have to throw out eleven hundred liters of reserve water. It won't get cheaper while you think.`;
       }
       if (isAlive("elias")) {
         t += `\n\n"Nine hours," Elias says. "${{
@@ -53,12 +53,12 @@ ${{
           t += `\n\n"Deck Four pushed back another fragment last night. When it finishes, I hold you to the order of operations."`;
         }
       }
-      if (isAlive("lena")) t += `\n\n"If Tomas is alive in there, he's been living on sprouted seed stock and reclaimed water," Lena says. "Malnourished, half-blind from the lamps, and treatable. ${state.flags.crisis === "vent" ? "The lower ring was not treatable. Factor that." : "Dead isn't. Factor that."}"`;
+      if (isAlive("lena")) t += `\n\n"If he's alive, he's been living on sprouted seed and his own washing-up water," Lena says. "He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}"`;
       if (isAlive("amara")) {
         t += `\n\nAmara doesn't look away from the green light. "${{
           full: "Whatever I've kept green in here, he has the rest of it out there with him, on one bad rope.",
           minimal: "You left me a single row, and there's a whole garden out there with a man in it, on one bad rope."
-        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} You'll not be offered a cheaper miracle than eleven hundred liters. You'll also never drink a miracle."`;
+        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} Eleven hundred liters is cheap for that, love. You'll go thirsty for it, and I'll be the one telling you when you can drink."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.amara === "made" &&
             (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {

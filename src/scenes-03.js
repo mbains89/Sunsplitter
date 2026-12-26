@@ -52,7 +52,7 @@ registerScenes({
     get text() {
       const told = toldOtherwise("aftermath"); // SUN-AFTER-THE-RING-01, SUN-THIRD-RUN-01
       if (told) return told;
-      let t = `The cost is what's left.\n\n`;
+      let t = `Afterward you count.\n\n`;
       const livingN = (typeof visibleLivingCrewCount === "function")
         ? visibleLivingCrewCount()
         : null;
@@ -122,7 +122,7 @@ registerScenes({
       if (isAlive("lena")) {
         t += `Lena finds you in the observation blister.\n\n"I've brought everyone's chart up to date," she says. "I left one out."\n\nShe hesitates, then adds quietly: "${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The first hour, before anybody woke you, I went into the docking collar to get Rourke out, and I didn't stop to find a suit. It isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
       } else {
-        t += `There is no medical officer left to translate the cost into months. The ship simply continues, thinner than it was.`;
+        t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;
       }
       return t;
     },

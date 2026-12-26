@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const EMBRYO = "The vault comes into this fault already bleeding: the lower ceiling you accepted is still on the board, and anything the vault loses now comes off it.";
+const EMBRYO = "The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.";
 const LENA_ALIVE = " Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.";
 const LENA_DEAD = " Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.";
 const SELA = " One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.";
@@ -81,11 +81,11 @@ for (const c of out.embryo) {
   const label = `embryo ${c.route}${c.miraDead ? " (Mira dead)" : ""}`;
   assert.ok(c.picked && c.flag === "lowered", `${label}: arc_future_2 did not write embryo_ceiling`);
   assert.equal(count(c.before, EMBRYO), 1, `${label}: the pre-choice text should carry the lower-ceiling line once`);
-  assert.ok(c.before.indexOf("full vault divert.") < c.before.indexOf(EMBRYO), `${label}: the line should follow the irreversible-damage sentence`);
+  assert.ok(c.before.indexOf("for as long as you live in it.") < c.before.indexOf(EMBRYO), `${label}: the line should follow the irreversible-damage sentence`);
   assert.ok(!c.after.includes(EMBRYO), `${label}: the post-choice text repeats the line`);
   if (c.miraDead) assert.ok(!c.before.includes("Mira"), `${label}: the dead are named`);
 }
-assert.ok(!out.embryoUnset.includes("already bleeding"), "embryo: line renders without embryo_ceiling");
+assert.ok(!out.embryoUnset.includes("The vault was short already"), "embryo: line renders without embryo_ceiling");
 
 // lena_notes
 const L = out.lena;
@@ -181,7 +181,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     let ended = false, selaAtRead = null, embryoShown = false;
     for (let step = 0; step < 700; step++) {
       const id = state.scene;
-      if (document.getElementById("story").innerHTML.includes("already bleeding")) embryoShown = true;
+      if (document.getElementById("story").innerHTML.includes("The vault was short already")) embryoShown = true;
       if (id === "act3_vault_face_read" && selaAtRead === null) selaAtRead = isAlive("sela");
       if (id === "ending_check" || !scenes[id]) { ended = true; break; }
       const sc = scenes[id];
