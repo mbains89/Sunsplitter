@@ -20,23 +20,23 @@ registerScenes({
       else if (ring === "mask_kept" && isAlive("sela")) t += `Sela's cough is back. She does it into her sleeve, and looks to see where you are.\n\n`;
       else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. Today other people are doing it too.\n\n`;
       t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
-      t += `There are still ways to hold the loop that do not mean naming a living person for the vents.\n\n`;
-      t += `One needs nothing but hands. The others burn stock, or need someone still breathing and still able.`;
+      t += `Nobody has to be put out of the lock, so that the rest can breathe. Not yet. There are other ways.\n\n`;
+      t += `One of them only takes hands. The others use something up, or they need somebody who's still well enough to do it.`;
       return t;
     },
     get choices() { return [
       {
-        text: "Cannibalize sterile filters and outer embryo racks.",
+        text: "Take the sterile filters off the outer racks. What's in the racks is lost.",
         next: "breath_racks",
         requires: { embryos: { min: 12 }, cohesion: { min: 2 } },
         effects: { embryos: -12, cohesion: -2 }
       },
       {
-        text: nearlyAlone() ? "Go into the contaminated scrubber trunks yourself, by hand." : "Send crew into the contaminated scrubber trunks by hand.",
+        text: nearlyAlone() ? "Go into the trunks yourself, and scrape them out." : "Send people into the trunks, to scrape them out.",
         next: "breath_trunks"
       },
       {
-        text: "Convert the hydroponics garden into a disposable biological scrubber.",
+        text: "Run the bad air through the garden. It'll kill the garden.",
         next: "breath_garden",
         alive: "amara",
         requires: { supplies: { min: 6 }, cohesion: { min: 1 } },
@@ -44,7 +44,7 @@ registerScenes({
         lean: { living: 1 }
       },
       {
-        text: "Put the vulnerable into controlled black sleep. Lena stays awake to manage.",
+        text: "Put the weak ones to sleep, so that they breathe less. Lena stays awake.",
         next: "breath_blacksleep",
         alive: "lena",
         requires: { supplies: { min: 4 } },
@@ -102,24 +102,24 @@ registerScenes({
     text: () => {
       if (nearlyAlone()) { // SUN-STORY-BIBLE-01: nobody to send
         const name = lastOneName();
-        return `You go in head first, in a suit, with a scraper made out of a tray rail. The trunks are sixty centimeters across. ${name ? `${name} is in the next one. You can hear each other the whole way along: a scrape, a stop, somebody coughing inside a helmet, a scrape.` : `You can hear yourself the whole way along: a scrape, a stop, a cough inside the helmet, a scrape.`}\n\nFour hours in, the air behind you starts to move, and all it smells of is cold.\n\nIt's clear as far as frame nine. Frame ten is still foul, and your hands won't close anymore.\n\nLungs remember the work.`;
+        return `You go in head first, in a suit, with a scraper made out of a tray rail. The trunks are sixty centimeters across. ${name ? `${name} is in the next one. You can hear each other the whole way along: a scrape, a stop, somebody coughing inside a helmet, a scrape.` : `You can hear yourself the whole way along: a scrape, a stop, a cough inside the helmet, a scrape.`}\n\nFour hours in, the air behind you starts to move, and all it smells of is cold.\n\nIt's clear as far as frame nine. Frame ten is still foul, and your hands won't close anymore.`;
       }
       let t = `They go in head first, in suits, with scrapers made out of tray rails. The trunks are sixty centimeters across. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet, a scrape.\n\n`;
       t += `Four hours in, the grille over your head breathes out, and all it smells of is cold.\n\n`;
       if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. Say the word and I go on."\n\n`;
       else t += `The suit channel says that it is clear as far as frame nine. Frame ten is still foul. Whoever is at the front can't close their hands anymore.\n\n`;
-      t += `Lungs remember the work. People remember who was sent.`;
+      t += `Nobody has asked who chose the names. They all know.`;
       return t;
     },
     get choices() { return [
       {
-        text: nearlyAlone() ? "Come out. Log the exposure." : "Pull them out. Log the exposure.", flag: nearlyAlone() ? {} : { said_work: "pulled" }, // with nobody else in the trunks there is nobody to come back to it
+        text: nearlyAlone() ? "Come out. Log the exposure." : "Pull them out, and write down who went.", flag: nearlyAlone() ? {} : { said_work: "pulled" }, // with nobody else in the trunks there is nobody to come back to it
         next: "breath_after",
         effects: { cohesion: -5, integrity: -1 }, trust: { lena: 5, tomas: 4 },
         reply: nearlyAlone() ? [`You come out before the trunks are clean. It all goes on the exposure log, with every minute.`] : [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
       },
       {
-        text: "Seal the fouled branch. Spend nothing more here.", flag: nearlyAlone() ? {} : { said_work: "sealed" },
+        text: "Shut off the foul one. Nobody else goes in.", flag: nearlyAlone() ? {} : { said_work: "sealed" },
         next: "breath_after", trust: { lena: -5, tomas: -4 },
         reply: [`You seal the fouled branch where it is. The suits come out, the hatch dogs shut, and the trunk drops off the air schematic as if it had never carried air.`]
       }

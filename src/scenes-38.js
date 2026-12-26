@@ -22,7 +22,7 @@ Whatever you say next, it'll have been all round the ship by supper.`;
     choices: [
       { text: "Sit up. Take command. Demand what Lena and Elias already know.", aliveAll: ["lena", "elias"], next: "intro_lena", effects: { cohesion: 3 }, flag: { rourke: "ignored" } },
       { text: "Go to the dying man first.", alive: "rourke", next: "dying", effects: { cohesion: 5 } },
-      { text: "Stay silent a moment longer. Let the empty ship settle.", next: "silence", effects: { cohesion: -4 } }
+      { text: "Say nothing yet.", next: "silence", effects: { cohesion: -4 } }
     ]
   },
   dying: {
@@ -35,7 +35,7 @@ Rourke's eyes find yours. There's something that he wants to tell you. He tries 
 ${isAlive("elias") ? `"We haven't got time for the dying, Commander," says Elias, from the hatch. He says it quietly, because the man can hear.` : ""}`; },
     choices: [
       { text: "Stay with him until the end. No one dies alone if you can help it.", next: "rourke_end", effects: { cohesion: 6, supplies: -2 }, flag: { rourke: "stayed" } },
-      { text: "Order Lena to stop. Conserve everything for the living.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },
+      { text: "Order Lena to stop. Save it for somebody who'll live.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },
       { text: "Ask Lena what she needs to try anyway.", alive: "lena", next: "rourke_try", effects: { supplies: -9, cohesion: 2 }, flag: { rourke: "tried" } }
     ]
   },

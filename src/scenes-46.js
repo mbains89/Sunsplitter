@@ -71,7 +71,7 @@ Lena gets one eye open. "Two patients," she says. "One line." She has to stop, a
       }
       return t;
     },
-    get choices() { return [ { text: "Leave both numbers on the board. Continue.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
+    get choices() { return [ { text: "Leave both numbers up.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
   },
 
   // PRE: from prom_line choice 2 | WRITES: onEnter kill(victim) + promises.lena="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse
@@ -130,10 +130,10 @@ Medbay stays open after that. She doesn't.`;
     // SUN-PROMISE-FORWARD-01: pre-crisis the test returns to Lena's clock. Mira can be the patient
     // only post-crisis (custody_answer "severed"), so the Elias branch never applies there.
     get choices() {
-      if (state.crisisPath == null) return [ { text: "Sign the board. Continue.", next: "act3_lethal_lena_clock" } ];
+      if (state.crisisPath == null) return [ { text: "Sign it.", next: "act3_lethal_lena_clock" } ];
       const next = state.flags.prom_line_other === "mira" && !isAlive("mira") && isAlive("elias") &&
         miraDiedByCommanderCall() && !state.flags.pair_shield ? "pair_shield_cold" : "prom_direct";
-      return [ { text: "Sign the board. Continue.", next } ];
+      return [ { text: "Sign it.", next } ];
     }
   },
 
@@ -181,7 +181,7 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
       }
       return t;
     },
-    get choices() { return [ { text: "Let the walls go quiet. Continue.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
+    get choices() { return [ { text: "Listen with her for a bit.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
   },
 
   // PRE: from prom_direct choice 2 | WRITES: onEnter promises.mira="broken" (idempotent) | DEATH: none | IMG: reuse
@@ -199,7 +199,7 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
       }
       return t;
     },
-    get choices() { return [ { text: "Take the better numbers. Continue.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
+    get choices() { return [ { text: "Take the good numbers, and go.", next: state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split" } ]; }
   },
 
   // ═══════════════ C. SELA TEST (Custody insertion) ═══════════════

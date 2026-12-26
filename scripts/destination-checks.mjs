@@ -123,21 +123,21 @@ function exerciseDestination(fixtures, mode) {
       fixture(f);
       if (mode === "route") {
         resetRunState(); display("status");
-        if (f.opening === "ration") click("Ration immediately");
-        else if (f.opening === "repairs") click("Prioritize life support");
+        if (f.opening === "ration") click("Ration everything, from now.");
+        else if (f.opening === "repairs") click("The air and the hull.");
         else {
           click("We need a destination.");
           click(f.planet === "committed" ? "Set course. We go there" : "Not yet. Stabilize");
         }
         const planet = state.flags.planet;
         // Controlled milestone contexts; actual relevant buttons, not a full playthrough.
-        display("transmission"); click("Log it and hold course");
+        display("transmission"); click("Log it, and hold course.");
         expect(state.flags.planet === planet && state.flags.signal === "ignore", "signal invented destination");
         display("act3_reckoning_cut"); click("Briefing. One hour.");
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
-        display("sun_payoff"); click("Leave them without a speech.");
+        display("sun_payoff"); click("Say nothing about it, either way.");
         expect(state.scene === "final_choice" && state.flags.sun_doctrine === "silent", "doctrine order did not open the final orders");
         expect(state.flags.planet === planet && state.flags.priority === f.opening, "route lost original choice");
         checkLabels(); continueTwice(snapshot(), html(), readRawSave());

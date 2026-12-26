@@ -25,7 +25,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       fresh(); setup();
       if (branch === "collar") {
         showScene("act3_lethal_mira_board");
-        const exit = scenes.act3_lethal_mira_board.choices.find(c => c.text.startsWith("Cut the transfer collar"));
+        const exit = scenes.act3_lethal_mira_board.choices.find(c => c.text.startsWith("Cut the collar loose."));
         row[name][branch] = { next: exit.next };
         continue;
       }

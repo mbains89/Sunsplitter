@@ -59,7 +59,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
     const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
     const opts = [
       {
-        text: "Fire the last pressure-rated sealant cartridges. Seat B-four from here.", flag: { said_elias: "sealant" },
+        text: "Use the last of the sealant, and shut it from here.", flag: { said_elias: "sealant" },
         next: "act3_lethal_elias_sealant",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -67,7 +67,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the brace result is the reply; act3_lethal_elias_brace retired.
       {
-        text: "Blow the exterior brace. Stop the pressure front and let the hull pay.", flag: { said_elias: "brace" },
+        text: "Blow the brace off the outside. The door drops, and the hull pays.", flag: { said_elias: "brace" },
         next: "act3_lethal_mira_board",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
@@ -81,7 +81,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
       {
         text: volunteers
           ? "Accept Elias's assessment. Seal him into Station B-four."
-          : "Order Elias inside. Close upstream behind him.",
+          : "Order Elias inside, and shut the door behind him.",
         next: "act3_lethal_elias_end",
         alive: "elias"
       }
@@ -141,7 +141,7 @@ The pressure goes on dropping for another four seconds. Then it stops. The rack'
 Elias looks at every other door on the deck until he's sure of it. "That's that one," he says. "There isn't any for the next one."`;
   },
   choices: [
-    { text: "Log the empty rack. Continue.", next: "act3_lethal_mira_board" }
+    { text: "Hang the empty rack back on its hook.", next: "act3_lethal_mira_board" }
   ],
   image: "images/work_elias.jpg"
 },
@@ -199,7 +199,7 @@ It was his own rule. You stand there for all eleven.`;
           ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
           : `The next roster has a gap in it where his name was. Nobody writes in it.`);
     return [
-      { text: "Mark the station sealed. Continue.", next: "act3_lethal_mira_board", reply: [reply] }
+      { text: "Wait until it's flat. Then go in for him.", next: "act3_lethal_mira_board", reply: [reply] }
     ];
   },
   image: "images/corridor_variant.jpg"

@@ -44,14 +44,14 @@ function exerciseRemainsLean() {
     display("vault_sacrifice");
     state.cohesion = 11;
     display("vault_sacrifice");
-    const futureBtn = button("Divert everything to the vault");
-    const livingBtn = button("Divert everything to life support");
+    const futureBtn = button("Everything to the vault.");
+    const livingBtn = button("Everything to the people who are breathing.");
     expect(futureBtn && futureBtn.disabled, "full Future vault divert was still affordable at cohesion 11");
     expect((futureBtn.innerHTML || "").includes("Needs 12 Cohesion"),
       "one-cohesion Future gate reason drifted");
     expect(livingBtn && !livingBtn.disabled, "living vault exit vanished");
     expect(!button("Split the difference"), "always-on split third returned");
-    click("Divert everything to life support");
+    click("Everything to the people who are breathing.");
     expect(state.flags.vault_sacrifice === "living", "living vault flag drifted");
     expect(state.ideology.future === 0 && state.ideology.living === 16,
       "recorded order weights after forced living vault drifted");
