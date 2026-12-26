@@ -50,7 +50,7 @@ const SHIP_MEMORY_PLATE_ELEMENTS = ["scene-image", "ending-image", "what-remains
 const SHIP_MEMORY_STEM_RE = /^[a-z0-9_]+$/;
 const SHIP_MEMORY_PRINT_RE = /^[0-9a-f]{8}$/;
 const SHIP_MEMORY_MAX_PLATES = 256;
-const SHIP_MEMORY_MAX_PRINTS = 8;
+const SHIP_MEMORY_MAX_PRINTS = 64; // a slot can hold an old ending for a long time, and opening it again isn't another run
 const SHIP_MEMORY_MAX_TRAIL = 16;
 const SHIP_MEMORY_MAX_COUNT = 1_000_000;
 // SUN-SAVED-RUNS-01 (L-054, lead's call): each save slot holds its own run, and runs in different
@@ -65,6 +65,9 @@ const SHIP_MEMORY_TRAIL_SLOTS = ["1", "2", "3"];
 let shipMemorySession = null;
 let shipMemoryRawSeen = undefined;
 let shipMemoryWriteFailed = false;
+// SUN-REVIEW-GPT-SAVES-01: the changes that storage hasn't taken yet. The next write puts them on what is stored by then, so
+// that a run which another tab finished in the meantime stays.
+let shipMemoryPending = [];
 // A stored value from a newer version (v > 1): read nothing, write nothing, no downgrade clobber.
 let shipMemoryForeign = false;
 
@@ -263,28 +266,49 @@ function shipMemoryUpdate(change) {
   try {
     const memory = shipMemoryCurrent();
     if (shipMemoryForeign) return false;
-    const next = shipMemoryClone(memory);
+    let next = shipMemoryClone(memory);
     if (!change(next)) return false;
-    return shipMemoryWrite(next);
+    if (shipMemoryWriteFailed) next = shipMemoryCaughtUp(next, change);
+    const written = !!next && shipMemoryWrite(next);
+    if (written) shipMemoryPending = [];
+    else shipMemoryPending.push(change);
+    return written;
   } catch (e) {
     return false;
   }
+}
+
+// After a write that failed: this session's copy with the change in it, or, when another tab has written since, what is
+// stored now with everything that is waiting put on top. Null for a newer version's value.
+function shipMemoryCaughtUp(mine, change) {
+  let raw;
+  try { raw = localStorage.getItem(SHIP_MEMORY_KEY); } catch (e) { return mine; }
+  if (raw === shipMemoryRawSeen) return mine;
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch (e) { /* unreadable: starts empty, as in shipMemoryCurrent */ }
+  const stored = shipMemorySanitize(parsed);
+  if (!stored) return null;
+  if (raw === null && shipMemoryRawSeen) shipMemoryPending = []; // another tab was told to forget the ship
+  for (const waiting of [...shipMemoryPending, change]) waiting(stored);
+  return stored;
 }
 
 // SUN-LOG-LINE-01: keeps the line with the last finished run, so the next one to finish starts a clean page, and
 // "Forget this ship" takes it too. An empty line takes it out again. It never leaves the device and is in no save.
 function shipMemoryWriteLogLine(text) {
   const line = shipMemoryLogLine(text);
-  let kept = false;
+  let kept = false, run;
   shipMemoryUpdate(memory => {
     if (!memory.last) return false;
+    const now = memory.prints[memory.prints.length - 1];
+    if ((run = run || now) !== now) return false; // another run has finished since: the line isn't about that one
     kept = true;
     if (line === (memory.last.line || "")) return false;
     if (line) memory.last.line = line;
     else delete memory.last.line;
     return true;
   });
-  return kept;
+  return kept && !shipMemoryWriteFailed;
 }
 
 // SUN-MEMORY-BOARD-01 (D8(a)): "Forget this ship". Removes this key and nothing else: no save, no
@@ -296,6 +320,7 @@ function shipMemoryForget() {
     if (shipMemoryForeign) return false;
   } catch (e) { /* storage unreadable: forget the session copy below */ }
   shipMemorySession = shipMemoryEmpty();
+  shipMemoryPending = [];
   try {
     localStorage.removeItem(SHIP_MEMORY_KEY);
   } catch (e) {
@@ -376,6 +401,16 @@ function shipMemoryRunPrint() {
   return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
+// SUN-REVIEW-GPT-SAVES-01: is the ending on screen the last run that finished? An older one can be opened from its slot.
+function shipMemoryLastIsThisRun() {
+  try {
+    const { prints } = shipMemoryCurrent();
+    return prints[prints.length - 1] === shipMemoryRunPrint();
+  } catch (e) {
+    return true;
+  }
+}
+
 // The five forks this run took, from run state plus the trail. A fork the run never reached is absent.
 function shipMemoryRunForks(trail) {
   const flags = state.flags || {};
@@ -405,12 +440,18 @@ function shipMemoryRecordRun(title, slot) {
   if (!ending) return false;
   let print;
   try { print = shipMemoryRunPrint(); } catch (e) { return false; }
+  let run = null; // read from the run once: storage may take this change later, in the middle of another run
   return shipMemoryUpdate(memory => {
     if (memory.prints.includes(print)) return false;
     const key = shipMemoryTrailSlot(slot);
     const trail = key && memory.trail[key] ? memory.trail[key].slice() : [];
-    const forks = shipMemoryRunForks(trail);
-    const lost = (state.dead || []).filter((key, index, list) => SHIP_MEMORY_CREW.includes(key) && list.indexOf(key) === index);
+    run = run || {
+      forks: shipMemoryRunForks(trail),
+      lost: (state.dead || []).filter((key, index, list) => SHIP_MEMORY_CREW.includes(key) && list.indexOf(key) === index),
+      left: typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [],
+      night: ["night_known", "night_found"].flatMap(flag => nightList((state.flags || {})[flag])) // SUN-FIRST-NIGHT-01
+    };
+    const { forks, lost, left, night } = run;
     memory.runs = Math.min(memory.runs + 1, SHIP_MEMORY_MAX_COUNT);
     memory.endings[ending] = Math.min((memory.endings[ending] || 0) + 1, SHIP_MEMORY_MAX_COUNT);
     for (const key of lost) memory.lost[key] = Math.min((memory.lost[key] || 0) + 1, SHIP_MEMORY_MAX_COUNT);
@@ -423,10 +464,8 @@ function shipMemoryRecordRun(title, slot) {
       counts[outcome] = Math.min((counts[outcome] || 0) + 1, SHIP_MEMORY_MAX_COUNT);
     }
     memory.last = { ending, lost, forks };
-    const left = typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [];
     if (left.length) memory.last.kept = left;
     memory.kept = shipMemoryKept([...memory.kept, ...left]);
-    const night = ["night_known", "night_found"].flatMap(flag => nightList((state.flags || {})[flag])); // SUN-FIRST-NIGHT-01
     memory.night.found = [...new Set([...memory.night.found, ...night])];
     memory.prints = memory.prints.concat(print).slice(-SHIP_MEMORY_MAX_PRINTS);
     if (key) delete memory.trail[key];
