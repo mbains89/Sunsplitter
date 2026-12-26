@@ -95,21 +95,21 @@ ${{
     },
     text: () => {
       let t = state.flags.tether_jiro // SUN-COURSE-MAP-01
-        ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. The deck shudders each time. Half a year of drinking water leaves as fog and thrust. The other half stays in the tanks, where he said it would.`
-        : `The vent takes eleven minutes. The whole ship feels it — a long shudder through the deck as a year of drinking water leaves as fog and thrust.`;
+        ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. The deck shudders each time. Half a year of drinking water goes out of the back as fog. The other half stays in the tanks, where he said it would.`
+        : `It takes eleven minutes. The whole ship shudders, all the way along, and a year of drinking water goes out of the back as fog.`;
       if (isAlive("mira")) {
         t += `\n\n"Closing at two meters a second," Mira reports. "Match in forty minutes. Whoever rides the tether launches in twenty."`;
       } else {
         t += `\n\nMatch in forty minutes. Whoever rides the tether launches in twenty.`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara is already rewriting the ration boards. She does it in front of everyone, which is the point. "There's the new ceiling, now. Nobody's to look surprised at dinner."`;
+        t += `\n\nAmara is rewriting the ration board already, out in the corridor, where everybody can watch her do it. "There's the new ceiling, now. Nobody's to look surprised at dinner."`;
       }
       // SUN-CALLBACKS-01: the vented ring, cited by the man who approved it. Text only.
       if (isAlive("elias") && state.flags.crisis === "vent") {
         t += `\n\nElias watches the fog go. "The last thing we vented had people in it. This is water." He looks round, to see who heard him.`;
       }
-      t += `\n\nThe catch needs a hand on the line. Someone goes out.`;
+      t += `\n\nSomebody has to go out on the line and catch it.`;
       return t;
     },
     get choices() { return tetherRiders(); }
