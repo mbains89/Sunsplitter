@@ -167,6 +167,7 @@ function asideExit() { return state.flags.act1_now === "seal" ? "power_crisis" :
 function drawEventOrder() {
   for (const group of Object.values(EVENT_GROUPS)) state.flags[group.left] = drawnOrder(eventsDrawn(group));
   if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
+  if (state.flags.calls_left) state.flags.calls_drawn = state.flags.calls_left; // SUN-REVIEW-SAVES-01: for "Fly this ship again"
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
   const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
@@ -268,6 +269,7 @@ function eventHandoff(id) {
 //   call_now (the one being played). All four are absent in a run that plays the written order.
 //   SUN-LATE-ALARMS-01: call_back ("out" while the first call has broken into the corridor, then how much of the corridor had
 //   been spent when the player came back to it). Read by act3_spine_next.
+//   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by

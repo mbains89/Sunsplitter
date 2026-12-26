@@ -458,21 +458,14 @@ function commitNewRunWithCommander(opts) {
   }
   if (typeof clearNewRunSlotMark === "function") clearNewRunSlotMark();
   const draft = readCommanderCreateDraft();
-  const ship = opts && opts.sign === "later" ? sentShip : draft.ship; // a first run isn't asked: it has the ship that was sent
-  const started = beginFreshCampaign({ persist: true, slot, day: draft.day, again: draft.again, ship, before: opts && opts.sign === "later" ? "" : draft.before });
+  const later = !!opts && opts.sign === "later"; // a first run isn't asked any of it: it has the ship that was sent, if one was
+  const started = beginFreshCampaign({ persist: true, slot, ...(later ? { ship: sentShip, unsigned: true }
+    : { day: draft.day, again: draft.again, ship: draft.ship, before: draft.before, commander: draft, terms: draft.terms }) });
   if (!started) return false;
-  if (ship || !sentShip) forgetSentShip(); // a damaged link has no ship in it, and is done with too
-  if (opts && opts.sign === "later") {
-    state.flags.first = "unsigned";
-    if (typeof persistSave === "function") persistSave({ silent: true, slot });
-    showCinematic("intro");
-    return true;
-  }
-  applyCommanderTokens(draft);
-  if (draft.terms) { applyRunTerms(draft.terms); renderStatus(); } // SUN-RUN-TERMS-01
+  if (later || draft.ship || !sentShip) forgetSentShip(); // a damaged link has no ship in it, and is done with too
   if (typeof persistSave === "function") persistSave({ silent: true, slot });
   const line = document.getElementById("intro-line-3");
-  if (line && draft.commanderCallsign && line.setAttribute) {
+  if (!later && line && draft.commanderCallsign && line.setAttribute) {
     line.setAttribute("data-commander-callsign", draft.commanderCallsign);
   }
   showCinematic("intro");
@@ -511,7 +504,8 @@ function signCommander() {
   hideCommanderCreate();
   setCommanderSigning(false);
   showScreen("game");
-  showScene(next.id, Object.assign({}, next.opts, { signed: true }));
+  // SUN-REVIEW-SAVES-01: nobody has seen this scene yet, also when a reload on the form has resumed into it.
+  showScene(next.id, Object.assign({}, next.opts, { signed: true, resume: false, skipOnEnter: false }));
   if (typeof persistSave === "function") persistSave({ silent: true });
   return true;
 }

@@ -190,7 +190,7 @@
       "course", "course_leg", "course_marks", "course_seen", "course_spare", "tender", "relay", "relay_sela", "lighter", "barge",
       "course_was", "suite", "suite_with", "sail", "customs", "knock",
       "day", "again", "aside", "aside_was", "shop", "shop_limit", "shop_round", "duct", "duct_rule", "duct_step", "duct_wrong", "chess", "chess_who", "chess_was", "chess_notes", "chess_asked", "wakeup", "wakeup_fix", "wakeup_say", "lost_bag", "lost_gave", "lost_end", "locker_code", "locker_holds", "locker_was", "locker", "locker_asked", "locker_end",
-      "act1_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
+      "act1_drawn", "calls_drawn", "act1_was", "mouse", "course_done", "cold", "cold_by", "birthday", "hum",
       "hive", "hive_told", "diner", "diner_end", "probe", "mirror",
       "place_back", "place_did", "matter", "matter_was", "matter_one", "matter_two", "matter_end",
       "annex_trouble", "annex_was", "annex_end", "blister_trouble", "blister_was", "blister_end", "collar_trouble", "collar_was", "collar_end",

@@ -394,7 +394,7 @@ function lastRunFlag(slot, flag, known) {
 // middle one it forgot what the last run had, and could repeat it.
 function lastRuns(slot) {
   const saved = [continueSlot(), slot].map(from => {
-    try { return JSON.parse(localStorage.getItem(saveSlotKeys(from).live)).flags; } catch (e) { return null; }
+    try { return JSON.parse(readRawSave(from)).flags; } catch (e) { return null; }
   });
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
@@ -403,13 +403,18 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
   const ship = Object.fromEntries(SHIP_DRAWS.filter(key => flags[key] !== undefined).map(key => [key, flags[key]]));
   const again = [flags.secret, flags.again].find(who => SECRET_HOLDERS.includes(who)) || "same";
-  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, act1_left: ship.act1_drawn, again } };
+  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, ...shipOrders(ship), again } };
+}
+// The two orders that a run uses up as it goes, from what was drawn. A run or a link from before SUN-REVIEW-SAVES-01
+// says nothing about the late alarms, and gets an order of its own.
+function shipOrders(ship) {
+  return { act1_left: ship.act1_drawn, ...(ship.calls_drawn ? { calls_left: ship.calls_drawn } : {}) };
 }
 
 function beginFreshCampaign(opts) {
@@ -473,12 +478,15 @@ function beginFreshCampaign(opts) {
   if (again && !day) {
     const drawn = { ...state.flags };
     for (const key of Object.keys(state.flags)) if (SHIP_DRAWS.includes(key) || /_was$/.test(key)) delete state.flags[key];
-    Object.assign(state.flags, again.flags);
+    Object.assign(state.flags, { calls_drawn: drawn.calls_drawn }, again.flags);
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   if (opts.ship && (day || state.flags.again)) state.flags.ship_sent = true;
   state.flags.telling = telling; state.flags.round = round;
   drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  if (opts.terms) applyRunTerms(opts.terms); // SUN-RUN-TERMS-01
+  if (opts.unsigned) state.flags.first = "unsigned"; // SUN-ONE-EVENING-01
+  if (opts.commander) applyCommanderTokens(opts.commander); // SUN-REVIEW-SAVES-01: all of it is in the first save
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
