@@ -83,9 +83,9 @@ export function cinematicChecks(runtime) {
       if (document.getElementById("cinematic-back").textContent !== "Back to title") return false;
       document.getElementById("cinematic-body").scrollTop = 150;
       toggleCinematicPause();
-      if (cinematicTimer !== null || !currentCinematic.paused) return false;
+      // SUN-REVIEW-SCREENS-01: slide 1 waits, so the first press starts it.
+      if (cinematicTimer === null || currentCinematic.paused) return false;
       if (document.getElementById("cinematic-body").scrollTop !== 150) return false;
-      toggleCinematicPause();
       const stale = timers.get(cinematicTimer);
       if (!stale) return false;
       toggleCinematicPause();

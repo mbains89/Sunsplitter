@@ -37,11 +37,11 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "The future work. Strip hull reserve for drive and vault, and spend crew trust to do it.", next: "arc_future_1", effects: { integrity: -3, cohesion: -3 }, flag: { mid_arc: "future" }, lean: { future: 4 }, affinity: { elias: 4, jiro: 4, mira: 3 } },
-        { text: "The living work. Divert vault power to habitation, even though embryo viability falls.", next: "arc_living_1", effects: { embryos: -5 }, flag: { mid_arc: "living" }, lean: { living: 4 }, affinity: { lena: 4, tomas: 4, amara: 3, sela: 3 } }
+        { text: "The work for the ones in the vault. It takes parts from the hull, and the crew won't thank you.", next: "arc_future_1", effects: { integrity: -3, cohesion: -3 }, flag: { mid_arc: "future" }, lean: { future: 4 }, affinity: { elias: 4, jiro: 4, mira: 3 } },
+        { text: "The work for whoever's awake. It takes power from the vault, and some of the embryos won't last.", next: "arc_living_1", effects: { embryos: -5 }, flag: { mid_arc: "living" }, lean: { living: 4 }, affinity: { lena: 4, tomas: 4, amara: 3, sela: 3 } }
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
-        routes.push({ text: "There is no margin left to spend. Send engineering a work order without pulling resources.", next: "arc_future_1", flag: { mid_arc: "future" }, lean: { future: 1 } });
+        routes.push({ text: "There's no margin left to spend. Write the order for the vault work, and send nothing with it.", next: "arc_future_1", flag: { mid_arc: "future" }, lean: { future: 1 } });
       }
       routes.push(...secretForkChoices()); // SUN-CREW-SECRET-01: once, and it comes back here
       return routes;
@@ -118,15 +118,15 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Lock conservation mode. Habitation takes the brownouts.", next: "arc_future_3", effects: { embryos: 5, cohesion: -9, integrity: -4, supplies: -3 }, lean: { future: 4 }, affinity: { jiro: 8, elias: 6, tomas: -8, lena: -4 }, trust: { jiro: 6, tomas: -6 }, requires: { embryos: { min: 55 } }, reply: [{ who: "elias", text: `By the next watch the corridors are cold enough to see breath. Elias walks them with the enforcement list and finds he does not need it.` }, { who: "lena", text: `Lena logs the first chilblains as "conservation mode, side effect" and underlines it twice.` }] },
-        { text: "Refuse the brownouts. Accept the permanent vault bleed.", next: "arc_future_3", effects: { embryos: -10, cohesion: 6, supplies: -2 }, lean: { living: 3 }, affinity: { tomas: 7, lena: 5, jiro: -6 }, flag: { embryo_ceiling: "lowered" }, reply: [`The corridors stay warm. In the vault, the viability figure gives up a point, and then another, where nobody has to watch it.`, { who: "sela", text: `Sela watches it anyway. At yellow she says the number out loud, once, and does not explain.` }] }
+        { text: "The vault stays on. The lights go off where people live.", next: "arc_future_3", effects: { embryos: 5, cohesion: -9, integrity: -4, supplies: -3 }, lean: { future: 4 }, affinity: { jiro: 8, elias: 6, tomas: -8, lena: -4 }, trust: { jiro: 6, tomas: -6 }, requires: { embryos: { min: 55 } }, reply: [{ who: "elias", text: `By the next watch the corridors are cold enough to see breath. Elias walks them with the enforcement list and finds he does not need it.` }, { who: "lena", text: `Lena logs the first chilblains as "conservation mode, side effect" and underlines it twice.` }] },
+        { text: "No brownouts. The vault loses some, for good.", next: "arc_future_3", effects: { embryos: -10, cohesion: 6, supplies: -2 }, lean: { living: 3 }, affinity: { tomas: 7, lena: 5, jiro: -6 }, flag: { embryo_ceiling: "lowered" }, reply: [`The corridors stay warm. In the vault, the viability figure gives up a point, and then another, where nobody has to watch it.`, { who: "sela", text: `Sela watches it anyway. At yellow she says the number out loud, once, and does not explain.` }] }
       ];
       const enabled = routes.some(choice =>
         (!choice.requires || meetsRequirements(choice.requires)) &&
         (!choice.effects || canAffordEffects(choice.effects))
       );
       if (!enabled) {
-        routes.push({ text: "There are no parts left. Let the vault bleed and record the lower ceiling.", next: "arc_future_3", flag: { embryo_ceiling: "lowered" }, lean: { living: 2 }, reply: [`The lower ceiling goes on the board. Nobody signs under it.`] });
+        routes.push({ text: "There are no parts left. The vault loses some. Write down the new number.", next: "arc_future_3", flag: { embryo_ceiling: "lowered" }, lean: { living: 2 }, reply: [`The lower ceiling goes on the board. Nobody signs under it.`] });
       }
       return routes;
     }

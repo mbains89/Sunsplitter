@@ -188,7 +188,7 @@ Everybody is looking at you. They haven't done that for a while.`;
     text: () => {
       const { yes, no, held, level } = fileCount();
       let t = state.flags.file_call === "corridor"
-        ? `You wait in the corridor. There is a notice on the wall about rinsing your cup, and you read it several times. It takes them nineteen minutes. When the hatch opens, they are already standing where they mean to stand.`
+        ? `You wait in the corridor. There is a notice on the wall about rinsing your cup, and you read it several times. It takes them a quarter of an hour. When the hatch opens, they are already standing where they mean to stand.`
         : `For a moment nobody moves. Then the chairs start going back, one at a time.`;
       t += yes.length ? `\n\nOn your side of the table:\n\n${yes.map(who => FILE_SIDES[who].yes).join("\n\n")}` : `\n\nThere is nobody on your side of the table. There is a chair on it, and a cup.`;
       if (no.length) t += `\n\nOn Elias's side:\n\n${no.map(who => FILE_SIDES[who].no).join("\n\n")}`;

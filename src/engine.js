@@ -369,6 +369,10 @@ function replaceRunState(next) {
 function lastSecretHolder(slot) {
   return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
 }
+// SUN-AN-HOUR-AS-01: who had the chair for an hour in that run.
+function lastHourWho(slot) {
+  return lastRunFlag(slot, "hour", who => HOUR_KEYS.includes(who));
+}
 // SUN-MORE-PLACES-01 (L-068): the marks on that run's map, in the same way.
 function lastCourseMarks(slot) {
   return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
@@ -390,7 +394,7 @@ function lastRunFlag(slot, flag, known) {
 // middle one it forgot what the last run had, and could repeat it.
 function lastRuns(slot) {
   const saved = [continueSlot(), slot].map(from => {
-    try { return JSON.parse(localStorage.getItem(saveSlotKeys(from).live)).flags; } catch (e) { return null; }
+    try { return JSON.parse(readRawSave(from)).flags; } catch (e) { return null; }
   });
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
@@ -399,13 +403,18 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
   const ship = Object.fromEntries(SHIP_DRAWS.filter(key => flags[key] !== undefined).map(key => [key, flags[key]]));
   const again = [flags.secret, flags.again].find(who => SECRET_HOLDERS.includes(who)) || "same";
-  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, act1_left: ship.act1_drawn, again } };
+  return { day: isRunDay(flags.day) ? flags.day : "", flags: { ...ship, ...shipOrders(ship), again } };
+}
+// The two orders that a run uses up as it goes, from what was drawn. A run or a link from before SUN-REVIEW-SAVES-01
+// says nothing about the late alarms, and gets an order of its own.
+function shipOrders(ship) {
+  return { act1_left: ship.act1_drawn, ...(ship.calls_drawn ? { calls_left: ship.calls_drawn } : {}) };
 }
 
 function beginFreshCampaign(opts) {
@@ -431,6 +440,7 @@ function beginFreshCampaign(opts) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const lastHour = lastHourWho(slot); // SUN-AN-HOUR-AS-01, the same
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
@@ -459,6 +469,7 @@ function beginFreshCampaign(opts) {
     if (lastLocker) state.flags.locker_was = lastLocker;
     if (lastChess) state.flags.chess_was = lastChess;
     if (lastSecret) state.flags.secret_was = lastSecret;
+    if (lastHour) state.flags.hour_was = lastHour;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastRooms) state.flags.rooms_was = lastRooms;
@@ -467,12 +478,15 @@ function beginFreshCampaign(opts) {
   if (again && !day) {
     const drawn = { ...state.flags };
     for (const key of Object.keys(state.flags)) if (SHIP_DRAWS.includes(key) || /_was$/.test(key)) delete state.flags[key];
-    Object.assign(state.flags, again.flags);
+    Object.assign(state.flags, { calls_drawn: drawn.calls_drawn }, again.flags);
     if (!validImportedSnapshot(snapshotState())) state.flags = drawn; // a damaged save gives a new ship, not a broken one
   }
   if (opts.ship && (day || state.flags.again)) state.flags.ship_sent = true;
   state.flags.telling = telling; state.flags.round = round;
   drawForDay(day, "night", () => drawNight(nightRuns, day)); // SUN-FIRST-NIGHT-01
+  if (opts.terms) applyRunTerms(opts.terms); // SUN-RUN-TERMS-01
+  if (opts.unsigned) state.flags.first = "unsigned"; // SUN-ONE-EVENING-01
+  if (opts.commander) applyCommanderTokens(opts.commander); // SUN-REVIEW-SAVES-01: all of it is in the first save
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -777,7 +791,7 @@ function choiceReplyHtml(lines) {
 // with a picture that no other scene shows is never on the list, and neither is a whole scene with somebody, nor one that
 // stands between two alarms (SUN-SECOND-READING-01: act3_lethal_elias_sealant is a breath, so it is a screen again).
 const FOLDED_SCREENS = new Set(`prom_r_lena prom_r_elias prom_r_mira prom_r_amara prom_r_sela prom_r_tomas
-  observation_nightshift_ask mira_root_cause_logged vault_sacrifice act3_vault_face_read
+  observation_nightshift_ask observation_nightshift_leave berths_manifest aftermath_seal_order aftermath_seal_holds mira_root_cause_logged vault_sacrifice act3_vault_face_read
   act3_lethal_lena_sterile act3_lethal_lena_power breath_after custody_after pregnancy_check`.split(/\s+/));
 const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_late", "pursuit_window"]);
 
@@ -787,7 +801,7 @@ function foldedExit(id) {
   const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
-  if (only && id === "observation_nightshift_ask" && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
+  if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
   if (only && only.flag && !["spine_late", "vault_sacrifice"].includes(id)) return null;
   return only && Object.keys(only).every(key => ["text", "next", "flag"].includes(key)) ? only : null;
 }
@@ -805,8 +819,8 @@ function foldScreen(id, exit) {
 // Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
-  time_pass: [230, ["recurring metallic knock", "part of the ship knocks", "Large sections of the ship remain dark", "Half the lights are off",
-    "still appears on every status walk-through", "The jury-rigged Deck 4 seal holds for now", "Somewhere, small private stores remain", "The rationing is working.", "The rationing works.",
+  time_pass: [230, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+    "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
@@ -1642,7 +1656,7 @@ function canAffordEffects(effects) {
 
 function formatUnpaidEffectsReason(effects) {
   if (!effects || typeof effects !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const delta = effects[key];
     if (typeof delta !== "number" || delta >= 0) continue;
@@ -1655,7 +1669,7 @@ function formatUnpaidEffectsReason(effects) {
 
 function formatRequiresReason(req) {
   if (!req || typeof req !== "object") return "";
-  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Survivors" };
+  const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
     const need = typeof rule === "number" ? rule : (rule && rule.min);
@@ -1671,7 +1685,7 @@ function formatRequiresReason(req) {
       const have = (state.trust && state.trust[who]) || 0;
       // SUN-PRICE-TAGS-01: one generic line in plain words, not a meter reading.
       // A dead or unrecovered person is never voiced; the generic reason covers that case.
-      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you yet.`;
+      if (need !== undefined && have < need && isAlive(who)) return `${crewFirstName(who)} won't take this from you${state.promises[who] === "broken" ? `` : ` yet`}.`;
     }
   }
   return "";
@@ -1732,7 +1746,7 @@ function formatEffectsHtml(effects) {
     cohesion: "Cohesion",
     supplies: "Supplies",
     embryos: "Embryos",
-    survivors: "Survivors"
+    survivors: "Crew"
   };
   const caps = {
     integrity: [0, 100],
@@ -1805,7 +1819,11 @@ function resolveSceneImage(id, scene) {
   return chosen;
 }
 
+// SUN-FEWER-TAPS-01: three screens whose second one is folded away show its picture on every other run, so that it is still seen.
+const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
+
 function resolveSceneImageUngated(id, scene) {
+  if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
   const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.
   // PRE: existing scene admission / saved-scene render, unchanged.

@@ -122,7 +122,7 @@ You count them. It doesn't take long. There ${n === 1 ? "is" : "are"} ${["none",
     if (elias && amara) t += `Elias comes to see you. It's about Amara. "She isn't eating," he says. "She says she ate earlier. I've checked. She gives it to ${isAlive("sela") ? "Sela" : "whoever's nearest"}." He puts a hand on the last drum of feedstock. "That's ten days of paste. Make it into paste."\n\n`;
     if (amara) t += `${elias ? `An hour later it's Amara, and it's about Elias.` : `Amara comes to see you about the last drum of feedstock.`} "${elias ? `He's sleeping up against the Deck 4 door, love. The board says that seal's fine, and he says it isn't. If it goes, he'll hear it, and he'll shut the next door. I went and looked. The next door's on our side of him.` : `The board says the Deck 4 seal's fine, love, and it isn't.`} That drum would make a patch, and a patch would hold for months." ${{
       full: `You ask her about the food. "The trays are coming up lovely," she says.`,
-      minimal: `You ask her about the food. "I've nineteen beans, love," she says. "We'll be grand."`,
+      minimal: `You ask her about the food. "I've fourteen beans, love," she says. "We'll be grand."`,
       rebuild: `You ask her about the food. "It's growing," she says. "I've had words with it."`
     }[f.hydro] || `You ask her when she last ate. "Earlier," she says.`}\n\n`;
     if (!elias && !amara) t += `There's one drum of feedstock left. It would make a patch, and that would hold the Deck 4 seal for months. Or it would make paste, and that's another ten days of food.\n\n`;
@@ -313,14 +313,14 @@ ${isAlive("mira") ? `Mira has a hand on each breaker. "One," she says. "I can br
   },
 
   act2_tether_sighting: () => {
-    const f = state.flags, jiro = isAlive("jiro");
+    const f = state.flags, jiro = isAlive("jiro"), lately = rescueSettled("jiro") ? "" : "just ";
     let t = `It has been a smudge on the scope for a while. This morning the smudge has windows.
 
 It's the agri-annex. It came away in the breach with the garden still in it, and it's four kilometers behind you, and nothing is pushing it. The windows are green. Somebody has been keeping the lamps on. There's one name on the annex roster: Brother Tomas, grower. He was a hospital chaplain, before.
 
 ${{
-      future: `You've ${jiro ? "" : "just "}turned off the heat in the corridors, for people who haven't been born. This one has. He has left a light on.`,
-      living: `You've ${jiro ? "" : "just "}taken power from the vault, so that everybody aboard could be warm. It turns out that it wasn't everybody.`
+      future: `You've ${lately}turned off the heat in the corridors, for people who haven't been born. This one has. He has left a light on.`,
+      living: `You've ${lately}taken power from the vault, so that everybody aboard could be warm. It turns out that it wasn't everybody.`
     }[f.vault_sacrifice] || (jiro ? `You went out for Jiro, and you were glad about it for days. This was behind you the whole time.` : `Four kilometers. You could walk it in an hour, if there were anything to walk on.`)}`;
     if (isAlive("mira")) t += `\n\n"It's falling behind by eleven meters a second, and getting worse at it," says Mira. "In nine hours it starts to turn end over end, and then nobody can catch it. We can slow down and meet it. That takes eleven hundred liters of the reserve water, out of the back, and we don't get it back." She writes the number on the glass. "It won't be less if we wait. People always ask."`;
     else t += `\n\nThe board has the sum done already. In nine hours it starts to turn end over end, and then nobody can catch it. To slow down and meet it takes eleven hundred liters of the reserve water, out of the back. It won't be less if you wait.`;
@@ -530,7 +530,8 @@ You turn the page, and there's another page. At the bottom of each one there's a
 "I'd like them to be told," says Tomas. "That's only what I'd like. You've a ship to run, and you'll put down whatever you think it can stand to hear. But that's the true one, and I'd ask you not to lose it."`;
     // SUN-WEAK-SCENES-01: how the lower ring was written up
     if (f.ring === "fault") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names, pressure failure. I was a chaplain for a long time, Commander. Nobody lowers their voice for a pressure failure."`;
-    else if (f.ring === "named" || f.ring === "carried") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to."`;
+    else if (f.ring === "carried") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names. Under that, in another hand, it says that you went in and brought them out yourself. I don't suppose you asked for that to be put up. But I thought, that's somebody I could give the book to."`;
+    else if (f.ring === "named") t += `\n\nHe turns his face to the wall. "I could make out your casualty board," he says. "It's in good big letters. Lower ring, two names, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to."`;
     return t;
   },
 
@@ -678,7 +679,7 @@ You have to say so now, out loud, and have it written down. That's before anybod
 
 "We're here," he says, and he puts his finger on it. He leaves it there for a moment. "I couldn't have done that yesterday. It's right to forty kilometers. The window opens on day one hundred and eighty-one, counting from the breach, and it closes on day one hundred and eighty-four. There's one line in, and we may try it once.${f.planet ? ` You were told fourteen months. That was at the old thrust.` : ``}${f.margin_spent_extra ? ` It was a wider line, before we waited a day. It was still only one.` : ``}"
 
-Under one of the cups he has written what it costs to go down: ten from the stores, six people, a hull that's nearly whole, a vault that's nearly full.${f.vault_sacrifice === "living" ? ` He has drawn a small line next to the vault. He moves the cup, so that you can see he isn't hiding it.` : ` "I'd start putting the ten aside," he says.`}`;
+Under one of the cups he has written what it takes to go down: ten in the stores, six people, a hull that's nearly whole, a vault that's nearly full.${f.vault_sacrifice === "living" ? ` He has drawn a small line next to the vault. He moves the cup, so that you can see he isn't hiding it.` : ` "I'd start putting the ten aside," he says.`}`;
     if (f.planet === "deferred") t += `\n\nNobody has to ask what it's a window onto. It's the planet from the first sweep, the one you said could wait. It has waited. You still haven't given the order.`;
     else if (f.planet !== "committed") t += `\n\nSomebody asks what it's a window onto. It's a planet, he says, and it has no star. It's rock, with ice on it. "I'm not telling you that we should," he says. "I'm only telling you when." Nobody has given that order.`;
     t += f.planet === "committed" ? `\n\nYou gave them this planet when it was a smudge, and they took your word for it. Now it has a date, and it's a date that you could miss. People keep putting out a hand and touching the paper.`

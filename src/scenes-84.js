@@ -229,7 +229,7 @@ He gets up off his knees. He stands next to her, on the tape. He doesn't take he
       { text: "\"What's the error on that position, Jiro?\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { bearing_end: "error" }, trust: { jiro: 6 },
         reply: [{ who: "jiro", text: `"About four meters," says Jiro. "I was holding her coat." He looks at the end of the tape. "It's the best fix I ever took," he says. "I'd give a good deal for a worse one."` }] },
       { text: "\"Teach Sela to take the bearing. Then you can both sleep.\"", next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { bearing_end: "taught" }, trust: { sela: 4 },
-        reply: [{ who: "sela", text: `She learns it in a week. Her first is out by nineteen degrees. "That is somebody else's sun," says Sela, when he shows her. She says the names toward it anyway, so as not to waste it.` }] }
+        reply: [{ who: "sela", text: `She learns it in a week. Her first is out by eleven degrees. "That is somebody else's sun," says Sela, when he shows her. She says the names toward it anyway, so as not to waste it.` }] }
     ]
   },
 

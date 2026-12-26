@@ -18,7 +18,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.left || []).includes(w)) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lamp: "left" });
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.farewell = "names"; Object.assign(state.flags, o.flags); if (o.crisisPath) state.crisisPath = o.crisisPath;
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.farewell = "names"; state.flags.hour = "lena"; /* had already (SUN-AN-HOUR-AS-01) */ Object.assign(state.flags, o.flags); if (o.crisisPath) state.crisisPath = o.crisisPath;
     for (const w of o.left || []) kill(w, LEFT_CAUSE[w]); for (const w of o.dead || []) kill(w, "test"); state.scene = o.from || "vess_offer"; };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");
   const show = id => { clear(); showScene(id); return state.scene; };

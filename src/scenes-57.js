@@ -93,7 +93,7 @@ registerScenes({
         reply: [`It goes up on the duty board as one line. By the end of the shift somebody has drawn a circle around it.`] },
       { text: "Leave the circle where it is. Cut a new label beside it.", next: "circle_brush", requires: { supplies: { min: 1 } }, effects: { supplies: -1 }, flag: { circle_rule: "label" },
         reply: [`The new plate is cut deep enough to read with a thumb. The circle stays. For the rest of the cycle people find reasons to use that corridor.`] },
-      { text: "That is not an order I give.", next: "circle_brush", flag: { circle_rule: "none" },
+      { text: "That isn't an order that I give.", next: "circle_brush", flag: { circle_rule: "none" },
         reply: [`Nobody says anything. In the morning the label has been scraped clean, letter by letter, with something like a needle. The circle has been painted again around it, like a frame.`] }
     ]
   },

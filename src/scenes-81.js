@@ -41,7 +41,9 @@ function livesLate() {
 }
 function livesHas(story) {
   if (!LIVES_STORIES.late.of.includes(story)) return String(state.flags.lives_draw || "").split("-").includes(story);
-  return story !== closeTakes() && story !== quarrelTakes() && livesLate().includes(story); // SUN-ROMANCES-01, SUN-BEING-A-COUPLE-01: a romance has their places
+  // SUN-ROMANCES-01, SUN-BEING-A-COUPLE-01: a romance has the place of one, and its quarrel of the other. SUN-AN-HOUR-AS-01: so has the
+  // hour, and in a run with both the quarrel and the hour share that place.
+  return ![closeTakes(), quarrelTakes(), hourTakes()].includes(story) && livesLate().includes(story);
 }
 
 // The deck lights have stopped going yellow: Mira holds up a torch instead, or nobody does.

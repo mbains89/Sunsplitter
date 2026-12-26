@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
     rooms_plan rooms_on reply_ready both_right order_out`,
-  bridge: `priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
+  bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
@@ -177,7 +177,7 @@ const SOUND_TOUCHES = [
   ["you could swear that you felt her pull out", "bus"],
   ["takes the keys to Deck 3 off his belt", "bunch"],
   ["It ticks, and it cracks, and it begins to drip", "ice"],
-  ["recurring metallic knock", "hull"],
+  ["goes knock, now and then", "hull"],
   ["The ship still makes the same metallic knock", "hull"],
   ["The tether hums once as it takes the weight", "catch"],
   ["The whole ship shudders, all the way along", "burn"],
@@ -276,7 +276,7 @@ const SOUND_TOUCHES = [
   ["\"She tapped,\" says Vess", "pencil"],
   ["give each valve a quarter turn", "valve"],
   ["gives each of them a quarter turn", "valve"],
-  ["The wheel takes a quarter turn it did not have to give", "wheel"],
+  ["The wheel goes round another quarter turn", "wheel"],
   ["He gets another quarter turn out of it", "wheel"],
   ["two kettles, coming to the boil", "kettles"],
   ["while the kettle's going, and you have to wait", "kettles"],
@@ -1833,6 +1833,8 @@ const shipSoundPlayer = (() => {
   // Called on a tap or a key, and whenever something that matters changed.
   function wake(fromGesture) {
     if (broken || !wanted() || hidden()) return;
+    // SUN-REVIEW-SCREENS-01: silence until the player has answered the notice for adults. Scrolling it is a touch, too.
+    if (!ctx && screen === "tone") return;
     if (!ctx) { if (!fromGesture) return; start(); }
     if (!ctx) return;
     if (fromGesture && timer !== null && ctx.state === "running" && level === readSound()) return;
@@ -1896,7 +1898,9 @@ const shipSoundPlayer = (() => {
     available: !!Context,
     wake,
     screenShown(id) {
+      const answered = screen === "tone" && id !== "tone";
       screen = id;
+      if (answered) wake(true); // still inside the tap that answered it, which is what a browser asks for
       if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
     },

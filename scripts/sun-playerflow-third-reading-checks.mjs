@@ -29,7 +29,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 2
   o.bread = []; for (const telling of ["a", "b"]) for (const supplies of [60, 4]) for (const cohesion of [60, 95]) { start({ stats: { supplies, cohesion }, flags: { telling, rooms_fixed: "kitchen" } }); const t = read("faction_split"); o.bread.push([supplies, /One loaf|one loaf/.test(t), /baskets|nearly gone|turn the bread over/.test(t)]); }
   // 3
-  o.child = {}; for (const risk of [true, false, "unknown", undefined]) { start({ flags: { pregnancy_risk: risk } }); o.child[risk] = [!!smallLine("chart"), ...["Landfall", "The Living Ship", "Fracture"].map(title => !!childEndingLine(title))]; }
+  o.child = {}; for (const risk of [true, false, "unknown", undefined]) { start({ flags: { pregnancy_risk: risk } }); state.romance.lena = true; o.child[risk] = [!!smallLine("chart"), ...["Landfall", "The Living Ship", "Fracture"].map(title => !!childEndingLine(title))]; }
   start({ dead: ["lena"], flags: { pregnancy_risk: true } }); o.noLena = !!smallLine("chart");
   // 4
   start({ flags: { secret: "elias" } }); o.log = [secretForkText("Where."), secretForkText("Where.", true)];

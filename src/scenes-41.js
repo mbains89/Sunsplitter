@@ -19,15 +19,15 @@ registerScenes({
 
   empty_berths: {
     get text() {
-      let t = `The habitation spine was never meant to feel this hollow.
+      let t = `Every berth has a card in a slot at the end, with a name on it. There's a family of four, all in a row. There's half a corridor for hydroponics. None of them got any further than the pad.
 
-You pass berth tags still waiting for check-in: families, specialists, a whole hydroponics cohort that never left the pad. Someone's handwritten list is taped inside a locker door — first names only, a few crossed out in a different ink, the rest left open as if the cascade might reverse.
+Somebody has taped a list inside a locker door. It's only first names. A few have been crossed out in a different pen, and then whoever it was stopped, about halfway down.
 
-In the laundry nook, uniforms hang in sizes that will not be filled. The ship's inventory system still politely requests biometric updates for three hundred and forty-one missing crew IDs.
+There are uniforms in the laundry, on hangers, in all the sizes that nobody aboard takes. The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please.
 
 There's no mystery about it. The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
       if (!state.flags.manifest && isAlive("amara")) {
-        t += `\n\nAmara is at the far end of the berth rows, tablet face-down against her thigh. She does not ask why you are here. Nobody asks that, here.\n\n"The manifest was in my hands when the alarm sounded," she says. "I was on the station's secondary ring, working the boarding list, and I came through the tube still holding it. That's the whole story of how I boarded."\n\nShe turns the tablet face-up. She does not offer it. She does not withdraw it.`;
+        t += `\n\nAmara is at the far end, with a tablet held flat against her leg, so that you can't see the screen. She doesn't ask what you're doing down here.\n\n"I'd the boarding list in my hand when the alarm went," she says. "I was out on the second ring, ticking people off. I ran down the tube, and when I stopped running I was still holding it. That's all there is to tell about how I got aboard."\n\nShe turns it the right way up. She doesn't hold it out to you, and she doesn't put it away.`;
       }
       return t;
     },
@@ -50,8 +50,8 @@ There's no mystery about it. The ship was built for one launch day, and left on 
         ];
       }
       return [
-        { text: "Take one name from the list into memory. Then go back to the living.", next: "lead_prompt", effects: { cohesion: 2 }, remember: "You kept one name from a locker list of people who never boarded." },
-        { text: "Close the locker. The living are waiting for orders.", next: "lead_prompt", effects: { integrity: 1 } }
+        { text: "Learn one name off the list. Then go back.", next: "lead_prompt", effects: { cohesion: 2 }, remember: "You kept one name from a locker list of people who never boarded." },
+        { text: "Shut the locker. There are people waiting for orders.", next: "lead_prompt", effects: { integrity: 1 } }
       ];
     }
   },
@@ -63,12 +63,12 @@ There's no mystery about it. The ship was built for one launch day, and left on 
     },
     text: () => {
       if (state.flags.manifest === "read") {
-        return `The names scroll. Two hundred fourteen confirmed berths. Beside some of them, codes — untaught, unglossed, appearing exactly once.\n\n"Sponsor codes. Triage codes. Somebody's shorthand. I've decided not to decide."`;
+        return `The names take a long time to go by. There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
       }
-      return `She turns the tablet face-down again.\n\n"It keeps," she says.\n\nIt is not clear whether the word is about the tablet.`;
+      return `She puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
     },
     choices: [
-      { text: "Return to the living.", next: "lead_prompt" }
+      { text: "Go back.", next: "lead_prompt" }
     ]
   },
 
@@ -86,8 +86,8 @@ There's no mystery about it. The ship was built for one launch day, and left on 
     },
     choices: [
       // Forward only — must not re-enter lead_prompt declaration (0.20.2)
-      { text: "Let them work. Do not turn competence into another speech.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
-      { text: "Log the gains. Quiet success still has to be counted.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
+      { text: "Let them work. Don't make a speech about it.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
+      { text: "Write it up on the board. Good days ought to be counted as well.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
     ]
   },
 
@@ -105,7 +105,7 @@ She turns the plate round, so that you can see.
 "It was warm," says Sela. "It got in my eyes, and I complained. Those are facts. If we only keep what is useful in the dark, we will forget that there was ever anything to complain of."`,
     choices: [
       { text: "Tell her the yellow is a fact worth protecting.", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `Sela puts down the brush. "Thank you," she says. "It needs two of us. If only one person remembers a thing, it is an opinion." She picks the brush up again, and she does the next part more slowly.` }] },
-      { text: "Ask what she would refuse to optimize away.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
+      { text: "Ask what else she would never let go of.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
       { text: "Say nothing. Leave the plate where it is.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She doesn't mind. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
@@ -129,7 +129,7 @@ DRIVE SYSTEMS, says the patch on her sleeve. It's the only clean thing about her
 
 She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [
-      { text: "Tell her people come first when it is that or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
+      { text: "Tell her it's people first, if it's them or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
       { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"The ship, and the air as low as it'll go," says Mira. "There's a number for as low as it'll go. I'd much rather have a number than be told to do my best."` }] },
       { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits for four seconds. For her that's a long time. Then she picks one of them herself, and goes back to work, and doesn't tell you which.`] }
     ]
@@ -162,7 +162,7 @@ She puts a small leaf in your hand. It's pale, and there isn't much of it, but i
 
 "If you're going to call the plants a luxury, say it out loud," says Amara. "I'd rather know."`,
     choices: [
-      { text: "Promise the living things still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
+      { text: "Promise her that the plants still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
       { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Right so," says Amara. She doesn't take the leaf back. "The math and I will get on grand, love. It's whoever's doing it that I'd worry about."` }] }
     ],
     onEnter: () => remember("Amara put a living leaf in your hand.")

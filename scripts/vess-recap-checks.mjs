@@ -69,8 +69,8 @@ function exerciseVessRecap(fixtures, mode) {
         if (f.phase === "declined") click("Decline. Log it clean.");
         else {
           click("Accept the offer");
-          if (f.phase === "complete") { click("Give her the window"); click("Let the hour end"); }
-          else click("Keep the window for the ship");
+          if (f.phase === "complete") { click("Let her send them"); click("Let the hour end"); }
+          else click("Keep it for the ship");
         }
         click("Walk in on Amara and Tomas"); click("Stay. Join"); click("Dress and leave");
         expect(state.scene === "pursuit_window", "actual route missed recap");
@@ -93,7 +93,7 @@ function exerciseVessRecap(fixtures, mode) {
         expect(snapshot() === JSON.stringify(expected), "free close changed state");
         if (f.phase !== "declined") expect(html().includes(f.phase === "complete" ? complete : accepted),
           "existing epilogue Vess record lost");
-        expected.flags.said_door = "data"; expected.scene = "act3_spine_next"; click("Take the temperature change");
+        expected.flags.said_door = "data"; expected.scene = "act3_spine_next"; click("It's a bit colder");
         expect(snapshot() === JSON.stringify(expected), "free onward route changed state");
       } else if (mode === "new_window") {
         display("pursuit_window"); const before = snapshot();

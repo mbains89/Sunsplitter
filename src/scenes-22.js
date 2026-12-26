@@ -75,7 +75,7 @@ There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on 
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Brother Tomas. ${where}. Final position."` }
           : `The meal rota prints with one name fewer. Nobody sets the table.`;
     return [
-      { text: "Post the cause. Continue.", next: "act3_lethal_elias_order", reply: [reply] }
+      { text: "Write up what he died of.", next: "act3_lethal_elias_order", reply: [reply] }
     ];
   },
   image: "images/corridor_variant.jpg"

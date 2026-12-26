@@ -43,6 +43,8 @@ const PRIVATE_HOURS = {
   pursuit_mira_sex: ["mira", "Ozone"],
   mira_rear: ["mira", "The drive bay, later"],
   offshift_mira: ["mira", "The last off-shift"],
+  mira_root_cause: ["mira", "Root cause"],
+  mira_root_cause_logged: ["mira", "Root cause"],
   bond_amara: ["amara", "Between the trays"],
   romance_amara_1: ["amara", "The locked bay"],
   pursuit_amara: ["amara", "The key around her neck"],
@@ -337,9 +339,9 @@ function renderPrivateHoursList() {
       () => readPrivateHour(`${privateHoursName(who)} · ${PRIVATE_HOURS[row.k][1]}`, row.parts)]));
   }
   section("Endings", PRIVATE_HOURS_ENDINGS.filter(title => book.endings[title]).map((title, index) =>
-    [`hours-entry-ending-${index}`, title, () => readPrivateHour(title, [{ t: escapeHtml(book.endings[title].t), i: book.endings[title].i, c: "", a: [] }])]));
+    [`hours-entry-ending-${index}`, title, () => readPrivateHour(title, [{ t: book.endings[title].t, i: book.endings[title].i, c: "", a: [] }])]));
   section("Notebooks", LIVING_CREW_KEYS.filter(who => book.notes[who]).map(who => [`hours-entry-notebook-${who}`, `${crewFirstName(who)}'s notebook`,
-    () => readPrivateHour(`${crewFirstName(who)}'s notebook`, [{ t: escapeHtml(book.notes[who]), i: "", c: "", a: [] }])]));
+    () => readPrivateHour(`${crewFirstName(who)}'s notebook`, [{ t: book.notes[who], i: "", c: "", a: [] }])]));
 }
 
 function readPrivateHour(title, parts) {
@@ -361,12 +363,12 @@ function readPrivateHour(title, parts) {
       setManagedImageSource(img, galleryPlateSource(part.i));
     }
     const text = privateHoursEl("div", "scene-text hours-text");
-    text.innerHTML = sceneTextHtml(part.t);
+    text.innerHTML = sceneTextHtml(escapeHtml(part.t)); // kept in the browser, so it's words here and never markup
     page.appendChild(text);
     if (part.c) page.appendChild(privateHoursEl("p", "hours-order", part.c));
     if (part.a.length) {
       const answer = privateHoursEl("div", "scene-text hours-text");
-      answer.innerHTML = choiceReplyHtml(part.a);
+      answer.innerHTML = choiceReplyHtml(part.a.map(escapeHtml));
       page.appendChild(answer);
     }
   }

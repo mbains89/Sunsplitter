@@ -13,12 +13,16 @@ function cancelCinematic() {
   currentCinematic = null;
 }
 
+// SUN-FIX-UIUX-P2-INTRO-PACE-01: slide 1 waits for the player, so it can't move on while they reach for Back to title.
+function introWaits() {
+  const c = currentCinematic;
+  return !!c && c.kind === "intro" && c.index === 0 && !c.paceArmed;
+}
+
 function scheduleCinematicFrame() {
   if (cinematicTimer !== null) clearTimeout(cinematicTimer);
   cinematicTimer = null;
-  if (!currentCinematic || currentCinematic.paused) return;
-  // SUN-FIX-UIUX-P2-INTRO-PACE-01: slide 1 waits for the player, so it can't move on while they reach for Back to title.
-  if (currentCinematic.kind === "intro" && currentCinematic.index === 0 && !currentCinematic.paceArmed) return;
+  if (!currentCinematic || currentCinematic.paused || introWaits()) return;
   const timer = setTimeout(() => {
     if (cinematicTimer === timer) advanceCinematic();
   }, 6000);
@@ -34,8 +38,9 @@ function renderCinematicFrame(resetScroll = false) {
   document.getElementById("cinematic-next").textContent = c.index + 1 === c.frames.length
     ? (c.kind === "intro" ? "Begin story" : "Read ending") : "Next";
   const pause = document.getElementById("cinematic-pause");
-  pause.textContent = c.paused ? "Resume" : "Pause";
-  pause.setAttribute("aria-pressed", String(c.paused));
+  const waits = c.paused || introWaits(); // SUN-REVIEW-SCREENS-01: nothing is moving on slide 1, so there's nothing to pause
+  pause.textContent = waits ? "Resume" : "Pause";
+  pause.setAttribute("aria-pressed", String(waits));
   const screen = document.getElementById("cinematic-screen"), intro = c.kind === "intro";
   screen.classList.toggle("cinematic-paused", c.paused);
   screen.classList.toggle("cinematic-intro", intro);
@@ -119,8 +124,9 @@ function advanceCinematic() {
 
 function toggleCinematicPause() {
   if (!currentCinematic) return;
-  if (currentCinematic.paused) currentCinematic.paceArmed = true;
-  currentCinematic.paused = !currentCinematic.paused;
+  const waits = currentCinematic.paused || introWaits();
+  if (waits) currentCinematic.paceArmed = true;
+  currentCinematic.paused = !waits;
   renderCinematicFrame();
 }
 

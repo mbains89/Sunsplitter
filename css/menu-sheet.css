@@ -243,26 +243,31 @@
   }
 }
 
-/* Landscape phone: Backlog and This run beside the reader settings, so more of the sheet fits without scrolling. */
+/* Landscape phone: everything else beside the reader settings, so more of the sheet fits without scrolling. */
 @media (orientation: landscape) and (max-height: 500px) {
+  .menu-panel {
+    scroll-padding-top: calc(64px + var(--safe-top)); /* a button reached with Tab stops below the bar that stays on top */
+  }
   .menu-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 24px;
     max-width: none;
     padding-inline: max(14px, env(safe-area-inset-left, 0px));
     padding-top: 8px;
     padding-bottom: calc(8px + var(--safe-bottom));
-    grid-template-rows: auto 1fr;
   }
-  .menu-body > :nth-child(1),
-  .menu-body > :nth-child(2) {
+  /* SUN-REVIEW-SCREENS-01: the Menu alone. The report is one column, top to bottom, with nothing to put beside it. */
+  #menu-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+  #menu-body > * {
     grid-column: 1;
   }
-  .menu-body > :nth-child(3) {
+  #menu-body > :last-child {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
   }
   .menu-top {
     padding-inline: 14px;

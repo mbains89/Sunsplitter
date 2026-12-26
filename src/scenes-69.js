@@ -197,7 +197,7 @@ It doesn't come.`;
       { text: "Straight through. Never mind the frame.", next: "act3_reckoning_cut", effects: { integrity: -4, cohesion: 2 }, flag: { blister_end: "cut" },
         reply: [`It's the ugliest cut that anyone aboard has ever seen. Two hours in, something moves on the other side. It's only a chair. You've never been so pleased to hear a chair.`] },
       { text: "Do it for him. Four, a pause, four.", next: "act3_reckoning_cut", flag: { blister_end: "tapped" },
-        reply: [`Somebody works the ring from this end, by hand, and makes a mess of it. It's four, and a pause, and then five. Nothing happens for nineteen seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
+        reply: [`Somebody works the ring from this end, by hand, and makes a mess of it. It's four, and a pause, and then five. Nothing happens for twelve seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
       { text: "Air first. A hole as wide as a finger, and a hose.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 4 }, flag: { blister_end: "air" }, lean: { living: 1 },
         reply: [`The hose goes in as far as the tape on it, and stops. Then it's pulled. It's pulled quite hard, and somebody has to hold on to this end.`] }
     ]

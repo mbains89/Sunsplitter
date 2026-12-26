@@ -45,7 +45,7 @@ const gates = evalGame(`(() => {
 assert.equal(gates.board, 3);
 assert.equal(gates.endingCount, 3, "BH-01 ending count must follow the board when the stored meter is stale");
 assert.equal(gates.gate, false, "BH-01 survivors:min must use the board, not a stale meter of 9");
-assert.match(gates.reason, /Needs 6 Survivors; 3 available/);
+assert.match(gates.reason, /Needs 6 Crew; 3 available/);
 
 const memory = evalGame(`(() => {
   resetRunState();

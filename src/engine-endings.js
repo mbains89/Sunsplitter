@@ -54,7 +54,6 @@ function resolveEnding() {
   const leadership = state.flags.leadership;
   const reckon = state.flags.reckon;
   const vaultSac = state.flags.vault_sacrifice;
-  const preg = state.flags.pregnancy_risk;
   const fav = favoritism();
   const shape = ideologyShape();
   const futureVoices = voicesFor("future");
@@ -65,11 +64,11 @@ function resolveEnding() {
     "The Yellow Circle": () => ["images/sela.jpg", buildYellowCircleText(vaultSac)],
     "Landfall": () => ["images/ending_landfall.jpg", buildLandfallText(shape, planet, final)],
     "The Way Back": () => ["images/ship_exterior_2.jpg", buildWayBackText()],
-    "The Living Ship": () => ["images/ending_ship.jpg", buildLivingShipText(futureVoices, livingVoices, preg, emb, final)],
+    "The Living Ship": () => ["images/ending_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
     "The Quiet Ship": () => ["images/ending_ship.jpg", buildQuietShipText(deadNames, shape, final)],
     "Still Burning": () => ["images/observation_bridge.jpg", buildStillBurningText(crisis, shape, final, planet)],
     "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
-    "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, preg, shape, integ, sup)]
+    "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();
   let text = body;
 
@@ -204,7 +203,7 @@ const LANDFALL_SAID = {
     hull: () => `"I can point us at it," Jiro says. "The corridor brakes harder than the hull will stand now. We'd get there. I can't give you a position for afterward."`,
     crew: () => `"I can point us at it," Jiro says. "Landing is nineteen minutes of everybody doing what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
     asked: () => `"I can point us at it," Jiro says. "But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one."`,
-    short: (need, have) => `"It burns ${need} from the stores on the way down," he says. "We have ${have}."`
+    short: (need, have) => `"It needs ${need} in the stores before we go down," he says. "We have ${have}."`
   },
   mira: {
     open: () => `"The numbers close," Mira says. "Hull, vault, hands. I've been over them since yesterday, looking for the one that doesn't. We could land this ship."`,
@@ -215,7 +214,7 @@ const LANDFALL_SAID = {
     hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
     crew: () => `"The drive will take us there," Mira says. "Landing is nineteen minutes of people handing each other numbers. This crew isn't handing each other the salt."`,
     asked: () => `"The drive will take us there," Mira says. "Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there."`,
-    short: (need, have) => `"Braking costs ${need} from the stores," she says. "We have ${have}."`
+    short: (need, have) => `"Braking needs ${need} in the stores," she says. "We have ${have}."`
   },
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
@@ -226,7 +225,7 @@ const LANDFALL_SAID = {
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
     crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
     asked: () => `The landing plan is on the board, in six columns, one for each station. They're empty. Nobody has been asked.`,
-    short: (need, have) => `It burns ${need} from the stores on the way down. There are ${have}.`
+    short: (need, have) => `It needs ${need} in the stores before you go down. There are ${have}.`
   }
 };
 const NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
@@ -271,6 +270,7 @@ function canYellowCircle() {
 
 function buildYellowCircleText(vaultSac) {
   let text = `There's no sun out of the window, and there won't be one for a very long time. Nobody has asked you about it this week.\n\nThere are circles on the walls. Sela doesn't do all of them anymore, or even most of them. She goes round in the evenings with the lamp, to see who has been busy.`;
+  if (isAlive("sela") && state.promises.sela === "broken") text += ` There isn't one by your door. She has never said why, and you have never asked her.`; // SUN-REVIEW-STORY-01
   // Only cite acts that can actually have occurred this run
   if (isAlive("jiro") && (hasMark("jiro", "bonded") || hasMark("sela", "spoken"))) {
     text += ` Jiro has put them on the chart. He says that they're the only marks aboard that he has never had to correct.`;
@@ -331,7 +331,7 @@ function buildLandfallText(shape, planet, final) {
     text += `Arrival was never guaranteed — only possible.\n\n`;
   }
   text += `The vault is still viable. The living are still breathing. That combination was never guaranteed.\n\n`;
-  if (shape === "future") text += `You kept the future intact when it cost you. The numbers people will remember that the package arrived.\n\n`;
+  if (shape === "future") text += `${endingLeanLine(shape)} The numbers people will remember that the package arrived.\n\n`;
   else if (shape === "split") text += `You tried to hold both sides of the argument. Arrival does not resolve it. It only changes the room in which it continues.\n\n`;
   text += `You do not know if the subsurface ocean is real. You know only that the people who are left still look at one another, and that the restart package survived the journey with them.`;
   return text;
@@ -374,7 +374,7 @@ function buildWayBackText() {
     : f.turn_stop === "stores" ? `She stopped so softly that nobody could say which day it was. Everybody could tell you what they ate that month.\n\n`
     : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
   if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
-    : `The vault came back with you, every one of them asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
+    : `The vault came back with you, ${state.embryos < 100 ? `everybody who was left in it` : `every one of them`} asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
   const fall = longFallLines();
   if (fall) text += `${fall}\n\n`;
   text += buildShipAfterText({ vault: !sent });
@@ -407,8 +407,13 @@ const endingFirstName = name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[
 const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has said so out loud yet, but the medbay has been tidied twice.`;
 
 // SUN-THIRD-READING-01: the two endings above always had it. The others forgot what you had stocked for.
+// SUN-REVIEW-STORY-01: and somebody it could be has to have lived.
+function childComing() {
+  return state.flags.pregnancy_risk === true && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
+    (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
+}
 function childEndingLine(title) {
-  return state.flags.pregnancy_risk === true && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
+  return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
 }
 
 // SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
@@ -431,7 +436,7 @@ function endingLastWords(title) {
 // SUN-ENDINGS-01: Fracture is also reached with cohesion high, by the orders that taught people to stop talking.
 const fractureObeys = () => state.cohesion >= 48;
 
-function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
+function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   const first = names => names.map(endingFirstName);
   let text = `You chose the people who were already breathing.\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, on the first day, at the airlock. Nobody has ever put the two together out loud.\n\n` : ""}It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.\n\n`;
   if (sideSaidLine()) text += `${sideSaidLine()}\n\n`;
@@ -446,7 +451,7 @@ function buildLivingShipText(futureVoices, livingVoices, preg, emb, final) {
   text += `\n\n`;
   if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
   else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
-  if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
@@ -539,7 +544,7 @@ function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, l
   return text.trimEnd();
 }
 
-function buildLongDarkText(final, planet, emb, preg, shape, integ, sup) {
+function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   let text = `You keep them alive${new Set(state.dead).size > 1 ? ", the ones who are left" : ""}. It has to be done again every morning.\n\n`;
   if (state.flags.crisis === "vent") text += `You don't use the word "all."\n\n`;
   const done = orderEndingLine();
@@ -557,7 +562,7 @@ function buildLongDarkText(final, planet, emb, preg, shape, integ, sup) {
   if (worn.length) text += `${worn.join(" ")}\n\n`;
   const night = lastNightLine("The Long Dark");
   if (night) text += `${night}\n\n`;
-  if (preg === true) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
   if (shape === "future") text += `${endingLeanLine(shape)} People still wear their coats to supper. Some of them still go down afterward and say good night to it.\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} They know what it cost. They know it to the decimal place.\n\n`;
   text += buildShipAfterText();

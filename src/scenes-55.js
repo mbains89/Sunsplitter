@@ -32,29 +32,31 @@ registerScenes({
   custody_hub: {
     image: "images/vault.jpg",
     text: () => {
-      let t = `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+      const alone = nearlyAlone(), name = lastOneName();
+      let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
+        : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, say it to our faces, love."\n\n`;
       if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
       t += `It can always go through the ring. Every other way takes something out of the vault, or needs somebody who's still able to do it.\n\n`;
-      t += `Whichever way it goes, everybody will know afterward what you put first.`;
+      t += `Whichever way it goes, ${alone && !name ? `you` : alone ? `both of you` : `everybody`} will know afterward what you put first.`;
       return t;
     },
     get choices() {
       const opts = [
         {
-          text: "Dump the heat through the inhabited ring. Vault remains possession.",
+          text: "Send the heat through the ring. The vault keeps what it's got, and people get burned.",
           next: "custody_possession"
         },
         {
-          text: "Thaw outer embryo racks to absorb the heat.",
+          text: "Let the outer racks thaw, and soak up the heat.",
           next: "custody_thaw",
           requires: { embryos: { min: 14 }, cohesion: { min: 1 } },
           effects: { embryos: -14, cohesion: -1 }
         },
         {
-          text: "Mira severs the fused thermal junction in the unpressurized skin.",
+          text: "Send Mira outside, to cut the junction.",
           next: "custody_severed",
           alive: "mira",
           requires: { integrity: { min: 3 } },
@@ -64,7 +66,7 @@ registerScenes({
       ];
       if (state.promises.sela !== "broken") {
         opts.push({
-          text: "Open the vault manifest and grant Sela second physical authorization.",
+          text: "Give Sela the second key, and do it by hand, together.",
           next: "custody_shared",
           alive: "sela"
         });
@@ -92,19 +94,19 @@ registerScenes({
     get choices() {
       const routes = [
         {
-          text: "Treat the exposed crew and brace the ring. Spend stores and hull to keep it habitable.",
+          text: "Treat the burns, and make the ring fit to live in.",
           next: "custody_after",
           effects: { supplies: -3, integrity: -3 }
         },
         {
-          text: "Seal the scorched ring. Preserve stores and hull; let cohesion carry the abandonment.",
+          text: "Seal the ring. They can sleep in the corridor.",
           next: "custody_after",
           effects: { cohesion: -6 }
         }
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({
-          text: "No reserve remains. Seal the ring without treatment and record the abandonment.",
+          text: "There's nothing left to treat them with. Seal the ring.",
           next: "custody_after"
         });
       }
@@ -132,7 +134,7 @@ registerScenes({
       const own = isAlive("sela") && isAlive("amara")
         ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
-      return [own, { text: "Accept the reduced count.", flag: { said_work: "bucket" }, next: "custody_after" }];
+      return [own, { text: "Let it drain. There's work to do.", flag: { said_work: "bucket" }, next: "custody_after" }];
     }
   },
 
@@ -147,9 +149,9 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Mira goes into the unpressurized maintenance throat alone, with a cutter and a light. She talks the whole way, weld numbers and temperatures, and under that, very quietly, she is counting.\n\n`;
-      t += `The cut is exact. Redundancy dies with the junction. The hatch cools under your palm before she is back inside.\n\n`;
-      t += `She comes back with a cold-radiation injury she will carry for the rest of the voyage. "Junction's clear," she says. "This hand has stopped reading temperature. That's a finding, not a complaint."`;
+      let t = `Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
+      t += `It's a perfect cut. There were two ways for the heat to go, and now there will only ever be the one. The hatch has gone cool under your hand before she's back inside.\n\n`;
+      t += `She comes in with one hand held away from her, as if it belonged to somebody else. "The junction's clear," she says. "This hand has stopped reading temperature. I don't think that it will start again. I'm not complaining. I'm telling you what I found."`;
       return t;
     },
     choices: [
@@ -165,17 +167,17 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The vault manifest is opened in front of the crew. Sela receives the second physical key. She closes her hand round it and waits until it is as warm as she is.\n\n`;
+      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes her hand round it, and waits until it's as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
       if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
-      t += `Command retains power. It no longer owns the vault alone.`;
+      t += `She holds out her hand to have it shaken. It's the hand with the key in it.`;
       return t;
     },
     choices: [
       {
-        text: "Accept the compact.",
+        text: "\"Both names.\" Shake on it.",
         next: "custody_after",
         effects: { cohesion: 2 },
         lean: { living: 1 }

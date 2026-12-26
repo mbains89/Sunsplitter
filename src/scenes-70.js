@@ -104,7 +104,7 @@ There was one suit aboard. They didn't use it for themselves. Its heater pack is
 
 It is alive.
 
-They did the sums on the wall, in pencil. One suit, two people: nineteen hours each. One suit, one person: two days. One suit, one tree: four months. The last one is underlined.`;
+They did the sums on the wall, in pencil. One suit, two people: twenty hours each. One suit, one person: two days. One suit, one tree: four months. The last one is underlined.`;
       if (who) t += `\n\n${TUG_COMPANY[who].cabin}`;
       return t;
     },

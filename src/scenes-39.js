@@ -123,8 +123,8 @@ There is a chart on the counter with everyone's name on it. She has you down as 
 "${word}I'll keep the rest alive as long as the ship lets me. I won't tell you it'll be fine."`;
     },
     get choices() { return cabinetChoices([
-      { text: "Give her authority over all medical decisions without question.", next: "intro_elias", effects: { cohesion: 4, supplies: -3 }, flag: { lena_authority: true }, affinity: { lena: 15 }, trust: { lena: 12 }, reply: [{ who: "lena", text: `"All right," says Lena. She looks as if she'd had an argument ready, and now she has got to put it somewhere. "Then I won't waste anything. I'll start with your time. Go on."` }] },
-      { text: "Tell her every major intervention needs your approval. Resources are that tight.", next: "intro_elias", effects: { cohesion: -3, supplies: 2 }, flag: { lena_authority: false }, affinity: { lena: -8 }, trust: { lena: -10 }, reply: [{ who: "lena", text: `Lena dries her hands before she answers, one and then the other. "Then I'll be waking you up a lot," she says. "And if somebody dies while I'm looking for you, that goes on the chart as well. I'll put the time you signed."` }] }
+      { text: "Medicine is hers. She doesn't have to ask you.", next: "intro_elias", effects: { cohesion: 4, supplies: -3 }, flag: { lena_authority: true }, affinity: { lena: 15 }, trust: { lena: 12 }, reply: [{ who: "lena", text: `"All right," says Lena. She looks as if she'd had an argument ready, and now she has got to put it somewhere. "Then I won't waste anything. I'll start with your time. Go on."` }] },
+      { text: "Anything major, she asks you first. There's too little left.", next: "intro_elias", effects: { cohesion: -3, supplies: 2 }, flag: { lena_authority: false }, affinity: { lena: -8 }, trust: { lena: -10 }, reply: [{ who: "lena", text: `Lena dries her hands before she answers, one and then the other. "Then I'll be waking you up a lot," she says. "And if somebody dies while I'm looking for you, that goes on the chart as well. I'll put the time you signed."` }] }
     ]); },
     onEnter: () => { if (!state.dead.includes("rourke")) kill("rourke", "died while command was taken"); }
   },
@@ -146,8 +146,8 @@ There's blood on his cuff. He has tried to get it out with cold water.
 "So tell me how hard I'm allowed to lean. Tell me before I need to."`;
     },
     get choices() { return rosterChoices([
-      { text: "Give him security authority and the right to enforce work quotas.", next: "vault_reveal", effects: { integrity: 3, cohesion: -6 }, flag: { elias_power: "high", leadership_style: "hard" }, affinity: { elias: 12 }, trust: { elias: 15, lena: -5, tomas: -5 }, reply: [{ who: "elias", text: `Elias doesn't thank you. He takes the keys to the gun locker off their hook, and puts them on his belt. "It starts next shift," he says. "If anybody argues, you'll hear the name from me before you hear it from them. That's the only favor I do."` }] },
-      { text: "Keep security under your direct control. No freelancing.", next: "vault_reveal", effects: { cohesion: 3 }, flag: { elias_power: "limited", leadership_style: "balanced" }, affinity: { elias: 4 }, trust: { elias: 0 }, reply: [{ who: "elias", text: `"Understood," says Elias. He tries the handle again, although he knows it's shut. "They're your corridors. When one of them goes wrong at three in the morning, I'll be standing in it, waiting for you to get your boots on."` }] }
+      { text: "Give him the keys, and the right to make people work.", next: "vault_reveal", effects: { integrity: 3, cohesion: -6 }, flag: { elias_power: "high", leadership_style: "hard" }, affinity: { elias: 12 }, trust: { elias: 15, lena: -5, tomas: -5 }, reply: [{ who: "elias", text: `Elias doesn't thank you. He takes the keys to the gun locker off their hook, and puts them on his belt. "It starts next shift," he says. "If anybody argues, you'll hear the name from me before you hear it from them. That's the only favor I do."` }] },
+      { text: "You'll keep the keys yourself. He asks you first.", next: "vault_reveal", effects: { cohesion: 3 }, flag: { elias_power: "limited", leadership_style: "balanced" }, affinity: { elias: 4 }, trust: { elias: 0 }, reply: [{ who: "elias", text: `"Understood," says Elias. He tries the handle again, although he knows it's shut. "They're your corridors. When one of them goes wrong at three in the morning, I'll be standing in it, waiting for you to get your boots on."` }] }
     ]); }
   },
 
@@ -175,7 +175,7 @@ There's blood on his cuff. He has tried to get it out with cold water.
         { text: "Dual mandate: keep them both going for now, and pay for it out of the stores.", next: "status", effects: { cohesion: 1, supplies: -3 }, flag: { vault_priority: "both" }, lean: { future: 2, living: 2 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"Both," says Mira. She has the panel open already. "That holds until it doesn't. I'll tell you which week. I won't be early."` }] }
       ];
       if (!mandates.some(choice => canAffordEffects(choice.effects))) {
-        mandates.push({ text: "No reserve can move. Record a dual mandate without reallocating power.", next: "status", flag: { vault_priority: "both" }, lean: { future: 1, living: 1 }, reply: [{ who: "mira", text: `It goes up on the board, in your words. Nothing moves. Mira reads it twice. "That's nicely put," she says.` }] });
+        mandates.push({ text: "There's nothing to move. Say that it's both, and leave the power where it is.", next: "status", flag: { vault_priority: "both" }, lean: { future: 1, living: 1 }, reply: [{ who: "mira", text: `It goes up on the board, in your words. Nothing moves. Mira reads it twice. "That's nicely put," she says.` }] });
       }
       return fuseChoices(mandates);
     }
@@ -188,33 +188,33 @@ There's blood on his cuff. He has tried to get it out with cold water.
       // SUN-RUN-TERMS-01: the report is the run's own, and the promise is made here.
       const terms = runTerms();
       const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
-      let t = `You gather what remains of your people in the corridor outside medical.\n\n`;
-      t += `${n} living besides you.`;
-      if (!isAlive("rourke")) t += ` One body already cooling.`;
+      let t = `You get them all together in the corridor outside medical. It doesn't need to be a big corridor.\n\n`;
+      t += `There ${n === 1 ? "is one" : `are ${numberWord(n)}`}, and you.`;
+      if (!isAlive("rourke")) t += ` Rourke is behind the door. You counted him before you could stop yourself.`;
       t += `\n\n`;
       const roll = [];
       if (isAlive("lena")) roll.push(`Lena Voss, medical.`);
       if (isAlive("elias")) roll.push(`Elias Kane, security.`);
-      if (isAlive("mira")) roll.push(`Mira Solis, drive systems.`);
+      if (isAlive("mira")) roll.push(`Mira Solis, the drive.`);
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
-      if (isAlive("sela")) roll.push(`Sela, twenty, no posting, who paints yellow suns on the bulkheads.`);
-      if (roll.length) t += `The roll is short. ${roll.join(" ")}\n\n`;
+      if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
+      if (roll.length) t += `You go through them in your head, the way you'd go round a house last thing at night. ${roll.join(" ")}\n\n`;
       if (isAlive("mira")) {
-        t += `Mira gives the report in a thin voice:\n\n"Primary drive offline. Auxiliary power only. Life support holding at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that is with the vault's share" : state.flags.vault_priority === "future" ? ". It would be higher if the vault were not ring-fenced" : ""}. Food and water: ${thin ? "three" : "five"} weeks at hard ration. Hull breach on Deck 3 ${weak ? "sealed, and opening again at the edges" : "sealed but temporary"}. Navigation half-blind. No destination."\n\n`;
+        t += `Mira does the report. She does it quite fast, as if that would help.\n\n"The main drive's off," she says. "We're on auxiliary. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations. The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. Navigation sees about half of what it should. And we aren't going anywhere. I mean that there isn't anywhere that we've said."\n\n`;
       } else {
-        t += `The systems board gives the report without a voice: drive offline, life support at ${weak ? "forty-six" : "sixty-two"} percent.\n\n`;
+        t += `Nobody reads out the report. It's on the systems board. The drive's off, and life support is at ${weak ? "forty-six" : "sixty-two"} percent.\n\n`;
       }
       // SUN-OPENING-01: the two people you have just given orders to are already working to them. Text only.
       if (isAlive("elias")) {
-        t += `"And no one is coming for us," Elias says.`;
-        if (state.flags.elias_power === "high") t += ` ${opensOtherwise() ? `The roster's back up on the wall behind him, and the last line has been filled in.` : `He has a duty roster under one arm, the quotas already filled in.`}`;
-        else if (state.flags.elias_power === "limited") t += opensOtherwise() ? ` He is looking at the roster in your hand. He is waiting for you to say what's on it.` : ` He has brought no roster. He is waiting for you to order one.`;
+        t += `"And nobody's coming for us," says Elias.`;
+        if (state.flags.elias_power === "high") t += ` ${opensOtherwise() ? `The roster's back up on the wall behind him, and the last line has been filled in.` : `He has a duty roster under one arm, with everybody's hours on it.`}`;
+        else if (state.flags.elias_power === "limited") t += opensOtherwise() ? ` He's looking at the roster in your hand, and waiting for you to say what's on it.` : ` He hasn't brought a roster. He's waiting for you to ask for one.`;
         t += `\n\n`;
       }
-      if (isAlive("lena") && state.flags.lena_authority === true) t += opensOtherwise() ? `The treatment list is already on the medical door. There are two keys on a string round Lena's neck, and only one person has signed.\n\n` : `The treatment list is already on the medical door, over Lena's signature alone.\n\n`; // SUN-THIRD-READING-01
-      if (isAlive("lena") && state.flags.lena_authority === false) t += opensOtherwise() ? `The treatment list is on the medical door. The key to the bottom lock is in your pocket, and she has seen you check that it still is.\n\n` : `The treatment list is in Lena's hand. The line for your signature is blank.\n\n`;
-      if (isAlive("lena")) t += `Lena asks the question no one else will:\n\n"What are your orders, Commander?"`;
-      else t += `Someone asks, without rank: "What are your orders?"`;
+      if (isAlive("lena") && state.flags.lena_authority === true) t += opensOtherwise() ? `The treatment list is already on the medical door. There are two keys on a string round Lena's neck, and only one person has signed.\n\n` : `The treatment list is already up on the medical door. Lena has signed it by herself.\n\n`; // SUN-THIRD-READING-01
+      if (isAlive("lena") && state.flags.lena_authority === false) t += opensOtherwise() ? `The treatment list is on the medical door. The key to the bottom lock is in your pocket, and she has seen you check that it still is.\n\n` : `Lena's holding the treatment list. There's a line on it for you, and it's empty.\n\n`;
+      if (isAlive("lena")) t += `Nobody else is going to ask, so Lena does.\n\n"What are your orders, Commander?"`;
+      else t += `"What are your orders?" somebody says.`;
       if (terms && terms.promise) {
         t += `\n\nYou have the first one ready. "Nobody else dies."`;
         if (isAlive("elias")) t += `\n\n"That isn't an order, Commander," Elias says. "It's a wish."\n\n"Then get it done," you say. It gets half a laugh out of somebody at the back, and people stand up a little straighter.`;
@@ -222,8 +222,8 @@ There's blood on his cuff. He has tried to get it out with cold water.
       return t;
     },
     choices: [
-      { text: "Prioritize life support and hull. Everything else secondary.", next: "priority_repairs", effects: { integrity: 12, supplies: -7 }, flag: { priority: "repairs" }, lean: { living: 3 }, affinity: { mira: 6, amara: 4 } },
-      { text: "Ration immediately. Strict. No exceptions.", next: "priority_ration", effects: { supplies: 10, cohesion: -8 }, flag: { priority: "ration" }, lean: { future: 2 }, affinity: { elias: 6, amara: -4 } },
+      { text: "The air and the hull. Everything else can wait.", next: "priority_repairs", effects: { integrity: 12, supplies: -7 }, flag: { priority: "repairs" }, lean: { living: 3 }, affinity: { mira: 6, amara: 4 } },
+      { text: "Ration everything, from now. No exceptions.", next: "priority_ration", effects: { supplies: 10, cohesion: -8 }, flag: { priority: "ration" }, lean: { future: 2 }, affinity: { elias: 6, amara: -4 } },
       { text: "We need a destination. Find anything that can still be a world.", next: "priority_planet", effects: { cohesion: 5, supplies: -3 }, flag: { priority: "planet" }, lean: { future: 3, living: 2 }, affinity: { jiro: 8, sela: 6 } }
     ]
   },
