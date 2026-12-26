@@ -168,7 +168,7 @@ const PICTURE_WORDS = new Map([
   ["roll_outside_medical", "The corridor outside medical. Through the open door is a stretcher with a covered body. A glove lies on the deck."],
   ["romance_amara_tomas", "Amara and Tomas kiss, naked and wet, among the plants."],
   ["romance_lena_1", "Lena and you sit naked on a bench under a window of stars, holding hands."],
-  ["room_baths", "The ship's swimming bath, nobody in it, with a painted sea on the far wall that stops partway, and a small yellow circle."],
+  ["room_baths", "A swimming bath with a little water in it. The sea painted on the far wall stops partway, above a small yellow circle."],
   ["room_kitchen", "A very long steel table going away into the dark, a stove beside it and a small window of green light."],
   ["room_lathe", "A lathe with a half-cut brass gear in it, a row of files on the wall and a folded cloth on the bench."],
   ["room_suits", "A long hall of empty space suits behind glass. One of them is a child's size."],

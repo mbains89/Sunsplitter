@@ -134,7 +134,7 @@ registerScenes({
         }
       ];
     },
-    image: "images/corridor_variant.jpg"
+    image: "images/elias_amara_seal.jpg"
   },
 
 });
