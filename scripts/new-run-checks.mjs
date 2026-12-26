@@ -69,7 +69,9 @@ export function newRunChecks(runtime) {
           if (drawn.length !== group.draw || new Set(drawn).size !== group.draw || !group.always.every(key => drawn.includes(key)) || flags.act1_drawn !== flags[group.left]
             || !drawn.every(key => keys.includes(key) && (group.always.includes(key) || !was.includes(key)))) continue;
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
-        } else if (drawn.sort().join() === keys.sort().join()) delete flags[group.left];
+        } else if (flags.calls_drawn === flags[group.left] && drawn.sort().join() === keys.sort().join()) { // SUN-REVIEW-SAVES-01: kept for the same ship
+          delete flags.calls_drawn; delete flags[group.left];
+        }
       }
       if (["a", "b"].includes(flags.telling)) delete flags.telling; // SUN-SECOND-TELLING-01
       if (["1", "2", "3"].includes(flags.round)) delete flags.round; // SUN-THIRD-RUN-01
