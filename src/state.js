@@ -391,6 +391,8 @@ function eventHandoff(id) {
 //   window, light, none; argued, owned, asked; line, knock, backs) and close_end (quiet, told; one, spare; held, kept; why,
 //   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
+// SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
+//   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
 //   (the late crew story whose place it takes), hour_first, hour_did and hour_end ("asked" | "signed"). Read by that file, livesHas and
 //   What Remains.
@@ -1474,7 +1476,7 @@ function crewEpilogues() {
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
-    p += closeRemainsLine("lena"); // SUN-ROMANCES-01
+    p += closeRemainsLine("lena") + quarrelRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena"); p += hourRemainsLine("lena");
@@ -1529,7 +1531,7 @@ function crewEpilogues() {
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
-    p += closeRemainsLine("mira");
+    p += closeRemainsLine("mira") + quarrelRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
@@ -1584,7 +1586,7 @@ function crewEpilogues() {
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
     else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
-    p += closeRemainsLine("amara");
+    p += closeRemainsLine("amara") + quarrelRemainsLine("amara");
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
@@ -1645,7 +1647,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
-    p += closeRemainsLine("sela");
+    p += closeRemainsLine("sela") + quarrelRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela"); p += hourRemainsLine("sela");
     p += lastHour("sela", "hers");
@@ -1665,7 +1667,7 @@ function crewEpilogues() {
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
-    p += closeRemainsLine("vess"); p += hourRemainsLine("vess");
+    p += closeRemainsLine("vess") + quarrelRemainsLine("vess"); p += hourRemainsLine("vess");
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;

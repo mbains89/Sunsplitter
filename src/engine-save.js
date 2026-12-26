@@ -531,6 +531,7 @@ function validImportedSnapshot(data) {
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
