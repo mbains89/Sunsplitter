@@ -21,7 +21,7 @@ She looks at the vault's first. Then she takes her own pulse.
 "That's two patients," says Lena. "Leave them both up on the wall, where I can see them."`;
   },
   choices: [
-    { text: "Keep both numbers visible. Continue.", next: "act3_vault_face" }
+    { text: "Leave them both up.", next: "act3_vault_face" }
   ],
   image: "images/medbay_dim.jpg"
 },
@@ -91,7 +91,7 @@ Her coat is on the hook. There are two people sitting outside, waiting to be see
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Lena Voss. Medical, oh-three-seventeen. Final position."` }
           : `Nobody says anything on the medical channel. The next roster prints without her. Nobody had to tell it.`);
     return [
-      { text: "Close the active chart. Continue.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
+      { text: "Go out and tell them.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
     ];
   },
   image: "images/covered_body.jpg"
