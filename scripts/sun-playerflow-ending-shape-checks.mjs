@@ -4,7 +4,8 @@
 //   2. over played runs, nothing that a feature says about the ending is lost (SUN-ENDINGS-EARNED-01: it is in the ending, or
 //      under "Also aboard" on What Remains, and never in both), and the ending stays short in paragraphs;
 //      What the ending comes to stands after all of that, just before the person who closes it;
-//   3. the five endings that were rewritten name nobody who is dead, and read differently for each last order.
+//   3. the five endings that were rewritten name nobody who is dead, and read differently for each last order;
+//   4. SUN-ENDINGS-PLAIN-01: every kind of private memory has its own sentence, so no log entry is pasted into an ending.
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,4 +80,19 @@ const told = run(`
   }
   return r;`);
 assert.deepEqual(told, { bad: [], orders: {}, broken: [] });
+const memories = run(`resetRunState(); const bad = [], say = m => { state.memories = [m]; return endingMemoryLine(); };
+  const whole = { "Spent a night with": ["Spent a night with Vess on the way back.", "Spent a night with Amara and Tomas in the baths, with the showers running."],
+    "Amara offered absolution": ["Amara offered absolution for Dr. Lena Voss"], "Amara withheld absolution": ["Amara withheld absolution for Marcus Rourke"],
+    "Spent the last night before landing with": ["Spent the last night before landing with Sela."], "Spent an ordinary night with": ["Spent an ordinary night with Mira.", "Spent an ordinary night with Mira, in a pink room with hot water."],
+    "Played one more hand with": ["Played one more hand with Amara, for clothes."], "Nine minutes in the outer lock with": ["Nine minutes in the outer lock with Lena, and nobody hurried the clock."],
+    "Forty minutes with": ["Forty minutes with Vess, and neither of you weighed anything."],
+    "You promised ": Object.keys(BEFORE_LAST_ORDER).filter(k => !["jiro", "vess"].includes(k)).map(k => "You promised " + crewFirstName(k) + ": something."),
+    "Jiro showed you the one fix he never took": ["Jiro showed you the one fix he never took. Nobody else knows.", "Jiro showed you the one fix he never took, and wrote \\"estimated\\" beside it."] };
+  const lines = PRIVATE_MEMORY_OPENINGS.flatMap(o => whole[o] || [o + " and more."])
+    .map(m => { const line = say(m); if (!line || /still sits|undefined|\\$1|Dr\\./.test(line)) bad.push(m + " -> " + line); return line; });
+  const pair = say("Spent an ordinary night with Amara and Tomas."); if (!pair.includes("Amara and Tomas")) bad.push(pair);
+  state.promises.mira = "kept"; if (!say("You promised Mira the living decide what the future becomes.").endsWith("You kept it.")) bad.push("kept");
+  state.promises.mira = "broken"; if (!say("You promised Mira the living decide what the future becomes.").endsWith("You didn't keep it.")) bad.push("broken");
+  return { bad, n: lines.length };`);
+assert.deepEqual(memories.bad, []);
 console.log(`PASS sun-playerflow-ending-shape (60 runs, ${middle} paragraphs in the middle one, ${Object.keys(played.titles).length} endings; 5 rewritten endings, 12 rosters, 4 last orders)`);

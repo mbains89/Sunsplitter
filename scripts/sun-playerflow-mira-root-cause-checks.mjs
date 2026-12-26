@@ -102,8 +102,8 @@ assert.ok(out.offshift.both.text.includes("variance from the phase board"), "off
 assert.ok(out.offshift.drive.text.includes("had a root cause"), "offshift: drive callback missing");
 assert.ok(!out.offshift.none.text.includes("phase board"), "offshift: callback leaked without an answer");
 assert.deepEqual(out.offshift.you.choices, out.offshift.none.choices, "offshift: choices changed");
-assert.ok(out.footer.drive.includes("said the drive") && out.footer.you.includes("filed a fault") && out.footer.both.includes("under the variance"), "footer: answer not cited");
-assert.ok(out.footer.youDead.includes("filed a fault") && out.footer.youDead.includes("outlived her"), "footer: dead variant missing");
+assert.ok(out.footer.drive.includes("it was the drive") && out.footer.you.includes("filed a fault") && out.footer.both.includes("some of each"), "footer: answer not cited");
+assert.ok(out.footer.youDead.includes("filed a fault") && out.footer.youDead.includes("closed her log"), "footer: dead variant missing");
 assert.ok(out.footer.drive.includes("out of the sealed bay"), "footer: inverted the choice");
 assert.ok(!out.footer.none.includes("out of the sealed bay"), "footer: cited without a run fact");
 console.log("PASS sun-playerflow-mira-root-cause: partner routed from reserve and collar, others not; three answers, one flag, no resources; dead and unpartnered never render; offshift and footer cite the answer");

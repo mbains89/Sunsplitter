@@ -84,10 +84,10 @@ assert.notEqual(out.dead.scene, "lena_last_hour", "dead Lena rendered the hour")
 assert.ok(!out.dead.html.includes("Variance zero"), "dead Lena's hour text rendered");
 assert.equal(out.dead.flag, false, "dead Lena wrote the flag");
 assert.ok(out.clock.one && out.clock.many && !out.clock.other, "lethal clock debt line gated wrong (night/nights/partner)");
-assert.ok(out.footer.hour.includes("someone who stayed") && out.footer.hour.includes("variance zero"), "footer: partner's hour not cited");
-assert.ok(out.footer.heldHour.includes("presence without the rest") && out.footer.heldHour.includes("variance zero") && !out.footer.heldHour.includes("someone who stayed"), "footer: held-only hour overclaimed or missing");
-assert.ok(out.footer.held.includes("presence without the rest") && !out.footer.held.includes("outlived"), "footer: held-only not cited");
-assert.ok(out.footer.heldDead.includes("presence without the rest") && out.footer.heldDead.includes("outlived her"), "footer: dead held-only not cited");
-assert.ok(!out.footer.held.includes("variance zero"), "footer: hour cited without the scene");
-assert.ok(!out.footer.none.includes("Lena's remaining time") && !out.footer.none.includes("presence without the rest"), "footer: Lena cited without a run fact");
+assert.ok(out.footer.hour.includes("spent some of it with you") && out.footer.hour.includes("Nothing was missing"), "footer: partner's hour not cited");
+assert.ok(out.footer.heldHour.includes("not for anything else") && out.footer.heldHour.includes("Nothing was missing") && !out.footer.heldHour.includes("spent some of it with you"), "footer: held-only hour overclaimed or missing");
+assert.ok(out.footer.held.includes("not for anything else") && !out.footer.held.includes("still got that"), "footer: held-only not cited");
+assert.ok(out.footer.heldDead.includes("not for anything else") && out.footer.heldDead.includes("still got that"), "footer: dead held-only not cited");
+assert.ok(!out.footer.held.includes("Nothing was missing"), "footer: hour cited without the scene");
+assert.ok(!out.footer.none.includes("some of it with you") && !out.footer.none.includes("not for anything else"), "footer: Lena cited without a run fact");
 console.log("PASS sun-playerflow-lena-last-hour: partner and held-only reach the hour, dead and unpartnered never; one flag, no resources; clock debt and footer gated on run facts");
