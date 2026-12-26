@@ -109,6 +109,9 @@ function revisitTone() {
 // blocked or full localStorage still leaves a working toggle.
 let showCostsSessionValue = null;
 
+// SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
   try {
@@ -991,7 +994,7 @@ function showScene(id, opts) {
       // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
       // show only when the reader turns on "Show costs on choices".
       const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
-      const effectsHtml = formatEffectsHtml(c.effects);
+      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
       btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");

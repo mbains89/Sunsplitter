@@ -221,7 +221,7 @@ const SOUND_TOUCHES = [
   ["Mind the third plate", "plate"],
   ["Condensation ticks off the", "drip"],
   ["in the dark part of the ship knocks", "hull"],
-  ["Somewhere under the deck the hull knocks twice", "hull"],
+  ["Somewhere under the deck the hull knocks twice", "twoknocks"],
   ["like somebody putting down a suitcase", "hull"],
   ["like somebody putting down a cup", "kiss"],
   ["Four taps, and a rest, and four taps", "taps"],
@@ -1265,6 +1265,7 @@ const shipSound = (() => {
     };
     const TOUCHES = {
       hull: [4, 0.8, 0.38, (p, at) => { for (const [t, g] of [[0, 0.2], [0.9, 0.15], [1.8, 0.19]]) strike(p, at + t, g, 176, 0.5); }],
+      twoknocks: [3, 0.8, 0.38, (p, at) => { for (const [t, g] of [[0, 0.2], [0.9, 0.17]]) strike(p, at + t, g, 176, 0.5); }], // the page has counted them
       catch: [7, 0.8, 0.3, (p, at) => {
         for (const [f, g, pan] of [[410, 0.045, -0.4], [617, 0.03, 0.4], [1236, 0.012, 0.1]]) tone(p, at, f, g, 1.6, 3, { glide: 1.12, glideTime: 3.4, pan });
         strike(p, at + 3.6, 0.2, 104, 0);

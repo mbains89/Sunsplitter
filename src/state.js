@@ -463,7 +463,7 @@ const crew = {
   jiro:   { name: "Jiro Okada", first: "Jiro", role: "Navigation", bio: "Navigator who plotted the escape trajectory. Speaks little. Watches everything. Reserved, precise, carrying quiet grief. The numbers are the only honest language left." },
   sela:   { name: "Sela", first: "Sela", role: "None", bio: "Twenty years old. Draws yellow circles that look like suns. Speaks carefully and precisely when she chooses to — refusal as much as grief. Quiet, watchful, present. Wants a world that is still warm." },
   vess:   { name: "Vess", first: "Vess", role: "Relay", bio: "Twenty-two. Sole survivor of the Dawnbreak fragment. Tall, wiry-athletic, long white-silver hair. Log-trained flat voice that cracks under surprise. Kept a beacon alive alone for six years. Long-range ears. Power stays hers." },
-  rourke: { name: "Marcus Rourke", first: "Rourke", role: "Docking", bio: "Docking crew. Knew the ship better than most. Did not make it past the first hour." }
+  rourke: { name: "Marcus Rourke", first: "Rourke", role: "Docking", bio: "Docking crew. Knows the ship better than most.", bioDead: "Docking crew. Knew the ship better than most. Did not make it past the first hour." }
 };
 
 const ROMANCEABLE = ["lena", "mira", "amara", "sela", "vess"];

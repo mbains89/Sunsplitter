@@ -179,6 +179,8 @@ let tutorialAfterFirstOrder = false;
 // A reload before the first order comes back through Continue (loadSaveSlot), not the intro: wait for the order again.
 function askForTutorialAgain() { tutorialAfterFirstOrder = state.scene === "wake" && !tutorialSeen(); }
 function showTutorialAfterOrder(from) {
+  // SUN-REVIEW-GPT-SCREENS-01: the orders under the card can be pressed while it's up. Pressing one is an answer to the card, too.
+  if (isTutorialOpen() && state.scene !== from) { dismissTutorial(); return; }
   const game = document.getElementById("game-screen");
   if (!tutorialAfterFirstOrder || from !== "wake" || state.scene === "wake" || !game || game.classList.contains("hidden")) return;
   tutorialAfterFirstOrder = false;
