@@ -10,7 +10,7 @@ import { readEngineSource } from "./simulate.mjs";
 // Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const IMAGES_TREE = "137445048d56d60b1944c3c201b4dac4c220471b"; // + SUN-MEDBAY-EMPTY-01 medbay_dim_empty.jpg (was 04466461 after SUN-HITL-LATE-SIX-01)
+const IMAGES_TREE = "24e49fe6ee131deb4a02ac26b3b5292ed6d5e28d"; // + SUN-NEW-PICTURES-01, 39 pictures, none with nudity (was 13744504 after SUN-MEDBAY-EMPTY-01)
 const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const PLAN_PATH = "artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md";
