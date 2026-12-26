@@ -209,7 +209,7 @@ She has a blanket under her arm. You'd thought that it was for something else.`,
     not: ["\"You checked all of them? Mira, that isn't normal.\"", `"No," says Mira. "It's the opposite of what I normally do. I normally check them the first time." She folds up the list. She leaves you the blanket, because you'll be cold. She has the figure for it.`]
   },
   amara: {
-    open: () => `The whole way through ${closeCrisis()}, Amara made sure that there was something hot. She did it out of one pot, and she did it standing up. `,
+    open: () => `The whole time that ${closeCrisis()} was bad, Amara made sure that there was something hot. She did it out of one pot, and she did it standing up. `,
     text: () => `
 
 It's late when you find her. She's got a bowl in front of her, and she's scraping what's in it into yours.
@@ -248,7 +248,7 @@ You tell her that you're glad.
     not: ["\"Good. Then it's over.\"", `"It has stopped," says Sela. "I do not think that it is over." She isn't cross. She's only telling you which it is. She brushes the crumbs into her hand, and she carries them all the way to the bin.`]
   },
   vess: {
-    open: () => `Through the whole of ${closeCrisis()} there was a voice in your ear, and it never once said anything that wasn't about pipes. `,
+    open: () => `While ${closeCrisis()} was bad there was a voice in your ear, day and night, and it never once said anything that wasn't about pipes. `,
     text: () => `
 
 It's nearly midnight, and somebody knocks. It's Vess. She has your headset, and she has had the back off it.
