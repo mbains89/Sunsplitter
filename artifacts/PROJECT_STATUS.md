@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-25`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SECOND-RUN-WORDS-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-AN-HOUR-AS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -329,7 +329,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 827 | SUN-SHORTER-SUPPER-01 | The supper before the reckoning brings up at most three things that the run did and three lines about how the Commander stands with the crew, the heaviest first. It had a line for nearly everything and ran to 22 paragraphs. Call 289. |
 | 828 | SUN-LAST-CHOICE-01 | The last-order screen (final_choice, first telling) is in plain words and shorter, with three order labels said plainly; so are the end of vault_reveal and two passages of the arrival briefing. Words only. Call 290. |
 | 829 | SUN-LAST-CORNERS-01 | The last old scenes outside the private hours are in plain words: the three boarding stories, the water vent for the annex, Elias on whose names came off the list, and the start of the talk with Lena about pregnancy. Two slips on the way down are fixed ("Centre", and numbers in digits). Words only. Call 291. |
-| this PR | SUN-SECOND-RUN-WORDS-01 | The rescues of Tomas and Jiro, the vault fault and Vess at the hatch are in plain words as they are told on a second run (the text inside each scene). Words only. Call 292. |
+| 830 | SUN-SECOND-RUN-WORDS-01 | The rescues of Tomas and Jiro, the vault fault and Vess at the hatch are in plain words as they are told on a second run (the text inside each scene). Words only. Call 292. |
+| this PR | SUN-AN-HOUR-AS-01 | **L-081, new (story calls 297 to 299).** An hour as somebody else: once a run the Commander sleeps, and the player is one of the crew with the chair. What they think of the Commander goes by the run, something small happens, and the Commander wakes up to one line in the log. It takes the place of one late crew story, so runs stay as long as they were |
 
 ## Open
 

@@ -369,6 +369,10 @@ function replaceRunState(next) {
 function lastSecretHolder(slot) {
   return lastRunFlag(slot, "secret", who => Object.prototype.hasOwnProperty.call(SECRETS, who));
 }
+// SUN-AN-HOUR-AS-01: who had the chair for an hour in that run.
+function lastHourWho(slot) {
+  return lastRunFlag(slot, "hour", who => HOUR_KEYS.includes(who));
+}
 // SUN-MORE-PLACES-01 (L-068): the marks on that run's map, in the same way.
 function lastCourseMarks(slot) {
   return lastRunFlag(slot, "course_marks", marks => typeof marks === "string" && marks.split("-").every(key => COURSE_MARKS.includes(key)));
@@ -431,6 +435,7 @@ function beginFreshCampaign(opts) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
   const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const lastHour = lastHourWho(slot); // SUN-AN-HOUR-AS-01, the same
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
@@ -459,6 +464,7 @@ function beginFreshCampaign(opts) {
     if (lastLocker) state.flags.locker_was = lastLocker;
     if (lastChess) state.flags.chess_was = lastChess;
     if (lastSecret) state.flags.secret_was = lastSecret;
+    if (lastHour) state.flags.hour_was = lastHour;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastRooms) state.flags.rooms_was = lastRooms;
