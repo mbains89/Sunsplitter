@@ -44,7 +44,7 @@ const out = run(`
     for (const dead of ["lena", "tomas", "jiro", "vess", "sela", "amara"]) { start({ dead: [dead] }); state.scene = id; const all = scenes[id].text + JSON.stringify(scenes[id].choices); if (all.includes(crewFirstName(dead))) errors.push(id + " names " + dead); }
   }
   start(); if (resolveSceneImage("${ORDER}") !== "images/corridor_pressure_3.jpg") errors.push("a picture of him in front of the door: " + resolveSceneImage("${ORDER}"));
-  start({ flags: { telling: "b" } }); if (resolveSceneImage("${ORDER}") !== "images/act3_lethal_elias_order.jpg") errors.push("his picture is gone");
+  start({ flags: { telling: "b" } }); if (resolveSceneImage("${ORDER}") !== "images/bond_elias.jpg") errors.push("his picture is gone");
   // With a room, or Lena, or an old quarrel, it still fits; with a way out of his own he is asked as he was.
   const now = f => { start({ flags: f }); return scenes.${ORDER}.text; };
   const roomed = now({ rooms_draw: "surgery-archive-kitchen", rooms_fixed: "archive" });

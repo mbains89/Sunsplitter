@@ -174,7 +174,7 @@ const saves = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       const scene = state.scene;
       const slot = (() => { try { return JSON.parse(readRawSave()).scene; } catch (e) { return null; } })();
       const exits = (() => { const s = scenes[scene]; if (!s) return 0; const l = typeof s.choices === "function" ? s.choices() : s.choices; return (l || []).filter(c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects)).length; })();
-      results.push({ id, legacy, via, partner, imported, readable, resumed, scene, slot, exits, sameAsContinue: JSON.stringify(state) === control, sameText: document.getElementById("story").innerHTML === controlStory });
+      results.push({ id, legacy, via, partner, image: resolveSceneImage(scene, scenes[scene]), imported, readable, resumed, scene, slot, exits, sameAsContinue: JSON.stringify(state) === control, sameText: document.getElementById("story").innerHTML === controlStory });
     }
   } finally { window.confirm = confirm; }
   return results;
@@ -182,6 +182,9 @@ const saves = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 for (const s of saves) {
   const tag = `${s.id} (${s.legacy ? "legacy" : "marked"}, ${s.via}${s.partner ? ", partner" : ""})`;
   if (!s.imported || !s.readable || !s.resumed) { failures.push(`${tag}: parked save not readable (import=${s.imported} readable=${s.readable} resumed=${s.resumed})`); continue; }
+  if (s.id === "vess_cost" && (s.scene !== "vess_signal" || s.image !== "images/transmission.jpg")) {
+    failures.push(`${tag}: expected vess_signal with transmission.jpg, got ${s.scene} with ${s.image}`);
+  }
   if (s.scene === s.id || !s.scene) failures.push(`${tag}: resumed on the retired id`);
   // The exit is entered fresh, so its own entry may route on (act3_spine_next -> vess_signal, faction_split -> aftermath_seal).
   if (!s.sameAsContinue) failures.push(`${tag}: resumed state (${s.scene}) differs from pressing the retired screen's Continue`);

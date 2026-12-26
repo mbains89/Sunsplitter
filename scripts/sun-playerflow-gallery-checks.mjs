@@ -39,7 +39,7 @@ const INDEX = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const GALLERY_JS = readFileSync(resolve(ROOT, "src/ship-gallery.js"), "utf8");
 const GALLERY_CSS = readFileSync(resolve(ROOT, "css/gallery.css"), "utf8");
 // Recorded order is deliberately not alphabetical.
-const STEMS = ["vault", "romance_lena_1", "ending_ship", "shower_lena", "lena", "act2_tether_dock", "medical_bay",
+const STEMS = ["vault", "shower_lena", "ending_ship", "afterglow_lena", "lena", "act2_tether_dock", "medical_bay",
   "corridor_variant_3", "observation_bridge", "ending_fracture", "rear_mira", "aftermath", "ending_landfall", "debris_field"];
 const STORY_VERIFY = readFileSync(resolve(ROOT, "scripts/verify/story.mjs"), "utf8");
 
@@ -279,11 +279,11 @@ function checkViewer(errors) {
     return o;
   })())`));
   if (!out.open || !out.modal) errors.push("G: a tile does not open the viewer as the open dialog");
-  if (out.src !== "images/romance_lena_1.jpg" || out.alt !== "") errors.push(`G: the viewer shows ${out.src} with alt "${out.alt}"`);
+  if (out.src !== "images/shower_lena.jpg" || out.alt !== "") errors.push(`G: the viewer shows ${out.src} with alt "${out.alt}"`);
   if (out.focus !== "gallery-viewer-close") errors.push(`G: the viewer opens with focus on ${out.focus}`);
   if (out.prevAtStart !== false) errors.push("G: Previous is disabled on the second picture");
   if (!out.closed || !out.released) errors.push("G: Escape does not close the viewer and let go of its picture");
-  if (out.returned !== "tile:romance_lena_1") errors.push(`G: closing the viewer focuses ${out.returned}, not its tile`);
+  if (out.returned !== "tile:shower_lena") errors.push(`G: closing the viewer focuses ${out.returned}, not its tile`);
   if (!out.stillGallery) errors.push("G: Escape in the viewer also left the gallery");
   if (out.stepped !== "images/medical_bay.jpg") errors.push(`G: Next and ArrowRight from the fifth picture show ${out.stepped}`);
   if (out.sharedTook !== true) errors.push("G: the shared dialog handler does not close the viewer on Escape");
@@ -395,7 +395,8 @@ function checkWithheldAndRenderable(errors) {
   const withheld = JSON.parse(rt.evaluate(`JSON.stringify([...GALLERY_WITHHELD])`));
   for (const stem of ["lead_prompt", ...forbidden]) if (!withheld.includes(stem)) errors.push(`L: ${stem} is not withheld from the gallery`);
   // A memory naming each of them, plus unknown and retired stems, around two plates that do show.
-  const named = ["vault", "lead_prompt", ...forbidden, "no_such_plate", "vess_cost", "medical_bay"];
+  const named = ["vault", "lead_prompt", ...forbidden, "no_such_plate", "vess_cost",
+    "competence_watch", "romance_lena_1", "act2_tether_hand_elias", "act3_lethal_elias_order", "medical_bay"];
   setMemory(rt, memoryWith(named));
   const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const o = {};

@@ -6,8 +6,8 @@ registerScenes({
 // PRE: living Elias at Deck 4 / Station B-four; pre-0.25 saves skip this plant
 // WRITES: none
 // DEATH: none here | DEAD SPEECH/APPEARANCE: dead Elias redirects before text/image/choices
-// IMAGE: HITL staged plate images/act3_lethal_elias_order.jpg (MEASURE_LIVE_VS_HITL_88 + OWNER HITL wire).
-//   Living Elias order only; sealant keeps work_elias.jpg. Not bond_elias.jpg (quiet seated cup).
+// IMAGE: images/bond_elias.jpg.
+//   Living Elias order only; sealant keeps work_elias.jpg.
 //   Dead/saved-absent fallback stays empty corridor_pressure_3.jpg via the resolver. Commander faceless.
 act3_lethal_elias_order: {
   onEnter: () => {
@@ -103,7 +103,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
     if (wireAboard()) opts.splice(2, 0, dawnWireOrder()); // SUN-BRANCHES-LATER-01
     return opts;
   },
-  image: "images/act3_lethal_elias_order.jpg"
+  image: "images/bond_elias.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════

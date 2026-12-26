@@ -1457,7 +1457,7 @@ async function main() {
     failures.push(...rourkeDyingImageErrors);
 
     const romanceLena1ImageTruthErrors = romanceLena1ImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-LENA-01 clothed blister plate", romanceLena1ImageTruthErrors);
+    printCheck("SUN-V035-ART-R2-LENA-01 Lena image mapping", romanceLena1ImageTruthErrors);
     failures.push(...romanceLena1ImageTruthErrors);
 
     const romanceAmara1ImageTruthErrors = romanceAmara1ImageTruthChecks(runtime);
@@ -1465,11 +1465,11 @@ async function main() {
     failures.push(...romanceAmara1ImageTruthErrors);
 
     const tetherHandEliasImageTruthErrors = tetherHandEliasImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-ELIAS-TETHER-01 exterior tether plate", tetherHandEliasImageTruthErrors);
+    printCheck("SUN-V035-ART-R2-ELIAS-TETHER-01 tether image mapping", tetherHandEliasImageTruthErrors);
     failures.push(...tetherHandEliasImageTruthErrors);
 
     const lethalEliasOrderImageTruthErrors = lethalEliasOrderImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-ELIAS-LETHAL-01 station work plate", lethalEliasOrderImageTruthErrors);
+    printCheck("SUN-V035-ART-R2-ELIAS-LETHAL-01 order image mapping", lethalEliasOrderImageTruthErrors);
     failures.push(...lethalEliasOrderImageTruthErrors);
 
     const romanceMira1ImageTruthErrors = romanceMira1ImageTruthChecks(runtime);
