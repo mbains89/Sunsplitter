@@ -551,9 +551,10 @@ export function tetherRushImageTruthChecks(runtime) {
 
 export function act3SpineImageRepeatChecks(runtime) {
   const errors = [];
-  // SUN-SPINE-PLATES-01: the hub opens on corridor_variant_2 and then goes through its people-free plates.
-  const expected = "images/corridor_variant_2.jpg";
-  const plates = ["corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4",
+  // SUN-SPINE-PLATES-01: the hub opens on one plate and then goes through its people-free plates.
+  // SUN-NEW-PICTURES-01: it opens on the light at the vault end, which its first words are about.
+  const expected = "images/corridor_vault_ajar.jpg";
+  const plates = ["corridor_vault_ajar", "corridor_growing_light", "corridor_bunks_music", "corridor_half_dark", "corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4",
     "onboarding_background", "power_stress_1"].map(name => `images/${name}.jpg`);
   const fixture = runtime.evaluate(`(() => {
     const hub = "act3_spine_next";
@@ -653,8 +654,8 @@ export function act3SpineImageRepeatChecks(runtime) {
     errors.push("unrecovered Vess hub entry no longer redirects before painting the hub");
   }
   const hash = createHash("sha256").update(readFileSync(resolve(ROOT, expected))).digest("hex");
-  if (hash !== "b1320c8eb2445272fa49599169f18a506a69e7b755dcdd88ba33c8db106d401e") {
-    errors.push(`act3 reused empty-corridor bytes drifted: ${hash}`);
+  if (hash !== "7d6f8ab04e11180694b09a461e11ea0fbc9c445bb2740537b02f25ebc5eacc37") {
+    errors.push(`act3 opening-corridor bytes drifted: ${hash}`);
   }
   return errors;
 }

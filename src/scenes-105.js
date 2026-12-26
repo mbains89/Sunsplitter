@@ -68,9 +68,9 @@ Somebody is running a tap. Somebody has dropped a pan lid, and it goes round and
   },
 
   // PRE: after the crisis and a long calm, four people or more, something left in the vault and the stores | WRITES: green_end by choice
-  // DEATH: none | IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // DEATH: none | IMAGE: images/alarm_panel_green.jpg (people-free)
   still_green: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/alarm_panel_green.jpg",
     text: () => {
       let t = `The alarm panel's green.
 

@@ -10,10 +10,9 @@ export const FIXED_EVENT_ART = {
   patch_fails: "images/power_stress_2.jpg",
   custody_possession: "images/custody_onset.jpg",
   prom_deck4: "images/corridor_pressure_3.jpg",
-  vault_voice: "images/vault.jpg"
+  private_stores: "images/hidden_rations.jpg" // SUN-NEW-PICTURES-01: people-free, so nobody's death moves it
 };
 const PORTRAIT_EVENTS = {
-  private_stores: "elias",
   prom_deck4_keep: "elias", prom_deck4_break: "elias", pregnancy_check: "lena",
   filters_stencil: "sela", offshift_sela: "sela" // SUN-DIET-REPLY-FOLD-01: _luck/_silent are replies now
 };
@@ -39,6 +38,33 @@ export function artEventChecks(runtime) {
       }
       if (JSON.stringify(state) !== before) return false;
     }
+    return true;
+  })()`);
+  // SUN-NEW-PICTURES-01: a picture is up only while what it shows is true.
+  check("new plates follow the run", `(() => {
+    const at = (id, dead = [], aboard = [], flags = {}) => {
+      resetRunState(); state.dead.push(...dead); for (const who of aboard) state.recovered[who] = true;
+      Object.assign(state.flags, flags); state.scene = id;
+      return resolveSceneImage(id, scenes[id]).replace(/^images\\/|\\.jpg$/g, "");
+    };
+    const all = ["tomas", "jiro", "vess"];
+    const want = [
+      [at("vault_voice"), "vault_panel_speaking"], [at("vault_voice", ["amara"]), "vault"],
+      [at("crisis"), "mira_warped_hatch"], [at("crisis", ["mira"]), "corridor_variant_2"],
+      [at("status", ["rourke"]), "roll_outside_medical"], [at("status"), "art_r2_observation_wreck"],
+      [at("past_leak"), "elias_waiting_hatch"], [at("seal_or_food"), "elias_amara_seal"],
+      [at("seal_or_food", ["elias"]), "corridor_variant_3"], [at("seal_or_food", ["amara"]), "corridor_variant_3"],
+      [at("lead_prompt"), "elias_asks_ship"], [at("lead_prompt", ["elias"]), "observation_bridge_alt_2"],
+      [at("act3_vault_face", [], all), "sela_reads_names"], [at("act3_vault_face", ["sela"], all), "bridge_briefing_charts"],
+      [at("act2_tether_manifest", [], ["tomas"]), "tomas_medbay_confession"], [at("hold_bolts", [], all), "tomas_vault_bolts"],
+      [at("act2_spine_next", [], ["tomas"]), "annex_green_hatch"], [at("act2_spine_next", [], ["tomas"], { trays_dead: true }), "art_r2_empty_berths"],
+      [at("act2_spine_next"), "art_r2_empty_berths"], [at("almost"), "four_notes_door"], [at("almost", ["amara", "sela"]), "corridor_pressure_4"],
+      [at("act3_spine_next", [], all), "corridor_vault_ajar"], [at("spine_late", [], all), "spine_late_night"],
+      [at("spine_late", [], all, { spine_late: "open" }), "corridor_half_dark"], [at("debt_notice"), "after_supper_cold"],
+      [at("order_out", [], all, { final: "hold" }), "drive_key"], [at("names_up", [], all), "sela_vess_circles"]
+    ];
+    const wrong = want.filter(([got, expected]) => got !== expected);
+    if (wrong.length) throw new Error(JSON.stringify(wrong));
     return true;
   })()`);
   // SUN-DIET-MEMORY-FOLD-01: the folded memory preamble rides final_choice's own plate, which stays

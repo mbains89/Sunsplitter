@@ -120,10 +120,10 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   // PHRASE: tier-four line remains reserved; do not place in text
   // ═════════════════════════════════════════════════
 
-  // SUN-SPINE-PLATES-01: IMAGE: REUSE images/bridge_briefing_charts.jpg (the vault floor from its gantry, the
-  // Commander from behind and faceless); it was never shown before.
+  // IMAGE: images/sela_reads_names.jpg while Sela is alive (SUN-NEW-PICTURES-01). Without her, the fallback is
+  // images/bridge_briefing_charts.jpg (the vault floor from its gantry, the Commander from behind and faceless).
   act3_vault_face: {
-    image: "images/bridge_briefing_charts.jpg",
+    image: "images/sela_reads_names.jpg",
     text: () => {
       const told = toldOtherwise("act3_vault_face"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
@@ -132,7 +132,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
         future: `The gauges are where you told them to stay. `
       }[state.flags.vault_sacrifice] || ``}There's a light on in the vault, and there shouldn't be.`;
       if (isAlive("sela")) {
-        t += `\n\nSela's sitting on the floor with the manifest terminal, reading aloud. There's nobody in there to read to. There's only frost. She sees you, and she doesn't stop until she has got to the end of the line.
+        t += `\n\nSela's sitting on a crate at the manifest terminal, reading aloud. There's nobody in there to read to. There's only frost. She sees you, and she doesn't stop until she has got to the end of the line.
 
 "E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is Noor."
 
@@ -183,7 +183,7 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
   },
 
   hold_bolts: {
-    image: "images/vault.jpg",
+    image: "images/tomas_vault_bolts.jpg",
     onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
     get text() { return `Tomas is torquing the vault's deck bolts. ${{
       future: `He does the ones by the hatch twice, now that you have let the corridors go dark for what is in here.`,

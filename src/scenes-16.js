@@ -32,11 +32,16 @@ function act3SpineHours() {
 // Each return now shows the next stretch of it, all people-free plates already in the tree, and a badly hurt
 // hull shows its damage. Counted from the same offers as the words, so a reload shows the same stretch.
 // corridor_variant_3 stays out: debt_notice, which leads here, shows it.
-const SPINE_PLATES = ["corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4"];
-const SPINE_PLATES_HURT = ["corridor_variant_2", "onboarding_background", "corridor_pressure_4", "power_stress_1", "corridor_pressure_3"];
+// SUN-NEW-PICTURES-01: four new stretches. The first visit talks about the light at the vault end, so it shows that.
+const SPINE_PLATES = ["images/corridor_vault_ajar.jpg", "images/corridor_growing_light.jpg", "images/corridor_bunks_music.jpg",
+  "images/corridor_variant_2.jpg", "images/observation_reckon_3.jpg", "images/corridor_pressure_3.jpg", "images/corridor_pressure_4.jpg"];
+const SPINE_PLATES_HURT = ["images/corridor_vault_ajar.jpg", "images/corridor_half_dark.jpg", "images/onboarding_background.jpg",
+  "images/corridor_pressure_4.jpg", "images/power_stress_1.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_3.jpg"];
+// After the crises: spine_late opens on its own picture, and every return to it shows the next one here.
+const SPINE_PLATES_LATE = ["images/corridor_half_dark.jpg", "images/corridor_vault_ajar.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_4.jpg"];
 function spinePlate() {
-  const plates = state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
-  return `images/${plates[act3SpineSpent() % plates.length]}.jpg`;
+  const plates = state.scene === "spine_late" ? SPINE_PLATES_LATE : state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
+  return plates[act3SpineSpent() % plates.length];
 }
 
 // SUN-CORRIDOR-PACE-01: which part of the ship an offer belongs to. The corridor shows a few of each kind at
@@ -332,9 +337,9 @@ registerScenes({
   // PRE: the crises are resolved and at least one evening is left; faction_split sends the run here once
   // WRITES: spine_late by choice ("open" with an evening, "done" on leaving) | DEATH: none
   // DEAD SPEECH/APPEARANCE: nobody speaks; each offer is gated on its people
-  // IMAGE: REUSE, one of SPINE_PLATES (people-free)
+  // IMAGE: images/spine_late_night.jpg on the first visit, then one of SPINE_PLATES_LATE (people-free)
   spine_late: {
-    get image() { return spinePlate(); },
+    get image() { return state.flags.spine_late ? spinePlate() : "images/spine_late_night.jpg"; },
     onEnter: () => {
       delete state.flags.evening_with;
       if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";

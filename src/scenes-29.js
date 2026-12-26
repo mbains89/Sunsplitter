@@ -156,7 +156,7 @@ registerScenes({
   // PRE: post-vault private window; each individual offer must satisfy romanceOpen()
   // WRITES: none on entry; outgoing choices route only and preserve existing effects
   // DEATH: romanceOpen() excludes dead partners | DEAD SPEECH/APPEARANCE: same gate controls text and choices
-  // IMAGE: REUSE images/observation_bridge_alt.jpg; no new art request
+  // IMAGE: images/evening_four_doors.jpg (people-free), by the sceneImages map
   // SUN-ONE-EVENING-01: one hour an evening. Whoever isn't chosen tonight is still there on the corridor's later evenings.
   intimacy_window: {
     onEnter: () => {

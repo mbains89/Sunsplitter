@@ -252,9 +252,9 @@ registerScenes({
 
   // PRE: leaving debt_notice, Lena and Elias living | WRITES: lamp by choice | DEATH: none
   // Two versions: they are together, or the Commander is with her and he has been mending her coat.
-  // IMAGE: REUSE images/offshift_lena.jpg or images/quiet_elias.jpg
+  // IMAGE: images/lena_elias_medbay_lamp.jpg (both of them), or REUSE images/quiet_elias.jpg
   lamp_on: {
-    get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/offshift_lena.jpg"; },
+    get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/lena_elias_medbay_lamp.jpg"; },
     onEnter: () => { if (!livesCast("lamp_on")) return "lives_back"; },
     text: () => {
       const told = toldOtherwise("lamp_on"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
@@ -447,9 +447,9 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
 
   // PRE: after the crisis, Sela and Vess living | WRITES: names_up by choice | DEATH: none
   // Dawnbreak's dead are not counted, and only their one fact each is printed, never a name.
-  // IMAGE: REUSE images/sela_ritual.jpg
+  // IMAGE: images/sela_vess_circles.jpg
   names_up: {
-    image: "images/sela_ritual.jpg",
+    image: "images/sela_vess_circles.jpg",
     onEnter: () => { if (!livesCast("names_up")) return "lives_back"; },
     text: () => {
       const told = toldOtherwise("names_up"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
