@@ -887,6 +887,14 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### Life aboard, 2026-12-27 (L-087)
+
+Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. It can be taken out in one place (`aboardNext`).
+
+- **A run that flies on has a last chapter** (SUN-LIFE-ABOARD-01, `src/scenes-132.js`): three short scenes over about a month, between the last order and the last scene of The Living Ship, Still Burning and The Long Dark. Landfall, The Yellow Circle and The Way Back have routes of their own. The Quiet Ship and Fracture are left as they were.
+- **The alarm** goes off for a sock, and the Commander says what is to become of the alarm. **The list** of what has to be done is empty for the first time, and the Commander says what to do with a day. **A birthday**: they've picked one for the Commander, since the yard left it blank.
+- One short paragraph in those endings says what came of the three. Nothing has a price, and no ending, gate or title changes.
+
 ### Couples in the first winter, 2026-12-27 (L-086)
 
 Manraj chose this from three ideas for the next big thing: a run that lands shares its first winter with everyone the Commander is with, and the chapter changes with who came down.

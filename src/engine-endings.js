@@ -525,6 +525,7 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
     : `${inWords(first(livingVoices))} have started singing after supper. You were asked to join, and then you were asked not to.\n\n`;
   else if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
   else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
+  if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
@@ -573,6 +574,7 @@ function buildStillBurningText(crisis, shape, final, planet) {
   let text = isAlive("mira") ? `The ship holds. Mira has been over the figures, and she says that it shouldn't.\n\n` : `The ship holds. Nobody can tell you why.\n\n`;
   const night = lastNightLine("Still Burning");
   if (night) text += `${night}\n\n`;
+  if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (crisis === "vent") text += `There are names that people still lower their voices for.\n\n`;
   if (shape === "future") text += `${endingLeanLine(shape)} People remember how cold it was. ${endedOnce() ? `The ones who complained the most have begun to be proud of it.` : `They've begun to tell it to each other like a story about bad weather.`}\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. ${endedOnce() ? `They've had to put out a second bench at supper.` : `The galley is a good deal louder.`}\n\n`;
@@ -636,6 +638,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   if (worn.length) text += `${worn.join(" ")}\n\n`;
   const night = lastNightLine("The Long Dark");
   if (night) text += `${night}\n\n`;
+  if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
   if (shape === "future") text += `${endingLeanLine(shape)} People still wear their coats to supper. Some of them still go down afterward and say good night to it.\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} They know what it cost. They know it to the decimal place.\n\n`;
