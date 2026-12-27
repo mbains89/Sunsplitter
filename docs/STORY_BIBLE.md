@@ -60,7 +60,7 @@ say that they don't.
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
 | Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
 | In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086) | scenes-131 |
-| After the last order, if the ship flies on | Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087) | scenes-132 |
+| After the last order, if the ship flies on | Day five: the planet goes by, a round gap in the stars, with ice on it (L-088). Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087). Some weeks more: an evening of stories. Lena's is about a man with a hen, Mira's a pump that went the wrong way, Amara's a goat on a bus, Sela's an old man asleep in a long prayer, Vess's a machine on Dawnbreak that sold chips, Tomas's a cousin's wedding cake (L-088) | scenes-132 |
 | Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
 
 **What a run is made of, in order:** wake, Rourke, Lena, Elias, the vault, the roll call, the first order, hydroponics,
