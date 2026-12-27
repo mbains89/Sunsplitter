@@ -968,7 +968,7 @@ function wayBackClosing(near) {
   const beside = !near ? `There is a little room on either side of you. You notice it, and so do they.`
     : near.away ? `${crewFirstName(near.who)} is at the other end of the glass. You look at each other once, for about a second, and it's nearly all right.`
     : CLOSING_BACK[near.who];
-  return `${wayBackOrder() ? "" : `Everyone who is left of you comes up to the glass.\n\n`}${beside}\n\nThe bright edge gets thinner and thinner, and then it's gone. The dark comes up over the bottom of the window with all the stars going out behind it. It's very big. You had forgotten that.\n\n"There," somebody says.\n\nYou look.`;
+  return `${wayBackOrder() ? "" : `Everyone who is left of you comes up to the glass.\n\n`}${beside}${closingOthersLine("The Way Back", near)}\n\nThe bright edge gets thinner and thinner, and then it's gone. The dark comes up over the bottom of the window with all the stars going out behind it. It's very big. You had forgotten that.\n\n"There," somebody says.\n\nYou look.`;
 }
 const CLOSING_AMARA_SEED = {
   partner: `Amara has put a pot beside your bunk with nothing showing in it yet, and a card in the soil. "It needs water and company," she says. "I'm not saying which of you I mean."`,
@@ -999,10 +999,11 @@ function endingClosing(title) {
   if (near.away) return `${crewFirstName(near.who)} used to look for you at the end of the watch. That stopped, and you both know when.`;
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
-  if (title === "The Quiet Ship") return racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who];
-  if (title === "Landfall" && state.flags.winter_cradle) return WINTER_CLOSING[near.who]; // SUN-FIRST-WINTER-01
-  if (title === "Landfall") return near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
-    ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who];
+  const others = closingOthersLine(title, near); // SUN-FIRST-DATES-01
+  if (title === "The Quiet Ship") return (racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who]) + others;
+  if (title === "Landfall" && state.flags.winter_cradle) return WINTER_CLOSING[near.who] + others; // SUN-FIRST-WINTER-01
+  if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
+    ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who]) + others;
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
@@ -1010,7 +1011,7 @@ function endingClosing(title) {
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && (endedOnce() ? CLOSING_PARTNER_AGAIN : CLOSING_PARTNER)[near.who]) || livesClosingLine(near.who) || CLOSING_CLOSE[near.who];
-  return title === "Fracture" ? `Not everyone has pulled away. ${closing}` : closing;
+  return title === "Fracture" ? `Not everyone has pulled away. ${closing}${others}` : closing + others;
 }
 
 function setEndingArt(src) {

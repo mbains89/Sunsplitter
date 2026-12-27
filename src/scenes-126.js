@@ -278,8 +278,8 @@ function quarrelLateLine(who) {
 }
 // What Remains: one more sentence. With somebody who has died, the one that hurts is the quarrel that nobody finished.
 function quarrelRemainsLine(who) {
-  const f = state.flags;
-  if (f.close !== who || !f.quarrel || f.close_end === "cold") return "";
+  const f = arcOf(who);
+  if (!f.quarrel || f.close_end === "cold") return "";
   const how = f.mend === "made" || f.mend === "hers" ? "mended" : isAlive(who) ? "open" : "lost";
   return {
     lena: { mended: ` You quarreled once, about whether you should have let her sleep. After that you always woke her first.`, open: ` You quarreled once, about whether you should have let her sleep. You both still think that you were right.`, lost: ` The last real quarrel that you had was about letting her sleep.` },
@@ -291,7 +291,10 @@ function quarrelRemainsLine(who) {
     .replace("Now, whoever goes off the air says good night first.", isAlive(who) ? "$&" : "After that, whoever went off the air said good night first.");
 }
 
-function quarrelEnter(who) { if (!isAlive(who)) return "lives_back"; }
+function quarrelEnter(who) {
+  if (!isAlive(who)) return "lives_back";
+  arcOpen(who); // SUN-FIRST-DATES-01, src/scenes-128.js
+}
 function quarrelChoices(who) {
   return ["said", "sorry", "left"].map(how => {
     const [text, reply] = QUARRELS[who][how];
@@ -300,7 +303,7 @@ function quarrelChoices(who) {
       reply: [{ who, text: reply }] };
   });
 }
-function mendText(who) { return MENDS[who].open() + (QUARREL_LEFT[who][state.flags.quarrel] || "") + MENDS[who].text(); }
+function mendText(who) { return (arcGuest() ? ARC_MEND_OPEN[who] : MENDS[who].open()) + (QUARREL_LEFT[who][state.flags.quarrel] || "") + MENDS[who].text(); }
 function mendChoices(who) {
   return ["made", "hers", "not"].map(how => {
     const [text, reply] = MENDS[who][how];
@@ -315,7 +318,7 @@ registerScenes({
   quarrel_lena: {
     image: "images/lena.jpg",
     onEnter: () => quarrelEnter("lena"),
-    text: () => QUARRELS.lena.text(),
+    text: () => arcMorningText("lena", QUARRELS.lena.text()),
     choices: quarrelChoices("lena")
   },
   mend_lena: {
@@ -327,7 +330,7 @@ registerScenes({
   quarrel_mira: {
     image: "images/mira.jpg",
     onEnter: () => quarrelEnter("mira"),
-    text: () => QUARRELS.mira.text(),
+    text: () => arcMorningText("mira", QUARRELS.mira.text()),
     choices: quarrelChoices("mira")
   },
   mend_mira: {
@@ -339,7 +342,7 @@ registerScenes({
   quarrel_amara: {
     image: "images/amara.jpg",
     onEnter: () => quarrelEnter("amara"),
-    text: () => QUARRELS.amara.text(),
+    text: () => arcMorningText("amara", QUARRELS.amara.text()),
     choices: quarrelChoices("amara")
   },
   mend_amara: {
@@ -351,7 +354,7 @@ registerScenes({
   quarrel_sela: {
     image: "images/sela.jpg",
     onEnter: () => quarrelEnter("sela"),
-    text: () => QUARRELS.sela.text(),
+    text: () => arcMorningText("sela", QUARRELS.sela.text()),
     choices: quarrelChoices("sela")
   },
   mend_sela: {
@@ -363,7 +366,7 @@ registerScenes({
   quarrel_vess: {
     image: "images/corridor_pressure_4.jpg",
     onEnter: () => quarrelEnter("vess"),
-    text: () => QUARRELS.vess.text(),
+    text: () => arcMorningText("vess", QUARRELS.vess.text()),
     choices: quarrelChoices("vess")
   },
   mend_vess: {

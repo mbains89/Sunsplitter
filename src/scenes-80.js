@@ -238,6 +238,7 @@ registerScenes({
   // PRE: lives_next set by livesHandoff | WRITES: clears lives_next | DEATH: none | IMAGE: never rendered
   lives_back: {
     onEnter: () => {
+      arcShut(); // SUN-FIRST-DATES-01, src/scenes-128.js
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";

@@ -50,7 +50,11 @@ for (const who of CLOSE_PARTNERS) {
 // act3_crisis_declare: where a partner stands while you decide. It takes the place of the last line there.
 function closeDeclareLine() {
   const who = closeWho();
-  if (!who || !isAlive(who) || closeCold(who)) return "";
+  // SUN-FIRST-DATES-01: and one more, whoever else has a story with you by then.
+  const other = CLOSE_PARTNERS.find(key => key !== who && state.romance[key] && isAlive(key) && !closeCold(key) && arcOf(key).close_did);
+  return [who, other].filter(key => key && isAlive(key) && !closeCold(key)).map(closeStandLine).join("\n\n");
+}
+function closeStandLine(who) {
   return {
     lena: `Lena is watching you as well, but not your face. She's counting your breathing.`,
     mira: `Mira has hold of your sleeve, low down, where nobody else would see it. She hasn't noticed that she's doing it.`,
@@ -62,8 +66,8 @@ function closeDeclareLine() {
 
 // What Remains: one sentence about the two of you, after the plain fact.
 function closeRemainsLine(who) {
-  const f = state.flags;
-  if (f.close !== who || !f.close_did) return "";
+  const f = arcOf(who);
+  if (!f.close_did) return "";
   if (f.close_end === "cold") return {
     lena: ` She filled in the last line of your handover sheet, and it wasn't her name.`,
     mira: ` She told you that it had been the bearing. It was the only thing she ever told you that she hadn't measured.`,
@@ -97,7 +101,7 @@ function closeFormLines() {
     const lost = took.filter(who => !isAlive(who)), one = took.length === 1;
     lines.push(`You had sex with ${whatRemainsJoinNames(took)}.`);
     if (one) lines.push(lost.length ? `She's still down under NEXT OF KIN. Nobody has asked you to change it.` : `She's down under NEXT OF KIN.`);
-    else lines.push(`NEXT OF KIN is one line, so you've had to write small.${lost.length ? ` You've left ${whatRemainsJoinNames(lost)} on it.` : ``}`);
+    else lines.push(`NEXT OF KIN is one line, so you've had to write small.${lost.length ? ` You've left ${whatRemainsJoinNames(lost)} on it.` : ``}${bunksFormLine()}`);
   }
   if (state.romance.amara_tomas) lines.push(`You spent a night with Amara and Tomas. ${isAlive("amara") && isAlive("tomas") ? `Under WITNESSED BY, somebody has put "each other."` : `There were three of you, and now it takes some explaining.`}`);
   if (state.romance.vess && !state.flags.vess_intimate) lines.push(`You said yes to Vess.${isAlive("vess") ? ` She has attached her copy.` : ` Her copy is attached.`}`);
@@ -200,6 +204,7 @@ function closeDeclinedLine() {
 // First moment: takes the late story's place, and says whose this is.
 function closeEnter(who) {
   if (!isAlive(who)) return "lives_back";
+  arcOpen(who); // SUN-FIRST-DATES-01: another partner's story, while the first one's waits
   if (!state.flags.close) {
     const gives = closeTakes(), second = quarrelTakes(); // SUN-BEING-A-COUPLE-01, src/scenes-126.js
     state.flags.close = who;
@@ -247,7 +252,7 @@ It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew
   // PRE: close is lena and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/offshift_lena.jpg
   close_lena_late: {
     get image() { return closeCold("lena") ? "images/lena.jpg" : "images/offshift_lena.jpg"; },
-    onEnter: () => { if (!isAlive("lena")) return "lives_back"; },
+    onEnter: () => quarrelEnter("lena"),
     text: () => {
       if (closeCold("lena")) return `There's one chair out at eighteen minutes past.
 
@@ -255,7 +260,7 @@ Lena gives you the handover sheet. She has typed it. Every line has a name on it
 
 "I asked you for one thing," says Lena. "I asked you not to kill anybody to keep me. I'm still here. I look at that bed, and I'm still here." She takes the two pills, one after the other. "I'll treat you. I'll treat you as well as I've ever treated anybody. I'd just rather not be looked at while I take these."`;
       const did = state.flags.close_did;
-      let t = quarrelLateLine("lena") + `While ${closeCrisis()} was bad, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," she said, and went to see to number one.
+      let t = dateLateLine("lena") + quarrelLateLine("lena") + `While ${closeCrisis()} was bad, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," she said, and went to see to number one.
 
 Now it's late, and nobody has a number. You've had your boots off for an hour. She has told you the whole of a very long story about a surgeon and a goat. `;
       t += {
@@ -318,7 +323,7 @@ She has clearly been thinking about this for some time.
   // PRE: close is mira and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/quiet_mira.jpg
   close_mira_late: {
     image: "images/quiet_mira.jpg",
-    onEnter: () => { if (!isAlive("mira")) return "lives_back"; },
+    onEnter: () => quarrelEnter("mira"),
     text: () => {
       if (closeCold("mira")) return `The graph has gone from the inside of the locker door. There are four small squares of clean paint where the tape was.
 
@@ -330,7 +335,7 @@ She doesn't say what the test was. You've never known her not to say what the te
 
 She shuts the drawer. There was nothing in it.`;
       const did = state.flags.close_did;
-      let t = quarrelLateLine("mira") + `The whole time that ${closeCrisis()} was bad, Mira called you Commander, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you, now that it's over, with the graph rolled up under her arm.\n\n`;
+      let t = dateLateLine("mira") + quarrelLateLine("mira") + `The whole time that ${closeCrisis()} was bad, Mira called you Commander, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you, now that it's over, with the graph rolled up under her arm.\n\n`;
       t += {
         away: `"There's a hole in it four nights wide," she says. She unrolls it, and there is. "It isn't the bearing." She says it as if she were reporting a crack. "It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
         bearing: `"I kept the old bearing," she says. "It's been by my bunk. I've been comparing you." She puts it into your hand. It's cold, and it weighs about as much as a tin of peas. "It isn't the bearing. It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
@@ -392,7 +397,7 @@ She takes you through it. There's a blue kitchen. There's a tap that you have to
   // PRE: close is amara and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/amara.jpg
   close_amara_late: {
     image: "images/amara.jpg",
-    onEnter: () => { if (!isAlive("amara")) return "lives_back"; },
+    onEnter: () => quarrelEnter("amara"),
     text: () => {
       if (closeCold("amara")) return `Amara is on her own in the growing bay, and she's got her back to you. She knows that it's you. She knows everybody's step.
 
@@ -402,7 +407,7 @@ She pinches out a leaf.
 
 "I'd have told you, only I wasn't asked about that pocket either. There was somebody breathing in it. You gave me your word on that, and I'd put it somewhere safe." She pinches out another one. "It's only a house. There's a very nice family in it now. They've no children, and they're quiet, and they've never promised me a thing."`;
       const did = state.flags.close_did;
-      let t = quarrelLateLine("amara") + `While ${closeCrisis()} was bad, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too. "I'd sooner you were hungry than talked about," she told you afterward.
+      let t = dateLateLine("amara") + quarrelLateLine("amara") + `While ${closeCrisis()} was bad, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too. "I'd sooner you were hungry than talked about," she told you afterward.
 
 There's something new on the end of the bean rack. It's a floor plan, on the back of a seed packet. Several people have been at it.${isAlive("jiro") ? ` There's a north arrow, and it's correct.` : ``}${isAlive("elias") ? ` Both doors have been marked in red.` : ``}${isAlive("sela") ? ` There's a very small yellow circle in the kitchen.` : ``}\n\n`;
       t += {
@@ -465,7 +470,7 @@ She turns the page over. "There is a second item," says Sela. "It is ${crew[othe
   // PRE: close is sela and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/quiet_sela.jpg
   close_sela_late: {
     image: "images/quiet_sela.jpg",
-    onEnter: () => { if (!isAlive("sela")) return "lives_back"; },
+    onEnter: () => quarrelEnter("sela"),
     text: () => {
       if (closeCold("sela")) return `It's nineteen hundred, and Sela is where she sits. There isn't any paper.
 
@@ -481,7 +486,7 @@ She squares up some pages that aren't there.
         asked: `Sela comes in at supper and says, "I am cold," to nobody in particular. The blanket goes down the table from hand to hand. Nobody says a word about it. She looks as if she has moved a mountain with a spoon.`
       }[did] || ``;
       if (did === "owned" && !isAlive("mira")) t = t.replace("to Mira's good pencils", "to somebody's good pencils");
-      return quarrelLateLine("sela") + t + `
+      return dateLateLine("sela") + quarrelLateLine("sela") + t + `
 
 Afterward she stays where she is.
 
@@ -543,10 +548,10 @@ You tell her what it's called.
   // PRE: close is vess and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/vess.jpg
   close_vess_late: {
     image: "images/vess.jpg",
-    onEnter: () => { if (!isAlive("vess")) return "lives_back"; },
+    onEnter: () => quarrelEnter("vess"),
     text: () => {
       const did = state.flags.close_did;
-      let t = quarrelLateLine("vess") + `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
+      let t = dateLateLine("vess") + quarrelLateLine("vess") + `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
 
 Tonight she has come to where you are. `;
       t += {
