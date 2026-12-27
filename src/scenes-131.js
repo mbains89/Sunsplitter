@@ -10,8 +10,8 @@
 // STATE WRITES: flags.winter_door (ours | hers | theirs | turns | open), flags.winter_out (names | stay | dark). Both are read by winterEndingText (src/scenes-109.js).
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: a partner who has died is a name on a door, and never more than that. Every pair
 //   is both of them living.
-// IMAGE: REUSE images/berth_door_ajar.jpg and images/rogue_planet.jpg (people-free). Wanted: a loose steel door leaning on a passage
-//   wall, under a lamp; a line of footprints going out over snow, under a sky full of stars.
+// IMAGE: REUSE images/berth_door_ajar.jpg and images/ending_landfall_ice.jpg (people-free). Wanted: a loose steel door leaning on a passage
+//   wall, under a lamp; the same plain of ice with footprints going out over it, under a sky full of stars.
 // CHRONOLOGY: day fourteen on the ground, between the name (day nine) and the snow (day twenty). The walk is on day thirty-one: the top of
 //   the sky has come down as snow (winter_cold), so there are stars. They are the ones that you see from Earth.
 // ═════════════════════════════════════════════════════════════════
@@ -155,9 +155,9 @@ registerScenes({
   },
 
   // PRE: winter_cold, and a living partner whose promise isn't broken | WRITES: winter_out, by choice | DEATH: none
-  // IMAGE: REUSE images/rogue_planet.jpg (people-free)
+  // IMAGE: REUSE images/ending_landfall_ice.jpg (people-free)
   winter_out: {
-    image: "images/rogue_planet.jpg",
+    image: "images/ending_landfall_ice.jpg",
     onEnter: () => { if (!walkWith()) return "winter_cradle"; },
     text: () => {
       const says = WALKS[walkWith() || "all"].says;

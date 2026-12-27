@@ -28,7 +28,7 @@ const PLATES = {
   winter_name: "images/observation_reckon_3.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/observation_reckon_2.jpg",
-  winter_out: "images/rogue_planet.jpg",
+  winter_out: "images/ending_landfall_ice.jpg",
   winter_cradle: "images/vault.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
