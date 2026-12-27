@@ -194,7 +194,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
       if (state.flags.patch !== "aborted" && !formRead) t += beforeLastOrderLine();
       // SUN-RECAP-HONESTY-01: the debtor list prints once, in the ending; it still shapes the orders below.
-      if (state.flags.patch !== "aborted" && !formRead) t += shipNote("final_choice"); // SUN-SHIP-WRITES-01
+      if (state.flags.patch !== "aborted" && !formRead) t += handsFinalLine() + shipNote("final_choice"); // SUN-OVERRULED-01, SUN-SHIP-WRITES-01
       t += `What do you order?`;
       return t;
     },

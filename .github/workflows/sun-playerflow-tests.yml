@@ -21,7 +21,7 @@ jobs:
     name: sun-playerflow
     if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15 # SUN-OVERRULED-01: about 7 minutes on a quick machine, and 10 on a slow one
     steps:
       - name: Check out exact pull-request head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
