@@ -47,7 +47,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     clear(); makeChoice(value(scenes.ship_did.choices)[n]); if (state.scene !== id || state.flags.ship_did !== SHIP_DID[road][n]) r.errors.push(road + ": went on to " + state.scene);
     if (JSON.stringify([state.integrity, state.cohesion, state.supplies, state.embryos, state.dead]) !== was) r.errors.push(road + ": moved a number"); if (!reload() || !state.flags.ship_did) r.errors.push(road + ": lost on Continue"); }
   for (const [name, stats] of Object.entries(LAST)) { start({ stats, flags: { final: "endure", leave_to: "ask" } }); const last = lastScene(); if (last === "ending_check") { r.errors.push(name + ": no last scene"); continue; }
-    r.roads[name] = [endingAhead(), show(last)]; state.flags.last_order = "stars"; r.roads[name].push(show(last), shipRoadNow()); clear(); makeChoice(value(scenes.ship_did.choices)[0]); r.roads[name].push(state.scene === last); }
+    r.roads[name] = [endingAhead(), show(last)]; state.flags.last_order = "stars"; r.roads[name].push(show(last), shipRoadNow()); clear(); makeChoice(value(scenes.ship_did.choices)[0]); r.roads[name].push(state.scene === (aboardNext() || last)); }
   start({ flags: { final: "turn", leave_to: undefined } }); r.off = show("turn_who");
   start({ flags: { leave_to: "all" } }); r.before = replyEndingLine();
   return r;
