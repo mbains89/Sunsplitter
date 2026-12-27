@@ -3,7 +3,7 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: winter_first, winter_name, winter_cold, winter_cradle
-// SPINE: landfall_threshold (src/scenes-56.js) → these four → ending_check. A run that isn't landing never sees them.
+// SPINE: landfall_threshold (src/scenes-56.js) → these four, with winter_door after winter_name and winter_out after winter_cold (src/scenes-131.js) → ending_check. A run that isn't landing never sees them.
 // PRECONDITIONS: flags.landfall_first, written at the hatch. The Landfall gate has been passed: at least five crew, nobody
 //   vented, two thirds of a vault. No order here has an effect, so the gate can't be left again.
 // STATE WRITES: flags winter_built (porch | garden | hall), winter_name (whose word it was | none), winter_cold (dig | wait |
@@ -78,14 +78,14 @@ ${winterWords().map(who => WINTER_WORDS[who].says).join("\n\n")}
 
 The box says that it can wait.`,
     get choices() {
-      return [...winterWords().map(who => ({ text: `Call it ${WINTER_WORDS[who].word}.`, next: "winter_cold", alive: who, flag: { winter_name: who }, affinity: { [who]: 2 },
+      return [...winterWords().map(who => ({ text: `Call it ${WINTER_WORDS[who].word}.`, next: "winter_door", alive: who, flag: { winter_name: who }, affinity: { [who]: 2 },
         reply: [`The box stops flashing. THANK YOU, says the log. ${WINTER_WORDS[who].word.toUpperCase()} IS A LOVELY NAME.`, `${crewFirstName(who)} doesn't say anything about it at supper. The word has been washed off the wall, though, and put up again, in paint.`] })),
-      { text: "Leave the box empty. It'll get called something.", next: "winter_cold", flag: { winter_name: "none" },
+      { text: "Leave the box empty. It'll get called something.", next: "winter_door", flag: { winter_name: "none" },
         reply: [`It does. People say "in," and "back," and once or twice, by mistake, "home." The box goes on flashing. After a while somebody hangs a cloth over it.`] }];
     }
   },
 
-  // PRE: winter_name | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
+  // PRE: winter_name or winter_door | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
   winter_cold: {
     image: "images/observation_reckon_2.jpg",
     text: () => {
@@ -103,11 +103,11 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
     get choices() {
       const f = state.flags, suits = roomFixed("suits");
       const out = [
-        { text: "We dig. Everybody takes a turn, on a rope.", next: "winter_cradle", flag: { winter_cold: "dig" },
+        { text: "We dig. Everybody takes a turn, on a rope.", next: "winter_out", flag: { winter_cold: "dig" },
           reply: [suits ? `The good suits have an hour in them, so it's an hour each. You can see one lamp from the hatch, going up and down. When it stops, somebody pulls on the rope, and it starts again.`
             : `The old suits are good for nine minutes off the hose, and the hose doesn't reach. So it's nine minutes each, and in again, and the next one. Everybody goes out six times. By the end nobody can close their hands.`,
-            `The pipe's still warm when you get to it. You go in last. They've kept you some soup.`] },
-        { text: "Nobody goes out in that. One room, one lamp, and sit still.", next: "winter_cradle", flag: { winter_cold: "wait" },
+            `The pipe's still warm when you get to it. You go in last.${doorSnowLine()} They've kept you some soup.`] },
+        { text: "Nobody goes out in that. One room, one lamp, and sit still.", next: "winter_out", flag: { winter_cold: "wait" },
           reply: [roomFixed("cinema") ? `You use the cinema, since it has the chairs. Nobody puts the film on. People tell it to each other, a bit each, very quietly, and they don't agree about any of it.`
             : roomFixed("kitchen") ? `You use the big kitchen, for the oven. Everybody sits on the floor with their backs against it, in a row, like bread.`
             : `You use the galley. There are blankets, and one lamp, and a good deal of elbow. Somebody starts to count the hours aloud, and they're asked very nicely to stop.`,
@@ -118,11 +118,11 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
         garden: { text: "Everybody into the garden. It makes air.", reply: [`It doesn't make much. It makes enough for people who are sitting down. You spend a day and a night between the rows, with leaves in your hair, breathing out for the beans.`, ...winterSaid("amara", `"That's the most use that any of you have ever been to them," says Amara.`)] },
         hall: { text: "There's a stovepipe's worth of plate in the new room. Take the end wall off it.", reply: [`You roll the wall into a pipe, on the floor, with everybody kneeling on it. It goes up through the snow a meter at a time. When it comes out at the top you can hear the ship let go of her breath.`, ...winterSaid("mira", `"I'd like the wall back afterward," says Mira. She gets it back. It's never quite flat again.`)] }
       }[f.winter_built];
-      return built ? [{ ...built, next: "winter_cradle", flag: { winter_cold: "built" } }, ...out] : out;
+      return built ? [{ ...built, next: "winter_out", flag: { winter_cold: "built" } }, ...out] : out;
     }
   },
 
-  // PRE: winter_cold | WRITES: winter_cradle, by choice | DEATH: none | IMAGE: REUSE images/vault.jpg (people-free)
+  // PRE: winter_cold or winter_out | WRITES: winter_cradle, by choice | DEATH: none | IMAGE: REUSE images/vault.jpg (people-free)
   winter_cradle: {
     image: "images/vault.jpg",
     text: () => {
@@ -157,11 +157,13 @@ function winterEndingText() {
     hall: `There's a room now that was never part of any ship. It has a table in it, and nobody can remember who carried in the first chair.`
   }[f.winter_built] || ``;
   t += place ? ` The log says ${place.toUpperCase()} at the top of every page.` : ` The log is still asking what to call it.`;
+  t += doorEndingLine(); // SUN-WINTER-COUPLES-01
   t += `\n\n${{
     dig: `There's a rope beside the hatch, with a knot in it for everybody who went up in the snow. Nobody has untied theirs.`,
     wait: `When it snows, people come and sit in the one room, whether or not they have to. They bring something to mend.`,
     built: { porch: `There's a second hatch in the roof of the porch, for when it snows. It's painted yellow, so that you can find it from above.`, garden: `The beans have done better since the snow. ${isAlive("amara") ? `Amara says that it was the company.` : `It may have been the company.`}`, hall: `One wall of the room is bent. People hang their coats on it.` }[f.winter_built] || ``
   }[f.winter_cold] || ``}`;
+  t += walkEndingLine(); // SUN-WINTER-COUPLES-01
   t += `\n\n${{
     noor: `In the vault there's one light that's a different color from the others. People stop beside it on their way past. They can't think of what to say to it, so they tell it what's for supper.`,
     asked: `The last line of the list has a tick beside it. It has been gone over so many times, in so many hands, that it has nearly come through the paper. In the vault there's one light that's a different color from the others.`,
