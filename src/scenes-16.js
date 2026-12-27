@@ -85,7 +85,7 @@ const FIRST_SHOWN = 4;
 // opened are there on the next run. SUN-WARM-MIDDLE-01: it is one limit for every run, and an evening behind somebody's
 // own door takes the place of one of the others. A player close to several people used to get all of both, one after
 // another. The private evenings themselves are never turned off.
-const SPINE_HOURS = 7, SPINE_HOURS_ALL = 9;
+const SPINE_HOURS = 7, SPINE_HOURS_ALL = 8;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
 function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() >= most; }
