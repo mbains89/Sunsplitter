@@ -81,11 +81,11 @@ const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that
 // wait for the second stop.
 const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
 const FIRST_SHOWN = 4;
-// The corridor goes quiet after seven doors, and after ten in all with the second stop. Nothing is cut: the doors not
+// The corridor goes quiet after seven doors, and after nine in all (ten until SUN-SHIP-WRITES-01, whose two screens take the last) with the second stop. Nothing is cut: the doors not
 // opened are there on the next run. SUN-WARM-MIDDLE-01: it is one limit for every run, and an evening behind somebody's
 // own door takes the place of one of the others. A player close to several people used to get all of both, one after
 // another. The private evenings themselves are never turned off.
-const SPINE_HOURS = 7, SPINE_HOURS_ALL = 10;
+const SPINE_HOURS = 7, SPINE_HOURS_ALL = 9;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
 function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() >= most; }

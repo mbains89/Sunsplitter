@@ -182,6 +182,11 @@ Sela puts down an argument for nineteen hundred. Vess talks to you by radio from
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The ship writes back** (every run that has had its reply, L-083, `src/scenes-129.js`). It writes in capitals, on whichever panel is nearest. It's polite, eager and
+literal, it's a little hurt, and it's never a threat. It learned the wrong lesson at Tube 3 first (ask about everything) and learns the right one with you. It asks
+what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed
+a towel for everybody it left, and asks if they'll be cross (nobody tells it whether there's anybody there); in The Yellow Circle it asks for a circle of its own; in
+The Quiet Ship it offers its half a watt; anywhere else there's another draft, and another door, and it counts first, or asks, or doesn't take silence for a yes.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
@@ -240,6 +245,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
+| That the ship now asks before it does anything (L-083) | Everybody, because it asks them too. Why it does is on the panels, for anyone who reads them | `ship_asks`, scenes-129 |
 | What tore the ring | Nobody aboard | §6 |
 
 **Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for

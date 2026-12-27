@@ -887,6 +887,15 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### The ship writes back, 2026-12-27 (L-083)
+
+Manraj chose this from three ideas for the next big thing: once you learn that the ship ordered the launch, it keeps writing to you, and you decide what it may do by itself.
+
+- **It asks** (SUN-SHIP-WRITES-01, `ship_asks`, `src/scenes-129.js`), in front of the last supper or the scene after it, once its reply about Tube 3 has been answered (L-075). It has learned that silence isn't a yes, so now it wants a yes for everything. The Commander says what it may do without asking: the small things, whatever it thinks is right, or nothing.
+- **It does something, or doesn't** (`ship_did`), once the last order has been given, on the run's own road: it counts people in at a landing, gets ready to say sorry on the way back, asks for a yellow circle, gives up its half a watt in The Quiet Ship, or meets another draft and another door. What it was allowed decides how it goes.
+- In between it leaves a line in one or two late scenes, and what the two of you came to has a line in the ending.
+- Nothing after the last order moves a number, so no ending's title, meaning or rule changes. No meter, death or crew member is added. The corridor closes one door earlier, so a run is as long as it was. An older save past those places ends as it did.
+
 ### The first winter, 2026-12-25 (L-074)
 
 Manraj chose "The first winter after Landfall" from three ideas for the next big thing.

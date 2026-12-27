@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-26`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-WEAR-AUDIT-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-SHIP-WRITES-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -347,7 +347,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 847 | SUN-TENSER-NUMBERS-01 | **L-082, new (story calls 524 to 528).** The second half of a run costs something: a gain counts for less when hull, trust or food is already high, every run loses a small share of its hull and food at five late screens (each with a line, told three ways), and the harder starts are gentler over time, so that a player who sets out to land can do it on each of them |
 | 848 | SUN-NEW-PICTURES-01 | Thirty-nine new pictures, made and approved by Manraj (2026-12-26): the main corridor has four new stretches, twenty-five scenes and five of the rebuilt rooms stop borrowing a picture that belonged to somewhere else, and five endings have one of their own (Landfall, The Way Back, The Living Ship, The Quiet Ship, Still Burning). A picture with somebody in it shows only while they are alive and aboard. Sela reads the names sitting on a crate, in all three tellings, because that is what her picture shows. The old pictures stay in the tree. Eight more are being made again. |
 | 849 | SUN-CORRIDOR-01 | The corridor between the vault and the late crisis shows five buttons instead of six, and the crew and the evenings who are waiting take turns at the hatches, so the same buttons don't stand there all the way through. A few old lines there are in plain words |
-| this PR | SUN-WEAR-AUDIT-01 | The 2,000-run simulation that guards `main` knows the late wear of L-082: it is a charge of the ship's, checked against the rule's own share, and not a hidden cost of the choice before it. No game code changes |
+| 851 | SUN-WEAR-AUDIT-01 | The 2,000-run simulation that guards `main` knows the late wear of L-082: it is a charge of the ship's, checked against the rule's own share, and not a hidden cost of the choice before it. No game code changes |
+| this PR | SUN-SHIP-WRITES-01 | **L-083, new (story calls 560 to 566).** The ship writes back: once it has said who sealed Tube 3 it asks leave for everything, the Commander says what it may do by itself, and after the last order that comes to something on the run's own road, with a line in the ending; the corridor closes a door earlier, so runs are no longer |
 
 ## Open
 

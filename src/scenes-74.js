@@ -210,6 +210,7 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
       t += `Beside the Sun, and a little below it, there is something that isn't a star. It's been there for a week. It got brighter, and then it got wider, and now it is a thin bright curve with a great deal of dark inside it.\n\n`;
       t += isAlive("jiro") ? `"There's only one way in that I trust," says Jiro, "and it comes round the night side first." He has clearly been putting off saying it. "So we'll see the dark half before anything else. All of it at once. In about twenty minutes."\n\n`
         : `The only way in that you trust comes round the night side first. You'll see the dark half before anything else, all of it at once, in about twenty minutes.\n\n`;
+      t += shipNote("turn_light"); // SUN-SHIP-WRITES-01
       t += `Everyone on the bridge has worked out what that means. If there are lights, you'll see them. If there aren't, you'll see that.\n\n`;
       t += isAlive("elias") ? `"Twenty minutes, Commander," Elias says. He has come to stand beside you, where he can't see any of the doors.` : `You have twenty minutes, and they are all looking at you.`;
       return t;

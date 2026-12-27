@@ -732,7 +732,7 @@ function endingFeatureLines(title) {
 // the rest is under "Also aboard". The Quiet Ship keeps its own, which are few, and has no such page.
 const ENDING_SHARE = 130;
 function endingShares(title) {
-  if (title === "The Quiet Ship") return { here: [...endingArcLines(), beforeQuietLine()].filter(Boolean), aboard: [] };
+  if (title === "The Quiet Ship") return { here: [...endingArcLines(), beforeQuietLine(), shipEndingLine()].filter(Boolean), aboard: [] };
   const lines = text => text.split("\n\n").map(line => line.trim()).filter(Boolean);
   // Whoever the private line above is about has been spoken of already. The Yellow Circle has no such lines (it skips the footer).
   const memory = endingMemoryLine(), spoken = line => Object.keys(crew).some(who => memory.includes(crewFirstName(who)) && line.startsWith(crewFirstName(who)));

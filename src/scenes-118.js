@@ -42,7 +42,8 @@ WHEN MAY I OPEN IT AGAIN? THERE ARE STILL ${shipStillWaits()} PEOPLE TO COME.`;
 
 // The endings. Text only.
 function replyEndingLine() {
-  const f = state.flags, alone = nearlyAlone();
+  const f = state.flags, alone = nearlyAlone(), later = shipEndingLine(); // SUN-SHIP-WRITES-01: what the two of you came to, if you did
+  if (later) return later;
   return {
     wait: `Every door on this ship waits for ten seconds now, before it shuts. ${alone ? `You've never` : `Nobody has ever`} asked it to stop.`,
     kane: isAlive("elias") ? `Elias doesn't check the hatch where Tube 3 was any more. He says good night to it.`
