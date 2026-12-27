@@ -887,9 +887,17 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### More of life aboard, 2026-12-27 (L-088)
+
+Manraj, on the chapter below, 2026-12-27 17:50 UTC: "yeah lets keep it and maybe even expand on it".
+
+- **The planet goes by** (SUN-LIFE-ABOARD-02, `src/scenes-132.js`, `aboard_pass`): first in the chapter, five days after the last order, when everybody has been told about the planet. They watch the place where they didn't stop, and the Commander waves, names it, or has the lamps put out.
+- **An evening of stories** (`aboard_told`): last in the chapter, some weeks after the birthday. A partner is telling one that the Commander knows by heart. It is told differently for each partner, for the two together, and for several. If the partner has died, the crew can't remember the end of her story, and the Commander can. With nobody, the crew tell the one about the sock.
+- The endings say what came of both. Nothing has a price, and no ending, gate or title changes.
+
 ### Life aboard, 2026-12-27 (L-087)
 
-Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. It can be taken out in one place (`aboardNext`).
+Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. Kept by Manraj on 2026-12-27.
 
 - **A run that flies on has a last chapter** (SUN-LIFE-ABOARD-01, `src/scenes-132.js`): three short scenes over about a month, between the last order and the last scene of The Living Ship, Still Burning and The Long Dark. Landfall, The Yellow Circle and The Way Back have routes of their own. The Quiet Ship and Fracture are left as they were, and so is a run whose last order was to hold course: the planet is a few days off then, and this takes a month.
 - **The alarm** goes off for a sock, and the Commander says what is to become of the alarm. **The list** of what has to be done is empty for the first time, and the Commander says what to do with a day. **A birthday**: they've picked one for the Commander, since the yard left it blank.
