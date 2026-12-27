@@ -17,7 +17,7 @@ import { loadGame } from "./simulate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "landfall_threshold",
-  "winter_first", "winter_name", "winter_cold", "winter_cradle"]; // SUN-FIRST-WINTER-01
+  "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
   landfall_window: "images/rogue_planet.jpg",
   landfall_ground: "images/observation_reckon_2.jpg",
@@ -26,7 +26,9 @@ const PLATES = {
   landfall_threshold: "images/abandoned_sealed.jpg",
   winter_first: "images/observation_bridge_alt_2.jpg",
   winter_name: "images/observation_reckon_3.jpg",
+  winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/observation_reckon_2.jpg",
+  winter_out: "images/rogue_planet.jpg",
   winter_cradle: "images/vault.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
@@ -111,7 +113,7 @@ const paths = run((route, plates) => {
   let arrivals = 0, count = 0, screens = 0;
   const NAME = { lena: "Lena", mira: "Mira", jiro: "Jiro", elias: "Elias", amara: "Amara", tomas: "Tomas", sela: "Sela", vess: "Vess" };
   // The lines where an absent person may be named: a possession, and the roll of the dead.
-  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|[a-z]+ times) and say [^.]*\./g];
+  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|[a-z]+ times) and say [^.]*\./g, /(?:Hang it|It's) on [A-Z][a-z]+'s cabin/g];
   const absent = (html, where, gone) => {
     let t = html; for (const re of allowed) t = t.replace(re, "");
     for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);
@@ -183,7 +185,7 @@ assert.deepEqual(paths.passes.sort(), ["centre", "edge", "stores"]);
 assert.deepEqual(paths.firsts.sort(), ["dead", "lamp", "noor", "walk"]);
 assert.deepEqual(paths.nights.sort(), ["all", "amara", "lena", "mira", "sela", "vess", "walk", "watch"]);
 
-assert.deepEqual(paths.winter.sort(), ["amara", "asked", "built garden", "built hall", "built porch", "dig", "elias", "garden", "hall", "jiro", "lena", "mira", "none", "noor", "porch", "sela", "tomas", "vess", "wait"]);
+assert.deepEqual(paths.winter.sort(), ["amara", "asked", "built garden", "built hall", "built porch", "dark", "dig", "elias", "garden", "hall", "hers", "jiro", "lena", "mira", "names", "none", "noor", "open", "ours", "porch", "sela", "stay", "tomas", "turns", "vess", "wait"]);
 
 // 4. Partners.
 const partners = run(() => {
