@@ -6,6 +6,7 @@
 // SPINE: the last order → ship_did → these three → the last scene of the ending that is ahead (lastScene, src/scenes-115.js).
 //   lastIsNot sends the run here first. Only when The Living Ship, Still Burning or The Long Dark is ahead. Landfall, The Yellow
 //   Circle and The Way Back have a route of their own, and in The Quiet Ship and Fracture there's nobody to do this with.
+//   Not when the last order was to hold course either: the planet is a few days off then, and this takes a month.
 //   To take the chapter out: make aboardNext return "".
 // PRECONDITIONS: aboardNext(): a run with an event order (never an older save), three people or more.
 // STATE WRITES: flags.aboard_alarm (laugh | keep | chair), flags.aboard_day (table | swap | class), flags.aboard_birthday
@@ -21,7 +22,7 @@ const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
 // The scene that's still owed, or "".
 function aboardNext() {
   const f = state.flags;
-  if (!eventOrderDrawn("act1") || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
+  if (!eventOrderDrawn("act1") || f.final === "hold" || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
   return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : "";
 }
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };
@@ -70,7 +71,7 @@ Somebody turns it off. In the quiet you can see that there's one pair of hands s
       { text: "\"Find it another sound. One that we wouldn't mind waking up to.\"", next: "aboard_day", flag: { aboard_alarm: "laugh" },
         reply: [`It takes four days to agree about it. In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
       { text: "\"Leave it. We were all here in fifty-one seconds.\"", next: "aboard_day", flag: { aboard_alarm: "keep" },
-        reply: [`Somebody chalks a 51 on the wall by the galley. A few days later there's a 48 under it. It was only a drill. People had stretched first.`] },
+        reply: [`Somebody chalks 51 SECONDS on the wall of the spine. A few days later there's 48 SECONDS under it. It was only a drill. People had stretched first.`] },
       { text: "\"Switch it off at night. Somebody can sit up instead.\"", next: "aboard_day", flag: { aboard_alarm: "chair" },
         reply: [`So there's a chair by the panel, and whoever has the chair has a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though, just to see.`] }
     ]
@@ -155,7 +156,7 @@ function aboardEndingLine() {
   const f = state.flags;
   if (!f.aboard_birthday) return "";
   return [
-    { laugh: `The fire alarm is the sound of all of you laughing at a sock.`, keep: `The last number chalked up by the galley is 44. You've all got very good at being frightened.`,
+    { laugh: `The fire alarm is the sound of all of you laughing at a sock.`, keep: `The last time chalked up in the spine is 44 seconds. You've all got very good at being frightened.`,
       chair: `There's a chair by the alarm panel, with a saucepan on it. Nobody has had to hit it.` }[f.aboard_alarm],
     { table: `Once a week you carry the table out into the spine, and have dinner there.`, swap: `There's a market once a week. You still have half of a mouth organ.`,
       class: `There's a school once a week. You've done your Thursday, and they've asked for it again.` }[f.aboard_day],

@@ -1,6 +1,6 @@
 // SUN-LIFE-ABOARD-01 (L-087) — the last chapter of a run that flies on (src/scenes-132.js). Drives the real scripts through simulate.loadGame. Checks that:
 //   1. it comes before the last scene of The Living Ship, Still Burning and The Long Dark, in order, and of no other ending;
-//   2. an older save, and a ship with two people left, go straight to the last scene as before;
+//   2. an older save, a ship that holds course for a planet a few days off, and a ship with two people left, go straight to the last scene as before;
 //   3. every answer survives Continue, moves no number and no ending, and has its words in the ending;
 //   4. nobody dead speaks or is named, Sela never shortens a word, and whoever the Commander is with stays behind.
 import assert from "node:assert/strict";
@@ -41,6 +41,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const other = (name, o, scene) => { start(o); r.others[name] = show(scene || lastScene()); };
   other("older save", { old: true }); other("three aboard", { title: "", dead: ALL.slice(3), stats: { survivors: 4, embryos: 60 } });
   other("fracture", { title: "", flags: { leadership: "watch" }, stats: { cohesion: 40 } }); other("done", { flags: { aboard_alarm: "keep", aboard_day: "swap", aboard_birthday: "take" } });
+  other("holding course", { flags: { final: "hold" } });
   other("landing", { title: "", flags: { final: "hold", leadership: "together", landfall_first: "walk" }, stats: { embryos: 80 } }, "aboard_day");
   for (const romance of [[], ["mira"], ["sela"], ["lena", "vess"], ["amara_tomas"]]) { start({ romance }); r.stay[romance.join("+") || "nobody"] = aboardAfter().join(); }
   return r;
@@ -49,7 +50,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 const WAY = "aboard_alarm,aboard_day,aboard_birthday,";
 assert.deepEqual(out.paths, { "The Living Ship": [WAY + "last_warm"], "Still Burning": [WAY + "last_lamps"], "The Long Dark": [WAY + "last_calendar"] });
-assert.equal(out.others["older save"], "last_warm"); assert.equal(out.others["three aboard"], "last_fan"); assert.equal(out.others.fracture, "last_plates"); assert.equal(out.others.done, "last_warm");
+assert.equal(out.others["older save"], "last_warm"); assert.equal(out.others["three aboard"], "last_fan"); assert.equal(out.others.fracture, "last_plates"); assert.equal(out.others.done, "last_warm"); assert.equal(out.others["holding course"], "last_warm");
 assert.doesNotMatch(out.others.landing, /^aboard_/);
 assert.equal(out.stay.nobody, ""); assert.match(out.stay.mira, /Mira is still .*I've got/); assert.match(out.stay.sela, /I have another/); assert.match(out.stay["lena+vess"], /Lena and Vess don't/); assert.match(out.stay.amara_tomas, /Amara and Tomas don't/);
 const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };

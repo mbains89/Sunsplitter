@@ -104,7 +104,7 @@ const WALKS = {
     dark: `You can't see either of them. There's an arm through yours on the one side, and an arm through yours on the other, and somebody's humming. You'd know which of them it was, if it were anything like a tune.`
   },
   all: {
-    says: () => `There's one rope, and ${doorNames()} are all on it, and so are you. You walk out past the last of the ship's light. Nobody can agree about where to stop, so you stop when somebody falls over, and somebody else falls over them.\n\nThen they look up, one after another, and the radio goes quiet. You hadn't known that it could.`,
+    says: () => `There's one rope, and ${doorNames()} are ${doorPeople().length > 2 ? "all" : "both"} on it, and so are you. You walk out past the last of the ship's light. Nobody can agree about where to stop, so you stop when somebody falls over, and somebody else falls over them.\n\nThen they look up, one after another, and the radio goes quiet. You hadn't known that it could.`,
     names: `Everybody writes their own, and then everybody writes yours. When you've finished, yours is there more often than anybody's, in a different hand each time, and one of them is spelled wrong. Nobody will say whose it is.`,
     stay: `Somebody says that it's time to go in, and everybody agrees. A minute later somebody else says so, and everybody agrees with that, too. By the time that anybody pulls on the rope there's a red light on every sleeve.`,
     dark: `The lamps go out one at a time. Somebody leans on you, and somebody leans on them. Then there's a small pull on the rope, and then another one, from each of them in turn. You pull back.`
@@ -126,7 +126,7 @@ registerScenes({
       out.push(`It's a door. You've got plenty of doors, but they all belong to the ship, and she shuts them when she thinks that she ought to. This one hasn't any wires in it. It would only ever shut because somebody wanted it to.`);
       if (mine.length > 1) {
         out.push(`${doorNames()} have been up and down the passage with it all morning, trying it against things. ${mine.map(who => DOOR_WANT[who]).filter(Boolean).join(" ")} There's an old linen store that would do for everybody, if you took out the shelves and weren't fussy.`);
-        out.push(`They've stood it up against the wall again. Now they're all looking at you.`);
+        out.push(`They've stood it up against the wall again. Now they're ${doorPeople().length > 2 ? "all" : "both"} looking at you.`);
       } else if (mine.length) {
         out.push(DOOR_WANTS[mine[0]]);
         if (doorThird()) out.push(`${crew[doorThird()].first} is holding up the other end of it, and looking hard at the ceiling. There'd have to be room for three.`);
