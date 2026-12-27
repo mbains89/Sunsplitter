@@ -37,7 +37,7 @@ function handsMotion() {
 }
 const handsScore = (who, motion) => (state.trust[who] || 0) + (state.affinity[who] || 0) / 2 + HANDS_LEAN[motion][who];
 // Who puts a hand up, and who doesn't. Read again on a reload, and the same: nothing between the two moves a number.
-function handsVoters(motion) {
+function handsVoters(motion = handsMotion()) {
   const all = HANDS_CREW.filter(isAlive), sorted = [...all].sort((a, b) => handsScore(b, motion) - handsScore(a, motion));
   const down = sorted.slice(0, Math.floor((all.length - 1) / 2)).filter(who => handsScore(who, motion) >= 45);
   return { all, down, up: sorted.filter(who => !down.includes(who)).reverse() };
@@ -194,9 +194,9 @@ ${down.length ? `${handsNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. 
     text: () => {
       const f = state.flags;
       if (f.vote_how === "fight") return HANDS_AFTER.fight();
-      if (f.vote_how === "live") return `${HANDS_AFTER.live[f.vote]()}\n\nYours isn't on it. Nobody had liked to ask.`;
+      if (f.vote_how === "live") return `${HANDS_AFTER.live[f.vote || handsMotion()]()}\n\nYours isn't on it. Nobody had liked to ask.`;
       const { all, down } = handsVoters(f.vote), few = down.length < Math.floor((all.length - 1) / 2), who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
-      return `${HANDS_AFTER.half[f.vote]()}
+      return `${HANDS_AFTER.half[f.vote || handsMotion()]()}
 
 So they count again. It goes more quickly this time. They know where to put their elbows.
 
@@ -231,7 +231,7 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
             reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "Two nights on, and two off," somebody says, very quietly, and that's what it is.`] }
         ]
-      }[f.vote_how];
+      }[f.vote_how || "live"];
     }
   }
 });

@@ -141,7 +141,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const orders = { lena: ["act3_lethal_lena_clock", "clock_blood"], tomas: ["act3_lethal_tomas_cost"], elias: ["act3_lethal_elias_order"], mira: ["act3_lethal_mira_board"] }; // the calls come in a drawn order
   const first = { dose: "asked", poppies: "kept", sill: "closed", eaten: "read", rounds: "half", plate: "asked", half: "told", spoon: "stopped", sunlamp: "secret" };
   for (const [call, how] of Object.entries({ lena: { mira: "dose", amara: "poppies" }, tomas: { jiro: "sill", sela: "eaten" }, elias: { vess: "rounds", amara: "plate" }, mira: { jiro: "half", amara: "spoon", sela: "sunlamp" } })) for (const [who, story] of Object.entries(how)) {
-    const [at, lands] = orders[call], o = { flags: { call_now: call, [story]: first[story], vault_sacrifice: "living" }, clock: call === "lena" }, key = call + " " + who;
+    const [at, lands] = orders[call], o = { flags: { call_now: call, [story]: first[story], vault_sacrifice: "living", vote: "warm" }, clock: call === "lena" }, key = call + " " + who;
     const way = () => list().find(c => c.flag && c.flag["way_" + call]);
     start(o); go(at); if (state.scene !== at) { errors.push(key + ": went to " + state.scene); continue; }
     const c = way(); if (!c) { errors.push(key + ": no way out"); continue; } reload(key); const before = [state.supplies, state.cohesion, state.integrity], n = state.dead.length;

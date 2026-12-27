@@ -182,6 +182,9 @@ Sela puts down an argument for nineteen hundred. Vess talks to you by radio from
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The vote** (every run with four people or more, L-085, `src/scenes-130.js`): at supper, before the late crisis, they put up their hands against one order of the
+Commander's: the power at the vault, the keys, or orders that start when they're given. It's always carried. Lena, Tomas and Amara lean toward the living, Elias and Jiro toward
+the vault, and whoever trusts the Commander sits on their hands. If the Commander says no, there's a pencil count on the galley door that nobody signs. Nobody wants the chair.
 **The ship writes back** (every run that has had its reply, L-083, `src/scenes-129.js`). It writes in capitals, on whichever panel is nearest. It's polite, eager and
 literal, it's a little hurt, and it's never a threat. It learned the wrong lesson at Tube 3 first (ask about everything) and learns the right one with you. It asks
 what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed

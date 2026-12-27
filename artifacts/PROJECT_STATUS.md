@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-27`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-FIRST-DATES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-OVERRULED-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -349,7 +349,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 849 | SUN-CORRIDOR-01 | The corridor between the vault and the late crisis shows five buttons instead of six, and the crew and the evenings who are waiting take turns at the hatches, so the same buttons don't stand there all the way through. A few old lines there are in plain words |
 | 851 | SUN-WEAR-AUDIT-01 | The 2,000-run simulation that guards `main` knows the late wear of L-082: it is a charge of the ship's, checked against the rule's own share, and not a hidden cost of the choice before it. No game code changes |
 | 853 | SUN-SHIP-WRITES-01 | **L-083, new (story calls 560 to 566).** The ship writes back: once it has said who sealed Tube 3 it asks leave for everything, the Commander says what it may do by itself, and after the last order that comes to something on the run's own road, with a line in the ending; the corridor closes a door earlier, so runs are no longer |
-| this PR | SUN-FIRST-DATES-01 | **L-084, new.** In one run you can have a full story with every partner, not only one. Six new scenes (a haircut, a sky in a drum, a swing, a drawing, washers at your hatch, and a bed built of three bunks), and three where a couple aboard asks you in. The other partners' moments, quarrels and making up are doors in the corridor. The last nights, the endings and What Remains know all of them. A run with one partner or none is as long as it was |
+| 855 | SUN-FIRST-DATES-01 | **L-084, new.** In one run you can have a full story with every partner, not only one. Six new scenes (a haircut, a sky in a drum, a swing, a drawing, washers at your hatch, and a bed built of three bunks), and three where a couple aboard asks you in. The other partners' moments, quarrels and making up are doors in the corridor. The last nights, the endings and What Remains know all of them. A run with one partner or none is as long as it was |
+| this PR | SUN-OVERRULED-01 | **L-085, new (story calls 567 to 573).** Once a run, late on, the crew vote against one order that the Commander really gave, and the Commander lives with it, tries it for four nights, or refuses; four nights later it has come to something, and it's remembered before the last order and in the ending. The corridor closes a door earlier for it |
 
 ## Open
 
