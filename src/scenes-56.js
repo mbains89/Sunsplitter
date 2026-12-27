@@ -180,6 +180,7 @@ registerScenes({
       const opts = landfallPartners().map(who => ({
         text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "landfall_night_hour", tag: "private", flag: { landfall_night: who }
       }));
+      if (nightAll()) opts.unshift({ text: "Don't choose. Spend it with all of them.", next: "landfall_night_hour", tag: "private", flag: { landfall_night: "all" } }); // SUN-FIRST-DATES-01
       const dead = [...new Set(state.dead)].map(crewFirstName);
       opts.push({ text: "Walk the ship end to end. Stop at the doors the dead used.", next: "landfall_threshold", flag: { landfall_night: "walk" },
         reply: [dead.length > 1 ? `You stop ${numberWord(dead.length)} times and say ${numberWord(dead.length)} names: ${dead.join(", ")}. The doors do not answer. You had not come for that.`
@@ -199,10 +200,10 @@ registerScenes({
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.landfall_night;
-      if (!landfallPartners().includes(who)) return "landfall_threshold";
-      remember(`Spent the last night before landing with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)}.`);
+      if (!landfallPartners().includes(who) && !nightAllHas(who)) return "landfall_threshold";
+      remember(`Spent the last night before landing with ${who === "all" ? nightAllNames() : who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)}.`);
     },
-    text: () => landfallPartners().includes(state.flags.landfall_night)
+    text: () => nightAllHas(state.flags.landfall_night) ? nightAllText("landfall") : landfallPartners().includes(state.flags.landfall_night)
       ? LANDFALL_HOURS[state.flags.landfall_night].replace("She is not fast anymore.", state.flags.vess_intimate ? "She is not fast anymore." : "She is not fast.") : `The berth is empty. The descent bell is an hour off.`,
     choices: [
       { text: "Stay until the descent bell.", next: "landfall_threshold",

@@ -27,7 +27,7 @@ const VERSION = "0.36";
 // L-051 (2026-11-05, Wave 3 story growth II), the Landfall route in src/scenes-56.js. Each is written
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
-//   landfall_night ("walk" | "watch" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
+//   landfall_night ("walk" | "watch" | "all" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
 //   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"),
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
@@ -35,7 +35,7 @@ const VERSION = "0.36";
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
 // L-051, the Yellow Circle route in src/scenes-57.js, written once and read by yellowCircleRouteLines:
 //   circle_rule ("walls" | "label" | "none"), circle_hand ("paint" | "lamp" | "names"), circle_table ("feast" | "said" | "paste"),
-//   circle_evening ("yellow" | "sleep" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").
+//   circle_evening ("yellow" | "sleep" | "all" | a partner's key | "amara_tomas"), circle_log ("nothing" | "count" | "names" | "blank").
 // L-064 (2026-12-23), Tomas's card table in src/scenes-58.js. No meters; nothing reads these but that scene group,
 //   the hub's one-shot gate and one line of the ending footer.
 //   cards_night (true once the evening opens), cards_vs and cards_tell ("<crew>_real" | "<crew>_bluff"),
@@ -220,12 +220,13 @@ function eventOrderDrawn(name) {
 // whoever it is about is there to be called. Nothing is added: the other two still wait for the way out.
 // SUN-SPACED-ALARMS-01: the second one breaks in too, CALL_AGAIN doors after the first. It used to come right behind the third, so
 // that a run could lose two people in three screens. Only the third waits for the way out now.
+// SUN-FIRST-DATES-01: an hour out with somebody takes one of the corridor's doors, so there the second call is a door sooner.
 const CALL_AFTER = 3, CALL_AGAIN = 2;
 function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
   const late = Object.keys(group.entries).length - left.length; // how many have been
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -367,7 +368,7 @@ function eventHandoff(id) {
 //   standing in front of, cleared by later_back); tug_end, dawn_late, left_sign, left_crate, left_heading, left_fact and
 //   file_late (the answer given in each; the two scene files list the values). Read by the endings and What Remains.
 // L-066, turning back for Earth (src/scenes-74.js): final gains "turn"; turn_why ("look" | "home" | "unknown"), turn_stop ("frame" |
-//   "stores" | "vault"), turn_watch ("listen" | "walk" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
+//   "stores" | "vault"), turn_watch ("listen" | "walk" | "all" | a partner's key | "amara_tomas"), turn_last ("call" | "names" | "dark" | "quiet").
 //   SUN-LONG-FALL-01 (src/scenes-79.js) adds turn_cost (what the stop still costs), turn_place (a key of TURN_AGAIN), turn_did
 //   ("first" | "second") and turn_first ("walk" | "sleep" | "knock"). Read by The Way Back.
 // SUN-CREW-LIVES-01 (L-069), the crew's own lives in src/scenes-80.js: lamp (Lena and Elias; "left" | "watch" | "apart" when
@@ -388,7 +389,7 @@ function eventHandoff(id) {
 //   and sill_end; minutes ("left" | "joined" | "moved"), minutes_with (who was at that meeting, besides Vess) and minutes_end.
 //   SUN-CREW-LIVES-05, src/scenes-87.js and 88: way_lena, way_tomas, way_elias, way_mira (who found another way out of the
 //   order that would have killed them); cat ("fed" | "hunted" | "denied") and cat_end;
-//   ifme ("wrote" | "left" | "down") and ifme_end. farewell ("names" | "lamps" | "kept"), src/scenes-117.js. order_by ("wait" | "kane" | "told"), src/scenes-118.js. both, src/scenes-119.js.
+//   ifme ("wrote" | "left" | "down") and ifme_end. farewell ("names" | "lamps" | "kept"), src/scenes-117.js. order_by ("wait" | "kane" | "told"), src/scenes-118.js. leave_to ("small" | "all" | "ask") and ship_did, src/scenes-129.js. vote, vote_how and vote_end, src/scenes-130.js. both, src/scenes-119.js.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // SUN-ROMANCES-01 (L-050), src/scenes-89.js, what goes on between the private hours: close (whose story it is), close_for
@@ -398,6 +399,11 @@ function eventHandoff(id) {
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
+// SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
+//   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last), arc_home (whose the flags above
+//   are, while a scene of somebody else's is on the screen), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
+//   share_sela ("yes" | "no": Elias, Jiro or Vess has said yes too). landfall_night, circle_evening and turn_watch can be "all". Read by
+//   arcOf, the corridor, romanceOpen, the endings and What Remains.
 // SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
 //   (the late crew story whose place it takes), hour_first, hour_did and hour_end ("asked" | "signed"). Read by that file, livesHas and
 //   What Remains.
@@ -1541,7 +1547,7 @@ function crewEpilogues() {
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
-    p += closeRemainsLine("lena") + quarrelRemainsLine("lena"); // SUN-ROMANCES-01
+    p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena"); p += hourRemainsLine("lena");
@@ -1596,7 +1602,7 @@ function crewEpilogues() {
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
     else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
-    p += closeRemainsLine("mira") + quarrelRemainsLine("mira");
+    p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
@@ -1651,7 +1657,7 @@ function crewEpilogues() {
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
     else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
-    p += closeRemainsLine("amara") + quarrelRemainsLine("amara");
+    p += dateRemainsLine("amara") + closeRemainsLine("amara") + quarrelRemainsLine("amara");
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
@@ -1712,7 +1718,7 @@ function crewEpilogues() {
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
-    p += closeRemainsLine("sela") + quarrelRemainsLine("sela");
+    p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela"); p += hourRemainsLine("sela");
     p += lastHour("sela", "hers");
@@ -1733,7 +1739,7 @@ function crewEpilogues() {
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
-    p += closeRemainsLine("vess") + quarrelRemainsLine("vess"); p += hourRemainsLine("vess");
+    p += dateRemainsLine("vess") + closeRemainsLine("vess") + quarrelRemainsLine("vess"); p += hourRemainsLine("vess");
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
@@ -1749,9 +1755,9 @@ function romanceOpen(who) {
   // Default-offer gate: held-only and declined both complete the first offer.
   if (!who || !ROMANCEABLE.includes(who)) return false;
   if (who === "amara" && state.romance.amara_tomas) return false;
-  if (who === "lena" && livesLove()) return false; // SUN-CREW-LIVES-01: she is with Elias
-  if (who === "mira" && livesPaired() && isAlive("jiro")) return false; // SUN-CREW-LIVES-02: she is with Jiro
-  if (["sela", "vess"].includes(who) && livesSelaVess()) return false; // SUN-CREW-LIVES-03: they are with each other
+  if (who === "lena" && livesLove() && !shareAgreed("lena")) return false; // SUN-CREW-LIVES-01: she is with Elias. SUN-FIRST-DATES-01: unless all three of you have said yes
+  if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false; // SUN-CREW-LIVES-02: she is with Jiro
+  if (["sela", "vess"].includes(who) && livesSelaVess() && !(who === "sela" && shareAgreed("sela"))) return false; // SUN-CREW-LIVES-03: they are with each other
   return isAlive(who) && !state.romance[who] && !hasMark(who, "declined") && !hasMark(who, "held_only") && state.promises[who] !== "broken";
 }
 
@@ -1779,9 +1785,9 @@ function eveningFirst(who) {
 function eveningAgain(who) {
   if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
   if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
-  if (who === "lena" && (livesLove() || rescueSettled("jiro"))) return false;
-  if (who === "mira" && livesPaired() && isAlive("jiro")) return false;
-  if (who === "sela" && livesSelaVess()) return false;
+  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
+  if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
+  if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
   return !(who === "amara" && (state.flags.trays_dead || state.flags.breath_answer === "garden"));
 }
 function eveningWalkIn() {

@@ -168,6 +168,7 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     get choices() {
       const names = { amara_tomas: "Amara and Tomas" }, vault = state.flags.turn_stop === "vault";
       const opts = landfallPartners().map(who => ({ text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "turn_watch_hour", tag: "private", flag: { turn_watch: who } }));
+      if (nightAll()) opts.unshift({ text: "Go home, and wait for all of them to come in.", next: "turn_watch_hour", tag: "private", flag: { turn_watch: "all" } }); // SUN-FIRST-DATES-01
       opts.push({ text: "Sit up with the hiss, so that somebody is.", next: "turn_who", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
         reply: isAlive("elias") ? [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone.`, { who: "elias", text: `"I get that too," Elias says, from the hatch. "About three."` }]
           : [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone. In the log you find that everybody who sits here gets that, at about three.`] });
@@ -186,10 +187,10 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.turn_watch;
-      if (!landfallPartners().includes(who)) return "turn_who";
-      remember(`Spent a night with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
+      if (!landfallPartners().includes(who) && !nightAllHas(who)) return "turn_who";
+      remember(`Spent a night with ${who === "all" ? nightAllNames() : who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
     },
-    text: () => landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
+    text: () => nightAllHas(state.flags.turn_watch) ? nightAllText("turn") : landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
     choices: [
       { text: "Stay until morning.", next: "turn_who",
         reply: `There has been no morning on this ship in all the time that you've had her. There is something a little like one now, about the width of a finger, on the wall by the hatch.` },
@@ -210,6 +211,7 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
       t += `Beside the Sun, and a little below it, there is something that isn't a star. It's been there for a week. It got brighter, and then it got wider, and now it is a thin bright curve with a great deal of dark inside it.\n\n`;
       t += isAlive("jiro") ? `"There's only one way in that I trust," says Jiro, "and it comes round the night side first." He has clearly been putting off saying it. "So we'll see the dark half before anything else. All of it at once. In about twenty minutes."\n\n`
         : `The only way in that you trust comes round the night side first. You'll see the dark half before anything else, all of it at once, in about twenty minutes.\n\n`;
+      t += shipNote("turn_light"); // SUN-SHIP-WRITES-01
       t += `Everyone on the bridge has worked out what that means. If there are lights, you'll see them. If there aren't, you'll see that.\n\n`;
       t += isAlive("elias") ? `"Twenty minutes, Commander," Elias says. He has come to stand beside you, where he can't see any of the doors.` : `You have twenty minutes, and they are all looking at you.`;
       return t;

@@ -81,14 +81,14 @@ const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that
 // wait for the second stop.
 const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
 const FIRST_SHOWN = 4;
-// The corridor goes quiet after seven doors, and after ten in all with the second stop. Nothing is cut: the doors not
+// The corridor goes quiet after seven doors, and after eight in all (ten until SUN-SHIP-WRITES-01 and SUN-OVERRULED-01, whose screens take the last two) with the second stop. Nothing is cut: the doors not
 // opened are there on the next run. SUN-WARM-MIDDLE-01: it is one limit for every run, and an evening behind somebody's
 // own door takes the place of one of the others. A player close to several people used to get all of both, one after
 // another. The private evenings themselves are never turned off.
-const SPINE_HOURS = 7, SPINE_HOURS_ALL = 10;
+const SPINE_HOURS = 7, SPINE_HOURS_ALL = 8;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
-function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() >= most; }
+function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= most; } // arcHours: SUN-FIRST-DATES-01
 
 // SUN-WARM-MIDDLE-01: a run no longer has room for every door, so each run has an order of its own for them, and what one
 // run had no time for comes first in another. Read from what the run drew, so a reload shows the same doors.
@@ -162,15 +162,16 @@ const SPINE_RETURNS_THIRD = [
   `You've come past so many times today that the lamps have stopped going out behind you.`
 ];
 
-function act3SpineShown(offers) {
+// `taken` is how many of the places other doors have (SUN-FIRST-DATES-01).
+function act3SpineShown(offers, taken = 0) {
   const room = Object.assign({}, firstRun() ? FIRST_ROOM : SPINE_ROOM);
   // SUN-CORRIDOR-01: when several crew or several evenings are waiting, they take turns, a different one at each visit, so
   // that the same buttons don't stand here all the way through. Read from the count of visits, so a reload shows the same.
   const turn = act3SpineSpent();
   const rota = kind => { const list = offers.filter(c => SPINE_KINDS[c.next] === kind); return list.map((_, i) => list[(i + turn) % list.length]); };
   const queue = [...offers.filter(c => !["bond", "evening"].includes(SPINE_KINDS[c.next])), ...rota("bond"), ...rota("evening")];
-  const shown = new Set(queue.filter(c => room[SPINE_KINDS[c.next]]-- > 0).slice(0, SPINE_SHOWN));
-  for (const c of queue) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN)) shown.add(c);
+  const shown = new Set(queue.filter(c => room[SPINE_KINDS[c.next]]-- > 0).slice(0, (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken));
+  for (const c of queue) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken) shown.add(c);
   return offers.filter(c => shown.has(c));
 }
 
@@ -304,7 +305,8 @@ function lateSpineOffers() {
   if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
   }
-  return opts.map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
+  const arcs = arcDoors(opts.length > 0); // SUN-FIRST-DATES-01
+  return [...arcs, ...(arcs.length ? act3SpineShown(opts, arcs.length) : opts)].map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
 }
 
 function spineLateDue() {
@@ -391,7 +393,7 @@ registerScenes({
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
-        const offersLeft = act3SpineOffers().length;
+        const offersLeft = act3SpineOffers().length + arcDoors(false).length;
         if (state.flags.call_back === spent && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
           `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
           `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
@@ -438,7 +440,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = act3SpineShown(act3SpineOffers());
+      const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = [...arcs, ...act3SpineShown(offers, arcs.length)]; // SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);

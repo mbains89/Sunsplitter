@@ -135,7 +135,7 @@ You wouldn't have to wake them all. The book says to begin with one. ${state.fla
       if (isAlive("sela")) t += `\n\n"I have read her name aloud every day that I could," says Sela. "I do not know what I will do if she answers."`;
       else if (isAlive("tomas")) t += `\n\n"I've been making a list of what I'd have to explain," says Tomas. "I've got as far as spoons."`;
       if (isAlive("elias")) t += `\n\nElias is standing by the door, with his back to you all. "One more," he says. "I've got room."`;
-      return t;
+      return `${t}\n\n${shipNote("winter_cradle")}`.trim();
     },
     choices: [
       { text: "Begin with Noor.", next: "ending_check", flag: { winter_cradle: "noor" } },

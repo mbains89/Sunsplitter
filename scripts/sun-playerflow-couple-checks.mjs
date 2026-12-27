@@ -17,7 +17,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (who, flags = {}, o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     Object.assign(state, { integrity: 60, supplies: 50, cohesion: 40, scene: "act3_spine_next" }); state.romance[who] = true;
-    Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: "cat-half-ifme", farewell: "names", order_by: "wait", both: "sit_let", call_now: "mira", junctionChoice: "none", rounds: "bed", rounds_end: "own", vess_intimate: true }, flags);
+    Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: "cat-half-ifme", farewell: "names", order_by: "wait", leave_to: "small", both: "sit_let", call_now: "mira", junctionChoice: "none", rounds: "bed", rounds_end: "own", vess_intimate: true }, flags);
     if (o.after) { state.crisisPath = "breath"; state.flags.breath_answer = "racks"; } if (o.broken) state.promises[who] = "broken"; for (const w of o.dead || []) kill(w, "test"); };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");
   const go = id => { clear(); makeChoice({ text: "On.", next: id }); return state.scene; };

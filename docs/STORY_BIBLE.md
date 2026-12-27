@@ -174,14 +174,28 @@ two medicine cups of whiskey. Mira has a list on the back of her hand, with numb
 circle under the stairs that only two can see. Then a first date, or, if she died, her note in your pocket. The hull sings one low note at ten past
 three every night, for eleven seconds, when the sun side cools. Nobody but Mira knew.
 
-**Between the private hours** (drawn, one partner a run, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
+**Between the private hours** (every partner; one plays by herself, the others from the corridor, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
 
-**A real quarrel** (same partner, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
+**A real quarrel** (the same, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The vote** (every run with four people or more, L-085, `src/scenes-130.js`): at supper, before the late crisis, they put up their hands against one order of the
+Commander's: the power at the vault, the keys, or orders that start when they're given. It's always carried. Lena, Tomas and Amara lean toward the living, Elias and Jiro toward
+the vault, and whoever trusts the Commander sits on their hands. If the Commander says no, there's a pencil count on the galley door that nobody signs. Nobody wants the chair.
+**The ship writes back** (every run that has had its reply, L-083, `src/scenes-129.js`). It writes in capitals, on whichever panel is nearest. It's polite, eager and
+literal, it's a little hurt, and it's never a threat. It learned the wrong lesson at Tube 3 first (ask about everything) and learns the right one with you. It asks
+what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed
+a towel for everybody it left, and asks if they'll be cross (nobody tells it whether there's anybody there); in The Yellow Circle it asks for a circle of its own; in
+The Quiet Ship it offers its half a watt; anywhere else there's another draft, and another door, and it counts first, or asks, or doesn't take silence for a yes.
+**An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
+sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
+their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
+with a man who climbs to a window, and the sound went just after he got there.
+**Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
+a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie three bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
@@ -240,6 +254,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The tube was sealed ten seconds early | Elias, and then whoever he tells | Off the record until he does |
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
+| That the ship now asks before it does anything (L-083) | Everybody, because it asks them too. Why it does is on the panels, for anyone who reads them | `ship_asks`, scenes-129 |
 | What tore the ring | Nobody aboard | §6 |
 
 **Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for

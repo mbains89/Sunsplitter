@@ -27,11 +27,12 @@ for (let seed = 1; seed <= 60; seed++) {
     board.children = []; showScene("wake");
     const evenings = [], hub = []; let tonight = null, nights = 0, steps = 0, stuck = "";
     for (; steps < 500 && document.getElementById("ending-title").textContent === ""; steps++) {
+      const arcs = doors => doors.filter(c => /^(date_|close_|quarrel_|mend_|share_|the_bunks)/.test(c.next)).length; // whoever you are with has hours of her own (SUN-FIRST-DATES-01)
       const scene = scenes[state.scene], list = orderedChoices(state.scene, typeof scene.choices === "function" ? scene.choices() : scene.choices); // as on the screen (SUN-BUTTON-ORDER-01)
       const buttons = gameplayChoiceButtons();
       if (!buttons.some(b => !b.disabled)) { stuck = state.scene; break; }
-      if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: false });
-      if (state.scene === "spine_late") hub.push({ doors: list.filter(c => !["baths_evening", "cinema_evening"].includes(c.next)).length - 1, /* a room that was opened stays open (SUN-LATE-ALARMS-01) */ hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: true });
+      if (state.scene === "act3_spine_next") hub.push({ doors: list.length - 1, arcs: arcs(list), hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: false });
+      if (state.scene === "spine_late") hub.push({ arcs: arcs(list), doors: list.filter(c => !["baths_evening", "cinema_evening"].includes(c.next)).length - 1, /* a room that was opened stays open (SUN-LATE-ALARMS-01) */ hours: act3SpineHours(), lit: list.some(c => c.tag === "private"), late: true });
       if (state.scene === "intimacy_window" && !tonight) evenings.push(tonight = []);
       if ((state.flags.evening || 0) > nights) { nights = state.flags.evening; if (state.scene !== "intimacy_window") evenings.push(tonight = []); } // one lamp on: the corridor's button is the door (SUN-WARM-MIDDLE-01)
       if (["debt_notice", "act3_spine_next", "spine_late"].includes(state.scene)) tonight = null;
@@ -52,7 +53,7 @@ assert.ok(runs.some(r => ["mira", "amara", "sela", "lena"].every(who => r.partne
 assert.ok(runs.some(r => r.evenings.length >= 4), "no run had four evenings");
 const firsts = runs.filter(r => r.first).flatMap(r => r.hub), laters = runs.filter(r => !r.first).flatMap(r => r.hub);
 assert.ok(firsts.filter(h => !h.late).every(h => h.doors <= 4), "a first run is shown more than four doors at once");
-assert.ok(firsts.every(h => h.hours < (h.late ? 10 : 7) || h.doors <= (h.lit ? 1 : 0) + (h.late ? 1 : 0)), "a first run's corridor does not go quiet");
+assert.ok(firsts.every(h => h.hours < (h.late ? 10 : 7) || h.doors - h.arcs <= (h.lit ? 1 : 0) + (h.late ? 1 : 0)), "a first run's corridor does not go quiet");
 assert.ok(laters.some(h => h.doors > 4), "a later run is shown no more doors than a first one");
 
 // A, by hand: who is asked for, and who is not.

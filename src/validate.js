@@ -205,8 +205,8 @@
       "lives_draw", "lives_was", "almost", "almost_did", "almost_end", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
-      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "alarm_lena", "alarm_tomas", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by", "both",
-      "close", "close_for", "close_did", "close_end", "close_told", "quarrel_for", "quarrel", "mend", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end",
+      "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "alarm_lena", "alarm_tomas", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by", "leave_to", "ship_did", "vote", "vote_how", "vote_end", "both",
+      "close", "close_for", "close_did", "close_end", "close_told", "quarrel_for", "quarrel", "mend", "date_lena", "date_mira", "date_amara", "date_sela", "date_vess", "arc_lena", "arc_mira", "arc_amara", "arc_sela", "arc_vess", "arc_home", "arc_last", "bunks", "share_lena", "share_mira", "share_sela", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end", "ten", "ten_end"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

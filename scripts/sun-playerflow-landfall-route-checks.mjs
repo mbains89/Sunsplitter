@@ -181,7 +181,7 @@ assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
 assert.deepEqual(paths.sites.sort(), ["basin", "shelf"]);
 assert.deepEqual(paths.passes.sort(), ["centre", "edge", "stores"]);
 assert.deepEqual(paths.firsts.sort(), ["dead", "lamp", "noor", "walk"]);
-assert.deepEqual(paths.nights.sort(), ["amara", "lena", "mira", "sela", "vess", "walk", "watch"]);
+assert.deepEqual(paths.nights.sort(), ["all", "amara", "lena", "mira", "sela", "vess", "walk", "watch"]);
 
 assert.deepEqual(paths.winter.sort(), ["amara", "asked", "built garden", "built hall", "built porch", "dig", "elias", "garden", "hall", "jiro", "lena", "mira", "none", "noor", "porch", "sela", "tomas", "vess", "wait"]);
 
