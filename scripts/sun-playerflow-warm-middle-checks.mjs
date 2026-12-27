@@ -67,7 +67,7 @@ const part = from => run(`
     for (; steps < 500 && state.scene !== "ending_check"; steps++) {
       const id = state.scene, at = scenes[id]; met.add(id);
       if (id === "act3_spine_next") { at0 = at0 || steps; if (act3SpineSpent() > SPINE_HOURS && act3SpineOffers().some(c => c.tag !== "private")) problems.push("run " + r + " opens too many doors"); }
-      if (id === "faction_split" && at0) { spans.push(steps - at0); at0 = 0; }
+      if (id === "faction_split" && at0) { spans.push([steps - at0, CLOSE_PARTNERS.filter(who => state.romance[who]).length]); at0 = 0; }
       if (id === "intimacy_window" && last === "intimacy_window" && state.flags.evening) problems.push("run " + r + " is sent from door to door");
       if (["intimacy_window", "act3_spine_next", "spine_late"].includes(id)) last = id; // what the reader last chose a door from
       const open = (typeof at.choices === "function" ? at.choices() : at.choices).filter(choiceIsOpen);
@@ -83,6 +83,9 @@ const parts = [0, 12, 24, 36, 48, 60, 72].map(part), met = new Set(parts.flatMap
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");
-const spans = parts.flatMap(p => p.spans).sort((a, b) => a - b), middle = spans[Math.floor(spans.length / 2)];
+const all = parts.flatMap(p => p.spans), median = list => list.map(([steps]) => steps).sort((a, b) => a - b)[Math.floor(list.length / 2)];
+// SUN-FIRST-DATES-01: a story with everybody in the same run is as long as the player makes it, so the limit is for a run with two partners at most.
+const spans = all.filter(([, partners]) => partners < 3), middle = median(spans), many = median(all.filter(([, partners]) => partners >= 3));
+assert.ok(spans.length >= 15 && many <= 95, `from the corridor to the supper is ${many} screens with three partners or more`);
 assert.ok(middle <= 69, `from the corridor to the supper is ${middle} screens in the middle warm run`); // was 67: a quarrel and making up, which share the place of a crew story that the hour may have (SUN-BEING-A-COUPLE-01); before that 66
-console.log(`PASS sun-playerflow-warm-middle: ${spans.length} warm runs, ${middle} screens from the corridor to the supper (median); evenings two doors apart, one limit, every private hour still reached`);
+console.log(`PASS sun-playerflow-warm-middle: ${all.length} warm runs, ${middle} screens from the corridor to the supper (median), and ${many} with three partners or more; evenings two doors apart, one limit, every private hour still reached`);

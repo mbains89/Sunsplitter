@@ -896,6 +896,16 @@ Manraj chose this from three ideas for the next big thing: once you learn that t
 - In between it leaves a line in one or two late scenes, and what the two of you came to has a line in the ending.
 - Nothing after the last order moves a number, so no ending's title, meaning or rule changes. No meter, death or crew member is added. The corridor closes one door earlier, so a run is as long as it was. An older save past those places ends as it did.
 
+### Several partners at once, 2026-12-27 (L-084)
+
+Manraj asked for new romance scenes that Grok can make pictures for, and ruled that the Commander can be with several people in one run, each with a full story. Before it, only one partner a run had her two moments, a quarrel and a making up, and Lena, Mira or Sela could be shut for the run by getting together with somebody else aboard.
+
+- **An hour out with each of them** (SUN-FIRST-DATES-01, `src/scenes-128.js`): Lena cuts your hair, Mira makes a sky out of a filter drum, Amara hangs a swing in the cargo well, Sela draws you, and Vess throws washers at your hatch. It takes one of the corridor's hours.
+- **Everybody's whole story.** The first partner's plays by itself, as before. The others' are doors in the corridor and on the late watch, two at a time at most, so only a player who wants them has a longer run.
+- **Two people who are together can ask you in,** both of them, to your face. A no closes nothing else.
+- **The bed that they built,** for two partners or more; the last night before landing, at the lamp and on the way back can be spent with all of them; and the closing lines of the endings name everybody.
+- No private hour is changed, no meter is added, and nobody can die in any of it. The six scenes have pictures from the game until the new ones are made and approved.
+
 ### The first winter, 2026-12-25 (L-074)
 
 Manraj chose "The first winter after Landfall" from three ideas for the next big thing.

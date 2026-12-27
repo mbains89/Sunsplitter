@@ -174,6 +174,7 @@ registerScenes({
       const opts = landfallPartners().map(who => ({
         text: `Go to ${names[who] || crewFirstName(who)}. No reason. It is evening.`, next: "circle_evening_hour", tag: "private", flag: { circle_evening: who }
       }));
+      if (nightAll()) opts.unshift({ text: "Go home. They'll all be there.", next: "circle_evening_hour", tag: "private", flag: { circle_evening: "all" } }); // SUN-FIRST-DATES-01
       opts.push({ text: "Go and sit with whoever has come to the lamp.", next: "circle_log", effects: { cohesion: 1 }, flag: { circle_evening: "yellow" },
         reply: [`There are more people than the space was meant for. Somebody shifts over without looking up. At yellow nobody turns to see whether you are there.`] });
       opts.push({ text: "Go to bed. Sleep.", next: "circle_log", flag: { circle_evening: "sleep" },
@@ -189,10 +190,10 @@ registerScenes({
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.circle_evening;
-      if (!landfallPartners().includes(who)) return "circle_log";
-      remember(`Spent an ordinary night with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)}.`);
+      if (!landfallPartners().includes(who) && !nightAllHas(who)) return "circle_log";
+      remember(`Spent an ordinary night with ${who === "all" ? nightAllNames() : who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)}.`);
     },
-    text: () => landfallPartners().includes(state.flags.circle_evening)
+    text: () => nightAllHas(state.flags.circle_evening) ? nightAllText("circle") : landfallPartners().includes(state.flags.circle_evening)
       ? CIRCLE_HOURS[state.flags.circle_evening] : `The berth is empty. The lamps are down.`,
     choices: [
       { text: "Stay the night. All of it.", next: "circle_log",

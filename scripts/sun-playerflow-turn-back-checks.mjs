@@ -81,9 +81,9 @@ assert.deepEqual(out.errors, []);
 for (const [name, n] of Object.entries(out.walks)) assert.ok(n >= 36, `${name}: only ${n} ways through`);
 assert.deepEqual(out.seen, { turn_why: ["home", "look", "unknown"], turn_stop: ["frame", "stores", "vault"],
   turn_cost: ["ate", "back", "beans", "plate", "room", "sorry", "stores", "weighed", "who"], turn_first: ["knock", "sleep", "walk"],
-  turn_watch: ["amara", "amara_tomas", "lena", "listen", "mira", "sela", "vess", "walk"], turn_last: ["call", "dark", "names", "quiet"] });
+  turn_watch: ["all", "amara", "amara_tomas", "lena", "listen", "mira", "sela", "vess", "walk"], turn_last: ["call", "dark", "names", "quiet"] });
 assert.deepEqual(out.met, out.all); assert.equal(out.all.length, 13); assert.equal(out.none, "turn_watch"); assert.equal(new Set(out.costs).size, 9);
-assert.deepEqual(out.hours, [["lena", "mira", "amara", "sela", "vess"], [], []]);
+assert.deepEqual(out.hours, [["all", "lena", "mira", "amara", "sela", "vess"], [], []]);
 for (const [scene, title, cited] of out.lost) assert.deepEqual([scene, title, cited], ["ending_check", "The Quiet Ship", true]);
 assert.equal(out.shut, false); assert.equal(out.exits, true);
 assert.deepEqual(out.orders, ["hold", "comfort", "turn", "transmission", "endure"]);
