@@ -212,6 +212,7 @@ registerScenes({
         : `The screen beside it shows a great deal of nothing in every direction. It does not need anything from you today.\n\n`;
       t += `Behind you someone is whistling, badly. Somebody else asks them to stop. Somebody else asks them not to.\n\n`;
       t += `There is a circle on the console. It was not there when you went off shift. It is about the size of a coin, on the blank bit of plate beside your left hand, where nobody but you would ever see it.\n\n`;
+      t += shipNote("circle_log"); // SUN-SHIP-WRITES-01
       t += `The cursor waits.`;
       return t;
     },
