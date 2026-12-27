@@ -93,7 +93,7 @@ const PRIVATE_HOURS = {
   landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"],
   turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"]
 };
-const PRIVATE_HOURS_PEOPLE = ["lena", "mira", "amara", "sela", "vess", "amara_tomas", "elias", "tomas", "jiro"];
+const PRIVATE_HOURS_PEOPLE = ["lena", "mira", "amara", "sela", "vess", "all", "amara_tomas", "elias", "tomas", "jiro"];
 const PRIVATE_HOURS_ENDINGS = ["The Yellow Circle", "Landfall", "The Living Ship", "The Quiet Ship", "Still Burning", "Fracture", "The Long Dark", "The Way Back"];
 
 let privateHoursSession = null;
@@ -111,6 +111,7 @@ function privateHoursWho(id) {
 }
 
 function privateHoursName(who) {
+  if (who === "all") return "All of them"; // SUN-FIRST-DATES-01
   if (who === "amara_tomas") return "Amara and Tomas";
   return typeof crewFirstName === "function" ? crewFirstName(who) : who;
 }

@@ -168,6 +168,7 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     get choices() {
       const names = { amara_tomas: "Amara and Tomas" }, vault = state.flags.turn_stop === "vault";
       const opts = landfallPartners().map(who => ({ text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "turn_watch_hour", tag: "private", flag: { turn_watch: who } }));
+      if (nightAll()) opts.unshift({ text: "Go home, and wait for all of them to come in.", next: "turn_watch_hour", tag: "private", flag: { turn_watch: "all" } }); // SUN-FIRST-DATES-01
       opts.push({ text: "Sit up with the hiss, so that somebody is.", next: "turn_who", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
         reply: isAlive("elias") ? [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone.`, { who: "elias", text: `"I get that too," Elias says, from the hatch. "About three."` }]
           : [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone. In the log you find that everybody who sits here gets that, at about three.`] });
@@ -186,10 +187,10 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
     image: "images/art_r2_empty_berths.jpg",
     onEnter: () => {
       const who = state.flags.turn_watch;
-      if (!landfallPartners().includes(who)) return "turn_who";
-      remember(`Spent a night with ${who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
+      if (!landfallPartners().includes(who) && !nightAllHas(who)) return "turn_who";
+      remember(`Spent a night with ${who === "all" ? nightAllNames() : who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
     },
-    text: () => landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
+    text: () => nightAllHas(state.flags.turn_watch) ? nightAllText("turn") : landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
     choices: [
       { text: "Stay until morning.", next: "turn_who",
         reply: `There has been no morning on this ship in all the time that you've had her. There is something a little like one now, about the width of a finger, on the wall by the hatch.` },
