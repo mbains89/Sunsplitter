@@ -30,7 +30,7 @@ const LAST_NIGHTS = {
 };
 const lastScene = () => (LAST_NIGHTS[endingAhead()] || {}).scene || "ending_check";
 // SUN-LAST-ORDER-01: the order is carried out first (orderScene, src/scenes-125.js).
-const lastIsNot = id => { if (orderScene()) return orderScene(); const ahead = lastScene(); return ahead === id ? undefined : ahead; };
+const lastIsNot = id => { if (orderScene()) return orderScene(); const ahead = lastScene(); return ahead === id ? aboardNext() || undefined : ahead; }; // aboardNext: SUN-LIFE-ABOARD-01, src/scenes-132.js
 
 // The living who speak in it: whoever is closest first, then in the order given.
 function lastVoices(lines, count) {
