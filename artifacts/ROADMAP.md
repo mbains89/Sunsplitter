@@ -891,7 +891,7 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 
 Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. It can be taken out in one place (`aboardNext`).
 
-- **A run that flies on has a last chapter** (SUN-LIFE-ABOARD-01, `src/scenes-132.js`): three short scenes over about a month, between the last order and the last scene of The Living Ship, Still Burning and The Long Dark. Landfall, The Yellow Circle and The Way Back have routes of their own. The Quiet Ship and Fracture are left as they were.
+- **A run that flies on has a last chapter** (SUN-LIFE-ABOARD-01, `src/scenes-132.js`): three short scenes over about a month, between the last order and the last scene of The Living Ship, Still Burning and The Long Dark. Landfall, The Yellow Circle and The Way Back have routes of their own. The Quiet Ship and Fracture are left as they were, and so is a run whose last order was to hold course: the planet is a few days off then, and this takes a month.
 - **The alarm** goes off for a sock, and the Commander says what is to become of the alarm. **The list** of what has to be done is empty for the first time, and the Commander says what to do with a day. **A birthday**: they've picked one for the Commander, since the yard left it blank.
 - One short paragraph in those endings says what came of the three. Nothing has a price, and no ending, gate or title changes.
 
