@@ -60,7 +60,7 @@ function exactCommit(sourceRef, root = ROOT) {
   return commit;
 }
 
-function trackedTree(commit, root = ROOT) {
+export function trackedTree(commit, root = ROOT) {
   const raw = git(["ls-tree", "-r", "-z", commit], { root, binary: true });
   return raw.toString("utf8").split("\0").filter(Boolean).map(record => {
     const tab = record.indexOf("\t");
@@ -85,6 +85,7 @@ function detectedMime(path, data) {
   if (ext === "webp") return data.subarray(0, 4).toString("ascii") === "RIFF" && data.subarray(8, 12).toString("ascii") === "WEBP" ? "image/webp" : "application/octet-stream";
   if (ext === "svg") return "image/svg+xml";
   if (ext === "woff2") return data.length >= 4 && data.subarray(0, 4).toString("latin1") === "wOF2" ? "font/woff2" : "application/octet-stream";
+  if (ext === "mp3") return data.subarray(0, 3).toString("latin1") === "ID3" || (data[0] === 0xff && (data[1] & 0xe0) === 0xe0) ? "audio/mpeg" : "application/octet-stream";
   if (ext === "txt") return "text/plain";
   if (ext === "html") return "text/html";
   if (ext === "css") return "text/css";
@@ -99,7 +100,7 @@ function blobAt(commit, path, root = ROOT) {
   return git(["cat-file", "blob", `${commit}:${path}`], { root, binary: true });
 }
 
-function runtimeClosure(commit, tracked, root = ROOT) {
+export function runtimeClosure(commit, tracked, root = ROOT) {
   const byPath = new Map(tracked.filter(entry => entry.type === "blob").map(entry => [entry.path, entry]));
   const required = new Set(["index.html", "VERSION.md"]);
   const indexEntry = byPath.get("index.html");
@@ -123,6 +124,8 @@ function runtimeClosure(commit, tracked, root = ROOT) {
       const light = match[0].replace(/^images\/([^/]+)\.jpg$/, "images/light/$1.webp");
       if (byPath.has(light)) required.add(light);
     }
+    // SUN-VOICES-PLAYER-01: a spoken line is named by its row in VOICE_LINES: ["ship", "ship-01", ...].
+    if (path === "src/voices.js") for (const match of text.matchAll(/^\s*\["[a-z]+", "([a-z0-9-]+)"/gm)) required.add(`voices/${match[1]}.mp3`);
     // SUN-READER-FONT-01: a stylesheet's relative url() (the reading font) resolves against the
     // stylesheet. Absolute, protocol-relative, data: and fragment URLs are not package files.
     if (/\.css$/i.test(path)) {
@@ -140,7 +143,7 @@ function runtimeClosure(commit, tracked, root = ROOT) {
   }
   const paths = [...required].sort(canonicalPathCompare);
   for (const path of paths) {
-    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
+    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|voices\/[a-z0-9-]+\.mp3|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
       throw new Error(`runtime closure escaped the package allowlist: ${path}`);
     }
     if (!byPath.has(path)) throw new Error(`runtime closure path is missing from exact tree: ${path}`);
@@ -730,9 +733,10 @@ const NETWORK_API_PATTERNS = [
   ["geolocation", /\bnavigator\.geolocation\b/]
 ];
 
-// SUN-PRIVATE-PACKAGE-STAMP-01: the only network API call a packaged runtime file may make.
+// SUN-PRIVATE-PACKAGE-STAMP-01: the only network API calls a packaged runtime file may make.
 // The review-build stamp reads, by relative same-origin path, the manifest this builder writes
-// into the same package root. The exemption is one exact call text in one exact file, used at
+// into the same package root. The voices (SUN-VOICES-PLAYER-01, L-090) read a spoken line, by relative
+// same-origin path, from the package's own voices/. Each exemption is one exact call text in one exact file, used at
 // most once; every other network API use anywhere (another fetch target, an absolute URL,
 // XMLHttpRequest, sendBeacon, WebSocket, ...) still fails the scan. Allowed calls are recorded
 // in the manifest's networkApiMatches with their allowance, never dropped silently.
@@ -742,6 +746,12 @@ export const ALLOWED_NETWORK_API_CALLS = Object.freeze([
     api: "fetch",
     call: "fetch(\"PRIVATE_PACKAGE_MANIFEST.json\", { cache: \"no-store\" })",
     allowance: "SAME_ORIGIN_PACKAGE_MANIFEST_READ"
+  }),
+  Object.freeze({
+    path: "src/voices.js",
+    api: "fetch",
+    call: "fetch(`voices/${line.file}.mp3`)",
+    allowance: "SAME_ORIGIN_VOICE_RECORDING_READ"
   })
 ]);
 

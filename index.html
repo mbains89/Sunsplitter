@@ -188,6 +188,10 @@
             <button id="menu-sound" type="button" class="btn" onclick="menuSheetSetting('sound')" aria-describedby="menu-sound-chip">Sound: on</button>
             <p id="menu-sound-chip" class="menu-chip" role="status">On · the ship, and a little music</p>
           </div>
+          <div id="menu-voices-setting" class="menu-setting hidden">
+            <button id="menu-voices" type="button" class="btn" onclick="menuSheetSetting('voices')" aria-describedby="menu-voices-chip">Voices: on</button>
+            <p id="menu-voices-chip" class="menu-chip" role="status">On · some lines are spoken, by AI voices made with ElevenLabs</p>
+          </div>
           <p id="offline-line" class="menu-chip hidden">The game is on this device now, and it opens without a connection. Pictures you've already seen come with it.</p>
         </div>
       </div>
@@ -450,6 +454,10 @@
         <div class="reader-settings-actions" role="group" aria-label="Sound setting">
           <p id="sound-chip" class="sound-chip" role="status">On · the ship, and a little music</p>
           <button id="btn-sound" class="btn" type="button" onclick="cycleSound()" aria-describedby="sound-chip">Sound: on</button>
+        </div>
+        <div id="voices-setting" class="reader-settings-actions hidden" role="group" aria-label="Voices setting">
+          <p id="voices-chip" class="voices-chip" role="status">On · some lines are spoken, by AI voices made with ElevenLabs</p>
+          <button id="btn-voices" class="btn" type="button" onclick="toggleVoices()" aria-describedby="voices-chip">Voices: on</button>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Picture setting">
           <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
@@ -816,6 +824,7 @@ function acknowledgeTone() {
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>
+<script src="src/voices.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/review-build-stamp.js"></script>
 <script>

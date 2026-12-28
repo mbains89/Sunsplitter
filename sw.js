@@ -8,7 +8,7 @@
 //   only once every file in it has arrived (DONE), and an older copy goes only after that.
 // - src/offline.js sends the list of the files that a page was built from, once the page has loaded. They come out of the
 //   browser's own cache, so keeping the copy costs no second download.
-// - Pictures are kept as they are shown. There is no list of the ones that were not.
+// - Pictures are kept as they are shown, and spoken lines (src/voices.js) as they are heard. There is no list of the others.
 // - It asks this site only, reads no save and knows nothing about a run.
 
 const CORE = "sunsplitter-core-";
@@ -135,6 +135,6 @@ self.addEventListener("fetch", event => {
   const path = url.pathname.slice(new URL("./", self.location).pathname.length);
   if (request.mode === "navigate") {
     if (path === "" || path === "index.html") event.respondWith(openPage(event));
-  } else if (path.startsWith("images/")) event.respondWith(openPicture(event));
+  } else if (/^(images|voices)\//.test(path)) event.respondWith(openPicture(event));
   else if (/^(src|css|fonts)\//.test(path) || path === "app.webmanifest") event.respondWith(openFile(event));
 });
