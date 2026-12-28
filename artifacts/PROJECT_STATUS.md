@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-VESS-WINDOW-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-VESS-NIGHT-SWAP-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -371,7 +371,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 879 | SUN-FIRST-ASKS-01 | **No new lock (story calls 646 to 649).** From Manraj's review of the whole story. What Lena, Mira, Amara and Sela say before a first night is rewritten in the voices that they have now, and so are the answers and the buttons around the first and second nights and the two showers. The night with Amara and Tomas is told in full; it was four sentences. Nothing is toned down, and no price, gate, flag or picture changes |
 | 881 | SUN-JIRO-PICTURES-01 | **No new lock.** Two pictures showed another man as Jiro. The opening now shows him at his star tracker (`bond_jiro`), and `half_after`, when Mira is asleep on his shoulder, shows him at the star window (`observation_nightshift`) until there is a picture of the two of them. Yes to both by Manraj on 2026-12-28. The three pictures of the other man (`work_jiro_nav`, `offshift_jiro`, `bond_jiro_close`) stay in the gallery for players who have seen them, and no sentence calls him Jiro |
 | 880 | SUN-PLAIN-LANDING-01 | **No new lock (story calls 650 to 653).** The last of three from Manraj's review of the whole story. The way down to the planet, from the window to the hatch, is rewritten in the voices that the crew have now, with the six last nights before the landing told more fully. So are the first tellings of the music, the joke and the first meal, and five short scenes from the late crises. When Tomas dies at the annex, What Remains says how. No choice, price, gate or picture changes |
-| this PR | SUN-VESS-WINDOW-01 | **L-096, new (calls D22 to D24).** Manraj's new picture of Vess and the Commander at the observation window goes into the private card game with Vess, which showed empty bunks. Two short passages put that hour on the observation deck. The partner's brow shows, which L-025 rules out everywhere else; Manraj took this one as it is. No nude picture is taken out, and no choice or number changes |
+| 882 | SUN-VESS-WINDOW-01 | **L-096, new (calls D22 to D24).** Manraj's new picture of Vess and the Commander at the observation window goes into the private card game with Vess, which showed empty bunks. Two short passages put that hour on the observation deck. The partner's brow shows, which L-025 rules out everywhere else; Manraj took this one as it is. No nude picture is taken out, and no choice or number changes |
+| this PR | SUN-VESS-NIGHT-SWAP-01 | **No new lock (call D25).** The night on the way back to Earth with Vess shows `afterglow_vess`, which the L-029 audit approved as her face, in place of `night_vess`. That older file was never checked against her official face, and the August review found that some older pictures drifted from it. It is out of `images/` |
 
 ## Open
 
