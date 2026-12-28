@@ -266,7 +266,7 @@ export function livingCastChecks(runtime) {
     // Elias alone at a seal), checked separately below.
     const guarded = ["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
       "prom_vent", "prom_vent_keep"];
-    const alwaysEmpty = ["coolant_trade", "prom_vent_break"];
+    const alwaysEmpty = ["prom_vent_break"]; // SUN-ART-REVIEW-01: coolant_trade has its own plate, a tank and nobody
     const statuses = {
       bothAlive: () => {},
       amaraDead: () => kill("amara", "corridor presence fixture"),
@@ -294,6 +294,7 @@ export function livingCastChecks(runtime) {
       const gone = resolveSceneImage(id, scenes[id]);
       if (gone === own || (PLATE_FACES[gone] && !PLATE_FACES[gone].every(isAlive))) failures.push(id + " dead Elias still pictured: " + gone);
     }
+    for (const status of Object.keys(statuses)) if (resolve("coolant_trade", status) !== "images/coolant_trade.jpg") failures.push("coolant_trade " + status + " lost its tank");
     for (const id of alwaysEmpty) for (const status of Object.keys(statuses)) {
       const got = resolve(id, status);
       if (got !== "images/corridor_variant_3.jpg") failures.push(id + " " + status + ": " + got + " (want images/corridor_variant_3.jpg)");

@@ -498,8 +498,8 @@ const sceneImages = {
 
   // Early / status
   vault_reveal:    "images/vault_reveal.jpg",
-  status:          "images/roll_outside_medical.jpg",
-  priority_repairs:"images/crisis.jpg",
+  status:          "images/status_roll.jpg",
+  priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/rogue_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
@@ -509,7 +509,7 @@ const sceneImages = {
   bond_tomas:       "images/bond_tomas.jpg",
   bond_jiro:        "images/bond_jiro.jpg",
   competence_watch: "images/competence_watch.jpg",
-  crew_walk:       "images/corridor_pressure_4.jpg",
+  crew_walk:       "images/crew_walk.jpg",
   // SUN-ART-RULINGS-01 (Decision 30, ruled 2026-11-25): the old lead_prompt plate showed a full face
   // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
   // audited empty, damaged blister instead of the wreck, because lead_together resolves to the wreck
@@ -521,7 +521,7 @@ const sceneImages = {
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
   private_stores:  "images/hidden_rations.jpg",
-  time_pass:       "images/time_pass.jpg",
+  time_pass:       "images/days_go_by.jpg",
 
   // Crisis family
   crisis:          "images/crisis.jpg",
@@ -551,7 +551,7 @@ const sceneImages = {
   vault_sacrifice: "images/vault_sacrifice.jpg",
   transmission:    "images/transmission.jpg",
   tomas_break:     "images/tomas_break.jpg",
-  faction_split:   "images/corridor_variant.jpg",
+  faction_split:   "images/faction_split.jpg",
   pregnancy_check: "images/medbay_dim_alt.jpg",
 
   // 0.28 Off-Shift + pairs + warmth (all REUSE)
@@ -562,7 +562,7 @@ const sceneImages = {
   offshift_tomas:      "images/quiet_tomas.jpg",
   offshift_tomas_r:    "images/offshift_tomas_r.jpg",
   offshift_amara:      "images/quiet_amara.jpg",
-  offshift_jiro:       "images/work_jiro_nav.jpg",
+  offshift_jiro:       "images/jiro_star_window.jpg",
   offshift_sela:       "images/sela_ritual.jpg",
   offshift_vess:       "images/vess.jpg",
   pair_grudge_settle:  "images/pair_grudge_settle.jpg",
@@ -584,18 +584,18 @@ const sceneImages = {
   pursuit_sela_sex: "images/afterglow_sela.jpg",
   pursuit_lena:     "images/lingerie_lena.jpg",
   pursuit_lena_sex: "images/pursuit_lena.jpg",
-  coolant_trade:    "images/corridor_variant.jpg",
+  coolant_trade:    "images/coolant_trade.jpg",
   seal_or_food:     "images/elias_amara_seal.jpg",
   history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
-  act2_tether_sighting: "images/debris_field.jpg",
+  act2_tether_sighting: "images/act2_tether_sighting.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
   act2_tether_rush:     "images/tether_ride.jpg",
   act2_tether_hand_elias: 'images/act2_tether_hand_elias.jpg',
-  act2_tether_hand_mira:  "images/self_risk.jpg",
-  act2_tether_hand_sela:  "images/self_risk.jpg",
+  act2_tether_hand_mira:  "images/act2_tether_hand_mira.jpg",
+  act2_tether_hand_sela:  "images/act2_tether_hand_sela.jpg",
   act2_tether_dock:     "images/act2_tether_dock.jpg",
   act2_tether_manifest: "images/tomas_medbay_confession.jpg",
   act2_tether_truth:    "images/act2_tether_truth.jpg",
@@ -670,7 +670,7 @@ const sceneImages = {
   aftermath_seal_holds: 'images/aftermath_seal_holds.jpg',
   berths_manifest: 'images/berths_manifest.jpg',
   prom_make_tomas: "images/prom_make_tomas.jpg",
-  prom_r_tomas: 'images/prom_r_tomas.jpg',
+  prom_r_tomas: 'images/prom_make_tomas.jpg',
   prom_vent: "images/prom_vent.jpg",
   prom_vent_keep: "images/prom_vent_keep.jpg",
   prom_vent_break: "images/prom_vent_break.jpg",

@@ -16,7 +16,7 @@ registerScenes({
   // DEATH: none | DEAD SPEECH/APPEARANCE: Elias/Amara prose is living-gated | IMAGE: existing debris-field plate
   // FLOOR (SUN-TETHER-FLOOR-01): when neither paid route is affordable, a free route to act2_tether_rush writes nothing
   act2_tether_sighting: {
-    image: "images/debris_field.jpg",
+    image: "images/act2_tether_sighting.jpg",
     onEnter: () => {
       act2TetherAllusionsOnEntry = {
         elias: isAlive("elias") && state.promises.elias === "made" && !state.flags.prom_elias_alluded,

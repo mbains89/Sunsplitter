@@ -79,7 +79,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/mira_thermal_cut.jpg": ["mira"],
     "images/medical_bay.jpg": ["lena", "elias", "rourke"],
     "images/lena.jpg": ["lena"],
-    "images/transmission.jpg": ["elias"],
+    "images/transmission.jpg": ["mira", "elias"],
     "images/bulkhead.jpg": ["elias"]
   };
   for (const [plate, faces] of Object.entries(AUDIT_FACES)) {
@@ -139,8 +139,20 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
   resetRunState(); state.recovered.jiro = state.recovered.vess = true;
   if (resolveSceneImage("status", scenes.status) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("status with Tomas unrecovered did not use the observation wreck");
-  resetRunState(); state.recovered.tomas = state.recovered.vess = true;
-  if (resolveSceneImage("competence_watch", scenes.competence_watch) !== "images/observation_bridge_alt_2.jpg") fallbackErrors.push("competence_watch with Jiro unrecovered did not use observation_bridge_alt_2");
+  // SUN-ART-REVIEW-01: pictures that show the people a scene is about, at the roster it really has, and an empty one when somebody is gone.
+  for (const [id, own, faces, fallback] of [
+    ["competence_watch", "competence_watch", ["mira", "lena", "amara", "sela"], "observation_bridge_alt_2"],
+    ["status", "status_roll", ["elias", "mira", "lena", "amara", "sela"], "roll_outside_medical"],
+    ["priority_repairs", "priority_repairs", ["mira", "amara"], "corridor_variant_2"],
+    ["act2_tether_vent", "act2_tether_vent", ["mira", "amara"], "ship_water_vent"],
+    ["act3_reckoning_heading", "act3_reckoning_heading", ["mira", "elias"], "correction_burn"]
+  ]) {
+    const board = () => { resetRunState(); state.dead.push("rourke"); state.recovered.tomas = true; };
+    const shown = () => resolveSceneImage(id, scenes[id]);
+    board();
+    if (shown() !== "images/" + own + ".jpg") fallbackErrors.push(id + " shows " + shown() + " with everybody there");
+    for (const face of faces) { board(); state.dead.push(face); if (shown() !== "images/" + fallback + ".jpg") fallbackErrors.push(id + " without " + face + " shows " + shown()); }
+  }
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
   // sun_payoff renders its HITL event plate (face-gated on Sela); its own dead-Sela image string is pinned too.
   if (scenes.sun_payoff.image !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("sun_payoff dead-Sela image is not the observation wreck");

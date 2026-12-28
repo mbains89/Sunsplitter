@@ -20,8 +20,7 @@ registerScenes({
   // PRE: after power_crisis; may precede or follow private_stores, before Deck 4
   // WRITES: existing coolant flag, costs and lean only; return checks stores/coolant
   // DEATH: none | DEAD SPEECH/APPEARANCE: living guards on Mira, Lena, Amara and Sela
-  // IMAGE: authored corridor_variant.jpg (shows Amara + Jiro); engine always renders the empty
-  //   corridor_variant_3.jpg for coolant_trade / seal_or_food (Jiro not yet aboard); no art work
+  // IMAGE: images/coolant_trade.jpg, the tank; people-free, so nobody's death moves it.
   coolant_trade: {
     onEnter: () => { if (state.flags.coolant) return "seal_or_food"; },
     get text() {
@@ -73,7 +72,7 @@ registerScenes({
         }
       ];
     },
-    image: "images/corridor_variant.jpg"
+    image: "images/coolant_trade.jpg"
   },
 
   // SUN-EARLY-ALARMS-01: the drum asks which of two people may stop. Elias sleeps against the bad seal, and Amara gives her
