@@ -56,6 +56,7 @@ say that they don't.
 | Days pass, once the first orders are given | The lower ring fails | scenes-01, 02 |
 | Day fourteen | Jiro sleeps through his 0400 fix | scenes-63 |
 | Day nineteen | Jiro is cut out, if you come for him | scenes-14 |
+| The long middle | Ninety-one days with no alarm, from about day 22 to about day 113, between Jiro's briefing and Lena's alarm. Everybody's hair has grown. The Commander spent the evenings with one person, or alone on the night watch (L-094) | scenes-135 |
 | Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
 | Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
@@ -67,7 +68,7 @@ say that they don't.
 the walk, how you will lead. Then four early events and one small game. Then days pass, the lower ring fails, and what
 comes after it. Elias brings the file. A signal: the tug. The voice in the vault, the choice of arc, the vault order, the
 first private hours, the debt. Then Tomas and Jiro in either order, with places on the course map between them. Jiro's
-briefing, the night watch, Lena's danger, the vault at night, Vess. The corridor, with whatever the run still owes. Tomas's, Elias's
+briefing, the night watch, the ninety-one days, Lena's danger, the vault at night, Vess. The corridor, with whatever the run still owes. Tomas's, Elias's
 and Mira's dangers, in any order. The late crisis, air or heat. The hour without weight, the last private hour, the
 supper at two tables, the stock-taking, the last order, and the way to the ending.
 
@@ -168,6 +169,8 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The old probe | Sent out 130 years ago. A page every nine hours, each waiting for a thank-you. That makes about 126,600 pages. You come in at 126,204 |
 | The pepper, the poppies, the barley | Amara's |
 | The queen with the missing corner | From Tomas's deck |
+| What you did in the ninety-one days (drawn) | One of these. Lena taught you to stitch, on a boot. Elias taught you to fall over, on a mattress by the aft lock. You held the torch while Mira had the deck plates up, and she made it last. You read Tomas the manual for the air pumps. You did Amara's washing-up. You taught Sela to cheat at cards. You walked the spine with Jiro, who was walking home in his head from the place where he learned to fly to his mother's, with a blue gate; nobody says whether she's living. Vess practiced small talk, off cards. Or you had the night watch, and somebody left you a hot drink |
+| What the dead leave, the evening after (drawn, L-094) | Lena: a box of cards in the medbay drawer, one for each person, in capitals. Tomas: a crate by the beans, where nearly everybody had been telling him things, and he'd never said. Elias: he tried every door handle on the berth row at four each morning; or his roster, forty-two nights of DOORS, MIDNIGHT TO SIX. KANE. Mira: a notebook on a nail, NOISES, with every sound that the ship makes. Lena's surgery is at eight in the evening |
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
 | The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 

@@ -769,6 +769,7 @@ function aboardFeatureLines(title) {
     newsEndingLine(), // SUN-GOOD-NEWS-01 (L-067)
     tenEndingLine(), // SUN-TEN-MINUTES-01 (L-067)
     greenEndingLine(), // SUN-SECOND-READING-01 (L-067)
+    nightsEndingLine(), // SUN-TIME-PASSES-01
     smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
   ].filter(Boolean);
 }

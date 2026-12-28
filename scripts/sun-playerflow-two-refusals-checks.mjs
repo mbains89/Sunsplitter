@@ -18,7 +18,7 @@ const out = run(`
   const errors = [], told = {}, seen = {}, heard = {};
   const start = ({ flags = {}, stats = {}, trust = 40, dead = [], love = false, promises = {} } = {}) => {
     cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
-    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, stats); Object.assign(state.flags, { telling: "b", act1_left: "none", calls_left: "none", lull: "sat" }, flags); Object.assign(state.promises, promises);
+    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, stats); Object.assign(state.flags, { telling: "b", act1_left: "none", calls_left: "none", lull: "sat", months: "watch" }, flags); Object.assign(state.promises, promises);
     state.trust.lena = state.trust.tomas = trust; state.dying.lena = "kept working until the clock ran out"; if (love) state.romance.lena = state.pursuit.lena = true; for (const who of dead) kill(who, "test"); state.scene = "act3_spine_next";
   };
   const go = id => { if (id === "${ANNEX}") state.flags.call_now = "tomas"; showScene(id); cancelCinematic(); return state.scene; };
