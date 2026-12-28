@@ -887,6 +887,14 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### Ten pictures that were never shown, 2026-12-28 (L-093)
+
+Manraj asked, 2026-12-28 06:19 UTC: "can you see if any scenes for the unused art make sense. Only if the art is good". Ten were offered on a page, with the scene's words beside each. The answer was yes to all ten: "put them all in".
+
+- **Eight go into scenes that were there already** (SUN-UNUSED-ART-SCENES-01), and four sentences change to match them. Each shows only when everybody in it is alive and aboard. What a scene showed before stays for the runs where somebody is missing.
+- **Two get a scene each** (`src/scenes-134.js`). `water_joint`: a joint lets go behind Amara's bean rack, on a plain day in the first half. `vault_count`: Jiro has counted how many times the vault door has been opened. A run has one of the two at most, and every other run has the other one.
+- Nothing has a price beyond a point or two of cohesion, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in that file.
+
 ### One more of you, 2026-12-28 (L-092)
 
 Manraj, on the art review page, 2026-12-28: yes to a scene for the five pregnancy pictures in the Drive folder.

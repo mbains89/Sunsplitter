@@ -8,6 +8,8 @@ registerScenes({
   // PRE: reckoning pattern, living speaker, made unalluded promise | WRITES: consumes Mira/Lena/Sela allusion flags on entry
   // DEATH: none | DEAD SPEECH/APPEARANCE: all named prose is living-gated | IMAGE: existing state-map plate
   act3_reckoning_pattern: {
+    // SUN-UNUSED-ART-SCENES-01: Mira, Tomas and Elias, when Lena or Sela can't be in the picture of four.
+    get image() { return ["mira", "tomas", "elias"].every(isAlive) && !["lena", "sela"].every(isAlive) ? "images/reckoning_pattern_three.jpg" : "images/act3_reckoning_pattern.jpg"; },
     onEnter: () => {
       act3ReckoningAllusionsOnEntry = {
         mira: isAlive("mira") && state.promises.mira === "made" && !state.flags.prom_mira_alluded,

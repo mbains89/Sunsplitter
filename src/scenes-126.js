@@ -17,7 +17,7 @@
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: the partner is the only cast, and the only person named.
 // CANON: each quarrel is about a small thing at home, and it leans on something that this run did. No private hour is shown.
-// IMAGE: REUSE lena.jpg, medbay_dim_empty.jpg, mira.jpg, quiet_mira.jpg, amara.jpg, hydroponics.jpg, sela.jpg, quiet_sela.jpg, corridor_pressure_4.jpg, vess.jpg.
+// IMAGE: mira_bunk_lamp.jpg; REUSE lena.jpg, medbay_dim_empty.jpg, mira.jpg, amara.jpg, hydroponics.jpg, sela.jpg, quiet_sela.jpg, corridor_pressure_4.jpg, vess.jpg.
 //   Wanted: two bowls on a galley table, and one of them empty; a roster with one name rubbed out and written in again.
 // ═════════════════════════════════════════════════════════════════
 
@@ -334,7 +334,7 @@ registerScenes({
     choices: quarrelChoices("mira")
   },
   mend_mira: {
-    image: "images/quiet_mira.jpg",
+    image: "images/mira_bunk_lamp.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => quarrelEnter("mira"),
     text: () => mendText("mira"),
     get choices() { return mendChoices("mira"); }

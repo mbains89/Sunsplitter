@@ -26,7 +26,7 @@ export function pregnancyLenaChecks(runtime) {
   check("actual consent versus held-only/declined medical arrivals", `
     for (const choice of ["Cross the line", "Hold her hand only", "Step back."]) {
       localStorage.clear(); resetRunState(); display("lena_dying");
-      click("Take her hand"); click(choice);
+      click("Keep hold of her hand"); click(choice);
       const joined = choice === "Cross the line";
       if (joined) click("Say nothing.");
       expect(!!state.romance.lena === joined, "Lena participation did not follow actual choice");

@@ -1828,6 +1828,8 @@ function resolveSceneImage(id, scene) {
 const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
 
 function resolveSceneImageUngated(id, scene) {
+  // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. Three runs in six; the two pictures that were here before have the other three.
+  if (id === "empty_berths" && toldAgain() === toldThird() && isAlive("amara") && !state.flags.manifest) return "images/amara_berths_list.jpg";
   if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
   const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.
@@ -1909,6 +1911,8 @@ function resolveSceneImageUngated(id, scene) {
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
     if (id === "crisis" && isAlive("mira")) return "images/mira_warped_hatch.jpg";
     // SUN-ART-REVIEW-01: the repairs show the two people who do them, Mira and Amara; Jiro is never aboard yet.
+    // SUN-UNUSED-ART-SCENES-01: and Elias, who comes to look at it.
+    if (id === "priority_repairs" && ["mira", "amara", "elias"].every(isAlive)) return "images/repairs_three.jpg";
     if (id === "priority_repairs" && isAlive("mira") && isAlive("amara")) return "images/priority_repairs.jpg";
     // SUN-ART-RULINGS-01 (ruled 2026-11-25): Sela is not in the plate, so her death no longer hides it.
     if (!isAlive("amara") || !isAlive("jiro") || !isAlive("mira")) {
@@ -2157,7 +2161,18 @@ const PLATE_FACES = {
   "images/amara_tomas_afterglow.jpg": ["amara", "tomas"],
   "images/amara_tomas_2.jpg": ["amara", "tomas"],
   "images/amara_tomas_intimate.jpg": ["amara", "tomas"],
-  "images/amara_tomas_explicit_2.jpg": ["amara", "tomas"]
+  "images/amara_tomas_explicit_2.jpg": ["amara", "tomas"],
+  // SUN-UNUSED-ART-SCENES-01: ten good pictures that had never been shown, checked against the portraits. Approved by Manraj 2026-12-28.
+  "images/lena_star_window.jpg": ["lena"],
+  "images/repairs_three.jpg": ["mira", "amara", "elias"],
+  "images/mira_arms_folded.jpg": ["mira"],
+  "images/elias_sews_jacket.jpg": ["elias"],
+  "images/amara_berths_list.jpg": ["amara"],
+  "images/tomas_reads_motion.jpg": ["tomas", "mira", "amara", "sela", "elias"],
+  "images/reckoning_pattern_three.jpg": ["mira", "tomas", "elias"],
+  "images/mira_bunk_lamp.jpg": ["mira"],
+  "images/amara_leak.jpg": ["amara"],
+  "images/jiro_vault_count.jpg": ["jiro"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
