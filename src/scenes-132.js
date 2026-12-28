@@ -9,7 +9,8 @@
 //   Not when the last order was to hold course either: the planet is a few days off then, and this takes a month.
 //   To take the chapter out: make aboardNext return "".
 // PRECONDITIONS: aboardNext(): a run with an event order (never an older save), three people or more. aboard_pass: everybody has
-//   been told about the planet as well, and the ship wasn't turned for home.
+//   been told about the planet as well, and the ship wasn't turned for home. It goes by once: after the order to keep them alive one
+//   day at a time it is order_out that shows it, and in the second run of three this one stands in its place (passInstead, src/scenes-125.js).
 // STATE WRITES: flags.aboard_alarm (laugh | keep | chair), flags.aboard_day (table | swap | class), flags.aboard_birthday
 //   (take | tell | share), flags.aboard_pass (wave | name | dark), flags.aboard_told (again | wrong | new). Read by aboardEndingLine only. No choice here has an effect, so none can move a run to another ending.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes from aboardVoices, which asks isAlive, or is a living
@@ -26,7 +27,7 @@ const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
 function aboardNext() {
   const f = state.flags;
   if (!eventOrderDrawn("act1") || f.final === "hold" || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
-  if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn") return "aboard_pass"; // not in a run that was past it already
+  if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn" && !(f.final === "endure" && f.last_order)) return "aboard_pass"; // not in a run that was past it already, nor one that has just watched it go by (order_out, SUN-WHOLE-RUN-01)
   return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : !f.aboard_told ? "aboard_told" : childDue() ? "child_coming" : ""; // childDue: SUN-ONE-MORE-01, src/scenes-133.js
 }
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };

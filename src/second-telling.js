@@ -332,7 +332,7 @@ ${{
         ignore: `He looks at the green. "We let the last one go by. I said that was right. I'm not saying it now."`
       }[f.signal] || ``}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
-        t += `\n\n"Deck Four pushed back another fragment last night. When it finishes, I hold you to the order of operations."`;
+        t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
       }
     }
     if (isAlive("lena")) t += `\n\n"He'll have been living on seeds," says Lena. "He'll be thin, and after all that light he won't see much. I can treat both. ${f.crisis === "vent" ? "I couldn't treat the lower ring." : "I can't treat dead."}"`;
@@ -342,7 +342,7 @@ ${{
         minimal: "You left me the one row, and there's an entire garden out there, with a man in it, on a bit of string."
       }[f.hydro] || "That's every growing thing there is, and poor Tomas, on a bit of string."} It's only water, love. I know what I'm saying. I'm the one who'll be short of it."`;
       if (state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-        t += `\n\n"The beds are holding. So is your line in my book. I reread it when the air runs thin."`;
+        t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
       }
     }
     if (jiro) t += `\n\nJiro has been doing sums on the back of his hand. "We burned our engine, and it's still there," he says. "That isn't possible, unless somebody has been throwing his own water out behind him to keep up. He must be nearly out of it." He looks up. "I can fly the match on half of that number. I'd like to."`;
@@ -630,7 +630,7 @@ She taps it out for you on the edge of the console. Four taps, and a rest, and f
 
 "That's the ring," she says. "It's been nudging itself, a very little, every six hours, for nineteen days. I put it down as a bad sensor. A bad sensor isn't punctual. That's somebody's hand, and it's coming from the blister."`;
       if (state.promises.mira === "made" && (entry.mira || (renderingSavedScene && f.prom_mira_alluded))) {
-        t += `\n\n"Junction eleven quoted the dead at me again. I quoted you back. It complied. Precedent noted."`;
+        t += `\n\nShe drops her voice. "Junction eleven quoted the dead at me again," says Mira. "I quoted you back. It let me in."`;
       }
     } else if (isAlive("elias")) {
       t = `Elias finds it, because he's the one who reads the wear log now. "Four nudges on the ring," he says. "A rest. Four more. Every six hours, for nineteen days." He turns the page round, so that you can see. "Machines don't rest."`;
@@ -643,13 +643,13 @@ She taps it out for you on the edge of the console. Four taps, and a rest, and f
     if (isAlive("lena")) {
       t += `\n\n"Nineteen days of his own breath," says Lena. "${f.crisis === "self" ? "You had four minutes of it, and you couldn't do up your buttons. " : ""}He'll be dried out, he'll have a headache you could photograph, and he'll have been right about something. Go and get him."`;
       if (state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
-        t += `\n\n"Inventory: one promise, stable. I check its vitals more often than yours."`;
+        t += `\n\nShe has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
       }
     }
     if (isAlive("sela")) {
       t += `\n\n"Every six hours," says Sela, "and he did not know whether anybody was counting. That is the whole of what I believe. He has done it with a thruster."`;
       if (state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-        t += `\n\n"I have inventoried what you have given me. It is one sentence about fear. It is rationed correctly."`;
+        t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
       }
     }
     return t;
@@ -870,6 +870,7 @@ Under that there's a bright line in the paint, about as long as your finger, and
       kept: `"You stood up at the petition," she says. "I was very glad of it. But I had my back to a wall that time, and now it is the wall."`,
       broken: `"There was a page about me, and you left it up," she says. "This is only a wall. I do not know if that makes it easier for you."`,
       count: `She has been round them all this morning, with the card. "It is because there are only twenty-three," says Sela. "They were made to be found. If there were four hundred I could not find them myself."`,
+      spine: `She has been round them all this morning, with the card. "The ones along the spine are Dawnbreak's, and they are in a row," says Sela. "So anybody can see which twenty-three are not. If there were four hundred of those I could not find them myself."`,
       jiro: `"If you painted them out you'd get twenty-three gray patches," says Jiro. "I'd find those in the dark. I'm only saying what I'd do."`,
       elias: { fetched: `Elias is there too, with a roller and a tin of gray.`, stays: `"Not the one at the end of the corridor," he says. "That one's looked after. I'll do the others, if you say so."`,
         bound: `"It's the regulation color," he says. He has put the tin down a good way behind him.`, rest: `"Can't cut what you can't find," he says.` },

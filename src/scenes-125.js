@@ -22,7 +22,9 @@ const LAST_ORDERS = {
   transmission: ["roll", "wrong", "us"],
   endure: ["stars", "bye", "water"]
 };
-const orderScene = () => LAST_NIGHTS[endingAhead()] && LAST_ORDERS[state.flags.final] && !state.flags.last_order ? "order_out" : "";
+const orderScene = () => LAST_NIGHTS[endingAhead()] && LAST_ORDERS[state.flags.final] && !state.flags.last_order && !passInstead() ? "order_out" : "";
+// SUN-WHOLE-RUN-01: the planet goes by once. In the second run of three it's aboard_pass (src/scenes-132.js) that shows it, with everybody at the window.
+const passInstead = () => state.flags.final === "endure" && (!!state.flags.aboard_pass || (runRound() === 2 && aboardNext() === "aboard_pass"));
 // Who gets the key: whoever wanted the ground, and then the youngest.
 const orderHand = () => ["tomas", "jiro", "sela", "vess", "mira", "amara", "lena", "elias"].find(isAlive);
 const orderApart = () => endingAhead() === "Fracture"; // two suppers, or a crew that only obeys: nobody does anything as one
