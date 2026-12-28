@@ -1,8 +1,8 @@
 // SUN-PRIVATE-PACKAGE-STAMP-01 — the private package builds from the current commit, and its
 // network scan still bites. The only verify check that builds a package pins an older source
 // (from before src/review-build-stamp.js existed), so a scan regression against the current
-// runtime went unseen. This builds HEAD, then proves the one same-origin manifest read is the
-// only exemption: any other fetch target, an absolute URL, or another network API still fails.
+// runtime went unseen. This builds HEAD, then proves the two same-origin reads (that manifest,
+// and a spoken line, SUN-VOICES-PLAYER-01) are the only exemptions: any other fetch target, an absolute URL, or another network API still fails.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,6 +19,8 @@ import {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STAMP_PATH = "src/review-build-stamp.js";
 const STAMP_CALL = "fetch(\"PRIVATE_PACKAGE_MANIFEST.json\", { cache: \"no-store\" })";
+const VOICES_PATH = "src/voices.js";
+const VOICES_CALL = "fetch(`voices/${line.file}.mp3`)";
 const started = Date.now();
 const work = mkdtempSync(join(tmpdir(), "sun-private-package-"));
 let passed = 0;
@@ -59,18 +61,49 @@ function forbidden(files) {
 }
 
 const head = git(["rev-parse", "HEAD"]);
+
+// Throwaway repository that borrows this repository's objects read-only (alternates), so the
+// checkout and this repository's refs, index and object store are never written.
+function scratchRepository(name) {
+  const objects = resolve(root, git(["rev-parse", "--git-path", "objects"]));
+  const scratch = join(work, name);
+  mkdirSync(scratch, { recursive: true });
+  git(["init", "-q"], scratch);
+  writeFileSync(join(scratch, ".git", "objects", "info", "alternates"), `${objects}\n`);
+  // HEAD with these files put in, as a commit of its own.
+  const commitWith = files => {
+    git(["read-tree", head], scratch);
+    for (const [path, text] of Object.entries(files)) {
+      const file = join(work, `${name}-blob`);
+      writeFileSync(file, text);
+      git(["update-index", "--add", "--cacheinfo", `100644,${git(["hash-object", "-w", file], scratch)},${path}`], scratch);
+    }
+    return git(["commit-tree", git(["write-tree"], scratch), "-m", "synthetic"], scratch, {
+      GIT_AUTHOR_NAME: "playerflow", GIT_AUTHOR_EMAIL: "playerflow@invalid",
+      GIT_COMMITTER_NAME: "playerflow", GIT_COMMITTER_EMAIL: "playerflow@invalid",
+      GIT_AUTHOR_DATE: "1980-01-01T00:00:00Z", GIT_COMMITTER_DATE: "1980-01-01T00:00:00Z"
+    });
+  };
+  return { scratch, commitWith };
+}
 const headStamp = gitRaw(["cat-file", "blob", `${head}:${STAMP_PATH}`]);
 
 try {
-  check("allowlist is exactly one call in one file", () => {
-    assert.equal(ALLOWED_NETWORK_API_CALLS.length, 1);
+  check("allowlist is exactly two calls, each in its own file", () => {
+    assert.equal(ALLOWED_NETWORK_API_CALLS.length, 2);
     assert.deepEqual({ ...ALLOWED_NETWORK_API_CALLS[0] }, {
       path: STAMP_PATH,
       api: "fetch",
       call: STAMP_CALL,
       allowance: "SAME_ORIGIN_PACKAGE_MANIFEST_READ"
     });
-    assert.ok(Object.isFrozen(ALLOWED_NETWORK_API_CALLS) && Object.isFrozen(ALLOWED_NETWORK_API_CALLS[0]));
+    assert.deepEqual({ ...ALLOWED_NETWORK_API_CALLS[1] }, {
+      path: VOICES_PATH,
+      api: "fetch",
+      call: VOICES_CALL,
+      allowance: "SAME_ORIGIN_VOICE_RECORDING_READ"
+    });
+    assert.ok(Object.isFrozen(ALLOWED_NETWORK_API_CALLS) && ALLOWED_NETWORK_API_CALLS.every(Object.isFrozen));
   });
 
   check("HEAD review-build stamp makes exactly the allowlisted call and no other", () => {
@@ -96,8 +129,9 @@ try {
     assert.deepEqual(JSON.parse(readFileSync(built.manifestPath, "utf8")), manifest, "sidecar manifest must equal packaged manifest");
     assert.equal(byPath.get(STAMP_PATH)?.data.toString("utf8"), headStamp, "package must carry the exact HEAD stamp bytes");
     const matches = manifest.privateDrafts.sourceScan.networkApiMatches;
-    assert.deepEqual(matches, [{ path: STAMP_PATH, api: "fetch", allowance: "SAME_ORIGIN_PACKAGE_MANIFEST_READ" }],
-      "the allowlisted read must be recorded, and nothing else");
+    assert.deepEqual(matches, [{ path: STAMP_PATH, api: "fetch", allowance: "SAME_ORIGIN_PACKAGE_MANIFEST_READ" },
+      { path: VOICES_PATH, api: "fetch", allowance: "SAME_ORIGIN_VOICE_RECORDING_READ" }],
+      "the allowlisted reads must be recorded, and nothing else");
   });
 
   check("synthetic fetch(\"https://example.com\") still fails the scan in any file", () => {
@@ -117,6 +151,11 @@ try {
       [[[STAMP_PATH, "fetch(\"save.json\", { cache: \"no-store\" })"]], [`${STAMP_PATH}:fetch`]],
       [[["src/engine.js", STAMP_CALL]], ["src/engine.js:fetch"]],
       [[["index.html", `<script>${STAMP_CALL}</script>`]], ["index.html:fetch"]],
+      [[["src/engine.js", VOICES_CALL]], ["src/engine.js:fetch"]],
+      [[[STAMP_PATH, VOICES_CALL]], [`${STAMP_PATH}:fetch`]],
+      [[[VOICES_PATH, `${VOICES_CALL};\n${VOICES_CALL};`]], [`${VOICES_PATH}:fetch`]],
+      [[[VOICES_PATH, "fetch(`https://example.com/voices/${line.file}.mp3`)"]], [`${VOICES_PATH}:fetch`]],
+      [[[VOICES_PATH, "fetch(line.file)"]], [`${VOICES_PATH}:fetch`]],
       [[[STAMP_PATH, `${STAMP_CALL};\nnew XMLHttpRequest();`]], [`${STAMP_PATH}:XMLHttpRequest`]],
       [[[STAMP_PATH, `${STAMP_CALL};\nnavigator.sendBeacon("/x", "y");`]], [`${STAMP_PATH}:sendBeacon`]],
       [[[STAMP_PATH, `${STAMP_CALL};\nnew WebSocket("ws://x");`]], [`${STAMP_PATH}:WebSocket`]],
@@ -129,27 +168,21 @@ try {
     }
   });
 
+  check("a spoken line's recording goes into the package, and a row without one refuses to package", () => {
+    const { scratch, commitWith } = scratchRepository("voices");
+    const table = gitRaw(["cat-file", "blob", `${head}:${VOICES_PATH}`]).replace("const VOICE_LINES = [", "const VOICE_LINES = [\n  [\"vess\", \"vess-check\", \"Nobody said.\"],");
+    const recording = "ID3 not really a recording";
+    const spoken = buildPrivatePackage({ sourceRef: commitWith({ [VOICES_PATH]: table, "voices/vess-check.mp3": recording }), outputPath: join(work, "voices", "pkg.zip"), root: scratch });
+    const entries = new Map(readCanonicalZip(readFileSync(spoken.outputPath)).map(entry => [entry.path, entry.data.toString("utf8")]));
+    assert.equal(entries.get("voices/vess-check.mp3"), recording);
+    const payload = JSON.parse(entries.get("PRIVATE_PACKAGE_MANIFEST.json")).payloadFiles.find(file => file.packagePath === "voices/vess-check.mp3");
+    assert.equal(payload?.mime, "audio/mpeg");
+    assert.throws(() => buildPrivatePackage({ sourceRef: commitWith({ [VOICES_PATH]: table }), outputPath: join(work, "voices", "none.zip"), root: scratch }), /missing from exact tree: voices\/vess-check\.mp3/);
+  });
+
   check("a commit whose stamp adds fetch(\"https://example.com\") refuses to package", () => {
-    // Throwaway repository that borrows this repository's objects read-only (alternates), so the
-    // checkout and this repository's refs, index and object store are never written.
-    const objects = resolve(root, git(["rev-parse", "--git-path", "objects"]));
-    const scratch = join(work, "repo");
-    mkdirSync(scratch, { recursive: true });
-    git(["init", "-q"], scratch);
-    writeFileSync(join(scratch, ".git", "objects", "info", "alternates"), `${objects}\n`);
-    git(["read-tree", head], scratch);
-    const tampered = `${headStamp}\nfetch("https://example.com");\n`;
-    const blobFile = join(work, "tampered-stamp.js");
-    writeFileSync(blobFile, tampered);
-    const blob = git(["hash-object", "-w", blobFile], scratch);
-    git(["update-index", "--cacheinfo", `100644,${blob},${STAMP_PATH}`], scratch);
-    const tree = git(["write-tree"], scratch);
-    const identity = {
-      GIT_AUTHOR_NAME: "playerflow", GIT_AUTHOR_EMAIL: "playerflow@invalid",
-      GIT_COMMITTER_NAME: "playerflow", GIT_COMMITTER_EMAIL: "playerflow@invalid",
-      GIT_AUTHOR_DATE: "1980-01-01T00:00:00Z", GIT_COMMITTER_DATE: "1980-01-01T00:00:00Z"
-    };
-    const commit = git(["commit-tree", tree, "-m", "synthetic tampered stamp"], scratch, identity);
+    const { scratch, commitWith } = scratchRepository("repo");
+    const commit = commitWith({ [STAMP_PATH]: `${headStamp}\nfetch("https://example.com");\n` });
     assert.throws(
       () => buildPrivatePackage({ sourceRef: commit, outputPath: join(work, "tampered", "pkg.zip"), root: scratch }),
       error => {
