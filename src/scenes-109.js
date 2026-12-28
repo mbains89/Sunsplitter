@@ -67,9 +67,9 @@ There's plate, off the decks that you won't need again. There's gas for the torc
     ]; }
   },
 
-  // PRE: winter_first | WRITES: winter_name, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
+  // PRE: winter_first | WRITES: winter_name, by choice | DEATH: none | IMAGE: images/corridor_in_mist.jpg (people-free)
   winter_name: {
-    image: "images/observation_reckon_3.jpg",
+    image: "images/corridor_in_mist.jpg",
     text: () => `At the top of every page in the ship's log there's a box for where you are. It has been flashing since you landed. PLEASE NAME THIS LOCATION, it says. SUGGESTIONS: HOME. HOME (2). MY LOCATION.
 
 Nobody had meant to hold a vote. But on the ninth day somebody chalks a word on the wall beside the hatch, and by supper there are more of them under it.
