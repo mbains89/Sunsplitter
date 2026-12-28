@@ -4,7 +4,7 @@
 //   - the people named are the ones PLATE_FACES (src/engine.js) lists, or the ones the scene is about; a
 //     person seen only from behind is not named, and the Commander is "you";
 //   - no plot, no verdict, and nothing softened: a nude picture says so.
-// The thirteen of SUN-NIGHT-PICTURES-01 are the exception: their lines come from the file names and the art
+// The twelve of SUN-NIGHT-PICTURES-01 are the exception: their lines come from the file names and the art
 // notes, so they say little. Whoever looks at the pictures can say more.
 // A new picture gets a line when it is wired in: scripts/sun-playerflow-light-load-checks.mjs asks for one.
 const PICTURE_WORDS = new Map([
@@ -148,7 +148,6 @@ const PICTURE_WORDS = new Map([
   ["mira_warped_hatch", "Mira at an open panel in red light. Behind her the wall has bent, and a hand is pressed to a hatch window."],
   ["mouse_in_stores", "A mouse sits up on a tin beside a bean sack with a hole in it."],
   ["night_amara", "Amara naked, alone with you."],
-  ["night_vess", "Vess naked in bed."],
   ["observation", "Elias and Tomas, their backs to us, look out at the stars."],
   ["observation_bridge", "The empty bridge in red light, the curve of a planet in the windows."],
   ["observation_bridge_alt", "Elias stands by a window of stars. Amara leans in from the deck above."],
