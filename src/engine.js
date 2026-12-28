@@ -175,7 +175,7 @@ const NUDITY_PICTURES = new Set([
   "vess_intimate.jpg",
   // SUN-NIGHT-PICTURES-01
   "afterglow_vess.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
-  "amara_single_amber.jpg", "night_amara.jpg", "night_vess.jpg", "vess_amara_covering.jpg",
+  "amara_single_amber.jpg", "night_amara.jpg", "vess_amara_covering.jpg",
   // In images/ but rendered by no scene today.
   "amara_rear.jpg", "mira_rear.jpg", "mira_shower.jpg", "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg", "sela_rear.jpg"
 ]);
@@ -2149,7 +2149,6 @@ const PLATE_FACES = {
   "images/date_vess.jpg": ["vess"],
   // SUN-NIGHT-PICTURES-01: who is in each comes from the file names and the art notes; Manraj approved the placing. Not looked at again.
   "images/afterglow_vess.jpg": ["vess"],
-  "images/night_vess.jpg": ["vess"],
   "images/rear_vess.jpg": ["vess"],
   "images/lingerie_vess.jpg": ["vess"],
   "images/pursuit_sela.jpg": ["sela"],
