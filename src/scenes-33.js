@@ -14,9 +14,9 @@ She tips the light over toward the panel. There's a compartment gone bad behind 
 
 The house key's on the shelf beside her. The lamp hums. "And that's the price of me," she says. "There's people paid more for worse."`,
     choices: [
-      { text: "Delay the vent and claim it publicly. Stay.", next: "pursuit_amara_sex", effects: { supplies: -4, integrity: -2, cohesion: -3 }, lean: { living: 3 }, affinity: { amara: 12, elias: -4, jiro: -3 }, trust: { amara: 6 }, flag: { pursuit_amara_cost: "vent_delay", amara_vent_delayed: true } },
-      { text: "Negotiate: delay half a cycle, still claim it, still stay.", next: "pursuit_amara_sex", effects: { supplies: -2, cohesion: -1 }, lean: { living: 1 }, affinity: { amara: 8 }, flag: { pursuit_amara_cost: "half" } },
-      { text: "Refuse. Let the compartment vent. You won't have the garden pay for your evening.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
+      { text: "Hold the vent for a cycle, and put your name on it. Stay.", next: "pursuit_amara_sex", effects: { supplies: -4, integrity: -2, cohesion: -3 }, lean: { living: 3 }, affinity: { amara: 12, elias: -4, jiro: -3 }, trust: { amara: 6 }, flag: { pursuit_amara_cost: "vent_delay", amara_vent_delayed: true } },
+      { text: "Half a cycle, with your name on it. Stay.", next: "pursuit_amara_sex", effects: { supplies: -2, cohesion: -1 }, lean: { living: 1 }, affinity: { amara: 8 }, flag: { pursuit_amara_cost: "half" } },
+      { text: "Say no. The compartment gets vented on time.", next: "debt_notice", affinity: { amara: 2 }, mark: { amara: "pursuit_declined" },
         reply: [{ who: "amara", text: `"That's fair," says Amara. She hangs up the lamp, and gets into her shirt, and lets the compartment go, and stands there listening to it. "Somebody ought to say good night to the lettuce," she says. "You can stay for that."` }] }
     ],
     onEnter: () => { if (!isAlive("amara")) return "pursuit_window"; },
@@ -46,12 +46,12 @@ Then you do the roots. You do them on your knees behind the end racks, the two o
     },
     get choices() {
       const opts = [
-        { text: "Match her honesty. Leave the bay together.", next: "prom_make_amara_ag", affinity: { amara: 8 }, lean: { living: 1 } },
-        { text: "Say less than she did. Leave before the next status walk.", next: "prom_make_amara_ag", affinity: { amara: 4 } }
+        { text: "Walk out of there with her, soil and all.", next: "prom_make_amara_ag", affinity: { amara: 8 }, lean: { living: 1 } },
+        { text: "Say good night, and go before anybody comes round.", next: "prom_make_amara_ag", affinity: { amara: 4 } }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("amara") && !state.flags.amara_rear_done) {
-        opts.push({ text: "Stay a moment longer. Watch her before either of you reaches for the key.", next: "amara_rear" });
+        opts.push({ text: "Stay a bit longer, and look at her.", next: "amara_rear" });
       }
       return opts;
     },
@@ -82,9 +82,9 @@ She waits until you've shut the door. "You know the true version of me," says Se
 
 It is cold. The bulkhead behind her has frost in the corners. She moves the blanket a little to one side. It isn't a hint. Sela doesn't hint. She's making room.`,
     choices: [
-      { text: "Speak the vow. Let the ship log it. Stay.", next: "pursuit_sela_sex", effects: { cohesion: 1 }, lean: { living: 2 }, affinity: { sela: 14, jiro: -2, elias: -2 }, trust: { sela: 9 }, flag: { pursuit_sela_cost: "vow", sela_vault_vow: "accepted" } },
-      { text: "Negotiate: private vow between the two of you only, still stay.", next: "pursuit_sela_sex", lean: { living: 1 }, affinity: { sela: 10 }, trust: { sela: 5 }, flag: { pursuit_sela_cost: "private_vow", sela_vault_vow: "accepted" } },
-      { text: "Refuse the vow. One measurement was the honest limit. Leave the plate.", next: "debt_notice", affinity: { sela: 3 }, mark: { sela: "pursuit_declined" }, flag: { sela_vault_vow: "refused" },
+      { text: "Say it aloud, where the ship can hear. Stay.", next: "pursuit_sela_sex", effects: { cohesion: 1 }, lean: { living: 2 }, affinity: { sela: 14, jiro: -2, elias: -2 }, trust: { sela: 9 }, flag: { pursuit_sela_cost: "vow", sela_vault_vow: "accepted" } },
+      { text: "Say it to her, and to nobody else. Stay.", next: "pursuit_sela_sex", lean: { living: 1 }, affinity: { sela: 10 }, trust: { sela: 5 }, flag: { pursuit_sela_cost: "private_vow", sela_vault_vow: "accepted" } },
+      { text: "Tell her that you can't promise it.", next: "debt_notice", affinity: { sela: 3 }, mark: { sela: "pursuit_declined" }, flag: { sela_vault_vow: "refused" },
         reply: [{ who: "sela", text: `"Then it was one," says Sela. She moves the plate back to her own side. "Thank you for not saying the vow and hoping. I would have believed you, and that would have been worse."` }] }
     ],
     onEnter: () => { if (!isAlive("sela")) return "pursuit_window"; },
@@ -112,12 +112,12 @@ Afterward she draws nothing on your skin. She folds the blanket, once, and puts 
     },
     get choices() {
       const opts = [
-        { text: "Accept that cost. Leave before the corridor invents the rest.", next: "debt_notice", affinity: { sela: 9 }, lean: { living: 1 } },
-        { text: "Match her silence a minute longer. Then go.", next: "debt_notice", affinity: { sela: 6 } }
+        { text: "Go, and let them talk.", next: "debt_notice", affinity: { sela: 9 }, lean: { living: 1 } },
+        { text: "Lie there with her a minute longer, and then go.", next: "debt_notice", affinity: { sela: 6 } }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("sela") && !state.flags.sela_rear_done) {
-        opts.push({ text: "Stay. Let the silence hold a little longer before either of you moves.", next: "sela_rear" });
+        opts.push({ text: "Stay a bit longer, and look at her.", next: "sela_rear" });
       }
       return opts;
     },

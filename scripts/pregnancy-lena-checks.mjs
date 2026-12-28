@@ -24,11 +24,11 @@ export function pregnancyLenaChecks(runtime) {
   };
 
   check("actual consent versus held-only/declined medical arrivals", `
-    for (const choice of ["Cross the line", "Hold her hand only", "Step back."]) {
+    for (const choice of ["It isn't pity", "Hold her hand, and only that", "Say that she's frightened"]) {
       localStorage.clear(); resetRunState(); display("lena_dying");
       click("Keep hold of her hand"); click(choice);
-      const joined = choice === "Cross the line";
-      if (joined) click("Say nothing.");
+      const joined = choice === "It isn't pity";
+      if (joined) click("Don't say anything.");
       expect(!!state.romance.lena === joined, "Lena participation did not follow actual choice");
       // Admit a late recovery context; the other-partner control legitimately
       // offers medical without inventing a Lena encounter.

@@ -144,7 +144,7 @@ function sourceErrors() {
   if (!bondSource.includes('image: "images/quiet_mira.jpg"')) {
     errors.push("bond_mira scene declaration is not quiet_mira.jpg");
   }
-  if (!bondSource.includes("Mira is alone with the drive schematic")) {
+  if (!bondSource.includes("Mira has the drive schematic up")) {
     errors.push("bond_mira lost drive-schematic event text");
   }
   if (!/romance_mira_1:[\s\S]*?image: "images\/quiet_mira\.jpg"/.test(bondSource)) {
