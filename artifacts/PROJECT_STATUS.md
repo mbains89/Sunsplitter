@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SELA-ARC-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-IN-ON-IT-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -375,7 +375,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 883 | SUN-VESS-NIGHT-SWAP-01 | **No new lock (call D25).** The night on the way back to Earth with Vess shows `afterglow_vess`, which the L-029 audit approved as her face, in place of `night_vess`. That older file was never checked against her official face, and the August review found that some older pictures drifted from it. It is out of `images/` |
 | 878 | SUN-HIS-OWN-STORY-01 | **L-095, new (story calls 660 to 667).** Manraj thought that the men get too little time with the Commander, and 84 played runs say so too. Elias, Tomas and Jiro each have a story in two halves now, and come to the player for it: Elias makes a coat, Tomas hands over a tin of dirt, and Jiro was wrong about a star. Two of the three in a run. Each takes the place of a corridor hour. Jiro's last off-shift is about his library book, with three sentences of figures and not a page |
 | 878 | SUN-HER-OWN-STORY-01 | **L-097, new (story calls 668 to 674).** The other half of the crew audit. Mira, Amara and Vess each have a story in two halves as a friend, when they aren't the Commander's partner, and come to the player for it: a music box, a jar under the bunk, and a list of words that Vess has only ever read. Two of the three in a run. A run is about two screens longer out of 150 |
-| this PR | SUN-SELA-ARC-01 | **L-098, new (story calls 680 to 699).** Sela's yellow circle story is redone, in the direction that Manraj picked: the circles are a secret map that she was given and never told about. Five new scenes in `src/scenes-137.js`, yellow rings and a boat on the course map, new words for the crew turning on the circles (`sun_payoff`) and for the Yellow Circle route and ending. The private scenes and the pictures are unchanged |
+| 884 | SUN-SELA-ARC-01 | **L-098, new (story calls 680 to 699).** Sela's yellow circle story is redone, in the direction that Manraj picked: the circles are a secret map that she was given and never told about. Five new scenes in `src/scenes-137.js`, yellow rings and a boat on the course map, new words for the crew turning on the circles (`sun_payoff`) and for the Yellow Circle route and ending. The private scenes and the pictures are unchanged |
+| this PR | SUN-IN-ON-IT-01 | **L-099, new (story calls 700 to 714).** More time with the men, and with Vess. The Commander, Elias, Tomas and Jiro flood the galley mending a tap, steal Elias's left boot at his own request, and crowd round a landing game that Jiro can't win: two of the three in a run, each with a second part later. Vess has a game for two that she played alone for six years. Twelve scenes in `src/scenes-139.js` and `src/scenes-140.js`. LENGTH_LINE |
 
 ## Open
 
