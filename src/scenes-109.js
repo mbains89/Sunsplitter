@@ -85,9 +85,9 @@ The box says that it can wait.`,
     }
   },
 
-  // PRE: winter_name or winter_door | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
+  // PRE: winter_name or winter_door | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/bridge_in_cloud.jpg (people-free)
   winter_cold: {
-    image: "images/observation_reckon_2.jpg",
+    image: "images/bridge_in_cloud.jpg",
     text: () => {
       const jiro = isAlive("jiro"), mira = isAlive("mira");
       let t = `On the twentieth day it snows.

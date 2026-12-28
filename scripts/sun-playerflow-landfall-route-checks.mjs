@@ -20,14 +20,14 @@ const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall
   "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
   landfall_window: "images/rogue_planet.jpg",
-  landfall_ground: "images/observation_reckon_2.jpg",
+  landfall_ground: "images/bridge_in_cloud.jpg",
   landfall_night: "images/observation_bridge_alt_3.jpg",
   landfall_night_hour: "images/art_r2_empty_berths.jpg",
   landfall_threshold: "images/abandoned_sealed.jpg",
   winter_first: "images/observation_bridge_alt_2.jpg",
   winter_name: "images/observation_reckon_3.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
-  winter_cold: "images/observation_reckon_2.jpg",
+  winter_cold: "images/bridge_in_cloud.jpg",
   winter_out: "images/ending_landfall_ice.jpg",
   winter_cradle: "images/vault.jpg"
 };
