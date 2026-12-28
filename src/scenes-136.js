@@ -98,6 +98,7 @@ registerScenes({
     onEnter: () => { if (!livesCast("coat_measure")) return "lives_back"; },
     get text() {
       const rack = state.flags.before === "coat" ? `It was cut for somebody else.` : `It was cut for a rack.`;
+      if (toldThird()) return THIRD_LATE.coat_measure(rack); // SUN-THIRD-RUN-05
       if (toldAgain()) return `You've gone to sleep at the console. When you wake up there's a piece of string lying across your shoulders, and Elias is on the end of it.
 
 "Don't move," he says. "I've lost count twice."
@@ -149,6 +150,7 @@ Elias is at the far end of the corridor, by the hatch.
 He looks at the bag, and not at you.
 
 "It's yours. It won't fit anybody else," says Elias. "I can't sew it for you, Commander."`;
+      if (toldThird()) return THIRD_LATE.coat_done(); // SUN-THIRD-RUN-05
       const others = CREW_ORDER.filter(who => who !== "elias" && isAlive(who)).length;
       return `There's a coat on the hook outside your berth. It's gray, and you know the gray. It was four blankets.
 
