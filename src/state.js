@@ -1079,7 +1079,7 @@ const CREW_MARK_WORDS = {
     [["people_first", "At the schematic you told her people come first."],
       ["drive_first", "At the schematic you told her the ship comes first."]],
     [["held_only", "You told her you cared, and that the chain of command came first that night."],
-      ["declined", "She offered the honest hour; you said not like this."]],
+      ["declined", "She asked for one honest hour, and you said no, quickly."]],
     [["pursuit_declined", "She asked a second time; you would not make the record public."]]
   ],
   tomas: [
@@ -1604,7 +1604,7 @@ function crewEpilogues() {
     else if (state.promises.mira === "broken") p += ` The ark was rebound to directives written by the dead; the ration boards recalculated under signatures eight years old.`;
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
-    else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
+    else if (hasMark("mira", "declined")) p += ` She asked for one honest hour, and you said no, quickly.`;
     p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;

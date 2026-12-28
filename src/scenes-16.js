@@ -225,7 +225,7 @@ function act3SpineDoors() {
   // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
   // SUN-ONE-EVENING-01: in a run that counts its evenings, it is one of the evening's doors instead.
   if (!eveningCounted() && eveningWalkIn()) {
-    opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
+    opts.push({ text: "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
   }
   if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
     opts.push({ text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });

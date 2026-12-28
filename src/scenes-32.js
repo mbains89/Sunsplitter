@@ -23,7 +23,7 @@ registerScenes({
     get text() {
       const open = [];
       for (const who of ["mira", "amara", "sela", "lena"]) {
-        if (pursuitTonight(who)) open.push(crew[who].name);
+        if (pursuitTonight(who)) open.push(who);
       }
       // SUN-ONE-STORY-01: the window explains itself once. A return only says who is left.
       const again = Object.values(state.pursuit).some(Boolean);
@@ -32,12 +32,12 @@ registerScenes({
         t += `Vess has the night watch. She has left your channel open, and you can hear her not saying anything on it.\n\n`;
       }
       if (open.length) {
-        t += again ? `${inWords(open)} may still come looking.\n\n` : `Someone you have already had sex with may still come looking: ${open.join(", ")}. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
+        t += again ? `${inWords(open)} may still come looking.\n\n` : `${whatRemainsJoinNames(open)} may still come looking for you. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
       } else {
         t += `Nobody is coming to look for you.\n\n`;
       }
       if (!eveningSpent() && hasOpenRomanceGates()) {
-        t += `You can still check who is willing to meet without an audience. It comes out of the same hour.\n\n`;
+        t += `There's time to knock on one more door. It comes out of the same hour.\n\n`;
       }
       const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
       if (debt.length && !again) {
@@ -48,16 +48,16 @@ registerScenes({
     get choices() {
       const opts = [];
       if (!eveningSpent() && hasOpenRomanceGates()) {
-        opts.push({ text: "Use the last private window on someone new.", next: "intimacy_window" });
+        opts.push({ text: "There's still time to knock on somebody else's door.", next: "intimacy_window" });
       }
       for (const who of ["mira", "amara", "sela", "lena"]) {
         if (pursuitTonight(who)) opts.push({ text: PURSUIT_LABELS[who], next: "pursuit_" + who, alive: who });
       }
       if (isAlive("mira") && !state.favors.mira && (state.trust.mira || 0) >= 45) {
-        opts.push({ text: "Ask Mira for one quiet favor — parts only she can free.", next: "favor_mira", alive: "mira" });
+        opts.push({ text: "Ask Mira for a quiet favor. She has parts that nobody else can get at.", next: "favor_mira", alive: "mira" });
       }
       // 0.23.3: close private hours into debt_notice so recovery spine (Tomas/Jiro + vault face) is reachable
-      opts.push({ text: "Close the private hours. Return to the fracture.", next: "debt_notice" });
+      opts.push({ text: "That's enough for one night. Go back to work.", next: "debt_notice" });
       return opts;
     }
   },
@@ -75,9 +75,9 @@ There's a pencil behind her ear. She has been standing on a steel deck in her ba
 
 "Don't rush," says Mira. "But I'm cold."`,
     choices: [
-      { text: "Authorize full disclosure. Stay. Let the record go public.", next: "pursuit_mira_sex", effects: { cohesion: -5, integrity: -1 }, lean: { future: 2 }, affinity: { mira: 12, tomas: -3, elias: -3 }, trust: { mira: 7 }, flag: { pursuit_mira_cost: "disclosed", mira_memory_public: true } },
-      { text: "Negotiate: disclose the vault talk, keep the intimate retention sealed.", next: "pursuit_mira_sex", effects: { cohesion: -2 }, lean: { future: 1 }, affinity: { mira: 8 }, trust: { mira: 3 }, flag: { pursuit_mira_cost: "partial" } },
-      { text: "Refuse the price. One crossing was enough.", next: "debt_notice", affinity: { mira: 2 }, trust: { mira: 1 }, mark: { mira: "pursuit_declined" },
+      { text: "Say yes to all of it. The whole file goes up on the board. Stay.", next: "pursuit_mira_sex", effects: { cohesion: -5, integrity: -1 }, lean: { future: 2 }, affinity: { mira: 12, tomas: -3, elias: -3 }, trust: { mira: 7 }, flag: { pursuit_mira_cost: "disclosed", mira_memory_public: true } },
+      { text: "Put the vault talk on the board, and keep the two of you off it. Stay.", next: "pursuit_mira_sex", effects: { cohesion: -2 }, lean: { future: 1 }, affinity: { mira: 8 }, trust: { mira: 3 }, flag: { pursuit_mira_cost: "partial" } },
+      { text: "Point at the box for no.", next: "debt_notice", affinity: { mira: 2 }, trust: { mira: 1 }, mark: { mira: "pursuit_declined" },
         reply: [{ who: "mira", text: `"Refused," says Mira. She puts a tick in the box. Then she gets into her suit, and does it up from the bottom, in order. "I priced it so that you could. I'd have thought less of a yes that you hadn't read."` }] }
     ],
     onEnter: () => { if (!isAlive("mira")) return "pursuit_window"; },
@@ -105,13 +105,13 @@ Then she lies flat out across the sheets, and grins at the ceiling. "End of entr
     },
     get choices() {
       const opts = [
-        { text: "Accept the accuracy. Leave with her before the corridor fills.", next: "debt_notice", affinity: { mira: 8 } },
+        { text: "Walk out of there with her, before anybody's up.", next: "debt_notice", affinity: { mira: 8 } },
         // Edit D: drop cohesion gate on afterglow choice 2
-        { text: "Ask her to keep the remaining details private even if the fact is not.", next: "debt_notice", effects: { cohesion: -2 }, affinity: { mira: 4 } }
+        { text: "\"They can know that we did. Can we keep how?\"", next: "debt_notice", effects: { cohesion: -2 }, affinity: { mira: 4 } }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("mira") && !state.flags.mira_rear_done) {
-        opts.push({ text: "Stay a breath longer. Watch her before either of you reaches for clothes.", next: "mira_rear" });
+        opts.push({ text: "Stay a bit longer, and look at her.", next: "mira_rear" });
       }
       return opts;
     },

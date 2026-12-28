@@ -27,7 +27,7 @@ const PRIVATE_HOURS_MAX_TEXT = 8000;
 const PRIVATE_HOURS = {
   romance_lena_1: ["lena", "The observation blister"],
   romance_lena_sex: ["lena", "Against the glass"],
-  lena_shower: ["lena", "The rinse station"],
+  lena_shower: ["lena", "The shower"],
   bond_lena: ["lena", "Medical, after hours"],
   pursuit_lena: ["lena", "Under the medical coat"],
   pursuit_lena_sex: ["lena", "The second time"],
@@ -38,7 +38,7 @@ const PRIVATE_HOURS = {
   lena_last_hour: ["lena", "The last hour"],
   bond_mira: ["mira", "The drive bay"],
   romance_mira_1: ["mira", "Against the console"],
-  mira_shower: ["mira", "The engineering rinse"],
+  mira_shower: ["mira", "Four minutes of hot water"],
   pursuit_mira: ["mira", "The unlocked hatch"],
   pursuit_mira_sex: ["mira", "Ozone"],
   mira_rear: ["mira", "The drive bay, later"],
