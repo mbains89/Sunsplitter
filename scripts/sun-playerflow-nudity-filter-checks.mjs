@@ -20,8 +20,8 @@ const MAX_STEPS = 400;
 // Muse looked at every file in images/ at this tree on 2026-11-23. A different tree means a
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
-const AUDITED_IMAGES_TREE = "616ce3b92b29b84139fd7e4661f361e14d56b7b5"; // + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, all looked at, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
-const AUDITED_IMAGE_COUNT = 292;
+const AUDITED_IMAGES_TREE = "d04be2357152691621f29e7c6abbedace9fc2ecf"; // + SUN-DATE-PICTURES-01, 4 pictures, all looked at, none with nudity (was 616ce3b9 after SUN-ART-REVIEW-01)
+const AUDITED_IMAGE_COUNT = 296;
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",

@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-ART-REVIEW-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-DATE-PICTURES-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -358,7 +358,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 863 | SUN-LAST-DAY-01 | **No new lock (story calls 600 to 602).** From the old documents in Manraj's Drive folder. Anybody aboard can be asked where they were on the last night on Earth, on the crew sheet, and they say more later in the run; the first slide says what that night looked like; Sela's one question in her private hour, answered yes, is remembered afterward. The cause of the cascade stays unsaid |
 | 864 | SUN-TIER-FOUR-01 | **L-089, new.** Tomas's reserved line, "People were tier four.", is said once, in The Living Ship ending, when he is aboard and alive. Picked by Manraj on a card |
 | 867 | SUN-VOICES-PLAYER-01 | **L-090, new (calls 604 to 608).** The player and the setting for spoken lines, which stay hidden and silent until there are recordings, so nothing changes for a player yet. A line is spoken only when all of its words are on the screen, up to three a screen |
-| this PR | SUN-ART-REVIEW-01 | **No new lock.** Manraj's answers on the art review page (2026-12-28): twenty-six swaps to better pictures out of the old Drive folder, and four pictures that were squeezed, cut again from their originals without the squeeze. Seventeen originals that were bigger than the copies in the game replace them, in thirty-one files. The old plates stay in `images/` where another scene or the gallery still shows them. No words, choices or numbers change |
+| 868 | SUN-ART-REVIEW-01 | **No new lock.** Manraj's answers on the art review page (2026-12-28): twenty-six swaps to better pictures out of the old Drive folder, and four pictures that were squeezed, cut again from their originals without the squeeze. Seventeen originals that were bigger than the copies in the game replace them, in thirty-one files. The old plates stay in `images/` where another scene or the gallery still shows them. No words, choices or numbers change |
+| this PR | SUN-DATE-PICTURES-01 | **No new lock.** Manraj's four new pictures for the hours out with Lena, Mira, Amara and Sela go in as they are (yes on 2026-12-28), in place of older portraits. Five sentences change to match what the pictures show (calls D11 to D14). Choices and numbers don't change |
 
 ## Open
 
