@@ -21,6 +21,7 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const MET = ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"];
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  hisStories = () => []; herStories = () => []; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.adrift || []).includes(w)) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none" });

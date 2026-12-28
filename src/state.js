@@ -32,6 +32,10 @@ const VERSION = "0.36";
 //   water_joint ("held" | "shut" | "trays") and vault_count ("asked" | "opened" | "column"), src/scenes-134.js, read by What Remains,
 //   SUN-TIME-PASSES-01, src/scenes-135.js: months (who the Commander spent the long middle with, or "watch"), and night_lena, night_tomas, night_elias, night_mira
 //   (what was done on the evening after that death; the values are in that file). Read by What Remains, and months by the four late alarms.
+//   SUN-HIS-OWN-STORY-01 (L-095), src/scenes-136.js: coat ("rain" | "supper" | "first" | "no") and coat_end ("worn" | "shop" | "owed" | "bag" | "self" | "theirs" | "tin"),
+//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"). Read by that file, the endings and What Remains.
+//   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
+//   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
 //   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.

@@ -169,7 +169,10 @@ function act3SpineShown(offers, taken = 0) {
   // that the same buttons don't stand here all the way through. Read from the count of visits, so a reload shows the same.
   const turn = act3SpineSpent();
   const rota = kind => { const list = offers.filter(c => SPINE_KINDS[c.next] === kind); return list.map((_, i) => list[(i + turn) % list.length]); };
-  const queue = [...offers.filter(c => !["bond", "evening"].includes(SPINE_KINDS[c.next])), ...rota("bond"), ...rota("evening")];
+  // SUN-HIS-OWN-STORY-01: his door came up in one run out of three, so in a run with his story it stands first until it's been opened.
+  const first = offers.filter(c => c.next === "bond_jiro" && hisStories().includes("jiro"));
+  room.bond += first.length; // the others still take turns behind it
+  const queue = [...offers.filter(c => !["bond", "evening"].includes(SPINE_KINDS[c.next])), ...first, ...rota("bond").filter(c => !first.includes(c)), ...rota("evening")];
   const shown = new Set(queue.filter(c => room[SPINE_KINDS[c.next]]-- > 0).slice(0, (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken));
   for (const c of queue) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken) shown.add(c);
   return offers.filter(c => shown.has(c));
