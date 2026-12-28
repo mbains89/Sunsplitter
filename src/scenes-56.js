@@ -120,9 +120,9 @@ registerScenes({
   },
 
   // PRE: landfall_window | WRITES: landfall_site | DEATH: none
-  // IMAGE: REUSE images/observation_reckon_2.jpg (people-free: empty bridge, cloud at the windows)
+  // IMAGE: REUSE images/bridge_in_cloud.jpg (people-free: empty bridge, cloud at the windows)
   landfall_ground: {
-    image: "images/observation_reckon_2.jpg",
+    image: "images/bridge_in_cloud.jpg",
     text: () => {
       const edge = state.flags.landfall_pass === "edge";
       let t = `There is weather. Nobody had expected weather. It lies under you in one gray deck, lit by nothing except your own running lamps, and below it is the ice.\n\n`;
