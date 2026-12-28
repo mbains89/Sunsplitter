@@ -140,7 +140,7 @@ function runtimeClosure(commit, tracked, root = ROOT) {
   }
   const paths = [...required].sort(canonicalPathCompare);
   for (const path of paths) {
-    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
+    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|voices\/[a-z0-9-]+\.mp3|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
       throw new Error(`runtime closure escaped the package allowlist: ${path}`);
     }
     if (!byPath.has(path)) throw new Error(`runtime closure path is missing from exact tree: ${path}`);

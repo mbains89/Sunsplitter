@@ -3,7 +3,8 @@
 // Eight ambient beds by location, three music cues, and the Sound setting: on, low or off.
 //
 // Every sound is made here, in the browser, with Web Audio. There are no audio files, no downloads and
-// nothing to license. docs/AUDIO.md lists the beds, the cues and the rules in plain words.
+// nothing to license, but for the spoken lines, which are recordings and belong to src/voices.js.
+// docs/AUDIO.md lists the beds, the cues and the rules in plain words.
 //
 // Presentation only. It reads state and the scene id after a screen has rendered, and never writes run
 // state, a save, an export or the backlog. It has its own random numbers, so it never moves Math.random.
@@ -483,6 +484,10 @@ const shipSound = (() => {
     const room = steelRoom(ctx, master);
     const bedBus = ctx.createGain();
     bedBus.connect(master);
+    // A spoken line (src/voices.js) goes straight out, past the limiter and the room: the mix makes way for it instead.
+    const voiceBus = ctx.createGain();
+    voiceBus.gain.value = 0;
+    voiceBus.connect(destination);
 
     // One playing part: a bed, the alarm or a cue. It owns its sources, its fade and its timed events.
     function part(level, bus, wetAmount) {
@@ -1629,7 +1634,7 @@ const shipSound = (() => {
     };
 
     // ---------- The mixer ----------
-    let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0;
+    let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0, voice = null;
     let shot = null, shotEnds = 0;
     const leaving = [];
 
@@ -1659,9 +1664,9 @@ const shipSound = (() => {
 
     function duck() {
       const now = ctx.currentTime;
-      const quiet = loss ? 0.35 : musicName ? 0.6 : 1;
-      bedBus.gain.setTargetAtTime(quiet, now, 1.2);
-      if (music) music.fadeTo(loss ? 0 : music.level, now, loss ? 0.8 : FADE);
+      const quiet = (loss ? 0.35 : musicName ? 0.6 : 1) * (voice ? 0.5 : 1);
+      bedBus.gain.setTargetAtTime(quiet, now, voice ? 0.25 : 1.2);
+      if (music) music.fadeTo(loss ? 0 : voice ? music.level * 0.35 : music.level, now, loss ? 0.8 : voice ? 0.25 : FADE);
     }
 
     const mixer = {
@@ -1672,8 +1677,12 @@ const shipSound = (() => {
       get worn() { return !!wear; },
       get touch() { return !!shot; },
       get loss() { return !!loss; },
+      get voice() { return !!voice; },
       get parts() { return (bed ? 1 : 0) + (music ? 1 : 0) + (bell ? 1 : 0) + (wear ? 1 : 0) + (loss ? 1 : 0) + (shot ? 1 : 0) + leaving.length; },
-      setLevel(gain, constant) { master.gain.setTargetAtTime(gain, ctx.currentTime, constant || 0.25); },
+      setLevel(gain, constant) {
+        master.gain.setTargetAtTime(gain, ctx.currentTime, constant || 0.25);
+        voiceBus.gain.setTargetAtTime(gain ? 0.5 + 0.4 * gain : 0, ctx.currentTime, constant || 0.25); // Low still has to be understood
+      },
       play(plan) {
         const now = ctx.currentTime;
         if (plan.bed !== bedName) {
@@ -1729,6 +1738,25 @@ const shipSound = (() => {
         if (!shot) return;
         leave(shot, 0.5);
         shot = null;
+      },
+      // One line at a time. The room and the music drop under it, and come back when it ends or is cut short.
+      speak(buffer) {
+        mixer.hush();
+        const source = ctx.createBufferSource(), out = ctx.createGain();
+        source.buffer = buffer;
+        source.connect(out);
+        out.connect(voiceBus);
+        const spoken = voice = { source, out };
+        source.onended = () => { out.disconnect(); if (voice === spoken) { voice = null; duck(); } };
+        source.start(ctx.currentTime + 0.15);
+        duck();
+      },
+      hush() {
+        if (!voice) return;
+        voice.out.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+        voice.source.stop(ctx.currentTime + 0.2);
+        voice = null;
+        duck();
       },
       // Leaving the run ends a loss cue early; the next screen has its own music.
       dropLoss() {
@@ -1887,6 +1915,7 @@ const shipSoundPlayer = (() => {
   function tick() {
     if (!mixer || ctx.state !== "running") return;
     listen();
+    shipVoices.tick(ctx, mixer, listening ? shownText : null);
     // The death is told before it is scored: wait for the scene's last paragraph (paced reveal).
     if (lossWaiting && !(typeof sceneReveal !== "undefined" && sceneReveal)) {
       lossWaiting = false;
@@ -1901,6 +1930,7 @@ const shipSoundPlayer = (() => {
     screenShown(id) {
       const answered = screen === "tone" && id !== "tone";
       screen = id;
+      if (id !== "game") shipVoices.leave(mixer);
       if (answered) wake(true); // still inside the tap that answered it, which is what a browser asks for
       if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
@@ -1912,11 +1942,13 @@ const shipSoundPlayer = (() => {
       read = 0;
       touches = [];
       if (mixer) mixer.dropTouch();
+      shipVoices.leave(mixer);
       follow();
     },
+    voicesChanged() { shipVoices.leave(mixer); },
     settingChanged() {
       if (wanted()) wake(true);
-      else { lossWaiting = listening = false; touches = []; rest(0.12); }
+      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); rest(0.12); }
     },
     visibilityChanged() {
       if (hidden()) rest(0.08);
@@ -1925,7 +1957,7 @@ const shipSoundPlayer = (() => {
     // For the browser checks.
     report() {
       return { context: ctx ? ctx.state : "none", bed: mixer ? mixer.bed : "", music: mixer ? mixer.music : "",
-        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), touches: touches.map(t => t.touch),
+        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), voice: !!(mixer && mixer.voice), touches: touches.map(t => t.touch),
         alarm: !!(mixer && mixer.alarm), loss: !!(mixer && mixer.loss), lossWaiting, parts: mixer ? mixer.parts : 0 };
     }
   };
