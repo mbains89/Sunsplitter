@@ -196,7 +196,7 @@ export function romanceOpenGateChecks(runtime) {
     resetRunState();
     state.recovered.tomas = true;
     state.flags.hydro = "full";
-    const privacyChoice = scenes.romance_amara_tomas.choices.find(choice => choice.text === "Leave them the privacy they have claimed.");
+    const privacyChoice = scenes.romance_amara_tomas.choices.find(choice => choice.text === "Leave them to it, and shut the hatch quietly.");
     const cohesionBeforePrivacy = state.cohesion;
     if (privacyChoice) makeChoice(privacyChoice);
     result.amaraTomasPrivacy = {

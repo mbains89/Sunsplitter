@@ -17,8 +17,9 @@
 // IMAGE: REUSE of people-free plates. Wanted: an alarm panel with its cover off and one green lamp.
 // ═════════════════════════════════════════════════════════════════
 
+// SUN-TIME-PASSES-01: not when the last alarm killed somebody, because that evening has had night_after.
 const LONG_CALM = 4; // evenings taken in all, before a calm counts as long
-function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !nearlyAlone() &&
+function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !state.flags[`night_${state.flags.call_now}`] && !nearlyAlone() &&
   (state.scene !== "lives_back" || eveningOffers().length > 2); }
 // SUN-GOOD-NEWS-01: a crew that's very close has good_news there instead (src/scenes-108.js).
 LATER_SCENES.lull = { due: id => quietBeforeCrisis(id) && !LATER_SCENES.good_news.due(id) };

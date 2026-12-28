@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const WALK = "Walk in on Amara and Tomas";
+  const WALK = "The light's on in the growing bay";
   const offered = id => {
     const sc = scenes[id];
     const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
@@ -32,8 +32,8 @@ const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       const sc = scenes.romance_amara_tomas;
       const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
       const pick = answer === "stop" ? list.find(c => c.text.startsWith("Ask them to stop"))
-        : answer === "privacy" ? list.find(c => c.text.startsWith("Leave them the privacy"))
-        : list.find(c => c.next !== "intimacy_window" && !c.text.startsWith("Leave them the privacy") && !c.text.startsWith("Ask them to stop"));
+        : answer === "privacy" ? list.find(c => c.text.startsWith("Leave them to it"))
+        : list.find(c => c.next !== "intimacy_window" && !c.text.startsWith("Leave them to it") && !c.text.startsWith("Ask them to stop"));
       if (!pick) { out.push({ answer, missing: true }); continue; }
       makeChoice(pick);
     }

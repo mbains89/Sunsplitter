@@ -30,6 +30,8 @@ const VERSION = "0.36";
 //   landfall_night ("walk" | "watch" | "all" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
 //   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"), winter_door ("ours" | "hers" | "theirs" | "turns" | "open") and winter_out ("names" | "stay" | "dark"), src/scenes-131.js; aboard_alarm ("laugh" | "keep" | "chair"), aboard_day ("table" | "swap" | "class") and aboard_birthday ("take" | "tell" | "share"), aboard_pass ("wave" | "name" | "dark"), aboard_told ("again" | "wrong" | "new"), src/scenes-132.js, child_coming ("hand" | "tell" | "rota"), src/scenes-133.js,
 //   water_joint ("held" | "shut" | "trays") and vault_count ("asked" | "opened" | "column"), src/scenes-134.js, read by What Remains,
+//   SUN-TIME-PASSES-01, src/scenes-135.js: months (who the Commander spent the long middle with, or "watch"), and night_lena, night_tomas, night_elias, night_mira
+//   (what was done on the evening after that death; the values are in that file). Read by What Remains, and months by the four late alarms.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
@@ -1077,7 +1079,7 @@ const CREW_MARK_WORDS = {
     [["people_first", "At the schematic you told her people come first."],
       ["drive_first", "At the schematic you told her the ship comes first."]],
     [["held_only", "You told her you cared, and that the chain of command came first that night."],
-      ["declined", "She offered the honest hour; you said not like this."]],
+      ["declined", "She asked for one honest hour, and you said no, quickly."]],
     [["pursuit_declined", "She asked a second time; you would not make the record public."]]
   ],
   tomas: [
@@ -1602,7 +1604,7 @@ function crewEpilogues() {
     else if (state.promises.mira === "broken") p += ` The ark was rebound to directives written by the dead; the ration boards recalculated under signatures eight years old.`;
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
-    else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
+    else if (hasMark("mira", "declined")) p += ` She asked for one honest hour, and you said no, quickly.`;
     p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;

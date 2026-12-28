@@ -156,7 +156,7 @@ registerScenes({
         { text: "Ask her whether the vault should outrank her own remaining time.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"I'd be a poor sort of doctor if I said no," says Lena. "And I'm not going to say yes. You'll have to be the one who says it. I'm sorry about that."` }], effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
-        opts.unshift({ text: "Keep hold of her hand. Stay longer than duty requires.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
+        opts.unshift({ text: "Keep hold of her hand, and stay.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
       }
       return opts;
     }
@@ -170,14 +170,14 @@ registerScenes({
   romance_lena_1: {
     get text() {
       if (!isAlive("lena")) return `The blister is empty. Whatever might have happened here has nowhere to land.`;
-      return `You take her hand.\n\nLena looks at your fingers as if they are a diagnosis. When she speaks it is clinical and raw at once.\n\n${ventShadow("lena")}"I am not asking for rescue. I am asking whether you will be here while I still am. If this is pity, stop. If this is something else, say so with your body or leave."\n\nThe observation blister is cold. The ship is quiet. The line between comfort and crossing is still intact — barely.`;
+      return `You don't let go of it.\n\nIt's a while before she says anything. She turns your hand over, and tilts it to the light. "You've got a splinter in there," says Lena. It's steel. She has it out before you've found the place.\n\n${ventShadow("lena")}"I'm not asking you to save me," she says. "I had that one out with myself, and I was quite firm. I'd like to spend tonight with somebody who isn't bleeding." She looks at your thumb. "Not much, anyway. And if it's pity, I've got plenty of my own, thank you. So if it's that, go. If it isn't, I've had my boots off for ten minutes, and you haven't noticed."\n\nIt's cold up here in the blister, and very quiet. The hatch is shut. One of you must have shut it.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       return [
-        { text: "Cross the line. Meet her without pity.", next: "romance_lena_sex", effects: { cohesion: 3 }, affinity: { lena: 10 }, trust: { lena: 8 } },
-        { text: "Hold her hand only. Stay present without sex.", next: "past_leak", effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `Her fingers are cold, and after a while they aren't. "Somebody'll be looking for you," says Lena. Neither of you does anything about it.` }] },
-        { text: "Step back. You will not take this from her fear.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
+        { text: "It isn't pity. Show her.", next: "romance_lena_sex", effects: { cohesion: 3 }, affinity: { lena: 10 }, trust: { lena: 8 } },
+        { text: "Hold her hand, and only that.", next: "past_leak", effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `Her fingers are cold, and after a while they aren't. "Somebody'll be looking for you," says Lena. Neither of you does anything about it.` }] },
+        { text: "Say that she's frightened, and that you'd better go.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
       ];
     },
     image: "images/romance_lena_1.jpg"

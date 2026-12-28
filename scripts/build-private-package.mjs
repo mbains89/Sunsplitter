@@ -343,13 +343,13 @@ function buildContentNotice({ commit, tree, root }) {
       path: "src/scenes-30.js",
       supports: ["explicit-sexual-content-nudity-and-sexualized-imagery", "command-hierarchy-consent-and-favoritism"],
       // The nights were rewritten on 2026-12-25. An older source is quoted as it was, a newer one as it is.
-      requiredStatements: ["the chain of command tonight", ["The sex is intense", "naked and slippery and nearly angry"],
+      requiredStatements: [["the chain of command tonight", "that you give her orders, so not tonight"], ["The sex is intense", "naked and slippery and nearly angry"],
         ["What follows is unhurried and explicit.", "gets astride you and takes you in"], ["The sex is quiet, intense, deliberate", "draws you into her with both her hands"]]
     },
     {
       path: "src/scenes-31.js",
       supports: ["explicit-sexual-content-nudity-and-sexualized-imagery"],
-      requiredStatements: ["What follows is explicit and unhurried."]
+      requiredStatements: [["What follows is explicit and unhurried.", "They get you onto them, all three of you naked"]]
     },
     {
       path: "src/scenes-32.js",

@@ -62,12 +62,12 @@ She comes with her head back against the stars and her mouth open, looking furio
       // Context-aware exit: early path → past_leak; mid path (after past already known) → pursuit_window
       const next = state.past_known ? "pursuit_window" : "past_leak";
       const opts = [
-        { text: "Tell her you will find a way to buy her more time.", next, effects: { cohesion: 3 }, affinity: { lena: 6 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
-        { text: "Say nothing. The body already said enough.", next, effects: { cohesion: 2 } }
+        { text: "\"I'll find you some more time.\"", next, effects: { cohesion: 3 }, affinity: { lena: 6 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
+        { text: "Don't say anything. Stay where you are.", next, effects: { cohesion: 2 } }
       ];
       // 0.22.1 optional one-shot shower linger (only if not yet done)
       if (isAlive("lena") && !state.flags.lena_shower_done) {
-        opts.push({ text: "Linger. Rinse together before the corridor takes you back.", next: "lena_shower" });
+        opts.push({ text: "Get under the shower with her before you go.", next: "lena_shower" });
       }
       return opts;
     },

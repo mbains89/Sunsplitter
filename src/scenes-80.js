@@ -27,6 +27,9 @@
 
 // A crew member's own moment: who it needs, and when it is due in front of scene `id`.
 const LIVES_BEATS = {
+  // SUN-TIME-PASSES-01, src/scenes-135.js: ahead of everything else.
+  night_after: { cast: [], due: id => nightDue(id) },
+  long_middle: { cast: [], due: id => monthsDue(id) },
   lamp_on: { cast: ["lena", "elias"], due: () => state.scene === "debt_notice" && !state.flags.lamp },
   packs_gone: { cast: ["lena", "elias"], back: "act3_vault_face", due: id => id === "act3_lethal_lena_clock" && state.flags.lamp === "apart" &&
     !state.flags.packs && !!(state.dying && state.dying.lena) && state.supplies >= 8 &&
@@ -220,7 +223,8 @@ function livesClosingLine(who) {
 }
 
 // What Remains: one sentence, on the one person it belongs to. Text only.
-function livesRemainsLine(who) {
+function livesRemainsLine(who) { return livesRemainsFirst(who) + monthsRemainsLine(who); } // SUN-TIME-PASSES-01, src/scenes-135.js
+function livesRemainsFirst(who) {
   const f = state.flags;
   if (who === "lena" && livesLove()) return ` She and Elias kept a lamp on. She never found the form for it.`;
   if (who === "elias" && f.packs) return ` He took eight sealed packs for her without an order, and signed for every one.`;
@@ -242,6 +246,7 @@ registerScenes({
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
+      if (LIVES_BEATS.packs_gone.due(next) && livesCast("packs_gone")) return livesHandoff(next); // SUN-TIME-PASSES-01: long_middle stood in front of the alarm that he takes the place of
       // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
       // see it, or the stop after this rescue, and any rescue still to come, are lost.
       const on = Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;

@@ -887,6 +887,14 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### Time passes, and the evening after, 2026-12-28 (L-094)
+
+Manraj asked, 2026-12-28 16:30 UTC, for a review of the whole storyline, plot and dialogue. Whole runs read in order showed two gaps before anything else: the ship hardly stopped when one of the four died, and the months that Lena's illness needs went by without a word.
+
+- **The long middle** (SUN-TIME-PASSES-01, `long_middle` in `src/scenes-135.js`), once a run, in front of Lena's alarm: ninety-one days in which nothing goes wrong. The Commander says who most of them were spent with, or that it was the night watch. That person remembers it at their own alarm, and What Remains does afterward.
+- **The evening after** (`night_after`, the same file), after Lena, Tomas, Elias or Mira dies at their alarm: that night, the rest find what they did for everybody and never mentioned. After Mira's death Elias's own evening stays his. A date can't come straight after a death anymore, and the quiet hour before the crisis gives way when the last alarm had one of these.
+- Nothing has a price beyond a few points of cohesion or hull, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in `src/scenes-80.js`.
+
 ### Ten pictures that were never shown, 2026-12-28 (L-093)
 
 Manraj asked, 2026-12-28 06:19 UTC: "can you see if any scenes for the unused art make sense. Only if the art is good". Ten were offered on a page, with the scene's words beside each. The answer was yes to all ten: "put them all in".
