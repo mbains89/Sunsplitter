@@ -203,9 +203,9 @@ The lock is a long way back. When you get there it's already open, and the light
   },
 
   // PRE: custody_hub, Vess living, Dawnbreak seen | WRITES: custody_answer, custody_roll; small affinity by choice | DEATH: none
-  // IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
+  // IMAGE: images/corridor_in_mist.jpg (people-free)
   custody_steam: {
-    image: "images/observation_reckon_3.jpg",
+    image: "images/corridor_in_mist.jpg",
     onEnter: () => { state.flags.custody_answer = "steam"; state.flags.custody_roll = true; },
     text: () => {
       let t = `You run the ship's water through the vault spine, two-thirds of all there is, and it comes out the other end as steam. There's one valve that opens on nothing. Vess has her hand on it.

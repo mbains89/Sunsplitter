@@ -25,7 +25,7 @@ const PLATES = {
   landfall_night_hour: "images/art_r2_empty_berths.jpg",
   landfall_threshold: "images/abandoned_sealed.jpg",
   winter_first: "images/observation_bridge_alt_2.jpg",
-  winter_name: "images/observation_reckon_3.jpg",
+  winter_name: "images/corridor_in_mist.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/bridge_in_cloud.jpg",
   winter_out: "images/ending_landfall_ice.jpg",

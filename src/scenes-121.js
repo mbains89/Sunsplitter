@@ -103,7 +103,7 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
   },
 
   room_cinema: {
-    image: "images/time_pass.jpg",
+    get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (isAlive("sela")) mark("sela", "spoken"); }, // as in arc_living_2
     text: () => {
       let t = `It's got forty seats, in rows, under gray covers. It's got a carpet. There's a screen with a crack across one corner of it, and at the back there's a little window for the light to come out of.
