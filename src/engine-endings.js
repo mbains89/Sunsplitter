@@ -130,7 +130,7 @@ function resolveEnding() {
 
   const title = endingAhead();
   const [art, body] = {
-    "The Yellow Circle": () => ["images/sela.jpg", buildYellowCircleText(vaultSac)],
+    "The Yellow Circle": () => ["images/ending_yellow_circle.jpg", buildYellowCircleText(vaultSac)],
     "Landfall": () => ["images/ending_landfall_ice.jpg", buildLandfallText(shape, planet, final)],
     "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
     "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
