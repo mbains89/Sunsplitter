@@ -184,6 +184,11 @@ Sela puts down an argument for nineteen hundred. Vess talks to you by radio from
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The last night on Earth** (asked on the crew sheet, `last` in `src/crew-word.js`; later in the run they say more): it got light at about two in the morning, there was no
+sound, and people took photographs. Nobody says what it was, and no two agree about the color. Lena was working down her queue, and number forty-one was a boy with a cut foot;
+her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
+millimeters. Tomas carried crates past the people at the fence, who came last on his loading sheet. Amara had her back to it, calling names, and then looked for the lights of Lagos. Jiro's star tracker lost
+three of its nine stars. Sela was looking at the box; a woman kept her place in the line. Vess heard it go quiet, and logged it as a fault in her own set.
 **The vote** (every run with four people or more, L-085, `src/scenes-130.js`): at supper, before the late crisis, they put up their hands against one order of the
 Commander's: the power at the vault, the keys, or orders that start when they're given. It's always carried. Lena, Tomas and Amara lean toward the living, Elias and Jiro toward
 the vault, and whoever trusts the Commander sits on their hands. If the Commander says no, there's a pencil count on the galley door that nobody signs. Nobody wants the chair.

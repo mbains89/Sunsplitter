@@ -98,17 +98,17 @@ test("initial focus and forward/reverse Tab stay inside the character sheet", as
   }
 });
 
-test("the three questions are asked by keyboard, inside the sheet, and change nothing", async () => { // SUN-A-WORD-WITH-01
+test("the four questions are asked by keyboard, inside the sheet, and change nothing", async () => { // SUN-A-WORD-WITH-01
   assert.equal(await page.locator("#crew-sheet-ask").isVisible(), false, "nobody is asked before the first order");
   await page.evaluate(() => { closeCrewSheet(); state.flags.priority = "repairs"; openCrewSheet("elias"); });
   const before = await snapshot(), seen = [];
-  for (const back of ["Tab", "Tab", "Tab"]) {
+  for (const back of ["Tab", "Tab", "Tab", "Tab"]) {
     await page.keyboard.press(back);
     await page.keyboard.press("Enter");
     seen.push(await page.locator("#crew-sheet-answer").textContent());
     assert.equal(await page.locator('#crew-sheet-questions [aria-pressed="true"]').count(), 1);
   }
-  assert.equal(new Set(seen.filter(Boolean)).size, 3, "three questions have three answers");
+  assert.equal(new Set(seen.filter(Boolean)).size, 4, "four questions have four answers");
   await page.keyboard.press("1");
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.id), "crew-sheet-close", "Tab comes round to Back to crew");

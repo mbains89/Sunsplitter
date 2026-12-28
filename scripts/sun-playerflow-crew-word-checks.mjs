@@ -1,4 +1,4 @@
-// SUN-A-WORD-WITH-01 — three questions for anybody aboard, on the crew sheet (src/crew-word.js). Drives the real scripts
+// SUN-A-WORD-WITH-01 — the questions for anybody aboard, on the crew sheet (src/crew-word.js). Drives the real scripts
 // through simulate.loadGame. Checks that:
 //   1. nobody answers before the first order, when they're dead, or when they haven't come aboard, or have only just come;
 //   2. whoever is there always has an answer, every written answer can be got, and each question has at least three;

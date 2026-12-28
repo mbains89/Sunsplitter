@@ -60,9 +60,9 @@ function renderCinematicFrame(resetScroll = false) {
 // SUN-OPENING-01: one line for each picture (INTRO_SLIDE_ART). Slide 1 uses the people-free bunks, because the reader has
 // met no one yet. Only what the first scenes already state (the damaged docking ring, the dark drive, no
 // destination, Rourke on the table). How the Commander came aboard and what the cascade was are left
-// alone, and no cross-run line goes here (L-054: title, tone and wake only).
+// alone (SUN-LAST-DAY-01 says only what it looked like from the pad, and when), and no cross-run line goes here (L-054: title, tone and wake only).
 const INTRO_SLIDE_TEXT = [
-  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
+  "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut. Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch.",
   "The docking ring is torn open. The drive is dark. No one has set a course, because no one has said where there is left to go.",
   "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table, and you open your eyes."
 ];

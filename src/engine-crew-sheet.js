@@ -83,7 +83,7 @@ function openCrewSheet(key) {
   const close = document.getElementById("crew-sheet-close");
   if (close && typeof close.focus === "function") close.focus();
 }
-// SUN-A-WORD-WITH-01: the three questions (src/crew-word.js), for somebody who is there to be asked. The answer stands under them
+// SUN-A-WORD-WITH-01: the questions (src/crew-word.js), for somebody who is there to be asked. The answer stands under them
 // until another is asked for or the sheet is closed. Presentation only: nothing is written to the run.
 function paintCrewWords(key) {
   const ask = document.getElementById("crew-sheet-ask"), list = document.getElementById("crew-sheet-questions"), answer = document.getElementById("crew-sheet-answer");
