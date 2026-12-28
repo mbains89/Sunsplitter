@@ -34,8 +34,9 @@ const ORDER_OUT = {
     image: "images/drive_key.jpg",
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
-      let t = `The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once. There's enough for one burn.\n\n`;
-      t += !alone ? `Everything that was loose has been tied down. People have found a wall to sit against, with their backs to the stern. For eleven minutes it's going to be a floor.`
+      const third = toldThird(); // SUN-THIRD-RUN-05
+      let t = third ? THIRD_LATE.order_hold(alone, name) : `The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once. There's enough for one burn.\n\n`;
+      if (!third) t += !alone ? `Everything that was loose has been tied down. People have found a wall to sit against, with their backs to the stern. For eleven minutes it's going to be a floor.`
         : `Everything that was loose has been tied down. ${name ? `You and ${name} have` : `You've`} picked a wall to sit against, with your ${name ? "backs" : "back"} to the stern. For eleven minutes it's going to be a floor.`;
       if (["names", "lamps"].includes(state.flags.farewell)) t += `\n\nThe dead are still outside, keeping up. They won't be, after this.`;
       const said = lastVoices({
@@ -131,7 +132,7 @@ There's a key behind the pilot's seat, about as long as your finger. It's the on
     image: "images/rogue_planet.jpg",
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
-      let t = `The planet goes by on a Thursday.
+      let t = toldThird() ? `${THIRD_LATE.order_endure()}\n\n` : `The planet goes by on a Thursday.
 
 First there's a thin gray edge in the window. Then there's a piece of the sky with no stars in it. It takes about forty minutes to go past. If you'd lit the drive, you'd be on your way down to it by now.\n\n`;
       t += !alone ? (orderApart() ? `Nobody was told to come and look. They're all here, and nobody's standing very near to anybody.` : `Nobody was told to come and look. They're all here.`)

@@ -380,7 +380,7 @@ Nobody says anything.
   refuse_ring: {
     image: "images/mira_arms_folded.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
-    text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
+    text: () => toldThird() ? THIRD_LATE.refuse_ring() : `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
 
 "He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
 

@@ -85,7 +85,8 @@ registerScenes({
     onEnter: () => lastIsNot("last_warm"),
     text: () => {
       const f = state.flags, emb = numberWord(state.embryos), who = ["jiro", "elias", "mira"].find(isAlive);
-      let t = `It has been warm for a while, but tonight is the first time that anybody has trusted it. There are ${numberWord(visibleLivingCrewCount())} coats on the hooks outside the galley, and nobody is watching theirs.`;
+      const third = toldThird(); // SUN-THIRD-RUN-05
+      let t = third ? THIRD_LATE.last_warm(numberWord(visibleLivingCrewCount())) : `It has been warm for a while, but tonight is the first time that anybody has trusted it. There are ${numberWord(visibleLivingCrewCount())} coats on the hooks outside the galley, and nobody is watching theirs.`;
       if (f.crisis === "vent") t += ` There's a run of hooks at the end with nothing on them. People would sooner put a coat on the floor.`;
       t += `\n\n${{
         endure: `The order's up on the board. It says TOMORROW. Somebody has written AGAIN underneath, and somebody else has put a time for breakfast.`,
@@ -94,12 +95,13 @@ registerScenes({
         transmission: `The lamp over the radio is out. You've sent what there was to send. Nobody has mentioned it, and somebody has hung a wet sock on the aerial lead.`
       }[f.final] || `Nobody has asked you today where you're going.`}`;
       t += `\n\nThere's one light on in the long passage, and it's outside the vault. It's behind glass, and it's a number. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
-      t += {
+      t += third && who ? `\n\n${THIRD_LATE.last_warm_who(emb)[who]}` : {
         jiro: `\n\n"${emb.charAt(0).toUpperCase() + emb.slice(1)} percent," says Jiro. "It was ${emb} yesterday. The light behind it takes four watts, and three people have asked me for four watts." He doesn't tell you which three. "I said that I'd put it to you. I've put it."`,
         elias: `\n\n"The light on that takes four watts," says Elias. "It's been on the essential list since the yard. The galley wants it." He waits. "I was told to ask you, Commander. I wasn't told to like it."`,
         mira: `\n\n"The light on that takes four watts," says Mira. "The galley wants it for a second lamp. I told them that it isn't an engineering question. They said that was why they'd sent me."`
       }[who] || "";
-      t += `\n\nBehind you, in the galley, somebody gets to the end of a story, and they all go off at once.${who ? ` ${crewFirstName(who)} looks round at the noise, and then back at the number.` : ""} It's about a dozen steps from here to there.`;
+      const look = who ? ` ${crewFirstName(who)} looks round at the noise, and then back at the number.` : "";
+      t += third ? `\n\n${THIRD_LATE.last_warm_end(look)}` : `\n\nBehind you, in the galley, somebody gets to the end of a story, and they all go off at once.${look} It's about a dozen steps from here to there.`;
       return t;
     },
     choices: [

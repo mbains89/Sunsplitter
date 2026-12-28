@@ -184,7 +184,7 @@ There's one green light on the panel. It's about as bright as a match, a long wa
   draft: () => {
     const who = orderApart() ? "" : shipPick(["elias", "mira", "tomas", "sela", "lena", "amara", "jiro", "vess"]);
     const say = lines => who && lines[who] ? `\n\n${lines[who]}` : "";
-    return {
+    return (toldThird() ? THIRD_LATE.ship_draft[state.flags.leave_to]() : { // SUN-THIRD-RUN-05
       all: `You wake up at four in the morning, because it's quiet. There's a noise that you've stopped hearing, a sort of whistle behind the pump room, and it isn't there.
 
 You go and look. There's a door shut that's always been open. It's cold when you put your hand on it.
@@ -214,7 +214,7 @@ There they are, all six, one under the other, from four in the morning.
 NOBODY ANSWERED, it says. I DIDN'T TAKE IT AS A YES.
 
 You look at the pipes. It takes you a moment to understand that it's proud of itself. You tell it yes, and it shuts the door.`
-    }[state.flags.leave_to] + say({
+    }[state.flags.leave_to]) + say({
       elias: `Elias has come out in his socks. He reads all of it. "That's how you shut a door," he says, and he goes back to bed.`,
       mira: `Mira has come out with a wrench in her hand. She reads all of it. "It's a crack in the outer skin," she says. "I'll do it after breakfast. It asked properly."`,
       tomas: `Tomas has come out in a blanket. He reads all of it, with his lips moving. "Well," he says to the panel, "good lad."`,

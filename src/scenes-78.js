@@ -85,7 +85,7 @@ registerScenes({
     image: "images/form_on_airlock.jpg",
     text: () => {
       const gone = ["tomas", "jiro", "vess"].filter(leftBehind);
-      let t = `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
+      let t = toldThird() ? `${THIRD_LATE.left_sign()}\n\n` : `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
 
 At the top it says: IF I AM OUTSIDE, YOU WILL COME BACK FOR ME. Under that there's a line for every person aboard, with a box for YES and a box for NO. At the bottom there's a space for a signature. A pen is hanging next to it on a piece of string.
 
