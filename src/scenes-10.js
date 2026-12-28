@@ -50,7 +50,7 @@ ${{
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.elias === "made" &&
             (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && state.flags.prom_elias_alluded))) {
-          t += `\n\n"Deck Four pushed back another fragment last night. When it finishes, I hold you to the order of operations."`;
+          t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
         }
       }
       if (isAlive("lena")) t += `\n\n"If he's alive, he's been living on sprouted seed and his own washing-up water," Lena says. "He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}"`;
@@ -62,7 +62,7 @@ ${{
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.amara === "made" &&
             (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
-          t += `\n\n"The beds are holding. So is your line in my book. I reread it when the air runs thin."`;
+          t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
         }
       }
       // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.

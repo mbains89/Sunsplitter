@@ -114,7 +114,7 @@ registerScenes({
           ? ` Tomas reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. He takes his time over it.`
           : ` Somebody reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. Then the crew list goes back in its drawer.`;
       }
-      return `You leave it to them to say how ${dead ? "it's all" : "the near thing is"} going to be remembered.\n\nThey don't hold a ceremony. Nobody wants one. They'd only like it not to be a thing that people stop talking about when you come in.${dead}\n\nSela's yellow circle stays where it is. Nobody has asked for it to be taken down.`;
+      return `You leave it to them to say how ${dead ? "it's all" : "the near thing is"} going to be remembered.\n\nThey don't hold a ceremony. Nobody wants one. They'd only like it not to be a thing that people stop talking about when you come in.${dead}\n\n${isAlive("sela") ? `The yellow circle over the vault hatch` : `Sela's last yellow circle`} stays where it is. Nobody has asked for it to be taken down.`;
     },
     choices: [
       { text: "Let the memory stand.", get flag() { return nearlyAlone() ? {} : { said_room: "open" }; }, next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },

@@ -199,7 +199,7 @@ The speakers click. It asks again.`;
   tug_trunks: {
     image: "images/debris_field_2.jpg",
     text: () => {
-      let t = `Something has been following the ship for nine days. It has a lamp on the front, and it is about the size of a door.`;
+      let t = `Something has been catching up with the ship all week. It has a lamp on the front, and it is about the size of a door.`;
       if (isAlive("elias")) t += ` Elias has been following it back, through a gunsight, in shifts.`;
       t += `
 
