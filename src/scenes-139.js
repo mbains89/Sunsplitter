@@ -11,7 +11,7 @@
 //   Two of the three in a run (bandStories), a different one sitting out in each of three runs. The first comes out of the ninety-one days,
 //   if everybody who is coming is aboard by then, and otherwise at the vault at night. The second comes in the corridor. Each takes one of the
 //   corridor's hours, once two of the late alarms have been (bandTaken, read by arcHours).
-//   tap_part, rob_back, rob_left, lander_down    three corridor hours later at the earliest, or after the late crisis (bandBack).
+//   tap_part, rob_back, rob_left, lander_down    two corridor hours later at the earliest, or after the late crisis (bandBack).
 //   While they're about, the corridor doesn't offer the laughter that you only listen to from round a corner (warmth_laughter).
 //   To take one out: take its lines out of LIVES_BEATS below.
 // PRECONDITIONS: two of the three men aboard, living, and on terms with the Commander (hisShut). tap: Mira living. rob: Elias. lander: Jiro.
@@ -48,7 +48,9 @@ function bandDue(story, id) {
 }
 // The corridor, but never in the place of an alarm that's about to break into it (corridorCallDue, src/state.js).
 function bandCorridor(id) { return hisCorridor(id) && !(id === "act3_spine_next" && corridorCallDue()); }
-function bandBack(id) { return hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.band_at || 0) + 3); }
+function bandBack(id) { return hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.band_at || 0) + 2); }
+// Whoever they stood in front of in the corridor, or after the crisis, still gets a look in (lives_back reads this, scenes-80.js).
+function bandMore() { const next = state.flags.lives_next; if (hisCorridor(next) || hisLate(next)) state.flags.lives_more = true; }
 function bandStart(story) {
   if (!bandCan(story)) return "lives_back";
   state.flags.band_at = act3SpineSpent();
@@ -61,7 +63,13 @@ function bandLost(story) { return bandBy(story).filter(who => !isAlive(who)); }
 function bandHere(story) { const men = bandMen(); return bandBy(story).filter(who => men.includes(who)); }
 const bandNames = list => inWords(list.map(who => crew[who].first));
 
-Object.assign(LIVES_BEATS, {
+// These stand in line ahead of the stories in scenes-136.js and scenes-138.js: the first beat in LIVES_BEATS that is due is the one that comes.
+function livesAhead(beats) {
+  const keys = Object.keys(LIVES_BEATS), after = keys.slice(keys.indexOf("coat_measure")).map(key => [key, LIVES_BEATS[key]]);
+  for (const [key] of after) delete LIVES_BEATS[key];
+  Object.assign(LIVES_BEATS, beats, Object.fromEntries(after));
+}
+livesAhead({
   tap: { cast: ["mira"], due: id => bandDue("tap", id) },
   rob: { cast: ["elias"], due: id => bandDue("rob", id) },
   lander: { cast: ["jiro"], due: id => bandDue("lander", id) },
@@ -192,7 +200,7 @@ It's on the deck between your feet. It's made of brass, and it's about as big as
   // PRE: LIVES_BEATS.tap_part | WRITES: tap_end by choice | DEATH: none | IMAGE: people-free galley or corridor
   tap_part: {
     get image() { return bandLost("tap").length ? "images/corridor_variant_2.jpg" : "images/days_go_by.jpg"; },
-    onEnter: () => { if (!state.flags.tap || state.flags.tap_end) return "lives_back"; },
+    onEnter: () => { if (!state.flags.tap || state.flags.tap_end) return "lives_back"; bandMore(); },
     get text() {
       const lost = bandLost("tap"), men = bandHere("tap"), mira = isAlive("mira");
       if (lost.length) {
@@ -386,7 +394,7 @@ He's waiting for you round the corner.`;
   // PRE: LIVES_BEATS.rob_back | WRITES: rob_end by choice | DEATH: none | IMAGE: REUSE images/berth_door_ajar.jpg (people-free)
   rob_back: {
     image: "images/berth_door_ajar.jpg",
-    onEnter: () => { if (!livesCast("rob_back") || !state.flags.rob) return "lives_back"; },
+    onEnter: () => { if (!livesCast("rob_back") || !state.flags.rob) return "lives_back"; bandMore(); },
     get text() {
       const mates = bandMen().filter(who => who !== "elias"), jiro = mates.includes("jiro"), tomas = mates.includes("tomas");
       const help = `${tomas ? `Tomas is holding your lamp up, like something in a stable at Christmas. ` : ``}${jiro ? `Jiro has a stopwatch. "Nineteen minutes," says Jiro. "You turned over twice. We waited."` : ``}`.trim();
@@ -531,7 +539,7 @@ He crashes it nine times running. You've never seen anybody so happy.`;
   // PRE: LIVES_BEATS.lander_down | WRITES: lander_end by choice | DEATH: none | IMAGE: REUSE images/observation_nightshift_leave.jpg
   lander_down: {
     image: "images/observation_nightshift_leave.jpg",
-    onEnter: () => { if (!livesCast("lander_down") || !state.flags.lander) return "lives_back"; },
+    onEnter: () => { if (!livesCast("lander_down") || !state.flags.lander) return "lives_back"; bandMore(); },
     get text() {
       const by = bandBy("lander"), t = by.includes("tomas"), e = by.includes("elias"), men = bandMen(), here = [];
       if (t && men.includes("tomas")) here.push(`Tomas comes along in his blanket. He looks at the screen. Then he takes Jiro's head in both hands and kisses him on the top of it, hard, as if he was stamping something.`);

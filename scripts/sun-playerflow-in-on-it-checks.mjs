@@ -5,7 +5,8 @@
 //   3. the later part knows what happened in the first, and has its own version when one of them has died;
 //   4. nobody who is dead or isn't there speaks or is spoken of as living, and no picture shows him;
 //   5. each story leaves a line for the ending and one for What Remains;
-//   6. a first half takes one of the corridor's hours, but only once two of the late alarms have been, and the laughter behind a door gives way to it.
+//   6. a second half lets the story it stood in front of have its turn, one after the other;
+//   7. a first half takes one of the corridor's hours, but only once two of the late alarms have been, and the laughter behind a door gives way to it.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -22,7 +23,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     for (const w of dead) kill(w, "test"); Object.assign(state.promises, promises); for (const w of romance) state.romance[w] = true; state.dying = { lena: !dead.includes("lena") };
     Object.assign(state, { integrity: 50, supplies: 40, cohesion: 50, embryos: 60, scene: "crew_walk" });
-    Object.assign(state.flags, { act1_left: "none", calls_left: "none", round: "1", telling, months: "watch", vault_sacrifice: "split", hour: "lena", water_joint: "held", vault_count: "asked", list_held: "asked", list_told: "all", list_chart: "read", frame: "mine", spine_late: late, both: "both", farewell: "names", order_by: "wait", close_did: "x", quarrel: "x", star: "told" }, flags);
+    Object.assign(state.flags, { act1_left: "none", calls_left: "none", round: "1", telling, months: "watch", vault_sacrifice: "split", hour: "lena", water_joint: "held", vault_count: "asked", list_held: "asked", list_told: "all", list_chart: "read", frame: "mine", spine_late: late, both: "both", farewell: "names", order_by: "wait", close_did: "x", quarrel: "x", star: "told", blue: "blue", blue_end: "move" }, flags);
     if (late) { state.crisisPath = "breath"; state.flags.breath_answer = "racks"; }
     ["warmth_meal", "warmth_music", "warmth_laughter"].slice(0, doors).forEach(key => { state.flags[key] = true; }); };
   const show = id => { clear(); showScene(id); return state.scene; };
@@ -32,13 +33,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   r.stories = stories(); r.without = Object.fromEntries(["mira", "elias", "tomas", "jiro"].map(who => [who, stories({ dead: [who] })]));
   r.pair = stories({ dead: ["elias", "tomas"] }); r.broken = stories({ promises: { elias: "broken" } }); r.begun = stories({ dead: ["elias"], flags: { rob: "feet" } });
-  const LENA = "act3_lethal_lena_clock", DOOR = "act3_spine_next", LATE = "spine_late";
+  const NEW = { blue: undefined, blue_end: undefined }, LENA = "act3_lethal_lena_clock", DOOR = "act3_spine_next", LATE = "spine_late";
   r.places = {
     months: due("tap", LENA), noMonths: due("tap", LENA, { flags: { months: undefined } }), other: due("rob", LENA), secondRound: due("lander", LENA, { flags: { round: "2" } }),
     vault: due("tap", "act3_vault_face"), alarm: due("tap", "act3_lethal_elias_order"), done: due("tap", LENA, { flags: { tap: "door", tap_by: "elias-tomas-jiro" } }),
     second: [1, 2].map(doors => due("rob", DOOR, { doors, flags: { tap: "door", tap_by: "elias-tomas-jiro", band_at: 1 } })), secondEarly: due("rob", DOOR, { doors: 2 }),
-    back: [2, 3].map(doors => due("tap_part", DOOR, { doors, flags: { tap: "door", tap_by: "elias-tomas-jiro", band_at: 0 } })), never: ["tap_part", "rob_back", "rob_left", "lander_down", "blue_log"].map(id => due(id, LATE, { late: true })),
-    blue: [1, 2].map(doors => due("blue", DOOR, { doors })), blueLove: due("blue", DOOR, { doors: 2, romance: ["vess"] }), blueAlarm: due("blue", "act3_lethal_elias_order", { doors: 2 }) };
+    back: [1, 2].map(doors => due("tap_part", DOOR, { doors, flags: { tap: "door", tap_by: "elias-tomas-jiro", band_at: 0 } })), never: ["tap_part", "rob_back", "rob_left", "lander_down", "blue_log"].map(id => due(id, LATE, { late: true })),
+    blue: [1, 2].map(doors => due("blue", DOOR, { doors, flags: NEW })), blueLove: due("blue", DOOR, { doors: 2, romance: ["vess"], flags: NEW }), blueAlarm: due("blue", "act3_lethal_elias_order", { doors: 2, flags: NEW }) };
   start(); delete state.recovered.jiro; state.recovered.jiro = false; r.places.waits = LIVES_BEATS.tap.due(LENA);
 
   // Out of the long middle and straight into it, and on to Lena's alarm.
@@ -84,15 +85,19 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const dead of [["elias"], CREW.filter(w => w !== "lena")]) walk("rob_left " + rob + " after " + dead, "rob_left", LATE, { late: true, dead, flags: { rob, rob_say: "won" } });
   }
   for (const dead of [[], ["elias"], ["tomas"], ["elias", "tomas"], ["vess"], CREW.filter(w => w !== "jiro")]) walk("lander_down after " + dead, "lander_down", LATE, { late: true, dead, flags: { lander: "go", lander_how: "bet", lander_by: ALL } });
-  for (const telling of ["a", "b"]) walk("blue " + telling, "blue", DOOR, { telling, doors: 2, flags: { ...tap, tap_end: "on", rob: "glue", rob_end: "bed" } });
-  for (const blue of ["blue", "new", "like"]) for (const blue_late of [undefined, true]) walk("blue_log " + blue + (blue_late || ""), "blue_log", "aftermath_seal", { late: true, flags: { blue, blue_late } });
+  for (const telling of ["a", "b"]) walk("blue " + telling, "blue", DOOR, { telling, doors: 2, flags: { ...tap, tap_end: "on", rob: "glue", rob_end: "bed", ...NEW } });
+  for (const blue of ["blue", "new", "like"]) for (const blue_late of [undefined, true]) walk("blue_log " + blue + (blue_late || ""), "blue_log", "aftermath_seal", { late: true, flags: { blue, blue_late, blue_end: undefined } });
   for (const id of ["tap", "tap_flood", "tap_part", "rob_night", "rob_left", "lander", "lander_crowd", "lander_down", "blue", "blue_log"]) for (const lost of CREW) {
     if (/^lander/.test(id) && lost !== "jiro" || /^blue/.test(id) && lost !== "vess") continue;
     start({ dead: [lost], late: true, flags: { ...tap, rob: "glue", lander: "go", lander_by: ALL } }); const src = resolveSceneImage(id, scenes[id]), shows = (PLATE_FACES[src] || (/elias/.test(src) ? ["elias"] : []));
     if (shows.includes(lost)) r.errors.push(id + " shows " + lost + " dead: " + src); }
 
   start({ flags: { calls_left: "elias-mira" } }); state.flags.tap = "x"; const hours = [arcHours()]; start(); for (const key of ["tap", "rob"]) { state.flags[key] = "x"; hours.push(arcHours()); } r.hours = hours;
-  start(); r.silent = bandEndingLine("Landfall") + blueEndingLine() + CREW.map(bandRemains).join("") + CREW.map(blueRemains).join("");
+  // A second half in the corridor lets whoever it stood in front of have a turn, and then goes on.
+  start({ doors: 2, flags: { ...tap, rob: "glue", rob_end: "bed", ...NEW } }); show(DOOR); r.chain = [state.scene];
+  for (let i = 0; i < 2; i++) { clear(); makeChoice(value(scenes[state.scene].choices)[0]); r.chain.push(state.scene); } r.chain.push(state.flags.lives_more === undefined);
+
+  start({ flags: NEW }); r.silent = bandEndingLine("Landfall") + blueEndingLine() + CREW.map(bandRemains).join("") + CREW.map(blueRemains).join("");
   return r;
 })())`));
 
@@ -120,5 +125,6 @@ for (const [key, values] of Object.entries(WANT)) for (const one of values.split
 const text = name => out.rows.find(row => row.name.startsWith(name)).all;
 assert.match(text("tap_part after /"), /I wrote DO NOT TOUCH on it/); assert.match(text("tap_part after mira/"), /NOT FROM ANYTHING/); assert.match(text("tap_part after tomas/"), /MAY NOT COME UP/);
 assert.match(text("rob_left glue"), /still won't come up/); assert.match(text("lander_down after elias/"), /STILL UP/); assert.match(text("lander_down after tomas/"), /ONE LANDING/);
+assert.deepEqual(out.chain, ["tap_part", "blue", "act3_spine_next", true]);
 assert.deepEqual(out.hours, [0, 1, 2], "none while the late alarms are still to come"); assert.equal(out.silent, "", "a run without them says nothing");
 console.log(`in on it: OK (${out.rows.length} rows, ${answers.size} answers, two of the three in every run)`);

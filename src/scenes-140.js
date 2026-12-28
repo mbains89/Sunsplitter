@@ -17,7 +17,7 @@
 // ═════════════════════════════════════════════════════════════════
 
 function blueShut() { return herShut("vess"); }
-Object.assign(LIVES_BEATS, {
+livesAhead({ // scenes-139.js
   blue: { cast: ["vess"], due: id => (bandCorridor(id) ? act3SpineSpent() >= 2 : id === "spine_late" && hisLate(id)) && hisClear(id) && !state.flags.blue && !blueShut() && !hisJust("vess") && state.scene !== "words" },
   blue_log: { cast: ["vess"], due: id => hisLate(id) && !!state.flags.blue && !state.flags.blue_end && !hisJust("vess") && !["blue", "lives_back", "words_right"].includes(state.scene) && !(id === "spine_late" && state.flags.blue_late) }
 });
@@ -37,7 +37,7 @@ registerScenes({
   // PRE: LIVES_BEATS.blue | WRITES: blue by choice | DEATH: none | IMAGE: REUSE images/vess_signal_3.jpg
   blue: {
     image: "images/vess_signal_3.jpg",
-    onEnter: () => { if (!livesCast("blue")) return "lives_back"; if (state.crisisPath != null) state.flags.blue_late = true; },
+    onEnter: () => { if (!livesCast("blue")) return "lives_back"; bandMore(); if (state.crisisPath != null) state.flags.blue_late = true; },
     get text() {
       const open = toldAgain() ? `Vess is sitting on the deck of the relay bay with the lid of a crate on her knees. She doesn't see you.
 
@@ -76,7 +76,7 @@ You sit down on the other side of the lid. She thinks about whether to tell you 
   // PRE: LIVES_BEATS.blue_log | WRITES: blue_end by choice | DEATH: none | IMAGE: REUSE images/vess_transmission.jpg
   blue_log: {
     image: "images/vess_transmission.jpg",
-    onEnter: () => { if (!livesCast("blue_log") || !state.flags.blue) return "lives_back"; },
+    onEnter: () => { if (!livesCast("blue_log") || !state.flags.blue) return "lives_back"; bandMore(); },
     get text() {
       return `${state.flags.blue_late ? `You've had a game every night since.` : `It has got to be a habit. An hour after the late watch, you're on the deck of the relay bay with the crate lid between you.`} She has beaten you every time but three, and she has written them all down.
 
