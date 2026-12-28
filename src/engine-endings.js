@@ -483,7 +483,7 @@ function childComing() {
     (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
 }
 function childEndingLine(title) {
-  return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
+  return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? childLine() : "";
 }
 
 // SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
@@ -528,7 +528,7 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   // PHRASE: SUN-TIER-FOUR-01 (L-089), the one place where Tomas says it. The people are on the back of his loading sheet (crew-word.js).
   if (isAlive("tomas")) text += `Tomas has pinned up his loading sheet from the launch, by the galley door, with the back of it showing. The front was all embryos and seeds and records. "People were tier four." He says it to anybody who asks. Then he goes back to counting out plates.\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
-  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
@@ -641,7 +641,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   const night = lastNightLine("The Long Dark");
   if (night) text += `${night}\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
-  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
   if (shape === "future") text += `${endingLeanLine(shape)} People still wear their coats to supper. Some of them still go down afterward and say good night to it.\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} They know what it cost. They know it to the decimal place.\n\n`;
   text += buildShipAfterText();

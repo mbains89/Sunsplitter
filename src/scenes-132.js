@@ -27,7 +27,7 @@ function aboardNext() {
   const f = state.flags;
   if (!eventOrderDrawn("act1") || f.final === "hold" || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
   if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn") return "aboard_pass"; // not in a run that was past it already
-  return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : !f.aboard_told ? "aboard_told" : "";
+  return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : !f.aboard_told ? "aboard_told" : childDue() ? "child_coming" : ""; // childDue: SUN-ONE-MORE-01, src/scenes-133.js
 }
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };
 
@@ -274,7 +274,7 @@ You were there. It isn't very long ago. But it has been told a good many times s
 You didn't have the wrench. They've all turned round to look at you, and they're so pleased about the wrench.`;
     },
     get choices() {
-      const next = lastScene(), who = toldWho(), lost = toldLost();
+      const next = childDue() ? "child_coming" : lastScene(), who = toldWho(), lost = toldLost();
       const go = (key, text, reply) => ({ text, next, flag: { aboard_told: key }, reply });
       if (who) return [
         go("again", "\"Go on. I like how it ends.\"", [TOLD[who].again]),

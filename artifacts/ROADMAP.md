@@ -887,6 +887,14 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### One more of you, 2026-12-28 (L-092)
+
+Manraj, on the art review page, 2026-12-28: yes to a scene for the five pregnancy pictures in the Drive folder.
+
+- **One scene, once a run at most** (SUN-ONE-MORE-01, `src/scenes-133.js`, `child_coming`), in a run where the Commander told Lena to stock for both outcomes and somebody it could be has lived and wasn't wronged. It comes last in the chapter aboard, or on day thirty-five after a landing, before Noor. Everybody has known for months, and it's the day that somebody says it out loud. Each of the five has words and a picture of her own, and so have Amara and Tomas together.
+- The Commander puts a hand there, or says it at supper, or rules a line on the rota. The ending says so, in place of the line that was there for a child on the way.
+- When there are several partners it is whoever trusts the Commander the most. What the child will be, what it's called and how it goes are never said. Nothing has a price, nobody can die, and no ending's gate, title or meaning changes. To take it out: make `childWho` return "".
+
 ### The opening in still pictures, 2026-12-28 (L-091)
 
 Manraj asked whether an opening film or opening pictures would be better, after a film that did not come out well, and then, 2026-12-28 04:30 UTC: "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt".
