@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names. Spoken lines for the crew and the ship were asked for by Manraj on 2026-12-27 (L-090): the player and its setting are built, and stay hidden until Manraj has approved the script and the lines are recorded.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
