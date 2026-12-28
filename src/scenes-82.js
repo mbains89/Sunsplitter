@@ -2,7 +2,7 @@
 // SUN-CREW-LIVES-02 (L-069): Tomas and Sela, Elias and Vess, Mira and Jiro. The group declaration is in scenes-81.js.
 // Strict scene shape only: text | choices | onEnter | image
 // IMAGE: REUSE tomas.jpg, art_r2_vault_racks.jpg, vess.jpg, elias.jpg, arc_future_3.jpg, corridor_variant_2.jpg,
-//   offshift_jiro.jpg, jiro.jpg, mira.jpg. Wanted: one green blade in a cut-down cup, with Tomas and Sela bent over it;
+//   observation_nightshift.jpg, jiro.jpg, mira.jpg. Wanted: one green blade in a cut-down cup, with Tomas and Sela bent over it;
 //   Vess four paces behind Elias in the night corridor; Mira asleep on Jiro's shoulder at the nav console.
 
 const CALL_SCENES = Object.values(EVENT_GROUPS.calls.entries);
@@ -242,9 +242,9 @@ Elias goes past the hatch. He goes past it every night. Tonight he looks in, and
   },
 
   // PRE: half, both living, late | WRITES: half_end by choice (and half, if you take the order back) | DEATH: none
-  // Two versions, by what you said the first time. IMAGE: REUSE images/arc_future_3.jpg or images/jiro.jpg
+  // Two versions, by what you said the first time. IMAGE: REUSE images/observation_nightshift.jpg or images/jiro.jpg
   half_after: {
-    get image() { return state.flags.half === "one" ? "images/jiro.jpg" : "images/offshift_jiro.jpg"; },
+    get image() { return state.flags.half === "one" ? "images/jiro.jpg" : "images/observation_nightshift.jpg"; }, // SUN-JIRO-PICTURES-01: until there is one of the two of them
     onEnter: () => { if (!livesCast("half_after")) return "lives_back"; },
     text: () => state.flags.half === "one"
       ? `Jiro is on the bench in engineering, by himself, with his log open on his knees. It's eleven at night.
