@@ -2172,6 +2172,10 @@ const PLATE_FACES = {
   "images/mira_bunk_lamp.jpg": ["mira"],
   "images/amara_leak.jpg": ["amara"],
   "images/jiro_vault_count.jpg": ["jiro"],
+  // SUN-HIS-OWN-STORY-01
+  "images/quiet_elias.jpg": ["elias"],
+  "images/offshift_tomas_r.jpg": ["tomas"],
+  "images/quiet_tomas.jpg": ["tomas"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };

@@ -159,27 +159,22 @@ registerScenes({
       remember("You took the course numbers privately.");
     },
     get text() {
-      let t = `Observation, and he's turned the lights up. That alone is a briefing. The glass is cold enough to fog where you breathe near it, and past your own faint reflection the starfield sits still — an hour of looking at where you're going instead of what's failing. There's a chair set out. He waits until you're in it.\n\n`;
-      t += `"Arrival window, real numbers, no audience. `;
-      if (state.flags.position_certain) t += `We are where I say, inside forty kilometers. `;
-      t += `Insertion margin as of tonight: `;
-      if (state.flags.margin_spent_extra || state.flags.margin_committed) {
-        t += `thinner than the public figure by the width of what we spent cutting me out of the blister. I was on the far end of that burn; I get to say what it cost. `;
-      } else {
-        t += `thin, and honest about it. `;
-      }
-      if (state.flags.burn_unverified) {
-        t += `There's a burn in our history I never got to verify. It lives in the error bars now. It always will. `;
-      }
-      t += `Call it threading, not landing. Threading is a skill. We have the skill. What we don't have is a second thread."\n\n`;
-      if (state.flags.clock_known && isAlive("lena")) {
-        t += `He squares the chart edges. "The crew knows Lena's clock to the cycle. So do I. It fits inside the window. Barely. That sentence took me four days to be able to say sitting down."\n\n`;
-      }
+      // SUN-HIS-OWN-STORY-01: it was a page of figures. They're still here, in three sentences, and then there's the book.
+      let t = `Jiro has turned the lights up in observation, and he's put out a chair. He waits until you're in it.\n\n`;
+      t += `"I've done you the arrival figures," he says. "It's a page. I'll read you the end of it. `;
+      if (state.flags.position_certain) t += `We're where I say we are, to within forty kilometers. `;
+      t += `There's enough margin to go in once.`;
+      if (state.flags.margin_spent_extra || state.flags.margin_committed) t += ` It's thinner than it was, by what you burned to cut me out of the blister. I was on the other end of that burn. I've read that line a good many times.`;
+      if (state.flags.burn_unverified) t += ` There's one burn in there that I never got to check, so the bars are wider than I'd like.`;
+      t += `"\n\n`;
+      if (state.flags.clock_known && isAlive("lena")) t += `"It's inside Lena's clock," says Jiro. "Only just. It took me four days to be able to say that sitting down."\n\n`;
       // SUN-CREW-ARCS-01: what came of day fourteen.
-      if (state.flags.jiro_gap === "marked") t += `"One entry in the log behind those numbers says 'estimated.' I expected to mind that more. The numbers are the same."\n\n`;
+      if (state.flags.jiro_gap === "marked") t += `"One entry in the log behind those numbers says 'estimated.' I'd expected to mind that more. The numbers are the same."\n\n`;
       else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;
       else if (state.flags.jiro_gap === "watch") t += `"I slept until six. I'm told that's ordinary. The figures are better for it, and I can prove that."\n\n`;
-      t += `"Now it's a briefing," he says. "Left alone, it arrives as a crisis at the worst possible hour. I've run that hour. You'd rather have this one."`;
+      t += `He turns the page face down. There's a book underneath it, Celestial Navigation, with a library's stamp on the edge.\n\n`;
+      t += `"I took it out the week that I was picked," says Jiro. "I was going to hand it in on the way to the pad, and ${state.flags.before === "coat" ? "your bus" : "the bus"} went the other way." He finds you a page. Somebody has done the exercises, in pencil, as far as chapter six. "I don't know who that was. They got the last one wrong. I've had it open at that page forty-one times."\n\n`;
+      t += `He looks at the pencil, and he doesn't pick it up.`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;
       return t;
@@ -187,10 +182,11 @@ registerScenes({
     get choices() {
       const c = [
         // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
-        { text: "Ask for the worst number.", flag: { said_helm: "worst" }, next: afterHour("jiro"), reply: [{ who: "jiro", text: `"One," Jiro says. "That's the number of passes. Every other figure I've given you tonight comes with an error bar. That one doesn't." He lets it sit, then turns the lights back down.` }] }
+        { text: "Ask for the worst number.", flag: { said_helm: "worst" }, next: afterHour("jiro"), reply: [{ who: "jiro", text: `"One," says Jiro. "That's the number of passes. Everything else that I've told you tonight has an error bar, and that hasn't." He turns the lights back down.` }] }
       ];
-      const needs = [{ who: "jiro", text: `"The helm for four days," Jiro says. "One eighty-one through one eighty-four, and nobody leaning over my shoulder. Give me that and you get an honest error bar the whole way through."` }];
+      const needs = [{ who: "jiro", text: `"The helm for four days," Jiro says. "One eighty-one to one eighty-four, and nobody leaning over my shoulder. You'd have an honest error bar the whole way in."` }];
       c.push({ text: "Ask what he needs to make it true.", flag: { said_helm: "four" }, next: afterHour("jiro"), reply: needs });
+      c.push({ text: "\"You could correct it for them.\"", next: afterHour("jiro"), affinity: { jiro: 4 }, reply: [{ who: "jiro", text: `"They'd worked very hard on it," says Jiro. He shuts the book, and he squares it up with the edge of the table.` }] });
       return c;
     }
   },

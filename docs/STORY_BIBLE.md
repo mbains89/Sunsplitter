@@ -216,6 +216,21 @@ that says when to wake you, and she has a record of your orders (sixty-one perce
 that the ship is off by a hundredth of a degree. Somebody takes Sela for the Commander. Vess hears this ship's own call, come back off something a
 long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name.
 
+**He comes and finds you** (L-095, `src/scenes-136.js`; two of the three in a run). *Elias:* from the age of ten he did the buttonholes in his uncle's shop. A customer
+got thinner every year, and the uncle took his suit in at night and told him that cloth stretches. Two men came in who didn't want a suit; Elias was under the table; the shop had one
+door, with a bell on it, and he has counted doors ever since. He makes you a coat out of four blankets, with a button off everybody (the bottom one is Rourke's), and a hemmed hole in the
+pocket. He has never made one before. He won't sew it if Mira died by your order. *Tomas:* he gave a man who hadn't spoken for five weeks a bean in a cup, and hid in the laundry; the man
+came and told him off for watering it too much, and that's how a chaplain came to be a grower. What comes up in your tin is groundsel, a weed, and it's the thirty-second kind. *Jiro:* the
+other seven in his section said that one star had moved, and he put it in writing that the tables were wrong. From out here he can see that they were right. His library book has somebody
+else's exercises in it, as far as chapter six, and the last one is wrong. He hasn't corrected it.
+
+**She comes and finds you** (L-097, `src/scenes-138.js`; two of the three in a run, and never the Commander's partner). *Mira:* the music box that she mended at nine had a long gray
+hair wound round the shaft. She showed it to her mother as what had been wrong with it, threw it away and washed the tweezers. The box had been her grandmother's, who had died in the
+spring. Her mother never told her; she let her go on thinking that it was the tune. It plays for four seconds, and nobody knows how it goes on. *Amara:* her gran made drink in the shed
+behind the turf, and hid the jar in the pram with Amara on top. The first cup went out on the back step for whoever couldn't come in, and it was always empty by the morning (the dog).
+Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
+on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
+
 **The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
 and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
 the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and

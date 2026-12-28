@@ -26,7 +26,8 @@ export function maleCrewChecks(runtime) {
       if (who === "jiro" && !state.recovered.jiro) return false;
       if (path.filter(id => id === "bond_" + who).length !== 1) return false;
       const expected = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
-      makeChoice(scenes[beat].choices[0]);
+      const theirs = [hisStories, herStories]; hisStories = herStories = () => []; state.flags.hour = "lena"; // SUN-HIS-OWN-STORY-01: one of them, or the hour as somebody else, may be waiting in the corridor, and has a check of its own
+      makeChoice(scenes[beat].choices[0]); [hisStories, herStories] = theirs;
       if (state.scene !== expected) return false;
       if (expected === "act3_spine_next" && scenes[expected].choices.some(c => c.next === "bond_" + who)) return false;
     }
