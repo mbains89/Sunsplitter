@@ -270,6 +270,7 @@ const PICTURE_WORDS = new Map([
   ["vess_signal_2", "Vess, close, between two screens of jumping purple and blue lines."],
   ["vess_signal_3", "Vess at a bank of purple screens, looking back over her shoulder."],
   ["vess_transmission", "Vess, one hand on a panel of violet light, looks round at you."],
+  ["vess_window_night", "Vess, naked above a gray blanket, leans on your bare shoulder. The window behind you is full of stars."],
   ["warmth_laughter", "Vess sits on the floor of a long corridor beside a small speaker."],
   ["warmth_music", "Vess sits on the floor of a long corridor beside a small speaker."],
   ["work_elias", "Elias bends over an open floor panel, working by one lamp."],

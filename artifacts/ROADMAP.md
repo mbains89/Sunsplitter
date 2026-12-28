@@ -887,6 +887,13 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### One picture that shows a brow, 2026-12-28 (L-096)
+
+Manraj made a picture of Vess and the Commander at the observation window, was told that the partner's forehead and brow show above her hair, and said: "ok you can just lock in this image".
+
+- `images/vess_window_night.jpg` (SUN-VESS-WINDOW-01) shows in the private hand of the card night (`cards_private`, `src/scenes-58.js`), with Vess only. That hour showed empty bunks. Two short passages put it on the observation deck. The other partners' hands keep the empty bunks.
+- L-025 and L-029 stand for every other picture. The setting that covers nudity covers this one.
+
 ### Time passes, and the evening after, 2026-12-28 (L-094)
 
 Manraj asked, 2026-12-28 16:30 UTC, for a review of the whole storyline, plot and dialogue. Whole runs read in order showed two gaps before anything else: the ship hardly stopped when one of the four died, and the months that Lena's illness needs went by without a word.
