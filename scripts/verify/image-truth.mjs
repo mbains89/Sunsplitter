@@ -89,11 +89,11 @@ export function romanceLena1ImageTruthChecks(runtime) {
 
 export function romanceAmara1ImageTruthChecks(runtime) {
   const errors = [];
-  const expected = "images/hydroponics.jpg";
+  const expected = "images/amara_single_amber.jpg"; // Manraj's pick (SUN-NIGHT-PICTURES-01)
   const forbidden = "images/shower_amara.jpg";
   const linger = "images/rear_amara.jpg";
   const expectedHashes = {
-    "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
+    "images/amara_single_amber.jpg": "1b09ab2d430d6751455b8b230137cf35f4ce23ff8688bd7f970f41505cf5cba3",
     "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
     "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737", // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
     "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
@@ -352,9 +352,9 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
     lenaMapped: "images/romance_lena_1.jpg",
     lenaDeclared: "images/romance_lena_1.jpg",
     lenaResolved: "images/romance_lena_1.jpg",
-    amaraMapped: "images/hydroponics.jpg",
-    amaraDeclared: "images/hydroponics.jpg",
-    amaraResolved: "images/hydroponics.jpg",
+    amaraMapped: "images/amara_single_amber.jpg",
+    amaraDeclared: "images/amara_single_amber.jpg",
+    amaraResolved: "images/amara_single_amber.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
@@ -454,9 +454,9 @@ export function romanceMira1ImageTruthChecks(runtime) {
     lenaMapped: "images/romance_lena_1.jpg",
     lenaDeclared: "images/romance_lena_1.jpg",
     lenaResolved: "images/romance_lena_1.jpg",
-    amaraMapped: "images/hydroponics.jpg",
-    amaraDeclared: "images/hydroponics.jpg",
-    amaraResolved: "images/hydroponics.jpg",
+    amaraMapped: "images/amara_single_amber.jpg",
+    amaraDeclared: "images/amara_single_amber.jpg",
+    amaraResolved: "images/amara_single_amber.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
