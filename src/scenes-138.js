@@ -21,8 +21,8 @@
 //   Elias and Amara speak in somebody else's scene only when they're alive.
 // CANON: Mira mended a music box when she was nine, and it made her mother cry (src/scenes-58.js). Vess read her dead aloud every night for
 //   2,191 nights. New here: whose hair it was; Amara's gran; a woman called Niamh who worked nights on Dawnbreak. How many died there stays unsaid.
-// IMAGE: REUSE records_changeorders.jpg, mira_bunk_lamp.jpg, amara_berths_list.jpg, vess_transmission.jpg, corridor.jpg, and
-//   berth_door_ajar.jpg (people-free). Wanted: a small music box made of steel strips, with a spoon for a handle; a big glass jar under a
+// IMAGE: REUSE records_changeorders.jpg, mira_bunk_lamp.jpg, amara_berths_list.jpg, vess_transmission.jpg, and (people-free) corridor_variant_2.jpg and
+//   berth_door_ajar.jpg. Wanted: a small music box made of steel strips, with a spoon for a handle; a big glass jar under a
 //   bunk with a cloth tied over it; Vess in a hatch with a sheet of paper.
 // CHRONOLOGY: a plain day in the middle of the run; a night some weeks later.
 // ═════════════════════════════════════════════════════════════════
@@ -321,9 +321,9 @@ She gets herself a pencil.
     ]
   },
 
-  // PRE: LIVES_BEATS.words_right | WRITES: words_end by choice | DEATH: none | IMAGE: REUSE images/corridor.jpg
+  // PRE: LIVES_BEATS.words_right | WRITES: words_end by choice | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   words_right: {
-    image: "images/corridor.jpg",
+    image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (!livesCast("words_right")) return "lives_back"; },
     get text() {
       const told = isAlive("amara") ? `"Amara came past tonight while I was reading," she says. "She stopped. She asked if she could see it written down." It takes Vess a moment to go on. "It's Neeve," she says. "It's an Irish name. It's Neeve."` :
