@@ -79,7 +79,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/mira_thermal_cut.jpg": ["mira"],
     "images/medical_bay.jpg": ["lena", "elias", "rourke"],
     "images/lena.jpg": ["lena"],
-    "images/transmission.jpg": ["elias"],
+    "images/transmission.jpg": ["mira", "elias"],
     "images/bulkhead.jpg": ["elias"]
   };
   for (const [plate, faces] of Object.entries(AUDIT_FACES)) {
@@ -139,8 +139,20 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
   resetRunState(); state.recovered.jiro = state.recovered.vess = true;
   if (resolveSceneImage("status", scenes.status) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("status with Tomas unrecovered did not use the observation wreck");
-  resetRunState(); state.recovered.tomas = state.recovered.vess = true;
-  if (resolveSceneImage("competence_watch", scenes.competence_watch) !== "images/observation_bridge_alt_2.jpg") fallbackErrors.push("competence_watch with Jiro unrecovered did not use observation_bridge_alt_2");
+  // SUN-ART-REVIEW-01: pictures that show the people a scene is about, at the roster it really has, and an empty one when somebody is gone.
+  for (const [id, own, faces, fallback] of [
+    ["competence_watch", "competence_watch", ["mira", "lena", "amara", "sela"], "observation_bridge_alt_2"],
+    ["status", "status_roll", ["elias", "mira", "lena", "amara", "sela"], "roll_outside_medical"],
+    ["priority_repairs", "priority_repairs", ["mira", "amara"], "corridor_variant_2"],
+    ["act2_tether_vent", "act2_tether_vent", ["mira", "amara"], "ship_water_vent"],
+    ["act3_reckoning_heading", "act3_reckoning_heading", ["mira", "elias"], "correction_burn"]
+  ]) {
+    const board = () => { resetRunState(); state.dead.push("rourke"); state.recovered.tomas = true; };
+    const shown = () => resolveSceneImage(id, scenes[id]);
+    board();
+    if (shown() !== "images/" + own + ".jpg") fallbackErrors.push(id + " shows " + shown() + " with everybody there");
+    for (const face of faces) { board(); state.dead.push(face); if (shown() !== "images/" + fallback + ".jpg") fallbackErrors.push(id + " without " + face + " shows " + shown()); }
+  }
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
   // sun_payoff renders its HITL event plate (face-gated on Sela); its own dead-Sela image string is pinned too.
   if (scenes.sun_payoff.image !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("sun_payoff dead-Sela image is not the observation wreck");
@@ -162,7 +174,8 @@ for (const file of result.fallbacks) {
   let i = 2, size = null;
   while (i < bytes.length && !size) { if (bytes[i] !== 0xff) { i++; continue; } const m = bytes[i + 1];
     if (m >= 0xc0 && m <= 0xc2) size = [bytes.readUInt16BE(i + 7), bytes.readUInt16BE(i + 5)]; else i += 2 + bytes.readUInt16BE(i + 2); }
-  assert.deepEqual(size, [784, 1168], `${file} is not the 784x1168 portrait plate`);
+  // 784x1168, or a larger copy in the same frame (SUN-ART-REVIEW-01).
+  assert.ok(size[0] >= 784 && Math.abs(size[0] / size[1] - 784 / 1168) < 0.012, `${file} is ${size.join("x")}, not the 784x1168 portrait frame`);
 }
 // SUN-HITL-SHADOW-02: a byte-identical copy of a face-mapped plate rendered under another name would
 // bypass the gate (the gate keys on filename). Every rendered plate whose bytes match a faced plate

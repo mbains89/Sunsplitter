@@ -27,7 +27,7 @@ registerScenes({
   },
 
   act2_tether_hand_mira: {
-    image: "images/self_risk.jpg",
+    image: "images/act2_tether_hand_mira.jpg",
     onEnter: () => { state.flags.tether_hand_mira = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
@@ -43,7 +43,7 @@ ${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to 
   },
 
   act2_tether_hand_sela: {
-    image: "images/self_risk.jpg",
+    image: "images/act2_tether_hand_sela.jpg",
     onEnter: () => { state.flags.tether_hand_sela = true; },
     text: () => `Nobody has to show Sela twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
 

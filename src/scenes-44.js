@@ -4,7 +4,7 @@
 registerScenes({
 
   prom_make_tomas: {
-    image: "images/quiet_tomas_2.jpg", // SUN-TIGHT-RUN-01: his answer (prom_r_tomas) is told on the next screen, so the plate is here
+    image: "images/prom_make_tomas.jpg", // SUN-TIGHT-RUN-01: his answer (prom_r_tomas) is told on the next screen, so the plate is here
     onEnter: () => {
       if (!isAlive("tomas") || state.promises.tomas) {
         return state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
@@ -33,7 +33,7 @@ registerScenes({
 
   // PRE: entered from prom_make_tomas only | WRITES: onEnter promises.tomas (idempotent) | DEATH: none | IMG: reuse
   prom_r_tomas: {
-    image: "images/quiet_tomas_2.jpg",
+    image: "images/prom_make_tomas.jpg",
     onEnter: () => {
       if (!state.promises.tomas) state.promises.tomas = state.flags.prom_tomas ? "made" : "declined";
     },
@@ -55,7 +55,7 @@ registerScenes({
   // SUN-SIGNAL-RETURN-01: entered only from the transmission detour, so every exit goes back to the
   // signal decision while flags.signal is unset (vault_voice once it is set).
   prom_make_elias: {
-    image: "images/work_elias.jpg",
+    image: "images/prom_make_elias.jpg",
     onEnter: () => {
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },

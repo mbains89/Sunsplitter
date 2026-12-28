@@ -59,7 +59,7 @@ const LOCKED_HASHES = {
   "images/observation_bridge_alt_2.jpg": "bd39f540276e44b9c5c8d26da9f7e7fe7b8f5e19d6e15861ca4de07485bb8a55",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-  "images/quiet_mira.jpg": "8a4ce93e09534f2140df9d4e2270652ff610cd2b20f63cc7495c5ed11eb05ae0",
+  "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
   "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
   "images/tether_ride.jpg": "7961187200068efe1938de5a110d0a30f673be212e8aaf0694e0650e3a506c34",
   "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
@@ -74,7 +74,7 @@ const LOCKED_HASHES = {
 };
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
-const IMAGES_TREE = "24e49fe6ee131deb4a02ac26b3b5292ed6d5e28d"; // + SUN-NEW-PICTURES-01, 39 pictures, none with nudity (was 13744504 after SUN-MEDBAY-EMPTY-01)
+const IMAGES_TREE = "616ce3b92b29b84139fd7e4661f361e14d56b7b5"; // + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 // romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
@@ -133,8 +133,8 @@ function sourceErrors() {
   if (!engineSource.includes('return isAlive("elias") ? "images/act2_tether_hand_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias tether-hand to act2_tether_hand_elias.jpg");
   }
-  if (!engineSource.includes('return isAlive(id.slice("act2_tether_hand_".length)) ? "images/tether_ride.jpg" : "images/corridor_pressure_3.jpg"')) {
-    errors.push("engine no longer resolves living Mira/Sela tether-hand riders to tether_ride.jpg");
+  if (!engineSource.includes('return isAlive(id.slice("act2_tether_hand_".length)) ? "images/" + id + ".jpg" : "images/corridor_pressure_3.jpg"')) {
+    errors.push("engine no longer resolves living Mira/Sela tether-hand riders to their own plates");
   }
   for (const plate of FACE_REVEAL) {
     if (stateSource.includes(`"${plate}"`) || stateSource.includes(`'${plate}'`) || engineSource.includes(`"${plate}"`)) {

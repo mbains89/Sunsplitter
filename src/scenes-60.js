@@ -84,7 +84,7 @@ registerScenes({
   // PRE: Jiro living | WRITES: book by choice | DEATH: none
   // IMAGE: REUSE images/bond_jiro_close.jpg
   book_slate: {
-    image: "images/bond_jiro_close.jpg",
+    image: "images/book_slate.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04
