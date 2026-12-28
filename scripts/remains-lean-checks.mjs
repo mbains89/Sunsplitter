@@ -8,7 +8,7 @@ function exerciseRemainsLean() {
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
   const ART_R2 = {
     romance_lena_1: "images/romance_lena_1.jpg",
-    romance_amara_1: "images/hydroponics.jpg",
+    romance_amara_1: "images/amara_single_amber.jpg",
     romance_mira_1: "images/quiet_mira.jpg",
     act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",
     act3_lethal_elias_order: "images/act3_lethal_elias_order.jpg",

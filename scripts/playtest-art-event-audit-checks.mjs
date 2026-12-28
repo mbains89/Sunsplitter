@@ -10,7 +10,7 @@ import { readEngineSource } from "./simulate.mjs";
 // Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const IMAGES_TREE = "9111fe2c445d148e1f4dd0fc1751272ac07ca999"; // + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
+const IMAGES_TREE = "3ad3edfa04f276fa7edd80279ab39c9432dfb100"; // + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const PLAN_PATH = "artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md";
@@ -150,8 +150,8 @@ function sourceErrors() {
   if (!/romance_mira_1:[\s\S]*?image: "images\/quiet_mira\.jpg"/.test(bondSource)) {
     errors.push("romance_mira_1 living stand-in must stay quiet_mira.jpg until Grok PASS");
   }
-  if (!/romance_amara_1:[\s\S]*?image: "images\/hydroponics\.jpg"/.test(bondSource)) {
-    errors.push("romance_amara_1 living stand-in must stay hydroponics.jpg until Grok PASS");
+  if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
+    errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
   }
   // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
   if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
@@ -305,7 +305,7 @@ function runtimeErrors(runtime) {
     const prior = {
       // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
       romance_lena_1: "images/romance_lena_1.jpg",
-      romance_amara_1: "images/hydroponics.jpg",
+      romance_amara_1: "images/amara_single_amber.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
       warmth_meal: "images/hydroponics.jpg",

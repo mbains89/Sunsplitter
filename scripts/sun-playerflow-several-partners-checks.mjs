@@ -8,6 +8,7 @@
 //   4. two people who are together ask only while both are there, a yes opens her door and a no doesn't, and it shuts when one of them dies;
 //   5. every answer lands where it should and survives Continue, nobody dead is named, and Sela never shortens a word;
 //   6. the last nights, the endings and What Remains know all of them.
+//   7. each last night shows the right partner's own picture, and nobody who is not in the room (SUN-NIGHT-PICTURES-01).
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -99,6 +100,23 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       take(c); if (state.scene !== hour) errors.push(scene + ": lands on " + state.scene); const t = read(hour, gone); if (partners.some(who => !t.includes(crew[who].first))) errors.push(hour + ": somebody is missing"); reload(hour); }
     for (const title of ["The Quiet Ship", "Landfall", "The Way Back", "The Living Ship", "Fracture"]) for (const bunks of [undefined, "in"]) { start(partners, { bunks }, { dead: gone }); const t = read(title, gone, endingClosing(title)); if (partners.some(who => !t.includes(crew[who].first))) errors.push(title + ": forgets one of " + partners); }
   }
+  // 7. SUN-NIGHT-PICTURES-01: whose picture each last night shows. Vess and Amara share one only when you're with exactly those two.
+  const EMPTY = "images/art_r2_empty_berths.jpg", BOTH = "images/vess_amara_covering.jpg";
+  const plate = (partners, flag, scene, value) => { start(partners.filter(w => w !== "amara_tomas"), {}, { after: true }); if (partners.includes("amara_tomas")) state.romance.amara_tomas = true; state.flags[flag] = value; return resolveSceneImage(scene, scenes[scene]); };
+  const NIGHTS = [
+    ["landfall_night", "landfall_night_hour", { vess: "afterglow_vess", sela: "pursuit_sela", amara: "night_amara", amara_tomas: "amara_tomas_afterglow" }],
+    ["circle_evening", "circle_evening_hour", { vess: "rear_vess", mira: "pursuit_mira", amara_tomas: "amara_tomas_2" }],
+    ["turn_watch", "turn_watch_hour", { vess: "night_vess", amara_tomas: "amara_tomas_intimate" }]];
+  for (const [flag, scene, own] of NIGHTS) {
+    for (const who of [...ALL, "amara_tomas"]) { const want = own[who] ? "images/" + own[who] + ".jpg" : EMPTY, got = plate([who], flag, scene, who); if (got !== want) errors.push(scene + " with " + who + " shows " + got); }
+    for (const partners of sets) { const want = partners.length === 2 && partners.includes("vess") && partners.includes("amara") ? BOTH : EMPTY, got = plate(partners, flag, scene, "all"); if (got !== want) errors.push(scene + " with " + partners + " shows " + got); }
+    if (plate(["vess", "amara"], flag, scene, "vess") === BOTH) errors.push(scene + ": Amara is in the picture and not in the room");
+    plate(["vess"], flag, scene, "vess"); kill("vess", "test"); if (resolveSceneImage(scene, scenes[scene]) !== EMPTY) errors.push(scene + ": shows Vess after her death");
+  }
+  start(["vess"]); if (resolveSceneImage("radio_private", scenes.radio_private) !== "images/lingerie_vess.jpg") errors.push("radio_private: not her picture");
+  start([]); state.romance.amara_tomas = true; if (resolveSceneImage("aboard_told", scenes.aboard_told) !== "images/amara_tomas_explicit_2.jpg") errors.push("aboard_told: not their picture");
+  start(["amara"]); if (resolveSceneImage("aboard_told", scenes.aboard_told) !== "images/corridor_bunks_music.jpg") errors.push("aboard_told: Tomas is in the picture and not in the bed");
+
   start(["mira"]); if (nightAll() || closingOthersLine("Landfall", closestLiving())) errors.push("one partner is counted as several");
   return { errors: [...new Set(errors)], ...r };
 })())`, 240_000));

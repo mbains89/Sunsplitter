@@ -247,9 +247,9 @@ They're waiting for you to do something about the lamp.`;
     ]
   },
 
-  // PRE: aboard_birthday | WRITES: aboard_told by choice | DEATH: none | IMAGE: REUSE images/corridor_bunks_music.jpg (people-free)
+  // PRE: aboard_birthday | WRITES: aboard_told by choice | DEATH: none | IMAGE: images/amara_tomas_explicit_2.jpg when it is those two, or REUSE images/corridor_bunks_music.jpg (people-free)
   aboard_told: {
-    image: "images/corridor_bunks_music.jpg",
+    get image() { return toldWho() === "amara_tomas" ? "images/amara_tomas_explicit_2.jpg" : "images/corridor_bunks_music.jpg"; }, // SUN-NIGHT-PICTURES-01
     onEnter: () => aboardIsNot("aboard_told"),
     text: () => {
       const who = toldWho(), lost = toldLost();

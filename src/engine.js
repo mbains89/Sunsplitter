@@ -173,11 +173,11 @@ const NUDITY_PICTURES = new Set([
   "romance_amara_tomas.jpg", "romance_lena_1.jpg",
   "shower_amara.jpg", "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg", "shower_vess.jpg", // SUN-REBUILD-SHIP-01
   "vess_intimate.jpg",
+  // SUN-NIGHT-PICTURES-01
+  "afterglow_vess.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
+  "amara_single_amber.jpg", "night_amara.jpg", "night_vess.jpg", "vess_amara_covering.jpg",
   // In images/ but rendered by no scene today.
-  "afterglow_vess.jpg", "amara_rear.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg",
-  "mira_rear.jpg", "mira_shower.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
-  "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg",
-  "sela_rear.jpg"
+  "amara_rear.jpg", "mira_rear.jpg", "mira_shower.jpg", "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg", "sela_rear.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
 const MANAGED_PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image", "title-ship-image", "plate-viewer-image"];
@@ -2143,7 +2143,21 @@ const PLATE_FACES = {
   "images/date_mira.jpg": ["mira"],
   "images/date_amara.jpg": ["amara"],
   "images/date_sela.jpg": ["sela"],
-  "images/date_vess.jpg": ["vess"]
+  "images/date_vess.jpg": ["vess"],
+  // SUN-NIGHT-PICTURES-01: who is in each comes from the file names and the art notes; Manraj approved the placing. Not looked at again.
+  "images/afterglow_vess.jpg": ["vess"],
+  "images/night_vess.jpg": ["vess"],
+  "images/rear_vess.jpg": ["vess"],
+  "images/lingerie_vess.jpg": ["vess"],
+  "images/pursuit_sela.jpg": ["sela"],
+  "images/pursuit_mira.jpg": ["mira"],
+  "images/night_amara.jpg": ["amara"],
+  "images/amara_single_amber.jpg": ["amara"],
+  "images/vess_amara_covering.jpg": ["vess", "amara"],
+  "images/amara_tomas_afterglow.jpg": ["amara", "tomas"],
+  "images/amara_tomas_2.jpg": ["amara", "tomas"],
+  "images/amara_tomas_intimate.jpg": ["amara", "tomas"],
+  "images/amara_tomas_explicit_2.jpg": ["amara", "tomas"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.

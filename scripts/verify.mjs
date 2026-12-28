@@ -1461,7 +1461,7 @@ async function main() {
     failures.push(...romanceLena1ImageTruthErrors);
 
     const romanceAmara1ImageTruthErrors = romanceAmara1ImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-AMARA-01 hydroponics tray plate", romanceAmara1ImageTruthErrors);
+    printCheck("SUN-V035-ART-R2-AMARA-01 her own plate", romanceAmara1ImageTruthErrors);
     failures.push(...romanceAmara1ImageTruthErrors);
 
     const tetherHandEliasImageTruthErrors = tetherHandEliasImageTruthChecks(runtime);

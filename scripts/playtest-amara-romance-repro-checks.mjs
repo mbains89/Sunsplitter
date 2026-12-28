@@ -24,8 +24,8 @@ export function playtestAmaraRomanceReproChecks(runtime) {
   if (!bond.includes("bond_amara:") || !bond.includes('next: "romance_amara_1"')) {
     errors.push("bond_amara lost the yes-path into romance_amara_1");
   }
-  if (!bond.includes("romance_amara_1:") || !bond.includes("among the warm trays") || !bond.includes('image: "images/hydroponics.jpg"')) {
-    errors.push("romance_amara_1 lost trays copy or hydroponics plate");
+  if (!bond.includes("romance_amara_1:") || !bond.includes("among the warm trays") || !bond.includes('image: "images/amara_single_amber.jpg"')) {
+    errors.push("romance_amara_1 lost trays copy or its own plate");
   }
   if (!bond.includes("state.romance.amara = true")) {
     errors.push("romance_amara_1 no longer writes romance.amara");
@@ -42,8 +42,8 @@ export function playtestAmaraRomanceReproChecks(runtime) {
   if (!stateSrc.includes("function romanceOpen") || !stateSrc.includes('who === "amara" && state.romance.amara_tomas')) {
     errors.push("romanceOpen lost the Amara / amara_tomas gate");
   }
-  if (!stateSrc.includes('romance_amara_1:  "images/hydroponics.jpg"')) {
-    errors.push("sceneImages.romance_amara_1 is not the trays plate");
+  if (!stateSrc.includes('romance_amara_1:  "images/amara_single_amber.jpg"')) {
+    errors.push("sceneImages.romance_amara_1 is not amara_single_amber.jpg");
   }
 
   try {
@@ -98,8 +98,8 @@ export function playtestAmaraRomanceReproChecks(runtime) {
     if (!fixture.romance || !fixture.romance.trays) {
       errors.push("romance_amara_1 runtime copy lost trays");
     }
-    if (!fixture.romance || fixture.romance.plate !== "images/hydroponics.jpg") {
-      errors.push("romance_amara_1 runtime plate is not hydroponics.jpg");
+    if (!fixture.romance || fixture.romance.plate !== "images/amara_single_amber.jpg") {
+      errors.push("romance_amara_1 runtime plate is not amara_single_amber.jpg");
     }
     if (!fixture.promiseBeat || fixture.promiseBeat.scene !== "prom_r_amara" || fixture.promiseBeat.promise !== "made") {
       errors.push("prom_r_amara did not record promises.amara=made after the trays promise");

@@ -47,7 +47,7 @@ By morning there will be a handprint on your ribs in good black dirt. You will f
 There is pigment on her fingers. She looks at them, and at you, and makes a decision, and by the time the lamp has burned down there is yellow at your collarbone and along your side and in places nobody but her is going to see. She is quiet about it, and exact, and entirely certain. When she laughs it is one breath long.
 
 "This one will not last," she says. She lays her palm flat over the brightest of them. "Then I will have to make it again. I believe that is the point. I had only ever explained it."`,
-  vess: `Vess is waiting in your quarters with the lights on. She says she just wants to see.
+  vess: `Vess is waiting in your quarters with the lights on. She says she just wants to see. She gets as far as the lamp, and then she looks back at you over her shoulder and leaves it on.
 
 "Schedule's clear," she says. "I checked it twice. There's nothing on it. Do you know how long since I had a night with nothing on it?"
 
@@ -185,9 +185,9 @@ registerScenes({
 
   // PRE: circle_evening with a living partner whose promise is not broken | WRITES: one private memory
   // DEATH: none | DEAD SPEECH/APPEARANCE: entry redirects unless the partner is living and aboard
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: nightPlate (src/scenes-128.js): the partner's own picture, or REUSE images/art_r2_empty_berths.jpg (people-free)
   circle_evening_hour: {
-    image: "images/art_r2_empty_berths.jpg",
+    get image() { return nightPlate("circle", state.flags.circle_evening); },
     onEnter: () => {
       const who = state.flags.circle_evening;
       if (!landfallPartners().includes(who) && !nightAllHas(who)) return "circle_log";
