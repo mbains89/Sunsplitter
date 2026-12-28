@@ -45,7 +45,7 @@ const told = run(`
   fresh(); state.crisisPath = "custody"; state.flags.custody_answer = "thawed"; state.promises.tomas = "made"; showScene("custody_after"); out.kept = [state.scene === "custody_after", state.promises.tomas];
   fresh(); showScene("pregnancy_check"); out.lena = state.scene;
   fresh(); state.dead = ["lena"]; showScene("pregnancy_check"); out.noLena = state.scene === "pregnancy_check";
-  fresh(); delete state.flags.vault_sacrifice; showScene("vault_sacrifice"); out.vault = state.scene;
+  fresh(); delete state.flags.vault_sacrifice; state.flags.water_joint = "held"; showScene("vault_sacrifice"); out.vault = state.scene;
   // Jiro can't answer from the top of the screen that he is carried in on.
   fresh(); delete state.crisisPath; out.jiro = [null, "made"].map(promise => { state.promises.lena = promise; return !!foldedExit("observation_nightshift_ask"); });
   out.result = !!foldedExit("vault_sacrifice");
