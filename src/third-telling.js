@@ -117,7 +117,7 @@ There's a knock, some nights, in the dark part of the ship, and it's only the hu
     else if (f.power === "burn") t += `\n\nThe lights work, on every deck. ${isAlive("mira") ? `There's a crate of drive parts in engineering, and Mira has written on it. It says FOR OTHER THINGS.` : `There's a crate of drive parts in engineering, and somebody has written on it, FOR OTHER THINGS.`}`;
     if (f.planet === "committed") t += `\n\nIt's fourteen months to the planet. Somebody has worked out who's going to have a birthday on the way, and it's all of you. They've asked you for a ruling about cake.`;
     else t += `\n\nThey've stopped asking you where the ship's going. They ask you what's for supper. They go on looking at you for a bit after you've told them.`;
-    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThe first yellow circle has another one beside it, and you'd need a ruler to find anything wrong with it. "I have had some practice," says Sela. "I will not do the first one again. It is honest about my hands."`;
+    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThere's another yellow circle by the ladder, and you'd need a ruler to find anything wrong with it. "I have had some practice," says Sela. "I should like to be good at it by the time that I have finished."`;
     if (hasMark("mira", "drive_first") && isAlive("mira")) t += `\n\nEvery morning there's something from Mira taped to the engineering hatch. Today it says DRIVE COLD. BEARING WARM. THOUGHT YOU'D WANT TO KNOW.`;
     if (hasMark("amara", "plants_matter") && isAlive("amara")) t += `\n\nAmara has left another leaf on the galley table, on a saucer. It has started to go brown at the edges. People pass the salt round it.`;
     if (state.deathCause.rourke) t += `\n\nRourke isn't in medbay any more. There's a door in the cold section with his name on it, on a strip of tape, in very neat letters. You don't know whose they are.`;
@@ -732,26 +732,20 @@ She looks back down the spine, the way that they've come.
     return supperTrim(t) + factionStanding();
   },
 
-  sun_payoff: () => {
-    const f = state.flags;
-    let t = ``;
-    if (isAlive("sela")) {
-      t += `The yellow circles have got into the paperwork. Somebody has reported a leak at SECOND HATCH PAST THE CIRCLE, and somebody else has gone straight there and mended it.\n\nSela has brought you the form. "I did not mean them to be of any use," she says. "I put one where I had stopped, so that the next person would know that it was allowed. Today a person came and asked me for permission to make one." She looks worried. "I said yes. I do not know that I am able to say yes."\n\n`;
-      if (state.promises.sela === "kept") t += `"You said it for me, at the petition," she says. "I tried to do it in the same voice."\n\n`;
-      else if (state.promises.sela === "broken") t += `"Nobody said it for me, at the petition," she says. "You were in the room. I thought that somebody aboard ought to learn how."\n\n`;
-    } else {
-      t += visibleLivingCrewCount() ? `Nobody has painted out the yellow circles, and nobody has made any more. But somebody has been round them all with a cloth. They've washed the circles, and nothing else. The wall round each one is still filthy.\n\n`
-        : `You've been round all of the yellow circles with a cloth. You washed the circles, and nothing else. The wall round each one is still filthy.\n\n`;
-    }
-    if (isAlive("jiro")) t += `"There's one at every bend," says Jiro. "I've been over them with a tape. Whoever puts them there does it without a chart, and I couldn't have placed them better with one. I'd rather not say what I conclude."\n\n`;
-    if (isAlive("elias")) t += `Elias has the gray paint under his arm. ${{
-      held: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
-      again: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
-      his: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`,
-      both: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`
-    }[f.stripe_end] || `"A man got told off yesterday for leaning on one," he says. "There wasn't a rule about that on Monday. If you want it stopped, now's when it's cheap."`}\n\n`;
-    return t + (nearlyAlone() ? paintAloneLine() : visibleLivingCrewCount() <= 4 ? `That's everybody. You could decide it by a show of hands. They'd sooner that you did it.` : `The corridor has filled up behind him. They've all got work to be at, and they've brought some of it with them, to hold.`);
-  },
+  // SUN-SELA-ARC-01: what all the tellings share is sunPayoffText, in src/scenes-28.js.
+  sun_payoff: () => sunPayoffText({
+    wall: `It turns out that the warmest bit of wall on the ship is number nine, by the laundry. People have found that out. There's a blanket on the deck in front of it, and some cups.
+
+You move the blanket. The panel has had its screws taken out, and it's only leaning there. The screws are in a saucer. The bread knife is next to the saucer, and the tip of it is bent.`,
+    sela: `"They have put the screws in a row," says Sela. "I do not think that you put them in a row if you are never going to put them back. That is what I have been telling myself."`,
+    kept: `"You would not let them have me," she says. "I do not think that they want me now. They only want to be warm, and it is behind there."`,
+    broken: `"When it was me that they were cold about, you did not say anything," she says. "I am not cross. I would like you to say something this time."`,
+    count: `She does up the first screw with her thumbnail. "It was made very easy for them," says Sela. "There are twenty-three, and they are all so neat. I have been thinking that there ought to be four hundred."`,
+    jiro: `"It's about a degree warmer," says Jiro. "I'd have sat there too. I did, on Sunday."`,
+    elias: { fetched: `Elias has the gray paint under his arm.`, stays: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
+      bound: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`, rest: `"Paint them out, and it's a wall again," he says. "Nobody takes a screwdriver to a wall."` },
+    close: visibleLivingCrewCount() <= 4 ? `That's everybody. Nobody has asked whose blanket it is.` : `The corridor has filled up behind you. Somebody would quite like their cup back, and doesn't like to say which it is.`
+  }),
 
   final_choice: () => {
     const f = state.flags, again = f.patch === "aborted";
@@ -776,7 +770,7 @@ She looks back down the spine, the way that they've come.
       hull.push({ nine: `You listen for the plates outside, out of habit. All nine of them keep quiet.`, four: `Four of the plates outside are scrap, and they've outlasted some better ones.`,
         lockers: `Two of the plates outside are new. You ate the other seven. They came as fish, in forty tins.` }[f.outside_weld]);
       parts.push(hull.filter(Boolean).join(" "));
-      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle on the corner of the board. ${nearlyAlone() ? `You wiped round it. You hadn't noticed that you were doing it.` : `Whoever wiped the rest has gone carefully round it.`}`);
+      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle on the corner of the board. ${nearlyAlone() ? `You wiped round it. You couldn't say anymore if it matters.` : `Whoever wiped the rest has gone carefully round it, in case it's one of the ones that matter.`}`);
       else if (f.sun_doctrine === "scrubbed") parts.push(`There's a round place on the wall beside the board where the gray doesn't match. Your eye keeps going back to it.`);
       parts.push(bookMarksLine().trim());
       if (f.departure_truth === "plural") parts.push(nearlyAlone() ? `You know three ways that the boarding went. There's nobody left who minds which.` : `They still don't agree about the boarding. Somebody told it a new way at breakfast, and nobody even put down their spoon.`);

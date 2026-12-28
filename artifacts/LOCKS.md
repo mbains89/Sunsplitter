@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `089b9671f0a2d6c0ad3576f6e342e21b87955283a9d3c9cf05875555913f2634`
+**Roadmap source SHA-256:** `c3fa6b0d22b3c29a7f1ee179fe65cb4ca6a559d326740b3a9bb0875e1c35e03c`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -203,6 +203,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | L-092 | LOCKED | One more of you. In a run where the Commander had Lena stock for both outcomes, and somebody it could be has lived and was not wronged, there is one scene in the medbay: last in the chapter aboard, or on day thirty-five after a landing. It has the five pregnancy pictures, one for each partner. What the child will be, what it is called and how it goes are never said. No price, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, One more of you | 2026-12-28 | Manraj (art review page, yes to a scene for the pregnancy pictures); the scene and wording by Claude, delegated | `b7453873172635f7970d10a8818552a039268c99` |
 | L-093 | LOCKED | Ten good pictures that had never been shown go in: eight in scenes that were there already, and two with a small scene each, Amara and a joint that lets go (`water_joint`) and Jiro counting how often the vault has been opened (`vault_count`). One of the two scenes in a run at most. No price beyond a point or two of cohesion, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, Ten pictures that were never shown | 2026-12-28 | Manraj (scenes page, yes to all ten; "put them all in"); the wording was on that page | `fac0155ffc2172d55a0a4b679e99d64fe5659664` |
 | L-094 | LOCKED | Time passes, and the ship stops when somebody dies. Ninety-one quiet days in front of Lena's alarm, spent mostly with one person (`long_middle`), and the evening after Lena, Tomas, Elias or Mira dies at their alarm (`night_after`). No price beyond a few points of cohesion or hull, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, Time passes, and the evening after | 2026-12-28 | Manraj (chat, "can you review the full storyline, plot and dialogue and look for updates"); the two scenes and their wording by Claude, delegated under the standing instruction to make small story calls and list them | `ce165697c9eeac2ad4f1cbded9bf629e1fb667ab` |
+| L-096 | LOCKED | Sela's twenty-three yellow circles are a secret map, made without her knowing: of the vault's power line, and of places along the course on the course map. The private scenes, the pictures and the ending's gate don't change. (L-095 is taken by a branch that hasn't landed.) | ROADMAP §14A, Sela's circles are a secret map | 2026-12-28 | Manraj (chat, "lets go with direction 1, they can also represent location on the sector map"); the scenes and their wording by Claude, delegated under the standing instruction to make small story calls and list them | `eab52f9ba2fde3f18a63f5a98c2b9c4e56ee4a78` |
 
 ## Ruled (2026-12-25): who ordered the launch
 

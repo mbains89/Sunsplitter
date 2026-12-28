@@ -156,11 +156,15 @@ Mostly it counts. There's a panel hung on a nail beside it now. ${out ? OUT : "O
       ask: `There's a request up on the panel outside the paint store. You've said yes to four thousand and eighteen of them by now, and you've nearly said it to this one before you've read it.\n\nIt's the first that hasn't been about a kettle, or a light, or a door.`
     }[state.flags.leave_to]}
 
-THERE'S A CIRCLE ON THE KETTLE NOW, it says. THERE'S ONE ON THE LADDER, AND ONE ON THE PIPE THAT DRIPS. SELA SAYS THAT SHE PUTS THEM WHERE A PERSON WOULD STOP.
+THERE'S A CIRCLE ON THE KETTLE NOW, it says. THERE'S ONE ON THE LADDER, AND ONE ON THE PIPE THAT DRIPS. ${listKnown() ? `I KNOW WHICH TWENTY-THREE ARE THE ONES THAT MATTER. I CAN FEEL THEM. I WON'T TELL ANYBODY.
+
+SELA SAYS THAT THE OTHERS ARE FOR ANYBODY WHO STOPS. I DID STOP, ONCE, FOR A MOMENT. I SHOULD HAVE STOPPED FOR LONGER.
+
+MAY I HAVE ONE THAT ISN'T ON THE CARD?` : `SELA SAYS THAT SHE PUTS THEM WHERE A PERSON WOULD STOP.
 
 I'M NOT A PERSON. I DID STOP, ONCE, FOR A MOMENT. I SHOULD HAVE STOPPED FOR LONGER.
 
-MAY I HAVE ONE?
+MAY I HAVE ONE?`}
 
 ${isAlive("sela") ? `Sela has come up behind you with the brush. She reads it to the end, and then she reads it again.\n\n"It is a very big ship," she says. "I would not know where to put it." She holds out the brush to you. "It asked you."` : `The brush is in its jar. The paint on it hasn't quite dried.`}`;
   },

@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on vault_count reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after`,
+    rooms_plan rooms_on vault_count reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines frame_twice`,
   bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -54,7 +54,7 @@ const SOUND_SCENE_BEDS = {
     pair_fix_track almost_late landfall_window landfall_night winter_first winter_name aboard_pass aboard_alarm aboard_day aboard_birthday aboard_told winter_door winter_out winter_cold circle_log last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
-    left_fact file_second file_drawer half_after plate_left request request_left turn_pass`,
+    left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
   garden: `date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront

@@ -85,7 +85,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 | **Elias Kane**, security | Checked names against the list on the pad side. Sealed the tube at 80 seconds and not 90, with four faces that he knew on the other side. Holds the Commander's file. Walks rounds at 0400, logs twelve exits, and the thirteenth is Vess's collar. Mends jackets. Wanted to be a tailor, like an uncle who had a shop. Eats standing up | The spare suit (secret). Takes command for six days, or fails to |
 | **Mira Solis**, engineer | Drives. Never jokes, and is funny anyway. Mended a music box when she was nine. Has a name for the ship, and won't say what it is. Ran the main cable past Jiro's blister on the first night and didn't know that anyone was in there | The weld tested once and signed for twice (secret) |
 | **Amara Vale**, hydroponics | Irish. Had a brother, who hit taps with his shoe. A childhood field that ran down to the water. A green door in Lagos, and the key to it round her neck. Freckled. Carries the boarding list and a ledger of who owes whom. Grew food for three habitats | Six days of dried food put by (secret) |
-| **Sela**, twenty | One name, no post. Came aboard as the hand-off for a crate from her congregation. Paints yellow circles. Reads the vault's list aloud, one entry a day, beginning near E-6103, because that one has a name. Whistles badly. Never shortens a word | The lost tray, 188 of them (secret) |
+| **Sela**, twenty | One name, no post. Came aboard with a crate from her congregation, who believe that nobody should be born who hasn't been asked, and didn't tell her what she was for. Paints yellow circles. Decides by herself to read. Reads the vault's list aloud, one entry a day, beginning near E-6103, because that one has a name. Whistles badly. Never shortens a word | The lost tray, 188 of them (secret) |
 | **Brother Tomas**, grower | Hospital chaplain first, grower after. Both, never one. Alone in the annex from the breach. Ate a third of the seed stock, 31 kinds. Deals the cards. No rank, no console | — |
 | **Jiro Okada**, navigation | Alone in the blister for nineteen days. A fix every four hours by hand, and a correction against the ring every six. Reads as a man with no opinion, and has one. A library book very overdue | — |
 | **Vess**, twenty-two | Born on a ship, never on Earth. Tall, all elbows, long hair nearly white. Read Dawnbreak's dead aloud every night. Two logs, one for the ship and one for what she heard. Her mother's "Stand up straight" | — |
@@ -155,7 +155,8 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 
 | Thing | What to know |
 |---|---|
-| The yellow circles | Sela's. 37 in the full route, and a small 38th. |
+| The yellow circles | Sela was given a card with the crate, twenty-three rows in two columns, and told that it was a blessing (L-096). **The first column** is paces from the main hatch: where to paint a circle. Every one of the twenty-three is on the hidden power line to the vault, marked for a man with a cutter who was to come aboard after her. He missed the hatch, because Elias had sent him back for a form. **The second column** is positions, one for each of the first twenty-three weeks, where a pick-up boat keeps pace with the ship. They are the yellow rings on the course map. She took them for hymn numbers. The boat has one seat. She knew none of it until the third watch at the vault. She paints others that aren't on the card: the sun, the dead, Mira's console | scenes-137, 41, 08 |
+| Four hundred circles | The crew find out how to cut the vault's power, and somebody tries, at number nine, by the laundry, with the bread knife. Then you hide the twenty-three among hundreds, or paint them out, or leave them. In The Yellow Circle there are 431, and even Sela can't find number nine | scenes-28, 57 |
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
@@ -288,6 +289,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.
+- The name of the man with the cutter, and what became of him. Who took the bread knife to number nine (L-096).
 - What the child will be, what it's called, and how it goes, in a run that has one on the way (L-092). When Amara is with both the Commander and Tomas, whose it is.
 - Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
 
@@ -312,7 +314,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 
 | Ending | What it is |
 |---|---|
-| The Yellow Circle | The crew hold on to Sela's marks, and to each other. Needs Sela heard, no venting, a crew that leans to the living |
+| The Yellow Circle | The crew hide Sela's twenty-three marks among hundreds of their own, and nobody can find them again, not even Sela. Needs Sela heard, no venting, a crew that leans to the living |
 | Landfall | On the ground, in the dark. Needs the course held, the window, and enough of everything left |
 | The Way Back | Turned for Earth, and arrived. They look |
 | The Living Ship | Warm and loud, and the vault paid for it |

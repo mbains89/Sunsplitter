@@ -174,7 +174,7 @@ const paths = run((route, plates) => {
 }, ROUTE, PLATES);
 assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
 assert.deepEqual(paths.seen, {
-  circle_rule: ["label", "none", "walls"], circle_hand: ["lamp", "names", "paint"], circle_table: ["feast", "paste", "said"],
+  circle_rule: ["better", "thumb", "worse"], circle_hand: ["lamp", "names", "paint"], circle_table: ["feast", "knife", "said"], // SUN-SELA-ARC-01
   circle_evening: ["all", "amara", "lena", "mira", "sela", "sleep", "vess", "yellow"], circle_log: ["blank", "count", "names", "nothing"]
 });
 

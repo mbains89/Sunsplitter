@@ -895,6 +895,15 @@ Manraj asked, 2026-12-28 16:30 UTC, for a review of the whole storyline, plot an
 - **The evening after** (`night_after`, the same file), after Lena, Tomas, Elias or Mira dies at their alarm: that night, the rest find what they did for everybody and never mentioned. After Mira's death Elias's own evening stays his. A date can't come straight after a death anymore, and the quiet hour before the crisis gives way when the last alarm had one of these.
 - Nothing has a price beyond a few points of cohesion or hull, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in `src/scenes-80.js`.
 
+### Sela's circles are a secret map, 2026-12-28 (L-096)
+
+Manraj, 2026-12-28 16:29 UTC: "the yellow circle story arc with sela seems dumb, can we redo that whole arc?" Offered three directions, Manraj answered at 17:45 UTC: "lets go with direction 1, they can also represent location on the sector map".
+
+- **What the circles are** (SUN-SELA-ARC-01, `src/scenes-137.js`). The people who sent Sela gave her a card with two columns and called it a blessing. The first column marks the vault's hidden power line, for a man with a cutter who missed the hatch. The second marks twenty-three places along the course, where a boat with one seat keeps up with the ship. They are yellow rings on the course map from the moment somebody works it out.
+- **Five new scenes**: you hold the string for her (`list_string`); the ship finds out (`list_lines`); the second column (`list_chart`), and the boat (`list_boat`, by choice); she asks what your habit at the doors is for (`frame_twice`). All of them come to the player without a door.
+- **Rewritten**: `quiet_sela`, `arc_living_2`, `filters_stencil`, `sun_payoff` in its three tellings, and the Yellow Circle route, where the crew hide twenty-three circles among hundreds and Sela has to learn to paint a bad one. The ending says so when the Commander was never any use to her.
+- The private scenes and every picture stay as they were. No ending's gate changes, nobody can die of it, and flags from older saves still load.
+
 ### Ten pictures that were never shown, 2026-12-28 (L-093)
 
 Manraj asked, 2026-12-28 06:19 UTC: "can you see if any scenes for the unused art make sense. Only if the art is good". Ten were offered on a page, with the scene's words beside each. The answer was yes to all ten: "put them all in".

@@ -105,7 +105,7 @@ export function artEventChecks(runtime) {
     if (resolveSceneImage("arc_living_2", scenes.arc_living_2) !== "images/sela_ritual.jpg") return false;
     state.dead.push("sela");
     return resolveSceneImage("arc_living_2", scenes.arc_living_2) === "images/corridor_pressure_3.jpg" &&
-      scenes.arc_living_2.text.includes("Their author does not.");
+      scenes.arc_living_2.text.includes("half a yellow circle");
   })()`);
   check("real vent and silent-opening outcomes use post-event images", `(() => {
     resetRunState(); showScene("silence");

@@ -27,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start(); const mine = scenes[id].choices; start({ telling: "b" }); const theirs = scenes[id].choices;
     if (JSON.stringify(mine.map(rule)) !== JSON.stringify(theirs.map(rule))) errors.push(id + ": the orders differ"); if (mine.some((c, i) => c.text === theirs[i].text)) errors.push(id + ": a button reads the same");
     for (let i = 0; i < mine.length; i++) {
-      start({ flags: id === "lead_prompt" ? { leadership: undefined } : {} }); showScene(id); cancelCinematic(); persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id || !textOf(id).includes(NEW[id])) errors.push(id + ": Continue");
+      start({ flags: id === "lead_prompt" ? { leadership: undefined, list_held: "string" } : {} }); showScene(id); cancelCinematic(); persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id || !textOf(id).includes(NEW[id])) errors.push(id + ": Continue");
       cancelCinematic(); makeChoice(scenes[id].choices[i]); cancelCinematic(); if (state.scene === id || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push(id + "/" + i + ": went to " + state.scene);
     }
     for (const priority of id === "lead_prompt" ? ["repairs", "ration", "planet", undefined] : [undefined]) for (const signal of id === "vess_signal" ? ["chase", "ignore", "study", undefined] : [undefined]) for (const crisis of ["cut", "vent"]) for (const planet of ["committed", undefined]) for (const vault_priority of ["living", "future", undefined]) for (let mask = 0; mask < 32; mask++) {

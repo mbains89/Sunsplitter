@@ -91,22 +91,21 @@ There's no mystery about it. The ship was built for one launch day, and left on 
     ]
   },
 
+  // SUN-SELA-ARC-01: the first one that nobody told her to paint. The list she was given is list_string (src/scenes-137.js).
   quiet_sela: {
-    text: `Sela is sitting by the bulkhead that doesn't open any more. The others go past it quickly, and look at the other wall.
+    text: () => `Sela is sitting by the bulkhead that doesn't open any more. The others go past it quickly, and look at the other wall.
 
-She has a loose piece of plating on her knees, and she's painting a yellow circle on it. It's round already. She's making it rounder.
+She has a loose piece of plating on her knees, and she's painting a yellow circle on it. ${state.flags.list_held ? `It isn't one of the twenty-three. She has looked at the card twice, to be sure.` : `There are twenty-three to do on the walls. She has them on a card, with the paces, and the people who gave it to her said that it was a blessing. This one isn't on the card.`}
 
-You sit down. She isn't surprised. After a while she begins to talk, and she doesn't look up to do it.
+"I hope that it is allowed," says Sela. "I do not know who I would ask."
 
-"The daylight panels are still keeping Earth time," she says. "They think that it is a morning in spring. Nobody has told them. I have not liked to do it myself."
+You sit down. After a while she goes on, and she doesn't look up to do it.
 
-She turns the plate round, so that you can see.
-
-"It was warm," says Sela. "It got in my eyes, and I complained. Those are facts. If we only keep what is useful in the dark, we will forget that there was ever anything to complain of."`,
+"The daylight panels are still keeping Earth time," she says. "They think that it is a morning in spring. Nobody has told them. I have not liked to do it myself." She turns the plate round, so that you can see. "So I did the sun. It was warm. It got in my eyes, and I complained. Nobody asked me to put that down anywhere. I only thought that somebody should."`,
     choices: [
-      { text: "Tell her the yellow is a fact worth protecting.", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `Sela puts down the brush. "Thank you," she says. "It needs two of us. If only one person remembers a thing, it is an opinion." She picks the brush up again, and she does the next part more slowly.` }] },
+      { text: "\"Nobody gave you that one. So it's yours.\"", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"Mine," says Sela, to see how it sounds. "Then I had better sign it." She holds the brush over the plate for a long time. In the end she puts a very small S, and she looks round, in case anybody minds.` }] },
       { text: "Ask what else she would never let go of.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
-      { text: "Say nothing. Leave the plate where it is.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She doesn't mind. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
+      { text: "Say nothing. Hold the tin for her.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She dips the brush without looking, and the tin's there. It takes her a minute to notice that it's you. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
       remember("Sela called the Earth sunrise panels a system that has not been told the truth.");

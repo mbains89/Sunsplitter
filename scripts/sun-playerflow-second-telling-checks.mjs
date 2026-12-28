@@ -27,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const read = (id, telling, set) => {
     resetRunState(); for (const who of ABOARD[id] || []) state.recovered[who] = true;
     if (id !== "wake") kill("rourke", "test");
-    state.flags.course_marks = "tender-relay-lighter-barge";
+    state.flags.course_marks = "tender-relay-lighter-barge"; state.flags.list_told = "hers"; // SUN-SELA-ARC-01: only a save from before it hears at sun_payoff what the circles are
     set && set(); state.flags.telling = telling === "third" ? "b" : telling; if (telling === "third") state.flags.round = "3";
     const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text;
   };

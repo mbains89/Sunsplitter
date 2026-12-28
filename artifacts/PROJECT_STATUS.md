@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-JIRO-PICTURES-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-SELA-ARC-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -369,7 +369,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 876 | SUN-GROK-REDOS-03 | **No new lock.** The last six of the sixteen pictures that Manraj made again in Grok, yes on 2026-12-28: the two drawings of the ship (`ship_drawings`, the records room), a mess table with nobody at it (`reckon_public`), Mira and Tomas with the checked numbers, the hundred and twelve valves (`valves_line`), and the last pictures of The Long Dark (`ending_ship`) and The Yellow Circle (`ending_yellow_circle`). Two were corrected by hand with Manraj's yes: handwriting on the page on the table, and a brighter ship. `reckon_public` shows nobody now, so it also shows after a death |
 | 877 | SUN-TIME-PASSES-01 | **L-094, new (story calls 640 to 645).** From Manraj's review of the whole story. Ninety-one quiet days in front of Lena's alarm, spent mostly with one person who remembers it later (`long_middle`), and the evening after Lena, Tomas, Elias or Mira dies at their alarm, when the rest find what they did for everybody (`night_after`). A date can't come straight after a death anymore |
 | 879 | SUN-FIRST-ASKS-01 | **No new lock (story calls 646 to 649).** From Manraj's review of the whole story. What Lena, Mira, Amara and Sela say before a first night is rewritten in the voices that they have now, and so are the answers and the buttons around the first and second nights and the two showers. The night with Amara and Tomas is told in full; it was four sentences. Nothing is toned down, and no price, gate, flag or picture changes |
-| this PR | SUN-JIRO-PICTURES-01 | **No new lock.** Two pictures showed another man as Jiro. The opening now shows him at his star tracker (`bond_jiro`), and `half_after`, when Mira is asleep on his shoulder, shows him at the star window (`observation_nightshift`) until there is a picture of the two of them. Yes to both by Manraj on 2026-12-28. The three pictures of the other man (`work_jiro_nav`, `offshift_jiro`, `bond_jiro_close`) stay in the gallery for players who have seen them, and no sentence calls him Jiro |
+| 881 | SUN-JIRO-PICTURES-01 | **No new lock.** Two pictures showed another man as Jiro. The opening now shows him at his star tracker (`bond_jiro`), and `half_after`, when Mira is asleep on his shoulder, shows him at the star window (`observation_nightshift`) until there is a picture of the two of them. Yes to both by Manraj on 2026-12-28. The three pictures of the other man (`work_jiro_nav`, `offshift_jiro`, `bond_jiro_close`) stay in the gallery for players who have seen them, and no sentence calls him Jiro |
+| this PR | SUN-SELA-ARC-01 | **L-096, new (story calls 680 to 699).** Sela's yellow circle story is redone, in the direction that Manraj picked: the circles are a secret map that she was given and never told about. Five new scenes in `src/scenes-137.js`, yellow rings and a boat on the course map, new words for the crew turning on the circles (`sun_payoff`) and for the Yellow Circle route and ending. The private scenes and the pictures are unchanged |
 
 ## Open
 

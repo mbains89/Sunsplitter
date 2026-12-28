@@ -42,7 +42,7 @@ const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)
   start({ pregnancy_risk: true }); say(!childComing(), "D: nobody's child"); state.romance.mira = true; say(childComing(), "D: Mira"); kill("mira", "test"); say(!childComing(), "D: a dead partner's child");
   state.romance.vess = true; say(!childComing(), "D: Vess, not yet"); state.flags.vess_intimate = true; say(childComing(), "D: Vess");
   start({ turn_stop: "frame", vault_sacrifice: "future" }); say(!/every one of them asleep/.test(buildWayBackText()), "D: all of them asleep"); state.embryos = 100; say(/every one of them asleep/.test(buildWayBackText()), "D: none missing");
-  start(); say(!/There isn't one by your door/.test(buildYellowCircleText("living")), "D: her circle"); state.promises.sela = "broken"; say(/There isn't one by your door/.test(buildYellowCircleText("living")), "D: no word of the promise");
+  start(); say(!/She calls you Commander/.test(buildYellowCircleText("living")), "D: her circle"); state.promises.sela = "broken"; say(/She calls you Commander/.test(buildYellowCircleText("living")), "D: no word of the promise");
   start({ vault_sacrifice: "future" }); state.ideology.living = 40; say(!/kept the future intact/.test(buildLandfallText("future", null, "hold")), "D: the future intact");
   // E.
   for (const [who, cause] of [["lena", "kept working until the clock ran out"], ["elias", "held the line"], ["tomas", "went back for the living and did not return"], ["jiro", "lost the shared medical line to Lena"]]) {

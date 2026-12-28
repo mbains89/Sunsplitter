@@ -10,8 +10,9 @@ import assert from "node:assert/strict";
 // repeating quiet_sela's "It was warm" lines, so the guard now requires it NOT be quiet_sela prose.
 export function selaAnswerChecks(runtime) {
   const errors = [];
-  const question = "Ask what she would spend to keep a warm world possible.";
-  const answer = '"I would spend all that is mine. It is a short list: the pigment, the hours, the word no. I will not spend what belongs to someone else."';
+  // SUN-SELA-ARC-01: she's asked what she'd like, and her answer is one line.
+  const question = "Ask what she'd like, if nobody was ever going to tell her.";
+  const answer = 'Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."';
   const check = (label, source) => {
     try {
       assert.equal(runtime.evaluate(`(() => {
@@ -19,7 +20,7 @@ export function selaAnswerChecks(runtime) {
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const story = () => document.getElementById("story").innerHTML;
-        const reply = '<p class="choice-reply">Sela answers.</p><p class="choice-reply">' + answer + '</p>';
+        const reply = '<p class="choice-reply">' + answer + '</p>';
         const opensWithAnswer = () => story().startsWith('<div class="scene-text">' + reply) &&
           story().indexOf(reply) < story().indexOf("parts allocation") && story().split(answer).length === 2;
         const click = label => {
@@ -56,7 +57,7 @@ export function selaAnswerChecks(runtime) {
     expect(state.scene === "arc_living_3", "question did not lead to the conflict");
     expect(opensWithAnswer(), "answer is not the first paragraph, once, above the parts argument");
     expect(JSON.parse(readRawSave()).scene === "arc_living_3", "conflict was not autosaved");
-    expect(!readRawSave().includes("I would spend all that is mine."), "reply was written to the save");
+    expect(!readRawSave().includes("I would like to be late for something"), "reply was written to the save");
     const before = JSON.stringify(state);
     display(state.scene, { skipOnEnter: true, resume: true });
     expect(!story().includes(answer) && story().includes("parts allocation"), "answer replayed on re-render");
@@ -69,13 +70,13 @@ export function selaAnswerChecks(runtime) {
       state.flags.sela_attention = "ignored"; state.promises.sela = promise;
       state.cohesion = 40; state.affinity.sela = 20; state.trust.sela = 30;
       display("arc_living_2");
-      const originalQuiet = livingCastOriginals.get(scenes.quiet_sela).text.value;
+      const originalQuiet = String(livingCastOriginals.get(scenes.quiet_sela).text.value);
       expect(!originalQuiet.includes(answer) && !answer.includes("It was warm."), "answer repeats quiet_sela's spent beat");
       const expected = JSON.parse(JSON.stringify(state));
       expected.scene = "arc_living_3"; expected.cohesion += 2;
       expected.affinity.sela += 8; expected.trust.sela += 8; expected.ideology.living += 2;
       const ask = scenes.arc_living_2.choices.find(c => c.text === question);
-      expect(JSON.stringify(ask.reply) === JSON.stringify([{ who: "sela", text: "Sela answers." }, { who: "sela", text: answer }]), "answer is not the Sela tag line plus the exact Sela line");
+      expect(JSON.stringify(ask.reply) === JSON.stringify([{ who: "sela", text: answer }]), "answer is not the exact Sela line");
       click(question);
       expect(JSON.stringify(state) === JSON.stringify(expected), "Ask changed more than its original effects");
       expect(opensWithAnswer(), "missing Sela response above the conflict");

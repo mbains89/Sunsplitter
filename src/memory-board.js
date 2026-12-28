@@ -82,7 +82,7 @@ const OTHER_ROADS = [
   ["yellow_circle", () => {
     const f = state.flags;
     if (f.crisis === "vent" || !isAlive("sela") || f.vault_sacrifice === "future") return "";
-    return f.sun_doctrine === "scrubbed" ? `Elias still has most of a tin of gray paint. You can see where the circles were. Sela asked you what they were for, and she would have liked to find out.`
+    return f.sun_doctrine === "scrubbed" ? `Elias still has most of a tin of gray paint. You can see where the circles were. Sela would have painted four hundred, so that nobody could tell which of them mattered. She had already been to look for a bigger pot.`
       : f.sela_attention === "ignored" ? `Early on, Sela asked you to come and sit with her, and you had numbers to look at. She has never mentioned it. She still sits on the left, and leaves the rest of the step.`
       : anyLeftBehind() ? `Sela goes round with the lamp in the evenings, and there's one name that she won't say until you've gone past.` : "";
   }],

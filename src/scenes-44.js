@@ -110,7 +110,7 @@ You say that you know what first means. He goes off down the corridor, at the sa
     get text() {
       let t = `Sela is adjusting the lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint on the walls, and I have no job."`;
+"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint circles on the walls, and nobody can say what they are for. I cannot say it myself."`;
       if (state.flags.sela_vault_vow === "accepted") {
         t += `\n\n"You have promised that you will not use your rank to put me inside the vault," she says. "I am speaking now of the other direction. One day a number of people may ask you to put me out."`;
       }

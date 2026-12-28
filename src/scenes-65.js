@@ -234,6 +234,10 @@ function courseStations() {
   });
   if (isRecovered("vess")) past.push({ kind: "reached", label: "Dawnbreak", note: "Vess came aboard" });
   else if (state.dead.includes("vess")) past.push({ kind: "missed", label: "Dawnbreak", note: "Vess was left behind" });
+  // SUN-SELA-ARC-01, src/scenes-137.js: the boat that keeps up with the ship.
+  const boat = { kind: "boat", label: f.list_boat && f.list_boat !== "passed" || state.scene === "list_boat" ? "The boat with one seat" : "A yellow lamp" };
+  if (f.list_chart && !f.list_boat) ahead.unshift({ ...boat, note: "Keeping up with you", side: true });
+  else if (f.list_boat) past.push({ ...boat, side: true, note: ({ hers: "Sela told it no", no: "You told it no", lied: "Gone home happy", stripped: "Lamp put out", passed: "It fell behind" })[f.list_boat] });
   if (f.planet || f.position_certain) ahead.push({ kind: "planet", label: "The rogue planet", note: f.planet === "committed" ? "Course set" : f.planet === "deferred" ? "Told to wait" : "No order given" });
   else ahead.push({ kind: "none", label: "No course set" });
   return { past, ahead };
@@ -251,6 +255,14 @@ function courseMapHtml(near) {
     return d + ` C${from.x} ${mid} ${p.x} ${mid} ${p.x} ${p.y}`;
   }, `M${points[0].x} ${points[0].y}`);
   const here = points.findIndex(at => at.kind === "here"), height = 60 + (rows.length - 1) * ROW;
+  // The second column of Sela's card: twenty-three places, from Earth to a little way ahead. A place that falls on a name is still drawn, under it.
+  const beads = near || !state.flags.list_chart ? "" : Array.from({ length: 23 }, (_, i) => {
+    const y = points.at(-1).y + (points[here].y - ROW * 0.7 - points.at(-1).y) * (i + 1) / 23, k = Math.min(points.length - 2, Math.max(0, points.findIndex(p => p.y > y) - 1)), a = points[k], b = points[k + 1];
+    let lo = 0, hi = 1; // the line is a curve: find where along it this height is
+    for (let n = 0; n < 12; n++) { const t = (lo + hi) / 2, m = (a.y + b.y) / 2, at = (1 - t) ** 3 * a.y + 3 * t * (1 - t) * m + t ** 3 * b.y; if (at < y) lo = t; else hi = t; }
+    const x = a.x * (1 - lo) ** 2 * (1 + 2 * lo) + b.x * lo ** 2 * (3 - 2 * lo);
+    return `<circle class="course-yellow" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/>`;
+  }).join("");
   const stars = Array.from({ length: rows.length * 5 }, (_, i) => `<circle class="course-star" cx="${(i * 97 + 31) % 332 + 4}" cy="${(i * 61 + 17) % height}" r="${i % 4 ? 0.7 : 1.2}"/>`).join("");
   const marks = points.map(at => {
     const x = at.side ? at.x + 38 : at.x, r = at.kind === "planet" ? 11 : at.kind === "start" ? 9 : 6;
@@ -261,11 +273,11 @@ function courseMapHtml(near) {
       `<text class="course-label course-label-${at.kind}" x="${x + 22}" y="${at.note ? at.y - 1 : at.y + 5}">${escapeHtml(at.label)}</text>` +
       (at.note ? `<text class="course-note" x="${x + 22}" y="${at.y + 14}">${escapeHtml(at.note)}</text>` : "");
   }).join("");
-  const said = [...past, { label: "you are here" }, ...ahead].map(at => at.label + (at.note ? ` (${at.note.toLowerCase()})` : "")).join(", ");
+  const said = [...past, { label: "you are here" }, ...ahead].map(at => at.label + (at.note ? ` (${at.note.toLowerCase()})` : "")).join(", ") + (beads ? ". Twenty-three yellow rings along the way" : "");
   return `<svg class="course-map" viewBox="0 0 340 ${height}" role="img" aria-label="${escapeHtml(`Course map, from Earth outward: ${said}.`)}">${stars}` +
-    `<path class="course-line course-line-ahead" d="${line}"/><path class="course-line" d="${line}" pathLength="${rows.length - 1}" stroke-dasharray="0 ${here} ${rows.length}"/>${marks}</svg>`;
+    `<path class="course-line course-line-ahead" d="${line}"/><path class="course-line" d="${line}" pathLength="${rows.length - 1}" stroke-dasharray="0 ${here} ${rows.length}"/>${beads}${marks}</svg>`;
 }
 
 function courseSceneMapHtml(id) {
-  return id === "course_men" || id === "course_open" ? courseMapHtml(true) : "";
+  return id === "course_men" || id === "course_open" ? courseMapHtml(true) : id === "list_chart" ? courseMapHtml() : ""; // SUN-SELA-ARC-01
 }
