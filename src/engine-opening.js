@@ -91,7 +91,7 @@ const OPENING_CREW = [
     text: "Amara Vale is calling out names, one at a time, and waiting after each one. Sela is twenty. She sits on a crate at the end of the row, and listens to all of them." },
   { who: ["tomas"], art: "images/quiet_tomas.jpg", alt: "Tomas sorts seedlings at a table, looking up at you.",
     text: "Brother Tomas has taken the last of the seeds out to the growing annex. He says good night to them." },
-  { who: ["jiro"], art: "images/work_jiro_nav.jpg", alt: "Jiro leans over a lit navigation screen.",
+  { who: ["jiro"], art: "images/bond_jiro.jpg", alt: "Jiro holds the eyepiece of a star tracker, an empty stool beside him.",
     text: "Jiro Okada is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
   { who: ["rourke"], art: "images/rourke_bodysuit.jpg", alt: "Rourke alone in a long wet corridor, looking past you.",
     text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },

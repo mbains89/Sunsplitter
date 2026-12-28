@@ -228,7 +228,8 @@ else's exercises in it, as far as chapter six, and the last one is wrong. He has
 and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
 the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and
 planted carrots in the shape of the two of you; the second time you had to confirm the delay to the panel by voice. Sela tells one true thing for each
-thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night.
+thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night. Amara and Tomas together: he asks if he may, about
+everything; the sprinklers come on in the middle of it; and afterward he puts out the lamps with nothing on and says good night to every rack (`src/scenes-31.js`).
 
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that

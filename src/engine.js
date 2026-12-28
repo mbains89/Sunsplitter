@@ -2105,8 +2105,7 @@ const PLATE_FACES = {
   "images/offshift_elias.jpg": ["elias"],
   "images/bond_elias_close.jpg": ["elias"],
   "images/quiet_tomas_2.jpg": ["tomas"],
-  "images/bond_jiro_close.jpg": ["jiro"],
-  "images/work_jiro_nav.jpg": ["jiro"],
+  // SUN-JIRO-PICTURES-01: bond_jiro_close, work_jiro_nav and offshift_jiro show another man, so no scene uses them.
   "images/bond_jiro.jpg": ["jiro"],
   "images/vess_signal_2.jpg": ["vess"],
   "images/vess_signal_3.jpg": ["vess"],

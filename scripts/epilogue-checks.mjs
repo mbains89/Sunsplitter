@@ -39,9 +39,9 @@ export function epilogueChecks(runtime) {
     state.recovered.tomas = state.recovered.jiro = true;
     display("vess_boarding");
     for (const label of ["Get her through the collar", "Accept the offer",
-      "Let her send them", "Let the hour end", "Walk in on Amara and Tomas",
-      "Stay. Join", "Dress and leave", "Amara locks the bay", "Negotiate: delay half",
-      "Match her honesty"]) click(label);
+      "Let her send them", "Let the hour end", "The light's on in the growing bay",
+      "Say yes, out loud", "Get dressed, and go", "Amara locks the bay", "Half a cycle, with your name",
+      "Walk out of there with her"]) click(label);
     for (let i = 0; i < 12 && state.scene !== "debt_notice"; i++) {
       const b = gameplayChoiceButtons().find(b => !b.disabled);
       expect(b, "promise return has no exit");
@@ -94,7 +94,7 @@ export function epilogueChecks(runtime) {
     // The actual decline/privacy handlers must not create participation facts.
     resetRunState(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     state.flags.hydro = "full"; display("vess_offer"); click("Decline. Log it clean.");
-    display("romance_amara_tomas"); click("Leave them the privacy");
+    display("romance_amara_tomas"); click("Leave them to it");
     expect(state.scene === "debt_notice" && !html().includes(group) && !html().includes("Vess offered") &&
       !html().includes(intimate), "decline/privacy fabricated a relationship");
     resetRunState(); state.recovered.vess = true;

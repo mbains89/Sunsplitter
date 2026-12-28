@@ -17,7 +17,7 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
   romance_lena_1: {
     expected: "images/romance_lena_1.jpg",
     forbidden: ["images/shower_lena.jpg", "images/observation_bridge_alt_2.jpg"],
-    textNeedle: "observation blister",
+    textNeedle: "cold up here in the blister",
     leftover: { id: "lena_shower", image: "images/shower_lena.jpg" }
   },
   romance_amara_1: {

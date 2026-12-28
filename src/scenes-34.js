@@ -37,9 +37,9 @@ She hooks the cold drawer open with one foot. There's a single dose in it, with 
 
 She's looking straight at you. "I've talked myself out of it twice," says Lena. "I'm asking because it turns out that I'd like the months."`,
     choices: [
-      { text: "Authorize the last regenerative for her. Stay. Accept the public cost.", next: "pursuit_lena_sex", effects: { supplies: -4, cohesion: -4 }, affinity: { lena: 12, elias: -3, mira: -2 }, trust: { lena: 8 }, flag: { pursuit_lena_cost: "regen", lena_regen: true }, lean: { living: 2 } },
-      { text: "Negotiate: authorize it, but record that the private history is not invisible.", next: "pursuit_lena_sex", effects: { supplies: -3, cohesion: -2 }, affinity: { lena: 9 }, trust: { lena: 5 }, flag: { pursuit_lena_cost: "honest_regen", lena_regen: true } },
-      { text: "Walk. You will not take comfort that spends the last dose on private history.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" },
+      { text: "Sign it out to her, with her name on the board. Stay.", next: "pursuit_lena_sex", effects: { supplies: -4, cohesion: -4 }, affinity: { lena: 12, elias: -3, mira: -2 }, trust: { lena: 8 }, flag: { pursuit_lena_cost: "regen", lena_regen: true }, lean: { living: 2 } },
+      { text: "Sign it out, and write down that the two of you are together. Stay.", next: "pursuit_lena_sex", effects: { supplies: -3, cohesion: -2 }, affinity: { lena: 9 }, trust: { lena: 5 }, flag: { pursuit_lena_cost: "honest_regen", lena_regen: true } },
+      { text: "Say no. The dose stays in the drawer.", next: "debt_notice", affinity: { lena: 3 }, mark: { lena: "pursuit_declined" },
         reply: [{ who: "lena", text: `Lena shuts the drawer. "Good," she says. "It's what I'd have told you to do, if you'd been a patient's family." She gets the coat down from its hook, and does it up. It takes her two goes to find the first buttonhole.` }] }
     ],
     onEnter: () => { if (!isAlive("lena")) return "pursuit_window"; },
@@ -67,12 +67,12 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
     },
     get choices() {
       const opts = [
-        { text: "Refuse the soft story. Leave on her terms.", next: "prom_make_lena_ag", affinity: { lena: 8 } },
-        { text: "Hold the silence with her a minute longer. Then go.", next: "prom_make_lena_ag", affinity: { lena: 6 } }
+        { text: "Don't say anything soft. Go.", next: "prom_make_lena_ag", affinity: { lena: 8 } },
+        { text: "Sit with her a minute longer, and then go.", next: "prom_make_lena_ag", affinity: { lena: 6 } }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("lena") && !state.flags.lena_rear_done) {
-        opts.push({ text: "Stay a breath longer. Watch her before the coat is fully buttoned.", next: "lena_rear" });
+        opts.push({ text: "Stay a bit longer. She hasn't done the coat up.", next: "lena_rear" });
       }
       return opts;
     },
