@@ -189,7 +189,7 @@ sound, and people took photographs. Nobody says what it was, and no two agree ab
 her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
 millimeters. Tomas carried crates past the people at the fence, who came last on his loading sheet (in The Living Ship he pins it up with that side showing, L-089). Amara had her back to it, calling names, and then looked for the lights of Lagos. Jiro's star tracker lost
 three of its nine stars. Sela was looking at the box; a woman kept her place in the line. Vess heard it go quiet, and logged it as a fault in her own set.
-**The first hour** (the opening pictures, L-090, `OPENING_CREW` in `src/engine-opening.js`): Elias was counting who got in, twice. Lena had a whole hospital to herself, and washed her hands. Mira had
+**The first hour** (the opening pictures, L-091, `OPENING_CREW` in `src/engine-opening.js`): Elias was counting who got in, twice. Lena had a whole hospital to herself, and washed her hands. Mira had
 the wall off, after a noise that wasn't in the manual. Amara was calling out names, and Sela sat on her crate at the end of the row. Tomas was with the seeds in the growing annex, and Jiro was in
 the navigation blister. Rourke was whistling in the docking tube, and stopped. There was something at door six, so he got out his keys. Then the ring tore open. The opening never says
 what was there, or that Lena went in with no suit on: those are told later.

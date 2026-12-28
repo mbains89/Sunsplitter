@@ -1,4 +1,4 @@
-// SUN-OPENING-SHOTS-01 (L-090) — the long opening, seen once on each device. Drives the real scripts through
+// SUN-OPENING-SHOTS-01 (L-091) — the long opening, seen once on each device. Drives the real scripts through
 // simulate.loadGame. Checks that:
 //   1. a first run shows it: a shot for each of the seven who live, one for Rourke, then the ring; every picture is in the tree, has a
 //      light copy and a description, and shows nobody but the people the shot is about (and the Commander from behind);

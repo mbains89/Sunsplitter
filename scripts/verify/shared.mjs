@@ -37,6 +37,7 @@ export const EXPECTED_SCRIPTS = [
   "src/hitl-unshadow.js",
   "src/picture-words.js",
   "src/phone-view.js",
+  "src/voices.js",
   "src/audio.js",
   "src/review-build-stamp.js"
 ];

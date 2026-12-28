@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names. Spoken lines for the crew and the ship were asked for by Manraj on 2026-12-27 (L-090): the player and its setting are built, and stay hidden until Manraj has approved the script and the lines are recorded.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -887,7 +887,7 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
-### The opening in still pictures, 2026-12-28 (L-090)
+### The opening in still pictures, 2026-12-28 (L-091)
 
 Manraj asked whether an opening film or opening pictures would be better, after a film that did not come out well, and then, 2026-12-28 04:30 UTC: "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt".
 

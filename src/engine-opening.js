@@ -70,7 +70,7 @@ const INTRO_SLIDE_TEXT = [
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
 const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
 
-// SUN-OPENING-SHOTS-01 (L-090): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
+// SUN-OPENING-SHOTS-01 (L-091): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
 // happened to Rourke: he heard something at door six and went to look. What it was is the mystery of src/first-night.js, so no
 // shot shows it or hints at it. That Lena went in without a suit is hers to tell, months later (scenes-03).
 // Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
