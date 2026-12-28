@@ -18,7 +18,8 @@
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: only living crew can be sat across from, and every
 //   scene redirects when its person is gone. Answers name nobody but the speaker, the Commander and Tomas.
 // IMAGE: REUSE images/bond_tomas.jpg for the table, the official portrait of whoever is across from
-//   you, and images/art_r2_empty_berths.jpg (people-free) for the private hand. No new art.
+//   you, and images/art_r2_empty_berths.jpg (people-free) for the private hand. Vess's has her own picture,
+//   images/vess_window_night.jpg, made and approved by Manraj (SUN-VESS-WINDOW-01, L-095).
 // CHRONOLOGY: VC-09, one more quiet interval in the post-vault corridor.
 // ═════════════════════════════════════════════════════════════════
 
@@ -273,7 +274,7 @@ It is the contraction that does it. It is not cold in here at all. "I call," you
 She is warm all the way down. She keeps her eyes on yours and moves your hands where she wants them, and when her sentences stop being complete she lets them go, one after another, and does not go back for any of them.
 
 "That was a good game," she says at last, with her head on your chest. "I do not believe that I lost it."`,
-  vess: `Vess wants the rules, so you explain them.
+  vess: `Vess has brought the cards up to the observation deck, and a gray blanket, and somebody's lamp. She sits down on the floor with her back to the stars. She wants the rules, so you explain them.
 
 "That's inefficient," she says. "I could just take them off."
 
@@ -287,7 +288,9 @@ On the seventh she checks her cards, and then she checks you. She does not hurry
 
 "Yes." It comes slowly, at human speed, and a flush climbs her neck with it. "It isn't about the cards."
 
-She gets out of the rest without any procedure whatever. She wants to be on top, where she can see, and she wants you to talk to her, and when you run out of things to say she tells you to start again from the top. Later she lies across you and deals solitaire on your chest, one-handed, very seriously. "Seven of hearts," she says. "Hold still. You're the table."`
+She gets out of the rest without any procedure whatever. She wants to be on top, where she can see, and she wants you to talk to her, and when you run out of things to say she tells you to start again from the top. Later she lies across you and deals solitaire on your chest, one-handed, very seriously. "Seven of hearts," she says. "Hold still. You're the table."
+
+It doesn't come out. She sits up against you instead, with the blanket over her hips and all of the stars behind her, and for once she doesn't count any of them.`
 };
 
 registerScenes({
@@ -400,9 +403,9 @@ registerScenes({
   },
 
   // PRE: cards_table, the night over, with a living partner whose promise is not broken
-  // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // WRITES: one private memory | DEATH: none | IMAGE: images/vess_window_night.jpg with Vess, else REUSE images/art_r2_empty_berths.jpg (people-free)
   cards_private: {
-    image: "images/art_r2_empty_berths.jpg",
+    get image() { return state.flags.cards_private === "vess" && cardsPrivateWith("vess") ? "images/vess_window_night.jpg" : "images/art_r2_empty_berths.jpg"; },
     onEnter: () => {
       const who = state.flags.cards_private;
       if (!cardsPrivateWith(who)) return "act3_spine_next";
