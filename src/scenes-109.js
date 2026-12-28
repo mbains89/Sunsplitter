@@ -125,6 +125,7 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
   // PRE: winter_cold or winter_out | WRITES: winter_cradle, by choice | DEATH: none | IMAGE: REUSE images/vault.jpg (people-free)
   winter_cradle: {
     image: "images/vault.jpg",
+    onEnter: () => childDue() ? "child_coming" : undefined, // SUN-ONE-MORE-01, src/scenes-133.js
     text: () => {
       let t = `There's a book that came with the vault. The first page is a list of what has to be true before you may wake anybody.
 
