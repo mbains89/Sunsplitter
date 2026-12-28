@@ -85,17 +85,18 @@ registerScenes({
       const order = isAlive("mira") ? `Mira worked that out. On the work order, under REASON, she has put their names.`
         : isAlive("jiro") ? `Jiro worked that out. On the work order, under REASON, he has put their names.`
         : `It's in the manual, on a page that nobody had ever opened.`;
-      let t = toldAgain()
+      const third = toldThird(); // SUN-THIRD-RUN-05
+      let t = third ? THIRD_LATE.farewell(again, order, crowd, name) : toldAgain()
         ? `Your cup goes up off the table by itself, and the tea comes out of it and stays there, in a ball.\n\nThe ship has stopped turning${again}. You signed for it an hour ago. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays with you. ${order}\n\n`
         : `The ship has stopped turning${again}.\n\nIt has to, for this. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays where you left it. ${order}\n\n`;
-      t += crowd ? `So you've all come down to the aft lock, and they've been brought up from the cold section. It didn't take long. They don't weigh anything.`
+      if (!third) t += crowd ? `So you've all come down to the aft lock, and they've been brought up from the cold section. It didn't take long. They don't weigh anything.`
         : name ? `So you and ${name} have brought them up from the cold section to the aft lock. It didn't take long. They don't weigh anything.`
         : `So you've brought them up from the cold section to the aft lock. There was nobody to take the other end. There didn't need to be. They don't weigh anything.`;
       t += `\n\n${all.map(who => FAREWELL_WITH[who]).join(" ")} `;
       t += crowd ? `Nobody has owned up to any of it.` : name ? `You did some of that. ${name} did the rest.` : `You did all of that yourself, and it still takes you a moment to look at it.`;
       const shut = [...new Set(state.dead)].filter(who => inLowerRing(who) && !all.includes(who));
       if (shut.length) t += `\n\n${whatRemainsJoinNames(shut)} ${shut.length === 1 ? "isn't" : "aren't"} here. The lower ring is still shut. You've never asked anybody to open it.`;
-      t += crowd ? `\n\nSomebody asks if there are words for this. There are. They're all about earth.` : name ? `\n\n${name} asks if there are words for this. There are. They're all about earth.` : `\n\nThere are words for this. You look them up. They're all about earth.`;
+      t += third ? `\n\n${THIRD_LATE.farewellWords(crowd, name)}` : crowd ? `\n\nSomebody asks if there are words for this. There are. They're all about earth.` : name ? `\n\n${name} asks if there are words for this. There are. They're all about earth.` : `\n\nThere are words for this. You look them up. They're all about earth.`;
       return t;
     },
     get choices() {

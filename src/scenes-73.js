@@ -63,6 +63,7 @@ registerScenes({
     image: "images/observation_bridge_alt_3.jpg",
     onEnter: () => { if (isRecovered("tomas") || leftBehind("tomas")) return "act2_spine_next"; },
     text: () => {
+      if (toldThird()) return THIRD_LATE.left_tomas(); // SUN-THIRD-RUN-05
       let t = `The burn isn't made, and the ship goes on the way it was going.
 
 For a while it looks like nothing at all. The green light is still there, aft and a little below. Each time you look it is only slightly smaller.`;

@@ -233,11 +233,11 @@ registerScenes({
 
 "It will not stay where I put it," she says. "I would be glad of a person."`)}
 
-So you stand by the main hatch and hold the end of a piece of string. She walks off down the corridor, very straight, and you can hear her counting. She stops. She looks at a card, and she kneels down, and she paints a yellow circle on the wall, about as big as a plate. It takes her a long time. She does the edge twice.
+${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end of a piece of string. She walks off down the corridor, very straight, and you can hear her counting. She stops. She looks at a card, and she kneels down, and she paints a yellow circle on the wall, about as big as a plate. It takes her a long time. She does the edge twice.
 
 "That is three," says Sela, when she gets back. "There are twenty-three. They gave me the list when they gave me the crate. It is a blessing, for the ship." She begins to wind up the string. "The other column is hymns, I think. Nobody said.
 
-"It is the only thing that I have been given to do," she says. "I am trying not to hurry it." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`,
+"It is the only thing that I have been given to do," she says. "I am trying not to hurry it." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`}`,
     choices: [
       { text: "\"I like knowing what to do in the morning.\"", next: "lives_back", flag: { list_held: "morning" }, affinity: { sela: 5 }, effects: { cohesion: 1 },
         reply: [{ who: "sela", text: `"Yes," says Sela. She's so pleased that she drops the string. "That is it exactly. I have twenty more mornings." She goes after it down the corridor.` }] },
