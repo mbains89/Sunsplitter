@@ -60,7 +60,7 @@ function exactCommit(sourceRef, root = ROOT) {
   return commit;
 }
 
-function trackedTree(commit, root = ROOT) {
+export function trackedTree(commit, root = ROOT) {
   const raw = git(["ls-tree", "-r", "-z", commit], { root, binary: true });
   return raw.toString("utf8").split("\0").filter(Boolean).map(record => {
     const tab = record.indexOf("\t");
@@ -100,7 +100,7 @@ function blobAt(commit, path, root = ROOT) {
   return git(["cat-file", "blob", `${commit}:${path}`], { root, binary: true });
 }
 
-function runtimeClosure(commit, tracked, root = ROOT) {
+export function runtimeClosure(commit, tracked, root = ROOT) {
   const byPath = new Map(tracked.filter(entry => entry.type === "blob").map(entry => [entry.path, entry]));
   const required = new Set(["index.html", "VERSION.md"]);
   const indexEntry = byPath.get("index.html");

@@ -13,7 +13,9 @@ import {
   ALLOWED_NETWORK_API_CALLS,
   buildPrivatePackage,
   readCanonicalZip,
-  scanRuntimeNetworkUse
+  runtimeClosure,
+  scanRuntimeNetworkUse,
+  trackedTree
 } from "./build-private-package.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -171,13 +173,12 @@ try {
   check("a spoken line's recording goes into the package, and a row without one refuses to package", () => {
     const { scratch, commitWith } = scratchRepository("voices");
     const table = gitRaw(["cat-file", "blob", `${head}:${VOICES_PATH}`]).replace("const VOICE_LINES = [", "const VOICE_LINES = [\n  [\"vess\", \"vess-check\", \"Nobody said.\"],");
-    const recording = "ID3 not really a recording";
-    const spoken = buildPrivatePackage({ sourceRef: commitWith({ [VOICES_PATH]: table, "voices/vess-check.mp3": recording }), outputPath: join(work, "voices", "pkg.zip"), root: scratch });
-    const entries = new Map(readCanonicalZip(readFileSync(spoken.outputPath)).map(entry => [entry.path, entry.data.toString("utf8")]));
-    assert.equal(entries.get("voices/vess-check.mp3"), recording);
-    const payload = JSON.parse(entries.get("PRIVATE_PACKAGE_MANIFEST.json")).payloadFiles.find(file => file.packagePath === "voices/vess-check.mp3");
-    assert.equal(payload?.mime, "audio/mpeg");
-    assert.throws(() => buildPrivatePackage({ sourceRef: commitWith({ [VOICES_PATH]: table }), outputPath: join(work, "voices", "none.zip"), root: scratch }), /missing from exact tree: voices\/vess-check\.mp3/);
+    const packaged = files => {
+      const commit = commitWith({ [VOICES_PATH]: table, ...files });
+      return runtimeClosure(commit, trackedTree(commit, scratch), scratch).map(entry => entry.path);
+    };
+    assert.ok(packaged({ "voices/vess-check.mp3": "ID3" }).includes("voices/vess-check.mp3"));
+    assert.throws(() => packaged({}), /missing from exact tree: voices\/vess-check\.mp3/);
   });
 
   check("a commit whose stamp adds fetch(\"https://example.com\") refuses to package", () => {

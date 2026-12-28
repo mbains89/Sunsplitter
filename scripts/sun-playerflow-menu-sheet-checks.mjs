@@ -397,6 +397,8 @@ const SHEET = `(() => {
   const sheet = document.getElementById("menu-sheet"), panel = sheet.querySelector(".menu-panel");
   const close = document.getElementById("menu-close").getBoundingClientRect(), p = panel.getBoundingClientRect();
   const unreachable = [];
+  // The Voices row is hidden until there is a spoken line; measure the sheet with it there.
+  if (!VOICE_LINES.length) { VOICE_LINES.push(["ship", "ship-check", "No page says this."]); syncVoicesControls(); }
   for (const id of ${JSON.stringify(SHEET_STOPS)}) {
     const el = document.getElementById(id);
     el.scrollIntoView({ block: "nearest" });
