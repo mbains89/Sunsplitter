@@ -182,9 +182,9 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
 
   // PRE: turn_watch with a living partner whose promise is not broken | WRITES: one private memory | DEATH: none
   // DEAD SPEECH/APPEARANCE: entry redirects unless the partner is living and aboard
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: nightPlate (src/scenes-128.js): the partner's own picture, or REUSE images/art_r2_empty_berths.jpg (people-free)
   turn_watch_hour: {
-    image: "images/art_r2_empty_berths.jpg",
+    get image() { return nightPlate("turn", state.flags.turn_watch); },
     onEnter: () => {
       const who = state.flags.turn_watch;
       if (!landfallPartners().includes(who) && !nightAllHas(who)) return "turn_who";

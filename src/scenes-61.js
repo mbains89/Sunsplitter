@@ -168,7 +168,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   // PRE: radio_record with Vess a living partner, vess_intimate and her promise not broken
   // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_observation_wreck.jpg (people-free)
   radio_private: {
-    image: "images/art_r2_observation_wreck.jpg",
+    image: "images/lingerie_vess.jpg", // SUN-NIGHT-PICTURES-01
     onEnter: () => {
       if (!isAlive("vess") || !state.flags.vess_intimate || !landfallPartners().includes("vess")) return "act3_spine_next";
       remember("One spool with Vess, on the night watch. It has no label.");
@@ -177,7 +177,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
 
 You tell her what you would like to do. The needle jumps. She looks at it with real interest, and then at you.
 
-"Say that one slower," says Vess.
+"Say that one slower," says Vess. She keeps her headset on. She wants to hear it the way that the tape does.
 
 She sits up on the edge of the console and pulls you in between her knees, and the two of you find out what moves it. Your thumb on the inside of her wrist, hardly at all. Your mouth under her ear, a quarter of the scale. The underlayer comes down, and then off, and she holds your head where she wants it, and the needle starts to swing. Then you go down on your knees on the deck and put your mouth on her, and it goes over against the stop and stays there. Vess has kept her eyes on a dial through six years of watches. She shuts them.
 

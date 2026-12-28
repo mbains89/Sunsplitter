@@ -195,9 +195,9 @@ registerScenes({
 
   // PRE: landfall_night with a living partner whose promise is not broken | WRITES: one private memory
   // DEATH: none | DEAD SPEECH/APPEARANCE: entry redirects unless the partner is living and aboard
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: nightPlate (src/scenes-128.js): the partner's own picture, or REUSE images/art_r2_empty_berths.jpg (people-free)
   landfall_night_hour: {
-    image: "images/art_r2_empty_berths.jpg",
+    get image() { return nightPlate("landfall", state.flags.landfall_night); },
     onEnter: () => {
       const who = state.flags.landfall_night;
       if (!landfallPartners().includes(who) && !nightAllHas(who)) return "landfall_threshold";

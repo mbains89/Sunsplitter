@@ -197,6 +197,17 @@ function closingOthersLine(title, near) {
 function nightAll() { return landfallPartners().filter(who => who !== "amara_tomas").length > 1; }
 function nightAllHas(value) { return value === "all" && nightAll(); }
 function nightAllNames() { return whatRemainsJoinNames(landfallPartners().filter(who => who !== "amara_tomas")); }
+// SUN-NIGHT-PICTURES-01: whose picture it is, on each of those three nights. Everybody else keeps the empty bunks.
+const NIGHT_PLATES = {
+  landfall: { vess: "images/afterglow_vess.jpg", sela: "images/pursuit_sela.jpg", amara: "images/night_amara.jpg", amara_tomas: "images/amara_tomas_afterglow.jpg" },
+  circle: { vess: "images/rear_vess.jpg", mira: "images/pursuit_mira.jpg", sela: "images/romance_sela_1.jpg", amara_tomas: "images/amara_tomas_2.jpg" },
+  turn: { vess: "images/night_vess.jpg", amara_tomas: "images/amara_tomas_intimate.jpg" }
+};
+function nightPlate(where, value) {
+  const with_ = landfallPartners(), all = with_.filter(who => who !== "amara_tomas");
+  if (nightAllHas(value) && all.length === 2 && all.includes("vess") && all.includes("amara")) return "images/vess_amara_covering.jpg"; // the two of them are together with you, and not without (Manraj, 2026-12-28)
+  return (with_.includes(value) && NIGHT_PLATES[where][value]) || "images/art_r2_empty_berths.jpg";
+}
 function nightAllText(where) {
   const all = landfallPartners().filter(who => who !== "amara_tomas");
   let t = {
