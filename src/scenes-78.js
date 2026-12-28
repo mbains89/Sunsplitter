@@ -80,9 +80,9 @@ const LEFT_SIGNED = {
 registerScenes({
 
   // PRE: anybody left behind, at the late corridor | WRITES: left_sign by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: images/form_on_airlock.jpg (people-free)
   left_sign: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/form_on_airlock.jpg",
     text: () => {
       const gone = ["tomas", "jiro", "vess"].filter(leftBehind);
       let t = `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.

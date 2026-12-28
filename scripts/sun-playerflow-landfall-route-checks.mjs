@@ -25,7 +25,7 @@ const PLATES = {
   landfall_night_hour: ["images/art_r2_empty_berths.jpg", "images/afterglow_vess.jpg", "images/pursuit_sela.jpg", "images/night_amara.jpg", "images/amara_tomas_afterglow.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   landfall_threshold: "images/abandoned_sealed.jpg",
   winter_first: "images/observation_bridge_alt_2.jpg",
-  winter_name: "images/observation_reckon_3.jpg",
+  winter_name: "images/corridor_in_mist.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/bridge_in_cloud.jpg",
   winter_out: "images/ending_landfall_ice.jpg",

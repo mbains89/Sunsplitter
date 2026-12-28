@@ -14,7 +14,7 @@
 //   isn't here, and whoever is still behind the door of the lower ring is said to be there.
 // CANON: weight aboard comes from the ship's turning (scenes-59, 62). Let go from a ship that isn't turning, a body keeps
 //   the ship's own speed, and stays beside it until the drive is lit.
-// IMAGE: REUSE images/ship_exterior_2.jpg (people-free). Wanted: three small lamps in the dark beside the hull, seen from a window.
+// IMAGE: images/farewell_lamps.jpg (people-free), a lamp at the window by the hull. SUN-GROK-REDOS-02.
 // ═════════════════════════════════════════════════════════════════
 
 // The first line for each of them is what somebody has put in with them. Nobody says who.
@@ -75,9 +75,9 @@ function farewellEndingLine() {
 registerScenes({
 
   // PRE: before offshift_open or faction_split, somebody besides Rourke in the cold section | WRITES: farewell by choice | DEATH: none
-  // IMAGE: REUSE images/ship_exterior_2.jpg (people-free)
+  // IMAGE: images/farewell_lamps.jpg (people-free)
   farewell: {
-    image: "images/ship_exterior_2.jpg",
+    image: "images/farewell_lamps.jpg",
     onEnter: () => { if (!farewellAboard().length) return "lives_back"; },
     get text() {
       const all = farewellAboard(), crowd = !nearlyAlone(), name = crowd ? "" : lastOneName();
