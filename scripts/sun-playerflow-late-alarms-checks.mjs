@@ -16,6 +16,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`
+  hisStories = () => []; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix", "quiet_tomas_done", "cards_night", "outside_with", "book", "radio", "drift"];
   const start = (order, doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     Object.assign(state.flags, { vault_sacrifice: "future", vote: "cold", hour: "lena", vault_count: "asked", act1_left: "none", calls_left: order, telling: "a", lives_draw: "poppies-eaten-half", matter_two: "none", matter_end: "none", evening_from: privateHours(), evening: 0 }, more);

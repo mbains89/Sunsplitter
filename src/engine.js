@@ -2172,7 +2172,11 @@ const PLATE_FACES = {
   "images/reckoning_pattern_three.jpg": ["mira", "tomas", "elias"],
   "images/mira_bunk_lamp.jpg": ["mira"],
   "images/amara_leak.jpg": ["amara"],
-  "images/jiro_vault_count.jpg": ["jiro"]
+  "images/jiro_vault_count.jpg": ["jiro"],
+  // SUN-HIS-OWN-STORY-01
+  "images/quiet_elias.jpg": ["elias"],
+  "images/offshift_tomas_r.jpg": ["tomas"],
+  "images/quiet_tomas.jpg": ["tomas"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.

@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `45641b825424dc76178554a31e59aea1b93925046e238047f99c275924cd5bd7`
+**Roadmap source SHA-256:** `f362eb43323fb1038bf380b259822971f493e480f30056751592e720f9ce52af`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -202,6 +202,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | L-091 | LOCKED | The opening is still pictures, not a film. Eleven of them introduce everybody aboard (not Vess, who isn't yet) and show how Rourke was hurt: something at door six, his keys, and the docking ring tearing open. It never says what was out there (L-070). Shown once on each device; after that the three short slides. The Commander's face is never shown | ROADMAP §14A, The opening in still pictures | 2026-12-28 | Manraj (chat, "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt"); the shots, the lines and the once-a-device rule by Claude, delegated | `67c8db57603dbda06868c44762aded1efc6bfbcc` |
 | L-092 | LOCKED | One more of you. In a run where the Commander had Lena stock for both outcomes, and somebody it could be has lived and was not wronged, there is one scene in the medbay: last in the chapter aboard, or on day thirty-five after a landing. It has the five pregnancy pictures, one for each partner. What the child will be, what it is called and how it goes are never said. No price, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, One more of you | 2026-12-28 | Manraj (art review page, yes to a scene for the pregnancy pictures); the scene and wording by Claude, delegated | `b7453873172635f7970d10a8818552a039268c99` |
 | L-093 | LOCKED | Ten good pictures that had never been shown go in: eight in scenes that were there already, and two with a small scene each, Amara and a joint that lets go (`water_joint`) and Jiro counting how often the vault has been opened (`vault_count`). One of the two scenes in a run at most. No price beyond a point or two of cohesion, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, Ten pictures that were never shown | 2026-12-28 | Manraj (scenes page, yes to all ten; "put them all in"); the wording was on that page | `fac0155ffc2172d55a0a4b679e99d64fe5659664` |
+| L-095 | LOCKED | Elias, Tomas and Jiro each have a story with the Commander in two halves, and each of them comes to the Commander for it: a coat, a tin of dirt from the annex, and a star. Two of the three in a run, a different one sitting out each time. They take the place of corridor hours, so a run gets no longer. No romance with any of the three, no price, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, He comes and finds you | 2026-12-28 | Manraj asked for the audit and for whoever needs more to get it; the lead made the story calls (660 to 667), each reversible | `38ec3c26` |
 
 ## Ruled (2026-12-25): who ordered the launch
 

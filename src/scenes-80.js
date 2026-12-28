@@ -229,7 +229,7 @@ function livesRemainsLine(who) {
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
-  return livesStoryRemains(who) || ordinaryRemains(who); // SUN-CREW-LIVES-02, SUN-UNUSED-ART-SCENES-01
+  return hisRemains(who) || livesStoryRemains(who) || ordinaryRemains(who); // SUN-HIS-OWN-STORY-01, SUN-CREW-LIVES-02, SUN-UNUSED-ART-SCENES-01
 }
 
 registerScenes({
