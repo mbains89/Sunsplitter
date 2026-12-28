@@ -362,6 +362,7 @@ function runtimeErrors(runtime) {
     if (document.getElementById("scene-image").__ssManagedSource !== first) errors.push("bond_mira second Continue mutated image");
 
     resetRunState();
+    markOpeningSeen(); // the three short slides
     showCinematic("intro");
     if (!currentCinematic || currentCinematic.frames.length !== 3) errors.push("intro cinematic is not three slides");
     const introPlates = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
