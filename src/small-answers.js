@@ -37,6 +37,8 @@ const SMALL_ANSWERS = {
   side: { at: ["final_choice"], place: "last", value: () => state.flags.side || "", lines: { // faction_split
     room: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
     vault: { who: ["lena"], text: `Nobody has sat next to you since that supper. "You've told us who you'd choose," says Lena. "So nobody in here is holding their breath. Go on."` } } },
+  place: { who: ["sela"], at: ["sun_payoff", "final_choice"], lines: { // offshift_sela, SUN-LAST-DAY-01
+    kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },

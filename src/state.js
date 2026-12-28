@@ -1715,6 +1715,7 @@ function crewEpilogues() {
     if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She held the second physical key to the vault for as long as there was a vault.` : dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
     if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
     else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
+    if (f.said_place && !dead("sela")) p += ` When she says the names for the ship, there is one place in it that is only yours.`; // SUN-LAST-DAY-01
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
