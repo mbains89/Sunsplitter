@@ -1895,6 +1895,8 @@ const shipSoundPlayer = (() => {
       .filter(p => !p.classList.contains("reveal-hidden")).map(p => p.textContent || "").join("\n");
   }
 
+  function endingText() { return document.getElementById("ending-text").textContent; }
+
   // Finds named sounds in whatever text is new, and plays each once there has been time to read to it.
   function listen() {
     if (!listening) return;
@@ -1915,7 +1917,7 @@ const shipSoundPlayer = (() => {
   function tick() {
     if (!mixer || ctx.state !== "running") return;
     listen();
-    shipVoices.tick(ctx, mixer, listening ? shownText : null);
+    shipVoices.tick(ctx, mixer, listening ? shownText : screen === "ending" ? endingText : null, currentScene());
     // The death is told before it is scored: wait for the scene's last paragraph (paced reveal).
     if (lossWaiting && !(typeof sceneReveal !== "undefined" && sceneReveal)) {
       lossWaiting = false;
@@ -1957,7 +1959,7 @@ const shipSoundPlayer = (() => {
     // For the browser checks.
     report() {
       return { context: ctx ? ctx.state : "none", bed: mixer ? mixer.bed : "", music: mixer ? mixer.music : "",
-        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), voice: !!(mixer && mixer.voice), touches: touches.map(t => t.touch),
+        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), voice: !!(mixer && mixer.voice), voices: shipVoices.waiting, touches: touches.map(t => t.touch),
         alarm: !!(mixer && mixer.alarm), loss: !!(mixer && mixer.loss), lossWaiting, parts: mixer ? mixer.parts : 0 };
     }
   };

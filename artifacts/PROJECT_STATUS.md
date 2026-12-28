@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-LAST-DAY-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-VOICES-PLAYER-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -355,7 +355,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 859 | SUN-LIFE-ABOARD-01 | **L-087, new (story calls 580 to 585).** A run that flies on has a short last chapter: a false alarm, a day with nothing on the list, and a birthday. Before The Living Ship, Still Burning and The Long Dark only. Picked by the coordinator while Manraj was away, and easy to take out |
 | 860 | SUN-POLISH-SEAMS-01 | **No new lock (story calls 586 to 588).** Thirty-two whole runs read or compared with all of the new parts together. The chapter aboard no longer plays when the course is held for the planet, which it overshot by a month; a time chalked on the wall can't be taken for the days to the window; two partners are "both" and not "all"; one line of Vess's that came twice in a run is reworded |
 | 862 | SUN-LIFE-ABOARD-02 | **L-088, new (story calls 589 to 593).** Manraj kept the chapter aboard and asked for more of it. The planet goes by, five days after the last order. Some weeks after the birthday there's an evening of stories, with whoever the Commander loves, about somebody who has died, or at supper |
-| this PR | SUN-LAST-DAY-01 | **No new lock (story calls 600 to 602).** From the old documents in Manraj's Drive folder. Anybody aboard can be asked where they were on the last night on Earth, on the crew sheet, and they say more later in the run; the first slide says what that night looked like; Sela's one question in her private hour, answered yes, is remembered afterward. The cause of the cascade stays unsaid |
+| 863 | SUN-LAST-DAY-01 | **No new lock (story calls 600 to 602).** From the old documents in Manraj's Drive folder. Anybody aboard can be asked where they were on the last night on Earth, on the crew sheet, and they say more later in the run; the first slide says what that night looked like; Sela's one question in her private hour, answered yes, is remembered afterward. The cause of the cascade stays unsaid |
+| this PR | SUN-VOICES-PLAYER-01 | **L-089, new (calls 604 to 608).** The player and the setting for spoken lines, which stay hidden and silent until there are recordings, so nothing changes for a player yet. A line is spoken only when all of its words are on the screen, up to three a screen |
 
 ## Open
 

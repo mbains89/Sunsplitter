@@ -85,6 +85,7 @@ function detectedMime(path, data) {
   if (ext === "webp") return data.subarray(0, 4).toString("ascii") === "RIFF" && data.subarray(8, 12).toString("ascii") === "WEBP" ? "image/webp" : "application/octet-stream";
   if (ext === "svg") return "image/svg+xml";
   if (ext === "woff2") return data.length >= 4 && data.subarray(0, 4).toString("latin1") === "wOF2" ? "font/woff2" : "application/octet-stream";
+  if (ext === "mp3") return data.subarray(0, 3).toString("latin1") === "ID3" || (data[0] === 0xff && (data[1] & 0xe0) === 0xe0) ? "audio/mpeg" : "application/octet-stream";
   if (ext === "txt") return "text/plain";
   if (ext === "html") return "text/html";
   if (ext === "css") return "text/css";
@@ -123,6 +124,8 @@ function runtimeClosure(commit, tracked, root = ROOT) {
       const light = match[0].replace(/^images\/([^/]+)\.jpg$/, "images/light/$1.webp");
       if (byPath.has(light)) required.add(light);
     }
+    // SUN-VOICES-PLAYER-01: a spoken line is named by its row in VOICE_LINES: ["ship", "ship-01", ...].
+    if (path === "src/voices.js") for (const match of text.matchAll(/^\s*\["[a-z]+", "([a-z0-9-]+)"/gm)) required.add(`voices/${match[1]}.mp3`);
     // SUN-READER-FONT-01: a stylesheet's relative url() (the reading font) resolves against the
     // stylesheet. Absolute, protocol-relative, data: and fragment URLs are not package files.
     if (/\.css$/i.test(path)) {
