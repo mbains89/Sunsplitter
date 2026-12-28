@@ -20,8 +20,8 @@ const MAX_STEPS = 400;
 // Muse looked at every file in images/ at this tree on 2026-11-23. A different tree means a
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
-const AUDITED_IMAGES_TREE = "3ad3edfa04f276fa7edd80279ab39c9432dfb100"; // + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, all looked at, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
-const AUDITED_IMAGE_COUNT = 312;
+const AUDITED_IMAGES_TREE = "e80db21e6ab5c4502ae346c36bf24987668878b6"; // + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, all looked at, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
+const AUDITED_IMAGE_COUNT = 322;
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",

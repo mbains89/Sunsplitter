@@ -20,7 +20,7 @@
 // DEAD SPEECH/APPEARANCE: LIVES_BEATS names the cast of each moment and every scene redirects without it; anyone
 //   else is read from isAlive.
 // CANON: Elias's guard over Mira stays what it was: one-sided, and not a romance. Dawnbreak's dead are never counted.
-// IMAGE: REUSE offshift_lena.jpg, quiet_elias.jpg, elias.jpg, mira.jpg, tomas.jpg, lena.jpg, sela_ritual.jpg.
+// IMAGE: mira_arms_folded.jpg; REUSE offshift_lena.jpg, quiet_elias.jpg, elias.jpg, tomas.jpg, lena.jpg, sela_ritual.jpg.
 //   Wanted: Elias asleep on the second cot with his boots beside it; tape across the engineering deck; Sela and
 //   Vess painting circles along the spine.
 // ═════════════════════════════════════════════════════════════════
@@ -229,7 +229,7 @@ function livesRemainsLine(who) {
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
-  return livesStoryRemains(who); // SUN-CREW-LIVES-02
+  return livesStoryRemains(who) || ordinaryRemains(who); // SUN-CREW-LIVES-02, SUN-UNUSED-ART-SCENES-01
 }
 
 registerScenes({
@@ -363,7 +363,7 @@ Nobody says anything.
   // PRE: the lower ring was vented; Mira and Elias living | WRITES: refusal and refusal_end by choice | DEATH: none
   // IMAGE: REUSE images/mira.jpg
   refuse_ring: {
-    image: "images/mira.jpg",
+    image: "images/mira_arms_folded.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
     text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
 
@@ -373,7 +373,7 @@ Nobody says anything.
 
 "I was at the board when the ring vented," says Mira. "You gave the order. I've been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
 
-There is a yellow circle on the underside of her console. She has her hand flat over it.
+There is a yellow circle on the underside of her console. She's standing in front of it, with her arms folded.
 
 "I can't work with him," she says. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
 
