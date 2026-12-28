@@ -8,6 +8,7 @@
 //   close_<name> and close_<name>_late.
 //   quarrel_<name>  before a call or the late crisis, after close_<name>. The crisis breaks it off.
 //   mend_<name>     on a late watch, once the air or the heat has been answered, and before close_<name>_late
+// RUNS: one run in three, and any run where it has already begun (pressRun). The others have src/scenes-141.js in its place.
 // LENGTH: the two of them take the place of the late crew story that close_<name> had left (quarrelTakes), and share it with the hour
 //   as somebody else. If that story has already begun they come all the same: a romance with Vess starts late, and half of hers
 //   would have had no quarrel. In a run where the Commander's past has that place, there's none.
@@ -32,12 +33,15 @@ const quarrelOn = who => state.flags.close === who && !closeCold(who);
 
 for (const who of CLOSE_PARTNERS) {
   LIVES_BEATS[`quarrel_${who}`] = { cast: [who], due: id => [...CALL_SCENES, "act3_crisis_declare"].includes(id) && quarrelOn(who) && visibleLivingCrewCount() >= 3 &&
-    (!!state.flags.quarrel_for || !before()) && !!state.flags.close_did && !state.flags.quarrel && state.crisisPath == null };
+    (!!state.flags.quarrel_for || !before()) && !!state.flags.close_did && !state.flags.quarrel && state.crisisPath == null && !pressRun() };
   // Ahead of her last moment, which is written for two people who are speaking to each other.
   LIVES_BEATS[`mend_${who}`] = { cast: [who], due: id => ["spine_late", ...LATE_WATCH].includes(id) && quarrelOn(who) &&
     !!state.flags.quarrel && !state.flags.mend && !!(state.flags.breath_answer || state.flags.custody_answer) };
+  // SUN-UNDER-PRESSURE-01 (src/scenes-141.js, loaded after this): two runs in three have this pair in place of the quarrel and the making up.
+  LIVES_BEATS[`press_${who}`] = { cast: [who], due: id => pressDue(who, id) };
+  LIVES_BEATS[`home_${who}`] = { cast: [who], due: id => homeDue(who, id) };
   const { due } = LIVES_BEATS[`close_${who}_late`];
-  LIVES_BEATS[`close_${who}_late`].due = id => due(id) && (closeCold(who) || !state.flags.quarrel || !!state.flags.mend);
+  LIVES_BEATS[`close_${who}_late`].due = id => due(id) && (closeCold(who) || (!state.flags.quarrel || !!state.flags.mend) && !homeWaits(who));
 }
 
 // What each of them has against you, from this run.
