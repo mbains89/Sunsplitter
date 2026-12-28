@@ -93,7 +93,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const partners of sets) {
     const gone = ALL.filter(w => !partners.includes(w));
     for (let i = 0; i < 3; i++) { start(partners, { lives_next: HUB }, { dead: gone }); clear(); state.scene = HUB; showScene("the_bunks"); read("the_bunks", gone); const c = list()[i]; read("the_bunks", gone, replies(c)); take(c); if (state.scene !== HUB || !state.flags.bunks) errors.push("the_bunks " + i + ": " + state.scene); }
-    if (!closeFormLines().join(" ").includes("three bunks")) errors.push("the form does not know about the bed");
+    if (!closeFormLines().join(" ").includes("bunks tied together")) errors.push("the form does not know about the bed");
     for (const [scene, flag, hour] of [["landfall_night", "landfall_night", "landfall_night_hour"], ["circle_evening", "circle_evening", "circle_evening_hour"], ["turn_watch", "turn_watch", "turn_watch_hour"]]) for (const bunks of [undefined, "in"]) {
       start(partners, { bunks }, { dead: gone, after: true }); state.scene = scene; const c = list().find(c => c.flag && c.flag[flag] === "all"); if (!c) { errors.push(scene + ": somebody has to be picked"); continue; }
       take(c); if (state.scene !== hour) errors.push(scene + ": lands on " + state.scene); const t = read(hour, gone); if (partners.some(who => !t.includes(crew[who].first))) errors.push(hour + ": somebody is missing"); reload(hour); }

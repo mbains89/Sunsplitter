@@ -20,9 +20,8 @@
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: the partner is the cast of her own hour; both of them, where two ask you. the_bunks reads isAlive.
 // CANON: no private hour is shown, changed or added here. Everybody in these scenes has said yes, and has said it to your face.
-// IMAGE: REUSE lena.jpg, quiet_mira.jpg, amara.jpg, sela.jpg, vess.jpg, art_r2_empty_berths.jpg, offshift_lena.jpg, arc_future_3.jpg.
-//   Wanted, and asked for: Lena with the scissors; Mira among the lights of a drilled drum; Amara on a swing; Sela drawing;
-//   Vess at the top of a ladder with a washer; three bunks strapped together.
+// IMAGE: date_lena.jpg, date_mira.jpg, date_amara.jpg, date_sela.jpg, date_vess.jpg and the_bunks.jpg, made for these scenes (SUN-DATE-PICTURES-01).
+// IMAGE: REUSE lena.jpg, vess.jpg, offshift_lena.jpg, arc_future_3.jpg.
 // ═════════════════════════════════════════════════════════════════
 
 // ─── Whose story is on the screen ───
@@ -175,10 +174,10 @@ function dateRemainsLine(who) {
   }[state.flags[`date_${who}`]] || "";
 }
 
-// ─── Three bunks and some strap ───
+// ─── Some bunks and some strap ───
 
 function bunksPartners() { return arcPartners().filter(who => !closeCold(who)); }
-function bunksFormLine() { return state.flags.bunks ? ` There are three bunks tied together in your quarters. It's down as a repair.` : ""; }
+function bunksFormLine() { return state.flags.bunks ? ` There are bunks tied together in your quarters. It's down as a repair.` : ""; }
 
 // The endings: whoever else is there. closestLiving can only bring one of them to the door.
 function closingOthersLine(title, near) {
@@ -233,9 +232,9 @@ function shareEnter(who) { if (!isAlive(who) || !isAlive(ARC_SHARES[who].with)) 
 registerScenes({
 
   // ─── Lena: a haircut ───
-  // PRE: romance.lena, Lena living | WRITES: date_lena by choice | DEATH: none | IMAGE: REUSE images/lena.jpg
+  // PRE: romance.lena, Lena living | WRITES: date_lena by choice | DEATH: none | IMAGE: images/date_lena.jpg
   date_lena: {
-    image: "images/lena.jpg",
+    image: "images/date_lena.jpg",
     onEnter: () => dateEnter("lena"),
     text: () => {
       const others = closeOthers("lena");
@@ -253,7 +252,7 @@ She goes round the back first. It's quiet. You can hear the scissors, and the dr
 
 "I've never cut a thing that wasn't an emergency," says Lena. "There's no blood. I don't know where to look."
 
-Then she comes round to the front, and to do the front she has to stand very close. Her sleeve is against your cheek. She has her tongue between her teeth. There's a hair on her eyelashes, and it's one of yours.
+Then she comes round to the front, and to do the front she has to stand very close. Her arm is against your cheek. She has her tongue between her teeth. There's a hair on her eyelashes, and it's one of yours.
 
 "You're holding your breath," says Lena.
 
@@ -270,9 +269,9 @@ You tell her that she is, too.`;
   },
 
   // ─── Mira: the sky over her back step ───
-  // PRE: romance.mira, Mira living | WRITES: date_mira by choice | DEATH: none | IMAGE: REUSE images/quiet_mira.jpg
+  // PRE: romance.mira, Mira living | WRITES: date_mira by choice | DEATH: none | IMAGE: images/date_mira.jpg
   date_mira: {
-    image: "images/quiet_mira.jpg",
+    image: "images/date_mira.jpg",
     onEnter: () => dateEnter("mira"),
     text: `"Shut the hatch," says Mira. "It needs to be dark. Mind the crate."
 
@@ -280,7 +279,7 @@ It's the aft store. You can't see your own hand. You can hear her moving about, 
 
 There are stars on everything.
 
-They're on the walls, and the pipes, and the ceiling. They're all over the front of your jacket. In the middle of the floor there's an old filter drum with a bulb inside it, and it's full of little holes.
+They're on the walls, and the pipes, and the ceiling. They're all over the front of your jacket. There's an old filter drum standing on the crate, with a bulb inside it, and it's full of little holes.
 
 "Three hundred and six," says Mira. "It's the sky over our back step. I was nine. It was the eleventh of August, at twenty to ten at night. I had the chart, and I had a drill." One corner of the sky goes out, and comes back. "That isn't a fault. There's a bad connection on the bulb. I put it in, so that they'd twinkle."
 
@@ -298,15 +297,15 @@ She has turned to look at you, and not at it. There's a star on her cheek.
   },
 
   // ─── Amara: something tall enough ───
-  // PRE: romance.amara, Amara living | WRITES: date_amara by choice | DEATH: none | IMAGE: REUSE images/amara.jpg
+  // PRE: romance.amara, Amara living | WRITES: date_amara by choice | DEATH: none | IMAGE: images/date_amara.jpg
   date_amara: {
-    image: "images/amara.jpg",
+    image: "images/date_amara.jpg",
     onEnter: () => dateEnter("amara"),
     text: `"I've been looking for somewhere tall," says Amara. "You'd never think that it'd be so hard, in a thing this size."
 
-It's the old cargo well. It goes straight up through three decks, and there isn't anything in it any more. Now there are two orange straps hanging down out of the dark, with a plank across the end of them.
+It's the old cargo well. It goes straight up through three decks, and there isn't anything in it any more. Now there are two long gray straps hanging down out of the dark, with a piece of deck grating across the end of them.
 
-"There was one at the bottom of our field," says Amara. "It went out over the water. My brother used to push. He'd say that he wouldn't let go, and then he'd let go." She's sitting on the plank, in her socks. She has the key out over her jacket. "I was sick on him once. He told everybody. He was so proud."
+"There was one at the bottom of our field," says Amara. "It went out over the water. My brother used to push. He'd say that he wouldn't let go, and then he'd let go." She's sitting on the grating, in her socks. She has the key out over her top. "I was sick on him once. He told everybody. He was so proud."
 
 She walks herself back as far as the straps will let her, right up on her toes, and she picks up her feet.
 
@@ -324,9 +323,9 @@ She goes a long way up. She's laughing before she gets there. Her hair goes out 
   },
 
   // ─── Sela: a shape that isn't a circle ───
-  // PRE: romance.sela, Sela living | WRITES: date_sela by choice | DEATH: none | IMAGE: REUSE images/sela.jpg
+  // PRE: romance.sela, Sela living | WRITES: date_sela by choice | DEATH: none | IMAGE: images/date_sela.jpg
   date_sela: {
-    image: "images/sela.jpg",
+    image: "images/date_sela.jpg",
     onEnter: () => dateEnter("sela"),
     text: `"I have only ever done circles," says Sela. "I would like to learn another shape. I have chosen you."
 
@@ -356,9 +355,9 @@ There isn't any face. There's a gray place where a face has been.
   },
 
   // ─── Vess: the one good film ───
-  // PRE: romance.vess, Vess living | WRITES: date_vess by choice | DEATH: none | IMAGE: REUSE images/vess.jpg
+  // PRE: romance.vess, Vess living | WRITES: date_vess by choice | DEATH: none | IMAGE: images/date_vess.jpg
   date_vess: {
-    image: "images/vess.jpg",
+    image: "images/date_vess.jpg",
     onEnter: () => dateEnter("vess"),
     text: `Something hits your hatch. It's something small. Then there's another one, and then there are about six at once, and somebody says "Sorry," a long way down.
 
@@ -386,15 +385,15 @@ She looks at you.
   },
 
   // ─── All of them: the bunk is too narrow ───
-  // PRE: two partners or more, living | WRITES: bunks by choice | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // PRE: two partners or more, living | WRITES: bunks by choice | DEATH: none | IMAGE: images/the_bunks.jpg (people-free)
   the_bunks: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/the_bunks.jpg",
     onEnter: () => { if (bunksPartners().length < 2) return "lives_back"; },
     text: () => {
       const all = bunksPartners(), names = whatRemainsJoinNames(all);
       let t = `Your bunk has gone. There's something else where it was.
 
-It's three bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
+It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
 That's ${names}. They all look at you.
 
