@@ -37,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     coat: due("coat_measure", "act2_spine_next"), coatNoVault: due("coat_measure", "act2_spine_next", { flags: { vault_sacrifice: undefined } }), coatOut: due("coat_measure", "act2_spine_next", { flags: { round: "2" } }),
     coatNext: due("coat_measure", "act2_spine_next", { from: "bond_elias_mending" }), coatAlarm: due("coat_measure", "act3_vault_face", { from: "act3_lethal_lena_end" }), coatDoor: [0, 1].map(doors => due("coat_measure", "act3_spine_next", { doors })),
     pot: due("pot", "act3_vault_face", { flags: { round: "3" } }), potOut: due("pot", "act3_vault_face"), potDone: due("pot", "act3_vault_face", { flags: { round: "3", pot: "kept" } }),
-    gap: [1, 2].map(doors => due("jiro_gap", "act3_spine_next", { doors })), gapNext: due("jiro_gap", "act3_spine_next", { doors: 2, from: "bond_jiro_distance" }),
+    gap: [0, 1].map(doors => due("jiro_gap", "act3_spine_next", { doors })), gapAlarm: due("jiro_gap", "act3_lethal_elias_order"), gapCrisis: due("jiro_gap", "act3_lethal_elias_order", { late: true }), gapNext: due("jiro_gap", "act3_spine_next", { doors: 2, from: "bond_jiro_distance" }),
     early: ["coat_done", "pot_up", "star"].map(id => due(id, "spine_late", { flags: { coat: "rain", pot: "kept", jiro_gap: "kept" } })),
     never: ["coat_done", "coat_left", "pot_up", "pot_left", "star"].map(id => due(id, "spine_late", { late: true })) };
 
@@ -81,7 +81,7 @@ assert.deepEqual(out.errors, []);
 assert.deepEqual(out.stories, ["elias,jiro", "tomas,jiro", "elias,tomas"], "a different one sits out each time");
 assert.deepEqual(out.standIn, ["jiro,tomas / tomas,jiro / tomas,jiro", "elias,jiro / jiro,elias / elias,jiro", "elias,tomas / tomas,elias / elias,tomas"], "the third stands in");
 assert.equal(out.needle, "jiro,tomas"); assert.equal(out.broken, "jiro,tomas"); assert.equal(out.begun, "elias,jiro", "a story that has begun keeps its place");
-assert.deepEqual(out.places, { coat: true, coatNoVault: false, coatOut: false, coatNext: false, coatAlarm: false, coatDoor: [false, true], pot: true, potOut: false, potDone: false, gap: [false, true], gapNext: false,
+assert.deepEqual(out.places, { coat: true, coatNoVault: false, coatOut: false, coatNext: false, coatAlarm: false, coatDoor: [false, true], pot: true, potOut: false, potDone: false, gap: [false, true], gapAlarm: true, gapCrisis: false, gapNext: false,
   early: [false, false, false], never: [false, false, false, false, false] });
 for (const src of Object.keys(out.pictures)) assert.ok(existsSync(resolve(ROOT, src)), src);
 const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };

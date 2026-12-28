@@ -5,9 +5,9 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: coat_measure, coat_done, coat_left, pot, pot_up, pot_left, star
 // SPINE: moments in LIVES_BEATS, played by livesHandoff and left by lives_back, as in scenes-80.js. Nobody has to pick a door for them.
-//   coat_measure  the quiet stretch between the vault order and Jiro's briefing, or the corridor.
+//   coat_measure  the quiet stretch between the vault order and Jiro's briefing, or the corridor (hisCorridor).
 //   pot           once Tomas is aboard: the vault at night, or the corridor.
-//   jiro_gap      (src/scenes-63.js) in the corridor, after two doors. Its own door there still opens for a player who sat down with him.
+//   jiro_gap      (src/scenes-63.js) the corridor. Its own door there still opens for a player who sat down with him.
 //   coat_done, coat_left, pot_up, pot_left, star    after the late crisis has been answered (hisLate).
 //   Two of the three men have a story in a run (hisStories), and a different one sits out in each of three runs. When one of them is dead,
 //   the third stands in. Each first half counts as one of the corridor's seven hours (hisHours, read by arcHours), so a run gets no longer.
@@ -35,13 +35,14 @@ function hisStories() {
 function hisDue(who, id) { return !LATER_SCENES[state.scene] && !Object.values(LATER_SCENES).some(later => later.due(id)) && hisStories().includes(who) && !state.flags[HIS_FIRST[who]] && !state.flags.lull && !/^act3_lethal|_end$/.test(state.scene) && !hisJust(who); }
 function hisJust(who) { return String(state.scene).includes(who); } // never straight after another scene of his
 function hisHours() { return [state.flags.coat, state.flags.pot].filter(Boolean).length; } // jiro_gap is one of the corridor's own
-function hisLate(id) { return ["spine_late", ...LATE_WATCH, "sun_payoff"].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
-function hisCorridor(id, doors) { return id === "act3_spine_next" && state.crisisPath == null && act3SpineSpent() >= doors; }
+function hisLate(id) { return ["spine_late", ...LATE_WATCH, "sun_payoff", "final_choice"].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
+// The corridor, once a door has been opened there, and the late alarms for a run that doesn't stop in it.
+function hisCorridor(id) { return state.crisisPath == null && (id === "act3_spine_next" ? act3SpineSpent() > 0 : CALL_SCENES.includes(id) || (id === "act3_crisis_declare" && state.flags.refusal !== "door")); } // refuse_door leads straight into it
 
 Object.assign(LIVES_BEATS, {
-  coat_measure: { cast: ["elias"], due: id => (["act2_spine_next", "act3_reckoning_pattern", "act3_vault_face"].includes(id) || hisCorridor(id, 1)) && !!state.flags.vault_sacrifice && hisDue("elias", id) },
-  pot: { cast: ["tomas"], due: id => (id === "act3_vault_face" || hisCorridor(id, 1)) && hisDue("tomas", id) },
-  jiro_gap: { cast: ["jiro"], due: id => hisCorridor(id, 2) && hisDue("jiro", id) },
+  coat_measure: { cast: ["elias"], due: id => (["act2_spine_next", "act3_reckoning_pattern", "act3_vault_face"].includes(id) || hisCorridor(id)) && !!state.flags.vault_sacrifice && hisDue("elias", id) },
+  pot: { cast: ["tomas"], due: id => (id === "act3_vault_face" || hisCorridor(id)) && hisDue("tomas", id) },
+  jiro_gap: { cast: ["jiro"], due: id => hisCorridor(id) && hisDue("jiro", id) },
   coat_done: { cast: ["elias"], due: id => hisLate(id) && !!state.flags.coat && !state.flags.coat_end && !hisJust("elias") },
   coat_left: { cast: [], due: id => hisLate(id) && !!state.flags.coat && !state.flags.coat_end && !isAlive("elias") },
   pot_up: { cast: ["tomas"], due: id => hisLate(id) && !!state.flags.pot && !state.flags.pot_end && !hisJust("tomas") },
