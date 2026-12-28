@@ -150,8 +150,8 @@ function sourceErrors() {
   if (!/romance_mira_1:[\s\S]*?image: "images\/quiet_mira\.jpg"/.test(bondSource)) {
     errors.push("romance_mira_1 living stand-in must stay quiet_mira.jpg until Grok PASS");
   }
-  if (!/romance_amara_1:[\s\S]*?image: "images\/hydroponics\.jpg"/.test(bondSource)) {
-    errors.push("romance_amara_1 living stand-in must stay hydroponics.jpg until Grok PASS");
+  if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
+    errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
   }
   // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
   if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
@@ -305,7 +305,7 @@ function runtimeErrors(runtime) {
     const prior = {
       // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
       romance_lena_1: "images/romance_lena_1.jpg",
-      romance_amara_1: "images/hydroponics.jpg",
+      romance_amara_1: "images/amara_single_amber.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
       warmth_meal: "images/hydroponics.jpg",

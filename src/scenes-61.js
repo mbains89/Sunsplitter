@@ -166,7 +166,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   },
 
   // PRE: radio_record with Vess a living partner, vess_intimate and her promise not broken
-  // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_observation_wreck.jpg (people-free)
+  // WRITES: one private memory | DEATH: none | IMAGE: images/lingerie_vess.jpg
   radio_private: {
     image: "images/lingerie_vess.jpg", // SUN-NIGHT-PICTURES-01
     onEnter: () => {

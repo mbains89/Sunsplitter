@@ -34,7 +34,9 @@ const AUDITED = [
   "romance_sela_1.jpg", "romance_vess_1.jpg",
   "sela_rear.jpg",
   "shower_amara.jpg", "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg", "shower_vess.jpg",
-  "vess_intimate.jpg"
+  "vess_intimate.jpg",
+  // SUN-NIGHT-PICTURES-01: listed as nude from their names and notes, not looked at.
+  "amara_single_amber.jpg", "night_amara.jpg", "night_vess.jpg", "vess_amara_covering.jpg"
 ];
 // Clothed pictures the audit marked borderline (a tank top with briefs, or lingerie under a coat).
 // They are left uncovered: the setting covers nudity. Listing them is the owner's call.

@@ -4,6 +4,8 @@
 //   - the people named are the ones PLATE_FACES (src/engine.js) lists, or the ones the scene is about; a
 //     person seen only from behind is not named, and the Commander is "you";
 //   - no plot, no verdict, and nothing softened: a nude picture says so.
+// The thirteen of SUN-NIGHT-PICTURES-01 are the exception: their lines come from the file names and the art
+// notes, so they say little. Whoever looks at the pictures can say more.
 // A new picture gets a line when it is wired in: scripts/sun-playerflow-light-load-checks.mjs asks for one.
 const PICTURE_WORDS = new Map([
   ["abandoned_sealed", "A sealed door marked Section 7-4, with sparks spitting along its foot."],
@@ -31,11 +33,17 @@ const PICTURE_WORDS = new Map([
   ["afterglow_lena", "Lena lies naked on her side, damp with sweat, looking at you."],
   ["afterglow_mira", "Mira lies naked across dark sheets, smiling."],
   ["afterglow_sela", "Sela lies back naked against the pillows, a sheet at her waist."],
+  ["afterglow_vess", "Vess lies naked on her side in bed."],
   ["aftermath", "An empty, smoky bunkroom, a yellow sun painted on the far door and a key on the floor."],
   ["aftermath_seal", "Elias grips the wheel of a heavy round door and looks at you."],
   ["aftermath_seal_holds", "Elias stands beside a closed door, his hands at his sides."],
   ["aftermath_seal_order", "Elias grips the wheel of a heavy round door and looks at you."],
   ["alarm_panel_green", "An alarm panel with its cover off. One green lamp is lit, and nine loose wires hang under it."],
+  ["amara_single_amber", "Amara naked in amber light."],
+  ["amara_tomas_2", "Amara and Tomas close together, in tank tops."],
+  ["amara_tomas_afterglow", "Amara and Tomas lie naked together afterward."],
+  ["amara_tomas_explicit_2", "Amara and Tomas, dressed, with their foreheads together."],
+  ["amara_tomas_intimate", "Amara and Tomas in tank tops, their faces almost touching."],
   ["annex_green_hatch", "A docking hatch with fresh welds round it. Through it are racks of green seedlings, and a helmet on the floor."],
   ["arc_future_2", "A long aisle between glowing blue storage racks."],
   ["arc_future_3", "Mira and Jiro lean over an open case among shelves of records."],
@@ -120,6 +128,7 @@ const PICTURE_WORDS = new Map([
   ["lingerie_lena", "Lena stands naked with her hands on her hips, a stethoscope around her neck."],
   ["lingerie_mira", "Mira stands naked, a clipboard held low in one hand."],
   ["lingerie_sela", "Sela sits naked and cross-legged on a bunk, a blanket in her lap."],
+  ["lingerie_vess", "Vess naked, with her radio headset."],
   ["medbay_dim", "Lena sits on the floor in her white coat, Jiro lying on the cot behind her."],
   ["medbay_dim_alt", "A long dim deck with one figure far off at the window."],
   ["medbay_dim_empty", "Empty treatment beds in green light, a figure far down the hall."],
@@ -127,6 +136,8 @@ const PICTURE_WORDS = new Map([
   ["mira_thermal_cut", "Mira, white with frost, cuts through a frozen cable in a spray of sparks."],
   ["mira_warped_hatch", "Mira at an open panel in red light. Behind her the wall has bent, and a hand is pressed to a hatch window."],
   ["mouse_in_stores", "A mouse sits up on a tin beside a bean sack with a hole in it."],
+  ["night_amara", "Amara naked, alone with you."],
+  ["night_vess", "Vess naked in bed."],
   ["observation", "Elias and Tomas, their backs to us, look out at the stars."],
   ["observation_bridge", "The empty bridge in red light, the curve of a planet in the windows."],
   ["observation_bridge_alt", "Elias stands by a window of stars. Amara leans in from the deck above."],
@@ -176,6 +187,8 @@ const PICTURE_WORDS = new Map([
   ["prom_vent_break", "Amara rests a hand on the wall of a corridor, Jiro behind her with a tablet."],
   ["prom_vent_keep", "Amara rests a hand on the wall of a corridor, Jiro behind her with a tablet."],
   ["pursuit_lena", "Lena holds her white coat open, naked under it."],
+  ["pursuit_mira", "Mira naked in her quarters."],
+  ["pursuit_sela", "Sela naked in her quarters."],
   ["quiet_amara", "Amara studies a leaf, deep among the plants."],
   ["quiet_elias", "Elias sits alone in a dark corridor."],
   ["quiet_mira", "Mira sits on the edge of a console, looking hard at you."],
@@ -186,6 +199,7 @@ const PICTURE_WORDS = new Map([
   ["rear_lena", "Lena stands naked and wet in a corridor, her back to us."],
   ["rear_mira", "Mira stands naked by a wall lamp, looking back over her shoulder."],
   ["rear_sela", "Sela stands naked in a corridor, looking back over her shoulder."],
+  ["rear_vess", "Vess stands naked in a cabin, looking back over her shoulder."],
   ["reckon_public", "The crew as dark shapes, gathered at a great window."],
   ["records_changeorders", "Mira faces you across a desk in the records room, a tablet in her hands."],
   ["records_changeorders_after", "Mira reads from a tablet in the records room, her eyes down."],
@@ -231,6 +245,7 @@ const PICTURE_WORDS = new Map([
   ["vault_sacrifice", "Mira has her hand on a switch beside the great round door. Elias stands behind you."],
   ["vault_voice", "Someone stands before a tall blue star chart, their back to us."],
   ["vent", "A man crawls toward us through a tight shaft, a torch in his hand."],
+  ["vess_amara_covering", "Vess and Amara naked together, close to you."],
   ["vess_boarding", "Vess and Lena step through a round hatch toward you."],
   ["vess_intimate", "Vess kneels naked on a bed, smiling at you."],
   ["vess_offer", "Vess stands at a window of stars, smiling at you."],

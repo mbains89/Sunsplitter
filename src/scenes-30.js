@@ -88,7 +88,7 @@ registerScenes({
   // PRE: Amara living; reached from bond_amara yes-path
   // WRITES: onEnter may set romance.amara, affinity, trust, memory; dead Amara redirects
   // DEATH: none here | DEAD SPEECH/APPEARANCE: dead Amara redirects via requireLivingCast / onEnter
-  // IMAGE: REUSE images/hydroponics.jpg; person-free grow trays, Commander absent.
+  // IMAGE: images/amara_single_amber.jpg, Manraj's pick for this scene (SUN-NIGHT-PICTURES-01).
   //   Later linger stays on amara_rear / rear_amara.jpg. Shower/rinse is not this beat.
   romance_amara_1: {
     text: `Amara locks the bay hatch, and then she hangs a bucket on the handle. "So we'll hear them," she says.
@@ -124,7 +124,7 @@ When she finishes she laughs, once, right out. Then she goes quite still, with h
         remember("You and Amara claimed the hydroponics bay. Favoritism is no longer theoretical.");
       }
     },
-    image: "images/hydroponics.jpg"
+    image: "images/amara_single_amber.jpg"
   },
 
   bond_sela: {
