@@ -206,7 +206,7 @@ sky over her back step when she was nine, on the eleventh of August, and one hol
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
 with a man who climbs to a window, and the sound went just after he got there.
 **Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
-a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie three bunks together with orange cargo strap. Sela has Thursday.
+a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
