@@ -117,7 +117,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   // DEATH EXPOSURE: none
   // DEAD-SPEECH CHECK: every node redirects when !isAlive("tomas")
   // IMAGE: REUSE images/vault.jpg; NO ART_REQUEST
-  // PHRASE: tier-four line remains reserved; do not place in text
+  // PHRASE: the tier-four line belongs to The Living Ship ending (L-089); do not place in text
   // ═════════════════════════════════════════════════
 
   // IMAGE: images/sela_reads_names.jpg while Sela is alive (SUN-NEW-PICTURES-01). Without her, the fallback is

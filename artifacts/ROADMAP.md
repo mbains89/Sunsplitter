@@ -188,7 +188,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
 - The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
-- Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
+- Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent, and so is Tomas's “People were tier four.”, in The Living Ship ending only (L-089).
 
 ---
 
@@ -887,6 +887,13 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### Tomas's reserved line, 2026-12-28 (L-089)
+
+Manraj, on a card that asked whether Tomas may say "People were tier four." in The Living Ship ending, 2026-12-28 03:59 UTC: "Yes, in that ending".
+
+- He says it once, in that ending only, when he is aboard and alive (SUN-TIER-FOUR-01, `buildLivingShipText` in `src/engine-endings.js`). His loading sheet from the launch is pinned up with the back showing, because that is where the people were listed.
+- The words are spent now. `scripts/verify/story.mjs` fails if they appear anywhere else.
+
 ### More of life aboard, 2026-12-27 (L-088)
 
 Manraj, on the chapter below, 2026-12-27 17:50 UTC: "yeah lets keep it and maybe even expand on it".
@@ -995,7 +1002,7 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | Cascade Allusive six-beat package | PROPOSAL; wait for 0.33 playtest + owner open |
 | Heavy standalone boarding manifest / cascade records scenes | RETIRED in favor of distributed allusion |
 | Lena disposition beat | DEFERRED to a late evidence-backed private moment |
-| Tomas “People were tier four.” | RESERVED; do not spend early |
+| Tomas “People were tier four.” | SPENT in The Living Ship ending, 2026-12-28 (L-089, §14A) |
 | Earth-calamity opening video | CANDIDATE only after first-run evidence |
 | Skippable tutorial | CANDIDATE only after a measured comprehension failure |
 | Clickable crew portrait/details | CANDIDATE; descriptive only |
