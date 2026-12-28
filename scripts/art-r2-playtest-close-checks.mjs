@@ -74,7 +74,7 @@ const LOCKED_HASHES = {
 };
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
-const IMAGES_TREE = "8ad7eb7fdc8e5fda2c4ba7b49afc9f8a5beda01a"; // + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
+const IMAGES_TREE = "bdaab77b3c3df1c012c1e2fef0ea94d9fb5304bb"; // + SUN-VESS-WINDOW-01, one of Manraj's, listed as nude and not looked at (was 8ad7eb7f); + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 // romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",

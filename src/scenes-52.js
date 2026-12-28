@@ -365,28 +365,26 @@ Jiro looks at his line for a while.
       let t = "";
       if (!state.flags.trays_dead) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
-        t += `The first grown meal. Bowls that steam. Tomas serves everyone, then sets one portion on the soil bed${deadNames.length ? `, names attached` : ``}`;
-        if (deadNames.length) t += ` — ${deadNames.join(", ")}`;
-        t += ` — "One for the soil. It's owed," and that's the whole ceremony.\n\n`;
+        t += `It's the first meal that you've grown yourselves, and it steams. Tomas serves everybody. Then he puts one bowl down on the soil, at the end of the bed. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
       } else {
-        t += `Paste, eaten together at the empty racks on purpose. Tomas: "We eat it here so the room stays a room."`;
+        t += `It's paste, and you all eat it together at the empty racks, on purpose. "We eat it in here so that the room stays a room," says Tomas.`;
         // SUN-DEATH-REACTIONS-01: the table Tomas shared keeps its empty places (the soil bed above names them).
         const gone = deadSinceTether();
-        if (gone.length) t += ` He leaves a space at the rack for ${whatRemainsJoinNames(gone)}, and nobody stands in it.`;
+        if (gone.length) t += ` He has left a space at the rack for ${whatRemainsJoinNames(gone)}, and nobody stands in it.`;
         t += `\n\n`;
       }
-      if (isAlive("lena"))  t += `Lena doses herself on the exact schedule, mid-meal, not mid-task, and tells the table: "Eat slower. You all metabolize like you're being chased."\n\n`;
-      if (isAlive("elias")) t += `Elias eats standing where he can see the hatch. He takes seconds. From him that's a toast.\n\n${livesMealLine()}`;
-      if (isAlive("mira"))  t += `Mira: "Nutrient density up forty percent on the paste. Flavor: present. That's a measurement, not praise." She has thirds.\n\n`;
-      if (isAlive("jiro"))  t += `Jiro: "${state.flags.trays_dead ? "Nothing on this ship has had a season since the breach." : "First thing with a season in it since the breach."} Logging it."\n\n`;
-      if (isAlive("amara")) t += `Amara watches who passes dishes to whom, and pours for the one who poured for no one.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
-      if (isAlive("sela"))  t += `Sela: "I will say the grace of the old way. It is short. It is the count of the living, said aloud." She counts. The count is exact.\n\n`;
-      if (isAlive("vess"))  t += `Vess: "It's quiet on every band tonight. First time I've liked that." Half a beat late, checking the room. The room lets her have it.`;
+      if (isAlive("lena"))  t += `Lena takes her dose on the dot, in between two mouthfuls. "Eat slower," she tells everybody. "You all eat as if somebody was chasing you."\n\n`;
+      if (isAlive("elias")) t += `Elias eats standing up, where he can see the hatch. He has seconds. For Elias, that's a speech.\n\n${livesMealLine()}`;
+      if (isAlive("mira"))  t += state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." You ask her if that means she likes it. "It means that it has a flavor," says Mira. She has thirds.\n\n`;
+      if (isAlive("jiro"))  t += `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
+      if (isAlive("amara")) t += `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
+      if (isAlive("sela"))  t += `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
+      if (isAlive("vess"))  t += `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
       return t.trim();
     },
     choices: [
-      { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again without asking. "Seconds are a vote," he says. "I count those too."` }] },
-      { text: "Take yours and go.", flag: { said_meal: "go" }, next: "act3_spine_next", reply: [`You take your bowl and go.`, { who: "tomas", text: `"Bring the bowl back," Tomas calls after you. "And yourself, some night. The table keeps a count."` }] }
+      { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again before you can ask. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` }] },
+      { text: "Take yours and go.", flag: { said_meal: "go" }, next: "act3_spine_next", reply: [`You take your bowl and go.`, { who: "tomas", text: `"Bring the bowl back," Tomas calls after you, "and bring yourself, some night, because I've got you down for a place."` }] }
     ]
   },
 
@@ -398,20 +396,16 @@ Jiro looks at his line for a while.
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_laughter(); // SUN-SECOND-TELLING-04
       const living = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
-      let t = `You stop short of the bend and don't round it. `;
-      if (isAlive("vess")) {
-        t += `There are two voices, and one of them is Vess. She is telling a joke a half-beat behind her own timing, like reading music at sight.`;
-      } else {
-        t += `There are two voices, and one of them is telling a joke, timing it by the other.`;
-      }
-      t += ` The setup is old. Rourke's, by the shape of it. Someone else lands it now, and the laugh that comes back is real — short, ugly, the kind that survives on this ship because it has to be fed so little.`;
+      let t = `You stop just short of the corner, because there's somebody round it telling a joke.\n\n`;
+      t += isAlive("vess") ? `It's Vess. She tells it half a beat late, all the way through, like somebody reading music off the page. ` : `Whoever it is keeps stopping, to see how it's going down. `;
+      t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. It gets to the end, and there's a second when you think that nothing's going to happen. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;
       if (living.length <= 3) {
-        t += `\n\nIt's two voices where there used to be a mess hall of them, and it is quieter, and it still counts. It counts more.`;
+        t += `\n\nThere used to be a whole mess hall for that. Now it takes two of them, one to tell it and one to laugh. They've managed.`;
       }
       return t;
     },
     choices: [
-      { text: "Listen one more minute from the dark.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There is a second joke, worse than the first, and it gets a laugh too. When you walk on, you take the long way round, so they never learn they had an audience.`] },
+      { text: "Stay in the dark, and listen for another minute.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know they had anybody listening.`] },
       { text: "Move on.", flag: { said_joke: "moved" }, next: "act3_spine_next", reply: [`You go back the way you came. You can hear them laughing for the next three hatches. Then you can't, but you don't think that they've stopped.`] }
     ]
   },
@@ -423,21 +417,21 @@ Jiro looks at his line for a while.
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_music(); // SUN-SECOND-TELLING-04
-      let t = `A small speaker, rigged low on a stanchion, cycling somebody's dead playlist down the berth rows at half volume — music from a world that doesn't exist, playing to two hundred fourteen berths, and hardly any of them were ever slept in.\n\n`;
+      let t = `Somebody has fixed a little speaker low down on a post in the berth rows, and it's playing a dead person's music at half volume. There are two hundred fourteen berths along here. Hardly any of them was ever slept in.\n\n`;
       if (isAlive("vess")) {
-        t += `Vess is sitting against the row's end, not hiding, not performing. "Somebody should hear music in them," she says. "I used to read the manifest to the dark. This is better. Fewer names, same job."\n\n`;
+        t += `Vess is sitting on the deck at the end of the row. "Somebody ought to play them something," she says. "I used to read the manifest out, in the dark. This is better. Same job. Fewer names."\n\n`;
       } else {
-        t += `No one claims the speaker. It's wired off a maintenance bus with a timer, set by a hand that wanted it to outlast shifts, or people.\n\n`;
+        t += `Nobody will say whose it is. It's on a timer, off the maintenance bus. Whoever put it up wanted it to go on after they'd gone to bed.\n\n`;
       }
       if (isAlive("sela")) {
-        t += `Sela stands at the far end of the row, listening, filling no silence. From her that is participation.\n\n`;
+        t += `Sela is at the far end of the row with her eyes shut. She's keeping time with one finger.\n\n`;
       }
-      t += `Crew pass, and slow, and don't turn it off.`;
+      t += `People slow down as they go by. Nobody turns it off.`;
       return t;
     },
     choices: [
-      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until the track ends. It ends on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },
-      { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you the music keeps playing to the empty berths at the same half volume, as if it expected nothing else.`] }
+      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until it's finished. It finishes on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },
+      { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you it carries on, playing to two hundred fourteen berths.`] }
     ]
   }
 });
