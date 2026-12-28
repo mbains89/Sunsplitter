@@ -31,8 +31,9 @@ function hisShut(who) { return state.dead.includes(who) || (who === "elias" && (
 function hisStories() {
   return (HIS_ORDER[state.flags.round] || HIS_ORDER[1]).filter(who => state.flags[HIS_FIRST[who]] || !hisShut(who)).slice(0, 2);
 }
-// Nor next to what a branch still owes the run.
-function hisDue(who, id) { return !LATER_SCENES[state.scene] && !Object.values(LATER_SCENES).some(later => later.due(id)) && hisStories().includes(who) && !state.flags[HIS_FIRST[who]] && !state.flags.lull && !/^act3_lethal|_end$/.test(state.scene) && !hisJust(who); }
+// Nor next to what a branch still owes the run, nor straight out of somebody's bed.
+function hisClear(id) { return !LATER_SCENES[state.scene] && !Object.values(LATER_SCENES).some(later => later.due(id)) && !state.flags.lull && !/^act3_lethal|_end$/.test(state.scene) && !PRIVATE_HOURS[state.scene]; }
+function hisDue(who, id) { return hisClear(id) && hisStories().includes(who) && !state.flags[HIS_FIRST[who]] && !hisJust(who); }
 function hisJust(who) { return String(state.scene).includes(who); } // never straight after another scene of his
 function hisHours() { return [state.flags.coat, state.flags.pot].filter(Boolean).length; } // jiro_gap is one of the corridor's own
 function hisLate(id) { return ["spine_late", ...LATE_WATCH, "sun_payoff", "final_choice"].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
