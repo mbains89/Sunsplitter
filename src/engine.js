@@ -1967,11 +1967,11 @@ function resolveSceneImageUngated(id, scene) {
   // Faction / debt / group plates: substitute whenever ANY of the eight named crew is not alive (0.25 Edit H).
   // Enumerated against live sceneImages map at implementation. When any of the eight is gone,
   // faction_split_alt falls back to the empty corridor_variant_3.jpg (corridor_variant.jpg shows Amara + Jiro);
-  // reckon_public / reckon_summary fall back to the people-free art_r2_observation_wreck.jpg (SUN-PLATE-FACES-07).
+  // reckon_summary falls back to the people-free art_r2_observation_wreck.jpg (SUN-PLATE-FACES-07).
   // SUN-NEW-PICTURES-01: debt_notice left this guard; its own plate is an empty table.
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
-  if (id === "faction_split_alt" ||
-      id === "reckon_public" || id === "reckon_summary") {
+  // SUN-GROK-REDOS-03: so did reckon_public, for a table with nobody at it.
+  if (id === "faction_split_alt" || id === "reckon_summary") {
     const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
     const anyMissing = eight.some(k => !isAlive(k));
     if (anyMissing) {

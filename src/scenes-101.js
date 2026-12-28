@@ -232,9 +232,9 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
   },
 
   // PRE: custody_hub, the tug's cabin seen, two others living | WRITES: custody_answer, custody_roll; small trust by choice | DEATH: none
-  // IMAGE: REUSE images/bulkhead.jpg (people-free)
+  // IMAGE: images/valves_line.jpg (people-free; SUN-GROK-REDOS-03)
   custody_shares: {
-    image: "images/bulkhead.jpg",
+    image: "images/valves_line.jpg",
     onEnter: () => { state.flags.custody_answer = "shares"; state.flags.custody_roll = true; },
     text: () => {
       let t = `If you put all that heat in one place, it burns whoever is standing there. So you don't put it in one place. You put it everywhere, a little at a time.
