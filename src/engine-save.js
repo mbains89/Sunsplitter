@@ -538,6 +538,7 @@ function validImportedSnapshot(data) {
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
+    tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful"], date_mira: ["left_in", "capella", "home"], date_amara: ["two_up", "higher", "caught"], date_sela: ["faceless", "turned", "minute"],
     date_vess: ["dubbed", "weather", "four_minutes"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
@@ -578,7 +579,7 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";

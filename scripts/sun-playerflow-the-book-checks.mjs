@@ -15,7 +15,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {
-  hisStories = () => []; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
+  hisStories = () => []; herStories = () => []; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   globalThis.__tb = {
     start(o = {}) {
       localStorage.clear(); resetRunState();

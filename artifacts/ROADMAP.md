@@ -887,6 +887,15 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### She comes and finds you, 2026-12-28 (L-097)
+
+The other half of the same audit. When she wasn't the Commander's partner, Mira had 1.3 personal screens a run (and seven about work), Vess had about two, and Amara was hardly seen after the first third.
+
+- **Mira, Amara and Vess each have a story in two halves as a friend, and each of them comes to you** (SUN-HER-OWN-STORY-01, `src/scenes-138.js`). Mira has made a music box and needs somebody else to turn the handle, and later she has found out why the first one made her mother cry. Amara hides a jar under your bunk, and later it goes off. Vess has a list of words that she has only ever read, and later there's one more.
+- **Two of the three in a run,** and a different one sits out each time. A partner gives her place to the next. If Mira has died in between, you find the tag that she left on the box.
+- They come between other scenes and don't take corridor hours. A run is about two screens longer than before the two sets of stories, out of 150.
+- Nobody can die, nothing has a price, and no ending's gate, title or meaning changes. It starts no romance and shuts none. To take a story out: take its lines out of `LIVES_BEATS` in that file.
+
 ### He comes and finds you, 2026-12-28 (L-095)
 
 Manraj asked, 2026-12-28 16:29 UTC: "it seems like some crew (especially the guys) dont get much dialogue or interaction with the commander, can we do an audit of crew interactions with the player and see which ones need more backstory, events or dialogue?" 84 played runs were measured. Jiro had 3.3 screens alone with the Commander in a run, and Elias nearly vanished in the middle of it. The men waited behind doors that a player had to pick; the women's stories came to the player.

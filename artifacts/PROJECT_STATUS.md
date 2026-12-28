@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-HIS-OWN-STORY-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-HER-OWN-STORY-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -370,7 +370,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 877 | SUN-TIME-PASSES-01 | **L-094, new (story calls 640 to 645).** From Manraj's review of the whole story. Ninety-one quiet days in front of Lena's alarm, spent mostly with one person who remembers it later (`long_middle`), and the evening after Lena, Tomas, Elias or Mira dies at their alarm, when the rest find what they did for everybody (`night_after`). A date can't come straight after a death anymore |
 | 879 | SUN-FIRST-ASKS-01 | **No new lock (story calls 646 to 649).** From Manraj's review of the whole story. What Lena, Mira, Amara and Sela say before a first night is rewritten in the voices that they have now, and so are the answers and the buttons around the first and second nights and the two showers. The night with Amara and Tomas is told in full; it was four sentences. Nothing is toned down, and no price, gate, flag or picture changes |
 | 881 | SUN-JIRO-PICTURES-01 | **No new lock.** Two pictures showed another man as Jiro. The opening now shows him at his star tracker (`bond_jiro`), and `half_after`, when Mira is asleep on his shoulder, shows him at the star window (`observation_nightshift`) until there is a picture of the two of them. Yes to both by Manraj on 2026-12-28. The three pictures of the other man (`work_jiro_nav`, `offshift_jiro`, `bond_jiro_close`) stay in the gallery for players who have seen them, and no sentence calls him Jiro |
-| this PR | SUN-HIS-OWN-STORY-01 | **L-095, new (story calls 660 to 667).** Manraj thought that the men get too little time with the Commander, and 84 played runs say so too. Elias, Tomas and Jiro each have a story in two halves now, and come to the player for it: Elias makes a coat, Tomas hands over a tin of dirt, and Jiro was wrong about a star. Two of the three in a run. Each takes the place of a corridor hour. Jiro's last off-shift is about his library book, with three sentences of figures and not a page |
+| 878 | SUN-HIS-OWN-STORY-01 | **L-095, new (story calls 660 to 667).** Manraj thought that the men get too little time with the Commander, and 84 played runs say so too. Elias, Tomas and Jiro each have a story in two halves now, and come to the player for it: Elias makes a coat, Tomas hands over a tin of dirt, and Jiro was wrong about a star. Two of the three in a run. Each takes the place of a corridor hour. Jiro's last off-shift is about his library book, with three sentences of figures and not a page |
+| this PR | SUN-HER-OWN-STORY-01 | **L-097, new (story calls 668 to 674).** The other half of the crew audit. Mira, Amara and Vess each have a story in two halves as a friend, when they aren't the Commander's partner, and come to the player for it: a music box, a jar under the bunk, and a list of words that Vess has only ever read. Two of the three in a run. A run is about two screens longer out of 150 |
 
 ## Open
 
