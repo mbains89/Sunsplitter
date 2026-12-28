@@ -36,6 +36,10 @@ const VERSION = "0.36";
 //   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"). Read by that file, the endings and What Remains.
 //   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
 //   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
+//   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
+//   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
+//   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
+//   src/scenes-140.js: blue ("blue" | "new" | "like"), blue_end ("manners" | "move" | "birthday"), blue_late (she started after the late crisis). Read there too.
 //   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.

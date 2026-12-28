@@ -13,6 +13,7 @@ import { loadGame } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  bandStories = () => []; // SUN-IN-ON-IT-01: its scenes come straight out of the long middle, and have a check of their own
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], FOUR = ["lena", "tomas", "elias", "mira"], r = { errors: [], months: {}, nights: {}, alarms: {}, sela: "", rows: 0 };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; }, name = who => crewFirstName(who);
   const reply = c => [].concat(c.reply || []).map(l => l.text || l).join("\\n");

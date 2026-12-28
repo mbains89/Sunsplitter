@@ -412,7 +412,7 @@ function validImportedSnapshot(data) {
     "mira_fault_known", "mira_favor", "mira_memory_public", "mira_rear_done", "mira_shower_done", "outside_cycle", "pair_favor",
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
-    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "lives_more", "prom_tomas", "prom_tomas_alluded",
+    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "lives_more", "blue_late", "prom_tomas", "prom_tomas_alluded",
     "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "ship_sent", "tether_jiro", "tether_hand_elias",
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
@@ -540,6 +540,10 @@ function validImportedSnapshot(data) {
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
+    tap: ["wrench", "manual", "door", "bed"], tap_by: ["elias-tomas", "elias-jiro", "tomas-jiro", "elias-tomas-jiro"], tap_over: ["pocket", "told", "game"], tap_end: ["mira", "graph", "on", "kept", "elias", "tomas", "jiro"], // SUN-IN-ON-IT-01
+    rob: ["glue", "feet", "laces"], rob_say: ["won", "slow", "sit"], rob_end: ["guard", "bed", "boot", "pair", "stolen"], // SUN-IN-ON-IT-01
+    lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
+    blue: ["blue", "new", "like"], blue_end: ["manners", "move", "birthday"], // SUN-IN-ON-IT-01
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful"], date_mira: ["left_in", "capella", "home"], date_amara: ["two_up", "higher", "caught"], date_sela: ["faceless", "turned", "minute"],
     date_vess: ["dubbed", "weather", "four_minutes"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
@@ -580,7 +584,7 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "band_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
