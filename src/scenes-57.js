@@ -1,6 +1,6 @@
 // Sunsplitter — scenes-57.js
 // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051, ROADMAP §14A Wave 3): the Yellow Circle ending as a route.
-// SUN-SELA-ARC-01 (L-096): what the crew are doing in it is hiding twenty-three circles among four hundred. CIRCLE_HOURS is as it was.
+// SUN-SELA-ARC-01 (L-098): what the crew are doing in it is hiding twenty-three circles among four hundred. CIRCLE_HOURS is as it was.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

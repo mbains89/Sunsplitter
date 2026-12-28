@@ -53,13 +53,13 @@ Nothing feels wrong. You notice that you're checking.`;
       remember("Delayed one full cycle to hear objections; spent additional propellant margin.");
     },
     text: () => {
-      let t = `You give it the cycle. Tomas takes it — all of it — and he doesn't waste a minute: mouths per day, calories per tray, the arithmetic of the margin laid out in food because food is the only currency he trusts.`;
+      let t = `You give them the cycle. Tomas takes all of it, and he doesn't waste a minute. It's mouths per day, and calories per tray, and he lays the whole thing out in food, because food's the only money that he believes in.`;
       if (isAlive("amara")) {
         t += `\n\n"He's not wrong," Amara says at the end of it, "and neither are you, God help us. So it's yours, love, and not a vote. I only want everybody to have had a good look at the price."`;
       }
-      t += `\n\nAnd through the whole argument, every six hours to the second, the ring corrects. Four adjustments. A pause. Four more. A man you cannot hear, keeping his appointment.
+      t += `\n\nAll the way through it, every six hours, to the second, the ring corrects itself. There are four small pushes, and a stop, and four more. There's a man out there that you can't hear, and he's keeping his appointment.
 
-The burn goes a full cycle late, on ${isAlive("mira") ? "Mira's verified solution" : "the best solution the boards can make"}, and the correction for the wait costs margin the original plot never owed. The gauge falls further than it should have. Everyone watches it do it.`;
+The burn goes off a full cycle late, on ${isAlive("mira") ? "Mira's figures" : "the best figures that the boards can make"}, and the waiting has to be paid for. The needle goes down further than it should have. Everybody watches it go.`;
       return t;
     },
     choices: [

@@ -18,13 +18,13 @@ export function warmthLaughterChecks(runtime) {
     return { livingVessText, deadVessText };
   })()`);
 
-  if (!fixture.livingVessText.includes("one of them is Vess. She is telling a joke")) {
+  if (!fixture.livingVessText.includes("It's Vess. She tells it half a beat late")) {
     errors.push("living Vess no longer participates in warmth_laughter");
   }
   if (fixture.deadVessText.includes("Vess")) {
     errors.push("dead Vess is still named or speaking in warmth_laughter");
   }
-  if (!fixture.deadVessText.includes("one of them is telling a joke")) {
+  if (!fixture.deadVessText.includes("It's one of Rourke's")) {
     errors.push("dead-Vess warmth_laughter no longer preserves the crew joke");
   }
   return errors;
@@ -891,7 +891,7 @@ export function warmthMealPresenceChecks(runtime) {
   if (fixture.living.redirect !== null || !fixture.living.consumed) {
     errors.push("living recovered Tomas no longer enters and consumes warmth_meal");
   }
-  if (!fixture.living.text.includes("Tomas serves everyone") || !fixture.living.text.includes("One for the soil")) {
+  if (!fixture.living.text.includes("Tomas serves everybody") || !fixture.living.text.includes("One for the soil")) {
     errors.push("living Tomas warmth_meal prose changed or disappeared");
   }
   if (fixture.living.choices.length !== 2 || fixture.living.choices.some(next => next !== "act3_spine_next")) {

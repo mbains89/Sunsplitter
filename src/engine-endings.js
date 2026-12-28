@@ -356,7 +356,6 @@ function buildYellowCircleText(vaultSac) {
   }
   text += `\n\n`;
   text += yellowCircleRouteLines();
-  if (listEndingLine()) text += `${listEndingLine()}\n\n`; // SUN-SELA-ARC-01: this ending skips the footer
   const later = endingShares("The Yellow Circle").here; // this ending skips the footer
   if (later.length) text += `${endingLaterText(later).trim()}\n\n`;
   const crisis = crisisAfterLine();

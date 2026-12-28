@@ -155,7 +155,7 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 
 | Thing | What to know |
 |---|---|
-| The yellow circles | Sela was given a card with the crate, twenty-three rows in two columns, and told that it was a blessing (L-096). **The first column** is paces from the main hatch: where to paint a circle. Every one of the twenty-three is on the hidden power line to the vault, marked for a man with a cutter who was to come aboard after her. He missed the hatch, because Elias had sent him back for a form. **The second column** is positions, one for each of the first twenty-three weeks, where a pick-up boat keeps pace with the ship. They are the yellow rings on the course map. She took them for hymn numbers. The boat has one seat. She knew none of it until the third watch at the vault. She paints others that aren't on the card: the sun, the dead, Mira's console | scenes-137, 41, 08 |
+| The yellow circles | Sela was given a card with the crate, twenty-three rows in two columns, and told that it was a blessing (L-098). **The first column** is paces from the main hatch: where to paint a circle. Every one of the twenty-three is on the hidden power line to the vault, marked for a man with a cutter who was to come aboard after her. He missed the hatch, because Elias had sent him back for a form. **The second column** is positions, one for each of the first twenty-three weeks, where a pick-up boat keeps pace with the ship. They are the yellow rings on the course map. She took them for hymn numbers. The boat has one seat. She knew none of it until the third watch at the vault. She paints others that aren't on the card: the sun, the dead, Mira's console | scenes-137, 41, 08 |
 | Four hundred circles | The crew find out how to cut the vault's power, and somebody tries, at number nine, by the laundry, with the bread knife. Then you hide the twenty-three among hundreds, or paint them out, or leave them. In The Yellow Circle there are 431, and even Sela can't find number nine | scenes-28, 57 |
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
@@ -289,7 +289,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.
-- The name of the man with the cutter, and what became of him. Who took the bread knife to number nine (L-096).
+- The name of the man with the cutter, and what became of him. Who took the bread knife to number nine (L-098).
 - What the child will be, what it's called, and how it goes, in a run that has one on the way (L-092). When Amara is with both the Commander and Tomas, whose it is.
 - Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
 

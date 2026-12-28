@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-137.js
-// SUN-SELA-ARC-01 (L-096): what Sela's twenty-three circles are for. She was given a card with the crate, and told that it was a blessing.
+// SUN-SELA-ARC-01 (L-098): what Sela's twenty-three circles are for. She was given a card with the crate, and told that it was a blessing.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

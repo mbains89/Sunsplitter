@@ -64,9 +64,9 @@ registerScenes({
       state.flags.breath_answer = "racks";
     },
     text: () => {
-      let t = `The racks were never built to be emptied by hand. Each cylinder is as long as a forearm. Each one has a number on it, and the manifest has a place beside the number for a name.\n\n`;
-      if (isAlive("sela")) t += `Sela stands at the hatch while the cylinders go by. She reads aloud the ones that have names. It takes her most of an hour, and nobody asks her to hurry.\n\n`;
-      t += `The sterile filters go into the air loop, and the cold stock goes in after them, a cylinder at a time. The biofilm has begun to die back.\n\n`;
+      let t = `The racks weren't built to be emptied by hand. Every cylinder is about as long as your forearm. Every one has a number on it, and there's a space next to the number, on the manifest, for a name.\n\n`;
+      if (isAlive("sela")) t += `Sela stands at the hatch while they go by, and reads out the ones that have names. It takes her most of an hour. Nobody asks her to hurry.\n\n`;
+      t += `The sterile filters go into the air loop, and the cold stock goes in after them, one cylinder at a time. The slime in the pipes begins to die back.\n\n`;
       // SUN-BLEAK-ENDING-HONESTY-01: "came through whole" only while the embryos were at full viability
       // before this choice's -12 (embryos cap at 100, effects are unscaled). This is the embryo vault; the
       // germplasm vault is named apart wherever it is meant (#556).
@@ -76,7 +76,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you are sure that you will know it again, and then you hand it over.`] },
+      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you're sure that you'd know it again, and then you hand it over.`] },
       { text: "Hand it over, and go.", flag: { said_work: "counted" }, next: "breath_after" }
     ]
   },
@@ -136,16 +136,16 @@ registerScenes({
       state.flags.breath_answer = "garden";
     },
     text: () => {
-      let t = `Amara does not look at you while she opens the mature cultures. She does the oldest ones first, and she does them with her own knife.\n\n`;
+      let t = `Amara doesn't look at you while she cuts the old plants down. She does the oldest ones first, and she does them with her own knife.\n\n`;
       t += `"These were to be the first thing planted, wherever we got to," she says. "Now they're a filter, the creatures."\n\n`;
       // SUN-ROMANCE-ARC-04 (L-050): the private debt lands inside the hard decision. Text only.
       if (state.romance.amara && state.flags.amara_vent_delayed) t += `"I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even."\n\n`;
       else if (state.romance.amara) t += `"Don't stand there owing me, love. Stand there breathing."\n\n`;
-      t += `It is loud. Nobody told you it would be loud: the blowers, and the stems going through the grille. Half the bay is a brown mat already, and the air has begun to turn. The ration boards will not recover from it.`;
+      t += `It's loud. Nobody had told you that it would be loud. There are the blowers, and there are the stems going through the grille. Half the bay's a brown mat already, and the air has begun to turn. The ration boards aren't going to get over it.`;
       return t;
     },
     choices: [
-      { text: "Pick up a crate and help her carry.", flag: { said_work: "crates" }, next: "breath_after", reply: [`You carry. She lets you. After the fourth crate she puts something small in her pocket, a twist of paper with seed in it, and she sees you see it, and neither of you mentions it.`] },
+      { text: "Pick up a crate and help her carry.", flag: { said_work: "crates" }, next: "breath_after", reply: [`You carry, and she lets you. After the fourth crate she puts something small in her pocket. It's a twist of paper with seed in it. She sees you see it, and neither of you says a word.`] },
       { text: "Let her finish the work.", flag: { said_work: "alone" }, next: "breath_after" }
     ]
   },

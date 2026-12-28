@@ -1,4 +1,4 @@
-// SUN-SELA-ARC-01 (L-096) — what Sela's twenty-three circles are for (src/scenes-137.js, and what leans on it).
+// SUN-SELA-ARC-01 (L-098) — what Sela's twenty-three circles are for (src/scenes-137.js, and what leans on it).
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. each of the five moments is due where it should be and nowhere else, once a run, and goes on to the scene it stood in front of;
 //   2. whoever is dead or never came aboard, nobody absent says or does anything, in every telling, and nobody left alone meets a crowd;

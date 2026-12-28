@@ -176,6 +176,7 @@ const NUDITY_PICTURES = new Set([
   // SUN-NIGHT-PICTURES-01
   "afterglow_vess.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
   "amara_single_amber.jpg", "night_amara.jpg", "night_vess.jpg", "vess_amara_covering.jpg",
+  "vess_window_night.jpg", // SUN-VESS-WINDOW-01
   // In images/ but rendered by no scene today.
   "amara_rear.jpg", "mira_rear.jpg", "mira_shower.jpg", "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg", "sela_rear.jpg"
 ]);
@@ -2171,7 +2172,9 @@ const PLATE_FACES = {
   "images/reckoning_pattern_three.jpg": ["mira", "tomas", "elias"],
   "images/mira_bunk_lamp.jpg": ["mira"],
   "images/amara_leak.jpg": ["amara"],
-  "images/jiro_vault_count.jpg": ["jiro"]
+  "images/jiro_vault_count.jpg": ["jiro"],
+  // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
+  "images/vess_window_night.jpg": ["vess"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
