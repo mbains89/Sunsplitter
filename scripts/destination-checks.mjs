@@ -139,7 +139,7 @@ function exerciseDestination(fixtures, mode) {
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
-        display("sun_payoff"); click("Say nothing about it, either way.");
+        display("sun_payoff"); click("hide a thing from my own crew.");
         expect(state.scene === "final_choice" && state.flags.sun_doctrine === "silent", "doctrine order did not open the final orders");
         expect(state.flags.planet === planet && state.flags.priority === f.opening, "route lost original choice");
         checkLabels(); continueTwice(snapshot(), html(), readRawSave());

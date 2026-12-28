@@ -38,7 +38,7 @@ const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)
   say(validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState()))), "a run without them doesn't import");
   start(all, { left_tomas: "turned", annex_trouble: "lamps" }); state.recovered.tomas = false; say(/the last lamp goes off/.test(text("trouble_lamps")) && !/a row at a time/.test(text("trouble_lamps")), "the racks go out twice");
   say((order("left_tomas", "Turn the ship").flag || {}).left_tomas === "turned", "turning back isn't remembered");
-  start(all, { names_up: "helped" }); say(!/do not think you have made one/.test(text("circle_brush")), "Sela forgets the half circle"); start(all); say(/do not think you have made one/.test(text("circle_brush")), "Sela says it when it's true");
+  start(all, { names_up: "helped" }); say(!/do not think that you have made one/.test(text("circle_brush")), "Sela forgets the half circle"); start(all); say(/do not think that you have made one/.test(text("circle_brush")), "Sela says it when it's true");
   start(all, { before: "boat", rourke: "ignored" }); say(beforeText("intro_lena", scenes.intro_lena.text).includes("asking for a report"), "the captain asked for a report"); state.memories = [BEFORE.boat.wake.memory]; say(beforeText("intro_lena", scenes.intro_lena.text).includes("trying the hatch"), "the captain tried the hatch");
   start(all, { crisis: "cut" }); say(!/three people/.test(beforeLeakEnd()), "three people in the ring");
   start(all, { room_cinema: "fridays" }); const vote = () => reply(BEFORE.yard.late.who.tomas.choices.find(c => c.end === "vote")); say(!vote().includes("ever votes"), "the first vote, after Friday's");

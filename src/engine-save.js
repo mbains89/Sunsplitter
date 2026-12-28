@@ -412,7 +412,7 @@ function validImportedSnapshot(data) {
     "mira_fault_known", "mira_favor", "mira_memory_public", "mira_rear_done", "mira_shower_done", "outside_cycle", "pair_favor",
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
-    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
+    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "lives_more", "prom_tomas", "prom_tomas_alluded",
     "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "ship_sent", "tether_jiro", "tether_hand_elias",
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
@@ -475,7 +475,8 @@ function validImportedSnapshot(data) {
     winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
-    circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
+    circle_rule: ["worse", "better", "thumb", "walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "knife", "paste"],
+    list_held: ["morning", "asked", "string"], list_told: ["all", "hers", "kept"], list_chart: ["read"], list_boat: ["hers", "no", "lied", "stripped", "passed"], frame: ["mine", "ship", "someone"], // SUN-SELA-ARC-01
     circle_evening: ["yellow", "sleep", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
     form: ["read", "aloud"], side: ["room", "vault"], last_order: Object.values(LAST_ORDERS).flat(), last_night: ["lit", "galley", "unlit", "bed", "sit", "hour", "heater", "radio", "songs", "near", "middle", "both", "ask", "work", "go", "again", "ruled", "ink"], // SUN-ENDINGS-EARNED-01
     // SUN-CARD-NIGHT-01 (L-064)

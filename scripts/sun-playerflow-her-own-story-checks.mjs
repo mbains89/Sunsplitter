@@ -21,7 +21,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     for (const w of dead) kill(w, "test"); Object.assign(state.promises, promises); for (const w of romance) state.romance[w] = true;
     Object.assign(state, { integrity: 50, supplies: 40, cohesion: 50, embryos: 60, scene: "crew_walk" });
-    Object.assign(state.flags, { act1_left: "none", calls_left: "none", round: "1", telling, vault_sacrifice: "split", hour: "lena", water_joint: "held", spine_late: late, both: "both", farewell: "names", order_by: "wait", close_did: "x", quarrel: "x" }, flags);
+    Object.assign(state.flags, { act1_left: "none", calls_left: "none", round: "1", telling, vault_sacrifice: "split", hour: "lena", water_joint: "held", list_held: "asked", list_told: "all", list_chart: "read", frame: "mine", spine_late: late, both: "both", farewell: "names", order_by: "wait", close_did: "x", quarrel: "x" }, flags);
     if (late) { state.crisisPath = "breath"; state.flags.breath_answer = "racks"; }
     ["warmth_meal", "warmth_music", "warmth_laughter"].slice(0, doors).forEach(key => { state.flags[key] = true; }); };
   const show = id => { clear(); showScene(id); return state.scene; };

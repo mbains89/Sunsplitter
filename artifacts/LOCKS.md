@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `b814cb9ef57eb334131fd48028909da39a839b5fe2bb2e697eacc6464d1f1eeb`
+**Roadmap source SHA-256:** `d50fe1dbf57968c754b61817512265ada05fb63706c144b6271603bc836355d9`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -206,6 +206,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | L-095 | LOCKED | Elias, Tomas and Jiro each have a story with the Commander in two halves, and each of them comes to the Commander for it: a coat, a tin of dirt from the annex, and a star. Two of the three in a run, a different one sitting out each time. They take the place of corridor hours, so a run gets no longer. No romance with any of the three, no price, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, He comes and finds you | 2026-12-28 | Manraj asked for the audit and for whoever needs more to get it; the lead made the story calls (660 to 667), each reversible | `38ec3c26` |
 | L-096 | LOCKED | One exception to the faceless Commander (L-025, L-029), for one picture only: `images/vess_window_night.jpg`, Vess and the Commander at the observation window, where the partner's forehead and brow show above her hair. It goes in as it is. Every other picture keeps the rule, and this one is no precedent for `romance_vess_1.jpg` or `romance_sela_1.jpg`. | ROADMAP §14A, One picture that shows a brow | 2026-12-28 | Manraj (chat, "ok you can just lock in this image", after the brow was pointed out); the scene it goes in was chosen by Claude and can be moved | `81f6aaab972bff33e323538da35b30cb127d3c9d` |
 | L-097 | LOCKED | Mira, Amara and Vess each have a story with the Commander in two halves, as a friend and not a partner, and each of them comes to the Commander for it: a music box, a jar under the bunk, and a list of words. Two of the three in a run, a different one sitting out each time, and a partner gives her place up. No price, no death, no romance started or shut, and no ending's gate, title or meaning changes. | ROADMAP §14A, She comes and finds you | 2026-12-28 | Manraj asked for the audit and for whoever needs more to get it; the lead made the story calls (668 to 674), each reversible | `38ec3c26` |
+| L-098 | LOCKED | Sela's twenty-three yellow circles are a secret map, made without her knowing: of the vault's power line, and of places along the course on the course map. The private scenes, the pictures and the ending's gate don't change. | ROADMAP §14A, Sela's circles are a secret map | 2026-12-28 | Manraj (chat, "lets go with direction 1, they can also represent location on the sector map"); the scenes and their wording by Claude, delegated under the standing instruction to make small story calls and list them | `eab52f9ba2fde3f18a63f5a98c2b9c4e56ee4a78` |
 
 ## Ruled (2026-12-25): who ordered the launch
 

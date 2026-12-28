@@ -34,6 +34,8 @@
 .course-light,
 .course-none { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
 .course-light { stroke: #7cc4d6; }
+.course-yellow { fill: var(--bg); stroke: #e0b03c; stroke-width: 2; }
+.course-boat { fill: #e0b03c; }
 .course-planet { fill: #20262e; stroke: var(--dim); stroke-width: 1.5; }
 .course-label,
 .course-note,

@@ -259,12 +259,13 @@ const CREW_WORDS = {
     ],
     worry: [
       [c => c.f.vault_sacrifice === "living", `"I read one of them aloud every day," said Sela. "I have begun to choose from the shelves that are still cold. I do not think that is fair to the others."`],
+      [c => c.f.list_told && c.f.list_told !== "kept" && !c.over && !c.f.sun_doctrine, `"Somebody asked me this morning which one is the easiest to get at," said Sela. "I told them. Then I went and stood in front of it until supper."`], // SUN-SELA-ARC-01
       [c => c.sour, `"People have begun to walk round my circles," said Sela. "They used to walk over them, and talk. I did not make them to be careful of."`],
       [c => c.hungry && !c.few, `"I have heard somebody chewing when there was nothing to chew," said Sela. "I did not say that I had heard. I am telling you so that I have told someone."`],
       [c => c.over, `"That we have begun to say 'after' again," said Sela. "I like the word. I have been careful with it."`],
       [c => c.f.planet === "committed", `"I am told that there is no sun there," said Sela. "I have painted one for each of us. I do not know whether that is enough. I have never had to find out."`],
       [c => c.ring, `"That I will be thanked for being patient," said Sela. "It is what people say when they have decided to be a long time."`],
-      [null, `"I have not been given anything to do," said Sela. "Everyone is very kind about it. I would like somebody to be cross with me for not having done something."`]
+      [null, `"I was only given the one thing to do, and one day it will be done," said Sela. "Everyone is very kind about it. I would like somebody to be cross with me for not having done something."`]
     ],
     me: [
       [c => c.broken, `"You told me one thing, and I believed all of it," said Sela. "I will believe you again, I think. It will be about half."`],

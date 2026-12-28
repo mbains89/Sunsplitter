@@ -774,7 +774,7 @@ export function arcLivingImageTruthChecks(runtime) {
   if (fixture.resolved !== "images/sela_ritual.jpg") {
     errors.push(`arc_living_2 resolves to ${fixture.resolved || "no image"} instead of the locked yellow-mark plate`);
   }
-  if (!fixture.text.includes("yellow circle") || !fixture.text.includes("plate")) {
+  if (!fixture.text.includes("painting a yellow circle") || !fixture.text.includes("on her knees")) {
     errors.push("arc_living_2 no longer contains the authored yellow-mark action matched by its plate");
   }
   return errors;

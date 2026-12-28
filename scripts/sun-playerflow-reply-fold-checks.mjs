@@ -46,12 +46,12 @@ const FOLDS = [
     [`You haven't promised, and everybody heard you not do it.`, `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."`, `People go on saying it. They only say it more quietly.`], { breath_word: "refused" }],
   ["word refused, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",
     [`You haven't promised, and everybody heard you not do it.`, `People go on saying it. They only say it more quietly.`], { breath_word: "refused" }],
-  ["Sela's answer", ABOARD, "arc_living_2", "Ask what she would spend", "arc_living_3",
-    [`Sela answers.`, `"I would spend all that is mine. It is a short list: the pigment, the hours, the word no. I will not spend what belongs to someone else."`], {}],
+  ["Sela's answer", ABOARD, "arc_living_2", "Ask what she'd like", "arc_living_3",
+    [`Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."`], {}],
   ["stencil luck", ABOARD, "filters_stencil", "Luck, then.", "offshift_sela",
-    [`"They will say luck, or they will say selection. I decline both. Something was asked of me, and I have not yet been told what."`], {}],
+    [`"I do not think so," says Sela. "I think that somebody there was ashamed, and could not say it. So they packed very well."`], {}],
   ["stencil silent", ABOARD, "filters_stencil", "Say nothing.", "offshift_sela",
-    [`She seats the filter and says its count aloud — just the number — the way one says a name at a graveside, when the name is all that is left to say.`], {}],
+    [`Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.`], {}],
   ["Tomas stores, annex", ABOARD + "state.supplies = 40;", "act3_lethal_tomas_cost", "Cut the annex loose. The green", "act3_lethal_elias_order",
     [`The bolts go, all of them at once, and the annex drops away.`, `Everything green goes with it. You can see the strip of light for a long time, and after that you're only looking at where it was.`, `Tomas hangs the suit up again. "Then it's the mouths," he says. "Write that down. It wasn't me. Not this time."`], {}],
   ["Tomas structure, annex", ABOARD + "state.integrity = 60;", "act3_lethal_tomas_cost", "Twist the whole hull", "act3_lethal_elias_order",
@@ -98,7 +98,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   });
   // Alive gates: a dead or unrecovered Tomas/Sela/Elias/Mira hides the folded choice (no reply to read).
   const gates = [["hold_bolts", "tomas", "You'd sign it again?"], ["filters_stencil", "sela", "Luck, then."],
-    ["arc_living_2", "sela", "Ask what she would spend"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
+    ["arc_living_2", "sela", "Ask what she'd like"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
     ["act3_lethal_mira_board", "mira", "Cut the collar loose"]].map(([from, who, prefix]) => {
     resetRunState(); ${ABOARD} state.integrity = 60; kill(who, "fold gate fixture");
     const offered = listOf(from).some(c => c.text.startsWith(prefix) && (!c.alive || isAlive(c.alive)));

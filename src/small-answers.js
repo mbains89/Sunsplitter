@@ -87,7 +87,7 @@ const SMALL_ANSWERS = {
   favor: { who: ["mira"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // favor_mira
     withdrawn: `"You asked me for parts once, and then you took it back," says Mira. "So I still have one favor, and nobody has used it. I've put it on the board, where I can see it."` } },
   yellow: { who: ["sela"], at: ["course_men", "course_open", "corridor"], lines: { // quiet_sela
-    fact: `Sela has painted the date under one of her circles, very small. "You said that it was a fact," she says. "Facts have dates."`,
+    fact: `Sela has painted the date on that plate of hers, under the S, very small. "You said that it was mine," she says. "One ought to know when a thing began."`,
     names: `"I have found out Rourke's middle name," says Sela. "It makes him longer to say. I am glad."`,
     plate: { who: [], text: `The plate that Sela turned to the light is still where you left it. Somebody has stood a cup of water next to it, the way that you would for a person.` } } },
   kitchen: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_kitchen || "", lines: { // room_kitchen

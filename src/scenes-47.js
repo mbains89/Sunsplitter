@@ -41,6 +41,9 @@ ${signed}` : `Somebody has pinned a page to the mess board, between the ration s
 It says that the vault is taking heat out of the berths, and that one person has the keeping of it, and that she has never once said she was sorry. It asks for her key, and for somebody else to have the job. It doesn't say Sela. It says "the keeper".
 
 ${signed}`;
+      // SUN-SELA-ARC-01: what they know about the circles by now, or what they don't know that you know
+      t += { all: `\n\nSomebody has added a line in another pencil. TWENTY-THREE OF THEM, it says. WHO WAS SHE MARKING THEM FOR?`, hers: `\n\nSomebody has added a line in another pencil. SHE TOLD US HERSELF, it says. And under that, in a third hand: SHE WOULD.`,
+        kept: `\n\nIn the margin somebody has drawn a small circle, with an arrow going into it, and a question mark. You haven't told anybody. You look at that for longer than you look at the rest.` }[state.flags.list_told] || ``;
       if (isAlive("vess")) t += `\n\n"We had one of these on Dawnbreak," says Vess. "It's in the log. It's the page before the bad pages."`;
       if (isAlive("tomas")) t += `\n\n"They've got hold of one true thing, that somebody has to pay," says Tomas. "It's only that they've got hold of the wrong somebody."`;
       if (isAlive("jiro")) t += `\n\n"There isn't a court," says Jiro. "I can tell you how far away the last one was. I don't think that it would help."`;

@@ -44,33 +44,26 @@ registerScenes({
   arc_living_2: {
     get text() {
       if (toldAgain()) return TOLD_AGAIN.arc_living_2(); // SUN-SECOND-TELLING-04
-      let t = ``;
-      if (isAlive("sela")) {
-        t += `Sela is not at the bulkhead to be observed. She is working.\n\n`;
-        t += `The yellow circle is tighter than last time. Cleaner. When she speaks, it is without asking permission.\n\n`;
-        t += `"${state.flags.power === "cut" ? `The panels ran an Earth sunrise. It was not true, and it was always on time. You asked me, and I turned it off.` : `The panels still run an Earth sunrise. It is not true, and it is always on time.`} I am not trying to replace the sky. I am only keeping the place where it was."\n\n`;
-        t += `She tilts the plate until it catches the light, and waits for you to look.\n\n`;
-        if (isAlive("jiro")) {
-          t += `"Jiro thinks I am mourning. He is half right. The other half is refusal. If we only optimize for what survives the dark, we will arrive as the dark."\n\n`;
-        } else {
-          t += `"Some people think I am mourning. They are half right. The other half is refusal. If we only optimize for what survives the dark, we will arrive as the dark."\n\n`;
-        }
-        if (state.flags.sela_attention === "ignored") t += `She does not mention that you walked past her once. She does not need to.\n\n`;
-        if (state.flags.sela_attention === "present" || hasMark("sela", "spoken")) t += `She treats your presence as a fact, not a favor.\n\n`;
-        if (isAlive("jiro")) t += `Jiro appears in the hatch, hears the last sentence, and does not correct her.`;
-      } else {
-        t += `The yellow marks remain on the bulkhead. Their author does not. The ship keeps the pigment and loses the argument.`;
-      }
-      return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: no trailing "\n\n" when Jiro's line is skipped
+      if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead here, and the brush is still standing in the tin. It would have been number twenty-three. She'd measured it twice.`;
+      // SUN-SELA-ARC-01: the last one on her card, and what she'd like to do after it.
+      let t = `Sela is on her knees at the bulkhead, painting a yellow circle. You've never seen anybody do it so slowly. She paints about an inch, and puts down the brush, and looks at it.
+
+"This is number twenty-three," she says. "It is the last one on the card. When it is done I will not have anything to do. They said that a man would come and tell me what was next, and he missed the ship."
+
+${state.flags.power === "cut" ? `She looks up at the panels, which are dark. "They used to make a sunrise at this hour," says Sela. "You asked me, and I turned it off. I still get up for it."` : `Over her head the panels are doing their sunrise. "I get up for it, and I come here, and I do an inch," says Sela. "Then it is breakfast."`}\n\n`;
+      if (state.flags.sela_attention === "ignored") t += `You came past her here once, and you kept going. She has moved her things in to the wall, so that there's more room to do it.\n\n`;
+      if (state.flags.sela_attention === "present" || hasMark("sela", "spoken")) t += `She gives you the end of the string to hold. She doesn't ask. She has got used to you.\n\n`;
+      t += `"I have thought of something," says Sela. "It is not on the card. There are a great many people in the vault, and nobody talks to them. I could read to them. I could read one name every day, or the number, if there is not a name. Nobody has told me to." She looks at the wall. "I do not know if a person can simply decide that."`;
+      if (isAlive("jiro")) t += `\n\nJiro has been in the hatch for some of that. "One a day is three hundred and eighty-three years," he says. "I'm not saying don't."`;
+      return t;
     },
     get choices() {
       const routes = [
-        { text: "Tell her refusal is a kind of navigation. Keep the ritual protected.", next: "arc_living_3", effects: { cohesion: 4, supplies: -1 }, lean: { living: 3 }, affinity: { sela: 12, jiro: 6 }, trust: { sela: 10 }, mark: { sela: "spoken" }, flag: { sela_attention: "present" }, alive: "sela",
-          reply: [{ who: "sela", text: `"I had not thought of it as navigation," says Sela. She thinks of it as navigation. "Then I should take more care with the edges."` }] },
-        // SUN-DIET-REPLY-FOLD-01 (L-057): her answer (exact quiet_sela prose, SUN-V035-PLAYTEST-SELA-ANSWER-01)
-        // is the reply above the conflict; arc_living_sela_answer retired.
-        { text: "Ask what she would spend to keep a warm world possible.", next: "arc_living_3", effects: { cohesion: 2 }, lean: { living: 2 }, affinity: { sela: 8 }, trust: { sela: 8 }, mark: { sela: "spoken" }, alive: "sela",
-          reply: [{ who: "sela", text: `Sela answers.` }, { who: "sela", text: `"I would spend all that is mine. It is a short list: the pigment, the hours, the word no. I will not spend what belongs to someone else."` }] },
+        { text: "\"You can. You just did.\" See that nobody stops her.", next: "arc_living_3", effects: { cohesion: 4, supplies: -1 }, lean: { living: 3 }, affinity: { sela: 12, jiro: 6 }, trust: { sela: 10 }, mark: { sela: "spoken" }, flag: { sela_attention: "present" }, alive: "sela",
+          reply: [{ who: "sela", text: `"I just did," says Sela, to see what it's like to say. Then she picks up the brush, and she finishes number twenty-three. It takes her two minutes.` }] },
+        // SUN-DIET-REPLY-FOLD-01 (L-057): her answer is the reply above the conflict; arc_living_sela_answer retired.
+        { text: "Ask what she'd like, if nobody was ever going to tell her.", next: "arc_living_3", effects: { cohesion: 2 }, lean: { living: 2 }, affinity: { sela: 8 }, trust: { sela: 8 }, mark: { sela: "spoken" }, alive: "sela",
+          reply: [{ who: "sela", text: `Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."` }] },
         { text: "Tell her the ship runs on numbers, not pigment.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela",
           reply: [{ who: "sela", text: `"It does," says Sela. "This one is twenty-two centimeters across." She goes back to work.` }] }
       ];
@@ -81,7 +74,7 @@ registerScenes({
     },
     onEnter: () => {
       if (isAlive("sela")) {
-        remember("Sela said refusal is half of what the yellow is for.");
+        remember("Sela decided to read to the vault, one name a day, and nobody had told her to.");
         mark("sela", "spoken");
       }
     }

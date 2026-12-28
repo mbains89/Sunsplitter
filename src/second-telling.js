@@ -154,7 +154,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
     else if (f.power === "burn") t += `\n\nAll the lights are on. ${isAlive("mira") ? `Mira has taken the drive off her list. She didn't cross it out. She rubbed it out, so that you'd think it had never been there.` : `Nobody talks about the drive.`}`;
     if (f.planet === "committed") t += `\n\nFourteen months is four hundred and twenty-six days. Somebody has written it up by the galley door, and every morning they take one off. Nobody has seen who does it.`;
     else t += `\n\nYou still haven't said where the ship is going. Somebody has started a list of suggestions by the galley door. One of them is BACK.`;
-    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThere's a new yellow circle next to the first one, and it's rounder. "I have left the old one up," says Sela. "It was here before we knew how."`;
+    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThere's a new yellow circle farther down the corridor, and it's rounder than the last. "I count the paces," says Sela. "Then I count them again, in case I was thinking of something else."`;
     if (hasMark("mira", "drive_first") && isAlive("mira")) t += `\n\nMira leaves you notes on the engineering hatch, held on with tape. They say things like 4.1 AND RISING. They don't say what you ought to do about it.`;
     if (hasMark("amara", "plants_matter") && isAlive("amara")) t += `\n\nThere's a leaf in a cup on the galley table. Amara put it there. It has gone brown, and nobody wants to be the one who throws it out.`;
     if (state.deathCause.rourke) t += `\n\nRourke has been moved to somewhere colder. Nobody has told you who did it. It was done carefully.`;
@@ -853,25 +853,28 @@ She looks at the racks where people are meant to lie down and get better. There'
     return t + (lateHourToCome() ? `You can only be in one place first. Somebody is going to wait up.` : `You can be in one place.`);
   },
 
+  // SUN-SELA-ARC-01: what all the tellings share is sunPayoffText, in src/scenes-28.js.
   sun_payoff: () => {
-    const f = state.flags;
-    let t = ``;
-    if (isAlive("sela")) {
-      t += `Somebody has put a yellow circle on the galley hatch. It isn't one of Sela's. It's lopsided, and it has a face.\n\nSela has been to look at it. "I did not mind," she says. "That surprised me. I came to ask you what they are, now that other people make them. I only put one where I would want to be told to stop for a moment. I did not write that down. Perhaps I should have, or perhaps that is how it stops working."\n\n`;
-      if (state.promises.sela === "kept") t += `"You stood up at the petition," she says. "I had my back to the wall, and there is a circle on that wall. I had not planned it. I am telling you so that you know which one is yours."\n\n`;
-      else if (state.promises.sela === "broken") t += `"You did not stand up at the petition," she says. "I have been past that wall since. I have not put one there. You may have noticed the gap."\n\n`;
-    } else {
-      t += visibleLivingCrewCount() ? `Somebody has put a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. Nobody aboard knows how she mixed the right one.\n\n`
-        : `There's a yellow circle on the galley hatch. It's lopsided, and it's the wrong yellow. You did it yourself. You don't know how she mixed the right one.\n\n`;
-    }
-    if (isAlive("jiro")) t += `"I've started giving headings by them," says Jiro. "Left at the second circle. It isn't in any manual. I'd point out that nobody has been late."\n\n`;
-    if (isAlive("elias")) t += `Elias is there too, with a roller and a tin of gray. ${{
-      held: `"Not the one at the end of the corridor," he says. "That one's looked after. I'll do the others, if you say so."`,
-      again: `"Not the one at the end of the corridor," he says. "That one's looked after. I'll do the others, if you say so."`,
-      his: `"It's the regulation color," he says. He has put the tin down a good way behind him.`,
-      both: `"It's the regulation color," he says. He has put the tin down a good way behind him.`
-    }[f.stripe_end] || `"It starts with a circle," he says. "Then somebody's told off for walking on the wrong side of it. I've seen that ship."`}\n\n`;
-    return t + (nearlyAlone() ? paintAloneLine() : visibleLivingCrewCount() <= 4 ? `Nobody else has come. It's up to the ones who are here.` : `There are a few other people standing about who say that they were just passing. They all want to know.`);
+    const others = livesOthers("sela").length;
+    return sunPayoffText({
+      wall: `There's writing on the wall by the laundry, next to number nine. It's in pencil${others > 2 ? `, and it's in three different hands` : others > 1 ? `, and it's in two different hands` : ``}.
+
+HOW LONG WOULD IT TAKE, it says.${others > 1 ? `
+
+TEN MINUTES.` : ``}${others > 2 ? `
+
+I MEASURED IT. IT'S EIGHT.` : ``}
+
+Under that there's a bright line in the paint, about as long as your finger, and it goes down into the metal. Somebody has washed the bread knife, and not very well. The end of it's still yellow.`,
+      sela: `"None of that is my writing," says Sela. "I would have said. I think that they only wanted to know that it was there." She rubs at the line with her thumb. "It is a cold ship. I have thought about it myself."`,
+      kept: `"You stood up at the petition," she says. "I was very glad of it. But I had my back to a wall that time, and now it is the wall."`,
+      broken: `"There was a page about me, and you left it up," she says. "This is only a wall. I do not know if that makes it easier for you."`,
+      count: `She has been round them all this morning, with the card. "It is because there are only twenty-three," says Sela. "They were made to be found. If there were four hundred I could not find them myself."`,
+      jiro: `"If you painted them out you'd get twenty-three gray patches," says Jiro. "I'd find those in the dark. I'm only saying what I'd do."`,
+      elias: { fetched: `Elias is there too, with a roller and a tin of gray.`, stays: `"Not the one at the end of the corridor," he says. "That one's looked after. I'll do the others, if you say so."`,
+        bound: `"It's the regulation color," he says. He has put the tin down a good way behind him.`, rest: `"Can't cut what you can't find," he says.` },
+      close: visibleLivingCrewCount() <= 4 ? `Nobody else has come. It's up to the ones who are here, and one of them has a pencil.` : `There are a few other people standing about who say that they were just passing. Nobody has looked at the writing. They've all been careful to say so.`
+    });
   },
 
   tomas_break: () => {
@@ -1115,15 +1118,15 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
   },
 
   arc_living_2: () => {
-    if (!isAlive("sela")) return `The yellow circles are still on the bulkhead. One of them was never finished. When people wipe the wall down, they go round it.`;
-    const f = state.flags;
-    let t = `You find Sela on her knees at the bulkhead, with a length of string and a stub of pigment. She doesn't stop for you.\n\nThis circle is smaller than the last one, and the edge is very clean.\n\n`;
-    t += `"${f.power === "cut" ? `The panels made a sunrise for us, every day, at the hour it was at home," she says. "It was not true. I turned it off, and I still wake up for it.` : `The panels still make a sunrise for us, every day, at the hour it was at home," she says. "It is kind of them. It is not true.`} This is a measurement. The ship keeps losing it, and I keep putting it back."\n\nShe moves the lamp and waits until you've looked.\n\n`;
-    t += `"${isAlive("jiro") ? "Jiro says" : "People say"} that I am grieving," she says. "That is half of it. The other half is that I said no. If we bring only what is useful in the dark, then it is the dark that will get there."\n\n`;
+    if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead. It was going to be number twenty-three. When people wipe the wall down, they go round it.`;
+    const f = state.flags; // SUN-SELA-ARC-01
+    let t = `You go past Sela on Tuesday, and she's painting a yellow circle. You go past her again on Wednesday, and it's the same one.\n\n"It is number twenty-three," says Sela. She's using a very small brush. "It is the last on the card, and then that will be all that I was given to do. The man who was to tell me what came next did not get aboard." She does a little more of it, and stops, and lets it dry.\n\n`;
+    t += f.power === "cut" ? `"There was a sunrise here every morning, on the panels," she says. "You asked me, and I turned it off. I still wake up for it. So I may as well do some of this."\n\n` : `Behind her the panels start on their sunrise. She waits politely until it's over. "It is not true," says Sela, "but it is always on time."\n\n`;
     if (f.sela_attention === "ignored") t += `You came past her here once, and you kept going. She has moved her things in to the wall, so that there's more room to do it.\n\n`;
     if (f.sela_attention === "present" || hasMark("sela", "spoken")) t += `There's a second cloth folded on the deck beside hers. It's for your knees.\n\n`;
-    if (isAlive("jiro")) t += `Jiro has been in the hatch for some of that. He doesn't tell her that she has got him wrong.`;
-    return t.trimEnd();
+    t += `"I have been in to look at the vault," she says. "It is very quiet, and there are a great many of them. I thought that I might read to them. One name every day, or the number, if there is not a name. It is not on the card. Nobody has said that I should." She turns round to look at you. "Can one do that? Can one just decide?"`;
+    if (isAlive("jiro")) t += `\n\n"That's three hundred and eighty-three years," says Jiro, from the hatch. He has only just come. "At one a day. I'm not saying don't."`;
+    return t;
   },
 
   arc_living_4: () => {
@@ -1295,7 +1298,7 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
       hull.push({ nine: `The nine good plates outside don't tick.`, four: `The four plates of scrap outside are still on. Nobody can tell you why.`,
         lockers: `Two of the plates outside are new. The other seven were traded for forty tins of fish.` }[f.outside_weld]);
       parts.push(hull.filter(Boolean).join(" "));
-      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle next to the hatch. ${nearlyAlone() ? `You turned left at it on the way here, and didn't notice.` : `Everybody turned left at it on the way here, and nobody noticed.`}`);
+      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle next to the hatch. ${nearlyAlone() ? `It's one of yours. You can tell by the corner.` : `It wasn't there this morning, and it's still wet, and somebody has already leaned on it.`}`);
       else if (f.sun_doctrine === "scrubbed") parts.push(`There's a patch of newer gray next to the hatch. It's round.`);
       parts.push(bookMarksLine().trim());
       if (f.departure_truth === "plural") parts.push(`There's still more than one story about who got aboard, and how. ${nearlyAlone() ? `There's nobody left to tell the others.` : `People pass the salt across it.`}`);
