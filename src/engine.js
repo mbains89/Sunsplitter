@@ -1828,8 +1828,8 @@ function resolveSceneImage(id, scene) {
 const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
 
 function resolveSceneImageUngated(id, scene) {
-  // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. She takes turns with the two pictures that were here before.
-  if (id === "empty_berths" && !toldAgain() && !toldThird() && isAlive("amara") && !state.flags.manifest) return "images/amara_berths_list.jpg";
+  // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. Three runs in six; the two pictures that were here before have the other three.
+  if (id === "empty_berths" && toldAgain() === toldThird() && isAlive("amara") && !state.flags.manifest) return "images/amara_berths_list.jpg";
   if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
   const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.

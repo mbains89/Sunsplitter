@@ -37,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (!want && !without.some(name => src === "images/" + name + ".jpg")) r.errors.push(id + " without " + lost + " falls back to " + src);
   }
   start(); r.everybody = picture("act3_reckoning_pattern"); start({ dead: ["lena", "elias"] }); r.noElias = picture("act3_reckoning_pattern");
-  r.berths = [["a", "1"], ["b", "2"], ["a", "3"]].map(([telling, round]) => { start({ telling, flags: { round } }); return picture("empty_berths"); }); start({ flags: { manifest: "read" } }); r.read = picture("empty_berths");
+  r.berths = [["a", "1"], ["b", "2"], ["a", "3"], ["b", "1"], ["a", "2"], ["b", "3"]].map(([telling, round]) => { start({ telling, flags: { round } }); return picture("empty_berths"); }); start({ flags: { manifest: "read" } }); r.read = picture("empty_berths");
   start({ dead: ["mira"], causes: { mira: "vented with the lower ring" } }); r.needle = [miraDiedByCommanderCall(), picture("bond_elias_mending")];
   for (const lost of [null, "mira", "amara", "sela", "elias"]) for (const first of CREW) {
     start({ dead: lost ? [lost] : [], flags: { vault_sacrifice: "living" } }); for (const w of CREW) state.trust[w] = w === first ? -80 : 60;
@@ -71,7 +71,7 @@ assert.deepEqual(out.errors, []);
 for (const src of Object.keys(out.pictures)) assert.ok(existsSync(resolve(ROOT, src)), src);
 assert.equal(out.everybody, "images/act3_reckoning_pattern.jpg", "the picture of four stays when all four are there");
 assert.equal(out.noElias, "images/observation_bridge_alt_2.jpg");
-assert.deepEqual(out.berths, ["amara_berths_list", "empty_berths", "berths_manifest"].map(n => `images/${n}.jpg`), "three runs, three pictures");
+assert.deepEqual(out.berths, ["amara_berths_list", "empty_berths", "berths_manifest", "empty_berths", "amara_berths_list", "amara_berths_list"].map(n => `images/${n}.jpg`), "six runs, three pictures");
 assert.notEqual(out.read, "images/amara_berths_list.jpg", "not once the list has been read");
 assert.deepEqual(out.needle, [true, "images/quiet_elias.jpg"], "he doesn't sew on the night that he can't");
 assert.ok(out.reads > 0, "Tomas reads at least once");

@@ -20,7 +20,7 @@ const run = (code, ms = 110000) => JSON.parse(loadGame(ROOT).evaluate(`JSON.stri
 const list = run(`
   beginFreshCampaign({}); state.dead = []; Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
   const uses = {};
-  for (const telling of ["b", "a"]) for (const [id, scene] of (state.flags.telling = telling, Object.entries(scenes))) (uses[resolveSceneImage(id, scene)] ||= []).push(id);
+  for (const [telling, round] of [["b", "2"], ["a", "3"], ["a", "1"]]) for (const [id, scene] of (Object.assign(state.flags, { telling, round }), Object.entries(scenes))) (uses[resolveSceneImage(id, scene)] ||= []).push(id);
   const all = [...FOLDED_SCREENS, ...PASSED_SCREENS];
   return {
     missing: all.filter(id => !scenes[id]),

@@ -50,7 +50,7 @@ assert.doesNotMatch((out.sela.match(/"[^"]*"/g) || []).join(" "), /\w'(t|s|m|d|l
 
 const played = run(`
   const wrong = []; let news = 0, lull = 0;
-  for (let seed = 1; seed <= 48 || (seed <= 96 && (news < 6 || lull < 6)); seed++) {
+  for (let seed = 1; seed <= 48 || (seed <= 144 && (news < 6 || lull < 6)); seed++) {
     const rnd = seededRandom(seed * 6151);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); cancelCinematic();
     const trail = [];

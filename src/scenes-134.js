@@ -7,7 +7,7 @@
 // SPINE: moments in LIVES_BEATS, played by livesHandoff and left by lives_back, as in scenes-80.js. One of the two in a run at most.
 //   water_joint  while the shut rooms are being opened (rooms_plan, between its two stops), or before the vault asks for its power.
 //                Every other run (toldAgain).
-//   vault_count  in the spine, before the first door there. The runs between, and any other that didn't meet the leak.
+//   vault_count  in the spine, before one of the first three doors there. The runs between, and any other that didn't meet the leak.
 //   To take one out: take its line out of LIVES_BEATS below.
 // PRECONDITIONS: Amara living; Jiro back and living, no late crisis yet, and something left in the vault.
 // STATE WRITES: flags water_joint ("held" | "shut" | "trays") and vault_count ("asked" | "opened" | "column"); cohesion, supplies; trust.
@@ -20,8 +20,9 @@
 
 Object.assign(LIVES_BEATS, {
   water_joint: { cast: ["amara"], due: id => (id === "vault_sacrifice" || (id === "rooms_plan" && roomsStop() === 1)) && !toldAgain() && !state.flags.vault_sacrifice && !state.flags.water_joint },
-  vault_count: { cast: ["jiro"], due: id => id === "act3_spine_next" && act3SpineSpent() === 0 && state.crisisPath == null && (isRecovered("vess") || state.dead.includes("vess")) && state.embryos > 0 &&
-    !state.flags.lull && !state.flags.water_joint && !state.flags.vault_count }
+  vault_count: { cast: ["jiro"], due: id => id === "act3_spine_next" && act3SpineSpent() < 3 && state.crisisPath == null && (isRecovered("vess") || state.dead.includes("vess")) && state.embryos > 0 &&
+    !state.flags.lull && !state.flags.water_joint && !state.flags.vault_count &&
+    !LATER_SCENES[state.scene] && !Object.values(LATER_SCENES).some(later => later.due(id)) } // never next to what a branch still owes
 });
 
 // What Remains: one sentence, after every longer story has had its turn (livesRemainsLine, src/scenes-80.js).

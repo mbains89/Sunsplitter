@@ -102,6 +102,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("crisis", scenes.crisis) !== "images/mira_warped_hatch.jpg") fallbackErrors.push("crisis without Sela no longer shows its own plate");
   // SUN-HIDDEN-PLATES-01: these approved plates render at the roster their scene really has (Jiro and
   // Vess, and for lead_together Tomas, not aboard yet), and give way when anyone they show has died.
+  // SUN-UNUSED-ART-SCENES-01: without Lena or Sela, the pattern has a picture of the other three.
   for (const [id, aboard, faces, fallback] of [
     ["lead_together", [], ["elias", "amara"], "images/art_r2_observation_wreck.jpg"],
     ["act2_tether_truth", ["tomas"], ["tomas", "sela", "mira", "amara", "elias"], "images/art_r2_observation_wreck.jpg"],
@@ -115,6 +116,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       board(); state.dead.push(face);
       const src = resolveSceneImage(id, scenes[id]);
       // The living-cast guard may answer first (a scene whose own speaker is gone); either way the plate is people-free.
+      if (id === "act3_reckoning_pattern" && ["lena", "sela"].includes(face)) { if (src !== "images/reckoning_pattern_three.jpg") fallbackErrors.push(id + " without " + face + " used " + src); continue; }
       if (src === own || PLATE_FACES[src]) fallbackErrors.push(id + " without " + face + " rendered " + src);
       else if (src !== fallback && src !== "images/corridor_variant_2.jpg") fallbackErrors.push(id + " without " + face + " used " + src + ", not " + fallback);
     }
@@ -143,7 +145,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   for (const [id, own, faces, fallback] of [
     ["competence_watch", "competence_watch", ["mira", "lena", "amara", "sela"], "observation_bridge_alt_2"],
     ["status", "status_roll", ["elias", "mira", "lena", "amara", "sela"], "roll_outside_medical"],
-    ["priority_repairs", "priority_repairs", ["mira", "amara"], "corridor_variant_2"],
+    ["priority_repairs", "repairs_three", ["mira", "amara"], "corridor_variant_2"],
     ["act2_tether_vent", "act2_tether_vent", ["mira", "amara"], "ship_water_vent"],
     ["act3_reckoning_heading", "act3_reckoning_heading", ["mira", "elias"], "correction_burn"]
   ]) {
