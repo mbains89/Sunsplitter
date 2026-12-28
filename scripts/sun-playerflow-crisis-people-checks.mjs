@@ -20,11 +20,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const said = r => (r || []).filter(x => !x.who || isAlive(x.who)).map(x => typeof x === "string" ? x : x.text).join(" ");
   const VOICES = [
     ["breath_hub", "mira", "in chalk"], ["breath_hub", "lena", "stop writing 'tired.'"],
-    ["breath_racks", "sela", "reads aloud"], ["breath_trunks", "elias", "My hands won't close"],
+    ["breath_racks", "sela", "reads out the ones"], ["breath_trunks", "elias", "My hands won't close"],
     ["breath_blacksleep", "jiro", "fix when I wake"],
     ["custody_onset", "mira", "climbing one a shift"], ["custody_hub", "amara", "say it to our faces"],
     ["custody_hub", "mira", "I wrote the limit"], ["custody_hub", "sela", "I am not making an offer"],
-    ["custody_possession", "lena", "palms up"], ["custody_thaw", "sela", "mops the water"]
+    ["custody_possession", "lena", "palms up"], ["custody_thaw", "sela", "mops up the water"]
   ];
   const r = { voices: [], names: [], pairs: [], last: {} };
   for (const [id, who, line] of VOICES) {

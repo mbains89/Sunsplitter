@@ -1275,7 +1275,7 @@ function whatRemainsDeathClause(key, cause) {
     case "refused the order and paid for it":
       return `${name} died after refusing the order`;
     case "went back for the living and did not return":
-      return `${name} went back for the living and did not return`;
+      return `${name} went out to save the annex, and ran out of air`;
     // SUN-BLEAK-ENDING-HONESTY-01: written only when the Commander sealed B-four with Elias inside.
     case "held the line":
       return `${name} died sealed into Station B-four`;
