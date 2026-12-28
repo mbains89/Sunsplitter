@@ -174,7 +174,8 @@ for (const file of result.fallbacks) {
   let i = 2, size = null;
   while (i < bytes.length && !size) { if (bytes[i] !== 0xff) { i++; continue; } const m = bytes[i + 1];
     if (m >= 0xc0 && m <= 0xc2) size = [bytes.readUInt16BE(i + 7), bytes.readUInt16BE(i + 5)]; else i += 2 + bytes.readUInt16BE(i + 2); }
-  assert.deepEqual(size, [784, 1168], `${file} is not the 784x1168 portrait plate`);
+  // 784x1168, or a larger copy in the same frame (SUN-ART-REVIEW-01).
+  assert.ok(size[0] >= 784 && Math.abs(size[0] / size[1] - 784 / 1168) < 0.012, `${file} is ${size.join("x")}, not the 784x1168 portrait frame`);
 }
 // SUN-HITL-SHADOW-02: a byte-identical copy of a face-mapped plate rendered under another name would
 // bypass the gate (the gate keys on filename). Every rendered plate whose bytes match a faced plate
