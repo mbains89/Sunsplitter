@@ -126,15 +126,15 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The outer racks are rolled into the passage and opened. Frost comes off them in sheets and runs along the deck, and the hatch goes cool under your hand. The living sections never feel a thing.\n\n`;
-      if (isAlive("sela")) t += `Sela mops the water up herself. She will not let it go down the drain. When the bucket is full she stands and holds it, because she has not decided where it should go.\n\n`;
-      t += `The count on the board drops while you watch, and does not come back.`;
+      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. Up in the berths they don't notice anything.\n\n`;
+      if (isAlive("sela")) t += `Sela mops up the water herself. She won't let it go down the drain. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
+      t += `The number on the board goes down while you watch. It doesn't come back up.`;
       return t;
     },
     get choices() {
       const own = isAlive("sela") && isAlive("amara")
-        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
-        : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
+        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," says Sela, in the end. Amara holds the door of the bay for her, and moves two trays to make room.`] }
+        : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you'd thought. Nobody comes to ask what you're doing there.`] };
       return [own, { text: "Let it drain. There's work to do.", flag: { said_work: "bucket" }, next: "custody_after" }];
     }
   },

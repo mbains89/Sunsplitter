@@ -59,7 +59,7 @@ export function whatRemainsChecks(runtime) {
     ["lena", "resources diverted to the vault", "Lena died after medical power was diverted to the vault"],
     ["lena", "kept working until the clock ran out", "Lena died finishing the watch, with the packs and power kept elsewhere"],
     ["tomas", "refused the order and paid for it", "Tomas died after refusing the order"],
-    ["tomas", "went back for the living and did not return", "Tomas went back for the living and did not return"],
+    ["tomas", "went back for the living and did not return", "Tomas died saving the annex, when his air ran out"],
     ["elias", "held the line", "Elias died sealed into Station B-four"],
     ["mira", "would not leave the board", "Mira died after refusing to leave the board"],
     ["mira", "finished the repair", "Mira finished the repair and died"],
