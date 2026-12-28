@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-TIER-FOUR-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-OPENING-SHOTS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -356,7 +356,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 860 | SUN-POLISH-SEAMS-01 | **No new lock (story calls 586 to 588).** Thirty-two whole runs read or compared with all of the new parts together. The chapter aboard no longer plays when the course is held for the planet, which it overshot by a month; a time chalked on the wall can't be taken for the days to the window; two partners are "both" and not "all"; one line of Vess's that came twice in a run is reworded |
 | 862 | SUN-LIFE-ABOARD-02 | **L-088, new (story calls 589 to 593).** Manraj kept the chapter aboard and asked for more of it. The planet goes by, five days after the last order. Some weeks after the birthday there's an evening of stories, with whoever the Commander loves, about somebody who has died, or at supper |
 | 863 | SUN-LAST-DAY-01 | **No new lock (story calls 600 to 602).** From the old documents in Manraj's Drive folder. Anybody aboard can be asked where they were on the last night on Earth, on the crew sheet, and they say more later in the run; the first slide says what that night looked like; Sela's one question in her private hour, answered yes, is remembered afterward. The cause of the cascade stays unsaid |
-| this PR | SUN-TIER-FOUR-01 | **L-089, new.** Tomas's reserved line, "People were tier four.", is said once, in The Living Ship ending, when he is aboard and alive. Picked by Manraj on a card |
+| 864 | SUN-TIER-FOUR-01 | **L-089, new.** Tomas's reserved line, "People were tier four.", is said once, in The Living Ship ending, when he is aboard and alive. Picked by Manraj on a card |
+| this PR | SUN-OPENING-SHOTS-01 | **L-090, new (story calls 604 to 608).** A first run opens with eleven still pictures that introduce everybody aboard and show how Rourke was hurt, without saying what was at door six. Asked for by Manraj. A device shows them once, and then the three short slides. The pictures are stand-ins from the game until Manraj makes new ones |
 
 ## Open
 

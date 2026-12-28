@@ -51,8 +51,8 @@ function renderCinematicFrame(resetScroll = false) {
   if (intro) {
     const img = document.getElementById("cinematic-image");
     setManagedImageSource(img, introSlideArt(c.index));
-    if (img) img.alt = (before() ? before().slides[c.index].alt : INTRO_SLIDE_ALT[c.index]) || "";
-    if (c.index < INTRO_SLIDE_ART.length - 1) warmPicture(introSlideArt(c.index + 1));
+    if (img) img.alt = c.slides[c.index].alt || "";
+    if (c.index < c.slides.length - 1) warmPicture(introSlideArt(c.index + 1));
   }
   scheduleCinematicFrame();
 }
@@ -69,10 +69,45 @@ const INTRO_SLIDE_TEXT = [
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
 const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
-function introSlideArt(index) {
-  if (before()) return before().slides[index].art; // SUN-COMMANDER-PAST-01
-  return INTRO_SLIDE_ART[index] || INTRO_SLIDE_ART[0];
+
+// SUN-OPENING-SHOTS-01 (L-090): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
+// happened to Rourke: he heard something at door six and went to look. What it was is the mystery of src/first-night.js, so no
+// shot shows it or hints at it. That Lena went in without a suit is hers to tell, months later (scenes-03).
+// Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
+const OPENING_START = [
+  { art: "images/fault_panel_reply.jpg", alt: "A round hatch, shut, at the end of a corridor.",
+    text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." },
+  { art: INTRO_SLIDE_ART[0], alt: INTRO_SLIDE_ALT[0],
+    text: "Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch." }
+];
+const OPENING_CREW = [
+  { who: ["elias"], art: "images/elias_waiting_hatch.jpg", alt: "Elias stands beside an open hatch, looking straight at you.",
+    text: "Elias Kane, security, is counting who got in. It doesn't take him long, so he does it again." },
+  { who: ["lena"], art: "images/bodysuit_lena.jpg", alt: "Lena in her working suit, in a dim blue room.",
+    text: "Dr. Lena Voss has a whole hospital to herself. She washes her hands, and waits for somebody to need it." },
+  { who: ["mira"], art: "images/act3_lethal_mira_board.jpg", alt: "Mira writes on a pad beside an open panel of dead screens.",
+    text: "Mira Solis, the drive engineer, has the wall off. The ship is making a noise that isn't in the manual, and she's writing it in." },
+  { who: ["amara", "sela"], art: "images/empty_berths.jpg", alt: "Amara stands between rows of empty bunks, facing you.",
+    text: "Amara Vale is calling out names, one at a time, and waiting after each one. Sela is twenty. She sits on a crate at the end of the row, and listens to all of them." },
+  { who: ["tomas"], art: "images/quiet_tomas.jpg", alt: "Tomas sorts seedlings at a table, looking up at you.",
+    text: "Brother Tomas has taken the last of the seeds out to the growing annex. He says good night to them." },
+  { who: ["jiro"], art: "images/work_jiro_nav.jpg", alt: "Jiro leans over a lit navigation screen.",
+    text: "Jiro Okada is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
+  { who: ["rourke"], art: "images/rourke_bodysuit.jpg", alt: "Rourke alone in a long wet corridor, looking past you.",
+    text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },
+  { who: [], art: INTRO_SLIDE_ART[1], alt: INTRO_SLIDE_ALT[1],
+    text: "Then the docking ring tears open, with him in it, and the drive goes dark. Nobody else saw what it was. Lena goes in to get him." }
+];
+const OPENING_SEEN_KEY = "sunsplitter_opening_seen_v1";
+let openingSeenHere = false; // where storage is blocked, once a visit
+function openingSeen() { try { return openingSeenHere || localStorage.getItem(OPENING_SEEN_KEY) === "1"; } catch (_) { return openingSeenHere; } }
+function markOpeningSeen() { openingSeenHere = true; try { localStorage.setItem(OPENING_SEEN_KEY, "1"); } catch (_) {} }
+function introSlides() {
+  const past = before(); // SUN-COMMANDER-PAST-01
+  const short = past ? past.slides : INTRO_SLIDE_TEXT.map((text, n) => ({ text, art: INTRO_SLIDE_ART[n], alt: INTRO_SLIDE_ALT[n] }));
+  return openingSeen() ? short : [...(past ? short.slice(0, 2) : OPENING_START), ...OPENING_CREW, short[2]];
 }
+function introSlideArt(index) { return currentCinematic.slides[index].art; }
 function retreatCinematic() {
   if (!currentCinematic) return false;
   if (currentCinematic.index > 0) { currentCinematic.index -= 1; renderCinematicFrame(true); return true; }
@@ -83,14 +118,13 @@ function retreatCinematic() {
 function showCinematic(kind) {
   cancelCinematic();
   const intro = kind === "intro";
-  // SUN-OPENING-01: the title prologue has just been read, so the intro does not replay it. Its three
-  // lines (INTRO_SLIDE_TEXT) go with its three pictures and end where wake begins.
+  // SUN-OPENING-01: the title prologue has just been read, so the intro does not replay it. It ends where wake begins.
   // The ending cinematic still reuses the already-resolved ending, never new prose.
-  const frames = intro
-    ? INTRO_SLIDE_TEXT.slice().map((line, index) => before() ? before().slides[index].text : line) // SUN-COMMANDER-PAST-01
+  const slides = intro ? introSlides() : null;
+  const frames = intro ? slides.map(slide => slide.text)
     : document.getElementById("ending-text").textContent.split(/\n\n+/).slice(0, 2);
   const reduced = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  currentCinematic = { kind, frames, index: 0, paused: reduced };
+  currentCinematic = { kind, slides, frames, index: 0, paused: reduced };
   document.getElementById("cinematic-heading").textContent = intro ? "Sunsplitter" : document.getElementById("ending-title").textContent;
   showScreen("cinematic");
   if (!intro) {
@@ -110,6 +144,7 @@ function finishCinematic() {
   showScreen(kind === "intro" ? "game" : "ending");
   // The first scene was rendered behind the intro; this is the player's first look at it.
   if (kind === "intro") {
+    markOpeningSeen();
     showScene(state.scene, { skipOnEnter: true, resume: true, firstView: true });
     tutorialAfterFirstOrder = !tutorialSeen();
   }

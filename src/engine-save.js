@@ -45,6 +45,7 @@
 //   sunsplitter_reading_font_v1    reading font (engine.js)
 //   sunsplitter_sound_v1           sound: on, low or off (audio.js, L-063)
 //   sunsplitter_tutorial_seen_v1   first-run tutorial seen (engine-opening.js)
+//   sunsplitter_opening_seen_v1    the long opening seen or skipped (engine-opening.js)
 //   sunsplitter_validate           developer scene validation switch (validate.js)
 //
 // Private hours and endings to read again (L-054; SUN-READ-AGAIN-01). One key per browser, outside the

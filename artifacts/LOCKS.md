@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `49aa4f4a4d0af8a4abf6a4d994869e0928723883fd1cb99b88c5d2f060e13a2d`
+**Roadmap source SHA-256:** `8d68be6ccf0358208ac64ff9ce3669b75d9ce4cd42fd94ba0e0e4e73222ee789`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -198,6 +198,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | L-087 | LOCKED | Life aboard. When The Living Ship, Still Burning or The Long Dark is ahead, and three people or more are left, three short scenes come between the last order and the last scene: a false alarm, a day with nothing on the list, and a birthday picked for the Commander, whose real one is never told to the player. Not when the last order was to hold course, since the planet is a few days off. No price, no death, and no ending's gate, title or meaning changes. Kept by Manraj, 2026-12-27 | ROADMAP §14A, Life aboard | 2026-12-27 | Project coordinator, for Manraj, who was away (standing go to keep building); the scenes and wording by Claude, delegated | `1db5426c5edfd27f2d91187d4db2c1287b3d6fb0` |
 | L-088 | LOCKED | More of life aboard. The chapter of L-087 is kept, and has two more scenes: the planet goes by (first, and only when everybody has been told about it), and an evening of stories (last), told for each partner, for several, for a partner who has died, and for a run with nobody. No price, no death, and no ending's gate, title or meaning changes | ROADMAP §14A, More of life aboard | 2026-12-27 | Manraj ("yeah lets keep it and maybe even expand on it"); the scenes and wording by Claude, delegated | `e040c9f3f18fdfd0691bd66189fd9a7bf76252ac` |
 | L-089 | LOCKED | Tomas says "People were tier four." once, in The Living Ship ending, when he is aboard and alive. The words were reserved for a late scene where the living come first; they are now spent, and appear nowhere else. No ending's gate, title or meaning changes | ROADMAP §14A, Tomas's reserved line | 2026-12-28 | Manraj (card, "Yes, in that ending"); the lines around it by Claude, delegated | `afdfceb086c04dbc36e48ede04e1634afaced04a` |
+| L-090 | LOCKED | The opening is still pictures, not a film. Eleven of them introduce everybody aboard (not Vess, who isn't yet) and show how Rourke was hurt: something at door six, his keys, and the docking ring tearing open. It never says what was out there (L-070). Shown once on each device; after that the three short slides. The Commander's face is never shown | ROADMAP §14A, The opening in still pictures | 2026-12-28 | Manraj (chat, "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt"); the shots, the lines and the once-a-device rule by Claude, delegated | `67c8db57603dbda06868c44762aded1efc6bfbcc` |
 
 ## Ruled (2026-12-25): who ordered the launch
 
