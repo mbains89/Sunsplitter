@@ -58,7 +58,7 @@ const PICTURE_WORDS = new Map([
   ["bond_elias", "Elias sits across a table from you, a metal cup in his hand."],
   ["bond_elias_close", "Elias stands alone in a blue-lit corridor, looking down."],
   ["bond_jiro", "Jiro holds the eyepiece of a star tracker, an empty stool beside him."],
-  ["bond_jiro_close", "Jiro stands in a dim corridor, looking away."],
+  ["bond_jiro_close", "A man stands in a dim corridor, looking away."],
   ["bond_tomas", "Tomas grins over a hand of cards, a bottle in his other hand."],
   ["book_slate", "Jiro leans on a table of lit charts and looks up at you."],
   ["breath_onset", "An empty corridor in red light, frost on the floor plates."],
@@ -163,7 +163,7 @@ const PICTURE_WORDS = new Map([
   ["observation_reckon_3", "An empty corridor with stars in the windows down one side, and folded blankets under them."],
   ["offshift_amara", "Amara in a tank top beside trays of bright green shoots."],
   ["offshift_elias", "Elias leans against a wall with his arms crossed."],
-  ["offshift_jiro", "Jiro sits against a wall, his eyes down, his hands loose."],
+  ["offshift_jiro", "A man sits against a wall, his eyes down, his hands loose."],
   ["offshift_lena", "Lena slumps in a chair in her underwear and an open coat, worn out."],
   ["offshift_mira", "Mira sits on the edge of a console, looking hard at you."],
   ["offshift_sela", "Sela sits in lamplight, her jacket slipped from her shoulders."],
@@ -273,5 +273,5 @@ const PICTURE_WORDS = new Map([
   ["warmth_laughter", "Vess sits on the floor of a long corridor beside a small speaker."],
   ["warmth_music", "Vess sits on the floor of a long corridor beside a small speaker."],
   ["work_elias", "Elias bends over an open floor panel, working by one lamp."],
-  ["work_jiro_nav", "Jiro leans over a lit navigation screen."]
+  ["work_jiro_nav", "A man leans over a lit navigation screen."]
 ]);
