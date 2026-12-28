@@ -143,9 +143,17 @@ So you try them on the chart. They're places. There's one for every week, for tw
 
 You look where it ought to be today, and there's a lamp there.`
 };
+// SUN-WHOLE-RUN-01: "Nobody hears about this." Sela said that she'd be no use at it, and somebody has the card now.
+function listLeakLine(reader) {
+  if (state.flags.list_told !== "kept" || !reader || nearlyAlone()) return "";
+  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(!sela ? ["elias", "mira", "jiro"] : toldThird() ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
+  if (reader === knew) return `You'd said that nobody was to hear about it. So ${name} has waited until everybody else is asleep.\n\n`;
+  return sela ? `You'd said that nobody was to hear about it. Then ${name} asked Sela what was on her card, and Sela told ${{ jiro: "him" }[reader] || "her"}. She'd said that she would.\n\n`
+    : `You'd said that nobody was to hear about it. Then ${name} wanted the drawings, and got them down off the locker, and the card was rolled up inside.\n\n`;
+}
 function listChartText() {
   const reader = listFinder(inTelling(["jiro", "vess", "mira"], ["vess", "jiro", "mira"], ["mira", "vess", "jiro"]));
-  return `${LIST_READS[reader]()}
+  return `${listLeakLine(reader)}${LIST_READS[reader]()}
 
 It's very small, and it's yellow, and it isn't far away.${isAlive("sela") ? `
 
@@ -276,7 +284,7 @@ So you stand by the main hatch and hold the end of a piece of string. She walks 
       return [
         { text: "Blink a lamp at it. See if it comes.", next: "list_boat" },
         { text: "Leave it alone. Nobody aboard is waiting for a lift.", next: "lives_back", flag: { list_boat: "passed" }, effects: { cohesion: 1 },
-          reply: [`It keeps up with you for another nine days, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
+          reply: [`It keeps up with you for two more weeks, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
             ...(isAlive("sela") ? [{ who: "sela", text: `Sela goes to look at it in the evenings, until she can't tell it from the others. "It was a kind thing to send," she says. "I would have liked to know who it was for."` }] : [])] }
       ];
     }

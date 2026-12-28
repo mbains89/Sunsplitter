@@ -38,7 +38,7 @@ registerScenes({
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.mira === "made" &&
             (act3ReckoningAllusionsOnEntry.mira || (renderingSavedScene && state.flags.prom_mira_alluded))) {
-          t += `\n\n"Junction eleven quoted the dead at me again. I quoted you back. It complied. Precedent noted."`;
+          t += `\n\nShe drops her voice. "Junction eleven quoted the dead at me again," says Mira. "I quoted you back. It let me in."`;
         }
       } else if (isAlive("elias")) {
         t = `It's Elias who finds it, checking the ring for wear, because nobody else had the time. "Four corrections. A pause. Four more. Every six hours, to the second." He puts the tablet down. "That's a drill. A fault doesn't drill."`;
@@ -55,7 +55,7 @@ registerScenes({
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.lena === "made" &&
             (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
-          t += `\n\n"Inventory: one promise, stable. I check its vitals more often than yours."`;
+          t += `\n\nShe has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
         }
       }
       if (isAlive("sela")) {
@@ -63,7 +63,7 @@ registerScenes({
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.sela === "made" &&
             (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-          t += `\n\n"I have inventoried what you have given me. It is one sentence about fear. It is rationed correctly."`;
+          t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
         }
       }
       return t;
