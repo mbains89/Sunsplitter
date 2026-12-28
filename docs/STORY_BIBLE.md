@@ -59,8 +59,8 @@ say that they don't.
 | Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
 | Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
-| In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086) | scenes-131 |
-| After the last order, if the ship flies on | Day five: the planet goes by, a round gap in the stars, with ice on it (L-088). Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087). Some weeks more: an evening of stories. Lena's is about a man with a hen, Mira's a pump that went the wrong way, Amara's a goat on a bus, Sela's an old man asleep in a long prayer, Vess's a machine on Dawnbreak that sold chips, Tomas's a cousin's wedding cake (L-088) | scenes-132 |
+| In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086). Day thirty-five, in some runs: a child on the way is said out loud (L-092) | scenes-131, 133 |
+| After the last order, if the ship flies on | Day five: the planet goes by, a round gap in the stars, with ice on it (L-088). Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087). Some weeks more: an evening of stories. Lena's is about a man with a hen, Mira's a pump that went the wrong way, Amara's a goat on a bus, Sela's an old man asleep in a long prayer, Vess's a machine on Dawnbreak that sold chips, Tomas's a cousin's wedding cake (L-088). Some weeks after that, in some runs: a child on the way is said out loud (L-092) | scenes-132, 133 |
 | Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
 
 **What a run is made of, in order:** wake, Rourke, Lena, Elias, the vault, the roll call, the first order, hydroponics,
@@ -280,6 +280,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.
+- What the child will be, what it's called, and how it goes, in a run that has one on the way (L-092). When Amara is with both the Commander and Tomas, whose it is.
 - Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
 
 ## 9. Rules that keep lines true

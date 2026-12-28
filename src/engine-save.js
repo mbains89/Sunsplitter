@@ -468,7 +468,7 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
-    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],

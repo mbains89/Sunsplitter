@@ -74,7 +74,7 @@ const LOCKED_HASHES = {
 };
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
-const IMAGES_TREE = "616ce3b92b29b84139fd7e4661f361e14d56b7b5"; // + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
+const IMAGES_TREE = "06f90b0fd51e43870d452a59bdde96289dea996a"; // + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 // romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",

@@ -2018,6 +2018,9 @@ function resolveSceneImageUngated(id, scene) {
 // against images/bodysuit_*.jpg. The fallback corridor_variant_3.jpg is an empty corridor distinct
 // from the act3_spine_next hub plate (corridor_variant_2.jpg), so hub -> warmth never repeats.
 const PLATE_FACES = {
+  // SUN-ONE-MORE-01: child_coming, whoever it is.
+  "images/pregnancy_lena.jpg": ["lena"], "images/pregnancy_mira.jpg": ["mira"], "images/pregnancy_amara.jpg": ["amara"],
+  "images/pregnancy_sela.jpg": ["sela"], "images/pregnancy_vess.jpg": ["vess"],
   "images/corridor.jpg": ["vess"],
   "images/corridor_variant.jpg": ["amara", "jiro"],
   "images/observation_bridge_alt.jpg": ["amara", "elias"],

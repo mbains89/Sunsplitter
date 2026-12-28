@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `5bffe0d29a3f6fd41373fe2cd4ce82738e9a075ab2cc3cc4eaef89c06f9352de`
+**Roadmap source SHA-256:** `475af4a9637b0db16c92fc46f683b92a57f14f10965ffdb31c521f72a11a768b`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -199,6 +199,7 @@ Manraj was shown a playable draft and asked "Put the ship's shut rooms into the 
 | L-088 | LOCKED | More of life aboard. The chapter of L-087 is kept, and has two more scenes: the planet goes by (first, and only when everybody has been told about it), and an evening of stories (last), told for each partner, for several, for a partner who has died, and for a run with nobody. No price, no death, and no ending's gate, title or meaning changes | ROADMAP §14A, More of life aboard | 2026-12-27 | Manraj ("yeah lets keep it and maybe even expand on it"); the scenes and wording by Claude, delegated | `e040c9f3f18fdfd0691bd66189fd9a7bf76252ac` |
 | L-089 | LOCKED | Tomas says "People were tier four." once, in The Living Ship ending, when he is aboard and alive. The words were reserved for a late scene where the living come first; they are now spent, and appear nowhere else. No ending's gate, title or meaning changes | ROADMAP §14A, Tomas's reserved line | 2026-12-28 | Manraj (card, "Yes, in that ending"); the lines around it by Claude, delegated | `afdfceb086c04dbc36e48ede04e1634afaced04a` |
 | L-090 | LOCKED | Spoken voices for the eight crew and the ship: chosen lines only, recorded with ElevenLabs from voices designed for this game, never a copy of a real person; the setting says that they are AI voices. Rourke and the Commander never speak, and the private hours have no voices. A Voices setting (on, off) in its own key, `sunsplitter_voices_v1`, hidden until there is a recording. A line is spoken only when all of its words are on the screen, three a screen at most, never on a resume. Presentation only: never in run state, saves or exports. Extends L-063, which had no audio files. No recording goes in before Manraj has approved the script and the cost | ROADMAP §14A Wave 4 | 2026-12-27 | Manraj ("let's plan voices for all of them"; picked the voices by ear 2026-12-28); the rules are Claude's call and Manraj can reverse them | `afdfceb086c04dbc36e48ede04e1634afaced04a` |
+| L-092 | LOCKED | One more of you. In a run where the Commander had Lena stock for both outcomes, and somebody it could be has lived and was not wronged, there is one scene in the medbay: last in the chapter aboard, or on day thirty-five after a landing. It has the five pregnancy pictures, one for each partner. What the child will be, what it is called and how it goes are never said. No price, no death, and no ending's gate, title or meaning changes. | ROADMAP §14A, One more of you | 2026-12-28 | Manraj (art review page, yes to a scene for the pregnancy pictures); the scene and wording by Claude, delegated | `b7453873172635f7970d10a8818552a039268c99` |
 
 ## Ruled (2026-12-25): who ordered the launch
 
