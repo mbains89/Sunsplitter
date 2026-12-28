@@ -16,7 +16,7 @@
 //   sent, or did, before they died is reported; nobody quotes them. Everyone aboard is gated by isAlive.
 // CANON: the two struck names are never printed. Nothing here says how the Commander got the berth beyond the file.
 // IMAGE: REUSE of people-free plates, and quiet_elias.jpg. Wanted: a sheet of paper taped to an airlock door.
-// CHRONOLOGY: left_crate about five weeks after the annex; the file scenes in the days after file_spent.
+// CHRONOLOGY: left_crate some weeks after the annex (never a number: the 91 days of long_middle may lie between); the file scenes in the days after file_spent.
 // ═════════════════════════════════════════════════════════════════
 
 const FILE_LATER = { shared: "file_second", keys: "file_small", wall: "file_page", post: "file_drawer", back: "file_row" };
@@ -111,7 +111,7 @@ The pen has been chewed.`;
   left_crate: {
     image: "images/debris_field_3.jpg",
     text: () => {
-      let t = `Something small has been catching up with you for five weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
+      let t = `Something small has been catching up with you for weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
 
 It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. A person could have shoved it out of a hatch by hand, if they had thought about which way the hatch was facing, and waited for the moment, before the annex began to tumble.
 
