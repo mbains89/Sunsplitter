@@ -1,4 +1,4 @@
-// SUN-VOICES-PLAYER-01 (L-089) — spoken lines for the crew and the ship, and the Voices setting.
+// SUN-VOICES-PLAYER-01 (L-090) — spoken lines for the crew and the ship, and the Voices setting.
 //
 //   A. The table: every row names one of the nine speakers and a recording of its own in voices/, its words are still in
 //      the story, no private hour holds one, and no recording lies there unused.

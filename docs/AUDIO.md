@@ -1,6 +1,6 @@
 # Audio
 
-Locks: L-063, and L-089 for the voices. Code: `src/audio.js`. Check: `scripts/sun-playerflow-audio-checks.mjs`.
+Locks: L-063, and L-090 for the voices. Code: `src/audio.js`. Check: `scripts/sun-playerflow-audio-checks.mjs`.
 
 Every sound but the spoken lines is made in the browser with Web Audio while the game runs. There are no audio files for them, so there is nothing to download, license or credit.
 
@@ -68,7 +68,7 @@ Sound: on, low or off, on the title and in the in-run Menu, kept in `sunsplitter
 
 ## Voices
 
-Lock: L-089. Code: `src/voices.js`. Check: `scripts/sun-playerflow-voices-checks.mjs`.
+Lock: L-090. Code: `src/voices.js`. Check: `scripts/sun-playerflow-voices-checks.mjs`.
 
 A few chosen lines are spoken: the ship's and the eight crew's. They are recordings made with ElevenLabs, from voices designed for this game out of a written description; no real person's voice was copied. The setting says that they are AI voices. Rourke and the Commander never speak, and the private hours have no voices.
 

@@ -525,6 +525,8 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
     : `${inWords(first(livingVoices))} have started singing after supper. You were asked to join, and then you were asked not to.\n\n`;
   else if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
   else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
+  // PHRASE: SUN-TIER-FOUR-01 (L-089), the one place where Tomas says it. The people are on the back of his loading sheet (crew-word.js).
+  if (isAlive("tomas")) text += `Tomas has pinned up his loading sheet from the launch, by the galley door, with the back of it showing. The front was all embryos and seeds and records. "People were tier four." He says it to anybody who asks. Then he goes back to counting out plates.\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;

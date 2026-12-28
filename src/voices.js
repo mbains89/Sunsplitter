@@ -1,5 +1,5 @@
 // Sunsplitter — voices.js
-// SUN-VOICES-PLAYER-01 (L-089; Manraj 2026-12-27, "let's plan voices for all of them"): spoken lines for the crew and the ship.
+// SUN-VOICES-PLAYER-01 (L-090; Manraj 2026-12-27, "let's plan voices for all of them"): spoken lines for the crew and the ship.
 //
 // A few chosen lines are recordings, made with ElevenLabs from written descriptions of nobody real. Everything else in
 // the game's sound is made in src/audio.js, which plays these too: it makes the room and the music step back.

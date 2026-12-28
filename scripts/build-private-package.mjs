@@ -735,7 +735,7 @@ const NETWORK_API_PATTERNS = [
 
 // SUN-PRIVATE-PACKAGE-STAMP-01: the only network API calls a packaged runtime file may make.
 // The review-build stamp reads, by relative same-origin path, the manifest this builder writes
-// into the same package root. The voices (SUN-VOICES-PLAYER-01, L-089) read a spoken line, by relative
+// into the same package root. The voices (SUN-VOICES-PLAYER-01, L-090) read a spoken line, by relative
 // same-origin path, from the package's own voices/. Each exemption is one exact call text in one exact file, used at
 // most once; every other network API use anywhere (another fetch target, an absolute URL,
 // XMLHttpRequest, sendBeacon, WebSocket, ...) still fails the scan. Allowed calls are recorded
