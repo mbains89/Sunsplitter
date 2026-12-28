@@ -3,7 +3,7 @@
 `schema_version: 3`
 `updated_utc: 2026-12-28`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-ONE-MORE-01); rows below run through it`
+`work_branch_tip: the merge of the PR that carries this line (SUN-GROK-REDOS-01); rows below run through it`
 `main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
 `source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
 `netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
@@ -360,7 +360,8 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 | 867 | SUN-VOICES-PLAYER-01 | **L-090, new (calls 604 to 608).** The player and the setting for spoken lines, which stay hidden and silent until there are recordings, so nothing changes for a player yet. A line is spoken only when all of its words are on the screen, up to three a screen |
 | 868 | SUN-ART-REVIEW-01 | **No new lock.** Manraj's answers on the art review page (2026-12-28): twenty-six swaps to better pictures out of the old Drive folder, and four pictures that were squeezed, cut again from their originals without the squeeze. Seventeen originals that were bigger than the copies in the game replace them, in thirty-one files. The old plates stay in `images/` where another scene or the gallery still shows them. No words, choices or numbers change |
 | 869 | SUN-OPENING-SHOTS-01 | **L-091, new (story calls 609 to 613).** A first run opens with eleven still pictures that introduce everybody aboard and show how Rourke was hurt, without saying what was at door six. Asked for by Manraj. A device shows them once, and then the three short slides. The pictures are stand-ins from the game until Manraj makes new ones |
-| this PR | SUN-ONE-MORE-01 | **L-092, new (story calls 614 to 618).** A scene for the five pregnancy pictures, which Manraj said yes to on the art review page. In a run where the Commander had Lena stock for both outcomes, somebody says out loud what everybody has known for months, late in the chapter aboard or on day thirty-five after a landing. The ending remembers what the Commander did |
+| 871 | SUN-ONE-MORE-01 | **L-092, new (story calls 614 to 618).** A scene for the five pregnancy pictures, which Manraj said yes to on the art review page. In a run where the Commander had Lena stock for both outcomes, somebody says out loud what everybody has known for months, late in the chapter aboard or on day thirty-five after a landing. The ending remembers what the Commander did |
+| this PR | SUN-GROK-REDOS-01 | **No new lock.** The first of the pictures that Manraj makes again in Grok: Lena working on Rourke (`medical_bay`), the first picture of every run, without the ship's name, the name tags and the readable screen. Picked by Manraj on a card, 2026-12-28 |
 
 ## Open
 
