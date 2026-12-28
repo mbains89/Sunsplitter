@@ -87,7 +87,7 @@ She settles back against you. Neither of you performs sleep.`
 
   // PRE: isAlive(lena) && !promises.lena | WRITES: choice flag + remember | DEATH: none | IMG: reuse
   prom_make_lena: {
-    image: "images/medbay_dim.jpg",
+    image: "images/prom_make_lena.jpg",
     onEnter: () => {
       if (!isAlive("lena") || state.promises.lena) return "past_leak";
     },

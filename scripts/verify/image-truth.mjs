@@ -137,7 +137,7 @@ export function romanceAmara1ImageTruthChecks(runtime) {
 
 export function tetherHandEliasImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; Mira/Sela keep tether_ride.
+  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; Mira and Sela have theirs (SUN-ART-REVIEW-01).
   const expected = "images/act2_tether_hand_elias.jpg";
   const forbidden = "images/self_risk.jpg";
   const oldStandIn = "images/tether_ride.jpg";
@@ -400,7 +400,7 @@ export function romanceMira1ImageTruthChecks(runtime) {
   const linger = "images/shower_mira.jpg";
   const expectedHashes = {
     // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-    "images/quiet_mira.jpg": "8a4ce93e09534f2140df9d4e2270652ff610cd2b20f63cc7495c5ed11eb05ae0",
+    "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
     "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
     "images/bodysuit_mira.jpg": "8b902308cd93489332629b004ec17e5a7b9675d9ae006391554c82690193229b",
@@ -529,7 +529,7 @@ export function tetherRushImageTruthChecks(runtime) {
     }
   }))()`);
   const expected = {
-    sighting: "images/debris_field.jpg",
+    sighting: "images/act2_tether_sighting.jpg", // SUN-ART-REVIEW-01: the annex itself
     rush: "images/tether_ride.jpg"
   };
 

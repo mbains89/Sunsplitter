@@ -16,7 +16,8 @@ import { createHash } from "node:crypto";
 // SUN-SHORTER-SUPPER-01: at most three things from the run and three standing lines (text only; with both caps back where they were the
 // digest is the one before).
 // SUN-PLAIN-BUTTONS-02: two choice labels reworded (with the old two put back the digest is the one before).
-const BASELINE_FINGERPRINT = "c7893d5371b6056522ab80c327382979e4558d975a8bb4aeab8a9f164ffffeb3";
+// SUN-ART-REVIEW-01: the scene has its own picture (image of all 188 rows; text, choices and state unchanged).
+const BASELINE_FINGERPRINT = "c070eefb4a8d64d94f371ba730597cd7651c8e169c539f9e47bdec725a517412";
 
 export const joinLayoutFixtures = [];
 for (const cascade of ["none", "open", "sealed"])
