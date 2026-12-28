@@ -49,7 +49,7 @@ export function playtestIntroBackArtChecks(runtime) {
   }
   try {
     const fixture = runtime.evaluate(`(() => {
-      localStorage.clear();
+      localStorage.clear(); markOpeningSeen();
       resetRunState();
       const started = startGame() || (typeof advancePastCommanderCreate === "function" && advancePastCommanderCreate());
       const back = document.getElementById("cinematic-back");

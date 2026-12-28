@@ -189,6 +189,10 @@ sound, and people took photographs. Nobody says what it was, and no two agree ab
 her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
 millimeters. Tomas carried crates past the people at the fence, who came last on his loading sheet (in The Living Ship he pins it up with that side showing, L-089). Amara had her back to it, calling names, and then looked for the lights of Lagos. Jiro's star tracker lost
 three of its nine stars. Sela was looking at the box; a woman kept her place in the line. Vess heard it go quiet, and logged it as a fault in her own set.
+**The first hour** (the opening pictures, L-091, `OPENING_CREW` in `src/engine-opening.js`): Elias was counting who got in, twice. Lena had a whole hospital to herself, and washed her hands. Mira had
+the wall off, after a noise that wasn't in the manual. Amara was calling out names, and Sela sat on her crate at the end of the row. Tomas was with the seeds in the growing annex, and Jiro was in
+the navigation blister. Rourke was whistling in the docking tube, and stopped. There was something at door six, so he got out his keys. Then the ring tore open. The opening never says
+what was there, or that Lena went in with no suit on: those are told later.
 **The vote** (every run with four people or more, L-085, `src/scenes-130.js`): at supper, before the late crisis, they put up their hands against one order of the
 Commander's: the power at the vault, the keys, or orders that start when they're given. It's always carried. Lena, Tomas and Amara lean toward the living, Elias and Jiro toward
 the vault, and whoever trusts the Commander sits on their hands. If the Commander says no, there's a pencil count on the galley door that nobody signs. Nobody wants the chair.
@@ -202,7 +206,7 @@ sky over her back step when she was nine, on the eleventh of August, and one hol
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
 with a man who climbs to a window, and the sound went just after he got there.
 **Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
-a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie three bunks together with orange cargo strap. Sela has Thursday.
+a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees

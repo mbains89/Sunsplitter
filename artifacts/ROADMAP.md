@@ -887,6 +887,15 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### The opening in still pictures, 2026-12-28 (L-091)
+
+Manraj asked whether an opening film or opening pictures would be better, after a film that did not come out well, and then, 2026-12-28 04:30 UTC: "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt".
+
+- Eleven still pictures with a line each, before the first scene: the door, the empty bunks, everybody aboard at what they were doing in the first hour (Elias, Lena, Mira, Amara and Sela, Tomas, Jiro), Rourke, the ring, and the Commander waking (SUN-OPENING-SHOTS-01, `src/engine-opening.js`). Vess is not aboard yet, so she is not in it.
+- It shows how Rourke was hurt: there was something at door six, he took his keys and went to look, and the docking ring tore open with him in it. It never says what was out there. That stays the late boat's (L-070).
+- A device shows it once. After that, a new run opens with the three short slides. A picked past keeps its own first two and its last, with the crew in between.
+- The pictures are ones that the game already had. New ones go in only on Manraj's yes.
+
 ### Tomas's reserved line, 2026-12-28 (L-089)
 
 Manraj, on a card that asked whether Tomas may say "People were tier four." in The Living Ship ending, 2026-12-28 03:59 UTC: "Yes, in that ending".

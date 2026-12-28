@@ -20,9 +20,8 @@
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: the partner is the cast of her own hour; both of them, where two ask you. the_bunks reads isAlive.
 // CANON: no private hour is shown, changed or added here. Everybody in these scenes has said yes, and has said it to your face.
-// IMAGE: date_lena.jpg, date_mira.jpg, date_amara.jpg and date_sela.jpg, made for these scenes (SUN-DATE-PICTURES-01).
-// IMAGE: REUSE lena.jpg, vess.jpg, art_r2_empty_berths.jpg, offshift_lena.jpg, arc_future_3.jpg.
-//   Wanted, and asked for: Vess at the top of a ladder with a washer; three bunks strapped together.
+// IMAGE: date_lena.jpg, date_mira.jpg, date_amara.jpg, date_sela.jpg, date_vess.jpg and the_bunks.jpg, made for these scenes (SUN-DATE-PICTURES-01).
+// IMAGE: REUSE lena.jpg, vess.jpg, offshift_lena.jpg, arc_future_3.jpg.
 // ═════════════════════════════════════════════════════════════════
 
 // ─── Whose story is on the screen ───
@@ -175,10 +174,10 @@ function dateRemainsLine(who) {
   }[state.flags[`date_${who}`]] || "";
 }
 
-// ─── Three bunks and some strap ───
+// ─── Some bunks and some strap ───
 
 function bunksPartners() { return arcPartners().filter(who => !closeCold(who)); }
-function bunksFormLine() { return state.flags.bunks ? ` There are three bunks tied together in your quarters. It's down as a repair.` : ""; }
+function bunksFormLine() { return state.flags.bunks ? ` There are bunks tied together in your quarters. It's down as a repair.` : ""; }
 
 // The endings: whoever else is there. closestLiving can only bring one of them to the door.
 function closingOthersLine(title, near) {
@@ -356,9 +355,9 @@ There isn't any face. There's a gray place where a face has been.
   },
 
   // ─── Vess: the one good film ───
-  // PRE: romance.vess, Vess living | WRITES: date_vess by choice | DEATH: none | IMAGE: REUSE images/vess.jpg
+  // PRE: romance.vess, Vess living | WRITES: date_vess by choice | DEATH: none | IMAGE: images/date_vess.jpg
   date_vess: {
-    image: "images/vess.jpg",
+    image: "images/date_vess.jpg",
     onEnter: () => dateEnter("vess"),
     text: `Something hits your hatch. It's something small. Then there's another one, and then there are about six at once, and somebody says "Sorry," a long way down.
 
@@ -386,15 +385,15 @@ She looks at you.
   },
 
   // ─── All of them: the bunk is too narrow ───
-  // PRE: two partners or more, living | WRITES: bunks by choice | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // PRE: two partners or more, living | WRITES: bunks by choice | DEATH: none | IMAGE: images/the_bunks.jpg (people-free)
   the_bunks: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/the_bunks.jpg",
     onEnter: () => { if (bunksPartners().length < 2) return "lives_back"; },
     text: () => {
       const all = bunksPartners(), names = whatRemainsJoinNames(all);
       let t = `Your bunk has gone. There's something else where it was.
 
-It's three bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
+It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
 That's ${names}. They all look at you.
 

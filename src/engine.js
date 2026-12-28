@@ -2135,11 +2135,12 @@ const PLATE_FACES = {
   "images/prom_direct.jpg": ["mira"],
   "images/prom_direct_keep.jpg": ["mira"],
   "images/prom_direct_break.jpg": ["mira"],
-  // SUN-DATE-PICTURES-01: the four hours out, checked against the portraits. Lena's shows the back of the Commander's head only.
+  // SUN-DATE-PICTURES-01: the hours out, checked against the portraits. Lena's shows the back of the Commander's head only.
   "images/date_lena.jpg": ["lena"],
   "images/date_mira.jpg": ["mira"],
   "images/date_amara.jpg": ["amara"],
-  "images/date_sela.jpg": ["sela"]
+  "images/date_sela.jpg": ["sela"],
+  "images/date_vess.jpg": ["vess"]
 };
 // SUN-HITL-SHADOW-02: only plates whose bytes differ from the scene's own image. Byte-identical
 // copies under event names stay shadowed so the face gate keeps matching the original filename.
