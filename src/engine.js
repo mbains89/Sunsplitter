@@ -2178,6 +2178,9 @@ const PLATE_FACES = {
   "images/quiet_tomas.jpg": ["tomas"],
   // SUN-SELA-PICTURES-01: made in Studio from her portrait, each approved by Manraj on 2026-12-29. offshift_sela_lamp is
   // offshift_sela with a lantern in place of the corner light; the older file stays for players who have seen it.
+  // SUN-OPENING-PICTURES-01: opening_ring shows Rourke from behind only.
+  "images/opening_names.jpg": ["amara", "sela"],
+  "images/opening_keys.jpg": ["rourke"],
   "images/bond_sela.jpg": ["sela"],
   "images/close_sela.jpg": ["sela"],
   "images/quarrel_sela.jpg": ["sela"],
