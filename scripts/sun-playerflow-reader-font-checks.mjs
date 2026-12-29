@@ -72,11 +72,14 @@ const LICENSE = {
 };
 // SUN-FAST-OPEN-01: the game's own typefaces, as published in @fontsource/ibm-plex-sans 5.3.1 and
 // @fontsource/share-tech-mono 5.3.1 (npm), byte for byte, each with its SIL Open Font License 1.1 file.
+// SUN-SELA-CARD-01: @fontsource/patrick-hand 6.0.1 the same way, for the writing on Sela's card.
 const GAME_FONTS = new Map([
   ["OFL-IBM-Plex-Sans.txt", "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"],
   ["OFL-Share-Tech-Mono.txt", "9909bc951ab73dcf212a1675aab327ffafa853c2b8e8d11a066b1bcc57afeefb"],
+  ["OFL-Patrick-Hand.txt", "377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1"],
   ["ibm-plex-sans-latin-400-normal.woff2", "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"],
   ["ibm-plex-sans-latin-600-normal.woff2", "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"],
+  ["patrick-hand-latin-400-normal.woff2", "8723fc99da059fa2aef8232e579d16eb57407ac66f4ec29ecbffe2c3aeed3d49"],
   ["share-tech-mono-latin-400-normal.woff2", "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"]
 ]);
 // The upstream naming table (name IDs 1, 2, 4, 6 and the version string, 5).

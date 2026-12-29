@@ -47,7 +47,7 @@
 .course-q { font-size: 10px; text-anchor: middle; }
 
 /* SUN-SELA-CARD-01 (L-098): Sela's card (listCardHtml, src/scenes-137.js). Real text, so it can be read, zoomed and read aloud.
-   Patrick Hand, from Google Fonts, cut down to plain Latin (fonts/OFL-Patrick-Hand.txt). Only fetched when a card is on the screen. */
+   Patrick Hand, as published in @fontsource/patrick-hand (fonts/OFL-Patrick-Hand.txt). Only fetched when a card is on the screen. */
 @font-face {
   font-family: "Patrick Hand";
   src: url("../fonts/patrick-hand-latin-400-normal.woff2") format("woff2");
