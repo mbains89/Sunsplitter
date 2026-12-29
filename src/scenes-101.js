@@ -181,7 +181,7 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
       const who = leftFirst();
       let t = `It's forty minutes in the cold, and the limit is written on the inside of the hatch. The limit is thirty.
 
-You take the cutter and a lamp, and you go out along the skin of the ship on your hands. `;
+You take the cutter and a lamp, and you go out along the skin of the ship on your hands.${pressHandsYou() ? ` They're the same hands that you turned the wheel with. You can feel every rung.` : ``} `;
       t += isAlive("mira") ? `Mira talks you through it. She gives you one weld at a time, and doesn't give you the next until you've read the last one back. "I should be doing this," she says, once. Then she says, "Weld nine."`
         : `There's nobody left who knows this junction, so you have the drawing taped to your sleeve. You read the welds out loud to yourself, one at a time.`;
       t += {
@@ -203,9 +203,9 @@ The lock is a long way back. When you get there it's already open, and the light
   },
 
   // PRE: custody_hub, Vess living, Dawnbreak seen | WRITES: custody_answer, custody_roll; small affinity by choice | DEATH: none
-  // IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
+  // IMAGE: images/corridor_in_mist.jpg (people-free)
   custody_steam: {
-    image: "images/observation_reckon_3.jpg",
+    image: "images/corridor_in_mist.jpg",
     onEnter: () => { state.flags.custody_answer = "steam"; state.flags.custody_roll = true; },
     text: () => {
       let t = `You run the ship's water through the vault spine, two-thirds of all there is, and it comes out the other end as steam. There's one valve that opens on nothing. Vess has her hand on it.
@@ -232,9 +232,9 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
   },
 
   // PRE: custody_hub, the tug's cabin seen, two others living | WRITES: custody_answer, custody_roll; small trust by choice | DEATH: none
-  // IMAGE: REUSE images/bulkhead.jpg (people-free)
+  // IMAGE: images/valves_line.jpg (people-free; SUN-GROK-REDOS-03)
   custody_shares: {
-    image: "images/bulkhead.jpg",
+    image: "images/valves_line.jpg",
     onEnter: () => { state.flags.custody_answer = "shares"; state.flags.custody_roll = true; },
     text: () => {
       let t = `If you put all that heat in one place, it burns whoever is standing there. So you don't put it in one place. You put it everywhere, a little at a time.

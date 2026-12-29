@@ -3,7 +3,8 @@
 // Eight ambient beds by location, three music cues, and the Sound setting: on, low or off.
 //
 // Every sound is made here, in the browser, with Web Audio. There are no audio files, no downloads and
-// nothing to license. docs/AUDIO.md lists the beds, the cues and the rules in plain words.
+// nothing to license, but for the spoken lines, which are recordings and belong to src/voices.js.
+// docs/AUDIO.md lists the beds, the cues and the rules in plain words.
 //
 // Presentation only. It reads state and the scene id after a screen has rendered, and never writes run
 // state, a save, an export or the backlog. It has its own random numbers, so it never moves Math.random.
@@ -21,8 +22,8 @@
 // One line per place. sun-playerflow-audio-checks fails if a live scene is missing, listed twice or
 // retired. A scene id goes where its text happens, not where its fallback picture is.
 const SOUND_SCENE_BEDS = {
-  medbay: `date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
-    romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check lena_shower lena_rear
+  medbay: `date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena home_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
+    romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check child_coming lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
@@ -44,18 +45,18 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on reply_ready ship_asks ship_did hands_up hands_after both_right order_out`,
+    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines frame_twice`,
   bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
     intimacy_window bond_elias bond_jiro bond_jiro_distance offshift_jiro pair_grudge_settle pair_burn_archive
-    pair_fix_track almost_late landfall_window landfall_night winter_first winter_name aboard_alarm aboard_day aboard_birthday winter_door winter_out winter_cold circle_log last_lamps last_fan jiro_gap
+    pair_fix_track almost_late star landfall_window landfall_night winter_first winter_name aboard_pass aboard_alarm aboard_day aboard_birthday aboard_told winter_door winter_out winter_cold circle_log last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
-    left_fact file_second file_drawer half_after plate_left request request_left turn_pass`,
-  garden: `date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
-    romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear arc_living_1 prom_make_amara prom_r_amara
+    left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
+  garden: `date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
+    romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 pot pot_up pot_left jar jar_open prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
     eaten_row hive_telling spoon_left spoon_late bond_tomas`,
@@ -63,7 +64,7 @@ const SOUND_SCENE_BEDS = {
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `date_mira almost_mira close_mira close_mira_late mend_mira crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
@@ -71,7 +72,7 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     share_mira refuse_ring half_second half_left dose spoon
     room_lathe `,
-  berths: `date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
+  berths: `date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
     romance_sela_1 pursuit_mira pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas offshift_tomas offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
@@ -151,6 +152,11 @@ const SOUND_TOUCHES = [
   ["She cuts the other nine", "lathe"],
   ["a music box that turns out to play a tune nobody likes", "musicbox"],
   ["At ten he starts to hum", "waltz"],
+  // Mira's music box (src/scenes-138.js)
+  ["It's a dance. Neither of you", "musicbox"],
+  ["The notes come out one at a time, like somebody", "musicbox"],
+  ["It stops in the middle, where it always did", "musicbox"],
+  ["It plays its four seconds, and it stops", "musicbox"],
   ["The dog goes home with a noise like a dropped tray", "tray"],
   ["Then the screen goes white", "reelend"],
   ["whistling so that you'll know", "whistle"],
@@ -483,6 +489,10 @@ const shipSound = (() => {
     const room = steelRoom(ctx, master);
     const bedBus = ctx.createGain();
     bedBus.connect(master);
+    // A spoken line (src/voices.js) goes straight out, past the limiter and the room: the mix makes way for it instead.
+    const voiceBus = ctx.createGain();
+    voiceBus.gain.value = 0;
+    voiceBus.connect(destination);
 
     // One playing part: a bed, the alarm or a cue. It owns its sources, its fade and its timed events.
     function part(level, bus, wetAmount) {
@@ -1629,7 +1639,7 @@ const shipSound = (() => {
     };
 
     // ---------- The mixer ----------
-    let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0;
+    let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0, voice = null;
     let shot = null, shotEnds = 0;
     const leaving = [];
 
@@ -1659,9 +1669,9 @@ const shipSound = (() => {
 
     function duck() {
       const now = ctx.currentTime;
-      const quiet = loss ? 0.35 : musicName ? 0.6 : 1;
-      bedBus.gain.setTargetAtTime(quiet, now, 1.2);
-      if (music) music.fadeTo(loss ? 0 : music.level, now, loss ? 0.8 : FADE);
+      const quiet = (loss ? 0.35 : musicName ? 0.6 : 1) * (voice ? 0.5 : 1);
+      bedBus.gain.setTargetAtTime(quiet, now, voice ? 0.25 : 1.2);
+      if (music) music.fadeTo(loss ? 0 : voice ? music.level * 0.35 : music.level, now, loss ? 0.8 : voice ? 0.25 : FADE);
     }
 
     const mixer = {
@@ -1672,8 +1682,12 @@ const shipSound = (() => {
       get worn() { return !!wear; },
       get touch() { return !!shot; },
       get loss() { return !!loss; },
+      get voice() { return !!voice; },
       get parts() { return (bed ? 1 : 0) + (music ? 1 : 0) + (bell ? 1 : 0) + (wear ? 1 : 0) + (loss ? 1 : 0) + (shot ? 1 : 0) + leaving.length; },
-      setLevel(gain, constant) { master.gain.setTargetAtTime(gain, ctx.currentTime, constant || 0.25); },
+      setLevel(gain, constant) {
+        master.gain.setTargetAtTime(gain, ctx.currentTime, constant || 0.25);
+        voiceBus.gain.setTargetAtTime(gain ? 0.5 + 0.4 * gain : 0, ctx.currentTime, constant || 0.25); // Low still has to be understood
+      },
       play(plan) {
         const now = ctx.currentTime;
         if (plan.bed !== bedName) {
@@ -1729,6 +1743,25 @@ const shipSound = (() => {
         if (!shot) return;
         leave(shot, 0.5);
         shot = null;
+      },
+      // One line at a time. The room and the music drop under it, and come back when it ends or is cut short.
+      speak(buffer) {
+        mixer.hush();
+        const source = ctx.createBufferSource(), out = ctx.createGain();
+        source.buffer = buffer;
+        source.connect(out);
+        out.connect(voiceBus);
+        const spoken = voice = { source, out };
+        source.onended = () => { out.disconnect(); if (voice === spoken) { voice = null; duck(); } };
+        source.start(ctx.currentTime + 0.15);
+        duck();
+      },
+      hush() {
+        if (!voice) return;
+        voice.out.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+        voice.source.stop(ctx.currentTime + 0.2);
+        voice = null;
+        duck();
       },
       // Leaving the run ends a loss cue early; the next screen has its own music.
       dropLoss() {
@@ -1867,6 +1900,8 @@ const shipSoundPlayer = (() => {
       .filter(p => !p.classList.contains("reveal-hidden")).map(p => p.textContent || "").join("\n");
   }
 
+  function endingText() { return document.getElementById("ending-text").textContent; }
+
   // Finds named sounds in whatever text is new, and plays each once there has been time to read to it.
   function listen() {
     if (!listening) return;
@@ -1887,6 +1922,7 @@ const shipSoundPlayer = (() => {
   function tick() {
     if (!mixer || ctx.state !== "running") return;
     listen();
+    shipVoices.tick(ctx, mixer, listening ? shownText : screen === "ending" ? endingText : null, currentScene());
     // The death is told before it is scored: wait for the scene's last paragraph (paced reveal).
     if (lossWaiting && !(typeof sceneReveal !== "undefined" && sceneReveal)) {
       lossWaiting = false;
@@ -1901,6 +1937,7 @@ const shipSoundPlayer = (() => {
     screenShown(id) {
       const answered = screen === "tone" && id !== "tone";
       screen = id;
+      if (id !== "game") shipVoices.leave(mixer);
       if (answered) wake(true); // still inside the tap that answered it, which is what a browser asks for
       if (id !== "game") { lossWaiting = listening = false; touches = []; if (mixer) { mixer.dropLoss(); mixer.dropTouch(); } }
       follow();
@@ -1912,11 +1949,13 @@ const shipSoundPlayer = (() => {
       read = 0;
       touches = [];
       if (mixer) mixer.dropTouch();
+      shipVoices.leave(mixer);
       follow();
     },
+    voicesChanged() { shipVoices.leave(mixer); },
     settingChanged() {
       if (wanted()) wake(true);
-      else { lossWaiting = listening = false; touches = []; rest(0.12); }
+      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); rest(0.12); }
     },
     visibilityChanged() {
       if (hidden()) rest(0.08);
@@ -1925,7 +1964,7 @@ const shipSoundPlayer = (() => {
     // For the browser checks.
     report() {
       return { context: ctx ? ctx.state : "none", bed: mixer ? mixer.bed : "", music: mixer ? mixer.music : "",
-        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), touches: touches.map(t => t.touch),
+        tint: mixer ? mixer.tint : "", worn: !!(mixer && mixer.worn), touch: !!(mixer && mixer.touch), voice: !!(mixer && mixer.voice), voices: shipVoices.waiting, touches: touches.map(t => t.touch),
         alarm: !!(mixer && mixer.alarm), loss: !!(mixer && mixer.loss), lossWaiting, parts: mixer ? mixer.parts : 0 };
     }
   };

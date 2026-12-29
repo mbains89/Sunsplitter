@@ -21,6 +21,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {
+  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   globalThis.__cn = {
     start(o = {}) {
       localStorage.clear(); resetRunState();
@@ -154,9 +155,10 @@ const late = run((partners) => {
   for (const who of partners) {
     C.start({ flags: { ...over, vess_intimate: who === "vess" }, romance: [who] }); C.show("cards_table"); C.take("for clothes");
     const text = C.text(), kept = C.reload() && C.text() === text;
-    out.hours[who] = { scene: state.scene, length: text.length, kept, memory: state.memories.length, image: scenes.cards_private.image };
+    out.hours[who] = { scene: state.scene, length: text.length, kept, memory: state.memories.length, image: resolveSceneImage("cards_private", scenes.cards_private) };
     C.start({ flags: { ...over, cards_private: who } }); C.show("cards_private"); out.hours[who].uninvited = state.scene;
   }
+  C.start({ flags: { ...over, vess_intimate: true, cards_private: "vess" }, romance: ["vess"], dead: ["vess"] }); out.vessGone = resolveSceneImage("cards_private", scenes.cards_private);
   const footer = flags => { C.start({ flags }); return buildEndingFooter([], "Still Burning", null, "living").includes("queen with the missing corner"); };
   C.start({ flags: over }); C.show("cards_table"); out.queen = C.text().includes("queen with the missing corner");
   out.three = footer(over); out.two = footer({ ...over, cards_three: "tomas_lost" }); out.empty = footer({});
@@ -168,8 +170,9 @@ assert.ok(!late.offerOnly.includes("vess") && late.offerOnly.length === 4, "Vess
 assert.ok(!late.dead.includes("mira") && late.dead.length === 4); assert.ok(!late.broken.includes("lena") && late.broken.length === 4);
 for (const [who, h] of Object.entries(late.hours)) {
   assert.equal(h.scene, "cards_private", who); assert.ok(h.kept, `${who}: Continue`); assert.ok(h.length > 400, who);
-  assert.equal(h.memory, 1, `${who}: one memory`); assert.equal(h.image, "images/art_r2_empty_berths.jpg", who); assert.equal(h.uninvited, "act3_spine_next", who);
+  assert.equal(h.memory, 1, `${who}: one memory`); assert.equal(h.image, who === "vess" ? "images/vess_window_night.jpg" : "images/art_r2_empty_berths.jpg", who); assert.equal(h.uninvited, "act3_spine_next", who);
 }
+assert.equal(late.vessGone, "images/art_r2_empty_berths.jpg", "Vess's picture after her death"); // SUN-VESS-WINDOW-01
 assert.ok(late.queen && late.three && late.outlived); assert.ok(!late.two && !late.empty);
 
 console.log(`PASS sun-playerflow-card-night (16 hands, ${Object.values(nights.lengths).reduce((a, b) => a + b, 0)} evenings, ${Math.round(share * 100)}% lies, 5 private hands)`);

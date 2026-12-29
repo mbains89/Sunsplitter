@@ -16,7 +16,7 @@
 //   declared cohesion, integrity and supplies; trust. No flag that another scene reads is changed, so no order is undone behind its back.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every voter and speaker comes from handsVoters, which asks isAlive.
 // CANON: scenes-71 is another count: who has the chair, and Elias calls it. This one is about one order, and nobody wants the chair.
-// IMAGE: REUSE after_supper_cold, corridor_half_dark, corridor_variant_3, observation_bridge_alt_2 (all people-free).
+// IMAGE: tomas_reads_motion when he reads and the other four are there; or REUSE after_supper_cold, corridor_half_dark, corridor_variant_3, observation_bridge_alt_2 (all people-free).
 //   Wanted: a mess table from the end, with hands up all down both sides of it, and no faces.
 // CHRONOLOGY: VC-11, in the last stretch before the late crisis. Four nights pass between the two scenes.
 // ═════════════════════════════════════════════════════════════════
@@ -153,7 +153,8 @@ registerScenes({
   // PRE: before a late alarm, after the vault order, with four people or more | WRITES: vote, vote_how by choice | DEATH: none
   // IMAGE: REUSE images/after_supper_cold.jpg (people-free)
   hands_up: {
-    image: "images/after_supper_cold.jpg",
+    // SUN-UNUSED-ART-SCENES-01: Tomas on his feet, and Mira, Amara, Sela and Elias round the table.
+    get image() { return handsVoters().up[0] === "tomas" && ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/after_supper_cold.jpg"; },
     onEnter: () => state.flags.vault_sacrifice && visibleLivingCrewCount() >= 4 ? undefined : "lives_back",
     text: () => {
       const motion = handsMotion(), { all, up, down } = handsVoters(motion), reads = up[0], she = !["tomas", "jiro", "elias"].includes(reads);

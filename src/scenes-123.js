@@ -14,7 +14,7 @@
 // DEAD SPEECH/APPEARANCE: baths_hour redirects unless the partner is living and aboard. Everybody else is gated by isAlive.
 // CONSENT: everyone aboard is an adult, and every hour is asked for or agreed to on the page. Not a reward for a choice.
 // IMAGE: REUSE the partner's own shower plate. shower_amara.jpg and shower_vess.jpg are shown here for the first time.
-//   baths_evening REUSE custody_onset.jpg, cinema_evening REUSE time_pass.jpg (people-free).
+//   baths_evening REUSE custody_onset.jpg, cinema_evening room_cinema.jpg, or time_pass.jpg without Sela (people-free).
 // CHRONOLOGY: VC-07 to VC-11, any evening after the vault.
 // ═════════════════════════════════════════════════════════════════
 
@@ -162,9 +162,9 @@ There's one set of wet footprints going in, and there are none coming out.`;
   },
 
   // PRE: the cinema open, two living or more | WRITES: cinema_end by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/time_pass.jpg (people-free)
+  // IMAGE: images/room_cinema.jpg (people-free)
   cinema_evening: {
-    image: "images/time_pass.jpg",
+    get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (!cinemaDue()) return "act3_spine_next"; },
     text: () => {
       let t = `It's about a woman who lives in a lighthouse. Her father used to keep the light, and he's dead, and she hasn't told anyone, because they'd send another man. She does his voice on the radio. She's very good at it. There's a fishing boat that talks to her every night, to him that is, and the one on the boat has begun to say things to the old man about his daughter.

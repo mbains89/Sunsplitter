@@ -17,8 +17,9 @@
 // IMAGE: REUSE of people-free plates. Wanted: an alarm panel with its cover off and one green lamp.
 // ═════════════════════════════════════════════════════════════════
 
+// SUN-TIME-PASSES-01: not when the last alarm killed somebody, because that evening has had night_after.
 const LONG_CALM = 4; // evenings taken in all, before a calm counts as long
-function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !nearlyAlone() &&
+function quietBeforeCrisis(id) { return id === "faction_split" && state.crisisPath == null && !state.flags.lull && !state.flags.said_news && !state.flags[`night_${state.flags.call_now}`] && !nearlyAlone() &&
   (state.scene !== "lives_back" || eveningOffers().length > 2); }
 // SUN-GOOD-NEWS-01: a crew that's very close has good_news there instead (src/scenes-108.js).
 LATER_SCENES.lull = { due: id => quietBeforeCrisis(id) && !LATER_SCENES.good_news.due(id) };
@@ -45,11 +46,12 @@ registerScenes({
     image: "images/corridor_variant_3.jpg",
     text: () => {
       const lost = livesLost(true).length > 0;
+      const far = state.flags.tap ? `somebody's trying to shut a hatch that sticks` : `a tap's dripping`; // SUN-WHOLE-RUN-02: the tap in the galley has been mended (src/scenes-139.js)
       if (toldAgain()) return `Nobody has shouted for you since four o'clock.
 
 You keep thinking that you've heard it. You've gone out into the spine twice, with one boot on, and there wasn't anybody there.${lost ? ` There was only a jacket on a hook, and you know whose.` : ``}
 
-Somebody has the kettle on. A long way down, a tap's dripping, and somebody else is swearing at it, but not as though it mattered.`;
+Somebody has the kettle on. A long way down, ${far}, and somebody else is swearing at it, but not as though it mattered.`;
       return `An hour goes by, and nothing breaks.
 
 You're about halfway through it before you notice. You're at the foot of the ladder with one hand on the rail, waiting to be shouted for, and nobody's shouting.

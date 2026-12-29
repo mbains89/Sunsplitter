@@ -4,7 +4,7 @@
 registerScenes({
 
   prom_make_tomas: {
-    image: "images/quiet_tomas_2.jpg", // SUN-TIGHT-RUN-01: his answer (prom_r_tomas) is told on the next screen, so the plate is here
+    image: "images/prom_make_tomas.jpg", // SUN-TIGHT-RUN-01: his answer (prom_r_tomas) is told on the next screen, so the plate is here
     onEnter: () => {
       if (!isAlive("tomas") || state.promises.tomas) {
         return state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
@@ -33,7 +33,7 @@ registerScenes({
 
   // PRE: entered from prom_make_tomas only | WRITES: onEnter promises.tomas (idempotent) | DEATH: none | IMG: reuse
   prom_r_tomas: {
-    image: "images/quiet_tomas_2.jpg",
+    image: "images/prom_make_tomas.jpg",
     onEnter: () => {
       if (!state.promises.tomas) state.promises.tomas = state.flags.prom_tomas ? "made" : "declined";
     },
@@ -55,7 +55,7 @@ registerScenes({
   // SUN-SIGNAL-RETURN-01: entered only from the transmission detour, so every exit goes back to the
   // signal decision while flags.signal is unset (vault_voice once it is set).
   prom_make_elias: {
-    image: "images/work_elias.jpg",
+    image: "images/prom_make_elias.jpg",
     onEnter: () => {
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },
@@ -110,7 +110,7 @@ You say that you know what first means. He goes off down the corridor, at the sa
     get text() {
       let t = `Sela is adjusting the lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint on the walls, and I have no job."`;
+"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint circles on the walls, and nobody can say what they are for. I cannot say it myself."`;
       if (state.flags.sela_vault_vow === "accepted") {
         t += `\n\n"You have promised that you will not use your rank to put me inside the vault," she says. "I am speaking now of the other direction. One day a number of people may ask you to put me out."`;
       }

@@ -1,6 +1,6 @@
 // SUN-OPENING-01 — the opening tells its setup once, and the first two orders come back.
 // Drives the real scripts through simulate.loadGame. Checks that:
-//   1. no intro slide repeats a sentence of the title prologue, and the slides show no crew face;
+//   1. no intro slide repeats a sentence of the title prologue, and the three short ones show no crew face;
 //   2. the orders about Lena's authority and Elias's powers change the roll call, the food stores and
 //      Lena's own chart, each way, and a run without the flag reads as before;
 //   3. nobody dead is given one of the new lines, and reading them writes nothing.

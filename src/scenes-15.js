@@ -75,7 +75,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
     text: () => {
       let t = whereToList(); // SUN-LAST-SUPPER-01: src/scenes-116.js
-      t += `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.\n\n"I always had the night shift," he says. "You could trust the instruments more when nobody was walking about. I've kept it. It's only habit."\n\nHe squares up a sheet of paper. He doesn't look at you.\n\n"I've found the burn that got us off the pad," he says. "It was worked out nine weeks before the cascade. Somebody asked for it in June. There's a line for the name, and there isn't a name on it."`;
+      t += toldThird() ? THIRD_LATE.observation_nightshift() : `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.\n\n"I always had the night shift," he says. "You could trust the instruments more when nobody was walking about. I've kept it. It's only habit."\n\nHe squares up a sheet of paper. He doesn't look at you.\n\n"I've found the burn that got us off the pad," he says. "It was worked out nine weeks before the cascade. Somebody asked for it in June. There's a line for the name, and there isn't a name on it."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
       if (first && leftBehind(first.who)) t += `\n\nHe turns over one more chart. "${first.name}," he says. "Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date."`; // SUN-LEFT-BEHIND-01
@@ -117,7 +117,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   // DEATH EXPOSURE: none
   // DEAD-SPEECH CHECK: every node redirects when !isAlive("tomas")
   // IMAGE: REUSE images/vault.jpg; NO ART_REQUEST
-  // PHRASE: tier-four line remains reserved; do not place in text
+  // PHRASE: the tier-four line belongs to The Living Ship ending (L-089); do not place in text
   // ═════════════════════════════════════════════════
 
   // IMAGE: images/sela_reads_names.jpg while Sela is alive (SUN-NEW-PICTURES-01). Without her, the fallback is

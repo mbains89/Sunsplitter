@@ -59,7 +59,7 @@ function bookMarksLine() {
   const f = state.flags;
   if (!f.book || f.book === "closed" || !isAlive("jiro") || !f.sun_doctrine) return "";
   let t = f.sun_doctrine === "scrubbed" ? `Behind the galley heater, the line on the yellow marks has been settled. "Paints them out." Nobody has come to collect.`
-    : `Behind the galley heater, the line on the yellow marks has been settled. "Leaves them." It paid so little that Jiro rounded it up.`;
+    : `Behind the galley heater, the line on the yellow marks has been settled. "Leaves them." It paid so little that Jiro rounded it up.${f.sun_doctrine === "doctrine" ? ` Jiro has written underneath, AND THE OTHER THREE HUNDRED AND SEVENTY-SEVEN?` : ``}`;
   if (f.book === "hold" || f.book === "leave") t += ` The other line is still open. You have a week of washing-up riding on yourself, and everybody aboard knows which way.`;
   return t + `\n\n`;
 }
@@ -84,7 +84,7 @@ registerScenes({
   // PRE: Jiro living | WRITES: book by choice | DEATH: none
   // IMAGE: REUSE images/bond_jiro_close.jpg
   book_slate: {
-    image: "images/bond_jiro_close.jpg",
+    image: "images/book_slate.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04

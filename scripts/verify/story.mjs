@@ -196,7 +196,7 @@ export function romanceOpenGateChecks(runtime) {
     resetRunState();
     state.recovered.tomas = true;
     state.flags.hydro = "full";
-    const privacyChoice = scenes.romance_amara_tomas.choices.find(choice => choice.text === "Leave them the privacy they have claimed.");
+    const privacyChoice = scenes.romance_amara_tomas.choices.find(choice => choice.text === "Leave them to it, and shut the hatch quietly.");
     const cohesionBeforePrivacy = state.cohesion;
     if (privacyChoice) makeChoice(privacyChoice);
     result.amaraTomasPrivacy = {
@@ -813,7 +813,12 @@ export function cascadeAndMirrorChecks(runtime) {
     .filter(path => /src\/scenes-\d{2}\.js$/.test(path))
     .map(path => readFileSync(resolve(ROOT, path), "utf8"))
     .join("\n");
-  if (sceneSource.includes("People were tier four.")) errors.push("Tomas reserved phrase appears in renderable scene source");
+  if (sceneSource.includes("People were tier four.")) errors.push("Tomas's tier-four phrase appears in a scene; it belongs to The Living Ship ending (L-089)");
+  const livingShip = readFileSync(resolve(ROOT, "src/engine-endings.js"), "utf8").split("function buildLivingShipText(")[1]?.split("\n}\n")[0] || "";
+  const tierFour = EXPECTED_SCRIPTS.reduce((n, path) => n + readFileSync(resolve(ROOT, path), "utf8").split("People were tier four.").length - 1, 0);
+  if (tierFour !== 1 || !/isAlive\("tomas"\)[^\n]*People were tier four\./.test(livingShip)) {
+    errors.push(`Tomas's tier-four phrase must be in The Living Ship ending once, with Tomas alive (found ${tierFour})`);
+  }
   const minted = readFileSync(resolve(ROOT, "artifacts/MINTED_PHRASES.md"), "utf8");
   if (!minted.includes("| I am the hand-off. | Sela | filters_stencil | 0.29 |")) {
     errors.push("MINTED_PHRASES missing Sela spent disposition");
@@ -821,8 +826,8 @@ export function cascadeAndMirrorChecks(runtime) {
   if (!minted.includes("| Standing question. | Elias | aftermath_seal_order | 0.29 |")) {
     errors.push("MINTED_PHRASES missing Elias spent disposition");
   }
-  if (!minted.includes("| People were tier four. | Tomas | Late Living reckon/ending only | RESERVED")) {
-    errors.push("MINTED_PHRASES missing Tomas reserved disposition");
+  if (!minted.includes("| People were tier four. | Tomas | The Living Ship ending | 0.36 |")) {
+    errors.push("MINTED_PHRASES missing Tomas spent disposition");
   }
 
   return errors;

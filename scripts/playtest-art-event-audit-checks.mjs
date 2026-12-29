@@ -10,7 +10,7 @@ import { readEngineSource } from "./simulate.mjs";
 // Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const IMAGES_TREE = "24e49fe6ee131deb4a02ac26b3b5292ed6d5e28d"; // + SUN-NEW-PICTURES-01, 39 pictures, none with nudity (was 13744504 after SUN-MEDBAY-EMPTY-01)
+const IMAGES_TREE = "f946e303a6124881b41a0f404a0a7a16541e145d"; // + SUN-VESS-NIGHT-SWAP-01, night_vess taken out (was bdaab77b); + SUN-VESS-WINDOW-01, one of Manraj's, listed as nude and not looked at (was 8ad7eb7f); + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const PLAN_PATH = "artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md";
@@ -101,13 +101,13 @@ const FACE_REVEAL = [
 ];
 const LOCKED_HASHES = {
   // Stage zip intentionally refreshed these HITL bytes — pin tip hashes, do not revert JPEGs.
-  "images/quiet_mira.jpg": "8a4ce93e09534f2140df9d4e2270652ff610cd2b20f63cc7495c5ed11eb05ae0",
+  "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
   "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   "images/observation_bridge_alt_2.jpg": "bd39f540276e44b9c5c8d26da9f7e7fe7b8f5e19d6e15861ca4de07485bb8a55",
   "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf",
   "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
-  "images/corridor_variant.jpg": "1c359019cd8455a11bb26b359739e371c926896bf3c4a8fe336713527f081dcf"
+  "images/corridor_variant.jpg": "6878b95f603fc7addcd5108c5c98f5317200923003ede04e6f8812d4d839886f"
 };
 
 function git(args) {
@@ -144,14 +144,14 @@ function sourceErrors() {
   if (!bondSource.includes('image: "images/quiet_mira.jpg"')) {
     errors.push("bond_mira scene declaration is not quiet_mira.jpg");
   }
-  if (!bondSource.includes("Mira is alone with the drive schematic")) {
+  if (!bondSource.includes("Mira has the drive schematic up")) {
     errors.push("bond_mira lost drive-schematic event text");
   }
   if (!/romance_mira_1:[\s\S]*?image: "images\/quiet_mira\.jpg"/.test(bondSource)) {
     errors.push("romance_mira_1 living stand-in must stay quiet_mira.jpg until Grok PASS");
   }
-  if (!/romance_amara_1:[\s\S]*?image: "images\/hydroponics\.jpg"/.test(bondSource)) {
-    errors.push("romance_amara_1 living stand-in must stay hydroponics.jpg until Grok PASS");
+  if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
+    errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
   }
   // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
   if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
@@ -305,7 +305,7 @@ function runtimeErrors(runtime) {
     const prior = {
       // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
       romance_lena_1: "images/romance_lena_1.jpg",
-      romance_amara_1: "images/hydroponics.jpg",
+      romance_amara_1: "images/amara_single_amber.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
       warmth_meal: "images/hydroponics.jpg",
@@ -362,6 +362,7 @@ function runtimeErrors(runtime) {
     if (document.getElementById("scene-image").__ssManagedSource !== first) errors.push("bond_mira second Continue mutated image");
 
     resetRunState();
+    markOpeningSeen(); // the three short slides
     showCinematic("intro");
     if (!currentCinematic || currentCinematic.frames.length !== 3) errors.push("intro cinematic is not three slides");
     const introPlates = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];

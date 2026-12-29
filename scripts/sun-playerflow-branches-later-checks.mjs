@@ -15,10 +15,11 @@ import { loadGame } from "./simulate.mjs";
 const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.left || []).includes(w)) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lamp: "left" });
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.farewell = "names"; state.flags.hour = "lena"; /* had already (SUN-AN-HOUR-AS-01) */ Object.assign(state.flags, o.flags); if (o.crisisPath) state.crisisPath = o.crisisPath;
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.farewell = "names"; state.flags.hour = "lena"; state.flags.vault_count = "asked"; state.flags.list_told = "all"; state.flags.list_chart = "read"; state.flags.frame = "mine"; /* had already (SUN-AN-HOUR-AS-01, SUN-UNUSED-ART-SCENES-01, SUN-SELA-ARC-01) */ Object.assign(state.flags, o.flags); if (o.crisisPath) state.crisisPath = o.crisisPath;
     for (const w of o.left || []) kill(w, LEFT_CAUSE[w]); for (const w of o.dead || []) kill(w, "test"); state.scene = o.from || "vess_offer"; };
   const text = () => document.getElementById("story").innerHTML.replace(/<svg[^]*?<\\/svg>/, "").replace(/<[^>]+>/g, "\\n");
   const show = id => { clear(); showScene(id); return state.scene; };
@@ -81,7 +82,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Whole runs, choosing at random, half of them leaning toward the branches.
   const seen = {}; let runs = 0;
   for (let run = 0; run < 240; run++) {
-    Math.random = seededRandom(67 + run * 7919);
+    Math.random = seededRandom(68 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LATER_SCENES[state.scene]) mine.push(state.scene);

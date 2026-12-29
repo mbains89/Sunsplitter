@@ -6,7 +6,7 @@ const PURSUIT_LABELS = {
   mira: "Mira finds you again in the drive bay.",
   amara: "Amara locks the bay hatch a second time.",
   sela: "Sela is waiting at the bulkhead with the pigment still wet.",
-  lena: "Lena stops you outside medical — not for a report."
+  lena: "Lena stops you outside medical. It isn't about a report."
 };
 
 // The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
@@ -52,7 +52,7 @@ function eveningDoors() {
     else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
   }
   if (eveningWalkIn()) {
-    opts.push({ text: "Walk in on Amara and Tomas — and decide whether to stay.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
+    opts.push({ text: "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
   }
   return opts;
 }

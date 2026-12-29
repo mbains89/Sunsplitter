@@ -20,8 +20,8 @@ const MAX_STEPS = 400;
 // Muse looked at every file in images/ at this tree on 2026-11-23. A different tree means a
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
-const AUDITED_IMAGES_TREE = "24e49fe6ee131deb4a02ac26b3b5292ed6d5e28d"; // + SUN-NEW-PICTURES-01, 39 pictures, none with nudity (was 13744504 after SUN-MEDBAY-EMPTY-01)
-const AUDITED_IMAGE_COUNT = 278;
+const AUDITED_IMAGES_TREE = "f946e303a6124881b41a0f404a0a7a16541e145d"; // + SUN-VESS-NIGHT-SWAP-01, night_vess taken out (was bdaab77b); + SUN-VESS-WINDOW-01, one of Manraj's, listed as nude and not looked at (was 8ad7eb7f); + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, all looked at, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
+const AUDITED_IMAGE_COUNT = 325;
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",
@@ -34,7 +34,10 @@ const AUDITED = [
   "romance_sela_1.jpg", "romance_vess_1.jpg",
   "sela_rear.jpg",
   "shower_amara.jpg", "shower_lena.jpg", "shower_mira.jpg", "shower_sela.jpg", "shower_vess.jpg",
-  "vess_intimate.jpg"
+  "vess_intimate.jpg",
+  // SUN-NIGHT-PICTURES-01: listed as nude from their names and notes, not looked at.
+  "amara_single_amber.jpg", "night_amara.jpg", "vess_amara_covering.jpg",
+  "vess_window_night.jpg" // SUN-VESS-WINDOW-01: listed from Manraj's description, not looked at.
 ];
 // Clothed pictures the audit marked borderline (a tank top with briefs, or lingerie under a coat).
 // They are left uncovered: the setting covers nudity. Listing them is the owner's call.

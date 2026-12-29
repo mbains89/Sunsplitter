@@ -169,7 +169,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "round", "night", "night_known", "night_found", "first", "evening", "evening_at", "evening_from", "call_back", "evening_with", "evening_seen", "evening_off",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "round", "night", "night_known", "night_found", "first", "evening", "evening_at", "her_at", "evening_from", "call_back", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",
@@ -182,7 +182,7 @@
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
-      "landfall_pass", "landfall_site", "landfall_night", "landfall_first", "winter_built", "winter_name", "winter_door", "winter_out", "aboard_alarm", "aboard_day", "aboard_birthday", "winter_cold", "winter_cradle",
+      "landfall_pass", "landfall_site", "landfall_night", "landfall_first", "winter_built", "winter_name", "winter_door", "winter_out", "aboard_alarm", "aboard_day", "aboard_birthday", "aboard_pass", "aboard_told", "child_coming", "water_joint", "vault_count", "months", "night_lena", "night_tomas", "night_elias", "night_mira", "list_held", "list_told", "list_chart", "list_boat", "frame", "lives_more", "winter_cold", "winter_cradle",
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "side", "last_night", "last_order",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
@@ -206,7 +206,7 @@
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",
       "way_lena", "way_tomas", "way_elias", "way_mira", "alarm_elias", "alarm_mira", "alarm_lena", "alarm_tomas", "cat", "cat_end", "ifme", "ifme_end", "farewell", "order_by", "leave_to", "ship_did", "vote", "vote_how", "vote_end", "both",
-      "close", "close_for", "close_did", "close_end", "close_told", "quarrel_for", "quarrel", "mend", "date_lena", "date_mira", "date_amara", "date_sela", "date_vess", "arc_lena", "arc_mira", "arc_amara", "arc_sela", "arc_vess", "arc_home", "arc_last", "bunks", "share_lena", "share_mira", "share_sela", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end",
+      "close", "close_for", "close_did", "close_end", "close_told", "quarrel_for", "quarrel", "mend", "press", "press_who", "press_how", "press_for", "home_end", "waited", "date_lena", "date_mira", "date_amara", "date_sela", "date_vess", "arc_lena", "arc_mira", "arc_amara", "arc_sela", "arc_vess", "arc_home", "arc_last", "bunks", "share_lena", "share_mira", "share_sela", "hour", "hour_was", "hour_for", "hour_first", "hour_did", "hour_end", "coat", "coat_end", "pot", "pot_end", "star", "tune", "tune_end", "jar", "jar_end", "words", "words_end", "tap", "tap_by", "tap_over", "tap_end", "rob", "rob_say", "rob_end", "lander", "lander_by", "lander_how", "lander_end", "blue", "blue_end", "blue_late", "band_at",
       "manifest", "changeorders", ...Object.keys(SMALL_DOMAINS), "said_now", "said_back", "stores_end", "hull_end", "lull", "green_end", "ten", "ten_end"
     ]);
     deadWrites.forEach(f => { if (!engineFlags.has(f)) warnings.push(`flag WRITE-only (no scene read found): ${f}`); });

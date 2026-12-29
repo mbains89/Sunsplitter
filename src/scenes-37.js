@@ -6,13 +6,15 @@ registerScenes({
   lena_shower: {
     get text() {
       if (!isAlive("lena") || !state.romance.lena) {
-        return `The rinse station is empty. The moment has already closed.`;
+        return `There's nobody in the shower.`;
       }
-      return `The observation blister has a rinse station that still works. She does not wait for invitation. Water is cold, then warmer. Skin under the spray, the marks still visible, her back to you for a long moment before she turns and rinses the last of the sweat from her collarbones.
+      return `There's a shower off the blister, about the size of a cupboard, that was put there for people coming in out of suits. Lena gets in first, and swears, and then the water warms up. "Well, come on," she says. "I'm not doing my own back."
 
-"This is the part that is not for the crew," she says. "The rest of it they will invent whether you give them details or not."
+You do her back. There isn't room to do it from any distance. She stands with both hands flat on the wall and her head down and the water going everywhere, and she doesn't tell you to be careful, and she doesn't tell you to hurry. You can count her ribs. You don't let her see you doing it. Then she turns round, all of her, shining wet, with her hair in her eyes, and does your front. She's extremely thorough. She says it's the training.
 
-She shuts the water off herself. The clock is still running.`;
+"They'll make up the rest of it, whatever we tell them," says Lena. "They won't think of this bit."
+
+She turns the water off herself. She stands there dripping, and listens to it go down the drain.`;
     },
     get choices() {
       const next = state.past_known ? "pursuit_window" : "past_leak";
@@ -20,8 +22,8 @@ She shuts the water off herself. The clock is still running.`;
         return [{ text: "Leave.", next }];
       }
       return [
-        { text: "Tell her you will find a way to buy her more time.", next, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
-        { text: "Say nothing. The body already said enough.", next }
+        { text: "\"I'll find you some more time.\"", next, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
+        { text: "Don't say anything. Find her a towel.", next }
       ];
     },
     onEnter: () => {
@@ -35,21 +37,23 @@ She shuts the water off herself. The clock is still running.`;
   mira_shower: {
     get text() {
       if (!isAlive("mira") || !state.romance.mira) {
-        return `The engineering rinse is empty. The moment has already closed.`;
+        return `There's nobody in the shower.`;
       }
-      return `There is a rinse station off the engineering console that still holds pressure. She pulls you into it without ceremony. Water over skin, ozone and heat, her hands still exact even when they are not working the board.
+      return `The shower's behind the console. It's for getting coolant off people. She pulls you in after her by the wrist, and it comes on hot, and hard, from three sides.
 
-"Four minutes of hot water at this pressure," she says. "I am logging the water. Not this."
+"We've got four minutes at this pressure," says Mira. She spends the first of them on the grease. She does it properly, in rows, down your chest and along your hips, with her wet breasts sliding against your arm every time that she reaches for the soap. Then there isn't any more grease. She looks for some. "I seem to have three minutes over," she says.
 
-She turns the water off. The bay is waiting.`;
+She uses them. By the end of it you're both holding on to the same pipe.
+
+It cuts out by itself. She gets the water log down off its hook, with nothing on, and drips on it. FOUR MINUTES, she puts. "That's for the water," says Mira. "The rest of it's not in the log."`;
     },
     get choices() {
       if (!isAlive("mira") || !state.romance.mira) {
         return [{ text: "Leave.", next: "pursuit_window" }];
       }
       return [
-        { text: "Tell her you want more of this, whatever the public cost.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"The public cost is not zero," Mira says. "I ran that number before I kissed you. I am still here."` }] },
-        { text: "Hold the silence a moment longer. Then leave together.", next: "pursuit_window" }
+        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
+        { text: "Stay in the steam until it's gone.", next: "pursuit_window" }
       ];
     },
     onEnter: () => {
@@ -62,7 +66,7 @@ She turns the water off. The bay is waiting.`;
   lena_rear: {
     get text() {
       if (!isAlive("lena") || !state.romance.lena) {
-        return `The bay is empty. The moment has already closed.`;
+        return `There's nobody here.`;
       }
       return `She doesn't button it. She takes the coat off again, and goes to the basin across the corridor to wash, and she doesn't bother to shut the door in between. She comes out of there dripping, and stops with her back to you, reading her own sign. SURGERY IN PROGRESS.
 
@@ -77,8 +81,8 @@ You look at her. There's the long line of her back, with the water running down 
         return [{ text: "Leave.", next: "prom_make_lena_ag" }];
       }
       return [
-        { text: "Accept the accuracy. Leave on her terms.", next: "prom_make_lena_ag", affinity: { lena: 5 } },
-        { text: "Hold the silence a minute longer. Then go.", next: "prom_make_lena_ag" }
+        { text: "Get her the coat, and go.", next: "prom_make_lena_ag", affinity: { lena: 5 } },
+        { text: "Stay there a minute longer, and then go.", next: "prom_make_lena_ag" }
       ];
     },
     onEnter: () => {
@@ -91,7 +95,7 @@ You look at her. There's the long line of her back, with the water running down 
   mira_rear: {
     get text() {
       if (!isAlive("mira") || !state.romance.mira) {
-        return `The bay is empty. The moment has already closed.`;
+        return `There's nobody here.`;
       }
       return `Mira gets up to see to the wall lamp, which has been flickering. She does it with nothing on. It takes her one turn of the wrist. Then she stays there, with one hand on the bracket and the light coming down over her shoulders, and the creases of the sheet all down her back.
 
@@ -108,8 +112,8 @@ It's a long time before she says when.`;
         return [{ text: "Leave.", next: "debt_notice" }];
       }
       return [
-        { text: "Accept the accuracy. Leave with her before the corridor fills.", next: "debt_notice", affinity: { mira: 5 } },
-        { text: "Match her silence a moment longer. Then go.", next: "debt_notice" }
+        { text: "Walk out of there with her, before anybody's up.", next: "debt_notice", affinity: { mira: 5 } },
+        { text: "Stay a minute longer, and then go.", next: "debt_notice" }
       ];
     },
     onEnter: () => {
@@ -137,8 +141,8 @@ You tell her.
         return [{ text: "Leave.", next: "prom_make_amara_ag" }];
       }
       return [
-        { text: "Match her honesty. Leave the bay together.", next: "prom_make_amara_ag", affinity: { amara: 5 }, lean: { living: 1 } },
-        { text: "Say less. Leave before the next status walk.", next: "prom_make_amara_ag" }
+        { text: "Walk out of there with her, soil and all.", next: "prom_make_amara_ag", affinity: { amara: 5 }, lean: { living: 1 } },
+        { text: "Say good night, and go before anybody comes round.", next: "prom_make_amara_ag" }
       ];
     },
     onEnter: () => {
@@ -151,7 +155,7 @@ You tell her.
   sela_rear: {
     get text() {
       if (!isAlive("sela") || !state.romance.sela) {
-        return `The bulkhead is unmarked tonight. The moment has already closed.`;
+        return `There's nobody here.`;
       }
       return `Sela opens the door and looks out. There's nobody there. She walks out into the corridor with nothing on, as far as the next frame, and stands there with her back to you and her feet together, and her hair down between her shoulder blades.
 
@@ -166,8 +170,8 @@ She comes back at the same speed that she went. She doesn't hurry for the door.`
         return [{ text: "Leave.", next: "debt_notice" }];
       }
       return [
-        { text: "Accept that cost. Leave before the corridor invents the rest.", next: "debt_notice", affinity: { sela: 5 }, lean: { living: 1 } },
-        { text: "Match her silence a minute longer. Then go.", next: "debt_notice" }
+        { text: "Go, and let them talk.", next: "debt_notice", affinity: { sela: 5 }, lean: { living: 1 } },
+        { text: "Warm her up a minute longer, and then go.", next: "debt_notice" }
       ];
     },
     onEnter: () => {

@@ -26,7 +26,7 @@ const CASES = [
   ["reckon suppress / Elias / Deck Four kept", "reckon_suppress", "elias", "I had it from you first", "state.promises.elias = 'kept';"],
   ["reckon suppress / Elias / Deck Four edited", "reckon_suppress", "elias", "I enforce orders", "state.promises.elias = 'broken';"],
   ["sun payoff / Sela / petition kept", "sun_payoff", "sela", "stood between me and the room", "state.promises.sela = 'kept';"],
-  ["sun payoff / Sela / petition broken", "sun_payoff", "sela", "They were never the room's to take", "state.promises.sela = 'broken';"],
+  ["sun payoff / Sela / petition broken", "sun_payoff", "sela", "You left that page up for two suppers", "state.promises.sela = 'broken';"],
   ["prom direct / Mira / Lena's diversion", "prom_direct", "mira", "Lena died because the power stayed on the vault", "state.promises.mira = 'made'; kill('lena', 'resources diverted to the vault');"]
 ];
 

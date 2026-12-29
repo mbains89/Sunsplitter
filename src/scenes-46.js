@@ -139,7 +139,7 @@ Medbay stays open after that. She doesn't.`;
 
   // PRE: promises.mira made && isAlive(mira) | WRITES: none | DEATH: none | IMG: reuse
   prom_direct: {
-    image: "images/power_crisis.jpg",
+    image: "images/prom_direct.jpg",
     onEnter: () => {
       // SUN-PROMISE-FORWARD-01: pre-crisis this runs from act3_lethal_mira_board and returns there.
       if (state.promises.mira !== "made" || !isAlive("mira")) return state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split";
@@ -168,7 +168,7 @@ Mira has already done the sums, twice.
 
   // PRE: from prom_direct choice 1 | WRITES: onEnter promises.mira="kept" (idempotent) | DEATH: none | IMG: reuse
   prom_direct_keep: {
-    image: "images/power_crisis.jpg",
+    image: "images/prom_direct_keep.jpg",
     onEnter: () => {
       if (state.promises.mira === "made") state.promises.mira = "kept";
     },
@@ -186,7 +186,7 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
 
   // PRE: from prom_direct choice 2 | WRITES: onEnter promises.mira="broken" (idempotent) | DEATH: none | IMG: reuse
   prom_direct_break: {
-    image: "images/power_crisis.jpg",
+    image: "images/prom_direct_break.jpg",
     onEnter: () => {
       if (state.promises.mira === "made") state.promises.mira = "broken";
     },

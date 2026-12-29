@@ -44,7 +44,7 @@ function daysPassText() {
 
   // v0.08 delayed personal echoes
   if (hasMark("sela", "spoken") && isAlive("sela")) {
-    base += `\n\nSela has painted another yellow circle next to the first one. It's the same size, and the edge is better. Nobody has taken either of them down.`;
+    base += `\n\nSela has painted another yellow circle, forty paces on from the last one. It's the same size, and the edge is better. Nobody has asked her how many there are going to be.`;
   }
   if (hasMark("mira", "drive_first") && isAlive("mira")) {
     base += `\n\nMira has started to leave you notes on the engineering hatch. They don't ask for anything. They say things like PUMP 2 IS LOUDER THAN PUMP 1, and the time.`;

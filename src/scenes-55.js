@@ -126,15 +126,15 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The outer racks are rolled into the passage and opened. Frost comes off them in sheets and runs along the deck, and the hatch goes cool under your hand. The living sections never feel a thing.\n\n`;
-      if (isAlive("sela")) t += `Sela mops the water up herself. She will not let it go down the drain. When the bucket is full she stands and holds it, because she has not decided where it should go.\n\n`;
-      t += `The count on the board drops while you watch, and does not come back.`;
+      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. Up in the berths they don't notice anything.\n\n`;
+      if (isAlive("sela")) t += `Sela mops up the water herself. She won't let it go down the drain. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
+      t += `The number on the board goes down while you watch. It doesn't come back up.`;
       return t;
     },
     get choices() {
       const own = isAlive("sela") && isAlive("amara")
-        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," Sela says at last. Amara holds the door of the bay for her, and moves two trays to make room.`] }
-        : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you thought. Nobody comes to ask what you are doing there.`] };
+        ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," says Sela, in the end. Amara holds the door of the bay for her, and moves two trays to make room.`] }
+        : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you'd thought. Nobody comes to ask what you're doing there.`] };
       return [own, { text: "Let it drain. There's work to do.", flag: { said_work: "bucket" }, next: "custody_after" }];
     }
   },
@@ -150,7 +150,7 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
+      let t = `${pressHands("mira") ? `They've only just bandaged Mira's hands. She takes the bandages off again, because the gloves won't go on over them. ` : ``}Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
       t += `It's a perfect cut. There were two ways for the heat to go, and now there will only ever be the one. The hatch has gone cool under your hand before she's back inside.\n\n`;
       t += `She comes in with one hand held away from her, as if it belonged to somebody else. "The junction's clear," she says. "This hand has stopped reading temperature. I don't think that it will start again. I'm not complaining. I'm telling you what I found."`;
       return t;
@@ -168,7 +168,7 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes her hand round it, and waits until it's as warm as she is.\n\n`;
+      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
@@ -223,6 +223,7 @@ registerScenes({
         t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says. He hangs the list up again where everybody can see it.\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
+      t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
         : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;

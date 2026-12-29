@@ -37,6 +37,8 @@ const SMALL_ANSWERS = {
   side: { at: ["final_choice"], place: "last", value: () => state.flags.side || "", lines: { // faction_split
     room: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
     vault: { who: ["lena"], text: `Nobody has sat next to you since that supper. "You've told us who you'd choose," says Lena. "So nobody in here is holding their breath. Go on."` } } },
+  place: { who: ["sela"], at: ["sun_payoff", "final_choice"], lines: { // offshift_sela, SUN-LAST-DAY-01
+    kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
@@ -85,7 +87,7 @@ const SMALL_ANSWERS = {
   favor: { who: ["mira"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // favor_mira
     withdrawn: `"You asked me for parts once, and then you took it back," says Mira. "So I still have one favor, and nobody has used it. I've put it on the board, where I can see it."` } },
   yellow: { who: ["sela"], at: ["course_men", "course_open", "corridor"], lines: { // quiet_sela
-    fact: `Sela has painted the date under one of her circles, very small. "You said that it was a fact," she says. "Facts have dates."`,
+    fact: `Sela has painted the date on that plate of hers, under the S, very small. "You said that it was mine," she says. "One ought to know when a thing began."`,
     names: `"I have found out Rourke's middle name," says Sela. "It makes him longer to say. I am glad."`,
     plate: { who: [], text: `The plate that Sela turned to the light is still where you left it. Somebody has stood a cup of water next to it, the way that you would for a person.` } } },
   kitchen: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_kitchen || "", lines: { // room_kitchen
@@ -225,7 +227,7 @@ function smallAnswersText(sceneId, raw, resumed) {
   const flags = state.flags, given = SMALL_IDS.filter(smallGiven);
   if (!resumed) {
     const said = smallList(flags.said_back);
-    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
+    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
     // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
     // and the other one too once there's nothing left at all.

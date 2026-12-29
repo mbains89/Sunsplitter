@@ -23,6 +23,8 @@ import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
 // SUN-V035-OPENING-BACKSTORY-01. The opening uses the in-tree title prologue and plates and invents
 // no cascade backstory. SUN-OPENING-01: the intro slides no longer replay the prologue; they carry
 // their own three lines (INTRO_SLIDE_TEXT, src/engine-opening.js), pinned here word for word.
+// SUN-OPENING-SHOTS-01: those three are what a device shows once it has seen the long opening, which has checks of its own
+// (scripts/sun-playerflow-opening-shots-checks.mjs).
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -32,7 +34,7 @@ const EXISTING_INTRO_LINES = [
   "You are the Commander. The ship is damaged. The living are already arguing about what to save."
 ];
 const INTRO_SLIDE_TEXT = [
-  "Bunks made up for thousands. Bags on the floor, sent ahead by people who never reached the hatch.",
+  "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut. Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch.",
   "The docking ring is torn open. The drive is dark. No one has set a course, because no one has said where there is left to go.",
   "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table, and you open your eyes."
 ];
@@ -90,7 +92,7 @@ function sourceErrors() {
   if (!engineSource.includes("still reuses the already-resolved ending, never new prose.")) {
     errors.push("engine no longer documents that the ending cinematic reuses the resolved ending");
   }
-  if (!/intro\s*\n\s*\? INTRO_SLIDE_TEXT\.slice\(\)/.test(engineSource)) {
+  if (!/const slides = intro \? introSlides\(\) : null;/.test(engineSource) || !/INTRO_SLIDE_TEXT\.map\(/.test(engineSource)) {
     errors.push("intro cinematic no longer reads INTRO_SLIDE_TEXT");
   }
   if (engineSource.includes('showCinematic("intro")') === false) {
@@ -136,7 +138,7 @@ function openingPathErrors(runtime) {
     const lines = ${seeded};
     const invented = ${JSON.stringify(INVENTED_OPENING)};
     const plates = ${JSON.stringify(INTRO_SLIDE_ART)};
-    localStorage.clear();
+    localStorage.clear(); markOpeningSeen();
     resetRunState();
     if (!(startGame() || (typeof advancePastCommanderCreate === "function" && advancePastCommanderCreate())) || !currentCinematic || currentCinematic.kind !== "intro") return false;
     if (currentCinematic.frames.length !== 3) return false;

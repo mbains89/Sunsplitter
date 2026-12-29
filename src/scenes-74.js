@@ -182,9 +182,9 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
 
   // PRE: turn_watch with a living partner whose promise is not broken | WRITES: one private memory | DEATH: none
   // DEAD SPEECH/APPEARANCE: entry redirects unless the partner is living and aboard
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: nightPlate (src/scenes-128.js): the partner's own picture, or REUSE images/art_r2_empty_berths.jpg (people-free)
   turn_watch_hour: {
-    image: "images/art_r2_empty_berths.jpg",
+    get image() { return nightPlate("turn", state.flags.turn_watch); },
     onEnter: () => {
       const who = state.flags.turn_watch;
       if (!landfallPartners().includes(who) && !nightAllHas(who)) return "turn_who";
@@ -200,9 +200,9 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
   },
 
   // PRE: turn_who (src/scenes-79.js) | WRITES: turn_last by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
+  // IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
   turn_light: {
-    image: "images/observation_bridge_alt_3.jpg",
+    image: "images/observation_reckon_2.jpg",
     text: () => {
       let t = `There are shadows on the bridge now, with edges. The Sun comes in through the forward glass and lies across the deck, and people have started to arrange to be standing in it.\n\n`;
       if (isAlive("sela")) t += `Sela has painted a circle on the bulkhead where it falls. At the end of each watch she compares them. "Mine was too kind," she says. She doesn't change it.\n\n`;

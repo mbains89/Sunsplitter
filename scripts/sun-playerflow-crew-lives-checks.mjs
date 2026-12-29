@@ -21,10 +21,11 @@ const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const MET = ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"];
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const clear = () => { document.getElementById("choices").children = []; };
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) if (!(o.adrift || []).includes(w)) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none" });
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.both = "sit_let"; state.flags.hour = "lena"; /* had already (SUN-AN-HOUR-AS-01) */ Object.assign(state.flags, o.flags); Object.assign(state.promises, o.promises);
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }, o.stats); state.flags.both = "sit_let"; state.flags.hour = "lena"; /* had already (SUN-AN-HOUR-AS-01) */ state.flags.months = "watch"; state.flags.list_told = "all"; state.flags.list_chart = "read"; state.flags.frame = "mine"; /* and these (SUN-TIME-PASSES-01, SUN-SELA-ARC-01) */ Object.assign(state.flags, o.flags); Object.assign(state.promises, o.promises);
     if (o.crisisPath) state.crisisPath = o.crisisPath; for (const [w, tag] of Object.entries(o.marks || {})) mark(w, tag);
     if (o.romance) state.romance[o.romance] = true; if (o.clock) state.dying.lena = "kept working until the clock ran out";
     for (const [w, cause] of Object.entries(o.dead || {})) kill(w, cause); state.scene = o.from || "act3_spine_next"; };
@@ -230,7 +231,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const open = list().filter(choiceIsOpen);
       if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
     }
-    if (state.scene === "ending_check") runs++; if (new Set(mine).size !== mine.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);
+    if (state.scene === "ending_check") runs++; const nights = mine.filter(b => b === "night_after").length, once = mine.filter(b => b !== "night_after"); // one for each death (SUN-TIME-PASSES-01)
+    if (nights > state.dead.filter(w => ["lena", "tomas", "elias", "mira"].includes(w)).length || new Set(once).size !== once.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);
     if (state.scene === "ending_check" && state.flags.course && state.flags.course_leg !== "second") errors.push("run " + run + " lost a stop on the map: " + mine);
     if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
   }

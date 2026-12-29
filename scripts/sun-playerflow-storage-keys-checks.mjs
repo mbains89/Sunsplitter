@@ -39,7 +39,9 @@ const SETTINGS_KEYS = [
   "sunsplitter_line_spacing_v1", // SUN-READER-TYPE-01
   "sunsplitter_reading_font_v1", // SUN-READER-FONT-01
   "sunsplitter_sound_v1", // SUN-AUDIO-01 (L-063)
+  "sunsplitter_voices_v1", // SUN-VOICES-PLAYER-01 (L-090)
   "sunsplitter_tutorial_seen_v1",
+  "sunsplitter_opening_seen_v1", // SUN-OPENING-SHOTS-01
   "sunsplitter_validate"
 ];
 // SUN-MEMORY-STORE-01 (#578): the cross-run ship memory store, one key per browser.

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 
 // SUN-V035-PLAYTEST-VESS-RECAP-01. Baseline state/choices/gates/image, not text.
-const BASELINE_FINGERPRINT = "dbf8183e37e1a4509fabc8e49c46a6b4208eedb66dd67db2e9247275d403e1bc";
+// SUN-FIRST-ASKS-01: four buttons were reworded; with the old words put back the fingerprint is the one from before.
+const BASELINE_FINGERPRINT = "3700264d02dc6e6c8ea7413621e64505106db181d79dd916fcc110acaa8f5e5c";
 const phases = ["none", "declined", "accepted", "complete", "flag_only"];
 export const vessRecapFixtures = [];
 for (const phase of phases) for (const life of ["alive", "dead", "missing"])
@@ -15,7 +16,7 @@ function exerciseVessRecap(fixtures, mode) {
   const tonight = "Vess has the night watch.";
   const accepted = "Vess passes you the salt before you've looked for it.";
   const complete = "Vess says good morning to you over the ship's channel.";
-  const remaining = "You can still check who is willing to meet without an audience";
+  const remaining = "There's time to knock on one more door";
   const expect = (ok, message) => { if (!ok) throw new Error(message); };
   const snapshot = () => JSON.stringify(state);
   const html = () => document.getElementById("story").innerHTML;
@@ -45,10 +46,10 @@ function exerciseVessRecap(fixtures, mode) {
     expect(text.includes(tonight) === liveAccepted, "accepted Vess missing or fabricated");
     expect(!text.includes("one first-time bond"), "arbitrary first-time count remains");
     expect(text.includes(remaining) === hasOpenRomanceGates(), "remaining-check wording changes gate");
-    const second = text.match(/Someone you have already had sex with may still come looking: ([^<]+?)\. Once is a night/);
+    const second = text.match(/(?:<p>|^|>)\s*([^<>]+?) may still come looking for you\. Once is a night/);
     const names = ["mira", "amara", "sela", "lena"]
-      .filter(who => state.romance[who] && !state.pursuit[who] && isAlive(who)).map(who => crew[who].name);
-    expect((second ? second[1] : "") === names.join(", "), "second-approach list changed");
+      .filter(who => state.romance[who] && !state.pursuit[who] && isAlive(who));
+    expect((second ? second[1] : "") === whatRemainsJoinNames(names), "second-approach list changed");
     expect(!scenes.pursuit_window.choices.some(c => /vess/.test(c.next)), "invented another Vess encounter");
   };
   for (const f of fixtures) {
@@ -72,14 +73,14 @@ function exerciseVessRecap(fixtures, mode) {
           if (f.phase === "complete") { click("Let her send them"); click("Let the hour end"); }
           else click("Keep it for the ship");
         }
-        click("Walk in on Amara and Tomas"); click("Stay. Join"); click("Dress and leave");
+        click("The light's on in the growing bay"); click("Say yes, out loud"); click("Get dressed, and go");
         expect(state.scene === "pursuit_window", "actual route missed recap");
         expect(!!state.romance.vess === (f.phase !== "declined") &&
           !!state.flags.vess_intimate === (f.phase === "complete"), "actual encounter facts changed");
         expect(state.cohesion === cohesion + (f.phase === "complete" ? 5 : 4) && state.supplies === 60,
           "existing route resource effects changed");
         checkText();
-        const before = snapshot(), raw = readRawSave(), text = html();
+        const before = snapshot(), raw = readRawSave(), text = html().replace(/<p class="choice-reply">[^]*?<\/p>/g, ""); // the reply to the last answer isn't told twice
         for (let i = 0; i < 2; i++) {
           resetRunState(); state.supplies = 1; document.getElementById("choices").children = [];
           expect(resumeGame() && snapshot() === before && readRawSave() === raw && html() === text,
@@ -89,7 +90,7 @@ function exerciseVessRecap(fixtures, mode) {
         const expected = JSON.parse(snapshot()); expected.scene = "debt_notice";
         // SUN-ROMANCES-01: debt_notice keeps what it has said, so that it says it once.
         expected.flags.close_told = f.phase === "declined" ? "/three" : "/vess-three";
-        click("Close the private hours.");
+        click("That's enough for one night.");
         expect(snapshot() === JSON.stringify(expected), "free close changed state");
         if (f.phase !== "declined") expect(html().includes(f.phase === "complete" ? complete : accepted),
           "existing epilogue Vess record lost");
@@ -99,7 +100,7 @@ function exerciseVessRecap(fixtures, mode) {
         display("pursuit_window"); const before = snapshot();
         expect(hasOpenRomanceGates(), "fixture has no remaining gate");
         const expected = JSON.parse(before); expected.scene = "intimacy_window";
-        click("Use the last private window on someone new.");
+        click("There's still time to knock on somebody else's door.");
         expect(snapshot() === JSON.stringify(expected), "checking remaining approaches changed history");
         expect(!scenes.intimacy_window.choices.some(c => /vess/.test(c.next)), "accepted Vess reoffered as new");
       } else if (mode === "save") {
@@ -118,7 +119,7 @@ function exerciseVessRecap(fixtures, mode) {
         let adopted;
         for (let i = 0; i < 2; i++) {
           resetRunState(); state.supplies = 1; document.getElementById("choices").children = [];
-          expect(resumeGame() && snapshot() === before && html() === text &&
+          const ok = resumeGame(); if (!text.endsWith(html())) throw new Error(text.slice(0,700) + " ||| " + html().slice(0,500)); expect(ok && snapshot() === before && html() === text &&
             JSON.stringify(scenes.pursuit_window.choices) === choices, "Continue changed history/view");
           if (!f.legacy) expect(readRawSave() === raw, "current imported bytes changed");
           if (i) expect(readRawSave() === adopted, "repeat Continue rewrote slot");

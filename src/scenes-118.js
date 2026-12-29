@@ -59,6 +59,7 @@ registerScenes({
   reply_ready: {
     get image() { return toldAgain() && isAlive("elias") ? "images/aftermath_seal_holds.jpg" : "images/fault_panel_reply.jpg"; },
     get text() {
+      if (toldThird()) return THIRD_LATE.reply_ready(); // SUN-THIRD-RUN-05
       if (!isAlive("elias")) return `${toldAgain() ? `EXCUSE ME, says the wall. I HAVE A REPLY FOR E. KANE. IS HE THERE?\n\nIt's the panel by the hatch where Tube 3 used to be, the one for reporting faults.`
         : `There's a light on, by the hatch where Tube 3 used to be. It's the panel for reporting faults. It has a reply for E. KANE, it says, and it'll wait.`}
 

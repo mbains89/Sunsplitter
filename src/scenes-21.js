@@ -150,6 +150,6 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
       }
     ];
   },
-  image: "images/tomas_break.jpg"
+  image: "images/act3_lethal_tomas_cost.jpg"
 },
 });

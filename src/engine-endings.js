@@ -34,6 +34,7 @@ const ENDING_MEMORIES = [
   [/^Lena came back while her clock/, "Lena came back to you for a second night, with her clock still running. She could have spent it on anything."],
   [/^Sela chose a second series/, "Sela came back for a second night, and made you a vow about it. You've never repeated it to anybody."],
   [/^Sela said refusal is half/, "Sela told you once that refusing is half of what the yellow is for. You're still working on the other half."],
+  [/^Sela decided to read to the vault/, "Sela asked you once if a person could simply decide a thing. She's still reading to the vault, one name a day. She's nowhere near done."],
   [/^Sela called the Earth sunrise panels/, "Sela told you that nobody has ever told the sunrise panels the truth. You can't walk past one now without feeling sorry for it."],
   [/^Amara put a living leaf/, "Amara put a living leaf in your hand once. It's gone brown, and you've still got it."],
   [/^Elias named the cost of your seat/, "Elias told you once what your seat on this ship had cost. Some days you think about it when you sit down."],
@@ -130,7 +131,7 @@ function resolveEnding() {
 
   const title = endingAhead();
   const [art, body] = {
-    "The Yellow Circle": () => ["images/sela.jpg", buildYellowCircleText(vaultSac)],
+    "The Yellow Circle": () => ["images/ending_yellow_circle.jpg", buildYellowCircleText(vaultSac)],
     "Landfall": () => ["images/ending_landfall_ice.jpg", buildLandfallText(shape, planet, final)],
     "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
     "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
@@ -154,7 +155,7 @@ function resolveEnding() {
   if (endingLastWords(title)) text += `\n\n${endingLastWords(title)}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle has one thing after that.
   text += `\n\n${endingClosing(title)}`;
-  if (title === "The Yellow Circle") text += `\n\nSomebody has painted one on your door. It's at about the height where you'd put your hand.`;
+  if (title === "The Yellow Circle") text += `\n\nSomebody has painted one on your door. It's at about the height where you'd put your hand.${yellowCircleCold() ? ` It isn't one of Sela's. She thought that you ought to know that.` : ``}`;
 
   document.getElementById("ending-title").textContent = title;
   document.getElementById("ending-text").textContent = text;
@@ -337,12 +338,18 @@ function canYellowCircle() {
   );
 }
 
+// SUN-SELA-ARC-01: this ending is the crew's, and a Commander who was never any use to Sela can still be aboard for it. It says so.
+function yellowCircleCold() {
+  return state.promises.sela === "broken" || (!state.romance.sela && state.promises.sela !== "kept" && (state.trust.sela || 0) < 10);
+}
+
 function buildYellowCircleText(vaultSac) {
-  let text = `There's no sun out of the window, and there won't be one for a very long time. Nobody has asked you about it this week.\n\nThere are circles on the walls. Sela doesn't do all of them anymore, or even most of them. She goes round in the evenings with the lamp, to see who has been busy.`;
-  if (isAlive("sela") && state.promises.sela === "broken") text += ` There isn't one by your door. She has never said why, and you have never asked her.`; // SUN-REVIEW-STORY-01
+  let text = `There's no sun out of the window, and there won't be one for a very long time. Nobody has asked you about it this week.\n\nThere are four hundred and thirty-one yellow circles on this ship. Twenty-three of them matter, and nobody aboard could tell you which. Sela couldn't. She has tried. She goes round in the evenings with the lamp, to see who has been busy.${spineCircles() ? ` That's without the row along the spine. Nobody would mix those up.` : ``}`;
+  if (isAlive("sela") && state.promises.sela === "broken") text += ` She says good evening to everybody she meets, by name. She calls you Commander.`; // SUN-REVIEW-STORY-01
+  else if (yellowCircleCold()) text += ` She has never asked you to hold it for her. You've never offered.`; // SUN-SELA-ARC-01
   // Only cite acts that can actually have occurred this run
   if (isAlive("jiro") && (hasMark("jiro", "bonded") || hasMark("sela", "spoken"))) {
-    text += ` Jiro has put them on the chart. He says that they're the only marks aboard that he has never had to correct.`;
+    text += ` Jiro won't put them on the chart. He says that it's the first time anybody has asked him to lose something.`;
   }
   if (isAlive("tomas") && !hasMark("tomas", "broke") && (hasMark("tomas", "held") || hasMark("tomas", "bonded"))) {
     text += ` There's one on the lid of the big pot, wide and low. Tomas says that it was there when he found it.`;
@@ -356,11 +363,11 @@ function buildYellowCircleText(vaultSac) {
   if (vaultSac === "living") text += `When there was power for only one of them, you gave it to the people. Nobody has ever told you that it was right. Most of them have thanked you for it, one at a time, when there was nobody else in the room.\n\n`;
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   if (state.flags.final === "hold") {
-    text += `The course is still on the board, and there may be a planet at the end of it. People have started to ask how many circles it would want.\n\n`;
+    text += `The course is still on the board, and there may be a planet at the end of it. People have started to ask how many circles you'd need to lose a planet.\n\n`;
   } else if (state.flags.final === "comfort") {
     text += `You spent what was left on being warm. The paint dries quicker.\n\n`;
   } else {
-    text += `There's nowhere that you have to be. There's tomorrow, and there's a wall by the laundry that hasn't got one yet.\n\n`;
+    text += `There's nowhere that you have to be. There's tomorrow, and there's a wall behind the pump room that hasn't got one yet.\n\n`;
   }
   // SUN-ROMANCE-ARC-05 (L-050): this ending skips the footer, so the arc's end state is cited here.
   const memory = endingMemoryLine();
@@ -373,19 +380,23 @@ function buildYellowCircleText(vaultSac) {
 function yellowCircleRouteLines() {
   const f = state.flags;
   if (!f.circle_log) return "";
-  let text = f.circle_rule === "walls" ? `The valves can be read. Everything else is yellow.`
+  let text = f.circle_rule === "worse" ? `Sela can do a bad one now, whenever she likes. She can do it with her eyes open.`
+    : f.circle_rule === "better" ? `Everybody has got better at it. There are three people aboard whose work you'd take for Sela's, and none of them will let you forget it.`
+    : f.circle_rule === "thumb" ? `Twenty-three of them have a thumbprint in the edge. So have most of the others. It caught on.`
+    : f.circle_rule === "walls" ? `The valves can be read. Everything else is yellow.`
     : f.circle_rule === "label" ? `There is a valve on this ship with two labels, and one of them is a sun.`
     : `Nobody ever learned who painted the valve. Whoever it was keeps the label clean.`;
-  text += f.circle_hand === "paint" ? ` Somewhere there is a scrap of plate with a corner in its circle. No one has admitted to keeping it.`
+  text += f.circle_hand === "paint" ? ` There's one with a corner in it. If there were ever any visitors, that's the one they'd be shown.`
     : f.circle_hand === "lamp" ? ` When the lamp goes round now, people take it by turns, and change arms.`
     : ` The names are said by whoever is nearest. They are still said slowly.`;
   text += f.circle_table === "feast" ? ` The peaches are gone. People date things from them.\n\n`
+    : f.circle_table === "knife" ? ` The bread knife is only a knife. It has a little yellow on it, by the handle, that has never come off.\n\n`
     : f.circle_table === "said" ? ` The vault count is spoken at the table every night, before the salt.\n\n`
     : ` The argument about paste has rules now, and a champion.\n\n`;
-  text += f.circle_log === "nothing" ? `The log says there was nothing to report. It is the longest entry you ever thought about.\n\n`
-    : f.circle_log === "count" ? `The log has one number in it for that cycle, and no unit. Everyone who reads it knows.\n\n`
-    : f.circle_log === "names" ? `The log has a list of names in it for that cycle. For the first time since the breach, it is a list of the living.\n\n`
-    : `There is one blank line in the log. Nobody has ever asked you to fill it in.\n\n`;
+  text += f.circle_log === "nothing" ? `The log says there was nothing to report. The only list there was went into the galley heater, and it boiled one cup of water.\n\n`
+    : f.circle_log === "count" ? `The log has one number in it for that cycle, and it doesn't say what of. Sela has the card. She keeps it in her other coat, and she has never looked at it since.\n\n`
+    : f.circle_log === "names" ? `The log has a list of names in it for that cycle. For the first time since the breach, it's a list of the living. The other list is in the vault, in a drawer, where it's cold.\n\n`
+    : `There's one blank line in the log. The lamp was lit that night with the only list there was. Nobody noticed, except that it smelled of paint.\n\n`;
   return text;
 }
 
@@ -483,7 +494,7 @@ function childComing() {
     (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
 }
 function childEndingLine(title) {
-  return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? ENDING_CHILD_LINE : "";
+  return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? childLine() : "";
 }
 
 // SUN-ENDING-SHAPE-01: what each ending comes to. It used to stand before the dead and the smaller things, which then
@@ -525,8 +536,10 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
     : `${inWords(first(livingVoices))} have started singing after supper. You were asked to join, and then you were asked not to.\n\n`;
   else if (livingVoices.length === 1) text += `${first(livingVoices)[0]} has a place by the heater now, and nobody else sits in it.\n\n`;
   else if (livingVoices.length) text += `${inWords(first(livingVoices))} have an argument going, about soup. ${state.supplies <= 6 ? "There hasn't been any soup since Tuesday." : "It's in its third week."} You could settle it, and you've been asked not to.\n\n`;
+  // PHRASE: SUN-TIER-FOUR-01 (L-089), the one place where Tomas says it. The people are on the back of his loading sheet (crew-word.js).
+  if (isAlive("tomas")) text += `Tomas has pinned up his loading sheet from the launch, by the galley door, with the back of it showing. The front was all embryos and seeds and records. "People were tier four." He says it to anybody who asks. Then he goes back to counting out plates.\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
-  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
   if (hullWorn()) text += `The hull is at ${state.integrity}%. There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
@@ -639,7 +652,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   const night = lastNightLine("The Long Dark");
   if (night) text += `${night}\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
-  if (childComing()) text += `${ENDING_CHILD_LINE}\n\n`;
+  if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
   if (shape === "future") text += `${endingLeanLine(shape)} People still wear their coats to supper. Some of them still go down afterward and say good night to it.\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} They know what it cost. They know it to the decimal place.\n\n`;
   text += buildShipAfterText();
@@ -720,6 +733,9 @@ function endingFeatureLines(title) {
     replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     farewellEndingLine(), // SUN-FAREWELL-01
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
+    hisEndingLine(), // SUN-HIS-OWN-STORY-01 (L-095)
+    herEndingLine(), // SUN-HER-OWN-STORY-01 (L-097)
+    bandEndingLine(title), blueEndingLine(), // SUN-IN-ON-IT-01 (L-099)
     handsEndingLine(), // SUN-OVERRULED-01 (L-085)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
     leftSignLine(), // SUN-BRANCHES-LATER-01 (L-066)
@@ -767,6 +783,8 @@ function aboardFeatureLines(title) {
     newsEndingLine(), // SUN-GOOD-NEWS-01 (L-067)
     tenEndingLine(), // SUN-TEN-MINUTES-01 (L-067)
     greenEndingLine(), // SUN-SECOND-READING-01 (L-067)
+    nightsEndingLine(), // SUN-TIME-PASSES-01
+    listEndingLine(), // SUN-SELA-ARC-01
     smallAnswersEndingLine() // SUN-SMALL-ANSWERS-01
   ].filter(Boolean);
 }
@@ -815,10 +833,10 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
       restricted: `The vault still reports at night, on a channel with two keys. One of them is yours.`
     }[f.vault_voice],
     {
-      doctrine: `The yellow marks are how people give directions now.`,
+      doctrine: `There are four hundred yellow circles aboard, and nobody could tell you which of them matter. Nobody has touched number nine again. They'd have to find it.`,
       scrubbed: `If you know where to look, you can still see where the yellow was.`,
-      silent: isAlive("sela") ? `There is one more yellow circle than there was last week. Nobody has mentioned it to you.`
-        : `The yellow marks are still up. Sela's pigment is where she left it, and nobody has opened it.`
+      silent: isAlive("sela") ? `You left the circles as they were, where anybody could count them. There's usually somebody sitting by number nine. Mostly they've got a cup of something.`
+        : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. Sela's pigment is on the deck there, and nobody has opened it.`
     }[f.sun_doctrine],
     state.flags.vault_sacrifice !== "living" && sideSaidLine(),
     crisisAfterLine()
@@ -891,7 +909,8 @@ const BEFORE_LAST_ORDER = {
   vess: `Vess gets to you before you give the order. "When you've decided, tell me before you log it," she says. A half beat. "I've had enough last orders arrive as text."`
 };
 function beforeLastOrderLine() {
-  const near = closestLiving();
+  const near = closestLiving(), home = homeLastOrderLine(near); // SUN-UNDER-PRESSURE-01
+  if (home) return `${home}\n\n`;
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
 

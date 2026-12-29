@@ -22,7 +22,7 @@ const PLATES = {
   circle_brush: "images/sun_drawing_adult.jpg",
   circle_table: "images/hydroponics.jpg",
   circle_evening: "images/corridor_variant_2.jpg",
-  circle_evening_hour: "images/art_r2_empty_berths.jpg",
+  circle_evening_hour: ["images/art_r2_empty_berths.jpg", "images/rear_vess.jpg", "images/pursuit_mira.jpg", "images/amara_tomas_2.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   circle_log: "images/observation_bridge_alt_3.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
@@ -130,7 +130,7 @@ const paths = run((route, plates) => {
     screens++;
     const html = L.text(), choices = L.choices();
     if (/undefined|null|\[object/.test(html)) errors.push(`${label}/${here}: broken text`);
-    if (resolveSceneImage(here, scenes[here]) !== plates[here]) errors.push(`${here}: plate changed`);
+    if (![].concat(plates[here]).includes(resolveSceneImage(here, scenes[here]))) errors.push(`${here}: plate changed`);
     absent(html, `${label}/${here}`, gone);
     if (!canYellowCircle()) errors.push(`${label}/${here}: no longer ahead`);
     const open = choices.filter(L.open);
@@ -174,7 +174,7 @@ const paths = run((route, plates) => {
 }, ROUTE, PLATES);
 assert.deepEqual(paths.errors, [], paths.errors.join("\n"));
 assert.deepEqual(paths.seen, {
-  circle_rule: ["label", "none", "walls"], circle_hand: ["lamp", "names", "paint"], circle_table: ["feast", "paste", "said"],
+  circle_rule: ["better", "thumb", "worse"], circle_hand: ["lamp", "names", "paint"], circle_table: ["feast", "knife", "said"], // SUN-SELA-ARC-01
   circle_evening: ["all", "amara", "lena", "mira", "sela", "sleep", "vess", "yellow"], circle_log: ["blank", "count", "names", "nothing"]
 });
 
@@ -232,5 +232,5 @@ for (const [stop, ok] of saves.out) assert.equal(ok, true, `Continue at ${stop}:
 assert.equal(saves.title, "The Yellow Circle");
 assert.ok(saves.old, "an ending with no route behind it lost its old text");
 
-for (const plate of Object.values(PLATES)) assert.ok(existsSync(resolve(ROOT, plate)), `${plate} is missing`);
+for (const plate of Object.values(PLATES).flat()) assert.ok(existsSync(resolve(ROOT, plate)), `${plate} is missing`);
 console.log(`PASS yellow circle route: ${paths.count} endings over ${paths.screens} screens, ${others.length} other runs untouched, partners, Continue at ${ROUTE.length} stops`);

@@ -44,7 +44,9 @@
 //   sunsplitter_line_spacing_v1    line spacing (engine.js)
 //   sunsplitter_reading_font_v1    reading font (engine.js)
 //   sunsplitter_sound_v1           sound: on, low or off (audio.js, L-063)
+//   sunsplitter_voices_v1          voices: on or off (voices.js, L-090)
 //   sunsplitter_tutorial_seen_v1   first-run tutorial seen (engine-opening.js)
+//   sunsplitter_opening_seen_v1    the long opening seen or skipped (engine-opening.js)
 //   sunsplitter_validate           developer scene validation switch (validate.js)
 //
 // Private hours and endings to read again (L-054; SUN-READ-AGAIN-01). One key per browser, outside the
@@ -410,7 +412,7 @@ function validImportedSnapshot(data) {
     "mira_fault_known", "mira_favor", "mira_memory_public", "mira_rear_done", "mira_shower_done", "outside_cycle", "pair_favor",
     "pair_grudge", "pair_shield", "position_certain", "prom_amara", "prom_amara_alluded", "prom_deck4_buried",
     "prom_deck4_edited", "prom_elias", "prom_elias_alluded", "prom_lena", "prom_lena_alluded", "prom_line_held",
-    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "prom_tomas", "prom_tomas_alluded",
+    "prom_mira", "prom_mira_alluded", "prom_sela", "prom_sela_alluded", "lives_more", "blue_late", "prom_tomas", "prom_tomas_alluded",
     "quiet_tomas_done", "reaction_mass_spent", "sela_rear_done", "ship_interrupt_fired", "ship_sent", "tether_jiro", "tether_hand_elias",
     "tether_hand_mira", "tether_hand_sela", "tether_rushed", "tomas_scapegoated", "trays_dead", "evening_seen", "evening_off", "vault_face",
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
@@ -467,10 +469,14 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
-    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
+    months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
+    night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
+    winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
-    circle_rule: ["walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "paste"],
+    circle_rule: ["worse", "better", "thumb", "walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "knife", "paste"],
+    list_held: ["morning", "asked", "string"], list_told: ["all", "hers", "kept"], list_chart: ["read"], list_boat: ["hers", "no", "lied", "stripped", "passed"], frame: ["mine", "ship", "someone"], // SUN-SELA-ARC-01
     circle_evening: ["yellow", "sleep", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
     form: ["read", "aloud"], side: ["room", "vault"], last_order: Object.values(LAST_ORDERS).flat(), last_night: ["lit", "galley", "unlit", "bed", "sit", "hour", "heater", "radio", "songs", "near", "middle", "both", "ask", "work", "go", "again", "ruled", "ink"], // SUN-ENDINGS-EARNED-01
     // SUN-CARD-NIGHT-01 (L-064)
@@ -531,7 +537,15 @@ function validImportedSnapshot(data) {
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
+    waited: ["no", ...CLOSE_PARTNERS.flatMap(who => ["lena", "tomas", "elias", "mira"].filter(dead => dead !== who).map(dead => `${who}_${dead}`))], // SUN-UNDER-PRESSURE-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
+    coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
+    tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
+    tap: ["wrench", "manual", "door", "bed"], tap_by: ["elias-tomas", "elias-jiro", "tomas-jiro", "elias-tomas-jiro"], tap_over: ["pocket", "told", "game"], tap_end: ["mira", "graph", "on", "kept", "elias", "tomas", "jiro"], // SUN-IN-ON-IT-01
+    rob: ["glue", "feet", "laces"], rob_say: ["won", "slow", "sit"], rob_end: ["guard", "bed", "boot", "pair", "stolen"], // SUN-IN-ON-IT-01
+    lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
+    blue: ["blue", "new", "like"], blue_end: ["manners", "move", "birthday"], // SUN-IN-ON-IT-01
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful"], date_mira: ["left_in", "capella", "home"], date_amara: ["two_up", "higher", "caught"], date_sela: ["faceless", "turned", "minute"],
     date_vess: ["dubbed", "weather", "four_minutes"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
@@ -570,9 +584,9 @@ function validImportedSnapshot(data) {
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
     if (key === "close_told") return typeof value === "string" && /^[a-z0-9-]*\/[a-z0-9-]+$/.test(value); // SUN-ROMANCES-01
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
-    if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess)-\d{1,3}$/.test(value);
+    if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "band_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";

@@ -20,13 +20,19 @@
 // DEAD SPEECH/APPEARANCE: LIVES_BEATS names the cast of each moment and every scene redirects without it; anyone
 //   else is read from isAlive.
 // CANON: Elias's guard over Mira stays what it was: one-sided, and not a romance. Dawnbreak's dead are never counted.
-// IMAGE: REUSE offshift_lena.jpg, quiet_elias.jpg, elias.jpg, mira.jpg, tomas.jpg, lena.jpg, sela_ritual.jpg.
+// IMAGE: mira_arms_folded.jpg; REUSE offshift_lena.jpg, quiet_elias.jpg, elias.jpg, tomas.jpg, lena.jpg, sela_ritual.jpg.
 //   Wanted: Elias asleep on the second cot with his boots beside it; tape across the engineering deck; Sela and
 //   Vess painting circles along the spine.
 // ═════════════════════════════════════════════════════════════════
 
 // A crew member's own moment: who it needs, and when it is due in front of scene `id`.
 const LIVES_BEATS = {
+  // SUN-TIME-PASSES-01, src/scenes-135.js: ahead of everything else.
+  night_after: { cast: [], due: id => nightDue(id) },
+  long_middle: { cast: [], due: id => monthsDue(id) },
+  // SUN-SELA-ARC-01, src/scenes-137.js
+  list_lines: { cast: [], due: id => id === "act3_vault_face" && !state.flags.list_told },
+  list_chart: { cast: [], due: id => listKnown() && !state.flags.list_chart && (id === "act3_crisis_declare" || id === "act3_spine_next" && state.crisisPath == null && act3SpineSpent() >= 2) },
   lamp_on: { cast: ["lena", "elias"], due: () => state.scene === "debt_notice" && !state.flags.lamp },
   packs_gone: { cast: ["lena", "elias"], back: "act3_vault_face", due: id => id === "act3_lethal_lena_clock" && state.flags.lamp === "apart" &&
     !state.flags.packs && !!(state.dying && state.dying.lena) && state.supplies >= 8 &&
@@ -49,9 +55,11 @@ function livesCast(beat) { return LIVES_BEATS[beat].cast.every(isAlive); }
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
+  if (id === "final_choice" && state.scene === "reckon_summary") return id; // SUN-WHOLE-RUN-01: everybody is on the bridge, and you have only turned round to read the form
   const beat = Object.keys(LIVES_BEATS).find(key => livesCast(key) && LIVES_BEATS[key].due(id));
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
+  if (id === "final_choice" && state.scene !== "lives_back") state.flags.lives_more = true; // SUN-WHOLE-RUN-01: the last place there is, so one more may come before it
   return beat;
 }
 
@@ -198,10 +206,10 @@ function livesRefusalEnding() {
   return "";
 }
 function livesNamesEnding() {
-  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one
+  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one. SUN-WHOLE-RUN-01: it is about Sela's twenty-three, and these are left alone.
   if (state.flags.sun_doctrine === "scrubbed" && ["helped", "ours"].includes(state.flags.names_up)) return isAlive("vess")
-    ? `The circles along the spine came down with the rest. Vess still walks it at the same hour, and says the names to the paint.`
-    : `The circles along the spine came down with the rest. In the right light you can still see them.`;
+    ? `The gray paint stopped where the spine starts. Dawnbreak's circles are still up. Vess walks along them at the same hour every night, and says the names.`
+    : `The gray paint stopped where the spine starts. Dawnbreak's circles are still up, all in a row.`;
   return {
     helped: `The circles are still up along the spine. The last one isn't very round.`,
     ours: `The circles are still up along the spine, theirs and yours. There is a space at the end of the row. Nobody has said what it is for.`,
@@ -220,7 +228,8 @@ function livesClosingLine(who) {
 }
 
 // What Remains: one sentence, on the one person it belongs to. Text only.
-function livesRemainsLine(who) {
+function livesRemainsLine(who) { return livesRemainsFirst(who) + (who === "sela" ? listRemainsLine() : "") + monthsRemainsLine(who); } // SUN-SELA-ARC-01, src/scenes-137.js; SUN-TIME-PASSES-01, src/scenes-135.js
+function livesRemainsFirst(who) {
   const f = state.flags;
   if (who === "lena" && livesLove()) return ` She and Elias kept a lamp on. She never found the form for it.`;
   if (who === "elias" && f.packs) return ` He took eight sealed packs for her without an order, and signed for every one.`;
@@ -229,7 +238,7 @@ function livesRemainsLine(who) {
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
-  return livesStoryRemains(who); // SUN-CREW-LIVES-02
+  return hisRemains(who) || herRemains(who) || bandRemains(who) || blueRemains(who) || livesStoryRemains(who) || ordinaryRemains(who); // SUN-HIS-OWN-STORY-01, SUN-CREW-LIVES-02, SUN-UNUSED-ART-SCENES-01
 }
 
 registerScenes({
@@ -242,6 +251,12 @@ registerScenes({
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
+      if (state.flags.lives_more) { // SUN-SELA-ARC-01, src/scenes-137.js: look again for whoever else's moment it stood in front of
+        delete state.flags.lives_more;
+        const more = livesHandoff(next);
+        if (more !== next) return more;
+      }
+      if (LIVES_BEATS.packs_gone.due(next) && livesCast("packs_gone")) return livesHandoff(next); // SUN-TIME-PASSES-01: long_middle stood in front of the alarm that he takes the place of
       // SUN-PACKS-ROUTE-01: a moment with its own way back has only named the written route. The course map has still to
       // see it, or the stop after this rescue, and any rescue still to come, are lost.
       const on = Object.values(LIVES_BEATS).some(beat => beat.back === next) ? courseHandoff(eventHandoff(next)) : next;
@@ -363,9 +378,9 @@ Nobody says anything.
   // PRE: the lower ring was vented; Mira and Elias living | WRITES: refusal and refusal_end by choice | DEATH: none
   // IMAGE: REUSE images/mira.jpg
   refuse_ring: {
-    image: "images/mira.jpg",
+    image: "images/mira_arms_folded.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
-    text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
+    text: () => toldThird() ? THIRD_LATE.refuse_ring() : `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
 
 "He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
 
@@ -373,7 +388,7 @@ Nobody says anything.
 
 "I was at the board when the ring vented," says Mira. "You gave the order. I've been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
 
-There is a yellow circle on the underside of her console. She has her hand flat over it.
+There is a yellow circle on the underside of her console. She's standing in front of it, with her arms folded.
 
 "I can't work with him," she says. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
 
@@ -468,7 +483,7 @@ She reads a name, and then she says one thing about them. "Couldn't whistle," sh
 
 "It is a great deal of yellow," says Sela. "I knew that before I began."
 
-Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."`;
+Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."${pressHandsLine()}`;
       t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
       if (state.romance.sela && state.romance.vess) t += `\n\n"We have also compared notes about you," says Sela.\n\n"It was very informative," says Vess.`;
       t += ["measured", "carried", "waited"].includes(f.dawn_door)

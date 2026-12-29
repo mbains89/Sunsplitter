@@ -103,7 +103,7 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
   },
 
   room_cinema: {
-    image: "images/time_pass.jpg",
+    get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (isAlive("sela")) mark("sela", "spoken"); }, // as in arc_living_2
     text: () => {
       let t = `It's got forty seats, in rows, under gray covers. It's got a carpet. There's a screen with a crack across one corner of it, and at the back there's a little window for the light to come out of.
@@ -177,7 +177,7 @@ M. DAS is about as high as your elbow.`;
 
   // The cascade records come up here, as they do in arc_future_3; the three answers write what its answers write.
   room_archive: {
-    image: "images/vault_interior_alt.jpg",
+    image: "images/ship_drawings.jpg", // SUN-GROK-REDOS-03: the two sets, and the gray box
     text: () => {
       let t = `It's a library, and every book in it is about the ship. There are drawings of her as she was sold. In the cabinet behind those, there are drawings of her as she was built. They're not the same ship.`;
       if (isAlive("mira")) t += `

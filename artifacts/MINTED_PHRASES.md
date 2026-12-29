@@ -26,12 +26,13 @@
 | I'll not tell you it wasn't your doing. I'll tell you I'm still here. Mind the difference. | Amara | offshift_amara | 0.28 | Card realization. |
 | I am the hand-off. | Sela | filters_stencil | 0.29 | Cascade Allusive; single-owner, single-use. |
 | Standing question. | Elias | aftermath_seal_order | 0.29 | Cascade Allusive; single-owner, single-use. |
+| People were tier four. | Tomas | The Living Ship ending | 0.36 | L-089, SUN-TIER-FOUR-01. Only with Tomas aboard and alive; single-owner, single-use. |
 
 ## RESERVED
 
 | Phrase | Speaker | Intended placement | Status |
 |--------|---------|--------------------|--------|
-| People were tier four. | Tomas | Late Living reckon/ending only | RESERVED — not present in renderable 0.29 prose. |
+| (none) | | | |
 
 ## Process
 - On mint: add to this ledger with intended scene.

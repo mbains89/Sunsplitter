@@ -81,7 +81,7 @@ function exerciseJiroVoice(fixtures, mode) {
           "recovered Jiro did not actually brief");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
-        display("sun_payoff"); click("Say nothing about it, either way.");
+        display("sun_payoff"); click("hide a thing from my own crew.");
         expect(state.scene === "final_choice" && html().includes("You walk the ship once, before the last order."),
           "doctrine order did not open the final orders with the memory preamble");
         expect(state.recovered.jiro && isAlive("jiro") && !relationshipDebtors().includes("jiro"),

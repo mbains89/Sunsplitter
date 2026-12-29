@@ -51,7 +51,8 @@ const NIGHT_CLUES = {
     not: { wreck: `Then who opened the door?`, ship: `The ship hasn't got hands. Somebody turned a key.`, crew: `Somebody aboard opened a door. That isn't the same thing.` } },
   // ── while the others are coming back ──
   bunks: { at: "debt_notice", get next() { return debtNoticeNext(); }, shows: "people",
-    see: `You come back by way of the berths. Halfway down the row you put your hand on a rail, and it's warm.`,
+    see: () => rescueSettled("tomas") ? `That rail is still warm, halfway along the berths.` // SUN-WHOLE-RUN-02: the second time the private hours end
+      : `You come back by way of the berths. Halfway down the row you put your hand on a rail, and it's warm.`,
     look: "Count the warm ones.",
     reply: [`There are twelve, all in a row, with the heaters on low. You ask the ship why. "An hour before arrival," it says, as if it were reading you a rule.`, `It has been an hour before arrival since the first night.`],
     board: `Twelve empty bunks have been kept warm since the first night. The ship does that for an hour before somebody arrives.`,

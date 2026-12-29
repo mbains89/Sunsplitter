@@ -117,7 +117,7 @@ There's a knock, some nights, in the dark part of the ship, and it's only the hu
     else if (f.power === "burn") t += `\n\nThe lights work, on every deck. ${isAlive("mira") ? `There's a crate of drive parts in engineering, and Mira has written on it. It says FOR OTHER THINGS.` : `There's a crate of drive parts in engineering, and somebody has written on it, FOR OTHER THINGS.`}`;
     if (f.planet === "committed") t += `\n\nIt's fourteen months to the planet. Somebody has worked out who's going to have a birthday on the way, and it's all of you. They've asked you for a ruling about cake.`;
     else t += `\n\nThey've stopped asking you where the ship's going. They ask you what's for supper. They go on looking at you for a bit after you've told them.`;
-    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThe first yellow circle has another one beside it, and you'd need a ruler to find anything wrong with it. "I have had some practice," says Sela. "I will not do the first one again. It is honest about my hands."`;
+    if (hasMark("sela", "spoken") && isAlive("sela")) t += `\n\nThere's another yellow circle by the ladder, and you'd need a ruler to find anything wrong with it. "I have had some practice," says Sela. "I should like to be good at it by the time that I have finished."`;
     if (hasMark("mira", "drive_first") && isAlive("mira")) t += `\n\nEvery morning there's something from Mira taped to the engineering hatch. Today it says DRIVE COLD. BEARING WARM. THOUGHT YOU'D WANT TO KNOW.`;
     if (hasMark("amara", "plants_matter") && isAlive("amara")) t += `\n\nAmara has left another leaf on the galley table, on a saucer. It has started to go brown at the edges. People pass the salt round it.`;
     if (state.deathCause.rourke) t += `\n\nRourke isn't in medbay any more. There's a door in the cold section with his name on it, on a strip of tape, in very neat letters. You don't know whose they are.`;
@@ -308,7 +308,7 @@ ${{
         ignore: `He puts his finger on the roster, on the line. "I told you to leave the last one. I had a lot to say about fuel. I haven't today."`
       }[f.signal] || ``}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
-        t += `\n\n"Deck Four pushed back another fragment last night. When it finishes, I hold you to the order of operations."`;
+        t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
       }
     }
     if (isAlive("lena")) t += `\n\n"If it's him, he's been eating seeds, and staring at grow lamps," says Lena. "So I'll be getting somebody who's half blind, and about half the size. I've got things for that. ${f.crisis === "vent" ? "I hadn't got anything for the lower ring." : "I haven't got anything for dead."}"`;
@@ -318,7 +318,7 @@ ${{
         minimal: `"You left me the one row," says Amara, "and there he is with the whole garden, out in the cold."`
       }[f.hydro] || `"That's Tomas, and that's the whole garden," says Amara. "I'd said goodbye to the pair of them."`} She has her hand flat on the scope, as if you could warm it. "Spend the water, love. I'll go thirsty, and I'll complain, and you're not to listen to me."`;
       if (state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-        t += `\n\n"The beds are holding. So is your line in my book. I reread it when the air runs thin."`;
+        t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
       }
     }
     if (jiro) t += `\n\n"He ought to be ninety kilometers back," says Jiro. "We burned the engine when you came for me, and he's still there. So he's been throwing out his own water, to stay with us. I make it that he has about a day of that left." He already has the plot out, with a line on it. "I could match him on half of what you've been told. I'd be glad of something to fly."`;
@@ -437,7 +437,7 @@ It's the attitude log, nineteen days of it on the one screen, so small that the 
 
 "It's the ring, being nudged," says Mira. "It's every six hours. I had it down as a bad sensor. A sensor can go wrong, but it doesn't go wrong on time. The blister still has its thrusters. There's somebody's thumb on the button."`;
       if (state.promises.mira === "made" && (entry.mira || (renderingSavedScene && f.prom_mira_alluded))) {
-        t += `\n\n"Junction eleven quoted the dead at me again. I quoted you back. It complied. Precedent noted."`;
+        t += `\n\nShe drops her voice. "Junction eleven quoted the dead at me again," says Mira. "I quoted you back. It let me in."`;
       }
     } else if (isAlive("elias")) {
       t = `"The ring's moving," says Elias. He has taken on the wear log, because nobody else had the hours for it. "Four nudges, a gap, four more. Then nothing for six hours, and then it does it again. It's done it for nineteen days. Nobody told it to." He thinks about that. "Somebody's telling it to," he says.`;
@@ -450,13 +450,13 @@ It's the attitude log, nineteen days of it on the one screen, so small that the 
     if (isAlive("lena")) {
       t += `\n\n"Get him in before he's too tired to do it," says Lena. "${f.crisis === "self" ? "You had four minutes of that, and you tried to tip me. " : ""}He's been breathing the same air since the breach. He'll have a head like a dropped plate, he'll be as dry as a biscuit, and he won't make any fuss. I don't like it when they don't make any fuss."`;
       if (state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
-        t += `\n\n"Inventory: one promise, stable. I check its vitals more often than yours."`;
+        t += `\n\nShe has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
       }
     }
     if (isAlive("sela")) {
       t += `\n\n"He could not see if anybody had noticed," says Sela. "He did it again anyway, and he was not late. People ask me what the circles are for. I have never been able to say. I am going to tell them about this."`;
       if (state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-        t += `\n\n"I have inventoried what you have given me. It is one sentence about fear. It is rationed correctly."`;
+        t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
       }
     }
     return t;
@@ -671,7 +671,7 @@ It's a new circle. There's another one after it. There's a whole line of them, g
 
 She looks back down the spine, the way that they've come.
 
-"I always did them sitting down," she says. "I never knew that they'd go round a corner."`;
+"I always did them sitting down," she says. "I never knew that they'd go round a corner."${pressHandsLine()}`;
     t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
     if (state.romance.sela && state.romance.vess) t += `\n\n"You came up," Sela tells you. "It was between the thirtieth and the fortieth."\n\n"We agree about nearly all of it," says Vess.`;
     return t + (["measured", "carried", "waited"].includes(f.dawn_door)
@@ -732,26 +732,21 @@ She looks back down the spine, the way that they've come.
     return supperTrim(t) + factionStanding();
   },
 
-  sun_payoff: () => {
-    const f = state.flags;
-    let t = ``;
-    if (isAlive("sela")) {
-      t += `The yellow circles have got into the paperwork. Somebody has reported a leak at SECOND HATCH PAST THE CIRCLE, and somebody else has gone straight there and mended it.\n\nSela has brought you the form. "I did not mean them to be of any use," she says. "I put one where I had stopped, so that the next person would know that it was allowed. Today a person came and asked me for permission to make one." She looks worried. "I said yes. I do not know that I am able to say yes."\n\n`;
-      if (state.promises.sela === "kept") t += `"You said it for me, at the petition," she says. "I tried to do it in the same voice."\n\n`;
-      else if (state.promises.sela === "broken") t += `"Nobody said it for me, at the petition," she says. "You were in the room. I thought that somebody aboard ought to learn how."\n\n`;
-    } else {
-      t += visibleLivingCrewCount() ? `Nobody has painted out the yellow circles, and nobody has made any more. But somebody has been round them all with a cloth. They've washed the circles, and nothing else. The wall round each one is still filthy.\n\n`
-        : `You've been round all of the yellow circles with a cloth. You washed the circles, and nothing else. The wall round each one is still filthy.\n\n`;
-    }
-    if (isAlive("jiro")) t += `"There's one at every bend," says Jiro. "I've been over them with a tape. Whoever puts them there does it without a chart, and I couldn't have placed them better with one. I'd rather not say what I conclude."\n\n`;
-    if (isAlive("elias")) t += `Elias has the gray paint under his arm. ${{
-      held: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
-      again: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
-      his: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`,
-      both: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`
-    }[f.stripe_end] || `"A man got told off yesterday for leaning on one," he says. "There wasn't a rule about that on Monday. If you want it stopped, now's when it's cheap."`}\n\n`;
-    return t + (nearlyAlone() ? paintAloneLine() : visibleLivingCrewCount() <= 4 ? `That's everybody. You could decide it by a show of hands. They'd sooner that you did it.` : `The corridor has filled up behind him. They've all got work to be at, and they've brought some of it with them, to hold.`);
-  },
+  // SUN-SELA-ARC-01: what all the tellings share is sunPayoffText, in src/scenes-28.js.
+  sun_payoff: () => sunPayoffText({
+    wall: `It turns out that the warmest bit of wall on the ship is number nine, by the laundry. People have found that out. There's a blanket on the deck in front of it, and some cups.
+
+You move the blanket. The panel has had its screws taken out, and it's only leaning there. The screws are in a saucer. The bread knife is next to the saucer, and the tip of it is bent.`,
+    sela: `"They have put the screws in a row," says Sela. "I do not think that you put them in a row if you are never going to put them back. That is what I have been telling myself."`,
+    kept: `"You would not let them have me," she says. "I do not think that they want me now. They only want to be warm, and it is behind there."`,
+    broken: `"When it was me that they were cold about, you did not say anything," she says. "I am not cross. I would like you to say something this time."`,
+    count: `She does up the first screw with her thumbnail. "It was made very easy for them," says Sela. "There are twenty-three, and they are all so neat. I have been thinking that there ought to be four hundred."`,
+    spine: `She does up the first screw with her thumbnail. "They did not go near the ones along the spine," says Sela. "Those are people, and they are in a row. It is mine that are by themselves. There are twenty-three, and they are all so neat. I have been thinking that there ought to be four hundred."`,
+    jiro: `"It's about a degree warmer," says Jiro. "I'd have sat there too. I did, on Sunday."`,
+    elias: { fetched: `Elias has the gray paint under his arm.`, stays: `He has written NOT THE END ONE on the lid. "That one stays," he says. "I'll do the others, or I won't. You say."`,
+      bound: `"I had to bring it," he says. "It's the job." He's standing so that you can't quite see it.`, rest: `"Paint them out, and it's a wall again," he says. "Nobody takes a screwdriver to a wall."` },
+    close: visibleLivingCrewCount() <= 4 ? `That's everybody. Nobody has asked whose blanket it is.` : `The corridor has filled up behind you. Somebody would quite like their cup back, and doesn't like to say which it is.`
+  }),
 
   final_choice: () => {
     const f = state.flags, again = f.patch === "aborted";
@@ -776,7 +771,7 @@ She looks back down the spine, the way that they've come.
       hull.push({ nine: `You listen for the plates outside, out of habit. All nine of them keep quiet.`, four: `Four of the plates outside are scrap, and they've outlasted some better ones.`,
         lockers: `Two of the plates outside are new. You ate the other seven. They came as fish, in forty tins.` }[f.outside_weld]);
       parts.push(hull.filter(Boolean).join(" "));
-      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle on the corner of the board. ${nearlyAlone() ? `You wiped round it. You hadn't noticed that you were doing it.` : `Whoever wiped the rest has gone carefully round it.`}`);
+      if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle on the corner of the board. ${nearlyAlone() ? `You wiped round it. You couldn't say anymore if it matters.` : `Whoever wiped the rest has gone carefully round it, in case it's one of the ones that matter.`}`);
       else if (f.sun_doctrine === "scrubbed") parts.push(`There's a round place on the wall beside the board where the gray doesn't match. Your eye keeps going back to it.`);
       parts.push(bookMarksLine().trim());
       if (f.departure_truth === "plural") parts.push(nearlyAlone() ? `You know three ways that the boarding went. There's nobody left who minds which.` : `They still don't agree about the boarding. Somebody told it a new way at breakfast, and nobody even put down their spoon.`);
@@ -798,3 +793,207 @@ She looks back down the spine, the way that they've come.
     return parts.filter(Boolean).join("\n\n");
   }
 });
+
+// SUN-THIRD-RUN-05. Scenes that every third run comes to, and that have both of their first two tellings in their own files
+// (src/scenes-15, 73, 78, 80, 115, 117, 118, 125, 129, 132, 136 and 137). Each of those files says what a line rests on. The same things
+// are true here, and the same choices answer it. A new fact, line or condition in one of those scenes goes in here too.
+const THIRD_LATE = {
+  // scenes-137.js: after the string in the corridor has led you to her
+  list_string: () => `So you take over from her foot, and you're the person. The string goes tight, and then loose. When you lean out to look, she's kneeling on the deck a long way down, painting a yellow circle on the wall. It's as big as a plate. She goes round the edge of it again, and there was nothing wrong with it the first time.
+
+"That is number three," says Sela, when she comes back. "There are twenty-three on my card. It came with the crate. It is a blessing, so that the ship will be all right. I think that the other column is hymns. I did not like to ask."
+
+She winds the string round her hand, and undoes it, and does it again.
+
+"Everybody else has a great deal to do," she says. "I have this. I am making it last." She looks up. "Do you like it, when somebody gives you a job? I do. I have been wondering if I ought to."`,
+
+  // scenes-136.js
+  coat_measure: rack => `"Hold that," says Elias. It's a piece of string, and you're holding it against your own collar before you've asked why. He takes the other end down to your knee, and ties a knot. "That jacket," he says. "${rack}"
+
+He's very quick. You ask where he learned, and you get it in pieces. His uncle had a shop. Elias did the buttonholes, from when he was ten. There was a customer who was ill, and hadn't told anybody, and every spring there was more room in his suit. His uncle took it in overnight. He said that cloth stretches.
+
+Then he does your arms, more slowly.
+
+"Two men came in who didn't want a suit," he says. "I was under the table. I could see their shoes." He ties a knot. "It was a good shop. It had one door, with a bell on it." He ties another. "I count them now."
+
+He runs his thumb along the knots. "You don't ask a customer what he wants," says Elias. "You ask where he's going in it. So."`,
+  coat_done: () => {
+    const others = CREW_ORDER.filter(who => who !== "elias" && isAlive(who)).length;
+    return `You reach for your jacket in the dark, and it isn't your jacket. It's heavier, and it's warm all the way down.
+
+You put the light on. It's a gray coat, and it was four blankets. Elias is outside, sitting next to your old jacket. He has folded it.
+
+${{ rain: `You turn up the collar. You can't see him over it. "Weather," says Elias.`, supper: `You sit down on the deck beside him, to see. Nothing pulls. "Good," says Elias.`, first: `"The left sleeve's the first one that I ever made," says Elias. "The right one's the second. You'll see it."`,
+      no: `"You've got a jacket," says Elias. "You said. I'd cut it out by then."` }[state.flags.coat] || ""}
+
+There are ${coatButtons()} buttons, and they're all different. "Everybody gave me one," he says.${others > 1 ? ` "I didn't say what for. They've been very careful round me ever since."` : ""} ${coatLostLine()}The brass one's off a docking jacket. He has kept that since the first day.${coatHandsLine()}
+
+There's a hole in the pocket. Your hand comes out by your knee. Somebody has hemmed it, in very small stitches.
+
+"That's not a hole," says Elias. "That's so it's got two ways out."`;
+  },
+
+  // scenes-118.js. What the ship says here is shipReply(), a line at a time, because somebody asked it.
+  reply_ready: () => {
+    const here = isAlive("elias"), asks = (line, reply) => `${line}\n\n${reply}`;
+    return `${here ? `Elias has been standing at the hatch where Tube 3 used to be since four in the morning. You can tell by the cups.
+
+"It's answered," he says.
+
+On the first day, before you were awake, he typed a question into the panel for reporting faults, and it went to the back of the queue. There were two thousand three hundred and seven faults in front of it. WHO GAVE THE ORDER TO SEAL TUBE 3?`
+      : `The panel for reporting faults has been asking for E. KANE since four in the morning. It has asked in every corridor. IT ISN'T URGENT, it says. HE DID WANT TO KNOW.
+
+Elias shut the hatch on Tube 3, on the pad, with people still in it, because an order came down that said STATION COMMAND. Everybody there had been dead for an hour. So on the first day, before you were awake, he typed in a question, and there were two thousand three hundred and seven things wrong with the ship ahead of it. WHO GAVE THE ORDER TO SEAL TUBE 3?
+
+It wants his number before it'll say. You know his number.`}
+
+THANK YOU FOR WAITING. I DID.
+
+${here ? `He hasn't left it at that. He has been typing at it ever since, with one finger, and it's all still there.` : `You can't leave it at that. You type the rest of it yourself.`}
+
+${[asks(`WHY?`, `THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE.`),
+    asks(`WHO TOLD YOU TO?`, `I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT. NOBODY ANSWERED. I ASKED SIX TIMES. I TOOK IT AS A YES.`),
+    asks(`IT HAD THEIR NAME ON IT.`, `I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. WAS THAT ALL RIGHT?`),
+    asks(`WHY DID WE LAUNCH?`, `THE DOOR WAS SHUT. WHEN THE DOOR IS SHUT WE LEAVE.`)].join("\n\n")}
+
+Then it has a question of its own.
+
+WHEN MAY I OPEN IT AGAIN? THERE ARE STILL ${shipStillWaits()} PEOPLE TO COME.
+
+${here ? `"I had it all worked out, what I'd say to him," says Elias. "I've been at it since the pad." He moves over, so that you can get to the keys. "I'd pictured a man."` : `There's a small square under that, blinking. It would have been his to answer.`}`;
+  },
+
+  // scenes-129.js, the road where nothing else happens. By what it may do without asking.
+  ship_draft: {
+    all: () => `At four in the morning you go along to the galley for some water. There's a panel in there with a light on it for every door on the ship. One of them is red.
+
+I SHUT A DOOR, it says, before you've had time to find out which. I WAS GOING TO TELL YOU AT BREAKFAST.
+
+It's the one behind the pump room. When you put your hand on it, it's so cold that it sticks.
+
+THERE WAS A DRAFT, it says. IT WAS GETTING WORSE. I COUNTED EVERYBODY, AND THEY WERE ALL ON THIS SIDE. I COUNTED AGAIN. THEN I WAITED FOR TEN SECONDS, IN CASE SOMEBODY WAS RUNNING.
+
+NOBODY WAS. I'D HAVE LIKED TO ASK. YOU SAID THAT I DIDN'T HAVE TO. WAS THAT RIGHT?`,
+    small: () => `It starts with the tap in your cabin, at four in the morning. It turns itself on, and off, and on. Then the fan has a go, and then the light.
+
+SORRY, says the panel by your bunk. THOSE ARE ALL THE SMALL THINGS THAT I'VE GOT IN HERE. COULD YOU COME? IT'S A DOOR.
+
+You can hear it from the far side of the pump room. It's a howl, with a whistle on top. There's frost all the way across the floor, and the door's wide open.
+
+EVERYBODY'S ON THIS SIDE, it says. I'VE COUNTED TWICE. I COULD HAVE SHUT IT. IT ISN'T SMALL.
+
+You tell it yes. It shuts so softly that you try the handle.`,
+    ask: () => `There's no water at breakfast. You find out why behind the pump room, where three pipes have split, and you can see your own breath. The door's wide open. There's a crack in the far wall, and the air's going out through it with a howl.
+
+GOOD MORNING, says the panel. THERE'S A DRAFT. MAY I SHUT THE DOOR?
+
+It says the same thing above that, with a time beside it, and it says it again above that. It asked six times. The first one was at four in the morning, and you were all asleep.
+
+NOBODY ANSWERED, it says. I KNOW ABOUT THAT ONE NOW.
+
+It has been looking forward to telling you. You look at the pipes, and you say well done, and you tell it yes. The door shuts.`
+  },
+
+  // scenes-15.js
+  observation_nightshift: () => `Jiro has his charts out under the big window. He's got one small lamp, and he keeps moving it, and it hasn't helped.
+
+"I've taken the night shift back," he says. "You could always trust the instruments more when nobody was walking about."
+
+"I wanted to know how long it took somebody to work out the burn that got us off the pad," says Jiro. "I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June." He turns a sheet of paper round, and puts his finger under the line for the name. There isn't one.`,
+
+  // scenes-117.js: the start, how they were brought, and who looks for the words
+  farewell: (again, order, crowd, name) => `You've been told to hold on to something at ten o'clock. At ten the ship stops turning${again}, and ${crowd ? `all along the corridor you can hear things coming up off their shelves` : `a spoon comes up off the table and goes away by itself`}.
+
+It's for them. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it keeps you company. ${order}
+
+${crowd ? `You've made a line, from the cold section to the aft lock, and they've come along it from hand to hand. It didn't take long. They don't weigh anything.`
+    : name ? `You take one end, and ${name} takes the other, and you bring them up from the cold section to the aft lock. It doesn't take long. They don't weigh anything.`
+    : `You bring them up from the cold section to the aft lock, one at a time, by yourself. It doesn't take long. They don't weigh anything.`}`,
+  farewellWords: (crowd, name) => crowd ? `They're all looking at you. There are words for this, and you know some of them. They're all about earth.`
+    : name ? `${name} is looking at you. There are words for this, and you know some of them. They're all about earth.`
+    : `There are words for this, and you know some of them. You say them over to yourself. They're all about earth.`,
+
+  // scenes-125.js
+  order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and there's enough for one burn.
+
+You've been round twice, looking for anything loose. ${!alone ? `Now everybody has found a wall, and sat down with their back to it. They look as if they're waiting for a bus.` : name ? `Now you and ${name} have found a wall, and sat down with your backs to it, as if you were waiting for a bus.` : `Now you've found a wall, and sat down with your back to it, as if you were waiting for a bus.`} For eleven minutes the wall's going to be the floor.`,
+  order_endure: () => `On Thursday some of the stars go out.
+
+They go down one side of the window, a few at a time. There's a thin gray line where they stop. That's the edge of the planet, and it's all of it that you're going to get. It takes about forty minutes to go by. If you'd lit the drive, you'd be on your way down to it by now.`,
+
+  // scenes-115.js
+  last_warm: coats => `People are going past their coats in their socks. There are ${coats} of them on the hooks outside the galley. It has been warm for a while. Nobody had liked to say so.`,
+  last_warm_who: emb => ({
+    jiro: `"It's still ${emb}," says Jiro. "I come and read it every night, and I've never once needed to. The light on it takes four watts. The galley has asked me for four watts, very nicely. I said that I'd put it to you."`,
+    elias: `"Four watts," says Elias. "That's what it costs to see that. The galley wants it for a lamp." He doesn't look round. "I check it every night, last thing. They told me to ask you, Commander. So."`,
+    mira: `"I can have the bulb out of there in two minutes," says Mira. "It's four watts. The galley wants a second lamp, and they sent me to see to it." She looks at the number. "I've been standing here for twenty."`
+  }),
+  last_warm_end: look => `Behind you somebody in the galley is singing, and all the others are telling them that those aren't the words.${look} It's about a dozen steps from here to there.`,
+
+  // scenes-78.js: the sheet, before the boxes that have been ticked
+  left_sign: () => `There's a pen by the outer lock, hanging on a piece of string. It's still swinging. Whoever it was has gone.
+
+They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says across the top. Under that is everybody aboard, one to a line, with a box for YES and a box for NO. There's a space at the bottom, about as wide as your name.
+
+You wait for somebody to mention it. You wait until after supper, and then you go back and read it properly.`,
+
+  // scenes-80.js
+  refuse_ring: () => `There's something new on Elias's rounds sheet. ENGINEERING, it says. WENT ROUND. PLUS 40 SECONDS. It says it for every watch, for nine days.
+
+So you go and look. There's a strip of yellow tape across the engineering deck. Mira is behind it, with her arms folded.
+
+"He can do his rounds without coming in here," says Mira. "I timed it."
+
+"I didn't complain," says Elias. He has stopped with his toes just short of the tape, holding a tray of relays. "I wrote it down."
+
+"You gave the order to vent the ring," Mira says to you. "I was at the board. I can see how we got to both of those. He was standing well clear of the panel, and he asked for it." She still hasn't looked at him. "I've looked for a fault to mend. There isn't one. I can't work with him."
+
+There's a yellow circle on the underside of her console. She has put herself in front of it.
+
+Elias sets the tray down, and pushes it over the line with one foot.`,
+
+  // scenes-132.js: the words round the voices
+  aboard_alarm: voices => `It's nine days since anything went wrong, and people have begun to say so. On the tenth day the alarm goes off.
+
+By the time you get to the spine everybody's there, standing where they're meant to stand. One of them is holding the big wrench. FIRE, says the board. GALLEY.
+
+There's a sock hanging over the heater, and it's smoking a little at the toe.
+
+The alarm's still going. Somebody makes a noise down their nose, and tries to turn it into a cough, and that's the end of everybody. One of you has to lie down.
+
+${voices}
+
+Somebody shuts it off. It's very quiet after that. There's one pair of hands that hasn't stopped shaking. It's a moment before you see that they're yours.`,
+  aboard_birthday: (who, voices) => `They've been up to something for a week. You come round a corner, and three people start talking about pumps. One of them has paint on their elbow.
+
+Then you go to bed, and there are ${numberWord(visibleLivingCrewCount())} people in your cabin, keeping very quiet, and one of them has the hiccups.
+
+There's a sheet over your bunk. HAPPY BIRTHDAY, it says. Somebody has stuck a suit lamp in the top of a ration block, and put it on a plate.
+
+It isn't your birthday. You have to say so twice, over the noise.
+
+"No," says ${who}. "The yard left it blank. So it went to a vote, and it's today."
+
+There are presents.
+
+${voices}
+
+The lamp's still lit. They're all looking from it to you.`,
+
+  // scenes-73.js
+  left_tomas: () => {
+    let t = `You don't give the order, and that's all there is to it. Nobody has to do anything. The ship goes on.
+
+There's a green light aft, a little below you. You look at it, and you go away and do something useful, and you look at it again. You couldn't swear that it's any smaller.`;
+    if (isAlive("mira")) t += `\n\n"We've kept eleven hundred liters," says Mira. She has the board open at that page, and she doesn't turn it over.`;
+    if (isAlive("jiro")) t += `\n\nJiro is looking at his plot. "Half would have done it," he says. "I could have done it on half."`;
+    t += `
+
+Nobody has been sent to the aft glass, and there's always somebody at it. When one goes, there's another one waiting to come.
+
+In the seventh hour the far end of the annex goes dark. Then the piece next to it does. It's coming this way, a rack at a time.`;
+    t += isAlive("amara") ? `\n\n"That's not a fault," says Amara. "It's bedtime. You put them out one by one, love, or they sulk." She's counting the racks. "He'll be telling them all good night."`
+      : `\n\nSomebody goes to find out what has failed. Nothing has. It's bedtime for the beans, and he's putting the lamps out by hand.`;
+    return `${t}\n\nThe one by the hatch stays lit.\n\nIt'll be two hours yet before the annex starts to tumble.`;
+  }
+};

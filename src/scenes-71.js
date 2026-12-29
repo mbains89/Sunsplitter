@@ -16,7 +16,7 @@
 // DEAD SPEECH/APPEARANCE: every scene redirects without Elias; everyone else is read from isAlive.
 // CANON: the file says what history_elias says and no more: two hydroponics specialists were struck so that a
 //   commander-shaped slot could clear. Their names are read aloud and never printed.
-// IMAGE: REUSE elias.jpg, reckon_public.jpg (backs only), corridor_variant_3.jpg (empty), quiet_elias.jpg.
+// IMAGE: REUSE elias.jpg, reckon_public.jpg (people-free), corridor_variant_3.jpg (empty), quiet_elias.jpg.
 //   Wanted: Elias at the end of the common table with one sheet of paper.
 // CHRONOLOGY: VC-11, before faction_split. Six days pass on the routes where Elias holds the keys.
 // ═════════════════════════════════════════════════════════════════
@@ -181,7 +181,7 @@ Everybody is looking at you. They haven't done that for a while.`;
   },
 
   // PRE: file_spent, contested | WRITES: file and file_end by choice | DEATH: none
-  // IMAGE: REUSE images/reckon_public.jpg (figures from behind, nobody identifiable)
+  // IMAGE: REUSE images/reckon_public.jpg (people-free since SUN-GROK-REDOS-03: the table, the chairs pushed back, one page)
   file_count: {
     image: "images/reckon_public.jpg",
     onEnter: () => { if (!isAlive("elias")) return "faction_split"; },

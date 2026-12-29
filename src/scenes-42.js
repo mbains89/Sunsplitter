@@ -114,10 +114,11 @@ registerScenes({
   // PRE: either accepting bond_elias choice; isAlive("elias") at render.
   // WRITES: none beyond normal scene/save navigation; no new marks or rewards.
   // DEATH: none. DEAD SPEECH/APPEARANCE: live text + portrait guards; neutral fallback.
-  // IMAGE: REUSE quiet_elias.jpg; absent fallback onboarding_background.jpg.
+  // IMAGE: elias_sews_jacket.jpg, or REUSE quiet_elias.jpg when he can't sew; absent fallback onboarding_background.jpg.
   // CHRONOLOGY: VOYAGE_CHRONOLOGY VC-02 / VC-09 @ fed798c; ends the same quiet interval.
   bond_elias_mending: {
-    get image() { return isAlive("elias") ? "images/quiet_elias.jpg" : "images/onboarding_background.jpg"; },
+    // SUN-UNUSED-ART-SCENES-01: he sews in the picture, so it isn't there on the night that he can't.
+    get image() { return !isAlive("elias") ? "images/onboarding_background.jpg" : !isAlive("mira") && miraDiedByCommanderCall() ? "images/quiet_elias.jpg" : "images/elias_sews_jacket.jpg"; },
     text: () => {
       if (!isAlive("elias")) return "The chair is empty. There is no conversation to finish. The ship's work remains.";
       if (toldAgain()) return TOLD_AGAIN.bond_elias_mending(); // SUN-SECOND-TELLING-05
@@ -125,7 +126,7 @@ registerScenes({
       if (!isAlive("mira") && miraDiedByCommanderCall()) {
         return `There's a work jacket folded up next to Elias. The cuff is torn, and there's a needle in it.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it there.`;
       }
-      return `You're getting up to go when Elias pulls somebody's work jacket across his knees. The cuff has come open along the old stitches.\n\n"Hold that edge, Commander."\n\nYou hold it. He puts the needle back through the same holes. His stitches are very small, and he hides the knot on the inside, where it won't catch on a hatch. Then he pulls at it with both thumbs, to see.\n\n"Do you do everybody's?" you ask him.\n\n"Only the torn ones."\n\nYou look for the list. There's always a list. There isn't one for this.\n\nHe folds the jacket with the good cuff on top. "Leave it on the chair," he says. "They'll know where to look."\n\nIt's the only job that anybody has given you lately that was finished when you'd finished it.`;
+      return `You're getting up to go when Elias spreads somebody's work jacket out on the table. The cuff has come open along the old stitches.\n\n"Hold that edge, Commander."\n\nYou hold it. He puts the needle back through the same holes. His stitches are very small, and he hides the knot on the inside, where it won't catch on a hatch. Then he pulls at it with both thumbs, to see.\n\n"Do you do everybody's?" you ask him.\n\n"Only the torn ones."\n\nYou look for the list. There's always a list. There isn't one for this.\n\nHe folds the jacket with the good cuff on top. "Leave it on the chair," he says. "They'll know where to look."\n\nIt's the only job that anybody has given you lately that was finished when you'd finished it.`;
     },
     get choices() {
       return [{ text: "Return to the ship's work.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];

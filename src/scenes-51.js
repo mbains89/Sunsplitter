@@ -19,13 +19,20 @@ registerScenes({
   filters_stencil: {
     image: "images/sela_ritual.jpg",
     onEnter: () => { if (!isAlive("sela")) return "faction_split"; },
-    text: `Sela is drawing a filter from the crate. The stencil on its side gives a congregation's name and a quantity meant for thousands. She sees you reading it and does not cover it.\n\n"I carried the congregation's crate through the tube, and the tube closed. I was meant to hand it off and walk back. The hand-off did not occur. I am the hand-off."`,
+    // SUN-SELA-ARC-01: after she has found out what the rest of the package was for. An older save hasn't, and hears only the hand-off.
+    text: () => `Sela is taking a filter out of the crate. There's a stencil on the side of it, with the name of a congregation, and a number. It's enough for thousands.
+
+${listKnown() ? `"They are good filters," says Sela. "I have looked at every one of them. I thought that there might be something the matter with them, and there is not. They sent the ship good air, and they sent me to mark where it should be cut. I do not think that it was the same people who did the packing."
+
+She holds one up to the lamp, and looks through it.
+
+` : ``}"I carried it through the tube, and the tube closed," says Sela. "I was meant to hand it to somebody, and walk back. The hand-off did not occur. I am the hand-off."`,
     // SUN-DIET-REPLY-FOLD-01 (L-057): her answer is the reply over the ritual; filters_stencil_luck/_silent retired.
     choices: [
       { text: "Luck, then.", next: "offshift_sela", alive: "sela",
-        reply: [{ who: "sela", text: `"They will say luck, or they will say selection. I decline both. Something was asked of me, and I have not yet been told what."` }] },
+        reply: [{ who: "sela", text: `"I do not think so," says Sela. "I think that somebody there was ashamed, and could not say it. So they packed very well."` }] },
       { text: "Say nothing.", next: "offshift_sela", alive: "sela",
-        reply: [{ who: "sela", text: `She seats the filter and says its count aloud — just the number — the way one says a name at a graveside, when the name is all that is left to say.` }] }
+        reply: [{ who: "sela", text: `Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.` }] }
     ]
   },
 
@@ -40,13 +47,13 @@ registerScenes({
     },
     get text() {
       let t = lateHour("sela") ? `${lateHourOpener("sela")}, the yellow lamp is still held at amber. She has not let it reach yellow.\n\n` : ``;
-      t += `The lamp is already warming when you arrive, amber climbing toward yellow, and the filter behind it hums at the pitch of a held breath. The light crosses her hands first. For one hour this small yellow circle is the only sunrise anyone on this ship will get, and she is spending it on an audience of one.\n\n`;
+      t += `The lamp is already on when you get there. It's at amber, and it's on its way up to yellow, and the light gets to her hands first. She does this for the whole ship, once a day, and people stand about for it with their cups. Tonight she has put out one cushion.\n\n`;
       // Names of the dead
       const deadList = (state.dead || []).map(k => (crew[k] && crew[k].name) || k);
       if (deadList.length) {
-        t += `She says the names of the dead at yellow, each one complete, unhurried: ${deadList.join(", ")}. Then she is quiet for exactly as long as the names took, which you understand, watching her, is the point.\n\n`;
+        t += `At yellow she says the names of the dead, and she says all of each one: ${deadList.join(", ")}. Then she's quiet for as long as it took to say them. She doesn't look at a clock.\n\n`;
       } else {
-        t += `She is quiet for a long count. No names yet. The lamp still climbs.\n\n`;
+        t += `At yellow there aren't any names to say. She waits all the same, for about as long as one would have taken.\n\n`;
       }
       t += `"I have performed this for the ship since I boarded," she says. "Tonight I perform it for one person. That has never happened before. You are the person. I wanted the sentence said in the light, so that neither of us can misfile it later."`;
       if (romanceOpen("sela")) {
@@ -61,7 +68,7 @@ registerScenes({
         return [
           // SUN-PRIVATE-HOURS-01: her one question and her answer close the scene in the reply,
           // before afterHour() opens any late hour.
-          { text: "Stay past the yellow.", next: afterHour("sela"), reply: [
+          { text: "Stay past the yellow.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
             { who: "sela", text: `"This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?"` },
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
             { who: "sela", text: `"That is an answer. I will not ask again."` }

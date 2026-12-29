@@ -188,7 +188,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Rourke's missing account remains load-bearing absence. Do not author it after death. **L-070 (2026-12-25):** things he left behind may show what he did on the first night, never what he was trying to say.
 - The Commander's boarding remains unspecified in a run with no past picked. A picked past says how that Commander came aboard, in that run only (L-071, §14A).
 - Ensemble reflex ownership remains: Lena—who is hurt; Elias—the threat; Mira—what is broken; Jiro—where are we; Vess—what is out there; Tomas—who pays; Amara—who is owed; Sela—what it means.
-- Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent; Tomas's “People were tier four.” remains reserved for a late Living-aligned reckoning or ending unless a later lock says otherwise.
+- Minted phrase ownership is durable: Sela's “I am the hand-off.” and Elias's “Standing question.” are spent, and so is Tomas's “People were tier four.”, in The Living Ship ending only (L-089).
 
 ---
 
@@ -672,7 +672,7 @@ Rules that bind every wave:
 
 **Workstreams**
 
-1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names.
+1. Six to eight ambient beds by location and two or three music cues, licensed or generated, with a mute that persists. Built 2026-12-23 as eight beds and three cues made in the browser, with no audio files (L-063; `docs/AUDIO.md`). Extended 2026-12-25 for the places and hours added since: seventeen beds, eight cues, and short sounds for things the text names. Spoken lines for the crew and the ship were asked for by Manraj on 2026-12-27 (L-090): the player and its setting are built, and stay hidden until Manraj has approved the script and the lines are recorded.
 2. A looping title plate from the Imagine clip prompts on Manraj's Mac, once he gives the art go.
 3. The SFW toggle decision (L-040) was taken early: on 2026-11-23 Manraj opened it as a pictures-only nudity filter, a reader setting that is off by default (§2). It no longer waits for the gate-2 playtest evidence.
 
@@ -878,6 +878,16 @@ Manraj chose this from four ideas for the next big thing: once a run, you play o
 - **In the place of one late crew story,** so runs stay as long as they were. Nobody can die in it, and no meter is added.
 - The Commander stays faceless, and is only ever "they". Nothing in the hour says who the Commander was.
 
+### In on it, 2026-12-28 (L-099)
+
+Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes to "More story for the thinnest crew: Jiro and Vess still get the least personal time with you."
+
+- **The Commander, Elias, Tomas and Jiro do something stupid together** (SUN-IN-ON-IT-01, `src/scenes-139.js`). They mend a tap that Mira has told them not to touch, and flood the galley. Elias asks to be robbed of his left boot while he's in it. Jiro's secret landing game gets out, and everybody helps. Two of the three in a run, a different one sitting out each time, and each comes back later: the part left over, Elias's revenge, and the landing.
+- It takes two of the three men, living and on terms with the Commander. If one of them dies in between, the later scene is about what he hid, wrote down or left running.
+- **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
+- They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
+- To take a story out: take its lines out of `LIVES_BEATS` in that file.
+
 ### Tenser numbers, 2026-12-26 (L-082)
 
 Manraj chose this from four ideas for the next big thing: hull, trust and food get tighter late in a run, so more choices hurt, and the harder starts are retuned so that landing is possible on them. Before it, a careful player had full trust a third of the way in and a full hull soon after halfway, and in the second half only one tap in six moved any number.
@@ -887,9 +897,102 @@ Manraj chose this from four ideas for the next big thing: hull, trust and food g
 - **The harder starts are gentler over time.** They begin as low as they did. The failing hull loses 4 at its ten places (it was 6), short stores 3 (it was 4), and all three together 4 and 2 (they were 5 and 4).
 - No ending's title, meaning or rule changes, no meter is added, no death is added, and a run is as many screens as it was. An older save carries on with the numbers it has.
 
+### She comes and finds you, 2026-12-28 (L-097)
+
+The other half of the same audit. When she wasn't the Commander's partner, Mira had 1.3 personal screens a run (and seven about work), Vess had about two, and Amara was hardly seen after the first third.
+
+- **Mira, Amara and Vess each have a story in two halves as a friend, and each of them comes to you** (SUN-HER-OWN-STORY-01, `src/scenes-138.js`). Mira has made a music box and needs somebody else to turn the handle, and later she has found out why the first one made her mother cry. Amara hides a jar under your bunk, and later it goes off. Vess has a list of words that she has only ever read, and later there's one more.
+- **Two of the three in a run,** and a different one sits out each time. A partner gives her place to the next. If Mira has died in between, you find the tag that she left on the box.
+- They come between other scenes and don't take corridor hours. A run is about two screens longer than before the two sets of stories, out of 150.
+- Nobody can die, nothing has a price, and no ending's gate, title or meaning changes. It starts no romance and shuts none. To take a story out: take its lines out of `LIVES_BEATS` in that file.
+
+### He comes and finds you, 2026-12-28 (L-095)
+
+Manraj asked, 2026-12-28 16:29 UTC: "it seems like some crew (especially the guys) dont get much dialogue or interaction with the commander, can we do an audit of crew interactions with the player and see which ones need more backstory, events or dialogue?" 84 played runs were measured. Jiro had 3.3 screens alone with the Commander in a run, and Elias nearly vanished in the middle of it. The men waited behind doors that a player had to pick; the women's stories came to the player.
+
+- **Elias, Tomas and Jiro each have a story in two halves, and each of them comes to you** (SUN-HIS-OWN-STORY-01, `src/scenes-136.js`). Elias measures you with a piece of string, and later there's a coat. Tomas gives you a tin of dirt from the annex, and later something comes up. Jiro shows you the fix that he never took (`jiro_gap`, which was behind a door that nobody opened), and later he runs to tell you about a star.
+- **Two of the three in a run,** and a different one sits out each time. If one has died, the third stands in. What you said in the first half changes the second. If he has died in between, you find what he left.
+- **A run gets no longer:** each first half takes one of the corridor's seven hours. Jiro's own door in the corridor stands first in a run with his story.
+- His last off-shift (`offshift_jiro`) was a page of figures. It's three sentences of them now, and his library book.
+- No romance with any of the three, nobody can die, nothing has a price, and no ending's gate, title or meaning changes. To take a story out: take its lines out of `LIVES_BEATS` in that file.
+
+### One picture that shows a brow, 2026-12-28 (L-096)
+
+Manraj made a picture of Vess and the Commander at the observation window, was told that the partner's forehead and brow show above her hair, and said: "ok you can just lock in this image".
+
+- `images/vess_window_night.jpg` (SUN-VESS-WINDOW-01) shows in the private hand of the card night (`cards_private`, `src/scenes-58.js`), with Vess only. That hour showed empty bunks. Two short passages put it on the observation deck. The other partners' hands keep the empty bunks.
+- L-025 and L-029 stand for every other picture. The setting that covers nudity covers this one.
+
+### Time passes, and the evening after, 2026-12-28 (L-094)
+
+Manraj asked, 2026-12-28 16:30 UTC, for a review of the whole storyline, plot and dialogue. Whole runs read in order showed two gaps before anything else: the ship hardly stopped when one of the four died, and the months that Lena's illness needs went by without a word.
+
+- **The long middle** (SUN-TIME-PASSES-01, `long_middle` in `src/scenes-135.js`), once a run, in front of Lena's alarm: ninety-one days in which nothing goes wrong. The Commander says who most of them were spent with, or that it was the night watch. That person remembers it at their own alarm, and What Remains does afterward.
+- **The evening after** (`night_after`, the same file), after Lena, Tomas, Elias or Mira dies at their alarm: that night, the rest find what they did for everybody and never mentioned. After Mira's death Elias's own evening stays his. A date can't come straight after a death anymore, and the quiet hour before the crisis gives way when the last alarm had one of these.
+- Nothing has a price beyond a few points of cohesion or hull, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in `src/scenes-80.js`.
+
+### Love under pressure, 2026-12-28 (L-100)
+
+Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tested by the big emergencies, and your orders have a cost at home".
+
+- **The hour** (SUN-UNDER-PRESSURE-01, `press_<name>` in `src/scenes-141.js`), once a run, when the air or the heat goes and before anything has been tried. Somebody has to hold a flap or turn a wheel for an hour, and there's a slate for names. The Commander's partner has put hers on it. Leave it there, rub it out and send somebody she minds about, or go. Whoever goes in is hurt, and gets over it.
+- **At home** (`home_<name>`), once the crisis has been answered: what that order did to the two of you. Nothing undoes it. There can be a rule from then on (she hears it first), or it's held, or it stays open.
+- **She may not ask.** The evening after somebody dies at an alarm (`night_after`) has one more answer: go home with her, and let the rest manage. If the Commander stays with the crew, the next time she goes in first, and says so on the channel.
+- **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
+- **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
+
+### Sela's circles are a secret map, 2026-12-28 (L-098)
+
+Manraj, 2026-12-28 16:29 UTC: "the yellow circle story arc with sela seems dumb, can we redo that whole arc?" Offered three directions, Manraj answered at 17:45 UTC: "lets go with direction 1, they can also represent location on the sector map".
+
+- **What the circles are** (SUN-SELA-ARC-01, `src/scenes-137.js`). The people who sent Sela gave her a card with two columns and called it a blessing. The first column marks the vault's hidden power line, for a man with a cutter who missed the hatch. The second marks twenty-three places along the course, where a boat with one seat keeps up with the ship. They are yellow rings on the course map from the moment somebody works it out.
+- **Five new scenes**: you hold the string for her (`list_string`); the ship finds out (`list_lines`); the second column (`list_chart`), and the boat (`list_boat`, by choice); she asks what your habit at the doors is for (`frame_twice`). All of them come to the player without a door.
+- **Rewritten**: `quiet_sela`, `arc_living_2`, `filters_stencil`, `sun_payoff` in its three tellings, and the Yellow Circle route, where the crew hide twenty-three circles among hundreds and Sela has to learn to paint a bad one. The ending says so when the Commander was never any use to her.
+- The private scenes and every picture stay as they were. No ending's gate changes, nobody can die of it, and flags from older saves still load.
+
+### Ten pictures that were never shown, 2026-12-28 (L-093)
+
+Manraj asked, 2026-12-28 06:19 UTC: "can you see if any scenes for the unused art make sense. Only if the art is good". Ten were offered on a page, with the scene's words beside each. The answer was yes to all ten: "put them all in".
+
+- **Eight go into scenes that were there already** (SUN-UNUSED-ART-SCENES-01), and four sentences change to match them. Each shows only when everybody in it is alive and aboard. What a scene showed before stays for the runs where somebody is missing.
+- **Two get a scene each** (`src/scenes-134.js`). `water_joint`: a joint lets go behind Amara's bean rack, on a plain day in the first half. `vault_count`: Jiro has counted how many times the vault door has been opened. A run has one of the two at most, and every other run has the other one.
+- Nothing has a price beyond a point or two of cohesion, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in that file.
+
+### One more of you, 2026-12-28 (L-092)
+
+Manraj, on the art review page, 2026-12-28: yes to a scene for the five pregnancy pictures in the Drive folder.
+
+- **One scene, once a run at most** (SUN-ONE-MORE-01, `src/scenes-133.js`, `child_coming`), in a run where the Commander told Lena to stock for both outcomes and somebody it could be has lived and wasn't wronged. It comes last in the chapter aboard, or on day thirty-five after a landing, before Noor. Everybody has known for months, and it's the day that somebody says it out loud. Each of the five has words and a picture of her own, and so have Amara and Tomas together.
+- The Commander puts a hand there, or says it at supper, or rules a line on the rota. The ending says so, in place of the line that was there for a child on the way.
+- When there are several partners it is whoever trusts the Commander the most. What the child will be, what it's called and how it goes are never said. Nothing has a price, nobody can die, and no ending's gate, title or meaning changes. To take it out: make `childWho` return "".
+
+### The opening in still pictures, 2026-12-28 (L-091)
+
+Manraj asked whether an opening film or opening pictures would be better, after a film that did not come out well, and then, 2026-12-28 04:30 UTC: "ok opening shots for introducing all the characters on the ship? We can also find out how rourke got hurt".
+
+- Eleven still pictures with a line each, before the first scene: the door, the empty bunks, everybody aboard at what they were doing in the first hour (Elias, Lena, Mira, Amara and Sela, Tomas, Jiro), Rourke, the ring, and the Commander waking (SUN-OPENING-SHOTS-01, `src/engine-opening.js`). Vess is not aboard yet, so she is not in it.
+- It shows how Rourke was hurt: there was something at door six, he took his keys and went to look, and the docking ring tore open with him in it. It never says what was out there. That stays the late boat's (L-070).
+- A device shows it once. After that, a new run opens with the three short slides. A picked past keeps its own first two and its last, with the crew in between.
+- The pictures are ones that the game already had. New ones go in only on Manraj's yes.
+
+### Tomas's reserved line, 2026-12-28 (L-089)
+
+Manraj, on a card that asked whether Tomas may say "People were tier four." in The Living Ship ending, 2026-12-28 03:59 UTC: "Yes, in that ending".
+
+- He says it once, in that ending only, when he is aboard and alive (SUN-TIER-FOUR-01, `buildLivingShipText` in `src/engine-endings.js`). His loading sheet from the launch is pinned up with the back showing, because that is where the people were listed.
+- The words are spent now. `scripts/verify/story.mjs` fails if they appear anywhere else.
+
+### More of life aboard, 2026-12-27 (L-088)
+
+Manraj, on the chapter below, 2026-12-27 17:50 UTC: "yeah lets keep it and maybe even expand on it".
+
+- **The planet goes by** (SUN-LIFE-ABOARD-02, `src/scenes-132.js`, `aboard_pass`): first in the chapter, five days after the last order, when everybody has been told about the planet. They watch the place where they didn't stop, and the Commander waves, names it, or has the lamps put out.
+- **An evening of stories** (`aboard_told`): last in the chapter, some weeks after the birthday. A partner is telling one that the Commander knows by heart. It is told differently for each partner, for the two together, and for several. If the partner has died, the crew can't remember the end of her story, and the Commander can. With nobody, the crew tell the one about the sock.
+- The endings say what came of both. Nothing has a price, and no ending, gate or title changes.
+
 ### Life aboard, 2026-12-27 (L-087)
 
-Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. It can be taken out in one place (`aboardNext`).
+Offered to Manraj as the next big thing, and picked by the project's coordinator while Manraj was away, under the standing instruction to keep building. Kept by Manraj on 2026-12-27.
 
 - **A run that flies on has a last chapter** (SUN-LIFE-ABOARD-01, `src/scenes-132.js`): three short scenes over about a month, between the last order and the last scene of The Living Ship, Still Burning and The Long Dark. Landfall, The Yellow Circle and The Way Back have routes of their own. The Quiet Ship and Fracture are left as they were, and so is a run whose last order was to hold course: the planet is a few days off then, and this takes a month.
 - **The alarm** goes off for a sock, and the Commander says what is to become of the alarm. **The list** of what has to be done is empty for the first time, and the Commander says what to do with a day. **A birthday**: they've picked one for the Commander, since the yard left it blank.
@@ -987,7 +1090,7 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | Cascade Allusive six-beat package | PROPOSAL; wait for 0.33 playtest + owner open |
 | Heavy standalone boarding manifest / cascade records scenes | RETIRED in favor of distributed allusion |
 | Lena disposition beat | DEFERRED to a late evidence-backed private moment |
-| Tomas “People were tier four.” | RESERVED; do not spend early |
+| Tomas “People were tier four.” | SPENT in The Living Ship ending, 2026-12-28 (L-089, §14A) |
 | Earth-calamity opening video | CANDIDATE only after first-run evidence |
 | Skippable tutorial | CANDIDATE only after a measured comprehension failure |
 | Clickable crew portrait/details | CANDIDATE; descriptive only |

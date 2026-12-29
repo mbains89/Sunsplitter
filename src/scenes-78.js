@@ -16,7 +16,7 @@
 //   sent, or did, before they died is reported; nobody quotes them. Everyone aboard is gated by isAlive.
 // CANON: the two struck names are never printed. Nothing here says how the Commander got the berth beyond the file.
 // IMAGE: REUSE of people-free plates, and quiet_elias.jpg. Wanted: a sheet of paper taped to an airlock door.
-// CHRONOLOGY: left_crate about five weeks after the annex; the file scenes in the days after file_spent.
+// CHRONOLOGY: left_crate some weeks after the annex (never a number: the 91 days of long_middle may lie between); the file scenes in the days after file_spent.
 // ═════════════════════════════════════════════════════════════════
 
 const FILE_LATER = { shared: "file_second", keys: "file_small", wall: "file_page", post: "file_drawer", back: "file_row" };
@@ -80,12 +80,12 @@ const LEFT_SIGNED = {
 registerScenes({
 
   // PRE: anybody left behind, at the late corridor | WRITES: left_sign by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: images/form_on_airlock.jpg (people-free)
   left_sign: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/form_on_airlock.jpg",
     text: () => {
       const gone = ["tomas", "jiro", "vess"].filter(leftBehind);
-      let t = `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
+      let t = toldThird() ? `${THIRD_LATE.left_sign()}\n\n` : `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
 
 At the top it says: IF I AM OUTSIDE, YOU WILL COME BACK FOR ME. Under that there's a line for every person aboard, with a box for YES and a box for NO. At the bottom there's a space for a signature. A pen is hanging next to it on a piece of string.
 
@@ -111,7 +111,7 @@ The pen has been chewed.`;
   left_crate: {
     image: "images/debris_field_3.jpg",
     text: () => {
-      let t = `Something small has been catching up with you for five weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
+      let t = `Something small has been catching up with you for weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
 
 It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. A person could have shoved it out of a hatch by hand, if they had thought about which way the hatch was facing, and waited for the moment, before the annex began to tumble.
 

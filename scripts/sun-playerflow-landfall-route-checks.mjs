@@ -20,14 +20,14 @@ const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall
   "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
   landfall_window: "images/rogue_planet.jpg",
-  landfall_ground: "images/observation_reckon_2.jpg",
+  landfall_ground: "images/bridge_in_cloud.jpg",
   landfall_night: "images/observation_bridge_alt_3.jpg",
-  landfall_night_hour: "images/art_r2_empty_berths.jpg",
+  landfall_night_hour: ["images/art_r2_empty_berths.jpg", "images/afterglow_vess.jpg", "images/pursuit_sela.jpg", "images/night_amara.jpg", "images/amara_tomas_afterglow.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   landfall_threshold: "images/abandoned_sealed.jpg",
   winter_first: "images/observation_bridge_alt_2.jpg",
-  winter_name: "images/observation_reckon_3.jpg",
+  winter_name: "images/corridor_in_mist.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
-  winter_cold: "images/observation_reckon_2.jpg",
+  winter_cold: "images/bridge_in_cloud.jpg",
   winter_out: "images/ending_landfall_ice.jpg",
   winter_cradle: "images/vault.jpg"
 };
@@ -113,7 +113,7 @@ const paths = run((route, plates) => {
   let arrivals = 0, count = 0, screens = 0;
   const NAME = { lena: "Lena", mira: "Mira", jiro: "Jiro", elias: "Elias", amara: "Amara", tomas: "Tomas", sela: "Sela", vess: "Vess" };
   // The lines where an absent person may be named: a possession, and the roll of the dead.
-  const allowed = [/Jiro's corridor is on the board in his own figures\./g, /You stop (?:once|[a-z]+ times) and say [^.]*\./g, /(?:Hang it|It's) on [A-Z][a-z]+'s cabin/g];
+  const allowed = [/Jiro's corridor is on the board, in his own figures\./g, /You stop (?:once|[a-z]+ times), and say [^.]*\./g, /(?:Hang it|It's) on [A-Z][a-z]+'s cabin/g];
   const absent = (html, where, gone) => {
     let t = html; for (const re of allowed) t = t.replace(re, "");
     for (const who of gone) if (t.includes(NAME[who])) errors.push(`${where}: ${who} is gone and still in the text`);
@@ -139,7 +139,7 @@ const paths = run((route, plates) => {
     screens++;
     const html = L.text(), choices = L.choices();
     if (/undefined|null|\[object/.test(html)) errors.push(`${label}/${here}: broken text`);
-    if (resolveSceneImage(here, scenes[here]) !== plates[here]) errors.push(`${here}: plate changed`);
+    if (![].concat(plates[here]).includes(resolveSceneImage(here, scenes[here]))) errors.push(`${here}: plate changed`);
     absent(html, `${label}/${here}`, gone);
     if (!landfallAhead()) errors.push(`${label}/${here}: no longer landing`);
     const open = choices.filter(L.open);
@@ -241,5 +241,5 @@ for (const [stop, ok] of saves.out) assert.equal(ok, true, `Continue at ${stop}:
 assert.equal(saves.title, "Landfall");
 assert.ok(saves.old, "an ending with no route behind it lost its old text");
 
-for (const plate of Object.values(PLATES)) assert.ok(existsSync(resolve(ROOT, plate)), `${plate} is missing`);
+for (const plate of Object.values(PLATES).flat()) assert.ok(existsSync(resolve(ROOT, plate)), `${plate} is missing`);
 console.log(`PASS landfall route: ${paths.count} landings over ${paths.screens} screens, ${others.length} other hold runs untouched, partners, Continue at ${ROUTE.length} stops`);

@@ -30,6 +30,9 @@ const DRIFT_FIRST = {
   vess: `Vess doesn't do anything. She was at this end of the corridor, and now she is at the other. Nobody saw her push.`
 };
 
+// SUN-WHOLE-RUN-02: she did the hour at the wheel (src/scenes-141.js), and her hands are still in bandages.
+const DRIFT_MIRA_HANDS = `Mira holds a wrench out between her two bandages, and takes them away, and watches it stay there. It's the first tool that she has let go of in a week without its hurting. She does it again.`;
+
 // How each of them wins it. Vess would win every time, so she gives the others a start and comes second.
 const DRIFT_WIN = {
   jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I don't race," he says. "I arrive."`,
@@ -126,7 +129,7 @@ registerScenes({
   // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
   drift_bell: {
     image: "images/corridor_variant_3.jpg",
-    text: `There is a bearing at the hub of the ship that wants dressing. It can't be dressed while it is turning, and the turning is what keeps everybody's feet on the deck.
+    text: () => `There is a bearing at the hub of the ship that wants dressing. It can't be dressed while it is turning, and the turning is what keeps everybody's feet on the deck.${state.flags.farewell ? ` She has been stopped once already, for the dead. Nobody thought about a bearing that night.` : ``}
 
 An hour, says the work order. There is a list pinned under it of things to be tied down. The list runs to four pages, and somebody has written at the bottom: "and yourselves."
 
@@ -142,7 +145,7 @@ It needs the Commander's initials.`,
   drift_loose: {
     image: "images/corridor_variant_3.jpg",
     text: () => {
-      const lines = Object.keys(DRIFT_FIRST).filter(isAlive).map(who => DRIFT_FIRST[who]);
+      const lines = Object.keys(DRIFT_FIRST).filter(isAlive).map(who => who === "mira" && pressHands("mira") ? DRIFT_MIRA_HANDS : DRIFT_FIRST[who]);
       return [`The hum that you have stopped hearing runs down the scale and goes out. Your stomach lifts. Then the rest of you does.`, ...lines,
         `Nobody ever finds out who starts it. But there are ninety straight meters of empty spine between the bend and the vault door, and all at once everybody is holding on to the same end of it.`].join("\n\n");
     },

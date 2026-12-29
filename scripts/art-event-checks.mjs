@@ -51,7 +51,7 @@ export function artEventChecks(runtime) {
     const want = [
       [at("vault_voice"), "vault_panel_speaking"], [at("vault_voice", ["amara"]), "vault"],
       [at("crisis"), "mira_warped_hatch"], [at("crisis", ["mira"]), "corridor_variant_2"],
-      [at("status", ["rourke"]), "roll_outside_medical"], [at("status"), "art_r2_observation_wreck"],
+      [at("status", ["rourke"]), "status_roll"], [at("status", ["rourke", "lena"]), "roll_outside_medical"], [at("status"), "art_r2_observation_wreck"],
       [at("past_leak"), "elias_waiting_hatch"], [at("seal_or_food"), "elias_amara_seal"],
       [at("seal_or_food", ["elias"]), "corridor_variant_3"], [at("seal_or_food", ["amara"]), "corridor_variant_3"],
       [at("lead_prompt"), "elias_asks_ship"], [at("lead_prompt", ["elias"]), "observation_bridge_alt_2"],
@@ -96,8 +96,8 @@ export function artEventChecks(runtime) {
     for (const who of ["elias", "mira", "sela"]) for (const live of [true, false]) for (const rushed of [true, false]) {
       resetRunState(); state.flags.tether_rushed = rushed; if (!live) state.dead.push(who);
       const id = "act2_tether_hand_" + who, before = JSON.stringify(state);
-      // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living Elias uses staged event_id plate.
-      const livingPlate = who === "elias" ? "images/act2_tether_hand_elias.jpg" : "images/tether_ride.jpg";
+      // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living Elias uses staged event_id plate. SUN-ART-REVIEW-01: so do Mira and Sela.
+      const livingPlate = "images/" + id + ".jpg";
       const expected = live ? livingPlate : "images/corridor_pressure_3.jpg";
       if (resolveSceneImage(id, scenes[id]) !== expected || JSON.stringify(state) !== before) return false;
     }
@@ -105,7 +105,7 @@ export function artEventChecks(runtime) {
     if (resolveSceneImage("arc_living_2", scenes.arc_living_2) !== "images/sela_ritual.jpg") return false;
     state.dead.push("sela");
     return resolveSceneImage("arc_living_2", scenes.arc_living_2) === "images/corridor_pressure_3.jpg" &&
-      scenes.arc_living_2.text.includes("Their author does not.");
+      scenes.arc_living_2.text.includes("half a yellow circle");
   })()`);
   check("real vent and silent-opening outcomes use post-event images", `(() => {
     resetRunState(); showScene("silence");

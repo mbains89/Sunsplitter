@@ -16,6 +16,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`
+  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own. The played runs below have them.
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "hub_elias_hour", "book", "radio", "outside_with"];
   const start = (doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     Object.assign(state.flags, { hydro: "full", hour: "lena", vault_sacrifice: "future", ship_memory: "proper_seal", margin_committed: true, position_certain: true, act1_left: "none", calls_left: "none", telling: "a", lives_draw: "poppies-eaten-half", course_marks: "hive-diner-probe-mirror", matter_two: "none", matter_end: "none", evening_from: 0, evening: 0, evening_at: 0 }, more);
@@ -79,7 +80,7 @@ const part = from => run(`
     if (steps === 500) problems.push("run " + r + " never ends");
   }
   return { problems, met: [...met], spans };`);
-const parts = [0, 12, 24, 36, 48, 60, 72].map(part), met = new Set(parts.flatMap(p => p.met));
+const parts = [0, 12, 24, 36, 48, 60, 72, 84, 96, 108].map(part) /* 120 runs: radio_private and cards_private each come up in about 3 of 84 */, met = new Set(parts.flatMap(p => p.met));
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");

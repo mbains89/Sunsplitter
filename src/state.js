@@ -28,7 +28,21 @@ const VERSION = "0.36";
 //   once by the Commander's answer and read by the route's next scenes and buildLandfallRouteText. No meters.
 //   landfall_pass ("centre" | "stores" | "edge"), landfall_site ("basin" | "shelf"),
 //   landfall_night ("walk" | "watch" | "all" | a partner's key | "amara_tomas"), landfall_first ("lamp" | "noor" | "dead" | "walk").
-//   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"), winter_door ("ours" | "hers" | "theirs" | "turns" | "open") and winter_out ("names" | "stay" | "dark"), src/scenes-131.js; aboard_alarm ("laugh" | "keep" | "chair"), aboard_day ("table" | "swap" | "class") and aboard_birthday ("take" | "tell" | "share"), src/scenes-132.js,
+//   SUN-FIRST-WINTER-01, src/scenes-109.js: winter_built ("porch" | "garden" | "hall"), winter_name (whose word the place got | "none"), winter_door ("ours" | "hers" | "theirs" | "turns" | "open") and winter_out ("names" | "stay" | "dark"), src/scenes-131.js; aboard_alarm ("laugh" | "keep" | "chair"), aboard_day ("table" | "swap" | "class") and aboard_birthday ("take" | "tell" | "share"), aboard_pass ("wave" | "name" | "dark"), aboard_told ("again" | "wrong" | "new"), src/scenes-132.js, child_coming ("hand" | "tell" | "rota"), src/scenes-133.js,
+//   water_joint ("held" | "shut" | "trays") and vault_count ("asked" | "opened" | "column"), src/scenes-134.js, read by What Remains,
+//   SUN-TIME-PASSES-01, src/scenes-135.js: months (who the Commander spent the long middle with, or "watch"), and night_lena, night_tomas, night_elias, night_mira
+//   (what was done on the evening after that death; the values are in that file). Read by What Remains, and months by the four late alarms.
+//   SUN-HIS-OWN-STORY-01 (L-095), src/scenes-136.js: coat ("rain" | "supper" | "first" | "no") and coat_end ("worn" | "shop" | "owed" | "bag" | "self" | "theirs" | "tin"),
+//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"). Read by that file, the endings and What Remains.
+//   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
+//   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
+//   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
+//   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
+//   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
+//   src/scenes-140.js: blue ("blue" | "new" | "like"), blue_end ("manners" | "move" | "birthday"), blue_late (she started after the late crisis). Read there too.
+//   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
+//   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
+//   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
@@ -244,6 +258,7 @@ function eventHandoff(id) {
     if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
       delete state.flags[group.now];
       state.flags.call_back = act3SpineSpent();
+      delete state.flags.arc_last; // SUN-WHOLE-RUN-02: the corridor has the alarm to talk about, whoever's door was the last one before it
       return "act3_spine_next";
     }
     const next = eventNext(name);
@@ -397,10 +412,12 @@ function eventHandoff(id) {
 //   window, light, none; argued, owned, asked; line, knock, backs) and close_end (quiet, told; one, spare; held, kept; why,
 //   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
+// SUN-UNDER-PRESSURE-01 (L-100), src/scenes-141.js: press ("sent" | "spared" | "self"), press_who (the partner), press_how ("asked" | "gone"),
+//   press_for (who went in her place), home_end ("rule" | "held" | "apart"), and waited ("<partner>_<who died>" | "no").
 // SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
-//   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last), arc_home (whose the flags above
+//   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last, or "all" for the hatches where there is more than one of them), arc_home (whose the flags above
 //   are, while a scene of somebody else's is on the screen), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
 //   share_sela ("yes" | "no": Elias, Jiro or Vess has said yes too). landfall_night, circle_evening and turn_watch can be "all". Read by
 //   arcOf, the corridor, romanceOpen, the endings and What Remains.
@@ -498,8 +515,8 @@ const sceneImages = {
 
   // Early / status
   vault_reveal:    "images/vault_reveal.jpg",
-  status:          "images/roll_outside_medical.jpg",
-  priority_repairs:"images/crisis.jpg",
+  status:          "images/status_roll.jpg",
+  priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/rogue_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
@@ -509,7 +526,7 @@ const sceneImages = {
   bond_tomas:       "images/bond_tomas.jpg",
   bond_jiro:        "images/bond_jiro.jpg",
   competence_watch: "images/competence_watch.jpg",
-  crew_walk:       "images/corridor_pressure_4.jpg",
+  crew_walk:       "images/crew_walk.jpg",
   // SUN-ART-RULINGS-01 (Decision 30, ruled 2026-11-25): the old lead_prompt plate showed a full face
   // with eyes in every run; the Commander stays faceless. Manraj ruled 2026-11-25 ("swap") to use the
   // audited empty, damaged blister instead of the wreck, because lead_together resolves to the wreck
@@ -521,7 +538,7 @@ const sceneImages = {
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
   private_stores:  "images/hidden_rations.jpg",
-  time_pass:       "images/time_pass.jpg",
+  time_pass:       "images/days_go_by.jpg",
 
   // Crisis family
   crisis:          "images/crisis.jpg",
@@ -551,7 +568,7 @@ const sceneImages = {
   vault_sacrifice: "images/vault_sacrifice.jpg",
   transmission:    "images/transmission.jpg",
   tomas_break:     "images/tomas_break.jpg",
-  faction_split:   "images/corridor_variant.jpg",
+  faction_split:   "images/faction_split.jpg",
   pregnancy_check: "images/medbay_dim_alt.jpg",
 
   // 0.28 Off-Shift + pairs + warmth (all REUSE)
@@ -562,7 +579,7 @@ const sceneImages = {
   offshift_tomas:      "images/quiet_tomas.jpg",
   offshift_tomas_r:    "images/offshift_tomas_r.jpg",
   offshift_amara:      "images/quiet_amara.jpg",
-  offshift_jiro:       "images/work_jiro_nav.jpg",
+  offshift_jiro:       "images/jiro_star_window.jpg",
   offshift_sela:       "images/sela_ritual.jpg",
   offshift_vess:       "images/vess.jpg",
   pair_grudge_settle:  "images/pair_grudge_settle.jpg",
@@ -584,18 +601,18 @@ const sceneImages = {
   pursuit_sela_sex: "images/afterglow_sela.jpg",
   pursuit_lena:     "images/lingerie_lena.jpg",
   pursuit_lena_sex: "images/pursuit_lena.jpg",
-  coolant_trade:    "images/corridor_variant.jpg",
+  coolant_trade:    "images/coolant_trade.jpg",
   seal_or_food:     "images/elias_amara_seal.jpg",
   history_elias:    "images/bond_elias_close.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
-  act2_tether_sighting: "images/debris_field.jpg",
+  act2_tether_sighting: "images/act2_tether_sighting.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
   act2_tether_rush:     "images/tether_ride.jpg",
   act2_tether_hand_elias: 'images/act2_tether_hand_elias.jpg',
-  act2_tether_hand_mira:  "images/self_risk.jpg",
-  act2_tether_hand_sela:  "images/self_risk.jpg",
+  act2_tether_hand_mira:  "images/act2_tether_hand_mira.jpg",
+  act2_tether_hand_sela:  "images/act2_tether_hand_sela.jpg",
   act2_tether_dock:     "images/act2_tether_dock.jpg",
   act2_tether_manifest: "images/tomas_medbay_confession.jpg",
   act2_tether_truth:    "images/act2_tether_truth.jpg",
@@ -630,7 +647,7 @@ const sceneImages = {
   bond_sela:        "images/sela.jpg",
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/afterglow_lena.jpg",
-  romance_amara_1:  "images/hydroponics.jpg",
+  romance_amara_1:  "images/amara_single_amber.jpg",
   romance_sela_1:   "images/shower_sela.jpg",
   romance_amara_tomas_sex: "images/romance_amara_tomas.jpg",
   romance_mira_1:      "images/quiet_mira.jpg",
@@ -670,7 +687,7 @@ const sceneImages = {
   aftermath_seal_holds: 'images/aftermath_seal_holds.jpg',
   berths_manifest: 'images/berths_manifest.jpg',
   prom_make_tomas: "images/prom_make_tomas.jpg",
-  prom_r_tomas: 'images/prom_r_tomas.jpg',
+  prom_r_tomas: 'images/prom_make_tomas.jpg',
   prom_vent: "images/prom_vent.jpg",
   prom_vent_keep: "images/prom_vent_keep.jpg",
   prom_vent_break: "images/prom_vent_break.jpg",
@@ -1076,7 +1093,7 @@ const CREW_MARK_WORDS = {
     [["people_first", "At the schematic you told her people come first."],
       ["drive_first", "At the schematic you told her the ship comes first."]],
     [["held_only", "You told her you cared, and that the chain of command came first that night."],
-      ["declined", "She offered the honest hour; you said not like this."]],
+      ["declined", "She asked for one honest hour, and you said no, quickly."]],
     [["pursuit_declined", "She asked a second time; you would not make the record public."]]
   ],
   tomas: [
@@ -1272,7 +1289,7 @@ function whatRemainsDeathClause(key, cause) {
     case "refused the order and paid for it":
       return `${name} died after refusing the order`;
     case "went back for the living and did not return":
-      return `${name} went back for the living and did not return`;
+      return `${name} died saving the annex, when his air ran out`;
     // SUN-BLEAK-ENDING-HONESTY-01: written only when the Commander sealed B-four with Elias inside.
     case "held the line":
       return `${name} died sealed into Station B-four`;
@@ -1547,7 +1564,7 @@ function crewEpilogues() {
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
     else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
-    p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena"); // SUN-ROMANCES-01
+    p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena"); p += hourRemainsLine("lena");
@@ -1601,8 +1618,8 @@ function crewEpilogues() {
     else if (state.promises.mira === "broken") p += ` The ark was rebound to directives written by the dead; the ration boards recalculated under signatures eight years old.`;
     if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
-    else if (hasMark("mira", "declined")) p += ` She offered the honest hour; you said not like this.`;
-    p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira");
+    else if (hasMark("mira", "declined")) p += ` She asked for one honest hour, and you said no, quickly.`;
+    p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira") + homeRemainsLine("mira");
     if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
     else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
@@ -1657,7 +1674,7 @@ function crewEpilogues() {
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
     else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
     else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
-    p += dateRemainsLine("amara") + closeRemainsLine("amara") + quarrelRemainsLine("amara");
+    p += dateRemainsLine("amara") + closeRemainsLine("amara") + quarrelRemainsLine("amara") + homeRemainsLine("amara");
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
     if (f.pair_favor) p += ` She said aloud who you keep close.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
@@ -1705,7 +1722,7 @@ function crewEpilogues() {
     // SUN-BLEAK-ENDING-HONESTY-01: the amber lamp exists only in her hour, so it is cited only after it.
     // Without her hour, the circles the run showed at sun_payoff, as its doctrine answer left them.
     else p = `Sela was alive when the run ended${selaHour ? `; the lamp still goes amber on schedule`
-      : f.sun_doctrine === "doctrine" ? `; her yellow circles stand as unofficial doctrine`
+      : f.sun_doctrine === "doctrine" ? `; nobody aboard could tell you anymore which of the yellow circles are hers`
       : f.sun_doctrine === "scrubbed" ? `; her yellow circles were ordered painted over`
       : f.sun_doctrine === "silent" ? `; her yellow circles are still up, with no order either way` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
@@ -1715,10 +1732,11 @@ function crewEpilogues() {
     if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She held the second physical key to the vault for as long as there was a vault.` : dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
     if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
     else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
+    if (f.said_place && !dead("sela")) p += ` When she says the names for the ship, there is one place in it that is only yours.`; // SUN-LAST-DAY-01
     if (state.romance.sela) p += ` She chose you without an audience.`;
     else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
     else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
-    p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela");
+    p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela") + homeRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela"); p += hourRemainsLine("sela");
     p += lastHour("sela", "hers");
@@ -1739,7 +1757,7 @@ function crewEpilogues() {
     else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
     if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
     else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
-    p += dateRemainsLine("vess") + closeRemainsLine("vess") + quarrelRemainsLine("vess"); p += hourRemainsLine("vess");
+    p += dateRemainsLine("vess") + closeRemainsLine("vess") + quarrelRemainsLine("vess") + homeRemainsLine("vess"); p += hourRemainsLine("vess");
     if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
     else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
     if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;

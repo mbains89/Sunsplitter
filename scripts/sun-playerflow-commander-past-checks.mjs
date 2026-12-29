@@ -32,6 +32,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const parts = reply => [].concat(reply || []).filter(p => typeof p === "string" || isAlive(p.who)).map(p => p.text || p);
 
   // 1. no past
+  markOpeningSeen(); // the short intro; the long one is checked in sun-playerflow-opening-shots
   const plain = {}; for (const id of Object.keys(BEFORE.bench.says)) for (const telling of ["a", "b"]) { start("", { telling, scene: id }); const s = scenes[id].text; plain[id + telling] = typeof s === "function" ? s() : s; if (beforeText(id, plain[id + telling]) !== plain[id + telling]) errors.push(id + ": a line with no past"); }
   start("", { scene: "wake" }); if (list("wake").length !== 3) errors.push("wake has a new choice with no past");
   if (crisisWays("breath").length || crisisWays("custody").length || beforeEndingLine() || beforeQuietLine() || whatRemainsBeforeFact() || LATER_SCENES.before_late.due("offshift_open")) errors.push("something of a past with none named");

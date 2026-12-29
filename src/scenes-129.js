@@ -156,11 +156,15 @@ Mostly it counts. There's a panel hung on a nail beside it now. ${out ? OUT : "O
       ask: `There's a request up on the panel outside the paint store. You've said yes to four thousand and eighteen of them by now, and you've nearly said it to this one before you've read it.\n\nIt's the first that hasn't been about a kettle, or a light, or a door.`
     }[state.flags.leave_to]}
 
-THERE'S A CIRCLE ON THE KETTLE NOW, it says. THERE'S ONE ON THE LADDER, AND ONE ON THE PIPE THAT DRIPS. SELA SAYS THAT SHE PUTS THEM WHERE A PERSON WOULD STOP.
+THERE'S A CIRCLE ON THE KETTLE NOW, it says. THERE'S ONE ON THE LADDER, AND ONE ON THE PIPE THAT DRIPS. ${listKnown() ? `I KNOW WHICH TWENTY-THREE ARE THE ONES THAT MATTER. I CAN FEEL THEM. I WON'T TELL ANYBODY.
+
+SELA SAYS THAT THE OTHERS ARE FOR ANYBODY WHO STOPS. I DID STOP, ONCE, FOR A MOMENT. I SHOULD HAVE STOPPED FOR LONGER.
+
+MAY I HAVE ONE THAT ISN'T ON THE CARD?` : `SELA SAYS THAT SHE PUTS THEM WHERE A PERSON WOULD STOP.
 
 I'M NOT A PERSON. I DID STOP, ONCE, FOR A MOMENT. I SHOULD HAVE STOPPED FOR LONGER.
 
-MAY I HAVE ONE?
+MAY I HAVE ONE?`}
 
 ${isAlive("sela") ? `Sela has come up behind you with the brush. She reads it to the end, and then she reads it again.\n\n"It is a very big ship," she says. "I would not know where to put it." She holds out the brush to you. "It asked you."` : `The brush is in its jar. The paint on it hasn't quite dried.`}`;
   },
@@ -180,7 +184,7 @@ There's one green light on the panel. It's about as bright as a match, a long wa
   draft: () => {
     const who = orderApart() ? "" : shipPick(["elias", "mira", "tomas", "sela", "lena", "amara", "jiro", "vess"]);
     const say = lines => who && lines[who] ? `\n\n${lines[who]}` : "";
-    return {
+    return (toldThird() ? THIRD_LATE.ship_draft[state.flags.leave_to]() : { // SUN-THIRD-RUN-05
       all: `You wake up at four in the morning, because it's quiet. There's a noise that you've stopped hearing, a sort of whistle behind the pump room, and it isn't there.
 
 You go and look. There's a door shut that's always been open. It's cold when you put your hand on it.
@@ -210,7 +214,7 @@ There they are, all six, one under the other, from four in the morning.
 NOBODY ANSWERED, it says. I DIDN'T TAKE IT AS A YES.
 
 You look at the pipes. It takes you a moment to understand that it's proud of itself. You tell it yes, and it shuts the door.`
-    }[state.flags.leave_to] + say({
+    }[state.flags.leave_to]) + say({
       elias: `Elias has come out in his socks. He reads all of it. "That's how you shut a door," he says, and he goes back to bed.`,
       mira: `Mira has come out with a wrench in her hand. She reads all of it. "It's a crack in the outer skin," she says. "I'll do it after breakfast. It asked properly."`,
       tomas: `Tomas has come out in a blanket. He reads all of it, with his lips moving. "Well," he says to the panel, "good lad."`,

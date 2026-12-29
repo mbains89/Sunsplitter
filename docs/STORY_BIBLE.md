@@ -56,18 +56,19 @@ say that they don't.
 | Days pass, once the first orders are given | The lower ring fails | scenes-01, 02 |
 | Day fourteen | Jiro sleeps through his 0400 fix | scenes-63 |
 | Day nineteen | Jiro is cut out, if you come for him | scenes-14 |
+| The long middle | Ninety-one days with no alarm, from about day 22 to about day 113, between Jiro's briefing and Lena's alarm. Everybody's hair has grown. The Commander spent the evenings with one person, or alone on the night watch (L-094) | scenes-135 |
 | Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
 | Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
-| In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086) | scenes-131 |
-| After the last order, if the ship flies on | Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087) | scenes-132 |
+| In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086). Day thirty-five, in some runs: a child on the way is said out loud (L-092) | scenes-131, 133 |
+| After the last order, if the ship flies on | Day five: the planet goes by, a round gap in the stars, with ice on it (L-088). Day ten: a false alarm. The week after: nothing on the list. About a month: a birthday for the Commander, on the wrong day. The real one is never told (L-087). Some weeks more: an evening of stories. Lena's is about a man with a hen, Mira's a pump that went the wrong way, Amara's a goat on a bus, Sela's an old man asleep in a long prayer, Vess's a machine on Dawnbreak that sold chips, Tomas's a cousin's wedding cake (L-088). Some weeks after that, in some runs: a child on the way is said out loud (L-092) | scenes-132, 133 |
 | Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
 
 **What a run is made of, in order:** wake, Rourke, Lena, Elias, the vault, the roll call, the first order, hydroponics,
 the walk, how you will lead. Then four early events and one small game. Then days pass, the lower ring fails, and what
 comes after it. Elias brings the file. A signal: the tug. The voice in the vault, the choice of arc, the vault order, the
 first private hours, the debt. Then Tomas and Jiro in either order, with places on the course map between them. Jiro's
-briefing, the night watch, Lena's danger, the vault at night, Vess. The corridor, with whatever the run still owes. Tomas's, Elias's
+briefing, the night watch, the ninety-one days, Lena's danger, the vault at night, Vess. The corridor, with whatever the run still owes. Tomas's, Elias's
 and Mira's dangers, in any order. The late crisis, air or heat. The hour without weight, the last private hour, the
 supper at two tables, the stock-taking, the last order, and the way to the ending.
 
@@ -83,8 +84,8 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 | **Dr. Lena Voss**, medical | Trauma surgeon from the orbital hospitals who lost her whole staff. Dying of what she took in the docking collar. The Commander is told in `aftermath`, not before. Has one bottle of whiskey left. Gives a number where others would give comfort. Uses the Commander's name only in private | The list, in pen, of who to treat first (secret) |
 | **Elias Kane**, security | Checked names against the list on the pad side. Sealed the tube at 80 seconds and not 90, with four faces that he knew on the other side. Holds the Commander's file. Walks rounds at 0400, logs twelve exits, and the thirteenth is Vess's collar. Mends jackets. Wanted to be a tailor, like an uncle who had a shop. Eats standing up | The spare suit (secret). Takes command for six days, or fails to |
 | **Mira Solis**, engineer | Drives. Never jokes, and is funny anyway. Mended a music box when she was nine. Has a name for the ship, and won't say what it is. Ran the main cable past Jiro's blister on the first night and didn't know that anyone was in there | The weld tested once and signed for twice (secret) |
-| **Amara Vale**, hydroponics | Irish. A childhood field that ran down to the water. A green door in Lagos, and the key to it round her neck. Freckled. Carries the boarding list and a ledger of who owes whom. Grew food for three habitats | Six days of dried food put by (secret) |
-| **Sela**, twenty | One name, no post. Came aboard as the hand-off for a crate from her congregation. Paints yellow circles. Reads the vault's list aloud, one entry a day, beginning near E-6103, because that one has a name. Whistles badly. Never shortens a word | The lost tray, 188 of them (secret) |
+| **Amara Vale**, hydroponics | Irish. Had a brother, who hit taps with his shoe. A childhood field that ran down to the water. A green door in Lagos, and the key to it round her neck. Freckled. Carries the boarding list and a ledger of who owes whom. Grew food for three habitats | Six days of dried food put by (secret) |
+| **Sela**, twenty | One name, no post. Came aboard with a crate from her congregation, who believe that nobody should be born who hasn't been asked, and didn't tell her what she was for. Paints yellow circles. Decides by herself to read. Reads the vault's list aloud, one entry a day, beginning near E-6103, because that one has a name. Whistles badly. Never shortens a word | The lost tray, 188 of them (secret) |
 | **Brother Tomas**, grower | Hospital chaplain first, grower after. Both, never one. Alone in the annex from the breach. Ate a third of the seed stock, 31 kinds. Deals the cards. No rank, no console | — |
 | **Jiro Okada**, navigation | Alone in the blister for nineteen days. A fix every four hours by hand, and a correction against the ring every six. Reads as a man with no opinion, and has one. A library book very overdue | — |
 | **Vess**, twenty-two | Born on a ship, never on Earth. Tall, all elbows, long hair nearly white. Read Dawnbreak's dead aloud every night. Two logs, one for the ship and one for what she heard. Her mother's "Stand up straight" | — |
@@ -119,7 +120,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
-- **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of eleven minutes. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday.
+- **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of eleven minutes. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday. It goes by once in a run: every second run of three sees it from the window with everybody instead (`aboard_pass`, src/scenes-132.js).
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
   It speaks in capitals.
@@ -154,7 +155,8 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 
 | Thing | What to know |
 |---|---|
-| The yellow circles | Sela's. 37 in the full route, and a small 38th. |
+| The yellow circles | Sela was given a card with the crate, twenty-three rows in two columns, and told that it was a blessing (L-098). **The first column** is paces from the main hatch: where to paint a circle. Every one of the twenty-three is on the hidden power line to the vault, marked for a man with a cutter who was to come aboard after her. He missed the hatch, because Elias had sent him back for a form. **The second column** is positions, one for each of the first twenty-three weeks, where a pick-up boat keeps pace with the ship. They are the yellow rings on the course map. She took them for hymn numbers. The boat has one seat. She knew none of it until the third watch at the vault. She paints others that aren't on the card: the sun, the dead, Mira's console. When she and Vess paint one along the spine for everybody on Dawnbreak (`names_up`), those are a row of their own and nobody touches them: not whoever wants to be warm, and not the gray paint. If you say that nobody is to hear about the card, it gets out anyway, because she tells whoever asks | scenes-137, 41, 08 |
+| Four hundred circles | The crew find out how to cut the vault's power, and somebody tries, at number nine, by the laundry, with the bread knife. Then you hide the twenty-three among hundreds, or paint them out, or leave them. In The Yellow Circle there are 431, and even Sela can't find number nine | scenes-28, 57 |
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
@@ -168,6 +170,8 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The old probe | Sent out 130 years ago. A page every nine hours, each waiting for a thank-you. That makes about 126,600 pages. You come in at 126,204 |
 | The pepper, the poppies, the barley | Amara's |
 | The queen with the missing corner | From Tomas's deck |
+| What you did in the ninety-one days (drawn) | One of these. Lena taught you to stitch, on a boot. Elias taught you to fall over, on a mattress by the aft lock. You held the torch while Mira had the deck plates up, and she made it last. You read Tomas the manual for the air pumps. You did Amara's washing-up. You taught Sela to cheat at cards. You walked the spine with Jiro, who was walking home in his head from the place where he learned to fly to his mother's, with a blue gate; nobody says whether she's living. Vess practiced small talk, off cards. Or you had the night watch, and somebody left you a hot drink |
+| What the dead leave, the evening after (drawn, L-094) | Lena: a box of cards in the medbay drawer, one for each person, in capitals. Tomas: a crate by the beans, where nearly everybody had been telling him things, and he'd never said. Elias: he tried every door handle on the berth row at four each morning; or his roster, forty-two nights of DOORS, MIDNIGHT TO SIX. KANE. Mira: a notebook on a nail, NOISES, with every sound that the ship makes. Lena's surgery is at eight in the evening |
 | Lena's pills | Two, at eighteen minutes past. Late once, in one evening of one romance |
 | The house in Lagos | Amara's, for eleven years. Twenty-two stairs, a light on them that never worked, a blue kitchen, Mrs. Bankole on the first landing. It isn't there any more, and the key was round her neck when it stopped being there. It is not the house that everybody dreams about, which has nineteen |
 
@@ -184,6 +188,20 @@ Sela puts down an argument for nineteen hundred. Vess talks to you by radio from
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The hour** (your partner, two runs in three, in place of the quarrel, L-100, `src/scenes-141.js`): when the air or the heat goes, somebody has to hold a flap open in the main
+air trunk, or turn a wheel between the vault's two skins, for an hour. A mask is good for forty minutes, and it's sixty degrees by the vault. There's a slate by the hatch for names,
+and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking.
+Afterward there may be a rule: she hears an order before the others do. Mira has a list of fifty-three things that could ever want a person to hold them. Amara's brother was
+eleven when he went into the bog after a calf, and their mother hit him with a wet towel all the way up the field.
+**The last night on Earth** (asked on the crew sheet, `last` in `src/crew-word.js`; later in the run they say more): it got light at about two in the morning, there was no
+sound, and people took photographs. Nobody says what it was, and no two agree about the color. Lena was working down her queue, and number forty-one was a boy with a cut foot;
+her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
+millimeters. Tomas carried crates past the people at the fence, who came last on his loading sheet (in The Living Ship he pins it up with that side showing, L-089). Amara had her back to it, calling names, and then looked for the lights of Lagos. Jiro's star tracker lost
+three of its nine stars. Sela was looking at the box; a woman kept her place in the line. Vess heard it go quiet, and logged it as a fault in her own set.
+**The first hour** (the opening pictures, L-091, `OPENING_CREW` in `src/engine-opening.js`): Elias was counting who got in, twice. Lena had a whole hospital to herself, and washed her hands. Mira had
+the wall off, after a noise that wasn't in the manual. Amara was calling out names, and Sela sat on her crate at the end of the row. Tomas was with the seeds in the growing annex, and Jiro was in
+the navigation blister. Rourke was whistling in the docking tube, and stopped. There was something at door six, so he got out his keys. Then the ring tore open. The opening never says
+what was there, or that Lena went in with no suit on: those are told later.
 **The vote** (every run with four people or more, L-085, `src/scenes-130.js`): at supper, before the late crisis, they put up their hands against one order of the
 Commander's: the power at the vault, the keys, or orders that start when they're given. It's always carried. Lena, Tomas and Amara lean toward the living, Elias and Jiro toward
 the vault, and whoever trusts the Commander sits on their hands. If the Commander says no, there's a pencil count on the galley door that nobody signs. Nobody wants the chair.
@@ -197,18 +215,43 @@ sky over her back step when she was nine, on the eleventh of August, and one hol
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
 with a man who climbs to a window, and the sound went just after he got there.
 **Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
-a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie three bunks together with orange cargo strap. Sela has Thursday.
+a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
 that the ship is off by a hundredth of a degree. Somebody takes Sela for the Commander. Vess hears this ship's own call, come back off something a
 long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name.
 
+**He comes and finds you** (L-095, `src/scenes-136.js`; two of the three in a run). *Elias:* from the age of ten he did the buttonholes in his uncle's shop. A customer
+got thinner every year, and the uncle took his suit in at night and told him that cloth stretches. Two men came in who didn't want a suit; Elias was under the table; the shop had one
+door, with a bell on it, and he has counted doors ever since. He makes you a coat out of four blankets, with a button off everybody (the bottom one is Rourke's), and a hemmed hole in the
+pocket. He has never made one before. He won't sew it if Mira died by your order. *Tomas:* he gave a man who hadn't spoken for five weeks a bean in a cup, and hid in the laundry; the man
+came and told him off for watering it too much, and that's how a chaplain came to be a grower. What comes up in your tin is groundsel, a weed, and it's the thirty-second kind. *Jiro:* the
+other seven in his section said that one star had moved, and he put it in writing that the tables were wrong. From out here he can see that they were right. His library book has somebody
+else's exercises in it, as far as chapter six, and the last one is wrong. He hasn't corrected it.
+
+**She comes and finds you** (L-097, `src/scenes-138.js`; two of the three in a run, and never the Commander's partner). *Mira:* the music box that she mended at nine had a long gray
+hair wound round the shaft. She showed it to her mother as what had been wrong with it, threw it away and washed the tweezers. The box had been her grandmother's, who had died in the
+spring. Her mother never told her; she let her go on thinking that it was the tune. It plays for four seconds, and nobody knows how it goes on. *Amara:* her gran made drink in the shed
+behind the turf, and hid the jar in the pram with Amara on top. The first cup went out on the back step for whoever couldn't come in, and it was always empty by the morning (the dog).
+Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
+on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
+
+**In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for nine days, with Mira's card on it that said
+DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira
+had made it and left it there, to see what they'd do, and she had a graph. *The boot:* on the pad somebody tried to rob Elias twice a week, and he misses it. He asks to be robbed of his left
+boot while he's in it, and later he takes your whole room out into the corridor with you asleep in it. *The landing game:* it's in the ship's test menu. Jiro can fly, but he failed the
+landing eleven times and was told that he had a gift for maps. Tomas lands it on his only try, by talking to it. Jiro lands it on the three hundred and twelfth.
+
+**Blue** (L-099, `src/scenes-140.js`; when Vess isn't the Commander's partner). Vess played a game for two against herself, once a day for 2,191 days, with steel washers, half of them painted blue. Blue was
+ahead by three. She thought that Blue cheated. Blue had let her win on her six birthdays, and she doesn't remember doing it. Nobody else was ever there.
+
 **The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
 and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
 the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and
 planted carrots in the shape of the two of you; the second time you had to confirm the delay to the panel by voice. Sela tells one true thing for each
-thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night.
+thing that comes off; the second time she said nothing, to see what you had kept. Each of the four asks for something public before the second night. Amara and Tomas together: he asks if he may, about
+everything; the sprinklers come on in the middle of it; and afterward he puts out the lamps with nothing on and says good night to every rack (`src/scenes-31.js`).
 
 **The twelve places on the map** (a run meets four): the fuel tender NINE; the mail buoy with 411 letters, and none for Sela; the
 hospital lighter with 22 beds; the twin's cargo section; the honeymoon suite; the sail boat; the customs post; the door that
@@ -275,6 +318,8 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.
+- The name of the man with the cutter, and what became of him. Who took the bread knife to number nine (L-098).
+- What the child will be, what it's called, and how it goes, in a run that has one on the way (L-092). When Amara is with both the Commander and Tomas, whose it is.
 - Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
 
 ## 9. Rules that keep lines true
@@ -298,7 +343,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 
 | Ending | What it is |
 |---|---|
-| The Yellow Circle | The crew hold on to Sela's marks, and to each other. Needs Sela heard, no venting, a crew that leans to the living |
+| The Yellow Circle | The crew hide Sela's twenty-three marks among hundreds of their own, and nobody can find them again, not even Sela. Needs Sela heard, no venting, a crew that leans to the living |
 | Landfall | On the ground, in the dark. Needs the course held, the window, and enough of everything left |
 | The Way Back | Turned for Earth, and arrived. They look |
 | The Living Ship | Warm and loud, and the vault paid for it |

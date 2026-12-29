@@ -18,13 +18,13 @@ export function warmthLaughterChecks(runtime) {
     return { livingVessText, deadVessText };
   })()`);
 
-  if (!fixture.livingVessText.includes("one of them is Vess. She is telling a joke")) {
+  if (!fixture.livingVessText.includes("It's Vess. She tells it half a beat late")) {
     errors.push("living Vess no longer participates in warmth_laughter");
   }
   if (fixture.deadVessText.includes("Vess")) {
     errors.push("dead Vess is still named or speaking in warmth_laughter");
   }
-  if (!fixture.deadVessText.includes("one of them is telling a joke")) {
+  if (!fixture.deadVessText.includes("It's one of Rourke's")) {
     errors.push("dead-Vess warmth_laughter no longer preserves the crew joke");
   }
   return errors;
@@ -89,11 +89,11 @@ export function romanceLena1ImageTruthChecks(runtime) {
 
 export function romanceAmara1ImageTruthChecks(runtime) {
   const errors = [];
-  const expected = "images/hydroponics.jpg";
+  const expected = "images/amara_single_amber.jpg"; // Manraj's pick (SUN-NIGHT-PICTURES-01)
   const forbidden = "images/shower_amara.jpg";
   const linger = "images/rear_amara.jpg";
   const expectedHashes = {
-    "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
+    "images/amara_single_amber.jpg": "1b09ab2d430d6751455b8b230137cf35f4ce23ff8688bd7f970f41505cf5cba3",
     "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
     "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737", // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
     "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
@@ -137,7 +137,7 @@ export function romanceAmara1ImageTruthChecks(runtime) {
 
 export function tetherHandEliasImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; Mira/Sela keep tether_ride.
+  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; Mira and Sela have theirs (SUN-ART-REVIEW-01).
   const expected = "images/act2_tether_hand_elias.jpg";
   const forbidden = "images/self_risk.jpg";
   const oldStandIn = "images/tether_ride.jpg";
@@ -352,9 +352,9 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
     lenaMapped: "images/romance_lena_1.jpg",
     lenaDeclared: "images/romance_lena_1.jpg",
     lenaResolved: "images/romance_lena_1.jpg",
-    amaraMapped: "images/hydroponics.jpg",
-    amaraDeclared: "images/hydroponics.jpg",
-    amaraResolved: "images/hydroponics.jpg",
+    amaraMapped: "images/amara_single_amber.jpg",
+    amaraDeclared: "images/amara_single_amber.jpg",
+    amaraResolved: "images/amara_single_amber.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
@@ -400,7 +400,7 @@ export function romanceMira1ImageTruthChecks(runtime) {
   const linger = "images/shower_mira.jpg";
   const expectedHashes = {
     // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-    "images/quiet_mira.jpg": "8a4ce93e09534f2140df9d4e2270652ff610cd2b20f63cc7495c5ed11eb05ae0",
+    "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
     "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
     "images/bodysuit_mira.jpg": "8b902308cd93489332629b004ec17e5a7b9675d9ae006391554c82690193229b",
@@ -454,9 +454,9 @@ export function romanceMira1ImageTruthChecks(runtime) {
     lenaMapped: "images/romance_lena_1.jpg",
     lenaDeclared: "images/romance_lena_1.jpg",
     lenaResolved: "images/romance_lena_1.jpg",
-    amaraMapped: "images/hydroponics.jpg",
-    amaraDeclared: "images/hydroponics.jpg",
-    amaraResolved: "images/hydroponics.jpg",
+    amaraMapped: "images/amara_single_amber.jpg",
+    amaraDeclared: "images/amara_single_amber.jpg",
+    amaraResolved: "images/amara_single_amber.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
@@ -529,7 +529,7 @@ export function tetherRushImageTruthChecks(runtime) {
     }
   }))()`);
   const expected = {
-    sighting: "images/debris_field.jpg",
+    sighting: "images/act2_tether_sighting.jpg", // SUN-ART-REVIEW-01: the annex itself
     rush: "images/tether_ride.jpg"
   };
 
@@ -774,7 +774,7 @@ export function arcLivingImageTruthChecks(runtime) {
   if (fixture.resolved !== "images/sela_ritual.jpg") {
     errors.push(`arc_living_2 resolves to ${fixture.resolved || "no image"} instead of the locked yellow-mark plate`);
   }
-  if (!fixture.text.includes("yellow circle") || !fixture.text.includes("plate")) {
+  if (!fixture.text.includes("painting a yellow circle") || !fixture.text.includes("on her knees")) {
     errors.push("arc_living_2 no longer contains the authored yellow-mark action matched by its plate");
   }
   return errors;
@@ -891,7 +891,7 @@ export function warmthMealPresenceChecks(runtime) {
   if (fixture.living.redirect !== null || !fixture.living.consumed) {
     errors.push("living recovered Tomas no longer enters and consumes warmth_meal");
   }
-  if (!fixture.living.text.includes("Tomas serves everyone") || !fixture.living.text.includes("One for the soil")) {
+  if (!fixture.living.text.includes("Tomas serves everybody") || !fixture.living.text.includes("One for the soil")) {
     errors.push("living Tomas warmth_meal prose changed or disappeared");
   }
   if (fixture.living.choices.length !== 2 || fixture.living.choices.some(next => next !== "act3_spine_next")) {

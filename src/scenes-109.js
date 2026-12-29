@@ -67,9 +67,9 @@ There's plate, off the decks that you won't need again. There's gas for the torc
     ]; }
   },
 
-  // PRE: winter_first | WRITES: winter_name, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_3.jpg (people-free)
+  // PRE: winter_first | WRITES: winter_name, by choice | DEATH: none | IMAGE: images/corridor_in_mist.jpg (people-free)
   winter_name: {
-    image: "images/observation_reckon_3.jpg",
+    image: "images/corridor_in_mist.jpg",
     text: () => `At the top of every page in the ship's log there's a box for where you are. It has been flashing since you landed. PLEASE NAME THIS LOCATION, it says. SUGGESTIONS: HOME. HOME (2). MY LOCATION.
 
 Nobody had meant to hold a vote. But on the ninth day somebody chalks a word on the wall beside the hatch, and by supper there are more of them under it.
@@ -85,9 +85,9 @@ The box says that it can wait.`,
     }
   },
 
-  // PRE: winter_name or winter_door | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
+  // PRE: winter_name or winter_door | WRITES: winter_cold, by choice | DEATH: none | IMAGE: REUSE images/bridge_in_cloud.jpg (people-free)
   winter_cold: {
-    image: "images/observation_reckon_2.jpg",
+    image: "images/bridge_in_cloud.jpg",
     text: () => {
       const jiro = isAlive("jiro"), mira = isAlive("mira");
       let t = `On the twentieth day it snows.
@@ -125,6 +125,7 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
   // PRE: winter_cold or winter_out | WRITES: winter_cradle, by choice | DEATH: none | IMAGE: REUSE images/vault.jpg (people-free)
   winter_cradle: {
     image: "images/vault.jpg",
+    onEnter: () => childDue() ? "child_coming" : undefined, // SUN-ONE-MORE-01, src/scenes-133.js
     text: () => {
       let t = `There's a book that came with the vault. The first page is a list of what has to be true before you may wake anybody.
 

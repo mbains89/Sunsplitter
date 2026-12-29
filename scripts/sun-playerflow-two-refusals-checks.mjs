@@ -18,7 +18,7 @@ const out = run(`
   const errors = [], told = {}, seen = {}, heard = {};
   const start = ({ flags = {}, stats = {}, trust = 40, dead = [], love = false, promises = {} } = {}) => {
     cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
-    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, stats); Object.assign(state.flags, { telling: "b", act1_left: "none", calls_left: "none", lull: "sat" }, flags); Object.assign(state.promises, promises);
+    Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, stats); Object.assign(state.flags, { telling: "b", act1_left: "none", calls_left: "none", lull: "sat", months: "watch" }, flags); Object.assign(state.promises, promises);
     state.trust.lena = state.trust.tomas = trust; state.dying.lena = "kept working until the clock ran out"; if (love) state.romance.lena = state.pursuit.lena = true; for (const who of dead) kill(who, "test"); state.scene = "act3_spine_next";
   };
   const go = id => { if (id === "${ANNEX}") state.flags.call_now = "tomas"; showScene(id); cancelCinematic(); return state.scene; };
@@ -63,7 +63,7 @@ assert.deepEqual(Object.keys(out.pupils), ["sela", "amara", "tomas", "jiro", "ve
 
 const played = run(`
   const wrong = [], met = { clock: 0, no: 0, annex: 0, beans: 0 };
-  for (let seed = 1; seed <= 50; seed++) {
+  for (let seed = 1; seed <= 70; seed++) {
     const rnd = seededRandom(seed * 7001);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "b"; delete state.flags.round; cancelCinematic();
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
@@ -79,4 +79,4 @@ const played = run(`
   return { wrong, met };`);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.met.no >= 5 && played.met.beans >= 5, JSON.stringify(played.met));
-console.log(`SUN-TWO-REFUSALS-01 PASS — six answers and two deaths, each told; in 50 whole runs ${JSON.stringify(played.met)}.`);
+console.log(`SUN-TWO-REFUSALS-01 PASS — six answers and two deaths, each told; in 70 whole runs ${JSON.stringify(played.met)}.`);

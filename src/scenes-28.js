@@ -12,7 +12,24 @@ function holdOrder() {
     cost: { integrity: (by === "rough" ? 4 : 0) + (deck4 ? 12 : 0), cohesion: (by === "rough" ? 3 : 0) + (deck4 ? 4 : 0) } };
 }
 // SUN-STORY-BIBLE-01: who is looking at the paint when there is no crowd to look at it.
-function paintAloneLine() { return lastOneName() ? `It's only paint. You've both stopped to look at it.` : `It's only paint. You've stopped to look at it.`; }
+function paintAloneLine() { return lastOneName() ? `You put the knife back in its drawer. You've both watched you do it.` : `You put the knife back in its drawer. Then you shut the drawer.`; }
+// SUN-SELA-ARC-01: sun_payoff, in whichever words this run has. A save from before list_lines hears first what the circles are. With one
+// person left, or nobody, there's no wondering who it was: the hand on the wall is yours.
+// SUN-WHOLE-RUN-01: Sela and Vess have painted one along the spine for everybody on Dawnbreak (names_up), and nobody was told to scrub them.
+function spineCircles() { return ["helped", "ours"].includes(state.flags.names_up); }
+function sunPayoffText(w) {
+  const sela = isAlive("sela"), paint = { held: "stays", again: "stays", his: "bound", both: "bound" }[state.flags.stripe_end] || "rest"; // SUN-CREW-LIVES-04: he may look after one of them by now
+  return [
+    listKnown() ? `` : `${nearlyAlone() ? `You know` : `Everybody knows`} by now what the circles are. The people who gave Sela the card had told her that it was a blessing. It's a map. Under every one of the twenty-three is the power to the vault.`,
+    nearlyAlone() ? `You're at number nine, by the laundry, with your hand flat on it. It's warm. You don't know how long you've been standing there. You'd only been going to cut some bread, and you've still got the knife.` : w.wall,
+    sela && (nearlyAlone() ? `"I stood there last night," says Sela, behind you. "I had not brought a knife. I only thought about it."` : w.sela),
+    sela && { kept: w.kept, broken: w.broken }[state.promises.sela], // SUN-CALLBACKS-01: the petition test
+    sela ? (spineCircles() ? w.spine : w.count) : spineCircles() ? `Nobody has been near the ones along the spine. Those are for people, and they're in a row. It's Sela's that are by themselves, and there are twenty-three of them. You try to think how many there'd have to be before nobody could count them.` : `There are twenty-three of them. Anybody can count to twenty-three. You try to think how many there'd have to be before nobody could.`,
+    isAlive("jiro") && w.jiro,
+    isAlive("elias") && `${w.elias.fetched} ${w.elias[paint]}`,
+    nearlyAlone() ? paintAloneLine() : w.close
+  ].filter(Boolean).join("\n\n");
+}
 // Going hungry for the landing: what it takes out of a crew, and the orders that offer it.
 const HUNGRY_COHESION = 12;
 
@@ -20,39 +37,33 @@ registerScenes({
 
   sun_payoff: {
     get text() {
-      const told = toldOtherwise("sun_payoff"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
-      if (told) return told;
-      // SUN-FLAT-SCREENS-01: what the marks are used for, and who has brought the paint. Same three answers.
-      let t = ``;
-      if (isAlive("sela")) {
-        t += `There are yellow circles all over the ship now. This morning you gave somebody directions by them, and didn't notice.\n\n`;
-        t += `Sela has come to ask about them. "If you paint them out, it is a corridor again," she says. "If you leave them, somebody will ask me what the rule is. There is no rule. I put them where a person would stop."\n\n`;
-        // SUN-CALLBACKS-01: the petition test, filed with the marks. Text only.
-        if (state.promises.sela === "kept") t += `"At the petition you stood between me and the room. I have filed that under the same heading as the circles. It is not a small heading."\n\n`;
-        else if (state.promises.sela === "broken") t += `"The room put its fear on me, and you let it. The circles are still mine. They were never the room's to take, or yours to give."\n\n`;
-      } else {
-        t += `There are yellow circles all over the ship, and there's nobody to draw any more of them. They've started to wear away at the height where people put a hand out.\n\n`;
-      }
-      if (isAlive("jiro")) t += `"They're not navigation," says Jiro. "But half the signs on this deck are gone, and these are where they say they are."\n\n`;
-      // SUN-CREW-LIVES-04: if he has come to look after one of them, he no longer wants them gone.
-      if (isAlive("elias")) t += `Elias has brought a tin of gray paint. ${{
-        held: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`,
-        again: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`,
-        his: `"I'm bound to offer," he says. He hasn't taken the lid off.`,
-        both: `"I'm bound to offer," he says. He hasn't taken the lid off.`
-      }[state.flags.stripe_end] || `"A sign's an order," he says. "I didn't give those. Nor did you."`}\n\n`;
-      t += nearlyAlone() ? paintAloneLine() : `It's only paint. Nobody has gone back to work.`;
-      return t;
+      // SUN-SELA-ARC-01: somebody has begun to cut. The same three flags as before; what the paint means has changed.
+      return toldOtherwise("sun_payoff") || sunPayoffText({ // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
+        wall: `Somebody has been at number nine.
+
+It's the one by the laundry. There are scratches in the paint, round the edge of it, and some of them go down into the metal. The bread knife is back in its drawer. There's yellow on it.`,
+        sela: `"I could have told them that a knife would not do it," says Sela. "I do not think that they wanted to stop the vault. I think that they were cold."`,
+        kept: `"You stood between me and the room," she says. "I would do the same for the wall. But there are twenty-three walls, and there is one of me."`,
+        broken: `"You left that page up for two suppers, and I ate underneath it," she says. "I would like to know, before tonight, if you are going to leave this up as well."`,
+        count: `"There are twenty-three," says Sela. "A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross."`,
+        spine: `"Nobody has touched the ones along the spine," says Sela. "Those are in a row, and they are people. Mine are by themselves, and there are twenty-three. A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross."`,
+        jiro: `"If you paint them out, you'd have twenty-three gray patches," says Jiro. "They'd be just as easy to count."`,
+        elias: { fetched: `Elias has brought a tin of gray paint.`, stays: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`, bound: `"I'm bound to offer," he says. He hasn't taken the lid off.`,
+          rest: `"You can't cut what you can't find," he says.` },
+        close: `Everybody has stopped to look at the wall. It's easier than looking at each other.`
+      });
     },
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Leave them up. It's what people steer by now.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? `Nobody cheers. By the next watch there's another yellow circle, at the blind corner by the galley, where people are always walking into each other.`
-          : !visibleLivingCrewCount() ? `There's nobody to tell. On the next watch you put up a new one yourself, at the blind corner by the galley. It isn't very round.`
-          : `Nobody cheers. By the next watch there's a new one, at the blind corner by the galley. It isn't very round. ${nearlyAlone() ? `${lastOneName()} won't say who did it.` : `Nobody will say who did it.`}`, { who: "sela", text: `"That one is not mine," says Sela. She goes back later, all the same, and makes the edge of it clean.` }] });
+        opts.push({ text: "Paint four hundred. Then nobody can say which ones matter.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? { who: "sela", text: `"Four hundred," says Sela. She looks into the tin. "I will need a bigger pot."` } : `You start that night, at the blind corner by the galley. The first one isn't very round.`,
+          !visibleLivingCrewCount() ? `It takes you most of a watch to do eleven. You've got nothing else to do, and it's surprising how much better you feel.`
+          : nearlyAlone() ? `The two of you do eleven, before supper. Nobody could say that they were good.`
+          : `By the next watch there are eleven new ones, and one of them has a face. ${isAlive("sela") ? `Hers are the round ones. Somebody will have to go back and spoil those.` : `Nobody will say who did it.`}`] });
       }
-      opts.push({ text: "Paint them out. One ship, one set of signs.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
-      opts.push({ text: "Say nothing about it, either way.", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [`You walk past them on your way out, and you don't say anything. ${nearlyAlone() ? `Nobody asks what you meant by it.` : `By evening everybody has worked out what you meant by it, and no two of them agree.`}`] });
+      opts.push({ text: "Paint them out. Nobody can cut what they can't find.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was. There are twenty-three of them.${spineCircles() ? ` Nobody goes near the ones along the spine.` : ``}`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
+      opts.push({ text: "\"Leave them. I won't hide a thing from my own crew.\"", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [nearlyAlone() ? `You sit down on the deck with your back to number nine. It's quite warm.${lastOneName() ? ` After a bit ${lastOneName()} sits down as well.` : ``} In the end you go and get the knife out again, and you cut the bread.`
+        : `You sit down on the deck with your back to number nine. It's quite warm. After a bit somebody else sits down, and then somebody else. It goes on until about four in the morning. Then somebody gets up, and fetches the bread knife out of its drawer, and cuts everybody some bread with it.`] });
       return opts;
     },
     get image() {
@@ -148,7 +159,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         if (state.flags.outside_weld === "nine") t += `Between frame twenty and frame twenty-eight there are nine good plates, and nothing behind them ticks.\n\n`;
         else if (state.flags.outside_weld === "four") t += `Between frame twenty and frame twenty-eight, four plates of scrap are holding on out of stubbornness.\n\n`;
         else if (state.flags.outside_weld === "lockers") t += `Between frame twenty and frame twenty-eight, two plates are new. The other seven were traded for forty tins of fish.\n\n`;
-        if (state.flags.sun_doctrine === "doctrine") t += `The yellow marks are still up. ${nearlyAlone() ? `You go by them without thinking about it.` : `People go by them without being told to.`}\n\n`;
+        if (state.flags.sun_doctrine === "doctrine") t += `There are yellow circles going up all over the ship, and some of them are terrible. ${nearlyAlone() ? `You've begun to lose track of which are which.` : `People have begun to lose track of which are which.`}\n\n`;
         else if (state.flags.sun_doctrine === "scrubbed") t += `Where the yellow was there's gray paint, and in some lights you can still see a circle through it.\n\n`;
         t += bookMarksLine(); // SUN-THE-BOOK-01 (L-064)
         t += roomsFinalLine(); // SUN-REBUILD-SHIP-01
