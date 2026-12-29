@@ -1466,6 +1466,11 @@ body::before {
   color: #d8e4f0;
   max-width: 28rem;
 }
+
+/* SUN-SAY-HOW-01: the crew start a new part of the page, under this button. */
+#what-remains-screen > #btn-report-remains {
+  margin-bottom: 32px;
+}
 .title-save-chip:not(.hidden) ~ .title-save-note { display: none; }
 
 .report-text {
