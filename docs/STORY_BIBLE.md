@@ -188,6 +188,11 @@ Sela puts down an argument for nineteen hundred. Vess talks to you by radio from
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
 forty-one of your yeses, and thirty-nine were right). Amara: you gave your supper away, and it had the one onion in it. Sela: nobody asked her at the
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
+**The hour** (your partner, two runs in three, in place of the quarrel, L-100, `src/scenes-141.js`): when the air or the heat goes, somebody has to hold a flap open in the main
+air trunk, or turn a wheel between the vault's two skins, for an hour. A mask is good for forty minutes, and it's sixty degrees by the vault. There's a slate by the hatch for names,
+and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking.
+Afterward there may be a rule: she hears an order before the others do. Mira has a list of fifty-three things that could ever want a person to hold them. Amara's brother was
+eleven when he went into the bog after a calf, and their mother hit him with a wet towel all the way up the field.
 **The last night on Earth** (asked on the crew sheet, `last` in `src/crew-word.js`; later in the run they say more): it got light at about two in the morning, there was no
 sound, and people took photographs. Nobody says what it was, and no two agree about the color. Lena was working down her queue, and number forty-one was a boy with a cut foot;
 her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four

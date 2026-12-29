@@ -909,7 +909,8 @@ const BEFORE_LAST_ORDER = {
   vess: `Vess gets to you before you give the order. "When you've decided, tell me before you log it," she says. A half beat. "I've had enough last orders arrive as text."`
 };
 function beforeLastOrderLine() {
-  const near = closestLiving();
+  const near = closestLiving(), home = homeLastOrderLine(near); // SUN-UNDER-PRESSURE-01
+  if (home) return `${home}\n\n`;
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
 

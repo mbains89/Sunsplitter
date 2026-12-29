@@ -14,7 +14,7 @@
 // PRECONDITIONS: a run with a drawn event order. long_middle: three people or more. night_after: two or more.
 // STATE WRITES: flags months (who you spent them with, or "watch"), night_lena ("given" | "surgery" | "shut" | "sat"), night_tomas ("crate" |
 //   "racks" | "read" | "asked"), night_elias ("handles" | "turns" | "bed" | "mine" | "shared" | "left"), night_mira ("fork" | "aloud" |
-//   "supper" | "side"); cohesion, integrity; trust, affinity and one lean.
+//   "supper" | "side"), each of the four also "home", and waited (SUN-UNDER-PRESSURE-01, src/scenes-141.js: you have somebody to go home to); cohesion, integrity; trust, affinity and one lean.
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: every name is read from isAlive. The dead are only in what they wrote down, or used to do.
 // CANON: 91 days, from about day 22 to about day 113. Lena's 90 to 120 cycles are up as they end, and the 44 on the galley door
@@ -326,10 +326,10 @@ registerScenes({
   night_after: {
     get image() { return (NIGHTS[nightWho()] || NIGHTS.elias).image; },
     onEnter: () => { if (!nightWho() || visibleLivingCrewCount() < 2) return "lives_back"; },
-    get text() { const who = nightWho(); return who ? NIGHTS[who].text() : `The watch goes on.`; },
+    get text() { const who = nightWho(); return who ? NIGHTS[who].text() + nightHomeLine(who) : `The watch goes on.`; },
     get choices() {
       const who = nightWho();
-      return who ? NIGHTS[who].choices().map(choice => ({ ...choice, next: "lives_back" })) : [{ text: "Go on.", next: "lives_back" }];
+      return who ? [...NIGHTS[who].choices().map(choice => ({ ...choice, flag: { ...choice.flag, ...nightWaited(who) } })), ...nightHomeChoice(who)].map(choice => ({ ...choice, next: "lives_back" })) : [{ text: "Go on.", next: "lives_back" }];
     }
   }
 });
