@@ -23,6 +23,8 @@ jobs:
       - name: Check out the upload
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ticket/0.30.1-picture-inbox
+          fetch-depth: 20
           path: inbox
       - name: Check out the game
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

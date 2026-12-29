@@ -32,6 +32,9 @@ MARK = "<!-- last -->"
 BOT = {"GIT_COMMITTER_NAME": "github-actions[bot]", "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
 
 
+sys.dont_write_bytecode = True  # the commit takes all of scripts/
+
+
 class Stop(Exception):
     """Something Manraj can put right. The message goes on the page as it is."""
 
@@ -142,10 +145,15 @@ def body(changed, sizes, locked, nude, base, work):
     return "\n".join(lines)
 
 
+def upload_commit(inbox, field):
+    """The newest commit that isn't this job's own: another upload can come in while one is being worked on."""
+    return git(inbox, "log", "-1", "--perl-regexp", "--author=^(?!github-actions)", f"--format={field}")
+
+
 def swap(inbox, game, uploads, work, number):
     images = game / "images"
     names = sorted(p.stem for p in images.glob("*.jpg"))
-    pairs = pair_up(uploads, git(inbox, "log", "-1", "--format=%s"), names)
+    pairs = pair_up(uploads, upload_commit(inbox, "%s"), names)
     base, before = git(game, "rev-parse", "HEAD"), picture_tree(game)
     changed, sizes = {}, {}
     for name, file in pairs.items():
@@ -168,7 +176,7 @@ def swap(inbox, game, uploads, work, number):
     version = re.match(r"version/(\d+\.\d+\.\d+)", work)[1]
     branch = f"ticket/{version}-picture-{first.replace('_', '-')}{f'-and-{more}-more' if more else ''}-{number}"
     title = f"SUN-SWAP-PICTURE-01: a new {first}{f' and {more} more' if more else ''}"
-    who, mail = git(inbox, "log", "-1", "--format=%an%n%ae").split("\n")
+    who, mail = upload_commit(inbox, "%an%n%ae").split("\n")
     git(game, "add", "scripts")
     git(game, "checkout", "-q", "-b", branch)
     git(game, "commit", "-q", "-m", title, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=mail, **BOT)
@@ -196,7 +204,7 @@ def main():
         branch, link, names = swap(inbox, game, uploads, args.work, args.number)
         if args.push:
             git(game, "push", "-q", "origin", branch)
-        ok, said = True, f"**{', '.join(f'`{n}`' for n in names)} is ready.** [Tap here, then tap \"Create pull request\"]({link}). ({stamp})"
+        ok, said = True, f"**{', '.join(f'`{n}`' for n in names)} {'are' if len(names) > 1 else 'is'} ready.** [Tap here, then tap \"Create pull request\"]({link}). ({stamp})"
     except Stop as stop:
         said = f"**That didn't work.** {stop} ({stamp})"
     except Exception as problem:  # not Manraj's to put right: say so on the page, and keep the detail in the log
@@ -208,7 +216,11 @@ def main():
     git(inbox, "rm", "-q", "-f", "--ignore-unmatch", "--", *[p.name for p in uploads], GIT_LITERAL_PATHSPECS="1")
     git(inbox, "commit", "-q", "-m", "The last upload: " + ("ready" if ok else "stopped"), GIT_AUTHOR_NAME=BOT["GIT_COMMITTER_NAME"], GIT_AUTHOR_EMAIL=BOT["GIT_COMMITTER_EMAIL"], **BOT)
     if args.push:
-        git(inbox, "push", "-q", "origin", "HEAD")
+        try:
+            git(inbox, "push", "-q", "origin", "HEAD")
+        except RuntimeError:  # another upload came in meanwhile, and has its own turn after this
+            git(inbox, "pull", "-q", "--rebase", "origin", git(inbox, "branch", "--show-current"), **BOT)
+            git(inbox, "push", "-q", "origin", "HEAD")
     print(said)
     return 0 if ok else 1
 
