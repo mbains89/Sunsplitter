@@ -55,9 +55,11 @@ function livesCast(beat) { return LIVES_BEATS[beat].cast.every(isAlive); }
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
+  if (id === "final_choice" && state.scene === "reckon_summary") return id; // SUN-WHOLE-RUN-01: everybody is on the bridge, and you have only turned round to read the form
   const beat = Object.keys(LIVES_BEATS).find(key => livesCast(key) && LIVES_BEATS[key].due(id));
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
+  if (id === "final_choice" && state.scene !== "lives_back") state.flags.lives_more = true; // SUN-WHOLE-RUN-01: the last place there is, so one more may come before it
   return beat;
 }
 
@@ -204,10 +206,10 @@ function livesRefusalEnding() {
   return "";
 }
 function livesNamesEnding() {
-  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one
+  // SUN-WEAK-SCENES-01: the last order about the circles (sun_payoff) comes after this one. SUN-WHOLE-RUN-01: it is about Sela's twenty-three, and these are left alone.
   if (state.flags.sun_doctrine === "scrubbed" && ["helped", "ours"].includes(state.flags.names_up)) return isAlive("vess")
-    ? `The circles along the spine came down with the rest. Vess still walks it at the same hour, and says the names to the paint.`
-    : `The circles along the spine came down with the rest. In the right light you can still see them.`;
+    ? `The gray paint stopped where the spine starts. Dawnbreak's circles are still up. Vess walks along them at the same hour every night, and says the names.`
+    : `The gray paint stopped where the spine starts. Dawnbreak's circles are still up, all in a row.`;
   return {
     helped: `The circles are still up along the spine. The last one isn't very round.`,
     ours: `The circles are still up along the spine, theirs and yours. There is a space at the end of the row. Nobody has said what it is for.`,
@@ -378,7 +380,7 @@ Nobody says anything.
   refuse_ring: {
     image: "images/mira_arms_folded.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
-    text: `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
+    text: () => toldThird() ? THIRD_LATE.refuse_ring() : `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
 
 "He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
 

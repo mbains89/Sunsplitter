@@ -181,7 +181,12 @@ He has a pencil behind his ear. You can see him wanting to use it.`,
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (!livesCast("rounds_alone") || isAlive("elias")) return "lives_back"; },
     text: () => {
-      let t = `It's four in the morning, and somebody is walking the corridor and trying the doors. You are out of your bunk before you remember.
+      // SUN-WHOLE-RUN-01: what you did about his roster, the evening after (night_after, src/scenes-135.js)
+      let t = `${{ mine: `It's four in the morning, and you're the one who has the doors now. Somebody else is out in the corridor, trying them.`,
+        shared: `It's four in the morning, and somebody is walking the corridor and trying the doors. There's a name on the roster for tonight. When you put your head out, it isn't them.`,
+        turns: `It's four in the morning, and somebody is walking the corridor and trying the doors. It's too slow to be whoever drew the short spoon.`,
+        handles: `It's four in the morning, and somebody is walking the corridor and trying the doors. For once it isn't you.` }[state.flags.night_elias]
+        || `It's four in the morning, and somebody is walking the corridor and trying the doors. You are out of your bunk before you remember.`}
 
 It's Vess. She does his route, at his speed. She stops at every door. It takes you a while to work out what's wrong with it. She is leaving room. There are four paces in front of her, and there's nobody in them.\n\n`;
       if (state.flags.rounds === "half") t += `Halfway along she stops. "Clear," she says. She waits about as long as you would wait for somebody. Then she goes on.\n\n`;

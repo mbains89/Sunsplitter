@@ -15,6 +15,8 @@ function holdOrder() {
 function paintAloneLine() { return lastOneName() ? `You put the knife back in its drawer. You've both watched you do it.` : `You put the knife back in its drawer. Then you shut the drawer.`; }
 // SUN-SELA-ARC-01: sun_payoff, in whichever words this run has. A save from before list_lines hears first what the circles are. With one
 // person left, or nobody, there's no wondering who it was: the hand on the wall is yours.
+// SUN-WHOLE-RUN-01: Sela and Vess have painted one along the spine for everybody on Dawnbreak (names_up), and nobody was told to scrub them.
+function spineCircles() { return ["helped", "ours"].includes(state.flags.names_up); }
 function sunPayoffText(w) {
   const sela = isAlive("sela"), paint = { held: "stays", again: "stays", his: "bound", both: "bound" }[state.flags.stripe_end] || "rest"; // SUN-CREW-LIVES-04: he may look after one of them by now
   return [
@@ -22,7 +24,7 @@ function sunPayoffText(w) {
     nearlyAlone() ? `You're at number nine, by the laundry, with your hand flat on it. It's warm. You don't know how long you've been standing there. You'd only been going to cut some bread, and you've still got the knife.` : w.wall,
     sela && (nearlyAlone() ? `"I stood there last night," says Sela, behind you. "I had not brought a knife. I only thought about it."` : w.sela),
     sela && { kept: w.kept, broken: w.broken }[state.promises.sela], // SUN-CALLBACKS-01: the petition test
-    sela ? w.count : `There are twenty-three of them. Anybody can count to twenty-three. You try to think how many there'd have to be before nobody could.`,
+    sela ? (spineCircles() ? w.spine : w.count) : spineCircles() ? `Nobody has been near the ones along the spine. Those are for people, and they're in a row. It's Sela's that are by themselves, and there are twenty-three of them. You try to think how many there'd have to be before nobody could count them.` : `There are twenty-three of them. Anybody can count to twenty-three. You try to think how many there'd have to be before nobody could.`,
     isAlive("jiro") && w.jiro,
     isAlive("elias") && `${w.elias.fetched} ${w.elias[paint]}`,
     nearlyAlone() ? paintAloneLine() : w.close
@@ -44,6 +46,7 @@ It's the one by the laundry. There are scratches in the paint, round the edge of
         kept: `"You stood between me and the room," she says. "I would do the same for the wall. But there are twenty-three walls, and there is one of me."`,
         broken: `"You left that page up for two suppers, and I ate underneath it," she says. "I would like to know, before tonight, if you are going to leave this up as well."`,
         count: `"There are twenty-three," says Sela. "A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross."`,
+        spine: `"Nobody has touched the ones along the spine," says Sela. "Those are in a row, and they are people. Mine are by themselves, and there are twenty-three. A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross."`,
         jiro: `"If you paint them out, you'd have twenty-three gray patches," says Jiro. "They'd be just as easy to count."`,
         elias: { fetched: `Elias has brought a tin of gray paint.`, stays: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`, bound: `"I'm bound to offer," he says. He hasn't taken the lid off.`,
           rest: `"You can't cut what you can't find," he says.` },
@@ -58,7 +61,7 @@ It's the one by the laundry. There are scratches in the paint, round the edge of
           : nearlyAlone() ? `The two of you do eleven, before supper. Nobody could say that they were good.`
           : `By the next watch there are eleven new ones, and one of them has a face. ${isAlive("sela") ? `Hers are the round ones. Somebody will have to go back and spoil those.` : `Nobody will say who did it.`}`] });
       }
-      opts.push({ text: "Paint them out. Nobody can cut what they can't find.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was. There are twenty-three of them.`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
+      opts.push({ text: "Paint them out. Nobody can cut what they can't find.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was. There are twenty-three of them.${spineCircles() ? ` Nobody goes near the ones along the spine.` : ``}`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
       opts.push({ text: "\"Leave them. I won't hide a thing from my own crew.\"", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [nearlyAlone() ? `You sit down on the deck with your back to number nine. It's quite warm.${lastOneName() ? ` After a bit ${lastOneName()} sits down as well.` : ``} In the end you go and get the knife out again, and you cut the bread.`
         : `You sit down on the deck with your back to number nine. It's quite warm. After a bit somebody else sits down, and then somebody else. It goes on until about four in the morning. Then somebody gets up, and fetches the bread knife out of its drawer, and cuts everybody some bread with it.`] });
       return opts;

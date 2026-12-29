@@ -49,8 +49,8 @@ function bandDue(story, id) {
 // The corridor, but never in the place of an alarm that's about to break into it (corridorCallDue, src/state.js).
 function bandCorridor(id) { return hisCorridor(id) && !(id === "act3_spine_next" && corridorCallDue()); }
 function bandBack(id) { return hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.band_at || 0) + 2); }
-// Whoever they stood in front of in the corridor, or after the crisis, still gets a look in (lives_back reads this, scenes-80.js).
-function bandMore() { const next = state.flags.lives_next; if (hisCorridor(next) || hisLate(next)) state.flags.lives_more = true; }
+// Whoever they stood in front of in the corridor, or after the crisis, still gets a look in (lives_back reads this, scenes-80.js, and livesHandoff sees to final_choice itself).
+function bandMore() { const next = state.flags.lives_next; if (next !== "final_choice" && (hisCorridor(next) || hisLate(next))) state.flags.lives_more = true; }
 function bandStart(story) {
   if (!bandCan(story)) return "lives_back";
   state.flags.band_at = act3SpineSpent();

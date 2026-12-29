@@ -9,7 +9,8 @@
 //   Not when the last order was to hold course either: the planet is a few days off then, and this takes a month.
 //   To take the chapter out: make aboardNext return "".
 // PRECONDITIONS: aboardNext(): a run with an event order (never an older save), three people or more. aboard_pass: everybody has
-//   been told about the planet as well, and the ship wasn't turned for home.
+//   been told about the planet as well, and the ship wasn't turned for home. It goes by once: after the order to keep them alive one
+//   day at a time it is order_out that shows it, and in the second run of three this one stands in its place (passInstead, src/scenes-125.js).
 // STATE WRITES: flags.aboard_alarm (laugh | keep | chair), flags.aboard_day (table | swap | class), flags.aboard_birthday
 //   (take | tell | share), flags.aboard_pass (wave | name | dark), flags.aboard_told (again | wrong | new). Read by aboardEndingLine only. No choice here has an effect, so none can move a run to another ending.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes from aboardVoices, which asks isAlive, or is a living
@@ -26,7 +27,7 @@ const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
 function aboardNext() {
   const f = state.flags;
   if (!eventOrderDrawn("act1") || f.final === "hold" || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
-  if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn") return "aboard_pass"; // not in a run that was past it already
+  if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn" && !(f.final === "endure" && f.last_order)) return "aboard_pass"; // not in a run that was past it already, nor one that has just watched it go by (order_out, SUN-WHOLE-RUN-01)
   return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : !f.aboard_told ? "aboard_told" : childDue() ? "child_coming" : ""; // childDue: SUN-ONE-MORE-01, src/scenes-133.js
 }
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };
@@ -144,15 +145,8 @@ It takes forty minutes. Nobody goes to get on with anything.`,
   aboard_alarm: {
     image: "images/alarm_panel_green.jpg",
     onEnter: () => aboardIsNot("aboard_alarm"),
-    text: () => `For nine days nothing goes wrong. On the tenth day the alarm goes off.
-
-Everybody does it right. You're all in the spine in under a minute, with your boots on the wrong feet. Somebody has brought the big wrench. The board says FIRE, GALLEY.
-
-It's a sock. It was hung up over the heater to dry.
-
-Nobody says anything. The alarm's still going. Then somebody starts to laugh, and has to sit down on the deck, and after that none of you can help it.
-
-${aboardVoices({
+    text: () => {
+      const voices = aboardVoices({
     tomas: `"It's my sock," says Tomas. "I'd like to say so now, before anybody works it out."`,
     elias: `"Fifty-one seconds," says Elias. "It's the best that we've done." He looks at the sock. "I'm logging it."`,
     lena: `"Everybody in this passage has a pulse of a hundred and forty," says Lena. "I've checked mine. For a sock."`,
@@ -161,9 +155,19 @@ ${aboardVoices({
     amara: `"When my mother wanted us in, she'd bang on a pot," says Amara. "It was every bit as loud. You never once thought that you were going to die."`,
     jiro: `"Three notes," says Jiro. "Then there's a gap. I've been lying awake in that gap since the yard."`,
     sela: `"I do not like what it says," says Sela. "It says run. It has never once said where."`
-  }, 0)}
+  }, 0);
+      return toldThird() ? THIRD_LATE.aboard_alarm(voices) : `For nine days nothing goes wrong. On the tenth day the alarm goes off.
 
-Somebody turns it off. In the quiet you can see that there's one pair of hands still shaking. You look to see whose they are, and they're yours.`,
+Everybody does it right. You're all in the spine in under a minute, with your boots on the wrong feet. Somebody has brought the big wrench. The board says FIRE, GALLEY.
+
+It's a sock. It was hung up over the heater to dry.
+
+Nobody says anything. The alarm's still going. Then somebody starts to laugh, and has to sit down on the deck, and after that none of you can help it.
+
+${voices}
+
+Somebody turns it off. In the quiet you can see that there's one pair of hands still shaking. You look to see whose they are, and they're yours.`;
+    },
     choices: [
       { text: "\"Find it another sound. One that we wouldn't mind waking up to.\"", next: "aboard_day", flag: { aboard_alarm: "laugh" },
         reply: [`It takes four days to agree about it. In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
@@ -212,6 +216,17 @@ They've all found somewhere to lean, and they're looking at you. It isn't the wa
     onEnter: () => aboardIsNot("aboard_birthday"),
     text: () => {
       const who = ["amara", "lena", "tomas", "mira", "jiro", "elias", "vess"].find(isAlive);
+      const voices = aboardVoices({
+        elias: `Elias gives you a key. "It isn't to anything," he says. "I thought that you should have one that isn't to anything."`,
+        vess: `Vess has made you a tape. It's forty minutes of everybody else, asleep. "It's so that you'll know they're all there," she says.`,
+        mira: `Mira gives you a bolt, in a box. "It's the one in your hatch that used to rattle," she says. "You never reported it. I could tell from your face."`,
+        sela: `"I have given you an hour," says Sela. "It is one of mine. You may spend it on whatever you like. You may not spend it on work."`,
+        lena: `Lena gives you your own chart. She has written WELL at the bottom of it, and signed it. "I don't hand those out," she says.`,
+        jiro: `Jiro has drawn you a line, on a very long piece of paper. It's everywhere that you've been since the yard, and it has a good many corners in it. He has put a dot at the end. "That's now," he says.`,
+        amara: `Amara gives you a bean, in a mug, with your name on it. "It's had your name on it for weeks," she says. "I've been telling it that you were coming."`,
+        tomas: `Tomas has made you a spoon, out of a crate. It still says THIS WAY UP on the handle. "That's in case you're tired," he says.`
+      }, 1);
+      if (toldThird()) return THIRD_LATE.aboard_birthday(who ? crewFirstName(who) : "somebody", voices); // SUN-THIRD-RUN-05
       return `For a week now, people have been going quiet when you come in. There's wet paint somewhere. Nobody will tell you what it's for.
 
 Then one night you open your own door, and they're all in there.
@@ -224,16 +239,7 @@ You tell them that it isn't your birthday.
 
 There are presents.
 
-${aboardVoices({
-        elias: `Elias gives you a key. "It isn't to anything," he says. "I thought that you should have one that isn't to anything."`,
-        vess: `Vess has made you a tape. It's forty minutes of everybody else, asleep. "It's so that you'll know they're all there," she says.`,
-        mira: `Mira gives you a bolt, in a box. "It's the one in your hatch that used to rattle," she says. "You never reported it. I could tell from your face."`,
-        sela: `"I have given you an hour," says Sela. "It is one of mine. You may spend it on whatever you like. You may not spend it on work."`,
-        lena: `Lena gives you your own chart. She has written WELL at the bottom of it, and signed it. "I don't hand those out," she says.`,
-        jiro: `Jiro has drawn you a line, on a very long piece of paper. It's everywhere that you've been since the yard, and it has a good many corners in it. He has put a dot at the end. "That's now," he says.`,
-        amara: `Amara gives you a bean, in a mug, with your name on it. "It's had your name on it for weeks," she says. "I've been telling it that you were coming."`,
-        tomas: `Tomas has made you a spoon, out of a crate. It still says THIS WAY UP on the handle. "That's in case you're tired," he says.`
-      }, 1)}
+${voices}
 
 They're waiting for you to do something about the lamp.`;
     },

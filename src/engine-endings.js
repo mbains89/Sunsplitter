@@ -344,7 +344,7 @@ function yellowCircleCold() {
 }
 
 function buildYellowCircleText(vaultSac) {
-  let text = `There's no sun out of the window, and there won't be one for a very long time. Nobody has asked you about it this week.\n\nThere are four hundred and thirty-one yellow circles on this ship. Twenty-three of them matter, and nobody aboard could tell you which. Sela couldn't. She has tried. She goes round in the evenings with the lamp, to see who has been busy.`;
+  let text = `There's no sun out of the window, and there won't be one for a very long time. Nobody has asked you about it this week.\n\nThere are four hundred and thirty-one yellow circles on this ship. Twenty-three of them matter, and nobody aboard could tell you which. Sela couldn't. She has tried. She goes round in the evenings with the lamp, to see who has been busy.${spineCircles() ? ` That's without the row along the spine. Nobody would mix those up.` : ``}`;
   if (isAlive("sela") && state.promises.sela === "broken") text += ` She says good evening to everybody she meets, by name. She calls you Commander.`; // SUN-REVIEW-STORY-01
   else if (yellowCircleCold()) text += ` She has never asked you to hold it for her. You've never offered.`; // SUN-SELA-ARC-01
   // Only cite acts that can actually have occurred this run

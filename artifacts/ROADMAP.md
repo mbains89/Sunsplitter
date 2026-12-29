@@ -885,7 +885,7 @@ Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes t
 - **The Commander, Elias, Tomas and Jiro do something stupid together** (SUN-IN-ON-IT-01, `src/scenes-139.js`). They mend a tap that Mira has told them not to touch, and flood the galley. Elias asks to be robbed of his left boot while he's in it. Jiro's secret landing game gets out, and everybody helps. Two of the three in a run, a different one sitting out each time, and each comes back later: the part left over, Elias's revenge, and the landing.
 - It takes two of the three men, living and on terms with the Commander. If one of them dies in between, the later scene is about what he hid, wrote down or left running.
 - **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
-- They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. LENGTH_LINE
+- They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
 - To take a story out: take its lines out of `LIVES_BEATS` in that file.
 
 ### Tenser numbers, 2026-12-26 (L-082)

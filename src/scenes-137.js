@@ -143,9 +143,17 @@ So you try them on the chart. They're places. There's one for every week, for tw
 
 You look where it ought to be today, and there's a lamp there.`
 };
+// SUN-WHOLE-RUN-01: "Nobody hears about this." Sela said that she'd be no use at it, and somebody has the card now.
+function listLeakLine(reader) {
+  if (state.flags.list_told !== "kept" || !reader || nearlyAlone()) return "";
+  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(!sela ? ["elias", "mira", "jiro"] : toldThird() ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
+  if (reader === knew) return `You'd said that nobody was to hear about it. So ${name} has waited until everybody else is asleep.\n\n`;
+  return sela ? `You'd said that nobody was to hear about it. Then ${name} asked Sela what was on her card, and Sela told ${{ jiro: "him" }[reader] || "her"}. She'd said that she would.\n\n`
+    : `You'd said that nobody was to hear about it. Then ${name} wanted the drawings, and got them down off the locker, and the card was rolled up inside.\n\n`;
+}
 function listChartText() {
   const reader = listFinder(inTelling(["jiro", "vess", "mira"], ["vess", "jiro", "mira"], ["mira", "vess", "jiro"]));
-  return `${LIST_READS[reader]()}
+  return `${listLeakLine(reader)}${LIST_READS[reader]()}
 
 It's very small, and it's yellow, and it isn't far away.${isAlive("sela") ? `
 
@@ -225,11 +233,11 @@ registerScenes({
 
 "It will not stay where I put it," she says. "I would be glad of a person."`)}
 
-So you stand by the main hatch and hold the end of a piece of string. She walks off down the corridor, very straight, and you can hear her counting. She stops. She looks at a card, and she kneels down, and she paints a yellow circle on the wall, about as big as a plate. It takes her a long time. She does the edge twice.
+${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end of a piece of string. She walks off down the corridor, very straight, and you can hear her counting. She stops. She looks at a card, and she kneels down, and she paints a yellow circle on the wall, about as big as a plate. It takes her a long time. She does the edge twice.
 
 "That is three," says Sela, when she gets back. "There are twenty-three. They gave me the list when they gave me the crate. It is a blessing, for the ship." She begins to wind up the string. "The other column is hymns, I think. Nobody said.
 
-"It is the only thing that I have been given to do," she says. "I am trying not to hurry it." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`,
+"It is the only thing that I have been given to do," she says. "I am trying not to hurry it." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`}`,
     choices: [
       { text: "\"I like knowing what to do in the morning.\"", next: "lives_back", flag: { list_held: "morning" }, affinity: { sela: 5 }, effects: { cohesion: 1 },
         reply: [{ who: "sela", text: `"Yes," says Sela. She's so pleased that she drops the string. "That is it exactly. I have twenty more mornings." She goes after it down the corridor.` }] },
@@ -276,7 +284,7 @@ So you stand by the main hatch and hold the end of a piece of string. She walks 
       return [
         { text: "Blink a lamp at it. See if it comes.", next: "list_boat" },
         { text: "Leave it alone. Nobody aboard is waiting for a lift.", next: "lives_back", flag: { list_boat: "passed" }, effects: { cohesion: 1 },
-          reply: [`It keeps up with you for another nine days, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
+          reply: [`It keeps up with you for two more weeks, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
             ...(isAlive("sela") ? [{ who: "sela", text: `Sela goes to look at it in the evenings, until she can't tell it from the others. "It was a kind thing to send," she says. "I would have liked to know who it was for."` }] : [])] }
       ];
     }
