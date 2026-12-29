@@ -470,8 +470,8 @@ function validImportedSnapshot(data) {
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
     winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
-    months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat"], night_tomas: ["crate", "racks", "read", "asked"],
-    night_elias: ["handles", "turns", "bed", "mine", "shared", "left"], night_mira: ["fork", "aloud", "supper", "side"], // SUN-TIME-PASSES-01
+    months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
+    night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
     winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
@@ -537,6 +537,8 @@ function validImportedSnapshot(data) {
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
+    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
+    waited: ["no", ...CLOSE_PARTNERS.flatMap(who => ["lena", "tomas", "elias", "mira"].filter(dead => dead !== who).map(dead => `${who}_${dead}`))], // SUN-UNDER-PRESSURE-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01

@@ -104,7 +104,8 @@ function whereToList() {
 // who has just spoken before the order (beforeLastOrderLine) lets somebody else have the word, if there is anybody.
 function orderAnswer(order) {
   const against = WHERE_ORDER.filter(who => isAlive(who) && WHERE_TO[who].order !== order && WHERE_TO[who].other[order]);
-  const near = closestLiving(), spoke = near && !near.away && against.length > 1 ? near.who : "";
+  const near = closestLiving(), told = state.flags.home_end === "rule" && homeLastOrderLine(near) ? state.flags.press_who : ""; // SUN-UNDER-PRESSURE-01
+  const spoke = against.length > 1 ? told || (near && !near.away ? near.who : "") : "";
   const who = against.filter(one => one !== spoke).sort((a, b) => (state.affinity[b] || 0) - (state.affinity[a] || 0))[0];
   return who ? [{ who, text: WHERE_TO[who].other[order] }] : [];
 }

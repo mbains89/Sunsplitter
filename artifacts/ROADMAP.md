@@ -921,6 +921,16 @@ Manraj asked, 2026-12-28 16:30 UTC, for a review of the whole storyline, plot an
 - **The evening after** (`night_after`, the same file), after Lena, Tomas, Elias or Mira dies at their alarm: that night, the rest find what they did for everybody and never mentioned. After Mira's death Elias's own evening stays his. A date can't come straight after a death anymore, and the quiet hour before the crisis gives way when the last alarm had one of these.
 - Nothing has a price beyond a few points of cohesion or hull, nobody can die, and no ending's gate, title or meaning changes. To take one out: take its line out of `LIVES_BEATS` in `src/scenes-80.js`.
 
+### Love under pressure, 2026-12-28 (L-100)
+
+Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tested by the big emergencies, and your orders have a cost at home".
+
+- **The hour** (SUN-UNDER-PRESSURE-01, `press_<name>` in `src/scenes-141.js`), once a run, when the air or the heat goes and before anything has been tried. Somebody has to hold a flap or turn a wheel for an hour, and there's a slate for names. The Commander's partner has put hers on it. Leave it there, rub it out and send somebody she minds about, or go. Whoever goes in is hurt, and gets over it.
+- **At home** (`home_<name>`), once the crisis has been answered: what that order did to the two of you. Nothing undoes it. There can be a rule from then on (she hears it first), or it's held, or it stays open.
+- **She may not ask.** The evening after somebody dies at an alarm (`night_after`) has one more answer: go home with her, and let the rest manage. If the Commander stays with the crew, the next time she goes in first, and says so on the channel.
+- **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
+- **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
+
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
 Manraj, 2026-12-28 16:29 UTC: "the yellow circle story arc with sela seems dumb, can we redo that whole arc?" Offered three directions, Manraj answered at 17:45 UTC: "lets go with direction 1, they can also represent location on the sector map".
