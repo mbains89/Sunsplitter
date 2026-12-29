@@ -40,7 +40,7 @@ const VERSION = "0.36";
 //   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
 //   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
 //   src/scenes-140.js: blue ("blue" | "new" | "like"), blue_end ("manners" | "move" | "birthday"), blue_late (she started after the late crisis). Read there too.
-//   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
+//   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_read ("order" | "way" | "lullaby": what you said that the card was), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
