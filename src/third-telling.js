@@ -801,7 +801,7 @@ const THIRD_LATE = {
   // scenes-137.js: after the string in the corridor has led you to her
   list_string: () => `So you take over from her foot, and you're the person. The string goes tight, and then loose. When you lean out to look, she's kneeling on the deck a long way down, painting a yellow circle on the wall. It's as big as a plate. She goes round the edge of it again, and there was nothing wrong with it the first time.
 
-"That is number three," says Sela, when she comes back. She ticks it, and gives you the card to hold. "It came with the crate. It is a blessing, so that the ship will be all right. The numbers in front are how far to walk. I think that the ones behind are hymns. I did not like to ask."
+"That is number three," says Sela, when she comes back. She ticks it, and gives you the card to hold. "It came with the crate. It is a blessing, so that the ship will be all right. You walk as far as the first number says, and you stop. I suppose that the last number is for a hymn. I did not like to ask."
 
 She winds the string round her hand, and undoes it, and does it again.
 
