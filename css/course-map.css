@@ -85,3 +85,9 @@
 .blessing-read .blessing-line b { display: inline-block; width: 1.1em; margin: 0 3px 0 0; text-align: center; border-radius: 50%; box-shadow: 0 0 0 1.5px #a87900; }
 
 html[data-reading-font="opendyslexic"] .blessing { font-family: "OpenDyslexic", var(--font-ui); font-size: 14px; }
+
+@media (max-width: 359px) {
+  .blessing { padding: 12px 6px 14px; font-size: 14px; }
+  .blessing-line b { font-size: 17px; }
+  .blessing-paces, .blessing-hymn { font-size: 13px; }
+}
