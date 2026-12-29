@@ -19,9 +19,10 @@
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every name is read from isAlive. A dead Sela is only in her coat pocket and her ticks.
 // CANON: the man with the cutter never got aboard and is never named. The boat is a machine: polite, and out of date. Nobody says who
 //   the Commander was, or why they tap the frame.
-// IMAGE: REUSE quiet_sela.jpg (Sela, living, in the scene); after_supper_cold.jpg, corridor_half_dark.jpg, berth_door_ajar.jpg
+// IMAGE: REUSE quiet_sela.jpg (Sela, living, in the scene); sela_card.jpg (Manraj's, with the real words set on it: the drawings and
+//   the card, SUN-SELA-CARD-02), corridor_half_dark.jpg, berth_door_ajar.jpg
 //   and corridor_growing_light.jpg (people-free); tether_ride.jpg (one suited figure). list_chart shows the map, and
-//   list_string, list_lines and list_words show the card (listCardHtml). Wanted: the card; a hand
+//   list_string, list_lines and list_words show the card (listCardHtml). Wanted: a hand
 //   on a warm yellow circle; a very small round boat with one seat and a folded coat.
 // ═════════════════════════════════════════════════════════════════
 
@@ -329,10 +330,10 @@ ${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and h
     ]
   },
 
-  // PRE: LIVES_BEATS.list_lines | WRITES: list_read by choice | DEATH: none | IMAGE: REUSE, people-free, one for each telling; the card (listCardHtml)
+  // PRE: LIVES_BEATS.list_lines | WRITES: list_read by choice | DEATH: none | IMAGE: images/sela_card.jpg (people-free), or REUSE the corridor or the door; the card (listCardHtml)
   // None of the three is wrong, and only one of them is what the card says.
   list_lines: {
-    get image() { return !isAlive("sela") ? "images/after_supper_cold.jpg" : inTelling("images/after_supper_cold.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : "images/after_supper_cold.jpg"); },
+    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : "images/sela_card.jpg"); },
     text: () => listLinesText(),
     get choices() {
       const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);

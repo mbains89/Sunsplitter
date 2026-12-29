@@ -28,6 +28,7 @@ const PICTURE_WORDS = new Map([
   ["act3_reckoning_delay", "Mira, Amara and Tomas across a table from you, ration trays between you."],
   ["act3_reckoning_heading", "Mira, Tomas and Elias bent over consoles under a round window of stars."],
   ["act3_reckoning_pattern", "Mira holds a tablet, with Tomas, Lena and Sela standing behind her."],
+  ["sela_card", "Sela's card, with twenty-three handwritten lines on it, lies on a drawing of the ship beside a yellow pencil."], // SUN-SELA-CARD-02
   ["after_supper_cold", "A mess table with five cups and nobody at it. One chair is turned away."],
   ["afterglow_amara", "Amara lies naked on a narrow bed in red light, smiling up."],
   ["afterglow_lena", "Lena lies naked on her side, damp with sweat, looking at you."],
