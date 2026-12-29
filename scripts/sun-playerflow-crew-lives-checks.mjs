@@ -215,6 +215,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (/on (its|their) hooks?|nobody takes down/.test(supper) !== (dead.length > 0 && aboard) || /undefined/.test(wall + supper)) errors.push("the supper does not know that " + dead + " died, " + telling);
   }
   // The draw: a known spelling, the right number of each kind, and nothing from last run that it could have passed over.
+  // Seeded: 8,000 draws by plain chance miss one of the 360 spellings about once in 200 runs of this check (it did on PR 896).
+  Math.random = seededRandom(896);
   const shown = {}; for (let n = 0; n < 8000; n++) { resetRunState(); const was = livesDraws()[n % livesDraws().length]; state.flags.lives_was = was; drawEventOrder(); const now = state.flags.lives_draw; shown[now] = true;
     if (!livesDraws().includes(now)) errors.push("unknown draw " + now);
     for (const [kind, { take, of }] of Object.entries(LIVES_STORIES)) { const mine = of.filter(k => now.split("-").includes(k)), again = mine.filter(k => was.split("-").includes(k)); if (mine.length !== take || again.length > Math.max(0, 2 * take - of.length)) errors.push(kind + " draw " + now + " after " + was); } }
