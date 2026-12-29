@@ -394,7 +394,7 @@ function yellowCircleRouteLines() {
     : f.circle_table === "said" ? ` The vault count is spoken at the table every night, before the salt.\n\n`
     : ` The argument about paste has rules now, and a champion.\n\n`;
   text += f.circle_log === "nothing" ? `The log says there was nothing to report. The only list there was went into the galley heater, and it boiled one cup of water.\n\n`
-    : f.circle_log === "count" ? `The log has one number in it for that cycle, and it doesn't say what of. Sela has the card. She keeps it in her other coat, and she has never looked at it since.\n\n`
+    : f.circle_log === "count" ? `The log has one number in it for that cycle, and it doesn't say what of. Sela has the card. ${f.list_read ? `She has crossed out the first two lines, and written two of her own. NOBODY IS COMING, SO GO TO SLEEP. OUR DOOR IS SHUT, AND WE ARE ALL INSIDE. Down the side it says NOT THE LINE TO THE CHILDREN now. She says it to them in the evenings.` : `She keeps it in her other coat, and she has never looked at it since.`}\n\n`
     : f.circle_log === "names" ? `The log has a list of names in it for that cycle. For the first time since the breach, it's a list of the living. The other list is in the vault, in a drawer, where it's cold.\n\n`
     : `There's one blank line in the log. The lamp was lit that night with the only list there was. Nobody noticed, except that it smelled of paint.\n\n`;
   return text;

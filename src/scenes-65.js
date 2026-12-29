@@ -255,7 +255,7 @@ function courseMapHtml(near) {
     return d + ` C${from.x} ${mid} ${p.x} ${mid} ${p.x} ${p.y}`;
   }, `M${points[0].x} ${points[0].y}`);
   const here = points.findIndex(at => at.kind === "here"), height = 60 + (rows.length - 1) * ROW;
-  // The second column of Sela's card: twenty-three places, from Earth to a little way ahead. A place that falls on a name is still drawn, under it.
+  // The numbers behind on Sela's card: twenty-three places, from Earth to a little way ahead. A place that falls on a name is still drawn, under it.
   const beads = near || !state.flags.list_chart ? "" : Array.from({ length: 23 }, (_, i) => {
     const y = points.at(-1).y + (points[here].y - ROW * 0.7 - points.at(-1).y) * (i + 1) / 23, k = Math.min(points.length - 2, Math.max(0, points.findIndex(p => p.y > y) - 1)), a = points[k], b = points[k + 1];
     let lo = 0, hi = 1; // the line is a curve: find where along it this height is

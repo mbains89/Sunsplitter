@@ -476,7 +476,7 @@ function validImportedSnapshot(data) {
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["worse", "better", "thumb", "walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "knife", "paste"],
-    list_held: ["morning", "asked", "string"], list_told: ["all", "hers", "kept"], list_chart: ["read"], list_boat: ["hers", "no", "lied", "stripped", "passed"], frame: ["mine", "ship", "someone"], // SUN-SELA-ARC-01
+    list_held: ["morning", "asked", "string"], list_read: ["order", "way", "lullaby"], list_told: ["all", "hers", "kept"], list_chart: ["read"], list_boat: ["hers", "no", "lied", "stripped", "passed"], frame: ["mine", "ship", "someone"], // SUN-SELA-ARC-01
     circle_evening: ["yellow", "sleep", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], circle_log: ["nothing", "count", "names", "blank"],
     form: ["read", "aloud"], side: ["room", "vault"], last_order: Object.values(LAST_ORDERS).flat(), last_night: ["lit", "galley", "unlit", "bed", "sit", "hour", "heater", "radio", "songs", "near", "middle", "both", "ask", "work", "go", "again", "ruled", "ink"], // SUN-ENDINGS-EARNED-01
     // SUN-CARD-NIGHT-01 (L-064)

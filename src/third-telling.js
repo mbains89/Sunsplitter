@@ -801,11 +801,11 @@ const THIRD_LATE = {
   // scenes-137.js: after the string in the corridor has led you to her
   list_string: () => `So you take over from her foot, and you're the person. The string goes tight, and then loose. When you lean out to look, she's kneeling on the deck a long way down, painting a yellow circle on the wall. It's as big as a plate. She goes round the edge of it again, and there was nothing wrong with it the first time.
 
-"That is number three," says Sela, when she comes back. "There are twenty-three on my card. It came with the crate. It is a blessing, so that the ship will be all right. I think that the other column is hymns. I did not like to ask."
+"That is number three," says Sela, when she comes back. She ticks it, and gives you the card to hold. "It came with the crate. It is a blessing, so that the ship will be all right. The numbers in front are how far to walk. I think that the ones behind are hymns. I did not like to ask."
 
 She winds the string round her hand, and undoes it, and does it again.
 
-"Everybody else has a great deal to do," she says. "I have this. I am making it last." She looks up. "Do you like it, when somebody gives you a job? I do. I have been wondering if I ought to."`,
+"I was only to be here for an afternoon," she says. "Then the ship left. Everybody else has a great deal to do. I have this. I am making it last." She looks up. "Do you like it, when somebody gives you a job? I do. I have been wondering if I ought to."`,
 
   // scenes-136.js
   coat_measure: rack => `"Hold that," says Elias. It's a piece of string, and you're holding it against your own collar before you've asked why. He takes the other end down to your knee, and ties a knot. "That jacket," he says. "${rack}"

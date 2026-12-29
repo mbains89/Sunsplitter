@@ -214,7 +214,7 @@ registerScenes({
       t += state.flags.final === "hold" ? `The destination is on the screen beside it, a little nearer than it was. It does not need anything from you today.\n\n`
         : `The screen beside it shows a great deal of nothing in every direction. It does not need anything from you today.\n\n`;
       t += `Behind you someone is whistling, badly. Somebody else asks them to stop. Somebody else asks them not to.\n\n`;
-      t += `There's a card on the console. It has twenty-three rows on it, in two columns, and a small yellow thumbprint. It's the only list that there is. Sela has written on the back, in pencil. "I do not need this to know what to do tomorrow. I thought that you should be the one to say."\n\n`;
+      t += `There's a card on the console. It has twenty-three lines on it, with a number at each end, and a small yellow thumbprint. It's the only list that there is. Sela has written on the back, in pencil. "I do not need this to know what to do tomorrow. I thought that you should be the one to say."\n\n`;
       t += shipNote("circle_log"); // SUN-SHIP-WRITES-01
       t += `The cursor waits.`;
       return t;
