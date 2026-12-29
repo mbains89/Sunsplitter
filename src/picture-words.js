@@ -169,6 +169,11 @@ const PICTURE_WORDS = new Map([
   ["opening_names", "Amara reads names off a sheet between rows of bunks. Sela sits on a crate in front of her."], // SUN-OPENING-PICTURES-01
   ["opening_keys", "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side."],
   ["opening_ring", "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring."],
+  ["opening_count", "Elias, from the side, one hand on a rack of bunks. Two people stand far behind him in the dark."], // SUN-OPENING-PICTURES-02
+  ["opening_hands", "Lena washes her hands at a steel sink, looking at you. There's an empty bed behind her."],
+  ["opening_listen", "Mira sits against a wall of open pipes and cables, writing in a big logbook and looking at you."],
+  ["opening_seeds", "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil."],
+  ["opening_blister", "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world."],
   ["bond_sela", "Sela sits cross-legged on the deck, mixing yellow paint on a plate. A yellow circle drips on the wall."], // SUN-SELA-PICTURES-01
   ["close_sela", "Sela sits across a table from you with some pages in her hands, one shoulder bare, looking at you."],
   ["quarrel_sela", "Sela sits on a bunk in a vest and shorts, hands on a folded gray blanket. There's a yellow circle on the wall."],

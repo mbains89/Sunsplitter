@@ -2185,6 +2185,12 @@ const PLATE_FACES = {
   // SUN-OPENING-PICTURES-01: opening_ring shows Rourke from behind only.
   "images/opening_names.jpg": ["amara", "sela"],
   "images/opening_keys.jpg": ["rourke"],
+  // SUN-OPENING-PICTURES-02: the two people far behind Elias are nobody in particular.
+  "images/opening_count.jpg": ["elias"],
+  "images/opening_hands.jpg": ["lena"],
+  "images/opening_listen.jpg": ["mira"],
+  "images/opening_seeds.jpg": ["tomas"],
+  "images/opening_blister.jpg": ["jiro"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
