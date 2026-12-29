@@ -14,6 +14,7 @@ import { loadGame } from "./simulate.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
+  bandStories = () => []; blueShut = () => true; // SUN-IN-ON-IT-01: its scenes have a check of their own, and stand ahead of these
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], r = { errors: [], rows: [], pictures: {} };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; };
   const start = ({ dead = [], flags = {}, telling = "a", causes = {}, promises = {}, late = false, doors = 0 } = {}) => {

@@ -237,6 +237,15 @@ behind the turf, and hid the jar in the pram with Amara on top. The first cup we
 Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
 on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
 
+**In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for nine days, with Mira's card on it that said
+DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira
+had made it and left it there, to see what they'd do, and she had a graph. *The boot:* on the pad somebody tried to rob Elias twice a week, and he misses it. He asks to be robbed of his left
+boot while he's in it, and later he takes your whole room out into the corridor with you asleep in it. *The landing game:* it's in the ship's test menu. Jiro can fly, but he failed the
+landing eleven times and was told that he had a gift for maps. Tomas lands it on his only try, by talking to it. Jiro lands it on the three hundred and twelfth.
+
+**Blue** (L-099, `src/scenes-140.js`; when Vess isn't the Commander's partner). Vess played a game for two against herself, once a day for 2,191 days, with steel washers, half of them painted blue. Blue was
+ahead by three. She thought that Blue cheated. Blue had let her win on her six birthdays, and she doesn't remember doing it. Nobody else was ever there.
+
 **The first and second nights** (rewritten one by one, L-050): Mira turned her watch face down, held an amber light with one hand (it was a filter),
 and slept for eleven minutes on your chest; the second time she read it out for the ship's log. Lena won't be touched as if she'd come in a box;
 the second time she had the last dose, and you heard her heart through her own stethoscope. Amara has a bed of black soil with nothing in it, and

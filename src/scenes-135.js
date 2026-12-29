@@ -309,7 +309,7 @@ registerScenes({
   // PRE: LIVES_BEATS.long_middle | WRITES: months by choice | DEATH: none | IMAGE: REUSE images/days_go_by.jpg (people-free)
   long_middle: {
     image: "images/days_go_by.jpg",
-    onEnter: () => { if (visibleLivingCrewCount() < 3) return "lives_back"; },
+    onEnter: () => { if (visibleLivingCrewCount() < 3) return "lives_back"; state.flags.lives_more = true; }, // so that lives_back looks again: SUN-IN-ON-IT-01 comes out of these months
     get text() { return monthsText(); },
     get choices() {
       const read = text => typeof text === "function" ? text() : text;
