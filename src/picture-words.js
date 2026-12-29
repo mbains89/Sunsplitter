@@ -166,6 +166,9 @@ const PICTURE_WORDS = new Map([
   ["offshift_jiro", "A man sits against a wall, his eyes down, his hands loose."],
   ["offshift_lena", "Lena slumps in a chair in her underwear and an open coat, worn out."],
   ["offshift_mira", "Mira sits on the edge of a console, looking hard at you."],
+  ["opening_names", "Amara reads names off a sheet between rows of bunks. Sela sits on a crate in front of her."], // SUN-OPENING-PICTURES-01
+  ["opening_keys", "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side."],
+  ["opening_ring", "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring."],
   ["bond_sela", "Sela sits cross-legged on the deck, mixing yellow paint on a plate. A yellow circle drips on the wall."], // SUN-SELA-PICTURES-01
   ["close_sela", "Sela sits across a table from you with some pages in her hands, one shoulder bare, looking at you."],
   ["quarrel_sela", "Sela sits on a bunk in a vest and shorts, hands on a folded gray blanket. There's a yellow circle on the wall."],

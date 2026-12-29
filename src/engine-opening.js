@@ -73,6 +73,8 @@ const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags le
 // SUN-OPENING-SHOTS-01 (L-091): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
 // happened to Rourke: he heard something at door six and went to look. What it was is the mystery of src/first-night.js, so no
 // shot shows it or hints at it. That Lena went in without a suit is hers to tell, months later (scenes-03).
+// SUN-OPENING-PICTURES-01: opening_names, opening_keys and opening_ring are Manraj's, approved on 2026-12-29. The hole in the last one
+// shows only stars. The ring of keys is still in his hand there, and key six is not on it: it is in the lock (src/first-night.js).
 // Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
 const OPENING_START = [
   { art: "images/fault_panel_reply.jpg", alt: "A round hatch, shut, at the end of a corridor.",
@@ -87,15 +89,15 @@ const OPENING_CREW = [
     text: "Dr. Lena Voss has a whole hospital to herself. She washes her hands, and waits for somebody to need it." },
   { who: ["mira"], art: "images/act3_lethal_mira_board.jpg", alt: "Mira writes on a pad beside an open panel of dead screens.",
     text: "Mira Solis, the drive engineer, has the wall off. The ship is making a noise that isn't in the manual, and she's writing it in." },
-  { who: ["amara", "sela"], art: "images/empty_berths.jpg", alt: "Amara stands between rows of empty bunks, facing you.",
+  { who: ["amara", "sela"], art: "images/opening_names.jpg", alt: "Amara reads names off a sheet between rows of bunks. Sela sits on a crate in front of her.",
     text: "Amara Vale is calling out names, one at a time, and waiting after each one. Sela is twenty. She sits on a crate at the end of the row, and listens to all of them." },
   { who: ["tomas"], art: "images/quiet_tomas.jpg", alt: "Tomas sorts seedlings at a table, looking up at you.",
     text: "Brother Tomas has taken the last of the seeds out to the growing annex. He says good night to them." },
   { who: ["jiro"], art: "images/bond_jiro.jpg", alt: "Jiro holds the eyepiece of a star tracker, an empty stool beside him.",
     text: "Jiro Okada is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
-  { who: ["rourke"], art: "images/rourke_bodysuit.jpg", alt: "Rourke alone in a long wet corridor, looking past you.",
+  { who: ["rourke"], art: "images/opening_keys.jpg", alt: "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side.",
     text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },
-  { who: [], art: INTRO_SLIDE_ART[1], alt: INTRO_SLIDE_ALT[1],
+  { who: [], art: "images/opening_ring.jpg", alt: "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring.",
     text: "Then the docking ring tears open, with him in it, and the drive goes dark. Nobody else saw what it was. Lena goes in to get him." }
 ];
 const OPENING_SEEN_KEY = "sunsplitter_opening_seen_v1";

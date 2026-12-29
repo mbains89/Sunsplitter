@@ -31,6 +31,12 @@
   display: flex;
   flex-direction: column;
 }
+/* SUN-OPENING-PICTURES-01: on a phone the name of the game sits above the faces, not across them. */
+@media (max-width: 480px) {
+  .cinematic-intro .cinematic-body {
+    padding-top: 14px;
+  }
+}
 .cinematic-intro .cinematic-caption {
   width: 100%;
   margin-top: auto;

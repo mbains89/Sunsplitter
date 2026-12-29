@@ -2182,6 +2182,9 @@ const PLATE_FACES = {
   "images/close_sela.jpg": ["sela"],
   "images/quarrel_sela.jpg": ["sela"],
   "images/offshift_sela_lamp.jpg": ["sela"],
+  // SUN-OPENING-PICTURES-01: opening_ring shows Rourke from behind only.
+  "images/opening_names.jpg": ["amara", "sela"],
+  "images/opening_keys.jpg": ["rourke"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
