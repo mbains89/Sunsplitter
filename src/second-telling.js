@@ -494,7 +494,7 @@ You go past a yellow circle on the wall, and another one, and another. You stop 
 
 There's a requisition taped to the wall, for one handset, some power from the relay, and all the yellow. There's room on it for one signature, and there are two. Under PURPOSE it says CREW.
 
-"I've only ever done it alone," says Vess. "I thought it'd go quicker with help. It's going a lot slower." She puts her hand over the handset. "I don't mind."`;
+"I've only ever done it alone," says Vess. "I thought it'd go quicker with help. It's going a lot slower." She puts her hand over the handset. "I don't mind."${pressHandsLine()}`;
     t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
     if (state.romance.sela && state.romance.vess) t += `\n\n"We have also discussed you," says Sela. "It took most of a deck."\n\n"There was a diagram," says Vess.`;
     return t + (["measured", "carried", "waited"].includes(f.dawn_door)
@@ -899,7 +899,8 @@ Under that there's a bright line in the paint, about as long as your finger, and
     let t = ``;
     if (!f.trays_dead) {
       const dead = (state.dead || []).filter(who => who !== "rourke").map(who => (crew[who] && crew[who].name) || who);
-      t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon. There's hot food as well, and nobody looks at it.\n\nHe serves himself last. Then he takes a spoonful of his own over to the trays, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
+      const cut = f.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
+      t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon.${cut ? ` He'd picked it that morning, and it was in a bowl in the galley when the annex went.` : ``} There's hot food as well, and nobody looks at it.\n\nHe serves himself last. Then he takes a spoonful of his own over to ${cut ? `the one pot that he's got left` : `the trays`}, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
     } else {
       const gone = deadSinceTether();
       t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. People have sat closer together on both sides of it so as to leave it alone.` : ``}\n\n`;

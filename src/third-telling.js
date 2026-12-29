@@ -671,7 +671,7 @@ It's a new circle. There's another one after it. There's a whole line of them, g
 
 She looks back down the spine, the way that they've come.
 
-"I always did them sitting down," she says. "I never knew that they'd go round a corner."`;
+"I always did them sitting down," she says. "I never knew that they'd go round a corner."${pressHandsLine()}`;
     t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
     if (state.romance.sela && state.romance.vess) t += `\n\n"You came up," Sela tells you. "It was between the thirtieth and the fortieth."\n\n"We agree about nearly all of it," says Vess.`;
     return t + (["measured", "carried", "waited"].includes(f.dawn_door)
@@ -826,7 +826,7 @@ You put the light on. It's a gray coat, and it was four blankets. Elias is outsi
 ${{ rain: `You turn up the collar. You can't see him over it. "Weather," says Elias.`, supper: `You sit down on the deck beside him, to see. Nothing pulls. "Good," says Elias.`, first: `"The left sleeve's the first one that I ever made," says Elias. "The right one's the second. You'll see it."`,
       no: `"You've got a jacket," says Elias. "You said. I'd cut it out by then."` }[state.flags.coat] || ""}
 
-There are ${coatButtons()} buttons, and they're all different. "Everybody gave me one," he says.${others > 1 ? ` "I didn't say what for. They've been very careful round me ever since."` : ""} ${coatLostLine()}The brass one's off a docking jacket. He has kept that since the first day.
+There are ${coatButtons()} buttons, and they're all different. "Everybody gave me one," he says.${others > 1 ? ` "I didn't say what for. They've been very careful round me ever since."` : ""} ${coatLostLine()}The brass one's off a docking jacket. He has kept that since the first day.${coatHandsLine()}
 
 There's a hole in the pocket. Your hand comes out by your knee. Somebody has hemmed it, in very small stitches.
 

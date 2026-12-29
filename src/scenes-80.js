@@ -483,7 +483,7 @@ She reads a name, and then she says one thing about them. "Couldn't whistle," sh
 
 "It is a great deal of yellow," says Sela. "I knew that before I began."
 
-Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."`;
+Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."${pressHandsLine()}`;
       t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
       if (state.romance.sela && state.romance.vess) t += `\n\n"We have also compared notes about you," says Sela.\n\n"It was very informative," says Vess.`;
       t += ["measured", "carried", "waited"].includes(f.dawn_door)

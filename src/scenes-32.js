@@ -26,7 +26,7 @@ registerScenes({
         if (pursuitTonight(who)) open.push(who);
       }
       // SUN-ONE-STORY-01: the window explains itself once. A return only says who is left.
-      const again = Object.values(state.pursuit).some(Boolean);
+      const again = Object.values(state.pursuit).some(Boolean) || !!state.favors.mira; // SUN-WHOLE-RUN-02: asking Mira for the parts comes back here too
       let t = again ? `There is a little of the night left, and not much.\n\n` : `There's about an hour left of the night that doesn't belong to anybody.\n\n`;
       if (state.romance.vess && isAlive("vess")) {
         t += `Vess has the night watch. She has left your channel open, and you can hear her not saying anything on it.\n\n`;

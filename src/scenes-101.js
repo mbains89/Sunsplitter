@@ -181,7 +181,7 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
       const who = leftFirst();
       let t = `It's forty minutes in the cold, and the limit is written on the inside of the hatch. The limit is thirty.
 
-You take the cutter and a lamp, and you go out along the skin of the ship on your hands. `;
+You take the cutter and a lamp, and you go out along the skin of the ship on your hands.${pressHandsYou() ? ` They're the same hands that you turned the wheel with. You can feel every rung.` : ``} `;
       t += isAlive("mira") ? `Mira talks you through it. She gives you one weld at a time, and doesn't give you the next until you've read the last one back. "I should be doing this," she says, once. Then she says, "Weld nine."`
         : `There's nobody left who knows this junction, so you have the drawing taped to your sleeve. You read the welds out loud to yourself, one at a time.`;
       t += {
