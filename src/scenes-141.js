@@ -38,6 +38,17 @@ function homeWaits(who) { return state.flags.press_who === who && !!state.flags.
 
 const pressAir = () => state.crisisPath === "breath";
 const pressHe = who => ["elias", "tomas", "jiro"].includes(who);
+// SUN-WHOLE-RUN-02: whose hands are in bandages, after the hour at the wheel. For the scenes that come before it's talked about at home.
+function pressHands(who) {
+  const f = state.flags;
+  return state.crisisPath === "custody" && (f.press === "sent" ? f.press_who === who : f.press === "spared" && f.press_for === who);
+}
+function pressHandsYou() { return state.crisisPath === "custody" && state.flags.press === "self"; }
+// names_up: one of the two of them did that hour.
+function pressHandsLine() {
+  if (pressHands("sela")) return `\n\nSela can't close her hand yet. Somebody has tied the brush to her bandages with string, and she's painting from the elbow.`;
+  return pressHands("vess") ? `\n\nVess's hands are in bandages. There's one thumb left out, and she works the key with that.` : "";
+}
 const pressWords = who => pressHe(who) ? { he: "he", him: "him", his: "his" } : { he: "she", him: "her", his: "her" };
 
 // Who goes in, if she doesn't: your other partner, if you have one, or somebody that she minds about. Lena last: she hasn't got long.
@@ -92,15 +103,32 @@ const NIGHT_HOME = {
 };
 // The other answers of night_after: she waited.
 function nightWaited(dead) { const who = nightHomeWho(dead); return who ? { waited: `${who}_${dead}` } : {}; }
+// SUN-WHOLE-RUN-02: has there been a night like this with her before? "home" if you went after her, "crew" if you didn't.
+function nightBefore(who, dead) {
+  const waited = state.flags.waited;
+  if (!waited || state.dead.some(key => key !== dead && state.romance[key])) return "";
+  return waited === "no" ? "home" : waited.startsWith(`${who}_`) ? "crew" : "";
+}
 // The last paragraph of night_after.
 function nightHomeLine(dead) {
   const who = nightHomeWho(dead);
-  return who ? `\n\n${NIGHT_HOME[who][dead]}\n\nShe looks at you. Then she goes, without waiting, and she goes toward your bunk, and not toward her own.` : "";
+  return who ? `\n\n${NIGHT_HOME[who][dead]}\n\n${{
+    home: `She doesn't go on ahead, this time. She gets as far as the hatch, and she stands there, to see which way you'll turn.`,
+    crew: `She doesn't look at you. She goes toward your bunk, all the same. She goes as if she isn't expecting anybody.`
+  }[nightBefore(who, dead)] || `She looks at you. Then she goes, without waiting, and she goes toward your bunk, and not toward her own.`}` : "";
 }
+// What she says when you come after her a second time.
+const NIGHT_AGAIN = {
+  lena: `"You came again," says Lena. She has left you the side by the wall. "I'm not even angry. I haven't got the strength. I'll have it back by Thursday." She puts her cold feet under your leg, and she keeps hold of your sleeve until the lamps come up.`,
+  mira: `Mira has the tin out on the blanket already. "It goes faster with two," she says. So the pair of you sort washers until there aren't any left. Then she tips them all back in together, and you start again.`,
+  amara: `Amara has the hatch open, and a plate out. "I'm not asking, this time," she says. "You'll tell me in the morning." You eat it sitting next to her. She keeps a hand on your back the whole time, as if you were the one who might get up and go.`,
+  sela: `Sela is on the floor, and she has already left you some wall. "You came again," she says. "I had told myself that it might only happen once." You sit there until the lamps come up. Neither of you says that you had to.`,
+  vess: `Vess is standing in the middle of the floor. "I know the procedure now," she says, and she leans first. It's a good while before she says anything else. When she does it's only the time.`
+};
 function nightHomeChoice(dead) {
   const who = nightHomeWho(dead), him = pressWords(dead).he;
   return who ? [{ text: `Go after ${crewFirstName(who)}. The rest of them will have to manage.`, flag: { [`night_${dead}`]: "home", waited: "no" }, effects: { cohesion: -1 }, trust: { [who]: 4 }, affinity: { [who]: 4 },
-    reply: [{ who, text: {
+    reply: [{ who, text: nightBefore(who, dead) === "home" ? NIGHT_AGAIN[who] : {
       lena: `She's sitting on the end of the bunk in her coat. "I'm angry with you," says Lena. "I'll still be angry on Thursday. I'd like you to be here for it." You sit down. After a while she puts her cold feet under your leg, and goes on being angry.`,
       mira: `"I don't want to discuss it," says Mira. "I want you to be in the room." So you're in the room. She sorts washers until two in the morning. Then she puts the lid on the tin, and lies down, and gets hold of the back of your shirt.`,
       amara: `She lets you get as far as the hatch. "Was ${him} frightened?" says Amara. You tell her what you know. She has you tell her all of it, twice, and she cries, and she's furious with you, and in the middle of it she finds out that you haven't had your supper.`,
@@ -343,7 +371,7 @@ She tucks the blanket in. It was tucked in already.
 "I always thought that she was being very unreasonable," says Amara. "I'd like to tell her that I've come round to it."`
   },
   sela: {
-    sent: gone => `${pressAir() ? `Sela has to stop in the middle of her sentences now, to breathe. She won't make them any shorter.` : `Sela can't hold a brush yet. There's half a circle on the wall over the bunk, from before, and she sits and looks at it with her bandages in her lap.`}
+    sent: gone => `${pressAir() ? `Sela has to stop in the middle of her sentences now, to breathe. She won't make them any shorter.` : `Sela can't hold a brush by herself yet. There's half a circle on the wall over the bunk, from before, and she sits and looks at it with her bandages in her lap.`}
 
 "I ${gone ? "went in there, and you let me stay" : "put my circle on the slate, and you left it"}," says Sela. "All my life I had wanted to be asked for something. I had thought that it would feel larger.
 

@@ -150,7 +150,7 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
+      let t = `${pressHands("mira") ? `They've only just bandaged Mira's hands. She takes the bandages off again, because the gloves won't go on over them. ` : ``}Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
       t += `It's a perfect cut. There were two ways for the heat to go, and now there will only ever be the one. The hatch has gone cool under your hand before she's back inside.\n\n`;
       t += `She comes in with one hand held away from her, as if it belonged to somebody else. "The junction's clear," she says. "This hand has stopped reading temperature. I don't think that it will start again. I'm not complaining. I'm telling you what I found."`;
       return t;
@@ -168,7 +168,7 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes her hand round it, and waits until it's as warm as she is.\n\n`;
+      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.

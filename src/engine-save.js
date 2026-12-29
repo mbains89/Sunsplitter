@@ -584,7 +584,7 @@ function validImportedSnapshot(data) {
     if (key === "day") return isRunDay(value); // SUN-DAYS-RUN-01
     if (key === "close_told") return typeof value === "string" && /^[a-z0-9-]*\/[a-z0-9-]+$/.test(value); // SUN-ROMANCES-01
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
-    if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess)-\d{1,3}$/.test(value);
+    if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from", "her_at", "band_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01

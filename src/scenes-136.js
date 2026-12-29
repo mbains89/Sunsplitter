@@ -63,6 +63,9 @@ function coatLostLine() {
   return `Some of them came from people who aren't here now. You can tell which. The thread's been gone over twice. `;
 }
 
+// SUN-WHOLE-RUN-02: he did somebody's hour at the wheel (src/scenes-141.js), and he sewed the last of it with his hands in bandages.
+function coatHandsLine() { return pressHands("elias") ? ` The last two are on crooked. He did those in bandages.` : ""; }
+
 // ─── The endings and What Remains. Text only. ───
 function hisEndingLine() {
   const f = state.flags, lines = [];
@@ -159,7 +162,7 @@ Elias is sitting across from it. He isn't going to say anything until it's on, s
 ${{ rain: `The collar goes up as far as your ears. "Weather," says Elias.`, supper: `You sit down in it, on the deck, to see. Nothing pulls. He lets out a breath.`, first: `One of the sleeves has been cut twice. "That's the first one," says Elias. "The other's better."`,
         no: `"You said that you'd got a jacket," says Elias. "It was cut out by then."` }[state.flags.coat] || ""}
 
-There are ${coatButtons()} buttons, and none of them match. "One off everybody," he says. "I went round.${others > 1 ? ` They thought it was an inspection.` : ""}" ${coatLostLine()}The bottom one's brass, and it's off a docking jacket. He's had that one since the first day.
+There are ${coatButtons()} buttons, and none of them match. "One off everybody," he says. "I went round.${others > 1 ? ` They thought it was an inspection.` : ""}" ${coatLostLine()}The bottom one's brass, and it's off a docking jacket. He's had that one since the first day.${coatHandsLine()}
 
 You put your hand in the pocket, and it goes right through, and out at the lining. The hole has been hemmed.
 

@@ -365,7 +365,8 @@ Jiro looks at his line for a while.
       let t = "";
       if (!state.flags.trays_dead) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
-        t += `It's the first meal that you've grown yourselves, and it steams. Tomas serves everybody. Then he puts one bowl down on the soil, at the end of the bed. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
+        const cut = state.flags.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
+        t += `It's the first meal that you've grown yourselves, and it steams.${cut ? ` Tomas had picked it that morning, and it was in the pot when the annex went.` : ``} Tomas serves everybody. Then he puts one bowl down on the soil, at the end of ${cut ? `the beans` : `the bed`}. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
       } else {
         t += `It's paste, and you all eat it together at the empty racks, on purpose. "We eat it in here so that the room stays a room," says Tomas.`;
         // SUN-DEATH-REACTIONS-01: the table Tomas shared keeps its empty places (the soil bed above names them).

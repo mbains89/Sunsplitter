@@ -81,7 +81,7 @@ const ARC_COLD = "She's by herself, and she has seen you. Go over.";
 // What comes next with somebody, or null. The story that the run has already begun looks after itself, apart from its date.
 function arcNext(who) {
   const f = state.flags, arc = arcOf(who), cold = closeCold(who);
-  if (!cold && !f[`date_${who}`]) return "date";
+  if (!cold && !f[`date_${who}`]) return homeWaits(who) ? null : "date"; // SUN-WHOLE-RUN-02: after the hour that hurt (src/scenes-141.js) she has that to talk about first, and perhaps no hands
   if (f.close === who || !f.close && arcPartners().length < 2) return null;
   if (!arc.close_did) return cold ? null : "close";
   if (cold) return arcCrisisOver() && !arc.close_end && who !== "vess" ? "late" : null;
@@ -120,9 +120,9 @@ function arcDoors(othersLeft) {
     const step = arcNext(who);
     doors.push({ text: closeCold(who) ? ARC_COLD.replace("She's", `${crew[who].first} is`) : ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
   }
-  const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag }));
+  const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } }));
   if (!spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL)) doors.splice(1, 0, ...shares.slice(0, 1));
-  if (!f.bunks && bunksPartners().length > 1 && bunksPartners().every(who => f[`date_${who}`] || arcOf(who).close_did)) doors.unshift({ text: "There's hammering in your quarters, and somebody is laughing.", next: "the_bunks", flag });
+  if (!f.bunks && bunksPartners().length > 1 && bunksPartners().every(who => f[`date_${who}`] || arcOf(who).close_did)) doors.unshift({ text: "There's hammering in your quarters, and somebody is laughing.", next: "the_bunks", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } });
   return doors.slice(0, 2);
 }
 
