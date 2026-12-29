@@ -37,6 +37,26 @@
     padding-top: 14px;
   }
 }
+/* SUN-OPENING-FRAMING-01: on a tall phone, Lena's sink and Tomas's seedlings stand above the words, not behind them.
+   The picture keeps its shape and is not cropped; only its two edges fade into the dark. The words carry their own dark ground, for larger text. */
+@media (max-width: 480px) and (min-height: 600px) {
+  .cinematic-intro.cinematic-whole #cinematic-image {
+    inset: 0 auto auto 50%;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 268px);
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  }
+  #cinematic-screen.cinematic-intro.cinematic-whole::before {
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0.5), rgba(8, 9, 11, 0.04) 18%);
+  }
+  .cinematic-intro.cinematic-whole .cinematic-caption {
+    background: rgba(8, 9, 11, 0.86);
+    box-shadow: 0 0 14px 10px rgba(8, 9, 11, 0.86);
+  }
+}
 .cinematic-intro .cinematic-caption {
   width: 100%;
   margin-top: auto;

@@ -44,6 +44,14 @@ for (const shot of seen.crew) {
   for (const who of shot.who) assert.match(shot.text, new RegExp(`\\b${who}\\b`, "i"), `${who} is not named`);
 }
 
+// SUN-OPENING-FRAMING-01: only the two shots whose point is low in the picture ask for the whole picture, and the ending never does.
+const whole = ask(fresh(), `
+  const on = () => document.getElementById("cinematic-screen").classList.contains("cinematic-whole"), r = [];
+  resetRunState(); showCinematic("intro"); while (currentCinematic) { if (on()) r.push(currentCinematic.slides[currentCinematic.index].who[0]); advanceCinematic(); }
+  document.getElementById("cinematic-screen").classList.add("cinematic-whole"); showCinematic("ending"); r.push(on()); cancelCinematic();
+  return r;`);
+assert.deepEqual(whole, ["lena", "tomas", false]);
+
 const rest = ask(fresh(), `
   const r = { pasts: {} };
   for (const past of BEFORE_KEYS) { resetRunState(); setBefore(past); showCinematic("intro"); r.pasts[past] = [currentCinematic.slides, BEFORE[past].slides]; cancelCinematic(); }
