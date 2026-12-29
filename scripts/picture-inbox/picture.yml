@@ -1,0 +1,37 @@
+# SUN-SWAP-PICTURE-01. Lives only on the upload branch, as .github/workflows/picture.yml. The copy on the work branch is for reading.
+# It can write to the repository, which scripts/release-policy.mjs forbids for every workflow on the game's own branches. All that it
+# does with that is in scripts/swap-picture.py: one new ticket branch, and this branch's page.
+name: picture
+
+on:
+  push:
+    branches:
+      - "ticket/0.30.1-picture-inbox"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picture
+  cancel-in-progress: false
+
+jobs:
+  picture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the upload
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inbox
+      - name: Check out the game
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: version/0.30.1-main-reconcile-ci.1
+          path: game
+      - name: Swap the picture
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install --quiet --only-binary :all: pillow==13.0.0
+          "$RUNNER_TEMP/python/bin/python" -I game/scripts/swap-picture.py --inbox inbox --game game --push
