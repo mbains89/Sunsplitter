@@ -644,7 +644,7 @@ const sceneImages = {
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
   bond_amara:       "images/amara.jpg",
-  bond_sela:        "images/sela.jpg",
+  bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/afterglow_lena.jpg",
   romance_amara_1:  "images/amara_single_amber.jpg",
