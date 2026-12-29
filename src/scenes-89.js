@@ -437,9 +437,9 @@ There's something new on the end of the bean rack. It's a floor plan, on the bac
 
   // ─── Sela: an argument, by appointment ───
   // PRE: romance.sela, Sela living | WRITES: close, close_for on entry; close_did by choice | DEATH: none
-  // IMAGE: REUSE images/sela.jpg
+  // IMAGE: images/close_sela.jpg (SUN-SELA-PICTURES-01)
   close_sela: {
-    image: "images/sela.jpg",
+    image: "images/close_sela.jpg",
     onEnter: () => closeEnter("sela"),
     text: () => {
       const others = closeOthers("sela");

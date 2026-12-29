@@ -1877,7 +1877,7 @@ function resolveSceneImageUngated(id, scene) {
     return isAlive("lena") ? "images/lena.jpg" : "images/corridor_pressure_3.jpg";
   }
   // SUN-CREW-ARCS-01: her hour is lit by the lamp at amber, as her own off-shift plate is.
-  if (id === "offshift_sela") return isAlive("sela") ? "images/offshift_sela.jpg" : "images/corridor_pressure_3.jpg";
+  if (id === "offshift_sela") return isAlive("sela") ? "images/offshift_sela_lamp.jpg" : "images/corridor_pressure_3.jpg";
   if (id === "filters_stencil") {
     return isAlive("sela") ? "images/sela.jpg" : "images/corridor_pressure_3.jpg";
   }
@@ -2176,6 +2176,12 @@ const PLATE_FACES = {
   "images/quiet_elias.jpg": ["elias"],
   "images/offshift_tomas_r.jpg": ["tomas"],
   "images/quiet_tomas.jpg": ["tomas"],
+  // SUN-SELA-PICTURES-01: made in Studio from her portrait, each approved by Manraj on 2026-12-29. offshift_sela_lamp is
+  // offshift_sela with a lantern in place of the corner light; the older file stays for players who have seen it.
+  "images/bond_sela.jpg": ["sela"],
+  "images/close_sela.jpg": ["sela"],
+  "images/quarrel_sela.jpg": ["sela"],
+  "images/offshift_sela_lamp.jpg": ["sela"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };

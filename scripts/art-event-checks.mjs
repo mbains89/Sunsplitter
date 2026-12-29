@@ -86,7 +86,7 @@ export function artEventChecks(runtime) {
       resetRunState(); if (!live) state.dead.push(who);
       const before = JSON.stringify(state);
       // SUN-CREW-ARCS-01: her Off-Shift hour shows her own amber-lit plate.
-      const portrait = id === "offshift_sela" ? "offshift_sela" : who;
+      const portrait = id === "offshift_sela" ? "offshift_sela_lamp" : who; // SUN-SELA-PICTURES-01: with the lantern
       const expected = live ? "images/" + portrait + ".jpg" : "images/corridor_pressure_3.jpg";
       if (resolveSceneImage(id, scenes[id]) !== expected || JSON.stringify(state) !== before) return false;
     }
