@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines list_words frame_twice`,
+    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
   bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
