@@ -130,7 +130,7 @@ const SCENE_HEADS = {
   words_right: "Outside your cabin | One more word from Vess",
 
   // The signal, the vault, and which crew you are
-  transmission: "Engineering | A voice on the radio",
+  transmission: "On the radio | A voice is calling. Do you go and look?",
   tug_lamps: "Outside | The tug that was calling you",
   tug_cabin: "Aboard the tug | The two people in it",
   tug_berths: "Aboard the tug | What to do with them",
@@ -207,6 +207,8 @@ const SCENE_HEADS = {
   share_mira: "Navigation | You, Mira and Jiro talk about it",
   share_sela: "Your desk | You, Sela and Vess talk about it",
   share_vess: "Radio room | You and Vess talk about it",
+
+  talk_on: "You said nothing | They carry on without you",
 
   // The course map and its places
   course_men: "On watch | Two things in the log",
@@ -301,7 +303,7 @@ const SCENE_HEADS = {
   act3_vault_face_read: "The vault | You read one too",
   hold_bolts: "The vault | Tomas and the bolts",
   vault_count: "Outside the vault | Jiro has been counting",
-  vess_signal: "Engineering | A survivor asks to come aboard",
+  vess_signal: "On the radio | A survivor asks to come aboard",
   left_vess: "Radio | You're leaving Vess behind",
   left_vess_night: "Radio | Vess is still talking",
   trouble_word: "The airlock | Vess wants a password",
@@ -431,7 +433,7 @@ const SCENE_HEADS = {
   ifme: "Galley | IF IT'S ME: what they'd want done",
   ifme_read: "Galley | The IF IT'S ME list",
   ifme_back: "Galley | They'd like their list back",
-  coat_measure: "Your console | Elias is measuring you",
+  coat_measure: "Elias is measuring you",
   coat_done: "Outside your cabin | Elias has made you a coat",
   coat_left: "Elias's bunk | The coat he never gave you",
   pot: "Growing bay | Tomas gives you a tin of dirt",
