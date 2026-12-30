@@ -79,6 +79,7 @@ if (browser) {
           // The name stands over the line, so "says Mira" goes. Nothing else does.
           const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.classList.contains("choice-reply")).map(text).join("\n"));
           let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));
+          const stray = blocks.map(p => p.textContent).find(part => /[.!?] "( |$)/.test(part)); if (stray) out.bad.push(`${id}: a space before the closing quote: ${stray.slice(-60)}`);
           if (entry.s === id && !document.querySelector("#asks") && (lost.length || i < shown.length)) out.bad.push(`${id}: not as it was written: ${lost.slice(0, 5).join(" ")} / ${shown.slice(i, i + 5).join(" ")}`);
           out.screens++;
           const list = orderedChoices(id, (typeof scenes[id].choices === "function" ? scenes[id].choices() : scenes[id].choices) || []).filter(choiceIsOpen);

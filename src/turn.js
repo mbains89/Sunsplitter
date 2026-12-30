@@ -194,7 +194,7 @@ function turnPieces(all, room) {
     p.classList.toggle("reveal-hidden", hidden);
     if (pieces < 2) continue;
     // The sentences, each with whether it's said aloud.
-    const sentences = (p.__line ? p.__line.parts : [{ said: false, text: p.textContent }]).flatMap(part => (part.text.match(/[^.!?]+[.!?]*\s*/g) || [part.text]).map(one => ({ said: part.said, text: one.trim() })));
+    const sentences = (p.__line ? p.__line.parts : [{ said: false, text: p.textContent }]).flatMap(part => part.text.match(/.+?(?:[.!?]+["')\]]*(?=\s|$)|$)/gs).map(one => ({ said: part.said, text: one.trim() })));
     const whole = sentences.reduce((sum, one) => sum + one.text.length, 0), groups = [[]];
     let sum = 0;
     for (const one of sentences) {
