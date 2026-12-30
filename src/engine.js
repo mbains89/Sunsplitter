@@ -960,6 +960,7 @@ function showScene(id, opts) {
     const btn = document.createElement("button");
     btn.className = "choice-btn" + (gated ? " disabled" : "");
     btn.type = "button";
+    btn.__ssChoice = c;
     const renderedChoiceNumber = choicesEl.children.length + 1;
     if (renderedChoiceNumber <= 9) btn.setAttribute("aria-keyshortcuts", String(renderedChoiceNumber));
     const tagHtml = formatTagHtml(c.tag);
@@ -1000,6 +1001,8 @@ function showScene(id, opts) {
     const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
+  paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
+  turnOrders(); // SUN-THE-TURN-01, src/turn.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
 
@@ -1264,7 +1267,7 @@ function beginSceneReveal(opts) {
   const blocks = rerender ? [] : sceneRevealBlocks();
   dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
-  if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+  if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
     noteBlocksRead(blocks);
     return false;
   }
@@ -1390,12 +1393,14 @@ function advanceSceneReveal(source) {
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
     followRevealedBlock(block);
+    turnFits();
     return true;
   }
   finishSceneReveal(source, block);
   // Keep the last paragraph in view with the choices under it. From a keyboard control, focusing the
   // first choice has just scrolled that choice in, which could push the paragraph's top off screen.
   followRevealedBlock(block, source === "control-key");
+  turnFits();
   return true;
 }
 
@@ -1443,6 +1448,7 @@ function readOnFromControl(event) {
 
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
+  turnShowWhole();
   return finishSceneReveal(revealSourceFromEvent(event));
 }
 
@@ -1603,7 +1609,7 @@ function handleGameplayKeydown(event) {
     return false;
   }
 
-  const buttons = gameplayChoiceButtons();
+  const buttons = gameplayChoiceButtons().filter(btn => !btn.classList?.contains("on-a-page"));
   if (/^[1-9]$/.test(event.key || "")) {
     return activateGameplayChoice(buttons[Number(event.key) - 1], event);
   }
@@ -2383,7 +2389,7 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), feltBefore = crewFeelings(), wasChoice = gameplayChoiceButtons().length > 1, from = state.scene;
+  const statusBefore = statusPulseSnapshot(), feltBefore = crewFeelings(), wasChoice = gameplayChoiceButtons().length > 1, from = state.scene, still = turnStill();
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2411,6 +2417,7 @@ function makeChoice(choice) {
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
   noteChoiceMade(wasChoice ? choice.text : "", statusBefore, feltBefore); // SUN-WHAT-CHANGED-01
+  turnBegins(still); // SUN-THE-TURN-01, src/turn.js
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });

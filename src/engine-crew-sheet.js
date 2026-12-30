@@ -65,6 +65,7 @@ function openCrewSheet(key) {
   if (bioEl) bioEl.textContent = (dead && c.bioDead) || c.bio || "";
   const history = document.getElementById("crew-sheet-history");
   if (history) history.innerHTML = crewHistoryHtml(key); // SUN-YOU-AND-THEM-01, src/crew-history.js
+  paintFreeTimeNow(key); // SUN-FREE-TIME-01, src/free-time.js
   crewSheetKey = key;
   const board = document.getElementById("crew-panel"), back = document.getElementById("crew-sheet-close");
   if (back) back.textContent = board && board.classList.contains("visible") ? "Back to crew" : "Back";
@@ -131,7 +132,7 @@ function crewWordButtons() {
     const close = document.getElementById("crew-sheet-close");
     // Back, the two that turn the page, the rest of the history and the questions are the sheet's tabbable controls. Capture
     // before the gameplay and Crew disclosure listeners, allowing their native activation.
-    const more = typeof sheet.querySelectorAll === "function" ? Array.from(sheet.querySelectorAll("#crew-sheet-prev, #crew-sheet-next, summary")) : [];
+    const more = typeof sheet.querySelectorAll === "function" ? Array.from(sheet.querySelectorAll("#crew-sheet-prev, #crew-sheet-next, #crew-sheet-now button:not(:disabled), summary")) : [];
     const controls = [close, ...more, ...crewWordButtons()].filter(Boolean), at = controls.indexOf(event.target);
     if (event.key === "Tab") {
       const next = controls[at < 0 ? 0 : (at + (event.shiftKey ? controls.length - 1 : 1)) % controls.length];

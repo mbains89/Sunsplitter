@@ -190,7 +190,7 @@ function privateEvening(othersLeft) {
   if (f.evening && othersLeft && since < 1 && !(spinePaced() && !f.spine_late)) return []; // the crisis has been the time between
   const flag = { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() }, only = eveningOnly();
   if (only) return [{ ...only, tag: "private", flag: { ...flag, ...only.flag } }];
-  return [{ text: f.evening ? "It's a quiet night again. Go and see whose lamp is on." : "It's a quiet night. Go and see whose lamp is on.", next: "intimacy_window", tag: "private", flag }];
+  return eveningDoors().map(door => ({ ...door, flag: { ...flag, ...door.flag } })); // SUN-FREE-TIME-01: whose lamp is on is on their page
 }
 // SUN-WARM-MIDDLE-01: with one lamp on there's nothing to choose between at the turn of the corridor, so the door is on
 // the button. Going past it leaves the lamp on.
@@ -448,7 +448,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = [...arcs, ...act3SpineShown(offers, arcs.length)]; // SUN-FIRST-DATES-01: what goes on with the people you're with
+      const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = [...arcs, ...offers]; // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);

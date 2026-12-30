@@ -285,3 +285,34 @@
 #choice-made b { color: #e4e4e4; font-weight: 600; text-decoration: underline; text-decoration-color: #5a636f; text-underline-offset: 4px; }
 
 #choices .choice-effects > span:last-child { margin-right: 0; }
+
+/* SUN-FREE-TIME-01: everybody aboard, to be picked by face. */
+#app.free-time #scene-image-wrap { display: none; }
+#free-time { margin-bottom: 16px; }
+#free-time h2 { font-size: 1.2rem; font-weight: 600; color: #f0f0f0; }
+#free-time p { margin: 2px 0 0; color: #a4abb5; }
+#free-time .faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; margin-top: 10px; }
+#free-time .face { display: flex; flex-direction: column; min-width: 0; padding: 0 0 6px; border: 1px solid var(--border); background: var(--panel); color: #a4abb5; font: 400 13px/1.25 var(--font-ui); text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#free-time .face img, #free-time .face i { display: block; width: 100%; height: auto; aspect-ratio: 288 / 428; }
+#free-time .face b { margin-top: 5px; font-size: 15px; font-weight: 600; color: #e4e4e4; }
+#free-time .face-now { border-color: var(--focus); }
+#free-time .face-now span { color: #f0b765; }
+#free-time .face-dead b { text-decoration: line-through; color: #a4abb5; }
+#choices .on-a-page { display: none; }
+#choices .choice-label > b, #crew-sheet-now .choice-btn > b { display: block; font-weight: 600; color: #f0f0f0; }
+#crew-sheet-now { display: grid; gap: 8px; margin: 12px 0 4px; }
+#crew-sheet-now:empty { display: none; }
+
+/* SUN-THE-TURN-01: a screen on a phone. */
+.scene-text .turn-past { display: none; }
+#turn-still { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(0.82) contrast(1.06); }
+#choices .choice-label > b, #choices .choice-order { font-weight: 600; color: #f0f0f0; }
+#choices .choice-label > b { display: block; }
+#scene-image-wrap.turn-sized, #scene-image-wrap.intimate.turn-sized { max-height: var(--turn-picture); width: calc(var(--turn-picture) * 784 / 1168); }
+#main.turn #reveal-controls, #main.turn #choices { margin-top: auto; }
+#main.turn.reveal-active.reveal-roomy #reveal-controls { position: static; margin-bottom: 0; padding-top: 0; background: none; box-shadow: none; }
+#main.turn .scene-text p:last-child, #main.turn #story { margin-bottom: 10px; }
+#main.turn .scene-text p { margin-bottom: 0.7em; margin-top: 0; }
+#main.turn .scene-text { line-height: 1.6; }
+#free-time.reveal-hidden { display: none; }
+#app.free-time .scene-text > p.free-past { display: none; }
