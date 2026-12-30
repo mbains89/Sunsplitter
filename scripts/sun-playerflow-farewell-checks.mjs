@@ -57,7 +57,7 @@ for (const { dead, text, choices, telling } of out.rows) {
   assert.doesNotMatch(all, /undefined|\[object|DEAD|\bNaN\b/, at);
   for (const w of dead) {
     assert.ok(text.includes(NAMES[w]), `${at}: ${w} isn't mentioned`);
-    assert.doesNotMatch(all, new RegExp(`(says|asks) ${NAMES[w]}|${NAMES[w]} (says|asks|counts|worked)`), `${at}: ${w} is dead and speaks`);
+    assert.doesNotMatch(all, new RegExp(`(says|asks) ${NAMES[w]}|^${NAMES[w]}: |${NAMES[w]} (says|asks|counts|worked)`, "m"), `${at}: ${w} is dead and speaks`);
   }
   const left = 8 - dead.length;
   assert.equal(/you've all come down|Nobody has owned up/.test(text), left > 1, `${at}: the crowd`);

@@ -404,7 +404,7 @@ const SCENE_HEADS = {
   refuse_ring: "Engineering | Mira won't work with Elias",
   refuse_line: "Growing bay | Tomas won't let Lena treat him",
   refuse_door: "Medbay | Lena won't speak to Mira",
-  names_up: "Main corridor, at night | A trail of yellow paint",
+  names_up: "Main corridor, at night | A trail of yellow paint. Does it stop here?",
   sunlamp: "Main corridor | Nine minutes of yellow light",
   sunlamp_empty: "Main corridor | The yellow light, without Sela",
   rounds: "Four in the morning | Vess follows Elias",
@@ -571,7 +571,7 @@ const SCENE_HEADS = {
   good_news: "Galley | What the crew haven't been telling you",
   ten_minutes: "Galley | A countdown nobody understands",
   ten_zero: "Galley | The countdown ends",
-  hands_up: "Supper | The crew vote against you",
+  hands_up: "Supper | They've voted against an order of yours. Does it stand?",
   hands_after: "Galley | Four days after the vote",
 
   // Promises, tested
@@ -613,12 +613,12 @@ const SCENE_HEADS = {
   custody_after: "Emergency over | The vault is cool",
 
   // The end of the voyage
-  farewell: "The airlock | Saying goodbye to the dead",
-  both_right: "Medbay | Lena and Tomas both want you to decide",
+  farewell: "The airlock | How do you say goodbye to the dead?",
+  both_right: "They're both right. Which of them gets a yes?",
   aftermath_seal: "Main corridor | Elias and the door he shut on the last day",
   aftermath_seal_order: "Main corridor | Whose order was it?",
   aftermath_seal_holds: "Main corridor | The seal held",
-  reply_ready: "Tube 3 | Elias's question gets an answer",
+  reply_ready: "Tube 3 | The ship has an answer, and a question",
   faction_split: "Galley | The living or the vault: who comes first?",
   reckon_public: "Galley | You read out everything you did",
   reckon_suppress: "Galley | You told them not to talk about it",
@@ -628,7 +628,7 @@ const SCENE_HEADS = {
   reckon_course: "Galley | Where each of them would go",
   reckon_summary: "Bridge | The form: who's left, and what you ordered",
   ship_asks: "Your cabin | The ship asks permission for everything",
-  sun_payoff: "By the laundry | Somebody tried to cut the vault's power",
+  sun_payoff: "By the laundry | What do you do about the yellow circles?",
   patch_fails: "Emergency | The patch on Deck 4 is tearing",
   final_choice: "Bridge | Your last order: where does the ship go?",
   order_out: "Bridge | Your last order is carried out",
