@@ -20,8 +20,6 @@ const PER_VERSION = 12;
 
 function game() {
   const rt = loadGame(ROOT), ev = source => rt.evaluate(source, 30_000), choices = ev(`document.getElementById("choices")`);
-  let html = ""; // as in a browser, emptying the list takes the old buttons away
-  Object.defineProperty(choices, "innerHTML", { get: () => html, set(value) { html = value; if (!value) choices.children = []; } });
   ev(`window.confirm = () => true; var rollSeeded = seed => { Math.random = seededRandom(seed); }`);
   return { rt, ev, choices };
 }
