@@ -17,18 +17,22 @@ function noteChoiceMade(from) {
   const text = from && document.querySelector("#story .scene-text");
   if (!text) return;
   const { chosen, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings();
-  const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => stats[key] !== statsBefore[key]).map(key => {
+  turnLost = stats.survivors < statsBefore.survivors ? statsBefore.survivors : 0;
+  // When somebody has just died of it, no number stands beside the order.
+  const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => !turnLost && stats[key] !== statsBefore[key]).map(key => {
     const by = stats[key] - statsBefore[key];
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;
   });
-  const people = LIVING_CREW_KEYS.filter(who => isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
+  // What the others think of you can wait then too. It's on their pages.
+  const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
     const way = felt[who] > feltBefore[who] ? "warmer" : "colder", name = crew[who].first;
     return `<button type="button" data-crew="${who}" aria-label="${name} is ${way} to you now. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${way}</span></button>`;
   });
   if (!chosen && !numbers.length && !people.length) return;
   const box = document.createElement("div");
   box.id = "choice-made";
-  box.innerHTML = (chosen ? `<p class="chose"><span>You chose:</span> ${escapeHtml(chosen)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
+  const words = chosen.startsWith('"') ? chosen.replace(/^"([^"]*)"$/, "$1") : turnOn() ? turnOrder(chosen)[0] : chosen;
+  box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
   text.prepend(box);
   box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
 }

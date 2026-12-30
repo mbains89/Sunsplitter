@@ -120,7 +120,7 @@ assert.notEqual(out.hour[0][1], out.hour[1][1], "the dead trays are in the secon
 
 const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 for (const [id, who, a, b] of out.dead) {
-  const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b`);
+  const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b|(?:^|\\n)${NAME[who]}: `);
   // Vess is who the hatch opens on; vault_reveal and past_leak only open on a living Mira and Elias.
   if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro") ||
     (["act2_tether_manifest", "act2_tether_dock"].includes(id) && who === "tomas") || (id === "act3_reckoning_cut" && who === "jiro") ||

@@ -28,7 +28,9 @@ const CORRIDOR_LINES = [
   "You step back into the spine. The air handlers hold their one low note.",
   ...JSON.parse(loadGame(ROOT).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))")),
   "One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.",
-  "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it."
+  "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it.",
+  "There's a boot in the spine corridor, on its own, standing up straight.",
+  "Two of the lamps have gone out since you last came by. The deck between them is very dark, and quite easy to cross."
 ];
 const CLOSING_LINE = "You've been in at every door along the spine. What's left is the work.";
 // SUN-ONE-EVENING-01, SUN-LATE-ALARMS-01: the corridor gone quiet with doors still shut, and the return from the first late call.
@@ -137,21 +139,12 @@ for (let i = 1; i < loop.length; i++) {
   assert.deepEqual(after.choices, before.choices.filter(c => c.next !== next),
     `visit ${i + 1} choices must equal visit ${i}'s less ${next}`);
 }
-assert.ok(first.choices.length > 7 && first.story.includes("more hatches open along here"), "the first visit says there is more than it shows");
 for (const [i, row] of loop.entries()) {
   assert.ok(row.buttons.length === row.shown.length && row.buttons.every(b => !b.disabled), `visit ${i + 1} renders its menu, all of it affordable`);
-  assert.equal(row.shown.length, Math.min(5, row.choices.length - 1) + 1, `visit ${i + 1} shows five offers while it has five`);
-  assert.deepEqual(row.shown, row.choices.map(c => c.next).filter(n => row.shown.includes(n)), `visit ${i + 1} shows its offers in order`);
+  // SUN-FREE-TIME-01: everybody who has something for you is there at every visit, and the hang-outs come after them.
+  const own = row.choices.map(c => c.next);
+  assert.deepEqual(row.shown.filter(n => own.includes(n)), own, `visit ${i + 1} shows every offer, in order`);
 }
-// SUN-CORRIDOR-01: over the visits of one run everybody who is waiting gets a turn, and a reload shows the same doors.
-const turns = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
-  const realSpent = act3SpineSpent, offers = ["bond_elias", "bond_tomas", "quiet_tomas", "bond_jiro", "warmth_meal", "warmth_music", "intimacy_window", "outside_lock", "book_slate", "baths_evening"].map(next => ({ next }));
-  const seen = {}; let same = true;
-  for (let n = 1; n <= 6; n++) { act3SpineSpent = () => n; const shown = act3SpineShown(offers).map(c => c.next); if (shown.length !== 5 || JSON.stringify(shown) !== JSON.stringify(act3SpineShown(offers).map(c => c.next))) same = false; for (const next of shown) seen[next] = (seen[next] || 0) + 1; }
-  act3SpineSpent = realSpent; return { seen, same };
-})())`));
-assert.ok(turns.same, "five doors at each visit, the same ones after a reload");
-for (const next of ["bond_elias", "bond_tomas", "quiet_tomas", "bond_jiro", "outside_lock", "book_slate", "baths_evening"]) assert.ok(turns.seen[next] >= 1, `${next} gets a turn`);
 assert.equal(first.choices.at(-1).text, "No more visits. Get back to the work.", "the hub keeps its way out last (SUN-NEW-PLAYER-01)");
 for (const row of later) assert.deepEqual(row.choices.at(-1), first.choices.at(-1), "the Continue exit is unchanged on a return");
 
@@ -225,7 +218,7 @@ assert.equal(purity.closing.text, CLOSING_LINE, "a return with only Continue lef
 
 // 4. Seeded real play (runner pattern from sun-playerflow-no-repeat-lap-checks.mjs).
 const RUNS_PER_PICKER = 100;
-const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [], lineTwice: [], wrongRoom: [],
+const sweep = { runs: 0, visits: 0, returns: 0, repeats: 0, refrains: 0, firstNotFull: [], tooMany: [], badRepeat: [], buttonMismatch: [], lineTwice: [],
   refrainTwice: [], sameLineTwice: [], noReturnLine: [] };
 for (const picker of ["random", "cheapest"]) {
   for (let chunk = 0; chunk * 20 < RUNS_PER_PICKER; chunk++) {
@@ -256,7 +249,7 @@ for (const picker of ["random", "cheapest"]) {
             const html = story();
             const labels = choicesEl.children.map(b => b.__ssChoiceLabelHtml || "");
             const expected = hub.choices.filter(enabled).map(c => c.text);
-            visits.push({ html, room: hub.choices.length === Math.min(5, act3SpineOffers().length) + 1, since: path.slice(0, -1).slice(-3),
+            visits.push({ html, since: path.slice(0, -1).slice(-3),
               buttonsMatch: labels.length === expected.length && labels.every((l, i) => l.includes(escapeHtml(expected[i]))) });
           }
           if (id === "ending_check" || !scenes[id]) break;
@@ -290,7 +283,6 @@ for (const picker of ["random", "cheapest"]) {
         if (i && line && line === lines[i - 1]) sweep.sameLineTwice.push(`${where} visits ${i}-${i + 1}: ${line}`);
       });
       visits.forEach((v, i) => {
-        if (!v.room) sweep.wrongRoom.push(`${where} visit ${i + 1}`);
         if (!v.buttonsMatch) sweep.buttonMismatch.push(`${where} visit ${i + 1}`);
         if (i === 0) return;
         if (!full[i]) { sweep.returns++; return; }
@@ -304,7 +296,6 @@ assert.deepEqual(sweep.firstNotFull, [], "the first rendered hub visit must alwa
 assert.deepEqual(sweep.tooMany, [], "the paragraph must print once a run");
 assert.deepEqual(sweep.badRepeat, [], "no return may print the first-visit paragraph");
 assert.deepEqual(sweep.buttonMismatch, [], "rendered hub buttons must match the hub's enabled choices in order");
-assert.deepEqual(sweep.wrongRoom, [], "a visit shows five offers, or all that are left, and Continue");
 assert.deepEqual(sweep.refrainTwice, [], "the vault refrain must print on one return at most");
 assert.deepEqual(sweep.noReturnLine, [], "every return must print one return line");
 assert.deepEqual(sweep.lineTwice, [], "a return line must not come round twice in a run");

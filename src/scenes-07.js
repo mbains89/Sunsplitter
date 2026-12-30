@@ -30,7 +30,7 @@ registerScenes({
       }
       t += `Boarding windows. Priority lists. Atmospheric collapse projections dated before the public alerts. The official story — hours, maybe two days — was the story given to the people on the pads. The people who wrote the manifests had longer.\n\n`;
       if (isAlive("jiro")) t += `Jiro reads without blinking. "They knew enough to choose who the ark was for. We weren't a rescue. We were a sample."\n\n`;
-      if (isAlive("elias")) t += `Elias: "Then the empty bunks weren't bad luck. Somebody counted them first."\n\n`;
+      if (isAlive("elias")) t += `Elias: Then the empty bunks weren't bad luck. Somebody counted them first.\n\n`;
       if (isAlive("lena")) t += `Lena's voice is flat. "They had the diagnosis, and they left us in the waiting room."\n\n`;
       t += `The vault is on the other side of that wall. You notice that none of you is looking at it.`;
       return t;
@@ -83,7 +83,7 @@ registerScenes({
         t += `Tomas finds you before you reach the hatch. "If that door's for the vault, say it's for the vault. Then people can be cross with you honestly."\n\n`;
       }
       if (state.flags.leadership === "hard" && isAlive("mira")) {
-        t += `Mira: "Under your rules I don't need an order to cut that. I'd like one anyway. In writing."\n\n`;
+        t += `Mira: Under your rules I don't need an order to cut that. I'd like one anyway. In writing.\n\n`;
       }
       if (hasMark("mira", "people_first") && isAlive("mira")) {
         t += `Mira has already had everybody's things moved out of that corridor. "You said people come first," she says. "I wrote it down."\n\n`;

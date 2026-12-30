@@ -305,26 +305,40 @@ registerScenes({
   list_string: {
     image: "images/quiet_sela.jpg",
     onEnter: () => { if (!isAlive("sela")) return "lives_back"; state.flags.lives_more = true; },
-    text: () => `${inTelling(`Sela is outside your hatch with a ball of string.
+    text: () => toldAgain() && !toldThird() ? `Somebody knocks at your hatch, twice, very exactly. It's Sela, with a ball of string.
 
-"I need somebody to hold the end," she says. "Everybody else is doing something."`,
-      `Somebody has knocked twice, very exactly. It's Sela. She's got a ball of string, and she has already unrolled a bit of it for you.
+Sela: Would you hold this? It is not important. I mean that it is not dangerous.
 
-"Would you hold this?" she says. "It is not important. I mean that it is not dangerous."`,
+You hold the end. She walks off, counting, and paints a yellow circle on the wall, as big as a plate.
+
+Sela: That is three. There are twenty-three on my card. It is a blessing, for the ship.
+
+Sela: I was to do them all in an afternoon, and be back for supper. Then the ship left. So I do one a day.
+
+Sela: When somebody gives you a job, do you like it?`
+      : `${inTelling(`Sela is outside your hatch with a ball of string.
+
+Sela: I need somebody to hold the end. Everybody else is doing something.`, ``,
       `There's a piece of string lying along the corridor. You follow it round two corners. Sela's at the other end, with her foot on it.
 
-"It will not stay where I put it," she says. "I would be glad of a person."`)}
+Sela: It will not stay where I put it. I would be glad of a person.`)}
 
-${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end of a piece of string. She walks off down the corridor, very straight, and you can hear her counting. She stops. She looks at a card, and she kneels down, and she paints a yellow circle on the wall, about as big as a plate. It takes her a long time. She does the edge twice.
+${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end. She walks off down the corridor, very straight, and you can hear her counting. She stops, and she paints a yellow circle on the wall, about as big as a plate. She does the edge twice.
 
-"That is three," says Sela, when she gets back. She ticks it, and she gives you the card to hold while she winds up the string. "There are twenty-three. They gave me that when they gave me the crate. It is a blessing, for the ship. The numbers in front are how far to walk. I think that the ones behind are hymns. Nobody said.
+Sela: That is three. There are twenty-three on the card. They gave me that when they gave me the crate, so that the ship would be blessed.
 
-"I was to do them all in an afternoon, and be back for supper," she says. "Then the ship left. It is the only thing that I have been given to do, so I am doing one a day." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`}`,
+Sela: It is the only thing that I have been given to do, so I am making it one a day.
+
+Sela: Do you like to be given a job? I do not mean what it was. I mean being given it.`}`,
+    asks: () => [
+      { who: "sela", say: "What are the numbers for?", answer: "Sela: The ones in front are how far to walk. I think that the ones behind are hymns. Nobody said." },
+      { who: "sela", say: "Who gave you the card?", answer: "Sela: The people who gave me the crate. They were all so pleased with me." }
+    ],
     choices: [
-      { text: "\"I like knowing what to do in the morning.\"", next: "lives_back", flag: { list_held: "morning" }, affinity: { sela: 5 }, effects: { cohesion: 1 },
-        reply: [{ who: "sela", text: `"Yes," says Sela. She's so pleased that she drops the string. "That is it exactly. I have twenty more mornings." She goes after it down the corridor.` }] },
-      { text: "\"I always want to know what it's for.\"", next: "lives_back", flag: { list_held: "asked" }, trust: { sela: 5 },
-        reply: [{ who: "sela", text: `Sela stops winding. "I did not ask," she says. "It seemed rude. They were all so pleased with me." She takes the card back, and looks at it for a moment, and then she puts it away in her pocket, and does up the button.` }] },
+      { text: "\"I do. I like knowing what to do in the morning.\"", next: "lives_back", flag: { list_held: "morning" }, affinity: { sela: 5 }, effects: { cohesion: 1 },
+        reply: [{ who: "sela", text: `Sela: Yes. That is it exactly. I have twenty more mornings.` }, `She's so pleased that she drops the string, and has to go after it down the corridor.`] },
+      { text: "\"Not until I know what it's for.\"", next: "lives_back", flag: { list_held: "asked" }, trust: { sela: 5 },
+        reply: [{ who: "sela", text: `Sela: I did not ask. It seemed rude. I had a new coat on.` }, `She looks at the card for a moment. Then she puts it away in her pocket, and does up the button.`] },
       { text: "\"Give me the other end. I'll walk, and you count.\"", next: "lives_back", flag: { list_held: "string" }, affinity: { sela: 3 }, trust: { sela: 2 },
         reply: [`You do number four together. Your paces are longer than hers, so you have to do it again. By the end of it you're walking like Sela, with your hands behind you, and somebody has seen.`] }
     ]

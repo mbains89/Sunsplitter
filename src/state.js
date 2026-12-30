@@ -1198,12 +1198,15 @@ function visibleLivingCrewCountFrom(dead, recovered) {
   // Snapshot roster only. Callers painting a stored save must not read live state.
   const deadList = Array.isArray(dead) ? dead : [];
   const rec = recovered && typeof recovered === "object" ? recovered : {};
+  return visibleLivingCrewFrom(deadList, rec).length;
+}
+function visibleLivingCrewFrom(dead, recovered) {
   return CREW_ORDER.filter(k => {
     if (!crew[k]) return false;
-    const gone = deadList.includes(k);
-    if (k === "tomas" || k === "jiro" || k === "vess") return !!rec[k] && !gone;
+    const gone = dead.includes(k);
+    if (k === "tomas" || k === "jiro" || k === "vess") return !!recovered[k] && !gone;
     return !gone;
-  }).length;
+  });
 }
 
 function visibleLivingCrewCount() {
@@ -1851,14 +1854,14 @@ function renderStatus() {
     if (!el) return;
     el.textContent = display;
     el.className = "stat-value" + (classify ? " " + (value < 30 ? "low" : value < 60 ? "mid" : "high") : "");
+    if (classify && el.style?.setProperty) el.style.setProperty("--level", display);
   };
   const livingCrew = visibleLivingCrewCount();
   set("stat-survivors", livingCrew, livingCrew, false);
   set("stat-integrity", state.integrity, state.integrity + "%", true);
   set("stat-cohesion", state.cohesion, state.cohesion + "%", true);
   set("stat-supplies", state.supplies, state.supplies + "%", true);
-  set("stat-embryos", state.embryos, state.embryos + "%", true);
-  const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%, embryos ${state.embryos}%.`;
+  const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%.`;
   const announcer = document.getElementById("stat-announcer");
   if (announcer && announcer.textContent !== announcement) announcer.textContent = announcement;
   renderCrewPanel();
@@ -1869,6 +1872,17 @@ function renderStatus() {
 // has the focus, in the order that the files joined.
 const screenHooks = [];
 function onScreenChange(hook) { screenHooks.push(hook); }
+
+// A row in Settings: its name on the left and what it stands at on the right. Read aloud, "Size: large".
+function paintSetting(id, text) {
+  const row = document.getElementById(id);
+  if (!row || row.textContent === text) return;
+  row.textContent = text;
+  const at = text.indexOf(": ");
+  if (at > 0 && typeof row.prepend === "function") {
+    row.innerHTML = `<span>${escapeHtml(text.slice(0, at))}</span><span class="sr-only">: </span><em>${escapeHtml(text.slice(at + 2))}</em>`;
+  }
+}
 
 // Runs fn once the page has been read: now, if it has been already.
 function whenPageReady(fn) {

@@ -29,7 +29,7 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left rounds_elias ball_tomas wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -93,7 +93,7 @@ const SOUND_SCENE_BEDS = {
   galley: `unfit confession faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips tomas_break room_kitchen`,
+    file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
   baths: `room_baths breath_bath custody_bath baths_evening baths_hour bath_lena bath_mira bath_amara bath_sela bath_vess baths_slow`,
@@ -242,7 +242,7 @@ const SOUND_TOUCHES = [
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
   ["It's ticking, like a car that's just been switched off", "cooling"],
-  ["trying the door handles", "handles"],
+  ["trying every door handle", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
   ["She goes twenty-six steps", "steps"],
@@ -1810,8 +1810,7 @@ function readSound() {
 
 function syncSoundControls() {
   const sound = readSound();
-  const btn = document.getElementById("btn-sound");
-  if (btn) btn.textContent = `Sound: ${sound}`;
+  paintSetting("btn-sound", `Sound: ${sound}`);
   const chip = document.getElementById("sound-chip");
   if (chip) chip.textContent = SOUND_CHIPS[sound];
 }

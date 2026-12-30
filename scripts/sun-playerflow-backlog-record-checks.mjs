@@ -113,7 +113,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
           if (last.c !== null) fail(step, id, "the screen on display already has an order");
           if (B.view(last) !== B.story()) fail(step, id, "recorded text does not render to what #story showed");
           const printed = B.printedReplies();
-          if (JSON.stringify(printed) !== JSON.stringify(last.r || [])) fail(step, id, "recorded replies differ from the printed reply lines");
+          if (JSON.stringify(printed) !== JSON.stringify((last.r || []).flatMap(line => line.split(/\n\n+/)))) fail(step, id, "recorded replies differ from the printed reply lines");
         }
         if (step === resumeAt) {
           // Continue mid-run: the in-memory run is dropped and the slot is loaded back.

@@ -78,37 +78,28 @@ On the line she gives you the range, and nothing else. At two hundred meters she
       const told = toldOtherwise("act2_tether_dock"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-04
       if (told) return told;
       let t;
-      if (state.flags.tether_rushed) {
-        t = `It hits hard, and the whole spine rings. Through the strip you see the trays go over, all in one movement, rack after rack of them, and the soil and the water come down the walls after them. The collar holds. Nobody had been worried about the collar.
+      const f = state.flags;
+      if (f.tether_rushed) {
+        t = `It hits hard, and the whole spine rings. Through the strip you see the trays go over, all in one movement, rack after rack of them, and the soil and the water come down the walls after them. The collar holds.
 
 The hatch opens, and it's wet inside. Where the trays were there's gray-green mash.`;
       } else {
         t = `It takes eight minutes, and there's hardly any noise. The tether hums once as it takes the weight, and then the collar closes. Through the strip the trays are still standing in their racks, row after row of them, all green.
 
-The hatch opens, and you can smell soil. Nobody aboard has smelled ${state.flags.tug_tree ? `this much soil` : `soil`} in a long time.`;
+The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree ? `this much soil` : `soil`} in a long time.`;
       }
       // Rider-comm payoffs (guarded)
-      if (state.flags.tether_hand_sela && isAlive("sela")) {
-        t += state.flags.tether_rushed
-          ? `\n\nSela says one word on the line, "Sealed," and nothing else until the hatch.`
-          : `\n\nSela reads out the last of the range. "The green light is holding," she says. She doesn't sound surprised.`;
-      } else if (state.flags.tether_hand_mira && isAlive("mira")) {
-        t += `\n\nMira reads out the seal pressure, once. "Collar holds," she says.`;
-      } else if (state.flags.tether_hand_elias && isAlive("elias")) {
-        t += `\n\nElias comes off the line the same way he went on it: three checks, then the hatch.`;
-      } else if (!["sela", "mira", "elias"].some(who => state.flags[`tether_hand_${who}`])) {
-        t += `\n\nYou rode it in yourself. There was nobody else to send. You could feel the line humming through your gloves the whole way.`;
-      }
-      t += `\n\nTomas comes out on his own feet, only just. He's very thin, there's soil under all of his nails, and the lamps have left him with a squint. `;
-      if (state.flags.tether_rushed) {
-        t += `He has one tray held against his chest. He put his body round it when the ships met. It's the only green thing left.`;
-      } else {
-        t += `On his way out he puts a hand on the nearest rack, the way you'd touch the door of a house that you were leaving.`;
-      }
+      if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed ? `\n\nSela: Sealed.\n\nShe doesn't say anything else until the hatch.` : `\n\nSela: The green light is holding.\n\nShe doesn't sound surprised.`;
+      else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira: Collar holds.`;
+      else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias comes off the line the same way he went on it: three checks, then the hatch.`;
+      else if (!["sela", "mira", "elias"].some(who => f[`tether_hand_${who}`])) t += `\n\nYou rode it in yourself. There was nobody else to send. You could feel the line humming through your gloves the whole way.`;
+      t += `\n\nTomas comes out on his own feet, only just. He's very thin, there's soil under all of his nails, and the lamps have left him with a squint. ${f.tether_rushed
+        ? `He has one tray held against his chest. He put his body round it when the ships met.`
+        : `On his way out he puts a hand on the nearest rack, the way you'd touch the door of a house that you were leaving.`}`;
       // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
-      if (isAlive("jiro")) t += `\n\nJiro is standing at the hatch, with a chart in his hand that he has forgotten about. "Who did we lose?" Tomas asks him. "Rourke," says Jiro. "First." He is the one who looks away.`;
-      t += `\n\nHis name is on the board before anyone finds him a bunk.`;
-      t += `\n\n${isAlive("jiro") ? `"You went for the navigator before me," he says to you, after a moment. "Well. So would I."` : `He looks at you before he looks at anyone else.`}\n\n"Count the trays before you thank me. Then decide whether you still want to."`;
+      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.\n\nHe is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
+      else t += `\n\nHe looks at you before he looks at anyone else.`;
+      t += `\n\nTomas: Count the trays before you thank me. Then decide whether you still want to.`;
       return t;
     },
     // SUN-FIRST-WORDS-01: the player's first words to each person brought aboard. Affinity only; no flag.

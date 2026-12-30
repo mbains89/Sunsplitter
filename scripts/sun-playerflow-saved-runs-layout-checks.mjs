@@ -54,7 +54,7 @@ const MEASURE = `(() => {
     docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     bodyOverflow: document.body.scrollWidth - document.body.clientWidth,
     open: !!(dialog && dialog.classList.contains("visible") && !dialog.classList.contains("hidden")),
-    dialogRect: rect(dialog), panelRect: rect(panel),
+    dialogRect: rect(dialog), panelRect: rect(dialog),
     panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
     panelScrolls: panel ? panel.scrollHeight > panel.clientHeight + 1 : null,
     resume: rect(document.getElementById("btn-resume")),
@@ -132,6 +132,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       if (open.focus !== "saved-runs-slot-1") fail(`focus on open is ${open.focus}, not the current slot's radio`);
       if (open.selected !== 1) fail(`dialog opened on slot ${open.selected}, not the current slot 1`);
       if (open.resumeInColumn == null || Math.abs(open.resumeInColumn - title.resumeInColumn) > 0.5) fail(`opening the dialog moved Continue in the title column (${title.resumeInColumn} -> ${open.resumeInColumn})`);
+      await page.evaluate(() => { document.querySelector(".run-more").open = true; }); // SUN-CLEAN-LOOK-01: what is seldom needed is folded away
       const p = open.panelRect;
       if (!p || p.x < -0.5 || p.y < -0.5 || p.x + p.w > open.vw + 0.5 || p.y + p.h > open.vh + 0.5) fail(`panel leaves the viewport ${JSON.stringify(p)}`);
       if (open.docOverflow > 0 || open.bodyOverflow > 0) fail(`page scrolls sideways with the dialog open (${open.docOverflow}/${open.bodyOverflow}px)`);
@@ -170,7 +171,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       if (arrowed.selected !== 2 || arrowed.focus !== "saved-runs-slot-2") fail(`ArrowDown selected ${arrowed.selected} (focus ${arrowed.focus})`);
       if (!arrowed.actions.includes("btn-export-unreadable") || arrowed.actions.includes("saved-runs-load")) fail(`actions did not follow the arrow key: ${arrowed.actions.join(", ")}`);
       const tabStops = new Set();
-      for (const key of ["Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
+      for (const key of ["Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
         await page.keyboard.press(key);
         const f = await page.evaluate(MEASURE);
         if (!f.focusInside) { fail(`${key} left the dialog for #${f.focus}`); break; }

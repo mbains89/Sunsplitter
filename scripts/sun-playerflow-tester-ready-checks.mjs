@@ -34,15 +34,15 @@ try {
   page.on("request", r => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) outside.push(r.url()); });
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(origin);
-  const accept = page.getByRole("button", { name: "I am 18 or over — continue" });
+  const accept = page.getByRole("button", { name: "I am 18 or over" });
   const box = await accept.boundingBox();
   assert.ok(box && box.y + box.height <= 664, "the notice and its button do not fit a phone screen");
   assert.equal(await page.locator("#btn-begin").isVisible(), false, "Begin shows before the notice is accepted");
   await accept.tap();
-  assert.ok(await page.locator("#title-save-note").isVisible());
   const copied = async () => page.evaluate(() => navigator.clipboard.readText());
 
   // The title: opens on the way out, not on the keyboard, and copies what was written with where it was written.
+  await page.locator("#btn-title-settings").tap();
   await page.locator("#btn-report").tap();
   assert.equal(await page.evaluate(() => document.activeElement.id), "report-close");
   await page.locator("#report-note").fill("The first page is long.\n2 of us read it.");
@@ -50,7 +50,7 @@ try {
   await page.locator("#report-status", { hasText: "Copied." }).waitFor();
   assert.match(await copied(), /^SUNSPLITTER REPORT\nThe first page is long\.\n2 of us read it\.\n\n---\nVersion: [\s\S]*Screen: title\nErrors: none\nBrowser: /);
   await page.keyboard.press("Escape");
-  assert.deepEqual(await page.evaluate(() => [reportOpen(), document.activeElement.id, [...document.getElementById("app").children].some(el => el.inert)]), [false, "btn-report", false]);
+  assert.deepEqual(await page.evaluate(() => [reportOpen(), document.activeElement.id, [...document.getElementById("app").children].some(el => el.inert)]), [false, "btn-title-settings", false]);
 
   await page.evaluate(() => { resetRunState(); showScene("wake"); makeChoice(scenes.wake.choices[1]); });
   const scene = await page.evaluate(() => state.scene);

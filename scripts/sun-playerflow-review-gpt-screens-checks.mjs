@@ -67,7 +67,7 @@ else {
     const order = async () => {
       await page.evaluate(() => { for (let i = 0; sceneReveal && i < 40; i++) advanceSceneReveal("story-key"); });
       await page.waitForTimeout(700); // the tap that shows the orders can't press one as well
-      await page.evaluate(() => [...document.querySelectorAll("#choices button")].find(b => !b.disabled).click());
+      await page.evaluate(() => [...document.querySelectorAll("#choices .choice-btn")].find(b => !b.disabled).click());
     };
     await page.evaluate(() => { askForTutorialAgain(); }); await order(); assert.equal(await card(), true, "E: no card");
     await order(); assert.equal(await card(), false, "E: the card stays up over the next screen");

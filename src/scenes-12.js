@@ -18,15 +18,22 @@ registerScenes({
       if (state.flags.tether_hand_elias && isAlive("elias")) t += ` Elias is still in decon.`;
       else if (state.flags.tether_hand_mira && isAlive("mira")) t += ` Mira is still in decon.`;
       else if (state.flags.tether_hand_sela && isAlive("sela")) t += ` Sela is still in decon.`;
-      t += `\n\nWhen it's just the two of you, Tomas talks to the ceiling.\n\n"${isAlive("lena") && state.flags.vault_sacrifice === "future"
+      t += `\n\nWhen it's just the two of you, Tomas talks to the ceiling.
+
+Tomas: ${isAlive("lena") && state.flags.vault_sacrifice === "future"
         ? `Your doctor says you let the corridors go dark to keep the vault whole. So you'd better hear what I did to mine.`
         : isAlive("lena") && state.flags.vault_sacrifice === "living"
           ? `Your doctor says you let some of your vault go so that people could breathe. So perhaps you'll follow what I did with mine.`
-          : `I need you to hear this before you read it off a manifest.`} I ate the vault. Not all of it, but a third, near enough. I sprouted it in the trays and ate it one kind at a time, because I was hungry, and I found I wasn't ready to die. I kept a list, with every name on it. The first is Hokkaidō cold-line rice, which was going to be planted in the first soil that anybody broke. I ate it on the sixth day, because the protein was clean and I had to begin somewhere, and it didn't taste of anything. You'll have the list, all of it. They were seeds and they had names, and I don't want them written down as a number."\n\nHe turns his head from the ceiling and looks at you.\n\n"What you tell the others is up to you, Commander, and what I've told you is true. I know that those two don't have to match. I'd rather they did."`;
+          : `I need you to hear this before you read it off a manifest.`}
+
+Tomas: I ate the vault. Not all of it, but a third, near enough. I sprouted it in the trays and ate it one kind at a time, because I was hungry, and I found I wasn't ready to die.
+
+Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line rice, which was going to be planted in the first soil that anybody broke. I don't want them written down as a number.`;
       // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
-      if (state.flags.ring === "fault") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure."`;
-      else if (state.flags.ring === "carried") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names. Somebody has put underneath that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back."`; // SUN-REVIEW-STORY-01
-      else if (state.flags.ring === "named") t += `\n\nHe shuts his eyes again. "I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down."`;
+      if (state.flags.ring === "fault") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure.`;
+      else if (state.flags.ring === "carried") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back.`; // SUN-REVIEW-STORY-01
+      else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down.`;
+      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: What you tell the others is up to you, and what I've told you is true. Those two don't have to match. What will you tell them?`;
       return t;
     },
     choices: [
