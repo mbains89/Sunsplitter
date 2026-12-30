@@ -28,7 +28,7 @@ const ALMOST_NOTES = {
   sela: `Sela's is folded in four. "I would like to show you something," it says. "It is not urgent. I would like it to be soon."`
 };
 const ALMOST_GO = {
-  lena: `Fill Lena's prescription.`, mira: `Go down to where it's warm.`, amara: `Go and dig.`, sela: `Go and see what Sela wants to show you.`
+  lena: `Lena's. Fill the prescription.`, mira: `Mira's. Go down to where it's warm.`, amara: `Amara's. Go and dig.`, sela: `Sela's. Go and see what she wants to show you.`
 };
 
 Object.assign(LIVES_BEATS, {

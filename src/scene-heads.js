@@ -392,7 +392,7 @@ const SCENE_HEADS = {
   tomas_break: "Galley | Tomas can't keep this up",
   dark_circuit: "The power closet | Who has been taking power?",
   dark_wrong: "The power closet | You asked the wrong person",
-  dark_named: "The vault | Who was taking the power, and why",
+  dark_named: "The missing power | Who was taking it, and why",
 
   // The crew and each other
   pair_grudge_settle: "Two of the crew | An old quarrel, settled",
