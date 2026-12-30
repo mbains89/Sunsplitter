@@ -228,7 +228,7 @@ a fix takes two stars. Sela and Vess bring an amendment to the form. With two pa
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
 that the ship is off by a hundredth of a degree. Somebody takes Sela for the Commander. Vess hears this ship's own call, come back off something a
-long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name.
+long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name. What three of them say there is about something you did weeks before: Rourke, the ring, the first order, the stores, the power, the rules, the seed, the burn for Jiro, or what you told Vess she'd cost (`HANDS_PAST`, SUN-VOTE-REASONS-01).
 
 **He comes and finds you** (L-095, `src/scenes-136.js`; two of the three in a run). *Elias:* from the age of ten he did the buttonholes in his uncle's shop. A customer
 got thinner every year, and the uncle took his suit in at night and told him that cloth stretches. Two men came in who didn't want a suit; Elias was under the table; the shop had one
