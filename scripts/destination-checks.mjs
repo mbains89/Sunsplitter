@@ -116,7 +116,7 @@ function exerciseDestination(fixtures, mode) {
         // Controlled milestone contexts; actual relevant buttons, not a full playthrough.
         display("transmission"); click("Don't go. Stay on course.");
         expect(state.flags.planet === planet && state.flags.signal === "ignore", "signal invented destination");
-        display("act3_reckoning_cut"); click("Briefing. One hour.");
+        display("act3_reckoning_cut"); click("\"In an hour. Everybody comes.\"");
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
