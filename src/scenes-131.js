@@ -22,7 +22,7 @@ const DOOR_PAIRS = {
     says: `Elias has measured it, twice, in front of everybody, and he hasn't said why. "It's for the two of us," says Lena. "He'd sooner lose a finger than ask." Elias looks at his fingers. "Yes," he says.`,
     reply: [{ who: "elias", text: `Elias hangs it in ten minutes. He goes in, and he shuts it, and then he opens it again. "You knock," he tells you. "Everybody knocks."` }, { who: "lena", text: `"He's been waiting half a year to say that," says Lena.` }] },
   mira_jiro: { of: ["mira", "jiro"], when: () => livesPaired(),
-    says: `Jiro has written on the wall beside it, in pencil, how far it is to Mira's cabin. It's eleven meters. "It's hardly a journey," he says. Mira has already been along there and cleared the side where the hinges would go.`,
+    says: `Jiro has written on the wall beside it, in pencil, how far it is to Mira's cabin. It's twelve meters. "It's hardly a journey," he says. Mira has already been along there and cleared the side where the hinges would go.`,
     reply: [`They don't make any fuss about it. At twenty-two hundred the door shuts.`, { who: "jiro", text: `"Half a second late," says Jiro, behind it.` }, { who: "mira", text: `"I know," says Mira. "I was looking at you."` }] },
   sela_vess: { of: ["sela", "vess"], when: () => livesSelaVess(),
     says: `There's a form stuck to it. ONE DOOR, it says. OCCUPANTS: TWO. Vess has filled it in, and Sela has signed it. Next to REASON one of them has started to write something, and has stopped, and has drawn a small sun.`,
@@ -57,7 +57,7 @@ const DOOR_OURS = {
   amara: `It sticks. You have to lift it, and put your hip to it, and it makes a noise like a cow. "They'll all know," you tell her. "Let them," says Amara. She hangs the key up on the back. "Half a year I've been listening to theirs."`,
   sela: `There are two hooks on the back of it. Sela hangs her coat on one of them, and then she looks at the other one until you've hung up yours. She stands and looks at the two coats. "I did not know that it was this I wanted," she says. "I had thought it was the door."`,
   vess: `You hang it, and you go out, and you shut it behind you, and you knock. Nothing happens for a good long while. "Who is it?" says Vess. By the sound of it she has her back against the other side, and she's holding her nose so as not to laugh.`,
-  amara_tomas: `Tomas turns over eleven times in the first night. Amara counts them out loud. Somewhere about the seventh you start to laugh, and that sets off the other two, and somebody bangs on the wall. It's a good door, but it isn't that good.`
+  amara_tomas: `Tomas turns over fourteen times in the first night. Amara counts them out loud. Somewhere about the seventh you start to laugh, and that sets off the other two, and somebody bangs on the wall. It's a good door, but it isn't that good.`
 };
 
 const DOOR_OURS_THREE = `It takes all three of you to hang it. When it's shut you stand there on the inside, and nobody says anything, and nobody comes. After about a minute somebody starts to laugh.`;

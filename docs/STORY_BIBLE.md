@@ -72,6 +72,9 @@ briefing, the night watch, the ninety-one days, Lena's danger, the vault at nigh
 and Mira's dangers, in any order. The late crisis, air or heat. The hour without weight, the last private hour, the
 supper at two tables, the stock-taking, the last order, and the way to the ending.
 
+**The end builds to the last order** (SUN-LAST-STRETCH-01). From the supper on nobody in the crew has a story of their own: you tell them, the ship asks, Sela asks, and you give the
+order. The second half of each crew story (`LIVES_SECOND`, `src/scenes-80.js`) comes before the supper, never the same person twice running, and at most two in one place. A new one goes in that list.
+
 Never assume that Tomas came aboard before Jiro, or either before the other, until the vault at night.
 
 ## 3. The people
@@ -242,11 +245,11 @@ behind the turf, and hid the jar in the pram with Amara on top. The first cup we
 Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
 on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
 
-**In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for nine days, with Mira's card on it that said
+**In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for two weeks, with Mira's card on it that said
 DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira
 had made it and left it there, to see what they'd do, and she had a graph. *The boot:* on the pad somebody tried to rob Elias twice a week, and he misses it. He asks to be robbed of his left
 boot while he's in it, and later he takes your whole room out into the corridor with you asleep in it. *The landing game:* it's in the ship's test menu. Jiro can fly, but he failed the
-landing eleven times and was told that he had a gift for maps. Tomas lands it on his only try, by talking to it. Jiro lands it on the three hundred and twelfth.
+landing fourteen times and was told that he had a gift for maps. Tomas lands it on his only try, by talking to it. Jiro lands it on the three hundred and twelfth.
 
 **Blue** (L-099, `src/scenes-140.js`; when Vess isn't the Commander's partner). Vess played a game for two against herself, once a day for 2,191 days, with steel washers, half of them painted blue. Blue was
 ahead by three. She thought that Blue cheated. Blue had let her win on her six birthdays, and she doesn't remember doing it. Nobody else was ever there.

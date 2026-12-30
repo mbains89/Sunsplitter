@@ -128,7 +128,7 @@ registerScenes({
       ];
       return [
         { text: "\"She can have her door open.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "door_open" }, trust: { vess: 5, elias: -6 }, affinity: { vess: 4, elias: -6 },
-          reply: [`Vess sleeps for eleven hours. You can hear her from the ladder. She's worse than any of you.`,
+          reply: [`Vess sleeps for twelve hours. You can hear her from the ladder. She's worse than any of you.`,
             { who: "elias", text: `Elias has put a chair outside fourteen. He's in it from ten until six, with one hand on the door. "It's only until I've thought of something," he says. His eyes are red. He hasn't thought of anything.` }] },
         { text: "\"An hour open, an hour shut. All night.\"", next: "lives_back", effects: { cohesion: -7 }, flag: { both: "door_half" }, affinity: { vess: -2, elias: -2 },
           reply: [`It's fair. They both tell you that it's fair.`,
