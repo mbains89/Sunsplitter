@@ -38,7 +38,7 @@ function bandCan(story) {
 function bandStories() { return (BAND_ORDER[state.flags.round] || BAND_ORDER[1]).filter(story => state.flags[story] || bandCan(story)).slice(0, 2); }
 function bandHours() { return ["tap", "rob", "lander"].filter(story => state.flags[story]).length; }
 // The hours that they take from the corridor: none until two of the three late alarms have been, because those are counted in doors (corridorCallDue).
-function bandTaken() { return eventsLeft(EVENT_GROUPS.calls).length < 2 ? bandHours() + (state.flags.sofa ? 1 : 0) : 0; } // and one for the sofa (scenes-144.js)
+function bandTaken() { return eventsLeft(EVENT_GROUPS.calls).length < 2 ? bandHours() : 0; }
 // Everybody who is coming is here, or never will be.
 function bandGathered() { return ["tomas", "jiro"].every(who => isRecovered(who) || state.dead.includes(who)); }
 function bandDue(story, id) {

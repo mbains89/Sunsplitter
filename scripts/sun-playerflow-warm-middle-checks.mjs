@@ -78,9 +78,11 @@ const part = from => run(`
     if (steps === 500) problems.push("run " + r + " never ends");
   }
   return { problems, met: [...met], spans };`);
-const parts = [0, 12, 24, 36, 48, 60, 72, 84, 96, 108].map(part) /* 120 runs: radio_private and cards_private each come up in about 3 of 84 */, met = new Set(parts.flatMap(p => p.met));
+const parts = [0, 12, 24, 36, 48, 60, 72, 84, 96, 108].map(part), met = new Set(parts.flatMap(p => p.met));
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);
+// radio_private and cards_private each come up in about 2 or 3 runs of 100, so 120 runs can miss one by chance: then it plays up to 120 more.
+for (let from = 120; from < 240 && !HOURS.every(id => met.has(id)); from += 12) { const more = part(from); assert.deepEqual(more.problems, []); more.met.forEach(id => met.add(id)); }
 assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can reach anymore");
 const all = parts.flatMap(p => p.spans), median = list => list.map(([steps]) => steps).sort((a, b) => a - b)[Math.floor(list.length / 2)];
 // SUN-FIRST-DATES-01: a story with everybody in the same run is as long as the player makes it, so the limit is for a run with two partners at most.

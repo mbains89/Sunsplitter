@@ -8,7 +8,7 @@
 //   sofa      among the first alarms, before the ring breaks: Elias wants help to carry a sofa.
 //   sofa_new  the first night aboard of whoever comes first, Tomas or Jiro. He's on it.
 //   sofa_out  two corridor hours after the last group story at the earliest, or after the late crisis (bandBack): it was never stuck.
-//   The three take one of the corridor's hours between them (bandTaken, scenes-139.js).
+//   They don't take an hour of the corridor's: counting one made the rarest private hours rarer, and the run no shorter.
 //   To take them out: take their lines out of LIVES_BEATS below.
 // PRECONDITIONS: Elias living, for the first. After that he's in it if he's living and on terms with you, and it waits if he isn't on terms (hisShut).
 // STATE WRITES: flags sofa, sofa_new, sofa_end; cohesion; trust and affinity for the men; one memory each. No price.
