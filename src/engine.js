@@ -1000,6 +1000,7 @@ function showScene(id, opts) {
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
+  holdDraw(id); // SUN-HOLD-IT-01
 
   renderStatus();
 
@@ -1222,6 +1223,8 @@ function setSceneRevealChrome(pending) {
   const controls = document.getElementById("reveal-controls");
   const main = document.getElementById("main");
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
+  const hold = document.getElementById("hold-it");
+  if (hold) hold.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
   // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.
