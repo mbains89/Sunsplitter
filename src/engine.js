@@ -2120,8 +2120,8 @@ const PLATE_FACES = {
   "images/vess_signal_3.jpg": ["vess"],
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
-  // SUN-ART-REVIEW-01: transmission.jpg is a new picture, Mira at the signal and Elias behind her.
-  "images/transmission.jpg": ["mira", "elias"],
+  // SUN-GPT-PICTURES-04: Jiro brings the news, so it is Jiro and his tablet. Without him it is the empty corridor.
+  "images/transmission.jpg": ["jiro"],
   "images/bulkhead.jpg": ["elias"],
   // SUN-NEW-PICTURES-01: the pictures approved on 2026-12-26 that show somebody, checked against the portraits.
   "images/elias_waiting_hatch.jpg": ["elias"],
