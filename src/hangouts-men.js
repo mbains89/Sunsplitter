@@ -9,6 +9,8 @@
 // STATE WRITES: trust and affinity for him, cohesion, one memory each. HANGOUTS keeps which have been done.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: only the one who's asked is in it; Rourke is spoken of as dead.
 // CANON: friendship, and nobody is flirting. Elias does his rounds at four. Tomas was a chaplain. Jiro is a bad loser at cards.
+// SHAPE: conversations. A spoken paragraph is `Name: words`, with no quotation marks, and narration has a paragraph of its own (the format of
+//   SUN-CONVERSATION-SCENES-01). An order that's said aloud is a button in quotation marks.
 // IMAGE: REUSE bond_elias.jpg, elias_waiting_hatch.jpg, bond_tomas.jpg, tomas.jpg, jiro.jpg.
 // ═════════════════════════════════════════════════════════════════
 
@@ -27,45 +29,69 @@ registerScenes((() => {
   return {
     wrestle_elias: hangout("elias", "images/bond_elias.jpg", `Elias rolls up his sleeve and puts his elbow on the table.
 
-"Rourke tried it every Friday," he says. "He never beat me." He holds up his hand, and you take it. He isn't pushing yet. He's waiting for you to say go.`, "You arm wrestled Elias.", [
-      ["Give it all you've got.", `It takes four minutes, and nobody breathes. Then your hand hits the table.\n\n"That's longer than Rourke," says Elias. He's rubbing his wrist under the table, where he thinks that you can't see.`, 6, 3],
-      ["Cheat. Use both hands.", `"That's two hands," says Elias. He puts them both flat on the table, one after the other.\n\n"He did that as well," he says. He's nearly smiling.`, 7, 2],
-      ["Let him win.", `He stops halfway down.\n\n"No," says Elias. He puts your arm back up where it started, and he looks you in the eye. "Again."`, 4, 5]
-    ]),
-    rounds_elias: hangout("elias", "images/elias_waiting_hatch.jpg", `It's four in the morning. Elias gives you the doors on the left, and he takes the ones on the right. He tries every handle once, and he waits for the click.
+Elias: Rourke tried it every Friday. He never beat me.
 
-At the last one he says good night, very quietly, to the door. Then he remembers that you're there.`, "You walked Elias's rounds with him at four in the morning.", [
-      ["Say good night to your side.", `You go back and do all of them. He waits for you at the end.\n\n"You missed one," says Elias. It's true. You go back and do that one too.`, 7, 3],
-      ["Race him to the bow.", `"We don't run on rounds," says Elias.\n\nThen he runs. He's very fast, and he doesn't make a sound. He's leaning on the last hatch when you get there, trying to breathe through his nose.`, 7, 2],
-      ["Ask which door worries him.", `"Yours," says Elias. "You leave it open."\n\nHe walks you back to it. He waits outside until he hears the click.`, 4, 6]
-    ]),
-    drink_tomas: hangout("tomas", "images/bond_tomas.jpg", `Tomas has a bottle with no label. He made what's in it himself, out of beans.
+He holds up his hand, and you take it. He isn't pushing yet.
 
-"I've blessed it," he says. "I thought that it might need it." He pours one for you and one for him. The spoon that he stirred it with has gone black at the end.`, "You drank what Tomas had made out of beans.", [
-      ["Drink it in one.", `You can't see for a moment. When you can, Tomas is holding on to the table, and there are tears running into his beard.\n\n"It wants another week," he says, when he has a voice.`, 7, 3],
-      ["Make him go first.", `He drinks it. He puts the cup down very carefully. He opens his mouth, and nothing comes out.\n\n"Lovely," says Tomas, after a minute. "Your turn."`, 6, 3],
-      ["Ask what he'd drink to.", `"To whoever washes this cup," says Tomas. Then he thinks about it properly. "To not having to drink it on my own," he says. He touches his cup to yours.`, 5, 6]
+Elias: Say when.`, "You arm wrestled Elias.", [
+      ["\"Now!\" Give it all you've got.", `It takes four minutes, and nobody breathes. Then your hand hits the table.\n\nElias: That's longer than Rourke.\n\nHe's rubbing his wrist, where he thinks that you can't see.`, 6, 3],
+      ["Cheat. Use both hands.", `Elias: That's two hands.\n\nHe puts them both flat on the table, one after the other.\n\nElias: He did that as well.\n\nHe's nearly smiling.`, 7, 2],
+      ["Let him win.", `He stops halfway down.\n\nElias: No.\n\nHe puts your arm back up where it started, and he looks you in the eye.\n\nElias: Again.`, 4, 5]
     ]),
-    ball_tomas: hangout("tomas", "images/tomas.jpg", `Tomas has made a ball out of six socks. There are two buckets at the end of the corridor, and he's standing between them.
+    rounds_elias: hangout("elias", "images/elias_waiting_hatch.jpg", `It's four in the morning, and Elias is trying every door on the ship.
 
-"I was in goal for the hospital chaplains," he says. "We lost every match. We had a lovely time." He bends his knees.`, "You and Tomas played football in the corridor, with six socks.", [
-      ["Shoot. Aim low, at the left bucket.", `He goes the right way, and he goes too late. The ball goes in, and so does Tomas, up to the shoulder. "One nil," says the bucket.`, 7, 2],
-      ["Swap. Go in goal yourself.", `He takes a very long run at it. He misses the ball, and his boot comes off, and you save that.\n\n"I'll take it," says Tomas, hopping.`, 7, 3],
-      ["Shoot wide. Let him save it.", `He goes over like a tree, and he comes up with the ball in both arms. He knows what you did. You can see him decide not to mind.\n\n"Did you see that?" says Tomas.`, 5, 5]
+Elias: You take the left side. Turn the handle once, and wait for the click.
+
+At the last one he says good night, very quietly, to the door. Then he remembers that you're there.
+
+Elias: You didn't hear that.`, "You walked Elias's rounds with him at four in the morning.", [
+      ["Say good night to your doors.", `You go back and do all of them. He waits for you at the end.\n\nElias: You missed one.\n\nIt's true. You go back and do that one too.`, 7, 3],
+      ["\"Race you to the bow.\"", `Elias: We don't run on rounds.\n\nThen he runs. He's very fast, and he doesn't make a sound. He's leaning on the last hatch when you get there, trying to breathe through his nose.`, 7, 2],
+      ["\"Which door worries you?\"", `Elias: Yours. You leave it open.\n\nHe walks you back to it. He waits outside until he hears the click.`, 4, 6]
     ]),
-    cards_jiro: hangout("jiro", "images/jiro.jpg", `Jiro has lost four times tonight. He'd like it noted that the cards are damp.
+    drink_tomas: hangout("tomas", "images/bond_tomas.jpg", `Tomas has a bottle with no label.
 
-"Once more," he says. That's the third time that he's said so. He squares up the pack, and he deals, and he looks at his cards as if they'd let him down. Yours are very good.`, "You played cards with Jiro. He'd like it noted that they were damp.", [
-      ["Beat him again.", `Jiro looks at your cards for some time. Then he gets out his ruler, and he measures the pack.\n\n"Once more," says Jiro.`, 5, 5],
-      ["Let him win.", `"You had the ace," says Jiro. He turns it over, and there it is. He puts all the cards back in the pack. "Properly, please," he says, and he deals.`, 4, 6],
-      ["Swap hands with him.", `He looks at yours, and he looks at his. He plays yours, and he loses.\n\nThere's a long silence. Then he makes a noise like a kettle, and it's Jiro laughing.`, 8, 2]
+Tomas: I made it myself, out of beans. I've blessed it. I thought that it might need it.
+
+He pours one for you and one for him. The spoon that he stirred it with has gone black at the end.
+
+Tomas: That'll be the iron in it.`, "You drank what Tomas had made out of beans.", [
+      ["Drink it in one.", `You can't see for a moment. When you can, Tomas is holding on to the table, with tears running into his beard.\n\nTomas: It wants another week.`, 7, 3],
+      ["\"You first.\"", `He drinks it. He puts the cup down very carefully. He opens his mouth, and nothing comes out.\n\nTomas: Lovely. Your turn.`, 6, 3],
+      ["\"What are we drinking to?\"", `Tomas: To whoever has to wash these cups.\n\nThen he thinks about it properly.\n\nTomas: To not having to drink it on my own.\n\nHe touches his cup to yours.`, 5, 6]
+    ]),
+    ball_tomas: hangout("tomas", "images/tomas.jpg", `Tomas has made a ball out of six socks. He's standing between two buckets, at the end of the corridor.
+
+Tomas: I was in goal for the hospital chaplains. We lost every match, and we had a lovely time.
+
+He bends his knees.
+
+Tomas: Go on, then. Be kind to an old man.`, "You and Tomas played football in the corridor, with six socks.", [
+      ["Shoot at the left bucket.", `He goes the right way, and he goes too late. The ball goes in the bucket, and so does Tomas, up to the shoulder.\n\nTomas: One nil.`, 7, 2],
+      ["\"Swap. I'll go in goal.\"", `He takes a very long run at it. He misses the ball, and his boot comes off, and you save that.\n\nTomas: I'll take it!`, 7, 3],
+      ["Shoot gently. Let him save it.", `He goes over sideways, and he comes up with the ball in both arms.\n\nTomas: Did you see that?\n\nHe knows what you did. You can see him decide not to mind.`, 5, 5]
+    ]),
+    cards_jiro: hangout("jiro", "images/jiro.jpg", `Jiro has lost to you four times tonight.
+
+Jiro: I'd like it noted that the cards are damp. Once more.
+
+He squares up the pack, and he deals. He looks at his cards as if they'd let him down. Yours are very good.
+
+Jiro: You're smiling. Please don't.`, "You played cards with Jiro. He'd like it noted that they were damp.", [
+      ["Beat him again.", `Jiro looks at your cards for some time. Then he gets out his ruler, and he measures the pack.\n\nJiro: Once more.`, 5, 5],
+      ["Let him win.", `Jiro: You had the ace.\n\nHe turns it over, and there it is. He puts all the cards back in the pack.\n\nJiro: Properly, please.`, 4, 6],
+      ["\"Swap hands with me.\"", `He plays your cards, and he loses with those as well.\n\nThere's a long silence. Then he makes a noise like a kettle, and it's Jiro laughing.\n\nJiro: It wasn't the damp.`, 8, 2]
     ]),
     noodles_jiro: hangout("jiro", "images/jiro.jpg", `Jiro is making noodles. There's flour on his sleeves, and on his ruler, and on one of his ears.
 
-"They have to be two millimeters," he says. He cuts one, and he measures it. He pushes a second knife across to you, with the handle first, and he moves up to make room.`, "You made noodles with Jiro. They had to be two millimeters.", [
-      ["Cut them to two millimeters.", `It takes three hours to make enough for a bowl each. You eat them sitting on the counter, without saying anything.\n\n"Two point one," says Jiro, holding one of yours up to the light. He eats it anyway.`, 5, 6],
-      ["Cut them any old way.", `He watches you do it. You can see that it hurts.\n\nLater he goes through the pot, and he picks out all of yours. He eats those first. "They hold more soup," says Jiro.`, 7, 3],
-      ["Ask who taught him.", `"The packet," says Jiro.\n\nHe has it in his top pocket, folded up small. It's from before. He lets you read it, and he watches your hands the whole time, in case you get flour on it.`, 5, 5]
+Jiro: They have to be two millimeters.
+
+He cuts one, and he measures it. He pushes a second knife across to you, with the handle first, and he moves up to make room.
+
+Jiro: It's a lot of noodles for one person.`, "You made noodles with Jiro. They had to be two millimeters.", [
+      ["Cut them to two millimeters.", `It takes three hours to make enough for a bowl each. He holds one of yours up to the light.\n\nJiro: Two point one.\n\nHe eats it anyway.`, 5, 6],
+      ["Cut them any old way.", `He watches you do it. You can see that it hurts. Later he goes through the pot and picks out all of yours, and he eats those first.\n\nJiro: They hold more soup.`, 7, 3],
+      ["\"Who taught you this?\"", `Jiro: The packet.\n\nHe has it in his top pocket, folded up small. It's from before. He lets you read it, and he watches your hands, in case you get flour on it.`, 5, 5]
     ])
   };
 })());
