@@ -39,9 +39,9 @@ function dawnEndingLine() {
 registerScenes({
 
   // PRE: vess_boarding, the fourth answer | WRITES: none | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   dawn_hatch: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/corridor_pressure_3.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => {
       let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`

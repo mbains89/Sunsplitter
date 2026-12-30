@@ -87,9 +87,9 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
   },
 
   // PRE: act1 draw | WRITES: course_done = "broken", by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
   event_course: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     text: () => {
       let t = `At six in the morning every door on the ship locks itself.
 
@@ -117,7 +117,7 @@ A picture has come up in the galley, of a man picking up a box. He looks very ha
 
   // PRE: event_course | WRITES: course_done = "all"; declared supplies and cohesion | DEATH: none | IMAGE: as above
   course_test: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     text: () => {
       let t = `The lifting goes well. So does the part about wet floors. Then there's a test, and everybody has to agree on one answer.
 
@@ -222,9 +222,9 @@ There were hundreds of people who were supposed to be here, and somebody very ki
   },
 
   // PRE: act1 draw | WRITES: hum by choice; declared integrity, supplies, cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
   event_hum: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/corridor_pressure_4.jpg",
     text: () => {
       let t = `The ship has started to sing.
 

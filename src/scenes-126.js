@@ -368,7 +368,7 @@ registerScenes({
     get choices() { return mendChoices("sela"); }
   },
   quarrel_vess: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_2.jpg",
     onEnter: () => quarrelEnter("vess"),
     text: () => arcMorningText("vess", QUARRELS.vess.text()),
     choices: quarrelChoices("vess")

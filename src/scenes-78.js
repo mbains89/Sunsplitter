@@ -260,9 +260,9 @@ When you look round, Elias is standing in the hatch with a mug. He looks at the 
   },
 
   // PRE: file_end "wall", Elias living, before sun_payoff | WRITES: file_late by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
   file_page: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/corridor_variant_3.jpg",
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => {
       let t = `The page by the hatch has more writing on it than it did.
