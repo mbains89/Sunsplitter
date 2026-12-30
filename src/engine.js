@@ -936,7 +936,7 @@ function showScene(id, opts) {
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume) {

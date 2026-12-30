@@ -71,7 +71,7 @@ function install() {
     const stateCopy = clone(state);
     const ending = { title: document.getElementById("ending-title").textContent, text: document.getElementById("ending-text").textContent };
     current.failures.push(...checks.resourceFailures(stateCopy).map(locate));
-    const text = ending.title ? ending.text : checks.plainText(document.getElementById("story").innerHTML);
+    const text = ending.title ? ending.text : checks.plainText(document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\/div>/, ""));
     current.failures.push(...checks.speechFailures(text, absent()).map(locate));
     if (ending.title) {
       finishCinematic();

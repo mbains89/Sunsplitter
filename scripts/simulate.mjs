@@ -76,11 +76,11 @@ class ClassList {
 }
 
 class ElementStub {
-  #html = "";
   constructor(id = "") {
     this.id = id;
     this.textContent = "";
     this.children = [];
+    this.innerHTML = "";
     this.className = "";
     this.classList = new ClassList();
     this.attributes = new Map();
@@ -91,9 +91,9 @@ class ElementStub {
     this.alt = "";
     this.type = "";
   }
-  // As in a browser, new contents take the old ones out. Without this every button of a run stays, and each screen counts them all.
-  get innerHTML() { return this.#html; }
-  set innerHTML(value) { this.#html = value; this.children = []; }
+  // As in a browser: new words for an element take what was in it away. Without this the buttons of every screen stayed.
+  get innerHTML() { return this.markup; }
+  set innerHTML(value) { this.markup = String(value); this.children = []; }
   appendChild(child) { this.children.push(child); return child; }
   addEventListener() {}
   removeAttribute(name) { this.attributes.delete(name); if (name === "src") this.src = ""; }
