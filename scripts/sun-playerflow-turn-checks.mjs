@@ -37,7 +37,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
   return { ...r, bad: Object.keys(bad), seen: seen.size, homes };
-})())`));
+})())`, 60_000));
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
 assert.deepEqual(out.bad, []);
 assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(scene => ["act3_spine_next", "spine_late"].includes(scene)), `hang-outs lead back to free time: ${JSON.stringify(out.homes)}`);

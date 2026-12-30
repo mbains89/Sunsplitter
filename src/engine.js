@@ -1378,7 +1378,7 @@ function showRevealBlock(block) {
 // reader said nothing. It is read out through its own quiet line (#reveal-announcer, never on screen).
 function sayRevealed(blocks) {
   const line = document.getElementById("reveal-announcer");
-  if (line) line.textContent = blocks.map(block => block.textContent || "").join(" ");
+  if (line) line.textContent = blocks.map(block => { const name = block.querySelector?.(".speaker"); return name ? `${name.textContent}: ${block.querySelector(".line").textContent}` : block.textContent || ""; }).join(" ");
 }
 
 // source: "story-key" (Space/Enter/→ in the passage), "control-key" (keyboard on Read on /

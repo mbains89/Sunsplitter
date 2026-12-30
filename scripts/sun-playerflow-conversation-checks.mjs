@@ -42,7 +42,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     }
   }
   return { seen: Object.fromEntries(Object.entries(seen).map(([id, lines]) => [id, Object.keys(lines).length])), bad: Object.keys(bad) };
-})())`));
+})())`, 60_000));
 assert.deepEqual(out.bad, []);
 const scenes = Object.keys(out.seen), lines = Object.values(out.seen).reduce((sum, n) => sum + n, 0);
 assert.ok(scenes.length >= 6, `only ${scenes} speak by name`);

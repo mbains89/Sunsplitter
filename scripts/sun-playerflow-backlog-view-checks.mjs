@@ -55,7 +55,7 @@ function headlessChecks(errors, summary) {
     o.counts = [got.length, past.length, runBacklog.entries.length];
     o.replies = past.filter(e => e.r).length;
     o.bad = past.map((e, i) => {
-      const want = [...(e.r || []).map(escapeHtml), ...e.t.split(/\\n\\n+/).filter(p => p.trim()).map(escapeHtml), escapeHtml(e.c || "")].map(p => p.replace(/\\n/g, "<br>"));
+      const want = [...(e.r || []).flatMap(line => line.split(/\\n\\n+/)).map(escapeHtml), ...e.t.split(/\\n\\n+/).filter(p => p.trim()).map(escapeHtml), escapeHtml(e.c || "")].map(p => p.replace(/\\n/g, "<br>"));
       let at = 0;
       return want.every(p => { const hit = got[i].indexOf(p, at); if (hit < 0) return false; at = hit + p.length; return true; }) ? null : e.s;
     }).filter(Boolean);
