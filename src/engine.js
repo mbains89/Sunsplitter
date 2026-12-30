@@ -754,7 +754,7 @@ function takePendingChoiceReplyLines() {
 }
 
 function choiceReplyHtml(lines) {
-  return (lines || []).map(text => `<p class="choice-reply">${String(text).replace(/\n/g, "<br>")}</p>`).join("");
+  return (lines || []).flatMap(text => String(text).split(/\n\n+/)).map(text => `<p class="choice-reply">${text.replace(/\n/g, "<br>")}</p>`).join("");
 }
 
 // SUN-TIGHT-RUN-01: screens that only finish what the last order started, with one button to leave by. On a run begun

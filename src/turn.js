@@ -13,7 +13,7 @@
 
 const TURN_PICTURE_GOOD = 0.46, TURN_PICTURE_LEAST = 128; // a part of the room between the bars, and px: with the buttons it's never less than that
 const TURN_PAD = 32, TURN_BAR = 46; // px: the space round the text, and the line with "Read on"
-let turnPages = null; // [{ els, last }] while this screen is shown in pages
+let turnPages = null; // [{ els, answer, maps, last }] while this screen is shown in pages
 let turnAt = 0;
 let turnHeld = false; // an order is being carried out: what it did has still to be printed (makeChoice)
 
@@ -23,7 +23,7 @@ function turnText() { return document.querySelector("#story .scene-text"); }
 // A map or the plan of the ship stands over the text in place of a picture. It isn't there while the answer to the last order is read.
 function turnMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => el.id !== "free-time"); }
 function turnRoom() { return document.getElementById("main").clientHeight + (turnPicture()?.offsetHeight || 0) - TURN_PAD; }
-function turnTall(els) { return els.reduce((sum, el) => sum + el.offsetHeight + (parseFloat(getComputedStyle(el).marginBottom) || 0), 0); }
+function turnTall(els) { return els.reduce((sum, el) => sum + el.getBoundingClientRect().height + (parseFloat(getComputedStyle(el).marginBottom) || 0), 0); }
 
 // The picture that the order was given under, to be kept while the answer is read.
 function turnStill() {
@@ -40,7 +40,13 @@ function turnBegins(still, resumed = false) {
   document.getElementById("main").classList.toggle("turn", on);
   if (!text) return;
   const room = turnRoom(), wrap = turnPicture();
-  if (!freeTimeOn()) turnPieces(text, room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
+  document.getElementById("main").classList.remove("turn-tight");
+  if (!freeTimeOn()) {
+    turnPieces(text.querySelectorAll("p"), room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
+    // The buttons are many, or long: only the end of the last piece stands over them, three lines at least.
+    const last = text.lastElementChild;
+    if (last?.tagName === "P") turnPieces([last], Math.max(84, room - (wrap ? TURN_PICTURE_LEAST : 0) - turnButtons(true)));
+  }
   turnLay();
   const answer = turnPages[0]?.answer;
   if (freeTimeOn() && answer) {
@@ -59,9 +65,18 @@ function turnBegins(still, resumed = false) {
 }
 function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
+// How much room the buttons take, before they're shown; tight is the closer setting, for when they're many.
+function turnButtons(tight = false) {
+  const main = document.getElementById("main"), all = ["choices", "hold-it"].map(id => document.getElementById(id)), waiting = all.map(el => el.classList.contains("reveal-pending"));
+  all.forEach(el => el.classList.remove("reveal-pending")); main.classList.toggle("turn-tight", tight);
+  const tall = turnTall(all);
+  all.forEach((el, at) => el.classList.toggle("reveal-pending", waiting[at])); main.classList.remove("turn-tight");
+  return tall;
+}
+
 // Which pieces stand on which page.
 function turnLay() {
-  const text = turnText(), wrap = turnPicture(), choices = document.getElementById("choices"), all = [...text.children], room = turnRoom();
+  const text = turnText(), wrap = turnPicture(), all = [...text.children], room = turnRoom();
   all.forEach(el => el.classList.remove("reveal-hidden", "turn-past"));
   const head = all.find(el => el.classList.contains("scene-head")), made = all.find(el => el.id === "choice-made");
   const replies = all.filter(el => el.classList.contains("choice-reply")), story = all.filter(el => el !== head && el !== made && !replies.includes(el));
@@ -69,14 +84,20 @@ function turnLay() {
   if (replies.length) {
     let els = [made].filter(Boolean), left = room - TURN_BAR - (wrap ? TURN_PICTURE_LEAST : 0) - turnTall(els);
     for (const p of replies) {
-      if (els.includes(replies[0]) && turnTall([p]) > left) { turnPages.push({ els, answer: true }); els = []; left = room - TURN_BAR - (wrap ? TURN_PICTURE_LEAST : 0); }
+      if (els.some(el => el !== made) && turnTall([p]) > left) { turnPages.push({ els, answer: true }); els = []; left = room - TURN_BAR - (wrap ? TURN_PICTURE_LEAST : 0); }
       els.push(p); left -= turnTall([p]);
     }
     turnPages.push({ els, answer: true });
   }
   if (freeTimeOn()) { turnPages.push({ els: story, last: true }); return; }
-  const page = Math.max(120, room - (wrap ? room * TURN_PICTURE_GOOD : 0) - turnTall(turnMaps()) - TURN_BAR), last = story.pop();
+  const page = Math.max(120, room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR), last = story.pop(), maps = turnTall(turnMaps());
   let els = [replies.length ? null : made, head].filter(Boolean), left = page - turnTall(els), some = false;
+  // A map is read first, with the heading and what fits under it. It comes back over the buttons where there's room for both.
+  if (maps && turnTall([...els, ...story, last].filter(Boolean)) + maps + turnButtons() + 20 > room) {
+    left -= maps;
+    while (story.length && turnTall([story[0]]) <= left) { left -= turnTall([story[0]]); els.push(story.shift()); }
+    turnPages.push({ els, maps: true }); els = []; left = page;
+  }
   // A line or two that would be left over for a page of their own come onto this one, and the picture gives them the room.
   const spare = wrap ? room * 0.14 : 0;
   for (const [at, p] of story.entries()) {
@@ -85,12 +106,9 @@ function turnLay() {
   }
   // The last piece comes with the buttons: on the same page as the ones before it where that leaves the picture large enough.
   const tail = last ? [last] : [], small = wrap ? Math.max(TURN_PICTURE_LEAST, room * TURN_PICTURE_GOOD * 0.72) : 0;
-  const waiting = choices.classList.contains("reveal-pending");
-  choices.classList.remove("reveal-pending");
-  const together = !some || turnTall([...els, ...tail]) + choices.offsetHeight + 20 <= room - small;
-  choices.classList.toggle("reveal-pending", waiting);
+  const together = !some || turnTall([...els, ...tail]) + turnButtons() + 20 <= room - small;
   if (!together) { turnPages.push({ els }); els = []; }
-  turnPages.push({ els: [...els, ...tail], last: true });
+  turnPages.push({ els: [...els, ...tail], last: true, maps: maps > 0 && turnTall([...els, ...tail]) + maps + turnButtons(true) + 10 <= room });
 }
 
 // "Read on", or a tap on the text.
@@ -112,12 +130,15 @@ function turnShow(source) {
     setSceneRevealChrome(true);
     if (source !== "setting") sayRevealed(now.els);
   }
-  turnMaps().forEach(el => el.classList.toggle("turn-past", !!now.answer));
+  turnMaps().forEach(el => el.classList.toggle("turn-past", !now.maps));
   if (now.last && freeTimeOn()) return turnFaces();
   for (const el of turnText().children) el.classList.toggle("turn-past", !now.els.includes(el));
   for (const el of now.els) { el.classList.remove("reveal-hidden", "reveal-fade"); if (source !== "setting" && !revealPrefersReducedMotion()) { void el.offsetWidth; el.classList.add("reveal-fade"); } }
   game.style.minHeight = "";
-  const room = turnRoom(), rest = game.offsetHeight, good = room * TURN_PICTURE_GOOD;
+  main.classList.remove("turn-tight");
+  const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
+  let rest = game.offsetHeight;
+  if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); rest = game.offsetHeight; }
   const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;
@@ -156,8 +177,8 @@ function turnShowWhole() {
 }
 
 // A paragraph that would push the picture off the screen comes in two or three pieces, between sentences. No word is left out.
-function turnPieces(text, room) {
-  for (const p of [...text.querySelectorAll("p")]) {
+function turnPieces(all, room) {
+  for (const p of [...all]) {
     if (p.closest("#choice-made") || p.classList.contains("choice-reply") || !p.__line && p.children.length) continue;
     const hidden = p.classList.contains("reveal-hidden"); p.classList.remove("reveal-hidden");
     const pieces = Math.ceil((p.offsetHeight - (p.__line ? 24 : 0)) / (room - (p.__line ? 24 : 0)));
