@@ -343,7 +343,7 @@ Sela: I need somebody to hold the end. Everybody else is doing something.`, ``,
 
 Sela: It will not stay where I put it. I would be glad of a person.`)}
 
-${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end. She walks off down the corridor, very straight, and you can hear her counting. She stops, and she paints a yellow circle on the wall, about as big as a plate. She does the edge twice.
+${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and hold the end. She walks off down the corridor, very straight, and you can hear her counting. She stops, and she paints a yellow circle on the wall. She does the edge twice.
 
 Sela: That is three. There are twenty-three on the card. They gave me that when they gave me the crate, so that the ship would be blessed.
 

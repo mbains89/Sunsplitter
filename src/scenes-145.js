@@ -204,7 +204,7 @@ registerScenes({
     onEnter: () => { if (!livesCast("unfit_hers")) return "lives_back"; },
     get text() {
       const open = {
-        slept: `Lena is at your hatch at three in the morning. "I had your job for a day," she says. "Nobody told me where it hurt. They kept asking me where we were going. I hid in the linen store and counted sheets."`,
+        slept: `Lena is at your hatch, long after lights out. "I had your job for a day," she says. "Nobody told me where it hurt. They kept asking me where we were going. I hid in the linen store and counted sheets."`,
         torn: `Lena is asleep on the floor of medbay, sitting up. She hasn't told anybody to sit down since you tore up her page, and people have started to miss it. She opens one eye. "I can't sign my own," she says. "I tried."`,
         first: `Lena slept for nine hours when you sent her to bed. Somebody cut a hand, and they put a plaster on it and let her sleep. She has the plaster with her. "It was on crooked, and it was fine," she says. "I've been awake since I was twenty-six, in case somebody cut their hand."`
       }[state.flags.want_lena];
@@ -261,7 +261,7 @@ He sounds very tired.
 He isn't asleep. He's at the bend in the corridor, in his socks, watching it being done wrong.
 
 "With a saucepan," says Elias, under his breath. "I can't take over. They've got a list." He rubs his face. "I don't know what I'm for."`;
-      if (state.flags.want_elias === "off") return `Elias is at your hatch at three in the morning, in his socks.
+      if (state.flags.want_elias === "off") return `Elias is at your hatch in the middle of the night, in his socks.
 
 "I've been off duty for two hours," he says. "You told me to try it."
 

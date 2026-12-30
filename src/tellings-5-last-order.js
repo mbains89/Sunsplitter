@@ -350,7 +350,7 @@ You wait for somebody to mention it. You wait until after supper, and then you g
   // scenes-118.js. What the ship says here is shipReply(), a line at a time, because somebody asked it.
   reply_ready: () => {
     const here = isAlive("elias");
-    return `${here ? `Elias has been standing at the hatch where Tube 3 used to be since four in the morning. You can tell by the cups.
+    return `${here ? `Elias has been standing at the hatch where Tube 3 used to be for most of the night. You can tell by the cups.
 
 Elias: It's answered. I asked it on the first day who gave the order to seal Tube 3. It's been in the queue.`
       : `The panel for reporting faults has been asking for E. KANE since four in the morning. It has asked in every corridor. IT ISN'T URGENT, it says. HE DID WANT TO KNOW.

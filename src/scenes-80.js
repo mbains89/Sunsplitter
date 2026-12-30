@@ -314,7 +314,7 @@ Elias: No. I had a sentence ready. I've had it ready since the lower ring. It's 
 
 He holds the coat out to you. The pocket is perfect.`;
       }
-      let t = `On your way back you pass medbay. It is after two in the morning, and there is a lamp on.
+      let t = `On your way back you pass medbay. It is very late, and there is a lamp on.
 
 Elias Kane is asleep on the second cot, on his back with his mouth open. His boots are on the floor, side by side. You have never seen him with his boots off.
 

@@ -138,14 +138,16 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("course_men"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
-      let t = `There are two marks on the board at the start of the watch.
+      // SUN-ONE-VOICE-01: a conversation. Which of them speaks goes by who's living.
+      const mira = isAlive("mira"), elias = isAlive("elias");
+      let t = `Two things in the night log need looking into, and nobody can explain either of them.
 
-One is behind you. It is a light, very faint and very green, and it has been following the ship for longer than anybody likes to admit.
+${mira ? "Mira: One's a light. It's a long way behind us, and it's green, and it has been keeping up with us for days." : "One is a light. It's a long way behind the ship, and it's green, and it has been keeping up with you for days."}
 
-The other isn't a light. It is a line in the attitude log. Something is nudging the ring, a very little, and then a while later it does it again.`;
-      if (isAlive("mira")) t += `\n\n"I can run down one of these today," says Mira. "One. Everybody who comes past tells me which. I'd like it to be you who picks, so that they'll stop."`;
-      else if (isAlive("elias")) t += `\n\n"Hands for one of these today," says Elias. "The other gets what's left. Your call, Commander."`;
-      else t += `\n\nThere are enough hands to chase one of them today. The other gets whatever is left.`;
+${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A while later it does it again." : "The other is in the ring. Something nudges it, a very little, and a while later it does it again."}`;
+      if (mira) t += `\n\nMira: I've got people enough to go after one of them today. The other has to wait. Which one first?`;
+      else if (elias) t += `\n\nElias: I've got hands for one of them today. The other has to wait. Which one first, Commander?`;
+      else t += `\n\nThere are people enough to go after one of them today. Which one first?`;
       return t;
     },
     choices: [
