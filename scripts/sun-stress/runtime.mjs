@@ -3,9 +3,6 @@ import { resourceFailures, paymentFailures, speechFailures, endingFailures, save
 
 export function createStressRuntime(root) {
   const runtime = loadGame(root);
-  // Existing checks manually clear stub children before every showScene. Model
-  // the real DOM setter here instead, including redirected renders and resumes.
-  const choices = runtime.browser.document.getElementById("choices");
   const host = { resourceFailures, paymentFailures, speechFailures, endingFailures, saveFailures, plainText };
   Object.assign(runtime.context, { __stressChecks: host });
   runtime.evaluate(`(${install.toString()})();`);
