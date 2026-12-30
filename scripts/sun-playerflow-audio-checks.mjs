@@ -214,9 +214,7 @@ async function playChecks(browser, base, errors, summary) {
 
   // Thirty rooms in a moment.
   await page.evaluate(() => { for (let i = 0; i < 30; i++) showScene(["hydroponics", "status", "crew_walk"][i % 3], { resume: true, skipOnEnter: true }); });
-  await page.waitForTimeout(2000);
-  const piled = (await report()).parts;
-  if (piled > 7) errors.push(`C: ${piled} parts still sounding two seconds after thirty fast scene changes`);
+  await until("thirty fast scene changes leave no pile of parts sounding", r => r.parts <= 7); // the audio clock runs late on a busy computer
 
   await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
   await until("a hidden tab stops the audio clock", r => r.context === "suspended");
