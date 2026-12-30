@@ -31,7 +31,7 @@ It isn't a question. He wriggles his toes, and he waits, as if there might be al
     if (isAlive("jiro")) t += `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
     if (isAlive("amara")) t += `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
     if (isAlive("lena")) t += `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
-    if (isAlive("sela")) t += `Sela has rubbed out the same circle twice, and she's starting it again. "This one will be right," she says. "The others had to go first."\n\n`;
+    if (isAlive("sela")) t += `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
     return t + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
   },
 
