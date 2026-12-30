@@ -88,6 +88,9 @@
 #app.turn-over #choice-made .moved > span { padding: 0; }
 #app.turn-over #choice-made .moved button { margin: -9px 0; }
 #app.turn-over #choice-made .moved b { text-decoration: none; }
+/* A tap there reads on, as anywhere: a name opens a page only once there is nothing more to read, and never while it's out of sight. */
+#main.turn.reveal-active #choice-made button, #app.turn-over:not(.turn-back, .turn-whole) .turn-past button { pointer-events: none; }
+#main.turn.reveal-active #choice-made b { text-decoration: none; }
 #app.turn-over .scene-text > .turn-question { max-width: 100%; font-weight: 600; color: #fff; }
 #app.turn-over .scene-text > .turn-question.spoken { font-weight: 400; }
 #app.turn-over .scene-text > .scene-head { flex: none; margin: 0 0 7px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); }
