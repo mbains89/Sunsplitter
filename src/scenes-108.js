@@ -22,7 +22,7 @@ const NEWS_KEPT = {
   tomas: [`Tomas has put the stores down as "plenty, for now".`, `"Nine tins short on the count. I'm looking." That's Tomas.`],
   lena: [`Lena's sheet has a line at the bottom for herself. It says FINE.`, `"My left hand, some mornings." That's Lena.`],
   jiro: [`Jiro has put down where the ship is. He hasn't put down how sure he is.`, `"The last fix. It's wider than I'd like." That's Jiro.`],
-  elias: [`Elias's says QUIET NIGHT. It has said that for nine nights running.`, `"The door by the laundry. I've got a chair against it." That's Elias.`],
+  elias: [`Elias's says QUIET NIGHT. It has said that for six nights running.`, `"The door by the laundry. I've got a chair against it." That's Elias.`],
   amara: [`Amara's, from the growing bay, is one word long. GRAND, it says.`, `"Mold, second rack. It's only the one corner." That's Amara.`],
   sela: [`Sela has written, "The vault is as it was." She doesn't say when.`, `"One of the lamps in the vault is not well." That's Sela.`],
   vess: [`Vess's log for the night says "Nothing to report", and it's got four lines rubbed out above it.`, `"Relay drops out for a minute most nights. No action taken." That's Vess.`]

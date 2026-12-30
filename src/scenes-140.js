@@ -19,7 +19,7 @@
 function blueShut() { return herShut("vess"); }
 livesAhead({ // scenes-139.js
   blue: { cast: ["vess"], due: id => (bandCorridor(id) ? act3SpineSpent() >= 2 : id === "spine_late" && hisLate(id)) && hisClear(id) && !state.flags.blue && !blueShut() && !hisJust("vess") && state.scene !== "words" },
-  blue_log: { cast: ["vess"], due: id => hisLate(id) && !!state.flags.blue && !state.flags.blue_end && !hisJust("vess") && !["blue", "lives_back", "words_right"].includes(state.scene) && !(id === "spine_late" && state.flags.blue_late) }
+  blue_log: { cast: ["vess"], due: id => hisLate(id) && !!state.flags.blue && !state.flags.blue_end && !hisJust("vess") && state.scene !== "blue" && state.flags.lives_last !== "words_right" && !(id === "spine_late" && state.flags.blue_late) }
 });
 
 // ─── The endings and What Remains. Text only. ───
@@ -69,7 +69,7 @@ You sit down on the other side of the lid. She thinks about whether to tell you 
       { text: "\"Deal me in. I'll be somebody new.\"", next: "lives_back", flag: { blue: "new" }, affinity: { vess: 6 }, trust: { vess: 5 }, remember: "Vess has a game for two that she played by herself for six years. You sat down on the other side.",
         reply: [{ who: "vess", text: `She finds you some brass nuts to be going on with. She beats you in six moves, and she's so surprised that she checks it.\n\n"I've never beaten anybody else," says Vess. She looks at you, and she can't stop looking. "There's a face on it," she says. "When you lose. Do it again."` }] },
       { text: "\"What's Blue like?\"", next: "lives_back", flag: { blue: "like" }, affinity: { vess: 5 }, trust: { vess: 7 }, remember: "Vess has a game for two that she played by herself for six years. You sat down on the other side.",
-        reply: [{ who: "vess", text: `"Patient," says Vess. "Bit smug. Doesn't say much." She turns a washer over. "I had a fever once. It was nine days. Blue didn't move a piece until I was better. You'd have to call that good manners, in a cheat."\n\nThen she turns the lid round, so that the blue ones are on your side.` }] }
+        reply: [{ who: "vess", text: `"Patient," says Vess. "Bit smug. Doesn't say much." She turns a washer over. "I had a fever once. It was a whole week. Blue didn't move a piece until I was better. You'd have to call that good manners, in a cheat."\n\nThen she turns the lid round, so that the blue ones are on your side.` }] }
     ]
   },
 
@@ -98,7 +98,7 @@ You look at the six pencil marks.
       { text: "Get out the blue ones. \"It's Blue's move.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { blue_end: "move" }, affinity: { vess: 7 }, trust: { vess: 5 }, remember: "Vess found out how Blue cheated. Blue let her win on her birthdays.",
         reply: [{ who: "vess", text: `You play it with three sides. It doesn't work at all. Vess does Blue's moves with her left hand, and she tells you what Blue thinks of yours, and it isn't kind. You both lose.\n\n"One thousand and ninety-eight," says Vess. She chalks it up. She looks very pleased for somebody.` }] },
       { text: "\"When's the next one?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { blue_end: "birthday" }, affinity: { vess: 8 }, trust: { vess: 4 }, remember: "Vess found out how Blue cheated. Blue let her win on her birthdays. There's another one coming.",
-        reply: [{ who: "vess", text: `She has to work it out. "Eleven days," says Vess. Then she sees your face. "You're not to let me win."\n\nYou tell her that you've never once had to.\n\nIt takes half a beat. She laughs so suddenly that she frightens herself. "Received," says Vess.` }] }
+        reply: [{ who: "vess", text: `She has to work it out. "Sixteen days," says Vess. Then she sees your face. "You're not to let me win."\n\nYou tell her that you've never once had to.\n\nIt takes half a beat. She laughs so suddenly that she frightens herself. "Received," says Vess.` }] }
     ]; }
   }
 });

@@ -166,7 +166,7 @@ You're the only one who has it. There's a small light on the panel, to tell you 
     },
     get text() {
       if (!isAlive("elias")) return `The record waits in an empty security queue.`;
-      return `Elias stands up to listen to it. He puts his heels together. When it gets to the tone he lets that run too, for nine seconds, and then he turns it off.
+      return `Elias stands up to listen to it. He puts his heels together. When it gets to the tone he lets that run too, for a few seconds, and then he turns it off.
 
 "That's Reyes, talking," he says. "The others I only knew to nod to. I know what they're called now."
 
@@ -193,8 +193,8 @@ Elias plays it three times. He has spent his life standing next to doors. "There
 "You said: if Deck Four comes back, I hear it from you first." He hands you the slate. "I was first," says Elias. "I was the first to hear the wrong one."`;
       }
       const vessLine = isAlive("vess")
-        ? `Nobody finds it for eleven days. Then Vess goes through the old channels, because she can't leave one open without listening to it, and there it is. She sends it to everybody. It's what she'd have wanted for hers.`
-        : `Nobody finds it for eleven days. Then the ship clears out its old messages, and plays them all, to see whether anybody wants one.`;
+        ? `Nobody finds it for two weeks. Then Vess goes through the old channels, because she can't leave one open without listening to it, and there it is. She sends it to everybody. It's what she'd have wanted for hers.`
+        : `Nobody finds it for two weeks. Then the ship clears out its old messages, and plays them all, to see whether anybody wants one.`;
       return `You leave it where it is, and the small light stays on. ${vessLine}
 
 Elias is in the mess when it plays. He hears it standing up, holding a tray, with everybody else.

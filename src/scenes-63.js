@@ -32,7 +32,7 @@ registerScenes({
   // PRE: living Jiro, mark bonded, no jiro_gap | WRITES: jiro_gap by choice | DEATH: none
   jiro_gap: {
     image: "images/observation_nightshift_ask.jpg",
-    onEnter: () => { if (!isAlive("jiro")) return jiroGapBack(); },
+    onEnter: () => { if (!isAlive("jiro")) return jiroGapBack(); state.flags.his_at = act3SpineSpent(); }, // SUN-LAST-STRETCH-01
     get text() {
       const sent = isAlive("jiro") && state.flags.lives_next ? `Jiro puts his head round your hatch at three in the morning. "Are you awake?" he says, and he waits to find out. "I'd like you to look at something."\n\n` : "";
       if (toldAgain()) return sent + TOLD_AGAIN.jiro_gap(); // SUN-SECOND-TELLING-04

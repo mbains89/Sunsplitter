@@ -474,7 +474,7 @@ You sit.
 
 "She reported it to me at ten past two," says Jiro. "She asked me if I could confirm it."
 
-"I'm with Jiro," says Mira. "I've checked that, and it's good. When he's here, I count better. When you come into engineering, I lose count." She turns a page, and it's all figures. "I thought that one of the two had to be wrong. I looked for the fault for nine days. There isn't one. They're two readings. They don't even come off the same instrument."
+"I'm with Jiro," says Mira. "I've checked that, and it's good. When he's here, I count better. When you come into engineering, I lose count." She turns a page, and it's all figures. "I thought that one of the two had to be wrong. I looked for the fault for six days. There isn't one. They're two readings. They don't even come off the same instrument."
 
 She looks at you, for four seconds, to see how you're taking it. She's holding on to the edge of the bench.
 

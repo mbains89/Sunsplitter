@@ -33,7 +33,7 @@ const VERSION = "0.36";
 //   SUN-TIME-PASSES-01, src/scenes-135.js: months (who the Commander spent the long middle with, or "watch"), and night_lena, night_tomas, night_elias, night_mira
 //   (what was done on the evening after that death; the values are in that file). Read by What Remains, and months by the four late alarms.
 //   SUN-HIS-OWN-STORY-01 (L-095), src/scenes-136.js: coat ("rain" | "supper" | "first" | "no") and coat_end ("worn" | "shop" | "owed" | "bag" | "self" | "theirs" | "tin"),
-//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"). Read by that file, the endings and What Remains.
+//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"), his_at (the corridor hour of the last first half). Read by that file, the endings and What Remains.
 //   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
 //   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
@@ -391,7 +391,7 @@ function eventHandoff(id) {
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
-//   (the scene a moment is standing in front of, cleared by lives_back). Read by that group, time_pass, the Lena and
+//   (the scene a moment is standing in front of, cleared by lives_back). SUN-LAST-STRETCH-01: lives_last (the last second half that played, a key of LIVES_SECOND). Read by that group, time_pass, the Lena and
 //   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:

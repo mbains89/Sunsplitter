@@ -8,12 +8,13 @@
 //   coat_measure  the quiet stretch between the vault order and Jiro's briefing, or the corridor (hisCorridor).
 //   pot           once Tomas is aboard: the vault at night, or the corridor.
 //   jiro_gap      (src/scenes-63.js) the corridor. Its own door there still opens for a player who sat down with him.
-//   coat_done, coat_left, pot_up, pot_left, star    after the late crisis has been answered (hisLate).
+//   coat_done, coat_left, pot_up, pot_left, star    after the late crisis has been answered, and always before the supper (hisLate, LIVES_SECOND in scenes-80.js).
+//                 coat_done, pot_up and star may come in the corridor already, two hours after the last first half (hisBack).
 //   Two of the three men have a story in a run (hisStories), and a different one sits out in each of three runs. When one of them is dead,
 //   the third stands in. Each first half counts as one of the corridor's seven hours (hisHours, read by arcHours), so a run gets no longer.
 //   To take one out: take its lines out of LIVES_BEATS below.
 // PRECONDITIONS: whoever it is alive and aboard. Not Elias once a promise to him is broken, or Mira has died by your order.
-// STATE WRITES: flags coat, coat_end, pot, pot_end, star; cohesion; trust and affinity for the one person; one memory each.
+// STATE WRITES: flags coat, coat_end, pot, pot_end, star, his_at; cohesion; trust and affinity for the one person; one memory each.
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: each has one speaker, who is its cast. coat_left and pot_left are for the runs where he has died, and nobody
 //   speaks for him. Amara speaks only when she's alive.
@@ -21,7 +22,7 @@
 //   and argued about one star for three weeks (bond_jiro). No romance with any of the three.
 // IMAGE: REUSE elias_waiting_hatch.jpg, quiet_elias.jpg, offshift_tomas_r.jpg, prom_make_tomas.jpg, observation_nightshift.jpg, and three
 //   people-free corridors. Wanted: a gray coat on a hook, with odd buttons; a tin of soil with one small weed in it; Jiro out of breath at a hatch.
-// CHRONOLOGY: a plain day in the middle of the run; a night after the late crisis.
+// CHRONOLOGY: a plain day in the middle of the run; some weeks later, or a night after the late crisis.
 // ═════════════════════════════════════════════════════════════════
 
 // Who sits out this run is last in its row. `round` goes 1, 2, 3 and round again (src/second-telling.js).
@@ -36,7 +37,14 @@ function hisClear(id) { return !LATER_SCENES[state.scene] && !Object.values(LATE
 function hisDue(who, id) { return hisClear(id) && hisStories().includes(who) && !state.flags[HIS_FIRST[who]] && !hisJust(who); }
 function hisJust(who) { return String(state.scene).includes(who); } // never straight after another scene of his
 function hisHours() { return [state.flags.coat, state.flags.pot].filter(Boolean).length; } // jiro_gap is one of the corridor's own
-function hisLate(id) { return ["spine_late", ...LATE_WATCH, "sun_payoff", "final_choice"].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
+function hisLate(id) { return ["spine_late", ...LATE_WATCH].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
+// SUN-LAST-STRETCH-01: his second half may come before the crisis as well, when two hours of the corridor have gone by since the last first half.
+// Not behind another story, and not in the place of somebody's first.
+function hisBack(id) {
+  return hisLate(id) || (hisCorridor(id) && hisClear(id) && state.scene !== "lives_back" && !corridorCallDue() && act3SpineSpent() >= (state.flags.his_at || 0) + 2 &&
+    !["words", "tune", "jar", "blue"].some(key => livesCast(key) && LIVES_BEATS[key].due(id)));
+}
+function hisStart(key) { if (!livesCast(key)) return "lives_back"; state.flags.his_at = act3SpineSpent(); }
 // The corridor, once a door has been opened there, and the late alarms for a run that doesn't stop in it.
 function hisCorridor(id) { return state.crisisPath == null && (id === "act3_spine_next" ? act3SpineSpent() > 0 : CALL_SCENES.includes(id) || (id === "act3_crisis_declare" && state.flags.refusal !== "door")); } // refuse_door leads straight into it
 
@@ -44,11 +52,11 @@ Object.assign(LIVES_BEATS, {
   coat_measure: { cast: ["elias"], due: id => (["act2_spine_next", "act3_reckoning_pattern", "act3_vault_face"].includes(id) || hisCorridor(id)) && !!state.flags.vault_sacrifice && hisDue("elias", id) },
   pot: { cast: ["tomas"], due: id => (id === "act3_vault_face" || hisCorridor(id)) && hisDue("tomas", id) },
   jiro_gap: { cast: ["jiro"], due: id => hisCorridor(id) && hisDue("jiro", id) },
-  coat_done: { cast: ["elias"], due: id => hisLate(id) && !!state.flags.coat && !state.flags.coat_end && !hisJust("elias") },
+  coat_done: { cast: ["elias"], due: id => hisBack(id) && !!state.flags.coat && !state.flags.coat_end && !hisJust("elias") },
   coat_left: { cast: [], due: id => hisLate(id) && !!state.flags.coat && !state.flags.coat_end && !isAlive("elias") },
-  pot_up: { cast: ["tomas"], due: id => hisLate(id) && !!state.flags.pot && !state.flags.pot_end && !hisJust("tomas") },
+  pot_up: { cast: ["tomas"], due: id => hisBack(id) && !!state.flags.pot && !state.flags.pot_end && !hisJust("tomas") },
   pot_left: { cast: [], due: id => hisLate(id) && !!state.flags.pot && !state.flags.pot_end && !isAlive("tomas") },
-  star: { cast: ["jiro"], due: id => hisLate(id) && !!state.flags.jiro_gap && !state.flags.star && !hisJust("jiro") }
+  star: { cast: ["jiro"], due: id => hisBack(id) && !!state.flags.jiro_gap && !state.flags.star && !hisJust("jiro") }
 });
 
 // ─── The buttons. One from everybody who has been aboard, and one from the first day. ───
@@ -98,7 +106,7 @@ registerScenes({
   // PRE: LIVES_BEATS.coat_measure | WRITES: coat by choice | DEATH: none | IMAGE: REUSE images/elias_waiting_hatch.jpg
   coat_measure: {
     image: "images/elias_waiting_hatch.jpg",
-    onEnter: () => { if (!livesCast("coat_measure")) return "lives_back"; },
+    onEnter: () => hisStart("coat_measure"),
     get text() {
       const rack = state.flags.before === "coat" ? `It was cut for somebody else.` : `It was cut for a rack.`;
       if (toldThird()) return THIRD_LATE.coat_measure(rack); // SUN-THIRD-RUN-05
@@ -214,7 +222,7 @@ The right pocket has a hole in it. Your hand goes in, and comes out at the linin
   // PRE: LIVES_BEATS.pot | WRITES: pot by choice | DEATH: none | IMAGE: REUSE images/offshift_tomas_r.jpg
   pot: {
     image: "images/offshift_tomas_r.jpg",
-    onEnter: () => { if (!livesCast("pot")) return "lives_back"; },
+    onEnter: () => hisStart("pot"),
     get text() {
       if (toldAgain()) return `Tomas has a tin on the table with some dirt in it. He's picking the bits of deck out, one at a time, and he pulls out a stool for you with his foot.
 
@@ -256,7 +264,7 @@ He holds it out.
     get text() {
       return `Something has come up in the tin.
 
-${{ kept: `It wasn't there last night. `, asked: `Tomas hasn't asked. He's been past your hatch nine times in two days, not asking. `, no: `You've been giving it a spoonful of water when you stepped over it. You don't remember deciding to. ` }[state.flags.pot] || ""}It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.${state.flags.breath_answer === "garden" ? ` There isn't anything else growing on the ship now.` : ""}
+${{ kept: `It wasn't there last night. `, asked: `Tomas hasn't asked. He's been past your hatch six times in two days, not asking. `, no: `You've been giving it a spoonful of water when you stepped over it. You don't remember deciding to. ` }[state.flags.pot] || ""}It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.${state.flags.breath_answer === "garden" ? ` There isn't anything else growing on the ship now.` : ""}
 
 You take it to Tomas. He puts his face down next to it, and he stays there. Then he starts to laugh, and he has to hold on to the table.
 

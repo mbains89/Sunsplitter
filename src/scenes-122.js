@@ -185,7 +185,7 @@ The vault goes down a degree, and then it goes down two.`;
       { text: "Then what are we all standing here for?", next: "custody_after", effects: { cohesion: 6 }, affinity: { lena: 3, amara: 3 },
         reply: [`Nobody gets out until they've gone pink. You can't see across it for the steam, so nobody knows who it was who began to sing. A hundred and forty thousand people are getting cooler next door, and you're all sitting in what they gave up. It's as near as you'll ever get to being held by them.`] },
       { text: "Nobody goes in until the pipes have been checked.", next: "custody_after", effects: { integrity: 4 }, trust: { mira: 4, elias: 3 },
-        reply: [`There are nine leaks, and all nine are mended by midnight. Then you say that they can go in. You say it to an empty corridor. There's a row of boots outside the baths, and somebody has already put yours at the end of it, with a towel.`] }
+        reply: [`There are seven leaks, and all seven are mended by midnight. Then you say that they can go in. You say it to an empty corridor. There's a row of boots outside the baths, and somebody has already put yours at the end of it, with a towel.`] }
     ]; }
   }
 

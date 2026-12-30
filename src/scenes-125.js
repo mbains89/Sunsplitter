@@ -36,8 +36,8 @@ const ORDER_OUT = {
       const alone = nearlyAlone(), name = lastOneName();
       const third = toldThird(); // SUN-THIRD-RUN-05
       let t = third ? THIRD_LATE.order_hold(alone, name) : `The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once. There's enough for one burn.\n\n`;
-      if (!third) t += !alone ? `Everything that was loose has been tied down. People have found a wall to sit against, with their backs to the stern. For eleven minutes it's going to be a floor.`
-        : `Everything that was loose has been tied down. ${name ? `You and ${name} have` : `You've`} picked a wall to sit against, with your ${name ? "backs" : "back"} to the stern. For eleven minutes it's going to be a floor.`;
+      if (!third) t += !alone ? `Everything that was loose has been tied down. People have found a wall to sit against, with their backs to the stern. For a quarter of an hour it's going to be a floor.`
+        : `Everything that was loose has been tied down. ${name ? `You and ${name} have` : `You've`} picked a wall to sit against, with your ${name ? "backs" : "back"} to the stern. For a quarter of an hour it's going to be a floor.`;
       if (["names", "lamps"].includes(state.flags.farewell)) t += `\n\nThe dead are still outside, keeping up. They won't be, after this.`;
       const said = lastVoices({
         tomas: `"I've got a jar of soil on my lap," says Tomas. "I couldn't think where else you'd put it."`,
@@ -53,7 +53,7 @@ const ORDER_OUT = {
     },
     choices: () => {
       const who = orderHand(), name = who && crewFirstName(who), alone = nearlyAlone();
-      const burn = `For eleven minutes there's a hand in the middle of your back. A long way forward a pencil gets loose, and it comes down the whole length of the ship. You can hear it coming. ${alone ? `You wait for it to stop.` : `Nobody says anything until it stops.`}`;
+      const burn = `For a quarter of an hour there's a hand in the middle of your back. A long way forward a pencil gets loose, and it comes down the whole length of the ship. You can hear it coming. ${alone ? `You wait for it to stop.` : `Nobody says anything until it stops.`}`;
       const list = [{ text: "Turn it yourself.", flag: "self", reply: [`You turn it. It's no stiffer than the lock on a suitcase.`, burn] }];
       if (who) list.push({ text: who === "tomas" ? `Give the key to Tomas. He asked for ground.` : who === "jiro" ? `Give the key to Jiro. It's his date.` : `Give the key to ${name}.`, flag: "given", reply: [
         who === "tomas" ? `Tomas wipes his hand on his trousers first. Then he turns it, very gently, as if there were something asleep on the other side.`

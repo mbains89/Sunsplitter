@@ -1,7 +1,7 @@
 // SUN-WHOLE-RUN-01 — what 108 whole runs, read from start to finish, found where one merge meets another. Drives the real scripts through
 // simulate.loadGame. Checks that:
 //   1. the planet goes past once: order_out or aboard_pass and never both, the second run of three sees it from the window, and the ending has it;
-//   2. nobody's story plays between the form and the last order, and what is still owed plays before the first time the order is asked for;
+//   2. nobody's story plays between the form and the last order, nor between Sela's knife and the last order (SUN-LAST-STRETCH-01 tells them all before the supper);
 //   3. "Nobody hears about this" is remembered when somebody turns up with the card, whoever is left;
 //   4. the circles that Sela and Vess painted for Dawnbreak are there when her twenty-three are counted, in every telling, and after them;
 //   5. each promise that somebody brings up again has a speaker, in every telling;
@@ -66,13 +66,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const form = open.find(c => c.next === "reckon_summary"), stay = open.find(c => c.flag && c.flag.final === "endure"); clear(); makeChoice(form || stay || open[Math.floor(Math.random() * open.length)]); trail.push(state.scene); }
     r.runs += state.scene === "ending_check"; if (trail.includes("order_out") && state.flags.final === "endure" && trail.includes("aboard_pass")) errors.push(seed + ": the planet goes by twice"); r.seen += trail.some(id => ["order_out", "aboard_pass"].includes(id));
     const at = trail.indexOf("reckon_summary"); if (at > 0) { r.form++; if (trail[at + 1] !== "final_choice") errors.push(seed + ": after the form comes " + trail[at + 1]); }
-    const last = trail.indexOf("final_choice"), before = trail.slice(trail.indexOf("sun_payoff") + 1, last); if (before.length > 2) errors.push(seed + ": " + before + " before the order"); }
+    const last = trail.indexOf("final_choice"), before = trail.slice(trail.indexOf("sun_payoff") + 1, last); if (before.length) errors.push(seed + ": " + before + " before the order"); }
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 25), kept: Object.keys(r.kept), circles: Object.keys(r.circles), rounds: Object.keys(r.rounds) });
 })())`, 120_000));
 
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.planet, { 1: "order_out", 2: "aboard_pass", 3: "order_out", few: "order_out", other: "order_out" });
-assert.deepEqual([out.owed.none.length, out.owed.one.length, out.owed.two.length, out.owed.three.length, out.owed.form], [1, 2, 3, 3, "final_choice"], JSON.stringify(out.owed));
+assert.deepEqual([out.owed.none.length, out.owed.one.length, out.owed.two.length, out.owed.three.length, out.owed.form], [1, 1, 1, 1, "final_choice"], JSON.stringify(out.owed));
 assert.ok(out.kept.length >= 6, out.kept.join("\n")); assert.equal(out.circles.length, 1); assert.match(out.circles[0], /still up/);
 assert.deepEqual(Object.values(out.echoes), [3, 3, 3, 3, 3]); assert.equal(out.rounds.length, 5);
 assert.equal(out.runs, 90); assert.ok(out.seen >= 30 && out.form >= 80, JSON.stringify([out.seen, out.form]));

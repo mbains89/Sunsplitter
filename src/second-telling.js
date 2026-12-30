@@ -618,7 +618,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
       t = `${{
         chase: `${f.tug === "shut" ? `The last thing that kept repeating itself was a tug, and there was nobody alive in it.`
           : f.tug ? `The last thing that kept repeating itself was two people asking for their berths, and you were four days late for them.`
-            : `The last thing that kept repeating itself turned out to be nobody.`} So Mira has checked this one nine times.`,
+            : `The last thing that kept repeating itself turned out to be nobody.`} So Mira has checked this one six times.`,
         ignore: `You logged the last thing that kept repeating itself, and you flew on. So Mira has brought you this one on paper, and she stands there until you've read it.`,
         study: `You once gave Mira three hours of power to listen to the dark with, and she got into the habit.`
       }[f.signal] || `Mira hasn't sat down. That's how you know.`}

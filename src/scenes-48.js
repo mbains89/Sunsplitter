@@ -32,17 +32,17 @@ registerScenes({
     get text() {
       const told = toldOtherwise("offshift_open"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `The ship is quiet the way it never is: on purpose. You have an hour that belongs to no alarm. Then the hour starts asking for itself.\n\n`;
-      if (eligLena())  t += `The medbay channel clicks once. Lena, verdict first, as always: "Medbay. One hour. Bring nothing. That's the entire prescription."\n\n`;
-      if (eligElias()) t += `Two knocks at your hatch, spaced like a countdown. You know whose knock keeps its own clock.\n\n`;
-      if (eligMira())  t += `A message with a timestamp: "Deck two, junction seventeen. Nine minutes of your time. I've timed it."\n\n`;
-      if (eligTomas() && !state.flags.trays_dead) t += `Tomas, from the grow deck: "The trays smell like rain tonight. Come eat something that grew."\n\n`;
-      if (eligTomas() && state.flags.trays_dead) t += `From the grow deck: "The paste is still the enemy. Come lose to it in company for once."\n\n`;
-      if (eligAmara()) t += `No message from hydroponics. Just the light left on past cycle, the way she leaves it.\n\n`;
-      if (eligJiro())  t += `From observation: "I have numbers that should be heard sitting down."\n\n`;
-      if (eligSela())  t += `A written note, complete sentences: "I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before."\n\n`;
-      if (eligVess())  t += `The relay bay pings, log-flat: "Query, non-urgent. One item held for review. It will keep until it won't."\n\n`;
-      t += lateHourToCome() ? `One hour, and one door to open first. There'll be a light on under another one for a good while after that.` : `One hour. One door.`;
+      let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour. It doesn't belong to any alarm.\n\nIt isn't yours for long. People have seen that you've got one.\n\n`;
+      if (eligLena())  t += `The medbay channel clicks once. "Medbay. One hour. Bring nothing," says Lena. "That's the whole prescription."\n\n`;
+      if (eligElias()) t += `There are two knocks at your hatch, exactly a second apart. Most people knock to be let in. This one's only letting you know that he's there.\n\n`;
+      if (eligMira())  t += `Mira has sent you a message. "Deck two, junction seventeen," it says. "I need nine minutes of your time. I've timed it."\n\n`;
+      if (eligTomas() && !state.flags.trays_dead) t += `Tomas calls down from the grow deck. "The trays smell like rain tonight," he says. "Come up and eat something that grew."\n\n`;
+      if (eligTomas() && state.flags.trays_dead) t += `Tomas calls down from the grow deck. "It's the paste again," he says. "It's winning. You might as well come and lose to it in company."\n\n`;
+      if (eligAmara()) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot. She has never forgotten it yet on a night when you were busy.\n\n`;
+      if (eligJiro())  t += `"I have some numbers," says Jiro, from observation. "They ought to be heard sitting down." You can hear him move a chair.\n\n`;
+      if (eligSela())  t += `Sela has put a note where you'd be sure to step on it. "I will perform the ritual at yellow," it says. "I am asking you to attend. I have never asked anyone before." It's folded so that there's only one way to open it.\n\n`;
+      if (eligVess())  t += `The relay bay pings. "Query, non-urgent," says Vess. "One item, held for your review. It'll keep." Half a beat. "Until it doesn't."\n\n`;
+      t += lateHourToCome() ? `You've got one hour, and one door to open first. There'll be a light on under another one for a good while after that.` : `You've got one hour, and that's enough for one door.`;
       return t;
     },
     get choices() {
@@ -50,11 +50,11 @@ registerScenes({
       if (eligLena())  c.push({ text: "Answer the medbay channel.", next: "offshift_lena" });
       if (eligElias()) c.push({ text: "Answer the two knocks.", next: "offshift_elias" });
       if (eligMira())  c.push({ text: "Go to junction seventeen.", next: "offshift_mira" });
-      if (eligTomas()) c.push({ text: "Eat what the grow deck made.", next: "offshift_tomas" });
-      if (eligAmara()) c.push({ text: "Walk toward the light left on.", next: "offshift_amara" });
-      if (eligJiro())  c.push({ text: "Take the chair in observation.", next: "offshift_jiro" });
+      if (eligTomas()) c.push({ text: "Go up and eat with Tomas.", next: "offshift_tomas" });
+      if (eligAmara()) c.push({ text: "Go and see about the light in hydroponics.", next: "offshift_amara" });
+      if (eligJiro())  c.push({ text: "Go and sit down, and hear Jiro's numbers.", next: "offshift_jiro" });
       if (eligSela())  c.push({ text: "Attend at yellow.", next: "filters_stencil" });
-      if (eligVess())  c.push({ text: "Review the item Vess is holding.", next: "offshift_vess" });
+      if (eligVess())  c.push({ text: "Go and see what Vess is holding for you.", next: "offshift_vess" });
       // SUN-WATCH-EXIT-01 (pending item 22, ruled 2026-11-25): the hour can be declined, by the
       // zero-door route above (junctionChoice "none", an existing value, then faction_split). "none"
       // opens no late hour, so the exit shows only when no living partner has one still to come
@@ -130,27 +130,28 @@ registerScenes({
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.lena_last_hour(); // SUN-SECOND-TELLING-05
-      let t = `She does not let the hour be quiet.\n\n`;
-      t += `"Working if I can stand," she says, and stands. The sterilizer hood comes up. The cabinet comes open. She starts the count you have watched her start from the corridor side of the glass more than once, and then she stops and hands you the slate.\n\n`;
-      t += `"You count. I check. If I die on a watch, the ship loses the only person who knows this cabinet by feel. The folders fix that on paper. This fixes it in your hands."\n\n`;
-      t += `So you count. Ampoules by lot. What is left of the packs, by date. She corrects you twice without looking up — "that one is expired; it stays, expired is not empty" — and once she says nothing at all, and you understand later that was the one you got right.\n\n`;
-      t += `Halfway down the second shelf she takes a thin ampoule from her coat pocket, the size of a finger bone, and doses herself in the middle of a sentence about filter cartridges. The sentence does not pause. The hand holding the slate for you does not shake, and then, for a count of three, it does.\n\n`;
-      t += `"Charted," she says, when she sees you see it. "Under my name. Keep counting."\n\n`;
+      // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
+      let t = `Lena won't let it be a quiet hour.\n\n`;
+      t += `"If I can stand up, I'm working," she says, and she stands up. She puts the light on in the sterilizer hood, and she opens the cabinet. You've watched her start this count before, from the corridor side of the glass. This time she stops, and she gives you the slate.\n\n`;
+      t += `"You count, and I'll check," says Lena. "If I go in the middle of a watch, there's nobody left who can find anything in here by feel. It's all in the folders. I'd like it to be in somebody's hands as well."\n\n`;
+      t += `So you count. You do the ampoules by lot, and what's left of the packs by date. She corrects you twice, without looking up. "That one's expired," she says. "It stays. Expired isn't empty." Once she doesn't say anything at all, and it's a while before you see that it's the one you got right.\n\n`;
+      t += `Halfway along the second shelf she takes a thin ampoule out of her coat pocket, no bigger than the bone in a finger, and gives herself what's in it, in the middle of a sentence about filter cartridges. The sentence keeps going. The hand that's holding the slate for you is quite steady. Then, for a count of three, it isn't.\n\n`;
+      t += `"It's charted," she says, when she sees that you saw. "Under my name. Keep counting."\n\n`;
       if (state.romance.lena) {
-        t += `Then the name again — the private one, the second time tonight, which she rations harder than ampoules. "This hour is on a ledger with everyone else's name on it. They will count it. Let them. I'm not spending it apologizing."\n\n`;
+        t += `Then she says the name again, the private one. That's twice tonight, and she's meaner with it than she is with the ampoules. "Somebody will have counted that you spent this hour in here," says Lena. "Let them. I'm not going to spend it being sorry."\n\n`;
       } else {
-        t += `"You stayed once and did not take the rest," she says. "Correct dose. Don't revise it now out of sentiment. I'd notice, and I'd chart it."\n\n`;
+        t += `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
       }
-      t += `The count finishes. She reads your tally against hers, line by line, and does not round. "Variance zero. Charted." She shuts the cabinet with her hip, the way she does when both hands are full.\n\n`;
-      t += `"When the clock runs out, someone will stand where you're standing and need to know this cabinet. Now they can. That's what this hour was for. The last one I'm keeping, to watch them get it right."\n\n`;
-      t += `She turns the sterilizer hood off. The medbay is the dark it was when you came in.\n\n`;
-      t += `"Take the ship back. Charted."`;
+      t += `You get to the bottom. She goes down your column and then down hers, with one finger, and she doesn't round anything. "Variance zero," she says. She shuts the cabinet with her hip, the way she does when both her hands are full. They aren't.\n\n`;
+      t += `"One day somebody's going to stand where you're standing, and they'll want something out of here in a hurry," says Lena. "Now there's a person who can show them. That's what I wanted the hour for. There's a last one, and I'm keeping that. I'd like to watch them get it right."\n\n`;
+      t += `She puts out the light in the hood. It's as dark as it was when you came in.\n\n`;
+      t += `"Go on. Take the ship back," she says.`;
       return t;
     },
     get choices() {
       return [
         { text: "Take the ship back.", next: afterHour("lena") },
-        { text: "Tell her the count will be kept.", next: afterHour("lena"), affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Weekly," Lena says. "By lot, by date, nothing rounded. After me, someone checks yours. That's the whole handover."` }] }
+        { text: "Tell her that you'll keep the count.", next: afterHour("lena"), affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Every week," says Lena. "By lot, and by date, and you don't round. After me, somebody checks yours. That's the whole handover."` }] }
       ];
     }
   },

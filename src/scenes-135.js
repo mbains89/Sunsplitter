@@ -55,8 +55,8 @@ const MONTHS_WITH = {
     `She cooks, and you wash, and she tells you about people you'll never meet, and who owes them what. She thinks that you're a terrible washer. "But you stay till the end," says Amara, "and there's many a good one doesn't."`,
     `On the last night she gets out her ledger, and draws a line under your name. "That's you straight, love," she says. You ask her what it was that you owed her. "Not a thing," says Amara. "I couldn't think how else to get you in out of the corridor."`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
-    () => `${isAlive("amara") ? `"Amara does it, and everybody is fond of her," says Sela.` : `"People are always fond of the one who does it," says Sela.`} "I would like to know how it feels." You teach her for an hour every night, and she's terrible. She puts the card up her sleeve, and then she looks at the sleeve. "I am going to cheat now," she says. "You may want to look somewhere else."\n\nIn the twelfth week she takes eleven biscuits off you, and you never see how.`,
-    `Sela pushes all eleven of them back across the table. "I only wanted to know that I could," she says. She's pink. "It is extremely enjoyable. I do not think that I should do it again."`],
+    () => `${isAlive("amara") ? `"Amara does it, and everybody is fond of her," says Sela.` : `"People are always fond of the one who does it," says Sela.`} "I would like to know how it feels." You teach her for an hour every night, and she's terrible. She puts the card up her sleeve, and then she looks at the sleeve. "I am going to cheat now," she says. "You may want to look somewhere else."\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
+    `Sela pushes all fourteen of them back across the table. "I only wanted to know that I could," she says. She's pink. "It is extremely enjoyable. I do not think that I should do it again."`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
     `He was nineteen days in a chair, so now he walks. He does the spine, up and back, for two hours every evening, and after the first week he lets you come. He hardly says anything. "Mind the rails," he says once, and there aren't any rails. A few nights later he stops to let somebody go by, and there isn't anybody.\n\nHe has got the whole road in his head, from the place where he learned to fly to his mother's. He's been doing a bit of it every night.`,
     `On the ninetieth night he stops halfway along, outside the laundry. "It's this one," says Jiro. "With the blue gate." The two of you stand and look at the laundry. You ask him how far it was. "I never counted it," says Jiro. "She used to leave the light on."`],
@@ -265,12 +265,12 @@ There are six in the book that aren't normal. They all say the same thing at the
         { text: "Go and find it. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
           reply: `It takes ${here.length > 2 ? `all of you, and ` : `the two of you, and `}most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
         { text: "Read the book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
-          reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page nine there's nobody moving about anymore. You leave out the ones that aren't.` },
+          reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page eight there's nobody moving about anymore. You leave out the ones that aren't.` },
         state.romance.mira
           ? { text: "Go to bed. Lie down on her side.", flag: { night_mira: "side" }, effects: { cohesion: 1 },
             reply: `You've never slept on this side. It's the side by the hatch, so that she could get out without waking you up. There's a cup on the shelf, with a big washer on top to keep the heat in. It's from this morning.\n\nYou don't take the washer off.` }
           : { text: "\"Let it knock. Finish your supper.\"", flag: { night_mira: "supper" }, effects: { cohesion: -2, integrity: -1 }, lean: { future: 1 },
-            reply: `They finish their supper. It knocks eleven more times. ${here.length > 2 ? `Everybody` : `Each of you`} has counted, and nobody says so.` }
+            reply: `They finish their supper. It knocks a dozen more times. ${here.length > 2 ? `Everybody` : `Each of you`} has counted, and nobody says so.` }
       ];
     }
   }

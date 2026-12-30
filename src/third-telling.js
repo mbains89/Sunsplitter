@@ -917,7 +917,7 @@ ${crowd ? `You've made a line, from the cold section to the aft lock, and they'v
   // scenes-125.js
   order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and there's enough for one burn.
 
-You've been round twice, looking for anything loose. ${!alone ? `Now everybody has found a wall, and sat down with their back to it. They look as if they're waiting for a bus.` : name ? `Now you and ${name} have found a wall, and sat down with your backs to it, as if you were waiting for a bus.` : `Now you've found a wall, and sat down with your back to it, as if you were waiting for a bus.`} For eleven minutes the wall's going to be the floor.`,
+You've been round twice, looking for anything loose. ${!alone ? `Now everybody has found a wall, and sat down with their back to it. They look as if they're waiting for a bus.` : name ? `Now you and ${name} have found a wall, and sat down with your backs to it, as if you were waiting for a bus.` : `Now you've found a wall, and sat down with your back to it, as if you were waiting for a bus.`} For a quarter of an hour the wall's going to be the floor.`,
   order_endure: () => `On Thursday some of the stars go out.
 
 They go down one side of the window, a few at a time. There's a thin gray line where they stop. That's the edge of the planet, and it's all of it that you're going to get. It takes about forty minutes to go by. If you'd lit the drive, you'd be on your way down to it by now.`,
@@ -939,7 +939,7 @@ They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, i
 You wait for somebody to mention it. You wait until after supper, and then you go back and read it properly.`,
 
   // scenes-80.js
-  refuse_ring: () => `There's something new on Elias's rounds sheet. ENGINEERING, it says. WENT ROUND. PLUS 40 SECONDS. It says it for every watch, for nine days.
+  refuse_ring: () => `There's something new on Elias's rounds sheet. ENGINEERING, it says. WENT ROUND. PLUS 40 SECONDS. It says it for every watch, for eight days.
 
 So you go and look. There's a strip of yellow tape across the engineering deck. Mira is behind it, with her arms folded.
 
@@ -954,7 +954,7 @@ There's a yellow circle on the underside of her console. She has put herself in 
 Elias sets the tray down, and pushes it over the line with one foot.`,
 
   // scenes-132.js: the words round the voices
-  aboard_alarm: voices => `It's nine days since anything went wrong, and people have begun to say so. On the tenth day the alarm goes off.
+  aboard_alarm: voices => `It's the best part of a month since anything went wrong, and people have begun to say so. That night the alarm goes off.
 
 By the time you get to the spine everybody's there, standing where they're meant to stand. One of them is holding the big wrench. FIRE, says the board. GALLEY.
 

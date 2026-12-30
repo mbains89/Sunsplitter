@@ -49,8 +49,8 @@ function bandDue(story, id) {
 // The corridor, but never in the place of an alarm that's about to break into it (corridorCallDue, src/state.js).
 function bandCorridor(id) { return hisCorridor(id) && !(id === "act3_spine_next" && corridorCallDue()); }
 function bandBack(id) { return hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.band_at || 0) + 2); }
-// Whoever they stood in front of in the corridor, or after the crisis, still gets a look in (lives_back reads this, scenes-80.js, and livesHandoff sees to final_choice itself).
-function bandMore() { const next = state.flags.lives_next; if (next !== "final_choice" && (hisCorridor(next) || hisLate(next))) state.flags.lives_more = true; }
+// Whoever they stood in front of in the corridor still gets a look in (lives_back reads this, scenes-80.js). After the crisis livesHandoff sees to it (LIVES_SECOND).
+function bandMore() { const next = state.flags.lives_next; if (hisCorridor(next)) state.flags.lives_more = true; }
 function bandStart(story) {
   if (!bandCan(story)) return "lives_back";
   state.flags.band_at = act3SpineSpent();
@@ -119,8 +119,8 @@ registerScenes({
       const men = bandMen(), elias = men.includes("elias"), tomas = men.includes("tomas"), jiro = men.includes("jiro");
       const open = toldAgain() ? `There's a light on in the galley at one in the morning, and there are people in there, and nobody's talking.
 
-They're standing round the tap. It drips. It has dripped for nine days, and you can hear it in every berth on the row. There's a card tied to it, in small square capitals. DO NOT TOUCH. I'LL DO IT THURSDAY. MIRA.`
-        : `The tap in the galley drips. It has dripped for nine days. There's a card tied to it, in small square capitals. DO NOT TOUCH. I'LL DO IT THURSDAY. MIRA.
+They're standing round the tap. It drips. It has dripped for two weeks, and you can hear it in every berth on the row. There's a card tied to it, in small square capitals. DO NOT TOUCH. I'LL DO IT THURSDAY. MIRA.`
+        : `The tap in the galley drips. It has dripped for two weeks. There's a card tied to it, in small square capitals. DO NOT TOUCH. I'LL DO IT THURSDAY. MIRA.
 
 It's one in the morning. You can't sleep for it, and when you get there it turns out that you aren't the only one.`;
       const who = [];
@@ -305,7 +305,7 @@ You wait for the rest of it.
 You ask him if he'd say that again.
 
 "On the pad it was twice a week. Keys, passes. One of them went for my hat." He turns his cup a quarter of a turn. "It's been months. I'm getting slow. You only find that out on the day."`;
-      const plot = `${tomas && jiro ? `You tell Tomas and Jiro in the dry store, in the dark, with the door shut.` : `You tell ${tomas ? "Tomas" : "Jiro"} in the dry store, in the dark, with the door shut.`}${tomas ? ` Tomas has to sit down on a sack. "In it," he says, when he can. "Oh, God love him."` : ``}${jiro ? ` Jiro has got his pencil out already. "He passes the galley at four in the morning and eleven seconds," says Jiro. "He has been early once. It was by two."` : ``}`;
+      const plot = `${tomas && jiro ? `You tell Tomas and Jiro in the dry store, in the dark, with the door shut.` : `You tell ${tomas ? "Tomas" : "Jiro"} in the dry store, in the dark, with the door shut.`}${tomas ? ` Tomas has to sit down on a sack. "In it," he says, when he can. "Oh, God love him."` : ``}${jiro ? ` Jiro has got his pencil out already. "He passes the galley at four in the morning and seven seconds," says Jiro. "He has been early once. It was by two."` : ``}`;
       return `${open}
 
 He wants something stolen. You can have help. You've got until Sunday. He won't make it easy, and he won't tell anybody. He thinks about what it should be, and then he looks under the table.
@@ -369,7 +369,7 @@ When Elias comes out he's in his socks. He walks as though the deck was new. He 
 "Stand it by a heater," says Elias. "It's damp."`;
       return `You drop your spoon at supper, and you go down after it.
 
-It's another world under there. ${jiro ? `Jiro's feet are exactly side by side. ` : ``}${tomas ? `Tomas puts his hand down and gives you a wave. ` : ``}Elias is on his feet at the end of the table, because that's how he eats, and his left boot has eleven holes in it and a double knot.
+It's another world under there. ${jiro ? `Jiro's feet are exactly side by side. ` : ``}${tomas ? `Tomas puts his hand down and gives you a wave. ` : ``}Elias is on his feet at the end of the table, because that's how he eats, and his left boot has sixteen holes in it and a double knot.
 
 It takes you four minutes. Up above, Elias has started to talk. You've never known him do it. He tells the table about doors. When the knot sticks he tells them about hinges. ${mates} ${men.length > 2 ? "ask" : "asks"} him some very good questions about hinges.
 
@@ -444,7 +444,7 @@ RIGHT BOOT, it says. UNTIL SUNDAY. I WON'T HELP. KANE.`;
         { text: glue ? "Take it down to the ninth plate, and stand it next to the other one." : "Stand it on your shelf, next to the other one.", next: "lives_back", effects: { cohesion: 1 }, flag: { rob_end: "pair" }, remember: "Elias had left a note in his right boot, for the next time.",
           reply: [glue ? `It takes the last of the glue. You point the toe at the bow. ${nearlyAlone() ? `When you go by there you step over them, with care, as if somebody was in them.` : `People step over the two of them after that, and nobody has to be asked to.`}` : `You get them level. You find that you've lined them up with the door, the way he'd have wanted them.`] },
         { text: "Steal it.", next: "lives_back", effects: { cohesion: 1 }, flag: { rob_end: "stolen" }, remember: "Elias had left a note in his right boot, for the next time. You stole it.",
-          reply: [`You put it back in the bag, and you leave the bag in his berth, and you go to bed. Then at four in the morning and eleven seconds you go and get it. You carry it the length of the ship under your coat, listening for boots.\n\nIt's Saturday. You've made it with a day to spare.`] }
+          reply: [`You put it back in the bag, and you leave the bag in his berth, and you go to bed. Then at four in the morning and seven seconds you go and get it. You carry it the length of the ship under your coat, listening for boots.\n\nIt's Saturday. You've made it with a day to spare.`] }
       ];
     }
   },
@@ -474,7 +474,7 @@ There's a small gray ship on the screen, made out of six lines. There's a flat p
 
 He has his hand over the score. You go on standing there until he takes it away. LANDINGS, it says, 0. CRASHES, 206.
 
-"I can fly," says Jiro. "I can put this ship next to a door in the dark, to the width of my hand. That's only getting near to things. It's the stopping." He straightens up his pencil. "They put me in for pilot. I failed the landing eleven times. Then they told me that I had a gift for maps."
+"I can fly," says Jiro. "I can put this ship next to a door in the dark, to the width of my hand. That's only getting near to things. It's the stopping." He straightens up his pencil. "They put me in for pilot. I failed the landing fourteen times. Then they told me that I had a gift for maps."
 
 He looks at the wall. It's the one with the planet on it.
 
@@ -519,19 +519,19 @@ ${bits.join("\n\n")}
 
 Then it's Jiro's turn, and everybody leans over his chair and tells him what to do. "Left," they say. "Other left." It's hot in there, and it smells of socks, and nobody can hear the beeps. He was meant to have a section of eight, and a room that sounded like this.
 
-He crashes it nine times running. You've never seen anybody so happy.`;
+He crashes it six times running. You've never seen anybody so happy.`;
     },
     get choices() {
       const by = bandBy("lander").filter(isAlive), mate = by.includes("tomas") ? "tomas" : "elias";
       const all = n => Object.fromEntries(by.map(who => [who, who === "jiro" ? n + 3 : n]));
       return [
         { text: "Give him some advice. Give him a great deal of advice.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "shout" }, affinity: all(4), trust: { jiro: 3 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
-          reply: [{ who: "jiro", text: `Crunch. "That one was yours," says Jiro. He writes your initials on it. By the time you go to bed you've got eleven of them.` }] },
+          reply: [{ who: "jiro", text: `Crunch. "That one was yours," says Jiro. He writes your initials on it. By the time you go to bed you've got a dozen of them.` }] },
         { text: "\"Everybody out. Let the man fly.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_how: "out" }, affinity: { jiro: 5 }, trust: { jiro: 7 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
           reply: [{ who: "jiro", text: `They go. It's very quiet. Jiro lines it up, and he takes his time, and he hits the field just as hard as he did before.\n\n"You can let them back in," says Jiro. "It wasn't them."` }] },
         { text: "Bet your pudding on him.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "bet" }, affinity: all(5), trust: { jiro: 4 }, remember: "Jiro has a landing game that he can't win. You bet your pudding on him, every night.",
           reply: [{ who: mate, text: mate === "tomas" ? `Tomas takes the bet, and he eats your pudding in front of you, with real sorrow. You bet it again the next night, and the night after that.` : `Elias takes the bet. He eats your pudding in front of you, standing up, with no expression at all. You bet it again the next night, and the night after that.` },
-            { who: "jiro", text: `"That's nine puddings," says Jiro, on the ninth night. He's kept count. "Nobody has ever lost a pudding on me before."` }] }
+            { who: "jiro", text: `"That's seven puddings," says Jiro, on the seventh night. He's kept count. "Nobody has ever lost a pudding on me before."` }] }
       ];
     }
   },

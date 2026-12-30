@@ -136,8 +136,8 @@ Turning her was free. She is still going the other way, tail first, as fast as s
     get choices() {
       return [
         { text: "Hard. Let the frame pay for it.", next: "turn_cost", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
-          reply: isAlive("mira") ? [`It lasts eleven hours. In the ninth, something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
-            : [`It lasts eleven hours. In the ninth, something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
+          reply: isAlive("mira") ? [`It lasts ten hours. In the eighth, something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
+            : [`It lasts ten hours. In the eighth, something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
         { text: "Soft. We'll eat less, and take longer.", next: "turn_cost", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
           reply: isAlive("tomas") ? [{ who: "tomas", text: `"I've fed people on less," says Tomas. "Not nicer people." He takes the chalk, and he changes the board himself, so that nobody has to watch you do it.` }]
             : [`The board in the galley is changed that night. The burn is so soft that a cup of water on the table hardly leans.`] },

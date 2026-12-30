@@ -314,7 +314,7 @@ She has clearly been thinking about this for some time.
       { text: "Four nights. Do it properly.", next: "lives_back", flag: { close_did: "away" }, trust: { mira: 6 },
         reply: [{ who: "mira", text: `"Thank you," says Mira. "Most people would've argued with the sample size." On the second night there's a message from her at ten past four in the morning. It says, NOT PART OF THE EXPERIMENT. HELLO.` }] },
       { text: "\"It was the bearing. It's obviously the bearing.\"", next: "lives_back", flag: { close_did: "bearing" }, affinity: { mira: 5 },
-        reply: [{ who: "mira", text: `Mira looks at your face for four seconds. "That was a joke," she says. "I've logged eleven of yours. I'm beginning to be able to tell from the outside." She puts the coat back over the graph. She's nearly smiling, and it's nothing to do with the bearing.` }] },
+        reply: [{ who: "mira", text: `Mira looks at your face for four seconds. "That was a joke," she says. "I've logged fourteen of yours. I'm beginning to be able to tell from the outside." She puts the coat back over the graph. She's nearly smiling, and it's nothing to do with the bearing.` }] },
       { text: "Stay tonight. She'll have to go without knowing.", next: "lives_back", flag: { close_did: "unknown" }, affinity: { mira: 6 },
         reply: [{ who: "mira", text: `"Then I'll never isolate it," says Mira. You can see her trying that on, like a boot. She uncaps the pen, and writes along the bottom of the graph, CAUSE NOT KNOWN. Then she writes, DO NOT FIX.` }] }
     ]
@@ -339,7 +339,7 @@ She shuts the drawer. There was nothing in it.`;
       t += {
         away: `"There's a hole in it four nights wide," she says. She unrolls it, and there is. "It isn't the bearing." She says it as if she were reporting a crack. "It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
         bearing: `"I kept the old bearing," she says. "It's been by my bunk. I've been comparing you." She puts it into your hand. It's cold, and it weighs about as much as a tin of peas. "It isn't the bearing. It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
-        unknown: `She unrolls it. The line stops, eleven days ago. "I forgot to fill it in," she says. "I've never forgotten to fill in anything. So I don't need the graph to know what it is." She looks worried. "If you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`
+        unknown: `She unrolls it. The line stops, ten days ago. "I forgot to fill it in," she says. "I've never forgotten to fill in anything. So I don't need the graph to know what it is." She looks worried. "If you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`
       }[did] || ``;
       return t + `
 
@@ -569,7 +569,7 @@ You've both had your supper. Nothing's on fire. She has looked at the board, and
       { text: "\"This. This is it.\"", next: "lives_back", flag: { close_end: "nothing" }, trust: { vess: 7 },
         reply: [{ who: "vess", text: `"This is all it is?" says Vess. She looks round at it: the cups, and the bench, and your boots. "I did this for six years," she says. "I thought I was doing it wrong." She leans on you, a bit at a time, like somebody trying a chair.` }] },
       { text: "Tell her something that isn't worth reporting.", next: "lives_back", flag: { close_end: "small" }, affinity: { vess: 7 },
-        reply: [{ who: "vess", text: `You tell her that there's a hole in your left sock. She gives it some thought. "Received," says Vess. Then she sits up. "The soup was better on Tuesday," she says. She's delighted. She has got eleven more of them, and she does them all.` }] }
+        reply: [{ who: "vess", text: `You tell her that there's a hole in your left sock. She gives it some thought. "Received," says Vess. Then she sits up. "The soup was better on Tuesday," she says. She's delighted. She has got a dozen more of them, and she does them all.` }] }
     ]
   }
 
