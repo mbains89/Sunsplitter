@@ -171,7 +171,7 @@ Life support has stopped on the lower habitation ring.${{
       medical: ` The secondary loop was the first thing to go. The coolant for it is in Lena's sterile field.`,
       split: ` The secondary loop was the first thing to go. It had half a tank.`
     }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)} The bulkhead has warped and the door won't move. ${count} ${trapped.length === 1 ? "is" : "are"} behind it${trapped.length ? `: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped[0]}` : ``}.${ringBothInside() ? ` It was Amara's shift. Sela had only gone down to keep her company.` : ``}`;
-    if (isAlive("lena") && isAlive("sela")) t += `\n\nThere's a knock on the other side of the door. It's three taps, very even, and a gap, and three more.\n\n"That's Sela," says Lena. ${state.promises.amara === "made" || !isAlive("amara") ? `She has put her hand flat on the metal.` : `"Amara would be shouting."`}${f.lena_authority === false ? ` She looks at you. "Shall I fetch you a form?"` : ``}`;
+    if (isAlive("lena") && isAlive("sela")) t += `\n\nThere's a knock on the other side of the door, three taps, very even. Then it stops to listen.\n\n"That's Sela," says Lena. ${state.promises.amara === "made" || !isAlive("amara") ? `She has put her hand flat on the metal.` : `"Amara would be shouting."`}${f.lena_authority === false ? ` She looks at you. "Shall I fetch you a form?"` : ``}`;
     if (isAlive("mira") && f.priority === "repairs") t += `\n\nMira has her boots on the wrong feet. "We did those seals first," she says. "So there are minutes that there wouldn't have been. I can try to cut. If it gets away from me, it'll get away more slowly."`;
     else if (isAlive("mira")) t += `\n\nMira has her boots on the wrong feet. "I can let the air out of that section, and the rest of the ship is safe," she says. "Or I can cut. If the cut runs, it takes the next section with it. We're standing in the next section."`;
     if (f.priority === "ration") t += `\n\nYou've had that ring on half rations for two days. They have less in them than they ought to.`;
@@ -181,7 +181,7 @@ Life support has stopped on the lower habitation ring.${{
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara, on the intercom, dry even now: "I'm not calling anything in, love. Both books are open at this page. Write in the one you meant."`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela, on the intercom, each word complete: "Commander. The fear on your side of the bulkhead has found its nearest shape. Your sentence is still with the seeds."`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
-    return `${t}\n\nThe panel has worked out how long they've got, and it has put up a clock. It says 3:50.`;
+    return `${t}\n\nThe panel has put up a clock for them. It says 3:50.`;
   },
 
   past_leak: () => {
@@ -280,24 +280,24 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
     if (hat === "future") return `The vault comes back up, and the number holds. In the ring the pipes tick for a while as they cool, and then they stop ticking. People go and get their other blankets.`;
     if (hat === "split") return `You give half to each. Both of the numbers go down, and both of them stop, a little lower than you could have stood if there'd been only one.`;
     const pri = f.vault_priority || "both";
-    let t = `The power goes in the vault and in the habitation ring at the same moment. Half of it comes back, and it doesn't know where to go.
+    let t = `The power goes in the vault and in the habitation ring at the same moment. Half of it comes back.
 
 ${isAlive("mira") ? `Mira has a hand on each breaker. "I can bring one of them back all the way," she says. "The other one will be hurt, and it won't get better."` : `The board can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nThe vault was already losing. You signed for that, a while ago. Whatever goes now comes off the smaller number.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths.
-    if (isAlive("elias")) t += `\n\nElias is at the glass, reading it out. "First row's gone amber," he says. "That's sixty of them. Second row." He waits. "Third row. ${f.elias_power === "high" ? "You had me keep this ship quiet. This is what it was quiet for. " : ""}I can't stop it from here. I can only tell you how fast."`;
+    if (isAlive("elias")) t += `\n\nElias is at the glass, reading it out. "First row's gone amber," he says. "That's sixty of them. Now the second. ${f.elias_power === "high" ? "You had me keep this ship quiet. This is what it was quiet for. " : ""}I can't stop it from here. I can only tell you how fast."`;
     if (isAlive("jiro")) t += `\n\n"The ship was for them," says Jiro. "We were put in to look after it."`;
     if (isAlive("lena")) t += `\n\nLena's on the intercom, from the berths. "It's two degrees in here," she says. "${{
       vent: "I've two bunks made up that nobody's going to sleep in. I don't want to make up a third",
-      cut: ringBothInside() ? "I've got the two that you cut out of that wall, in one bunk, under everything I own. I can see their breath, and it's slower than mine" : "I can see my breath",
-      self: ringBothInside() ? "I've got the two that you went in and fetched, in one bunk, under everything I own. I can see their breath, and it's slower than mine" : "I can see my breath"
-    }[f.crisis] || "I've got people in one bunk, under everything I own. I can see their breath, and it's slower than mine"}."`;
+      cut: ringBothInside() ? "I've got the two that you cut out of that wall, in one bunk, under everything I own. They're breathing slower than I am" : "I can see my breath",
+      self: ringBothInside() ? "I've got the two that you went in and fetched, in one bunk, under everything I own. They're breathing slower than I am" : "I can see my breath"
+    }[f.crisis] || "I've got people in one bunk, under everything I own. They're breathing slower than I am"}."`;
     if (isAlive("tomas")) t += `\n\n"It'll have to be carried, whichever it is," says Tomas, "and I'll take an end of it."`;
     if (isAlive("amara")) t += `\n\n"${{
-      minimal: "I've the one row in under the blanket with us, love",
-      rebuild: "I've the ugly little garden in under the blanket with us, love"
-    }[f.hydro] || "I've the best of the trays in under the blanket with us, love"}," says Amara's voice.`;
-    if (isAlive("sela")) t += `\n\n"Somebody ought to tell the ones in the glass, as well," says Sela's. "Nobody will have said."`;
+      minimal: "I've the one row in with us, love",
+      rebuild: "I've the ugly little garden in with us, love"
+    }[f.hydro] || "I've the best of the trays in with us, love"}," says Amara's voice.`;
+    if (isAlive("sela")) t += `\n\n"Somebody ought to tell the ones in the glass, as well," says Sela's.`;
     t += pri === "future" ? `\n\nYou've said from the start that this was for the ones in the vault.${isAlive("elias") ? ` Elias has stopped counting, to see whether it was only something you said.` : ``}`
       : pri === "living" ? `\n\nYou've said from the start that the living come first. There's a screen next to your head, and it's still counting the others.`
         : `\n\nYou've kept them both going until now. It was a good trick, and it's over.`;
@@ -1226,7 +1226,7 @@ Elias thinks about it for as long as he thinks about most things. "I can work wi
       t += `${vented === 1 ? `One of the bunks is made. Nobody had the heart to strip it.` : `${numberWord(vented).replace(/^./, c => c.toUpperCase())} of the bunks are made. Nobody had the heart to strip them.`} The air tastes of coins.\n\n`;
       t += ringVentedText();
       if (isAlive("tomas")) t += `Tomas is on the floor of the common area, with his cross in his hands. People step round him, and they say sorry.\n\n`;
-      if (isAlive("mira")) t += `Mira has taken the lower ring off the intercom. She took the whole panel. There's a square hole in the wall, with tape across it.${isAlive("elias") ? `\n\n"It had to be the whole ring," says Elias. Nobody had asked him.` : ``}\n\n`;
+      if (isAlive("mira")) t += `Mira has taken the lower ring off the intercom. She took the whole panel. There's a square hole, with tape across it.${isAlive("elias") ? `\n\n"It had to be the whole ring," says Elias. Nobody had asked him.` : ``}\n\n`;
       else if (isAlive("elias")) t += `"It had to be the whole ring," says Elias. Nobody had asked him.\n\n`;
     } else if (ringReturnText()) t += /^mask_/.test(f.ring) ? `` : ringReturnText();
     else {

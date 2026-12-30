@@ -100,8 +100,8 @@ A picture has come up in the galley, of a man picking up a box. He's doing it wr
       if (isAlive("amara")) t += `\n\nEverybody's in here with you but Amara. She'd only gone into the cold store for a cup of beans. "I'm grand, love," she calls, through the door. "I've my coat on."\n\nHer coat is on the hook next to you.`;
       if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. I'd rather that she didn't have fifty."`
         : `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's held in by two screws. It also runs the pressure doors, so I'd like you to think about that before you say yes."`;
-      if (isAlive("elias")) t += `\n\n"I passed this," says Elias. "I passed it in March." He says it to the wall. The wall says that it has no record of that.`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's two screws. It also runs the pressure doors, so think about that before you say yes."`;
+      if (isAlive("elias")) t += `\n\n"I passed this in March," says Elias, to the wall. The wall says that it has no record of that.`;
       return t;
     },
     get choices() { return [
