@@ -10,7 +10,8 @@
 //   first half    the quiet stretch after the vault order (Amara, Sela), the vault at night (Jiro, Vess), or the corridor. Never next to one of the three late alarms.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
 //   To take them out: empty OWN_ALARMS, and take its four names out of OWN_STORIES.
-// PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, and somebody else alive.
+// PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
+//   and a ship that can pay for at least two of the three answers.
 // STATE WRITES: flags wire, rounded, red_light, good_night (what you ordered), the same with _end (what you did about them afterward), alarm_at (the
 //   corridor hour of the first half); integrity, supplies, cohesion, embryos; trust and affinity for the one person; one memory each.
 // DEATH EXPOSURE: none. Nobody can die in these (as in "Everyone to their posts", Manraj, 2026-12-30).
@@ -26,7 +27,8 @@ function alarmDue(who, id) {
   const key = OWN_ALARMS[who], corridor = id === "act3_spine_next" && bandCorridor(id) && state.flags.call_back !== act3SpineSpent();
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
-  return corridor || (OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id));
+  if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
+  return scenes[key].choices.filter(choiceIsOpen).length > 1; // never to a ship that can't pay for a choice of answers
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];
