@@ -197,12 +197,13 @@ registerScenes({
     },
     text: () => nightAllHas(state.flags.circle_evening) ? nightAllText("circle") : landfallPartners().includes(state.flags.circle_evening)
       ? CIRCLE_HOURS[state.flags.circle_evening] : `The berth is empty. The lamps are down.`,
-    choices: [
+    get choices() { return [
       { text: "Stay the night. All of it.", next: "circle_log",
         reply: `You wake before the lamps do. Nothing woke you. You lie there and let it go on being nothing.` },
       { text: "Stay, and talk until the lamps come up.", next: "circle_log",
-        reply: `You talk about food, mostly, and a dog somebody had. Neither the ship nor the dark comes into it. When the lamps come up there is not a whole voice left in the room.` }
-    ]
+        reply: `You talk about food, mostly, and a dog somebody had. Neither the ship nor the dark comes into it. When the lamps come up there is not a whole voice left in the room.` },
+      ...leadOffer("circle_evening_hour")
+    ]; }
   },
 
   // PRE: circle_evening or circle_evening_hour | WRITES: circle_log | DEATH: none

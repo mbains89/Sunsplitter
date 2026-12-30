@@ -418,7 +418,8 @@ registerScenes({
       const warm = CARD_PRIVATE[who] ? { affinity: { [who]: 4 } } : {};
       return [
         { text: "Deal again.", next: "act3_spine_next", ...warm, reply: [`Nobody wins the second game either. You bring the deck back to the galley at the start of the shift, a little out of order, and Tomas counts it, and says nothing, and washes his hands.`] },
-        { text: "Find your clothes. Most of them.", next: "act3_spine_next", ...warm, reply: [`You make it back down the corridor with one sock. It turns up two days later in the ship's laundry, folded, on top.`] }
+        { text: "Find your clothes. Most of them.", next: "act3_spine_next", ...warm, reply: [`You make it back down the corridor with one sock. It turns up two days later in the ship's laundry, folded, on top.`] },
+        ...leadOffer("cards_private")
       ];
     }
   }

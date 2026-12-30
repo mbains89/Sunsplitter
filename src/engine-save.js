@@ -536,9 +536,10 @@ function validImportedSnapshot(data) {
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "door_talk", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     talk: Object.keys(TALKS).flatMap(key => TALKS[key].says.map((_, i) => `${key}-${i + 1}`)), // SUN-LET-THEM-TALK-01
+    lead_from: Object.keys(LEAD_AFTER), ...Object.fromEntries(Object.keys(LEADS).map(who => [`lead_${who}`, leadValues()])), // SUN-WHO-LEADS-01
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
-    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
+    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_held: ["all", "shared"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
     waited: ["no", ...CLOSE_PARTNERS.flatMap(who => ["lena", "tomas", "elias", "mira"].filter(dead => dead !== who).map(dead => `${who}_${dead}`))], // SUN-UNDER-PRESSURE-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
