@@ -47,7 +47,7 @@ const INTRO_SLIDE_TEXT = [
 ];
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
-const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "An empty corridor in red alarm light, one wall broken through."];
+const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side."];
 
 // SUN-OPENING-SHOTS-01 (L-091): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
 // happened to Rourke: he heard something at door six and went to look. What it was is the mystery of src/first-night.js, so no
