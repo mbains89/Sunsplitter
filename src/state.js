@@ -1198,12 +1198,15 @@ function visibleLivingCrewCountFrom(dead, recovered) {
   // Snapshot roster only. Callers painting a stored save must not read live state.
   const deadList = Array.isArray(dead) ? dead : [];
   const rec = recovered && typeof recovered === "object" ? recovered : {};
+  return visibleLivingCrewFrom(deadList, rec).length;
+}
+function visibleLivingCrewFrom(dead, recovered) {
   return CREW_ORDER.filter(k => {
     if (!crew[k]) return false;
-    const gone = deadList.includes(k);
-    if (k === "tomas" || k === "jiro" || k === "vess") return !!rec[k] && !gone;
+    const gone = dead.includes(k);
+    if (k === "tomas" || k === "jiro" || k === "vess") return !!recovered[k] && !gone;
     return !gone;
-  }).length;
+  });
 }
 
 function visibleLivingCrewCount() {

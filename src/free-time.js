@@ -98,7 +98,7 @@ function paintFreeTime() {
     else if (FREE_DO[c.next] || btn === exit) {
       const label = btn.querySelector(".choice-label"), more = document.createElement("span");
       more.className = "free-more"; more.append(...label.childNodes);
-      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
+      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
       btn.classList.add("free-aboard");
     }
   }

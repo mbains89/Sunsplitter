@@ -45,7 +45,7 @@ function endingCardLines(measure, text, width) {
 
 // The blocks of text from the bottom of the card up, each at the largest size that leaves the picture room.
 function endingCardLayout(ctx, facts) {
-  const mono = '"Share Tech Mono", Consolas, "Courier New", monospace';
+  const mono = '"IBM Plex Sans", Consolas, "Courier New", monospace';
   const prose = '"IBM Plex Sans", system-ui, sans-serif';
   const width = ENDING_CARD_WIDTH - ENDING_CARD_MARGIN * 2;
   for (let shrink = 0; ; shrink += 1) {

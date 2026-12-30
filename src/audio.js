@@ -1810,8 +1810,7 @@ function readSound() {
 
 function syncSoundControls() {
   const sound = readSound();
-  const btn = document.getElementById("btn-sound");
-  if (btn) btn.textContent = `Sound: ${sound}`;
+  paintSetting("btn-sound", `Sound: ${sound}`);
   const chip = document.getElementById("sound-chip");
   if (chip) chip.textContent = SOUND_CHIPS[sound];
 }
