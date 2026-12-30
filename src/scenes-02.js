@@ -34,11 +34,11 @@ registerScenes({
   cut_out: {
     get text() {
       const mira = isAlive("mira");
-      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has warped, so it won't come away clean. It has to be taken out a strip at a time, and every strip screams.`;
+      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has to come out a strip at a time, and every strip screams.`;
       if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
-      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray, and the edges are still orange. Amara has Sela by the back of the collar, and she's pushing.\n\n"Take her," says Amara. "She's half the size of me. She'll go through it like a letter."\n\n"She has breathed more of it than I have," says Sela. "She is not telling you that." Her lips are gray. "I can wait. I am good at it."`;
+      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take her. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
       if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
-      t += `\n\nThere's room for one. In another minute there'll be room for two, if they have another minute.`;
+      t += `\n\n${mira ? `Mira: There's room for one. In another minute there's room for two, if they've got another minute. Who's first?` : `There's room for one. In another minute there'll be room for two, if they have another minute. Who's first?`}`;
       return t;
     },
     get choices() {
@@ -65,9 +65,9 @@ registerScenes({
       // SUN-RING-VOICES-01: she had asked to be told.
       let t = (state.flags.said_wall === "asked"
         ? `You say it to them first. It takes five words. Then you give the order.\n\nThe section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
-        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${names.join(". ")}.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${inWords(names)} are dead.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
-      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there. "It wants writing up," he says, after a while. "I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}"`;
+      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there.\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
       return t;
     },
@@ -95,7 +95,7 @@ registerScenes({
     get text() {
       let t = `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
       if (!ringBothInside()) return `${t}You get them out. The ones who were behind the bulkhead are breathing.`;
-      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.`;
+      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.\n\nWho wears the mask?`;
       return t;
     },
     get choices() {

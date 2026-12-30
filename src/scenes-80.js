@@ -129,7 +129,7 @@ function livesClockLine() {
   if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
   return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
 
-"I haven't opened it," he says. "I'm asking."
+Elias: I haven't opened it. I'm asking.
 
 You have never heard him ask for anything.`;
 }
@@ -292,43 +292,44 @@ registerScenes({
       if (told) return told;
       const f = state.flags;
       if (livesTaken()) {
-        let t = `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining.
+        return `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining. He doesn't get up.
 
-He doesn't get up. That is how you know something is wrong.
+Elias: Hers. She tears the same pocket every week. She keeps an oxygen key in it. She thinks the laundry does it.
 
-"Hers," he says. "She tears the same pocket every week. She keeps an oxygen key in it." He pulls the thread through. "She thinks the laundry does it."\n\n`;
-        if (state.romance.lena) t += `"I'm on the doors at night, Commander. I know who goes through them, and I know when they come out." He bites off the thread. "I'm not reporting it. I'm saying I won't be reporting it."`;
-        else t += `"You sat with her. All that time," he says. "I was on the doors. She laughed. I'd never heard it." He bites off the thread. ${isAlive("mira") ? `"I had to ask Mira what the noise was."` : `"It took me a minute to place the noise."`}`;
-        t += `
+${state.romance.lena ? `Elias: I'm on the doors at night, Commander. I know who goes through them, and I know when they come out. I'm not reporting it. I'm saying I won't be reporting it.`
+        : `Elias: You sat with her. All that time. I was on the doors. She laughed. I'd never heard it. ${isAlive("mira") ? `I had to ask Mira what the noise was.` : `It took me a minute to place the noise.`}`}
 
-"Does she know?" you ask.
+He bites off the thread.
 
-"No." He looks at the coat. "I had a sentence ready. I've had it ready since the lower ring. It's not a good one. I was still working on it."
+You: Does she know?
+
+Elias: No. I had a sentence ready. I've had it ready since the lower ring. It's not a good one. I was still working on it.
 
 He holds the coat out to you. The pocket is perfect.`;
-        return t;
       }
       let t = `On your way back you pass medbay. It is after two in the morning, and there is a lamp on.
 
-Elias Kane is asleep on the second cot. He is on his back with his mouth open and one arm hanging down. His boots are on the floor, side by side. You have never seen him with his boots off.
+Elias Kane is asleep on the second cot, on his back with his mouth open. His boots are on the floor, side by side. You have never seen him with his boots off.
 
-Lena is in the chair next to him, in her coat and not much else. She is doing her charts, with the lamp turned away from him. She doesn't cover up, and she doesn't get up.
+Lena is in the chair next to him, in her coat and not much else. She doesn't cover up, and she doesn't get up.
 
-"Keep your voice down," she says. "That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five."\n\n`;
+Lena: Keep your voice down. That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five.\n\n`;
       t += {
-        self: `"It started when you were in that bed with your lungs," she says. "He had your ship, and nobody to hand it to. He came in every hour to look at your oxygen. Some time after midnight I told him the number would be the same if he sat down."`,
-        vent: `"It started after the lower ring," she says. "There were four people left aboard. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one."`,
-        cut: `"It started after you cut that wall," she says. "He came in at three in the morning to give me the hull figure. The next night he came in at three in the morning and gave me the same figure."`
-      }[f.crisis] || `"It started with him giving me the hull figure at three in the morning," she says. "The next night he gave me the same figure."`;
-      if (isAlive("mira")) t += `\n\nShe turns a page. "He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way."`;
-      if (hasMark("lena", "declined")) t += `\n\n"You were asked first," says Lena. "I want that noted, and then I want it never mentioned."`;
+        self: `Lena: It started when you were in that bed with your lungs. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
+        vent: `Lena: It started after the lower ring. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one.`,
+        cut: `Lena: It started after you cut that wall. He came in at three in the morning to give me the hull figure. The next night he came in and gave me the same figure.`
+      }[f.crisis] || `Lena: It started with him giving me the hull figure at three in the morning. The next night he gave me the same figure.`;
+      if (isAlive("mira")) t += `\n\nLena: He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way.`;
+      if (hasMark("lena", "declined")) t += `\n\nLena: You were asked first. I want that noted, and then I want it never mentioned.`;
       t += `
 
 She looks at the boots.
 
-"It isn't a secret. We hadn't found the form for it. I have months, and he knows the number. He asked me for it in writing. Then he took his boots off."
+Lena: I have months, and he knows the number. He asked me for it in writing. Then he took his boots off.
 
-It occurs to you that for the last four hours nobody on this ship has been counting exits.`;
+It occurs to you that for the last four hours nobody on this ship has been counting exits.
+
+Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
       return t;
     },
     get choices() {

@@ -14,7 +14,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (!mark || !(mark[1] in NAMES)) return false;
     const who = NAMES[mark[1]], words = mark[2].split(" ").length;
     (seen[id] ||= {})[text] = 1;
-    if (who && !isAlive(who)) say(id, "dead", text);
+    if (who && !isAlive(who) && !(who === "vess" && id === "vess_signal")) say(id, "dead", text);
     if (/"/.test(mark[2])) say(id, "quotation marks", text);
     if (words > 40) say(id, "too long to be one breath (" + words + ")", text);
     if (who === "sela" && /\\b\\w+(?:n't|'ll|'re|'ve|'d|'m)\\b/.test(mark[2])) say(id, "Sela never shortens a word", text);

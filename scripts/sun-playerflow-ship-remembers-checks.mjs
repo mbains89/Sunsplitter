@@ -235,7 +235,7 @@ export function sunPlayerflowShipRemembersChecks() {
   }
   check(reached.size === 8, `E: forced endings reached ${reached.size} of 8: ${[...reached].join(", ")}`);
 
-  // F — paced reveal: the wake line is one more paragraph and Read on reaches it before the choices.
+  // F — paced reveal: the wake line is a paragraph of its own and Read on reaches it before the choices.
   const paced = JSON.parse(run(runtime, `
     const storyEl = document.getElementById("story");
     let cacheHtml = null; let nodes = [];
@@ -262,17 +262,17 @@ export function sunPlayerflowShipRemembersChecks() {
       let taps = 0;
       while (sceneReveal && taps < 20) { advanceSceneReveal("pointer"); taps++; }
       const last = nodes[nodes.length - 1];
-      return { blocks, pendingAtStart, taps, lastText: last ? last.textContent : "", lastHidden: last ? last.classList.contains("reveal-hidden") : null,
+      return { blocks, pendingAtStart, taps, texts: nodes.map(node => node.textContent), lastText: last ? last.textContent : "", lastHidden: last ? last.classList.contains("reveal-hidden") : null,
         pendingAtEnd: document.getElementById("choices").classList.contains("reveal-pending") };
     };
     const without = measure(null);
     const withLine = measure(${JSON.stringify(FULL)});
     return JSON.stringify({ without, withLine });`));
   check(paced.without.blocks >= 2 && paced.without.pendingAtStart, `F: the wake was not paced without memory ${JSON.stringify(paced.without)}`);
-  check(paced.withLine.blocks === paced.without.blocks + 1, `F: the wake line is not one more paragraph ${JSON.stringify(paced)}`);
-  check(paced.withLine.taps === paced.without.taps + 1, `F: Read on taps did not grow by one ${JSON.stringify(paced)}`);
-  check(paced.withLine.lastText === tables.wake.yellow_circle && paced.withLine.lastHidden === false && !paced.withLine.pendingAtEnd,
-    `F: the wake line was not revealed last, before the choices ${JSON.stringify(paced.withLine)}`);
+  // Since SUN-KEY-SCENES-01 the question stays last, so the line stands just before it. The two runs are told differently, so their lengths aren't compared.
+  check(paced.withLine.pendingAtStart && paced.withLine.taps === paced.withLine.blocks - 1, `F: Read on doesn't reach the end ${JSON.stringify(paced)}`);
+  check(paced.withLine.texts.at(-2) === tables.wake.yellow_circle && !paced.without.texts.includes(tables.wake.yellow_circle), `F: the wake line isn't just before the question ${JSON.stringify(paced)}`);
+  check(/\?$/.test(paced.withLine.lastText) && paced.withLine.lastHidden === false && !paced.withLine.pendingAtEnd, `F: the question was not revealed last, before the choices ${JSON.stringify(paced.withLine)}`);
 
   return { errors, lines: allLines.length };
 }

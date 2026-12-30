@@ -14,19 +14,17 @@ function cabinetText() {
     tried: `Rourke is in a bag on the table behind her, and the empty stabilizer cases are next to him, in the order she opened them.`,
     ignored: `There's a bag on the table behind her, with a tag on it. Rourke died while you were asking for a report.`
   }[state.flags.rourke] || `Rourke is in a bag on the table behind her.`;
-  return `Dr. Lena Voss has the drug cabinet open, and she's standing to one side, so that you can see in.
+  return `Lena has the drug cabinet open, and she's standing to one side, so that you can see in. ${rourke}
 
-${rourke}
+Lena: Two boxes on the top shelf. That's two bad infections. Please don't have three. One surgical kit under that. No anesthetics.
 
-There are two boxes on the top shelf. "Antibiotics," she says. "That's two bad infections. Please don't have three." There's one surgical kit under that. The bottom shelf has a label on it that says ANESTHETICS, and it's empty. "If another seal goes, the CO₂ climbs faster than I can treat it. You'd get stupid, and then quite cheerful."
+Lena: If another seal goes, the CO₂ climbs faster than I can treat it. You'd get stupid, and then quite cheerful.
 
-She shuts the cabinet. It takes two keys to lock it, one above the other. She pulls the bottom one out and holds it out to you, flat on her hand.
+She shuts the cabinet. It takes two keys to lock it. She pulls the bottom one out and holds it out to you, flat on her hand.
 
-"That was for the other doctor," says Lena. "We were supposed to have one. It's so that nobody has to decide by themselves who gets the last box."
+Lena: That was for the other doctor. It's so that nobody has to decide by themselves who gets the last box.
 
-You don't take it yet.
-
-"I'm quicker by myself," she says. "I'd like you to know that first."`;
+Lena: I'm quicker by myself. I'd like you to know that first. Do you want it?`;
 }
 function cabinetChoices(choices) {
   return saidOtherwise(choices, [
@@ -39,19 +37,21 @@ function cabinetChoices(choices) {
 
 function rosterText() {
   const verdict = {
-    stayed: `"You gave him twelve minutes," says Elias. "I'm not saying it was wrong. There'll be another one, on a shift that needs those twelve minutes."`,
-    stopped: `"You stopped her," says Elias. "Most people would have let it run and called that kindness. The next one might be somebody you know."`,
-    tried: `"Forty-three minutes," says Elias, "and the last of what she had. There'll be a next one, and the shelf's empty."`
-  }[state.flags.rourke] || `"He was always going to die," says Elias. "That's fourteen hours that somebody else has to do."`;
-  return `Elias Kane has taped a sheet of paper to the wall outside medical. He has ruled it into columns with the edge of his badge.
+    stayed: `Elias: You gave him twelve minutes. I'm not saying it was wrong. There'll be another one, on a shift that needs those twelve minutes.`,
+    stopped: `Elias: You stopped her. Most people would have let it run and called that kindness. The next one might be somebody you know.`,
+    tried: `Elias: Forty-three minutes, and the last of what she had. There'll be a next one, and the shelf's empty.`
+  }[state.flags.rourke] || `Elias: He was always going to die. That's fourteen hours that somebody else has to do.`;
+  return `Elias Kane has taped a sheet of paper to the wall outside medical. It's a roster. There are five names across the top, and nobody has less than fourteen hours.
 
-It's a roster. There are five names across the top, and his own comes first. Nobody has less than fourteen hours. There was a sixth name, and he has rubbed it out. You can still read it. It says ROURKE.
+There was a sixth name, and he has rubbed it out. You can still read it. It says ROURKE.
 
 ${verdict}
 
-There's blood on his cuff. He has tried to get it out with cold water.
+Elias: This week they'll turn up, because they're frightened. Next week they'll be hungry, and somebody will stay in bed.
 
-"This week they'll turn up, because they're frightened," he says. "Next week they'll be hungry, and somebody will stay in bed." He puts the point of his pencil on the last line. ANYONE WHO DOESN'T TURN UP, it says, and then there's a space. "I've left that one for you. I know what I'd put."`;
+He puts the point of his pencil on the last line. ANYONE WHO DOESN'T TURN UP, it says, and then there's a space.
+
+Elias: I've left that one for you. I know what I'd put. What would you?`;
 }
 function rosterChoices(choices) {
   return saidOtherwise(choices, [
@@ -66,22 +66,20 @@ function fuseText() {
   const f = state.flags, met = ["stayed", "stopped", "tried"].includes(f.rourke);
   let t = `${met ? "Mira" : "Mira Solis, the drive engineer,"} is on the deck outside the sealed cargo section, with a fuse box open in front of her. She gives you a fuse. It's still warm.
 
-"Don't put that down anywhere," she says. "It's the only good one."
+Mira: Don't put that down anywhere. It's the only good one.
 
-${{ stayed: `"You stayed to the end, with Rourke," she says. "So you can see this."`, stopped: `"You stopped it, with Rourke," she says. "See this before you stop anything else."`, tried: `"You spent the last of it on Rourke. I would have too," she says. "Now see what else there's only one of."` }[f.rourke] || `"You need to see this before you give any more orders," she says.`}
+${{ stayed: `Mira: You stayed to the end, with Rourke. So you can see this.`, stopped: `Mira: You stopped it, with Rourke. See this before you stop anything else.`, tried: `Mira: You spent the last of it on Rourke. I would have too. Now see what else there's only one of.` }[f.rourke] || `Mira: You need to see this before you give any more orders.`}
 
-She pushes the hatch open with her foot. There are glass cylinders along both walls, a long way back, and drums of soil and seed.
+She pushes the hatch open with her foot. There are glass cylinders along both walls, a long way back.
 
-"Embryos," says Mira. "I looked for us on the loading plan. We're under 'sundries.'"
-
-The panel says EMBRYOS VIABLE — 100%. The list of the crew is blank.`;
-  if (isAlive("elias")) t += `\n\n${f.elias_power === "high" ? `Elias is in the doorway, with the locker keys on his belt. "So that's what I'm guarding," he says.` : f.elias_power === "limited" ? `Elias stops outside. "Your corridors, Commander. Your cargo," he says.` : `Elias is in the doorway. "That's the real cargo," he says.`} "It eats first. That's how she was built."`;
-  if (isAlive("lena")) t += `\n\n"We're also still alive," says Lena, from behind you. ${f.lena_authority === true ? `"You gave me the living, and it's eleven degrees in the berths."` : f.lena_authority === false ? `"I assume that needs your approval too. It's eleven degrees in the berths."` : `"It's eleven degrees in the berths."`}`;
+Mira: Embryos. I looked for us on the loading plan. We're under sundries.`;
+  if (isAlive("elias")) t += `\n\nElias: ${f.elias_power === "high" ? `So that's what I'm guarding.` : f.elias_power === "limited" ? `Your corridors, Commander. Your cargo.` : `That's the real cargo.`} It eats first. That's how she was built.`;
+  if (isAlive("lena")) t += `\n\nLena: We're also still alive. ${f.lena_authority === true ? `You gave me the living, and it's eleven degrees in the berths.` : f.lena_authority === false ? `I assume that needs your approval too. It's eleven degrees in the berths.` : `It's eleven degrees in the berths.`}`;
   return `${t}
 
-There are two empty sockets in Mira's fuse box. One says VAULT. The other says BERTHS. "It won't carry both of them again," she says. "The other goes on the old line, at part power. I haven't put it back, because putting it back is choosing."
+There are two empty sockets in Mira's fuse box. One says VAULT. The other says BERTHS.
 
-They're all looking at your hand.`;
+Mira: It won't carry both of them again. The other goes on the old line, at part power. Which one gets the good fuse?`;
 }
 function fuseChoices(choices) {
   if (!isAlive("mira")) return choices;
@@ -196,37 +194,29 @@ There's blood on his cuff. He has tried to get it out with cold water.
       // SUN-RUN-TERMS-01: the report is the run's own, and the promise is made here.
       const terms = runTerms();
       const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
-      let t = `You get them all together in the corridor outside medical.\n\n`;
-      t += `There ${n === 1 ? "is one" : `are ${numberWord(n)}`}, and you.`;
-      if (!isAlive("rourke")) t += ` Rourke is behind the door. You counted him before you could stop yourself.`;
-      t += `\n\n`;
+      const lena = isAlive("lena"), elias = isAlive("elias");
+      let t = `You get them all together in the corridor outside medical. There ${n === 1 ? "is one" : `are ${numberWord(n)}`}, and you.${isAlive("rourke") ? `` : ` Rourke is behind the door. You counted him before you could stop yourself.`}`;
       const roll = [];
-      if (isAlive("lena")) roll.push(`Lena Voss, medical.`);
-      if (isAlive("elias")) roll.push(`Elias Kane, security.`);
+      if (lena) roll.push(`Lena Voss, medical.`);
+      if (elias) roll.push(`Elias Kane, security.`);
       if (isAlive("mira")) roll.push(`Mira Solis, the drive.`);
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
       if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
-      if (roll.length) t += `You go through them, the way you'd go round a house last thing at night. ${roll.join(" ")}\n\n`;
-      if (isAlive("mira")) {
-        t += `Mira does the report, quite fast. "The main drive's off," she says. "Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations. The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. And we aren't going anywhere. There isn't anywhere that we've said."\n\n`;
-      } else {
-        t += `Nobody reads out the report. It's on the systems board. The drive's off, and life support is at ${weak ? "forty-six" : "sixty-two"} percent.\n\n`;
-      }
+      if (roll.length) t += `\n\n${roll.join(" ")}`;
+      if (isAlive("mira")) t += `\n\nMira: The main drive's off. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations.
+
+Mira: The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. And we aren't going anywhere. There isn't anywhere that we've said.`;
+      else t += `\n\nNobody reads out the report. It's on the systems board. The drive's off, and life support is at ${weak ? "forty-six" : "sixty-two"} percent.`;
       // SUN-OPENING-01: the two people you have just given orders to are already working to them. Text only.
-      if (isAlive("elias")) {
-        t += `"And nobody's coming for us," says Elias.`;
-        if (state.flags.elias_power === "high") t += ` ${opensOtherwise() ? `The last line of his roster has been filled in.` : `He has a duty roster under one arm, with everybody's hours on it.`}`;
-        else if (state.flags.elias_power === "limited") t += opensOtherwise() ? ` He's looking at the roster in your hand.` : ` He hasn't brought a roster. He's waiting for you to ask for one.`;
-        t += `\n\n`;
-      }
-      if (isAlive("lena") && state.flags.lena_authority === true) t += opensOtherwise() ? `The treatment list is already on the medical door. There are two keys on a string round Lena's neck.\n\n` : `The treatment list is already up on the medical door. Lena has signed it by herself.\n\n`; // SUN-THIRD-READING-01
-      if (isAlive("lena") && state.flags.lena_authority === false) t += opensOtherwise() ? `The treatment list is on the medical door. The bottom key is in your pocket, and Lena has seen you check.\n\n` : `Lena's holding the treatment list. There's a line on it for you, and it's empty.\n\n`;
-      if (isAlive("lena")) t += `Nobody else is going to ask, so Lena does.\n\n"What are your orders, Commander?"`;
-      else t += `"What are your orders?" somebody says.`;
+      if (elias) t += `\n\nElias: And nobody's coming for us.${state.flags.elias_power === "high" ? opensOtherwise() ? ` The last line of my roster's filled in.` : ` I've done a duty roster. Everybody's hours are on it.`
+        : state.flags.elias_power === "limited" ? opensOtherwise() ? ` You've got the roster, Commander. I only say so.` : ` I haven't done a roster. I'm waiting to be asked for one.` : ``}`;
+      const list = lena && state.flags.lena_authority === true ? opensOtherwise() ? `The treatment list's on the door, and I've got both the keys. ` : `The treatment list's up on the door. I've signed it by myself. `
+        : lena && state.flags.lena_authority === false ? opensOtherwise() ? `The treatment list's on the door. I saw you check your pocket for that key. ` : `I've got the treatment list here. There's a line on it for you, and it's empty. ` : ``; // SUN-THIRD-READING-01
       if (terms && terms.promise) {
-        t += `\n\nYou have the first one ready. "Nobody else dies."`;
-        if (isAlive("elias")) t += `\n\n"That isn't an order, Commander," Elias says. "It's a wish."\n\n"Then get it done," you say. It gets half a laugh out of somebody at the back, and people stand up a little straighter.`;
-      }
+        t += `\n\n${lena ? `Lena: ${list}Nobody else is going to ask, so I will. What are your orders?` : `Somebody asks you for your orders.`}\n\nYou have the first one ready.\n\nYou: Nobody else dies.`;
+        if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
+        t += `\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: And the second one?` : `And the second one?`}`;
+      } else t += `\n\n${lena ? `Lena: ${list}Nobody else is going to ask, so I will. What are your orders, Commander?` : `They're all looking at you. What are your orders?`}`;
       return t;
     },
     choices: [

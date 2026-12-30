@@ -20,19 +20,21 @@ registerScenes({
       const told = toldOtherwise("vess_boarding"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
       if (told) return told;
       // SUN-VESS-ARRIVAL-01: after a scene at the hatch the fragment is already on the collar.
-      let t = `${state.flags.collar_end ? `The pressure evens out, and the whole cylinder complains about it.` : `The fragment comes on to the aft collar with no thrusters of its own that work. The pressure evens out, and the whole cylinder complains about it.`} The hatch opens, and it's Vess, Dawnbreak's comms officer. She's twenty-two, tall and wiry, in a suit that the same hands have been patching for six years. Long white-silver hair, tied back, though there's been nobody to see it. ${{
+      let t = `${state.flags.collar_end ? `The pressure evens out, and the whole cylinder complains about it.` : `The fragment comes on to the aft collar with no thrusters of its own that work. The pressure evens out, and the whole cylinder complains about it.`} The hatch opens.
+
+It's Vess, Dawnbreak's comms officer. She's twenty-two, tall and wiry, in a suit that the same hands have been patching for six years. Long white-silver hair, tied back, though there's been nobody to see it.
+
+${{
         living: `Warm air goes past you into the lock, and she stops in it for a second with her eyes shut. Then she looks at you too long, then not at all.`,
         future: `The corridor behind you is dark, because the vault has the power. She checks it before she checks you. Then she looks at you too long, then not at all.`
       }[state.flags.vault_sacrifice] || `She looks at you too long, then not at all.`}
 
-"Commander. Your hull ID has been in my night log for eleven months. I said the names of the Dawnbreak dead every night so somebody did. Yours I already knew."
+Vess: Commander. Your hull ID has been in my night log for eleven months. I said the names of the Dawnbreak dead every night so somebody did. Yours I already knew.
 
 Her voice is flat until the last word, and then it cracks. She has it back at once.`;
-      t += `\n\nHer name is on the board before the first watch turns.`;
-      if (isAlive("lena")) {
-        t += `\n\nLena is already moving toward the hatch with a med kit. "Six years of one ship's air," she says. "Her blood will be bad and her bones will be worse, and I can treat both. I see her before anybody else does."`;
-      }
+      if (isAlive("lena")) t += `\n\nLena: Six years of one ship's air. Her blood will be bad and her bones will be worse, and I can treat both. I see her before anybody else does.`;
       if (isAlive("amara")) t += `\n\n${isAlive("lena") ? "Amara gets there first" : "Amara is waiting inside the collar"}, with a cup of something hot. She holds it out and doesn't say what it is. Vess takes it in both hands and looks down into the steam.`;
+      t += `\n\nVess: I'm aboard. I've never got further than that part. What comes after it?`;
       return t;
     },
     // SUN-FIRST-WORDS-01: the player's first words to her. Affinity only; no flag.

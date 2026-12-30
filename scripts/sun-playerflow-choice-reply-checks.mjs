@@ -36,7 +36,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     showScene("__reply_to"); return story(); })();
   delete scenes.__reply_from; delete scenes.__reply_to; delete scenes.__reply_redirect;
   return r;
-})())`));
+})())`, 60_000)); // about 3 s alone, and longer when other checks run beside it
 
 const first = html => (html.match(/<div class="scene-text">(<p[^>]*>.*?<\/p>)/) || [])[1] || "";
 assert.equal(first(out.narration), '<p class="choice-reply">The board takes it without comment.</p>', "narration reply must open the next screen");
@@ -69,7 +69,7 @@ const v = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     delete scenes.__reply_validate;
   }
   return res;
-})())`));
+})())`, 60_000));
 assert.ok(v.ok !== null, "window.validateSunsplitter must be exposed to the harness");
 {
   assert.deepEqual(v.ok, [], "valid reply shapes must pass the validator: " + JSON.stringify(v.ok));
