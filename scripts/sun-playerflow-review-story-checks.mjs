@@ -51,8 +51,8 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   start(); kill("elias", "test"); say(!eligAmara(), "E: a death that nobody ordered");
   // F.
   const cost = (id, words) => choices(id).find(c => c.text.includes(words)).effects || {};
-  start(); say(cost("act3_reckoning_heading", "minimum burn").cohesion === -2, "F: free");
-  start({}, [], { cohesion: 2 }); say(!Object.keys(cost("act3_reckoning_heading", "minimum burn")).length, "F: shut");
+  start(); say(cost("act3_reckoning_heading", "Go slowly").cohesion === -2, "F: free");
+  start({}, [], { cohesion: 2 }); say(!Object.keys(cost("act3_reckoning_heading", "Go slowly")).length, "F: shut");
   // G.
   const out = (ring, farewell) => { start({ crisis: "vent", ring, ...(farewell ? { farewell } : {}) }); for (const who of ["amara", "sela"]) kill(who, "vented with the lower ring"); return turnStillOutbound().sort().join(); };
   say(out("named") === "Amara,Sela" && out("carried") === "" && out("carried", "lamps") === "Amara,Rourke,Sela", "G: " + [out("named"), out("carried"), out("carried", "lamps")]);

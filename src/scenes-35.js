@@ -41,7 +41,7 @@ registerScenes({
       const patient = isAlive("mira") && isAlive("lena");
       return [
         {
-          text: patient ? "Give it to the pump. You'll hold Mira's arm still." : "Give it to the pump.",
+          text: patient ? "Give it to the pump. Lena has to hurry with Mira's arm." : "Give it to the pump.",
           next: "seal_or_food",
           effects: { integrity: 8, supplies: -2, cohesion: -3 },
           flag: { coolant: "loop" },
@@ -52,7 +52,7 @@ registerScenes({
           alive: "mira"
         },
         {
-          text: patient ? "Give it to Lena. Mira gets the hour." : "Give it to Lena. Keep the table cold.",
+          text: patient ? "Give it to Lena, for Mira's arm. The pump goes without." : "Give it to Lena. Keep the table cold.",
           next: "seal_or_food",
           effects: { cohesion: 4, integrity: -4, supplies: -2 },
           flag: { coolant: "medical" },
@@ -63,7 +63,7 @@ registerScenes({
           alive: "lena"
         },
         {
-          text: patient ? "Half each. Lena will have to be quick." : "Half each.",
+          text: patient ? "Give them half each." : "Half each.",
           next: "seal_or_food",
           effects: { integrity: 2, cohesion: 1, supplies: -3 },
           flag: { coolant: "split" },
@@ -105,7 +105,7 @@ registerScenes({
     get choices() {
       return [
         {
-          text: isAlive("elias") ? "Make the patch. Elias sleeps in a bed." : "Make the patch. The seal gets mended properly.",
+          text: isAlive("elias") ? "Make the patch." : "Make the patch. The seal gets mended properly.",
           next: "time_pass",
           effects: { integrity: 7, supplies: -6, cohesion: -2 },
           flag: { feedstock: "seal", ship_memory: "proper_seal" },
@@ -115,7 +115,7 @@ registerScenes({
           reply: [{ who: "elias", text: `Elias puts his hand on the new patch, and he keeps it there for a while. Then he folds up his blanket.` }, { who: "amara", text: `Amara goes on having eaten earlier.` }]
         },
         {
-          text: "Make the paste. Amara eats with everybody else.",
+          text: "Make the food.",
           next: "time_pass",
           effects: { supplies: 9, integrity: -5, cohesion: 3 },
           flag: { feedstock: "food", ship_memory: "open_wound" },
@@ -125,7 +125,7 @@ registerScenes({
           reply: [{ who: "amara", text: `Amara eats a whole bowl, sitting down, with everybody pretending not to watch her.${isAlive("elias") ? ` Elias finishes his, and takes his blanket back to Deck 4.` : ``}` }]
         },
         {
-          text: "Make half of each. A thin patch, and thin paste.",
+          text: "Make half of each. It'll be a thin patch.",
           next: "time_pass",
           effects: { integrity: 2, supplies: 2, cohesion: -1 },
           flag: { feedstock: "thin", ship_memory: "jury_rig" },

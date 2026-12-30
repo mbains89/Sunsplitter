@@ -61,14 +61,14 @@ If you don't do either, Lena can finish the watch. She won't be starting another
     if (lenaSaysNo()) return lenaSaysNoChoices(); // SUN-TWO-REFUSALS-01
     const opts = [
       {
-        text: "Open the sterile packs, and build it. Lena stays on her feet.", flag: { said_lena: "sterile" },
+        text: "Use the sterile packs. Lena lives.", flag: { said_lena: "sterile" },
         next: "act3_lethal_lena_sterile",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
         alive: "lena"
       },
       {
-        text: "Take the power from the vault. Lena lives, and the vault pays.", flag: { said_lena: "power" },
+        text: "Use the vault's power. Lena lives, and some embryos don't.", flag: { said_lena: "power" },
         next: "act3_lethal_lena_power",
         effects: { embryos: -10 },
         requires: { embryos: { min: 10 } },
@@ -80,7 +80,7 @@ If you don't do either, Lena can finish the watch. She won't be starting another
     opts.push({
       text: state.flags.vault_sacrifice === "future"
         ? "Leave the power where it is. Let Lena finish her watch."
-        : "Keep the packs and power committed elsewhere. Let Lena finish the watch on the time left.",
+        : "Do neither. Lena dies at the end of her watch.",
       next: "act3_lethal_lena_end",
       alive: "lena"
     });
