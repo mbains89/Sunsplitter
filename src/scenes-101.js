@@ -50,9 +50,9 @@ const CRISIS_WAYS = {
   tug: {
     due: () => ["berthed", "stripped", "answered"].includes(state.flags.tug),
     breath: { line: () => `Somebody has written two numbers on the board, and it isn't anybody's shift total. "4 hours. 7 days." It's what the two on the tug were given, and what they made of it.`,
-      choice: { text: "Do what the two on the tug did. Live off the suit tanks, and bleed them by hand.", next: "breath_bled", effects: { supplies: -5, cohesion: 1 }, lean: { living: 1 } } },
+      choice: { text: "Do what the tug did: live off the suit tanks.", next: "breath_bled", effects: { supplies: -5, cohesion: 1 }, lean: { living: 1 } } },
     custody: { line: () => `Somebody has written on the deck by the hatch, in chalk. "A little, by hand, every hour, in shifts." It's how the two on the tug got a week out of four hours. It ought to work on heat.`,
-      choice: { text: "Do what the two on the tug did. Give every room a little of the heat, by hand, in shifts.", next: "custody_shares", effects: { supplies: -3, integrity: -2, cohesion: 1 }, lean: { living: 1 } } }
+      choice: { text: "Do what the tug did: a little heat for every room, by hand.", next: "custody_shares", effects: { supplies: -3, integrity: -2, cohesion: 1 }, lean: { living: 1 } } }
   }
 };
 

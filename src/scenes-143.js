@@ -15,7 +15,7 @@
 
 // Where each hour goes when it's over.
 const LEAD_AFTER = {
-  cards_private: "act3_spine_next", suite_night: "course_back", baths_hour: "act3_spine_next",
+  cards_private: "act3_spine_next", suite_night: "course_back", baths_hour: "lives_back", baths_slow: "lives_back",
   circle_evening_hour: "circle_log", landfall_night_hour: "landfall_threshold", turn_watch_hour: "turn_who"
 };
 

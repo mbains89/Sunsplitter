@@ -25,7 +25,7 @@ function act3SpineHours() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     !eveningCounted() && (state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted")),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end, ...CLOSE_PARTNERS.map(who => f[`bath_${who}`])].filter(Boolean).length;
 }
 
 // SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.
@@ -73,7 +73,7 @@ const SPINE_KINDS = {
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
-  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
+  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening", bath_lena: "private", bath_mira: "private", bath_amara: "private", bath_sela: "private", bath_vess: "private"
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that was seven buttons under a short paragraph
@@ -522,7 +522,7 @@ registerScenes({
       { text: "Don't answer. Leave her out there.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [
       { text: "\"Nothing that we'll miss.\" Burn, and dock her properly.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "fine" }, reply: [`"Received," says the voice. "Nothing that you'll miss." There's a long gap. "That isn't what I got. Coming in."`, { who: "mira", text: `Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "\"More than we've got. Come in anyway.\" Dock on dead systems, and accept a rough seal.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" }, reply: [`There's nothing for eleven seconds. "Received," says the voice. "That's what I got as well. I'll bring my own cup."`, { who: "mira", text: `The seal takes on the third try. "Rough," says Mira, with her palm on the weld. "It isn't failing. I can live with rough. I'll check it at oh-four-hundred."` }] },
+      { text: "\"More than we've got. Come in anyway.\" The docking will be rough.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" }, reply: [`There's nothing for eleven seconds. "Received," says the voice. "That's what I got as well. I'll bring my own cup."`, { who: "mira", text: `The seal takes on the third try. "Rough," says Mira, with her palm on the weld. "It isn't failing. I can live with rough. I'll check it at oh-four-hundred."` }] },
       { text: "Don't answer her. Hold course." }
     ]); }
   },
