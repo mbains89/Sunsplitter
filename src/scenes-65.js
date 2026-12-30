@@ -166,24 +166,19 @@ The other isn't a light. It is a line in the attitude log. Something is nudging 
 
 The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}.`;
       }
-      let t = second
-        ? `The small tanks have filled again, the way they do, from the drips and ends of everything else. There is one short burn in them, out and back.`
-        : `There is a little left in the small tanks. It is no use for a rescue, or for a landing. It is good for one short burn, out and back.`;
-      t += `
-
-${second ? `There are two marks inside that reach, in opposite directions.` : `The mark you left for later is still on the board, and it needs more than that. But there are two others, close in, in opposite directions.`}
+      let t = `${second ? `The small tanks have filled again. There is one more short burn in them, out and back.` : `There is a little fuel in the small tanks. It is good for one short trip, out and back.`} Two strange things are close enough to go and look at, and there is only enough for one.
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
       // The second time of asking, nobody says again what they said at the first.
       const blister = state.flags.course === "blister", eased = !courseSeen().length;
-      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "I have the positions. Somebody had a thumb on one of them, so I've drawn it again."`;
-      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "Please don't ask me what they are. Everybody asks me what they are. That's a different trade."`;
+      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "Somebody had a thumb on one of them, so I've drawn it again."`;
+      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "Please don't ask me what they are."`;
       else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
       else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
       if (second && isAlive("mira")) t += eased
-        ? `\n\n"Or the frames again," says Mira. "There's always another frame."`
-        : `\n\n"The frames aft have not gone anywhere," says Mira. "They only sound as if they're about to."`;
-      else if (isAlive("mira")) t += `\n\n"Or neither," says Mira. "There are frames aft that are hurting, and I asked first. I've asked four times. It's in the log."`;
+        ? `\n\n"Or give the fuel to the hull again," says Mira. "There's always another frame."`
+        : `\n\n"Or give the fuel to the hull," says Mira. "The frames aft sound as if they're about to go."`;
+      else if (isAlive("mira")) t += `\n\n"Or give the fuel to the hull," says Mira. "I've asked four times. It's in the log."`;
       return t;
     },
     get choices() {

@@ -161,71 +161,47 @@ function roomsNext() {
 // ─── The three times of asking ───
 // SUN-THIRD-RUN-01: told three ways, one to a round (runRound, src/tellings.js), so that a third run has its own.
 
+// SUN-SHORT-HUBS-01: what it is, and what there is to do it with. The drawing shows which doors were never rooms.
 const ROOMS_TOLD = {
   // First: before the vault fault, with one room's worth of parts.
   first: {
-    2: () => {
-      let t = `There is a drawing of the ship on the wall outside engineering, and somebody has been coloring it in.
+    2: () => `This is a drawing of the ship. You live in about a third of it. The rest was shut on the day that you left, to save the heat.
 
-You live in about a third of it. The rest was shut on the day that you left. An empty room wants as much heating as a full one, and there were two hundred and fourteen berths, and you.
+${isAlive("mira") ? `"I've got the parts to open one room," says Mira. "One. I counted twice, because I knew that you'd ask."` : `There are parts to open one of the rooms again.`}`,
+    1: () => `Behind a panel in the spine there's a row of light switches, for the part of the ship that's shut. It's five rooms. Nobody has been in them since the first day.
 
-`;
-      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "The other two are only doors. The money ran out. There's a wall behind them, and the wall's been painted."
+${isAlive("mira") ? `"A heater, a motor and forty meters of pipe," says Mira. "That's what I've got. It does one of them."` : `A heater, a motor and forty meters of pipe would open one of them, and that's what you've got.`}`,
+    3: () => `There's a key on a hook in engineering, with a tag that says REST OF SHIP. It's for five rooms that were shut so that the others would be warm.
 
-She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "I counted twice, because I knew that you'd ask."`
-        : `Seven of the doors have a cross on them. Five of those are rooms. The other two are only doors. The money ran out, and there's a wall behind them, and the wall has been painted.
-
-The parts are out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. That opens one.`;
-      return t;
-    },
-    1: () => {
-      let t = `Behind a panel in the spine there are seven light switches in a row, each with a label. Five of them do something.
-
-${isAlive("mira") ? `"That's most of the ship," says Mira. "We shut it on the first day, to keep the heat in. These two were never built. There's a label, and there's a wire, and then there's a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
-
-To open one of them you would need a heater, a motor for the door, and a great deal of pipe. You have one of each.`;
-      return t;
-    },
-    3: () => {
-      let t = `There's a key on a hook in engineering, with a tag on it that says REST OF SHIP. Behind it there's a drawing, with seven doors marked.
-
-`;
-      t += isAlive("mira") ? `"It does all of them," says Mira. "Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. We shut them on the first day, to keep the heat in. Nobody has asked me for this since."
-
-What a room wants is a heater, a motor for its door, and forty meters of pipe. She has written down what's in the stores next to that, on the back of her glove. "It comes to one," she says. "I could make it look like more, if I wrote smaller."`
-        : `It does all of them. Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. They were shut on the first day, to keep the heat in, and nobody has asked for the key since.
-
-What a room wants is a heater, a motor for its door, and forty meters of pipe. Somebody has written down what's in the stores next to that. It comes to one.`;
-      return t;
-    }
+${isAlive("mira") ? `"What's in the stores comes to one," says Mira. "I could make it look like more, if I wrote smaller."` : `Somebody has worked out what's in the stores. It comes to one.`}`
   },
   // Second: the next watch.
   second: {
     2: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The parts that you gave to the hull are doing it good. You can't see that from here. What you can see is five shut doors.`}
 
-There's enough for one more. ${isAlive("mira") ? `"These are the parts that I was keeping for something terrible," says Mira. "I've been through my list of terrible things. I'd rather have the room."` : `They're the parts that were being kept for something terrible. It hasn't come yet, and the parts are here.`}`,
+There's enough for one more. ${isAlive("mira") ? `"I was keeping these for something terrible," says Mira. "I'd rather have the room."` : `The parts were being kept for something terrible, and it hasn't come.`}`,
     1: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Nobody has said anything about the five doors. They've only started walking past them more slowly.`}
 
-${isAlive("mira") ? `Mira has taken the heater out of her own cabin. She has it under one arm. "I was too warm," she says. There's ice on her collar. "That makes one more."` : `Somebody has left a heater on the deck outside engineering, with a blanket folded on top of it. There isn't a note. That makes one more.`}`,
+${isAlive("mira") ? `Mira has taken the heater out of her own cabin. "I was too warm," she says. There's ice on her collar. "That makes one more."` : `Somebody has left a heater outside engineering, with a blanket folded on top of it. That makes one more.`}`,
     3: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The five doors are still shut. Somebody has oiled the hinges, all the same.`}
 
-${isAlive("mira") ? `"I've had the heater out of the crate store," says Mira. "It's only crates in there. I put a thermometer in with them, and none of them has complained." She sets it down on the deck, next to a motor and a coil of pipe. "So it's one more."` : `Crates don't mind the cold, so somebody has taken the heater out of the crate store. It's on the deck outside engineering, next to a motor and a coil of pipe. That's another room.`}`
+${isAlive("mira") ? `"I've had the heater out of the crate store," says Mira. "None of the crates has complained. So it's one more."` : `Crates don't mind the cold, so somebody has taken the heater out of the crate store. That's another room.`}`
   },
   // Third: with one rescue behind the ship.
   third: {
     2: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `There are five shut doors in the spine, and by now everybody has a favorite.`}
 
-A rescue leaves things over. There are brackets, and a length of pipe, and a motor that nobody remembers bringing. ${isAlive("mira") ? `Mira has put them out in a row again. "One more," she says. "After this there isn't anything to find. I've looked inside the walls."` : `Somebody has put them out in a row on the deck, with the smallest at the front. It comes to one more room, and after that there isn't anything left to find.`}`,
+The rescue has left some parts over. ${isAlive("mira") ? `"One more," says Mira. "After this there isn't anything to find. I've looked inside the walls."` : `It comes to one more room, and after that there isn't anything left to find.`}`,
     1: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has knocked on all five of the shut doors, on the way past, for luck.`}
 
-${isAlive("mira") ? `"I've got good news, and it's small," says Mira. She turns out her pockets on the bench. It's fittings, mostly, from the last job. She pushes them into a heap, and then she pushes the heap toward you. "One. That's all there'll ever be. I'd like you to know that before you point at anything."` : `The last job has left a heap of fittings on the bench in engineering. Everybody who goes by adds to it, out of their pockets. It comes to one more room. There won't be another heap.`}`,
+${isAlive("mira") ? `"I've got good news, and it's small," says Mira. "One more room. That's all there'll ever be. I'd like you to know that before you point at anything."` : `There's a heap of fittings on the bench, left over from the last job. It's one more room. There won't be another heap.`}`,
     3: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has hung a coat on the handle of one of the shut doors. Nobody has moved it.`}
 
-${isAlive("mira") ? `Mira has taken the old cargo hoist to pieces. "It hasn't lifted anything since we left," she says. "This is a motor. This is most of a heater. It's one more room, and then I've got nothing left to take apart that we aren't using."` : `The old cargo hoist hasn't lifted anything since you left, and now it's in pieces on the deck. There's a motor in it, and most of a heater. That's enough for one more room. After that there's nothing left to take apart that isn't in use.`}`
+${isAlive("mira") ? `Mira has taken the old cargo hoist to pieces. "It's one more room," she says, "and then I've got nothing left to take apart that we aren't using."` : `The old cargo hoist is in pieces on the deck. That's enough for one more room, and then there's nothing left to take apart that isn't in use.`}`
   }
 };
 
-// Who has a finger on the drawing. At most two, so that the screen stays short.
+// Who has a finger on the drawing. One of them, so that the screen stays short.
 function roomsVoices() {
   const open = roomsOffered(), lines = [], stop = roomsStop();
   if (stop === 0) {
@@ -242,7 +218,7 @@ function roomsVoices() {
     if (open.includes("kitchen") && isRecovered("tomas") && isAlive("tomas")) lines.push(byRound([`"I've fed forty off a camping stove," says Tomas. "I'm not asking. I'm only telling you that I've done it."`, `"There were fewer accidents when my crew ate together," says Tomas. "I kept count for two years, and nobody ever asked to see it."`, `"Everybody here eats standing up, with their back to the wall," says Tomas. "I noticed it on the first night. I've caught myself doing it since."`]));
     if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`"I'd use it," says Lena. It's the most that she has said about it.`, `Lena points at the operating room. Then she puts her hand back in her pocket.`, `"You'd only have to need it once," says Lena. She means the operating room.`]));
   }
-  return lines.slice(0, 2);
+  return lines.slice(0, 1);
 }
 
 function roomsPlanText() {
