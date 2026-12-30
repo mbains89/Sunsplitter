@@ -109,11 +109,11 @@ function staticChecks(errors) {
   if (!screen.includes("Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.")) errors.push("Forget confirm text changed");
   if (/\d/.test(screen.replace(/<[^>]*>/g, ""))) errors.push("board markup prints a number");
   // Layout: two tracks that may shrink, labels that may break, nothing wider than the column.
-  if (!/\.memory-endings\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(CSS)) errors.push("ending tiles are not two minmax(0, 1fr) tracks");
+  if (!/\.memory-endings\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(CSS)) errors.push("ending tiles are not four minmax(0, 1fr) tracks");
   if (!/\.memory-ending\s*\{[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/.test(CSS)) errors.push("ending tiles may not shrink or break");
   if (!/\.memory-branches\s*\{[^}]*flex-wrap:\s*wrap/.test(CSS)) errors.push("fork branches do not wrap");
   if (!/\.memory-branch\s*\{[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/.test(CSS)) errors.push("fork branches may overflow the row");
-  if (!/#memory-screen\s*\{[^}]*max-width:\s*560px/.test(CSS)) errors.push("board column has no max-width");
+  if (!/\.paged\s*\{[^}]*max-width:\s*560px/.test(readFileSync(resolve(ROOT, "css/style.css"), "utf8")) || !HTML.includes('id="memory-screen" class="paged hidden"')) errors.push("board column has no max-width");
   if (!HTML.includes('<link rel="stylesheet" href="css/memory-board.css">')) errors.push("memory-board.css not linked");
 }
 
@@ -517,7 +517,7 @@ async function browserChecks(errors) {
       const trail = [await page.evaluate(() => document.activeElement.id)];
       for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) { await page.keyboard.press(key); trail.push(await page.evaluate(() => document.activeElement.id)); }
       if (JSON.stringify(trail) !== JSON.stringify(["memory-forget-cancel", "memory-forget-ok", "memory-forget-cancel", "memory-forget-ok", "memory-forget-cancel"])) errors.push(`${width}×${height}: confirm trap ${trail}`);
-      const inert = await page.evaluate(() => document.querySelector(".memory-actions").inert);
+      const inert = await page.evaluate(() => document.querySelector("#memory-screen .page-bar").inert);
       if (!inert) errors.push(`${width}×${height}: board behind the confirm is not inert`);
       await page.keyboard.press("Escape");
       await page.keyboard.press("Escape");

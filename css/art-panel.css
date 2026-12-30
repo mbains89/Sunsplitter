@@ -10,13 +10,13 @@
   }
 }
 
-/* SUN-036-WHAT-REMAINS-PLATE-01 What Remains frame (mirrors ending) */
+/* SUN-036-WHAT-REMAINS-PLATE-01, SUN-AFTER-THE-RUN-01: the ending's picture whole, small enough that everybody's face is under it. */
 #what-remains-image-wrap {
   display: none;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto 20px;
-  border-radius: 8px;
+  width: calc(min(27dvh, 380px) * 784 / 1168);
+  aspect-ratio: 784 / 1168;
+  margin: 0 auto 16px;
+  border-radius: 14px;
   overflow: hidden;
   background: #0d0d0f;
 }
@@ -25,42 +25,31 @@
 }
 #what-remains-image {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  max-height: 320px;
   object-fit: contain;
-  object-position: center top;
   filter: saturate(0.82) contrast(1.06);
-}
-@media (max-width: 480px) {
-  #what-remains-image {
-    max-height: 240px;
-  }
 }
 
 /* Desktop composition: plate beside words */
 @media (min-width: 1024px) {
-  #ending-screen,
-  #what-remains-screen {
+  #ending-screen {
     display: grid;
     grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
     column-gap: 28px;
     align-items: start;
   }
-  #ending-screen > *,
-  #what-remains-screen > * {
+  #ending-screen > * {
     grid-column: 1 / -1;
   }
-  #ending-image-wrap.visible,
-  #what-remains-image-wrap.visible {
+  #ending-image-wrap.visible {
     grid-column: 1;
     grid-row: 1 / span 8;
     margin: 0;
     position: sticky;
     top: 16px;
   }
-  #ending-image-wrap.visible ~ *,
-  #what-remains-image-wrap.visible ~ * {
+  #ending-image-wrap.visible ~ * {
     grid-column: 2;
     justify-self: start;
   }

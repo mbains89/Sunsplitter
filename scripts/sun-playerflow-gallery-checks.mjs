@@ -450,9 +450,9 @@ function checkWithheldAndRenderable(errors) {
   if (!out.buttonHidden) errors.push("L: the Gallery button shows when the only plate seen is withheld");
   if (!out.hasOnerror || !out.brokenHidden || !out.otherShown) errors.push(`L: a picture that fails to load must hide its own tile only (${JSON.stringify(out)})`);
   for (const src of out.missing.slice(0, 10)) errors.push(`L: resolveSceneImage renders ${src}, which the gallery's renderable set lacks`);
-  // Every ending's art (resolveEnding assigns it as a literal).
+  // Every ending's art (ENDING_ART).
   const engine = readEngineSource(ROOT); // src/engine.js plus its split parts (L-043)
-  const endingArt = [...engine.matchAll(/"[A-Z][A-Za-z ]+": \(\) => \["images\/([a-z0-9_]+)\.jpg", build/g)].map(m => m[1]);
+  const endingArt = [...engine.matchAll(/^  "[A-Z][A-Za-z ]+": "images\/(ending_[a-z0-9_]+)\.jpg",?$/gm)].map(m => m[1]);
   const renderable = JSON.parse(rt.evaluate(`JSON.stringify([...galleryRenderableStems()])`));
   if (endingArt.length < 8) errors.push(`L: found ${endingArt.length} ending art assignments, expected 8`);
   for (const stem of endingArt) if (!renderable.includes(stem)) errors.push(`L: ending art ${stem} is not renderable in the gallery`);
@@ -498,11 +498,11 @@ function checkTileNames(errors) {
 function checkLayoutRules(errors) {
   const base = GALLERY_CSS.slice(0, GALLERY_CSS.indexOf("@media"));
   const wide = GALLERY_CSS.slice(GALLERY_CSS.indexOf("@media (min-width: 600px)"));
-  if (!/\.gallery-grid\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*gap: 16px;/.test(base)) errors.push("J: the phone grid must be 2 shrinkable columns with 16px gutters");
+  if (!/\.gallery-grid\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*gap: 10px;/.test(base)) errors.push("J: the phone grid must be 2 shrinkable columns with 10px gutters");
   if (!/\.gallery-grid\s*\{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/.test(wide)) errors.push("J: the wide grid must be 4 shrinkable columns");
   if (!GALLERY_JS.includes('"(min-width: 600px)"')) errors.push("J: the page size and the grid must switch at the same width");
   if (!/aspect-ratio: 784 \/ 1168;/.test(GALLERY_CSS)) errors.push("J: tiles must keep the plates' 784×1168 frame");
-  if (/object-fit:\s*cover/.test(GALLERY_CSS)) errors.push("J: the gallery must not crop a plate (object-fit: cover)");
+  if (/object-fit:\s*cover/.test(GALLERY_CSS.replace(/\.gallery-person img,[^}]*\}/, ""))) errors.push("J: the gallery must not crop a plate (object-fit: cover)");
   if (/(?:^|[;{\s])(?:min-)?width:\s*(?:[4-9]\d{2}|\d{4,})px/m.test(GALLERY_CSS)) errors.push("J: a fixed width wider than a phone");
   if (!/#gallery-viewer\s*\{[^}]*position: fixed;[^}]*inset: 0;/.test(GALLERY_CSS)) errors.push("J: the viewer must cover the window");
   if (!/<link rel="stylesheet" href="css\/paced-reveal\.css">\s*<link rel="stylesheet" href="css\/gallery\.css">/.test(INDEX)) errors.push("J: css/gallery.css must load after css/paced-reveal.css");

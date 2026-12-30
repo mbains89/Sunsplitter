@@ -1,21 +1,16 @@
-/* SUN-MEMORY-BOARD-01 (L-054) — the post-run memory board. Loaded after css/style.css.
-   One centred column. Ending tiles in two columns at every width (no new art: lit tiles carry
-   the ending title, dim tiles are empty frames). Forks are rows of short labels that wrap.
+/* SUN-MEMORY-BOARD-01 (L-054), SUN-AFTER-THE-RUN-01: the post-run memory board. Loaded after css/style.css.
+   Eight small tiles, whole pictures, so that all of them are seen at once. An ending not reached is a blank one.
    Nothing here may widen #main: every track is minmax(0, 1fr) and every label may break. */
 
 #memory-screen {
   /* Contain the .sr-only branch notes: without a positioned ancestor inside #main they escape its
      scroll area and make the root taller than the window (Muse, #586). */
   position: relative;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 16px 4px 24px;
-  min-width: 0;
+  padding-top: 4px;
 }
 
 #memory-screen .ending-title {
-  text-align: center;
+  margin-bottom: 0;
 }
 
 #memory-screen .ending-subheading {
@@ -25,49 +20,49 @@
 .memory-endings {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
 }
 
 .memory-ending {
   min-width: 0;
-  min-height: 72px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
 
-.memory-ending.is-lit {
-  border-color: var(--border-hot);
-  background: rgba(92, 36, 36, 0.28);
+.memory-ending img,
+.memory-ending.is-dim::before {
+  display: block;
+  width: 100%;
+  aspect-ratio: 784 / 1168;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: var(--panel);
+  object-fit: contain;
 }
 
-.memory-ending.is-dim {
-  border-style: dashed;
-  background: #0d0f12;
-  opacity: 0.55;
+.memory-ending.is-dim::before {
+  content: "";
+}
+
+.memory-ending.is-this-run img {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
 }
 
 .memory-ending-title {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: #e4e4e4;
+  display: block;
+  color: var(--bright);
+  font-size: 0.85rem;
+  line-height: 1.25;
 }
 
 .memory-this-run {
-  align-self: flex-start;
-  padding: 2px 6px;
-  border: 1px solid var(--focus);
-  color: var(--focus);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  color: var(--gold);
+  font-size: 0.8rem;
 }
 
 .memory-forks {
+  margin-bottom: 20px;
   list-style: none;
 }
 
@@ -77,14 +72,9 @@
   border-top: 1px solid var(--border);
 }
 
-.memory-fork:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
 .memory-fork-label {
   margin-bottom: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: var(--dim);
 }
@@ -93,55 +83,43 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
 .memory-branch {
   max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--panel);
   color: var(--dim);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .memory-branch.is-lit {
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  color: #f2f2f2;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  color: var(--bright);
 }
 
-.memory-branch.is-none {
-  border-style: dashed;
-  font-style: italic;
+.memory-branch.is-none,
+.memory-branch.memory-marker {
+  padding-inline: 0;
+  background: none;
 }
 
 .memory-branch.memory-marker {
-  border-style: dashed;
-  min-width: 2.4em;
-  text-align: center;
-}
-
-.memory-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
-  margin: 24px auto 0;
-}
-
-.memory-actions .btn {
-  width: 100%;
+  padding-inline: 6px;
 }
 
 #memory-forget-confirm {
   max-width: 320px;
   margin: 16px auto 0;
   padding: 12px;
-  border: 1px solid rgba(242, 243, 245, 0.28);
-  background: rgba(12, 15, 19, 0.92);
+  border-radius: 14px;
+  background: var(--panel-2);
 }
 
 #memory-forget-confirm.visible {
@@ -164,27 +142,18 @@
   width: 100%;
 }
 
-#btn-memory-board-remains {
-  margin-bottom: 10px;
-}
-
 /* SUN-ENDING-CARD-01: the picture of the ending, on What Remains */
 #ending-card-preview {
   display: block;
   width: 100%;
   max-width: 17rem;
   height: auto;
-  margin: 0 auto 12px;
-  border: 1px solid var(--border);
+  margin: 0 auto 16px;
+  border-radius: 14px;
 }
 
 #ending-card-preview.hidden {
   display: none;
-}
-
-#btn-ending-card,
-#btn-ship-link {
-  margin-bottom: 18px;
 }
 
 /* SUN-NOTEBOOK-01: the notebooks on the table, on What Remains */
@@ -216,7 +185,7 @@
 
 .memory-keepsake.is-lit {
   border-bottom-color: var(--border-hot);
-  color: #f2f2f2;
+  color: var(--bright);
 }
 
 /* SUN-FIRST-NIGHT-01: what runs found out about the first night, one question, and what the ship has to say to the answer. */
@@ -235,7 +204,7 @@
   margin: 18px 0 10px;
   font-size: 1.05rem;
   font-weight: 400;
-  color: #f2f2f2;
+  color: var(--bright);
 }
 
 #memory-night-answers {
@@ -250,9 +219,7 @@
 }
 
 #memory-night-answers .btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  color: #f2f2f2;
+  box-shadow: inset 0 0 0 1px var(--gold);
 }
 
 #memory-night-verdict p {
@@ -266,5 +233,5 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   margin-top: 14px;
-  border: 1px solid var(--border);
+  border-radius: 14px;
 }

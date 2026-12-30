@@ -311,22 +311,24 @@ function privateHoursPictures() {
 }
 
 function renderPrivateHoursList() {
-  const list = document.getElementById("hours-list");
-  if (!list) return;
-  list.innerHTML = "";
+  const box = document.getElementById("hours-list");
+  if (!box) return;
+  box.innerHTML = "";
   const book = privateHoursRead();
   const section = (heading, rows) => {
     if (!rows.length) return;
     const group = memoryBoardElement("section", "hours-group");
     group.appendChild(memoryBoardElement("h2", "ending-subheading", heading));
+    const list = memoryBoardElement("div", "set-group");
+    group.appendChild(list);
     for (const [id, label, open] of rows) {
-      const button = memoryBoardElement("button", "btn hours-entry", label);
+      const button = memoryBoardElement("button", "set-row hours-entry", label);
       button.type = "button";
       button.id = id;
       button.onclick = () => { privateHoursReturnFocus = id; open(); };
-      group.appendChild(button);
+      list.appendChild(button);
     }
-    list.appendChild(group);
+    box.appendChild(group);
   };
   const order = Object.keys(PRIVATE_HOURS);
   for (const who of PRIVATE_HOURS_PEOPLE) {

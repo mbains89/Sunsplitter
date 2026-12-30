@@ -107,17 +107,12 @@ try {
   // After an ending it says how the run went, in the memory board's words.
   await page.evaluate(() => { state.flags.vault_sacrifice = "living"; state.flags.final = "hold"; document.getElementById("ending-title").textContent = "The Living Ship"; showScreen("ending"); showWhatRemains(); });
   // SUN-SAY-HOW-01: the way to say so comes under the first lines and before the crew, and again at the end of the page.
-  const order = await page.evaluate(() => {
-    const top = id => document.getElementById(id).getBoundingClientRect().top, screen = document.getElementById("what-remains-screen").getBoundingClientRect().top;
-    return { inOrder: top("what-remains-heading") < top("what-remains-text") && top("what-remains-text") < top("btn-report-remains") && top("btn-report-remains") < top("what-remains-crew-heading")
-      && top("what-remains-crew") < top("btn-report-remains-end"), down: top("btn-report-remains") - screen };
-  });
-  assert.ok(order.inOrder, "Say how it went is not between the first lines and the crew, and at the end");
-  assert.ok(order.down < page.viewportSize().height * 2, `Say how it went is ${Math.round(order.down)} pixels down What remains`);
-  await page.locator("#btn-report-remains-end").tap();
+  assert.equal(await page.locator("#btn-report-remains").isVisible(), false);
+  await page.locator("#remains-back").tap(); // Skip to the end
+  await page.locator("#btn-report-remains").tap();
   assert.equal(await page.evaluate(() => reportOpen()), true, "the button at the end opens no report");
   await page.locator("#report-close").tap();
-  assert.equal(await page.evaluate(() => document.activeElement.id), "btn-report-remains-end");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "btn-report-remains");
   await page.locator("#btn-report-remains").tap();
   assert.match(await page.locator("#report-facts").textContent(), /Screen: what-remains\nEnding: The Living Ship\n[\s\S]*This run:\n- The vault fault: Habitation kept\n- The last order: The course held\n/);
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, nofollow");

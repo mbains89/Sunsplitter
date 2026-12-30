@@ -11,6 +11,7 @@
 //   from the engine's own tables and resolvers, so a renamed, retired or crafted stem draws nothing.
 //   GALLERY_WITHHELD is never shown even then: plates that show the Commander's face (L-025).
 //   A tile whose picture fails to load is hidden.
+// - SUN-AFTER-THE-RUN-01: a row of faces shows one person's pictures. Only somebody who is in a picture here has a face in it.
 // - Tiles carry no caption. Each is named "Open picture"; the viewer is the "Picture viewer"
 //   dialog and its picture has empty alt. File names and scene ids are never read out.
 // - Adult plates show once seen. "Cover nudity in pictures" (L-040) covers them here as it does in
@@ -33,7 +34,9 @@ const GALLERY_WITHHELD = new Set(["lead_prompt", "romance_amara_1", "romance_mir
 // SUN-NEW-PICTURES-01, SUN-ART-REVIEW-01, SUN-SELA-PICTURES-01: no scene shows these any more, and a player who has already seen one keeps it.
 const GALLERY_KEPT = ["ending_landfall", "offshift_elias", "debris_field", "work_jiro_nav", "quiet_tomas_2", "bond_jiro_close", "offshift_jiro", "offshift_sela"];
 
-let galleryStems = [];
+let gallerySeen = []; // every plate that can be shown
+let galleryStems = []; // and the ones shown now: all of them, or galleryPerson's
+let galleryPerson = "";
 let galleryPageStart = 0;
 let galleryViewerIndex = -1;
 let galleryTiles = [];
@@ -75,7 +78,7 @@ function galleryStripComments(text) {
 
 // Stems of every plate the engine can render as a scene, ending or What Remains picture today:
 // the sceneImages map, each scene's own image (a getter's every branch), the face-gate fallbacks,
-// and the plates resolveSceneImage and resolveEnding name in their code. Read once; the engine's
+// the endings' own, and the plates resolveSceneImage names in its code. Read once; the engine's
 // tables do not change while the page is open.
 function galleryRenderableStems() {
   if (galleryRenderableCache) return galleryRenderableCache;
@@ -107,7 +110,7 @@ function galleryRenderableStems() {
   try { Object.values(ORDER_OUT).forEach(order => addPath(order.image)); } catch (e) { /* none */ }
   addCode(resolveSceneImage);
   addCode(resolveSceneImageUngated);
-  addCode(resolveEnding);
+  Object.values(ENDING_ART).forEach(addPath);
   galleryRenderableCache = stems;
   return stems;
 }
@@ -115,6 +118,39 @@ function galleryRenderableStems() {
 function galleryShowsStem(stem) {
   return typeof stem === "string" && GALLERY_STEM_RE.test(stem) && !stem.startsWith("art_r2_")
     && !GALLERY_WITHHELD.has(stem) && galleryRenderableStems().has(stem);
+}
+
+// Who a picture is of: the table of faces for the shared ones, and its own name for the rest.
+function galleryWho(stem) {
+  return PLATE_FACES[galleryPlateSource(stem)] || Object.keys(crew).filter(who => stem.split("_").includes(who));
+}
+function renderGalleryPeople() {
+  const box = document.getElementById("gallery-people");
+  if (!box || typeof box.append !== "function") return;
+  const people = Object.keys(crew).filter(who => gallerySeen.some(stem => galleryWho(stem).includes(who)));
+  box.replaceChildren(box.firstElementChild, ...people.map(who => { // the first is All
+    const button = document.createElement("button"), face = document.createElement("img"), name = document.createElement("b");
+    button.type = "button";
+    button.className = "gallery-person";
+    button.setAttribute("data-who", who);
+    button.onclick = () => showGalleryPerson(who);
+    setManagedImageSource(face, `images/face/${who}.jpg`);
+    face.alt = "";
+    name.append(crewFirstName(who));
+    button.append(face, name);
+    return button;
+  }));
+  box.classList.toggle("hidden", people.length < 2);
+  for (const button of box.children) button.setAttribute("aria-pressed", String(button.getAttribute("data-who") === galleryPerson));
+}
+function showGalleryPerson(who) {
+  const box = document.getElementById("gallery-people"), at = box.scrollLeft;
+  galleryPerson = who;
+  galleryPageStart = 0;
+  renderGallery();
+  box.scrollLeft = at;
+  const chosen = box.querySelector('[aria-pressed="true"]');
+  if (chosen) galleryFocus(chosen);
 }
 
 // Reads the ship memory, shows or hides the title's Gallery button, and redraws the open page.
@@ -126,10 +162,12 @@ function renderGallery() {
   } catch (e) {
     plates = [];
   }
-  galleryStems = plates.filter((stem, index, list) => galleryShowsStem(stem) && list.indexOf(stem) === index);
+  gallerySeen = plates.filter((stem, index, list) => galleryShowsStem(stem) && list.indexOf(stem) === index);
+  if (!gallerySeen.some(stem => galleryWho(stem).includes(galleryPerson))) galleryPerson = "";
+  galleryStems = gallerySeen.filter(stem => !galleryPerson || galleryWho(stem).includes(galleryPerson));
   const entry = document.getElementById("btn-gallery");
-  if (entry) entry.classList.toggle("hidden", !galleryStems.length);
-  if (galleryScreenOpen()) renderGalleryPage();
+  if (entry) entry.classList.toggle("hidden", !gallerySeen.length);
+  if (galleryScreenOpen()) { renderGalleryPeople(); renderGalleryPage(); }
   return galleryStems.slice();
 }
 
@@ -215,6 +253,7 @@ function galleryTileFor(index) {
 }
 
 function openGallery() {
+  galleryPerson = "";
   galleryPageStart = 0;
   galleryViewerIndex = -1;
   showScreen("gallery");
