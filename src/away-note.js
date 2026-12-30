@@ -48,7 +48,7 @@ const AWAY_NOTES = {
     [null, "You were out for {away}. I came to ask you about a valve, and I've worked it out since. It was a good question, though."]
   ],
   tomas: [
-    [c => c.crisis, "You've been asleep for {away}, Commander, and nobody has said a word against you for it. We're all where you left us, and I'd be very glad if you'd come and tell us what we're to do."],
+    [c => c.crisis, "You've been asleep for {away}, and nobody has said a word against you for it. We're all where you left us, and I'd be very glad if you'd come and tell us what we're to do."],
     [c => c.loss, "You've been asleep for {away}. I sat with you for some of it, because I thought that you oughtn't to wake up by yourself today. There's tea, and it was hot when I wrote this."],
     [c => c.answered, "You've been asleep for {away}. I put a blanket on you and took your boots off, and it's the most useful thing that I've done all week. I do hope that you don't mind about the boots."],
     [null, "You've been asleep for {away}. I've kept your supper under a plate, and once or twice I had to stand in front of it. It's cold by now, but it's all there."]
