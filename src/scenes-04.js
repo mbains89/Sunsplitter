@@ -15,7 +15,7 @@ function signalSpoonsText() {
 Somebody has drawn a line down the middle of the table with a wet finger. People are putting their spoons down on one side or the other.`;
   t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} on the side by the door. ${go[0] === "amara" ? `"If it was us out there, love, I'd want somebody to come," says Amara.` : `"It is asking," says Sela. "I do not know what else it could be doing."`}`
     : `\n\nThere's nothing on the side by the door. You know whose would have been there.`;
-  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."` : `"I've got enough people to keep alive," says Lena.`}`;
+  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."${isAlive("amara") ? ` "You'd set one for your own granny," says Amara, from the other side of the room.` : ``}` : `"I've got enough people to keep alive," says Lena.`}`;
   return `${t}
 
 Mira's is still in her cup. "I'm the one who has to fly it," she says.
@@ -99,7 +99,7 @@ She comes with her head back against the stars and her mouth open, looking furio
 ${{
       together: `He has waited until the corridor is empty, which takes longer now that people sit together.`,
       watch: `He gave you a list when you asked him for one. It turns out that there was a page he didn't mention.`
-    }[state.flags.leadership] || `He does not raise his voice. He never needs to.`}
+    }[state.flags.leadership] || `He doesn't raise his voice. When he's angry it gets shorter.`}
 
 "I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records. I've kept them quiet. A ship with no commander is worse than a ship with you.${{
       vent: ` And when the lower ring had to be vented, you gave the order yourself. You didn't look round for help.`,
@@ -115,9 +115,9 @@ He lets that sit.
     }[state.flags.elias_power] || `I'm not asking for a confession. I'm telling you.`} If this crew comes apart, I'll use them."`;
     },
     get choices() { return before() ? before().leak.choices.map(c => ({ ...c, next: "transmission" })) : [
-      { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you finish, he nods once. "Now it's yours instead of mine," he says. "That's worth something. Less than you think." The records stay where they are.` }] },
-      { text: "Tell him that it's over, and that all you can count now is who's alive.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," Elias repeats. "The living are the ones who will read the records, Commander." He does not argue further. He has the records.` }] },
-      { text: "Ask what he wants in exchange for silence.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing yet," Elias says. "Good order. Quiet corridors. When I want something, I'll ask. You won't misread it." He leaves the price unnamed, which is the price.` }] },
+      { text: "Admit it. Own the cost in front of him.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you've finished, he nods once. "It's yours now," he says. "I've been carrying it about. I didn't like it." He doesn't offer you the records, and he does hold the hatch.` }] },
+      { text: "Tell him that it's over, and that all you can count now is who's alive.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," says Elias. "They're who'll read it." He says it once. He only ever tells you a thing once. He takes the records away with him.` }] },
+      { text: "Ask what he wants in exchange for silence.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing," says Elias. "Quiet corridors. People who shut a door after them." He squares up the pages. "If I want something, I'll ask. You'll know. I'm not subtle."` }] },
       { text: "End the conversation. Give him nothing else tonight.", next: "transmission", reply: [{ who: "elias", text: `Elias steps aside to let you pass. "Tonight," he agrees.` }] }
     ]; },
     onEnter: () => { state.past_known = true; }
