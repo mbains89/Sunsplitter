@@ -52,23 +52,29 @@
 }
 
 :root {
-  --bg: #08090b;
-  --panel: #101216;
-  --panel-2: #161a20;
-  --border: #2a3038;
-  --border-hot: #5c3030;
-  --text: #c4c8ce;
-  --dim: #8a919c;
+  /* SUN-CLEAN-LOOK-01 (Manraj 2026-12-30): one typeface, quiet surfaces, one gold button. */
+  --bg: #0c0f13;
+  --panel: #151a20;
+  --panel-2: #1d232b;
+  --border: #303740;
+  --border-hot: #303740;
+  --text: #d5dae0;
+  --bright: #f0f2f5;
+  --dim: #adb5bf;
+  --gold: #f2b961;
+  --you: #9cc7ea;
+  --bubble: #101318f5;
+  --choice: #28303bf7;
   --accent: #d16a6a;
   --accent-dim: #5c2424;
-  --danger: #dc6262;
-  --ok: #4ca873;
-  --pro: #4caf70;
-  --con: #dc6262;
+  --danger: #f28c82;
+  --ok: #78d3a3;
+  --pro: #78d3a3;
+  --con: #f28c82;
   --cyan: #3a7a8a;
-  --focus: #f2c14e;
+  --focus: #f2b961;
   --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Share Tech Mono", "Consolas", "Courier New", monospace;
+  --font-mono: var(--font-ui);
   --touch: 48px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
@@ -158,102 +164,65 @@ body::before {
 /* ---- Status bar ---- */
 #status {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border-bottom: 1px solid var(--border-hot);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 52px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.stat {
-  background: var(--panel);
-  padding: 10px 4px 9px;
-  text-align: center;
-}
+.stat, #btn-crew { padding: 6px 4px 7px; line-height: 1.25; }
+.stat-label { color: var(--dim); font-size: 0.82rem; line-height: 1.25; }
+.stat-value { display: block; color: var(--bright); font-size: 1rem; font-weight: 600; line-height: 1.25; }
 
-.stat-label {
-  color: var(--dim);
-  font-size: 0.68rem; /* floor — never collapse below readable */
-  margin-bottom: 3px;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-
-.stat-value {
-  font-weight: 500;
-  font-size: 1rem;
-  font-family: var(--font-mono);
-  line-height: 1.2;
-}
-
-.stat-value.low { color: var(--danger); }
-.stat-value.mid { color: #c9a227; }
-.stat-value.high { color: var(--ok); }
-
-/* SUN-PRICE-TAGS-01 — after a choice, a value that changed pulses once.
-   Feedback on the existing bar, not a notification layer. Colour of the
-   number (low/mid/high) is left alone; only a brief neutral wash fades. */
-.stat-value.stat-pulse {
+/* How much of it there is, as a bar under the number. */
+.stat-value[style]::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 3px 8px 0;
   border-radius: 2px;
-  animation: stat-pulse 1.1s ease-out 1;
+  background: linear-gradient(var(--level-color, #5cc48b) 0 0) left / var(--level) 100% no-repeat #2a323c;
+  transition: background-size 0.35s;
 }
+.stat-value.low { --level-color: #e0705f; }
+.stat-value.mid { --level-color: #e2b04a; }
+.stat-value.high { --level-color: #5cc48b; }
 
-@keyframes stat-pulse {
-  from { background-color: rgba(242, 193, 78, 0.3); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.3); }
-  to { background-color: rgba(242, 193, 78, 0); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0); }
-}
+/* SUN-PRICE-TAGS-01 — after a choice, a value that changed takes its color for a moment. */
+.stat-value.stat-pulse { animation: stat-pulse 0.9s ease-out 1; }
+.stat-up { --moved: var(--pro); }
+.stat-down { --moved: var(--con); }
+@keyframes stat-pulse { 0%, 60% { color: var(--moved); } }
 
 /* The existing Crew disclosure now occupies the former Surv cell. */
 #crew-stat { padding: 0; }
 
-#btn-crew {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+#btn-crew, #btn-menu {
   width: 100%;
   height: 100%;
   min-width: var(--touch);
   min-height: var(--touch);
-  padding: 10px 4px 9px;
   border: 0;
-  background: var(--panel);
-  color: var(--text);
+  background: none;
+  color: var(--bright);
   font: inherit;
-  text-transform: inherit;
   cursor: pointer;
   touch-action: manipulation;
   outline-offset: -3px;
 }
+#btn-crew { display: flex; flex-direction: column; align-items: center; }
+#btn-menu { display: grid; place-items: center; padding: 0; }
+#btn-menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-#btn-crew .stat-label {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#btn-crew:hover,
+#btn-crew:hover, #btn-menu:hover,
 #btn-crew[aria-expanded="true"] { background: var(--panel-2); }
 
-/* Compact status on narrow phones — raise label floor vs 0.52rem */
-@media (max-width: 400px) {
-  #status {
-    font-size: 0.68rem;
-  }
-  .stat {
-    padding: 8px 2px 7px;
-  }
-  #btn-crew { padding: 8px 2px 7px; }
-  .stat-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.02em;
-  }
-  .stat-value {
-    font-size: 0.92rem;
-  }
+@media (max-width: 359px) {
+  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 44px; }
+  .stat, #btn-crew { padding-inline: 1px; }
+  .stat-label { font-size: 0.76rem; }
 }
 
 /* ---- Light crew panel ---- */

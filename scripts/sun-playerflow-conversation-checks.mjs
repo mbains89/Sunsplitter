@@ -30,10 +30,12 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       const id = state.scene, scene = scenes[id];
       for (const [, p] of document.getElementById("story").innerHTML.matchAll(/<p[^>]*>([^]*?)<\\/p>/g)) line(id, p);
       const asks = scene.asks ? scene.asks() : [];
-      if (asks.length > 2) say(id, "more than two things to ask", asks.length);
+      if (asks.length > 3) say(id, "more than three things to ask", asks.length);
       for (const ask of asks) {
         if (!ask.who || !isAlive(ask.who)) say(id, "asks somebody who isn't there", ask.who);
-        if (!line(id, ask.answer)) say(id, "an answer without a name", ask.answer);
+        const answers = ask.answer.split("\\n\\n");
+        if (answers.length > 2 || ask.answer.split(/\\s+/).length > 44) say(id, "a long answer", ask.answer);
+        if (!answers.some(part => line(id, part))) say(id, "an answer without a name", ask.answer);
         if (/"/.test(ask.say) || ask.say.split(" ").length > 12) say(id, "a question is short, without quotation marks", ask.say);
       }
       const buttons = gameplayChoiceButtons().filter(b => !b.disabled);

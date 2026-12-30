@@ -5,8 +5,8 @@
 //   text. Everything else is narration.
 // - Older text says it in the prose ("I have finished the wall," says Sela). spokenLine reads that too, where one person speaks in the
 //   paragraph and it's clear who. Where it isn't, the paragraph is shown as it was written, and no name is guessed.
-// - `asks` on a scene: things you can say without deciding anything yet, two at most: [{ who, say, answer }]. A tap puts your line and
-//   the answer into the conversation, and takes the button away. It costs nothing, changes nothing and isn't kept.
+// - `asks` on a scene: things you can say without deciding anything yet, three at most: [{ who, say, answer }]. A tap puts your line and
+//   the answer into the conversation, and turns the button gray. It costs nothing, changes nothing and isn't kept.
 // Only how it's shown. The Backlog, the saves and every check have the text as it was written.
 // STATE WRITES: none.
 
@@ -72,66 +72,75 @@ function spokenLine(paragraph, before = "") {
   return parts.some(part => part.said) ? { who, parts } : null;
 }
 
-function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" ? "" : `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />`; }
+// Somebody who is in the picture over their words is named, and that's enough: a second face beside the line can differ from the first.
+let speakersSeen = ""; // the words for that picture
+function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" || new RegExp(`\\b${crew[who].first}\\b`).test(speakersSeen) ? "" : `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />`; }
 function spokenHtml(line) {
   const name = line.who === "you" ? "You" : line.who === "ship" ? "The ship" : crew[line.who].first;
   return `${speakerFace(line.who)}<b class="speaker">${name}</b><span class="line">${line.parts.map(part => part.said ? escapeHtml(part.text) : `<i>${escapeHtml(part.text)}</i>`).join(" ")}</span>`;
 }
 
-// Called when a screen's text is on the page.
-function drawConversation() {
+// Called when a screen's text is on the page. `still` is the picture that the last order was given under: the answer to it stands on that one.
+function drawConversation(still) {
   let before = "";
+  const now = turnPicture() ? document.getElementById("scene-image").alt : "";
   for (const p of sceneRevealBlocks()) {
     const text = p.innerText === undefined ? p.textContent : p.innerHTML.replace(/<br>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
     const line = p.children.length && !/<br>/.test(p.innerHTML) ? null : spokenLine(text, before);
     before += `\n\n${text}`;
     if (!line) continue;
+    speakersSeen = p.classList.contains("choice-reply") && still ? still.alt : now;
     p.classList.add("spoken");
     p.innerHTML = spokenHtml(line); p.__line = line;
     p.setAttribute("data-who", line.who);
     before += line.who === "you" ? "" : ` ${crew[line.who]?.first || ""} `;
   }
+  speakersSeen = now;
   const list = document.getElementById("choices"), scene = scenes[state.scene];
   if (typeof list.prepend !== "function") return;
-  const orders = gameplayChoiceButtons();
+  const orders = gameplayChoiceButtons(), title = sceneHead(state.scene)?.title || "", last = sceneRevealBlocks().pop();
   document.getElementById("choice-question")?.remove();
-  if (turnOn() && !freeTimeOn() && orders.length > 1) {
-    // The question stands right over the answers to it, whatever has been asked in between.
-    const title = sceneHead(state.scene)?.title || "", label = document.createElement("p");
+  if (turnOn() && !freeTimeOn() && orders.length > 1 && title.endsWith("?") && last && !last.textContent.includes("?")) {
+    // The heading asks it, and the last lines don't: it stands right over the answers.
+    const label = document.createElement("p");
     label.id = "choice-question";
-    label.textContent = title.endsWith("?") ? title : orders.some(btn => btn.__ssChoice?.text.startsWith('"')) ? "Your answer" : "What do you do?";
+    label.textContent = title;
     orders[0].before(label);
   }
   document.getElementById("asks")?.remove();
-  const asks = typeof scene?.asks === "function" ? scene.asks().filter(a => !a.who || isAlive(a.who)).slice(0, 2) : [];
+  const asks = typeof scene?.asks === "function" ? scene.asks().filter(a => !a.who || isAlive(a.who)).slice(0, 3) : [];
   const card = turnOn() && document.querySelector("#story .blessing");
   if (!asks.length && !card) return;
-  const box = document.createElement("div");
+  const box = document.createElement("div"), whose = [...new Set(asks.map(ask => ask.who))];
   box.id = "asks";
+  // The words on the button in the bar that brings the list up (turnBar, src/turn.js).
+  box.setAttribute("data-label", asks.length === 1 && !card && asks[0].say.length <= 16 ? asks[0].say : !asks.length ? "Look at her card" : whose.length === 1 && crew[whose[0]] ? `Ask ${crew[whose[0]].first}` : "Ask them");
+  box.innerHTML = "<p>Ask as much as you like before you decide.</p>";
   if (card) {
-    // On a phone what she has written down waits behind a button, so that what she says and your answers stay together.
+    // On a phone what she has written down waits behind a button, and opens as a page of its own.
     const look = document.createElement("button");
-    look.type = "button"; look.textContent = "Look at her card"; card.classList.add("card-folded");
-    look.onclick = () => { card.classList.remove("card-folded"); look.remove(); card.scrollIntoView({ block: "start" }); };
+    look.type = "button"; look.textContent = "Look at her card"; look.setAttribute("data-card", "");
+    look.onclick = () => { look.classList.add("asked"); document.getElementById("app").classList.add("turn-card"); turnBar(); document.getElementById("main").scrollTop = 0; };
     box.append(look);
   }
-  if (asks.length) box.insertAdjacentHTML("afterbegin", "<p>Ask first. It's free.</p>");
   for (const ask of asks) {
     const btn = document.createElement("button");
     btn.type = "button"; btn.textContent = ask.say;
     btn.onclick = event => {
       event.stopPropagation();
-      btn.remove();
-      if (!box.querySelector("button")) box.remove();
-      const text = document.querySelector("#story .scene-text");
-      for (const line of [`You: ${ask.say}`, ...String(ask.answer).split("\n\n")]) {
-        const p = document.createElement("p"), said = spokenLine(line);
-        if (said) { p.className = "spoken"; p.innerHTML = spokenHtml(said); p.setAttribute("data-who", said.who); } else p.textContent = line;
-        text.append(p);
+      if (!btn.__els) {
+        // Asked once, it turns gray, and stays there to be read again.
+        btn.classList.add("asked"); btn.insertAdjacentHTML("beforeend", '<span class="sr-only"> (asked)</span>');
+        const text = document.querySelector("#story .scene-text"), last = text.lastElementChild;
+        btn.__els = [`You: ${ask.say}`, ...String(ask.answer).split("\n\n")].map(line => {
+          const p = document.createElement("p"), said = spokenLine(line);
+          if (said) { p.className = "spoken"; p.innerHTML = spokenHtml(said); p.setAttribute("data-who", said.who); } else p.textContent = line;
+          if (turnOn()) last.before(p); else text.append(p);
+          return p;
+        });
       }
-      const added = [...text.querySelectorAll(":scope > p")].slice(-1 - String(ask.answer).split("\n\n").length);
-      sayRevealed(added);
-      turnAsked(added);
+      sayRevealed(btn.__els);
+      turnAsked(btn.__els);
     };
     box.append(btn);
   }

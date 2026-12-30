@@ -31,6 +31,8 @@ const REVEAL_SETTLE_MS = 350; // a burst of taps/keys that finished the reveal c
 let textPaceSession = null; // survives a session when storage is blocked
 let sceneReveal = null; // { blocks, shown } while paragraphs are still waiting
 let revealSettledAt = -Infinity;
+let choicePressedAt = 0; // when the finger or the mouse last went down (0: never yet)
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("pointerdown", () => { choicePressedAt = Date.now(); }, true);
 
 function parseSemanticVersion(value) {
   if (typeof value !== "string") return null;
@@ -287,8 +289,7 @@ const STATUS_PULSE_IDS = {
   survivors: "stat-survivors",
   integrity: "stat-integrity",
   cohesion: "stat-cohesion",
-  supplies: "stat-supplies",
-  embryos: "stat-embryos"
+  supplies: "stat-supplies"
 };
 const STATUS_PULSE_MS = 1200;
 const statusPulseTimers = {};
@@ -312,13 +313,13 @@ function pulseChangedStatus(before) {
     const el = document.getElementById(id);
     if (!el || !el.classList) continue;
     changed.push(key);
-    el.classList.remove("stat-pulse");
+    el.classList.remove("stat-pulse", "stat-up", "stat-down");
     void el.offsetWidth; // restart the one-shot highlight when the same value changes again
-    el.classList.add("stat-pulse");
+    el.classList.add("stat-pulse", after[key] > before[key] ? "stat-up" : "stat-down");
     if (statusPulseTimers[key]) clearTimeout(statusPulseTimers[key]);
     statusPulseTimers[key] = setTimeout(() => {
       statusPulseTimers[key] = null;
-      el.classList.remove("stat-pulse");
+      el.classList.remove("stat-pulse", "stat-up", "stat-down");
     }, STATUS_PULSE_MS);
   }
   return changed;
@@ -994,7 +995,8 @@ function showScene(id, opts) {
         const pointerClick = event && event.detail > 0;
         const now = Date.now();
         // SUN-PACED-REVEAL-01: the tap or key that revealed the choices cannot also commit one.
-        if (now - revealSettledAt < REVEAL_SETTLE_MS) return;
+        // Nor can a press that began before they were there, however long it's held.
+        if ((pointerClick && choicePressedAt || now) - revealSettledAt < REVEAL_SETTLE_MS) return;
         // Native keyboard/programmatic clicks have detail 0. Pointer bursts
         // must finish before a new scene can accept another pointer choice.
         if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
@@ -1013,7 +1015,7 @@ function showScene(id, opts) {
   }
   paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
   turnOrders(); // SUN-THE-TURN-01, src/turn.js
-  drawConversation(); // SUN-CONVERSATION-01, src/conversation.js
+  drawConversation(turnHeld); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
   postsDraw(id); // SUN-POSTS-01
@@ -1778,9 +1780,10 @@ function formatEffectsHtml(effects) {
     // Show the real applied delta (honest); if clamp truncated, note it
     let note = "";
     if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
+    if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
     parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
   }
-  return parts.length ? ` <span class="choice-effects">[${parts.join(" ")}]</span>` : "";
+  return parts.length ? ` <span class="choice-effects">${parts.join(" ")}</span>` : "";
 }
 
 // SUN-PRICE-TAGS-01: flipping the reader setting repaints the enabled buttons in
@@ -2426,7 +2429,7 @@ function makeChoice(choice) {
   backlogRecordOrder(state.scene, choice.text);
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
-  turnHeld = true;
+  turnHeld = still || true;
   try { showScene(choice.next); } finally { turnHeld = false; }
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
