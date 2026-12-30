@@ -16,29 +16,19 @@
 
 #course-view .deck-plan { margin-top: 18px; }
 
-.deck-hull { fill: none; stroke: var(--dim); stroke-width: 1.5; }
-.deck-room rect { fill: var(--bg); stroke: var(--dim); stroke-width: 1.2; }
-.deck-room text,
-.deck-key { font-family: var(--font-mono); font-size: 13px; fill: var(--dim); }
-.deck-room text { text-anchor: middle; }
+/* SUN-MAP-LOOK-01: the hull cut open. The lettering's font and outline are in course-map.css. */
+.deck-name { font-size: 14px; font-weight: 600; fill: #dfe3e6; }
+.deck-use { font-size: 12px; fill: #c3c9cd; }
+.deck-edge { fill: none; stroke: #2a3035; stroke-width: 1.4; }
+.deck-cover { fill: #0b0f13; }
 
-.deck-lived rect { fill: #1c2530; stroke: #33465a; }
-.deck-lived text { fill: #8fa3b8; }
-
-.deck-open rect { fill: #e0a24a; stroke: #f6cf8e; }
-.deck-open text { fill: #17120a; font-weight: 700; }
-
-.deck-shut rect { stroke: #7cc4d6; stroke-dasharray: 4 3; }
-.deck-shut text { fill: var(--text); }
-.deck-shut[data-room] { cursor: pointer; }
-
-.deck-none rect { fill: url(#deck-hatch); stroke: #2a323c; }
-.deck-none text { fill: #9aa6b3; }
-.deck-hatch { stroke: #2a323c; stroke-width: 2; }
-
-.deck-gone rect { fill: #101418; stroke: #55606c; }
-.deck-gone text { fill: #9aa6b3; }
-.deck-cross { stroke: #9fb4c6; stroke-width: 1.4; opacity: 0.7; }
-
-.deck-pointed rect { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: none; }
-#choices .deck-picked { outline: 2px solid var(--focus); outline-offset: -2px; }
+.deck-open .deck-dim { opacity: 0.6; }
+.deck-open .deck-edge { stroke: #ffbe5c; stroke-width: 2.2; }
+.deck-open .deck-name { fill: #ffd58a; }
+.deck-open .deck-use { fill: #f3dcb4; }
+.deck-shut .deck-edge { stroke: #7fd6ea; }
+.deck-shut .deck-name { fill: #f0fbfe; }
+.deck-shut .deck-use { fill: #a9dbe7; }
+.deck-gone .deck-edge { stroke: #9fb9c6; }
+.deck-none .deck-name { font-weight: 400; fill: #929ba2; }
+.deck-none .deck-use { fill: #929ba2; }

@@ -5,12 +5,15 @@
 //      vault, with every way through each stop walked and every screen leaving at least one free answer;
 //   C. there is fuel for one stop after a rescue, and for one more only on the tender's fuel;
 //   D. a refused rescue counts as over;
-//   E. the map names nothing the player has not reached, says what was missed, and escapes nothing by accident;
+//   E. the map names nothing the player has not reached, says what was missed, and escapes nothing by accident; every place has its picture, and a
+//      place that can be tapped on the map leads to the button for that same place;
 //   F. a reload on the map moves nothing, and import refuses made-up marks;
 //   G. the letters: only the living have one, a kept one is Lena's, and Sela has none;
 //   H. the Menu's map view draws the map in place of the Menu, and drops it on the way back.
 import assert from "node:assert/strict";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = createStressRuntime(ROOT);
@@ -111,6 +114,20 @@ const out = run(`
   state.dead.push("tomas"); if (!courseMapHtml().includes("Tomas was left behind")) bad.push("left behind is not on the map");
   fresh(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; if (labels() !== "Earth|The looping signal|The agri-annex|The severed blister|Dawnbreak|No course set") bad.push("an older save's map: " + labels());
 
+  // SUN-MAP-LOOK-01: the pictures, and the places that can be tapped
+  for (const place of Object.values(COURSE_PLACES)) if (!COURSE_SHAPES[place.name]) bad.push("no picture for " + place.name);
+  const taps = ids => [...courseMapHtml(true).matchAll(/data-go="(-?\\d+)">.*?course-label-light"[^>]*>([^<]*)</g)].forEach(([, go, label], i, all) => {
+    const choice = list(state.scene)[go], key = Object.keys(ids).find(at => escapeHtml(ids[at].mark) === label);
+    if (all.length !== 2 || !choice || !key || (choice.next !== "stop_" + key && (choice.flag || {}).course !== key)) bad.push(state.scene + ": the mark " + label + " leads to " + (choice && choice.text));
+  });
+  const marks = Object.keys(COURSE_PLACES); let tapped = 0;
+  for (let i = 0; i < marks.length; i++) {
+    fresh(marks[i] + "-" + marks[(i + 1) % marks.length]); showScene("act2_tether_sighting"); taps(COURSE_RESCUES); if (state.scene === "course_men") tapped++;
+    state.flags.course = "annex"; showScene("act3_reckoning_pattern"); taps(COURSE_PLACES); if (state.scene === "course_open") tapped++;
+    if (!/data-go/.test(courseMapHtml(true)) || /data-go/.test(courseMapHtml())) bad.push("taps in the wrong map, " + marks[i]);
+  }
+  if (tapped !== marks.length * 2) bad.push("only " + tapped + " maps to tap");
+
   // F. reload and import
   fresh("relay-tender"); state.flags.course = "annex"; showScene("act3_reckoning_pattern"); persistSave({ silent: true });
   const held = JSON.stringify(state.flags), story = document.getElementById("story").innerHTML; loadGame();
@@ -140,7 +157,8 @@ const out = run(`
   if (!document.getElementById("course-view").innerHTML.includes("<svg") || shut("course-view") || !shut("menu-body")) bad.push("the Menu's map view does not open");
   showCourseView(false);
   if (document.getElementById("course-view").innerHTML || !shut("course-view") || shut("menu-body")) bad.push("the Menu's map view does not close");
-  return { bad: [...new Set(bad)].slice(0, 20), walks: count.walks };
+  return { bad: [...new Set(bad)].slice(0, 20), walks: count.walks, pictures: Object.values(COURSE_SHAPES).map(shape => shape[0]).concat("sky", "ship") };
 `);
 assert.deepEqual(out.bad, []);
+for (const name of out.pictures) assert.ok(existsSync(resolve(ROOT, `images/map_${name}.webp`)), `E: images/map_${name}.webp is missing`);
 console.log(`PASS SUN-COURSE-MAP-01 (${out.walks} routes)`);
