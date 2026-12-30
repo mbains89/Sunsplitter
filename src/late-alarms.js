@@ -19,16 +19,12 @@ function alarmTrusts(who) { return (state.trust[who] || 0) >= 35; }
 
 function eliasInsideText() {
   const f = state.flags;
-  return `${["kept", "broken"].includes(state.promises.elias) ? "The ship is not finished with Deck 4.\n\n" : ""}By the time you get down the ladder, the door at Station B-four is shut. ${{
+  return `By the time you get down the ladder, the door at Station B-four is shut. ${{
     proper_seal: `Your seal is holding. It's the frame next to it that has gone.`,
     open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
   }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
-Elias: The catch is bent. It won't stay down by itself. So I'm sitting on it.
-
-You: Why didn't you wait for me?
-
-Elias: It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
+Elias: The catch is bent, so I'm sitting on it. It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
 
 Elias: It's twenty minutes till the pressure's flat. There are nine in the suit. Nobody opens this before the gauge says so. That's a rule. I wrote it.
 
@@ -108,20 +104,12 @@ Mira: It's the switch between the two pumps. It's welded, and they're pushing ag
   }[f.power] || ""}We have twelve minutes. Then the heat's in the wall.
 
 Mira: ${{
-    loop: "I had a tank for this loop. You gave it to me, and you held my arm. I used it.",
-    medical: "The tank that would've cooled it went on my arm.",
-    split: "I had half a tank for it. That's gone."
-  }[f.coolant] || "There was never a tank for it."}
+    loop: "You gave me a tank for this loop, and I used it. ",
+    medical: "The tank that would've cooled it went on my arm. ",
+    split: "I had half a tank for it. That's gone. "
+  }[f.coolant] || ""}The whole of the sealed reserve, all at once, would crack the weld. Or we cut the transfer collar, and the loop goes overboard, and so does a piece of the drive.
 
-Mira: The whole of the sealed reserve, all at once, would crack the weld. Or we cut the transfer collar, and the loop goes overboard, and so does a piece of the drive.
-
-She has three fingers up. She puts the hand in her pocket.
-
-You: What's the third one?
-
-Mira: There isn't a third one.
-
-You wait. She takes the hand out again.
+She has three fingers up. You ask what the third one is.
 
 Mira: Somebody goes in, and brings the pumps together by hand. It's the only repair. I can do it before the wall goes. I can't do it before the suit does. I left it off the list. I've never done that.`;
   if (state.romance.mira && state.pursuit.mira) t += `
@@ -129,7 +117,7 @@ Mira: Somebody goes in, and brings the pumps together by hand. It's the only rep
 She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.
 
 Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you've got the other two.`;
-  if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
+  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the repair. I wanted to see how long I could just be the first.`;
   return `${t}${livesBoardLine()}\n\nMira: So now you've got all three. Which one is it?`;
 }
@@ -163,26 +151,20 @@ function lenaSaysNo() { return secondTellingOnly() && isAlive("lena") && !livesW
 function tomasSaysNo() { return secondTellingOnly() && isAlive("tomas") && !tomasPaysForVault() && !livesWay("tomas") && !roomsWay("tomas"); }
 
 function lenaSaysNoText() {
-  const f = state.flags, tested = ["kept", "broken"].includes(state.promises.lena), some = visibleLivingCrewCount() > 2;
-  return `${tested ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``}Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
+  const f = state.flags, some = visibleLivingCrewCount() > 2;
+  return `Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
 
-There's a red line across it. She drew it herself, and said that if she ever went over it she'd stop work. It has been rubbed out and drawn again, a bit higher up. It's been done three times.
+There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
 
-Lena: It's my chart.
+Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${firstSaid(state.romance.lena && `
 
-She's over the first line, and the second. She went over the third at breakfast. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`} She knows that. She's the one who counted them.
+Lena: I'm saying it to the Commander. You, I'd rather not say it to.`, f.lena_authority === true && `
 
-Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${f.lena_authority === true ? `
+Lena: You gave me the last word on who gets treated. The first day. That's the word.`, f.lena_authority === false && `
 
-Lena: You gave me the last word on who gets treated. The first day. That's the word.` : f.lena_authority === false ? `
+Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.`, f.lena_regen && `
 
-Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.` : ``}${f.lena_regen ? `
-
-Lena: And I've had one dose already that somebody else could have had.` : ``}${state.romance.lena ? `
-
-Lena: I'm saying it to the Commander. You, I'd rather not say it to.` : ``}
-
-${some ? `The thumb goes away down the corridor, with a bandage on. Lena watches it go.` : `She finishes the bandage. She doesn't let go of your hand straightaway.`}${livesClockLine()}
+Lena: And I've had one dose already that somebody else could have had.`)}${livesClockLine()}
 
 Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 }

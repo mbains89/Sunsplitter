@@ -227,7 +227,8 @@ function smallAnswersText(sceneId, raw, resumed) {
   const flags = state.flags, given = SMALL_IDS.filter(smallGiven);
   if (!resumed) {
     const said = smallList(flags.said_back);
-    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
+    const room = raw !== ABSENT_CAST_TEXT && screenHasRoom(raw) && // SUN-FEWER-TAPS-01
+      !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
     // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
     // and the other one too once there's nothing left at all.

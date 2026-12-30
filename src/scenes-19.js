@@ -20,31 +20,18 @@ act3_lethal_lena_clock: {
     const told = toldOtherwise("act3_lethal_lena_clock"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
     if (told) return told;
 
-    // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
-    const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
-      ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``;
-    let t = seam + `An alarm goes off in medbay. It's the one for patients, and there aren't any patients. Lena has got hold of the edge of the bench. She looks round the room for whoever it is.
-
-Lena: Who's hurt?
+    let t = `An alarm goes off in medbay. It's the one for patients, and there aren't any patients. Lena has got hold of the edge of the bench. She looks round the room for whoever it is.
 
 There's only one trace up on the wall, and it has gone over the red line. She drew that line herself, ${leftBehind("jiro") ? "and she wouldn't say what it was for" : "on the day that Jiro did her sum for her"}.
 
 Lena: Oh. It's me. Well, put me down.`;
 
-    // SUN-OPENING-01: the first order you gave her comes back on her own chart. Text only.
-    if (state.flags.lena_authority === true) {
-      t += `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask.`;
-    } else if (state.flags.lena_authority === false) {
-      t += `\n\nLena: You wanted your name on anything big. If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign.`;
-    }
-
-    if (state.flags.lena_regen) {
-      t += `\n\nThere was one dose of the stuff that buys months, and she has had it. The drawer that it was in is still cold.`;
-    }
-    // SUN-ROMANCE-ARC-01 (L-050): the private debt lands inside the hard decision. Text only.
-    if (state.romance.lena) {
-      t += `\n\nLena: Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. If you spend anything on me, spend it on the doctor. I don't want it as a present.`;
-    }
+    // SUN-OPENING-01, SUN-ROMANCE-ARC-01 (L-050), SUN-FEWER-TAPS-01: the night you had, or the first order you gave her, or the dose. One of them.
+    t += firstSaid(
+      state.romance.lena && `\n\nLena: Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. If you spend anything on me, spend it on the doctor. I don't want it as a present.`,
+      state.flags.lena_authority === true && `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask.`,
+      state.flags.lena_authority === false && `\n\nLena: You wanted your name on anything big. If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign.`,
+      state.flags.lena_regen && `\n\nThere was one dose of the stuff that buys months, and she has had it. The drawer that it was in is still cold.`);
 
     t += `\n\nLena: ${state.supplies >= 8 ? `Open nearly all of the sterile packs, and we can build a trauma circuit. It won't mend me. It'll hold me up. Or run it off the vault's cradles, and they lose ten.`
       : `A trauma circuit won't mend me. It'll hold me up. There aren't enough sterile packs left to build one. Run it off the vault's cradles, and they lose ten.`}`;

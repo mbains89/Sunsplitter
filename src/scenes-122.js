@@ -32,7 +32,7 @@ function roomsWayLine(call) {
   const way = roomsWay(call);
   if (!way) return "";
   return {
-    lena: { surgery: `\n\nThere is one other way, and it's down the corridor, with its lamp on.\n\nLena: I know what you're going to say. It would have to be marrow. It takes a surgeon and a patient, and I'm both.` },
+    lena: { surgery: `\n\nLena: There's the surgery, and I know what you're going to say. It would have to be marrow. It takes a surgeon and a patient, and I'm both.` },
     tomas: { suits: `\n\nThe suit on the rack is one of the old ones. There's a row of better ones down the corridor, in glass.` },
     elias: {
       archive: `\n\nThe drawings that everybody uses don't show a handle on this side. Those aren't the drawings of this ship.`,

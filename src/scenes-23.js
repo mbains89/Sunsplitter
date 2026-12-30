@@ -25,10 +25,7 @@ act3_lethal_elias_order: {
     if (eliasInside()) return eliasInsideText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return toldOtherwise("act3_lethal_elias_order"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
 
-    // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
-    let t = (state.promises.elias === "kept" || state.promises.elias === "broken")
-      ? `The ship hasn't finished with Deck 4.\n\n` : ``;
-    t += {
+    let t = {
       proper_seal: `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes. The wall folds up round Station B-four, quite slowly, like somebody shutting a book.`,
       open_wound: `Deck 4 opens along the seam that never got its patch. The plate behind it has begun to lean, and it's leaning on Station B-four.`
     }[state.flags.ship_memory] || `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
@@ -40,9 +37,7 @@ Elias: The board's lying. The air's still going. Six minutes, and it's in with t
 
 Elias: I've got sealant for one door. Or the brace comes off the outside, and the leak goes out that way. So does that piece of the ship.
 
-Elias: Or it's done by hand. The handle's on the inside. The suit runs out before the leak does.
-
-Elias: If I go in, nobody comes in after me. Not till the gauge is flat.`;
+Elias: Or it's done by hand, from the inside. The suit runs out before the leak does. If I go in, nobody comes in after me. Not till the gauge is flat.`;
     return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {

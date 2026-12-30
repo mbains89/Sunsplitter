@@ -57,7 +57,7 @@ function beforeText(id, raw) {
   const said = (before() || { says: {} }).says[id];
   if (!said || raw === ABSENT_CAST_TEXT || (id === "faction_split" && nearlyAlone())) return raw;
   const text = said.fix ? said.fix(String(raw)) : String(raw), line = said.line ? said.line() : "";
-  if (!line) return text;
+  if (!line || !said.fix && !screenHasRoom(text)) return text; // SUN-FEWER-TAPS-01
   const paragraphs = text.trimEnd().split("\n\n");
   let at = said.at === "last" ? paragraphs.length - 1 : paragraphs.length;
   while (at > 1 && /:$/.test(paragraphs[at - 1])) at--; // a colon keeps the paragraph that it leads to

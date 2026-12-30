@@ -32,9 +32,7 @@ function shipReply() {
 
 Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE. I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT. NOBODY ANSWERED. I ASKED SIX TIMES. I TOOK IT AS A YES.
 
-Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. I HOPE THAT WAS ALL RIGHT.
-
-Ship: THEN THE DOOR WAS SHUT, AND WHEN THE DOOR IS SHUT WE LEAVE.`;
+Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. THEN THE DOOR WAS SHUT, AND WHEN THE DOOR IS SHUT WE LEAVE. I HOPE THAT WAS ALL RIGHT.`;
 }
 function shipWants() { return `Ship: WHEN MAY I OPEN IT AGAIN? THERE ARE STILL ${shipStillWaits()} PEOPLE TO COME.`; }
 
@@ -63,14 +61,11 @@ registerScenes({
 
 Elias shut that hatch on the pad, with people still in the tube, because an order came down that said STATION COMMAND. Afterwards it turned out that station command had been dead for an hour.
 
-So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? There were two thousand three hundred and seven things wrong with the ship ahead of it. You put in his number for him.
+So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? You put in his number for him.
 
 ${shipReply()}
-
-Under that there's a small square, blinking, where an answer goes. He isn't here to give it one.
-
 ${shipWants()}`;
-      return `${toldAgain() ? `Elias: Commander. Tube 3. When you've a minute.\n\nHe has never in his life said when you've a minute. He's at the hatch, and he hasn't got his hands on it. He's looking at the panel next to it, the one for reporting faults.`
+      return `${toldAgain() ? `Elias: Commander. Tube 3. When you've a minute.\n\nHe has never in his life said when you've a minute. He's looking at the panel by the hatch, the one for reporting faults.`
         : `Elias is at the hatch where Tube 3 used to be. He isn't checking it. That's how you know that something has happened. There's a panel beside it, for reporting faults.`}
 
 On the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? There were two thousand three hundred and seven things wrong with the ship ahead of it. It has got to him.
@@ -78,8 +73,6 @@ On the first day, before you were awake, he typed in a question. WHO GAVE THE OR
 ${shipReply()}
 
 Elias: I've had something ready to say to him, whoever it was. I've been working on it since the pad. I'd pictured a man.
-
-There's a small square on the panel, blinking, where an answer goes.
 
 ${shipWants()}`;
     },

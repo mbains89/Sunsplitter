@@ -177,40 +177,32 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
   act3_lethal_elias_order: () => {
     const f = state.flags;
-    let t = (state.promises.elias === "kept" || state.promises.elias === "broken") ? `The ship is not finished with Deck 4.\n\n` : ``;
-    t += {
+    let t = {
       proper_seal: `You're on Deck 4, with Elias. The seal that you paid for is holding. It's the wall next to it that has folded. The door at Station B-four has jammed, and you can hear the air going.`,
       open_wound: `You're on Deck 4, with Elias. The seam that nobody mended has split. The door at Station B-four ought to shut it off, but it has jammed, and you can hear the air going.`
     }[f.ship_memory] || `You're on Deck 4, with Elias. The patch has come off, one bolt at a time. The door at Station B-four ought to shut the hole off, but it has jammed, and you can hear the air going.`;
     t += `
 
-Elias: Six minutes. Then it's in the bunks.
+Elias: Six minutes. Then it's in the bunks. The last of the good sealant would shut it. Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
 
-Elias: The last of the good sealant would shut it. Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
-
-Elias: Or I go in, and hold the handle down. That takes longer than there's air in the suit.
-
-Elias: If it's that, nobody opens up until the gauge is flat. I want that understood first.`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: That door won't shut by itself. What's the order?`;
+Elias: Or I go in, and hold the handle down. That takes longer than there's air in the suit. If it's that, nobody opens up until the gauge is flat.`;
+    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: What's the order, Commander?`;
   },
 
   act3_lethal_mira_board: () => {
     const f = state.flags;
-    let t = state.promises.mira === "kept" ? `It's all yours now, and so is the next thing that breaks.\n\n` : state.promises.mira === "broken" ? `The hull fails eleven percent less often now. That isn't the same as never.\n\n` : ``;
-    t += `The deck is shaking, and you can feel it in your teeth. You're outside the drive bay, with Mira. Two pumps in there are pushing against each other, and the switch between them has stuck.
+    let t = `The deck is shaking, and you can feel it in your teeth. You're outside the drive bay, with Mira. Two pumps in there are pushing against each other, and the switch between them has stuck.
 
 Mira: It has welded. ${{
       burn: "The capacitors would have kicked it open, and we burned the capacitors. ",
       risk: "It's been carrying my cross-tie, and it didn't complain. "
     }[f.power] || ""}We've got twelve minutes until the heat gets to the wall, and there's nothing behind the wall.
 
-${{
-      loop: `You gave Mira the tank for this loop, once. It bought her three weeks, and she used every day of them.`,
-      medical: `The tank that would have cooled it went on Mira's arm. She has ten fingers.`,
-      split: `Half a tank would have lasted until about now. It lasted until yesterday.`
-    }[f.coolant] || (f.coolant ? `` : `There was never a tank to spare for it. There's only the reserve.`)}
-
-Mira: The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
+Mira: ${{
+      loop: `Your tank bought this loop three weeks. `,
+      medical: `The tank that would have cooled it went on my arm. `,
+      split: `Half a tank lasted until yesterday. `
+    }[f.coolant] || ``}The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
 
 Mira: Or somebody goes in, and brings the pumps together by hand. That's the repair. The wall lasts that long. The suit doesn't.`;
     if (state.romance.mira && state.pursuit.mira) t += `
@@ -218,11 +210,11 @@ Mira: Or somebody goes in, and brings the pumps together by hand. That's the rep
 She takes the command key off over her head. She puts it in your hand, and shuts your fingers on it.
 
 Mira: I'd go in. You've got two other ways to stop it. The rest is private, and that isn't a veto.`;
-    else t += `
+    else t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`
+      : `
 
-Mira: It has to be me. Nobody else knows which of the two pumps is lying.`;
-    if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`;
-    else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`;
+Mira: It has to be me. Nobody else knows which of the two pumps is lying.`; // SUN-FEWER-TAPS-01: one of the three
     return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: Do we spend the reserve, or cut the drive, or do you send me in?`;
   },
 
@@ -248,15 +240,12 @@ Tomas: So when you shut a door on somebody, who are you doing it for?`;
 Object.assign(TOLD_THIRD, {
   act3_lethal_elias_order: () => {
     const f = state.flags;
-    let t = (state.promises.elias === "kept" || state.promises.elias === "broken") ? `That wasn't the last of Deck 4.\n\n` : ``;
-    t += `There's a sheet of paper on the deck outside Station B-four, and it's moving. ${{
+    let t = `There's a sheet of paper on the deck outside Station B-four, and it's moving. ${{
       proper_seal: `Your seal is as good as the day that you paid for it. It's the frame beside it that has bent, and pushed the door out of its track.`,
       open_wound: `The seam that people have been walking past a little faster every week has cracked from end to end, and pushed the door out of its track.`
     }[f.ship_memory] || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
 
-Elias: Six minutes. Then it's through here, and it's where people sleep.
-
-Elias: All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
+Elias: Six minutes, and it's where people sleep. All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
 
 Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open.`;
     return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: Right. Is it the sealant, the brace, or me?`;
@@ -264,18 +253,13 @@ Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. 
 
   act3_lethal_mira_board: () => {
     const f = state.flags;
-    let t = state.promises.mira === "kept" ? `You'd told her that it was "ours." She has come to show you some more of it.\n\n` : state.promises.mira === "broken" ? `It happens a little less often now. It's happening today.\n\n` : ``;
-    t += `Mira is talking to the drive, in the voice that you'd use to a horse. The paint on the bay door has started to blister.
+    let t = `Mira is talking to the drive, in the voice that you'd use to a horse. The paint on the bay door has started to blister.
 
-Mira: The two pumps have fallen out, and they're shoving at each other. The cutout says that it's open, and it's welded shut.
-
-${{
-      loop: `You'd given this loop a whole tank, back when there was one. It ran cool for three weeks. They were a good three weeks.`,
-      medical: `The tank that was meant for it went to Lena, for Mira's arm. Mira's got the wrench in that hand.`,
-      split: `You'd given it half a tank. It's had its half.`
-    }[f.coolant] || (f.coolant ? `` : `You never had a tank to give it. It's got the reserve, and that's good for one go.`)}
-
-Mira: ${{
+Mira: The two pumps have fallen out, and they're shoving at each other. The cutout says that it's open, and it's welded shut. ${{
+      loop: `You gave it a whole tank once. It ran cool for three weeks. `,
+      medical: `The tank that was meant for it went on my arm. `,
+      split: `You gave it half a tank, and it's had its half. `
+    }[f.coolant] || ``}${{
       burn: "If we still had the capacitors, I could shock it loose. They went on the lights. ",
       risk: "That's the one that I ran the cross-tie through. It has been very patient with me. "
     }[f.power] || ""}In twelve minutes the heat's in the wall. Then we don't have a wall.
@@ -288,12 +272,12 @@ Mira: Or I go in to the board, and you shut the door behind me. That one mends i
 Her command key is on a cord round her neck. She takes it off, and puts it round yours, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
-    else t += `
+    else t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when it's one of the people who's the part.`
+      : `
 
-Mira: You'd need to know what they sound like when they're about to stop. I'm the only one who's ever sat and listened.`;
-    if (hasMark("mira", "drive_first")) t += `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`;
-    else if (hasMark("mira", "people_first")) t += `\n\nMira: You said that the people come first. You didn't say what to do when it's one of the people who's the part.`;
-    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: It's your order, and it goes in the log. How do I stop this?`;
+Mira: You'd need to know what they sound like when they're about to stop. I'm the only one who's ever sat and listened.`; // SUN-FEWER-TAPS-01: one of the three
+    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: It's your order. How do I stop this?`;
   },
 
   tomas_break: () => {

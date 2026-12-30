@@ -18,24 +18,13 @@ act3_lethal_mira_board: {
     if (miraLeftOneOut()) return miraLeftOneOutText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return toldOtherwise("act3_lethal_mira_board"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
 
-    // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
-    const seam = state.promises.mira === "kept" ? `It's all yours now, and so is the next thing that breaks.\n\n`
-      : state.promises.mira === "broken" ? `The hull fails eleven percent less often now. That isn't the same as never.\n\n` : ``;
-    let t = seam + `There's a hum in the handrail outside the drive bay. Two pumps in there are pushing against each other. The board says that the cutoff between them is OPEN. It isn't, and the bay's getting hotter by the minute.
-
-Mira: What's broken?
-
-She's asking the drive, because that's who'd know.
-
-`;
-    t += {
-      loop: `You gave this loop the tank, once. That bought it three weeks, and they've gone.`,
-      medical: `The tank went to Lena, for Mira's arm. All that's left behind the loop is the sealed reserve, and that only works once.`
-    }[state.flags.coolant] || (state.flags.coolant ? `You split the tank, so both of them lasted longer. Neither of them has any left.`
-      : `There was never a tank to spare for this loop. There's only the sealed reserve, and that works once.`); // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
-    t += `
+    let t = `There's a hum in the handrail outside the drive bay. Two pumps in there are pushing against each other. The board says that the cutoff between them is OPEN. It isn't, and the bay's getting hotter by the minute.
 
 Mira: The contactor has welded itself shut. ${{
+      loop: `You gave this loop the tank, once. That bought it three weeks. `,
+      medical: `The tank that would have cooled it went on my arm. `,
+      split: `Half a tank lasted until yesterday. `
+    }[state.flags.coolant] || ``}${{
       burn: `The capacitors would have thrown it clear, and we burned the capacitors. `,
       risk: `It carried all that load for us, for as long as it could. `
     }[state.flags.power] || ``}Twelve minutes. Then the heat gets to the wall.
@@ -48,12 +37,10 @@ Mira: Or somebody mends it, by hand, at the board in there, with the door sealed
       t += `\n\nMira takes off her command key, and puts it in your hand.
 
 Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto.`;
-    } else {
-      t += `\n\nMira: I can do it before the wall goes. Nobody else can. I can't send myself, though. You'd have to say it.`;
     }
-    // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
-    if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`;
-    else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`;
+    else t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`
+      : `\n\nMira: I can do it before the wall goes. Nobody else can. I can't send myself, though. You'd have to say it.`; // SUN-FEWER-TAPS-01: one of the three
     return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: That's eleven minutes now. What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {

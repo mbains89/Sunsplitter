@@ -105,9 +105,13 @@ function livesOwnCircle() {
     : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry.\n\nSela: That is ${names}. Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did.`;
 }
 
-// time_pass: two small signs, before anything has been said.
+// time_pass: a small sign, before anything has been said. SUN-FEWER-TAPS-01: one of the two, by the telling.
 function livesEarlyLine() {
   if (!eventOrderDrawn("act1")) return "";
+  const [coat, circle] = livesEarlySigns().split(/(?=\n\n)/).reduce((two, line) => { two[/coat/.test(line) ? 0 : 1] = line; return two; }, ["", ""]);
+  return toldAgain() && !toldThird() ? circle || coat : coat || circle;
+}
+function livesEarlySigns() {
   let t = "";
   if (toldThird()) {
     if (isAlive("lena") && isAlive("elias")) t += `\n\nLena put her hand into the torn pocket of her coat this morning, and it stopped. Somebody has sewn it up. She has asked the laundry, and it wasn't the laundry.`;
@@ -129,9 +133,7 @@ function livesClockLine() {
   if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
   return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
 
-Elias: I haven't opened it. I'm asking.
-
-You have never heard him ask for anything.`;
+Elias: I haven't opened it. I'm asking.`;
 }
 
 // act3_lethal_lena_end: his answer to her death, when it is his to give.
@@ -259,8 +261,9 @@ function livesRemainsFirst(who) {
 // SUN-VOTES-FINALE-01: names_up, for all three tellings. The words of two of them are in src/tellings-5-last-order.js.
 function namesText(w) {
   const f = state.flags;
-  return [w.start, f.dawn_end && w.dawn, w.found + pressHandsLine() + livesOwnCircle(), // SUN-EMPTY-PLACE-01
-    state.romance.sela && state.romance.vess && w.both, ["measured", "carried", "waited"].includes(f.dawn_door) ? w.straight : w.silent, w.ask].filter(Boolean).join("\n\n");
+  // SUN-EMPTY-PLACE-01; SUN-FEWER-TAPS-01: one of these: the circles for our own dead, the two of them and you, or the night on the wreck.
+  const aside = firstSaid(livesOwnCircle().trim(), state.romance.sela && state.romance.vess && w.both, f.dawn_end && w.dawn);
+  return [w.start, w.found + pressHandsLine(), aside, ["measured", "carried", "waited"].includes(f.dawn_door) ? w.straight : w.silent, w.ask].filter(Boolean).join("\n\n");
 }
 
 registerScenes({
@@ -500,8 +503,6 @@ Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
         dawn: `You have heard this once before, with your hand on a cold lever. Nobody else has.`,
         found: `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela's on her knees in front of her with a brush. There's a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
 
-Sela: We filled in a form. It asks who authorized it. We wrote, both of us.
-
 Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually. I don't know why I said that.`,
         both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
         straight: `There's one left. Vess presses the key.\n\nVess: My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
@@ -511,7 +512,8 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
     },
     asks: () => [
       { who: "vess", say: "Who are they all?", answer: "Vess: Dawnbreak's crew. They're all dead but me. I've read the list out every night, so that it gets read." },
-      { who: "sela", say: "Aren't your knees sore?", answer: "Sela: Yes. They are only knees." }
+      { who: "sela", say: "Aren't your knees sore?", answer: "Sela: Yes. They are only knees." },
+      { who: "sela", say: "Who said that you could?", answer: "Sela: We filled in a form. It asks who authorized it. We wrote, both of us." }
     ].filter(ask => isAlive(ask.who)),
     choices: [
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },

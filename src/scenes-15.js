@@ -27,12 +27,10 @@ registerScenes({
       if (told) return told;
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
-      const sweep = state.flags.planet ? ` The first sweep's fourteen months was a figure at the old thrust.` : ``;
       const f = state.flags, late = f.margin_spent_extra;
       let t = `Jiro stands up to give his report, with the charts spread out. His voice is steadier than his hands.
 
-Jiro: Position, confirmed to inside forty kilometers. We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass. That's what the burn bought.`;
-      if (f.planet || late) t += `\n\nJiro: ${f.planet ? `The first sweep's fourteen months was a figure at the old thrust.` : ``}${f.planet && late ? ` ` : ``}${late ? `The day that we waited has made the corridor thinner.` : ``}`;
+Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` The day that we waited has made it thinner.` : ``}`;
       // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered
       // the ship through it, so final_choice's "no destination" and its rogue-planet option read true.
       t += f.planet === "deferred" ? `\n\nNobody asks where. It's the rogue planet from the first sweep, the one you told to wait. Going there is still an order, and nobody has given that one.`
@@ -41,17 +39,12 @@ Jiro: Position, confirmed to inside forty kilometers. We could arrive between da
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
       t += `\n\nJiro: Going down needs ten in the stores, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault. That's at the bottom of the sheet.` : `It's at the bottom of the sheet, so nobody has to find it out on the day.`}`;
       if (isAlive("lena")) {
-        t += `\n\nLena: He did my math while he was at it. I asked, don't make faces. Ninety to a hundred and twenty days, and he refused to give me the kind number.
-
-Jiro: Insufficient data would have been a lie. You had sufficient data.
+        t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.
 
 Day one hundred eighty-one is on the board behind him. Nobody does the subtraction out loud.`;
-        // SUN-CALLBACKS-01: the first order on her chart, cited by the one who charted it. Text only.
-        if (f.rourke === "stopped") t += `\n\nLena: Rourke's chart still reads: treatment stopped, by order. I haven't amended it. Both entries stand.`;
       }
-      if (isAlive("sela")) t += `\n\nSela: I would rather know. I understand if others would not. They may be angry with the ice. They should not be angry with Jiro.`;
       // SUN-ONE-STORY-01: she was silent from here to the vault. The number is on her hand if you follow.
-      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she is gone before the charts are rolled up.`;
+      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she's gone before the charts are rolled up.`;
       t += `\n\nJiro: That's the whole sheet. Are there questions?`;
       return t;
     },

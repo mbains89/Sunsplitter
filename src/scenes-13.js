@@ -35,9 +35,7 @@ registerScenes({
           study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
         }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}
 
-Mira: The ring's been correcting itself for nineteen days. I logged it as a bad sensor, and I initialed it, so everybody can see that I was wrong.
-
-Mira: It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
+Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.mira === "made" &&
             (act3ReckoningAllusionsOnEntry.mira || (renderingSavedScene && state.flags.prom_mira_alluded))) {
@@ -52,24 +50,19 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       }
       t += `\n\nThe astrogation blister went in the breach, on the end of a piece of the spine. It has its own air and no radio, and it was crossed off in the first count. It was Jiro's station.`;
       if (leftBehind("tomas")) t += `\n\nFor a moment nobody looks at anybody. The last one was four kilometers away.`; // SUN-LEFT-BEHIND-01
-      if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\nTomas: If that's Jiro, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. There's more that I think about it, and he can be the one to hear it.`;
+      // SUN-FEWER-TAPS-01: one of the three says something, and what Sela thinks of it can be asked for (src/scene-asks.js).
+      t += firstSaid(
+        isAlive("tomas") && state.recovered.tomas && `\n\nTomas: If that's Jiro, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. There's more that I think about it, and he can be the one to hear it.`,
+        isAlive("sela") && `\n\nSela: He has corrected our course for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference.`,
+        isAlive("lena") && `\n\nLena: Nineteen days of the same air. ${state.flags.crisis === "self" ? "You had four minutes of it, and I kept you a day. " : ""}He'll be half poisoned, dried out, and right about everything. Bring him in before the first two kill him.`);
+      // 0.27.2 allusion carriers: one-shot, anti-gotcha only
+      if (isAlive("lena") && state.promises.lena === "made" &&
+          (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
+        t += `\n\nLena has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," she says, so that only you can hear. "I check it more often than I check you."`;
       }
-      if (isAlive("lena")) {
-        t += `\n\nLena: Nineteen days of the same air. ${state.flags.crisis === "self" ? "You had four minutes of it, and I kept you a day. " : ""}He'll be half poisoned, dried out, and right about everything. Bring him in before the first two kill him.`;
-        // 0.27.2 allusion carrier — one-shot, anti-gotcha only
-        if (state.promises.lena === "made" &&
-            (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
-          t += `\n\nShe has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
-        }
-      }
-      if (isAlive("sela")) {
-        t += `\n\nSela: He has corrected our course for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference.`;
-        // 0.27.2 allusion carrier — one-shot, anti-gotcha only
-        if (state.promises.sela === "made" &&
-            (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-          t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
-        }
+      if (isAlive("sela") && state.promises.sela === "made" &&
+          (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
+        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
       }
       t += `\n\n${mira ? `Mira: Nobody has ever answered him. What are your orders?` : `Nobody has ever answered him. What are your orders?`}`;
       return t;

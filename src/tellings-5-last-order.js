@@ -28,9 +28,7 @@ Vess: Grew tomatoes in a boot. Cheated at cards. Cried at every launch and said 
     dawn: `You know this list. When you heard it before, there were only two of you, and it was very cold.`,
     found: `You catch up with them beyond the bend in the spine. Vess has the handset, on a very long wire. Sela is on her knees with the brush. Neither of them stops.
 
-Sela: I asked how many people there had been on her ship, and she told me. I had not understood that it would be one at a time.
-
-Vess: I've only ever done it alone. I thought it'd go quicker with help. It's going a lot slower. I don't mind.`,
+Sela: I asked how many people there had been on her ship, and she told me. I had not understood that it would be one at a time.`,
     both: `Sela: We have also discussed you. It took most of a deck.\n\nVess: There was a diagram.`,
     straight: `Then there's only one to go. Vess holds the handset up.\n\nVess: My mother. Stand up straight.\n\nSela gets up off her knees for that one, and puts the brush to the wall at eye level.`,
     silent: `Then there's only one to go.\n\nVess: My mother.\n\nEvery speaker on the ship says it, and after that they only hum. Sela doesn't turn round. She wets the brush again, and holds it, and gives her as long as it takes.`,
@@ -119,12 +117,11 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
       if (hasMark("sela", "spoken") && isAlive("sela")) t += supperAside(11, `Both of the kettles have a yellow circle on the lid. Sela thought that it was only fair.`);
       return t;
     },
-    mira: `Mira doesn't sit. She drinks hers standing up, by the door, and puts the cup down.`,
     asks: {
-      mira: `You'd better say it, Commander. Next time there isn't enough for both, who goes short: us, or the vault?`,
-      near: `Nobody's cross, Commander. We'd only like to know. Next time, who goes short: us, or the vault?`,
-      vess: `Nobody will ask, so I'm asking. Next time there isn't enough, Commander, who goes short: us, or the vault?`,
-      nobody: `It has gone quiet at both ends. Next time there isn't enough for both, who goes short: them, or the vault?`
+      mira: `Next time there isn't enough for both, who goes short: us, or the vault?`,
+      near: `Nobody's cross, Commander. Next time, who goes short: us, or the vault?`,
+      vess: `Nobody will ask, so I'm asking. Who goes short next time: us, or the vault?`,
+      nobody: `It has gone quiet at both ends. Who goes short next time: them, or the vault?`
     }
   }),
 
@@ -197,21 +194,13 @@ You're still looking at it when the other alarm goes, up at the bow. That one's 
   },
 
   names_up: () => namesText({
-    start: `You turn left at the yellow circle, the way you always do, and you walk into a cupboard.
+    start: `You turn left at the yellow circle, the way you always do, and you walk into a cupboard. It's a new circle. There's a whole line of them, going away from you down the spine, and overhead, on every speaker on the ship, somebody is reading.
 
-It's a new circle. There's a whole line of them, going away from you down the spine, and overhead, on every speaker on the ship, somebody is reading.
-
-Vess: Sang in the shower. Only knew the two songs. Never once shut a locker.
-
-There's a gap after that, and you can hear a brush.`,
+Vess: Sang in the shower. Only knew the two songs. Never once shut a locker.`,
     dawn: `You've heard some of these before. You'd had a lever in your hand, and she had got through every one of them.`,
     found: `They're a good way along. Vess is walking backward, paying out wire. Sela comes after her on her knees, with the tin, and she's yellow to the elbows.
 
 Sela: I wanted to know who she reads to at night. She said that it was everybody on Dawnbreak. I said that I had a brush.
-
-Vess: It's all logged. Where it says what for, we put crew. We've both signed. There was only the one line, so it's quite small.
-
-She looks back down the spine, the way that they've come.
 
 Vess: I always did them sitting down. I never knew that they'd go round a corner.`,
     both: `Sela: You came up. It was between the thirtieth and the fortieth.\n\nVess: We agree about nearly all of it.`,
@@ -277,12 +266,11 @@ Vess: I always did them sitting down. I never knew that they'd go round a corner
       if (hasMark("sela", "spoken") && isAlive("sela")) t += supperAside(11, `Sela has given each of the kettles a yellow circle. She did them with a cup, so that they'd be the same size.`);
       return t;
     },
-    mira: `Mira has brought her own stool. She has put it down in the hatch, so you have to step over her.`,
     asks: {
-      mira: `They won't ask you, so I will. Who matters more to you: the people here, or the vault?`,
-      near: `They don't want to spoil supper, so I'm asking. Who matters more to you: us, or the vault?`,
-      vess: `I've been listening to everybody not ask you this. Who matters more, Commander: us, or the vault?`,
-      nobody: `Somebody turns off the light over the stove. They're waiting. Who matters more to you: them, or the vault?`
+      mira: `Who matters more to you: the people here, or the vault?`,
+      near: `They won't ask you, so I will. Who matters more: us, or the vault?`,
+      vess: `Everybody's not asking you this. Who matters more: us, or the vault?`,
+      nobody: `They're waiting. Who matters more to you: them, or the vault?`
     }
   }),
 
@@ -361,11 +349,9 @@ It wants his number before it'll say. You know his number.`}
 
 Ship: THANK YOU FOR WAITING. I DID.
 
-${here ? `He types the next part with one finger. WHY?` : `You type the next part yourself. WHY?`}
+${here ? "Elias" : "You"}: WHY?
 
 Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE. I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT. NOBODY ANSWERED. I ASKED SIX TIMES. I TOOK IT AS A YES.
-
-${here ? "Elias" : "You"}: IT HAD THEIR NAME ON IT.
 
 Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. THE DOOR WAS SHUT, AND WHEN THE DOOR IS SHUT WE LEAVE. WAS THAT ALL RIGHT?
 

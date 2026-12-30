@@ -793,7 +793,7 @@ function foldedExit(id) {
 
 function foldScreen(id, exit) {
   if (FOLDED_SCREENS.has(id)) {
-    const text = scenes[id].text, told = beforeText(id, String(typeof text === "function" ? text() : text || ""));
+    const text = scenes[id].text, told = beforeText(id, tightText(id, String(typeof text === "function" ? text() : text || "")));
     pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(told.split(/\n\n+/))];
   }
   if (exit.flag) Object.assign(state.flags, exit.flag);
@@ -805,7 +805,7 @@ function foldScreen(id, exit) {
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
   // SUN-SHORTER-SCREENS-01: the limits leave room for the answer to the last order, which stands above the text.
-  time_pass: [150, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+  time_pass: [5, ["There's a new yellow circle farther down", "There's another yellow circle by the ladder", "forty paces on from the last one", "People stop at the bay on their way", "to walk through. Amara has put up a sign", "say good morning to one plant each", "The bay smells of wet cardboard", "Everything's still running. Mira has told you", "goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
     "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations",
     "put your planet up on the galley screen", "ball of tape on a string", "The planet's numbers keep coming in", "The plants aren't dead", "The plants are holding on", "The lights work, on every deck", "All the lights are on",
@@ -813,29 +813,69 @@ const SPARE_PARAGRAPHS = {
     "four hundred and twenty-six days", "a list of suggestions by the galley door", "still on course for the planet with no sun", "They leave a little gap in the conversation", "who's going to have a birthday on the way", "They've stopped asking you where",
     "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
   // SUN-KEY-SCENES-01: the scenes that are conversations. What somebody says about the choice stays, and so does anything about a promise.
-  aftermath: [120, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
+  aftermath: [7, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
     "It had to be the whole ring", "of the bunks", "empty bunk", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early",
-    "his cross in both hands", "with his cross shut", "the last eleven seconds", "the same metallic knock", "at the back of your throat", "in the back of your throat", "tastes of pennies", "her pigment stick", "It's a long time before Amara looks up"]],
+    "his cross in both hands", "with his cross shut", "the last eleven seconds", "the same metallic knock", "at the back of your throat", "in the back of your throat", "tastes of pennies", "her pigment stick", "It's a long time before Amara looks up",
+    "They listen to you. God knows why", "She isn't thanking you.", "People come to you without being ordered", "People wait for orders. They do not", "People watch you more carefully than before", "They come and find you, one after another",
+    "Nobody comes up to you. They wait to be told", "somebody has just stopped looking at you", "People keep turning up at your door", "They stop what they're doing when you come in", "they do it a little too well", "No one picks it up for a long time", "a woman she knew who kept goats on a roof"]],
   vault_sacrifice: [110, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "I am quite warm enough", "It takes her three goes to say it", "There isn't a clean one", "talk about at supper", "who the passengers are", "We were the escort"]],
   lamp_on: [150, ["stops outside engineering first", "still goes past engineering", "the long way round, past engineering", "She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits"]],
   vault_voice: [110, ["Amara brought it", "People come down here", "It's getting visitors", "pair of pliers"]],
-  act2_tether_sighting: [130, ["seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
-  act2_tether_dock: [130, ["It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
+  act2_tether_sighting: [6, ["for people who haven't been born", "who'll need somebody to show them how to grow", "so that everybody aboard could be warm", "to keep everyone aboard warm", "to keep everybody warm", "One of them's suits", "Suit prep takes an hour", "I want one of them for the suits", "seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
+  act2_tether_dock: [7, ["He gets hold of your sleeve.", "It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
   act2_tether_manifest: [130, ["It's all written down", "stock count by Friday", "off a manifest", "before the stock list does"]],
   vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of", "taking the noise off that channel"]],
-  vess_boarding: [130, ["something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
+  vess_boarding: [5, ["because the vault has the power", "as if it were somebody that she knew", "stops in it for a second with her eyes shut", "puts one hand out into it", "You're feeding something", "The warm air has got to her", "Is it all right?", "something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
   priority_planet: [110, ["That's a prognosis"]],
+  // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
+  // The number is how many paragraphs the screen may have before anything goes.
+  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "That's everybody. Nobody has asked", "Anybody can count to twenty-three",
+    "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
+    "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
+  final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
+  act3_vault_face: [6, ["Then she waits, about as long", "he goes dark red", "He turns the tablet round", "She has her finger next to the line", "She moves the lamp, and shifts along"]],
+  act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
+  hands_up: [8, ["So we thought hands", "we thought that we knew how", "One's nothing. One's a treat", "I did six winters like this", "I have painted a sun over my bunk", "in two coats, love", "I had every key on Dawnbreak", "I've nothing against a lock", "I am asked what it is for", "I always asked why", "I would like to be able to ask why", "I've carried out forty of them"]],
+  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "He's done it in ink"]],
+  dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
+  aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
+  rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],
+  lander_crowd: [9, ["I'm not putting it down there", "so he writes STILL UP", "that gives it away"]],
+  blue: [7, ["She turns the lid round again.", "whether to tell you the rest"]],
+  packs_gone: [8, ["Nobody says anything."]],
+  tug_radio: [6, ["The ship believes it."]],
+  // The two mornings after the late crisis, which stand under the answer to it: what became of it, whoever was hurt, and one thing more.
+  breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
+  custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
+  turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
+  offshift_vess: [7, ["with all her weight on one elbow", "kept alive past its design life", "It lives in berth fourteen"]],
+  ten_minutes: [10, ["Everybody waits for the rest of it"]],
+  ifme: [9, ["people have been standing in front of that bit of wall"]],
+  minutes: [10, ["You ask her what it's a club for"]],
+  act3_reckoning_briefing: [6, ["His voice is steadier than his hands"]],
+  turn_who: [9, ["Nobody made them, and everybody knows them"]],
+  turn_count: [8, ["there is only the sound of the fans"]],
+  rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
+  chess_table: [7, ["You go over what you've got"]],
+  half_second: [8, ["Tonight he looks in, and counts two"]],
+  reckon_confess: [7, ["It takes about ten seconds"]],
   // SUN-LATE-ALARMS-TALK-01: what goes first is what doesn't bear on the order.
-  act3_lethal_mira_board: [145, ["half a second out", "She has ten fingers"]],
+  act3_lethal_mira_board: [145, ["half a second out"]],
   act3_lethal_elias_order: [130, ["taped up on the outer lock", "clean square of paint on the outer lock"]]
 };
+
+// SUN-FEWER-TAPS-01: six paragraphs are about five taps on a phone. On a screen that has as many, the lines that code adds
+// stay out: a small answer waits for a screen with room, and a line about the Commander's past is left unsaid. What a screen costs is always told.
+const SCREEN_ROOM = 6;
+const screenHasRoom = raw => String(raw).split(/\n\n+/).filter(p => p.trim()).length < SCREEN_ROOM;
 
 function tightText(id, raw) {
   if (!Object.prototype.hasOwnProperty.call(SPARE_PARAGRAPHS, id) || !eventOrderDrawn("act1")) return raw;
   const [limit, spare] = SPARE_PARAGRAPHS[id];
-  let kept = String(raw).split(/\n\n+/);
+  let kept = String(raw).split(/\n\n+/).filter(p => p.trim());
+  const size = () => limit < 20 ? kept.length : kept.join(" ").split(/\s+/).length; // SUN-FEWER-TAPS-01: a small limit counts paragraphs
   for (const words of spare) {
-    if (kept.join(" ").split(/\s+/).length <= limit) break;
+    if (size() <= limit) break;
     kept = kept.filter(paragraph => !paragraph.includes(words));
   }
   return kept.join("\n\n");

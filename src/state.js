@@ -905,6 +905,8 @@ function lateWearText(id, raw) {
   return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
 }
 // SUN-LATE-ALARMS-TALK-01: a line that joins a screen's text at its end. A screen that ends on a question keeps the question last.
+// SUN-FEWER-TAPS-01: of the things that somebody could say about your past orders, the first that's true, and only that one.
+const firstSaid = (...lines) => lines.find(Boolean) || "";
 function beforeQuestion(raw, line, always) {
   const text = String(raw).trimEnd(), at = text.lastIndexOf("\n\n");
   return at > 0 && (always || text.endsWith("?")) ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : `${raw}\n\n${line}`;
