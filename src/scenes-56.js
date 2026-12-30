@@ -205,12 +205,13 @@ registerScenes({
     },
     text: () => nightAllHas(state.flags.landfall_night) ? nightAllText("landfall") : landfallPartners().includes(state.flags.landfall_night)
       ? LANDFALL_HOURS[state.flags.landfall_night].replace("She isn't fast anymore.", state.flags.vess_intimate ? "She isn't fast anymore." : "She isn't fast.") : `There's nobody in the bunk. It's an hour to the bell.`,
-    choices: [
+    get choices() { return [
       { text: "Stay until the bell.", next: "landfall_threshold",
         reply: `The bell goes. Nobody moves for a whole minute. It's the latest that you've ever been for anything.` },
       { text: "Stay until they're asleep. Then go up, and watch the cloud come.", next: "landfall_threshold",
-        reply: `You're on the bridge when the first of the cloud shuts over the glass. You still smell of somebody else. Nobody mentions it.` }
-    ]
+        reply: `You're on the bridge when the first of the cloud shuts over the glass. You still smell of somebody else. Nobody mentions it.` },
+      ...leadOffer("landfall_night_hour")
+    ]; }
   },
 
   // PRE: landfall_night or landfall_night_hour | WRITES: landfall_first | DEATH: none

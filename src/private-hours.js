@@ -91,7 +91,8 @@ const PRIVATE_HOURS = {
   outside_cycle: [() => outsideCompanion(), "Nine minutes in the lock"],
   circle_evening_hour: [() => state.flags.circle_evening, "An ordinary evening"],
   landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"],
-  turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"]
+  turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"],
+  lead_tonight: [() => leadWho(), "Who leads"]
 };
 const PRIVATE_HOURS_PEOPLE = ["lena", "mira", "amara", "sela", "vess", "all", "amara_tomas", "elias", "tomas", "jiro"];
 const PRIVATE_HOURS_ENDINGS = ["The Yellow Circle", "Landfall", "The Living Ship", "The Quiet Ship", "Still Burning", "Fracture", "The Long Dark", "The Way Back"];
