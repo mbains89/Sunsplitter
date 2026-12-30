@@ -17,10 +17,6 @@ function checks() {
   let clock = 10000;
   Date.now = () => clock;
   const choices = document.getElementById("choices");
-  Object.defineProperty(choices, "innerHTML", {
-    get() { return this.__html || ""; },
-    set(value) { this.__html = value; this.children = []; }, configurable: true
-  });
   const create = document.createElement;
   document.createElement = function(tag) {
     const element = create(tag), listeners = new Map();

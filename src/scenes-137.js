@@ -313,7 +313,9 @@ You hold the end. She walks off, counting, and paints a yellow circle on the wal
 
 Sela: That is three. There are twenty-three on my card. It is a blessing, for the ship.
 
-Sela: They gave it to me to do, so I do one a day. When somebody gives you a job, do you like it?`
+Sela: I was to do them all in an afternoon, and be back for supper. Then the ship left. So I do one a day.
+
+Sela: When somebody gives you a job, do you like it?`
       : `${inTelling(`Sela is outside your hatch with a ball of string.
 
 "I need somebody to hold the end," she says. "Everybody else is doing something."`,
@@ -331,13 +333,13 @@ ${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and h
 "I was to do them all in an afternoon, and be back for supper," she says. "Then the ship left. It is the only thing that I have been given to do, so I am doing one a day." She winds. "When somebody gives you a job, do you like it? I do not mean what it was. I mean being given it."`}`,
     asks: () => [
       { who: "sela", say: "What are the numbers for?", answer: "Sela: The ones in front are how far to walk. I think that the ones behind are hymns. Nobody said." },
-      { who: "sela", say: "Who gave you the card?", answer: "Sela: The people who gave me the crate. I was to do them all in an afternoon, and be back for supper. Then the ship left." }
+      { who: "sela", say: "Who gave you the card?", answer: "Sela: The people who gave me the crate. They were all so pleased with me." }
     ],
     choices: [
       { text: "\"I do. I like knowing what to do in the morning.\"", next: "lives_back", flag: { list_held: "morning" }, affinity: { sela: 5 }, effects: { cohesion: 1 },
         reply: [{ who: "sela", text: `Sela: Yes. That is it exactly. I have twenty more mornings.` }, `She's so pleased that she drops the string, and has to go after it down the corridor.`] },
       { text: "\"Not until I know what it's for.\"", next: "lives_back", flag: { list_held: "asked" }, trust: { sela: 5 },
-        reply: [{ who: "sela", text: `Sela: I did not ask. It seemed rude. They were all so pleased with me.` }, `She looks at the card for a moment. Then she puts it away in her pocket, and does up the button.`] },
+        reply: [{ who: "sela", text: `Sela: I did not ask. It seemed rude. I had a new coat on.` }, `She looks at the card for a moment. Then she puts it away in her pocket, and does up the button.`] },
       { text: "\"Give me the other end. I'll walk, and you count.\"", next: "lives_back", flag: { list_held: "string" }, affinity: { sela: 3 }, trust: { sela: 2 },
         reply: [`You do number four together. Your paces are longer than hers, so you have to do it again. By the end of it you're walking like Sela, with your hands behind you, and somebody has seen.`] }
     ]

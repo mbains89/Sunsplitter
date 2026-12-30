@@ -15,16 +15,6 @@ const KEY = "sunsplitter_ship_memory_v1";
 // Same LCG as the no-repeat-lap runner; clears the #choices stub the way a browser would.
 const RUNNER = `
   globalThis.__smInstallRunner = () => {
-    const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", {
-        configurable: true,
-        get: () => html,
-        set: value => { html = String(value); choicesEl.children.length = 0; }
-      });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
   };
   globalThis.__smEnabled = c => c && choiceIsOpen(c);
   // Title "New run" as a player does it: startGame, then the in-page confirm and the commander form.

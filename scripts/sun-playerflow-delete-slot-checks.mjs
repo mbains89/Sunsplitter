@@ -404,12 +404,6 @@ function headlessChecks() {
 
 // In each realm: a seeded picker over the choices a player could press, one choice step, and the bar.
 const TAB_HELPERS = seedValue => `(() => {
-  const choicesEl = document.getElementById("choices");
-  if (choicesEl && !choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const proto = Object.getPrototypeOf(document.getElementById("story"));
   proto.focus = function () { document.activeElement = this; };
   window.confirm = () => true;

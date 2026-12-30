@@ -191,12 +191,12 @@ Something in the dark part of the ship knocks, every so often. The first few tim
       loop: ` The loop that you gave the coolant to is all that's still running in there.`,
       medical: ` The coolant that would have saved it is in Lena's sterile field.`,
       split: ` It had half a tank, and it needed a whole one.`
-    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` They've been on half rations for two days.` : ``}`;
+    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` You've had them on half rations for two days, so they'll use it up fast.` : ``}`;
     if (isAlive("mira")) t += `\n\nMira: I can let the air out of that section. The rest of us are safe, and they aren't. Or I can cut the door. ${f.priority === "repairs" ? `We did those seals first, so if the cut runs, it'll run slowly.` : `If the cut runs, it takes this section too.`}`;
     if (isAlive("elias")) t += `\n\nElias: Vent it. ${f.elias_power === "high" ? `I can have it done before you've finished nodding.` : f.elias_power === "limited" ? `When you say, Commander.` : `Now.`}`;
-    if (isAlive("lena") && isAlive("sela")) t += `\n\nThere are three taps on the other side of the door, very even.\n\nLena: That's Sela.${f.lena_authority === false ? ` Shall I fetch you a form?` : ``}`;
-    if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You gave me your word about this, love. I'm still breathing. I only mention it.`;
-    if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You promised me something about that.`;
+    if (isAlive("lena") && isAlive("sela")) t += `\n\nSomebody is knocking on the other side of the door, very evenly.\n\nLena: That's Sela.${f.lena_authority === false ? ` Shall I fetch you a form?` : ``}`;
+    if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
+    if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that I would not be what it costs.`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
     return t;
   },
@@ -471,8 +471,8 @@ There's no life support on the lower habitation ring.${{
       : f.elias_power === "limited" ? `\n\n"Vent it," says Elias. He has stepped back from the panel, all the way to the wall. "It has to be your order."`
         : `\n\n"Vent it," says Elias. He says it to the panel, and not to you.`;
     if (isAlive("lena") && isAlive("sela")) t += f.lena_authority === false ? `\n\nSomebody in there is knocking, quite politely. "That's Sela behind that door," says Lena. "I'd put in a request, but you'd want it by yesterday."` : `\n\nSomebody in there is knocking, quite politely. "That's Sela behind that door," says Lena. She already has her bag.${isAlive("elias") ? ` "If you say it again, Elias, you can use her name."` : ``}`;
-    if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara, on the intercom: "You gave me your word about this, love. I'm still breathing. I only mention it."`;
-    if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela, on the intercom: "Commander. I can hear that you are all afraid out there. You promised me something about that."`;
+    if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara, on the intercom: "You told me you'd never open that valve on the living, love. Well, I'm living."`;
+    if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela, on the intercom: "Commander. I can hear that you are all afraid out there. You said that I would not be what it costs."`;
     if (isAlive("tomas")) t += `\n\nTomas is watching your face. Whatever he thinks, he's keeping it to himself.`;
     return `${t}\n\nThe panel gives them three minutes and fifty seconds. Then it's forty-nine.`;
   },

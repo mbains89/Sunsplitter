@@ -100,7 +100,7 @@ export function pregnancyLenaChecks(runtime) {
       for (const [k, v] of Object.entries(c.effects || {})) expected[k] += v;
       expected.flags.pregnancy_risk = c.flag.pregnancy_risk;
       if (c.lean) expected.ideology.living += 3;
-      click(c.text);
+      click(escapeHtml(c.text));
       expect(snapshot() === JSON.stringify(expected), "medical choice changed more than original delta");
       const raw = readRawSave();
       for (let repeat = 0; repeat < 2; repeat++) {
