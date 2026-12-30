@@ -18,15 +18,15 @@
 //   effects, trust, affinity and lean. The flags of the rooms themselves are listed in src/state.js.
 // DEATH EXPOSURE: none. A room is one more way out of a deadly order or a crisis; it never takes one away.
 // DEAD SPEECH/APPEARANCE: every line is gated by isAlive. Tomas, Jiro and Vess are not aboard at the first two repairs.
-// IMAGE: none on rooms_plan, which shows a drawing of the ship (roomsPlanHtml). Wanted: a plate for each room.
+// IMAGE: none on rooms_plan, which shows the ship cut open (roomsPlanHtml, images/map_ship_plan.webp). Wanted: a plate for each room.
 // ═════════════════════════════════════════════════════════════════
 
-// name: in the middle of a sentence. order and hint: the button. label: the drawing, on one line or two. warm: which end
+// name: in the middle of a sentence. order and hint: the button. label and use: the drawing, what it is called there and what it is for. warm: which end
 // of the ship it belongs to. cost: what the repair takes. seen: the corridor afterward. hint and seen: one for each round (byRound). after, land and quiet: the endings.
 // shut: the ending of a run that never opened it.
 const ROOMS = {
   surgery: {
-    name: "the operating room", label: ["Operating", "room"], cost: { supplies: -6 }, warm: true, trust: { lena: 4 },
+    name: "the operating room", label: "Operating room", use: "For the badly hurt", cost: { supplies: -6 }, warm: true, trust: { lena: 4 },
     order: "The operating room.", hint: ["For when somebody has hours, and not days.", "Somewhere to mend what can only be bandaged now.", "The next bad day may need a table and a lamp."],
     seen: [`There are shoes in a row outside the operating room, and there's a quarrel going on about whose are whose.`,
       `Somebody has swept the corridor outside the operating room, and then swept it again. People have started to lower their voices there.`,
@@ -38,7 +38,7 @@ const ROOMS = {
       : `The door marked OPERATING ROOM is still shut. Nobody has needed it yet. They all say "yet."`
   },
   baths: {
-    name: "the baths", label: ["The baths"], cost: { supplies: -3, integrity: -2 }, warm: true, affinity: { amara: 3 },
+    name: "the baths", label: "The baths", use: "Warm water, rest", cost: { supplies: -3, integrity: -2 }, warm: true, affinity: { amara: 3 },
     order: "The baths.", hint: ["A great deal of water, if the ship ever runs hot, or foul.", "Warm water, and enough of it to cool the ship down.", "Everybody could be clean at the same time. The water has other uses."],
     seen: [`There are wet footprints all the way along the spine. Nobody has complained about them.`,
       `There are towels hanging up all along the spine. You have to walk with one hand in front of you.`,
@@ -50,7 +50,7 @@ const ROOMS = {
     shut: () => `Behind one of the shut doors there's supposed to be a swimming bath. Some nights people say that they can hear it.`
   },
   kitchen: {
-    name: "the big kitchen", label: ["The big", "kitchen"], cost: { integrity: -3, supplies: -2 }, warm: true, affinity: { amara: 3 },
+    name: "the big kitchen", label: "The big kitchen", use: "Meals together", cost: { integrity: -3, supplies: -2 }, warm: true, affinity: { amara: 3 },
     order: "The big kitchen.", hint: ["One table, long enough for everybody.", "An oven that can do more than one loaf.", "Somewhere to eat that isn't standing up."],
     seen: [`You can smell bread from the bridge. It makes it very hard to give an order.`,
       `There's flour on the handrails. You can follow it forward, all the way from the big kitchen to your own door.`,
@@ -63,7 +63,7 @@ const ROOMS = {
     shut: () => `The big kitchen is still shut. Somebody has written a menu on the door. It changes every day.`
   },
   cinema: {
-    name: "the cinema", label: ["The cinema"], cost: { supplies: -4 }, warm: true, affinity: { sela: 3 },
+    name: "the cinema", label: "The cinema", use: "Time off", cost: { supplies: -4 }, warm: true, affinity: { sela: 3 },
     order: "The cinema.", hint: ["Somewhere to sit that isn't work.", "Two hours when nobody looks at a gauge.", "Somewhere dark that's meant to be dark."],
     seen: [`Somebody has cut a ticket window in the side of a crate. There aren't any tickets. You're asked for one all the same.`,
       `People have started to have their own seats in the cinema. Nobody has written it down, and nobody gets it wrong.`,
@@ -77,7 +77,7 @@ const ROOMS = {
     shut: () => `The cinema is still shut. There's a poster on the door for something that was coming soon.`
   },
   lathe: {
-    name: "the machine shop", label: ["Machine", "shop"], cost: { supplies: -5 }, warm: false, trust: { mira: 3 },
+    name: "the machine shop", label: "Machine shop", use: "Makes spare parts", cost: { supplies: -5 }, warm: false, trust: { mira: 3 },
     order: "The machine shop.", hint: ["Whatever breaks, you could make another one.", "Spare parts that you don't have to go and find.", "It can make nearly anything, if it's given a drawing."],
     seen: [`The lathe has been running all night. It has got into people's dreams as the sea.`,
       `There's a bowl of brass shavings on the galley table. Somebody thought that they were pretty.`,
@@ -89,7 +89,7 @@ const ROOMS = {
       : `The machine shop is still shut. ${isAlive("mira") ? "Mira pats the door when she goes by, as you would a horse." : "Things that break are put outside it, in a row."}`
   },
   suits: {
-    name: "the suit room", label: ["Suit", "room"], cost: { supplies: -4 }, warm: false, trust: { elias: 3 },
+    name: "the suit room", label: "Suit room", use: "Longer walks outside", cost: { supplies: -4 }, warm: false, trust: { elias: 3 },
     order: "The suit room.", hint: ["Suits with an hour of air in them, and not nine minutes.", "An hour outside, for anybody who has to go.", "The suits that you've got are good for nine minutes. These are good for sixty."],
     seen: [`There's a new sort of footstep on the hull. It isn't in any hurry.`,
       `Somebody went outside last night for a loose panel, and took their time. They say that you can see the whole ship from there.`,
@@ -102,7 +102,7 @@ const ROOMS = {
       : `The suit room is still shut. The old suits hang on the hooks outside. They're good for nine minutes, if you don't talk.`
   },
   archive: {
-    name: "the records room", label: ["Records", "room"], cost: { integrity: -3 }, warm: false, affinity: { mira: 2 },
+    name: "the records room", label: "Records room", use: "Old ship drawings", cost: { integrity: -3 }, warm: false, affinity: { mira: 2 },
     order: "The records room.", hint: ["Drawings of the ship, as she was really built.", "What's behind every wall, if somebody wrote it down.", "The ship doesn't match her own map. This might say why."],
     seen: [`Somebody has moved a wall by two feet, on the drawing in the corridor. They've initialed it. It was always there.`,
       `There's a new door in the corridor. It's as old as the ship. Somebody found it on a drawing, and it's a cupboard.`,
@@ -284,65 +284,44 @@ registerScenes({
 });
 
 // ─── The drawing ─────────────────────────────────────────────────
-// Drawn from the run's own flags each time it is shown, and kept nowhere. Bow at the top. A room that this run hasn't got is
-// hatched, a shut one is dark, one that has been opened is lit, and one that the frost has had is crossed through.
+// Drawn from the run's own flags each time it is shown, and kept nowhere. Bow at the top. SUN-MAP-LOOK-01: the hull and the rooms that
+// people live in are one picture (images/map_ship_plan.webp), and the seven others are laid over it: one that this run hasn't got is
+// hatched, a shut one is a locked door, one that has been opened shows its own picture, and one that the frost has had is white.
 const ROOMS_DECK = [
-  [{ label: ["Bridge"], wide: true }],
-  [{ label: ["Medbay"] }, { key: "surgery" }],
-  [{ label: ["Galley"] }, { key: "kitchen" }],
-  [{ label: ["Berths"] }, { key: "cinema" }],
-  [{ label: ["Growing", "bay"] }, { key: "baths" }],
-  [{ key: "archive" }, { key: "suits" }],
-  [{ label: ["The vault"], wide: true }],
-  [{ key: "lathe" }, { label: ["Engine", "room"] }]
+  { top: 34.5, tall: 35.5, cells: [{ label: "Bridge" }] },
+  { top: 76, tall: 53.7, cells: [{ label: "Medbay" }, { key: "surgery" }] },
+  { top: 134.5, tall: 53, cells: [{ label: "Galley" }, { key: "kitchen" }] },
+  { top: 191.7, tall: 53.7, cells: [{ label: "Berths" }, { key: "cinema" }] },
+  { top: 249.7, tall: 53, cells: [{ label: "Growing bay" }, { key: "baths" }] },
+  { top: 307, tall: 53, cells: [{ key: "archive" }, { key: "suits" }] },
+  { top: 364.5, tall: 42.5, cells: [{ label: "The vault" }] },
+  { top: 412.5, tall: 51, cells: [{ key: "lathe" }, { label: "Engine room" }] }
 ];
 function roomState(key) {
   return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key ? "gone" : "shut";
 }
 function roomsPlanHtml() {
   if (!roomsOn()) return "";
-  const ROW = 36, GAP = 5, TOP = 40, LEFT = 46, WIDE = 248, HALF = 118, asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
-  const cells = ROOMS_DECK.flatMap((row, r) => row.map((cell, c) => {
-    const x = LEFT + (c ? WIDE - HALF : 0), y = TOP + r * (ROW + GAP), w = cell.wide ? WIDE : HALF;
-    const kind = cell.key ? roomState(cell.key) : "lived", label = cell.key ? ROOMS[cell.key].label : cell.label;
-    const tap = asking && kind === "shut" ? ` data-room="${cell.key}"` : "", first = y + ROW / 2 + (label.length > 1 ? -2 : 5);
-    return `<g class="deck-room deck-${kind}"${tap}><rect x="${x}" y="${y}" width="${w}" height="${ROW}" rx="3"/>` +
-      `<text x="${x + w / 2}" y="${first}">${label.map((line, i) => `<tspan x="${x + w / 2}" dy="${i ? 14 : 0}">${escapeHtml(line)}</tspan>`).join("")}</text>` +
-      (kind === "gone" ? `<path class="deck-cross" d="M${x + 4} ${y + 4} L${x + w - 4} ${y + ROW - 4} M${x + w - 4} ${y + 4} L${x + 4} ${y + ROW - 4}"/>` : "") + `</g>`;
-  })).join("");
-  const bottom = TOP + ROOMS_DECK.length * (ROW + GAP), height = bottom + 48;
-  const hull = `M170 6 C214 14 306 22 306 58 L306 ${bottom - 4} L286 ${bottom + 12} L54 ${bottom + 12} L34 ${bottom - 4} L34 58 C34 22 126 14 170 6 Z`;
-  const engines = [84, 146, 208].map(x => `<path class="deck-hull" d="M${x} ${bottom + 12} L${x - 6} ${bottom + 26} L${x + 54 - 16} ${bottom + 26} L${x + 32} ${bottom + 12}"/>`).join("");
-  const lost = ROOM_KEYS.some(room => roomState(room) === "gone"), spots = lost ? [44, 98, 158, 218] : [62, 128, 202];
-  const key = [["open", "Lit"], ["shut", "Shut"], ...(lost ? [["gone", "Lost"]] : []), ["none", "Never built"]].map(([kind, word], i) => {
-    const x = spots[i], y = height - 15, cross = kind === "gone" ? `<path class="deck-cross" d="M${x + 2} ${y + 2} L${x + 10} ${y + 10} M${x + 10} ${y + 2} L${x + 2} ${y + 10}"/>` : "";
-    return `<g class="deck-room deck-${kind}"><rect x="${x}" y="${y}" width="12" height="12" rx="2"/>${cross}</g><text class="deck-key" x="${x + 18}" y="${height - 5}">${word}</text>`;
-  }).join("");
+  const asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
+  // The picture has every room lit. A room that isn't open is covered: a shutter, the frost, or a frame with nothing in it.
+  const cells = ROOMS_DECK.map(row => row.cells.map((cell, c) => {
+    const { top, tall } = row, foot = top + tall, x = c ? 173.5 : 31.5, wide = row.cells.length === 1 ? 277.5 : c ? 135.5 : 134.5, box = `x="${x}" y="${top}" width="${wide}" height="${tall}"`;
+    const text = (kind, at, words) => `<text class="deck-${kind}" x="${x + 8}" y="${at}">${escapeHtml(words)}</text>`, shade = `<rect class="deck-dim" ${box} fill="url(#deck-shade)"/>`;
+    if (!cell.key) return shade + text("name", foot - 8, cell.label);
+    const room = ROOMS[cell.key], kind = roomState(cell.key), cover = { shut: "room_shut", gone: `frost_${cell.key}`, none: "room_none" }[kind];
+    return `<g class="deck-room deck-${kind}"${asking && kind === "shut" ? ` data-go="${roomsOffered().indexOf(cell.key)}"` : ""}>` +
+      (cover ? `<rect class="deck-cover" ${box}/><image href="images/map_${cover}.webp" ${box} preserveAspectRatio="none"/>` : "") + shade +
+      (kind === "none" ? "" : `<rect class="deck-edge" ${box} rx="4"/>`) +
+      text("name", foot - 21, room.label) + text("use", foot - 7, { none: "Never built", gone: "Lost to the frost" }[kind] || room.use) + `</g>`;
+  }).join("")).join("");
   const said = kind => ROOM_KEYS.filter(room => roomState(room) === kind).map(room => ROOMS[room].name);
   const heard = [["open", "lit"], ["shut", "shut"], ["gone", "lost to the frost"], ["none", "never built"]].map(([kind, word]) => said(kind).length ? `${word}: ${said(kind).join(", ")}` : "").filter(Boolean).join("; ");
-  return `<svg class="deck-plan" viewBox="0 0 340 ${height}" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}">` +
-    `<defs><pattern id="deck-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="deck-hatch" d="M0 0 V7"/></pattern></defs>` +
-    `<path class="deck-hull" d="${hull}"/>${engines}${cells}${key}</svg>`;
+  return `<svg class="deck-plan" viewBox="0 0 340 512" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}"><defs><linearGradient id="deck-shade" x2="0" y2="1"><stop offset=".35" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".82"/></linearGradient></defs><image href="images/map_ship_plan.webp" width="340" height="512"/>${cells}</svg>`;
 }
 // Stands above the text of the screen that asks, where a picture would be.
 function roomsSceneHtml(id) {
   return id === "rooms_plan" ? roomsPlanHtml() : "";
 }
-
-// A tap on a dark room finds its button. The buttons are the order; the drawing only points.
-function roomsPlanTap(event) {
-  const cell = event.target && event.target.closest ? event.target.closest(".deck-room[data-room]") : null;
-  const list = document.getElementById("choices");
-  if (!cell || !list) return;
-  const button = [...list.querySelectorAll("button")].find(b => b.textContent.includes(ROOMS[cell.dataset.room].order));
-  if (!button || !button.offsetParent) return;
-  for (const other of list.querySelectorAll(".deck-picked")) other.classList.remove("deck-picked");
-  for (const other of document.querySelectorAll(".deck-room.deck-pointed")) other.classList.remove("deck-pointed");
-  cell.classList.add("deck-pointed");
-  button.classList.add("deck-picked");
-  button.scrollIntoView({ block: "center", behavior: "auto" });
-}
-if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("click", roomsPlanTap);
 
 // ─── The endings and What Remains. Text only. ───
 
