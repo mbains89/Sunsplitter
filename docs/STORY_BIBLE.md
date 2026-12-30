@@ -254,7 +254,7 @@ on Dawnbreak called Niamh worked nights and never met her, and Vess read that na
 
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-144.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few, and he and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
-out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there, and he can see both ends of the corridor. If he has died, the legs are in his locker, with a label.
+out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.
 
 **In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for two weeks, with Mira's card on it that said
 DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira

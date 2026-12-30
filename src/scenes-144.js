@@ -58,19 +58,15 @@ registerScenes({
         : `Elias is at your hatch at midnight. He wants you to help him carry a sofa.`;
       return `${open}
 
-It comes from the passenger lounge on Deck 2. It still has the plastic on, because nobody has ever sat on it. "There are ${word(n)} of us," says Elias, "and ${word(n - 1)} chairs in the common area."
+It's from the passenger lounge on Deck 2, with the plastic still on. "There are ${word(n)} of us," says Elias, "and ${word(n - 1)} chairs in the common area."
 
 "You eat standing up," you say.
 
-"Yes," says Elias. "There are ${word(n - 1)} chairs."
+"Yes," says Elias.
 
-So you take the other end. He goes first, and he calls out the corners. "Left. Your left. Down. The other down." It goes very well for two decks.
+So you take the other end. It goes very well for two decks. Then you get to the bend by the berths, and by one in the morning it's jammed right across the corridor. It won't go forward, and it won't go back.
 
-Then you get to the bend by the berths, and it stops. You try it on its side, and you try it on its back. Every time, it goes in a bit further. By one in the morning it's jammed right across the corridor with its feet off the floor, and it won't go forward and it won't go back.
-
-You're on one side of it, and Elias is on the other. You can see him from the eyes up.
-
-"I measured the sofa," says Elias. He has a look at the walls. "I didn't measure this."`;
+Elias is on the other side of it. You can see him from the eyes up. "I measured the sofa," he says. He has a look at the walls. "I didn't measure this."`;
     },
     choices: [
       { text: "Push it as hard as you can, together, on three.", next: "lives_back", effects: { cohesion: 2 }, flag: { sofa: "push" }, affinity: { elias: 6 }, trust: { elias: 3 }, remember: "You and Elias got a sofa stuck in the corridor by the berths.",
@@ -88,40 +84,30 @@ You're on one side of it, and Elias is on the other. You can see him from the ey
     onEnter: () => { const who = sofaNewcomer(state.flags.lives_next); if (!who || !isAlive(who)) return "lives_back"; },
     get text() {
       const elias = sofaElias();
-      if (sofaNewcomer(state.flags.lives_next) === "jiro") return `Jiro is measuring the sofa. It's three in the morning, and he only came aboard yesterday, and he wants to know how it got into the corridor.
+      if (sofaNewcomer(state.flags.lives_next) === "jiro") return `Jiro is measuring the sofa. It's three in the morning, and he only came aboard yesterday, and he wants to know how it got into the corridor. "It's thirty centimeters too long," says Jiro. "I've drawn it. It isn't possible."
 
-"It's two hundred and ten centimeters long," says Jiro. "The corridor's a hundred and eighty, and there's a bend in it. I've drawn it. It isn't possible."
-
-${elias ? `"It got in," says Elias, from the other side. He's on his rounds.
-
-Jiro holds the drawing up, so that Elias can see it over the back.
-
-"I was there," says Elias.` : `"It got in," you say. "There were two of us."
+${elias ? `"I was there," says Elias, from the other side. He's on his rounds.` : `"It got in," you say. "There were two of us."
 
 "Who was the other one?" says Jiro.
 
-You tell him about Elias. It takes a while. Jiro listens to all of it, and then he writes something on the drawing, very small, by the end that was carried backward. It says E. KANE.`}
+You tell him about Elias. It takes a while. Jiro writes E. KANE on the drawing, very small, at one end.`}
 
-Jiro crosses something out. Then he sits down at one end, very straight, with his ruler on his knee.
+Then Jiro sits down, very straight, with his ruler on his knee.
 
-"It's a sofa for three," says Jiro. "It's on the label." He looks at the place next to him, and he doesn't look at you. "I'm only saying what's on the label."`;
+"It's a sofa for three," says Jiro. He looks at the place next to him, and not at you. "I'm only saying what's on the label."`;
       return `Tomas is lying on the sofa in the dark, in somebody else's boots. He came aboard yesterday, and he has a berth of his own, and he can't sleep in it.
 
-"It's got a door," says Tomas. "I've had about enough of doors." He sits up, so that there's room for you. "I've been trying to work out what this is doing in the middle of a corridor, and I didn't like to ask, in case it was a custom."
+"It's got a door," says Tomas. "I've had about enough of doors." He sits up, so that there's room for you, and he asks what a sofa is doing in the middle of a corridor.
 
 ${elias ? `"It's stuck," you say.
 
 "It's a checkpoint," says Elias, out of the dark on the other side. He's on his rounds.
 
-"Then I ought to have something to show you," says Tomas. He goes through all his pockets, one after the other. What he has got is half a ration bar. It's the one that he was keeping for last, when he was out there on his own. He breaks it in three, on his knee, and he holds a piece up over the back of the sofa until a hand comes and takes it.
-
-It tastes of pocket. You all eat it as if it were supper.` : `"It's stuck," you say. "Elias and I were carrying it."
+Tomas goes through his pockets for something to show him. What he has got is half a ration bar, the one that he was keeping for last when he was out there on his own. He breaks it in three, and he holds a piece up over the back until a hand comes and takes it.` : `"It's stuck," you say. "Elias and I were carrying it."
 
 "Which one's Elias?" says Tomas.
 
-You tell him. It takes a while. Tomas goes through his pockets, and what he has got is half a ration bar. It's the one that he was keeping for last, when he was out there on his own. He breaks it in three, and he gives you a piece, and he puts one on the arm of the sofa.
-
-It tastes of pocket. You both eat it as if it were supper.`}`;
+You tell him. It takes a while. What Tomas has in his pocket is half a ration bar, the one that he was keeping for last when he was out there on his own. He breaks it in three. He gives you a piece, and he puts one on the arm of the sofa.`}`;
     },
     get choices() {
       const elias = sofaElias(), jiro = sofaNewcomer(state.flags.lives_next) === "jiro", who = jiro ? "jiro" : "tomas";
@@ -149,39 +135,37 @@ It tastes of pocket. You both eat it as if it were supper.`}`;
       const men = bandMen(), elias = men.includes("elias"), tomas = men.includes("tomas"), jiro = men.includes("jiro"), long = state.flags.months ? "months" : "weeks";
       if (!isAlive("elias")) return `You sit down on the sofa in the corridor by the berths, and it moves.
 
-It has been stuck there for ${long}, since the night that you and Elias tried to carry it. Everybody climbs over it. Now it has slid a whole meter, without a sound, and it has taken you with it.
+It has been stuck there for ${long}, since the night that you and Elias tried to carry it. Now it has slid a whole meter, with you on it. You look underneath, and it hasn't got any legs.
 
-You get down on the deck with a torch. It hasn't got any legs.
+They're in Elias's locker, rolled up in a sock. He has put a label on it, in square capitals. LEGS, SOFA. TOOK OFF SECOND NIGHT. LEAVE IT WHERE IT IS. THEY STOP HERE. THEY DON'T STOP ANYWHERE ELSE.${men.length ? `
 
-They're in Elias's locker, right at the back, rolled up in a sock. There are four of them, with the screws in a twist of paper. He has put a label on it, in square capitals. LEGS, SOFA. TOOK OFF SECOND NIGHT. LEAVE IT WHERE IT IS. THEY STOP HERE. THEY DON'T STOP ANYWHERE ELSE.${men.length ? `
-
-You read it out to ${bandNames(men)}, sitting there, with your feet up on the wall. Nobody says anything for a while.` : ""}`;
+You read it out to ${bandNames(men)}, sitting there. Nobody says anything for a while.` : ""}`;
       const why = `"Second night," says Elias. "Four screws."
 
 You ask him why he never told anybody.
 
-"Nobody stopped in the common area," says Elias. "They'd get a cup and go. Here they stop." He finishes his soup. "And I can see both ends of the corridor."`;
-      const before = `The sofa has been stuck in the corridor by the berths for ${long}. Everybody climbs over it, and most of them have a favorite end.`;
+"Nobody stopped in the common area," says Elias. "They'd get a cup and go. Here they stop."`;
+      const before = `The sofa has been stuck in the corridor by the berths for ${long}, and everybody climbs over it.`;
       if (!tomas && !jiro) return `${before}
 
-Tonight you sit down on it with your soup, and it moves. It slides a whole meter, without a sound, and it takes you with it.
+Tonight you sit down on it with your soup, and it moves. It slides a whole meter, with you on it.
 
-Elias is leaning on the wall across from you, eating his. He doesn't look surprised. You get down on the deck and look underneath. It hasn't got any legs.
+Elias is leaning on the wall across from you, eating his. You look underneath. It hasn't got any legs.
 
 ${why}`;
       return `${before}
 
-${jiro ? `Tonight Jiro is going to get it out. He has a drawing, with fourteen steps on it, ${tomas ? "and he has brought Tomas to lift" : "and he has brought you to lift"}. Elias has come to watch. He's eating his soup, standing up.
+${jiro ? `Tonight Jiro is going to get it out. He has a drawing with fourteen steps, ${tomas ? "and he has brought Tomas to lift" : "and he has brought you to lift"}. Elias has come to watch, with his soup.
 
-"Step one," Jiro reads. "Take off the legs."` : `Tonight Tomas is going to get it out. He has thought of something, he says, and it's so simple that he's ashamed. Elias has come to watch. He's eating his soup, standing up.
+"Step one," Jiro reads. "Take off the legs."` : `Tonight Tomas is going to get it out. He's thought of something so simple that he's ashamed. Elias has come to watch, with his soup.
 
 "We take off the legs," says Tomas.`}
 
-${tomas ? `Tomas lies down` : `You lie down`} on the deck with a torch and ${tomas ? "looks" : "look"} up underneath. It takes some time. ${tomas ? `"It hasn't got any legs," says Tomas.` : `"It hasn't got any legs," you say.`}
+${tomas ? `Tomas lies down` : `You lie down`} on the deck and ${tomas ? "looks" : "look"} underneath. ${tomas ? `"It hasn't got any legs," says Tomas.` : `"It hasn't got any legs," you say.`}
 
 Everybody looks at Elias. Elias looks at his soup.
 
-${jiro ? `Jiro` : `Tomas`} puts one finger on the arm of the sofa, and he pushes. It slides a whole meter down the corridor, without a sound.
+${jiro ? `Jiro` : `Tomas`} pushes the sofa with one finger. It slides a whole meter.
 
 ${why}`;
     },
