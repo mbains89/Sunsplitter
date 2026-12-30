@@ -140,6 +140,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - No other choice key is added, and a scene still contains only `text | choices | onEnter | image`.
 - The engine stays thin. No TypeScript, framework, bundler, or component rewrite before 1.0, and no mechanical split of `src/state.js` before 1.0.
 - **L-043 (2026-11-11, confirmed 2026-11-14), engine split:** `src/engine.js` may be split into several plain script files. `index.html` loads them as classic scripts; there is still no bundler and no build step.
+- **L-101 (2026-12-30), a light copy for the live site:** the files that go to the live site may be a copy of the repository's own without the comments and the spaces that lines begin with, made by `scripts/build-live-copy.mjs` with nothing to install. The repository still runs exactly as it is written, and nobody needs the copy to work on the game or to play it. The copy changes no name, string, picture or file list, and still involves no bundler.
   - The tooling reads the engine as `src/engine.js` plus any `src/engine-<part>.js` that `index.html` loads: the headless harness, the checks that read engine text, and the repo guards. Part files take that name.
   - This is the separate approval the §16 register named, and it covers `src/engine.js` only. A split of `src/state.js` stays deferred until after 1.0 or a separate approval.
 - No combat loop, mining, inventory, crafting, quest log, skill tree, visible gameplay dashboard, or new management system.
