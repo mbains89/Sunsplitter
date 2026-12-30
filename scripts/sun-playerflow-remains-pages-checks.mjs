@@ -1,5 +1,5 @@
 // SUN-AFTER-THE-RUN-01: What Remains a page at a time, one person's pictures in the gallery, and a picture for each ending
-// reached on the memory board. In a browser, at three sizes.
+// reached on the memory board; and the ending has one bar at the bottom, not two. In a browser, at three sizes.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
@@ -14,8 +14,10 @@ try {
     await page.evaluate(() => {
       localStorage.setItem("sunsplitter_tone_ack_v1", "1"); acknowledgeTone(); beginFreshCampaign({ persist: false }); state.flags.act1_drawn = "x";
       for (const src of ["vault", "medbay_dim", "observation_bridge"]) shipMemoryNotePlate(document.getElementById("scene-image"), `images/${src}.jpg`);
-      resolveEnding(); showWhatRemains();
+      showScreen("game"); showScene("wake"); makeChoice({ text: "End it here.", next: "ending_check" });
     });
+    assert.deepEqual(await page.evaluate(() => ["cinematic-next", "turn-bar"].map(id => !!document.getElementById(id).getClientRects().length)), [true, false], `${at}: the bar of the last scene is still there under the ending`);
+    await page.evaluate(() => showWhatRemains());
     const seen = [], words = await page.evaluate(() => document.getElementById("what-remains-screen").textContent.replace(/\s+/g, ""));
     for (let n = 0; n < 9; n++) {
       const now = await page.evaluate(() => {
