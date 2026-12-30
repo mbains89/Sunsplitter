@@ -163,9 +163,9 @@ function crewAhead(who) {
     if (!f.vess_bunk) out.push("She hasn't got a berth of her own yet.");
   }
   const story = { ...HIS_FIRST, ...HER_FIRST }[who], end = { elias: "coat_end", tomas: "pot_end", jiro: "star", mira: "tune_end", amara: "jar_end", vess: "words_end" }[who];
-  if (story && eventOrderDrawn("act1") && [...hisStories(), ...herStories()].includes(who)) {
+  if (story && eventOrderDrawn("act1")) {
     if (f[story] && !f[end] && !crewStoriesOver()) out.push(`You've begun something with ${them} that isn't finished. ${they}'ll come back to it.`);
-    else if (!f[story] && early && !f.lull) out.push(`${they} has something to show you. ${they}'ll come to you.`);
+    else if (!f[story] && early && !f.lull && [...hisStories(), ...herStories()].includes(who)) out.push(`${they} has something to show you. ${they}'ll come to you.`);
   }
   if (ownHas(OWN_STORIES[who][0])) { // SUN-OWN-STORY-01
     if (f[`want_${who}`] && !f[`had_${who}`] && !crewStoriesOver()) out.push(`What you said to ${them} isn't the end of it. ${they}'ll come back to you.`);

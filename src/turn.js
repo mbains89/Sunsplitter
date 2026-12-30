@@ -39,16 +39,16 @@ function turnBegins(still) {
   const on = turnOn(), text = on && turnText();
   document.getElementById("main").classList.toggle("turn", on);
   if (!text) return;
+  if (freeTimeOn() && text.querySelector(".choice-reply")) {
+    // The faces wait until the answer has been read, under the picture as on any screen.
+    document.getElementById("app").classList.remove("free-time");
+    document.getElementById("free-time").classList.add("reveal-hidden");
+  }
   const room = turnRoom(), wrap = turnPicture();
   document.getElementById("main").classList.remove("turn-tight");
   turnCut(text, room, wrap);
   turnLay();
   const answer = turnPages[0]?.answer;
-  if (freeTimeOn() && answer) {
-    // The faces wait until the answer has been read.
-    document.getElementById("app").classList.remove("free-time");
-    document.getElementById("free-time").classList.add("reveal-hidden");
-  }
   if (answer && still && wrap && still !== document.getElementById("scene-image").src) {
     const img = document.createElement("img");
     img.id = "turn-still"; img.alt = ""; img.src = still;
