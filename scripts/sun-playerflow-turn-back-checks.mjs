@@ -37,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (const n of trail) if (!pick(list()[n], name)) return;
       if (state.scene === "ending_check") { ends++; if (title() !== "The Way Back" || !ending().trim().endsWith("You look.")) errors.push(name + ": ended in " + title()); texts.add(ending());
         if (/undefined|null|\\[object/.test(ending())) errors.push(name + ": broken ending text"); for (const k of ["turn_why", "turn_stop", "turn_cost", "turn_watch", "turn_first", "turn_last"]) (seen[k] ||= {})[state.flags[k]] = 1; return; }
-      if (!state.scene.startsWith("turn_")) { errors.push(name + ": went astray to " + state.scene); return; }
+      if (!state.scene.startsWith("turn_") && state.scene !== "lead_tonight") { errors.push(name + ": went astray to " + state.scene); return; }
       if (trail.length < 3) reload(name); const t = text(); texts.add(t);
       if (/undefined|null|\\[object/.test(t)) errors.push(name + ": broken text on " + state.scene);
       if (!wayBackAhead()) errors.push(name + ": fell out of the gate on " + state.scene);

@@ -152,13 +152,14 @@ There's one set of wet footprints going in, and there are none coming out.`;
       remember(`Spent a night with ${suiteName(who)} in the baths, with the showers running.`);
     },
     text: () => bathsPartners().includes(state.flags.baths_night) ? BATHS_NIGHTS[state.flags.baths_night] : `The showers have been turned off. The water has gone flat again.`,
-    choices: [
+    get choices() { return [
       { text: "Turn the showers off, one at a time.", next: "act3_spine_next",
         get reply() { return [visibleLivingCrewCount() <= (state.flags.baths_night === "amara_tomas" ? 2 : 1) ? `When the last one stops you can hear it: there's nobody outside, waiting for a turn. You stay where you are until the drains have finished.`
           : `When the last one stops you can hear it: there's somebody outside, waiting for a turn, and whistling so that you'll know.`]; } },
       { text: "Leave them running a bit longer.", next: "act3_spine_next",
-        reply: [`It's an unforgivable waste of hot water. In the morning it's on the board, in Commander's hours, under MAINTENANCE.`] }
-    ]
+        reply: [`It's an unforgivable waste of hot water. In the morning it's on the board, in Commander's hours, under MAINTENANCE.`] },
+      ...leadOffer("baths_hour")
+    ]; }
   },
 
   // PRE: the cinema open, two living or more | WRITES: cinema_end by choice; declared cohesion | DEATH: none

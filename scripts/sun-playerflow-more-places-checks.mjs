@@ -15,7 +15,7 @@ const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   lateWear = () => {}; // the vault screen, which every stop leads to, wears the ship: that is sun-playerflow-tenser-numbers' to check
   const errors = [], walks = {}, HOME = "act3_vault_face"; // course_back sends a second stop on to the vault
-  const STOPS = { suite: ["stop_suite", "suite_rooms", "suite_night"], sail: ["stop_sail", "sail_talk", "sail_tin"],
+  const STOPS = { suite: ["stop_suite", "suite_rooms", "suite_night", "lead_tonight"], sail: ["stop_sail", "sail_talk", "sail_tin"],
     customs: ["stop_customs", "customs_table", "customs_minors"], knock: ["stop_knock", "knock_answer", "knock_open"],
     hive: ["stop_hive", "hive_wall", "hive_telling"], diner: ["stop_diner", "diner_counter", "diner_close"], probe: ["stop_probe", "probe_page", "probe_answer"], mirror: ["stop_mirror", "mirror_lights"] };
   const ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"], LATE = ["tomas", "jiro", "vess"], METERS = ["supplies", "cohesion", "integrity", "embryos"];
