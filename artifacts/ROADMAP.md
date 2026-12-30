@@ -889,6 +889,7 @@ Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes t
 - **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
 - They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
 - To take a story out: take its lines out of `LIVES_BEATS` in that file.
+- **Earlier** (SUN-MEN-EARLY-01, 2026-12-30). Manraj, from a run past halfway on the live version: "very limited guy bonding time". The second story waits on the way into the corridor, before any door, and three one-screen scenes about a stuck sofa (`src/scenes-144.js`) start in the first days with Elias, go on with Tomas's or Jiro's first night aboard, and end with all of them. The three take one corridor hour. To take them out: take their lines out of `LIVES_BEATS` in `src/scenes-144.js`.
 
 ### Tenser numbers, 2026-12-26 (L-082)
 
