@@ -102,7 +102,7 @@ registerScenes({
         t += `Tomas is present and silent. Holding the line earlier has a cost in how he looks at the options.\n\n`;
       }
       if (hasMark("conflict", "backed") && isAlive("elias")) {
-        t += `Elias: "You gave way last time. They'll ask again. They're asking now."\n\n`;
+        t += `Elias: You gave way last time. They'll ask again. They're asking now.\n\n`;
       }
       if (state.flags.cascade_truth === "open") {
         t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
