@@ -389,7 +389,7 @@ const SCENE_HEADS = {
   sela_past_amber: "By her lamp | Sela has something to say",
   offshift_vess: "Radio room | An hour with Vess",
   vess_item_two: "Radio room | The next thing on Vess's list",
-  tomas_break: "Galley | Tomas can't keep this up",
+  tomas_break: "With Tomas | Who comes first, when somebody has to pay?",
   dark_circuit: "The power closet | Who has been taking power?",
   dark_wrong: "The power closet | You asked the wrong person",
   dark_named: "The vault | Who was taking the power, and why",
@@ -554,12 +554,12 @@ const SCENE_HEADS = {
   file_row: "The bunks | Your cold bunk",
 
   // The late alarms
-  act3_lethal_tomas_cost: "Emergency | The collar on Tomas's garden is failing",
+  get act3_lethal_tomas_cost() { return tomasPaysForVault() ? "Emergency | A door is closing on somebody. What do you pay?" : "Emergency | The garden is coming loose. Who pays for it?"; },
   act3_lethal_tomas_end: "Emergency over | What it cost to save the garden",
-  act3_lethal_elias_order: "Emergency | A jammed door, and the air going out",
+  act3_lethal_elias_order: "Emergency | The air is going out. How do you shut the door?",
   act3_lethal_elias_sealant: "Emergency over | You used the last of the sealant",
   act3_lethal_elias_end: "Emergency over | Elias shut the door",
-  act3_lethal_mira_board: "Emergency | The drive is overheating",
+  act3_lethal_mira_board: "Emergency | The drive is overheating. How do you stop it?",
   act3_lethal_mira_reserve: "Emergency over | You flooded the drive bay",
   act3_lethal_mira_end: "Emergency over | Mira mended the drive",
   mira_root_cause: "Engineering | Mira asks why you kept her out",
@@ -589,7 +589,7 @@ const SCENE_HEADS = {
   prom_price_break: "Galley | You let them blame Sela",
 
   // The big emergency: the air, or the vault
-  act3_crisis_declare: "Emergency | One pump: the air, or the vault?",
+  act3_crisis_declare: "Emergency | Which gets the pump: the air, or the vault?",
   breath_onset: "Emergency | The air is going bad",
   breath_hub: "Emergency | How do you save the air?",
   breath_racks: "The vault | You took the vault's filters",

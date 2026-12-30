@@ -5,18 +5,18 @@
 Object.assign(TOLD_AGAIN, {
   act3_crisis_declare: () => {
     const sac = state.flags.vault_sacrifice;
-    let t = `You're halfway through your supper when both of the lights come on. They're next to each other on the board, and you've never seen them lit together. Somebody had put a mug in front of the second one.\n\n`;
-    t += `AIR LOOP, says the first. There's a film growing in the scrubber trunks, and every filter that you give it, it eats. VAULT HEAT, says the second. The spine that cools it can't take any more, and the hatch is warmer than it was at breakfast.\n\n`;
+    let t = `You're halfway through your supper when two lights come on, next to each other on the board. AIR LOOP, says one. VAULT HEAT, says the other. You've never seen them lit together.\n\nThere's a film growing in the air pipes, and it eats every filter that you give it. And the vault can't get rid of its heat.\n\n`;
     if (sac === "living") t += `You gave the vault's power to the corridors, at the fault, and it's been making do since then. This is what making do looks like.\n\n`;
-    else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the scrubbers have been making do since then. This is what making do looks like.\n\n`;
-    else t += `Each of them got half of what it needed, at the fault, and has been making do since then. This is what making do looks like.\n\n`;
-    t += isAlive("mira") ? `"I have a pump," says Mira. "One. It fits both. I wish that it didn't." She has written AIR on one side of it and VAULT on the other, in chalk. "Tell me which one to cross out. The other gets mended, and the one that I cross out gets us, with our sleeves rolled up."\n\n`
-      : `There's a spare pump in engineering, in its box. There's one. It fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
-    if (isAlive("lena") && isAlive("jiro")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n"I'd like it noted that they aren't yet," says Jiro. "They were going to."\n\n`;
-    else if (isAlive("lena")) t += `"I'd like it noted that I'm breathing," says Lena.\n\n`;
-    else if (isAlive("jiro")) t += `"One of those has a hundred and forty thousand people behind it," says Jiro, "and the other one has us. I've checked it twice. It doesn't help."\n\n`;
-    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one. He doesn't bring it up.`;
-    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody looks at the pump, and then at you.` : `There's nobody else to ask, so you ask the pump.`;
+    else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the air has been making do since then. This is what making do looks like.\n\n`;
+    else t += `Each of them got half of what it needed, at the fault, and has been making do since then.\n\n`;
+    t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The one that gets it is mended. The other one gets us, with our sleeves rolled up.\n\n`
+      : `There's a spare pump in engineering, in its box. There's one, and it fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
+    if (isAlive("lena") && isAlive("jiro")) t += `Lena: I'd like it noted that I'm breathing.\n\nJiro: I'd like it noted that they aren't yet. They were going to.\n\n`;
+    else if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
+    else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've checked it twice. It doesn't help.\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one.\n\n`;
+    else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
+    t += isAlive("mira") ? `Mira: One pump. Do I put it on the air, or on the vault?` : `There's one pump. Does it go on the air, or on the vault?`;
     return t;
   },
 
@@ -188,19 +188,20 @@ Under that there's a bright line in the paint, about as long as your finger, and
 Object.assign(TOLD_THIRD, {
   act3_crisis_declare: () => {
     const sac = state.flags.vault_sacrifice;
-    let t = `Everybody has woken up with the same headache, and everybody has been too polite to mention it.
+    let t = `Everybody has woken up with the same headache. Something is growing in the air pipes, and it has gone through a month of filters since midnight.
 
-It's the scrubbers. Something has got into the trunks, and it's growing, and it has gone through a month of filters since midnight. You're still looking at it when the other alarm goes, up at the bow. That one's the vault. The spine that takes the heat away from it is full, and the frost on the hatch has begun to run.\n\n`;
+You're still looking at it when the other alarm goes, up at the bow. That one's the vault. It can't get rid of its heat, and the frost on the hatch has begun to run.\n\n`;
     if (sac === "living") t += `At the fault you moved the vault's power to the corridors. It's had nothing in hand from that day to this.\n\n`;
-    else if (sac === "future") t += `At the fault you moved the corridors' power to the vault. The scrubbers have had nothing in hand from that day to this.\n\n`;
-    else t += `They both came out of the fault with less than they'd gone in with. Neither of them has had anything in hand from that day to this.\n\n`;
-    t += isAlive("mira") ? `Mira is standing halfway between the two, with a pump in her arms. It's heavy, and she won't put it down. "I've got one of these," she says. "It'll cure whichever I put it on. The rest of us will have to go and be the pump for the other one. I can't tell you how long for."\n\n`
+    else if (sac === "future") t += `At the fault you moved the corridors' power to the vault. The air has had nothing in hand from that day to this.\n\n`;
+    else t += `They both came out of the fault with less than they'd gone in with.\n\n`;
+    t += isAlive("mira") ? `Mira is standing halfway between the two, with a pump in her arms. It's heavy, and she won't put it down.\n\nMira: I've got one of these. It'll cure whichever I put it on. The rest of us will have to go and be the pump for the other one.\n\n`
       : `There's one good pump left in the stores. It would cure whichever you put it on. The rest of you would have to go and be the pump for the other one, for as long as it took.\n\n`;
-    if (isAlive("lena") && isAlive("jiro")) t += `"One of those is people breathing," says Lena. "I'm not going to be fair about it. Somebody else can be fair."\n\n"The other one's a hundred and forty thousand who can't say it," says Jiro. "So I'll be fair." He looks sorry, and he doesn't take it back.\n\n`;
-    else if (isAlive("lena")) t += `"One of those is people breathing," says Lena. "I'm not going to be fair about it. Somebody else can be fair."\n\n`;
-    else if (isAlive("jiro")) t += `"I've timed the two of them," says Jiro. "They'd both get there within the same ten minutes. I'd hoped that it would be a help."\n\n`;
-    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas has a promise from you, and it was for today. He's looking at his hands, so that you won't feel looked at.`;
-    else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Nobody tells you to hurry. They've all sat down, so as to use less of the air.` : `There's nobody to tell you to hurry. You do it yourself.`;
+    if (isAlive("lena") && isAlive("jiro")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\nJiro: The other one's a hundred and forty thousand who can't say it. So I'll be fair.\n\n`;
+    else if (isAlive("lena")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\n`;
+    else if (isAlive("jiro")) t += `Jiro: I've timed the two of them. They'd both get there within the same ten minutes. I'd hoped that it would be a help.\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas has a promise from you, and it was for today. He's looking at his hands, so that you won't feel looked at.\n\n`;
+    else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
+    t += isAlive("mira") ? `Mira: Which way do I carry this? To the air, or to the vault?` : `Which way does the pump go? To the air, or to the vault?`;
     return t;
   },
 

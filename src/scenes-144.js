@@ -50,9 +50,9 @@ const POSTS_SAY = {
 // Who has put themselves down already, for the place that they shouldn't have. Two in a run, by its telling.
 const POSTS_ASKED = {
   crawl: { jiro: `Jiro has put himself down for the crawl space. He's the right size, and he always says yes.`, amara: `Amara has put herself down for the crawl space. She did it fast, and then she went and stood by the door.` },
-  door: { elias: `Elias has put himself down for the door. He has gone over his name twice.`, tomas: `Tomas has put himself down for the door. "Somebody has to," he says. He's being very polite about it.` },
-  count: { mira: `Mira has put herself down for the count. She has also corrected the clock.`, vess: `Vess has put herself down for the count. "I'm good at logs," she says. Half a beat. "It's like a log."` },
-  wheel: { sela: `There's a yellow circle next to the wheel. "I am stronger than I look," says Sela.`, lena: `Lena has put herself down for the wheel. "Don't look at me like that," she says. Nobody was.` }
+  door: { elias: `Elias has put himself down for the door. He has gone over his name twice.`, tomas: `Tomas has put himself down for the door. He's being very polite about it.\n\nTomas: Somebody has to.` },
+  count: { mira: `Mira has put herself down for the count. She has also corrected the clock.`, vess: `Vess has put herself down for the count.\n\nVess: I'm good at logs. It's like a log.` },
+  wheel: { sela: `There's a yellow circle next to the wheel.\n\nSela: I am stronger than I look.`, lena: `Lena has put herself down for the wheel.\n\nLena: Don't look at me like that.` }
 };
 function postsVolunteers() {
   const asked = {};
@@ -64,46 +64,47 @@ function postsVolunteers() {
   return asked;
 }
 
+// SUN-LATE-ALARMS-TALK-01: a line or two each, because four of them are read one after another.
 const POSTS_DONE = {
   count: {
-    lena: `Lena counts. She does it the way that she'd count for a heart, flat and loud and exactly in time, and people find that they're breathing to it.`,
-    elias: `Elias counts. He does it as if he were reading out a list of names, and he doesn't miss one.`,
-    mira: `Mira counts. "Twenty-two," she says, on every speaker. "No. Twenty-two and a half." So half the ship does twenty-two again. Something that ought to have been shut lets go behind her, and takes her in the shoulder. "Twenty-four," says Mira.`,
-    amara: `Amara counts, and she puts in a "love" every ten, to keep people going. She's four seconds slow by the end of it. So is everybody else, so it comes out right.`,
-    sela: `Sela counts. She says every number as if it had been given to somebody, and nobody would dare to talk over it.`,
-    tomas: `Tomas counts. He does it as if you were all about to go to sleep, and he'd be there in the morning. People say afterward that they weren't frightened, and they sound surprised.`,
-    jiro: `Jiro counts, and he doesn't look at a clock. When somebody checks, he was right to a tenth of a second. He'd like that written down.`,
-    vess: `Vess counts, and she's half a beat late. She always is. It doesn't matter at five. By thirty the whole ship's a step behind itself, and a bracket comes off the wall next to her, and gets her over the eye. "Thirty-one," says Vess. Late.`
+    lena: `Lena counts, flat and loud, the way that she'd count for a heart. People find that they're breathing to it.`,
+    elias: `Elias counts as if he were reading out a list of names. He doesn't miss one.`,
+    mira: `Mira counts, and stops to correct herself, so half the ship does twenty-two again. Something that ought to have been shut takes her in the shoulder.\n\nMira: Twenty-four.`,
+    amara: `Amara counts, with a "love" at every ten. She's four seconds slow by the end of it. So is everybody else, so it comes out right.`,
+    sela: `Sela counts. She says every number as if it had been given to somebody.`,
+    tomas: `Tomas counts as if you were all about to go to sleep, and he'd be there in the morning.`,
+    jiro: `Jiro counts without looking at a clock. He's right to a tenth of a second, and he'd like that written down.`,
+    vess: `Vess counts, and she's half a beat late. She always is. By thirty the whole ship's a step behind, and a bracket comes off the wall and gets her over the eye.\n\nVess: Thirty-one.`
   },
   crawl: {
-    lena: `Lena does the crawl space on her back, and coughs the whole way. "There's nothing wrong with me," she says, on the channel, "that isn't also wrong with this floor."`,
-    elias: `Elias fills the crawl space from side to side. He finds the lever by counting rivets. He'd looked at the drawing first.`,
-    mira: `Mira doesn't take a light into the crawl space. You can hear her in there, talking to somebody, quite kindly. It's the lever.`,
-    amara: `The hatch shuts behind Amara, and you can hear her stop. She was shut in the lower ring when it failed, and now she's back there. Then she goes for the lever with both hands, in the dark, and she doesn't care what's in the way. It goes over. There's blood on it afterward, up to the handle.`,
-    sela: `Sela goes into the crawl space with her arms by her sides, like something being posted. You can hear her whistling. It's the wrong tune, and it's exactly on the beat.`,
-    tomas: `Tomas talks to the crawl space all the way along it, as if it were a nervous dog. When he gets to the lever, you can hear him thank it.`,
-    jiro: `Somebody shuts the hatch behind Jiro. He was shut in for nineteen days, and he said yes to this, because he always does. The lever goes over on the right second. Then he can't find the way out, and it's a straight line. When they get to him he has split his forehead on the roof, and he's telling the time to somebody who isn't there.`,
-    vess: `Vess lies down in the crawl space, and sighs. "Nobody can see me," she says, on the channel, very happily. The lever goes over on the second. She has to be asked twice to come out.`
+    lena: `Lena does the crawl space on her back, and coughs the whole way.\n\nLena: There's nothing wrong with me that isn't also wrong with this floor.`,
+    elias: `Elias fills the crawl space from side to side. He finds the lever by counting rivets.`,
+    mira: `Mira doesn't take a light into the crawl space. You can hear her talking to somebody, quite kindly. It's the lever.`,
+    amara: `The hatch shuts behind Amara, and she's back in the lower ring, on the day that it failed. She goes for the lever with both hands, in the dark. There's blood on it afterward.`,
+    sela: `Sela goes into the crawl space like something being posted. You can hear her whistling, exactly on the beat.`,
+    tomas: `Tomas talks to the crawl space as if it were a nervous dog. When he gets to the lever, you can hear him thank it.`,
+    jiro: `The hatch shuts behind Jiro. He was shut in once for nineteen days. He does the lever, and then he can't find the way out, and it's a straight line. He has split his forehead on the roof.`,
+    vess: `Vess does the lever on the second. She has to be asked twice to come out.\n\nVess: Nobody can see me in here.`
   },
   wheel: {
-    lena: `Lena gets the wheel round as far as it has to go. But she has been ill ever since the docking collar, and halfway through the minute her arms stop. She looks at them as if they were somebody else's. It spins back, and it takes her with it. "Two ribs," says Lena, from the floor. "I'd have told you that it was three, if you'd asked nicely."`,
-    elias: `Elias takes hold of the wheel. It doesn't move after that. You'd think that somebody had welded it.`,
-    mira: `Mira puts a wrench through the wheel, and sits on the wrench. "Nobody said that it had to be arms," she says.`,
-    amara: `Amara gets her back against the wheel, and tells it what she thinks of its mother. It doesn't move. She's still telling it at seventy.`,
-    sela: `Sela holds the wheel for fifty seconds, with both her feet off the deck. Then it goes round. She doesn't let go, because she had said that she would not. It puts her arm out at the shoulder.`,
-    tomas: `Tomas leans on the wheel as if it were a gate, and there were somebody he liked on the other side of it. It creaks. He creaks back.`,
+    lena: `Lena has been ill ever since the docking collar, and halfway through the minute her arms stop. The wheel spins back, and takes her with it.\n\nLena: Two ribs.`,
+    elias: `Elias takes hold of the wheel. It doesn't move after that.`,
+    mira: `Mira puts a wrench through the wheel, and sits on the wrench.\n\nMira: Nobody said that it had to be arms.`,
+    amara: `Amara gets her back against the wheel, and tells it what she thinks of its mother. It doesn't move.`,
+    sela: `Sela holds the wheel for fifty seconds, with both her feet off the deck. Then it goes round. She had said that she would not let go, and it puts her arm out at the shoulder.`,
+    tomas: `Tomas leans on the wheel as if it were a gate. It creaks. He creaks back.`,
     jiro: `Jiro holds the wheel with both arms and his chin. It slips by two degrees. You only know that because he tells you.`,
-    vess: `Vess has the longest arms aboard. She gets them all the way round the wheel, and holds on to her own elbows. "I'm hugging it," she says. "Log that I'm hugging it."`
+    vess: `Vess gets her arms all the way round the wheel.\n\nVess: I'm hugging it. Log that I'm hugging it.`
   },
   door: {
-    lena: `On forty Lena has her hand flat on the door. She gives it one more second, because she always does. Then she shuts it.`,
-    elias: `On forty Elias doesn't shut the door. He shut one at the launch, with four people that he knew on the other side of it. There's nobody in this corridor. He waits ten seconds for them all the same, and by that time the door's coming down by itself, and his hand's on the edge.`,
-    mira: `On forty Mira shuts the door. It isn't thirty-nine, and it isn't forty-one. She gives the door a small nod.`,
-    amara: `On forty Amara puts her head out, shouts down the corridor that the bar's closed, and shuts the door with her hip.`,
-    sela: `On thirty-nine Sela says good-bye to the corridor. On forty she shuts the door. Somebody asks her afterward if it was hard. "It was a door," says Sela.`,
-    tomas: `On forty Tomas hears somebody in the corridor. It's a loose panel. By forty-five he knows that it's a panel, and he still can't make his arm do it. The door comes down by itself in the end, and the arm's in the way.`,
-    jiro: `On forty Jiro shuts the door. He holds a strip of paper against the edge of it, to see, and the paper doesn't move. He puts it back in his pocket.`,
-    vess: `On forty Vess shuts the door. Then she says, "Shutting." Then she looks round, to see if anybody noticed which came first.`
+    lena: `On forty Lena gives the door one more second, because she always does. Then she shuts it.`,
+    elias: `On forty Elias doesn't shut the door. He shut one at the launch, with people that he knew on the other side. There's nobody here. He waits for them all the same, and it comes down on his hand.`,
+    mira: `On forty Mira shuts the door. It isn't thirty-nine, and it isn't forty-one.`,
+    amara: `On forty Amara shouts down the corridor that the bar's closed, and shuts the door with her hip.`,
+    sela: `On thirty-nine Sela says good-bye to the corridor. On forty she shuts the door.`,
+    tomas: `On forty Tomas hears somebody in the corridor. It's a loose panel. He knows that by forty-five, and he still can't do it. The door comes down by itself, and his arm's in the way.`,
+    jiro: `On forty Jiro shuts the door. He holds a strip of paper to the edge of it, to see, and the paper doesn't move.`,
+    vess: `On forty Vess shuts the door.\n\nVess: Shutting.`
   }
 };
 
@@ -155,8 +156,8 @@ const POSTS_GO = {
   },
   get trust() { const slate = postsHeld(); return Object.fromEntries(POST_KEYS.filter(post => slate[post]).map(post => [slate[post], { good: 3, bad: -4 }[postFit(post, slate[post])] || 1])); },
   get reply() {
-    const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "", both = (...posts) => posts.map(said).filter(Boolean).join("\n\n");
-    return [both("count", "crawl"), both("wheel", "door"), postsEnd(slate)].filter(Boolean);
+    const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "";
+    return [...["count", "crawl", "wheel", "door"].map(said), postsEnd(slate)].filter(Boolean);
   }
 };
 
@@ -166,12 +167,16 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const asked = postsVolunteers();
-      return `${state.crisisPath === "custody" ? `Moving the heat begins with the cooling off. For sixty seconds nothing on the ship is holding it back, and four things have to be done by hand, all at the same moment, or it all goes into the rooms where you sleep.`
-        : `Cleaning the air begins with turning it off. For sixty seconds every fan on the ship has to stop, and four things have to be done by hand, all at the same moment, or the bad air goes everywhere at once.`}
+      return `${state.crisisPath === "custody" ? `To move the heat, you have to turn the vault's cooling off for sixty seconds. Four things have to be held by hand, all at the same moment, or the heat goes into the rooms where you sleep.`
+        : `To clean the air, you have to stop every fan on the ship for sixty seconds. Four things have to be held by hand, all at the same moment, or the bad air goes everywhere at once.`}
 
-So four people each take a place, and you say who. There's a slate on the wall for the names. ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join(" ")}
+There's a slate on the wall for who stands where.
 
-You can change that. Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. If you leave a place empty, it goes to whoever shouts first.`;
+${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join("\n\n")}
+
+You can rub that out. Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. An empty place goes to whoever shouts first.
+
+You know them by now. Who stands where?`;
     },
     choices: [POSTS_GO]
   }

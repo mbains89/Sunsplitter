@@ -63,45 +63,46 @@ function livesBloodChoice() {
 function livesAnnexChoice() {
   const way = livesWay("tomas"), base = { next: "act3_lethal_elias_order", effects: { integrity: -4 }, requires: { integrity: { min: 14 } }, flag: { way_tomas: way }, aliveAll: ["tomas", way] };
   if (way === "jiro") return [{ ...base, text: "Put Jiro on the channel. Let him talk Tomas through it.", reply: [
-    { who: "jiro", text: `"It's twelve minutes if you feel about for the marks," says Jiro. "I've got the marks. I'll read them to you. Then it's eight minutes forty." "What's the error?" says Tomas, from inside the helmet. "Twenty seconds," says Jiro. "I'd like you to use them to come back."` },
-    `He does it in eight minutes fifty-one. The collar goes home crooked, and the spine groans from one end to the other. It holds.`,
-    { who: "tomas", text: `Jiro goes on reading after the hatch is shut. He's reading out nothing, very steadily. Tomas has to go and take the headset off him. "I'm on this side," says Tomas.` }] }];
-  if (way === "sela") return [{ ...base, text: "Put Sela on the channel, with the list of the seeds.", reply: [
-    { who: "sela", text: `"He breathes too fast in a suit," says Sela. "He always has. I will read to him, and he will breathe once for each."` },
-    `She reads him the list, one to a breath, and then she goes back to the beginning. Nine minutes of air lasts for twelve and a half. The collar goes home crooked, and it holds.`,
-    { who: "tomas", text: `"You left out the rye," says Tomas, when the helmet comes off. He's gray to the lips. "I did not leave it out," says Sela. "I was keeping it for you."` }] }];
+    { who: "jiro", text: `Jiro: It's twelve minutes if you feel about for the marks. I'll read them to you. Then it's eight forty.` },
+    `The collar goes home crooked, and it holds. Jiro goes on reading after the hatch is shut.`,
+    { who: "tomas", text: `Tomas: I'm on this side.` }] }];
+  if (way === "sela") return [{ ...base, text: "Put Sela on the channel. She can keep his breathing slow.", reply: [
+    { who: "sela", text: `Sela: I will read him the list of the seeds, and he will breathe once for each.` },
+    `Nine minutes of air lasts for twelve and a half. The collar goes home crooked, and it holds.`,
+    { who: "tomas", text: `Tomas: You left out the rye.` },
+    { who: "sela", text: `Sela: I was keeping it for you.` }] }];
   return [];
 }
 
 // act3_lethal_elias_order.
 function livesHandleChoice() {
   const way = livesWay("elias"), base = { next: "act3_lethal_mira_board", effects: { supplies: -5 }, requires: { supplies: { min: 5 } }, flag: { way_elias: way }, aliveAll: ["elias", way] };
-  if (way === "vess") return [{ ...base, text: "Send Vess in with him, and all the bottles we've got.", reply: [
-    { who: "vess", text: `"Two people, turn about," says Vess. "One holds, and one breathes. It's in Dawnbreak's manual. There's a diagram."` },
-    { who: "elias", text: `"No," says Elias. He looks at the gauge, and then he looks at her. "Four paces behind me," he says.` },
-    `It takes eleven minutes and most of the locker. You hear them over the channel, counting each other in and out. When the door drops shut they come out with one mask between them. Elias logs it as two exits.`] }];
-  if (way === "amara") return [{ ...base, text: "Do the air again, with the weight in Amara's ledger.", reply: [
-    { who: "amara", text: `"That feed's worked out for a man of ninety kilos," says Amara. She has the ledger under her arm. "He's seventy-eight. I've the weight of every bean he ever put back. Do your sum again."` },
-    `You do it again. It comes out four minutes longer. Elias goes in and sits on the handle, breathing like a smaller man, and the gauge goes flat with fifty seconds left.`,
-    { who: "elias", text: `Amara is there with a plate when he comes out. It's the size of a hatch cover. Elias looks at it. He sits down on the deck, in the middle of the corridor, and eats the lot.` }] }];
+  if (way === "vess") return [{ ...base, text: "Send Vess in with him. They can share the air.", reply: [
+    { who: "vess", text: `Vess: One holds, and one breathes. It's in Dawnbreak's manual. There's a diagram.` },
+    { who: "elias", text: `Elias: Four paces behind me.` },
+    `It takes eleven minutes, and most of the bottles. They come out with one mask between them. Elias logs it as two exits.`] }];
+  if (way === "amara") return [{ ...base, text: "Work out the air again. Amara knows what he weighs.", reply: [
+    { who: "amara", text: `Amara: That's worked out for a man of ninety kilos, love. He's seventy-eight.` },
+    `It comes out four minutes longer. The gauge goes flat with fifty seconds left.`,
+    { who: "elias", text: `Amara's there with a plate when he comes out. He sits down in the corridor, and eats the lot.` }] }];
   return [];
 }
 
 // act3_lethal_mira_board. `next` is where that scene's other answers go.
 function livesPhaseChoice(next) {
   const way = livesWay("mira"), base = { next, effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { way_mira: way }, aliveAll: ["mira", way] };
-  if (way === "jiro") return [{ ...base, text: "Ask Jiro for his half second.", reply: [
-    { who: "mira", text: `Mira looks at the two traces for some time. "They're half a second apart," she says. "So are we."` },
-    { who: "jiro", text: `"I've got the other half," says Jiro, over the channel. "I've had it all along. Say when."` },
-    `She says when. He moves the nav clock, and the phase lies down flat on both boards, with nobody in the bay at all. It takes a bearing out of the drive. The two clocks agree for a day and a half. Then one of them is wrong again, and nobody reports it.`] }];
-  if (way === "amara") return [{ ...base, text: state.flags.spoon === "stopped" ? "Get the wooden spoon out of your desk. It'll cost us some deck." : "Send to the growing bay for the wooden spoon. It'll cost us some deck.", reply: [
-    { who: "amara", text: `"It's wood, love," says Amara. She has run the whole way. "It won't carry a current. I'd know. I've had it in that fan often enough."` },
-    { who: "mira", text: `Mira turns it over. You can see her running figures on it. "From outside the door," she says. "It'll need a longer handle."` },
-    `You lash it to a broom. At the third blow it lets go, with a crack like a plate breaking, and both traces lie down flat. There's a hole burned in the bay floor, and the spoon is charcoal as far as the bowl. "I'll be wanting that back," says Amara.`] }];
-  if (way === "sela") return [{ ...base, text: "Send the load down the line to Sela's yellow lights.", reply: [
-    { who: "mira", text: `"There's a line from here to the deck lights," says Mira. "It isn't on the drawings. I put it in. It's how I do the yellow." She already has her hand on it.` },
-    `Every light on the ship goes yellow, and then a color you haven't got a name for. Then they burst, one after another, all the way down the corridor. In the bay, the heat stops climbing. It takes a week to put new ones in.`,
-    { who: "sela", text: `Sela is standing in the dark at the far end, with glass in her hair. "That was a great deal of sun," she says. "I had only got as far as the second name."` }] }];
+  if (way === "jiro") return [{ ...base, text: "Ask Jiro to move his clock. It's half a second out.", reply: [
+    { who: "mira", text: `Mira: The pumps are half a second apart. So are we.` },
+    { who: "jiro", text: `Jiro: I've got the other half. Say when.` },
+    `She says when. The pumps go quiet, with nobody in the bay at all. It costs the drive a bearing.`] }];
+  if (way === "amara") return [{ ...base, text: state.flags.spoon === "stopped" ? "Fetch the spoon from your desk. Wood won't carry a current." : "Send for Amara's wooden spoon. Wood won't carry a current.", reply: [
+    { who: "mira", text: `Mira: From outside the door. It'll need a longer handle.` },
+    `You lash it to a broom. At the third blow the switch lets go, and there's a hole burned in the bay floor.`,
+    { who: "amara", text: `Amara: I'll be wanting that back, love.` }] }];
+  if (way === "sela") return [{ ...base, text: "Send the load to Sela's lights. They'll burst, every one of them.", reply: [
+    { who: "mira", text: `Mira: There's a line from here to the deck lights. I put it in. It's how I do the yellow.` },
+    `They all go yellow, and then they burst, one after another. In the bay the heat stops climbing.`,
+    { who: "sela", text: `Sela: That was a great deal of sun.` }] }];
   return [];
 }
 
