@@ -98,7 +98,7 @@ Manraj ruled these on 2026-11-06 in the Orchestrator lead chat, each as the lead
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-057 | LOCKED | A choice may carry `reply`: one to three lines that open the next screen once. Presentation only, never saved; a dead or unrecovered speaker's line is dropped | ROADMAP §2 architecture | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
-| L-058 | LOCKED | Cost tags are off on enabled choices by default; the cost shows after the order on the status bar; a reader setting restores tags; disabled choices keep their honest reason (D14) | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
+| L-058 | LOCKED | Disabled choices keep their honest reason, and a reader setting turns the cost tags of the enabled ones on and off (D14). The default it set, off, was replaced by L-106 on 2026-12-30 | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
 | L-059 | LOCKED | Paced paragraph reveal by default, with a paced/instant reader setting; scenes show whole on resume; choices follow the last paragraph; plate push-in only within Muse's cleared crop (D15) | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
 
 The same day Manraj named the Orchestrator chat the lead (STATUS decision 16), and ruled that Myth and Muse reads may run in the lead chat as independent reviewers (decision 15). Those are process rulings, recorded in STATUS, not locks.
@@ -227,6 +227,16 @@ Manraj was asked "Which of the last two cuts should I make?" and chose "Both": "
 | L-102 | LOCKED | On the live site, and only there, the scripts of `src/` may be one file, joined in loading order by `scripts/build-live-copy.mjs`. The repository keeps its separate files and has no bundler | ROADMAP §2 architecture | 2026-12-30 | Manraj (decision card "Join the game's scripts into one file on the live site?", "Yes, join them") | `41611fcd34dfe9228a0ed27b8f95451d88adc83b` |
 | L-103 | LOCKED | In a few scenes an order that is something to hold on to can be held: a pad for the thumb, with a few lines while it lasts, and letting go stands for another of the scene's own buttons. The buttons are always there and do the same; the pad has no clock on the screen, writes nothing and is hidden from the keyboard and from screen readers | ROADMAP §14A, Ideas from other games | 2026-12-30 | Manraj ("Build it: ... Hold it shut") | `386b3984` |
 | L-104 | LOCKED | Two habits. On the Commander form the player may tick up to two of six habits; each puts one button of its own in five scenes that the run already had. The button costs, writes and leads the same as one of the scene's own orders, so a habit is never an advantage, and some of them get the Commander into trouble. No levels, points, new screens or lines about how good anybody is: L-071 and the rule against a skill tree stand. None ticked is the default. First runs are asked too | ROADMAP §14A, Ideas from other games | 2026-12-30 | Manraj ("Build it: ... Two habits") | `386b3984` |
+| L-105 | LOCKED | Everyone to their posts. Once a run, when the late crisis has its answer, four places have to be held at the same moment, and the Commander puts a name against each. Everybody has one place that is wrong for them, and somebody in the wrong place is hurt. Nobody dies of it. Nothing on the screen says who is right for what; how they answer does. An empty place is taken by whoever would ask for it | ROADMAP §14A, Ideas from other games | 2026-12-30 | Manraj ("Build it: Everyone to their posts ..."; decision card, "No, but they can get hurt") | `386b3984` |
+
+### 2026-12-30: the crew's pages, and costs before the tap
+
+From Manraj's own playtest. "Could we have something where I can click on a crew member and I get what I've done with them and what's left and possible romance or bond options?" And, asked "Show what each choice costs on its button, before you tap?", they chose "Yes, costs and gains".
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-105 | LOCKED | A crew member's page says what the two of you have done this run, what is left, and whether romance is open. It names where to look and never what will happen, and it is true: what it lists can still come, and nothing comes that it called closed | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (message, 11:01 UTC) | `9c354eaa` |
+| L-106 | LOCKED | Every open choice says what it costs and what it gives the ship, before the tap. The reader setting turns it off. Whose trust it moves is told only afterward. Replaces the default that L-058 set | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (decision card, "Yes, costs and gains") | `9c354eaa` |
 
 ## Held, deferred, rejected, and limited
 

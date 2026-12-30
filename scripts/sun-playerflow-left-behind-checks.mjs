@@ -91,7 +91,7 @@ const weight = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`, 30_000));
 assert.deepEqual(weight, { prices: [[-7], [-12, -12], [-12, -12], [0], [-7]], nobody: 100, first: true, one: 88, stays: 88, tag: weight.tag, second: true, two: 76, three: 64, low: 40, vent: true, vented: 88, older: 95 });
-assert.match(weight.tag, /Cohesion already at ceiling/);
+assert.match(weight.tag, /Cohesion can't go higher now/);
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.walks, { tomas: [true, 3], jiro: [true, 6], vess: [true, 6] });
 assert.ok(out.left >= out.runs, `only ${out.left} people left behind in ${out.runs} runs`);

@@ -18,6 +18,7 @@
    the pad never moves away from under the thumb. */
 #hold-it { margin: 0 0 14px; }
 #hold-it.reveal-pending { display: none; }
+#posts-board.reveal-pending { display: none; }
 
 #hold-line {
   display: flex;
@@ -64,6 +65,40 @@
 
 #hold-pad.held #hold-how { color: var(--text); }
 
+/* SUN-POSTS-01 (src/scenes-144.js): the slate. Four places, and the people who are left. */
+#posts-board { margin: 0 0 16px; }
+
+#posts-board button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#posts-places button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+}
+
+#posts-board .post-next { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+#posts-board .post-place b, #posts-board .post-place small { display: block; }
+#posts-board .post-place small { color: var(--dim); font-size: 0.85rem; line-height: 1.35; }
+#posts-board .post-who { flex: none; font-size: 1.1rem; }
+#posts-said { min-height: 3.1em; margin: 10px 0; line-height: 1.5; }
+#posts-names { display: flex; flex-wrap: wrap; gap: 8px; }
+#posts-names button { flex: 1 0 28%; padding: 8px 12px; text-align: center; }
+#posts-names button:disabled { opacity: 0.45; cursor: default; }
+
 #main.reveal-active {
   /* Quick taps read on instead of double-tap zooming; pinch zoom and scrolling stay. */
   touch-action: manipulation;
@@ -107,6 +142,7 @@
   margin-bottom: 0;
   padding-top: 18px;
   background: linear-gradient(to top, var(--bg) 70%, rgba(8, 9, 11, 0));
+  box-shadow: 0 20px 0 var(--bg); /* #main's own padding is under it, and the next lines showed through there */
 }
 
 #reveal-controls button {

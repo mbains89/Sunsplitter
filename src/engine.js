@@ -102,7 +102,8 @@ function revisitTone() {
   syncShipRemembersLine("tone-remembers", shipRemembersToneLine());
 }
 
-// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". Default OFF.
+// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". SUN-COSTS-SHOWN-01 (L-106, Manraj 2026-12-30): ON
+// until the reader turns it off.
 // Presentation only: never serialized into run state or save data, and it never
 // changes what a choice does. Disabled choices keep their honest reason either way.
 // Once the reader toggles it this session, that value wins over storage, so a
@@ -110,14 +111,14 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
   try {
-    return localStorage.getItem(SHOW_COSTS_KEY) === "1";
+    return localStorage.getItem(SHOW_COSTS_KEY) !== "0";
   } catch (e) {
-    return false;
+    return true;
   }
 }
 
@@ -144,7 +145,7 @@ function syncShowCostsControls() {
   const chip = document.getElementById("show-costs-chip");
   if (chip) {
     chip.textContent = on
-      ? "On · choices show their resource changes"
+      ? "On · every choice says what it costs and what it gives"
       : "Off · choices show no costs · locked choices still say why";
   }
 }
@@ -848,7 +849,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = postsHandoff(laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes; SUN-POSTS-01: the slate, once the crisis has its answer
   state.scene = id;
   if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -971,8 +972,8 @@ function showScene(id, opts) {
       btn.innerHTML = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>` +
         (reason ? `<span class="choice-reason">${escapeHtml(reason)}</span>` : "");
     } else {
-      // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
-      // show only when the reader turns on "Show costs on choices".
+      // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
+      // show unless the reader has turned off "Show costs on choices".
       const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
       const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
       btn.__ssChoiceLabelHtml = labelHtml;
@@ -1002,6 +1003,7 @@ function showScene(id, opts) {
   }
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
+  postsDraw(id); // SUN-POSTS-01
 
   renderStatus();
 
@@ -1224,8 +1226,7 @@ function setSceneRevealChrome(pending) {
   const controls = document.getElementById("reveal-controls");
   const main = document.getElementById("main");
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
-  const hold = document.getElementById("hold-it");
-  if (hold) hold.classList.toggle("reveal-pending", pending);
+  for (const board of ["hold-it", "posts-board"].map(id => document.getElementById(id))) if (board) board.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
   // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.
@@ -1751,15 +1752,15 @@ function formatEffectsHtml(effects) {
     const applied = Math.max(lo, Math.min(hi, cur + v)) - cur;
     if (applied === 0) {
       // Attempted change is fully blocked by floor/ceiling — do not look free or applied
-      if (v < 0) parts.push(`<span class="effect-con">${labels[k]} already at floor</span>`);
-      else parts.push(`<span class="effect-pro">${labels[k]} already at ceiling</span>`);
+      if (v < 0) parts.push(`<span class="effect-con">${labels[k]} can't go lower</span>`);
+      else parts.push(`<span class="effect-pro">${labels[k]} can't go higher now</span>`);
       continue;
     }
     const cls = applied > 0 ? "effect-pro" : "effect-con";
     const sign = applied > 0 ? "+" : "";
     // Show the real applied delta (honest); if clamp truncated, note it
     let note = "";
-    if (applied !== v) note = " (clamped)";
+    if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
     parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
   }
   return parts.length ? ` <span class="choice-effects">[${parts.join(" ")}]</span>` : "";
@@ -2325,12 +2326,12 @@ function paintCrewPanel(selectedKey) {
   const chips = order.map(k => {
     if (!crew[k]) return "";
     const dead = !isAlive(k);
-    const name = crewFirstName(k);
+    const name = crewFirstName(k), word = crewWordFor(k); // SUN-YOU-AND-THEM-01
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}" aria-pressed="${selectedKey === k ? "true" : "false"}">${name}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${name}${word ? `<span class="crew-chip-word">${word}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2355,7 +2356,7 @@ function paintCrewPanel(selectedKey) {
     // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
     // living members only; a member with no worded mark gets no extra line.
     const between = !dead ? crewMarkWords(selectedKey) : "";
-    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || "None recorded")}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
+    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
     detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
   }
@@ -2383,7 +2384,7 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), from = state.scene;
+  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene;
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2410,6 +2411,7 @@ function makeChoice(choice) {
   showScene(choice.next);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
+  noteChoiceMade(made); // SUN-WHAT-CHANGED-01
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
