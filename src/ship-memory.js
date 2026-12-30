@@ -197,7 +197,7 @@ function shipMemoryLogLine(source) {
 
 // SUN-SHELF-01: ids that src/keepsakes.js knows, each once.
 function shipMemoryKept(source) {
-  return shipMemoryUniqueList(source, id => typeof KEEPSAKE_IDS !== "undefined" && KEEPSAKE_IDS.includes(id));
+  return shipMemoryUniqueList(source, id => KEEPSAKE_IDS.includes(id));
 }
 
 function shipMemoryTrailList(source) {
@@ -207,7 +207,7 @@ function shipMemoryTrailList(source) {
 // The trail key for a save slot: "1", "2" or "3". Left out, the slot this tab plays; a value that
 // names no slot gives null, and the trail recorders then write nothing.
 function shipMemoryTrailSlot(slot) {
-  const value = slot === undefined ? (typeof activeSaveSlot !== "undefined" ? activeSaveSlot : 1) : slot;
+  const value = slot === undefined ? activeSaveSlot : slot;
   const key = typeof value === "number" || typeof value === "string" ? String(value) : "";
   return SHIP_MEMORY_TRAIL_SLOTS.includes(key) ? key : null;
 }
@@ -393,7 +393,7 @@ function shipMemoryStableJson(value) {
 
 // djb2 of the run snapshot without savedAt, as 8 hex digits.
 function shipMemoryRunPrint() {
-  const snap = typeof snapshotState === "function" ? snapshotState() : Object.assign({}, state);
+  const snap = snapshotState();
   delete snap.savedAt;
   const text = shipMemoryStableJson(snap);
   let hash = 5381;
@@ -424,7 +424,7 @@ function shipMemoryRunForks(trail) {
     if (!trail.includes(opener) && !trail.includes(end)) continue;
     // Lost when the call's own death scene rendered, or when the person faced it and is not alive
     // at the end: a dead person is never recorded as having come back.
-    const alive = typeof isAlive === "function" ? isAlive(who) : !(state.dead || []).includes(who);
+    const alive = isAlive(who);
     lethal[who] = trail.includes(end) || !alive ? "lost" : "lived";
   }
   if (Object.keys(lethal).length) forks.lethal = lethal;
@@ -448,7 +448,7 @@ function shipMemoryRecordRun(title, slot) {
     run = run || {
       forks: shipMemoryRunForks(trail),
       lost: (state.dead || []).filter((key, index, list) => SHIP_MEMORY_CREW.includes(key) && list.indexOf(key) === index),
-      left: typeof keepsakesOf === "function" ? keepsakesOf(state.flags) : [],
+      left: keepsakesOf(state.flags),
       night: ["night_known", "night_found"].flatMap(flag => nightList((state.flags || {})[flag])) // SUN-FIRST-NIGHT-01
     };
     const { forks, lost, left, night } = run;

@@ -7,11 +7,10 @@
 //      unspent hour is never mentioned;
 //   4. the dead never appear in either hour, and the late-hour plates show only their living owner.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const start = () => { resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true; kill("rourke", "test");
@@ -65,7 +64,7 @@ for (const a of ["granted", "carried", "captain"]) {
 }
 assert.deepEqual(out.dead, [], "somebody dead appears");
 assert.deepEqual(out.plates.friend, "lena.jpg"); assert.equal(out.plates.lena, "offshift_lena.jpg");
-assert.deepEqual(out.plates.sela, ["offshift_sela.jpg", "offshift_sela.jpg"]);
+assert.deepEqual(out.plates.sela, ["offshift_sela_lamp.jpg", "offshift_sela_lamp.jpg"]);
 assert.equal(out.plates.amara, "offshift_amara.jpg"); assert.equal(out.plates.bare, "amara.jpg");
 assert.ok(out.plates.gone.every(p => /^corridor|^art_r2/.test(p)), `a dead owner's plate is still shown: ${out.plates.gone}`);
 

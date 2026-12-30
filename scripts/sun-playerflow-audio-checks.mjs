@@ -11,14 +11,11 @@
 //      reload creates no audio at all; fast scene changes do not pile up.
 //   D. Chromium: every bed, cue and named sound is rendered and measured: audible, on a phone speaker too, and never
 //      near clipping, with the beds under the music.
-import { createServer } from "node:http";
 import { readdirSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, extname, normalize, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_sound_v1";
 const BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "engine", "berths", "outside", "suit", "derelict", "adrift", "relay", "galley", "duct", "counter", "baths", "cinema"];
 const PASTS = ["bench", "yard", "boat", "coat"];
@@ -134,27 +131,6 @@ function settingChecks(errors, summary) {
   if (/Math\.random\s*\(/.test(source)) errors.push("B: src/audio.js must not draw from Math.random (it would move seeded runs)");
   if (/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(source)) errors.push("B: src/audio.js must load nothing");
   summary.push("B: on > low > off, remembered, holds with storage blocked, and in no save");
-}
-
-async function loadChromium() {
-  try {
-    if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) return (await import(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href)).chromium;
-    return createRequire(import.meta.url)("playwright").chromium;
-  } catch (e) { return null; }
-}
-
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".md": "text/plain", ".woff2": "font/woff2" };
-function serve() {
-  const server = createServer((req, res) => {
-    const path = normalize(resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")));
-    try {
-      if (!path.startsWith(ROOT + sep)) throw new Error("outside");
-      const body = readFileSync(path);
-      res.writeHead(200, { "Content-Type": TYPES[extname(path)] || "application/octet-stream" });
-      res.end(body);
-    } catch (e) { res.writeHead(404); res.end(); }
-  });
-  return new Promise(done => server.listen(0, "127.0.0.1", () => done(server)));
 }
 
 async function playChecks(browser, base, errors, summary) {
@@ -314,12 +290,11 @@ async function levelChecks(browser, base, errors, summary) {
 const errors = [], summary = [];
 tableChecks(errors, summary);
 settingChecks(errors, summary);
-const chromium = await loadChromium();
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) summary.push("C, D: NOT_AVAILABLE (no Playwright here); the browser halves did not run");
 else {
-  const server = await serve();
+  const { server, home: base } = await serveGame();
   const browser = await chromium.launch();
-  const base = `http://127.0.0.1:${server.address().port}/`;
   try { await Promise.all([playChecks(browser, base, errors, summary), levelChecks(browser, base, errors, summary)]); }
   finally { await browser.close(); server.close(); }
 }

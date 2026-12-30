@@ -10,11 +10,10 @@
 //      run "this run" under it;
 //   G. "It's in the log" and "Continue to load" are only said when they're true.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], keys = saveSlotKeys(1), store = localStorage;
   const set = store.setItem.bind(store), get = store.getItem.bind(store), remove = store.removeItem.bind(store);

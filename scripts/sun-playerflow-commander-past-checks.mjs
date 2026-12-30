@@ -10,11 +10,10 @@
 //   6. the last ship over again is the same ship, whoever the Commander was that time and whoever they are now.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = []; let answers = 0, screens = 0;

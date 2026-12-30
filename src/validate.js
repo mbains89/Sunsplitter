@@ -58,12 +58,10 @@
   function validate() {
     const errors = [];
     const warnings = [];
-    if (typeof ROMANCEABLE !== "undefined") {
-      const runtimeIds = [...ROMANCEABLE].sort();
-      const validatorIds = [...ROMANCE_IDS].sort();
-      if (JSON.stringify(runtimeIds) !== JSON.stringify(validatorIds)) {
-        errors.push(`romance validator IDs ${validatorIds.join(",")} != runtime IDs ${runtimeIds.join(",")}`);
-      }
+    const runtimeIds = [...ROMANCEABLE].sort();
+    const validatorIds = [...ROMANCE_IDS].sort();
+    if (JSON.stringify(runtimeIds) !== JSON.stringify(validatorIds)) {
+      errors.push(`romance validator IDs ${validatorIds.join(",")} != runtime IDs ${runtimeIds.join(",")}`);
     }
     if (typeof scenes === "undefined" || !scenes || typeof scenes !== "object") {
       console.error("[Sunsplitter validate] scenes object missing");
@@ -169,7 +167,7 @@
       "sun_doctrine", "departure_truth", "ship_interrupt", "ship_interrupt_fired",
       "feedstock", "coolant", "pregnancy_risk", "vault_priority", "vault_voice",
       "abandoned", "tomas", "sela_attention", "priority", "rourke", "mira_favor",
-      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "round", "night", "night_known", "night_found", "first", "evening", "evening_at", "her_at", "evening_from", "call_back", "evening_with", "evening_seen", "evening_off",
+      "patch", "elias_power", "lena_authority", "interrupt_return", "ring", "stores_who", "elias_list", "rules", "telling", "round", "night", "night_known", "night_found", "first", "evening", "evening_at", "her_at", "his_at", "evening_from", "call_back", "evening_with", "evening_seen", "evening_off",
       "sela_vault_vow", "lena_regen", "mira_memory_public", "amara_vent_delayed",
       "pursuit_mira_cost", "pursuit_amara_cost", "pursuit_sela_cost", "pursuit_lena_cost",
       "busDowngraded", "reaction_mass_spent", "last_tx_spent", "vess_intimate",
@@ -182,7 +180,7 @@
       "pair_shield", "pair_grudge", "pair_favor", "pair_triage", "pair_seal", "pair_burn", "pair_fix",
       "warmth_meal", "warmth_laughter", "warmth_music", "hub_elias_hour",
       "turn_why", "turn_stop", "turn_watch", "turn_last", "turn_cost", "turn_place", "turn_did", "turn_first",
-      "landfall_pass", "landfall_site", "landfall_night", "landfall_first", "winter_built", "winter_name", "winter_door", "winter_out", "aboard_alarm", "aboard_day", "aboard_birthday", "aboard_pass", "aboard_told", "child_coming", "water_joint", "vault_count", "months", "night_lena", "night_tomas", "night_elias", "night_mira", "list_held", "list_told", "list_chart", "list_boat", "frame", "lives_more", "winter_cold", "winter_cradle",
+      "landfall_pass", "landfall_site", "landfall_night", "landfall_first", "winter_built", "winter_name", "winter_door", "winter_out", "aboard_alarm", "aboard_day", "aboard_birthday", "aboard_pass", "aboard_told", "child_coming", "water_joint", "vault_count", "months", "night_lena", "night_tomas", "night_elias", "night_mira", "list_held", "list_read", "list_told", "list_chart", "list_boat", "frame", "lives_more", "winter_cold", "winter_cradle",
       "circle_rule", "circle_hand", "circle_table", "circle_evening", "circle_log", "form", "side", "last_night", "last_order",
       "cards_night", "cards_vs", "cards_tell", "cards_one", "cards_two", "cards_three", "cards_private",
       "outside_with", "outside_weld", "outside_cycle", "book", "book_pin",
@@ -201,7 +199,7 @@
       "before", "before_did", "before_told", "before_end", "before_with",
       "dawn_box", "dawn_door", "dawn_end",
       "left_tomas", "tomas_missed", "vess_logs", "left_jiro", "left_vess", "later_next", "tug_end", "dawn_late", "left_sign", "left_crate", "left_heading", "left_fact", "file_late",
-      "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next",
+      "lamp", "packs", "refusal", "refusal_end", "names_up", "lives_next", "lives_last",
       "lives_draw", "lives_was", "almost", "almost_did", "almost_end", "poppies", "poppies_end", "sunlamp", "sunlamp_end", "eaten", "eaten_row", "rounds", "rounds_end", "half", "half_end",
       "plate", "plate_end", "dose", "dose_end", "dose_left", "noise", "noise_end", "bearing", "bearing_end", "request", "request_end",
       "stripe", "stripe_end", "spoon", "spoon_end", "phrases", "phrases_end", "sill", "sill_end", "minutes", "minutes_with", "minutes_end",

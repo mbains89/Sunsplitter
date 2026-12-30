@@ -2,12 +2,9 @@
 // Runs the dialog-keys spec (tutorial, commander create, new-run confirm, Saved runs, crew sheet) against the
 // real engine, plus the review repro: first-run tutorial over wake must not commit a choice.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 import { dialogKeysChecks } from "./dialog-keys-checks.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // The shared harness ElementStub has no focus(); browsers move document.activeElement on focus.
 // Installed per runtime: the prototype is shared, and each stub must write its own document.

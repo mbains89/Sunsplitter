@@ -6,13 +6,13 @@
 //   4. the boat is offered and not forced, and the map shows the yellow rings and the boat from then on, and never before;
 //   5. a moment that list_lines or list_chart stood in front of still gets its turn;
 //   6. Sela never shortens a word, and a Commander who was no use to her is told so by the Yellow Circle ending;
-//   7. in whole runs, every run finds out, and none of it comes twice.
+//   7. in whole runs, every run finds out, and none of it comes twice;
+//   8. SUN-SELA-CARD-01: the card is on the screen in three scenes, its first letters say what the game says they do, its other numbers go up by 131,
+//      its ninth line is by the laundry, and the two lines that Sela changes turn it into what the ending says.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = ["tomas", "jiro", "vess"], errors = [], r = { rows: 0, sela: "", openings: {}, met: {} };
@@ -55,6 +55,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
           const raw = JSON.stringify(snapshotState()); if (boat.filter(choiceIsOpen).length < 2) errors.push(at + ": stuck at the boat");
           boat.forEach((_, i) => { Object.assign(state, JSON.parse(raw)); clear(); const b = value(scenes.list_boat.choices)[i]; makeChoice(b); if (state.scene !== on) errors.push(at + ": the boat went on to " + state.scene); if (!reload() || state.flags.list_boat !== b.flag.list_boat) errors.push(at + ": the boat is lost on Continue");
             if (b.flag.list_boat !== "passed" && !listEndingLine()) errors.push(at + ": nothing left of " + b.flag.list_boat); if (!courseMapHtml().includes("The boat with one seat")) errors.push(at + ": not on the map"); if (show(to) === id) errors.push(at + ": twice"); r.rows++; });
+        } else if (c.next === "list_words") {
+          if (state.scene !== "list_words" || !reload() || state.flags.list_read !== c.flag.list_read) errors.push(at + ": what you said is lost"); const told = value(scenes.list_words.choices), words = value(scenes.list_words.text);
+          if (!gone.length) (r.openings.list_words ||= new Set()).add(words.slice(0, 40)); if (!words.includes("CUT THE LINE TO THE CHILDREN.")) errors.push(at + ": it doesn't say it"); all += "\\n" + words + told.map(b => b.text + "\\n" + said(b)).join("\\n");
+          const raw = JSON.stringify(snapshotState()); if (told.filter(choiceIsOpen).length < 2) errors.push(at + ": stuck at the words");
+          told.forEach((_, i) => { Object.assign(state, JSON.parse(raw)); clear(); const b = value(scenes.list_words.choices)[i]; makeChoice(b); if (state.scene !== on) errors.push(at + ": the words went on to " + state.scene); if (!reload() || state.flags.list_told !== b.flag.list_told) errors.push(at + ": who was told is lost on Continue"); if (state.flags.lives_more) errors.push(at + ": still looking"); if (show(to) === id) errors.push(at + ": twice"); r.rows++; });
         } else {
           if (state.scene !== on) errors.push(at + ": went on to " + state.scene); if (!reload() || state.flags[beat.key] !== c.flag[beat.key]) errors.push(at + ": the answer is lost on Continue"); if (state.flags.lives_more) errors.push(at + ": still looking");
           if (show(to) === id) errors.push(at + ": twice"); r.rows++;
@@ -82,6 +87,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ending = o => { start({ ...o, flags: { list_told: "all", sun_doctrine: "doctrine", final: "endure" } }); return yellowCircleCold(); };
   r.cold = [ending({ trust: 0 }), ending({ trust: 0, romance: "sela" }), ending({ trust: 60 }), ending({ trust: 60, promises: { sela: "broken" } }), ending({ trust: 0, promises: { sela: "kept" } })];
 
+  // 8: the card.
+  r.card = BLESSING.map(row => row[1][0]).join(""); r.lines = BLESSING.map(row => row[1]); r.paces = BLESSING.map(row => row[0]); r.cards = Object.keys(scenes).filter(id => listCardHtml(id)); r.html = listCardHtml("list_words"); r.ticks = r.cards.map(id => listCardHtml(id).split("blessing-done").length - 1);
+  start({ flags: { list_told: "all", list_read: "order", circle_log: "count" } }); r.hers = yellowCircleRouteLines(); r.twice = listRemainsLine().includes("NOT THE LINE"); state.flags.circle_log = "blank"; r.once = listRemainsLine().includes("NOT THE LINE");
+
   // 7: whole runs.
   let done = 0, told = 0;
   for (let seed = 1; seed <= 90; seed++) {
@@ -90,18 +99,22 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const open = value(scenes[state.scene].choices).filter(choiceIsOpen); if (!open.length) { errors.push(seed + ": stuck at " + state.scene); break; }
       clear(); makeChoice(open[Math.floor(Math.random() * open.length)]); trail.push(state.scene); }
     done += state.scene === "ending_check"; told += !!state.flags.list_told;
-    for (const id of ["list_string", "list_lines", "list_chart", "list_boat", "frame_twice"]) { const n = trail.filter(s => s === id).length; if (n > 1) errors.push(seed + ": " + id + " twice"); r.met[id] = (r.met[id] || 0) + n; }
+    for (const id of ["list_string", "list_lines", "list_words", "list_chart", "list_boat", "frame_twice"]) { const n = trail.filter(s => s === id).length; if (n > 1) errors.push(seed + ": " + id + " twice"); r.met[id] = (r.met[id] || 0) + n; }
   }
   r.openings = Object.fromEntries(Object.entries(r.openings).map(([k, v]) => [k, v.size]));
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 25), done, told });
 })())`, 170_000));
 
 assert.deepEqual(out.errors, []);
-assert.deepEqual(out.openings, { list_string: 3, list_lines: 3, list_chart: 3, frame_twice: 3 }, "each is told three ways");
+assert.deepEqual(out.openings, { list_string: 3, list_lines: 3, list_words: 4, list_chart: 3, frame_twice: 3 }, "each is told three ways, and the words are found by you, by Sela, or by Mira or Elias");
 assert.equal(out.before, false, "the map gives it away"); assert.equal(out.rings, 23); assert.equal(out.scene, true); assert.equal(out.near, false);
 assert.equal(out.turn, "names_up", "somebody else's moment is lost");
 assert.deepEqual(out.cold, [true, false, false, true, false]);
 assert.doesNotMatch((out.sela.match(/"[^"]*"/g) || []).join(" "), /\w'(t|s|m|d|ll|re|ve)\b/, "Sela shortens a word");
+assert.equal(out.card, "CUTTHELINETOTHECHILDREN"); assert.deepEqual(out.cards.sort(), ["list_lines", "list_string", "list_words"]); assert.deepEqual([...out.ticks].sort((a, b) => a - b), [3, 23, 23]);
+for (const [i, line] of out.lines.entries()) { assert.ok(line.length <= 42, "too long for a phone: " + line); assert.ok(out.html.includes(`<b>${line[0]}</b>${line.slice(1)}`) && out.html.includes(`>${3011 + 131 * i}<`), line); }
+assert.ok(out.paces.every((n, i) => !i || n > out.paces[i - 1])); assert.equal(out.paces[8], 40, "Sela walks forty paces to number nine (scenes-57)"); assert.match(out.lines[8], /washing/, "number nine is by the laundry");
+const [n, o] = out.hers.match(/[A-Z][A-Z ,]+\./g); assert.equal(n[0] + o[0] + out.card.slice(2), "NOTTHELINETOTHECHILDREN"); assert.match(out.hers, /NOT THE LINE TO THE CHILDREN/); assert.deepEqual([out.twice, out.once], [false, true]);
 assert.equal(out.done, 90); assert.equal(out.told, 90, "a run ended without finding out");
-for (const id of ["list_string", "list_lines", "list_chart", "list_boat", "frame_twice"]) assert.ok(out.met[id] >= 20, JSON.stringify(out.met));
+for (const id of ["list_string", "list_lines", "list_words", "list_chart", "list_boat", "frame_twice"]) assert.ok(out.met[id] >= 20, JSON.stringify(out.met));
 console.log(`SUN-SELA-ARC-01 PASS — ${out.rows} answers walked; in 90 whole runs ${JSON.stringify(out.met)}.`);

@@ -7,11 +7,9 @@
 //   5. every way out is free and returns to the hub, and the endings say what became of the spool: they
 //      count voices after a death and never quote one.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {

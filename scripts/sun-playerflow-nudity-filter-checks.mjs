@@ -4,13 +4,12 @@
 // the audited list is covered wherever a picture can appear, and stays covered while the next
 // picture is still loading. It is presentation only: the same seeds walk the same path to the
 // same state with it on or off, the text is identical, and it never enters the save.
-import { pictureTree } from "./verify/shared.mjs";
+import { ROOT, pictureTree } from "./verify/shared.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_cover_nudity_v1";
 const PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image"];
 const SEEDS = [6101, 6202, 6303, 6404, 6505, 6606];
@@ -20,8 +19,8 @@ const MAX_STEPS = 400;
 // Muse looked at every file in images/ at this tree on 2026-11-23. A different tree means a
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
-const AUDITED_IMAGES_TREE = "f946e303a6124881b41a0f404a0a7a16541e145d"; // + SUN-VESS-NIGHT-SWAP-01, night_vess taken out (was bdaab77b); + SUN-VESS-WINDOW-01, one of Manraj's, listed as nude and not looked at (was 8ad7eb7f); + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, all looked at, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
-const AUDITED_IMAGE_COUNT = 325;
+// This is the only place that holds it; scripts/swap-picture.py moves it by itself.
+const AUDITED_IMAGES_TREE = "0bab47267ef5af23ab576535693901ae1352dbbe"; // + SUN-OPENING-PICTURES-02, clothed
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",
@@ -62,14 +61,13 @@ function listChecks(errors, summary) {
   for (const name of AUDITED_CLOTHED_BORDERLINE) {
     if (listed.includes(name)) errors.push(`A: ${name} is listed in the engine but recorded here as left uncovered; update both together`);
   }
-  if (files.length !== AUDITED_IMAGE_COUNT) errors.push(`A: images/ holds ${files.length} files, the audit covered ${AUDITED_IMAGE_COUNT}; look at the new or missing picture and classify it`);
   try {
     const tree = pictureTree(ROOT);
     if (tree !== AUDITED_IMAGES_TREE) errors.push(`A: images tree is ${tree}, the audit covered ${AUDITED_IMAGES_TREE}; a picture changed, so look at it, list it or leave it off, then move the pin`);
   } catch (error) {
     errors.push(`A: images tree unavailable: ${String(error && error.message).slice(0, 120)}`);
   }
-  summary.push(`A: ${listed.length} listed pictures match the audit of ${AUDITED_IMAGE_COUNT} files`);
+  summary.push(`A: ${listed.length} listed pictures match the audit of ${files.length} files`);
 }
 
 function settingChecks(errors) {

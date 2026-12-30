@@ -9,11 +9,10 @@
 //   G. the same ship has the same late alarms, from What Remains and by link, and an older link still opens;
 //   H. a first run takes nothing from the hidden form.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 Object.assign(rt.context, { btoa, atob }); // every browser has them
 const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], keys = saveSlotKeys(1), store = localStorage, set = store.setItem.bind(store), remove = store.removeItem.bind(store);

@@ -9,11 +9,10 @@
 //   5. two runs in a row never draw the same trouble, and all of them are drawn;
 //   6. every answer has its line in the ending, which goes when the man it is about has died.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   let answers = 0, screens = 0;

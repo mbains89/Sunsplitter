@@ -11,11 +11,9 @@
 // For every repeating lap it prints the picker, chunk seed and run index, the sequence, and the
 // resource/lean change of one lap. Sampling is finite, so an allowlisted lap that does not show
 // up is printed as a NOTE, not failed: delete its entry when the fix lands.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHUNK = 20;
 const RUNS_PER_PICKER = 1000;
 const RELOAD_EVERY = 5;

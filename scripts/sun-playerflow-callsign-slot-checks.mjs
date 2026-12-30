@@ -10,11 +10,9 @@
 //   - Play Again keeps the finished run's Commander (SUN-PLAY-AGAIN-NAME-01), an unnamed one stays
 //     unnamed, and the completed slot is not written until the new run's first order;
 //   - a run that carries only a callsign keeps it and takes no seal or oath from the last run.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const game = loadGame(ROOT);
 const errors = [];
 const expect = (actual, wanted, label) => {

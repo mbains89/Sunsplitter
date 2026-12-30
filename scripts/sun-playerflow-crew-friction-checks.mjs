@@ -4,11 +4,9 @@
 // per answer, moves no resource, exits to its host with the reply on top, and is never offered again.
 // Dead or unrecovered crew never render the pair. The hub and act2_spine_next keep their other exits.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const PAIRS = [
   { id: "triage", scene: "pair_triage_chart", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",

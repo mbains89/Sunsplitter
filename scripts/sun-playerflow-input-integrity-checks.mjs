@@ -2,11 +2,9 @@
 // DOM/event shims model button replacement and hit-testing onto the next scene;
 // Chromium evidence separately covers actual layout, touch and fullscreen.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(root);
 const result = runtime.evaluate(`(${checks.toString()})()`);
 for (const failure of result.failures) console.error("FAIL " + failure);

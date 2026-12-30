@@ -8,11 +8,10 @@
 //   5. what she holds against you is something this run did, nobody dead is named, and Sela never shortens a word;
 //   6. her last moment and What Remains know how it ended, also when she died before you had finished.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = CLOSE_PARTNERS, ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], CALL = "act3_crisis_declare", LATE = "offshift_open";
   const clear = () => { document.getElementById("choices").children = []; };

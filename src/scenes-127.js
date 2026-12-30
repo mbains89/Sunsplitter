@@ -147,7 +147,7 @@ You've read a lot of files. Nobody who'd read them would sleep like that.`,
       mid: `You keep a record of their orders. It's sixty-one percent good. That's higher than the drive.`
     },
     first: [
-      ["seat", "Get the wrench out again. Lower the seat.", `It takes eleven seconds. You sit in it, and it's right. Somebody has been uncomfortable for months, and you could have mended it in eleven seconds. You have to look at something else for a bit.`],
+      ["seat", "Get the wrench out again. Lower the seat.", `It takes ten seconds. You sit in it, and it's right. Somebody has been uncomfortable for months, and you could have mended it in ten seconds. You have to look at something else for a bit.`],
       ["voice", "Practice. \"This is your Commander.\"", `"This is your Commander," you say, to the board. It comes out too high. You try it lower. The board has nothing to report. You notice that you're sitting up straighter, all the same.`],
       ["name", "Say good evening to the ship.", `She has a tick in the aft pump, and a hum in the spine. You tell her that you've heard both. Then you say her name to her, quite quietly. You've never said it from up here.`]
     ],

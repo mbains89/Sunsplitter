@@ -2,11 +2,10 @@
 // Checks that, in the scenes below, every such choice has a reply; that the person who asked is the one who answers a
 // "no" or a "not tonight"; and that no two of those answers are the same.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const rows = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const out = [];
   for (const id of ["sun_payoff", "act3_reckoning_pattern", "act3_vault_face", "act2_tether_dock", "act3_reckoning_cut", "boarding_stories", "rourke_stop",

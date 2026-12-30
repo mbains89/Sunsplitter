@@ -6,11 +6,10 @@
 //   4. every screen has a free way on with empty stores, and reads the same after Continue;
 //   5. what was done on the tug is remembered later, and a run that never went is told nothing about it.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["elias", "mira", "lena", "amara", "sela"], errors = [], walks = [];
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); state.past_known = true; Object.assign(state, { integrity: 60, supplies: 40, cohesion: 40 }, o.stats);

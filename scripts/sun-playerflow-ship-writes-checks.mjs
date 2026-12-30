@@ -6,11 +6,10 @@
 //      dead, and Sela never shortens a word;
 //   5. each answer has its own line in the ending, in place of the one about Tube 3, and an older save keeps that one.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], MAY = ["small", "all", "ask"], BY = ["wait", "kane", "told"], value = v => typeof v === "function" ? v() : v;
   const clear = () => { document.getElementById("choices").children = []; };

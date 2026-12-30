@@ -6,11 +6,10 @@
 //   4. only marks are stored, never words, at most READ_BEFORE_MAX of them; a bad value reads as empty;
 //   5. a full store costs no save: the marks go first, then the kept private hours; "Forget this ship" clears them.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const r = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const story = document.getElementById("story"), out = {}; let cached = null, nodes = [];
   story.querySelectorAll = selector => { if (selector !== ".scene-text > p") return []; if (story.innerHTML !== cached) { cached = story.innerHTML;

@@ -22,6 +22,7 @@ function sunPayoffText(w) {
   return [
     listKnown() ? `` : `${nearlyAlone() ? `You know` : `Everybody knows`} by now what the circles are. The people who gave Sela the card had told her that it was a blessing. It's a map. Under every one of the twenty-three is the power to the vault.`,
     nearlyAlone() ? `You're at number nine, by the laundry, with your hand flat on it. It's warm. You don't know how long you've been standing there. You'd only been going to cut some bread, and you've still got the knife.` : w.wall,
+    state.flags.list_read && !nearlyAlone() && `It would take all twenty-three. One cut, and the ship only goes round it. Everybody aboard knows that by now, and somebody got a knife out all the same.`, // SUN-SELA-CARD-01
     sela && (nearlyAlone() ? `"I stood there last night," says Sela, behind you. "I had not brought a knife. I only thought about it."` : w.sela),
     sela && { kept: w.kept, broken: w.broken }[state.promises.sela], // SUN-CALLBACKS-01: the petition test
     sela ? (spineCircles() ? w.spine : w.count) : spineCircles() ? `Nobody has been near the ones along the spine. Those are for people, and they're in a row. It's Sela's that are by themselves, and there are twenty-three of them. You try to think how many there'd have to be before nobody could count them.` : `There are twenty-three of them. Anybody can count to twenty-three. You try to think how many there'd have to be before nobody could.`,
@@ -210,7 +211,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       return t;
     },
     get choices() {
-      const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
+      const debt = relationshipDebtors();
       const opts = [];
       const committed = state.flags.planet === "committed";
       // Hold course needs Jiro or Mira trusting enough — structural dependence

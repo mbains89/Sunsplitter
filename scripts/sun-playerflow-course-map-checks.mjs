@@ -10,11 +10,10 @@
 //   G. the letters: only the living have one, a kept one is Lena's, and Sela has none;
 //   H. the Menu's map view draws the map in place of the Menu, and drops it on the way back.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 30_000)); // several hundred routes: more than the usual five seconds on a busy machine
 
 const out = run(`

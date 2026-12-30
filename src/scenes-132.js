@@ -19,7 +19,7 @@
 // IMAGE: REUSE observation_bridge_alt_2, alarm_panel_green, four_notes_door, berth_door_ajar and corridor_bunks_music (people-free). Wanted: a sock on a heater under a red lamp;
 //   a table with three legs in the long passage; a bunk with a paper sign over it;
 //   a dark planet that is only a round gap in the stars.
-// CHRONOLOGY: the planet goes by in the first week after the last order. Then day ten, the week after that, about a month, and some weeks more.
+// CHRONOLOGY: the planet goes by in the first week after the last order. Then most of a month, the week after that, some days, and some weeks more.
 // ═════════════════════════════════════════════════════════════════
 
 const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
@@ -156,7 +156,7 @@ It takes forty minutes. Nobody goes to get on with anything.`,
     jiro: `"Three notes," says Jiro. "Then there's a gap. I've been lying awake in that gap since the yard."`,
     sela: `"I do not like what it says," says Sela. "It says run. It has never once said where."`
   }, 0);
-      return toldThird() ? THIRD_LATE.aboard_alarm(voices) : `For nine days nothing goes wrong. On the tenth day the alarm goes off.
+      return toldThird() ? THIRD_LATE.aboard_alarm(voices) : `For most of a month nothing goes wrong. Then one night the alarm goes off.
 
 Everybody does it right. You're all in the spine in under a minute, with your boots on the wrong feet. Somebody has brought the big wrench. The board says FIRE, GALLEY.
 
@@ -196,7 +196,7 @@ ${aboardVoices({
     elias: `"I could inspect something," says Elias. He looks around for it.`,
     vess: `"I stopped school at sixteen," says Vess. "There was a test on the Monday." She thinks. "I'd revised."`,
     sela: `"There used to be a day for this," says Sela. "One did nothing on it, on purpose. I was not good at it. I would like to try again."`,
-    jiro: `"I can tie nine knots," says Jiro. Everybody looks at him. "It hasn't come up," he says.`
+    jiro: `"I can tie eight knots," says Jiro. Everybody looks at him. "It hasn't come up," he says.`
   }, 2)}
 
 They've all found somewhere to lean, and they're looking at you. It isn't the way that they usually look at you. They'd just like to know what you want to do.`,
@@ -247,7 +247,7 @@ They're waiting for you to do something about the lamp.`;
       { text: "Blow it out.", next: "aboard_told", flag: { aboard_birthday: "take" },
         reply: [`You blow at the lamp. It stays on. Somebody has to reach round the back of the ration block and feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
       { text: "Tell them when it really is.", next: "aboard_told", flag: { aboard_birthday: "tell" },
-        reply: [`You tell them. There's a silence, while they all count on their fingers. They've missed it by eleven days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
+        reply: [`You tell them. There's a silence, while they all count on their fingers. They've missed it by six days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
       { text: "\"Let's make it everybody's. We'll all get older on the same day.\"", next: "aboard_told", flag: { aboard_birthday: "share" },
         reply: [`Somebody finds the paint, and the sheet gets an S on the end. It takes a long time to sing, because everybody's name has to go in. When they've done the living they keep going, and they do the others. It doesn't scan. Nobody minds.`, ...aboardAfter()] }
     ]

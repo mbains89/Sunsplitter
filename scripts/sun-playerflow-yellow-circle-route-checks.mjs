@@ -11,11 +11,10 @@
 //   6. the plates are the declared ones, already in the tree; only Sela, living by the gate, is in any.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROUTE = ["circle_count", "circle_brush", "circle_table", "circle_evening", "circle_evening_hour", "circle_log"];
 const PLATES = {
   circle_count: "images/quiet_sela.jpg",

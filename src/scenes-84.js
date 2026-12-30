@@ -96,7 +96,7 @@ Mira has gone white.
 "I don't throw away data," she says. "I've got the noise. I kept all of the noise. It's on a different spool."`,
     get choices() { return [
       { text: "\"Then put them back, Mira. Every one. In the right place.\"", next: "lives_back", effects: { cohesion: 2, integrity: -2 }, flag: { noise: "back" }, trust: { vess: 4 },
-        reply: [{ who: "mira", text: `It takes her nine nights. She does it with a razor blade and a lens, and Vess sits behind her with the headset and says "Earlier," or "Later," or "Yes." On the last night there is one tap left over. Vess keeps it in her pocket.` }] },
+        reply: [{ who: "mira", text: `It takes her five nights. She does it with a razor blade and a lens, and Vess sits behind her with the headset and says "Earlier," or "Later," or "Yes." On the last night there is one tap left over. Vess keeps it in her pocket.` }] },
       { text: "\"Play her the other spool. The one with only the noise.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { noise: "taps" }, affinity: { vess: 3, mira: 2 },
         reply: [`It is an hour of somebody tapping a pencil, with everything else taken away.`, { who: "vess", text: `After a while Vess's head comes up. "That's not a noise," she says. "That's a tune." You can hear it, once you've been told. It has been slowed down by about a third by somebody who was tired. Vess hums the rest of it. "I never heard it," she says. "There was always a ship in the way."` }] },
       { text: "\"You don't mend what isn't yours, Mira. You ask.\"", next: "lives_back", effects: { cohesion: -1, integrity: 1 }, flag: { noise: "told" }, trust: { vess: 3, mira: -5 },
@@ -277,7 +277,7 @@ Duration: unknown.
 Risk to ship: assessed. None found.
 Crew member has been consulted. See attached.
 
-The attached is one sentence on a separate sheet, in small neat handwriting. "I have considered this for nine days, and I should like it very much."
+The attached is one sentence on a separate sheet, in small neat handwriting. "I have considered this for eight days, and I should like it very much."
 
 "There's no precedent," says Vess, over the top of your head. "I went through Dawnbreak's files. There were married people. They didn't file. I don't know how they started. I was fourteen, I didn't ask." You hear her swallow. "I'm aware that it isn't an emergency. I'm good at emergencies. I can come back."
 

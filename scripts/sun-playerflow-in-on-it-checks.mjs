@@ -9,11 +9,10 @@
 //   7. a first half takes one of the corridor's hours, but only once two of the late alarms have been, and the laughter behind a door gives way to it.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   hisStories = () => []; herStories = () => []; // their scenes have checks of their own, and come first where both are due

@@ -79,26 +79,27 @@ She waits.
 
       const told = toldOtherwise("tomas_break"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `Tomas finds you alone.\n\nFor the first time since he came aboard his calm is gone. His voice is low and raw.\n\n`;
+      // SUN-LAST-STRETCH-01: the words of this telling, in the way he talks.
+      let t = `Tomas is standing in the hatch with his hand on the lever. It looks as if he has been there for some time. He hadn't made up his mind to come in, and he hadn't made up his mind to go.\n\nHe has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.\n\n`;
       if (state.flags.vault_sacrifice === "future") {
-        t += `"You chose the vault before I was aboard to argue it. I've walked the habitation ring since, and I can tell you who sleeps in the dark it left, by name, and which of them say they don't mind."\n\n`;
+        t += `"You'd chosen the vault before I was here to argue about it," he says. "So I've been round the habitation ring, the part of it where there aren't any lights now. I can tell you who sleeps there, by name, and I can tell you which of them say that they don't mind."\n\n`;
       } else if (state.flags.vault_sacrifice === "living") {
-        t += `"You chose the living, and I was glad of it, and then I went down and read the gauges. I'm still glad. I don't care for that in myself."\n\n`;
+        t += `"You chose the living, and I was glad of it," he says. "Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that."\n\n`;
       } else {
-        t += `"I've sat with everybody on this ship who asked me to, and I say what I've always said to people. Last night I heard myself saying it. I'm running out of something, and I don't think it's faith."\n\n`;
+        t += `"I've sat with everybody on this ship who asked me to," he says, "and I tell them what I've always told people. Last night I could hear myself doing it. There's something that I'm running out of, and I don't think it's faith."\n\n`;
       }
       // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
       // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
       const table = diedAtTomasTable();
       const tableNames = whatRemainsJoinNames(table);
       if (state.flags.crisis === "vent") {
-        t += `"I set a plate for Amara and one for Sela at the evening meal. I never got to eat with them here.`;
-        if (table.length) t += ` I did eat with ${tableNames}, and ${table.length === 1 ? "that plate is" : "those plates are"} the hardest to set.`;
-        t += ` Habit is cheaper than grief, and it keeps longer."\n\n`;
+        t += `"I put a plate out for Amara at supper, and one for Sela," he says. "I never got to eat with either of them here.`;
+        if (table.length) t += ` I did eat with ${tableNames}, and ${table.length === 1 ? "that's the one that's" : "those are the ones that are"} hard to put down.`;
+        t += ` My hands do it by themselves. If I made them stop, I'd have to think about why."\n\n`;
       } else if (table.length) {
-        t += `"I set a plate${table.length > 1 ? " each" : ""} for ${tableNames} at the evening meal, in the ${table.length > 1 ? "places" : "place"} I'm used to seeing filled. Habit is cheaper than grief, and it keeps longer."\n\n`;
+        t += `"I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper," he says, "in the ${table.length > 1 ? "places where they sat" : "same place as always"}. My hands do it by themselves. If I made them stop, I'd have to think about why."\n\n`;
       }
-      t += `He looks at the deck.\n\n"If I'm told once more that it couldn't be helped, I'll break, and I'd sooner tell you now than have you find me."\n\n"The next hatch that shuts on somebody, ask who's paying before you call it settled."`;
+      t += `He looks at the deck.\n\n"If I'm told one more time that it couldn't be helped, I'm going to go to pieces," says Tomas. "I'd sooner that you heard that from me than came in and found it. So the next time a hatch gets shut on somebody, don't let anybody tell you that it's settled. Ask them who's paying."`;
       return t;
     },
     get choices() {
@@ -115,17 +116,17 @@ She waits.
           lean: { living: 4 },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas lets out a breath he has been holding for longer than this conversation. "Always is a long word," he says. "I'm going to hold you to every letter of it." The calm comes back slowly, and this time it holds.` }]
+          reply: [{ who: "tomas", text: `Tomas breathes out. He must have been holding it since before you came along. "Always is a long word," he says. "I'm going to hold you to every letter of it." The calm takes a while to come back, but it does, and this time it stays.` }]
         },
         {
-          text: "Tell him the future is the only thing that justifies any of this.",
+          text: "Tell him that it's all for the future, or it's for nothing.",
           next: "act3_lethal_tomas_cost",
           effects: { cohesion: -4, integrity: 2 },
           flag: { tomas: "future" },
           lean: { future: 4 },
           mark: { tomas: "broke" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas hears it the way he would hear a ration cut. "Then I know where I am, Commander." The calm comes back into his face all at once, and it is worse than the rawness was. He does not argue.` }]
+          reply: [{ who: "tomas", text: `Tomas listens to it the way he'd listen to the ration being cut. "Then I know where I am, Commander," he says. The calm comes back into his face all at once. You'd liked it better without. He doesn't argue.` }]
         },
         {
           text: "Ask him to hold on a little longer. You need him intact.",
@@ -135,7 +136,7 @@ She waits.
           requires: { trust: { tomas: 45 } },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `"A little longer," Tomas repeats, weighing it like a seed tray. "I can do a little longer. I've done it on less." He looks up. "Intact is your word. I'll remember you chose it."` }]
+          reply: [{ who: "tomas", text: `"A little longer," says Tomas. He seems to be trying the weight of it. "I can do a little longer. I've done it on less." He looks up. "'Intact' was your word, not mine. I'll remember that you picked it."` }]
         }
       ];
     },

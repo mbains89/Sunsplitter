@@ -2,18 +2,16 @@
 // Each one renders only when its run fact is set and its speaker is alive, renders identically
 // twice without writing state, and leaves the host scene's choices unchanged.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 // [name, scene, speaker, needle, setup that makes the fact true]
 const CASES = [
   ["tether vent / Elias / vented ring", "act2_tether_vent", "elias", "The last thing we vented had people in it", "state.flags.crisis = 'vent';"],
   ["nightshift / Jiro / final position", "observation_nightshift", "jiro", "Final position logged", "kill('lena', 'resources diverted to the vault');"],
   ["briefing / Lena / Rourke's chart", "act3_reckoning_briefing", "lena", "I haven't amended it", "state.flags.rourke = 'stopped';"],
-  ["tomas break / Tomas / plates for the ring", "tomas_break", "tomas", "a plate for Amara and one for Sela", "state.flags.crisis = 'vent'; mark('tomas', 'warned');"],
+  ["tomas break / Tomas / plates for the ring", "tomas_break", "tomas", "a plate out for Amara at supper, and one for Sela", "state.flags.crisis = 'vent'; mark('tomas', 'warned');"],
   ["tomas cost / Tomas / stores seized", "act3_lethal_tomas_cost", "tomas", "before I came aboard", "state.flags.stores = 'seize';"],
   ["tomas cost / Tomas / stores voted", "act3_lethal_tomas_cost", "tomas", "didn't get a vote", "state.flags.stores = 'vote';"],
   ["mira board / Mira / drive first", "act3_lethal_mira_board", "mira", "I'm only pointing out that it's written down", "mark('mira', 'drive_first');"],

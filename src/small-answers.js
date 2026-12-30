@@ -52,9 +52,9 @@ const SMALL_ANSWERS = {
     called: `"The first thing you said on that first day was my name," says Lena. "I've never known what to do with that."`,
     status: `"The first day, you said one word to the whole room, and it was 'status,'" says Lena. "Well. Red."` } },
   months: { who: ["lena"], at: ["vault_sacrifice"], place: "last", when: () => !state.flags.vault_sacrifice, lines: { // aftermath, lena_dying
-    matter: `"You promised me that the work would matter," says Lena, so that only you can hear. "This is it. This is the work."`,
-    outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena, so that only you can hear. "Don't ask me today."`,
-    moved: `"I told you how long I've got, and you had somewhere to be," says Lena, so that only you can hear. "I didn't mind. But look up while you do this one."` } },
+    matter: `"You promised me that the work would matter," says Lena. She has turned the intercom down. "This is it. This is the work."`,
+    outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. She has turned the intercom down. "Don't ask me today."`,
+    moved: `"I told you how long I've got, and you had somewhere to be," says Lena. She has turned the intercom down. "I didn't mind. But look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "Four, a pause, four more. I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,
     going: `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."` } },
@@ -144,7 +144,7 @@ const SMALL_ANSWERS = {
     fold: `"I said that the deck would keep," says Tomas, and he taps his shirt pocket. "It's been keeping for some time now. I only mention it."` } },
   corner: { who: ["tomas", "jiro"], at: ["corridor"], lines: { // pair_grudge_settle
     carried: `Tomas and Jiro come past with a crate between them. They've left one corner free. They don't say anything about it. They slow down.`,
-    left: `Tomas and Jiro come past with a crate between them. "Eleven kilos," says Jiro. "Eleven kilos on your side," says Tomas. They've been the whole length of the ship.` } },
+    left: `Tomas and Jiro come past with a crate between them. "Twelve kilos," says Jiro. "Twelve kilos on your side," says Tomas. They've been the whole length of the ship.` } },
   meal: { who: ["tomas"], at: ["corridor"], lines: { // warmth_meal
     second: `"I counted up the seconds, from that first green supper," says Tomas. "You were one of them. It's the only vote we've held aboard that went all one way."`,
     go: `Your bowl from that first green supper is back on its shelf. You don't remember returning it. "I went and fetched it," says Tomas. "That's half of what I asked for."` } },

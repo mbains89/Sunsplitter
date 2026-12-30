@@ -16,11 +16,9 @@
 // Choice replies (`.choice-reply`, L-057) open a screen once and are never saved, so they are
 // stripped from the live story. ending_check is not sampled: the ending renders on its own screen.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HUB = "act3_spine_next";
 const ALLUSION = "Names first, then numbers.";
 const RUNS_PER_PICKER = 50;

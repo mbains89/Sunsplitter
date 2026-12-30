@@ -29,21 +29,17 @@
 //      standard and open), no scene, choice, cost tag, ending, What Remains or caption overflows
 //      sideways, the last choice is reachable, and toggling on the title moves nothing below it.
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { execSync, spawn, spawnSync } from "node:child_process";
-import { createRequire } from "node:module";
+import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { brotliDecompressSync } from "node:zlib";
 import { loadGame, readEngineSource } from "./simulate.mjs";
 import { buildPrivatePackage, readCanonicalZip } from "./build-private-package.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_reading_font_v1";
-const STEPS = ["standard", "opendyslexic"];
 const BUTTONS = { standard: "Font: standard", opendyslexic: "Font: OpenDyslexic" };
 const CHIPS = {
   standard: "Standard · the usual typeface",
@@ -72,11 +68,14 @@ const LICENSE = {
 };
 // SUN-FAST-OPEN-01: the game's own typefaces, as published in @fontsource/ibm-plex-sans 5.3.1 and
 // @fontsource/share-tech-mono 5.3.1 (npm), byte for byte, each with its SIL Open Font License 1.1 file.
+// SUN-SELA-CARD-01: @fontsource/patrick-hand 6.0.1 the same way, for the writing on Sela's card.
 const GAME_FONTS = new Map([
   ["OFL-IBM-Plex-Sans.txt", "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"],
   ["OFL-Share-Tech-Mono.txt", "9909bc951ab73dcf212a1675aab327ffafa853c2b8e8d11a066b1bcc57afeefb"],
+  ["OFL-Patrick-Hand.txt", "377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1"],
   ["ibm-plex-sans-latin-400-normal.woff2", "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"],
   ["ibm-plex-sans-latin-600-normal.woff2", "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"],
+  ["patrick-hand-latin-400-normal.woff2", "8723fc99da059fa2aef8232e579d16eb57407ac66f4ec29ecbffe2c3aeed3d49"],
   ["share-tech-mono-latin-400-normal.woff2", "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"]
 ]);
 // The upstream naming table (name IDs 1, 2, 4, 6 and the version string, 5).
@@ -351,20 +350,6 @@ async function packageChecks(errors, summary) {
   }
 }
 
-// ---------- E. Chromium ----------
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try { candidates.push(pathToFileURL(createRequire(join(execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(), "x")).resolve("playwright")).href); } catch {}
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch {}
-  }
-  return null;
-}
-
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain" };
-
 // In the page: into a run, past the intro, Costs on.
 const INTO_RUN = () => { persistSave = () => true; beginFreshCampaign({ persist: false }); showScreen("game"); renderStatus(); setShowCostsOnChoices(true); };
 
@@ -439,14 +424,8 @@ async function browserChecks(errors, summary, requireBrowser) {
     if (requireBrowser) errors.push(line); else summary.push(line);
     return;
   }
-  const server = createServer(async (req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-    try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(ok => server.listen(0, "127.0.0.1", ok));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

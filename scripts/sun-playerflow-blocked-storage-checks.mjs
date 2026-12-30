@@ -27,22 +27,17 @@
 //    is missing (CI has no browser) part C prints NOT_AVAILABLE and the file passes on A and B; pass
 //    --require-browser to fail instead. SUNSPLITTER_PLAYWRIGHT_MODULE and CHROMIUM_PATH point it at a
 //    specific Playwright module or browser; BLOCKED_STORAGE_SHOTS=<dir> saves a screenshot per size.
-import { readFile } from "node:fs/promises";
 import { mkdirSync } from "node:fs";
-import { createServer } from "node:http";
-import { execSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NOTICE = "Can't save in this browser · progress won't be kept";
 const MENU_CHIP = "Can't save or load in this browser · leaving loses unsaved progress";
 const QUESTION_RE = /^Can't save in this browser · unsaved progress will be lost · Return to title anyway\?$/;
 const CHOICES = 30;
-const SAVE_KEY_RE = /^sunsplitter_save/;
 const TONE_KEY = "sunsplitter_tone_ack_v1";
 
 // ---------- A and B: the vm harness ----------
@@ -501,22 +496,6 @@ function vmChecks(errors, summary) {
 // ---------- C: Chromium ----------
 
 const VIEWPORTS = [[360, 640], [390, 844], [844, 390], [1440, 900]];
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png",
-  ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
-
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try {
-    const globalRoot = execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    candidates.push(pathToFileURL(createRequire(join(globalRoot, "x")).resolve("playwright")).href);
-  } catch { /* no global npm */ }
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch { /* next */ }
-  }
-  return null;
-}
 
 // Init scripts (serialized by Playwright, so they use nothing from this module).
 function blockAccess() {
@@ -602,14 +581,8 @@ async function browserChecks(errors, summary, requireBrowser) {
     if (requireBrowser) errors.push(line); else summary.push(line);
     return false;
   }
-  const server = createServer(async (req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-    try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(done => server.listen(0, "127.0.0.1", done));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

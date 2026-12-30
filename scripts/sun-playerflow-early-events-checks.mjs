@@ -6,11 +6,10 @@
 //   4. time_pass and the endings remember each answer, never name the dead, and say nothing in a run that had none;
 //   5. the later scenes read well in a run that never had the bus, the stores or the coolant.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   const EARLY = { mouse: ["event_mouse"], course: ["event_course", "course_test"], cold: ["event_cold", "cold_night"], birthday: ["event_birthday"], hum: ["event_hum"] };

@@ -8,11 +8,9 @@
 //   5. seeded whole runs of a player who goes to every lamp: all end, the corridor keeps its limit, and between them they
 //      still reach every private hour that this ship's corridor leads to.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`
@@ -87,6 +85,6 @@ assert.deepEqual(HOURS.filter(id => !met.has(id)), [], "an hour that nobody can 
 const all = parts.flatMap(p => p.spans), median = list => list.map(([steps]) => steps).sort((a, b) => a - b)[Math.floor(list.length / 2)];
 // SUN-FIRST-DATES-01: a story with everybody in the same run is as long as the player makes it, so the limit is for a run with two partners at most.
 const spans = all.filter(([, partners]) => partners < 3), middle = median(spans), many = median(all.filter(([, partners]) => partners >= 3));
-assert.ok(spans.length >= 15 && many <= 95, `from the corridor to the supper is ${many} screens with three partners or more`);
+assert.ok(spans.length >= 15 && many <= 97, `from the corridor to the supper is ${many} screens with three partners or more`); // was 95: SUN-LAST-STRETCH-01 tells the crew's stories before the supper that used to come after it, and the whole run is no longer
 assert.ok(middle <= 69, `from the corridor to the supper is ${middle} screens in the middle warm run`); // was 67: a quarrel and making up, which share the place of a crew story that the hour may have (SUN-BEING-A-COUPLE-01); before that 66
 console.log(`PASS sun-playerflow-warm-middle: ${all.length} warm runs, ${middle} screens from the corridor to the supper (median), and ${many} with three partners or more; evenings two doors apart, one limit, every private hour still reached`);

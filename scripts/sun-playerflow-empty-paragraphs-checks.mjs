@@ -1,4 +1,4 @@
-// SUN-EMPTY-PARAGRAPHS-01 — no rendered screen carries an empty paragraph.
+// SUN-EMPTY-PARAGRAPHS-01 — no rendered screen carries an empty paragraph, or two sentences run together.
 // In paced reveal (the default, L-059) every paragraph the renderer emits costs one "Read on" tap,
 // so an empty or whitespace-only paragraph is a tap that reveals nothing. Scene text built by
 // appending "\n\n" after conditional lines used to leave one at the end of the screen whenever the
@@ -14,11 +14,9 @@
 //      runtime, resumeGame) to print the live screen, replies stripped, as
 //      sun-playerflow-resume-text-checks.mjs does.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS_PER_PICKER = 150;
 const CHUNK = 25;
 const RELOAD_EVERY = 3;
@@ -43,6 +41,8 @@ const PRELUDE = `
   // Every paragraph the renderer emitted, and the ones a reader would see as nothing.
   const paragraphs = html => html.match(/<p[^>]*>[\\s\\S]*?<\\/p>/g) || [];
   const blank = markup => !markup.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+  // Two sentences run together ("by everyone.Lena"), where a line was added without its break.
+  const glued = markup => /[a-z]{2}[.!?]["\u201d]?[A-Z]?[a-z]{2}/.test(markup.replace(/<[^>]+>/g, " "));
 `;
 const stripReplies = html => html.replace(/<p class="choice-reply">[\s\S]*?<\/p>/g, "");
 const failures = [];
@@ -91,7 +91,7 @@ for (const picker of PICKERS) {
         if (!scenes[state.scene]) return;
         const ps = paragraphs(document.getElementById("story").innerHTML);
         screens++; total += ps.length;
-        const at = ps.map((p, i) => blank(p) ? i + 1 : 0).filter(Boolean);
+        const at = ps.map((p, i) => blank(p) || glued(p) ? i + 1 : 0).filter(Boolean);
         if (at.length) bad.push({ scene: state.scene, run, step, at, of: ps.length });
       };
       for (let r = 0; r < ${runs}; r++) {
@@ -126,7 +126,7 @@ for (const picker of PICKERS) {
 if (sweep.bad.size) {
   const rows = [...sweep.bad].sort((a, b) => b[1].blanks - a[1].blanks)
     .map(([scene, e]) => `    ${scene}: ${e.blanks} blank paragraph(s) on ${e.screens} screen(s); first at ${e.first}`);
-  failures.push(`B seeded play rendered blank paragraphs (each one an empty "Read on" tap):\n${rows.join("\n")}`);
+  failures.push(`B seeded play rendered blank paragraphs (each one an empty "Read on" tap) or two sentences without a space between them:\n${rows.join("\n")}`);
 }
 assert.ok(sweep.screens > sweep.runs * 50, `B: seeded play rendered only ${sweep.screens} screens in ${sweep.runs} runs`);
 

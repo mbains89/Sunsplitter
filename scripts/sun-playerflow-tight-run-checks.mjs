@@ -10,11 +10,9 @@
 //      ends, and no dead crew member is given a line in the folded words;
 //   6. the three long screens lose only paragraphs from their own list, and only over the limit.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = (code, ms = 110000) => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, ms));
 
 const list = run(`

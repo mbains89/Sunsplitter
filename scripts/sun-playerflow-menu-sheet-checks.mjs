@@ -17,39 +17,20 @@
 //      Save, Load, a setting and Return to title work in the real page. Without Playwright or
 //      Chromium (CI) B prints NOT_AVAILABLE; --require-browser makes that a failure.
 import { readFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame, elementMarkup } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HTML = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const plain = value => JSON.parse(JSON.stringify(value));
-
-// Inner markup of the element carrying id="<id>", matched to its own closing tag.
-function elementMarkup(id) {
-  const open = new RegExp(`<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>`).exec(HTML);
-  if (!open) return null;
-  const tag = open[1];
-  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
-  re.lastIndex = open.index + open[0].length;
-  let depth = 1;
-  for (let m; (m = re.exec(HTML));) {
-    depth += m[1] ? -1 : 1;
-    if (!depth) return HTML.slice(open.index + open[0].length, m.index);
-  }
-  return null;
-}
 
 // The Menu view's controls. "Back to Menu" shows only in the Backlog view (sun-playerflow-backlog-view-checks).
 const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-course-open", "menu-save", "menu-load", "menu-return-title", "menu-report", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs", "menu-sound", "menu-voices"];
 
 // ---------- A. markup ----------
 function markupChecks(errors) {
-  const meta = elementMarkup("meta") || "";
+  const meta = elementMarkup(HTML, "meta") || "";
   const barButtons = [...meta.matchAll(/<button\b([^>]*)>([^<]*)<\/button>/g)].map(([, attrs, text]) => ({ id: (/\bid="([^"]*)"/.exec(attrs) || [])[1] || "", attrs, text }));
   const ids = barButtons.map(b => b.id).join(",");
   if (ids !== "meta-text-pace,btn-show-costs-meta,meta-cover-nudity,btn-menu") errors.push(`A: the bar's buttons are ${ids}; D2(a) keeps Text, Costs (and Cover nudity from 720px) and Menu`);
@@ -63,7 +44,7 @@ function markupChecks(errors) {
   }
   if (!/<h2 id="menu-heading">Menu<\/h2>/.test(HTML)) errors.push("A: the sheet's heading must be <h2 id=menu-heading>Menu</h2>");
   if (HTML.indexOf('id="menu-sheet"') < HTML.indexOf('id="crew-sheet"')) errors.push("A: #menu-sheet goes after #crew-sheet (design §4)");
-  const sheet = elementMarkup("menu-sheet") || "";
+  const sheet = elementMarkup(HTML, "menu-sheet") || "";
   const stops = [...sheet.matchAll(/<button\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
   const wantStops = ["backlog-back", ...SHEET_STOPS];
   if (stops.join(",") !== wantStops.join(",")) errors.push(`A: the sheet's controls are ${stops.join(",")}; expected ${wantStops.join(",")}`);
@@ -367,19 +348,6 @@ function headlessChecks(errors, summary) {
   summary.push(`A: headless: registered as a modal dialog; opens only in a run and never over the tutorial or crew sheet; background inert; 1/2/Enter/Space swallowed; Tab and Shift+Tab trapped over ${SHEET_STOPS.length} controls; Escape and Back return focus to Menu; a screen change closes it; Save and Load inside behave as the bar's; Return to title saves first and Continue resumes; a failed save stays in the run and says so; the finished run is kept before the first order; settings apply and mirror; no run-state or export keys added`);
 }
 
-// ---------- B. Chromium ----------
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try { candidates.push(pathToFileURL(createRequire(join(execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(), "x")).resolve("playwright")).href); } catch {}
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch {}
-  }
-  return null;
-}
-
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
 const VIEWPORTS = [[360, 640, true], [390, 844, true], [844, 390, true], [1440, 900, false]];
 
 // In the page: the bar's visible buttons and the sheet's layout.
@@ -419,14 +387,8 @@ async function browserChecks(errors, summary, requireBrowser) {
     if (requireBrowser) errors.push(line); else summary.push(line);
     return;
   }
-  const server = createServer(async (req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-    try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(ok => server.listen(0, "127.0.0.1", ok));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

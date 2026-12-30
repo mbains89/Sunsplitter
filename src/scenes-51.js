@@ -95,10 +95,10 @@ She holds one up to the lamp, and looks through it.
   //   "silence") plus affinity/trust; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to faction_split when she is dead or not
   //   a partner (onEnter + living-cast contract in scenes-55).
-  // IMAGE: REUSE images/sela.jpg, the portrait the resolver already serves for the off-shift. No new art.
+  // IMAGE: images/offshift_sela_lamp.jpg, the off-shift picture that the resolver serves (SUN-SELA-PICTURES-01).
   // ═════════════════════════════════════════════════════════════════
   sela_past_amber: {
-    image: "images/offshift_sela.jpg",
+    image: "images/offshift_sela_lamp.jpg",
     onEnter: () => {
       if (!isAlive("sela") || !state.romance.sela) return "faction_split";
     },
@@ -141,10 +141,10 @@ She holds one up to the lamp, and looks through it.
   // SCENE_ID: sela_past_amber_reply      TICKET: SUN-ROMANCE-ARC-05 (L-050, Wave 1)
   // PRE: Sela living; flags.sela_amber set by sela_past_amber. Her answer to the answer.
   // WRITES: none. DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects.
-  // IMAGE: REUSE images/sela.jpg. No new art.
+  // IMAGE: images/offshift_sela_lamp.jpg.
   // ═════════════════════════════════════════════════════════════════
   sela_past_amber_reply: {
-    image: "images/offshift_sela.jpg",
+    image: "images/offshift_sela_lamp.jpg",
     onEnter: () => {
       if (!isAlive("sela")) return "faction_split";
       if (!state.flags.sela_amber) return "faction_split";

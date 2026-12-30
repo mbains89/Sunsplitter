@@ -20,10 +20,7 @@ function noteProblemError(message) {
 }
 
 function reportScreen() {
-  return ["title", "ending", "what-remains", "game"].find(name => {
-    const el = document.getElementById(name + "-screen");
-    return !!el && !el.classList.contains("hidden");
-  }) || "other";
+  return ["title", "ending", "what-remains", "game"].find(runLogShown) || "other";
 }
 
 // How a finished run went, in the memory board's own words, from this run's state alone.

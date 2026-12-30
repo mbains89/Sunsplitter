@@ -7,12 +7,11 @@
 //   D. in Chromium at phone size: the row opens from the gallery, reads whole without sideways scroll,
 //      follows "Cover nudity in pictures", and Escape goes back a step at a time; Forget clears it.
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_private_hours_v1";
 const rt = createStressRuntime(ROOT);
 
@@ -72,8 +71,7 @@ const store = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 })())`));
 assert.deepEqual(store, { newer: '{"v":2,"x":1}' });
 
-let chromium;
-try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { /* CI without a browser */ }
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) { console.log(`PASS sun-playerflow-read-again (no browser here): ${played.seen} private screens and ${played.endings} endings kept word for word`); process.exit(0); }
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
 try {

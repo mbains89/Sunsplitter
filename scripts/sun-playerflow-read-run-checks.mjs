@@ -5,27 +5,11 @@
 //   offered when none were kept, nor from inside a run.
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-let playwright = null;
-try { playwright = createRequire(import.meta.url)("playwright"); } catch { /* none here */ }
+const playwright = await loadPlaywright();
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
-const server = createServer((request, response) => {
-  const file = resolve(ROOT, decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html");
-  try {
-    if (!file.startsWith(ROOT + sep)) throw new Error("outside");
-    const body = readFileSync(file);
-    response.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(body);
-  } catch { response.writeHead(404).end(); }
-});
-await new Promise(done => server.listen(0, "127.0.0.1", done));
-const url = `http://127.0.0.1:${server.address().port}/`;
+const { server, home: url } = await serveGame();
 
 for (const engine of ["chromium", "webkit"]) {
   let browser = null;

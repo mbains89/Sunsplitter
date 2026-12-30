@@ -20,11 +20,9 @@
 // Prints the measured write cost per choice.
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = Number(process.env.BACKLOG_RECORD_RUNS) || 40;
 const CHUNK = 20;
 const MAX_STEPS = 700;
@@ -52,7 +50,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, ""),
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, ""), // SUN-SELA-CARD-01: a drawing, and Sela's card, aren't in the backlog
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.
@@ -584,7 +582,7 @@ ok(`real play (${RUNS} runs)`);
   ok("throwing setItem");
 }
 
-// 6b. Short storage (review M1): with localStorage capped at 18,432 characters (16,384 before SUN-UNUSED-ART-SCENES-01, 12,348 before SUN-CREW-LIVES-02: a save is longer now) a real run's backlog
+// 6b. Short storage (review M1): with localStorage capped at 19,968 characters (19,456 before SUN-LAST-STRETCH-01, 18,432 before SUN-SELA-CARD-01, 16,384 before SUN-UNUSED-ART-SCENES-01, 12,348 before SUN-CREW-LIVES-02: a save is longer now) a real run's backlog
 //     soon cannot fit. It never takes the room the save transaction needs: every autosave succeeds,
 //     the backlog is dropped once it is too big, and Load opens the run with the gap.
 {
@@ -621,7 +619,7 @@ ok(`real play (${RUNS} runs)`);
     const loaded = resumeGame();
     localStorage.setItem = realSet; localStorage.removeItem = realRemove; localStorage.clear = realClear;
     return { saves, failures, stored, ended, lastScene, screens, loaded, scene: state.scene, mem: B.mem(), maxUsed: cap };
-  }, 18_432);
+  }, 19_968);
   assert.ok(r.saves > 50, `a real run autosaved (${r.saves})`);
   assert.equal(r.failures, 0, `no autosave fails under a capped store (${r.failures} of ${r.saves} failed)`);
   assert.ok(r.stored > 0 && r.stored < r.saves, "the backlog was kept while it fit, then dropped");

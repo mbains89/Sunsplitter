@@ -54,10 +54,6 @@ const MENU_RETURN_TITLE_CHIP_KEPT = "Not saved until your first order · the slo
 const MENU_RETURN_TITLE_CHIP_OFF = "Can't save or load in this browser · leaving loses unsaved progress";
 const MENU_RETURN_TITLE_QUESTION_OFF = "Can't save in this browser · unsaved progress will be lost · Return to title anyway?";
 
-function menuSavingOff() {
-  return typeof savingIsOff === "function" && savingIsOff();
-}
-
 // Save and Load: disabled while saving is off, described by the line under them.
 function syncMenuSaveActions(off) {
   for (const id of ["menu-save", "menu-load"]) {
@@ -96,18 +92,17 @@ function syncMenuReturnTitleChip() {
   const chip = document.getElementById("menu-return-title-chip");
   if (!chip) return;
   // SUN-BLOCKED-STORAGE-01: with saving off there is no slot to keep or lose, so that line comes first.
-  if (menuSavingOff()) {
+  if (savingIsOff()) {
     chip.textContent = MENU_RETURN_TITLE_CHIP_OFF;
     return;
   }
-  const taken = typeof saveSlotTakenElsewhere === "function" && typeof activeSaveSlot !== "undefined" &&
-    saveSlotTakenElsewhere(activeSaveSlot);
+  const taken = saveSlotTakenElsewhere(activeSaveSlot);
   chip.textContent = taken ? saveSlotTakenChip(activeSaveSlot)
     : (menuKeepsFinishedRun() ? MENU_RETURN_TITLE_CHIP_KEPT : MENU_RETURN_TITLE_CHIP);
 }
 
 function menuKeepsFinishedRun() {
-  return typeof preserveCompletedSlotUntilChoice !== "undefined" && !!preserveCompletedSlotUntilChoice;
+  return !!preserveCompletedSlotUntilChoice;
 }
 
 function setMenuSheetStatus(text, isError) {
@@ -124,11 +119,11 @@ function openMenuSheet() {
   const game = document.getElementById("game-screen");
   if (!game || game.classList.contains("hidden")) return false;
   // Never over another dialog (the first-run tutorial does not make the bar inert).
-  const other = typeof openModalDialogElement === "function" ? openModalDialogElement() : null;
+  const other = openModalDialogElement();
   if (other && other !== sheet) return false;
   // Painted while still hidden, so the status chips announce nothing on open.
   syncMenuSheetSettings();
-  syncMenuSaveActions(menuSavingOff());
+  syncMenuSaveActions(savingIsOff());
   syncMenuReturnTitleChip();
   setMenuSheetStatus("");
   showBacklogView(false);
@@ -162,12 +157,12 @@ function closeMenuSheet(opts) {
   const returnFocus = menuSheetReturnFocus;
   menuSheetReturnFocus = null;
   if (!wasOpen || opts.returnFocus === false) return wasOpen;
-  const usable = el => (typeof modalFocusUsable === "function" ? modalFocusUsable(el) : !!el);
+  const usable = modalFocusUsable;
   if (usable(returnFocus) && typeof returnFocus.focus === "function") {
     returnFocus.focus();
     if (document.activeElement === returnFocus) return true;
   }
-  const fallback = typeof firstStoryControl === "function" ? firstStoryControl() : null;
+  const fallback = firstStoryControl();
   if (fallback && typeof fallback.focus === "function") fallback.focus();
   return true;
 }
@@ -332,13 +327,13 @@ function menuSheetSetting(name) {
 // Save and Load: the bar's handlers, unchanged. The sheet closes first, so their notice shows in the
 // bar's save line as it always did (on a phone the sheet covers the bar).
 function menuSaveGame() {
-  if (menuSavingOff()) return false;
+  if (savingIsOff()) return false;
   closeMenuSheet();
   return saveGame();
 }
 
 function menuLoadGame() {
-  if (menuSavingOff()) return false;
+  if (savingIsOff()) return false;
   closeMenuSheet();
   return loadGame();
 }
@@ -347,10 +342,9 @@ function menuLoadGame() {
 // nothing there. Return to title asks first, then leaves without saving: the other tab's save stays
 // untouched and Continue loads it. Cancel keeps the run and the sheet as they were.
 function menuLeaveTakenSlot() {
-  if (typeof saveSlotTakenElsewhere !== "function" || typeof activeSaveSlot === "undefined") return null;
   const slot = activeSaveSlot;
   if (!saveSlotTakenElsewhere(slot)) return null;
-  if (typeof reportSaveSlotTaken === "function") reportSaveSlotTaken(slot);
+  reportSaveSlotTaken(slot);
   let ok = false;
   try { ok = window.confirm(saveSlotTakenLeaveQuestion(slot)) === true; } catch (e) { ok = false; }
   return ok;
@@ -360,7 +354,7 @@ function menuLeaveTakenSlot() {
 // stays open, says so, and the run goes on; nothing is lost that was not already lost.
 // With saving off there is nothing to save to: it asks, and on yes leaves the run unsaved.
 function menuReturnToTitle() {
-  if (menuSavingOff()) {
+  if (savingIsOff()) {
     let leave = false;
     try { leave = window.confirm(MENU_RETURN_TITLE_QUESTION_OFF) === true; } catch (e) { leave = false; }
     if (!leave) return false;
@@ -379,7 +373,7 @@ function menuReturnToTitle() {
     }
     // SUN-SECOND-TAB-GUARD-01: Continue on the title picks up here, so point it at this run's slot,
     // and only once this run's own save has succeeded (never when leaving a slot another tab holds).
-    if (typeof writeCurrentSlotPointer === "function" && typeof activeSaveSlot !== "undefined") writeCurrentSlotPointer(activeSaveSlot);
+    writeCurrentSlotPointer(activeSaveSlot);
   }
   closeMenuSheet({ returnFocus: false });
   showTitleScreen();
@@ -387,8 +381,8 @@ function menuReturnToTitle() {
 }
 
 (function registerMenuSheetDialog() {
-  if (typeof MODAL_DIALOG_PRIMARY !== "undefined") MODAL_DIALOG_PRIMARY[MENU_SHEET_ID] = "menu-close";
-  if (typeof MODAL_DIALOG_CANCEL !== "undefined") MODAL_DIALOG_CANCEL[MENU_SHEET_ID] = () => closeBacklogView() || closeMenuSheet();
+  MODAL_DIALOG_PRIMARY[MENU_SHEET_ID] = "menu-close";
+  MODAL_DIALOG_CANCEL[MENU_SHEET_ID] = () => closeBacklogView() || closeMenuSheet();
   // Any screen change closes the sheet first, so it can never sit over the title or an ending.
   onScreenChange({ before() { if (menuSheetOpen()) closeMenuSheet({ returnFocus: false }); } });
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;

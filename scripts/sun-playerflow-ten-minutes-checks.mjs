@@ -5,11 +5,10 @@
 //   3. nobody dead or left behind is named, whoever is missing; Sela never shortens a word; both ends have their line;
 //   4. whole runs in the second telling meet it, once, and end.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 200_000));
 
 const out = run(`

@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines frame_twice`,
+    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines list_words frame_twice`,
   bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -329,7 +329,7 @@ const SOUND_SHIP_BEDS = ["medbay", "corridor", "bridge", "garden", "vault", "eng
 function soundPlanForScreen(screen, sceneId) {
   // The one thing outside a run with music of its own: what tore the ring open, once it has been shown.
   if (screen !== "game") return { bed: "outside", music: screen === "memory" && soundNightTold() ? "far" : "theme", tint: "", alarm: false, worn: false };
-  const past = typeof before === "function" && before() ? state.flags.before : "";
+  const past = before() ? state.flags.before : "";
   // An unlisted scene still sounds like the ship.
   const plan = { bed: (SOUND_PAST_BEDS[sceneId] || {})[past] || SOUND_BED_BY_SCENE[sceneId] || "corridor", music: null, tint: "", alarm: SOUND_ALARM_SCENES.has(sceneId), worn: false };
   plan.worn = SOUND_SHIP_BEDS.includes(plan.bed) && typeof state === "object" && !!state && state.integrity <= SOUND_WORN_AT;
@@ -358,30 +358,27 @@ function soundPlanForScreen(screen, sceneId) {
 
 // Who a private hour is with, from the gallery's own table (src/private-hours.js), or "".
 function soundNightTold() {
-  if (typeof nightSolved !== "function" || typeof shipMemoryCurrent !== "function") return false;
   const memory = shipMemoryCurrent();
   return !!memory && nightSolved(memory.night);
 }
 function soundPartner(id) {
-  return (typeof privateHoursKnown === "function" && privateHoursKnown(id) && privateHoursWho(id)) || "";
+  return (privateHoursKnown(id) && privateHoursWho(id)) || "";
 }
 
 // The absent-cast fallbacks ("The berth is empty.") get the room and no music. Some hours name their
 // partner in state rather than in the cast table.
 function soundCloseCastPresent(id) {
-  if (typeof livingCastPresent === "function" && !livingCastPresent(id)) return false;
-  if (typeof isAlive !== "function") return true;
+  if (!livingCastPresent(id)) return false;
   const named = /(?:^|_)(lena|mira|amara|sela|vess|tomas)(?=_|$)/g;
   for (const match of id.matchAll(named)) if (!isAlive(match[1])) return false;
   // The lock names its companion in state too.
   if (id === "outside_cycle") return !!outsideCompanion();
-  if (typeof privateHoursKnown !== "function" || !privateHoursKnown(id)) return true;
+  if (!privateHoursKnown(id)) return true;
   const who = soundPartner(id);
   return !!who && who.split("_").every(isAlive);
 }
 
 function soundCompanyPresent() {
-  if (typeof isAlive !== "function") return true;
   return ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length >= SOUND_COMPANY_LEAST;
 }
 
@@ -1924,7 +1921,7 @@ const shipSoundPlayer = (() => {
     listen();
     shipVoices.tick(ctx, mixer, listening ? shownText : screen === "ending" ? endingText : null, currentScene());
     // The death is told before it is scored: wait for the scene's last paragraph (paced reveal).
-    if (lossWaiting && !(typeof sceneReveal !== "undefined" && sceneReveal)) {
+    if (lossWaiting && !sceneReveal) {
       lossWaiting = false;
       mixer.playLoss();
     }
@@ -1976,25 +1973,21 @@ const shipSoundPlayer = (() => {
   if (!shipSoundPlayer.available) return;
 
   onScreenChange({ after: id => shipSoundPlayer.screenShown(id) });
-  if (typeof showScene === "function") {
-    const previousShowScene = showScene;
-    showScene = function(id, opts) {
-      const deadBefore = state.dead.length;
-      const result = previousShowScene.apply(this, arguments);
-      const o = opts || {};
-      shipSoundPlayer.sceneShown(!o.resume && state.dead.length > deadBefore, !(o.resume || o.skipOnEnter) || !!o.firstView);
-      return result;
-    };
-  }
+  const previousShowScene = showScene;
+  showScene = function(id, opts) {
+    const deadBefore = state.dead.length;
+    const result = previousShowScene.apply(this, arguments);
+    const o = opts || {};
+    shipSoundPlayer.sceneShown(!o.resume && state.dead.length > deadBefore, !(o.resume || o.skipOnEnter) || !!o.firstView);
+    return result;
+  };
   // The answer on the memory board can bring its music with it.
-  if (typeof answerMemoryNight === "function") {
-    const previousAnswer = answerMemoryNight;
-    answerMemoryNight = function() {
-      const result = previousAnswer.apply(this, arguments);
-      shipSoundPlayer.screenShown("memory");
-      return result;
-    };
-  }
+  const previousAnswer = answerMemoryNight;
+  answerMemoryNight = function() {
+    const result = previousAnswer.apply(this, arguments);
+    shipSoundPlayer.screenShown("memory");
+    return result;
+  };
   for (const type of ["pointerup", "touchend", "keydown", "click"]) {
     document.addEventListener(type, () => shipSoundPlayer.wake(true), { capture: true, passive: true });
   }

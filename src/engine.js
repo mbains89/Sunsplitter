@@ -13,7 +13,7 @@ const COVER_NUDITY_KEY = "sunsplitter_cover_nudity_v1";
 // which index.html loads just before this file.
 
 // 0.25: track loaded save gameVersion for in-flight skip of new Elias/Mira lethals
-let loadedGameVersion = (typeof VERSION !== "undefined" ? VERSION : "0.25");
+let loadedGameVersion = VERSION;
 let renderingSavedScene = false;
 let pendingLegacyResume = null;
 let preserveCompletedSlotUntilChoice = false;
@@ -99,7 +99,7 @@ function acknowledgeTone() {
 
 function revisitTone() {
   showScreen("tone");
-  syncShipRemembersLine("tone-remembers", typeof shipRemembersToneLine === "function" ? shipRemembersToneLine() : "");
+  syncShipRemembersLine("tone-remembers", shipRemembersToneLine());
 }
 
 // SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". Default OFF.
@@ -244,12 +244,9 @@ function refreshPictureCovers() {
     syncPictureCover(img);
   }
   // SUN-GALLERY-01: the gallery's pictures follow the setting too.
-  if (typeof galleryPictureElements === "function") {
-    for (const img of galleryPictureElements()) syncPictureCover(img);
-  }
-  if (typeof privateHoursPictures === "function") {
-    for (const img of privateHoursPictures()) syncPictureCover(img);
-  }
+  for (const img of galleryPictureElements()) syncPictureCover(img);
+  if (typeof privateHoursPictures !== "function") return; // the first call can come before src/private-hours.js has loaded
+  for (const img of privateHoursPictures()) syncPictureCover(img);
 }
 
 function setCoverNudity(on) {
@@ -297,7 +294,7 @@ const statusPulseTimers = {};
 
 function statusPulseSnapshot() {
   return {
-    survivors: typeof visibleLivingCrewCount === "function" ? visibleLivingCrewCount() : state.survivors,
+    survivors: visibleLivingCrewCount(),
     integrity: state.integrity,
     cohesion: state.cohesion,
     supplies: state.supplies,
@@ -328,39 +325,11 @@ function pulseChangedStatus(before) {
 
 function resetRunState() {
   cancelCinematic();
-  loadedGameVersion = (typeof VERSION !== "undefined" ? VERSION : "0.25");
-  const fresh = typeof freshState === "function" ? freshState() : null;
-  if (fresh) {
-    Object.keys(state).forEach(k => { delete state[k]; });
-    Object.assign(state, fresh);
-  } else {
-    // Fallback if freshState missing
-    state.survivors = 9;
-    state.integrity = 62;
-    state.cohesion = 48;
-    state.supplies = 61;
-    state.embryos = 100;
-    state.flags = {};
-    state.dead = [];
-    state.deathCause = {};
-    state.scene = "wake";
-    state.affinity = { lena: 0, elias: 0, mira: 0, tomas: 0, amara: 0, jiro: 0, sela: 0, vess: 0 };
-    state.trust = { lena: 40, elias: 35, mira: 45, tomas: 50, amara: 40, jiro: 40, sela: 30, vess: 35 };
-    state.romance = {};
-    state.pursuit = {};
-    state.favors = {};
-    state.past_known_by = {};
-    state.dying = {};
-    state.past_known = false;
-    state.marks = {};
-    state.memories = [];
-    state.ideology = { future: 0, living: 0 };
-    state.recovered = { tomas: false, jiro: false, vess: false };
-    state.promises = {};
-    state.crisisPath = null;
-  }
+  loadedGameVersion = VERSION;
+  Object.keys(state).forEach(k => { delete state[k]; });
+  Object.assign(state, freshState());
   // SUN-BACKLOG-RECORD-01 (L-062): a new run starts with an empty backlog.
-  if (typeof backlogReset === "function") backlogReset();
+  backlogReset();
 }
 
 function replaceRunState(next) {
@@ -443,7 +412,7 @@ function beginFreshCampaign(opts) {
     }
   }
   // SUN-BACKLOG-RECORD-01 (L-062): a refused new run keeps the current run's backlog too.
-  const previousBacklog = opts.persist && typeof backlogSnapshot === "function" ? backlogSnapshot() : null;
+  const previousBacklog = opts.persist ? backlogSnapshot() : null;
   const lastHour = lastHourWho(slot); // SUN-AN-HOUR-AS-01, the same
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
@@ -500,7 +469,7 @@ function beginFreshCampaign(opts) {
     replaceRunState(previousState);
     loadedGameVersion = previousGameVersion;
     preserveCompletedSlotUntilChoice = previousSlotGuard;
-    if (previousBacklog && typeof backlogRestore === "function") backlogRestore(previousBacklog);
+    if (previousBacklog) backlogRestore(previousBacklog);
     // SUN-BLOCKED-STORAGE-01: a read that failed once and works again is not saving off; the line
     // persistSave posted for it gives way to the ordinary failure line.
     if (!savingIsOff() && savingOffNoticeShown()) reportSaveWriteFailure(true, false);
@@ -516,7 +485,7 @@ function beginFreshCampaign(opts) {
   }
   // SUN-MEMORY-STORE-01 (L-054): a fresh run has faced no hard calls yet (in its slot; SUN-SAVED-RUNS-01).
   // SUN-SECOND-TAB-GUARD-01: Play Again in a slot another tab has saved over clears no trail there.
-  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(opts.persist ? slot : runTrailSaveSlot());
+  shipMemoryClearTrail(opts.persist ? slot : runTrailSaveSlot());
   preserveCompletedSlotUntilChoice = !!opts.preserveCompletedSlotUntilChoice;
   wakeRemembersArmed = true; // SUN-SHIP-REMEMBERS-01: this wake, and its first look after the intro
   showScreen("game");
@@ -536,7 +505,7 @@ function playAgain(sameShip) {
   // SUN-COMMANDER-PAST-01: and so does who the Commander was.
   const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
   if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
-  if (typeof applyCommanderTokens === "function") applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
+  applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
 
@@ -545,9 +514,9 @@ function showTitleScreen() {
   // SUN-SECOND-TAB-GUARD-01: the in-run not-saving line names the Menu, which the title has not.
   clearSaveSlotTakenNotice();
   refreshTitleResumeUI();
-  syncShipRemembersLine("title-remembers", typeof shipRemembersTitleLine === "function" ? shipRemembersTitleLine() : "");
+  syncShipRemembersLine("title-remembers", shipRemembersTitleLine());
   // SUN-GALLERY-01: the Gallery button shows once a plate has been seen.
-  if (typeof renderGallery === "function") renderGallery();
+  renderGallery();
 }
 
 // SUN-SHIP-REMEMBERS-01 (L-054): the title and tone screens' one line, hidden when there is none.
@@ -565,7 +534,7 @@ function imageAlternative(src) {
     lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas",
     amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess", rourke: "Rourke"
   };
-  if (typeof PICTURE_WORDS !== "undefined" && PICTURE_WORDS.has(filename)) return PICTURE_WORDS.get(filename); // SUN-PICTURE-WORDS-01
+  if (PICTURE_WORDS.has(filename)) return PICTURE_WORDS.get(filename); // SUN-PICTURE-WORDS-01
   if (crewNames[filename]) return `Portrait of ${crewNames[filename]}.`;
   const words = filename
     .replace(/_(?:alt|\d+)$/, "")
@@ -620,7 +589,7 @@ function warmPicture(src) {
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("load", () => {
     const resume = document.getElementById("btn-resume");
-    if (resume && resume.classList.contains("hidden") && typeof INTRO_SLIDE_ART !== "undefined") warmPicture(INTRO_SLIDE_ART[0]);
+    if (resume && resume.classList.contains("hidden")) warmPicture(INTRO_SLIDE_ART[0]);
   });
 }
 
@@ -643,7 +612,7 @@ function setManagedImageSource(img, src) {
   if (!next) img.__ssLoadedSource = "";
   syncPictureCover(img);
   // SUN-MEMORY-STORE-01 (L-054): the plate this element now shows, after the face gate.
-  if (next && typeof shipMemoryNotePlate === "function") shipMemoryNotePlate(img, next);
+  if (next) shipMemoryNotePlate(img, next);
   return true;
 }
 
@@ -679,7 +648,7 @@ function releaseInactiveArtForScreen(id) {
     if (sceneImage) sceneImage.alt = "";
   }
   // SUN-GALLERY-01: leaving the gallery lets go of every picture it decoded.
-  if (id !== "gallery" && typeof releaseGalleryPictures === "function") releaseGalleryPictures();
+  if (id !== "gallery") releaseGalleryPictures();
   syncEndingArtForScreen(id);
 }
 
@@ -823,9 +792,17 @@ function foldScreen(id, exit) {
 // Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
-  time_pass: [230, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+  // SUN-SHORTER-SCREENS-01: the limits leave room for the answer to the last order, which stands above the text.
+  time_pass: [150, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
     "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
-    "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations"]],
+    "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations",
+    "put your planet up on the galley screen", "ball of tape on a string", "The planet's numbers keep coming in", "The plants aren't dead", "The plants are holding on", "The lights work, on every deck", "All the lights are on",
+    "Rourke has been moved to somewhere colder", "Rourke isn't in medbay any more", "Somebody has moved Rourke to a colder part",
+    "four hundred and twenty-six days", "a list of suggestions by the galley door", "still on course for the planet with no sun", "They leave a little gap in the conversation", "who's going to have a birthday on the way", "They've stopped asking you where",
+    "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
+  aftermath: [150, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
+    "It had to be the whole ring", "He doesn't say that he's sorry", "of the bunks", "empty bunk", "The air still tastes of metal", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early"]],
+  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "tell the ones in the glass", "It takes her three goes to say it"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
     "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
@@ -872,7 +849,7 @@ function showScene(id, opts) {
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
   if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
   state.scene = id;
-  if (typeof commanderToSign === "function" && commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
+  if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
   clearSceneReveal();
 
@@ -902,7 +879,7 @@ function showScene(id, opts) {
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
-  if (typeof shipMemoryNoteScene === "function") shipMemoryNoteScene(id, runTrailSaveSlot());
+  shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
@@ -948,23 +925,23 @@ function showScene(id, opts) {
   // as printed (SUN-BACKLOG-RECORD-01), since it is not part of the scene's text.
   let rememberedLine = "";
   if (id === "wake" && wakeRemembersArmed) {
-    const line = typeof shipRemembersWakeLine === "function" ? shipRemembersWakeLine() : "";
+    const line = shipRemembersWakeLine();
     rememberedLine = line || "";
   } else if (id !== "wake") {
     // SUN-SHIP-ECHOES-01 (L-065): the same, at the places where the last finished run turned. A resume
     // prints it again, like the rest of the screen.
-    rememberedLine = typeof shipRemembersEchoLine === "function" ? shipRemembersEchoLine(id) : "";
+    rememberedLine = shipRemembersEchoLine(id);
   }
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>`;
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
-  if (!opts.resume && typeof backlogRecordScreen === "function") {
+  if (!opts.resume) {
     backlogRecordScreen(id, raw, replyLines, rememberedLine);
     // SUN-READ-AGAIN-01 (L-054): a private hour is also kept to read again from the gallery.
-    if (typeof privateHoursNoteScreen === "function") privateHoursNoteScreen(id, raw, replyLines, imgSrc, runBacklog.entries[runBacklog.entries.length - 2]);
+    privateHoursNoteScreen(id, raw, replyLines, imgSrc, runBacklog.entries[runBacklog.entries.length - 2]);
   }
 
   const choicesEl = document.getElementById("choices");
@@ -1172,7 +1149,7 @@ function readerTypeChanged() {
   applyReaderType();
   syncReaderTypeControls();
   // Larger lines need more room under a sticky Read on (watchRevealRoom).
-  if (typeof refreshRevealRoom === "function") refreshRevealRoom();
+  refreshRevealRoom();
 }
 
 function setTextSize(step) {
@@ -1266,13 +1243,13 @@ function clearSceneReveal() {
 // this browser has shown before, up to the next one that is new. A screen that starts on something read before opens
 // on everything up to its first new paragraph. That one waits for a tap, which scrolls to it. from: how many show already, counting the next.
 function sceneRevealThrough(blocks, from) {
-  const known = block => typeof hasReadBefore === "function" && hasReadBefore(block.textContent);
+  const known = block => hasReadBefore(block.textContent);
   let shown = from;
   while (shown < blocks.length && known(blocks[shown])) shown++;
   return shown;
 }
 function noteBlocksRead(blocks) {
-  if (blocks.length && typeof noteRead === "function") noteRead(blocks.map(block => block.textContent));
+  if (blocks.length) noteRead(blocks.map(block => block.textContent));
 }
 
 function beginSceneReveal(opts) {
@@ -1338,7 +1315,7 @@ function scrollRevealedIntoView(block, keepChoice) {
     if (choiceBox) {
       const boxes = gameplayChoiceButtons().map(btn => typeof btn.getBoundingClientRect === "function" ? btn.getBoundingClientRect() : null).filter(b => b && b.height > 0);
       const lastIn = room => boxes.filter(b => b.bottom - box.top <= room).pop();
-      const strip = lastIn(main.clientHeight) !== boxes[boxes.length - 1] && typeof choicesCueRoom === "function" ? choicesCueRoom() : 0;
+      const strip = lastIn(main.clientHeight) !== boxes[boxes.length - 1] ? choicesCueRoom() : 0;
       if (strip && lastIn(main.clientHeight - strip)) cueRoom = strip;
       lastFit = lastIn(main.clientHeight - cueRoom) || choiceBox;
     }
@@ -1545,7 +1522,7 @@ function refreshRevealRoom() {
       const game = document.getElementById("game-screen");
       if (!game || game.classList.contains("hidden")) return;
       if (keyboardTargetIsInteractive(event.target)) return;
-      if (typeof openModalDialogElement === "function" && openModalDialogElement()) return;
+      if (openModalDialogElement()) return;
       try {
         const selection = typeof window.getSelection === "function" ? window.getSelection() : null;
         if (selection && !selection.isCollapsed && String(selection).trim()) return; // selecting text, not reading on
@@ -1608,7 +1585,7 @@ function handleGameplayKeydown(event) {
   const game = document.getElementById("game-screen");
   if (!game || game.classList.contains("hidden")) return false;
   // SUN-MODAL-HOTKEYS-01: never commit a choice behind an open dialog.
-  if (typeof openModalDialogElement === "function" && openModalDialogElement()) return false;
+  if (openModalDialogElement()) return false;
 
   // SUN-PACED-REVEAL-01: while paragraphs are waiting, Space/Enter/→ read on and
   // digits stay inert, so no key can pick a choice the player has not seen.
@@ -1678,7 +1655,7 @@ function formatRequiresReason(req) {
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
     const need = typeof rule === "number" ? rule : (rule && rule.min);
-    const have = key === "survivors" && typeof visibleLivingCrewCount === "function" ? visibleLivingCrewCount() : state[key];
+    const have = key === "survivors" ? visibleLivingCrewCount() : state[key];
     if (need !== undefined && typeof have === "number" && have < need) {
       return `Needs ${need} ${labels[key]}; ${have} available`;
     }
@@ -1732,7 +1709,7 @@ function meetsRequirements(req) {
       }
       continue;
     }
-    const val = k === "survivors" && typeof visibleLivingCrewCount === "function" ? visibleLivingCrewCount() : state[k];
+    const val = k === "survivors" ? visibleLivingCrewCount() : state[k];
     if (val === undefined) continue;
     if (typeof rule === "number") {
       if (val < rule) return false;
@@ -1832,7 +1809,7 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. Three runs in six; the two pictures that were here before have the other three.
   if (id === "empty_berths" && toldAgain() === toldThird() && isAlive("amara") && !state.flags.manifest) return "images/amara_berths_list.jpg";
   if (Object.prototype.hasOwnProperty.call(SHARED_PLATES, id) && eventOrderDrawn("act1") && !toldAgain()) id = SHARED_PLATES[id];
-  const map = (typeof sceneImages !== "undefined" && sceneImages) ? sceneImages : {};
+  const map = sceneImages;
   // SUN-V035-PLAYTEST-ART-AUDIT-01: pixel-verified event-fit aliases.
   // PRE: existing scene admission / saved-scene render, unchanged.
   // WRITES: none (including no scene, choice, memory, relationship or RNG writes).
@@ -1877,7 +1854,7 @@ function resolveSceneImageUngated(id, scene) {
     return isAlive("lena") ? "images/lena.jpg" : "images/corridor_pressure_3.jpg";
   }
   // SUN-CREW-ARCS-01: her hour is lit by the lamp at amber, as her own off-shift plate is.
-  if (id === "offshift_sela") return isAlive("sela") ? "images/offshift_sela.jpg" : "images/corridor_pressure_3.jpg";
+  if (id === "offshift_sela") return isAlive("sela") ? "images/offshift_sela_lamp.jpg" : "images/corridor_pressure_3.jpg";
   if (id === "filters_stencil") {
     return isAlive("sela") ? "images/sela.jpg" : "images/corridor_pressure_3.jpg";
   }
@@ -2176,6 +2153,21 @@ const PLATE_FACES = {
   "images/quiet_elias.jpg": ["elias"],
   "images/offshift_tomas_r.jpg": ["tomas"],
   "images/quiet_tomas.jpg": ["tomas"],
+  // SUN-SELA-PICTURES-01: made in Studio from her portrait, each approved by Manraj on 2026-12-29. offshift_sela_lamp is
+  // offshift_sela with a lantern in place of the corner light; the older file stays for players who have seen it.
+  "images/bond_sela.jpg": ["sela"],
+  "images/close_sela.jpg": ["sela"],
+  "images/quarrel_sela.jpg": ["sela"],
+  "images/offshift_sela_lamp.jpg": ["sela"],
+  // SUN-OPENING-PICTURES-01: opening_ring shows Rourke from behind only.
+  "images/opening_names.jpg": ["amara", "sela"],
+  "images/opening_keys.jpg": ["rourke"],
+  // SUN-OPENING-PICTURES-02: the two people far behind Elias are nobody in particular.
+  "images/opening_count.jpg": ["elias"],
+  "images/opening_hands.jpg": ["lena"],
+  "images/opening_listen.jpg": ["mira"],
+  "images/opening_seeds.jpg": ["tomas"],
+  "images/opening_blister.jpg": ["jiro"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2323,7 +2315,7 @@ function paintCrewPanel(selectedKey) {
   if (!el || el.classList.contains("hidden")) return;
   // 0.22.0+: Tomas/Jiro/Vess only appear once recovered. 0.25.1: use isRecovered so recovered-then-killed still show as dead chips.
   const order = visibleCrewKeys();
-  const fav = typeof favoritism === "function" ? favoritism() : null;
+  const fav = favoritism();
   const favored = fav ? fav.favored : null;
   const chips = order.map(k => {
     if (!crew[k]) return "";
@@ -2357,7 +2349,7 @@ function paintCrewPanel(selectedKey) {
     if (!dead && favored === selectedKey) bits.push("kept close");
     // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
     // living members only; a member with no worded mark gets no extra line.
-    const between = !dead && typeof crewMarkWords === "function" ? crewMarkWords(selectedKey) : "";
+    const between = !dead ? crewMarkWords(selectedKey) : "";
     detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || "None recorded")}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
     detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
@@ -2407,7 +2399,7 @@ function makeChoice(choice) {
     Object.keys(choice.lean).forEach(side => lean(side, choice.lean[side]));
   }
   // SUN-BACKLOG-RECORD-01 (L-062): the order given closes the screen it was given on.
-  if (typeof backlogRecordOrder === "function") backlogRecordOrder(state.scene, choice.text);
+  backlogRecordOrder(state.scene, choice.text);
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   showScene(choice.next);

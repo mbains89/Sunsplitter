@@ -1,10 +1,8 @@
 // SUN-TESTS-PLAYERFLOW-01 — every named ending can be resolved and still has a live What remains exit.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const SETUPS = [
   { name: "Quiet Ship", apply: "state.survivors = 3; state.cohesion = 10; state.flags.final = 'endure';" },

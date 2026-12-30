@@ -7,11 +7,10 @@
 //   4. a close crew sits at one table; a split one doesn't share a long table in its ending; the locked baths aren't lit;
 //   5. Amara keeps Mira's socks, only if they were lovers.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 200_000));
 
 const out = run(`

@@ -3,7 +3,7 @@
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
 **Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `1ac1341848a0edfba49d0537a14b59ac52ce86083c2e0742eaa75c905ab65198`
+**Roadmap source SHA-256:** `cd4802295193885ca4911eed5a432bcd4f7f5d26ac95916029a4f5a34aef3afa`
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -217,6 +217,14 @@ Manraj was asked "Should the game finally answer who ordered the launch?" and ch
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-075 | LOCKED | The ship gave the order to seal Tube 3, by mistake. It asked station command if it could shut the door for a moment, because of a draft. Everybody there was dead. It took the silence for a yes, and sent the order to Elias on station command's form. With the door shut, it left. It meant no harm, and it's still waiting for the others. It is true in every run, and is told once, late, at the hatch where Tube 3 was: to Elias, or to the Commander if Elias is dead. This answers whose order Elias followed and nothing else in the five accounts (ROADMAP §2): what caused the cascade, the burn worked out in June, the shortened schedule and the codes on the list stay open. Kept in the flag `order_by` | ROADMAP §14A, Who ordered the launch | 2026-12-25 | Manraj (chose "Yes: the ship did, by mistake"); the scene and wording by Claude, delegated | `7300f32d89437f856bdca2641bc89c1e2fd32f63` |
+
+## Ruled (2026-12-30): a light copy for the live site
+
+Manraj was asked "Which of the last two cuts should I make?" and chose "Both": "The live site gets a copy of the game without the code notes, and about 0.5 MB of old documents goes." The card said that the first bends the "no build step" rule a little. It changes nothing about when the live site is updated: that still takes his yes each time.
+
+| ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
+|---|---|---|---|---|---|---|
+| L-101 | LOCKED | The files that go to the live site may be a copy of the repository's own without comments and the spaces that lines begin with (`scripts/build-live-copy.mjs`). The repository runs as it is written; no bundler, nothing to install, and no name, string or picture changes | ROADMAP §2 architecture | 2026-12-30 | Manraj (decision card, "Both") | `779c000eeda7c6fff19c0af218b0ce8a622b32d8` |
 
 ## Held, deferred, rejected, and limited
 

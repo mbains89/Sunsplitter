@@ -5,11 +5,10 @@
 //   4. nobody dead speaks, Sela never shortens a word, and no run without it reads differently.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const NUMBERS = ["integrity", "cohesion", "supplies", "embryos", "survivors"], r = { errors: [], rows: [], pictures: {}, others: {}, plain: {} };

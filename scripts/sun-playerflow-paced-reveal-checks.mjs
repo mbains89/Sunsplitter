@@ -3,13 +3,12 @@
 // engine finds no paragraph nodes there and every scene renders whole (part A proves that contract,
 // which keeps every other playerflow check and verify unchanged). Parts B-F install a small paragraph
 // DOM over #story's real innerHTML so the reveal itself runs headless (CI has no browser).
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame, readEngineSource } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MULTI = "vault_reveal"; // eight paragraphs, three choices, fixed text
 // SUN-DIET-TRIMS-01: nine became eight when the trim cut one paragraph of vault_reveal prose; only the fixture count moved.
 

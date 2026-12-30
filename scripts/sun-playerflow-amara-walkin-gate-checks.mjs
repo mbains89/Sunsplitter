@@ -4,19 +4,16 @@
 // on interrupted). Random play interrupted the same couple up to three times in a run, at −3 cohesion
 // a pass. Both offers now close on the shared night, privacy left, or interrupted; first entry stays.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const WALK = "The light's on in the growing bay";
   const offered = id => {
     const sc = scenes[id];
     const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
-    return list.some(c => c.text.startsWith(WALK));
+    return list.some(c => c.next === "romance_amara_tomas");
   };
   const setup = () => {
     resetRunState();

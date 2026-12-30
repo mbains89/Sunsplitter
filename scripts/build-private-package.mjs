@@ -30,6 +30,7 @@ const FONT_LICENSE_PATH = "fonts/OFL.txt";
 const FONT_LICENSES = [
   [/^fonts\/OpenDyslexic-/, FONT_LICENSE_PATH],
   [/^fonts\/ibm-plex-sans-/, "fonts/OFL-IBM-Plex-Sans.txt"],
+  [/^fonts\/patrick-hand-/, "fonts/OFL-Patrick-Hand.txt"], // SUN-SELA-CARD-01
   [/^fonts\/share-tech-mono-/, "fonts/OFL-Share-Tech-Mono.txt"]
 ];
 const FONT_LICENSE_PATHS = new Set(FONT_LICENSES.map(([, path]) => path));
@@ -38,12 +39,13 @@ function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
 }
 
-function git(args, { root = ROOT, binary = false } = {}) {
+function git(args, { root = ROOT, binary = false, input } = {}) {
   const result = spawnSync("git", args, {
     cwd: root,
     encoding: binary ? null : "utf8",
+    input,
     env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" },
-    maxBuffer: 256 * 1024 * 1024
+    maxBuffer: 1024 * 1024 * 1024
   });
   if (result.status !== 0) {
     const detail = binary ? result.stderr?.toString("utf8") : (result.stderr || result.stdout);
@@ -96,8 +98,25 @@ function detectedMime(path, data) {
   return "application/octet-stream";
 }
 
+// Every file of the commit that a package can hold, read with one git call. One call for each file took over a minute.
+const BLOBS = new Map();
 function blobAt(commit, path, root = ROOT) {
-  return git(["cat-file", "blob", `${commit}:${path}`], { root, binary: true });
+  if (!BLOBS.has(commit)) {
+    const paths = trackedTree(commit, root).filter(entry => entry.type === "blob").map(entry => entry.path);
+    const out = git(["cat-file", "--batch"], { root, binary: true, input: paths.map(name => `${commit}:${name}\n`).join("") });
+    const blobs = new Map();
+    let at = 0;
+    for (const name of paths) {
+      const end = out.indexOf(10, at), size = Number(out.toString("utf8", at, end).split(" ")[2]);
+      if (!Number.isInteger(size)) throw new Error(`git could not read ${name} of ${commit}`);
+      blobs.set(name, out.subarray(end + 1, end + 1 + size));
+      at = end + size + 2;
+    }
+    BLOBS.set(commit, blobs);
+  }
+  const data = BLOBS.get(commit).get(path);
+  if (!data) throw new Error(`git cat-file blob ${commit}:${path} failed: it is not in that commit`);
+  return data;
 }
 
 export function runtimeClosure(commit, tracked, root = ROOT) {

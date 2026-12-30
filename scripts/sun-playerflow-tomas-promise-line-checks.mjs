@@ -6,11 +6,8 @@
 //     the living received the mercy promised to Tomas." and "At the crisis the living got the mercy" on
 //     either path; a crisis break prints its own path's line; an untested promise prints nothing (L-024).
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;

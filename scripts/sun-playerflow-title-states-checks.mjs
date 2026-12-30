@@ -4,10 +4,9 @@
 // Node has no CSSOM (simulate.mjs is a vm stub), so this check cascades the
 // stylesheets itself. Does not edit the workflow; the playerflow glob runs it.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { ROOT } from "./verify/shared.mjs";
 
 const BUTTONS = [
   { id: "btn-begin", primary: true, containers: [".title-actions"] },

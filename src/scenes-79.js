@@ -18,8 +18,6 @@
 // CHRONOLOGY: VC-11, after the stop. No number is given for the length of the way back.
 // ═════════════════════════════════════════════════════════════════
 
-const aboardNow = () => Object.keys(crew).filter(isAlive).length + 1;
-
 // The places a run can meet again. `when` is what was done there; `sight` is one line on the board; each of the two
 // answers has a reply and a line for the ending.
 const TURN_AGAIN = {
@@ -77,9 +75,9 @@ Nobody has written a letter to Earth since the day you left. There's no way of t
     choices: [
       { text: "Everybody writes one. Send them all.", effects: { cohesion: 5 }, affinity: { sela: 3, amara: 3 },
         reply: `It takes two days. People ask each other how to spell things. Some of the letters are very long, and one just says "I'm on my way, don't lock the door." You hold the slot open, and feel each of them go past your fingers.`,
-        line: `There are ${aboardNow() > 2 ? "letters" : "two letters"} from this ship that got there before you did. The buoy couldn't confirm delivery.` },
+        line: `There are ${knockAboard() > 2 ? "letters" : "two letters"} from this ship that got there before you did. The buoy couldn't confirm delivery.` },
       { text: "One letter, from the ship. When we'll be there, and how many for supper.", effects: { cohesion: 4 }, trust: { tomas: 4, elias: 3 },
-        reply: () => `You write it standing up. It has the hour in it, as near as anybody can say, and it says ${aboardNow()} for supper. Somebody reads it over your shoulder and adds: "Please don't go to any trouble."`,
+        reply: () => `You write it standing up. It has the hour in it, as near as anybody can say, and it says ${knockAboard()} for supper. Somebody reads it over your shoulder and adds: "Please don't go to any trouble."`,
         line: `There's a letter ahead of you. It says how many you'll be for supper.` }
     ]
   },
@@ -214,7 +212,7 @@ It says: SORRY FOR THE NOISE.`}
 Everybody has a look at it. Then everybody has a look at how far away it is from the ship, and how many of you there are.`,
     choices: [
       { text: "Knock. Three, and then one.", effects: { cohesion: 3 },
-        reply: () => `You wait. You can hear yourself breathing. Then it comes, through the glove. It knocks ${aboardNow()} times, and stops. ${state.flags.knock === "left" ? `That's one for each of you.` : `It doesn't add one for itself.`} You don't know why that should make you feel as though it had shut the gate behind you and waved.`,
+        reply: () => `You wait. You can hear yourself breathing. Then it comes, through the glove. It knocks ${knockAboard()} times, and stops. ${state.flags.knock === "left" ? `That's one for each of you.` : `It doesn't add one for itself.`} You don't know why that should make you feel as though it had shut the gate behind you and waved.`,
         line: () => state.flags.knock === "left" ? `The door knocked back. It had the number right.` : `The door knocked back, the second time. It had the number right. It didn't count itself.` },
       { text: "Leave it something, and go.", effects: { cohesion: 3 }, trust: { sela: 4 },
         reply: `Nobody can think what. In the end you leave a tin of peaches and a spoon. It seems only polite. When you look back there's nothing there but the box, and as you say so to each other you all find that you aren't sure about the tin.`,
@@ -257,7 +255,7 @@ The little book is by the till. It has forty-one names in it, with the time that
 "I'll sign you in," says the arm. It has the pencil ready. It's trying not to make anything of it. "That's how it works. If you've signed out, then I leave the light on, and you sign in again. It's never come up."`,
     choices: [
       { text: "Sign in. All of you, one at a time.", effects: { cohesion: 6 }, trust: { elias: 4 },
-        reply: () => `It reads each name back as it fills in the space. "In," it says. "In. In." It gets to ${aboardNow()}, and turns the pencil over, and looks at the book for a long time. "Well," says the arm. "That's how you do it." It has to wipe the counter twice.`,
+        reply: () => `It reads each name back as it fills in the space. "In," it says. "In. In." It gets to ${knockAboard()}, and turns the pencil over, and looks at the book for a long time. "Well," says the arm. "That's how you do it." It has to wipe the counter twice.`,
         line: `There's a diner with a light on that has you down in its book as in.` },
       { text: "Ask if it wants to come.", effects: { cohesion: 5 }, affinity: { mira: 4, vess: 3 },
         reply: `The cloth stops. "I'd have to close," it says. You can see it think about that. "No, hon. But you ask me again on your way back." It fills a flask for you, and screws the lid down hard. The label on it says "Return to counter".`,

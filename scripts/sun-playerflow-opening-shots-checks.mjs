@@ -8,11 +8,10 @@
 //   5. it still counts as seen for this visit when storage is blocked, and it writes nothing in the run.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fresh = () => loadGame(ROOT);
 const ask = (rt, body) => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
 
@@ -43,6 +42,14 @@ for (const shot of seen.crew) {
   for (const who of seen.faces[shot.art] || []) assert.ok(shot.who.includes(who), `${shot.art} shows ${who}`);
   for (const who of shot.who) assert.match(shot.text, new RegExp(`\\b${who}\\b`, "i"), `${who} is not named`);
 }
+
+// SUN-OPENING-FRAMING-01: only the two shots whose point is low in the picture ask for the whole picture, and the ending never does.
+const whole = ask(fresh(), `
+  const on = () => document.getElementById("cinematic-screen").classList.contains("cinematic-whole"), r = [];
+  resetRunState(); showCinematic("intro"); while (currentCinematic) { if (on()) r.push(currentCinematic.slides[currentCinematic.index].who[0]); advanceCinematic(); }
+  document.getElementById("cinematic-screen").classList.add("cinematic-whole"); showCinematic("ending"); r.push(on()); cancelCinematic();
+  return r;`);
+assert.deepEqual(whole, ["lena", "tomas", false]);
 
 const rest = ask(fresh(), `
   const r = { pasts: {} };

@@ -2,11 +2,9 @@
 // patch_fails, final_choice no longer offers Hold, so hold -> abort cannot be repeated for cohesion
 // and lean. Every navigator branch and both destination states; a softer exit always remains.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

@@ -8,11 +8,10 @@
 // seeded real play. The retired vault_face flag is no longer written.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EMBRYO = "The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.";
 const LENA_ALIVE = " Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.";
 const LENA_DEAD = " Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.";

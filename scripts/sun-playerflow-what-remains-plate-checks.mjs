@@ -1,37 +1,10 @@
 // SUN-036-WHAT-REMAINS-PLATE-01 — What Remains picture fits the screen and sits beside the words on desktop.
 // Shape check is pure CSS (no render): fails on object-fit:cover/fill, fixed width AND height, or aspect-ratio that changes proportions.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-
-function outsideForcedColors(css, needle) {
-  const at = css.indexOf(needle);
-  if (at < 0) return false;
-  const media = "@media (forced-colors: active)";
-  let search = 0;
-  while (true) {
-    const start = css.indexOf(media, search);
-    if (start < 0 || start > at) return true;
-    const open = css.indexOf("{", start);
-    if (open < 0 || open > at) return true;
-    let depth = 0;
-    for (let i = open; i < css.length; i++) {
-      if (css[i] === "{") depth++;
-      else if (css[i] === "}") {
-        depth--;
-        if (depth === 0) {
-          if (at > open && at < i) return false;
-          search = i + 1;
-          break;
-        }
-      }
-    }
-    if (search <= start) return true;
-  }
-}
+import { ROOT, outsideForcedColors } from "./check-helpers.mjs";
 
 function collectCss() {
   // Load order from index.html: style.css then art-panel.css (and any others that might affect)

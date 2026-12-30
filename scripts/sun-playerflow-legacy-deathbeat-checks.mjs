@@ -1,11 +1,9 @@
 // SUN-LEGACY-DEATHBEAT-01 — a resume that re-runs onEnter (v2 save, or a v3 snapshot without
 // sceneEntered) lands on the death beat it was saved on, with state unchanged.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const CASES = {
   act3_lethal_lena_end: `state.dying.lena = "kept working until the clock ran out";`,

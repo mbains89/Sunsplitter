@@ -6,11 +6,10 @@
 //   4. Sela never shortens a word, Lena doesn't speak of her months before you know, and nobody else goes by the wrong name;
 //   5. asking writes nothing to the run.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = new Set(), got = new Set(), rnd = seededRandom(20261225), one = list => list[Math.floor(rnd() * list.length)];
   const WHO = Object.keys(CREW_WORDS), LATE = ["tomas", "jiro", "vess"], ASK = Object.keys(CREW_QUESTIONS);

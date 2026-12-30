@@ -15,11 +15,11 @@
 //      and New run chips are SUN-SAVED-RUNS-01's since #594).
 // It reads state only; no state key, flag or scene field is added.
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = 60;
 const MAX_STEPS = 700;
 const SEED = 3405;

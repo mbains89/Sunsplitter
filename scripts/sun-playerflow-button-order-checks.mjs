@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-BUTTON-ORDER-01: the place of a button does not tell what kind of answer it is.
-const runtime = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((${check.toString()})())`, 60_000));
 
 for (const { id, order, texts } of out.table) {

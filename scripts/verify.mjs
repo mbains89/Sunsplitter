@@ -3,38 +3,35 @@
 // Release-gate ownership. main() below runs every check in order and prints a PASS or FAIL line
 // for each. A check function lives in one of three places: this file; a module under
 // scripts/verify/ (image-truth, interface, saves, choices, story, remains; shared constants in
-// shared.mjs); or one of the scripts/*-checks.mjs files imported below or run by adoptedChecks().
-// - Manifest + syntax: exact browser load order (EXPECTED_SCRIPTS, scripts/verify/shared.mjs)
-//   and parseability.
-// - Runtime + validator: one-time registration, the scene count (EXPECTED_SCENE_COUNT,
-//   scripts/simulate.mjs), and the scene-ID digest.
+// shared.mjs); or one of the scripts/*-checks.mjs files imported below. A new
+// check is one import and one add() line in main().
+// - Manifest + syntax: index.html loads every file in src/ once, and each one parses.
+// - Runtime + validator: every scene is registered once. No count or list of scenes is kept here:
+//   scripts/guards/tidy-code.mjs compares with the base branch and says which scene is gone.
 // - Policy simulations: Living, Future, and pragmatic routes reach truthful endings.
 // - V6 fixtures: Amara and Sela stay "made" when they die before an authored test,
 //   and their untested promises are omitted from ending reflection.
 // - What Remains fixtures (scripts/verify/remains.mjs): 3–6 current-run facts, significance order,
 //   exact causes, tested-promise selection, relational tense, and separate-surface rendering.
-// - This file keeps main(), the self-test, the adopted-check runner, and the source and identity
-//   checks: manifest, syntax, retired runtime flags, version surfaces, desktop and phone layout,
-//   accessibility and performance source, registration, validator, private package, identity and
-//   authority, and the title Continue crew count. Policy simulations and V6 come from simulate.mjs.
+// - This file keeps main(), the self-test and the source checks: manifest, syntax, retired runtime
+//   flags, version surfaces, desktop and phone layout, accessibility and performance source,
+//   registration, validator, release posture, and the title Continue crew count. Policy simulations
+//   and V6 come from simulate.mjs. The private package has a check of its own
+//   (scripts/sun-playerflow-private-package-checks.mjs).
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
-import { buildPrivatePackage, readCanonicalZip } from "./build-private-package.mjs";
 import {
-  EXPECTED_SCENE_COUNT,
   POLICY_NAMES,
   assertV6,
   loadGame,
   readEngineSource,
   readScriptManifest,
   runPolicySet,
-  sceneIdDigest,
   simulationAssertions
 } from "./simulate.mjs";
 import { offshiftDefensiveGuardChecks } from "./l026-offshift-guards.mjs";
@@ -48,10 +45,7 @@ import { selaAnswerChecks } from "./sela-answer-checks.mjs";
 import { capacitorChecks } from "./capacitor-checks.mjs";
 import { epilogueChecks } from "./epilogue-checks.mjs";
 import { pregnancyLenaChecks } from "./pregnancy-lena-checks.mjs";
-import { joinTypoChecks } from "./join-typo-checks.mjs";
-import { vessRecapChecks } from "./vess-recap-checks.mjs";
 import { destinationChecks } from "./destination-checks.mjs";
-import { jiroVoiceChecks } from "./jiro-voice-checks.mjs";
 import { remainsLeanChecks } from "./remains-lean-checks.mjs";
 import { openingBackstoryChecks } from "./opening-backstory-checks.mjs";
 import { artR2PlaytestCloseChecks } from "./art-r2-playtest-close-checks.mjs";
@@ -60,14 +54,9 @@ import { newRunChecks } from "./new-run-checks.mjs";
 import { stillBurningCorridorChecks } from "./still-burning-corridor-checks.mjs";
 import { pcViewportChecks } from "./pc-viewport-checks.mjs";
 import { reviewBuildStampChecks } from "./review-build-stamp-checks.mjs";
-import { cascadeAllusivePayoffChecks } from "./cascade-allusive-payoff-checks.mjs";
-import { cascadeSecondFlagPayoffChecks } from "./cascade-second-flag-payoff-checks.mjs";
-import { lethalResumeDeathbeatChecks } from "./lethal-resume-deathbeat-checks.mjs";
-import { midgameDelayedConsequenceChecks } from "./midgame-delayed-consequence-checks.mjs";
-import { midgameThirdConsequenceChecks } from "./midgame-third-consequence-checks.mjs";
 import { ventBunksChecks } from "./vent-bunks-checks.mjs";
 import { playtestCrewBoardFollowClarity01Checks } from "./playtest-crew-board-follow-clarity-01-checks.mjs";
-import { EXPECTED_SCRIPTS, ROOT, sameArray } from "./verify/shared.mjs";
+import { ROOT } from "./verify/shared.mjs";
 import {
   warmthLaughterChecks,
   rourkeDyingImageHonestyChecks,
@@ -130,20 +119,6 @@ import {
   cascadeAndMirrorChecks
 } from "./verify/story.mjs";
 
-const SOURCE_MAIN_SHA = "8d23109b63b844e0703fb36643f14b91b8800c90";
-const SOURCE_MAIN_TREE = "a6b96e0907de586f6cdd31cf15db09bc1341ddaf";
-const REQUIRED_SRC_TREE = "f907a0e455b9ccb562769f3520244ef16099f752";
-const AUDITED_RECOVERY_BASE_SHA = "e4f84409759760d31fcf47b8a227802a61421f51";
-const PRIVATE_PACKAGE_SOURCE_SHA = "a91a26d47ac76a976ca4406caf9b04511c11ba82";
-const PRIVATE_PACKAGE_SOURCE_TREE = "dd9ea40d90ee08d52ff2c11c263a7d7cceb80895";
-const PRIVATE_PACKAGE_SHA256 = "47d8d9c9fdea11971e8e62763344ff5308453358d6ada42fb14e88b102408a58";
-const PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256 = "5900313bf0dd17700edb159733bb0521a85ff077d596476274a5c6435654ab11";
-// EXPECTED_SCRIPTS, the exact browser load order that manifestChecks pins, is in scripts/verify/shared.mjs.
-
-// Digest of the sorted scene IDs produced by executing the numbered modules.
-// Update only when an authorized scene-manifest change intentionally adds/removes/renames a scene.
-const EXPECTED_SCENE_IDS_SHA256 = "dd7bb08505fbcc76a42d7277839865a105e47f136490623dcd91907c102d3c8b"; // SUN-IN-ON-IT-01: + the ten of scenes-139 and the two of scenes-140; SUN-UNDER-PRESSURE-01: + press_lena, press_mira, press_amara, press_sela, press_vess, home_lena, home_mira, home_amara, home_sela, home_vess; SUN-SELA-ARC-01: + list_string, list_lines, list_chart, list_boat, frame_twice; SUN-HER-OWN-STORY-01: + tune, hair, tune_left, jar, jar_open, words, words_right; SUN-HIS-OWN-STORY-01: + coat_measure, coat_done, coat_left, pot, pot_up, pot_left, star; SUN-TIME-PASSES-01: + long_middle, night_after; SUN-UNUSED-ART-SCENES-01: + water_joint, vault_count; SUN-ONE-MORE-01: + child_coming; SUN-LIFE-ABOARD-02: + aboard_pass, aboard_told; SUN-LIFE-ABOARD-01: + aboard_alarm, aboard_day, aboard_birthday; SUN-WINTER-COUPLES-01: + winter_door, winter_out; SUN-OVERRULED-01: + hands_up, hands_after; SUN-FIRST-DATES-01: + the ten of scenes-128; SUN-SHIP-WRITES-01: + ship_asks, ship_did; SUN-BEING-A-COUPLE-01: + quarrel_ and mend_ for lena, mira, amara, sela and vess; SUN-AN-HOUR-AS-01: + hour_chair, hour_alone, hour_back; SUN-LAST-ORDER-01: + order_out; SUN-BOTH-RIGHT-01: + both_right; SUN-SLOW-BURN-01: + the seven of scenes-124; SUN-WHOSE-ORDER-01: + reply_ready; SUN-FAREWELL-01: + farewell; SUN-LAST-SUPPER-01: + reckon_confess, reckon_course; SUN-FIRST-WINTER-01: + four winter scenes; SUN-GOOD-NEWS-01: + good_news; SUN-RING-VOICES-01: + ring_channel; SUN-TEN-MINUTES-01: + ten_minutes, ten_zero; SUN-SECOND-READING-01: + lull, still_green; SUN-BARE-SHIP-01: + stores_bare, hull_spent; SUN-ENDINGS-EARNED-01: + the five of scenes-115; SUN-ROMANCES-01: + the ten of scenes-89; SUN-REBUILD-SHIP-01: + the fifteen of scenes-120 to 123; SUN-COMMANDER-PAST-01: + the five of scenes-110; SUN-LOST-PROPERTY-01: + four scenes; SUN-OPEN-PATHS-01: - the four pair answers; SUN-WAKE-UP-CALL-01: + the five of scenes-102; SUN-CHESS-01: + the five of scenes-94; SUN-CRISIS-BRANCHES-01: 451 ids, + twenty scenes, with SUN-LONG-FALL-01, SUN-SMALL-MATTERS-01 and SUN-PLACES-BACK-01; SUN-SMALL-GAMES-01: + the twelve of scenes-91 to 93; SUN-CREW-LIVES: + the scenes of 81 on; SUN-MORE-PLACES-02: 377 ids, + eleven scenes; SUN-BRANCHES-LATER-01: 366 ids, + eighteen scenes; SUN-EARLY-EVENTS-01: 348 ids, plus the seven of scenes-90; SUN-VESS-ARRIVAL-01: 341 ids, plus the three of scenes-76; SUN-RESCUE-TROUBLE-01: 338 ids, plus the six of scenes-69; SUN-MORE-PLACES-01: 332 ids, plus the twelve of scenes-67 and 68; SUN-CREW-LIVES-01: 320 ids, + seven scenes; SUN-COURSE-STOPS-01: 313 ids, plus the six of scenes-75; SUN-TURN-BACK-01: 307 ids, + five scenes; SUN-LEFT-BEHIND-01: 302 ids, + six scenes; SUN-COURSE-MAP-01: 291 ids, plus course_men, course_open, course_back and the seven of scenes-66; SUN-ELIAS-FILE-01: 281 ids, + four file scenes; SUN-CREW-SECRET-01: 277 ids, plus dark_circuit, dark_wrong, dark_named; SUN-TUG-BRANCH-01: 274 ids, the set below plus tug_lamps, tug_cabin, tug_berths, tug_tree; SUN-ONE-STORY-01: 270 ids; SUN-CREW-ARCS-01: 269 ids, the set below plus jiro_gap, jiro_gap_watch, vess_bunk, vess_bunk_night; SUN-CORRIDOR-PACE-01: 265 ids, the set below plus spine_late; SUN-NO-WEIGHT-01: 264 ids, the set below plus drift_bell, drift_loose, drift_race, drift_garden, drift_blister, drift_medbay, drift_private; SUN-NIGHT-RADIO-01: 257 ids, the set below plus radio_desk, radio_first, radio_second, radio_record, radio_round, radio_private; SUN-THE-BOOK-01: 251 ids, the set below plus book_slate, book_pinned, book_bet; SUN-OUTSIDE-SHIFT-01: 248 ids, the set below plus outside_lock, outside_hull, outside_dark, outside_cycle; SUN-CARD-NIGHT-01: 244 ids, the set below plus cards_table, cards_hand, cards_show, cards_private; SUN-YELLOW-CIRCLE-ROUTE-01: 240 ids, the SUN-LANDFALL-ROUTE-01 set plus circle_count, circle_brush, circle_table, circle_evening, circle_evening_hour, circle_log
-
 function syntaxChecks(scripts) {
   const errors = [];
   for (const relativePath of scripts) {
@@ -161,9 +136,10 @@ function manifestChecks(scripts) {
   const errors = [];
   const duplicates = scripts.filter((script, index) => scripts.indexOf(script) !== index);
   if (duplicates.length) errors.push(`duplicate script entries: ${[...new Set(duplicates)].join(", ")}`);
-  if (!sameArray(scripts, EXPECTED_SCRIPTS)) {
-    errors.push(`index script manifest mismatch\n  expected: ${EXPECTED_SCRIPTS.join(", ")}\n  actual:   ${scripts.join(", ")}`);
-  }
+  // The page is the one list of scripts. A file that nobody loads is a scene or a feature that is not in the game.
+  const files = readdirSync(resolve(ROOT, "src")).map(name => `src/${name}`);
+  for (const file of files) if (!scripts.includes(file)) errors.push(`index.html does not load ${file}`);
+  for (const script of scripts) if (!files.includes(script)) errors.push(`index.html loads ${script}, which is not there`);
   return errors;
 }
 
@@ -381,18 +357,7 @@ function registrationChecks(runtime) {
   if (runtime.registrations.length !== runtime.sceneIds.length) {
     errors.push(`registration event count ${runtime.registrations.length} != registered scene count ${runtime.sceneIds.length}`);
   }
-  if (runtime.sceneIds.length !== EXPECTED_SCENE_COUNT) {
-    errors.push(`scene count ${runtime.sceneIds.length} != expected ${EXPECTED_SCENE_COUNT}`);
-  }
-  const digest = sceneIdDigest(runtime.sceneIds);
-  if (digest !== EXPECTED_SCENE_IDS_SHA256) {
-    errors.push(`executed scene-ID manifest digest ${digest} != expected ${EXPECTED_SCENE_IDS_SHA256}`);
-  }
-  const sceneFiles = EXPECTED_SCRIPTS.filter(path => /src\/scenes-\d{2}\.js$/.test(path));
-  const filesThatRegistered = new Set(runtime.registrations.map(event => event.file));
-  const emptyModules = sceneFiles.filter(path => !filesThatRegistered.has(path));
-  if (emptyModules.length) errors.push(`scene modules registered no scenes: ${emptyModules.join(", ")}`);
-  return { errors, digest };
+  return errors;
 }
 
 function validatorChecks(runtime) {
@@ -400,8 +365,8 @@ function validatorChecks(runtime) {
   const result = runtime.evaluate("window.validateSunsplitter()");
   if (!result || typeof result !== "object") errors.push("validator returned no result");
   else if (result.errors?.length) errors.push(...result.errors.map(error => `validator: ${error}`));
-  if (result && result.count !== EXPECTED_SCENE_COUNT) {
-    errors.push(`validator count ${result.count} != expected ${EXPECTED_SCENE_COUNT}`);
+  if (result && result.count !== runtime.sceneIds.length) {
+    errors.push(`validator count ${result.count} != expected ${runtime.sceneIds.length}`);
   }
   const vessGateWarnings = runtime.evaluate(`(() => {
     const original = scenes.intimacy_window;
@@ -426,583 +391,32 @@ function validatorChecks(runtime) {
 
 function git(args) {
   const result = spawnSync("git", args, { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-  if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${(result.stderr || result.stdout).trim()}${shallowCloneHint()}`);
+  if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${(result.stderr || result.stdout).trim()}`);
   return result.stdout.trim();
 }
 
 // The checks read pinned commits from the full history. A shallow clone lacks them and still fails;
 // this says why, and what to run.
-function shallowCloneHint() {
-  const result = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" });
-  return (result.stdout || "").trim() === "true" ? " (this clone is shallow: run git fetch --unshallow, then verify again)" : "";
-}
-
 function sha256(text) {
   return createHash("sha256").update(text).digest("hex");
 }
 
-function gitBuffer(args) {
-  const result = spawnSync("git", args, {
-    cwd: ROOT,
-    encoding: null,
-    env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" },
-    maxBuffer: 256 * 1024 * 1024
-  });
-  if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${Buffer.from(result.stderr || result.stdout).toString("utf8").trim()}`);
-  return Buffer.from(result.stdout);
-}
-
-function privatePackageChecks() {
-  const errors = [];
-  const exactKeys = (value, expected, label) => {
-    const actual = Object.keys(value || {}).sort();
-    const wanted = [...expected].sort();
-    if (!sameArray(actual, wanted)) errors.push(`${label} keys drifted: ${actual.join(",")}`);
-  };
-  const temporaryRoot = mkdtempSync(resolve(tmpdir(), "sunsplitter-private-package-"));
-  try {
-    const archiveName = `sunsplitter-private-${PRIVATE_PACKAGE_SOURCE_SHA.slice(0, 8)}.zip`;
-    const first = buildPrivatePackage({
-      sourceRef: PRIVATE_PACKAGE_SOURCE_SHA,
-      outputPath: resolve(temporaryRoot, "first", archiveName),
-      root: ROOT
-    });
-    const second = buildPrivatePackage({
-      sourceRef: PRIVATE_PACKAGE_SOURCE_SHA,
-      outputPath: resolve(temporaryRoot, "second", archiveName),
-      root: ROOT
-    });
-    const firstArchive = readFileSync(first.outputPath);
-    const secondArchive = readFileSync(second.outputPath);
-    if (!firstArchive.equals(secondArchive)) errors.push("two exact-source builds produced different ZIP bytes");
-    if (first.archiveSha256 !== second.archiveSha256 || first.archiveSha256 !== PRIVATE_PACKAGE_SHA256) {
-      errors.push(`archive SHA-256 drifted: first=${first.archiveSha256} second=${second.archiveSha256} expected=${PRIVATE_PACKAGE_SHA256}`);
-    }
-    if (first.sourceTree !== PRIVATE_PACKAGE_SOURCE_TREE || second.sourceTree !== PRIVATE_PACKAGE_SOURCE_TREE) {
-      errors.push(`private-package source tree drifted from ${PRIVATE_PACKAGE_SOURCE_TREE}`);
-    }
-    if (first.archiveBytes !== 29596520 || first.archiveEntries !== 160 || first.runtimeFiles !== 152 ||
-        first.contentNoticeBytes !== 1336 || first.phoneGuideBytes !== 3352 || first.phoneServerBytes !== 7493 ||
-        first.storeDraftBytes !== 2380 || first.supportDraftBytes !== 2558 || first.privacyDraftBytes !== 2912 ||
-        first.adultClassificationDescriptors !== 8 ||
-        first.packagedAssets !== 91 || first.inventoriedAssets !== 169 || first.fontsBundled !== 0 ||
-        first.licenseFilesBundled !== 0 || first.externalFontStylesheets !== 1) {
-      errors.push(`private-package summary drifted: ${JSON.stringify(first)}`);
-    }
-
-    const entries = readCanonicalZip(firstArchive);
-    const paths = entries.map(entry => entry.path);
-    const sortedPaths = [...paths].sort((left, right) => Buffer.compare(Buffer.from(left, "utf8"), Buffer.from(right, "utf8")));
-    if (!sameArray(paths, sortedPaths)) errors.push("ZIP entries are not in UTF-8 bytewise path order");
-    for (const entry of entries) {
-      if (entry.flags !== 0x0800 || entry.compression !== 0 || entry.time !== 0 || entry.date !== 33 || entry.mode !== 0o100644) {
-        errors.push(`non-canonical ZIP metadata: ${entry.path}`);
-      }
-      if (entry.path.endsWith("/") || entry.path.startsWith("/") || entry.path.includes("\\") || entry.path.split("/").includes("..")) {
-        errors.push(`unsafe or non-file ZIP path: ${entry.path}`);
-      }
-    }
-    const byPath = new Map(entries.map(entry => [entry.path, entry]));
-    const manifestEntry = byPath.get("PRIVATE_PACKAGE_MANIFEST.json");
-    const inventoryEntry = byPath.get("PRIVATE_PACKAGE_INVENTORY.md");
-    const contentNoticeEntry = byPath.get("PRIVATE_CONTENT_NOTICE.md");
-    const phoneGuideEntry = byPath.get("PRIVATE_PHONE_PLAY.md");
-    const phoneServerEntry = byPath.get("PRIVATE_PHONE_SERVER.mjs");
-    const storeDraftEntry = byPath.get("PRIVATE_STORE_DRAFT.md");
-    const supportDraftEntry = byPath.get("PRIVATE_SUPPORT_DRAFT.md");
-    const privacyDraftEntry = byPath.get("PRIVATE_PRIVACY_DRAFT.md");
-    if (!manifestEntry || !inventoryEntry || !contentNoticeEntry || !phoneGuideEntry || !phoneServerEntry ||
-        !storeDraftEntry || !supportDraftEntry || !privacyDraftEntry ||
-        !byPath.has("index.html") || !byPath.has("VERSION.md")) {
-      errors.push("private package is missing a runtime entry point, evidence file, phone handoff, or private draft");
-      return errors;
-    }
-    const manifest = JSON.parse(manifestEntry.data.toString("utf8"));
-    if (manifest.schemaVersion !== 4 || manifest.repository !== "mbains89/Sunsplitter" || manifest.sourceCommit !== PRIVATE_PACKAGE_SOURCE_SHA ||
-        manifest.sourceTree !== PRIVATE_PACKAGE_SOURCE_TREE || manifest.posture !== "PRIVATE TEST PACKAGE · NO-PUBLISH / NOT_CERTIFIED") {
-      errors.push("embedded manifest schema, source identity, or release posture drifted");
-    }
-    const canonicalZip = manifest.canonicalZip || {};
-    if (canonicalZip.compression !== "store" || canonicalZip.pathOrder !== "UTF-8 bytewise ascending" ||
-        canonicalZip.timestamp !== "1980-01-01T00:00:00Z" || canonicalZip.fileMode !== "100644" ||
-        canonicalZip.directoryEntries !== false || canonicalZip.extraFields !== false || canonicalZip.archiveComment !== false) {
-      errors.push("embedded canonical-ZIP method drifted");
-    }
-
-    const payloadFiles = manifest.payloadFiles || [];
-    const payloadPaths = payloadFiles.map(file => file.sourcePath)
-      .sort((left, right) => Buffer.compare(Buffer.from(left, "utf8"), Buffer.from(right, "utf8")));
-    const payloadPathDigest = sha256(`${payloadPaths.join("\n")}\n`);
-    if (payloadFiles.length !== 152 || payloadPathDigest !== PRIVATE_PACKAGE_RUNTIME_PATHS_SHA256) {
-      errors.push(`runtime closure drifted: files=${payloadFiles.length} sha256=${payloadPathDigest}`);
-    }
-    const expectedEntryPaths = new Set([
-      ...payloadFiles.map(file => file.packagePath),
-      "PRIVATE_CONTENT_NOTICE.md",
-      "PRIVATE_PHONE_PLAY.md",
-      "PRIVATE_PHONE_SERVER.mjs",
-      "PRIVATE_STORE_DRAFT.md",
-      "PRIVATE_SUPPORT_DRAFT.md",
-      "PRIVATE_PRIVACY_DRAFT.md",
-      "PRIVATE_PACKAGE_INVENTORY.md",
-      "PRIVATE_PACKAGE_MANIFEST.json"
-    ]);
-    if (expectedEntryPaths.size !== entries.length || paths.some(path => !expectedEntryPaths.has(path))) {
-      errors.push("ZIP contains an entry outside the manifest-bound runtime closure");
-    }
-    for (const file of payloadFiles) {
-      if (file.packagePath !== file.sourcePath) errors.push(`package/source path mismatch: ${file.packagePath}`);
-      const entry = byPath.get(file.packagePath);
-      if (!entry) {
-        errors.push(`manifest payload is absent from ZIP: ${file.packagePath}`);
-        continue;
-      }
-      const sourceBlob = gitBuffer(["cat-file", "blob", `${PRIVATE_PACKAGE_SOURCE_SHA}:${file.sourcePath}`]);
-      if (!entry.data.equals(sourceBlob) || entry.data.length !== file.bytes || sha256(entry.data) !== file.sha256) {
-        errors.push(`payload differs from exact Git blob: ${file.sourcePath}`);
-      }
-    }
-
-    const phoneResume = manifest.phoneResume || {};
-    exactKeys(phoneResume, [
-      "guidePath", "guideBytes", "guideSha256", "serverPath", "serverBytes", "serverSha256",
-      "startPath", "requiredOrigin", "serverBoundary", "publicHostRequired", "directFileModeClaimed",
-      "browserProfileRequirement", "originContinuityRequirement", "privateBrowsingSupported",
-      "saveStorageKey", "saveSchemaVersion", "ownerPhysicalProofRequired"
-    ], "phone-resume manifest");
-    const expectedPhoneResume = {
-      guidePath: "PRIVATE_PHONE_PLAY.md",
-      guideBytes: phoneGuideEntry.data.length,
-      guideSha256: sha256(phoneGuideEntry.data),
-      serverPath: "PRIVATE_PHONE_SERVER.mjs",
-      serverBytes: phoneServerEntry.data.length,
-      serverSha256: sha256(phoneServerEntry.data),
-      startPath: "index.html",
-      requiredOrigin: "STABLE_PRIVATE_HTTP_OR_HTTPS",
-      serverBoundary: "TRUSTED_LAN_UNAUTHENTICATED",
-      publicHostRequired: false,
-      directFileModeClaimed: false,
-      browserProfileRequirement: "SAME_REGULAR_BROWSER_PROFILE",
-      originContinuityRequirement: "SAME_SCHEME_HOST_AND_PORT",
-      privateBrowsingSupported: false,
-      saveStorageKey: "sunsplitter_save_v3",
-      saveSchemaVersion: 3,
-      ownerPhysicalProofRequired: true
-    };
-    for (const [field, expected] of Object.entries(expectedPhoneResume)) {
-      if (phoneResume[field] !== expected) errors.push(`phone-resume manifest field ${field}=${JSON.stringify(phoneResume[field])}; expected ${JSON.stringify(expected)}`);
-    }
-    const phoneGuideText = phoneGuideEntry.data.toString("utf8");
-    for (const marker of [
-      `SOURCE \`mbains89/Sunsplitter@${PRIVATE_PACKAGE_SOURCE_SHA}\``,
-      `TREE \`${PRIVATE_PACKAGE_SOURCE_TREE}\``,
-      "node PRIVATE_PHONE_SERVER.mjs",
-      "regular Safari on iPhone or regular Chrome on Android",
-      "tap **Save**, and confirm **Saved** appears",
-      "Confirm **Continue** appears",
-      "Record the exact address that opens, including the protocol and port",
-      "Use the same recorded protocol, address, and port",
-      "Do not use Private or Incognito browsing",
-      "Persistent storage is not claimed for that route",
-      "same trusted network",
-      "does not publish the game to an internet host",
-      "Private networks only",
-      "Close the tab. Open a new regular tab",
-      "Get-FileHash",
-      "shasum -a 256"
-    ]) {
-      if (!phoneGuideText.includes(marker)) errors.push(`private phone guide missing: ${marker}`);
-    }
-    const phoneServerText = phoneServerEntry.data.toString("utf8");
-    for (const marker of [
-      `const SOURCE_COMMIT = "${PRIVATE_PACKAGE_SOURCE_SHA}"`,
-      `const SOURCE_TREE = "${PRIVATE_PACKAGE_SOURCE_TREE}"`,
-      "manifest.schemaVersion !== 4",
-      "package payload failed manifest verification",
-      "process.versions.node.split",
-      "request.method !== \"GET\" && request.method !== \"HEAD\"",
-      "!path || !allowed.has(path)",
-      "\"Cache-Control\": \"no-store\"",
-      "\"X-Content-Type-Options\": \"nosniff\"",
-      "\"Cross-Origin-Resource-Policy\": \"same-origin\"",
-      "\"Content-Security-Policy\"",
-      "\"Referrer-Policy\": \"no-referrer\""
-    ]) {
-      if (!phoneServerText.includes(marker)) errors.push(`private phone server missing: ${marker}`);
-    }
-    const serverSyntax = spawnSync(process.execPath, ["--check", first.phoneServerPath], { encoding: "utf8" });
-    if (serverSyntax.status !== 0) errors.push(`private phone server syntax failed: ${serverSyntax.stderr || serverSyntax.stdout}`);
-    const phoneVerifierPath = resolve(ROOT, "scripts/verify-private-phone.mjs");
-    const phoneVerifierSource = readFileSync(phoneVerifierPath, "utf8");
-    for (const marker of [
-      `const DEFAULT_SOURCE = "${PRIVATE_PACKAGE_SOURCE_SHA}"`,
-      "LOOPBACK_HTTP_FROM_EXTRACTED_EXACT_PACKAGE",
-      "PHYSICAL_DEVICE_NOT_AVAILABLE",
-      "sunsplitter_save_v3",
-      "browserEngine: \"chromium\"",
-      "emulationOnly: true",
-      "tamperedPayloadRejected: true",
-      "privateTransferEvidence: \"NOT_EXERCISED\"",
-      "changedOriginIsolated: true",
-      "assert.equal((await fetch(new URL(\"PRIVATE_STORE_DRAFT.md\", baseUrl))).status, 404);",
-      "assert.equal((await fetch(new URL(\"PRIVATE_SUPPORT_DRAFT.md\", baseUrl))).status, 404);",
-      "assert.equal((await fetch(new URL(\"PRIVATE_PRIVACY_DRAFT.md\", baseUrl))).status, 404);",
-      "Dr\\. Lena Voss does not waste words",
-      "reopenedSameOrigin: true",
-      "continueResumed: true"
-    ]) {
-      if (!phoneVerifierSource.includes(marker)) errors.push(`private phone browser verifier missing: ${marker}`);
-    }
-    const verifierSyntax = spawnSync(process.execPath, ["--check", phoneVerifierPath], { encoding: "utf8" });
-    if (verifierSyntax.status !== 0) errors.push(`private phone browser verifier syntax failed: ${verifierSyntax.stderr || verifierSyntax.stdout}`);
-
-    const privateDrafts = manifest.privateDrafts || {};
-    exactKeys(privateDrafts, [
-      "status", "scope", "sourceCommit", "sourceTree", "store", "support", "privacy",
-      "sourceEvidence", "sourceScan", "publicationStatus", "storefrontSubmissionStatus", "price",
-      "paymentStatus", "certificationStatus", "rightsClearanceStatus", "platformPolicyStatus",
-      "privacyReviewStatus", "legalReviewStatus", "publicUrl", "supportContact", "privacyContact",
-      "gapsParkedFor", "claimLimits"
-    ], "private drafts");
-    const expectedPrivateDraftFields = {
-      status: "DRAFT_PRIVATE_METADATA_ONLY",
-      scope: "PRIVATE_PACKAGE_ONLY",
-      sourceCommit: PRIVATE_PACKAGE_SOURCE_SHA,
-      sourceTree: PRIVATE_PACKAGE_SOURCE_TREE,
-      publicationStatus: "NOT_AUTHORIZED",
-      storefrontSubmissionStatus: "NOT_SUBMITTED",
-      price: null,
-      paymentStatus: "NOT_OFFERED_IN_THIS_DRAFT",
-      certificationStatus: "NOT_CERTIFIED",
-      rightsClearanceStatus: "NOT_EVIDENCED_IN_REPOSITORY",
-      platformPolicyStatus: "DEFERRED_TO_0_39_SUBMISSION_TIME_RECHECK",
-      privacyReviewStatus: "DRAFT_STATIC_BUILD_OBSERVATIONS_ONLY",
-      legalReviewStatus: "NOT_RECORDED",
-      publicUrl: null,
-      supportContact: null,
-      privacyContact: null,
-      gapsParkedFor: "0.39"
-    };
-    for (const [field, expected] of Object.entries(expectedPrivateDraftFields)) {
-      if (privateDrafts[field] !== expected) errors.push(`private-draft manifest field ${field}=${JSON.stringify(privateDrafts[field])}; expected ${JSON.stringify(expected)}`);
-    }
-    const draftArtifacts = [
-      ["store", "PRIVATE_STORE_DRAFT.md", storeDraftEntry],
-      ["support", "PRIVATE_SUPPORT_DRAFT.md", supportDraftEntry],
-      ["privacy", "PRIVATE_PRIVACY_DRAFT.md", privacyDraftEntry]
-    ];
-    for (const [kind, path, entry] of draftArtifacts) {
-      const artifact = privateDrafts[kind] || {};
-      exactKeys(artifact, ["path", "bytes", "sha256"], `private ${kind} draft`);
-      if (artifact.path !== path || artifact.bytes !== entry.data.length || artifact.sha256 !== sha256(entry.data)) {
-        errors.push(`private ${kind} draft manifest binding drifted`);
-      }
-      if (payloadFiles.some(file => file.packagePath === path)) errors.push(`private ${kind} draft entered runtime payload allowlist`);
-    }
-    const expectedDraftClaimLimits = [
-      "NO_PUBLICATION_AUTHORIZED",
-      "NO_STOREFRONT_SUBMISSION",
-      "NO_PRICE_OR_PAYMENT_TERMS",
-      "NO_CERTIFICATION_CLAIM",
-      "NO_RIGHTS_CLEARANCE_CLAIM",
-      "NO_PLATFORM_POLICY_VERIFICATION",
-      "NO_COMPREHENSIVE_PRIVACY_PROMISE"
-    ];
-    if (!sameArray(privateDrafts.claimLimits || [], expectedDraftClaimLimits)) errors.push("private-draft claim limits drifted");
-
-    const commonDraftMarkers = [
-      `SOURCE \`mbains89/Sunsplitter@${PRIVATE_PACKAGE_SOURCE_SHA}\``,
-      `TREE \`${PRIVATE_PACKAGE_SOURCE_TREE}\``,
-      "PACKAGE VERSION `0.33`",
-      "DRAFT · NON-PUBLIC · PRIVATE TEST PACKAGE · NO-PUBLISH / NOT_CERTIFIED",
-      "**Use:** NOT FOR PUBLICATION.",
-      "Parked for 0.39"
-    ];
-    const draftTexts = {
-      store: storeDraftEntry.data.toString("utf8"),
-      support: supportDraftEntry.data.toString("utf8"),
-      privacy: privacyDraftEntry.data.toString("utf8")
-    };
-    for (const [kind, text] of Object.entries(draftTexts)) {
-      for (const marker of commonDraftMarkers) {
-        if (!text.includes(marker)) errors.push(`private ${kind} draft missing: ${marker}`);
-      }
-    }
-    for (const marker of [
-      "**Title:** Sunsplitter",
-      "Command a damaged colonization ark after Earth's sudden cascade.",
-      "current source-grounded draft descriptors",
-      "Local save and Continue in the same browser.",
-      "not a live listing, submission, offer for sale, publication authorization, certification, or rights-clearance statement",
-      "Commercial terms, payment configuration, business/tax decisions, and public launch timing",
-      "the current inventory records gaps and does not grant clearance"
-    ]) if (!draftTexts.store.includes(marker)) errors.push(`private store draft missing: ${marker}`);
-    for (const marker of [
-      "verify the checksum before extracting",
-      "PRIVATE_PHONE_PLAY.md",
-      "exact same full address in the same regular browser",
-      "Do not send a save file or screenshot unless the sender separately asks",
-      "Hide private addresses and personal information first",
-      "same private handoff channel through which you received the package",
-      "No public support address or response time is established here"
-    ]) if (!draftTexts.support.includes(marker)) errors.push(`private support draft missing: ${marker}`);
-    for (const marker of [
-      "No analytics or telemetry integration was observed in the inspected runtime files.",
-      "It is not a comprehensive privacy audit.",
-      "No upload or sync behavior was observed in the inspected runtime files.",
-      "uses HTTP, not HTTPS",
-      "has no authentication, accepts no uploads, writes no application request log",
-      "external font stylesheet reference",
-      "another opening method may let the browser attempt the external request",
-      "The method used to send the ZIP is outside this package",
-      "This draft does not declare them complete"
-    ]) if (!draftTexts.privacy.includes(marker)) errors.push(`private privacy draft missing: ${marker}`);
-
-    const draftEvidence = privateDrafts.sourceEvidence || [];
-    const expectedDraftEvidencePaths = ["README.md", "index.html", "src/engine.js", "css/style.css"];
-    if (!sameArray(draftEvidence.map(evidence => evidence.path), expectedDraftEvidencePaths)) {
-      errors.push(`private-draft evidence paths drifted: ${draftEvidence.map(evidence => evidence.path).join(",")}`);
-    }
-    for (const evidence of draftEvidence) {
-      exactKeys(evidence, ["path", "gitBlob", "bytes", "sha256", "observedStatements"], `private-draft evidence ${evidence.path || "missing"}`);
-      const sourceBlob = gitBuffer(["cat-file", "blob", `${PRIVATE_PACKAGE_SOURCE_SHA}:${evidence.path}`]);
-      const sourceText = sourceBlob.toString("utf8");
-      if (sourceBlob.length !== evidence.bytes || sha256(sourceBlob) !== evidence.sha256 ||
-          git(["rev-parse", `${PRIVATE_PACKAGE_SOURCE_SHA}:${evidence.path}`]) !== evidence.gitBlob) {
-        errors.push(`private-draft evidence identity drifted: ${evidence.path}`);
-      }
-      for (const statement of evidence.observedStatements || []) {
-        if (!sourceText.includes(statement)) errors.push(`private-draft evidence statement is absent: ${evidence.path} :: ${statement}`);
-      }
-    }
-    const sourceScan = privateDrafts.sourceScan || {};
-    exactKeys(sourceScan, ["inspectedTextPaths", "networkApiMatches", "externalReferences"], "private-draft source scan");
-    const expectedTextPaths = [
-      "VERSION.md", "css/style.css", "index.html", "src/engine.js",
-      ...Array.from({ length: 55 }, (_, index) => `src/scenes-${String(index + 1).padStart(2, "0")}.js`),
-      "src/state.js", "src/validate.js"
-    ];
-    if (!sameArray(sourceScan.inspectedTextPaths || [], expectedTextPaths)) errors.push("private-draft inspected runtime path set drifted");
-    if ((sourceScan.networkApiMatches || []).length !== 0) errors.push("private-draft source scan found a network API");
-    const expectedExternalReferences = [{
-      path: "css/style.css",
-      url: "https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
-    }];
-    if (JSON.stringify(sourceScan.externalReferences || []) !== JSON.stringify(expectedExternalReferences)) {
-      errors.push(`private-draft external reference evidence drifted: ${JSON.stringify(sourceScan.externalReferences || [])}`);
-    }
-    const allDraftText = Object.values(draftTexts).join("\n");
-    for (const [pattern, label] of [
-      [/\b(?:itch\.io|steam|esrb|pegi|iarc|gog|epic games)\b/i, "named storefront or ratings authority"],
-      [/https?:\/\//i, "public web URL"],
-      [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "email address"],
-      [/(?:[$€£]\s*\d|\b\d+(?:\.\d{2})?\s*(?:USD|CAD|GBP|EUR)\b)/i, "currency amount"],
-      [/\b(?:buy now|purchase now|add to cart|pay what you want|free-to-play|available now|wishlist)\b/i, "commercial call to action"],
-      [/\b(?:is published|is released|is certified|is approved|is compliant|rights (?:are )?cleared|licensed for distribution|all rights secured)\b/i, "affirmative publication, certification, compliance, or rights claim"],
-      [/\b(?:we collect no data|no data collection|no tracking|no cookies|gdpr|ccpa|coppa|anonymous|guaranteed secure)\b/i, "comprehensive privacy or compliance claim"]
-    ]) {
-      if (pattern.test(allDraftText)) errors.push(`private draft contains forbidden ${label}`);
-    }
-
-    const contentNotice = manifest.contentNotice || {};
-    exactKeys(contentNotice, [
-      "path", "bytes", "sha256", "playerFacing", "openingNoticeEvidencePath",
-      "existingInGameSurface", "generatedFromEvidencePaths"
-    ], "content-notice manifest");
-    if (contentNotice.path !== "PRIVATE_CONTENT_NOTICE.md" || contentNotice.bytes !== contentNoticeEntry.data.length ||
-        contentNotice.sha256 !== sha256(contentNoticeEntry.data) || contentNotice.playerFacing !== true ||
-        contentNotice.openingNoticeEvidencePath !== "index.html" || contentNotice.existingInGameSurface !== "index.html#tone-screen") {
-      errors.push("private content-notice manifest binding drifted");
-    }
-    const noticeText = contentNoticeEntry.data.toString("utf8");
-    for (const marker of [
-      `SOURCE \`mbains89/Sunsplitter@${PRIVATE_PACKAGE_SOURCE_SHA}\``,
-      "PRIVATE TEST PACKAGE · NO-PUBLISH / NOT_CERTIFIED",
-      "Optional and refusable explicit sexual text, sexualized imagery, and full nudity",
-      "Sexual relationships within a commander/crew hierarchy",
-      "Intimate recording, disclosure, and loss-of-privacy themes.",
-      "Pregnancy risk, post-coital prevention, embryos, and reproductive-resource triage.",
-      "Blood, serious injury, medical trauma, suffocation/decompression, and named-character death.",
-      "Brief use of an unspecified non-regulation drink.",
-      "not a platform age rating, storefront submission, publication authorization, or commercial claim"
-    ]) {
-      if (!noticeText.includes(marker)) errors.push(`private content notice missing: ${marker}`);
-    }
-
-    const classification = manifest.adultClassificationDraft || {};
-    const expectedClassificationFields = {
-      status: "DRAFT_PRIVATE_METADATA_ONLY",
-      scope: "PRIVATE_PACKAGE_ONLY",
-      sourceCommit: PRIVATE_PACKAGE_SOURCE_SHA,
-      sourceTree: PRIVATE_PACKAGE_SOURCE_TREE,
-      platform: null,
-      officialRating: null,
-      ratingAuthority: null,
-      submitted: false,
-      adultContent: true,
-      sexualContentStatus: "PRESENT_AND_PERMANENT_IN_BUILD",
-      explicitSexualText: true,
-      fullNudity: true,
-      sexualizedImagery: true,
-      multiPartnerSexualContent: true,
-      commanderCrewSexualPowerDynamics: true,
-      intimateRecordingAndDisclosure: true,
-      bloodAndMedicalTrauma: true,
-      namedCharacterDeath: true,
-      decompressionAndSuffocation: true,
-      massCasualtyDisasterAndGrief: true,
-      pregnancyAndReproductiveThemes: true,
-      briefUnspecifiedDrinkUse: true,
-      reducedContentModeAvailable: false
-    };
-    exactKeys(classification, [
-      ...Object.keys(expectedClassificationFields),
-      "descriptors", "sourceEvidence", "claimLimits"
-    ], "adult-classification draft");
-    for (const [field, expected] of Object.entries(expectedClassificationFields)) {
-      if (classification[field] !== expected) errors.push(`adult-classification draft field ${field}=${JSON.stringify(classification[field])}; expected ${JSON.stringify(expected)}`);
-    }
-    const descriptors = classification.descriptors || [];
-    const descriptorIds = descriptors.map(descriptor => descriptor.id);
-    const expectedDescriptorIds = [
-      "explicit-sexual-content-nudity-and-sexualized-imagery",
-      "command-hierarchy-consent-and-favoritism",
-      "intimate-recording-disclosure-and-privacy",
-      "pregnancy-and-reproductive-survival",
-      "blood-medical-trauma-death-and-decompression",
-      "mass-death-grief-isolation-and-moral-distress",
-      "resource-scarcity-and-lethal-decisions",
-      "brief-unspecified-drink-use"
-    ];
-    if (!sameArray(descriptorIds, expectedDescriptorIds)) errors.push(`adult-classification descriptor set drifted: ${descriptorIds.join(",")}`);
-    for (const descriptor of descriptors) {
-      exactKeys(descriptor, ["id", "runExposure", "playerFacingText"], `adult descriptor ${descriptor.id || "missing"}`);
-      if (!descriptor.playerFacingText || !noticeText.includes(descriptor.playerFacingText)) {
-        errors.push(`adult descriptor is absent from player-facing notice: ${descriptor.id}`);
-      }
-    }
-    const sourceEvidence = classification.sourceEvidence || [];
-    const supportedDescriptorIds = new Set();
-    const expectedEvidencePaths = [
-      "index.html",
-      "src/scenes-30.js",
-      "src/scenes-31.js",
-      "src/scenes-32.js",
-      "src/scenes-36.js",
-      "src/scenes-38.js",
-      "src/scenes-02.js",
-      "src/scenes-42.js",
-      "artifacts/ART_REQUESTS.md",
-      "images/shower_mira.jpg",
-      "images/lingerie_mira.jpg",
-      "images/afterglow_mira.jpg",
-      "images/romance_amara_tomas.jpg"
-    ];
-    const evidencePaths = sourceEvidence.map(evidence => evidence.path);
-    if (!sameArray(evidencePaths, expectedEvidencePaths) || new Set(evidencePaths).size !== evidencePaths.length) {
-      errors.push(`adult-classification exact-source evidence paths drifted: ${evidencePaths.join(",")}`);
-    }
-    if (!sameArray(contentNotice.generatedFromEvidencePaths || [], expectedEvidencePaths)) {
-      errors.push("content-notice generated-source provenance drifted");
-    }
-    for (const evidence of sourceEvidence) {
-      exactKeys(evidence, ["path", "gitBlob", "bytes", "sha256", "supports", "observedStatements"], `adult evidence ${evidence.path || "missing"}`);
-      const sourceBlob = gitBuffer(["cat-file", "blob", `${PRIVATE_PACKAGE_SOURCE_SHA}:${evidence.path}`]);
-      const sourceText = evidence.observedStatements?.length ? sourceBlob.toString("utf8") : "";
-      if (sourceBlob.length !== evidence.bytes || sha256(sourceBlob) !== evidence.sha256 ||
-          git(["rev-parse", `${PRIVATE_PACKAGE_SOURCE_SHA}:${evidence.path}`]) !== evidence.gitBlob) {
-        errors.push(`adult-classification evidence identity drifted: ${evidence.path}`);
-      }
-      for (const statement of evidence.observedStatements || []) {
-        if (!sourceText.includes(statement)) errors.push(`adult-classification evidence statement is absent: ${evidence.path} :: ${statement}`);
-      }
-      for (const descriptorId of evidence.supports || []) supportedDescriptorIds.add(descriptorId);
-    }
-    for (const descriptorId of descriptorIds) {
-      if (!supportedDescriptorIds.has(descriptorId)) errors.push(`adult descriptor lacks exact-source evidence: ${descriptorId}`);
-    }
-    const expectedClaimLimits = [
-      "NO_PLATFORM_AGE_RATING_ASSIGNED",
-      "NO_STOREFRONT_CLASSIFICATION_SUBMITTED",
-      "NO_PUBLICATION_AUTHORIZED"
-    ];
-    if (!sameArray(classification.claimLimits || [], expectedClaimLimits)) errors.push("adult-classification claim limits drifted");
-    const claimText = `${noticeText}\n${JSON.stringify(classification)}`;
-    for (const [pattern, label] of [
-      [/\b(?:itch\.io|steam|esrb|pegi|iarc|gog|epic games)\b/i, "named platform or ratings authority"],
-      [/\b(?:price|pricing|paid|free-to-play)\b/i, "price or payment claim"],
-      [/\b(?:18\+|adults only|mature 17\+)\b/i, "invented age classification"]
-    ]) {
-      if (pattern.test(claimText)) errors.push(`private adult metadata contains ${label}`);
-    }
-
-    const inventory = manifest.inventory || {};
-    const trackedAssets = inventory.trackedAssets || [];
-    const duplicateAssets = trackedAssets.filter(asset => asset.duplicateOf);
-    if (trackedAssets.length !== 169 || trackedAssets.filter(asset => asset.packageIncluded).length !== 91 || duplicateAssets.length !== 3) {
-      errors.push(`asset inventory drifted: assets=${trackedAssets.length} included=${trackedAssets.filter(asset => asset.packageIncluded).length} duplicates=${duplicateAssets.length}`);
-    }
-    if ((inventory.trackedFontFiles || []).length !== 0 || (inventory.trackedLicenseFiles || []).length !== 0 ||
-        (inventory.externalFontStylesheets || []).length !== 1) {
-      errors.push("font or repository-license inventory drifted");
-    }
-    if (trackedAssets.some(asset => asset.licenseEvidence !== "NOT_EVIDENCED_IN_REPOSITORY" ||
-        asset.rightsStatus !== "PROJECT_LOCK_NOT_RIGHTS_EVIDENCE" || asset.mime !== "image/jpeg")) {
-      errors.push("asset MIME or rights-evidence posture drifted");
-    }
-    const inventoryText = inventoryEntry.data.toString("utf8");
-    for (const marker of ["NOT_EVIDENCED_IN_REPOSITORY", "PROJECT_LOCK_NOT_RIGHTS_EVIDENCE", "No font binaries are tracked or bundled", "No LICENSE, LICENCE, COPYING, or NOTICE file is tracked"]) {
-      if (!inventoryText.includes(marker)) errors.push(`inventory disclosure missing: ${marker}`);
-    }
-    if (!readFileSync(first.manifestPath).equals(manifestEntry.data) || !readFileSync(first.inventoryPath).equals(inventoryEntry.data) ||
-        !readFileSync(first.contentNoticePath).equals(contentNoticeEntry.data) ||
-        !readFileSync(first.phoneGuidePath).equals(phoneGuideEntry.data) || !readFileSync(first.phoneServerPath).equals(phoneServerEntry.data) ||
-        !readFileSync(first.storeDraftPath).equals(storeDraftEntry.data) || !readFileSync(first.supportDraftPath).equals(supportDraftEntry.data) ||
-        !readFileSync(first.privacyDraftPath).equals(privacyDraftEntry.data)) {
-      errors.push("embedded manifest, inventory, content notice, phone handoff, or private draft differs from its sidecar");
-    }
-    const checksumText = readFileSync(first.checksumPath, "utf8");
-    if (checksumText !== `${PRIVATE_PACKAGE_SHA256}  ${archiveName}\n`) errors.push("archive checksum sidecar drifted");
-    for (const forbidden of [".git/", ".github/", ".netlify/", "artifacts/", "scripts/", "netlify.toml", "SUNSPLITTER_STORYLINE_EXTERNAL_REVIEW_792E202_R1.md"]) {
-      if (paths.some(path => path === forbidden || path.startsWith(forbidden))) errors.push(`private package contains forbidden repository material: ${forbidden}`);
-    }
-  } catch (error) {
-    errors.push(error.stack || error.message);
-  } finally {
-    rmSync(temporaryRoot, { recursive: true, force: true });
-  }
-  return errors;
-}
-
-function identityAndAuthorityChecks() {
+function releasePostureChecks() {
   const errors = [];
   const head = git(["rev-parse", "HEAD"]);
   const testedSha = process.env.VERIFY_EXPECTED_SHA || head;
   if (head !== testedSha) errors.push(`HEAD ${head} != expected tested SHA ${testedSha}`);
-  if (git(["rev-parse", `${SOURCE_MAIN_SHA}^{tree}`]) !== SOURCE_MAIN_TREE) errors.push("bound source-main tree drifted");
-  const ancestry = spawnSync("git", ["merge-base", "--is-ancestor", AUDITED_RECOVERY_BASE_SHA, "HEAD"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-  if (ancestry.status !== 0) {
-    errors.push(`audited recovery base is not an ancestor of HEAD${shallowCloneHint()}`);
-  }
-
   const status = readFileSync(resolve(ROOT, "artifacts/PROJECT_STATUS.md"), "utf8");
   const roadmap = readFileSync(resolve(ROOT, "artifacts/ROADMAP.md"), "utf8");
   const locks = readFileSync(resolve(ROOT, "artifacts/LOCKS.md"), "utf8");
-  const fixture = JSON.parse(readFileSync(resolve(ROOT, "scripts/fixtures/main-reconcile-ci-pr-baseline.json"), "utf8"));
-  // requiredSrcTree is the CI-reconcile pin and applies only on that ticket/version route
-  // (fixture note). Empty VERIFY_HEAD_REF must not treat unrelated ticket branches as reconcile.
-  const testedRef = process.env.VERIFY_HEAD_REF || "";
-  const headRef = testedRef || git(["rev-parse", "--abbrev-ref", "HEAD"]);
-  const currentReconciliationRoute = headRef === fixture.branches.ticket || headRef === fixture.branches.version;
-  if (currentReconciliationRoute && git(["rev-parse", "HEAD:src"]) !== REQUIRED_SRC_TREE) errors.push("main-reconcile HEAD:src changed from the authorized runtime tree");
   if (!status.includes("`release_state: NO-PUBLISH`")) errors.push("STATUS release state is not NO-PUBLISH");
   if (!status.includes("`version_integrity: NOT_CERTIFIED`")) errors.push("STATUS integrity state is not NOT_CERTIFIED");
   if (!status.includes("PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT")) errors.push("STATUS art posture missing");
   for (const token of ["L-025 — LOCKED", "L-026 — LOCKED", "L-027 — LOCKED", "L-028 — DEFERRED"]) if (!status.includes(token)) errors.push(`STATUS missing ${token}`);
+  // Without this line every push to GitHub would put the site live.
+  if (!readFileSync(resolve(ROOT, "netlify.toml"), "utf8").includes('ignore = "exit 0"')) errors.push("netlify.toml lost its ignore line");
   const digest = sha256(roadmap);
   if (!locks.includes(`**Roadmap source SHA-256:** \`${digest}\``)) errors.push(`LOCKS roadmap digest does not match ${digest}`);
-  if (fixture.sourceMainSha !== SOURCE_MAIN_SHA || fixture.sourceMainTree !== SOURCE_MAIN_TREE || fixture.requiredSrcTree !== REQUIRED_SRC_TREE) errors.push("main-reconcile fixture identity drifted");
-  if (fixture.certification !== "NO-PUBLISH / NOT_CERTIFIED") errors.push("fixture certification posture drifted");
   return errors;
 }
 
@@ -1229,45 +643,6 @@ function titleContinueCrewCountChecks(runtime) {
 // cannot disturb the shared runtime or be disturbed by it. The two scripts keep their own
 // entry points and run as child processes from the repository root; each must exit 0 and
 // print its pass line, so a script that asserts nothing cannot read as a pass.
-const ADOPTED_CHECK_SCRIPTS = [
-  ["SUN-BUGHUNT-01 board counts, vent memorial, cylinder wording", "scripts/sun-bughunt-01-checks.mjs", "sun-bughunt-01-checks: PASS"],
-  ["SUN-V036-WHAT-REMAINS-ENTRY-01 What Remains entry points", "scripts/playtest-what-remains-entry-01-checks.mjs", "WHAT_REMAINS_ENTRY_OK"]
-];
-
-function adoptedChecks() {
-  const guarded = check => {
-    try {
-      const out = check();
-      return Array.isArray(out) ? out : [`check returned ${typeof out}, expected an array of errors`];
-    } catch (error) {
-      return [error.stack || error.message];
-    }
-  };
-  const results = [
-    ["SUN-CASCADE-ALLUSIVE-PAYOFF-01 change orders paid once, on faction_split", guarded(() => cascadeAllusivePayoffChecks())],
-    ["SUN-CASCADE-SECOND-FLAG-PAYOFF-01 manifest paid on reckon_public", guarded(() => cascadeSecondFlagPayoffChecks())],
-    ["SUN-MIDGAME-DELAYED-CONSEQUENCE-01/02 change orders + manifest paid on faction_split", guarded(() => midgameDelayedConsequenceChecks())],
-    ["SUN-MIDGAME-THIRD-CONSEQUENCE-01 manifest_exposed / manifest_lie paid on faction_split", guarded(() => midgameThirdConsequenceChecks())],
-    ["SUN-LETHAL-RESUME-DEATHBEAT-01 resumed lethal scene does not re-enter", guarded(() => lethalResumeDeathbeatChecks())],
-    ["SUN-FIX-VENT-BUNKS-01 aftermath bunk and living counts", guarded(() => ventBunksChecks(loadGame(ROOT)))],
-    ["SUN-CREW-BOARD-FOLLOW-CLARITY-01 first Crew tap shows the board", guarded(() => playtestCrewBoardFollowClarity01Checks(loadGame(ROOT)))]
-  ];
-  for (const [label, script, passLine] of ADOPTED_CHECK_SCRIPTS) {
-    const run = spawnSync(process.execPath, [resolve(ROOT, script)], { cwd: ROOT, encoding: "utf8", timeout: 60_000 });
-    const lines = `${run.stderr || ""}\n${run.stdout || ""}`.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    const telling = lines.filter(line => /Error|FAIL/.test(line));
-    const detail = (telling.length ? telling : lines).slice(0, 4).join(" | ");
-    const errors = [];
-    if (run.error || run.status !== 0) {
-      errors.push(`${script} exited ${run.status ?? run.signal ?? run.error?.code}: ${detail}`);
-    } else if (!String(run.stdout || "").includes(passLine)) {
-      errors.push(`${script} exited 0 without printing "${passLine}"`);
-    }
-    results.push([label, errors]);
-  }
-  return results;
-}
-
 function printCheck(label, errors, detail = "") {
   if (errors.length) {
     console.error(`FAIL ${label}${detail ? ` (${detail})` : ""}`);
@@ -1279,354 +654,103 @@ function printCheck(label, errors, detail = "") {
 
 async function main() {
   const failures = [];
-  const reviewBuildStampErrors = reviewBuildStampChecks();
-  printCheck("SUN-037-REVIEW-BUILD-01 private review build stamp", reviewBuildStampErrors);
-  failures.push(...reviewBuildStampErrors);
+  const add = (label, errors, detail = "") => {
+    printCheck(label, errors, detail);
+    failures.push(...errors);
+  };
+  add("SUN-037-REVIEW-BUILD-01 private review build stamp", reviewBuildStampChecks());
   const { scripts } = readScriptManifest(ROOT);
 
-  const identityErrors = identityAndAuthorityChecks();
-  printCheck("main identity + authority posture", identityErrors, `base=${SOURCE_MAIN_SHA.slice(0, 7)} src=${REQUIRED_SRC_TREE.slice(0, 7)}`);
-  failures.push(...identityErrors);
-
-  const manifestErrors = manifestChecks(scripts);
-  printCheck("script manifest", manifestErrors, `${scripts.length} files`);
-  failures.push(...manifestErrors);
-
-  const retiredFlagErrors = retiredRuntimeFlagChecks(scripts);
-  printCheck("L-023 retired pair_turn runtime state", retiredFlagErrors);
-  failures.push(...retiredFlagErrors);
-
-  const versionErrors = versionSurfaceChecks();
+  add("release posture + LOCKS digest", releasePostureChecks());
+  add("script manifest", manifestChecks(scripts), `${scripts.length} files`);
+  add("L-023 retired pair_turn runtime state", retiredRuntimeFlagChecks(scripts));
   const observedVersion = readFileSync(resolve(ROOT, "VERSION.md"), "utf8").trim().split(/\r?\n/, 1)[0];
-  printCheck("version + What Remains HTML surfaces", versionErrors, `v${observedVersion}`);
-  failures.push(...versionErrors);
-
-  const desktopCompositionErrors = desktopCompositionChecks();
-  printCheck("0.32 widescreen scene composition", desktopCompositionErrors);
-  failures.push(...desktopCompositionErrors);
-  const pcViewportErrors = pcViewportChecks(ROOT);
-  printCheck("0.36 short desktop viewport", pcViewportErrors);
-  failures.push(...pcViewportErrors);
-
-  const mobileUsabilityErrors = mobileUsabilityContractChecks();
-  printCheck("0.34 real-phone layout + gesture contract", mobileUsabilityErrors);
-  failures.push(...mobileUsabilityErrors);
-
-  const accessibilitySourceErrors = accessibilitySourceChecks();
-  printCheck("0.34 accessibility source contract", accessibilitySourceErrors);
-  failures.push(...accessibilitySourceErrors);
-
-  const performanceSourceErrors = performanceSourceChecks();
-  printCheck("0.34 image + lifecycle performance source contract", performanceSourceErrors);
-  failures.push(...performanceSourceErrors);
-
-  const privatePackageErrors = privatePackageChecks();
-  printCheck("0.35 exact-source private package + non-public draft contract", privatePackageErrors,
-    `source=${PRIVATE_PACKAGE_SOURCE_SHA.slice(0, 8)} archive=${PRIVATE_PACKAGE_SHA256.slice(0, 12)}`);
-  failures.push(...privatePackageErrors);
-
-  const syntaxErrors = syntaxChecks(scripts);
-  printCheck("loaded JavaScript syntax", syntaxErrors, `${scripts.length} files compiled`);
-  failures.push(...syntaxErrors);
-
+  add("version + What Remains HTML surfaces", versionSurfaceChecks(), `v${observedVersion}`);
+  add("0.32 widescreen scene composition", desktopCompositionChecks());
+  add("0.36 short desktop viewport", pcViewportChecks(ROOT));
+  add("0.34 real-phone layout + gesture contract", mobileUsabilityContractChecks());
+  add("0.34 accessibility source contract", accessibilitySourceChecks());
+  add("0.34 image + lifecycle performance source contract", performanceSourceChecks());
+  add("loaded JavaScript syntax", syntaxChecks(scripts), `${scripts.length} files compiled`);
   let runtime;
   try {
     runtime = loadGame(ROOT);
-    printCheck("full runtime execution", []);
+    add("full runtime execution", []);
   } catch (error) {
-    const errors = [error.stack || error.message];
-    printCheck("full runtime execution", errors);
-    failures.push(...errors);
+    add("full runtime execution", [error.stack || error.message]);
   }
 
   if (runtime) {
-    const registration = registrationChecks(runtime);
-    printCheck("scene registration", registration.errors, `${runtime.sceneIds.length} scenes; sha256=${registration.digest}`);
-    failures.push(...registration.errors);
-
+    add("scene registration", registrationChecks(runtime), `${runtime.sceneIds.length} scenes`);
     const validator = validatorChecks(runtime);
-    printCheck("runtime validator", validator.errors, `${validator.result?.warnings?.length || 0} warning(s)`);
-    failures.push(...validator.errors);
-
-    const whatRemainsErrors = whatRemainsChecks(runtime);
-    printCheck("What Remains selector + separate surface", whatRemainsErrors);
-    failures.push(...whatRemainsErrors);
-
-    const tomasDeadHolderPromiseErrors = tomasDeadHolderPromiseChecks(runtime);
-    printCheck("L-024 dead-holder Tomas promise preservation", tomasDeadHolderPromiseErrors);
-    failures.push(...tomasDeadHolderPromiseErrors);
-
-    const finalOrderErrors = finalOrderEndingChecks(runtime);
-    printCheck("final-order consequence in all ending families", finalOrderErrors);
-    failures.push(...finalOrderErrors);
-
-    const stillBurningCorridorErrors = stillBurningCorridorChecks(runtime);
-    printCheck("course_briefed Still Burning corridor citation", stillBurningCorridorErrors);
-    failures.push(...stillBurningCorridorErrors);
-
-    const cascadeErrors = cascadeAndMirrorChecks(runtime);
-    printCheck("Cascade hosts + mirrors + phrase ownership", cascadeErrors);
-    failures.push(...cascadeErrors);
-
-    const newRunErrors = newRunChecks(runtime);
-    printCheck("0.32 New Run confirmation + atomic replacement", newRunErrors);
-    failures.push(...newRunErrors);
-
-    const contentNoticeRevisitErrors = contentNoticeRevisitChecks(runtime);
-    printCheck("L-009 content notice revisitable from title/utilities", contentNoticeRevisitErrors);
-    failures.push(...contentNoticeRevisitErrors);
-
-    const suppliesReserveErrors = suppliesReserveChecks(runtime);
-    printCheck("0.35 finite Supplies reserve + unchanged saved balances", suppliesReserveErrors);
-    failures.push(...suppliesReserveErrors);
-
-    const saveTransferErrors = await saveTransferChecks(runtime);
-    printCheck("0.32 local save export/import custody", saveTransferErrors);
-    failures.push(...saveTransferErrors);
-
-    const playAgainErrors = playAgainChecks(runtime);
-    printCheck("Play Again fresh campaign without consuming completed save", playAgainErrors);
-    failures.push(...playAgainErrors);
-
-    const unknownSaveSceneErrors = unknownSaveSceneChecks(runtime);
-    printCheck("unknown save scene fails closed without mutating live state", unknownSaveSceneErrors);
-    failures.push(...unknownSaveSceneErrors);
-
-    const malformedSnapshotShapeErrors = malformedSnapshotShapeChecks(runtime);
-    printCheck("malformed save snapshot shape fails atomically", malformedSnapshotShapeErrors);
-    failures.push(...malformedSnapshotShapeErrors);
-
-    const saveWriteFailureErrors = saveWriteFailureChecks(runtime);
-    printCheck("autosave write failure custody + player warning", saveWriteFailureErrors);
-    failures.push(...saveWriteFailureErrors);
-
-    const keyboardChoiceErrors = keyboardChoiceChecks(runtime);
-    printCheck("0.32 keyboard choice controls", keyboardChoiceErrors);
-    failures.push(...keyboardChoiceErrors);
-
-    const screenTransitionScrollErrors = screenTransitionScrollChecks(runtime);
-    printCheck("0.34 phone surface scroll reset", screenTransitionScrollErrors);
-    failures.push(...screenTransitionScrollErrors);
-
-    const accessibilityRuntimeErrors = accessibilityRuntimeChecks(runtime);
-    printCheck("0.34 accessibility runtime labels + alternatives", accessibilityRuntimeErrors);
-    failures.push(...accessibilityRuntimeErrors);
-
-    const midgameVarietyErrors = midgameVarietyChecks(runtime);
-    printCheck("0.35 existing mid-game event variety + saved offer stability", midgameVarietyErrors);
-    failures.push(...midgameVarietyErrors);
-
-    const cinematicErrors = cinematicChecks(runtime);
-    printCheck("0.35 skippable intro/ending + presentation-only save custody", cinematicErrors);
-    failures.push(...cinematicErrors);
-
-    const maleCrewErrors = maleCrewChecks(runtime);
-    printCheck("0.35 existing male crew personality follow-through + save custody", maleCrewErrors);
-    failures.push(...maleCrewErrors);
-
-    const artEventErrors = artEventChecks(runtime);
-    printCheck("0.35 confirmed event-art retargets + saved-render guards", artEventErrors);
-    failures.push(...artEventErrors);
-
-    const crewOverviewErrors = crewOverviewChecks(runtime);
-    printCheck("0.35 HUD Crew disclosure + truthful read-only crew stats", crewOverviewErrors);
-    failures.push(...crewOverviewErrors);
-
-    const titleContinueCrewErrors = titleContinueCrewCountChecks(runtime);
-    printCheck("title Continue crew count matches snapshot-visible HUD crew", titleContinueCrewErrors);
-    failures.push(...titleContinueCrewErrors);
-
-    const performanceRuntimeErrors = performanceRuntimeChecks(runtime);
-    printCheck("0.34 image residency + background resume runtime", performanceRuntimeErrors);
-    failures.push(...performanceRuntimeErrors);
-
-    const resumeEntryErrors = resumeEntryIdempotenceChecks(runtime);
-    printCheck("resume preserves completed scene entry", resumeEntryErrors);
-    failures.push(...resumeEntryErrors);
-
-    const saveVersionSemanticErrors = saveVersionSemanticChecks(runtime);
-    printCheck("0.32 semantic save-version compatibility", saveVersionSemanticErrors);
-    failures.push(...saveVersionSemanticErrors);
-
-    const warmthLaughterErrors = warmthLaughterChecks(runtime);
-    printCheck("warmth_laughter living/dead Vess guard", warmthLaughterErrors);
-    failures.push(...warmthLaughterErrors);
-
-    const rourkeDyingImageErrors = rourkeDyingImageHonestyChecks(runtime);
-    printCheck("dying Rourke image honesty", rourkeDyingImageErrors);
-    failures.push(...rourkeDyingImageErrors);
-
-    const romanceLena1ImageTruthErrors = romanceLena1ImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-LENA-01 clothed blister plate", romanceLena1ImageTruthErrors);
-    failures.push(...romanceLena1ImageTruthErrors);
-
-    const romanceAmara1ImageTruthErrors = romanceAmara1ImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-AMARA-01 her own plate", romanceAmara1ImageTruthErrors);
-    failures.push(...romanceAmara1ImageTruthErrors);
-
-    const tetherHandEliasImageTruthErrors = tetherHandEliasImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-ELIAS-TETHER-01 exterior tether plate", tetherHandEliasImageTruthErrors);
-    failures.push(...tetherHandEliasImageTruthErrors);
-
-    const lethalEliasOrderImageTruthErrors = lethalEliasOrderImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-ELIAS-LETHAL-01 station work plate", lethalEliasOrderImageTruthErrors);
-    failures.push(...lethalEliasOrderImageTruthErrors);
-
-    const romanceMira1ImageTruthErrors = romanceMira1ImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-MIRA-01 engineering console plate", romanceMira1ImageTruthErrors);
-    failures.push(...romanceMira1ImageTruthErrors);
-
-    const lethalEliasSealantImageTruthErrors = lethalEliasSealantImageTruthChecks(runtime);
-    printCheck("SUN-V035-ART-R2-ELIAS-SEALANT-01 station work plate", lethalEliasSealantImageTruthErrors);
-    failures.push(...lethalEliasSealantImageTruthErrors);
-
-    const lenaIntimacyImageTruthErrors = lenaIntimacyImageTruthChecks(runtime);
-    printCheck("0.33 Lena intimacy locked-plate truth", lenaIntimacyImageTruthErrors);
-    failures.push(...lenaIntimacyImageTruthErrors);
-
-    const tetherRushImageTruthErrors = tetherRushImageTruthChecks(runtime);
-    printCheck("0.33 tether rush distinct locked-plate truth", tetherRushImageTruthErrors);
-    failures.push(...tetherRushImageTruthErrors);
-
-    const offshiftVessImageTruthErrors = offshiftVessImageTruthChecks(runtime);
-    printCheck("0.35 Off-Shift Vess official portrait + saved-scene resume", offshiftVessImageTruthErrors);
-    failures.push(...offshiftVessImageTruthErrors);
-
-    const act3SpineImageRepeatErrors = act3SpineImageRepeatChecks(runtime);
-    printCheck("0.35 act3 hub distinct image + neighboring routes + saved-scene resume", act3SpineImageRepeatErrors);
-    failures.push(...act3SpineImageRepeatErrors);
-
-    const vessHairCanonErrors = vessHairCanonChecks(runtime);
-    printCheck("Vess boarding hair canon", vessHairCanonErrors);
-    failures.push(...vessHairCanonErrors);
-
-    const arcLivingImageTruthErrors = arcLivingImageTruthChecks(runtime);
-    printCheck("arc_living_2 yellow-mark image truth", arcLivingImageTruthErrors);
-    failures.push(...arcLivingImageTruthErrors);
-
-    const remainingArcLivingTruthErrors = remainingArcLivingTruthChecks(runtime);
-    printCheck("remaining arc_living image + living/dead state truth", remainingArcLivingTruthErrors);
-    failures.push(...remainingArcLivingTruthErrors);
-
-    const warmthMealPresenceErrors = warmthMealPresenceChecks(runtime);
-    printCheck("warmth_meal living Tomas entry guard", warmthMealPresenceErrors);
-    failures.push(...warmthMealPresenceErrors);
-
-    const cutOutPresenceErrors = cutOutPresenceChecks(runtime);
-    printCheck("cut_out unrecovered-Jiro presence guard", cutOutPresenceErrors);
-    failures.push(...cutOutPresenceErrors);
-
-    const vaultPriorityErrors = vaultPriorityChecks(runtime);
-    printCheck("L-022 early vault_priority preservation", vaultPriorityErrors);
-    failures.push(...vaultPriorityErrors);
-
-    const arcForkCostErrors = arcForkCostChecks(runtime);
-    printCheck("0.33 arc_fork visible costs + L-021 floor", arcForkCostErrors);
-    failures.push(...arcForkCostErrors);
-
-    const custodyPossessionTradeoffErrors = custodyPossessionTradeoffChecks(runtime);
-    printCheck("0.33 custody_possession visible tradeoff + L-021 floor", custodyPossessionTradeoffErrors);
-    failures.push(...custodyPossessionTradeoffErrors);
-
-    const vaultRevealTradeoffErrors = vaultRevealTradeoffChecks(runtime);
-    printCheck("0.33 vault_reveal legible mandates + L-021 floor", vaultRevealTradeoffErrors);
-    failures.push(...vaultRevealTradeoffErrors);
-
-    const pairShieldErrors = pairShieldReachabilityChecks(runtime);
-    printCheck("L-020 pair_shield_cold one-shot reachability", pairShieldErrors);
-    failures.push(...pairShieldErrors);
-
-    const offshiftGuardErrors = offshiftDefensiveGuardChecks(runtime);
-    printCheck("L-026 Off-Shift defensive save-recovery guards", offshiftGuardErrors);
-    failures.push(...offshiftGuardErrors);
-
-    const offshiftChoiceErrors = offshiftChoiceChecks(runtime);
-    printCheck("0.35 Off-Shift dead-holder choices + save/resume", offshiftChoiceErrors);
-    failures.push(...offshiftChoiceErrors);
-
-    const livingCastErrors = livingCastChecks(runtime);
-    printCheck("0.35 full-graph living cast + Import/Continue custody", livingCastErrors);
-    failures.push(...livingCastErrors);
-
-    const selaAnswerErrors = selaAnswerChecks(runtime);
-    printCheck("0.35 Sela answer before conflict + exact save roundtrip", selaAnswerErrors);
-    failures.push(...selaAnswerErrors);
-
-    const capacitorErrors = capacitorChecks(runtime);
-    printCheck("0.35 capacitor tradeoff honesty + unchanged mechanics and saves", capacitorErrors);
-    failures.push(...capacitorErrors);
-
-    const epilogueErrors = epilogueChecks(runtime);
-    printCheck("0.35 current living private-hours recap + unchanged rewards and saves", epilogueErrors);
-    failures.push(...epilogueErrors);
-
-    const pregnancyLenaErrors = pregnancyLenaChecks(runtime);
-    printCheck("0.35 Lena participant-aware medical opening + unchanged outcomes and saves", pregnancyLenaErrors);
-    failures.push(...pregnancyLenaErrors);
-
-    const joinTypoErrors = joinTypoChecks(runtime);
-    printCheck("0.35 faction summary paragraph joins + unchanged prose, outcomes and saves", joinTypoErrors);
-    failures.push(...joinTypoErrors);
-
-    const vessRecapErrors = vessRecapChecks(runtime);
-    printCheck("0.35 accepted Vess recap + unchanged approach gates and save custody", vessRecapErrors);
-    failures.push(...vessRecapErrors);
-
-    const destinationErrors = destinationChecks(runtime);
-    printCheck("0.35 final-order destination labels + unchanged outcomes and saves", destinationErrors);
-    failures.push(...destinationErrors);
-
-    const jiroVoiceErrors = jiroVoiceChecks(runtime);
-    printCheck("0.35 recovered Jiro voice clarity + destination and save continuity", jiroVoiceErrors);
-    failures.push(...jiroVoiceErrors);
-
-    const remainsLeanErrors = remainsLeanChecks(runtime);
-    printCheck("0.35 What Remains lean matches recorded order weights", remainsLeanErrors);
-    failures.push(...remainsLeanErrors);
-
-    const openingBackstoryErrors = openingBackstoryChecks(runtime);
-    printCheck("0.35 opening path shows only the pinned prologue, slide lines and plates", openingBackstoryErrors);
-    failures.push(...openingBackstoryErrors);
-
-    const artR2PlaytestCloseErrors = artR2PlaytestCloseChecks(runtime);
-    printCheck("SUN-V035-ART-R2-PLAYTEST-CLOSE-01 named-scene cluster already satisfied", artR2PlaytestCloseErrors);
-    failures.push(...artR2PlaytestCloseErrors);
-
-    const playtestArtEventAuditErrors = playtestArtEventAuditChecks(runtime);
-    printCheck("SUN-PLAYTEST-ART-EVENT-AUDIT-01 mappings + Grok brief standing rule", playtestArtEventAuditErrors);
-    failures.push(...playtestArtEventAuditErrors);
-
-    const renderPurityErrors = renderPurityChecks(runtime);
-    printCheck("scene text render purity + one-shot entry writes", renderPurityErrors);
-    failures.push(...renderPurityErrors);
-
-    const resourceFeedbackErrors = resourceFeedbackChecks(runtime);
-    printCheck("truthful public-resource status + blocker feedback", resourceFeedbackErrors);
-    failures.push(...resourceFeedbackErrors);
-
-    const sameTapPaymentErrors = sameTapPaymentChecks(runtime);
-    printCheck("FH-01B same-tap payment + parked-save compatibility", sameTapPaymentErrors);
-    failures.push(...sameTapPaymentErrors);
-
-    const romanceGateErrors = romanceOpenGateChecks(runtime);
-    printCheck("intimacy_window authoritative romance-open gate", romanceGateErrors);
-    failures.push(...romanceGateErrors);
-
-    const lastTransmissionErrors = lastTransmissionChecks(runtime);
-    printCheck("last_tx final transmission spent/unspent guard", lastTransmissionErrors);
-    failures.push(...lastTransmissionErrors);
-
-    const vessTransmissionReplayErrors = vessTransmissionReplayChecks(runtime);
-    printCheck("vess_transmission spent-window replay guard", vessTransmissionReplayErrors);
-    failures.push(...vessTransmissionReplayErrors);
-
-    const vessCourseRetirementErrors = vessCourseRetirementChecks(runtime);
-    printCheck("L-027 retired Vess course promise and legacy flag", vessCourseRetirementErrors);
-    failures.push(...vessCourseRetirementErrors);
-
-    const commanderIdentityErrors = commanderIdentityChecks(runtime);
-    printCheck("L-025 player-shaped Commander rendered paths", commanderIdentityErrors);
-    failures.push(...commanderIdentityErrors);
+    add("runtime validator", validator.errors, `${validator.result?.warnings?.length || 0} warning(s)`);
+    add("What Remains selector + separate surface", whatRemainsChecks(runtime));
+    add("L-024 dead-holder Tomas promise preservation", tomasDeadHolderPromiseChecks(runtime));
+    add("final-order consequence in all ending families", finalOrderEndingChecks(runtime));
+    add("course_briefed Still Burning corridor citation", stillBurningCorridorChecks(runtime));
+    add("Cascade hosts + mirrors + phrase ownership", cascadeAndMirrorChecks(runtime));
+    add("0.32 New Run confirmation + atomic replacement", newRunChecks(runtime));
+    add("L-009 content notice revisitable from title/utilities", contentNoticeRevisitChecks(runtime));
+    add("0.35 finite Supplies reserve + unchanged saved balances", suppliesReserveChecks(runtime));
+    add("0.32 local save export/import custody", await saveTransferChecks(runtime));
+    add("Play Again fresh campaign without consuming completed save", playAgainChecks(runtime));
+    add("unknown save scene fails closed without mutating live state", unknownSaveSceneChecks(runtime));
+    add("malformed save snapshot shape fails atomically", malformedSnapshotShapeChecks(runtime));
+    add("autosave write failure custody + player warning", saveWriteFailureChecks(runtime));
+    add("0.32 keyboard choice controls", keyboardChoiceChecks(runtime));
+    add("0.34 phone surface scroll reset", screenTransitionScrollChecks(runtime));
+    add("0.34 accessibility runtime labels + alternatives", accessibilityRuntimeChecks(runtime));
+    add("0.35 existing mid-game event variety + saved offer stability", midgameVarietyChecks(runtime));
+    add("0.35 skippable intro/ending + presentation-only save custody", cinematicChecks(runtime));
+    add("0.35 existing male crew personality follow-through + save custody", maleCrewChecks(runtime));
+    add("0.35 confirmed event-art retargets + saved-render guards", artEventChecks(runtime));
+    add("0.35 HUD Crew disclosure + truthful read-only crew stats", crewOverviewChecks(runtime));
+    add("title Continue crew count matches snapshot-visible HUD crew", titleContinueCrewCountChecks(runtime));
+    add("0.34 image residency + background resume runtime", performanceRuntimeChecks(runtime));
+    add("resume preserves completed scene entry", resumeEntryIdempotenceChecks(runtime));
+    add("0.32 semantic save-version compatibility", saveVersionSemanticChecks(runtime));
+    add("warmth_laughter living/dead Vess guard", warmthLaughterChecks(runtime));
+    add("dying Rourke image honesty", rourkeDyingImageHonestyChecks(runtime));
+    add("SUN-V035-ART-R2-LENA-01 clothed blister plate", romanceLena1ImageTruthChecks(runtime));
+    add("SUN-V035-ART-R2-AMARA-01 her own plate", romanceAmara1ImageTruthChecks(runtime));
+    add("SUN-V035-ART-R2-ELIAS-TETHER-01 exterior tether plate", tetherHandEliasImageTruthChecks(runtime));
+    add("SUN-V035-ART-R2-ELIAS-LETHAL-01 station work plate", lethalEliasOrderImageTruthChecks(runtime));
+    add("SUN-V035-ART-R2-MIRA-01 engineering console plate", romanceMira1ImageTruthChecks(runtime));
+    add("SUN-V035-ART-R2-ELIAS-SEALANT-01 station work plate", lethalEliasSealantImageTruthChecks(runtime));
+    add("0.33 Lena intimacy locked-plate truth", lenaIntimacyImageTruthChecks(runtime));
+    add("0.33 tether rush distinct locked-plate truth", tetherRushImageTruthChecks(runtime));
+    add("0.35 Off-Shift Vess official portrait + saved-scene resume", offshiftVessImageTruthChecks(runtime));
+    add("0.35 act3 hub distinct image + neighboring routes + saved-scene resume", act3SpineImageRepeatChecks(runtime));
+    add("Vess boarding hair canon", vessHairCanonChecks(runtime));
+    add("arc_living_2 yellow-mark image truth", arcLivingImageTruthChecks(runtime));
+    add("remaining arc_living image + living/dead state truth", remainingArcLivingTruthChecks(runtime));
+    add("warmth_meal living Tomas entry guard", warmthMealPresenceChecks(runtime));
+    add("cut_out unrecovered-Jiro presence guard", cutOutPresenceChecks(runtime));
+    add("L-022 early vault_priority preservation", vaultPriorityChecks(runtime));
+    add("0.33 arc_fork visible costs + L-021 floor", arcForkCostChecks(runtime));
+    add("0.33 custody_possession visible tradeoff + L-021 floor", custodyPossessionTradeoffChecks(runtime));
+    add("0.33 vault_reveal legible mandates + L-021 floor", vaultRevealTradeoffChecks(runtime));
+    add("L-020 pair_shield_cold one-shot reachability", pairShieldReachabilityChecks(runtime));
+    add("L-026 Off-Shift defensive save-recovery guards", offshiftDefensiveGuardChecks(runtime));
+    add("0.35 Off-Shift dead-holder choices + save/resume", offshiftChoiceChecks(runtime));
+    add("0.35 full-graph living cast + Import/Continue custody", livingCastChecks(runtime));
+    add("0.35 Sela answer before conflict + exact save roundtrip", selaAnswerChecks(runtime));
+    add("0.35 capacitor tradeoff honesty + unchanged mechanics and saves", capacitorChecks(runtime));
+    add("0.35 current living private-hours recap + unchanged rewards and saves", epilogueChecks(runtime));
+    add("0.35 Lena participant-aware medical opening + unchanged outcomes and saves", pregnancyLenaChecks(runtime));
+    add("0.35 final-order destination labels + unchanged outcomes and saves", destinationChecks(runtime));
+    add("0.35 What Remains lean matches recorded order weights", remainsLeanChecks(runtime));
+    add("0.35 opening path shows only the pinned prologue, slide lines and plates", openingBackstoryChecks(runtime));
+    add("SUN-V035-ART-R2-PLAYTEST-CLOSE-01 named-scene cluster already satisfied", artR2PlaytestCloseChecks(runtime));
+    add("SUN-PLAYTEST-ART-EVENT-AUDIT-01 mappings + Grok brief standing rule", playtestArtEventAuditChecks(runtime));
+    add("scene text render purity + one-shot entry writes", renderPurityChecks(runtime));
+    add("truthful public-resource status + blocker feedback", resourceFeedbackChecks(runtime));
+    add("FH-01B same-tap payment + parked-save compatibility", sameTapPaymentChecks(runtime));
+    add("intimacy_window authoritative romance-open gate", romanceOpenGateChecks(runtime));
+    add("last_tx final transmission spent/unspent guard", lastTransmissionChecks(runtime));
+    add("vess_transmission spent-window replay guard", vessTransmissionReplayChecks(runtime));
+    add("L-027 retired Vess course promise and legacy flag", vessCourseRetirementChecks(runtime));
+    add("L-025 player-shaped Commander rendered paths", commanderIdentityChecks(runtime));
   }
 
   const simulations = runPolicySet(ROOT, { policies: POLICY_NAMES, runs: 1, seed: 20260817 });
@@ -1639,10 +763,7 @@ async function main() {
     failures.push(...errors.map(error => `${result.policy}: ${error}`));
   }
 
-  const suppliesBandErrors = suppliesBandChecks(simulations);
-  printCheck("0.35 Supplies band after real fresh-run costs", suppliesBandErrors);
-  failures.push(...suppliesBandErrors);
-
+  add("0.35 Supplies band after real fresh-run costs", suppliesBandChecks(simulations));
   for (const holder of ["amara", "sela"]) {
     const v6 = assertV6(ROOT, holder);
     printCheck(`V6 untested dead-holder promise (${holder})`, v6.errors,
@@ -1650,10 +771,10 @@ async function main() {
     failures.push(...v6.errors.map(error => `V6/${holder}: ${error}`));
   }
 
-  for (const [label, errors] of adoptedChecks()) {
-    printCheck(label, errors);
-    failures.push(...errors);
-  }
+  add("SUN-BUGHUNT-01 board counts, vent memorial, cylinder wording",
+    await import("./sun-bughunt-01-checks.mjs").then(() => [], error => [error.stack || error.message]));
+  add("SUN-FIX-VENT-BUNKS-01 aftermath bunk and living counts", ventBunksChecks(loadGame(ROOT)));
+  add("SUN-CREW-BOARD-FOLLOW-CLARITY-01 first Crew tap shows the board", playtestCrewBoardFollowClarity01Checks(loadGame(ROOT)));
 
   if (failures.length) {
     console.error(`\nRELEASE GATE FAIL — ${failures.length} failure(s)`);

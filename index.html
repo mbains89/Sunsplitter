@@ -258,7 +258,7 @@
         </p>
         <p id="tone-adults" class="tone-adults">This game is for adults. Do not play if you are under 18.</p>
         <ul class="tone-list">
-          <li>Adult sexual content is permanent. Explicit sex and nudity, in words and in pictures, with crew under your command, sometimes two at once.</li>
+          <li>Adult sexual content is permanent. Explicit sex and nudity, in words and in pictures, with crew under your command, sometimes several at once.</li>
           <li>Named characters die. Deaths stick. Expect blood, illness, suffocation, grief and hard orders.</li>
           <li>Also pregnancy and termination, private recordings made public, and a crew turning on one of its own.</li>
           <li>Early choices return later. Resources gate options. Numbers are not decoration.</li>
@@ -519,6 +519,8 @@
       </div>
       <h1 class="ending-title" id="what-remains-heading" tabindex="-1">What remains</h1>
       <div class="ending-text" id="what-remains-text"></div>
+      <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+      <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
       <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
       <button id="btn-remains-folds" class="btn hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
       <div class="ending-text" id="what-remains-crew"></div>
@@ -545,8 +547,7 @@
       <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
       <p id="ship-link-chip" class="report-chip" role="status"></p>
       <button id="btn-ship-link" class="btn" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
-      <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
-      <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
+      <button id="btn-report-remains-end" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
       <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
       <button class="btn" type="button" onclick="showScreen('ending')">Return to ending</button>
       <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>

@@ -38,14 +38,8 @@
 //
 // Playwright resolves from SUNSPLITTER_PLAYWRIGHT_MODULE (path to index.js), then `playwright`,
 // then the global npm root.
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { execSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
 const RUNS = Number(opt("--runs", "5"));
@@ -66,28 +60,12 @@ const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; r
 // failed request by URL instead, so those lines are dropped rather than double-counted.
 const NOISE = /PRIVATE_PACKAGE_MANIFEST\.json|^Failed to load resource/;
 
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try { candidates.push(pathToFileURL(createRequire(join(execSync("npm root -g", { encoding: "utf8" }).trim(), "x")).resolve("playwright")).href); } catch {}
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch {}
-  }
-  throw new Error("Playwright not found; set SUNSPLITTER_PLAYWRIGHT_MODULE to its index.js");
-}
+const { server, home } = await serveGame();
+const base = home + "index.html";
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
-const server = createServer(async (req, res) => {
-  const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-  if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-  try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-  catch { res.writeHead(404); res.end(); }
-});
-await new Promise(ok => server.listen(0, "127.0.0.1", ok));
-const base = `http://127.0.0.1:${server.address().port}/index.html`;
-
-const { chromium, devices } = await loadPlaywright();
+const playwright = await loadPlaywright();
+if (!playwright) throw new Error("Playwright not found; set SUNSPLITTER_PLAYWRIGHT_MODULE to its index.js");
+const { chromium, devices } = playwright;
 const browser = await chromium.launch();
 const DEVICE = { phone: devices["Pixel 7"], iphone13: devices["iPhone 13"] }[VIEWPORT];
 const contextOptions = { ...(DEVICE || { viewport: { width: 1440, height: 900 } }), ...(INPUT === "touch" ? { hasTouch: true } : {}) };

@@ -4,11 +4,10 @@
 //   2. it's no longer than they are, give or take a line, so that runs don't grow;
 //   3. nobody dead speaks, nothing is left blank, and the choices and the picture are the ones that were there before.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const rows = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const value = x => typeof x === "function" ? x() : x, rows = [];
   const ALL = Object.keys(crew).filter(who => who !== "rourke");

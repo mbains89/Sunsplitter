@@ -10,11 +10,10 @@
 //   9. all twenty-seven wake-up calls can be recorded, each plays back what was said and what the box adds, pays by its tone, and is heard again;
 //   6. the shop gives exactly as many crates as were drawn, and says so by dropping its exclamation marks with the last one.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = Object.keys(LOCKER_CLUES), METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   let sharp = 0, pairs = 0;

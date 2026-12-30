@@ -17,15 +17,22 @@ Claude-compatible repository clients also load [`CLAUDE.md`](CLAUDE.md), which i
 
 ## Repository layout
 
-- `index.html` — application shell and ordered script loading
-- `css/style.css` — interface and responsive presentation
-- `src/state.js` — state model and runtime helpers
-- `src/engine.js` — scene engine, rendering, and persistence
-- `src/scenes-01.js` through `src/scenes-55.js` — numbered scene registry
-- `src/validate.js` — in-browser scene validation (`?validate=1`)
-- `images/` — runtime image assets
-- `artifacts/` — authority, specialist, audit, and release artifacts
-- `VERSION.md` — release label surface
+- `index.html` — application shell and the one list of scripts, in loading order
+- `css/` — interface and responsive presentation
+- `src/state.js` — state model and shared helpers; `src/engine*.js` — scene engine, saves, dialogs, endings
+- `src/scenes-*.js` — the scenes; `src/second-telling.js` and `src/third-telling.js` — the same scenes for a later run
+- `images/` — the pictures (`images/light/` is made from them)
+- `scripts/` — the checks; nothing in here is part of the game
+- `artifacts/`, `docs/` — authority, specialist and historical documents
+
+## Changing something
+
+- **A scene:** write it in a `src/scenes-*.js` file. If the file is new, add it to `index.html`. There is no count or list to update.
+- **A scene that goes away:** give it an exit in `RETIRED_SCENE_EXITS` (`src/engine-save.js`), so that an old save still opens.
+- **A picture:** `scripts/swap-picture.py` makes the light copy and moves the one fingerprint (in `scripts/sun-playerflow-nudity-filter-checks.mjs`).
+- **A check:** a file `scripts/sun-playerflow-<name>-checks.mjs` runs by itself. Take `ROOT`, Playwright and the web server from `scripts/check-helpers.mjs`. Check what the player gets, not how a sentence is worded, unless the wording is a ruling.
+- **Before a push:** `node scripts/guards/run-all.mjs` (seconds) also finds dead code, copied setup and lost scenes. `node scripts/verify.mjs` takes about a minute.
+- **The live site:** `node scripts/build-live-copy.mjs <empty folder> <commit>` makes the files for a deploy: the same game without the code's comments, about a fifth less to download (L-101). Nothing else ever needs building.
 
 The current runtime baseline, release-label integrity, validation evidence, and blockers are recorded in `artifacts/PROJECT_STATUS.md`. Do not infer them from filenames or stale headers.
 

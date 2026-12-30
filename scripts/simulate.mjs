@@ -11,7 +11,6 @@ import vm from "node:vm";
 
 export const POLICY_NAMES = ["living", "future", "pragmatic"];
 export const LOCKED_POLICY_NAMES = ["random", "cheapest", "priciest"];
-export const EXPECTED_SCENE_COUNT = 607; // SUN-IN-ON-IT-01: + twelve scenes; SUN-UNDER-PRESSURE-01: + ten scenes; SUN-SELA-ARC-01: + five scenes; SUN-HER-OWN-STORY-01: + seven scenes; SUN-HIS-OWN-STORY-01: + seven scenes; SUN-TIME-PASSES-01: + two scenes; SUN-UNUSED-ART-SCENES-01: + two scenes; SUN-ONE-MORE-01: + one scene; SUN-LIFE-ABOARD-02: + two scenes; SUN-LIFE-ABOARD-01: + three scenes; SUN-WINTER-COUPLES-01: + two scenes; SUN-OVERRULED-01: + two scenes; SUN-FIRST-DATES-01: + ten scenes; SUN-SHIP-WRITES-01: + two scenes; SUN-BEING-A-COUPLE-01: + ten scenes; SUN-AN-HOUR-AS-01: + three scenes; SUN-LAST-ORDER-01: + one scene; SUN-BOTH-RIGHT-01: + one scene; SUN-SLOW-BURN-01: + seven scenes; SUN-WHOSE-ORDER-01: + one scene; SUN-FAREWELL-01: + one scene; SUN-LAST-SUPPER-01: + two scenes; SUN-FIRST-WINTER-01: + four scenes; SUN-GOOD-NEWS-01: + one scene; SUN-RING-VOICES-01: + one scene; SUN-TEN-MINUTES-01: + two scenes; SUN-SECOND-READING-01: + two scenes; SUN-BARE-SHIP-01: + two scenes; SUN-ENDINGS-EARNED-01: + five scenes; SUN-ROMANCES-01: + ten scenes; SUN-REBUILD-SHIP-01: + fifteen scenes; SUN-COMMANDER-PAST-01: + five scenes; SUN-LOST-PROPERTY-01: + four scenes; SUN-OPEN-PATHS-01: - four pair answers folded into replies; SUN-WAKE-UP-CALL-01: + five scenes; SUN-CHESS-01: + five scenes; SUN-CREW-LIVES-05: + six scenes; SUN-CRISIS-BRANCHES-01: + twenty scenes, with SUN-LONG-FALL-01, SUN-SMALL-MATTERS-01 and SUN-PLACES-BACK-01; SUN-CREW-LIVES-04: + fourteen scenes; SUN-SMALL-GAMES-01: + twelve scenes; SUN-CREW-LIVES-02, 03: + twenty-eight scenes; SUN-MORE-PLACES-02: + eleven scenes; SUN-BRANCHES-LATER-01: + eighteen scenes; SUN-EARLY-EVENTS-01: + seven scenes; SUN-VESS-ARRIVAL-01: + three scenes; SUN-RESCUE-TROUBLE-01: + six scenes; SUN-MORE-PLACES-01: + twelve scenes; SUN-CREW-LIVES-01: + seven scenes; SUN-COURSE-STOPS-01: + six scenes; SUN-TURN-BACK-01: + five scenes; SUN-LEFT-BEHIND-01: + six scenes; SUN-COURSE-MAP-01: + ten scenes; SUN-ELIAS-FILE-01: + four file scenes; SUN-CREW-SECRET-01: + three scenes; SUN-TUG-BRANCH-01: + four tug scenes; SUN-ONE-STORY-01: + amara_rows; SUN-CREW-ARCS-01: + four scenes; SUN-CORRIDOR-PACE-01: + spine_late; SUN-NO-WEIGHT-01: + seven scenes; SUN-NIGHT-RADIO-01: + six scenes; SUN-THE-BOOK-01: + three scenes; SUN-OUTSIDE-SHIFT-01: + four hull scenes; SUN-CARD-NIGHT-01: + four card scenes; SUN-YELLOW-CIRCLE-ROUTE-01: + six circle scenes; SUN-LANDFALL-ROUTE-01: + five landfall scenes; SUN-CREW-FRICTION-01: + four pair scenes and their replies; SUN-DIET-REPLY-FOLD-01: - 11 answer screens folded into replies (RETIRED_SCENE_EXITS); SUN-DIET-MEMORY-FOLD-01: - ship_memory_payoff folded into final_choice; SUN-DIET-VESS-MERGE-01: - vess_cost merged into vess_signal
 export const LOCKED_SEED = 20260817;
 export const STRICT_RUNS_PER_POLICY = 2_000;
 export const STRICT_SHARD_SIZE = 500;
@@ -167,10 +166,6 @@ export function readEngineSource(rootDir) {
   const parts = readScriptManifest(rootDir).scripts.filter(path => ENGINE_SCRIPT_RE.test(path));
   if (!parts.includes("src/engine.js")) throw new Error("index.html does not load src/engine.js");
   return parts.map(path => readFileSync(resolve(rootDir, path), "utf8")).join("\n");
-}
-
-export function sceneIdDigest(sceneIds) {
-  return createHash("sha256").update([...sceneIds].sort().join("\n") + "\n").digest("hex");
 }
 
 export function loadGame(rootDir, { includeValidator = true } = {}) {
@@ -747,7 +742,7 @@ export function runProcessProfile(rootDir, { profile, policies, runs, seed, shar
     schemaVersion: 1,
     profile,
     certification: "NO-PUBLISH / NOT_CERTIFIED",
-    provenance: { ...identity, baselineMainSha: "8d23109b63b844e0703fb36643f14b91b8800c90", expectedSceneCount: EXPECTED_SCENE_COUNT },
+    provenance: { ...identity, baselineMainSha: "8d23109b63b844e0703fb36643f14b91b8800c90" },
     config: { policies: [...policies], runs, seed, shardSize, maxSteps, workerHeapMb },
     coverage: { V1: "legally reached render has no enabled exit", V4: "declared payment plus a reconciled economy record with no unrecorded spend or phantom credit", V5: ["landfall_without_final_hold", "abandoned_course_reported_locked", "what_remains_ideology_disagrees_with_totals"] },
     summaries

@@ -10,11 +10,10 @@
 //      one that this device has not seen;
 //   7. a save in the middle of a last scene comes back to it, and a value that is not on the list is dropped.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = (body, ms = 90_000) => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, ms));
 rt.evaluate(`
   globalThis.WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];

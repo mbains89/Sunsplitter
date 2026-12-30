@@ -33,14 +33,14 @@ const VERSION = "0.36";
 //   SUN-TIME-PASSES-01, src/scenes-135.js: months (who the Commander spent the long middle with, or "watch"), and night_lena, night_tomas, night_elias, night_mira
 //   (what was done on the evening after that death; the values are in that file). Read by What Remains, and months by the four late alarms.
 //   SUN-HIS-OWN-STORY-01 (L-095), src/scenes-136.js: coat ("rain" | "supper" | "first" | "no") and coat_end ("worn" | "shop" | "owed" | "bag" | "self" | "theirs" | "tin"),
-//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"). Read by that file, the endings and What Remains.
+//   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"), his_at (the corridor hour of the last first half). Read by that file, the endings and What Remains.
 //   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
 //   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
 //   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
 //   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
 //   src/scenes-140.js: blue ("blue" | "new" | "like"), blue_end ("manners" | "move" | "birthday"), blue_late (she started after the late crisis). Read there too.
-//   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
+//   SUN-SELA-ARC-01, src/scenes-137.js: list_held ("morning" | "asked" | "string"), list_read ("order" | "way" | "lullaby": what you said that the card was), list_told ("all" | "hers" | "kept"; set once the ship knows what the circles
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
@@ -208,10 +208,11 @@ function drawLives() {
     return of.filter(key => picked.includes(key)); // written order, so that a draw has one spelling
   }).join("-");
 }
+// Every way to take `n` of `keys`, in their written order.
+const listsOf = (keys, n) => n < 1 ? [[]] : keys.flatMap((key, i) => listsOf(keys.slice(i + 1), n - 1).map(rest => [key, ...rest]));
 // Every draw there can be, for the save reader.
 function livesDraws() {
-  const some = (keys, n) => n < 1 ? [[]] : keys.flatMap((key, i) => some(keys.slice(i + 1), n - 1).map(rest => [key, ...rest]));
-  return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => some(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
+  return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => listsOf(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
 }
 
 function eventsLeft(group) {
@@ -390,7 +391,7 @@ function eventHandoff(id) {
 //   they are together, "asked" | "carried" | "told" when the Commander is with her), packs ("stood" | "table" | "keys";
 //   what he did for her against an order), refusal ("ring" | "line" | "door"; who will not work with whom, once a run),
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
-//   (the scene a moment is standing in front of, cleared by lives_back). Read by that group, time_pass, the Lena and
+//   (the scene a moment is standing in front of, cleared by lives_back). SUN-LAST-STRETCH-01: lives_last (the last second half that played, a key of LIVES_SECOND). Read by that group, time_pass, the Lena and
 //   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
@@ -644,7 +645,7 @@ const sceneImages = {
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
   bond_amara:       "images/amara.jpg",
-  bond_sela:        "images/sela.jpg",
+  bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/afterglow_lena.jpg",
   romance_amara_1:  "images/amara_single_amber.jpg",
@@ -1830,7 +1831,7 @@ function renderStatus() {
   const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%, embryos ${state.embryos}%.`;
   const announcer = document.getElementById("stat-announcer");
   if (announcer && announcer.textContent !== announcement) announcer.textContent = announcement;
-  if (typeof renderCrewPanel === "function") renderCrewPanel();
+  renderCrewPanel();
 }
 
 // SUN-CLEAN-HOOKS-01: other files join in a screen change here, instead of each wrapping showScreen in its own function.
@@ -1853,8 +1854,8 @@ function showScreen(id) {
   const main = document.getElementById("main");
   if (main) main.scrollTop = 0;
   if (main) main.classList.toggle("cinematic-active", id === "cinematic");
-  if (id !== "cinematic" && typeof cancelCinematic === "function") cancelCinematic();
-  if (typeof releaseInactiveArtForScreen === "function") releaseInactiveArtForScreen(id);
+  if (id !== "cinematic") cancelCinematic();
+  releaseInactiveArtForScreen(id);
   ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "hours-screen", "memory-screen", "run-log-screen", "status", "meta", "crew-panel"].forEach(x => {
     const el = document.getElementById(x);
     if (el) el.classList.add("hidden");
@@ -1877,7 +1878,7 @@ function showScreen(id) {
     const el = document.getElementById("title-screen");
     if (el) el.classList.remove("hidden");
     const sub = document.getElementById("game-subtitle");
-    if (sub && typeof VERSION !== "undefined") sub.textContent = "v" + VERSION;
+    if (sub) sub.textContent = "v" + VERSION;
   }
   if (id === "game") {
     document.getElementById("game-screen").classList.remove("hidden");
@@ -1945,9 +1946,6 @@ function attributableDeath(who) {
   return c.includes("ordered") || c.includes("refused the order") ||
          c.includes("enforced") || c.includes("paid for it") ||
          c.includes("vented");
-}
-function anyAttributableDeath() {
-  return (state.dead || []).some(attributableDeath);
 }
 // SUN-CONSENT-WORDING-01 (item 20, ruled 2026-11-25): Elias's shield breaks when Mira dies by
 // Commander call (CHARACTER_BIBLE §2). Moving the shared medical line to Lena is that call, though

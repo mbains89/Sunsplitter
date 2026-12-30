@@ -2,10 +2,9 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LOCK_LINE = "lane 0.30.1 · certified 0.28.1d · NO-PUBLISH · 0.36 PAINT";
 const CERTIFIED = "0.28.1d";
 const PAINT = "0.36";

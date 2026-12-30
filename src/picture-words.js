@@ -28,6 +28,7 @@ const PICTURE_WORDS = new Map([
   ["act3_reckoning_delay", "Mira, Amara and Tomas across a table from you, ration trays between you."],
   ["act3_reckoning_heading", "Mira, Tomas and Elias bent over consoles under a round window of stars."],
   ["act3_reckoning_pattern", "Mira holds a tablet, with Tomas, Lena and Sela standing behind her."],
+  ["sela_card", "Sela's card, with twenty-three handwritten lines on it, lies on a drawing of the ship beside a yellow pencil."], // SUN-SELA-CARD-02
   ["after_supper_cold", "A mess table with five cups and nobody at it. One chair is turned away."],
   ["afterglow_amara", "Amara lies naked on a narrow bed in red light, smiling up."],
   ["afterglow_lena", "Lena lies naked on her side, damp with sweat, looking at you."],
@@ -165,6 +166,18 @@ const PICTURE_WORDS = new Map([
   ["offshift_jiro", "A man sits against a wall, his eyes down, his hands loose."],
   ["offshift_lena", "Lena slumps in a chair in her underwear and an open coat, worn out."],
   ["offshift_mira", "Mira sits on the edge of a console, looking hard at you."],
+  ["opening_names", "Amara reads names off a sheet between rows of bunks. Sela sits on a crate in front of her."], // SUN-OPENING-PICTURES-01
+  ["opening_keys", "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side."],
+  ["opening_ring", "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring."],
+  ["opening_count", "Elias, from the side, one hand on a rack of bunks. Two people stand far behind him in the dark."], // SUN-OPENING-PICTURES-02
+  ["opening_hands", "Lena washes her hands at a steel sink, looking at you. There's an empty bed behind her."],
+  ["opening_listen", "Mira sits against a wall of open pipes and cables, writing in a big logbook and looking at you."],
+  ["opening_seeds", "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil."],
+  ["opening_blister", "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world."],
+  ["bond_sela", "Sela sits cross-legged on the deck, mixing yellow paint on a plate. A yellow circle drips on the wall."], // SUN-SELA-PICTURES-01
+  ["close_sela", "Sela sits across a table from you with some pages in her hands, one shoulder bare, looking at you."],
+  ["quarrel_sela", "Sela sits on a bunk in a vest and shorts, hands on a folded gray blanket. There's a yellow circle on the wall."],
+  ["offshift_sela_lamp", "Sela sits by an amber lantern, her jacket slipped from her shoulders."],
   ["offshift_sela", "Sela sits in lamplight, her jacket slipped from her shoulders."],
   ["offshift_tomas_r", "Tomas sorts seedlings at a table, looking up at you."],
   ["onboarding_background", "An empty corridor in red alarm light, one wall broken through."],

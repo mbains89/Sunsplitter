@@ -5,12 +5,10 @@
 //      A complete page, and a picture that fails, show nothing.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { extname, resolve, sep } from "node:path";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const watcher = html.indexOf("watchGameFiles");
 assert.ok(watcher > 0, "the watcher is in index.html");
@@ -24,14 +22,7 @@ function cutInside(body) {
   return body.subarray(0, body.indexOf("(", at) + 1);
 }
 
-async function loadChromium() {
-  try {
-    if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) return (await import(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href)).chromium;
-    return createRequire(import.meta.url)("playwright").chromium;
-  } catch { return null; }
-}
-
-const chromium = await loadChromium();
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) {
   console.log("B: NOT_AVAILABLE (no Playwright here); the browser half did not run");
 } else {

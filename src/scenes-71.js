@@ -91,7 +91,7 @@ function fileCount() {
 }
 
 function filePartner() {
-  const near = typeof closestLiving === "function" ? closestLiving() : null;
+  const near = closestLiving();
   return near && FILE_LAUNDRY[near.who] ? near.who : fileOthers()[0];
 }
 

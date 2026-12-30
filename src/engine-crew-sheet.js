@@ -30,17 +30,17 @@ function closeCrewSheet() {
       try { keyboard = typeof returnFocus.matches === "function" && returnFocus.matches(":focus-visible"); }
       catch (e) { keyboard = false; }
       if (keyboard && typeof returnFocus.scrollIntoView === "function") returnFocus.scrollIntoView({ block: "nearest" });
-      else if (typeof revealCrewDetail === "function") revealCrewDetail(board);
+      else revealCrewDetail(board);
     }
   }
   const img = document.getElementById("crew-sheet-image");
-  if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, "");
+  if (img) setManagedImageSource(img, "");
   else if (img && typeof img.removeAttribute === "function") img.removeAttribute("src");
   if (img) img.alt = "";
 }
 function openCrewSheet(key) {
   const sheet = document.getElementById("crew-sheet");
-  if (!sheet || typeof crew === "undefined" || !crew[key]) { closeCrewSheet(); return; }
+  if (!sheet || !crew[key]) { closeCrewSheet(); return; }
   if (!sheet.classList.contains("visible")) {
     // renderCrewPanel rebuilds the opener; return to its replacement chip.
     crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || document.activeElement;
@@ -49,7 +49,7 @@ function openCrewSheet(key) {
     crewSheetBackground.forEach(([el]) => { el.inert = true; });
   }
   const c = crew[key];
-  const dead = typeof isAlive === "function" ? !isAlive(key) : false;
+  const dead = !isAlive(key);
   const role = c.role && c.role !== "None" ? c.role : "No rank";
   const cause = crewConditionNote(key); // SUN-HONESTY-LINES-01: a living clock, never a future cause
   const condition = (dead ? "Dead" : "Alive") + (cause ? " - " + cause : "");
@@ -69,12 +69,12 @@ function openCrewSheet(key) {
   const wrap = document.getElementById("crew-sheet-portrait-wrap");
   const src = officialBodysuitSrc(key);
   if (src) {
-    if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, src);
+    if (img) setManagedImageSource(img, src);
     else if (img) img.src = src;
     if (img) img.alt = "Official bodysuit portrait of " + (c.first || c.name) + ".";
     if (wrap) wrap.classList.add("visible");
   } else {
-    if (img && typeof setManagedImageSource === "function") setManagedImageSource(img, "");
+    if (img) setManagedImageSource(img, "");
     if (img) img.alt = "";
     if (wrap) wrap.classList.remove("visible");
   }

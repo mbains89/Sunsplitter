@@ -2,11 +2,10 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = "scripts/fixtures/main-reconcile-ci-pr-baseline.json";
 const WORKFLOWS = [".github/workflows/release-policy.yml", ".github/workflows/verify.yml"];
 const EXPECTED_REPOSITORY = "mbains89/Sunsplitter";

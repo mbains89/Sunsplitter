@@ -3,11 +3,10 @@
 // --broken-fixture injects a test-only scene into the live `scenes` object. The same
 // walk that guards players is what goes red. The fixture is not a shipped scene.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_URL = new URL("./fixtures/costcheck-broken.mjs", import.meta.url);
 const RESOURCE_KEYS = ["supplies", "cohesion", "integrity", "embryos", "survivors"];
 

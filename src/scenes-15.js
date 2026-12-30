@@ -77,7 +77,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       let t = whereToList(); // SUN-LAST-SUPPER-01: src/scenes-116.js
       t += toldThird() ? THIRD_LATE.observation_nightshift() : `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.\n\n"I always had the night shift," he says. "You could trust the instruments more when nobody was walking about. I've kept it. It's only habit."\n\nHe squares up a sheet of paper. He doesn't look at you.\n\n"I've found the burn that got us off the pad," he says. "It was worked out nine weeks before the cascade. Somebody asked for it in June. There's a line for the name, and there isn't a name on it."`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
-      const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
+      const first = firstAttributableDeath();
       if (first && leftBehind(first.who)) t += `\n\nHe turns over one more chart. "${first.name}," he says. "Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date."`; // SUN-LEFT-BEHIND-01
       else if (first) t += `\n\nHe turns over one more chart. "${first.name}," he says. "Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter." He puts it back exactly where it was.`;
       return t;

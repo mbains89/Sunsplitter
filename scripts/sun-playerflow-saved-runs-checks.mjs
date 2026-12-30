@@ -10,11 +10,8 @@
 // on screen; open, close and Escape; Saved runs over the New run slot picker; the picker names the
 // slot it replaces; a load that throws keeps the slot that is on screen.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const PRELUDE = `
   localStorage.clear();

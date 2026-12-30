@@ -22,9 +22,9 @@ function ringReturnText() {
   if (["sela", "amara", "both"].includes(state.flags.ring) && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the cut, by who came through the hole first
     t += {
-      sela: `Sela has got Amara by the wrist. She had it through the hole, and she had it on the ladder, and she has it now, while Lena tries to get a cuff on that arm. "She'll let go when she lets go," says Amara. "Do the other one."`,
+      sela: `Sela has got Amara by the wrist. She had it through the hole, and she has it now, while Lena tries to get a cuff on that arm. "She'll let go when she lets go," says Amara. "Do the other one."`,
       amara: `Amara won't sit down. She's standing behind Sela's chair, with both hands on the back of it. "You'd a girl of twenty in there," she says to you, "and you took me." She isn't thanking you.\n\n"It was fifty-one seconds," says Sela. "It is not a large number. I would like her to sit."`,
-      both: `Sela and Amara are on one cot, because neither of them will be moved to the other. They have each got a burn across the shoulder, one on the left and one on the right, like two halves of something. Lena does them both with the same piece of gauze.`
+      both: `Sela and Amara are on one cot, because neither of them will be moved to the other. They have each got a burn across the shoulder, one on the left and one on the right. Lena does them both with the same piece of gauze.`
     }[state.flags.ring].replaceAll("Lena", isAlive("lena") ? "Lena" : "somebody") + `\n\n`;
     if (storesKeepers().includes("sela")) t += {
       ignore: `The tin of sweets goes round. Sela says that it was for the children on the list. She says that she has decided to be flexible.\n\n`,
@@ -32,14 +32,14 @@ function ringReturnText() {
     }[state.flags.stores] || ``;
     t += state.flags.priority === "repairs"
       ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
-      : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big, and there was nobody in it. You'll be walking round that part of the ship for the rest of the voyage.\n\n`;
+      : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big.\n\n`;
   } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
-    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen. She doesn't scold you. "Don't make a habit of it," she says. "You're the only person they still listen to."\n\n`;
+    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen. "Don't make a habit of it," she says. "You're the only person they still listen to."\n\n`;
     t += {
       mask_sela: `Sela comes and sits by the cot. She has washed the mask. "There were three minutes in it," she says. "I used two. I was going to give it back, and then you fell down."`,
-      mask_amara: `Amara has the next cot. She talks all night, mostly to you, about a woman she knew who kept goats on a roof. In the morning she says, "You'd the one mask, you eejit," and turns over, and sleeps for eleven hours.`,
-      mask_kept: `You kept the mask on, and so you could lift, and so everybody is alive. They both know it. Sela has a cough that she didn't have before. Each time, she looks over to see whether you heard, and then she looks sorry.`
+      mask_amara: `Amara has the next cot. She talks all night, about a woman she knew who kept goats on a roof. In the morning she says, "You'd the one mask, you eejit," and turns over, and sleeps for eleven hours.`,
+      mask_kept: `You kept the mask on, and so you could lift, and so everybody is alive. They both know it. Sela has a new cough. Each time, she looks over to see whether you heard, and then she looks sorry.`
     }[state.flags.ring] + `\n\n`;
     if (isAlive("elias")) t += `Elias had the ship while you were in there. He gives it back four minutes early.\n\n`;
   }
@@ -53,14 +53,8 @@ registerScenes({
       const told = toldOtherwise("aftermath"); // SUN-AFTER-THE-RING-01, SUN-THIRD-RUN-01
       if (told) return told;
       let t = `Afterward you count.\n\n`;
-      const livingN = (typeof visibleLivingCrewCount === "function")
-        ? visibleLivingCrewCount()
-        : null;
-      if (livingN == null) {
-        t += `The living remain.\n\n`;
-      } else {
-        t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
-      }
+      const livingN = visibleLivingCrewCount();
+      t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
 
       if (state.flags.crisis === "vent") {
         const ventedBunks = (state.dead || []).filter(who => {
@@ -106,21 +100,19 @@ registerScenes({
         t += `\n\n`;
       } else {
         t += `People watch you more carefully than before.`;
-        if (state.flags.elias_list === "four" && isAlive("elias") && isAlive("mira")) t += ` Mira has seen Elias's list. She hasn't said anything about being on it. She has only told him that it isn't in alphabetical order.`;
+        if (state.flags.elias_list === "four" && isAlive("elias") && isAlive("mira")) t += ` Mira has seen Elias's list. She has only told him that it isn't in alphabetical order.`;
         else if (isAlive("elias")) t += ` The names Elias gave you have not been forgotten. Neither has the fact that you asked for them.`;
         t += `\n\n`;
       }
 
-      if (typeof favoritism === "function") {
-        const fav = favoritism();
-        if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") {
-          t += `Elias's glance lands on ${crew[fav.favored] ? crew[fav.favored].name.split(" ").pop() : fav.favored} a fraction longer than on anyone else. The gap is already public.\n\n`;
-        }
+      const fav = favoritism();
+      if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") {
+        t += `Elias's glance lands on ${crew[fav.favored] ? crew[fav.favored].name.split(" ").pop() : fav.favored} a fraction longer than on anyone else. The gap is already public.\n\n`;
       }
 
       // Lena's confession only if alive
       if (isAlive("lena")) {
-        t += `Lena finds you in the observation blister.\n\n"I've brought everyone's chart up to date," she says. "I left one out."\n\nShe hesitates, then adds quietly: "${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The first hour, before anybody woke you, I went into the docking collar to get Rourke out, and I didn't stop to find a suit. It isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
+        t += `Lena finds you in the observation blister. "I've brought everyone's chart up to date," she says. "I left one out.\n\n"${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The first hour, before anybody woke you, I went into the docking collar to get Rourke out, and I didn't stop to find a suit. It isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
       } else {
         t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;
       }

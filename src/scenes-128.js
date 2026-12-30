@@ -136,14 +136,6 @@ const ARC_MEND_OPEN = {
   sela: `Since that morning Sela has stood where you put her, and she has done what you said. `,
   vess: `Since that morning there has been a voice in your ear, day and night, and it hasn't once said anything that wasn't about pipes. `
 };
-function arcLateText(who, text) {
-  if (!arcGuest()) return text;
-  return text.replace(`While ${closeCrisis()} was bad, Lena put`, "On the worst of the nights, Lena put")
-    .replace(`The whole time that ${closeCrisis()} was bad, Mira called you Commander, and told you twice`, "Mira called you Commander for days, and told you twice")
-    .replace(`While ${closeCrisis()} was bad, Amara did the shares`, "Amara did the shares, when things were tight")
-    .replace(`When ${closeCrisis()} was bad, you gave`, "Before all this was over, you gave")
-    .replace(`While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours.`, "Vess ran the channel for twenty-two hours in one go.");
-}
 // Mornings, when there's more than one of you to wake up next to.
 const ARC_MORNINGS = {
   lena: [`Lena brings you tea in the mornings now.`, `On the mornings that are hers, Lena brings you tea.`],
@@ -482,7 +474,7 @@ You sit.
 
 "She reported it to me at ten past two," says Jiro. "She asked me if I could confirm it."
 
-"I'm with Jiro," says Mira. "I've checked that, and it's good. When he's here, I count better. When you come into engineering, I lose count." She turns a page, and it's all figures. "I thought that one of the two had to be wrong. I looked for the fault for nine days. There isn't one. They're two readings. They don't even come off the same instrument."
+"I'm with Jiro," says Mira. "I've checked that, and it's good. When he's here, I count better. When you come into engineering, I lose count." She turns a page, and it's all figures. "I thought that one of the two had to be wrong. I looked for the fault for six days. There isn't one. They're two readings. They don't even come off the same instrument."
 
 She looks at you, for four seconds, to see how you're taking it. She's holding on to the edge of the bench.
 

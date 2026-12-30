@@ -15,11 +15,8 @@
 // slot repaints the picker in place; the picker and the Commander panel ignore the pointer for 400ms
 // after they open.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const PRELUDE = `
   localStorage.clear();

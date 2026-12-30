@@ -5,12 +5,10 @@
 //   3. a Continue of a finished run adds nothing, and "Forget this ship" clears it;
 //   4. whole random runs leave only things that happened, and every keepsake but the rarest turns up.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const still = loadGame(root), playing = createStressRuntime(root);
 const run = (body, rt = still, ms = 120_000) => JSON.parse(rt.evaluate(`JSON.stringify((() => {${body}})())`, ms));
 const names = ["Lena", "Elias", "Mira", "Amara", "Sela", "Tomas", "Jiro", "Vess", "Rourke", "Marcus"];

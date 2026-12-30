@@ -24,6 +24,20 @@ export function epilogueChecks(runtime) {
     } catch (error) { errors.push(`Epilogue ${name}: ${error.message}`); }
   };
 
+  check("the hour before the night watch names Vess only while she is aboard, alive and with you", `
+    const names = f => {
+      localStorage.clear(); resetRunState();
+      state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
+      state.flags.ship_interrupt_fired = true; state.romance.lena = state.romance.vess = true;
+      f(); display("pursuit_window");
+      return html().includes("Vess") || scenes.pursuit_window.choices.some(c => /vess/i.test(c.next + c.text));
+    };
+    expect(names(() => {}), "Vess missing from her own night watch");
+    expect(!names(() => kill("vess", "fixture")), "dead Vess has the night watch");
+    expect(!names(() => { state.recovered.vess = false; }), "Vess has the night watch before she was found");
+    expect(!names(() => { state.romance.vess = false; }), "Vess is a partner who never was one");
+  `);
+
   check("first exit and later return reflect actual completed encounters", `
     localStorage.clear(); resetRunState();
     // Completed early relationships; advance later encounters using real buttons.

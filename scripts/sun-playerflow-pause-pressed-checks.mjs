@@ -1,37 +1,11 @@
 // SUN-036-PAUSE-PRESSED-01 — Pause looks pressed while aria-pressed is true.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, outsideForcedColors } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SELECTOR = "#cinematic-pause[aria-pressed=\"true\"]";
-
-function outsideForcedColors(css, needle) {
-  const at = css.indexOf(needle);
-  if (at < 0) return false;
-  const media = "@media (forced-colors: active)";
-  let search = 0;
-  while (true) {
-    const start = css.indexOf(media, search);
-    if (start < 0 || start > at) return true;
-    const open = css.indexOf("{", start);
-    if (open < 0 || open > at) return true;
-    let depth = 0;
-    for (let i = open; i < css.length; i++) {
-      if (css[i] === "{") depth++;
-      else if (css[i] === "}") {
-        depth--;
-        if (depth === 0) {
-          if (at > open && at < i) return false;
-          search = i + 1;
-          break;
-        }
-      }
-    }
-    if (search <= start) return true;
-  }
-}
 
 export function sunPlayerflowPausePressedChecks() {
   const errors = [];

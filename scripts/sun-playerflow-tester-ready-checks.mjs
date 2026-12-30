@@ -8,13 +8,10 @@
 //   5. a script error on the page is in the next report;
 //   6. the notice names the kinds of adult and hard content that the story has.
 import assert from "node:assert/strict";
-import http from "node:http";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
-import { dirname, extname, join, normalize, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = await readFile(join(ROOT, "index.html"), "utf8");
 assert.match(html, /This game is for adults\. Do not play if you are under 18\./, "the notice does not say who the game is for");
 for (const said of [/Explicit sex and nudity, in words and in pictures/, /under your command/, /Deaths stick/, /suffocation/, /pregnancy and termination/, /private recordings made public/]) {
@@ -23,18 +20,11 @@ for (const said of [/Explicit sex and nudity, in words and in pictures/, /under 
 const reportSource = await readFile(join(ROOT, "src/report.js"), "utf8");
 assert.doesNotMatch(reportSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage/, "the report must not send or store anything");
 
-let chromium;
-try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { /* CI without a browser */ }
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) { console.log("PASS sun-playerflow-tester-ready (static half; no browser here)"); process.exit(0); }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
-const server = http.createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^\/+/, "") || "index.html";
-  try { const body = await readFile(join(ROOT, path)); res.writeHead(200, { "content-type": TYPES[extname(path)] || "text/plain" }); res.end(body); }
-  catch { res.writeHead(404); res.end(); }
-});
-await new Promise(done => server.listen(0, "127.0.0.1", done));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { server, home } = await serveGame();
+const origin = home.slice(0, -1);
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["clipboard-read", "clipboard-write"] });
@@ -116,6 +106,18 @@ try {
 
   // After an ending it says how the run went, in the memory board's words.
   await page.evaluate(() => { state.flags.vault_sacrifice = "living"; state.flags.final = "hold"; document.getElementById("ending-title").textContent = "The Living Ship"; showScreen("ending"); showWhatRemains(); });
+  // SUN-SAY-HOW-01: the way to say so comes under the first lines and before the crew, and again at the end of the page.
+  const order = await page.evaluate(() => {
+    const top = id => document.getElementById(id).getBoundingClientRect().top, screen = document.getElementById("what-remains-screen").getBoundingClientRect().top;
+    return { inOrder: top("what-remains-heading") < top("what-remains-text") && top("what-remains-text") < top("btn-report-remains") && top("btn-report-remains") < top("what-remains-crew-heading")
+      && top("what-remains-crew") < top("btn-report-remains-end"), down: top("btn-report-remains") - screen };
+  });
+  assert.ok(order.inOrder, "Say how it went is not between the first lines and the crew, and at the end");
+  assert.ok(order.down < page.viewportSize().height * 2, `Say how it went is ${Math.round(order.down)} pixels down What remains`);
+  await page.locator("#btn-report-remains-end").tap();
+  assert.equal(await page.evaluate(() => reportOpen()), true, "the button at the end opens no report");
+  await page.locator("#report-close").tap();
+  assert.equal(await page.evaluate(() => document.activeElement.id), "btn-report-remains-end");
   await page.locator("#btn-report-remains").tap();
   assert.match(await page.locator("#report-facts").textContent(), /Screen: what-remains\nEnding: The Living Ship\n[\s\S]*This run:\n- The vault fault: Habitation kept\n- The last order: The course held\n/);
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, nofollow");

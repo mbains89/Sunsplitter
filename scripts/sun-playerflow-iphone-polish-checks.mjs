@@ -8,13 +8,10 @@
 //      What Remains shows a line for each person and opens the rest at a tap, with every word still there.
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const source = readFileSync(resolve(ROOT, "src/phone-view.js"), "utf8").replace(/\/\/.*$/gm, "");
 const box = index.slice(index.indexOf('id="title-settings"'), index.indexOf('aria-label="Problem report"'));
@@ -25,19 +22,8 @@ assert.ok(!/localStorage|persistSave|shipMemory|\bstate\b/.test(source), "A: src
 assert.ok(/id="choices-more"[^>]*aria-hidden="true"/.test(index) && /id="choices-more-btn"[^>]*tabindex="-1"/.test(index), "A: the choices cue must stay out of the tab order");
 console.log("A: eight settings behind one button; the phone view writes nothing");
 
-let playwright = null;
-try { playwright = createRequire(import.meta.url)("playwright"); } catch { /* none here */ }
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
-const server = createServer((request, response) => {
-  const file = resolve(ROOT, decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html");
-  try {
-    if (!file.startsWith(ROOT + sep)) throw new Error("outside");
-    const body = readFileSync(file);
-    response.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(body);
-  } catch { response.writeHead(404).end(); }
-});
-await new Promise(done => server.listen(0, "127.0.0.1", done));
-const url = `http://127.0.0.1:${server.address().port}/`;
+const playwright = await loadPlaywright();
+const { server, home: url } = await serveGame();
 
 for (const engine of ["chromium", "webkit"]) {
   let browser = null;

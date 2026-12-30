@@ -210,7 +210,7 @@ function drawSecret() {
 
 function secretLogText() {
   const who = secretHolder();
-  return who ? `\n\nThere is a hole in the power log. It is forty minutes long, it comes every third night, and it is on ${SECRET_TRUNKS[SECRETS[who].trunk]}. Nobody has reported it.` : "";
+  return who ? `\n\nThere is a hole in the power log: forty minutes, every third night, on ${SECRET_TRUNKS[SECRETS[who].trunk]}. Nobody has reported it.` : "";
 }
 
 // arc_fork: one visit to the breaker closet, while nobody has owned up.
@@ -223,7 +223,7 @@ function secretForkText(where = "The breaker for it is in a closet on your way t
     ? again ? `\n\nSomebody has had another forty minutes out of the power log. You still haven't been to look in the closet.` // SUN-THIRD-READING-01
       : `\n\nThe power log is forty minutes short again. ${where}`
     : again ? `\n\nNothing more has gone missing from the power log.` // SUN-WHOLE-RUN-02
-    : `\n\nThe forty minutes in the power log have stopped. You have been trying not to think about who else has.`;
+    : `\n\nThe forty minutes in the power log have stopped. You try not to think about who else has.`;
 }
 function secretForkChoices() {
   if (!secretOpen()) return [];

@@ -30,8 +30,8 @@ const GALLERY_TILE_NAME = "Open picture";
 // until its scene was rewired; the romance_*_1 plates are the face-revealing Commander plates the
 // identity check (commanderIdentityChecks, scripts/verify/story.mjs) forbids at runtime.
 const GALLERY_WITHHELD = new Set(["lead_prompt", "romance_amara_1", "romance_mira_1", "romance_sela_1", "romance_vess_1"]);
-// SUN-NEW-PICTURES-01, SUN-ART-REVIEW-01: no scene shows these any more, and a player who has already seen one keeps it.
-const GALLERY_KEPT = ["ending_landfall", "offshift_elias", "debris_field", "work_jiro_nav", "quiet_tomas_2", "bond_jiro_close", "offshift_jiro"];
+// SUN-NEW-PICTURES-01, SUN-ART-REVIEW-01, SUN-SELA-PICTURES-01: no scene shows these any more, and a player who has already seen one keeps it.
+const GALLERY_KEPT = ["ending_landfall", "offshift_elias", "debris_field", "work_jiro_nav", "quiet_tomas_2", "bond_jiro_close", "offshift_jiro", "offshift_sela"];
 
 let galleryStems = [];
 let galleryPageStart = 0;
@@ -105,9 +105,9 @@ function galleryRenderableStems() {
   try { if (typeof PLATE_FACE_FALLBACK === "object" && PLATE_FACE_FALLBACK) Object.values(PLATE_FACE_FALLBACK).forEach(addPath); } catch (e) { /* none */ }
   try { [SPINE_PLATES, SPINE_PLATES_HURT, SPINE_PLATES_LATE].forEach(list => list.forEach(addPath)); } catch (e) { /* none */ }
   try { Object.values(ORDER_OUT).forEach(order => addPath(order.image)); } catch (e) { /* none */ }
-  if (typeof resolveSceneImage === "function") addCode(resolveSceneImage);
-  if (typeof resolveSceneImageUngated === "function") addCode(resolveSceneImageUngated);
-  if (typeof resolveEnding === "function") addCode(resolveEnding);
+  addCode(resolveSceneImage);
+  addCode(resolveSceneImageUngated);
+  addCode(resolveEnding);
   galleryRenderableCache = stems;
   return stems;
 }
@@ -121,7 +121,7 @@ function galleryShowsStem(stem) {
 function renderGallery() {
   let plates = [];
   try {
-    const memory = typeof shipMemoryRead === "function" ? shipMemoryRead() : null;
+    const memory = shipMemoryRead();
     if (memory && Array.isArray(memory.plates)) plates = memory.plates;
   } catch (e) {
     plates = [];

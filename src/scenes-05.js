@@ -12,21 +12,21 @@ function voiceAsksText() {
 It has a small clear voice, and it's reading out the names of the dead. ${vented
     ? `The list ends with Marcus Rourke, Amara Vale and Sela. No one aboard entered them.${f.ring === "fault" ? ` After the last two it gives a cause. ORDERED, it says. That isn't what it says in your log.` : ``}`
     : `The last one is Marcus Rourke. No one aboard entered him.`}${["berthed", "stripped", "answered"].includes(f.tug)
-    ? ` Then there is a gap, about as long as a breath, and it reads two more: the names off the tug, each with its berth. You have not told it those, either.` : ``}
+    ? ` Then it reads two more: the names off the tug, each with its berth.` : ``}
 
 Then it says, "Have we arrived?"
 
-It waits for an answer. It waits a good deal longer than you'd expect of a speaker. Then it goes back to the top of the list.`;
+It waits for an answer. Then it goes back to the top of the list.`;
   t += isAlive("mira") ? `\n\n"It does that once an hour," says Mira. "It was built to hand the ship over to somebody, when we got there. ${{
     living: `You took power off the vault, and it has read that as landing.`,
     future: `You kept the vault's power on, so it never went to sleep.`
-  }[f.vault_priority] || `The power dipped, and it woke up.`} It's a list and a question. It isn't conscious. I checked." Her arms are folded. "I haven't answered it. Last night I noticed that I was going to."`
+  }[f.vault_priority] || `The power dipped, and it woke up.`} It isn't conscious. I checked. Last night I noticed that I was going to answer it."`
     : `\n\nIt was built to hand the ship over to somebody, when it got there. It isn't conscious. It's a list and a question. It asks the question once an hour.`;
   if (isAlive("tomas")) t += `\n\nTomas is sitting on the deck across from it. He hasn't told anyone that he comes here.`;
-  if (isAlive("amara") || isAlive("elias")) t += `\n\n${isAlive("amara") ? `Amara has left it a plant cutting, on top of the hatch. ` : ``}${isAlive("elias") ? `Elias has left ${isAlive("amara") ? "a pair of pliers next to that" : "a pair of pliers on top of the hatch"}.` : ``}`.trimEnd();
+  if (isAlive("amara") || isAlive("elias")) t += `\n\n${isAlive("amara") ? `Amara has left it a plant cutting. ` : ``}${isAlive("elias") ? `Elias has left ${isAlive("amara") ? "a pair of pliers" : "a pair of pliers on top of the hatch"}.` : ``}`.trimEnd();
   return `${t}
 
-You've stayed for most of an hour, and it's nearly time for it to ask again. ${nearlyAlone() ? `Nobody else has come to hear what you'll say.` : `People have started to collect at the end of the corridor, to hear what you'll say to it.`}`;
+It's nearly time for it to ask again. ${nearlyAlone() ? `Nobody else has come to hear what you'll say.` : `People have collected at the end of the corridor, to hear what you'll say.`}`;
 }
 // The endings. The other telling cuts it off in the middle of a name.
 function voiceToldLine() { return `The vault is quiet. You told the voice that you had arrived. On the hour, people still stop talking for a moment.`; }

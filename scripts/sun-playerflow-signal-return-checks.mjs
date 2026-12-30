@@ -18,11 +18,9 @@
 //      picker): every run that visits `transmission` has flags.signal set when it first enters
 //      vault_voice, `transmission` is visited at most twice and the second visit follows prom_r_elias.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RETURN_LINE = "The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.";
 const DETOUR_LABEL = "Let the signal wait. Hear what else is in Elias's folder.";
 const BRIEFING = ["There's a signal. Faint. Repeating.", "There's a signal. It's faint, and it repeats.", "A repeating carrier wave surfaces on the passive array."];

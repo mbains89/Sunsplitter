@@ -9,11 +9,9 @@
 //       3. in seeded real play each line renders at most once per run, only on its own scene, and
 //          crisis and act3_lethal_tomas_cost render at most once per run (so no one-shot flag is needed);
 //       4. the lines write nothing: promise state and flags are unchanged by rendering.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LINES = {
   amara: { scene: "crisis", marker: "Both books are open at this page" },
   sela: { scene: "crisis", marker: "has found its nearest shape" },
