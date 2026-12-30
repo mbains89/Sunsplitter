@@ -69,8 +69,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "We're going to get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `"Good," says Mira. "I'd already started."` }] },
-      { text: "Answer him first. Blink the running lights: four, a pause, four more.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `"That isn't navigation," Mira says. She has her hand flat on the console. "That's hello."` }] }
+      { text: "Go and get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `"Good," says Mira. "I'd already started."` }] },
+      { text: "Answer him first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `"That isn't navigation," Mira says. She has her hand flat on the console. "That's hello."` }] }
     ]
   },
 
@@ -107,18 +107,18 @@ And you have to say so now, in front of everybody, before anyone has seen one of
     },
     get choices() {
       const opts = [
-        { text: "Burn now, on the blister's own telemetry.", next: "act3_reckoning_burn_stale", effects: { supplies: -2, integrity: -1 }, lean: { future: 1 } }
+        { text: "Go now, on the old numbers.", next: "act3_reckoning_burn_stale", effects: { supplies: -2, integrity: -1 }, lean: { future: 1 } }
       ];
       if (isAlive("mira")) {
-        opts.push({ text: "Forty minutes, Mira. Then we burn.", next: "act3_reckoning_burn_verified", effects: { supplies: -3, cohesion: 1 } });
+        opts.push({ text: "Give Mira her forty minutes. Then go.", next: "act3_reckoning_burn_verified", effects: { supplies: -3, cohesion: 1 } });
       }
       if (isAlive("tomas") && state.recovered.tomas) {
         opts.push({ text: "One full cycle. We argue it properly, then we go.", next: "act3_reckoning_delay", effects: { supplies: -4, cohesion: -1 } });
       }
       // SUN-REVIEW-STORY-01: it was free, and came to the same as the burn that wasn't. The wait costs something, and never the way out (L-021).
-      opts.push({ text: "Make the minimum burn. Accept the wider intercept.", next: "act3_reckoning_burn_stale", effects: spareable("cohesion", 2) });
+      opts.push({ text: "Go slowly, and save some fuel. It'll take a day longer.", next: "act3_reckoning_burn_stale", effects: spareable("cohesion", 2) });
       // SUN-LEFT-BEHIND-01 (L-066)
-      opts.push({ text: "Hold the margin. It can't be spent on one man.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
+      opts.push({ text: "Keep the fuel. Leave Jiro out there.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;
     }
   },

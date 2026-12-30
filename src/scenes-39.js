@@ -98,6 +98,10 @@ registerScenes({
   // SUN-SECOND-RUN-01: what you did for Rourke is the first thing Lena and Elias know about you, so each
   // meets you differently for it. Text only; the facts and the choices are the same on every route.
   intro_lena: {
+    asks: () => [
+      { who: "lena", say: "How long can you keep us going?", answer: "Lena: Until somebody gets ill. So nobody's to get ill." },
+      { who: "lena", say: "Did Rourke have a chance?", answer: "Lena: No. He was in the docking ring when it tore. I counted for him anyway. Somebody should." }
+    ],
     get text() {
       if (toldAgain()) return toldOtherwise("intro_lena"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-04
       if (opensOtherwise()) return cabinetText(); // SUN-OTHER-OPENING-01
@@ -123,12 +127,16 @@ There is a chart on the counter with everyone's name on it. She has you down as 
 "${word}I'll keep the rest alive as long as the ship lets me. I won't tell you it'll be fine."`;
     },
     get choices() { return cabinetChoices([
-      { text: "Medicine is hers. She doesn't have to ask you.", next: "intro_elias", effects: { cohesion: 4, supplies: -3 }, flag: { lena_authority: true }, affinity: { lena: 15 }, trust: { lena: 12 }, reply: [{ who: "lena", text: `"All right," says Lena. She looks as if she'd had an argument ready, and now she has got to put it somewhere. "Then I won't waste anything. I'll start with your time. Go on."` }] },
-      { text: "Anything major, she asks you first. There's too little left.", next: "intro_elias", effects: { cohesion: -3, supplies: 2 }, flag: { lena_authority: false }, affinity: { lena: -8 }, trust: { lena: -10 }, reply: [{ who: "lena", text: `Lena dries her hands before she answers, one and then the other. "Then I'll be waking you up a lot," she says. "And if somebody dies while I'm looking for you, that goes on the chart as well. I'll put the time you signed."` }] }
+      { text: "\"You decide. Don't wait for me.\"", next: "intro_elias", effects: { cohesion: 4, supplies: -3 }, flag: { lena_authority: true }, affinity: { lena: 15 }, trust: { lena: 12 }, reply: [{ who: "lena", text: `Lena: All right. Then I won't waste anything. I'll start with your time. Go on.` }, `She looks as if she'd had an argument ready, and now she has got to put it somewhere.`] },
+      { text: "\"Ask me first. Every time.\"", next: "intro_elias", effects: { cohesion: -3, supplies: 2 }, flag: { lena_authority: false }, affinity: { lena: -8 }, trust: { lena: -10 }, reply: [{ who: "lena", text: `Lena: Then I'll be waking you up a lot. If somebody dies while I'm looking for you, that goes on the chart as well.` }, `She locks the shelf, and puts the key where you can both see it.`] }
     ]); },
     onEnter: () => { if (!state.dead.includes("rourke")) kill("rourke", "died while command was taken"); }
   },
   intro_elias: {
+    asks: () => [
+      { who: "elias", say: "What would you do first?", answer: "Elias: Lock up the guns. Count the food. Then stand where people can see me." },
+      { who: "elias", say: "Do they trust you?", answer: "Elias: No. They trust that I'll be there. It's not the same." }
+    ],
     get text() {
       if (toldAgain()) return toldOtherwise("intro_elias"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (opensOtherwise()) return rosterText(); // SUN-OTHER-OPENING-01
@@ -146,8 +154,8 @@ There's blood on his cuff. He has tried to get it out with cold water.
 "So tell me how hard I'm allowed to lean. Tell me before I need to."`;
     },
     get choices() { return rosterChoices([
-      { text: "Give him the keys, and the right to make people work.", next: "vault_reveal", effects: { integrity: 3, cohesion: -6 }, flag: { elias_power: "high", leadership_style: "hard" }, affinity: { elias: 12 }, trust: { elias: 15, lena: -5, tomas: -5 }, reply: [{ who: "elias", text: `Elias doesn't thank you. He puts the keys to the gun locker on his belt. "It starts next shift," he says. "If anybody argues, you'll hear the name from me before you hear it from them."` }] },
-      { text: "You'll keep the keys yourself. He asks you first.", next: "vault_reveal", effects: { cohesion: 3 }, flag: { elias_power: "limited", leadership_style: "balanced" }, affinity: { elias: 4 }, trust: { elias: 0 }, reply: [{ who: "elias", text: `"Understood," says Elias. He tries the handle again, although he knows it's shut. "When one of your corridors goes wrong at three in the morning, I'll be standing in it, waiting for you to get your boots on."` }] }
+      { text: "\"You keep them. Make people work.\"", next: "vault_reveal", effects: { integrity: 3, cohesion: -6 }, flag: { elias_power: "high", leadership_style: "hard" }, affinity: { elias: 12 }, trust: { elias: 15, lena: -5, tomas: -5 }, reply: [{ who: "elias", text: `Elias: It starts next shift. If anybody argues, you'll hear the name from me first.` }, `He doesn't thank you. He puts the keys on his belt.`] },
+      { text: "\"I keep them. You ask me first.\"", next: "vault_reveal", effects: { cohesion: 3 }, flag: { elias_power: "limited", leadership_style: "balanced" }, affinity: { elias: 4 }, trust: { elias: 0 }, reply: [{ who: "elias", text: `Elias: Understood. When a corridor goes wrong at three in the morning, I'll be standing in it, waiting for you to get your boots on.` }, `He tries the handle again, although he knows it's shut.`] }
     ]); }
   },
 
@@ -170,9 +178,9 @@ There's blood on his cuff. He has tried to get it out with cold water.
     },
     get choices() {
       const mandates = [
-        { text: "Living priority: give the berths some of the vault's power. People will be warmer, and a few of the embryos won't last.", next: "status", effects: { cohesion: 4, embryos: -5 }, flag: { vault_priority: "living" }, lean: { living: 6 }, affinity: { lena: 8, tomas: 10, elias: -6 }, trust: { lena: 10, tomas: 12, elias: -8, jiro: -4 }, reply: [{ who: "mira", text: `Mira turns a dial, and something behind the wall drops by half a note. "Twelve percent off the vault," she says. "It'll cost some of them. I'll put the number up every day."` }, { who: "lena", text: `Behind you, Lena breathes out. She'd been holding that since the hatch opened.` }] },
-        { text: "Future priority: leave the vault every watt it has. Nothing in it is lost, and the berths stay cold, and everybody will know why.", next: "status", effects: { cohesion: -3 }, flag: { vault_priority: "future" }, lean: { future: 6 }, affinity: { elias: 10, jiro: 8, lena: -6, tomas: -8 }, trust: { elias: 12, jiro: 10, lena: -6, tomas: -10 }, reply: [{ who: "elias", text: `"That's right," says Elias. He goes off to tell people why their bunks are going to be cold. He'd sooner that they shouted at him.` }, { who: "lena", text: `Lena stays at the glass. "Write down that we chose," she says. "Not that it happened to us. That we chose."` }] },
-        { text: "Dual mandate: keep them both going for now, and pay for it out of the stores.", next: "status", effects: { cohesion: 1, supplies: -3 }, flag: { vault_priority: "both" }, lean: { future: 2, living: 2 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"Both," says Mira. She has the panel open already. "That holds until it doesn't. I'll tell you which week. I won't be early."` }] }
+        { text: "Warm the crew. The vault gives up some power, and a few embryos won't last.", next: "status", effects: { cohesion: 4, embryos: -5 }, flag: { vault_priority: "living" }, lean: { living: 6 }, affinity: { lena: 8, tomas: 10, elias: -6 }, trust: { lena: 10, tomas: 12, elias: -8, jiro: -4 }, reply: [{ who: "mira", text: `Mira turns a dial, and something behind the wall drops by half a note. "Twelve percent off the vault," she says. "It'll cost some of them. I'll put the number up every day."` }, { who: "lena", text: `Behind you, Lena breathes out. She'd been holding that since the hatch opened.` }] },
+        { text: "Protect the vault. No embryos are lost, and the crew stay cold.", next: "status", effects: { cohesion: -3 }, flag: { vault_priority: "future" }, lean: { future: 6 }, affinity: { elias: 10, jiro: 8, lena: -6, tomas: -8 }, trust: { elias: 12, jiro: 10, lena: -6, tomas: -10 }, reply: [{ who: "elias", text: `"That's right," says Elias. He goes off to tell people why their bunks are going to be cold. He'd sooner that they shouted at him.` }, { who: "lena", text: `Lena stays at the glass. "Write down that we chose," she says. "Not that it happened to us. That we chose."` }] },
+        { text: "Do both for now, and pay for it out of the stores.", next: "status", effects: { cohesion: 1, supplies: -3 }, flag: { vault_priority: "both" }, lean: { future: 2, living: 2 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"Both," says Mira. She has the panel open already. "That holds until it doesn't. I'll tell you which week. I won't be early."` }] }
       ];
       if (!mandates.some(choice => canAffordEffects(choice.effects))) {
         mandates.push({ text: "There's nothing to move. Say that it's both, and leave the power where it is.", next: "status", flag: { vault_priority: "both" }, lean: { future: 1, living: 1 }, reply: [{ who: "mira", text: `It goes up on the board, in your words. Nothing moves. Mira reads it twice. "That's nicely put," she says.` }] });
@@ -222,9 +230,9 @@ There's blood on his cuff. He has tried to get it out with cold water.
       return t;
     },
     choices: [
-      { text: "The air and the hull. Everything else can wait.", next: "priority_repairs", effects: { integrity: 12, supplies: -7 }, flag: { priority: "repairs" }, lean: { living: 3 }, affinity: { mira: 6, amara: 4 } },
-      { text: "Ration everything, from now. No exceptions.", next: "priority_ration", effects: { supplies: 10, cohesion: -8 }, flag: { priority: "ration" }, lean: { future: 2 }, affinity: { elias: 6, amara: -4 } },
-      { text: "We need a destination. Find anything that can still be a world.", next: "priority_planet", effects: { cohesion: 5, supplies: -3 }, flag: { priority: "planet" }, lean: { future: 3, living: 2 }, affinity: { jiro: 8, sela: 6 } }
+      { text: "Mend the ship first: air and hull.", next: "priority_repairs", effects: { integrity: 12, supplies: -7 }, flag: { priority: "repairs" }, lean: { living: 3 }, affinity: { mira: 6, amara: 4 } },
+      { text: "Ration the food first. Half portions, for everybody.", next: "priority_ration", effects: { supplies: 10, cohesion: -8 }, flag: { priority: "ration" }, lean: { future: 2 }, affinity: { elias: 6, amara: -4 } },
+      { text: "Find us somewhere to go first.", next: "priority_planet", effects: { cohesion: 5, supplies: -3 }, flag: { priority: "planet" }, lean: { future: 3, living: 2 }, affinity: { jiro: 8, sela: 6 } }
     ]
   },
 });

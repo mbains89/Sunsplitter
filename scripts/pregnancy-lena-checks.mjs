@@ -65,7 +65,7 @@ export function pregnancyLenaChecks(runtime) {
         expect(text.startsWith("There's nobody left in medical") && !text.includes(participant) &&
           !text.includes(generic), "unavailable Lena speaks");
         expect(JSON.stringify(scenes.pregnancy_check.choices) === JSON.stringify([
-          { text: "Move on. Medical is empty.", next: "tomas_break" }
+          { text: "Move on.", next: "tomas_break" }
         ]), "dead-Lena exit changed");
         expect(resolveSceneImage("pregnancy_check", scenes.pregnancy_check) === "images/corridor_pressure_3.jpg", "dead portrait returned");
       } else {
@@ -89,10 +89,10 @@ export function pregnancyLenaChecks(runtime) {
       mark("tomas", "warned"); display("pregnancy_check");
       const next = tomas === "alive" ? "tomas_break" : "act3_lethal_elias_order";
       const expectedChoices = [
-        { text: "There is a possibility. Prepare for both outcomes.", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
-        { text: "It will not become a problem. Handle prevention.", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
-        { text: "That is private. Do your job when asked.", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
-        { text: "End the discussion. There is nothing left to spend.", next, flag: { pregnancy_risk: "unknown" } }
+        { text: "\\"Yes, it's possible. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
+        { text: "\\"Make sure that it doesn't happen.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
+        { text: "\\"That's private.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
+        { text: "Refuse to talk about it.", next, flag: { pregnancy_risk: "unknown" } }
       ];
       expect(JSON.stringify(scenes.pregnancy_check.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(expectedChoices), "medical descriptor changed");
       const c = expectedChoices[pick], expected = JSON.parse(snapshot());
@@ -119,7 +119,7 @@ export function pregnancyLenaChecks(runtime) {
       const expected = JSON.parse(snapshot());
       expected.scene = tomas === "alive" ? "tomas_break" : "act3_lethal_elias_order";
       expect(gameplayChoiceButtons().length === 1, "dead Lena offers medical decisions");
-      click("Move on. Medical is empty.");
+      click("Move on.");
       expect(snapshot() === JSON.stringify(expected), "empty medical wrote a payment or outcome");
     }
   `);
@@ -137,7 +137,7 @@ export function pregnancyLenaChecks(runtime) {
       state.integrity = state.cohesion = state.supplies = state.embryos = 0;
       display("pregnancy_check");
       expect(gameplayChoiceButtons().filter(b => !b.disabled).length === 1, "zero-resource exit changed");
-      click("End the discussion.");
+      click("Refuse to talk about it.");
       expect(state.flags.pregnancy_risk === "unknown" && state.scene === "act3_lethal_elias_order", "floor did not advance unchanged");
     }
   `);

@@ -32,7 +32,7 @@ rt.evaluate(`(${() => {
       for (const who of o.romance || []) state.romance[who] = true;
       Object.assign(state.promises, o.promises);
     },
-    text: () => document.getElementById("story").innerHTML.replace(/<br>/g, "\n").replace(/<[^>]+>/g, "\n"),
+    text: () => document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\/div>/, "").replace(/<br>/g, "\n").replace(/<[^>]+>/g, "\n"),
     buttons: () => document.getElementById("choices").children.filter(b => !b.disabled).map(b => b.innerHTML.replace(/<[^>]+>/g, "")),
     choices() { const c = scenes[state.scene].choices; return (typeof c === "function" ? c() : c).filter(x => !x.alive || isAlive(x.alive)); },
     show(id) { document.getElementById("choices").children = []; showScene(id); },

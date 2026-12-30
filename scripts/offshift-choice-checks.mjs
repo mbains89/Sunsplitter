@@ -19,7 +19,7 @@ export function offshiftChoiceChecks(runtime) {
         if (state.scene === "offshift_tomas") {
           // 106 since SUN-ROMANCE-ARC-02: this walk romances Mira, so the root-cause pair adds two steps.
           // 115 since SUN-CREW-FRICTION-01: the walk takes the three hub pair scenes (seal, burn, fix),
-          // three steps each (pair, reply, hub). act2_spine_next keeps "Back to the work." on the tie.
+          // three steps each (pair, reply, hub). act2_spine_next keeps "Back to work." on the tie.
           // 112 since SUN-DIET-REPLY-FOLD-01: the same walk, minus the hold_bolts_again,
           // act3_lethal_tomas_stores and breath_word_given screens it used to tap through (now replies).
           // 111 since SUN-DIET-VESS-MERGE-01: the same walk, minus the vess_cost screen (merged into vess_signal).
