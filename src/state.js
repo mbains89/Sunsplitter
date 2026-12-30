@@ -1851,14 +1851,14 @@ function renderStatus() {
     if (!el) return;
     el.textContent = display;
     el.className = "stat-value" + (classify ? " " + (value < 30 ? "low" : value < 60 ? "mid" : "high") : "");
+    if (classify && el.style?.setProperty) el.style.setProperty("--level", display);
   };
   const livingCrew = visibleLivingCrewCount();
   set("stat-survivors", livingCrew, livingCrew, false);
   set("stat-integrity", state.integrity, state.integrity + "%", true);
   set("stat-cohesion", state.cohesion, state.cohesion + "%", true);
   set("stat-supplies", state.supplies, state.supplies + "%", true);
-  set("stat-embryos", state.embryos, state.embryos + "%", true);
-  const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%, embryos ${state.embryos}%.`;
+  const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%.`;
   const announcer = document.getElementById("stat-announcer");
   if (announcer && announcer.textContent !== announcement) announcer.textContent = announcement;
   renderCrewPanel();

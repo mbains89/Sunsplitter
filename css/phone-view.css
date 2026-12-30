@@ -126,8 +126,6 @@
 
 /* ---- The bars at the top and bottom of a scene: small print a little larger. ---- */
 @media (max-width: 480px) {
-  .stat-label { font-size: 0.78rem; }
-  .stat-value { font-size: 1rem; }
   #meta button { font-size: 0.8rem; padding-inline: 6px; color: var(--text); }
   #meta .save-hint { font-size: 0.7rem; }
 }

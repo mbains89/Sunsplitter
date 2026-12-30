@@ -92,17 +92,14 @@
       <div class="stat-value" id="stat-integrity">—</div>
     </div>
     <div class="stat" role="group" aria-label="Cohesion">
-      <div class="stat-label" aria-hidden="true">Coh</div>
+      <div class="stat-label" aria-hidden="true">Cohesion</div>
       <div class="stat-value" id="stat-cohesion">—</div>
     </div>
     <div class="stat" role="group" aria-label="Supplies">
-      <div class="stat-label" aria-hidden="true">Sup</div>
+      <div class="stat-label" aria-hidden="true">Supplies</div>
       <div class="stat-value" id="stat-supplies">—</div>
     </div>
-    <div class="stat" role="group" aria-label="Embryos">
-      <div class="stat-label" aria-hidden="true">Emb</div>
-      <div class="stat-value" id="stat-embryos">—</div>
-    </div>
+    <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" aria-label="Menu" title="Save, load, reader settings, return to title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
     <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </section>
@@ -662,6 +659,13 @@
 
   </main>
 
+  <!-- SUN-THE-TURN-01: on a phone, under the picture. src/turn.js puts "Read on" and "Show all" at its right end while there is more to read. -->
+  <div id="turn-bar" class="hidden" role="group" aria-label="Reading">
+    <button id="turn-picture" type="button" onclick="openPlateViewer(event)">Picture only</button>
+    <button id="turn-read-back" type="button" class="hidden" onclick="turnReadBack()">Read back</button>
+    <button id="turn-ask" type="button" class="hidden" onclick="turnAskPressed()"></button>
+  </div>
+
   <div id="meta" class="hidden">
     <span id="scene-id" aria-hidden="true"></span>
     <span id="save-hint" class="save-hint" aria-live="polite"></span>
@@ -670,7 +674,6 @@
       <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a new paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
       <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="true" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
       <button id="meta-cover-nudity" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-label="Cover nudity in pictures" title="Cover nudity in pictures">Cover nudity</button>
-      <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" title="Save, load, reader settings, return to title">Menu</button>
     </div>
   </div>
 

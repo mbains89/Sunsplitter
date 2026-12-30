@@ -2,7 +2,8 @@
 // A, headless: who says a line is named only where it's certain. Free time: every way on has a short name, everybody who has something
 //    for you is there, and a hang-out comes once, takes an hour and brings you back.
 // B, in a real browser at phone size, whole runs by taps: every word of a screen comes up on one of its pages, nothing on a page is out of
-//    sight, the picture is never small, and the buttons don't show before the last page.
+//    sight, the words leave the upper part of the picture clear, two pieces stand on it at most, and the buttons don't show before the last page.
+//    Then what you can ask, reading back, the picture on its own, and the picture that stays for the answer.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -48,6 +49,50 @@ assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(s
 
 assert.ok(Object.keys(out.own).length >= 12, `people's own stories, begun from their page: ${Object.keys(out.own).join(" ")}`);
 
+// One conversation, by hand: everything that a thumb can do on it.
+async function oneConversation(browser, home) {
+  const page = await (await browser.newContext({ viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+  await page.goto(home, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { acknowledgeTone(); showTutorialAfterOrder = () => {}; setTextPace("paced"); beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); makeChoice({ text: "Go on.", next: "intro_lena" }); });
+  const bar = () => page.evaluate(() => [...document.querySelectorAll("#turn-bar button")].filter(b => b.offsetWidth && getComputedStyle(b).visibility === "visible").sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.textContent.replace("▾", "").trim()));
+  assert.deepEqual(await bar(), ["Picture only", "Show all", "Read on"], "while there is more to read");
+  assert.equal(await page.locator("#story p.spoken > img").count(), 0, "no second face for somebody who is in the picture");
+  while (await page.evaluate(() => !!sceneReveal)) await page.locator("#main").tap({ position: { x: 190, y: 120 } });
+  assert.deepEqual(await bar(), ["Picture only", "Read back", "Ask Lena"], "at the choice");
+  const asked = await page.evaluate(() => state.scene);
+  await page.locator("#turn-ask").tap();
+  assert.equal(await page.locator("#choices > button:visible").count(), 0, "the orders wait while you ask");
+  await page.locator("#asks button").first().tap();
+  assert.equal(await page.locator("#asks button.asked").count(), 1, "what has been asked is gray");
+  assert.equal(await page.locator("#story p.spoken:not(.turn-past):visible").count(), 2, "the question and the answer");
+  await page.locator("#turn-ask").tap();
+  assert.equal(await page.locator("#choices > button:visible").count(), 2, "back to the choices");
+  assert.equal(await page.evaluate(() => state.scene), asked, "asking decides nothing");
+  await page.locator("#turn-read-back").tap(); await page.waitForTimeout(60);
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll("#story .turn-past")].every(el => getComputedStyle(el).opacity === "1") && document.getElementById("main").scrollTop < 5), "read back from the first line");
+  await page.locator("#turn-read-back").tap(); await page.waitForTimeout(60);
+  await page.locator("#turn-picture").tap();
+  assert.ok(await page.locator("#plate-viewer-image").isVisible(), "the picture on its own");
+  await page.locator("#plate-viewer-frame").tap();
+  await page.waitForTimeout(400);
+  const picture = await page.evaluate(() => document.getElementById("scene-image").src);
+  await page.locator("#choices > button").first().tap();
+  assert.equal(await page.evaluate(() => (document.getElementById("turn-still") || document.getElementById("scene-image")).src), picture, "the picture stays for the answer");
+  assert.match(await page.locator("#choice-made").innerText(), /You\s+You decide/);
+  // Somebody dies of it: no gain stands beside the order, and the number goes down once the answer has been read.
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
+  const died = await page.evaluate(() => {
+    const before = document.getElementById("stat-survivors").textContent;
+    scenes.turn_check = { text: () => { kill("elias", "for the check"); return "Elias is dead."; }, onEnter() { kill("elias", "for the check"); }, choices: [{ text: "Go on.", next: "intro_lena" }] };
+    makeChoice({ text: "Shut the door.", next: "turn_check", effects: { integrity: 5 }, reply: "The door goes shut." });
+    const held = document.getElementById("stat-survivors").textContent, made = document.getElementById("choice-made").textContent;
+    turnNext("pointer");
+    return { before, held, made, after: document.getElementById("stat-survivors").textContent };
+  });
+  assert.equal(died.held, died.before); assert.equal(Number(died.after), Number(died.before) - 1); assert.doesNotMatch(died.made, /Hull/);
+  await page.close();
+}
+
 const playwright = await loadPlaywright();
 let browser = null;
 try { browser = playwright && await playwright.chromium.launch(); } catch { /* not installed */ }
@@ -68,12 +113,17 @@ if (browser) {
           await new Promise(done => requestAnimationFrame(done));
           const id = state.scene, blocks = sceneRevealBlocks(), up = new Set(); let taps = 0;
           const look = () => {
-            const last = !sceneReveal, wrap = document.getElementById("scene-image-wrap"), over = main.scrollHeight - main.clientHeight, map = turnMaps().some(el => el.getBoundingClientRect().height);
-            blocks.forEach(p => { if (p.getBoundingClientRect().height) up.add(p); });
+            const last = !sceneReveal, app = document.getElementById("app"), over = app.classList.contains("turn-over"), stage = main.getBoundingClientRect(), wrap = document.getElementById("scene-image-wrap").getBoundingClientRect(), map = turnMaps().some(el => el.getBoundingClientRect().height);
+            const shown = [...turnText().children].filter(el => el.getBoundingClientRect().height && !el.matches(".turn-past")), top = Math.min(...shown.map(el => el.getBoundingClientRect().top)), low = Math.max(...shown.map(el => el.getBoundingClientRect().bottom));
+            blocks.forEach(p => { if (shown.includes(p)) up.add(p); });
             if (gameplayChoiceButtons().some(b => b.getBoundingClientRect().height) !== last && !freeTimeOn()) out.bad.push(`${id}: buttons on page ${taps + 1}`);
-            if (!freeTimeOn() && wrap.classList.contains("visible") && wrap.offsetHeight < 126) out.bad.push(`${id}: the picture is ${wrap.offsetHeight}px`);
-            if (!last && !map && over > 60) out.bad.push(`${id}: page ${taps + 1} runs ${over}px past the screen`);
-            if (over > 60 && last && !freeTimeOn()) out.long = (out.long || 0) + 1;
+            if (over && (wrap.height < stage.height - 2 || Math.abs(wrap.top - stage.top) > 1)) out.bad.push(`${id}: the picture is ${wrap.height}px of ${stage.height}`);
+            if (!over && !freeTimeOn() && turnPicture() && wrap.height < 126) out.bad.push(`${id}: the picture is ${wrap.height}px`);
+            if (!map && shown.length && (top < stage.top - 2 || !last && low > stage.bottom + (over ? 2 : 60))) out.bad.push(`${id}: page ${taps + 1} stands from ${Math.round(top - stage.top)} to ${Math.round(low - stage.top)} of ${stage.height}`);
+            if (over && !last && shown.filter(el => el.tagName === "P").length > 2) out.bad.push(`${id}: ${shown.length} on page ${taps + 1}`);
+            if (over && !last && top < stage.top + stage.height * 0.22) out.bad.push(`${id}: page ${taps + 1} covers the picture from ${Math.round(top - stage.top)}`);
+            if (over && [...document.querySelectorAll("#story .turn-past")].some(el => Number(getComputedStyle(el).opacity) > 0.01 && revealPrefersReducedMotion())) out.bad.push(`${id}: what has been read still shows`);
+            if (last && !freeTimeOn() && main.scrollHeight - main.clientHeight - main.scrollTop > 30) out.long = (out.long || 0) + 1;
             out.pages++;
           };
           look(); while (sceneReveal && taps++ < 40) { advanceSceneReveal("pointer"); look(); }
@@ -96,6 +146,7 @@ if (browser) {
       return { ...row, bad: [...row.bad, ...errors] };
     }));
     assert.deepEqual(rows.flatMap(row => row.bad), []);
+    await oneConversation(browser, home);
     pages = rows.reduce((sum, row) => sum + row.pages, 0); screens = rows.reduce((sum, row) => sum + row.screens, 0);
     const long = rows.reduce((sum, row) => sum + (row.long || 0), 0);
     assert.ok(screens > 200, `only ${screens} screens`);
