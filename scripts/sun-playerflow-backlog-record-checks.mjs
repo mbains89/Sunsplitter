@@ -33,16 +33,6 @@ const KEYS = { 1: "sunsplitter_backlog_v1", 2: "sunsplitter_backlog_v1_slot2", 3
 
 // Shared helpers, installed once per runtime as globalThis.__bl.
 function vmSetup(keys) {
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", {
-      configurable: true,
-      get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; }
-    });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   window.confirm = () => true;
   const unescape = s => s.replace(/&quot;/g, "\"").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
   globalThis.__bl = {
@@ -50,7 +40,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, ""), // SUN-SELA-CARD-01: a drawing, and Sela's card, aren't in the backlog
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.

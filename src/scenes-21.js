@@ -144,7 +144,7 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
       {
-        text: "Keep the green and the hull. Let Tomas go in. It's twelve minutes' work, on nine minutes of air.",
+        text: "Let Tomas go in. Twelve minutes' work, on nine minutes of air.",
         next: "act3_lethal_tomas_end",
         alive: "tomas"
       }

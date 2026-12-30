@@ -336,11 +336,11 @@ function headlessChecks(errors, summary) {
       o.reopened = document.getElementById("menu-text-pace").textContent;
       return o;
     })()`));
-    if (JSON.stringify(r.values) !== JSON.stringify(["large", "relaxed", "opendyslexic", "paced", true])) errors.push(`A7: the sheet's settings did not apply (${JSON.stringify(r.values)})`);
+    if (JSON.stringify(r.values) !== JSON.stringify(["large", "relaxed", "opendyslexic", "paced", false])) errors.push(`A7: the sheet's settings did not apply (${JSON.stringify(r.values)})`);
     if (JSON.stringify(r.html) !== JSON.stringify(["large", "relaxed", "opendyslexic"])) errors.push("A7: Size, Spacing and Font from the sheet did not reach the page");
     if (JSON.stringify(r.sheet) !== JSON.stringify(["Size: large", "Spacing: relaxed", "Font: OpenDyslexic", "Text: paced"])) errors.push(`A7: the sheet's buttons read ${JSON.stringify(r.sheet)}`);
     if (JSON.stringify(r.chips) !== JSON.stringify(r.titleChips)) errors.push("A7: the sheet's chips do not match the title's");
-    if (JSON.stringify(r.pressed) !== JSON.stringify(["true", "true"])) errors.push("A7: the sheet's Costs toggle and the bar's disagree");
+    if (JSON.stringify(r.pressed) !== JSON.stringify(["false", "false"])) errors.push("A7: the sheet's Costs toggle and the bar's disagree");
     if (r.bar !== "Text: paced" || !r.stillOpen) errors.push("A7: a setting closed the sheet or left the bar behind");
     if (!r.keysSame || !r.exportSame) errors.push("A7: a reader setting reached run state or the save export");
     if (r.reopened !== "Text: instant") errors.push("A7: a change from the bar did not show in the sheet on reopen");

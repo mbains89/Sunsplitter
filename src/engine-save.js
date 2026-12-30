@@ -388,6 +388,7 @@ function safeImportTree(value, depth, budget) {
   return true;
 }
 
+let saveFlagDomains = null; // which words each flag may hold: made at the first save that is read, and kept (SUN-SCENE-COVERAGE-02)
 function validImportedSnapshot(data) {
   if (!safeImportTree(data, 0, { count: 0 }) || !validSnapshotShape(data)) return false;
   const schema = data.v == null ? MIN_IMPORT_SCHEMA_VERSION : data.v;
@@ -418,7 +419,7 @@ function validImportedSnapshot(data) {
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
-  const flagDomains = {
+  const flagDomains = saveFlagDomains = saveFlagDomains || {
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
@@ -430,6 +431,9 @@ function validImportedSnapshot(data) {
     ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
     habits: habitValues(), // SUN-TWO-HABITS-01
+    ...Object.fromEntries(POST_KEYS.map(post => ["post_" + post, LIVING_CREW_KEYS])), posts_end: ["well", "held", "hurt"], // SUN-POSTS-01
+    posts_to: `breath_racks breath_trunks breath_garden breath_blacksleep breath_alone breath_oneroom breath_bled breath_bath before_breath
+      custody_possession custody_thaw custody_severed custody_shared custody_alone custody_steam custody_shares custody_bath before_custody`.split(/\s+/),
     before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
     before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
     // SUN-COURSE-MAP-01 (L-068)
@@ -464,7 +468,7 @@ function validImportedSnapshot(data) {
     rooms_draw: roomLists(ROOMS_DRAWN), rooms_was: roomLists(ROOMS_DRAWN), rooms_frail: ROOM_KEYS, rooms_stop: ["1", "2", "3"], rooms_fixed: [1, 2, 3].flatMap(roomLists),
     rooms_last: ["none", "closet", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
     room_kitchen: ["table", "stores"], room_cinema: ["fridays", "seats"], room_lathe: ["hers", "mending"], room_suits: ["names", "ours"],
-    baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
+    baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], bath_with: Object.keys(BATHS_NIGHTS), ...Object.fromEntries(CLOSE_PARTNERS.map(who => [`bath_${who}`, ["showers", "slow", "talk"]])), cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
     // SUN-CREW-SECRET-01 (L-067)
     secret: SECRET_HOLDERS, secret_was: SECRET_HOLDERS, secret_asked: SECRET_HOLDERS,
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
@@ -545,6 +549,13 @@ function validImportedSnapshot(data) {
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
+    want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
+    want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
+    wire: ["shut", "space", "woke"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm"], good_night_end: ["you", "all", "log"],
+    want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
+    want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
+    sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01
     tap: ["wrench", "manual", "door", "bed"], tap_by: ["elias-tomas", "elias-jiro", "tomas-jiro", "elias-tomas-jiro"], tap_over: ["pocket", "told", "game"], tap_end: ["mira", "graph", "on", "kept", "elias", "tomas", "jiro"], // SUN-IN-ON-IT-01
     rob: ["glue", "feet", "laces"], rob_say: ["won", "slow", "sit"], rob_end: ["guard", "bed", "boot", "pair", "stolen"], // SUN-IN-ON-IT-01
     lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
@@ -589,8 +600,10 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
+    if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
+    if (key === "own_was") return isOwnList(value);
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);
@@ -1606,6 +1619,7 @@ function clearSaveWriteFailure() {
   });
 }
 
+const SAVE_CLOCK = new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }); // once: a new one for every save is slow
 function updateMetaSaveHint() {
   const el = document.getElementById("save-hint");
   if (!el) return;
@@ -1616,8 +1630,7 @@ function updateMetaSaveHint() {
     el.removeAttribute("data-paint");
     return;
   }
-  const d = new Date(meta.savedAt);
-  const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const at = new Date(meta.savedAt), clock = isNaN(at) ? "" : SAVE_CLOCK.format(at); // a changed file can hold a time that is none
   const paint = String(VERSION);
   el.textContent = (paint ? "v" + paint + " · " : "") + "Slot " + meta.slot + " · " + clock;
   if (paint) el.setAttribute("data-paint", paint);

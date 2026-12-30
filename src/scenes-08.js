@@ -23,8 +23,8 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Give Amara the margin. Keep something green alive.", next: "arc_living_2", effects: { supplies: -6, cohesion: 6, integrity: -2 }, lean: { living: 3 }, affinity: { amara: 10, lena: 3 }, trust: { amara: 8 }, flag: { hydro: "full" }, requires: { supplies: { min: 8 } }, alive: "amara", reply: [{ who: "amara", text: `Amara takes the margin without ceremony and has the wash cycle running by next shift. "That was a policy, then," she says. "Good. I'll hold you to it, and so will the tomatoes."` }] },
-        { text: "Shut the green down. Recyclers and paste first.", next: "arc_living_2", effects: { supplies: 4, cohesion: -5, integrity: 3 }, lean: { future: 2 }, affinity: { amara: -6, elias: 4 }, trust: { amara: -6 }, reply: [`The trays go dark, one after another.`, { who: "amara", text: `Amara shuts them down herself and asks no one to help. She leaves a little lit at the back, and she does not mention it. When she is done she touches the key at her throat, once. "Paste it is," she says. "I'll remember who ordered the paste."` }] }
+        { text: "Give Amara some of the stores. Keep the plants alive.", next: "arc_living_2", effects: { supplies: -6, cohesion: 6, integrity: -2 }, lean: { living: 3 }, affinity: { amara: 10, lena: 3 }, trust: { amara: 8 }, flag: { hydro: "full" }, requires: { supplies: { min: 8 } }, alive: "amara", reply: [{ who: "amara", text: `Amara takes the margin without ceremony and has the wash cycle running by next shift. "That was a policy, then," she says. "Good. I'll hold you to it, and so will the tomatoes."` }] },
+        { text: "Shut the plants down. Everybody eats paste.", next: "arc_living_2", effects: { supplies: 4, cohesion: -5, integrity: 3 }, lean: { future: 2 }, affinity: { amara: -6, elias: 4 }, trust: { amara: -6 }, reply: [`The trays go dark, one after another.`, { who: "amara", text: `Amara shuts them down herself and asks no one to help. She leaves a little lit at the back, and she does not mention it. When she is done she touches the key at her throat, once. "Paste it is," she says. "I'll remember who ordered the paste."` }] }
       ];
       if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Leave the ring as it is.", next: "arc_living_2", reply: [`The ring stays as it is: warm, failing, and patient.`] });
@@ -61,7 +61,7 @@ ${state.flags.power === "cut" ? `She looks up at the panels, which are dark. "Th
         // SUN-DIET-REPLY-FOLD-01 (L-057): her answer is the reply above the conflict; arc_living_sela_answer retired.
         { text: "Ask what she'd like, if nobody was ever going to tell her.", next: "arc_living_3", effects: { cohesion: 2 }, lean: { living: 2 }, affinity: { sela: 8 }, trust: { sela: 8 }, mark: { sela: "spoken" }, alive: "sela",
           reply: [{ who: "sela", text: `Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."` }] },
-        { text: "Tell her the ship runs on numbers, not pigment.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela",
+        { text: "Tell her that the ship has no use for it.", next: "arc_living_3", effects: { cohesion: -3, integrity: 1 }, lean: { future: 2 }, affinity: { sela: -4, jiro: -2 }, flag: { sela_attention: "ignored" }, alive: "sela",
           reply: [{ who: "sela", text: `"It does," says Sela. "This one is twenty-two centimeters across." She goes back to work.` }] }
       ];
       if (!isAlive("sela")) {

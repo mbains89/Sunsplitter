@@ -194,7 +194,7 @@ function lenaSaysNoChoices() {
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "lena", trust: { lena: -5 } },
     ...(pupil ? [{ text: `"Then teach ${crewFirstName(pupil)} to do a thumb. Tonight. After that you can say no."`, flag: { alarm_lena: "taught" }, next: "act3_lethal_lena_sterile",
       effects: { supplies: -5, cohesion: -3 }, requires: { supplies: { min: 5 }, cohesion: { min: 3 } }, aliveAll: ["lena", pupil], trust: { lena: 5, [pupil]: 3 } }] : []),
-    { text: "Say all right. Then run it off the vault, and tell her when it's done.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
+    { text: "Say all right. Run it off the vault, and tell her afterward.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
       effects: { embryos: -10 }, requires: { embryos: { min: 10 } }, alive: "lena", trust: { lena: -5 } },
     { text: "\"All right. It's your no.\" Stay with her until the end of the watch.", flag: { alarm_lena: "hers" }, next: "act3_lethal_lena_end", alive: "lena" }
   ];
@@ -284,7 +284,7 @@ function tomasSaysNoChoices() {
         { who: "tomas", text: `Tomas is at the far end. He has to say what goes into the next pair of hands, and he hasn't got time to think, and you can see his face while he does it.` },
         { who: "tomas", text: `At five minutes you shut the hatch and let it go. He counts what's on the floor. "Fourteen kinds," he says. There were more than that. "Fourteen's a garden," says Tomas.` }] }] : []),
     { text: "\"It's an order, Tomas. The ship has to eat.\"", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", alive: "tomas" },
-    { text: "Roll the whole ship until the collar drops back on. The hull can pay.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
+    { text: "Roll the ship until the collar drops back. The hull pays.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "tomas", reply: [
         `Every cup in the galley comes off its hook. The collar drops home with a thump. Something has cracked, in the spine, and from now on you'll hear it whenever she turns.`,
         { who: "tomas", text: `"There," says Tomas. He unlocks the rack, and hangs the key back up on its nail. It takes him two tries to find the nail.` }] }

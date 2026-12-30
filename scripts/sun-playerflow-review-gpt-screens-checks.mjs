@@ -22,7 +22,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (const [id, flags] of [["locker_try", { locker_holds: "pin", locker_code: "4226" }], ["chess_table", { chess_who: "mira" }], ["lost_crate", { lost_bag: "stars-list-laces" }]]) {
     const said = at(id, flags); say(said.length > 1 && !said.join().includes("choice-effects"), "A: " + id + " " + said.join());
   }
-  say(at("dying", {}).join().includes("choice-effects"), "A: no prices anywhere"); setShowCostsOnChoices(false);
+  say(at("dying", {}).join().includes("choice-effects"), "A: no prices anywhere");
   resetRunState(); openCrewSheet("rourke"); const bio = () => document.getElementById("crew-sheet-bio").textContent;
   say(!/first hour/.test(bio()), "B: alive, " + bio()); kill("rourke", "test"); openCrewSheet("rourke"); say(/first hour/.test(bio()), "B: dead, " + bio()); closeCrewSheet();
   resetRunState(); const offers = (state.flags.course_marks = COURSE_MARKS.slice(0, 4).join("-"), state.flags.course = "annex", state.flags.course_leg = "first", courseOffers("first"));

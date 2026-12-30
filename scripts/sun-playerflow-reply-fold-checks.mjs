@@ -60,10 +60,10 @@ const FOLDS = [
     [`The rack goes white, and then it's empty.`, `It holds for as long as it takes Jiro to crawl back through. The number over the vault goes down by eight. It doesn't make any noise about it.`, `"Eight from the vault," says Tomas, when the door is shut. He has got hold of Jiro's suit tag, and he doesn't seem to want to give it back.`], {}],
   ["Elias brace", ABOARD + "state.integrity = 60;", "act3_lethal_elias_order", "Blow the brace off", "act3_lethal_mira_board",
     [`The charges go off in order. The brace turns away into the dark, with a good deal of the frame still on it, and the hull drops by seven.`, `The leak goes out after it. B-four bangs shut by itself, and nobody has had to go near it.`, `Elias gets out his map of the ship, and rubs out a corner of it. "We don't go down that side anymore," he says.`], {}],
-  ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Cut the collar loose", "mira_root_cause",
+  ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Throw part of the drive away", "mira_root_cause",
     [`It takes three charges. A long piece of the drive goes past the window, turning over, with the cut end still red.`, `The two pumps have stopped fighting, because there's only one of them now. When the drive comes back it's quieter, and it isn't as strong.`, `Mira reads the new limit, and then she reads it again. "That's the most she'll do, from now on," she says. "I'll put it on the board. I'd sooner put that than the other thing."`], {}],
   // Not a partner: faction_split's entry routes on (here to the open crisis); the reply rides the redirect.
-  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Cut the collar loose", "act3_crisis_declare",
+  ["Mira collar, crisis next", ABOARD + "state.integrity = 60; state.ideology.living = 10;", "act3_lethal_mira_board", "Throw part of the drive away", "act3_crisis_declare",
     [`It takes three charges. A long piece of the drive goes past the window, turning over, with the cut end still red.`, `The two pumps have stopped fighting, because there's only one of them now. When the drive comes back it's quieter, and it isn't as strong.`, `Mira reads the new limit, and then she reads it again. "That's the most she'll do, from now on," she says. "I'll put it on the board. I'd sooner put that than the other thing."`], {}]
 ];
 
@@ -97,7 +97,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // Alive gates: a dead or unrecovered Tomas/Sela/Elias/Mira hides the folded choice (no reply to read).
   const gates = [["hold_bolts", "tomas", "You'd sign it again?"], ["filters_stencil", "sela", "Luck, then."],
     ["arc_living_2", "sela", "Ask what she'd like"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
-    ["act3_lethal_mira_board", "mira", "Cut the collar loose"]].map(([from, who, prefix]) => {
+    ["act3_lethal_mira_board", "mira", "Throw part of the drive away"]].map(([from, who, prefix]) => {
     resetRunState(); ${ABOARD} state.integrity = 60; kill(who, "fold gate fixture");
     const offered = listOf(from).some(c => c.text.startsWith(prefix) && (!c.alive || isAlive(c.alive)));
     return { from, who, offered };

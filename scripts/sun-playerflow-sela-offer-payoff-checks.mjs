@@ -43,12 +43,6 @@ assert.deepEqual(writers.computed, [], `static: a computed key writes promises o
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const story = () => document.getElementById("story").innerHTML;
   const choicesOf = id => { const s = scenes[id]; return (typeof s.choices === "function" ? s.choices() : s.choices) || []; };
   const enabled = c => c && choiceIsOpen(c);

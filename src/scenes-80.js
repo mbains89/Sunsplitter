@@ -57,7 +57,7 @@ function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
   const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
   // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
-  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : Object.keys(LIVES_BEATS).find(isDue);
+  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : (!again && ownTurn(id)) || Object.keys(LIVES_BEATS).find(isDue); // ownTurn: scenes-145.js
   if (owed.includes(beat)) beat = livesTurn(owed);
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
@@ -68,7 +68,9 @@ function livesHandoff(id) {
 // SUN-LAST-STRETCH-01: after the late crisis, the second halves of the crew's own stories come a place apart, and all of them are told before
 // the supper. From there on nobody has a story: you tell them, the ship asks, Sela asks, and you give the last order. When more are owed than
 // there are places left, two share a place. Only the last place takes whatever is left.
-const LIVES_SECOND = { tap_part: "all", rob_back: "elias", rob_left: "elias", lander_down: "jiro", blue_log: "vess", coat_done: "elias", coat_left: "elias", pot_up: "tomas", pot_left: "tomas", star: "jiro",
+const LIVES_SECOND = { tap_part: "all", sofa_out: "all", rob_back: "elias", rob_left: "elias", lander_down: "jiro", blue_log: "vess", coat_done: "elias", coat_left: "elias", pot_up: "tomas", pot_left: "tomas", star: "jiro",
+  unfit_hers: "lena", off_duty: "elias", six_percent: "mira", her_voice: "amara", ladle_hers: "sela", penance: "tomas", full_house: "jiro", six_mugs: "vess", want_left: "all", // SUN-OWN-STORY-01
+  wire_after: "amara", rounded_after: "jiro", red_light_after: "sela", good_night_after: "vess", // SUN-WHOSE-ALARM-01
   frame_twice: "sela", words_right: "vess", hair: "mira", tune_left: "mira", jar_open: "amara" };
 function livesOwed(id) { return Object.keys(LIVES_SECOND).filter(key => livesCast(key) && LIVES_BEATS[key].due(id)); }
 // Never the same person twice running, while there's anybody else.
@@ -331,7 +333,7 @@ It occurs to you that for the last four hours nobody on this ship has been count
     },
     get choices() {
       if (livesTaken()) return [
-        { text: "\"Give it to her yourself. And say the sentence. She can decide what to do with it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
+        { text: "\"Give it to her yourself. And say the sentence.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
           reply: [`He is in there for about a minute. He comes out without the coat.`, { who: "elias", text: `"She said thank you," says Elias. "She said she's known about the pocket since the second week. She said no." He thinks about it. "She was very decent. I'd sooner have been shot." He is on the doors at ten, the same as always.` }] },
         { text: "Take the coat. \"I'll see that she gets it.\"", next: "lives_back", flag: { lamp: "carried" }, affinity: { lena: 4 }, trust: { elias: -4 },
           reply: [{ who: "lena", text: `Lena puts it on. Her hand goes into the pocket and stops. "You didn't do this," she says. You tell her who did. She stands there for a while with her hand in the pocket. "Somebody ought to have told me," she says.` }] },

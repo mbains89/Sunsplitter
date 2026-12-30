@@ -51,12 +51,6 @@ const CREW_NAMES = ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela", "
 const PRELUDE = `
   persistSave = () => true;
   const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const story = () => document.getElementById("story").innerHTML;
   const hub = scenes.act3_spine_next;
 `;

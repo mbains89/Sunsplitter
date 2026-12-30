@@ -156,8 +156,8 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Choices remain stacked, legible, and touch/keyboard safe. There is no platform-specific story branch.
 - Primary interface is scene text, context, choices, and minimal utilities—not a conventional HUD, dashboard, notification layer, or quest surface.
 - Disabled choices disclose an honest reason. They do not disappear in ways that falsify cost or causality.
-- **L-058 (2026-11-06), costs after the order (D14):** enabled choices carry no cost tags by default; the cost shows after the order on the existing status bar.
-  - A reader setting on the title and in the meta bar restores the tags.
+- **L-106 (2026-12-30), costs on the button (replaces the default of L-058, 2026-11-06):** every open choice says what it costs and what it gives the ship. Whose trust it moves is told only after the order.
+  - A reader setting on the title and in the meta bar takes the tags off.
   - Disabled choices keep their honest reason, and a trust lock names a living, recovered person or no one.
   - Nothing is clamped or hidden after the fact (L-021).
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
@@ -889,6 +889,7 @@ Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes t
 - **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
 - They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
 - To take a story out: take its lines out of `LIVES_BEATS` in that file.
+- **Earlier** (SUN-MEN-EARLY-01, 2026-12-30). Manraj, from a run past halfway on the live version: "very limited guy bonding time". The second story waits on the way into the corridor, before any door, and three one-screen scenes about a stuck sofa (`src/scenes-147.js`) start in the first days with Elias, go on with Tomas's or Jiro's first night aboard, and end with all of them. They take no corridor hour, because counting one made the rarest private hours rarer. To take them out: take their lines out of `LIVES_BEATS` in `src/scenes-144.js`.
 
 ### Tenser numbers, 2026-12-26 (L-082)
 
@@ -943,12 +944,22 @@ Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tes
 - **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
 - **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
 
-### Ideas from other games, 2026-12-30 (L-103, L-104)
+### Ideas from other games, 2026-12-30 (L-103 to L-105)
 
 Manraj asked what makes similar games fun, and picked eight of nine ideas, 2026-12-30 09:55 UTC: "Build it: Everyone to their posts, What they hold against you, A note while you were away, Let them talk, Hold it shut, Two habits, Who leads tonight, Show me what's new. No: You remember this". Each is its own ticket, and each can come out without the others.
 
 - **Hold it shut** (SUN-HOLD-IT-01, `src/hold-it.js`). Three moments can be held: the winch while somebody rides the line to the annex (`act2_tether_hand_<name>`, every run), Amara's joint (`water_joint`), and the flap or the wheel when the Commander takes the hour themselves (`press_in`, new). The thumb stays on a pad while four or five short lines go by. Letting go gives a moment to take hold again, and then it's an answer: the rider brings it in alone, the trays go under the leak, or she does the last twenty minutes. Always the scene's own buttons as well. A call or another app doesn't count as letting go. To take one out: take its line out of `HOLDS`.
 - **Two habits** (SUN-TWO-HABITS-01, `src/habits.js`, L-104). Six to choose from on the Commander form, two at most: light sleeper, good with your hands, never forgets a name, terrible liar, has to know, jokes at the wrong moment. Thirty buttons in all, each in a scene that was there already, with the habit's name in front. What a button does is copied from the scene's own order (`as`), so nothing about balance or the branches changes. What Remains says which two. To take one out: take its line out of `HABITS`, and its row out of the form.
+- **Everyone to their posts** (SUN-POSTS-01, `src/scenes-144.js`, L-105). One scene, `posts`, between the answer to the late crisis and the work itself, in a run with four people or more. A slate with four places: the crawl space, the wheel, the count and the door. One or two of the crew have put themselves down already, for the place that they shouldn't have. Tap a place to rub it out, tap a name to send somebody; what they say to it gives them away. An empty place goes to whoever shouts first. Then all four are told at once. Whoever is hurt is seen again when the crisis is over, and in What Remains. It is one more screen in a run. Nobody dies of it: Manraj, 2026-12-30, "No, but they can get hurt" (decision card).
+
+### The crew at the heart of it, 2026-12-30 (L-107)
+
+Manraj, 2026-12-30 11:07 UTC: "What else can we do to make the characters personalities more memorable and make the characters more compelling. I want the characters to be at the heart of the story". Offered a run built around two of the crew, Manraj chose at 11:16 UTC: "No, keep all eight equal".
+
+- **One thing without asking** (SUN-OWN-STORY-01, `src/scenes-145.js` and `146.js`). Each of the eight does something that nobody told them to, and it's about what they want (`src/crew-word.js`, `want`). You answer, and some weeks later you see what your answer did. Seventeen short scenes: at most 80 words before the buttons, and an order first on each button.
+- **Equal turns.** Somebody came to you by themselves four times in a run before this, and still does. The draw (`drawOwn`, `src/state.js`) gives a run four people and the next run the other four, so everybody has the same share over any two runs. Whoever has two stories gets the one they haven't had lately. Runs are the same length.
+- **To start one by tapping somebody**: `ownReady(who)` says whether somebody has something for you, and which scene it is. It is there for free time (SUN-THE-TURN).
+- **Whose alarm it is** (SUN-WHOSE-ALARM-01, L-109, `src/scenes-148.js`). An emergency that is one person's own mistake, and they say so while it's going on. Lena, Elias, Mira and Tomas had one each. Now Amara, Jiro, Sela and Vess do. A run has one of the four at most, in the place of a quieter story of the same person's, so runs are the same length. Some weeks later you see what it did to them. Nobody can die in one.
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
@@ -1042,6 +1053,7 @@ Manraj asked for new romance scenes that Grok can make pictures for, and ruled t
 
 - **An hour out with each of them** (SUN-FIRST-DATES-01, `src/scenes-128.js`): Lena cuts your hair, Mira makes a sky out of a filter drum, Amara hangs a swing in the cargo well, Sela draws you, and Vess throws washers at your hatch. It takes one of the corridor's hours.
 - **Everybody's whole story.** The first partner's plays by itself, as before. The others' are doors in the corridor and on the late watch, two at a time at most, so only a player who wants them has a longer run.
+- **An evening in the baths with each of them** (SUN-BATHS-ROMANCE-01, `src/hangouts-baths.js`), once the baths are open: a short talk, then the private hour under the showers as it was, a new one, or just company. Each takes one of the corridor's hours.
 - **Two people who are together can ask you in,** both of them, to your face. A no closes nothing else.
 - **The bed that they built,** for two partners or more; the last night before landing, at the lamp and on the way back can be spent with all of them; and the closing lines of the endings name everybody.
 - No private hour is changed, no meter is added, and nobody can die in any of it. The six scenes have pictures from the game until the new ones are made and approved.

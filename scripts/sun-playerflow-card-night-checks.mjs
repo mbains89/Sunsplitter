@@ -20,7 +20,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {
-  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
+  ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   globalThis.__cn = {
     start(o = {}) {
       localStorage.clear(); resetRunState();
@@ -32,7 +32,7 @@ rt.evaluate(`(${() => {
       for (const who of o.romance || []) state.romance[who] = true;
       Object.assign(state.promises, o.promises);
     },
-    text: () => document.getElementById("story").innerHTML.replace(/<br>/g, "\n").replace(/<[^>]+>/g, "\n"),
+    text: () => document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\/div>/, "").replace(/<br>/g, "\n").replace(/<[^>]+>/g, "\n"),
     buttons: () => document.getElementById("choices").children.filter(b => !b.disabled).map(b => b.innerHTML.replace(/<[^>]+>/g, "")),
     choices() { const c = scenes[state.scene].choices; return (typeof c === "function" ? c() : c).filter(x => !x.alive || isAlive(x.alive)); },
     show(id) { document.getElementById("choices").children = []; showScene(id); },

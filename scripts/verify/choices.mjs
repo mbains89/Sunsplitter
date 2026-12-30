@@ -9,7 +9,7 @@ export function vaultPriorityChecks(runtime) {
     return ["living", "both", "future"].map(priority => {
       resetRunState();
       state.flags.vault_priority = priority;
-      const choice = scenes.lena_dying.choices.find(item => /vault should outrank/i.test(item.text));
+      const choice = scenes.lena_dying.choices.find(item => /vault should come before/i.test(item.text));
       makeChoice(choice);
       return {
         priority,
@@ -323,8 +323,8 @@ export function vaultRevealTradeoffChecks(runtime) {
       errors.push(`vault_reveal does not render immediate tradeoff label ${label} with Show costs ON`);
     }
   }
-  for (const phrase of ["Living priority", "Future priority", "Dual mandate", "isn't enough to go round", "go short first"]) {
-    const source = phrase.includes("priority") || phrase === "Dual mandate"
+  for (const phrase of ["Warm the crew", "Protect the vault", "Do both for now", "isn't enough to go round", "go short first"]) {
+    const source = !/^isn|^go short/.test(phrase)
       ? [fixture.living.text, fixture.future.text, fixture.both.text].join(" ")
       : fixture.sceneText;
     if (!source.includes(phrase)) errors.push(`vault_reveal tradeoff framing missing: ${phrase}`);
@@ -541,31 +541,31 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 0;
-    const vaultUnpaid = reasonForChoice("vault_voice", "Keep people out.");
+    const vaultUnpaid = reasonForChoice("vault_voice", "Lock the corridor.");
 
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 1;
-    const vaultExact = reasonForChoice("vault_voice", "Keep people out.");
+    const vaultExact = reasonForChoice("vault_voice", "Lock the corridor.");
 
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const vaultTrust = reasonForChoice("vault_voice", "Keep people out.");
+    const vaultTrust = reasonForChoice("vault_voice", "Lock the corridor.");
 
     resetRunState();
     state.embryos = 55;
     state.integrity = 3;
     state.cohesion = 8;
     state.supplies = 2;
-    const conservation = reasonForChoice("arc_future_2", "The vault stays on.");
+    const conservation = reasonForChoice("arc_future_2", "Keep the vault on.");
 
     resetRunState();
     state.cohesion = 99; // SUN-TENSER-NUMBERS-01: five points up here are worth two, and there's room for one
     const clampedPositive = formatEffectsHtml({ cohesion: 5 });
 
     // SUN-PRICE-TAGS-01: cost labels are honest when shown, absent from enabled
-    // buttons by default, and disabled reasons are identical either way.
+    // buttons when turned off, and disabled reasons are identical either way.
     resetRunState();
     state.embryos = 100;
     const ceilingDirect = formatEffectsHtml({ embryos: 5 });
@@ -587,6 +587,7 @@ export function resourceFeedbackChecks(runtime) {
     localStorage.removeItem(SHOW_COSTS_KEY);
     showCostsSessionValue = null;
     const costsDefault = showCostsOnChoices();
+    setShowCostsOnChoices(false);
     vaultCostState();
     const costsOff = buttonsFor("vault_voice");
     setShowCostsOnChoices(true);
@@ -603,12 +604,12 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOff = reasonForChoice("vault_voice", "Keep people out.");
+    const trustOff = reasonForChoice("vault_voice", "Lock the corridor.");
     setShowCostsOnChoices(true);
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOn = reasonForChoice("vault_voice", "Keep people out.");
+    const trustOn = reasonForChoice("vault_voice", "Lock the corridor.");
     localStorage.removeItem(SHOW_COSTS_KEY);
     showCostsSessionValue = null;
 
@@ -644,17 +645,17 @@ export function resourceFeedbackChecks(runtime) {
   if (!fixture.conservation.disabled || fixture.conservation.reason !== "Needs 4 Hull; 3 available") {
     errors.push(`arc_future_2 deterministic public-resource reason mismatch: ${JSON.stringify(fixture.conservation)}`);
   }
-  if (!fixture.clampedPositive.includes("+1 Cohesion (clamped)")) {
+  if (!fixture.clampedPositive.includes("+1 Cohesion (all it can take)")) {
     errors.push(`clamped positive effect display changed: ${JSON.stringify(fixture.clampedPositive)}`);
   }
-  if (!fixture.ceilingDirect.includes('<span class="effect-pro">Embryos already at ceiling</span>')) {
+  if (!fixture.ceilingDirect.includes('<span class="effect-pro">Embryos can\'t go higher now</span>')) {
     errors.push(`ceiling effect display changed: ${JSON.stringify(fixture.ceilingDirect)}`);
   }
 
-  // SUN-PRICE-TAGS-01 — default OFF: enabled buttons carry no effects markup; disabled keep reasons.
-  const effectsMarkup = /choice-effects|effect-pro|effect-con|already at (?:ceiling|floor)|\(clamped\)/;
+  // SUN-COSTS-SHOWN-01 (L-106): on by default. Turned off, enabled buttons carry no effects markup; disabled keep reasons.
+  const effectsMarkup = /choice-effects|effect-pro|effect-con|can't go (?:lower|higher now)|\(all (?:that's left|it can take)\)/;
   const byText = (buttons, text) => buttons.find(button => button.html.includes(text)) || null;
-  if (fixture.costsDefault !== false) errors.push("Show costs on choices is not OFF by default");
+  if (fixture.costsDefault !== true) errors.push("Show costs on choices is not ON by default");
   const offEnabled = fixture.costsOff.filter(button => !button.disabled);
   const offDisabled = fixture.costsOff.filter(button => button.disabled);
   if (!offEnabled.length || !offEnabled.some(button => button.effectsHtml)) {
@@ -671,14 +672,14 @@ export function resourceFeedbackChecks(runtime) {
   }
   // Setting ON (fresh render and in-place toggle): every enabled costed button shows the honest label.
   for (const [label, buttons] of [["fresh render", fixture.costsOn], ["in-place toggle", fixture.costsToggledOn]]) {
-    const disable = byText(buttons, "Turn it off.");
-    const restrict = byText(buttons, "Keep people out.");
-    const untouched = byText(buttons, "Don't touch it.");
-    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>]</span>')) {
-      errors.push(`setting ON (${label}): Turn it off lost its honest cost label: ${JSON.stringify(disable)}`);
+    const disable = byText(buttons, "Turn the voice off.");
+    const restrict = byText(buttons, "Lock the corridor.");
+    const untouched = byText(buttons, "Do nothing about it.");
+    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>]</span>')) {
+      errors.push(`setting ON (${label}): Turn the voice off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
-    if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>')) {
-      errors.push(`setting ON (${label}): Keep people out lost its honest cost label: ${JSON.stringify(restrict)}`);
+    if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>')) {
+      errors.push(`setting ON (${label}): Lock the corridor lost its honest cost label: ${JSON.stringify(restrict)}`);
     }
     if (!untouched || effectsMarkup.test(untouched.html)) {
       errors.push(`setting ON (${label}): a choice with no effects grew a cost label: ${JSON.stringify(untouched)}`);
@@ -689,7 +690,7 @@ export function resourceFeedbackChecks(runtime) {
     }
   }
   // SUN-TENSER-NUMBERS-01: four points at 98 are worth one, and the button says one.
-  const leaveClamped = byText(fixture.clampedRendered, "Leave it.");
+  const leaveClamped = byText(fixture.clampedRendered, "Leave it on,");
   if (!leaveClamped || leaveClamped.disabled || !leaveClamped.html.includes('<span class="effect-pro">+1 Cohesion</span>')) {
     errors.push(`setting ON: rendered clamped label changed: ${JSON.stringify(leaveClamped)}`);
   }

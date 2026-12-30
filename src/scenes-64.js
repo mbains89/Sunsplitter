@@ -45,7 +45,7 @@ Your name is there. It isn't at the top. Hers is at the bottom, with the odds wr
 "I eat with these people. Then every third night I come in here and put them in order." She doesn't look at the page. "If they knew, they'd never let me touch them again. If I don't do it, somebody dies while I'm deciding."`,
     kept: { text: "\"Keep it, and keep it up to date. Nobody else needs to know.\"", trust: { lena: 10 }, affinity: { lena: 6 }, lean: { future: 1 },
       reply: `"Then that's two of us with it," says Lena. She folds the page into the box of gloves that nobody else can wear. "I'd say it halves the weight. It doesn't. I checked."` },
-    told: { text: "\"Put it on the wall. If that's the order, they should hear it from us.\"", effects: { cohesion: -3 }, trust: { lena: 4 }, lean: { living: 1 },
+    told: { text: "\"Put it on the wall. They should hear it from us.\"", effects: { cohesion: -3 }, trust: { lena: 4 }, lean: { living: 1 },
       reply: `People read it one at a time. By evening somebody has crossed out their own name and written it in two places lower down, to let another one up. Lena looks at the handwriting for a long time. She doesn't correct it.` },
     ended: { text: "\"Burn it. When it happens, treat whoever is in front of you.\"", effects: { cohesion: 3 }, trust: { lena: -4 }, affinity: { lena: 4 }, lean: { living: 1 },
       reply: `"That's worse medicine," says Lena. She burns it in a steel dish, and she watches until it's ash. "It's a better doctor, though. I'd forgotten that those were two things."` },
@@ -103,7 +103,7 @@ There is one suit in it, and a breathing pack, almost full. Nine days of air. Ni
 She turns up the rig so that you can hear it. There is a tick, very small. There is a long wait. There is another tick.
 
 "The crack has grown two millimeters since we launched. At that rate it holds for ten months, plus or minus four." She turns the sound down again. "If I report it, I report what I did. That isn't an engineering reason. I've come here every third night to look for the engineering reason."`,
-    kept: { text: "\"Mend it at night, a little at a time. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
+    kept: { text: "\"Mend it at night. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
       reply: `"One bead every third night," says Mira. "It'll take fifteen weeks. I can do that without being asked a question." She unclamps the rig. "I want it noted that I'm glad you know. I don't have a unit for it."` },
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
       reply: `She reads it out at the change of watch. "Mira. Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help." It's quiet for a moment. Then people start asking her which tools to bring.` },

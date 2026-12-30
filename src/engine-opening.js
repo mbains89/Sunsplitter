@@ -77,10 +77,11 @@ const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags le
 // SUN-OPENING-PICTURES-01: opening_names, opening_keys and opening_ring are Manraj's, approved on 2026-12-29. The hole in the last one
 // shows only stars. The ring of keys is still in his hand there, and key six is not on it: it is in the lock (src/first-night.js).
 // SUN-OPENING-PICTURES-02: so are opening_count, opening_hands, opening_listen, opening_seeds and opening_blister, the same day.
+// SUN-OPENING-PICTURES-03: and opening_hatch, approved on 2026-12-30: Lena, who came last, by the stairs (src/crew-word.js).
 // SUN-OPENING-FRAMING-01: `whole` shows the whole picture above the words on a phone, for a shot whose point is low in the picture.
 // Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
 const OPENING_START = [
-  { art: "images/fault_panel_reply.jpg", alt: "A round hatch, shut, at the end of a corridor.",
+  { art: "images/opening_hatch.jpg", alt: "Lena stands at a big round hatch, shut behind her, one hand on its lock, looking at you.",
     text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." },
   { art: INTRO_SLIDE_ART[0], alt: INTRO_SLIDE_ALT[0],
     text: "Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch." }

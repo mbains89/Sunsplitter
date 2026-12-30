@@ -3,11 +3,6 @@ import { resourceFailures, paymentFailures, speechFailures, endingFailures, save
 
 export function createStressRuntime(root) {
   const runtime = loadGame(root);
-  // Existing checks manually clear stub children before every showScene. Model
-  // the real DOM setter here instead, including redirected renders and resumes.
-  const choices = runtime.browser.document.getElementById("choices");
-  let html = choices.innerHTML;
-  Object.defineProperty(choices, "innerHTML", { get: () => html, set(value) { html = value; this.children = []; }, configurable: true });
   const host = { resourceFailures, paymentFailures, speechFailures, endingFailures, saveFailures, plainText };
   Object.assign(runtime.context, { __stressChecks: host });
   runtime.evaluate(`(${install.toString()})();`);
@@ -76,7 +71,7 @@ function install() {
     const stateCopy = clone(state);
     const ending = { title: document.getElementById("ending-title").textContent, text: document.getElementById("ending-text").textContent };
     current.failures.push(...checks.resourceFailures(stateCopy).map(locate));
-    const text = ending.title ? ending.text : checks.plainText(document.getElementById("story").innerHTML);
+    const text = ending.title ? ending.text : checks.plainText(document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\/div>/, ""));
     current.failures.push(...checks.speechFailures(text, absent()).map(locate));
     if (ending.title) {
       finishCinematic();

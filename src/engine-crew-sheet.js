@@ -63,6 +63,12 @@ function openCrewSheet(key) {
   if (mood) factLines.push("Today: " + mood);
   if (factsEl) factsEl.textContent = factLines.join("\n");
   if (bioEl) bioEl.textContent = (dead && c.bioDead) || c.bio || "";
+  const history = document.getElementById("crew-sheet-history");
+  if (history) history.innerHTML = crewHistoryHtml(key); // SUN-YOU-AND-THEM-01, src/crew-history.js
+  crewSheetKey = key;
+  const board = document.getElementById("crew-panel"), back = document.getElementById("crew-sheet-close");
+  if (back) back.textContent = board && board.classList.contains("visible") ? "Back to crew" : "Back";
+  sheet.scrollTop = 0;
   paintCrewWords(key);
   const img = document.getElementById("crew-sheet-image");
   const wrap = document.getElementById("crew-sheet-portrait-wrap");
@@ -81,6 +87,17 @@ function openCrewSheet(key) {
   sheet.classList.add("visible");
   const close = document.getElementById("crew-sheet-close");
   if (close && typeof close.focus === "function") close.focus();
+}
+// SUN-YOU-AND-THEM-01: on to the next person aboard, without going back to the board. The board follows, if it's open.
+let crewSheetKey = null;
+function turnCrewSheet(by) {
+  const keys = visibleCrewKeys(), at = keys.indexOf(crewSheetKey);
+  if (at < 0) return;
+  const key = keys[(at + by + keys.length) % keys.length];
+  paintCrewPanel(key);
+  openCrewSheet(key);
+  crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || crewSheetReturnFocus;
+  document.getElementById(by < 0 ? "crew-sheet-prev" : "crew-sheet-next")?.focus();
 }
 // SUN-A-WORD-WITH-01: the questions (src/crew-word.js), for somebody who is there to be asked. The answer stands under them
 // until another is asked for or the sheet is closed. Presentation only: nothing is written to the run.
@@ -112,9 +129,10 @@ function crewWordButtons() {
     const sheet = document.getElementById("crew-sheet");
     if (!sheet || !sheet.classList.contains("visible")) return;
     const close = document.getElementById("crew-sheet-close");
-    // Back to crew and the questions are the sheet's only tabbable controls. Capture before the
-    // gameplay and Crew disclosure listeners, allowing their native activation.
-    const controls = [close, ...crewWordButtons()].filter(Boolean), at = controls.indexOf(event.target);
+    // Back, the two that turn the page, the rest of the history and the questions are the sheet's tabbable controls. Capture
+    // before the gameplay and Crew disclosure listeners, allowing their native activation.
+    const more = typeof sheet.querySelectorAll === "function" ? Array.from(sheet.querySelectorAll("#crew-sheet-prev, #crew-sheet-next, summary")) : [];
+    const controls = [close, ...more, ...crewWordButtons()].filter(Boolean), at = controls.indexOf(event.target);
     if (event.key === "Tab") {
       const next = controls[at < 0 ? 0 : (at + (event.shiftKey ? controls.length - 1 : 1)) % controls.length];
       if (typeof next?.focus === "function") next.focus();

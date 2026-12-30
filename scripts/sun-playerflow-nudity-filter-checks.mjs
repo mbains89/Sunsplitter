@@ -20,7 +20,7 @@ const MAX_STEPS = 400;
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
 // This is the only place that holds it; scripts/swap-picture.py moves it by itself.
-const AUDITED_IMAGES_TREE = "0bab47267ef5af23ab576535693901ae1352dbbe"; // + SUN-OPENING-PICTURES-02, clothed
+const AUDITED_IMAGES_TREE = "be3a4d3572736b334840979af6922ec40c0621ca"; // + SUN-OPENING-PICTURES-03, Lena at the hatch, clothed, looked at (was 0bab4726); + SUN-OPENING-PICTURES-02, clothed
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",
@@ -191,9 +191,6 @@ function heldCoverChecks(errors) {
 function playChunk(seed, on) {
   return JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     persistSave = () => true;
-    const choicesEl = document.getElementById("choices");
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
     localStorage.clear();
     if (${on}) localStorage.setItem(${JSON.stringify(KEY)}, "1");
     let seed = ${seed};

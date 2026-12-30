@@ -113,12 +113,6 @@ const PRELUDE = `
     savedRunsDescribedBy: __attr("btn-saved-runs", "aria-describedby"),
     status: __text("title-save-status"), off: typeof savingIsOff === "function" ? savingIsOff() : null
   });
-  const __choicesEl = document.getElementById("choices");
-  if (!__choicesEl.__clears) {
-    let html = __choicesEl.innerHTML;
-    Object.defineProperty(__choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); __choicesEl.children.length = 0; } });
-    __choicesEl.__clears = true;
-  }
   const __enabled = c => c && choiceIsOpen(c);
   let __seed = 20261125;
   const __rnd = () => { __seed = (Math.imul(__seed, 1103515245) + 12345) & 0x7fffffff; return __seed / 0x7fffffff; };
@@ -248,9 +242,9 @@ function blockedModeCase(mode, errors) {
   if (t.savedRunsDisabled === readable || t.savedRunsDescribedBy !== "title-save-chip") fail(`Saved runs should be ${readable ? "enabled read-only" : "disabled"} with the chip as its reason (disabled ${t.savedRunsDisabled}, ${t.savedRunsDescribedBy})`);
   if (r.dialog.load !== true || r.dialog.import !== true || r.dialog.loadDescribedBy !== "export-import-chip" || r.dialog.chip !== NOTICE) fail(`Saved runs is not read-only: ${JSON.stringify(r.dialog)}`);
   if (t.status) fail(`the title status line repeats or adds "${t.status}"`);
-  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: false, nudity: false };
+  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: true, nudity: false };
   if (JSON.stringify(r.settings) !== JSON.stringify(defaults)) fail(`reader settings did not read their defaults: ${JSON.stringify(r.settings)}`);
-  const changed = { size: "large", spacing: "relaxed", costs: true, nudity: true };
+  const changed = { size: "large", spacing: "relaxed", costs: false, nudity: true };
   if (JSON.stringify(r.changed) !== JSON.stringify(changed) || JSON.stringify(r.changedRead) !== JSON.stringify(changed)) {
     fail(`a reader setting did not change for the session: ${JSON.stringify(r.changed)} / ${JSON.stringify(r.changedRead)}`);
   }

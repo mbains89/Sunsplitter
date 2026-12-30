@@ -46,7 +46,7 @@ registerScenes({
     get choices() {
       const opts = [
         {
-          text: "Send the heat through the ring. The vault keeps what it's got, and people get burned.",
+          text: "Send the heat through the ring. People will get burned.",
           next: "custody_possession"
         },
         {
@@ -224,6 +224,7 @@ registerScenes({
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
+      t += postsAfterLine(); // SUN-POSTS-01
       t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
         : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;

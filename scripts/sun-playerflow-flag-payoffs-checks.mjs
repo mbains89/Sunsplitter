@@ -36,7 +36,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     fresh(); if (miraDead) kill("mira", "finished the repair");
     if (route === "no_parts") { state.embryos = 40; state.supplies = 1; }
     showScene("arc_future_2");
-    const pick = choicesOf("arc_future_2").find(c => c.flag && c.flag.embryo_ceiling && (route === "refuse" ? c.text.startsWith("No brownouts") : c.text.startsWith("There are no parts")));
+    const pick = choicesOf("arc_future_2").find(c => c.flag && c.flag.embryo_ceiling && (route === "refuse" ? c.text.startsWith("Keep the lights on") : c.text.startsWith("There are no parts")));
     if (pick) makeChoice(pick);
     state.supplies = 61; state.embryos = Math.max(state.embryos, 60);
     const flag = state.flags.embryo_ceiling;
@@ -162,12 +162,6 @@ assert.deepEqual(selaSites.sort(), [...SELA_DEATH_SITES].sort(), `guard: Sela de
 const RUNS = 100;
 const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   let seed = 4127;
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   Math.random = rnd;

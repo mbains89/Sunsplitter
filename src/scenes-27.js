@@ -57,6 +57,7 @@ registerScenes({
       // SUN-RECAP-HONESTY-01: the newest private memory, never a logged order or public act.
       const privateMemory = lastPrivateMemory();
       if (privateMemory) t += `\nThere isn't a box for this one. ${privateMemory}\n`;
+      if (state.flags.sun_doctrine && lastOrderLooksBack()) t += `\n${lastOrderLooksBack()}\n`; // SUN-SHORT-HUBS-01
       t += `\nAt the bottom there's a line for your name. Under that there's one more line, for the last order, and it's blank.`;
       return t;
     },
@@ -76,8 +77,8 @@ registerScenes({
         r === "truth" ? "reckon_truth" :
         "sun_payoff";
       return [
-        { text: "Clear the board. Face the crew.", next, reply: [`You clear the board. The numbers stay true whether or not you keep looking at them.`] },
-        { text: "Read it once more from the top. Then face the crew.", next, effects: { cohesion: 1 }, reply: [`You read it again from the top, slowly, the dead included. Someone passing the hatch sees you doing it, and does not interrupt.`] }
+        { text: "Go and face the crew.", next, reply: [`You clear the board. The numbers stay true whether or not you keep looking at them.`] },
+        { text: "Read it once more. Then face the crew.", next, effects: { cohesion: 1 }, reply: [`You read it again from the top, slowly, the dead included. Someone passing the hatch sees you doing it, and does not interrupt.`] }
       ];
     }
   },

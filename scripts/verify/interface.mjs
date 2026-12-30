@@ -109,7 +109,7 @@ export function crewOverviewChecks(runtime) {
     }
   };
   if (fixture.opened.expanded !== "true" ||
-      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None recorded") ||
+      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None so far") ||
       !fixture.opened.html.includes("Condition: Alive")) errors.push("HUD Crew does not immediately show Lena's existing stats");
   if (fixture.opened.survivors !== 9) errors.push("mechanical survivors resource must remain 9 at wake");
   countMatchesLiving(fixture.opened, "wake open", 6);
@@ -124,7 +124,7 @@ export function crewOverviewChecks(runtime) {
     if (fixture.opened.html.includes('data-crew="' + key + '"')) errors.push(`unrecovered ${key} leaked into Crew overview`);
   }
   const expected = {
-    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None recorded"],
+    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None"],
     vess: ["Condition: Alive", "Trust: 67/100", "Romance: Recorded this run"],
     deadVess: ["Condition: Dead", "&lt;fault&gt; &amp; loss", "Trust (last recorded): 67/100", "Romance: Recorded this run", 'data-crew="vess"'],
     amara: ["Romance: Shared Amara–Tomas encounter recorded"],
@@ -270,9 +270,10 @@ export function suppliesBandChecks(simulations) {
   // SUN-EVENT-ORDER-01: 50, not above it. The witness now plays a drawn order, and one that meets the Deck 4
   // seal before the stores touches 50 on its way to the same total.
   // SUN-REBUILD-SHIP-01: 40. The witness now pays for the shut rooms that it opens, where the work it stands in for paid out.
+  // SUN-PLAIN-STORY-02: 28. The witness picks by the words on the buttons, and the words changed; no price did.
   // SUN-TENSER-NUMBERS-01: 30. The second half of every run costs some food, and a gain counts for less near the top.
-  if (Math.min(...supplies) < 30 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
-    errors.push(`conserving fresh run must stay at 30 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
+  if (Math.min(...supplies) < 28 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
+    errors.push(`conserving fresh run must stay at 28 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
   }
   if (generous.resources.supplies >= 50 || spend(generous) <= 20) {
     errors.push("Supplies reserve became effectively unspendable on the generous fresh-run control");
