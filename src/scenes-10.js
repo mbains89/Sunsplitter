@@ -70,7 +70,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
       // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.
       if (jiro) t += `\n\nJiro: Somebody has been venting his own water to keep up with us. He's just run out. Let me fly the match. I can do it on half of what you were quoted.`;
       if (isAlive("sela")) t += `\n\nSela: The annex was built to carry seeds through the death of a world. It may have carried a man instead. I would like to know which.`;
-      t += `\n\n${mira ? `Mira: Yes or no, Commander?` : `Do you go and get him?`}`;
+      t += `\n\n${mira ? `Mira: Do we fetch him, Commander?` : `Do you go and get him?`}`;
       return t;
     },
     get choices() {

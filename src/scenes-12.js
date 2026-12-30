@@ -33,7 +33,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       if (state.flags.ring === "fault") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure.`;
       else if (state.flags.ring === "carried") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back.`; // SUN-REVIEW-STORY-01
       else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down.`;
-      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: What you tell the others is up to you, and what I've told you is true. Those two don't have to match. Will they?`;
+      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: What you tell the others is up to you, and what I've told you is true. Those two don't have to match. What will you tell them?`;
       return t;
     },
     choices: [

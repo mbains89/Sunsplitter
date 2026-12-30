@@ -36,8 +36,8 @@ The board has worked out what it would cost to go and look: fuel, and days, and 
     const who = mira ? "Mira" : tomas ? "Tomas" : "";
     let t = `The panel by the vault hatch has started to talk. You hear it from the end of the corridor, and you take it for a child.
 
-It was meant to report to somebody when the ship got there. ${{ living: `You took its power away, and it thinks that must mean we have arrived.`, future: `You kept its power on, so it stayed up.` }[f.vault_priority]
-      || `The power dipped, and it woke up, and it thinks that we have arrived.`}
+It was meant to report to somebody when the ship got there. ${{ living: `You took its power away, and it thinks that must mean that you've arrived.`, future: `You kept its power on, so it stayed up.` }[f.vault_priority]
+      || `The power dipped, and it woke up, and it thinks that you've arrived.`}
 
 First it reads out the cargo. Then it reads out everybody who has died. ${vented
       ? `It finishes with Marcus Rourke, Amara Vale and Sela.${f.ring === "fault" ? ` After the last two it gives a cause. ORDERED, it says. That isn't what you've got in the log.` : ``} Nobody has told it about them.`
@@ -315,7 +315,7 @@ Somebody alive has been keeping them on. There's one name on the annex roster: B
 ${{
       future: `You've ${lately}turned off the heat in the corridors, for people who haven't been born. This one has.`,
       living: `You've ${lately}taken power from the vault, so that everybody aboard could be warm. It turns out that it wasn't everybody.`
-    }[f.vault_sacrifice] || (jiro ? `You went out for Jiro, and you were glad about it for days. This was behind you the whole time.` : `Four kilometers. You could walk it in an hour, if there were anything to walk on.`)}`;
+    }[f.vault_sacrifice] || (jiro ? `You went out for Jiro, and you were glad about it for days. This was behind you the whole time.` : `You could walk it in an hour, if there were anything to walk on.`)}`;
     if (mira) t += `\n\nMira: It's falling behind by eleven meters a second. In nine hours it starts to turn end over end, and then nobody can catch it.
 
 Mira: We can slow down and meet it. That takes eleven hundred liters of the reserve water, and we don't get it back.`;
@@ -612,7 +612,7 @@ The hatch opens, and for a moment nobody goes in. ${f.tug_tree ? `It's what that
     else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira was on the line for it. She gives you the pressure at the collar, to two places.\n\nMira: That's a good number.`;
     else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias was on the line for it. He checks the line, the collar and the hatch, and he says the name of each of them out loud.\n\nElias: In.`;
     else if (!["sela", "mira", "elias"].some(who => f[`tether_hand_${who}`])) t += `\n\nYou were on the line for it yourself. There wasn't anybody to tell how it was going, so you'd told the line.`;
-    t += `\n\nHe comes out sideways, feeling along the wall, because he can't see where the sill is. He's had grow lamps in his eyes since the breach. His jacket would go round him twice. `;
+    t += `\n\nBrother Tomas comes out sideways, feeling along the wall, because he can't see where the sill is. He's had grow lamps in his eyes since the breach. His jacket would go round him twice. `;
     t += f.tether_rushed
       ? `There's one tray held against his front, and it's green. He'd put himself between it and the wall.`
       : `He goes back in for a moment, to turn down a lamp. He'd never have left a room with them all on.`;
