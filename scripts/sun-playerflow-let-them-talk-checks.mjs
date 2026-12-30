@@ -39,7 +39,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (!reload()) r.errors.push(at + ": lost on Continue");
     }
   }
-  start("door", { flags: { both: "door_talk" } }); r.line = bothEndingLine(); start("door"); const c = value(TALKS.count.says[1].orders)[0]; r.count = c.flag.both;
+  start("door", { flags: { both: "door_talk" } }); r.line = bothEndingLine(); start("count"); const c = value(TALKS.count.says[1].orders)[0]; r.count = c.flag.both;
   return { ...r, ends: [...r.ends] };
 })())`, 60_000));
 
