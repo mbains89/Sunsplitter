@@ -58,7 +58,7 @@ export function artEventChecks(runtime) {
       [at("act3_vault_face", [], all), "sela_reads_names"], [at("act3_vault_face", ["sela"], all), "bridge_briefing_charts"],
       [at("act2_tether_manifest", [], ["tomas"]), "tomas_medbay_confession"], [at("hold_bolts", [], all), "tomas_vault_bolts"],
       [at("act2_spine_next", [], ["tomas"]), "annex_green_hatch"], [at("act2_spine_next", [], ["tomas"], { trays_dead: true }), "art_r2_empty_berths"],
-      [at("act2_spine_next"), "art_r2_empty_berths"], [at("almost"), "four_notes_door"], [at("almost", ["amara", "sela"]), "corridor_pressure_4"],
+      [at("act2_spine_next"), "art_r2_empty_berths"], [at("almost"), "four_notes_door"], [at("almost", ["amara", "sela"]), "corridor_variant_2"],
       [at("act3_spine_next", [], all), "corridor_vault_ajar"], [at("spine_late", [], all), "spine_late_night"],
       [at("spine_late", [], all, { spine_late: "open" }), "corridor_half_dark"], [at("debt_notice"), "after_supper_cold"],
       [at("order_out", [], all, { final: "hold" }), "drive_key"], [at("names_up", [], all), "sela_vess_circles"]

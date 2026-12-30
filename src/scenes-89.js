@@ -511,9 +511,9 @@ Afterward she stays where she is.
 
   // ─── Vess: ten meters ───
   // PRE: romance.vess, Vess living | WRITES: close, close_for on entry; close_did by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   close_vess: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_2.jpg",
     onEnter: () => closeEnter("vess"),
     text: () => {
       const laughed = closeOthers("vess")[0] || closeFirst("amara", "lena", "mira", "jiro", "tomas", "sela", "elias");

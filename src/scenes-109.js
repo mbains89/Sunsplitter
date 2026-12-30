@@ -36,9 +36,9 @@ const winterSaid = (who, text) => isAlive(who) ? [{ who, text }] : [];
 
 registerScenes({
 
-  // PRE: landfall_threshold | WRITES: winter_built, by choice | DEATH: none | IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // PRE: landfall_threshold | WRITES: winter_built, by choice | DEATH: none | IMAGE: REUSE images/bridge_in_cloud.jpg (people-free)
   winter_first: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/bridge_in_cloud.jpg",
     onEnter: () => { if (!state.flags.landfall_first) return "ending_check"; },
     text: () => {
       let t = `You've been down for three days. ${state.flags.landfall_site === "basin" ? `The drill is at sixty meters, and all that it brings up is ice.` : `The ice comes over the hill on a sled. It takes two people most of a watch to fetch what everybody drinks in a day.`}

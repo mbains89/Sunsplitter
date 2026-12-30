@@ -285,9 +285,9 @@ You take it to Tomas. He puts his face down next to it, and he stays there. Then
     }
   },
 
-  // PRE: LIVES_BEATS.pot_left | WRITES: pot_end by choice | DEATH: none | IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // PRE: LIVES_BEATS.pot_left | WRITES: pot_end by choice | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   pot_left: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (isAlive("tomas")) return "lives_back"; },
     get text() {
       const amara = isAlive("amara");

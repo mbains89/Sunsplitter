@@ -92,9 +92,9 @@ function lockerEndingLine() {
 
 registerScenes({
 
-  // PRE: asideHandoff | WRITES: locker = "left" or "cut", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // PRE: asideHandoff | WRITES: locker = "left" or "cut", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   locker_tag: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => {
       let t = isAlive("lena") ? `Lena gives you what was in Marcus Rourke's pocket. It's a steel tag with a 16 on it, and a piece of paper.`
         : `Somebody has left you what was in Marcus Rourke's pocket. It's a steel tag with a 16 on it, and a piece of paper.`;
@@ -120,7 +120,7 @@ registerScenes({
 
   // PRE: locker_tag | WRITES: locker_asked, by choice | DEATH: none | IMAGE: as above
   locker_ask: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => {
       const notes = lockerNotes();
       return `${lockerNumbers().join("   ·   ")}\n\n${notes ? `${notes}\n\nThere's time for one more.` : `Everybody aboard knew him a little. Nobody knew him well. You can catch two of them before the light goes out.`}`;
@@ -139,7 +139,7 @@ registerScenes({
 
   // PRE: locker_ask | WRITES: locker = "opened" or "jammed", by choice | DEATH: none | IMAGE: as above
   locker_try: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => {
       const notes = lockerNotes();
       return `The corridor is very narrow, and it smells of machine oil and somebody's socks. Sixteen is at the end. The red light is on, just about.${notes ? `\n\n${notes}` : ""}\n\nYou've got one try.`;
@@ -222,9 +222,9 @@ There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18. He got be
     }
   },
 
-  // PRE: locker jammed | WRITES: none | DEATH: none | IMAGE: REUSE images/corridor_pressure_4.jpg
+  // PRE: locker jammed | WRITES: none | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg
   locker_shut: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => `The light goes amber. It thinks about it. Then it goes out, and four bolts slide home, one after another, inside the door.
 
 That's that. The battery is dead, and now the bolts are holding it from the other side. ${isAlive("mira") ? `"Nothing short of the big cutter would open it now," says Mira, "and the big cutter would open the corridor as well."` : `Nothing short of the big cutter would open it now, and the big cutter would open the corridor as well.`}
