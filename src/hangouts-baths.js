@@ -32,7 +32,7 @@ function bathsMood(who, { plain, sore, shared }) {
 function bathsLock() { return state.flags.room_baths === "reserve" && !state.flags.baths_night && !bathsVisits() ? `You had this door locked. The key's off its hook.\n\n` : ""; }
 // Two answers go on to a private hour, and one is company.
 function bathsAnswers(who, { slow, showers, talk }) {
-  const go = (how, next, [text, reply], more) => ({ text, next, flag: { [`bath_${who}`]: how, ...(how === "talk" ? {} : { bath_with: who }) }, effects: { cohesion: 1 }, ...more, ...(reply ? { reply: [{ who, text: reply }] } : {}) });
+  const go = (how, next, [text, reply, memory], more) => ({ text, next, flag: { [`bath_${who}`]: how, ...(how === "talk" ? {} : { bath_with: who }) }, effects: { cohesion: 1 }, ...more, ...(memory ? { remember: memory } : {}), ...(reply ? { reply: [{ who, text: reply }] } : {}) });
   return [
     go("slow", "baths_slow", slow, { tag: "private", affinity: { [who]: 4 } }),
     go("showers", "baths_hour", showers, { tag: "private", affinity: { [who]: 4 } }),
@@ -41,7 +41,7 @@ function bathsAnswers(who, { slow, showers, talk }) {
 }
 const bathsEnter = who => { if (!isAlive(who)) return "lives_back"; };
 
-// What Remains: one sentence. The hour under the showers has its own memory.
+// What Remains: one sentence. The private hours leave a memory of their own, and so does an evening that's only company.
 function bathRemainsLine(who) {
   return {
     lena: { slow: ` You washed her hair once, in the baths, and for a whole hour she did nothing about anybody.`, talk: ` She once went to sleep on your shoulder in the baths. She always denied it.` },
@@ -150,7 +150,7 @@ Lena: I'd like to be looked after. I'm no good at it. Be quick, before I change 
     get choices() { return bathsAnswers("lena", {
       slow: ["Wash her hair. She isn't allowed to help."],
       showers: ["Send her to the hot shower. Then go in after her.", `Lena: That's the first sensible order you've given.\n\nHer coat is on the tiles before she gets there. You give her five minutes.`],
-      talk: ["Sit down and hold her.", `She puts her head on your shoulder.\n\nLena: If I go to sleep, I'll deny it.\n\nShe's gone before she gets to the end of it. Your arm goes dead. You don't move it for two hours.`]
+      talk: ["Sit down and hold her.", `She puts her head on your shoulder.\n\nLena: If I go to sleep, I'll deny it.\n\nShe's gone before she gets to the end of it. Your arm goes dead. You don't move it for two hours.`, "Lena went to sleep on your shoulder in the baths. She denies it."]
     }); }
   },
 
@@ -173,7 +173,7 @@ Mira: I can mend this one in ten minutes. Or there's the water. I'd weigh four k
     get choices() { return bathsAnswers("mira", {
       slow: ["Get in the water with her. See what it does."],
       showers: ["\"Mend it. I'll come back.\" Join her under it.", `You walk once round the deck. When you get back the wrench is on the floor, and her clothes are next to it, folded.`],
-      talk: ["Hold the torch for her.", `There are eleven showers. It takes an hour.\n\nMira: You didn't ask me when it would be finished.\n\nShe leans on you, the way she'd lean on a wall that she had checked, and she stays there.`]
+      talk: ["Hold the torch for her.", `There are eleven showers. It takes an hour.\n\nMira: You didn't ask me when it would be finished.\n\nShe leans on you, the way she'd lean on a wall that she had checked, and she stays there.`, "You held the torch while Mira mended eleven showers."]
     }); }
   },
 
@@ -196,7 +196,7 @@ Amara: So. I can see to that back of yours. Or you can get in there and see to m
     get choices() { return bathsAnswers("amara", {
       slow: ["Lie down. Let her see to your back."],
       showers: ["Get in the water with her.", `She goes down the steps one at a time, with both hands on the rail. Halfway down, she turns out the lamp, so that you won't see her face.`],
-      talk: ["\"You go first. All the water's yours.\"", `Amara: First? Me?\n\nShe lies on the steps with her eyes shut for an hour, up to her chin in clean water, and you mind the door.\n\nAmara: I could get used to you, love.`]
+      talk: ["\"You go first. All the water's yours.\"", `Amara: First? Me?\n\nShe lies on the steps with her eyes shut for an hour, up to her chin in clean water, and you mind the door.\n\nAmara: I could get used to you, love.`, "You let Amara have the first of the water."]
     }); }
   },
 
@@ -219,7 +219,7 @@ Sela: One length. Whoever wins may ask for anything. The other may say no, but I
     get choices() { return bathsAnswers("sela", {
       slow: ["Race her. The winner may ask for anything."],
       showers: ["\"Show me the beach first.\" Follow her there.", `Sela: Then we need my lamp. I will carry it. You may carry the towels.\n\nShe walks on ahead of you, round the edge, leaving a row of wet feet.`],
-      talk: ["\"Teach me how you breathe.\"", `She puts one hand on your back and one on your stomach, and she tells you when. You swallow a good deal of water.\n\nSela: You hold it for too long. I think that you do that everywhere.`]
+      talk: ["\"Teach me how you breathe.\"", `She puts one hand on your back and one on your stomach, and she tells you when. You swallow a good deal of water.\n\nSela: You hold it for too long. I think that you do that everywhere.`, "Sela taught you how to breathe, in the baths."]
     }); }
   },
 
@@ -240,7 +240,7 @@ Vess: I talk all the time. It's how I know that I'm there. I'd like to try being
     get choices() { return bathsAnswers("vess", {
       slow: ["Turn off the lamp. Don't say a word."],
       showers: ["Turn on all the showers. Get in with her.", `Vess: All eleven?\n\nShe has gone before you've finished nodding. You can hear them come on, one after another, down both sides.`],
-      talk: ["\"Tell me about your day. All of it.\"", `She starts at six in the morning. There's a pump in it, and half a biscuit. You don't get out until your fingers have gone white.\n\nVess: End of report.\n\nHalf a beat.\n\nVess: Nobody's ever had the whole thing before.`]
+      talk: ["\"Tell me about your day. All of it.\"", `She starts at six in the morning. There's a pump in it, and half a biscuit. You don't get out until your fingers have gone white.\n\nVess: End of report.\n\nHalf a beat.\n\nVess: Nobody's ever had the whole thing before.`, "Vess told you the whole of her day, from six in the morning."]
     }); }
   },
 
