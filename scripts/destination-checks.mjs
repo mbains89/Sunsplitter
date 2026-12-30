@@ -66,23 +66,23 @@ function exerciseDestination(fixtures, mode) {
     expect(html().includes(memoryLine) === (state.flags.patch !== "aborted"), "memory preamble lost the Deck 4 state");
     const hold = choices.find(c => c.flag && c.flag.final === "hold");
     const oldLabels = {
-      jiro: "Hold course for the rogue planet. We finish what we started.",
-      mira: "Hold course. Mira can keep the drive honest.",
-      rough: "Hold course anyway. You're short of the hands you need, and it will be a rougher ride."
+      jiro: "Keep going to the planet.",
+      mira: "Keep going to the planet. Mira can nurse the drive.",
+      rough: "Keep going to the planet anyway. You're short of hands, and it'll be rough."
     };
     const newLabels = {
-      jiro: "Set course for the rogue planet.",
-      mira: "Set course for the rogue planet. Mira can keep the drive honest.",
-      rough: "Set course for the rogue planet anyway. You're short of the hands you need, and it will be a rougher ride."
+      jiro: "Set a course for the planet.",
+      mira: "Set a course for the planet. Mira can nurse the drive.",
+      rough: "Set a course for the planet anyway. You're short of hands, and it'll be rough."
     };
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
     else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
     const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
     if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
-      expect(comfort.text === (committed ? "Abandon the destination." : "Leave the destination unset.") +
-        " Spend the remaining fuel on speed and comfort.", "comfort label invents an existing destination");
-    else expect(comfort.text === "Spend the remaining fuel on comfort anyway. Some of them won't thank you for it.",
+      expect(comfort.text === (committed ? "Give up on the planet." : "Don't go anywhere.") +
+        " Use the fuel to live well.", "comfort label invents an existing destination");
+    else expect(comfort.text === "Use the fuel to live well anyway. Some of them won't thank you for it.",
       "existing debt wording changed");
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable final exit");
   };
@@ -141,7 +141,7 @@ function exerciseDestination(fixtures, mode) {
               "aborted burn lost destination history");
             try { checkLabels(); }
             catch (error) { errors.push(JSON.stringify(f) + ": " + error.message); }
-            click("Keep them alive one day at a time.");
+            click("Keep them alive, a day at a time.");
           }
         }
         if (state.scene === "order_out") makeChoice(scenes.order_out.choices[0]); // SUN-LAST-ORDER-01
