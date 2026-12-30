@@ -8,11 +8,10 @@
 //   6. in whole runs, 2 and 3 hold, and nearly every story that was begun is finished;
 //   7. the scenes rewritten for a second run still hold what the rest of the game leans on.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; }, errors = [], r = { back: {}, runs: 0, begun: 0, ended: 0, spread: {}, text: {} };
   const start = ({ dead = [], flags = {}, late = true } = {}) => {

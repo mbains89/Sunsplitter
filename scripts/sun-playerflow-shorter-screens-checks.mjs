@@ -6,12 +6,12 @@
 //      limit off.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), ".."), RUNS = 12;
-const rt = createStressRuntime(root);
+const RUNS = 12;
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const real = Math.random, rows = [];
   for (let seed = 1; seed <= ${RUNS}; seed++) {
@@ -46,8 +46,8 @@ for (const [id, most] of Object.entries(MOST)) assert.ok(median(seen[id]) <= mos
 const long = out.rows.map(({ run }) => run.filter(([, words]) => words > 200).length), mean = long.reduce((a, b) => a + b, 0) / RUNS;
 assert.ok(mean < 9, `${mean.toFixed(1)} screens over 200 words in a first run`);
 
-const src = readdirSync(resolve(root, "src")).filter(f => f.endsWith(".js")).map(f => {
-  const text = readFileSync(resolve(root, "src", f), "utf8");
+const src = readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js")).map(f => {
+  const text = readFileSync(resolve(ROOT, "src", f), "utf8");
   return f === "engine.js" ? text.replace(/const SPARE_PARAGRAPHS = \{[\s\S]*?\n\};/, "") : text;
 }).join("\n");
 for (const [id, [, lines]] of Object.entries(out.spare)) for (const line of lines) assert.ok(src.includes(line), `${id}: no scene says "${line}" any more`);

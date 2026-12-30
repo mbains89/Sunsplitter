@@ -1,7 +1,7 @@
 // SUN-PRIVATE-PACKAGE-STAMP-01 — the private package builds from the current commit, and its
-// network scan still bites. The only verify check that builds a package pins an older source
+// network scan still bites. The check in verify that built a package pinned an older source
 // (from before src/review-build-stamp.js existed), so a scan regression against the current
-// runtime went unseen. This builds HEAD, then proves the two same-origin reads (that manifest,
+// runtime went unseen. This builds HEAD, looks for claims in its drafts, then proves the two same-origin reads (that manifest,
 // and a spoken line, SUN-VOICES-PLAYER-01) are the only exemptions: any other fetch target, an absolute URL, or another network API still fails.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -62,6 +62,16 @@ function forbidden(files) {
 }
 
 const head = git(["rev-parse", "HEAD"]);
+// What the store, support and privacy drafts in the package may never say.
+const FORBIDDEN_IN_DRAFTS = [
+  [/\b(?:itch\.io|steam|esrb|pegi|iarc|gog|epic games)\b/i, "named storefront or ratings authority"],
+  [/https?:\/\//i, "public web URL"],
+  [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "email address"],
+  [/(?:[$€£]\s*\d|\b\d+(?:\.\d{2})?\s*(?:USD|CAD|GBP|EUR)\b)/i, "currency amount"],
+  [/\b(?:buy now|purchase now|add to cart|pay what you want|free-to-play|available now|wishlist)\b/i, "commercial call to action"],
+  [/\b(?:is published|is released|is certified|is approved|is compliant|rights (?:are )?cleared|licensed for distribution|all rights secured)\b/i, "publication, certification or rights claim"],
+  [/\b(?:we collect no data|no data collection|no tracking|no cookies|gdpr|ccpa|coppa|anonymous|guaranteed secure)\b/i, "privacy or compliance claim"]
+];
 
 // Throwaway repository that borrows this repository's objects read-only (alternates), so the
 // checkout and this repository's refs, index and object store are never written.
@@ -133,6 +143,9 @@ try {
     assert.deepEqual(matches, [{ path: STAMP_PATH, api: "fetch", allowance: "SAME_ORIGIN_PACKAGE_MANIFEST_READ" },
       { path: VOICES_PATH, api: "fetch", allowance: "SAME_ORIGIN_VOICE_RECORDING_READ" }],
       "the allowlisted reads must be recorded, and nothing else");
+    const drafts = ["PRIVATE_STORE_DRAFT.md", "PRIVATE_SUPPORT_DRAFT.md", "PRIVATE_PRIVACY_DRAFT.md"].map(path => byPath.get(path).data.toString("utf8")).join("\n");
+    assert.match(manifest.posture, /NO-PUBLISH \/ NOT_CERTIFIED/);
+    for (const [pattern, label] of FORBIDDEN_IN_DRAFTS) assert.doesNotMatch(drafts, pattern, `a draft contains a ${label}`);
   });
 
   check("synthetic fetch(\"https://example.com\") still fails the scan in any file", () => {

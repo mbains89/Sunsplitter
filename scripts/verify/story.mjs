@@ -6,8 +6,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EXPECTED_SCENE_COUNT } from "../simulate.mjs";
-import { EXPECTED_SCRIPTS, ROOT, sameArray } from "./shared.mjs";
+import { readScriptManifest } from "../simulate.mjs";
+import { ROOT, sameArray } from "./shared.mjs";
 
 export function renderPurityChecks(runtime) {
   const errors = [];
@@ -475,7 +475,7 @@ export function vessCourseRetirementChecks(runtime) {
 
 export function commanderIdentityChecks(runtime) {
   const errors = [];
-  const runtimeSource = EXPECTED_SCRIPTS
+  const runtimeSource = readScriptManifest(ROOT).scripts
     .map(relativePath => readFileSync(resolve(ROOT, relativePath), "utf8"))
     .join("\n");
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): romance_lena_1.jpg is the landed living map —
@@ -584,8 +584,8 @@ export function commanderIdentityChecks(runtime) {
     return { rendered, amaraAfterglow, lenaPromise, tomasManifest, tomasDeclined, debtNotice, pregnancyText, pregnancyChoices };
   })()`);
 
-  if (fixture.rendered.length !== EXPECTED_SCENE_COUNT * 4) {
-    errors.push(`Commander audit rendered ${fixture.rendered.length} paths; expected ${EXPECTED_SCENE_COUNT * 4}`);
+  if (fixture.rendered.length !== runtime.sceneIds.length * 4) {
+    errors.push(`Commander audit rendered ${fixture.rendered.length} paths; expected ${runtime.sceneIds.length * 4}`);
   }
   for (const row of fixture.rendered) {
     if (row.text.startsWith("AUDIT_ERROR:") || row.choices.some(text => text.startsWith("AUDIT_ERROR:"))) {
@@ -809,13 +809,13 @@ export function cascadeAndMirrorChecks(runtime) {
   if (phraseOwners.standing.length !== 1 || phraseOwners.standing[0] !== "aftermath_seal_order") {
     errors.push(`Standing question phrase owners mismatch: ${phraseOwners.standing.join(",")}`);
   }
-  const sceneSource = EXPECTED_SCRIPTS
+  const sceneSource = readScriptManifest(ROOT).scripts
     .filter(path => /src\/scenes-\d{2}\.js$/.test(path))
     .map(path => readFileSync(resolve(ROOT, path), "utf8"))
     .join("\n");
   if (sceneSource.includes("People were tier four.")) errors.push("Tomas's tier-four phrase appears in a scene; it belongs to The Living Ship ending (L-089)");
   const livingShip = readFileSync(resolve(ROOT, "src/engine-endings.js"), "utf8").split("function buildLivingShipText(")[1]?.split("\n}\n")[0] || "";
-  const tierFour = EXPECTED_SCRIPTS.reduce((n, path) => n + readFileSync(resolve(ROOT, path), "utf8").split("People were tier four.").length - 1, 0);
+  const tierFour = readScriptManifest(ROOT).scripts.reduce((n, path) => n + readFileSync(resolve(ROOT, path), "utf8").split("People were tier four.").length - 1, 0);
   if (tierFour !== 1 || !/isAlive\("tomas"\)[^\n]*People were tier four\./.test(livingShip)) {
     errors.push(`Tomas's tier-four phrase must be in The Living Ship ending once, with Tomas alive (found ${tierFour})`);
   }
