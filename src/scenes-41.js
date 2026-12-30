@@ -23,11 +23,11 @@ registerScenes({
 
 Somebody has taped a list inside a locker door. It's only first names. A few have been crossed out in a different pen, and then whoever it was stopped, about halfway down.
 
-There are uniforms in the laundry, on hangers, in all the sizes that nobody aboard takes. The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please.
+The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please.
 
-There's no mystery about it. The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
+The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
       if (!state.flags.manifest && isAlive("amara")) {
-        t += `\n\nAmara is at the far end, with a tablet held flat against her leg, so that you can't see the screen. She doesn't ask what you're doing down here.\n\n"I'd the boarding list in my hand when the alarm went," she says. "I was out on the second ring, ticking people off. I ran down the tube, and when I stopped running I was still holding it. That's all there is to tell about how I got aboard."\n\nShe turns it the right way up. She doesn't hold it out to you, and she doesn't put it away.`;
+        t += `\n\nAmara is at the far end, with a tablet held flat against her leg, so that you can't see the screen.\n\n"I'd the boarding list in my hand when the alarm went," she says. "I was out on the second ring, ticking people off. I ran down the tube, and when I stopped running I was still holding it."\n\nShe doesn't hold it out to you, and she doesn't put it away.`;
       }
       return t;
     },

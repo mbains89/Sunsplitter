@@ -135,11 +135,11 @@ registerScenes({
     onEnter: () => { if (almostAsked().length < 2) return "lives_back"; },
     text: () => {
       const asked = almostAsked(), many = numberWord(asked.length);
-      return `There's a spring clip on your cabin door, for orders. Tonight there are ${many} pieces of paper in it, and none of them is an order.
+      return `Tonight there are ${many} pieces of paper in the clip on your cabin door, and none of them is an order.
 
 ${asked.map(who => ALMOST_NOTES[who]).join("\n\n")}
 
-You read them standing up, in the corridor, with your boots half undone. None of them is about work. You go through them again to make sure.
+You read them standing up, in the corridor, with your boots half undone. Then you go through them again.
 
 You've got one free hour before the next watch. You had been going to sleep in it.`;
     },

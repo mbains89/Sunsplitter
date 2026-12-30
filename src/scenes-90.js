@@ -65,13 +65,13 @@ registerScenes({
     text: () => {
       let t = `There's a hole in the bean sack. It's about as big as your thumbnail, and it's very neat.
 
-Everybody has been counted since the pad. Everybody has been weighed. It's three in the morning when you go and stand in the stores with the light off, and in a while there's a small dry sound. You switch the light on.
+At three in the morning you go and stand in the stores with the light off, and in a while there's a small dry sound. You switch the light on.
 
 It's a mouse.
 
 It's sitting on a tin of peaches with a bean in both hands. It looks at you. It doesn't stop chewing.`;
       if (isAlive("amara")) t += `\n\n"Oh, you little article," Amara breathes, behind you. "That's my seed stock you've got there." She sounds as if she might cry, and you can't tell which way.`;
-      if (isAlive("elias")) t += `\n\n"It got past me," says Elias. He's having some trouble with this. "I sealed that tube. I had eyes on every single thing that came through it."`;
+      if (isAlive("elias")) t += `\n\n"It got past me," says Elias. He's having some trouble with this. "I had eyes on every single thing that came through that tube."`;
       if (isAlive("sela")) t += `\n\n"Then there are more of us than we thought," says Sela.`;
       if (isAlive("lena")) t += `\n\n"They carry about forty things that I can't treat," says Lena. She has come closer than anyone else. "Look at its hands."`;
       return t;
@@ -95,12 +95,12 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
 
 GOOD MORNING, say the walls. OUR RECORDS SHOW THAT YOU HAVE NOT COMPLETED YOUR ANNUAL SAFETY COURSE. YOUR DOOR WILL OPEN WHEN YOU HAVE PASSED. THIS SHOULD TAKE ABOUT FORTY MINUTES. LET'S BEGIN WITH LIFTING.
 
-A picture has come up in the galley, of a man picking up a box. He's doing it wrong. He looks very happy.`;
+A picture has come up in the galley, of a man picking up a box. He looks very happy.`;
       // SUN-GRIPPING-ALARMS-01: one of them is behind one of the doors, and it's the cold store.
       if (isAlive("amara")) t += `\n\nEverybody's in here with you but Amara. She'd only gone into the cold store for a cup of beans. "I'm grand, love," she calls, through the door. "I've my coat on."\n\nHer coat is on the hook next to you.`;
-      if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. I'd rather that she didn't have fifty."`
+      if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. She can't have fifty."`
         : `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's two screws. It also runs the pressure doors, so think about that before you say yes."`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It also runs the pressure doors, so think about that before you say yes."`;
       if (isAlive("elias")) t += `\n\n"I passed this in March," says Elias, to the wall. The wall says that it has no record of that.`;
       return t;
     },
@@ -205,7 +205,7 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
 
 It says it at breakfast, on every speaker, and it plays four bars of a tune. There's nobody aboard called Daniel. There's a berth with his name on it. It's got a folded towel at one end, and a small wrapped soap.
 
-There were hundreds of people who were supposed to be here. Somebody very kind must have typed all of their birthdays in. The ship has been working its way through them, and until now the speakers were down.`;
+There were hundreds of people who were supposed to be here, and somebody very kind must have typed all of their birthdays in.`;
       if (isAlive("mira")) t += `\n\n"It's a list," says Mira. "It's one file. I can delete it in about a second." She has her hand on the panel. She hasn't got any further than that.`;
       if (isAlive("lena")) t += `\n\n"There's another one tomorrow," says Lena, reading over her cup. "There are two on Thursday. Thursday's twins."`;
       if (isAlive("amara")) t += `\n\n"I had them all on my list," Amara says. "I only had the berths. I never had the birthdays."`;

@@ -8,21 +8,19 @@ function signalSpoons() { return state.flags.telling === "a" && isAlive("mira");
 function signalSpoonsText() {
   const names = list => list.map(crewFirstName).join(" and "), go = SPOONS_GO.filter(isAlive), stay = SPOONS_STAY.filter(isAlive);
   if (state.past_known_by && state.past_known_by.elias) return `The signal is still repeating when you get back to the galley. The spoons are where they were, and so's yours.`;
-  let t = `Everybody has heard it before you have. The speaker in the galley has been picking it up since breakfast.
+  let t = `The speaker in the galley has been picking it up since breakfast. It's a voice, worn nearly through. It says a few letters, and then a position, and then it starts again.
 
-It's a voice, worn nearly through. It says a few letters, and then a position, and then it starts again.
+"It isn't the vault," says Mira. "I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time. I can't give you a figure for leaving it alone."
 
-"It isn't natural, and it isn't the vault," says Mira. "I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Investigating it"} will cost fuel and time. I can give you both figures. I can't give you one for leaving it alone."
-
-Somebody has drawn a line down the middle of the table with a wet finger. People have been putting their spoons down on one side of it or the other.`;
+Somebody has drawn a line down the middle of the table with a wet finger. People are putting their spoons down on one side or the other.`;
   t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} on the side by the door. ${go[0] === "amara" ? `"If it was us out there, love, I'd want somebody to come," says Amara.` : `"It is asking," says Sela. "I do not know what else it could be doing."`}`
     : `\n\nThere's nothing on the side by the door. You know whose would have been there.`;
-  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."${isAlive("lena") ? ` "I've got enough people to keep alive," says Lena.` : ``}` : `"I've got enough people to keep alive," says Lena.`}`;
+  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."` : `"I've got enough people to keep alive," says Lena.`}`;
   return `${t}
 
-Mira's is still in her cup. "I'm the one who has to fly it," she says. "I shouldn't get a vote as well."
+Mira's is still in her cup. "I'm the one who has to fly it," she says.
 
-There's one more on the table, and it's yours. They've left you room on both sides.`;
+There's one more on the table, and it's yours.`;
 }
 function signalSpoonsChoices(heardElias) {
   const amara = isAlive("amara");

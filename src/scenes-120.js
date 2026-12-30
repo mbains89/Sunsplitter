@@ -171,9 +171,9 @@ const ROOMS_TOLD = {
 You live in about a third of it. The rest was shut on the day that you left. An empty room wants as much heating as a full one, and there were two hundred and fourteen berths, and you.
 
 `;
-      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "I've been round them with a meter. The other two are only doors. The money ran out. There's a wall behind them, and the wall's been painted."
+      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "The other two are only doors. The money ran out. There's a wall behind them, and the wall's been painted."
 
-She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "It doesn't open one and a bit. I counted twice, because I knew that you'd ask."`
+She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "I counted twice, because I knew that you'd ask."`
         : `Seven of the doors have a cross on them. Five of those are rooms. The other two are only doors. The money ran out, and there's a wall behind them, and the wall has been painted.
 
 The parts are out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. That opens one.`;
@@ -182,16 +182,16 @@ The parts are out on the deck, in a row: a heater, a motor for a door, and forty
     1: () => {
       let t = `Behind a panel in the spine there are seven light switches in a row, each with a label. Five of them do something.
 
-${isAlive("mira") ? `"That's most of the ship," says Mira. "We shut it on the first day, to keep the heat in. I'd stopped thinking of it as rooms." She tries the other two, up and down. "These were never built. There's a label, and there's a wire, and then there's a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
+${isAlive("mira") ? `"That's most of the ship," says Mira. "We shut it on the first day, to keep the heat in. These two were never built. There's a label, and there's a wire, and then there's a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
 
-To open one of them you would need a heater, a motor for the door, and a great deal of pipe. You have a heater, a motor for a door, and a great deal of pipe. You have one of each.`;
+To open one of them you would need a heater, a motor for the door, and a great deal of pipe. You have one of each.`;
       return t;
     },
     3: () => {
       let t = `There's a key on a hook in engineering, with a tag on it that says REST OF SHIP. Behind it there's a drawing, with seven doors marked.
 
 `;
-      t += isAlive("mira") ? `"It does all of them," says Mira. "I've been round to see. Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it." She takes the key down and looks at it. "We shut them on the first day, to keep the heat in. Nobody has asked me for this since."
+      t += isAlive("mira") ? `"It does all of them," says Mira. "Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. We shut them on the first day, to keep the heat in. Nobody has asked me for this since."
 
 What a room wants is a heater, a motor for its door, and forty meters of pipe. She has written down what's in the stores next to that, on the back of her glove. "It comes to one," she says. "I could make it look like more, if I wrote smaller."`
         : `It does all of them. Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. They were shut on the first day, to keep the heat in, and nobody has asked for the key since.
@@ -230,7 +230,7 @@ ${isAlive("mira") ? `Mira has taken the old cargo hoist to pieces. "It hasn't li
 function roomsVoices() {
   const open = roomsOffered(), lines = [], stop = roomsStop();
   if (stop === 0) {
-    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`Lena looks at one of the doors, and then she looks at you. She doesn't say anything. She goes on not saying it for some time.`, `"I've operated on a galley table," says Lena. "It was before this ship. I didn't like the light."`, `"I'll tell you which one I want after you've picked," says Lena. "I don't want you to be kind about it."`]));
+    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`Lena looks at one of the doors, and then she looks at you. She doesn't say anything, for some time.`, `"I've operated on a galley table," says Lena. "It was before this ship. I didn't like the light."`, `"I'll tell you which one I want after you've picked," says Lena. "I don't want you to be kind about it."`]));
     if (open.includes("kitchen") && isAlive("amara")) lines.push(byRound([`Amara has put her finger on the big kitchen, and she's leaving it there.`, `"There's a proper oven behind that one," says Amara. "I'm not saying a word. I'm only standing near it."`, `"If it's the kitchen, I'll wash up for a week," says Amara. "If it's not, I'll do it anyway, and you'll hear about it."`]));
     else if (isAlive("amara")) lines.push(byRound([`"I'd no idea there was so much of it," says Amara. "It's like finding out that your aunt's got a west wing."`, `"All that," says Amara, "and we've been taking turns at the one sink."`, `"It's like a tin with the label off," says Amara. "You'd want to give it a shake first."`]));
     if (isAlive("elias")) lines.push(byRound([`"Or none," says Elias. "That's forty meters of pipe the hull could use."`, `"The hull has four bad seams," says Elias. "That pipe would do one of them."`, `"If it's none of them, say so," says Elias. "I'll have the pipe welded by the end of the watch."`]));

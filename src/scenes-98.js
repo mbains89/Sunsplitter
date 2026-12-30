@@ -41,7 +41,7 @@ registerScenes({
       const seen = Object.keys(DREAM_HOUSE).filter(isAlive).slice(0, 4).map(who => DREAM_HOUSE[who]);
       return `Somebody is telling a dream at breakfast. Nobody is listening, because it's a dream.
 
-It was a house. It was just an ordinary house, on a corner. You go in at the back. There's a staircase, and a landing, and right at the end of the landing there's a door with a light on under it.
+It was just an ordinary house, on a corner. You go in at the back. There's a staircase, and a landing, and right at the end of the landing there's a door with a light on under it.
 
 Somebody else has put their spoon down.
 
@@ -49,11 +49,9 @@ Somebody else has put their spoon down.
 
 After that they all talk at once.
 
-${seen.length ? `${seen.join("\n\n")}\n\n` : ``}They've all been there. It's been most nights, for about a week. None of them has ever lived in it. They go all the way round it, talking over each other, and they're as pleased as if they'd met somebody from home.
+${seen.length ? `${seen.join("\n\n")}\n\n` : ``}They've all been there, most nights, for about a week. None of them has ever lived in it. They're as pleased as if they'd met somebody from home.
 
-Then it stops, and they're all looking at you.
-
-You haven't had it. You haven't had any dreams at all.`;
+Then it stops, and they're all looking at you. You haven't had any dreams at all.`;
     },
     choices: [
       { text: "\"Draw it for me. All of you.\"", next: "later_back", effects: { cohesion: 4 }, flag: { matter_one: "drawn" },
