@@ -51,7 +51,8 @@ const FREE_AROUND = ["book_slate", "lead_prompt"];
 
 // SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
 // on (`who`, or a list of two), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
-// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written. Each scene leaves by lives_back.
+// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written, or the last
+// first in a second run (SUN-HANG-OUT-02), so that it doesn't begin with the same ones. Each scene leaves by lives_back.
 const HANGOUTS = {};
 function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
@@ -60,7 +61,9 @@ function hangoutDoors() {
   const done = hangoutsDone(), taken = new Set(), doors = [];
   if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
   for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
-  for (const [id, h] of Object.entries(HANGOUTS)) {
+  const rows = Object.entries(HANGOUTS);
+  if (state.flags.round === "2") rows.reverse();
+  for (const [id, h] of rows) {
     const whose = [].concat(h.who);
     if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
     whose.forEach(who => taken.add(who));
