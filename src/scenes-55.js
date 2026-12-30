@@ -35,7 +35,7 @@ registerScenes({
       const alone = nearlyAlone(), name = lastOneName();
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
         : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
-      if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, say it to our faces, love."\n\n`;
+      if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, Commander, you'll say it to our faces."\n\n`;
       if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01

@@ -170,7 +170,7 @@ Lena is in the hatchway. She has a mug in each hand. She looks at you, and then 
       { text: "\"Put it on the manifest. If it's medicine, it's everybody's.\"", next: "lives_back", effects: { supplies: 2 }, flag: { poppies: "shared" }, trust: { lena: -4 },
         reply: [{ who: "lena", text: `"That's the correct way to do it," says Lena. She writes the label herself. It says GENERAL USE. She presses so hard that the pen goes through.` }] },
       { text: "\"That's a food rack. Pull them.\"", next: "lives_back", effects: { supplies: 4, cohesion: -3 }, flag: { poppies: "pulled" }, affinity: { amara: -6 },
-        reply: [{ who: "amara", text: `"Right you are, Commander," says Amara. She has never called you that. She does it there and then, all eleven, one at a time. Lena stands in the hatchway and drinks both of the mugs.` }] }
+        reply: [{ who: "amara", text: `"Right you are, Commander," says Amara. You're only ever that when you're in trouble. She does it there and then, all eleven, one at a time. Lena stands in the hatchway and drinks both of the mugs.` }] }
     ]
   },
 
