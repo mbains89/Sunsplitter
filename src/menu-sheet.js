@@ -208,6 +208,11 @@ function awayFor(ms) {
   if (days < 14) return `${days} days`;
   return days < 60 ? `${Math.round(days / 7)} weeks` : "a long time";
 }
+// The same, as somebody aboard would write it (src/away-note.js).
+function awayInWords(ms) {
+  const hours = ms / 3600000;
+  return hours < 20 ? `${numberWord(Math.round(hours))} hours` : awayFor(ms).replace(/^\d+/, numberWord);
+}
 
 // The opening words of a screen: its first sentence, or two when the first is very short.
 function screenOpening(text) {
@@ -225,8 +230,10 @@ function whereYouWereHtml(savedAt, now) {
   if (typeof savedAt !== "number" || !(away >= WHERE_YOU_WERE_AFTER)) return "";
   const last = backlogPastEntries().filter(entry => entry.c && entry.c !== "Continue.").slice(-WHERE_YOU_WERE_ORDERS);
   if (!last.length) return "";
+  const note = awayNote(awayInWords(away)); // SUN-AWAY-NOTE-01
   return `<aside class="where-you-were" id="where-you-were" aria-labelledby="where-you-were-heading">` +
-    `<h2 id="where-you-were-heading">Where you left off</h2><p>It has been ${awayFor(away)}.</p><ul>` +
+    `<h2 id="where-you-were-heading">Where you left off</h2><p>It has been ${awayFor(away)}.</p>` +
+    (note ? `<p class="where-you-were-note"><span class="backlog-order-label">A note from ${escapeHtml(crewFirstName(note.who))}</span> ${escapeHtml(note.text)}</p>` : "") + `<ul>` +
     last.map(entry => `<li>${escapeHtml(screenOpening(entry.t))} <span class="where-you-were-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</span></li>`).join("") +
     `</ul><button type="button" class="btn" id="where-you-were-close">Carry on</button></aside>`;
 }
