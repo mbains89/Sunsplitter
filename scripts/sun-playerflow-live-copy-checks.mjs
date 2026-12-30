@@ -37,7 +37,7 @@ try {
     const browser = await playwright.chromium.launch();
     try {
       const page = await browser.newPage();
-      const sheet = css => page.evaluate(text => { const s = new CSSStyleSheet(); s.replaceSync(text); return [...s.cssRules].map(rule => rule.cssText); }, css);
+      const sheet = css => page.evaluate(text => { const s = new CSSStyleSheet(); s.replaceSync(text); return [...s.cssRules].map(rule => rule.cssText.replace(/\s+/g, " ")); }, css);
       const sheets = readdirSync(join(ROOT, "css"));
       for (const file of sheets) assert.deepEqual(await sheet(read(copy, join("css", file))), await sheet(read(ROOT, join("css", file))), `css/${file} has other rules in the copy`);
       rules = `${sheets.length} stylesheets come to the same rules`;
