@@ -25,13 +25,13 @@ console.log(`A: ${rules} rules for the picture's box, each with a stated width`)
 const playwright = await loadPlaywright();
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
-let dropOnce = "";
+let missing = ""; // this file answers 502 until it is cleared, also when the browser asks a second time by itself
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html";
   const file = resolve(ROOT, path);
   let body;
   try { if (!file.startsWith(ROOT + sep)) throw new Error("outside"); body = readFileSync(file); } catch { return response.writeHead(404).end(); }
-  if (dropOnce === path) { dropOnce = ""; return response.writeHead(502).end("bad gateway"); }
+  if (missing === path) return response.writeHead(502).end("bad gateway");
   response.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "public, max-age=0, must-revalidate" }).end(body);
 });
 await new Promise(done => server.listen(0, "127.0.0.1", done));
@@ -79,9 +79,10 @@ for (const engine of ["chromium", "webkit"]) {
 
     for (const path of ["src/engine-save.js", "src/engine.js"]) {
       const fresh = await (await browser.newContext({ viewport: { width: 390, height: 664 } })).newPage();
-      dropOnce = path;
+      missing = path;
       await fresh.goto(url, { waitUntil: "load" });
       assert.ok(await fresh.locator("#load-failure").count(), `${engine}: ${path} not arriving was not noticed`);
+      missing = "";
       await Promise.all([fresh.waitForNavigation({ waitUntil: "load" }), fresh.click("#load-failure button")]);
       assert.equal(await fresh.locator("#load-failure").count(), 0, `${engine}: Reload did not recover ${path}`);
       await fresh.close();
