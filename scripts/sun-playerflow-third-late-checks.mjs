@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SUN-THIRD-RUN-05: the late scenes that every third run comes to have a third set of words (THIRD_LATE, src/third-telling.js).
+// SUN-THIRD-RUN-05: the late scenes that every third run comes to have a third set of words (THIRD_LATE, src/tellings-*.js).
 //   1. in a third run each of them shares next to nothing with the first two, whoever is alive;
 //   2. it's no longer than they are, give or take a line, so that runs don't grow;
 //   3. nobody dead speaks, nothing is left blank, and the choices and the picture are the ones that were there before.

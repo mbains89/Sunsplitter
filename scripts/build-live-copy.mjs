@@ -2,12 +2,13 @@
 //
 //   node scripts/build-live-copy.mjs <empty folder> [commit]
 //
-// The repository stays as it is written, and still runs as it is: this is only for a deploy (Manraj, 2026-12-30, L-101).
+// The repository stays as it is written, and still runs as it is: this is only for a deploy (Manraj, 2026-12-30, L-101 and L-102).
 // Taken out of src/, css/ and sw.js: comments, and the spaces that lines begin with. No name, string or line of the story is
 // touched. Every script is read again afterwards, and has to come to the same words in the same order as the original.
+// Then the scripts of src/ go into one file, src/game.js, in the order that index.html loads them.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseScript, runWithParser } from "./node-parser.mjs";
@@ -42,6 +43,15 @@ export const lightStyle = css => css
   .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g, part => part.startsWith("/*") ? "" : part)
   .replace(/^\s+/gm, "").replace(/[ \t]+$/gm, "");
 
+// One file packs smaller than many, because the same words come back in all of them.
+export function joinScripts(page, read) {
+  const run = page.match(/(?:<script src="src\/[^"]+"><\/script>\s*)+/)?.[0] || "";
+  const files = [...run.matchAll(/src="(src\/[^"]+)"/g)].map(m => m[1]);
+  const joined = page.replace(run, '<script src="src/game.js"></script>\n');
+  if (!files.length || (joined.match(/<script[^>]* src=/g) || []).length !== 1) throw new Error("index.html loads a script of src/ apart from the others");
+  return { page: joined, files, code: files.map(read).join(";\n") };
+}
+
 export function buildLiveCopy(target, commit = "HEAD") {
   if (existsSync(target) && readdirSync(target).length) throw new Error(`${target} is not empty`);
   mkdirSync(target, { recursive: true });
@@ -50,6 +60,12 @@ export function buildLiveCopy(target, commit = "HEAD") {
   const change = (file, how) => writeFileSync(join(target, file), how(readFileSync(join(target, file), "utf8")));
   change("sw.js", lightScript);
   for (const file of readdirSync(join(target, "src"))) change(join("src", file), lightScript);
+  const { page, files, code } = joinScripts(readFileSync(join(target, "index.html"), "utf8"), file => readFileSync(join(target, file), "utf8"));
+  if (files.length !== readdirSync(join(target, "src")).length) throw new Error("src/ holds a file that index.html does not load");
+  parseScript(code);
+  for (const file of files) rmSync(join(target, file));
+  writeFileSync(join(target, "src/game.js"), code);
+  writeFileSync(join(target, "index.html"), page);
   for (const file of readdirSync(join(target, "css"))) change(join("css", file), lightStyle);
   // Netlify's own builds are switched off by this line; a deploy that somebody asked for must not be.
   change("netlify.toml", text => text.replace(/^ *ignore = .*\n/m, ""));
