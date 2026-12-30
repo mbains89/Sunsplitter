@@ -101,15 +101,15 @@ function exerciseDestination(fixtures, mode) {
       fixture(f);
       if (mode === "route") {
         resetRunState(); display("status");
-        if (f.opening === "ration") click("Ration everything, from now.");
+        if (f.opening === "ration") click("Ration the food first.");
         else if (f.opening === "repairs") click("The air and the hull.");
         else {
-          click("We need a destination.");
-          click(f.planet === "committed" ? "Set course. We go there" : "Not yet. Stabilize");
+          click("Find us somewhere to go first.");
+          click(f.planet === "committed" ? "Set course for it." : "Not yet. Mend");
         }
         const planet = state.flags.planet;
         // Controlled milestone contexts; actual relevant buttons, not a full playthrough.
-        display("transmission"); click("Log it, and hold course.");
+        display("transmission"); click("Don't go. Stay on course.");
         expect(state.flags.planet === planet && state.flags.signal === "ignore", "signal invented destination");
         display("act3_reckoning_cut"); click("Briefing. One hour.");
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");

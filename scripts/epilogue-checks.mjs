@@ -139,8 +139,8 @@ export function epilogueChecks(runtime) {
         const before = snapshot(), text = html(), saved = snapshotState();
         const next = recovered === 2 ? "act3_spine_next" : recovered === 1 ? "act3_reckoning_pattern" : "act2_tether_sighting";
         const expectedChoices = [
-          { text: "It's a bit colder. Leave it at that.", next },
-          { text: "Spend an hour mending something, where everybody can see you.", next, effects: { cohesion: 3, integrity: 1 } }
+          { text: "Don't explain yourself.", next },
+          { text: "Make up for it. Work an extra hour where they can see you.", next, effects: { cohesion: 3, integrity: 1 } }
         ];
         // exits and effects are pinned; the reply line (L-057) is prose, and flag holds only what was said (SUN-SMALL-ANSWERS-01)
         expect(JSON.stringify(scenes.debt_notice.choices.map(({ reply, flag, ...choice }) => choice)) === JSON.stringify(expectedChoices)
