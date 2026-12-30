@@ -34,7 +34,7 @@ try {
   page.on("request", r => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) outside.push(r.url()); });
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(origin);
-  const accept = page.getByRole("button", { name: "I am 18 or over — continue" });
+  const accept = page.getByRole("button", { name: "I am 18 or over" });
   const box = await accept.boundingBox();
   assert.ok(box && box.y + box.height <= 664, "the notice and its button do not fit a phone screen");
   assert.equal(await page.locator("#btn-begin").isVisible(), false, "Begin shows before the notice is accepted");

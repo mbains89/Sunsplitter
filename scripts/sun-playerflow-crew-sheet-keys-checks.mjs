@@ -24,7 +24,7 @@ const startRun = async (options = {}) => {
   context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options });
   page = await context.newPage();
   await page.goto(url);
-  await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
+  await page.getByRole("button", { name: "I am 18 or over", exact: true }).click();
   await page.locator("#btn-begin").click();
   // SUN-ONE-EVENING-01: a first run has no form here. It comes after Lena.
   await page.locator("#cinematic-skip").click();

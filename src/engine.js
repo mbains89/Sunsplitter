@@ -1060,10 +1060,7 @@ function readTextPace() {
 
 function syncTextPaceControls() {
   const paced = readTextPace() === "paced";
-  for (const id of ["btn-text-pace", "meta-text-pace"]) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = paced ? "Text: paced" : "Text: instant";
-  }
+  for (const id of ["btn-text-pace", "meta-text-pace"]) paintSetting(id, paced ? "Text: paced" : "Text: instant");
   const chip = document.getElementById("text-pace-chip");
   if (chip) {
     chip.textContent = paced
@@ -1159,17 +1156,14 @@ function applyReaderType() {
 function syncReaderTypeControls() {
   const size = readTextSize();
   const spacing = readLineSpacing();
-  const sizeBtn = document.getElementById("btn-text-size");
-  if (sizeBtn) sizeBtn.textContent = `Size: ${size}`;
+  paintSetting("btn-text-size", `Size: ${size}`);
   const sizeChip = document.getElementById("text-size-chip");
   if (sizeChip) sizeChip.textContent = TEXT_SIZE_CHIPS[size];
-  const spacingBtn = document.getElementById("btn-line-spacing");
-  if (spacingBtn) spacingBtn.textContent = `Spacing: ${spacing}`;
+  paintSetting("btn-line-spacing", `Spacing: ${spacing}`);
   const spacingChip = document.getElementById("line-spacing-chip");
   if (spacingChip) spacingChip.textContent = LINE_SPACING_CHIPS[spacing];
   const font = readReadingFont();
-  const fontBtn = document.getElementById("btn-reading-font");
-  if (fontBtn) fontBtn.textContent = `Font: ${READING_FONT_NAMES[font]}`;
+  paintSetting("btn-reading-font", `Font: ${READING_FONT_NAMES[font]}`);
   const fontChip = document.getElementById("reading-font-chip");
   if (fontChip) fontChip.textContent = READING_FONT_CHIPS[font];
 }
@@ -2361,7 +2355,7 @@ function paintCrewPanel(selectedKey) {
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${name}${word ? `<span class="crew-chip-word">${word}</span>` : ""}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2393,7 +2387,7 @@ function paintCrewPanel(selectedKey) {
 
   const livingN = order.filter(k => crew[k] && isAlive(k)).length;
   const listedN = order.filter(k => crew[k]).length;
-  const countLine = `<div class="crew-count" role="status">Crew · ${livingN} living / ${listedN} listed</div>`;
+  const countLine = `<div class="crew-count" role="status">${livingN} aboard${listedN > livingN ? `, ${listedN - livingN} lost` : ""}</div>`;
   el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
   // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
@@ -2456,7 +2450,6 @@ function makeChoice(choice) {
   let savedWhileBackgrounded = false;
   const resetBackgroundSave = () => { savedWhileBackgrounded = false; };
   const saveIfPlaying = () => {
-    pauseCinematicForBackground();
     if (!savedWhileBackgrounded && !preserveCompletedSlotUntilChoice) {
       try {
         const game = document.getElementById("game-screen");

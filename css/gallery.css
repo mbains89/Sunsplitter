@@ -86,11 +86,10 @@
   max-width: calc(100% - 12px);
   padding: 4px 8px;
   border: 1px solid var(--border);
-  background: rgba(8, 9, 11, 0.86);
+  background: rgba(12, 15, 19, 0.86);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
   line-height: 1.3;
   text-align: center;
   pointer-events: none;
@@ -169,7 +168,6 @@
   min-width: 0;
   padding-left: 6px;
   padding-right: 6px;
-  letter-spacing: 0.06em;
 }
 
 .gallery-viewer-actions .btn:disabled {

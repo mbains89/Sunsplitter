@@ -1,39 +1,197 @@
-/* Full-screen character sheet — playtest P2. Chip list stays the bounded #crew-panel. */
+/* SUN-CLEAN-LOOK-01 — the crew: everybody's face over the scene, and a page for each. The portrait stands still at the top,
+   whole behind the words, and the page moves over it. */
+.faces,
+#crew-panel .crew-chips {
+  display: grid;
+  grid-template-columns: repeat(var(--faces, 4), minmax(0, 1fr));
+  gap: 12px 6px;
+}
+
+.face,
+.crew-chip {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 400 14px/1.25 var(--font-ui);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s;
+}
+
+.face:active,
+.crew-chip:active {
+  transform: scale(0.97);
+}
+
+:is(.face, .crew-chip) :is(img, i) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 288 / 428;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+:is(.face, .crew-chip) i {
+  background: var(--panel-2);
+}
+
+:is(.face, .crew-chip) b {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.crew-chip.dead b,
+.face-dead b {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+
+/* The one whose page was open. */
+.crew-chip.selected :is(img, i) {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.crew-chip-word {
+  color: var(--gold);
+}
+
+.crew-chip.dead .crew-chip-word {
+  display: none;
+}
+
+#crew-panel {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 10px;
+  max-height: min(72dvh, 560px);
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#crew-panel.visible {
+  display: flex;
+}
+
+.crew-count {
+  color: var(--dim);
+}
+
+@media (max-width: 480px) and (min-width: 350px) {
+  #crew-panel .crew-chips,
+  #what-remains-faces .faces {
+    --faces: 5;
+  }
+}
+
+#what-remains-faces {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 0 24px;
+}
+
+#what-remains-faces ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#what-remains-faces .face {
+  cursor: default;
+  transform: none;
+}
+
+/* The page about somebody says all this in words. */
+.crew-detail {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  #crew-panel .crew-chips {
+    grid-template-columns: repeat(9, minmax(0, 92px));
+    justify-content: center;
+  }
+  .crew-detail {
+    display: block;
+    color: var(--dim);
+  }
+}
+
+/* ---- Somebody's page ---- */
 #crew-sheet {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 40;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px calc(16px + var(--safe-bottom));
-  /* SUN-PHONE-UI-POLISH-01 — opaque: story text and the bottom bar no longer show through. */
-  background: var(--bg);
   overflow-y: auto;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  background: var(--bg);
 }
 
 #crew-sheet.visible {
-  display: flex;
+  display: block;
 }
 
-#crew-sheet-close {
-  align-self: flex-start;
-  flex-shrink: 0;
+#crew-sheet-top {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  margin-bottom: -52px;
+  padding: var(--safe-top) 8px 0;
+}
+
+#crew-sheet-top .icon-btn {
+  background: #0c0f13c8;
+}
+
+#crew-sheet-top b {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bright);
+  opacity: 0;
+}
+
+/* Once the words have come up to it, it's a heading of its own, with nothing showing through. */
+#crew-sheet-top.solid {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#crew-sheet-top.solid .icon-btn {
+  background: none;
+}
+
+#crew-sheet-top.solid b {
+  opacity: 1;
 }
 
 #crew-sheet-portrait-wrap {
   display: none;
-  flex: 1 1 auto;
-  min-height: 0;
-  width: min(100%, 420px);
-  margin: 0 auto;
-  border: 1px solid var(--border);
-  background: #0d0d0f;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: 34rem;
   aspect-ratio: 784 / 1168;
-  max-height: min(62dvh, 640px);
-  overflow: hidden;
+  margin: 0 auto;
 }
 
 #crew-sheet-portrait-wrap.visible {
@@ -41,57 +199,194 @@
 }
 
 #crew-sheet-image {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
-  object-position: center 18%;
-  filter: saturate(0.82) contrast(1.06);
 }
 
 #crew-sheet-body {
-  flex-shrink: 0;
-  width: min(100%, 520px);
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 34rem;
+  min-height: 60dvh;
   margin: 0 auto;
+  padding: 16px 14px calc(24px + var(--safe-bottom, 0px));
+  border-radius: 18px 18px 0 0;
+  background: var(--bg);
+}
+
+/* It begins half way down the picture; with something to do together, a little higher. */
+#crew-sheet-portrait-wrap.visible + #crew-sheet-body {
+  margin-top: calc(min(52dvh, 100vw * 1168 / 784) - min(100vw, 34rem) * 1168 / 784);
+}
+
+#app.free-time ~ #crew-sheet #crew-sheet-portrait-wrap.visible + #crew-sheet-body,
+#app.free-time #crew-sheet-portrait-wrap.visible + #crew-sheet-body {
+  margin-top: calc(min(42dvh, 100vw * 1168 / 784) - min(100vw, 34rem) * 1168 / 784);
+}
+
+#crew-sheet.whole #crew-sheet-body {
+  visibility: hidden;
+}
+
+#crew-sheet.whole {
+  overflow: hidden;
+}
+
+#crew-sheet.whole #crew-sheet-portrait-wrap.visible {
+  aspect-ratio: auto;
+  max-width: none;
+  height: 100%;
+}
+
+#crew-sheet.whole #crew-sheet-image {
+  object-fit: contain;
 }
 
 #crew-sheet-name {
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e4e4e4;
-  margin-bottom: 4px;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--bright);
 }
 
-#crew-sheet-role,
-#crew-sheet-facts,
-#crew-sheet-bio {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text);
-  line-height: 1.45;
-}
-
-#crew-sheet-role,
-#crew-sheet-facts {
+#crew-sheet-role {
   color: var(--dim);
-  margin-bottom: 8px;
 }
 
-#crew-sheet-facts { white-space: pre-line; } /* the condition, and under it how they are with you today */
-
-/* SUN-A-WORD-WITH-01: the questions, and the answer under them in the story's own type. */
-#crew-sheet-ask {
-  margin: 4px 0 14px;
+#crew-sheet-facts {
+  margin: 8px 0 16px;
+  white-space: pre-line;
+  color: var(--text);
 }
 
+#crew-sheet-facts:empty {
+  display: none;
+}
+
+/* What the two of you can do now. */
+#crew-sheet-now:not(:empty) {
+  overflow: hidden;
+  margin: 0 0 20px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+#crew-sheet-now .choice-btn {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+#crew-sheet-now .choice-btn + .choice-btn {
+  border-top: 1px solid var(--border);
+}
+
+#crew-sheet-now .choice-btn > b {
+  display: block;
+  color: var(--bright);
+}
+
+#crew-sheet-now .choice-btn > b ~ .choice-label :is(b, strong) {
+  font-weight: 400;
+}
+
+#crew-sheet-now .choice-btn > b ~ .choice-label {
+  color: var(--dim);
+}
+
+#crew-sheet-now .crew-none {
+  margin: 0;
+  padding: 12px 14px;
+}
+
+/* SUN-YOU-AND-THEM-01 (L-108): how it stands, what is left, and what you've done. */
+#crew-sheet-history {
+  margin: 0 0 20px;
+  font-size: calc(1rem * var(--reader-size, 1));
+  line-height: 1.5;
+}
+
+#crew-sheet-history:empty {
+  display: none;
+}
+
+#crew-sheet-history :is(h3, h4),
 #crew-sheet-ask-heading {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  margin: 24px 0 6px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--dim);
-  margin-bottom: 8px;
+}
+
+#crew-sheet-history h3 {
+  margin-top: 0;
+}
+
+#crew-sheet-history :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#crew-sheet-history p {
+  margin: 0;
+}
+
+#crew-sheet-history li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+#crew-sheet-history li:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+#crew-sheet-history .crew-past b {
+  display: block;
+  font-weight: 400;
+  color: var(--bright);
+}
+
+#crew-sheet-history .crew-past span,
+.crew-none,
+#crew-sheet-history .crew-marks {
+  color: var(--dim);
+}
+
+#crew-sheet-history .crew-marks {
+  margin-top: 12px;
+}
+
+#crew-sheet-history summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  border-top: 1px solid var(--border);
+  color: var(--gold);
+  cursor: pointer;
+}
+
+#crew-sheet-history summary::-webkit-details-marker {
+  display: none;
+}
+
+#crew-sheet-history details[open] > summary {
+  display: none;
+}
+
+#crew-sheet-history details ol {
+  border-top: 1px solid var(--border);
+}
+
+/* SUN-A-WORD-WITH-01: the questions, and the answer under them. */
+#crew-sheet-ask {
+  margin: 0 0 20px;
 }
 
 #crew-sheet-questions {
@@ -102,186 +397,76 @@
 
 #crew-sheet-questions .btn {
   min-height: 44px;
-  padding-left: 12px;
-  padding-right: 12px;
-  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-radius: 22px;
+  font-weight: 400;
 }
 
 #crew-sheet-questions .btn[aria-pressed="true"] {
-  border-color: var(--accent);
+  border-color: var(--gold);
 }
 
 #crew-sheet-answer {
-  margin-top: 12px;
-  line-height: 1.6;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bubble);
+  color: var(--bright);
 }
 
 #crew-sheet-bio {
-  color: var(--text);
+  color: var(--dim);
 }
 
-.crew-count {
-  font: 600 12px/1.4 system-ui, sans-serif;
-  color: #c8d4e0;
-  margin: 0 0 0.5rem;
-  letter-spacing: 0.02em;
-}
-
-/* SUN-036-PC-STATES-01 — open and selected stay distinct from hover. 48px targets unchanged. */
-#btn-crew:hover { background: var(--panel-2); }
-#btn-crew[aria-expanded="true"] {
-  background: #1a1e26;
-  box-shadow: inset 0 0 0 1px rgba(154, 58, 58, 0.35);
-}
-#btn-crew:active { background: #1c222c; }
-.crew-chip:hover {
-  border-color: var(--cyan);
-  background: #1a1e26;
-}
-.crew-chip:active {
-  border-color: var(--accent-dim);
-  background: #12151a;
-}
-.crew-chip.selected,
-.crew-chip.selected:hover,
-.crew-chip.selected:focus-visible {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(154, 58, 58, 0.25);
-}
-
-/* SUN-036-CREW-SHEET-WIDE-01 — desktop side-by-side + shape preserve (contain wins over cover) */
-#crew-sheet-image {
-  object-fit: contain;
-  width: auto;
-  height: auto;
-  max-width: min(100%, 420px);
-  max-height: min(78dvh, 640px);
-}
-
-@media (min-width: 1024px) {
+/* Beside the words where there is room for both: a phone held sideways, and a wide screen. */
+@media (orientation: landscape) and (min-width: 520px) {
   #crew-sheet.visible {
     display: grid;
-    grid-template-columns: minmax(260px, 420px) minmax(0, 520px);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 34rem);
     justify-content: center;
-    align-content: start;
     align-items: start;
-    column-gap: 28px;
-    row-gap: 10px;
+    column-gap: 24px;
+    padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
   }
-  #crew-sheet-close {
+  #crew-sheet-top {
     grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: start;
+    margin: 0;
+    background: var(--bg);
   }
   #crew-sheet-portrait-wrap.visible {
-    grid-column: 1;
-    grid-row: 2;
-    width: 100%;
-    margin: 0;
-    max-height: min(78dvh, 640px);
-    position: sticky;
-    top: 0;
-  }
-  #crew-sheet-body {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  #crew-sheet-portrait-wrap.visible + #crew-sheet-body {
-    grid-column: 2;
-    margin: 0;
-  }
-}
-
-/* SUN-036 phone: picture follows frame real height, no cutoff, no dvh on portrait */
-@media (max-width: 1023px) {
-  #crew-sheet-portrait-wrap.visible {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    /* height/max-height/overflow unchanged */
+    top: 60px;
+    width: auto;
+    height: min(100dvh - 72px, 720px);
+    margin: 8px 0;
   }
   #crew-sheet-image {
-    max-height: 100%;
-    max-width: 100%;
-    height: auto;
-    width: auto;
-    object-fit: contain;
+    border-radius: 14px;
+  }
+  #crew-sheet-portrait-wrap.visible + #crew-sheet-body,
+  #app.free-time #crew-sheet-portrait-wrap.visible + #crew-sheet-body {
+    width: 100%;
+    margin: 0;
   }
 }
-
-/* SUN-A-WORD-WITH-01: on an upright phone the questions scroll into view; the portrait doesn't shrink to make room for them. */
-@media (max-width: 1023px) and (orientation: portrait) {
-  #crew-sheet-portrait-wrap.visible {
-    flex: 0 0 auto;
-    height: min(50dvh, 560px);
-  }
-}
-
-/* SUN-YOU-AND-THEM-01 (L-108): you and them. What is left, and what you've done, in the story's own type. */
-#crew-sheet-top {
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-  position: sticky;
-  top: -12px; /* the sheet's own padding */
-  z-index: 1;
-  margin: -12px -14px 0;
-  padding: 12px 14px 8px;
-  background: var(--bg);
-}
-
-#crew-sheet-close { margin-right: auto; }
-
-#crew-sheet-prev,
-#crew-sheet-next {
-  min-width: 56px;
-  padding-inline: 0;
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-#crew-sheet-history { margin: 14px 0 20px; font-size: calc(1rem * var(--reader-size, 1)); line-height: 1.5; }
-#crew-sheet-history:empty { display: none; }
-#crew-sheet-history h3 { font-size: 1.12em; font-weight: 600; color: #e4e4e4; margin-bottom: 4px; }
-#crew-sheet-history h4 { font-size: 1em; font-weight: 600; color: #e4e4e4; margin: 16px 0 4px; }
-#crew-sheet-history ul,
-#crew-sheet-history ol { list-style: none; }
-#crew-sheet-history li { padding: 8px 0; border-top: 1px solid var(--border); }
-#crew-sheet-history li:first-child { border-top: 0; }
-#crew-sheet-history .crew-past b { display: block; font-weight: 600; }
-#crew-sheet-history .crew-past span,
-#crew-sheet-history .crew-none,
-#crew-sheet-history .crew-marks { color: #a4abb5; }
-#crew-sheet-history .crew-ahead li { padding-left: 16px; position: relative; }
-#crew-sheet-history .crew-ahead li::before { content: ""; position: absolute; left: 0; top: calc(8px + 0.55em); width: 6px; height: 6px; background: var(--focus); }
-#crew-sheet-history .crew-marks { margin-top: 12px; }
-#crew-sheet-history summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; border-top: 1px solid var(--border); }
-#crew-sheet-history summary::-webkit-details-marker { display: none; }
-#crew-sheet-history details[open] > summary { display: none; }
-#crew-sheet-history details ol { border-top: 1px solid var(--border); }
-
-.crew-chip-word { display: block; margin-top: 2px; font-size: 13px; color: #e0b98a; letter-spacing: 0; }
-.crew-chip.dead .crew-chip-word { display: none; }
 
 /* SUN-WHAT-CHANGED-01: what you chose, what it moved and the answer to it stand together in one box, over the new scene. */
 #choice-made,
 .scene-text p.choice-reply {
   margin: 0;
   padding: 10px 14px;
-  border-left: 3px solid #5a636f;
-  background: rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+  background: var(--panel);
 }
 .scene-text #choice-made + p,
 .scene-text p.choice-reply + p { margin-top: 1.1em; }
+.scene-text :is(#choice-made, p.choice-reply) + .scene-head { margin-top: 20px; }
 .scene-text #choice-made + p.choice-reply,
 .scene-text p.choice-reply + p.choice-reply { margin-top: 0; padding-top: 0; }
-.scene-text #choice-made .chose { margin: 0; color: #e4e4e4; }
-.scene-text #choice-made .chose span { color: #a4abb5; }
+.scene-text #choice-made .chose { margin: 0; color: var(--bright); }
+.scene-text #choice-made .chose span { color: var(--dim); }
 #choice-made .moved { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font: 400 0.9em/1.3 var(--font-ui); }
 #choice-made .moved > span { margin: 0; padding: 6px 0; }
 #choice-made button { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-#choice-made b { color: #e4e4e4; font-weight: 600; text-decoration: underline; text-decoration-color: #5a636f; text-underline-offset: 4px; }
+#choice-made b { color: var(--bright); font-weight: 600; text-decoration: underline; text-decoration-color: #5a636f; text-underline-offset: 4px; }
 
 #choices .choice-effects > span:last-child { margin-right: 0; }

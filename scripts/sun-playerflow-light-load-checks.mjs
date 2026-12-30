@@ -114,7 +114,7 @@ for (const engineName of ["chromium", "webkit"]) {
     await loaded;
     await fresh.locator("#title-screen").waitFor({ state: "visible", timeout: 10000 });
     assert.deepEqual(await fresh.evaluate(() => [localStorage.getItem("sunsplitter_tone_ack_v1"), document.querySelector("#tone-screen .btn").textContent, document.querySelector("#tone-screen .btn").hasAttribute("aria-disabled")]),
-      ["1", "I am 18 or over — continue", false], say("an early tap was not carried through"));
+      ["1", "I am 18 or over", false], say("an early tap was not carried through"));
     await fresh.close();
 
     const page = await open(390, 664);

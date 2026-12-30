@@ -102,8 +102,8 @@ function readDimRead() {
 function syncDimRead() {
   const on = readDimRead() === "on", root = document.documentElement;
   if (root && root.setAttribute) { if (on) root.removeAttribute("data-dim-read"); else root.setAttribute("data-dim-read", "off"); }
-  const button = document.getElementById("btn-dim-read"), chip = document.getElementById("dim-read-chip");
-  if (button) button.textContent = on ? "Read before: dimmed" : "Read before: as new";
+  const chip = document.getElementById("dim-read-chip");
+  paintSetting("btn-dim-read", on ? "Read before: dimmed" : "Read before: as new");
   if (chip) chip.textContent = on ? "Dimmed · on a later run, new text stands out" : "As new · all the text looks the same";
 }
 function toggleDimRead() {

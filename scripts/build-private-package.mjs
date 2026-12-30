@@ -31,7 +31,6 @@ const FONT_LICENSES = [
   [/^fonts\/OpenDyslexic-/, FONT_LICENSE_PATH],
   [/^fonts\/ibm-plex-sans-/, "fonts/OFL-IBM-Plex-Sans.txt"],
   [/^fonts\/patrick-hand-/, "fonts/OFL-Patrick-Hand.txt"], // SUN-SELA-CARD-01
-  [/^fonts\/share-tech-mono-/, "fonts/OFL-Share-Tech-Mono.txt"]
 ];
 const FONT_LICENSE_PATHS = new Set(FONT_LICENSES.map(([, path]) => path));
 

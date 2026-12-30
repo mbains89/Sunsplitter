@@ -101,7 +101,7 @@ for (const engine of ["chromium", "webkit"]) {
     await opened;
     assert.equal(await slow.locator("#boot-line").count(), 0, `${engine}: the loading line stayed`);
     assert.equal(await slow.locator("#title-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
-    assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'", "400 16px 'Share Tech Mono'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
+    assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
     await slow.close();
     console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, the report opens and copies, a missing file recovers`);
   } finally { await browser.close(); }
