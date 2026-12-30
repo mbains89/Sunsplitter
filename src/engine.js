@@ -803,11 +803,11 @@ const SPARE_PARAGRAPHS = {
     "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
   aftermath: [150, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
     "It had to be the whole ring", "He doesn't say that he's sorry", "of the bunks", "empty bunk", "The air still tastes of metal", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early"]],
-  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "tell the ones in the glass", "It takes her three goes to say it"]],
+  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "It takes her three goes to say it", "There isn't a clean one", "who the passengers are"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
     "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
-  act2_tether_sighting: [260, ["The annex was built to carry seeds", "It was built to keep the seeds alive", "He has been keeping a garden for people who could not see it"]]
+  act2_tether_sighting: [260, ["The annex was built to carry seeds", "He has been keeping a garden for people who could not see it"]]
 };
 
 function tightText(id, raw) {

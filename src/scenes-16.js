@@ -282,7 +282,7 @@ function eveningOffers() {
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
   if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
-    opts.push({ text: "Take the hull job nobody has got to. Two suits, one rail.", next: "outside_lock" });
+    opts.push({ text: "Go outside and mend the hull.", next: "outside_lock" });
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
   if (isAlive("jiro") && !f.book && act3SpineSpent() >= 2) {
@@ -516,10 +516,10 @@ registerScenes({
       return t;
     },
     get choices() { return saidOtherwise([
-      { text: "Bring her in. Make the burn.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Bring her in with everything turned off. It'll be a rough seal.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I'll check it at oh-four-hundred."` }] },
+      { text: "Bring her aboard. Spend the fuel.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
+      { text: "Bring her aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I'll check it at oh-four-hundred."` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
-      { text: "Don't acknowledge. Hold course.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
+      { text: "Don't answer. Leave her out there.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [
       { text: "\"Nothing that we'll miss.\" Burn, and dock her properly.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "fine" }, reply: [`"Received," says the voice. "Nothing that you'll miss." There's a long gap. "That isn't what I got. Coming in."`, { who: "mira", text: `Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
       { text: "\"More than we've got. Come in anyway.\" Dock on dead systems, and accept a rough seal.", flag: { busDowngraded: true, reaction_mass_spent: true, said_mass: "much" }, reply: [`There's nothing for eleven seconds. "Received," says the voice. "That's what I got as well. I'll bring my own cup."`, { who: "mira", text: `The seal takes on the third try. "Rough," says Mira, with her palm on the weld. "It isn't failing. I can live with rough. I'll check it at oh-four-hundred."` }] },

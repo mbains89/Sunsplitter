@@ -122,7 +122,7 @@ registerScenes({
       const out = [];
       if (isAlive("lena")) {
         out.push({ text: "Stay with Lena. Ask what she needs.", next: "lena_dying", effects: { cohesion: 3 }, affinity: { lena: 10 } });
-        out.push({ text: "Tell her that you've heard it. Go back to work.", flag: { said_months: "moved" }, next: "past_leak", effects: { cohesion: 1, integrity: 3 }, reply: [{ who: "lena", text: `"Good," says Lena. "That's how I'd like everybody to take it." She holds on to the chart a moment longer, and then she puts it in with the others.` }, `You've got to the bottom of the repair list before the shift is out.`] });
+        out.push({ text: "Tell her that you've understood, and go back to work.", flag: { said_months: "moved" }, next: "past_leak", effects: { cohesion: 1, integrity: 3 }, reply: [{ who: "lena", text: `"Good," says Lena. "That's how I'd like everybody to take it." She holds on to the chart a moment longer, and then she puts it in with the others.` }, `You've got to the bottom of the repair list before the shift is out.`] });
       } else {
         out.push({ text: "Medical is empty. Go back to work.", next: "past_leak", effects: { cohesion: -2 } });
       }
@@ -144,11 +144,11 @@ registerScenes({
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       const opts = [
-        { text: "Promise her the work will matter. Then go deal with the crew.", flag: { said_months: "matter" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"It had better," says Lena. "I'm not doing it for the food."` }], effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
-        { text: "Ask her whether the vault should outrank her own remaining time.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"I'd be a poor sort of doctor if I said no," says Lena. "And I'm not going to say yes. You'll have to be the one who says it. I'm sorry about that."` }], effects: { cohesion: -2 }, lean: { future: 2 } }
+        { text: "Promise her that her work will matter.", flag: { said_months: "matter" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"It had better," says Lena. "I'm not doing it for the food."` }], effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
+        { text: "Ask her if the vault should come before her treatment.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"I'd be a poor sort of doctor if I said no," says Lena. "And I'm not going to say yes. You'll have to be the one who says it. I'm sorry about that."` }], effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
-        opts.unshift({ text: "Keep hold of her hand, and stay.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
+        opts.unshift({ text: "Keep hold of her hand, and stay the night.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
       }
       return opts;
     }
