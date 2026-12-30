@@ -14,7 +14,7 @@ BEFORE.bench = {
       text: "Bunks made up for thousands. Six hundred and eleven people came to ask you for one. You had a folding table, in a school gym, and a bell. They had four minutes each." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "You said yes to three of them. On the last day somebody offered you a berth of your own. You didn't ask whose it had been." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. You think that you can hear a bell, and you open your eyes." }
   ],
 

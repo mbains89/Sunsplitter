@@ -15,7 +15,7 @@ BEFORE.boat = {
       text: "This isn't your first ship. The first one was the Patience. She carried ore, and there were thirty-one of you." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "You shut a door, and there were six people on the other side of it. You brought twenty-five home. It took the inquiry four months to say that you'd done everything right." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. You know that color. In the medical bay, a man is dying on the next table, and you've counted the doors before you open your eyes." }
   ],
 

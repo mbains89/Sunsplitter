@@ -20,7 +20,7 @@ const MAX_STEPS = 400;
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
 // This is the only place that holds it; scripts/swap-picture.py moves it by itself.
-const AUDITED_IMAGES_TREE = "972754350af45967d9718e2461194af85942358c"; // + SUN-GPT-PICTURES-01, eleven, all clothed, looked at (was be3a4d35); + SUN-OPENING-PICTURES-03, Lena at the hatch, clothed, looked at (was 0bab4726); + SUN-OPENING-PICTURES-02, clothed
+const AUDITED_IMAGES_TREE = "f13e4112cf68b0215129e7f4934568055dccd1ef"; // + SUN-GPT-PICTURES-02, seven, all clothed, looked at (was 97275435); + SUN-GPT-PICTURES-01, eleven, all clothed, looked at (was be3a4d35); + SUN-OPENING-PICTURES-03, Lena at the hatch, clothed, looked at (was 0bab4726); + SUN-OPENING-PICTURES-02, clothed
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",
