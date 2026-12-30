@@ -267,7 +267,7 @@ const LANDFALL_SAID = {
     open: () => `"We could land there," Jiro says. "One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do."`,
     openAlone: () => `"We could land there," Jiro says. "One pass. I've checked that twice."`,
     vent: () => `"I can point us at it," Jiro says. "Landing takes six people who answer when you call them. I've counted. I don't get to six."`,
-    hands: n => `"I can point us at it," Jiro says. "Landing takes six people. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
+    hands: n => `"I can point us at it," Jiro says. "Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one."`,
     spent: () => `"I can point us at it," Jiro says. "There's nothing to start a town with. We burned that, keeping this room warm. I'm in this room. I'm only reading you the plan."`,
     embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
     hull: () => `"I can point us at it," Jiro says. "The hull won't stand the braking. We'd get there. I can't give you a position for afterward."`,
@@ -278,7 +278,7 @@ const LANDFALL_SAID = {
   mira: {
     open: () => `"We could land this ship," Mira says. "I've been over the numbers since yesterday, looking for the one that doesn't close."`,
     vent: () => `"The drive will take us there," Mira says. "Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long."`,
-    hands: n => `"The drive will take us there," Mira says. "Landing needs six people, and there are ${n} of us. I tried to automate the rest. It fails in the second minute, every time."`,
+    hands: n => `"The drive will take us there," Mira says. "Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time."`,
     spent: () => `"The drive will take us there," Mira says. "There's nothing to land. We spent it on heat. I'm warm, so I can't complain about it accurately."`,
     embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}."`,
     hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
@@ -914,7 +914,7 @@ function beforeLastOrderLine() {
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
 // SUN-SHORT-HUBS-01: one voice before the last order. Whoever is closest, or the crew about their vote, or the ship.
-function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || shipNote("final_choice")).trim(); }
+function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice"))).trim(); }
 
 // The closing image, aboard: one for a partner, one for someone close who is not.
 const CLOSING_PARTNER = {

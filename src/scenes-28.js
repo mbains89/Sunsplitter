@@ -157,7 +157,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       } else if (state.flags.planet === "committed") {
         t += `The course is still locked on the rogue planet. You can hold it, change it, or give it up.\n\n`;
       } else {
-        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock.${postedWindow ? ` Jiro has one pass at it on the board.` : state.flags.planet === "deferred" ? ` You told it to wait.` : ``} You can set course for it, or decide that you don't need a destination.\n\n`;
+        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock.${postedWindow ? ` There is one pass at it, on the board.` : state.flags.planet === "deferred" ? ` You told it to wait.` : ``} You can set course for it, or decide that you don't need a destination.\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
       if (state.flags.patch !== "aborted" && !formRead) {

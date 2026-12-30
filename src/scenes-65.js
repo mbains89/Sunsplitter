@@ -19,64 +19,64 @@
 const COURSE_PLACES = {
   tender: {
     sight: `is heavy and cold, and shows no lamp at all`,
-    order: "Burn for the heavy one with no lamp.", mark: "Heavy, no lamp", name: "Fuel tender nine",
+    order: "Go to the heavy one with no lamp.", mark: "Heavy, no lamp", name: "Fuel tender nine",
     note: () => ({ signed: "Delivery signed for", rourke: "Signed for by M. Rourke", cut: "Lines cut" })[state.flags.tender]
   },
   relay: {
     sight: `is no bigger than a stove, and blinks once a minute`,
-    order: "Burn for the small one that blinks.", mark: "Small, blinking", name: "The mail buoy",
+    order: "Go to the small one that blinks.", mark: "Small, blinking", name: "The mail buoy",
     note: () => ({ given: "Letters handed over", opened: "Letters read, then handed over", held: "One letter kept back", left: "Letters left aboard it" })[state.flags.relay]
   },
   lighter: {
     sight: `is white, and has something painted down one side in red`,
-    order: "Burn for the white one.", mark: "White, red paint", name: "The hospital lighter",
+    order: "Go to the white one.", mark: "White, red paint", name: "The hospital lighter",
     note: () => ({ signed: "The book came home with you", shared: "Half left, and the lamp on", emptied: "Locker emptied", passed: "You didn't go in" })[state.flags.lighter]
   },
   barge: {
     sight: `is gray, and cut off square at both ends, and comes up on the scope as you`,
-    order: "Burn for the gray one that comes up as you.", mark: "Gray, reads as you", name: "The twin's cargo section",
+    order: "Go to the gray one that comes up as you.", mark: "Gray, reads as you", name: "The twin's cargo section",
     note: () => ({ vault: "Vault parts brought off", seed: "Seed and tins brought off", plate: "Hull plate brought off", boots: "One crate of small boots", passed: "You didn't go in" })[state.flags.barge]
   },
   // SUN-MORE-PLACES-01, src/scenes-67.js and 68
   suite: {
     sight: `is pink, as far as anybody can tell`,
-    order: "Burn for the pink one.", mark: "Pink", name: "The honeymoon suite",
+    order: "Go to the pink one.", mark: "Pink", name: "The honeymoon suite",
     note: () => ({ bath: "Everybody had a bath", bar: "Fridge emptied", night: "You stayed the night", stripped: "You didn't go in" })[state.flags.suite]
   },
   sail: {
     sight: `is very bright, and very thin, and is coming the other way`,
-    order: "Burn for the bright one that's coming the other way.", mark: "Bright, inbound", name: "The boat with a sail",
+    order: "Go to the bright one that's coming the other way.", mark: "Bright, inbound", name: "The boat with a sail",
     note: () => ({ told: "You told her", won: "You told her she'd won", asked: "She'd rather not know yet", silent: "You didn't answer" })[state.flags.sail]
   },
   customs: {
     sight: `has a red light on it, and appears to have a barrier`,
-    order: "Burn for the one with the red light.", mark: "Red light, barrier", name: "The customs post",
+    order: "Go to the one with the red light.", mark: "Red light, barrier", name: "The customs post",
     note: () => ({ signed: "You signed for them", all: "Everybody signed for them", cargo: "Declared as goods", passed: "Nothing to declare" })[state.flags.customs]
   },
   knock: {
     sight: `is small and black, and doesn't show anything at all, except that it is there`,
-    order: "Burn for the small black one.", mark: "Small, black", name: "The door",
+    order: "Go to the small black one.", mark: "Small, black", name: "The door",
     note: () => ({ stores: "Stores brought off", shut: "Welded shut again", open: "Left open, lamp on", left: "Never opened" })[state.flags.knock]
   },
   // SUN-MORE-PLACES-02, src/scenes-95.js and 96
   hive: {
     sight: `is warm, and hums on every channel at once`,
-    order: "Burn for the one that hums.", mark: "Warm, humming", name: "The beehives",
+    order: "Go to the one that hums.", mark: "Warm, humming", name: "The beehives",
     note: () => ({ aboard: "They came home with you", honey: "One comb brought off", told: "You told them", passed: "You didn't go in" })[state.flags.hive]
   },
   diner: {
     sight: `has a sign on it that is still lit, and that appears to be a cup of coffee`,
-    order: "Burn for the cup of coffee.", mark: "A lit sign, a cup", name: "The all-night diner",
+    order: "Go to the cup of coffee.", mark: "A lit sign, a cup", name: "The all-night diner",
     note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the sign" : "")
   },
   probe: {
     sight: `is very small, and very old, and is saying something, quite quietly`,
-    order: "Burn for the small old one.", mark: "Small, talking", name: "The old probe",
+    order: "Go to the small old one.", mark: "Small, talking", name: "The old probe",
     note: () => ({ company: "Answered every nine hours", names: "Your names are on it", battery: "Running on your battery", stripped: "Gone quiet", passed: "You didn't disturb it" })[state.flags.probe]
   },
   mirror: {
     sight: `is as big as a field, and completely flat, and has nothing on it whatever`,
-    order: "Burn for the big flat one.", mark: "Big, flat, blank", name: "The mirror",
+    order: "Go to the big flat one.", mark: "Big, flat, blank", name: "The mirror",
     note: () => ({ lit: "You saw yourselves", hull: "Every mark drawn", home: "Turned toward home", cut: "Foil brought off" })[state.flags.mirror]
   }
 };
@@ -183,9 +183,9 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     },
     get choices() {
       const reach = courseReach(), opts = reach.map(key => ({ text: COURSE_PLACES[key].order, next: "stop_" + key }));
-      if (reach.length === 1) opts.push({ text: "Leave that one alone. Spend the burn on easing the hull.", next: courseNext(), flag: { course_spare: "used" }, effects: { integrity: 2 },
+      if (reach.length === 1) opts.push({ text: "Leave it alone. Give the fuel to the hull.", next: courseNext(), flag: { course_spare: "used" }, effects: { integrity: 2 },
         reply: [`The hull settles, all the way along, like somebody sitting down. The mark slides off the edge of the board during the night.`] });
-      else opts.push({ text: "Neither. Spend the burn on easing the hull.", next: courseNext(), effects: { integrity: 2 },
+      else opts.push({ text: "Neither. Give the fuel to the hull.", next: courseNext(), effects: { integrity: 2 },
         reply: [state.flags.course_leg === "second" ? `You give this one to the hull. Aft, a long low note that everybody had taken for a pump stops, and people come out of their berths to ask what the matter is. The two marks go by in the night, one on each side.`
           : `The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
       return opts;
