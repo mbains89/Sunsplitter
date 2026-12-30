@@ -143,7 +143,7 @@ registerScenes({
 One is behind you. It is a light, very faint and very green, and it has been following the ship for longer than anybody likes to admit.
 
 The other isn't a light. It is a line in the attitude log. Something is nudging the ring, a very little, and then a while later it does it again.`;
-      if (isAlive("mira")) t += `\n\n"I have the hours to run down one of these today," says Mira. "The other gets whatever is left. I'd like it to be you who picks."`;
+      if (isAlive("mira")) t += `\n\n"I can run down one of these today," says Mira. "One. Everybody who comes past tells me which. I'd like it to be you who picks, so that they'll stop."`;
       else if (isAlive("elias")) t += `\n\n"Hands for one of these today," says Elias. "The other gets what's left. Your call, Commander."`;
       else t += `\n\nThere are enough hands to chase one of them today. The other gets whatever is left.`;
       return t;
@@ -176,7 +176,7 @@ ${second ? `There are two marks inside that reach, in opposite directions.` : `T
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
       // The second time of asking, nobody says again what they said at the first.
       const blister = state.flags.course === "blister", eased = !courseSeen().length;
-      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "I have the positions. I still have nothing else."`;
+      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "I have the positions. Somebody had a thumb on one of them, so I've drawn it again."`;
       else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "Please don't ask me what they are. Everybody asks me what they are. That's a different trade."`;
       else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
       else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;

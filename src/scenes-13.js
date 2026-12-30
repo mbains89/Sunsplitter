@@ -89,7 +89,7 @@ And you have to say so now, in front of everybody, before anyone has seen one of
         ? `You promised these people a landing. You'd be betting it on numbers that you haven't seen.`
         : `You'd be betting the arrival on numbers that you haven't seen.`}`;
       if (isAlive("mira")) {
-        t += `\n\n"Give me forty minutes," Mira says, "and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, we're steering by numbers that are eleven days old, and I never checked them. I can't even tell you how wrong they are. That's what I don't like."`;
+        t += `\n\n"Give me forty minutes," Mira says, "and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, we're steering by numbers that are eleven days old, and I never checked them. I can't even tell you how wrong they are. I hate that."`;
       }
       if (isAlive("elias")) {
         t += state.flags.tether_rushed

@@ -22,7 +22,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     else if (isAlive("elias")) t += `\n\n"You'll wonder about the one you don't pick," says Elias. "I would. It doesn't help."`;
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or we stay in," says Mira. "The frames liked it last time. I have the graph."`
-      : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I'd like it to stop."`;
+      : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I've had six nights of it, and everybody tells me that they can't hear anything."`;
     else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I take the weight off the aft frames. Nobody ever hears 'aft frames' and looks pleased. I've been watching your faces."`;
     return t;
   },
@@ -307,13 +307,13 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}.`;
 ${second ? `You can get to two marks with that, and neither of them is on the way to the other.` : `The mark that you put off is still out of reach. Two more have come up on the board since then, close by, and neither of them is on the way to the other.`}
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
-    if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're good ones. That's all that I've got, again."`;
+    if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're very good ones. Nobody ever says so."`;
     else if (isAlive("jiro")) t += `\n\n"They're both exactly where I say they are," says Jiro. "I'd like to tell you more than that. I've never liked guessing out loud."`;
     else if (second && isAlive("elias")) t += `\n\n"Pick one," says Elias. "I still think about the last lot."`;
-    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."`;
+    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."${isAlive("mira") ? ` He doesn't say who, and he doesn't look at Mira.` : ``}`;
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or I could have it for the frames again," says Mira. "They've been quiet since the last time. I keep stopping to listen to it."`
-      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none."`;
+      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none.${isAlive("elias") ? ` Elias said, 'Only a millimeter.' I'm not speaking to Elias.` : ``}"`;
     else if (isAlive("mira")) t += `\n\n"Or I could have it for the aft frames," says Mira. "Four minutes, and they stop talking for a month. I know it isn't a story. I know you'll all want the story."`;
     return t;
   },
