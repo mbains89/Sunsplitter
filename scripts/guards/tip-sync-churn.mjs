@@ -45,7 +45,7 @@ function changedFiles() {
   const base = process.env.GUARD_BASE_SHA;
   if (!base) return [];
   try {
-    const out = execSync(`git diff --name-only ${base}...HEAD`, { encoding: "utf8" });
+    const out = execSync(`git diff --name-only --diff-filter=d ${base}...HEAD`, { encoding: "utf8" });
     return out.split("\n").map((s) => s.trim()).filter(Boolean);
   } catch (err) {
     console.error(`TIP_SYNC_CHURN could not diff ${base}...HEAD: ${err.message}`);
