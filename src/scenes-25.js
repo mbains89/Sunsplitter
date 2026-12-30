@@ -257,13 +257,13 @@ registerScenes({
       if (told) return told;
       return supperText(SUPPER_FIRST());
     },
-    asks: () => nearlyAlone() ? [] : [
+    // The two who take no side, or one from each side when both are gone.
+    asks: () => { const ask = nearlyAlone() ? [] : [
       { who: "mira", say: "Which side are you on?", answer: "Mira: Neither. I mend what I'm told to mend. But I have to know which of them I'm allowed to lose." },
-      isAlive("elias") ? { who: "elias", say: "What would you do?", answer: "Elias: The vault. I'd say it once, out loud, and I'd expect nobody to talk to me for a week." }
-        : { who: "jiro", say: "What would you do?", answer: "Jiro: I'd write it down, whichever it was. People can live with a number. They can't live with a shrug." },
-      isAlive("lena") ? { who: "lena", say: "And you, Lena?", answer: "Lena: Us. You can't carry a vault with nobody left to do the lifting." }
-        : { who: "amara", say: "And you, Amara?", answer: "Amara: Us, love. I'd be ashamed of it, and I'd still say it." }
-    ].filter(ask => isAlive(ask.who)),
+      { who: "jiro", say: "What would you do?", answer: "Jiro: I'd write it down, whichever it was. People can live with a number. They can't live with a shrug." },
+      { who: "elias", say: "What would you do?", answer: "Elias: The vault. I'd say it once, out loud, and I'd expect nobody to talk to me for a week." },
+      { who: "lena", say: "And you, Lena?", answer: "Lena: Us. You can't carry a vault with nobody left to do the lifting." }
+    ].filter(one => isAlive(one.who)); return isAlive("mira") || isAlive("jiro") ? ask.filter(one => ["mira", "jiro"].includes(one.who)) : ask; },
     get choices() { return nearlyAlone() ? lastTableOrders() : [
       { text: "Call everybody together, and have it out.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias: Even this one's a crowd, Commander. I'll take the hatch. You sit near it.` }] },
       { text: "Keep everybody working, and say nothing about it.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira: I've signed for my section. I've put FAULT DEFERRED, NOT CLEARED under it.` }] },
