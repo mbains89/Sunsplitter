@@ -494,6 +494,7 @@ const SCENE_HEADS = {
   press_amara: "Emergency | Amara wants to do the dangerous job",
   press_sela: "Emergency | Sela wants to do the dangerous job",
   press_vess: "Emergency | Vess wants to do the dangerous job",
+  press_in: "Emergency | You do the dangerous job yourself",
   home_lena: "Your cabin | You and Lena, after that hour",
   home_mira: "Your cabin | You and Mira, after that hour",
   home_amara: "Your cabin | You and Amara, after that hour",
