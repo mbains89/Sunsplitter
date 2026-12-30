@@ -144,13 +144,12 @@ function renderGalleryPeople() {
   for (const button of box.children) button.setAttribute("aria-pressed", String(button.getAttribute("data-who") === galleryPerson));
 }
 function showGalleryPerson(who) {
-  const box = document.getElementById("gallery-people"), at = box.scrollLeft;
   galleryPerson = who;
   galleryPageStart = 0;
   renderGallery();
-  box.scrollLeft = at;
-  const chosen = box.querySelector('[aria-pressed="true"]');
-  if (chosen) galleryFocus(chosen);
+  const box = document.getElementById("gallery-people"), chosen = box.querySelector('[aria-pressed="true"]');
+  box.scrollLeft = chosen.offsetLeft - box.offsetLeft - (box.clientWidth - chosen.offsetWidth) / 2;
+  galleryFocus(chosen);
 }
 
 // Reads the ship memory, shows or hides the title's Gallery button, and redraws the open page.
