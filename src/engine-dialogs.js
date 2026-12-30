@@ -412,6 +412,7 @@ function readCommanderCreateDraft() {
     commanderSeal: sealEl && sealEl.value ? String(sealEl.value).slice(0, 128) : "",
     commanderOath: oathEl && oathEl.value ? String(oathEl.value).slice(0, 128) : "Keep the living breathing.",
     before: beforeEl && BEFORE_KEYS.includes(beforeEl.value) ? beforeEl.value : "", // SUN-COMMANDER-PAST-01
+    habits: readHabits(), // SUN-TWO-HABITS-01
     terms: termsEl && Object.prototype.hasOwnProperty.call(RUN_TERMS, termsEl.value) ? termsEl.value : "",
     day: shipEl && shipEl.value === "today" ? runDay() : "", // SUN-DAYS-RUN-01
     again: !!shipEl && shipEl.value === "again", // SUN-SAME-SHIP-01
@@ -450,7 +451,7 @@ function commitNewRunWithCommander(opts) {
   const draft = readCommanderCreateDraft();
   const later = !!opts && opts.sign === "later"; // a first run isn't asked any of it: it has the ship that was sent, if one was
   const started = beginFreshCampaign({ persist: true, slot, ...(later ? { ship: sentShip, unsigned: true }
-    : { day: draft.day, again: draft.again, ship: draft.ship, before: draft.before, commander: draft, terms: draft.terms }) });
+    : { day: draft.day, again: draft.again, ship: draft.ship, before: draft.before, habits: draft.habits, commander: draft, terms: draft.terms }) });
   if (!started) return false;
   if (later || draft.ship || !sentShip) forgetSentShip(); // a damaged link has no ship in it, and is done with too
   persistSave({ silent: true, slot });
@@ -489,7 +490,9 @@ function setCommanderSigning(on) {
 function signCommander() {
   const next = commanderSigning;
   commanderSigning = null;
-  applyCommanderTokens(readCommanderCreateDraft());
+  const draft = readCommanderCreateDraft();
+  applyCommanderTokens(draft);
+  setHabits(draft.habits);
   state.flags.first = "signed";
   hideCommanderCreate();
   setCommanderSigning(false);
