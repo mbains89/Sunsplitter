@@ -76,13 +76,13 @@ class ClassList {
 }
 
 class ElementStub {
+  #html = "";
   constructor(id = "") {
     this.id = id;
     this.textContent = "";
-    this.innerHTML = "";
+    this.children = [];
     this.className = "";
     this.classList = new ClassList();
-    this.children = [];
     this.attributes = new Map();
     this.disabled = false;
     this.onclick = null;
@@ -91,6 +91,9 @@ class ElementStub {
     this.alt = "";
     this.type = "";
   }
+  // As in a browser, new contents take the old ones out. Without this every button of a run stays, and each screen counts them all.
+  get innerHTML() { return this.#html; }
+  set innerHTML(value) { this.#html = value; this.children = []; }
   appendChild(child) { this.children.push(child); return child; }
   addEventListener() {}
   removeAttribute(name) { this.attributes.delete(name); if (name === "src") this.src = ""; }
