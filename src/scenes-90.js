@@ -87,9 +87,9 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
   },
 
   // PRE: act1 draw | WRITES: course_done = "broken", by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   event_course: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `At six in the morning every door on the ship locks itself.
 
@@ -117,7 +117,7 @@ A picture has come up in the galley, of a man picking up a box. He looks very ha
 
   // PRE: event_course | WRITES: course_done = "all"; declared supplies and cohesion | DEATH: none | IMAGE: as above
   course_test: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `The lifting goes well. So does the part about wet floors. Then there's a test, and everybody has to agree on one answer.
 
@@ -171,9 +171,9 @@ No one says anything for a bit.`;
     ]; }
   },
 
-  // PRE: event_cold, everybody in the galley | WRITES: cold_by, by choice; affinity | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg
+  // PRE: event_cold, everybody in the galley | WRITES: cold_by, by choice; affinity | DEATH: none | IMAGE: REUSE images/galley.jpg
   cold_night: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `You drag in everything that's soft. There are blankets, and coats, and the cover off the lifeboat that you haven't got. When it's all in a heap it comes up to your waist, and there's just about room for everybody, if nobody minds.
 
@@ -197,9 +197,9 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
   },
 
   // PRE: act1 draw | WRITES: birthday by choice; declared supplies, cohesion, integrity | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   event_birthday: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `HAPPY BIRTHDAY, DANIEL, says the ship.
 

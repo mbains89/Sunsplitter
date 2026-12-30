@@ -125,9 +125,9 @@ You look at the saucer. It was full last night. You know that it was, because yo
   // ═══ If it's me ═══════════════════════════════════════════════════
 
   // PRE: before the first death among the calls, four or more living | WRITES: ifme by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ifme: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (livesOthers("").length < 4 || ifmeFor()) return "lives_back"; },
     text: () => {
       let t = `There's a new sheet of paper on the galley wall, next to the rota. It has a heading, and the heading has been underlined with a ruler.
@@ -157,9 +157,9 @@ There's a pencil on a string. Down at the bottom, somebody has ruled one more li
   },
 
   // PRE: ifme, and somebody whose line is on the sheet has died since, late | WRITES: ifme_end by choice | DEATH: none
-  // Five versions, by who. Only their one written line is quoted. IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // Five versions, by who. Only their one written line is quoted. IMAGE: REUSE images/galley.jpg (people-free)
   ifme_read: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (!ifmeFor() || livesOthers("").length < 2) return "lives_back"; }, // two of them speak
     text: () => {
       const who = ifmeFor();
@@ -251,9 +251,9 @@ The microphone is next to your hand.`
   },
 
   // PRE: ifme, and everybody on the sheet is still alive, late | WRITES: ifme_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ifme_back: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (ifmeFor() || livesOthers("").length < 3) return "lives_back"; },
     text: () => {
       const more = {

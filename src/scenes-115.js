@@ -227,9 +227,9 @@ There's a plate for you at both ends. You can see from their faces that neither 
   },
 
   // PRE: The Long Dark is ahead | WRITES: last_night | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   last_calendar: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => lastIsNot("last_calendar"),
     text: () => {
       let t = `There's a calendar in the galley. The yard gave one to every ship. It has a picture of a different ship for every month, and none of them looks anything like yours.
