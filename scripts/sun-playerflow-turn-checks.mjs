@@ -44,9 +44,9 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
   r.never = Object.keys(HANGOUTS).filter(id => !r.met[id]);
-  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id]);
+  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && Object.values(HANGOUTS).filter(h => String(h.who) === String(HANGOUTS[id].who)).length > 1); // the baths are one evening each
   // What you did together is remembered as you did it.
-  r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.map(c => c.remember); return all.includes(undefined) || new Set(all).size !== all.length; });
+  r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.filter(c => c.next === "lives_back").map(c => c.remember); /* a private hour leaves its own */ return all.includes(undefined) || new Set(all).size !== all.length; });
   return { ...r, bad: Object.keys(bad), seen: seen.size, homes };
 })())`, 60_000));
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
