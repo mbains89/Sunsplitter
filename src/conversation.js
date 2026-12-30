@@ -98,13 +98,13 @@ function drawConversation(still) {
   speakersSeen = now;
   const list = document.getElementById("choices"), scene = scenes[state.scene];
   if (typeof list.prepend !== "function") return;
-  const orders = gameplayChoiceButtons(), title = sceneHead(state.scene)?.title || "", last = sceneRevealBlocks().pop();
+  const orders = gameplayChoiceButtons(), ask = sceneHead(state.scene)?.ask, last = sceneRevealBlocks().pop();
   document.getElementById("choice-question")?.remove();
-  if (turnOn() && !freeTimeOn() && orders.length > 1 && title.endsWith("?") && last && !last.textContent.includes("?")) {
+  if (turnOn() && !freeTimeOn() && orders.length > 1 && ask && last && !last.textContent.includes("?")) {
     // The heading asks it, and the last lines don't: it stands right over the answers.
     const label = document.createElement("p");
     label.id = "choice-question";
-    label.textContent = title;
+    label.textContent = ask;
     orders[0].before(label);
   }
   document.getElementById("asks")?.remove();

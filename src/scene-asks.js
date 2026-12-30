@@ -46,6 +46,10 @@ const SCENE_ASKS = {
   lamp_on: () => livesTaken() ? [] : [
     { who: "lena", say: "Are you happy?", answer: "Lena: Don't be disgusting. Yes." }
   ],
+  course_men: () => [
+    { who: "elias", say: "Could it be one of ours?", answer: "Elias: Two of ours were never found. I try not to do that sum before I've had a look." },
+    { who: "mira", say: "What if the other can't wait?", answer: "Mira: Then we were going to be late for one of them whatever we did. I'd rather that it wasn't me who picked." }
+  ],
   act2_tether_sighting: () => [
     { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
     { who: "amara", say: "What's he got in there?", answer: "Amara: Everything I'd have brought myself, love, if I'd had longer arms. We'd eat properly." }

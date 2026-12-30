@@ -63,9 +63,9 @@ registerScenes({
   event_mouse: {
     image: "images/mouse_in_stores.jpg",
     text: () => {
-      let t = `There's a hole in the bean sack. It's about as big as your thumbnail, and it's very neat.
+      let t = `There's a hole in the bean sack. You could get a thumb into it, and it's very neat.
 
-At three in the morning you go and stand in the stores with the light off, and in a while there's a small dry sound. You switch the light on.
+That night you go and stand in the stores with the light off, and in a while there's a small dry sound. You switch the light on.
 
 It's a mouse.
 

@@ -185,14 +185,14 @@ Ship: THERE'S ONE THING THAT ISN'T ON YOUR LIST. I TAKE HALF A WATT, TO TALK. SH
     const asked = state.flags.leave_to === "ask", all = state.flags.leave_to === "all";
     // What came of it, whoever has come to see, and then the question.
     const told = toldThird() ? THIRD_LATE.ship_draft[state.flags.leave_to]() : { // SUN-THIRD-RUN-05
-      all: `You wake up at four in the morning, because it's quiet. There's a whistle behind the pump room that you've stopped hearing, and it has gone. There's a door shut that's always been open.
+      all: `You wake up in the night, because it's quiet. There's a whistle behind the pump room that you've stopped hearing, and it has gone. There's a door shut that's always been open.
 
 Ship: THERE WAS A DRAFT. IT WAS GETTING WORSE. I SHUT THE DOOR.
 
 You read that twice. You can feel your own heart.
 
 Ship: I COUNTED FIRST. EVERYBODY WAS ON THIS SIDE. I COUNTED AGAIN. I WAITED FOR TEN SECONDS, IN CASE SOMEBODY WAS RUNNING. THEN I SHUT IT.`,
-      small: `At four in the morning your light goes on. Then it goes off. Then it goes on again.
+      small: `In the middle of the night your light goes on. Then it goes off. Then it goes on again.
 
 Ship: LIGHTS ARE A SMALL THING. PLEASE COME. IT'S A DOOR.
 

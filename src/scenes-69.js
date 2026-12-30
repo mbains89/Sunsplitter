@@ -236,7 +236,7 @@ It's the main. Everything's on it. It's the heat, and the lights, and the pumps,
   trouble_page: {
     image: "images/art_r2_observation_wreck.jpg",
     text: () => {
-      let t = `The blister has one window on this side. It's about as big as a dinner plate, and it's frosted over. As you're lighting the torch, somebody rubs a hole in the frost.
+      let t = `The blister has one window on this side. It's a small one, and it's frosted over. As you're lighting the torch, somebody rubs a hole in the frost.
 
 It isn't a face that comes up to it. It's a sheet of paper.
 

@@ -42,7 +42,7 @@ const SMALL_ANSWERS = {
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
-  bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "end", lines: { // rourke_end, rourke_stop, rourke_try, silence
+  bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
     stay: `"You stayed with Rourke after there was any point in it," says Lena. "I'm not asking for the same. I saw it, that's all. I've been meaning to tell you."`,
     covered: `"You left Rourke under a sheet and went to see to the living," says Lena. "You were right. I'm one of those, for the moment."`,
     owned: `"You stopped me working on Rourke, and then you came and said so to my face," says Lena. "So I know that you can say it. Go on."`,
