@@ -23,11 +23,15 @@ env:
   PLAYWRIGHT_VERSION: "1.63.0"
 
 jobs:
-  browser:
-    name: sun-browser
+  part:
+    name: browser-part
     if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - name: Check out exact pull-request head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -52,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           export NODE_PATH="$(npm root --global)"
-          mapfile -t files < <(grep -l chromium scripts/sun-playerflow-*-checks.mjs)
+          mapfile -t files < <(grep -l chromium scripts/sun-playerflow-*-checks.mjs | awk 'NR % 3 == ${{ matrix.part }}')
           test "${#files[@]}" -gt 0
           failed=0
           for f in "${files[@]}"; do
@@ -61,3 +65,14 @@ jobs:
             if grep -q NOT_AVAILABLE /tmp/out.txt; then failed=1; echo "::error::$f skipped its browser half"; fi
           done
           exit "$failed"
+
+  # The one result to wait for: green only when every part is.
+  browser:
+    name: sun-browser
+    needs: part
+    if: ${{ always() && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.part.result }}" = "success"
