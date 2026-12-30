@@ -5,7 +5,9 @@
 //   3. with several partners the corridor never says the same thing twice running, before the crisis or after it, and an alarm still gets its line;
 //   4. the evening after a second death isn't the first one again;
 //   5. the supper that you grew remembers that the annex has gone, and the quiet hour that the tap has been mended;
-//   6. the second time round, the power log, the hour that's left of the night and the warm rail are said in other words.
+//   6. the second time round, the power log, the hour that's left of the night and the warm rail are said in other words;
+//   7. (SUN-READY-PLAYTEST-01) whoever may still come looking has a capital letter, Lena's two speeches at the slate are two paragraphs, and
+//      an evening never offers Amara alone and Amara in company in words that can't both be true.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -61,11 +63,19 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start(); const night = read("pursuit_window"); state.favors.mira = true; if (read("pursuit_window").split("\\n")[0] === night.split("\\n")[0]) errors.push("the hour of the night says it twice");
   start(); const rail = value(NIGHT_CLUES.bunks.see); state.recovered.tomas = false; if (value(NIGHT_CLUES.bunks.see) === rail) errors.push("the rail says it twice");
   start(); const bell = read("drift_bell"); state.flags.farewell = "lamps"; if (!read("drift_bell").includes("stopped once already") || bell.includes("already")) errors.push("the ship has never been stopped");
+
+  // 7
+  for (const who of ["mira", "amara", "sela", "lena"]) { start({ loves: [who] }); state.favors.mira = true; const text = read("pursuit_window"); if (!text.includes(crewFirstName(who) + " may still come looking.")) errors.push("who may still come: " + who); }
+  start({ loves: ["lena"], flags: { close: "lena", close_did: "x" } }); state.crisisPath = "breath"; if (/[.!?]" "/.test(read("press_lena"))) errors.push("press_lena: two speeches run together");
+  start({ flags: { evening: 1, hydro: "full" } }); const doors = eveningDoors().filter(c => /Amara/.test(c.text)).map(c => c.text); r.amara = doors.length;
+  if (doors.some(d => /alone among/.test(d)) && doors.some(d => /that's Amara laughing/.test(d))) errors.push("Amara in two places");
+
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 25) });
 })())`, 120_000));
 
 assert.deepEqual(out.errors, []);
 assert.ok(out.longest >= 6, `the corridor was only walked ${out.longest} times`);
+assert.equal(out.amara, 2, "Amara's own door and the open bay were not both on offer");
 assert.ok(out.shares && out.bunks, "nobody was asked about two of them at once");
 assert.match(out.alarm, /alarm|hatches|boots/i);
 console.log(`SUN-WHOLE-RUN-02 PASS — ${out.hands} looks at somebody's hands, ${out.walks} doors in the corridor, ${out.nights} evenings after.`);

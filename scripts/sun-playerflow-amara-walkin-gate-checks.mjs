@@ -10,11 +10,10 @@ import { ROOT } from "./verify/shared.mjs";
 const runtime = loadGame(ROOT);
 const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const WALK = "The light's on in the growing bay";
   const offered = id => {
     const sc = scenes[id];
     const list = (typeof sc.choices === "function" ? sc.choices() : sc.choices) || [];
-    return list.some(c => c.text.startsWith(WALK));
+    return list.some(c => c.next === "romance_amara_tomas");
   };
   const setup = () => {
     resetRunState();

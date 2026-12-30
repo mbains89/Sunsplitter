@@ -293,7 +293,7 @@ ${isAlive("mira") ? `Mira has a hand on each breaker. "I can bring one of them b
       minimal: "I've the one row in with us, love",
       rebuild: "I've the ugly little garden in with us, love"
     }[f.hydro] || "I've the best of the trays in with us, love"}," says Amara's voice.`;
-    if (isAlive("sela")) t += `\n\n"Somebody ought to tell the ones in the glass, as well," says Sela's.`;
+    if (isAlive("sela")) t += `\n\n"Somebody ought to tell the ones in the glass, as well," says Sela.`;
     t += pri === "future" ? `\n\nYou've always said that this was for the ones in the vault.${isAlive("elias") ? ` Elias has stopped counting, to see if you'll say it now.` : ``}`
       : pri === "living" ? `\n\nYou've always said that the living come first. The screen next to you is still counting the others.`
         : `\n\nYou've kept them both going until now. It was a good trick, and it's over.`;

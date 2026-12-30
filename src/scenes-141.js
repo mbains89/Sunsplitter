@@ -162,7 +162,9 @@ function pressFact(who) {
 const PRESS_ASK = {
   lena: () => `LENA VOSS, it says, in square capitals.
 
-"It's arithmetic," says Lena. She has already rolled up her sleeves. "I've less to lose off the end than anybody here. I've done that sum on people all my life, and I know what it looks like when it comes out." ${pressFact("lena")}
+"It's arithmetic," says Lena. She has already rolled up her sleeves. "I've less to lose off the end than anybody here. I've done that sum on people all my life, and I know what it looks like when it comes out."
+
+${pressFact("lena")}
 
 She holds the cloth out to you, the one for the slate. Then she doesn't let go of it.
 
@@ -238,7 +240,7 @@ function pressText(who) {
 const PRESS_SENT = {
   lena: () => `She does the whole hour. Every five minutes she reads you her own pulse, as if it belonged to somebody who was being difficult. ${pressAir() ? `They pull her out by the ankles, and she's gray, and she won't lie down.` : `She comes out with both of her hands held up in front of her, like a surgeon, and she won't let anybody look.`} "A hundred and thirty," says Lena. "Nobody's to tell the doctor."`,
   mira: () => `Mira talks for the first forty minutes, and it's all numbers. Then she stops, and there's only the ${pressAir() ? `flap, creaking` : `wheel, creaking`}. You look at the clock so hard that it seems to go slower. At sixty-one minutes she comes out${pressAir() ? `, backward, on her elbows` : `, with her hands held away from her sides`}. "I did an extra one," says Mira. "In case your clock was wrong."`,
-  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. Nobody in the corridor looks at you. Then the hour's up, and she comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a twelfth," says Amara, "but it isn't decent."`,
+  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. Nobody in the corridor looks at you. Then the hour's up, and she comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a thirteenth," says Amara, "but it isn't decent."`,
   sela: () => `She says nothing for an hour. Twice you ask her if she's all right, and she says, "Yes," and you can hear what it costs her, so you don't ask again. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She goes straight past you, and she looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
   vess: () => `She calls it every ten minutes. At forty there's nothing, and the whole corridor looks at the speaker. "Sorry," says Vess. "I was calling it to the wrong ship." She does the hour. When you get her out she ${pressAir() ? `can't put her arm down. It has been up for so long that it thinks it lives there` : `can't let go of the wheel. She has brought the handle out with her, and it takes two of you to open her fingers`}.`
 };
@@ -473,7 +475,7 @@ const HOME_ENDS = {
   amara: {
     sent: {
       rule: ["\"Next time you'll hear it from me before they do.\"", `"I'll hear it in bed," says Amara. "Or I'll hear it over the washing-up. I'll not be hearing it in a corridor, off a slate." She holds out her little finger. "That's how we did it at home." You hook yours round it, and she shakes it up and down, once, very hard. "That's binding, that is," she says. "You can go to hell for that."`],
-      held: ["\"I counted the verses.\"", `"You did not," says Amara. You tell her which ones had words missing. It was the last four. She looks away, at the beans, and her chin has begun to go. "Well," she says, when she can. "There's my receipt."`],
+      held: ["\"I counted the verses.\"", `"You did not," says Amara. You tell her which ones had words missing. It was the last three. She looks away, at the beans, and her chin has begun to go. "Well," she says, when she can. "There's my receipt."`],
       apart: ["\"It was your own idea, Amara.\"", `"It was," says Amara. "And you let me. We were both very good." She gets up, and brushes off her knees. "I'll be in the bay," she says. You're in the bay already. She goes and stands at the other end of it.`]
     },
     spared: {
