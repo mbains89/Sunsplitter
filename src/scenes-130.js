@@ -9,6 +9,8 @@
 //   hands_after  in front of the late crisis, four nights on.
 // WHICH ORDER: handsMotion(). The power at the vault (vault_sacrifice), the keys (elias_power, while Elias is alive), or the rule
 //   that an order starts when it's given. Each run in a row begins its list with another, and the first that fits is the one.
+// WHAT THEY BRING UP (SUN-VOTE-REASONS-01): HANDS_PAST. Two with a hand up, and the first without, each name something the
+//   Commander did weeks ago, and no two of them the same thing. Somebody with nothing to bring up talks about the order.
 // WHO VOTES: everybody alive but the Commander, by what they think of the order and of the Commander (handsScore). It is always
 //   carried, and never by everybody unless nobody trusts you: up to half of them, less one, may keep their hands down.
 // PRECONDITIONS: a run with a drawn event order, vault_sacrifice set, four people or more.
@@ -104,6 +106,115 @@ const HANDS_DOWN = {
   vess: `Vess keeps hers in her pockets. "I've been on a ship with no orders," she says. "I'm for them."`
 };
 
+// Each row: what it's about, whether it was so, and the words. The first that was so, and that nobody else at the table has used.
+const handsRing = f => f.crisis === "vent" ? "" : f.ring || "";
+const HANDS_PAST = {
+  up: {
+    lena: [
+      ["rourke", f => f.rourke === "stopped", `"You told me to stop, that first day," says Lena. Her hand is up. "I did. I've wondered since what else you'd stop."`],
+      ["ring", f => f.ring === "fault", `"You had the lower ring put down as a pressure failure," says Lena, "and I signed it. There's one thing with my name on it that I never got to read out loud. I'm not having a second."`],
+      ["ring", f => f.crisis === "vent", `"You gave an order at the lower ring, and nobody said a word until it was over," says Lena. "I was there. I didn't either. I'm saying one now."`],
+      ["rourke", f => f.rourke === "ignored", `"There was a man dying on the next table, and you asked me for a report," says Lena. Her hand is up. "I've been over it a few times. It was a good question."`],
+      ["stores", f => f.stores === "seize", `"You had the food out of their bunks and on to this table," says Lena. "I'd have done the same. They haven't come to me with a headache since."`]
+    ],
+    elias: [
+      ["ring", f => f.ring === "fault", `"I wrote the lower ring up as something else, for you," says Elias. His hand's up. "I offered. I've gone off it."`],
+      ["leadership", f => f.leadership === "watch", `"You asked me who was talking against you," says Elias. "I gave you three names. I'd sooner they put their hands up."`],
+      ["leadership", f => f.leadership === "together", `"You said that we'd hold together," says Elias. His hand's up. "This is us doing it."`],
+      ["rourke", f => f.rourke === "stayed" || f.rourke === "tried", `"You stopped for one man, the first morning," says Elias. "The rest of us were waiting for an order. I'd have liked to know why."`]
+    ],
+    mira: [
+      ["burn", f => f.burn_unverified, `"I did the sums for that burn after we'd done the burn," says Mira. "You saw me close the page, and you didn't ask. I'd like somebody to have to ask."`],
+      ["ring", f => f.crisis === "vent", `"I had half an idea about the lower ring," says Mira. "It took me eleven seconds to get to the other half, and by then it was over."`],
+      ["power", f => f.power === "burn", `"You told me to burn the capacitors, and I told you what they were for," says Mira. "I'd have liked there to be a supper in between."`],
+      ["rourke", f => f.rourke === "stopped", `"I got to the hatch when you'd just said to stop," says Mira. "I wouldn't look at you. I'm looking at you now, and my hand's up."`]
+    ],
+    tomas: [
+      ["seed", f => f.manifest_lie, `"You wrote down something kind about me, and it wasn't true," says Tomas, "and I let you. I've been wanting to put my hand up ever since. I'm glad that there's something to put it up for."`],
+      ["ring", f => f.ring === "fault", `"I read on your board that there had been a pressure failure," says Tomas. "I said it out loud to myself, to see how it sounded. I'd like us to say the next one to each other."`],
+      ["seed", f => f.manifest_exposed, `"You told them all what I'd eaten, with me standing there," says Tomas, "and I was glad of it afterward. I've thought ever since that it ought to work in both directions."`]
+    ],
+    amara: [
+      ["ring", f => handsRing(f) === "amara", `"I said to take the girl, and you took me," says Amara. "I'd fifty-one seconds to stand there and hold it against you, love, and this is where it goes."`],
+      ["ring", f => handsRing(f) === "mask_kept", `"You'd the one mask, and you kept it on, and you never looked at us," says Amara. "You were right, love. I'd still like to have been asked."`],
+      ["seed", f => f.manifest_lie, `"There's a sum of yours that doesn't meet, love, and I told you that I'd seen it," says Amara. "I said I'd sooner not be the only one. So there's my arm."`],
+      ["priority", f => f.priority === "ration", `"The very first order you gave took the dinner off us," says Amara. "I said that I'd have liked a please. I'm saying it again, love, with my arm up."`],
+      ["stores", f => f.stores === "seize", `"You'd people's bits of food out on this table, and them looking at their plates," says Amara. "I've it in the book, love. I'd nowhere to put it until now."`]
+    ],
+    jiro: [
+      ["burn", f => f.burn_unverified, `"You burned on my numbers," says Jiro. "They were eleven days old, and I'd been breathing my own breath. I'd have told you not to. I was on the other side of a wall."`],
+      ["burn", f => f.margin_spent_extra, `"You gave them a whole cycle to argue in before you came for me," says Jiro. "I was in there for it. I'm in favor of arguing. I'd like it to be sooner."`]
+    ],
+    sela: [
+      ["ring", f => handsRing(f) === "sela", `"I said that I could wait, and you took me out first," says Sela. "I was grateful, and I was angry. I have only told you the first one."`],
+      ["ring", f => handsRing(f) === "mask_kept", `"You kept the mask on," says Sela. "It was right, and I have a cough. I would like somebody to ask me, the next time that it is right."`],
+      ["power", f => f.power === "burn", `"You burned something that we needed, so that I could have my sunrise," says Sela. "Nobody asked me if I wanted it as much as that."`],
+      ["rourke", f => f.rourke === "stopped", `"You told them to stop, on the first day," says Sela. "I heard it through the wall. I thought that somebody would say something. I have been thinking that I am somebody."`]
+    ],
+    vess: [
+      ["found", f => f.said_mass === "fine", `"I asked what I'd cost, and you said nothing that you'd miss," says Vess. Half a beat. "I've read the tables since. I'd like the next one out loud."`],
+      ["ring", f => f.ring === "fault", `"There's a pressure failure in your log," says Vess. "I've logged a few of those. They don't look like that."`]
+    ]
+  },
+  down: {
+    lena: [
+      ["rourke", f => f.rourke === "tried", `Lena has her arms folded. "Forty-three minutes, and you held the lamp," she says. "Nobody had asked you to. I'm not putting a hand up against that."`],
+      ["rourke", f => f.rourke === "stayed", `Lena has her arms folded. "You sat with a dying man, on the first day, when you had a ship to run," she says. "I've been voting for you ever since."`],
+      ["ring", f => f.crisis === "self", `Lena has her arms folded. "You went into the lower ring on your stomach, with one mask," she says. "I've got the scans. You can have this one."`],
+      ["ring", f => f.crisis === "cut", `Lena has her arms folded. "You cut a hole in the ship to get two people out of it," she says. "I had two patients that night. I'd been getting ready for none."`],
+      ["ring", f => f.ring === "named", `Lena has her arms folded. "You put your own name in the log, under the lower ring," she says. "I'd sooner have one of those than a hook full of keys, or anything else."`]
+    ],
+    elias: [
+      ["ring", f => f.crisis === "self", `Elias has his flat on the table. "You went into the ring yourself, and I took the bar," he says. "I haven't put it down."`],
+      ["rourke", f => f.rourke === "stopped", `Elias has his flat on the table. "You gave the hard one in the first hour," he says. "I haven't had to wonder since."`],
+      ["leadership", f => f.leadership === "hard", `Elias has his flat on the table. "You put up six rules, and you put your name under them," he says. "I know where I stand. I've stood in worse places."`],
+      ["ring", f => f.crisis === "vent", `Elias has his flat on the table. "It had to be the whole ring," he says. "You said it, so nobody else had to. I don't vote on that."`]
+    ],
+    mira: [
+      ["rourke", f => f.rourke === "stayed", `"You held on to him until the end," says Mira. "I was in the hatch." Her hand is flat on the table.`],
+      ["ring", f => f.crisis === "self", `Mira's is flat on the table. "I talked you through that service hatch," she says. "You did every step, in order. Hardly anybody does."`],
+      ["ring", f => f.crisis === "cut", `Mira's is flat on the table. "You said to cut, and I'd already lit the torch," she says. "I don't often get to be early with somebody."`],
+      ["power", f => f.power === "cut", `Mira's is flat on the table. "I asked for an order about the power, and I got one the same morning," she says. "I've worked for people who took a year."`]
+    ],
+    tomas: [
+      ["ring", f => f.ring === "carried", `Tomas is looking at his plate. "It says on your board that you went back in for them, and carried them out," he says. "I'd be ashamed to put my hand up."`],
+      ["seed", f => f.manifest_exposed, `Tomas is looking at his plate. "You told them in front of me, and not behind me," he says. "I find that I can't put a hand up to that."`],
+      ["found", () => true, `Tomas is looking at his plate. "There was only one of me, and it was a long way, and you came," he says. "I can't seem to get my hand up past that."`]
+    ],
+    amara: [
+      ["ring", f => handsRing(f) === "sela", `Amara has hers round her cup. "I told you to take the girl first, and you took her," she says. "You'll get no hand from me after that, love."`],
+      ["ring", f => handsRing(f) === "both", `Amara has hers round her cup. "You'd them cut that hole wide enough for the two of us," she says. "I'm not a small woman. I took it very personally, love."`],
+      ["ring", f => handsRing(f) === "mask_amara", `Amara has hers round her cup. "You put your own mask on me, you eejit," she says. "I'm holding this with both hands, so neither of them gets ideas."`],
+      ["ring", f => handsRing(f) === "mask_sela", `Amara has hers round her cup. "You'd one mask in there, and you gave it away," she says. "I was on the floor, and I saw you do it. I'm voting for that, love. Is there a hand for that?"`]
+    ],
+    jiro: [
+      ["burn", f => f.margin_committed && !f.burn_unverified && !f.margin_spent_extra, `Jiro's are in his lap. "You had my numbers checked before you used them," he says. "Nobody had ever checked them. I've got no complaints."`],
+      ["found", () => true, `Jiro's are in his lap. "You had fuel for something else," he says. "You spent it on somebody who might have been dead. I've tried to put my hand up. It won't go."`]
+    ],
+    sela: [
+      ["ring", f => handsRing(f) === "amara", `Sela has both hands under the table. "I said that I could wait, and you believed me," she says. "Not many people do."`],
+      ["ring", f => handsRing(f) === "both", `Sela has both hands under the table. "They asked you which of us, and you said both," she says. "I would like to be a person who says that."`],
+      ["ring", f => handsRing(f) === "mask_sela", `Sela has both hands under the table. "I have breathed your air," she says. "I would feel that I was voting with it."`],
+      ["ring", f => handsRing(f) === "mask_amara", `Sela has both hands under the table. "I told you to pull, in there, and you did what I said," she says. "I think that I have had my turn."`],
+      ["power", f => f.power === "cut", `Sela has both hands under the table. "You came yourself, before six, to tell me about the sun," she says. "You could have let me find out."`]
+    ],
+    vess: [
+      ["found", f => f.said_mass === "much", `Vess keeps hers in her pockets. "I asked what I'd cost, and you told me, and then you said to come in anyway," she says. "I've got nothing to add to that."`],
+      ["found", () => true, `Vess keeps hers in her pockets. "I called for six years, and you picked up," she says. "Ask me again in six years."`]
+    ]
+  }
+};
+// What the three of them say, in the order they say it.
+function handsSpoken(motion, up, down) {
+  const used = new Set();
+  const say = (who, side, otherwise) => {
+    const row = HANDS_PAST[side][who].find(([about, when]) => !used.has(about) && when(state.flags));
+    if (row) used.add(row[0]);
+    return row ? row[2] : otherwise;
+  };
+  return { up: up.slice(1, 3).map(who => say(who, "up", HANDS_UP[motion][who])), down: down.length ? say(down[0], "down", HANDS_DOWN[down[0]]) : "" };
+}
+
 Object.assign(LIVES_BEATS, {
   hands_up: { cast: [], due: id => CALL_SCENES.includes(id) && !state.flags.vote && !!state.flags.vault_sacrifice && state.crisisPath == null && visibleLivingCrewCount() >= 4 },
   hands_after: { cast: [], due: id => id === "act3_crisis_declare" && !!state.flags.vote_how && !state.flags.vote_end && visibleLivingCrewCount() >= 3 }
@@ -157,7 +268,7 @@ registerScenes({
     get image() { return handsVoters().up[0] === "tomas" && ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/after_supper_cold.jpg"; },
     onEnter: () => state.flags.vault_sacrifice && visibleLivingCrewCount() >= 4 ? undefined : "lives_back",
     text: () => {
-      const motion = handsMotion(), { all, up, down } = handsVoters(motion), reads = up[0], she = !["tomas", "jiro", "elias"].includes(reads);
+      const motion = handsMotion(), { all, up, down } = handsVoters(motion), reads = up[0], spoken = handsSpoken(motion, up, down), she = !["tomas", "jiro", "elias"].includes(reads);
       return `You sit down to supper, and nobody has started theirs.
 
 ${crewFirstName(reads)} gets up. ${she ? "She has" : "He has"} a piece of paper, and ${she ? "she reads" : "he reads"} it out from the beginning, a bit too fast.
@@ -168,9 +279,9 @@ There's a silence. ${state.flags.stores === "vote" ? `"You had us vote about the
 
 ${down.length ? `${numberWord(up.length).replace(/^./, c => c.toUpperCase())} of them go up. There are ${numberWord(all.length)} people at the table, so you can do the sum.` : `They all go up. You count them anyway.`}
 
-${up.slice(1, 3).map(who => HANDS_UP[motion][who]).join("\n\n")}
+${spoken.up.join("\n\n")}
 
-${down.length ? `${handsNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${HANDS_DOWN[down[0]]}\n\n` : ``}Then they've all said what they had to say, and they look at you. Nobody's angry. You had an answer ready for angry.`;
+${down.length ? `${handsNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${spoken.down}\n\n` : ``}Then they've all said what they had to say, and they look at you. Nobody's angry. You had an answer ready for angry.`;
     },
     get choices() {
       const motion = handsMotion(), { up, down } = handsVoters(motion), trust = (list, n) => Object.fromEntries(list.map(who => [who, n]));
