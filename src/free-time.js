@@ -26,7 +26,6 @@ const FREE_DO = {
   pursuit_mira: ["Another night"], pursuit_amara: ["Another night"], pursuit_sela: ["Another night"], pursuit_lena: ["Another night"],
   romance_amara_tomas: ["Join them, late", "amara", "tomas"],
   date_lena: ["Let her cut your hair"], date_mira: ["Go on a date"], date_amara: ["Go on a date"], date_sela: ["Let her draw you"], date_vess: ["Go on a date"],
-  bath_lena: ["Meet in the baths", "lena"], bath_mira: ["Meet in the baths", "mira"], bath_amara: ["Meet in the baths", "amara"], bath_sela: ["Meet in the baths", "sela"], bath_vess: ["Meet in the baths", "vess"],
   close_lena: ["Sit with her"], close_mira: ["See her locker"], close_amara: ["Help her"], close_sela: ["Your appointment"], close_vess: ["Answer her"],
   quarrel_lena: ["She's angry"], quarrel_mira: ["She's angry"], quarrel_amara: ["She's hurt"], quarrel_sela: ["She's angry"], quarrel_vess: ["She's hurt"],
   mend_lena: ["Make it up"], mend_mira: ["Make it up"], mend_amara: ["Make it up"], mend_sela: ["Make it up"], mend_vess: ["Make it up"],

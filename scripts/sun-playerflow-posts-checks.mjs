@@ -18,7 +18,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const place = i => { if (i === 4) return true; for (const who of postsCrew()) { if (used.has(who) || order[i] === "wheel" && pressHands(who) || kind === "good" && postFit(order[i], who) === "bad") continue;
       used.add(who); slate[order[i]] = who; if (place(i + 1)) return true; used.delete(who); } return false; };
     if (kind === "bad") { for (const post of order) { const who = postsCrew().find(w => !used.has(w) && postFit(post, w) === "bad" && !(post === "wheel" && pressHands(w))); if (who) { used.add(who); slate[post] = who; } }
-      for (const post of order) if (!slate[post]) { const who = postsCrew().find(w => !used.has(w) && !(post === "wheel" && pressHands(w))); used.add(who); slate[post] = who; } return slate; }
+      for (const post of ["wheel", ...order]) if (!slate[post]) { const who = postsCrew().find(w => !used.has(w) && !(post === "wheel" && pressHands(w))); used.add(who); slate[post] = who; } return slate; }
     return place(0) ? slate : null; };
   for (let run = 0; run < 90; run++) {
     beginFreshCampaign({ persist: false }); state.flags.telling = run % 3 ? "a" : "b"; state.flags.round = String(run % 3 + 1); r.runs++;

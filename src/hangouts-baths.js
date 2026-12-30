@@ -4,10 +4,10 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: bath_lena, bath_mira, bath_amara, bath_sela, bath_vess, baths_slow
-// SPINE: bathsNext() puts one door at a time in the corridor (roomsEvenings, src/scenes-123.js), at either stop. Each partner has one evening a run.
+// SPINE: none. It's on her own page in free time (HANGOUTS, src/free-time.js), at either stop of the corridor. Each partner has one evening a run.
 //   bath_<name> is a short talk with three answers: baths_hour (src/scenes-123.js, word for word as it was), baths_slow, or an hour that is only
 //   company. All of them leave by lives_back.
-// LENGTH: each evening is one of the corridor's hours (act3SpineHours). Once those are spent there's no second one.
+// LENGTH: each evening is one of the corridor's hours (hangoutsDone). Once those are spent, what's left is the light in the baths (baths_evening).
 // PRECONDITIONS: the baths open; a romance recorded this run, its partner living and not dying, and no promise broken to her (bunksPartners).
 // STATE WRITES: bath_<name> ("showers" | "slow" | "talk"), bath_with (whose private hour it is); affinity and trust; one private memory.
 // DEATH EXPOSURE: none.
@@ -19,15 +19,9 @@
 
 const bathsWaiting = who => roomsOn() && roomFixed("baths") && bunksPartners().includes(who) && !homeWaits(who) && !state.flags[`bath_${who}`] && state.flags.baths_night !== who;
 const bathsVisits = () => CLOSE_PARTNERS.filter(who => state.flags[`bath_${who}`]).length;
-// Whose door it is. With several partners a different one each time you're back in the corridor; read from the count, so a reload shows the same.
-function bathsNext() {
-  const waiting = CLOSE_PARTNERS.filter(bathsWaiting);
-  if (!waiting.length || bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL)) return null;
-  return waiting[act3SpineSpent() % waiting.length];
-}
-function bathsDoor(who) {
-  return { text: `Meet ${crew[who].first} in the baths. You'll have them to yourselves.`, next: `bath_${who}`, alive: who, tag: "bond", flag: { lives_next: state.crisisPath == null ? "act3_spine_next" : "spine_late" } };
-}
+// Whether somebody has it on her page now (hangoutDoors, src/free-time.js). Without that, the light in the baths is there for everybody.
+const bathsOnAPage = () => spinePaced() && !spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL) && CLOSE_PARTNERS.some(bathsWaiting);
+for (const who of CLOSE_PARTNERS) HANGOUTS[`bath_${who}`] = { who, title: "Meet in the baths", text: "Meet her in the baths. You'll have them to yourselves.", open: () => bathsWaiting(who) };
 
 // How the two of you stand: a quarrel that hasn't been made up, somebody else who's with you too, or neither.
 function bathsMood(who, { plain, sore, shared }) {
