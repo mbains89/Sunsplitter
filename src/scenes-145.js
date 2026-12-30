@@ -45,7 +45,7 @@ function ownDue(who, id) {
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (OWN_LATE.includes(who)) return bandCorridor(id) || id === "act3_vault_face";
   // In the order that they were drawn: whoever has waited longest is first.
-  const line = ownStories().map(key => [key, ownWho(key)]).filter(([key, other]) => !OWN_LATE.includes(other) && !state.flags[ownFlag(key)] && !ownShut(other) && !hisJust(other));
+  const line = ownStories().map(key => [key, ownWho(key)]).filter(([key, other]) => key !== OWN_ALARMS[other] && !OWN_LATE.includes(other) && !state.flags[ownFlag(key)] && !ownShut(other) && !hisJust(other));
   return line[0][1] === who && (bandCorridor(id) || herQuiet(id) || (id === "observation_nightshift" && !!state.flags.vault_sacrifice));
 }
 function ownBack(who, id) {
@@ -53,7 +53,7 @@ function ownBack(who, id) {
     (hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.want_at || 0) + 2));
 }
 // Tomas, Jiro and Vess come aboard later, and have fewer places than the others: in the corridor theirs go ahead of everybody else's.
-function ownTurn(id) { return bandCorridor(id) && ["vess", "jiro", "tomas"].flatMap(who => OWN_STORIES[who]).find(key => ownHas(key) && livesCast(key) && LIVES_BEATS[key].due(id)); }
+function ownTurn(id) { return bandCorridor(id) && [...Object.values(OWN_ALARMS), ...["vess", "jiro", "tomas"].flatMap(who => OWN_STORIES[who])].find(key => ownHas(key) && livesCast(key) && LIVES_BEATS[key].due(id)); }
 function ownStart(who) { if (!isAlive(who)) return "lives_back"; state.flags.want_at = act3SpineSpent(); }
 // Not Amara or Sela: they can only die in the lower ring, and that comes before all of this.
 function ownGone() { return CREW_ORDER.find(who => state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !isAlive(who)); }
@@ -88,14 +88,16 @@ const OWN_OPEN = {
   two_for_it: ["Help Jiro find the ship.", "He says that it takes two.", "full_house", "Go up for the four o'clock fix."], mugs: ["See what Vess has broken.", "That's the third.", "six_mugs", "Look in on Vess."],
   coat: ["Stand still for Elias.", "He has a piece of string.", "coat_done", "See what Elias has made."], pot: ["Take the tin from Tomas.", "He says that it's only dirt.", "pot_up", "Show Tomas what came up."],
   jiro_gap: ["Sit up with Jiro.", "Something's bothering him.", "star", "See why Jiro is running."], tune: ["See what Mira has made.", "It isn't a repair.", "hair", "Take Mira the music box."],
-  jar: ["Ask Amara what's in the jar.", "It's making a noise.", "jar_open", "Open the jar with Amara."], words: ["Listen to Vess read.", "She isn't sure of one of the words.", "words_right", "Hear Vess get it right."]
+  jar: ["Ask Amara what's in the jar.", "It's making a noise.", "jar_open", "Open the jar with Amara."], words: ["Listen to Vess read.", "She isn't sure of one of the words.", "words_right", "Hear Vess get it right."],
+  wire: [null, null, "wire_after", "Find out why Amara is ringing bells."], rounded: [null, null, "rounded_after", "See why Jiro is late."], // SUN-WHOSE-ALARM-01: nobody taps on an emergency
+  red_light: [null, null, "red_light_after", "Ask Sela about the red tape."], good_night: [null, null, "good_night_after", "Sit by the radio with Vess."]
 };
-const OWN_FIRST = { coat: "coat_measure" }, OWN_END = { jiro_gap: "star" }, OWN_AT = { coat: "his_at", pot: "his_at", jiro_gap: "his_at", tune: "her_at", jar: "her_at", words: "her_at" };
+const OWN_FIRST = { coat: "coat_measure" }, OWN_END = { jiro_gap: "star" }, OWN_AT = { coat: "his_at", pot: "his_at", jiro_gap: "his_at", tune: "her_at", jar: "her_at", words: "her_at", wire: "alarm_at", rounded: "alarm_at", red_light: "alarm_at", good_night: "alarm_at" };
 function ownReady(who) {
   const f = state.flags, key = isAlive(who) && (ownStories() || []).find(story => ownWho(story) === who);
   if (!key || !f.vault_sacrifice || (state.crisisPath != null && !hisLate("spine_late")) || f.lull) return null;
   const [order, why, back, again] = OWN_OPEN[key], ended = OWN_END[key] || (ownFlag(key) === key ? `${key}_end` : `had_${who}`);
-  if (!f[ownFlag(key)]) return state.crisisPath == null && !ownShut(who) ? { text: `${order} ${why}`, next: OWN_FIRST[key] || key, alive: who } : null;
+  if (!f[ownFlag(key)]) return order && state.crisisPath == null && !ownShut(who) ? { text: `${order} ${why}`, next: OWN_FIRST[key] || key, alive: who } : null;
   return !f[ended] && (state.crisisPath != null || act3SpineSpent() > (f[OWN_AT[key] || "want_at"] || 0)) ? { text: again, next: back, alive: who } : null;
 }
 
@@ -110,22 +112,27 @@ const OWN_NOW = {
   mira: { note: `When anybody gets something wrong, Mira tells them that she was wrong about the heater. She thinks that it helps. It does.`, again: `Mira has got up twice to turn something off. Nobody argues with her now. They wait until she sits down, and then they go on.`,
     right: `Mira has told four people that you said she was right. She gives them the date.`, listen: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.`,
     signed: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.` },
-  amara: { told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
+  amara: { cross: `Amara has counted the way out from every chair. She tells people, whether they ask or not.`, seeds: `Amara has put a seedling in the middle of the table. Nobody's allowed to breathe on it.`, drill: `Amara looks at her stopwatch, and at the hatch. Everybody at the table stops chewing.`,
+    told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
     badly: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`, grand: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.`,
     sorry: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.` },
-  sela: { asked: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, took: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
+  sela: { first: `Sela has brought a screwdriver to supper. She has it next to her spoon.`, fed: `Sela looks into your bowl, to see that it's empty. Then she looks at you, to see that it was you.`, job: `Sela comes in late. "I was working," she says. She has been waiting to say it.`,
+    asked: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, took: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     fair: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, own: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     mine: `Sela has your pen behind her ear. When you need to sign something, she lends it to you.`, given: `Sela lets her ladle go round the table by itself. She watches it the whole way.` },
   tomas: { too: `Tomas is eating while it's hot. He has a full bowl, and he isn't looking into anybody else's.`, no: `Tomas is eating while it's hot. He has a full bowl, and he isn't looking into anybody else's.`,
     sela: `Tomas asks Sela something, across the table. "Not yet," says Sela. He nods, and he goes on eating. He looks quite happy.`, vault: `Tomas is eating while it's hot. He's kept a place next to him, and he won't say who it's for.` },
-  jiro: { lamp: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`, error: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`,
+  jiro: { one: `Jiro gives somebody the time, and he says "about." Everybody looks up.`, aloud: `Jiro does the sum for the soup out loud. He gets it wrong, and he puts it right, and he goes on eating.`, night: `Jiro is telling them about the night that you flew the ship into a moon.`,
+    lamp: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`, error: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`,
     chair: `Jiro has put out the chair next to his. He tells everybody who tries to sit in it that it's taken, until you do.`, asked: `Jiro has put out the chair next to his. "Would you like to sit here?" he says. He has been practicing.`,
     box: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`, mine: `Jiro has put out the chair next to his. He tells everybody who tries to sit in it that it's taken, until you do.` },
-  vess: { furious: `Vess has had a row with somebody, and they aren't speaking. She tells you all about it, twice.`, quiet: `Vess has had a row with somebody, and they aren't speaking. She tells you all about it, twice.`,
+  vess: { you: `Vess leans across, and she tells you good night. It's far too early. She says that she's practicing.`, all: `Vess has the crew list folded up in her sleeve. She looks round the table, and you see her lips move.`, log: `Vess has the radio next to her plate. It's on, and it hisses. Nobody asks her to turn it off.`,
+    furious: `Vess has had a row with somebody, and they aren't speaking. She tells you all about it, twice.`, quiet: `Vess has had a row with somebody, and they aren't speaking. She tells you all about it, twice.`,
     boring: `Vess is complaining about the washing-up. Nobody's listening to her. She couldn't be happier.`, list: `Vess is complaining about the washing-up. Nobody's listening to her. She couldn't be happier.`,
     enough: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.`, together: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.` }
 };
-function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[state.flags[`had_${who}`]]) || ""; }
+function ownHad(who) { return state.flags[`had_${who}`] || state.flags[`${OWN_ALARMS[who]}_end`]; } // SUN-WHOSE-ALARM-01
+function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[ownHad(who)]) || ""; }
 function ownSupperLine() {
   const lines = nearlyAlone() ? [] : CREW_ORDER.map(ownNow).filter(Boolean);
   return lines.length ? `${lines.join(" ")}\n\n` : "";
@@ -136,26 +143,34 @@ const OWN_ENDS = {
   elias: { round: `You do one round a week, so that Elias doesn't have to. He tells you which doors you got wrong.`, both: `You and Elias walk the last round together. At the thirteenth door he takes its word for it.`, watch: `Elias still walks it every night. Somebody leaves a cup for him at each end.` },
   mira: { note: `You've kept Mira's note about the heater. It says that she was wrong, and it's initialed.`, again: `Mira turns off one thing a month without asking anybody. She's right about nine in ten.`, right: `Mira frightens people on purpose now, when it matters. She says that a number on its own isn't enough.`,
     listen: `The heater has never broken down again. Mira still goes to see it.`, signed: `There are two letters scratched in the back of the heater, where nobody looks. It has never broken down again.` },
-  amara: { told: `People ask Amara how she is, and they wait for the second answer.`, flat: `Somebody sings to Amara once a year, at six in the morning, flat.`, badly: `You do an Amara over the intercom, on bad days. It hasn't got any better.`, grand: `Amara still says that she's grand. She does it now in a voice that means the opposite.`, sorry: `It's written in Amara's book that you said sorry. It has a page to itself.` },
-  sela: { asked: `Sela owns one ladle. She asked for it.`, took: `Sela owns one ladle. She wouldn't take no for an answer.`, fair: `Sela serves the soup. If you've been unkind to anybody, you get less.`, own: `Sela serves the soup. Nobody put her in charge of it but Sela.`, mine: `Everything that you sign, you sign with Sela's pen.`, given: `Sela has a shelf now. There's a ladle on it, and nobody touches it without asking.` },
+  amara: { cross: `The wire is back on the fire alarm. Amara tests it every Sunday, and then she tells you off about something, to be fair.`, seeds: `Something is growing from the seeds that you gave Amara. She won't say what it is until she's sure.`, drill: `Amara still rings the bell at four in the morning. Everybody's out in fifty seconds.`,
+    told: `People ask Amara how she is, and they wait for the second answer.`, flat: `Somebody sings to Amara once a year, at six in the morning, flat.`, badly: `You do an Amara over the intercom, on bad days. It hasn't got any better.`, grand: `Amara still says that she's grand. She does it now in a voice that means the opposite.`, sorry: `It's written in Amara's book that you said sorry. It has a page to itself.` },
+  sela: { first: `There's a roll of red tape on a hook, and Sela's name is over it. Most days nobody needs it.`, fed: `Sela asks you if you've eaten. You've stopped lying to her about it.`, job: `It says so on the roster: "Sela. Finds what is wrong." She has asked for it in ink.`,
+    asked: `Sela owns one ladle. She asked for it.`, took: `Sela owns one ladle. She wouldn't take no for an answer.`, fair: `Sela serves the soup. If you've been unkind to anybody, you get less.`, own: `Sela serves the soup. Nobody put her in charge of it but Sela.`, mine: `Everything that you sign, you sign with Sela's pen.`, given: `Sela has a shelf now. There's a ladle on it, and nobody touches it without asking.` },
   tomas: { too: `Tomas sleeps. He says that it's the oddest thing.`, no: `Nobody has forgiven Tomas. He says that he sleeps better for having asked.`, sela: `Sela told Tomas "not yet," and then one day she stopped saying it.`, vault: `Tomas goes and talks to the vault once a week. He says that they've never once told him no.` },
-  jiro: { lamp: `The four o'clock fix still takes more people than it needs.`, error: `The four o'clock fix still takes more people than it needs.`, chair: `There are two chairs in observation. One of them has your shape in it now.`, asked: `Jiro asks people to come and sit with him. He doesn't give a reason any more.`, box: `There's a box in observation with COMMANDER on it. It's to sit on.`, mine: `There are three chairs in observation. One of them is yours, and he'll say so to anybody.` },
-  vess: { furious: `Vess loses her temper about twice a week. She's getting very good at it.`, quiet: `Vess is told to keep it down about twice a week. She writes it in the log.`, boring: `Vess hates the washing-up. She has never missed a turn.`, list: `Vess hates the washing-up. She has never missed a turn.`, enough: `There are six mugs left aboard. Vess looks after them.`, together: `There are a few mugs left aboard. You and Vess get the tins.` }
+  jiro: { one: `Jiro does the fix once. Some nights he stands there afterward, with his hand on the page, and then he goes to bed.`, aloud: `Jiro reads his numbers out loud now. Somebody always reads them back.`, night: `There's a page in your writing over Jiro's desk. According to it, you're all inside a moon.`,
+    lamp: `The four o'clock fix still takes more people than it needs.`, error: `The four o'clock fix still takes more people than it needs.`, chair: `There are two chairs in observation. One of them has your shape in it now.`, asked: `Jiro asks people to come and sit with him. He doesn't give a reason any more.`, box: `There's a box in observation with COMMANDER on it. It's to sit on.`, mine: `There are three chairs in observation. One of them is yours, and he'll say so to anybody.` },
+  vess: { you: `Vess says good night to you, every night, and she waits until you've said it back.`, all: `Vess reads out the names every night. They're all alive, and they all answer.`, log: `Vess leaves the radio on at night. She doesn't talk to it. She likes to know that it's there.`,
+    furious: `Vess loses her temper about twice a week. She's getting very good at it.`, quiet: `Vess is told to keep it down about twice a week. She writes it in the log.`, boring: `Vess hates the washing-up. She has never missed a turn.`, list: `Vess hates the washing-up. She has never missed a turn.`, enough: `There are six mugs left aboard. Vess looks after them.`, together: `There are a few mugs left aboard. You and Vess get the tins.` }
 };
-function ownEndingLine() { return CREW_ORDER.filter(isAlive).map(who => (OWN_ENDS[who] || {})[state.flags[`had_${who}`]]).filter(Boolean).join("\n\n"); }
+function ownEndingLine() { return CREW_ORDER.filter(isAlive).map(who => (OWN_ENDS[who] || {})[ownHad(who)]).filter(Boolean).join("\n\n"); }
 
 // The first of somebody's own rows on the crew sheet, once it's over (src/crew-word.js).
 const OWN_MOODS = {
   lena: { signed: `Had a lie-in this week. She's told everybody, as a warning.`, sat: `Had a lie-in this week. She's told everybody, as a warning.`, kept: `Tired. She'd like it noted that she asked.` },
   elias: { round: `Slept until six. Nobody has dared to mention it.`, both: `Slept until six. Nobody has dared to mention it.`, watch: `On his feet, and glad to be asked.` },
   mira: { note: `Being kind to people who get things wrong. It's alarming.`, again: `Looking at one of your switches.`, right: `Pleased. She has the date written down.`, listen: `Not listening for anything.`, signed: `Not listening for anything.` },
-  amara: { told: `Talking about herself, now and then. She stops when she notices.`, flat: `Humming. It's flat.`, badly: `Still laughing about it.`, grand: `Being asked how she is. She hates it. She's stopped hiding.`, sorry: `You're "love" again.` },
-  sela: { asked: `Working out what else she wants.`, took: `Working out what else she wants.`, fair: `Watching how you talk to people. It'll be in the soup.`, own: `Watching how you talk to people. It'll be in the soup.`, mine: `Writing something down, with your pen.`, given: `Getting used to it.` },
+  amara: { cross: `Slept. She'd been wanting somebody to shout at her.`, seeds: `Has something in her shirt pocket. She says it's sprouting.`, drill: `Timing people.`,
+    told: `Talking about herself, now and then. She stops when she notices.`, flat: `Humming. It's flat.`, badly: `Still laughing about it.`, grand: `Being asked how she is. She hates it. She's stopped hiding.`, sorry: `You're "love" again.` },
+  sela: { first: `Has a screwdriver. Is looking for somebody to show her what else it does.`, fed: `Watching what you eat.`, job: `At work. She'd like you to know that.`,
+    asked: `Working out what else she wants.`, took: `Working out what else she wants.`, fair: `Watching how you talk to people. It'll be in the soup.`, own: `Watching how you talk to people. It'll be in the soup.`, mine: `Writing something down, with your pen.`, given: `Getting used to it.` },
   tomas: { too: `Had seconds.`, no: `Had seconds.`, sela: `Waiting to be told. He doesn't seem to mind.`, vault: `Had seconds. He talked to somebody first.` },
-  jiro: { lamp: `In company. He's complaining about the noise.`, error: `In company. He's complaining about the noise.`, chair: `Keeping your chair for you.`, asked: `Asking people things. He's surprised at how often they say yes.`, box: `In company. He's complaining about the noise.`, mine: `Keeping your chair for you.` },
-  vess: { furious: `Not speaking to somebody. It's going very well.`, quiet: `Being quiet. You can hear it from here.`, boring: `On the washing-up. Ask her about it. She'd love you to.`, list: `On the washing-up. Ask her about it. She'd love you to.`, enough: `Carrying a mug with both hands.`, together: `Drinking out of a tin. She won't say why.` }
+  jiro: { one: `Said "about," twice, in one day.`, aloud: `Talking to himself, in numbers.`, night: `Telling people about the moon.`,
+    lamp: `In company. He's complaining about the noise.`, error: `In company. He's complaining about the noise.`, chair: `Keeping your chair for you.`, asked: `Asking people things. He's surprised at how often they say yes.`, box: `In company. He's complaining about the noise.`, mine: `Keeping your chair for you.` },
+  vess: { you: `Looking forward to tonight. She only wants to say two words.`, all: `Learning everybody's middle names, for the list.`, log: `Listening to nothing, on the radio. She says that it's a good night for it.`,
+    furious: `Not speaking to somebody. It's going very well.`, quiet: `Being quiet. You can hear it from here.`, boring: `On the washing-up. Ask her about it. She'd love you to.`, list: `On the washing-up. Ask her about it. She'd love you to.`, enough: `Carrying a mug with both hands.`, together: `Drinking out of a tin. She won't say why.` }
 };
-function ownMood(who) { return (OWN_MOODS[who] || {})[state.flags[`had_${who}`]] || ""; }
+function ownMood(who) { return (OWN_MOODS[who] || {})[ownHad(who)] || ""; }
 
 registerScenes({
 

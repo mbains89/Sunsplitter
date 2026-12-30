@@ -47,7 +47,7 @@ const CREW_HOURS = {
     pair_grudge_settle: "Him and Jiro, not speaking", pair_seal_ledger: "The argument with Elias", eaten: "What he ate", eaten_row: "One green blade", pair_triage_chart: "Lena's chart"
   },
   amara: {
-    your_voice: "An order in your voice", her_voice: "Her own voice",
+    wire: "The wire off the fire alarm", wire_after: "Two minutes ten", your_voice: "An order in your voice", her_voice: "Her own voice",
     hydroponics: "The half-dead bay", quiet_amara: "Between the roots", water_joint: "Behind the bean rack", prom_make_amara: "Counting seedlings", empty_berths: "The empty berths",
     almost_amara: "A trowel each", pair_favor_confront: "Who you keep favoring", room_kitchen: "The big kitchen", tug_tree: "The lemon tree", jar: "Somebody under your bunk", jar_open: "The bang at four in the morning",
     date_amara: "The swing in the cargo well", close_amara: "Holding the key", close_amara_late: "After the crisis", quarrel_amara: "The quarrel over your supper", mend_amara: "One pot, very late",
@@ -55,7 +55,7 @@ const CREW_HOURS = {
     plate: "Making Elias sit down", dark_named: "The dark, and a name"
   },
   jiro: {
-    two_for_it: "The lamp that has a hook", full_house: "The spare chair",
+    rounded: "The last figure", rounded_after: "Six pages, one answer", two_for_it: "The lamp that has a hook", full_house: "The spare chair",
     sofa_new: "His first night aboard", sofa_out: "Tried to get the sofa out",
     vault_count: "Counting outside the vault", book_slate: "The slate behind the heater", book_bet: "A clean corner of the slate", star: "It has moved", lander: "Beep, beep, crunch",
     lander_crowd: "A crowd at the landing", lander_down: "The last landing", bearing: "The error at the end of the corridor", sill: "The obstruction", sill_late: "The locked door", observation_nightshift: "The chart, on the night shift",
@@ -63,7 +63,7 @@ const CREW_HOURS = {
     pair_fix_track: "His fix, and Vess's track", half_second: "Half a second", turn_pass: "The road back"
   },
   sela: {
-    ladle: "The ladle", ladle_hers: "Whose ladle it is",
+    red_light: "Tape over a red lamp", red_light_after: "Thirty-one things", ladle: "The ladle", ladle_hers: "Whose ladle it is",
     list_string: "The ball of string", quiet_sela: "The lamp, and the tin", prom_make_sela: "What she would like to know", act2_tether_hand_sela: "She went out on the line", act3_vault_face: "At the vault door",
     frame_twice: "Her question about the doors", list_lines: "The card in the pocket", list_words: "What the card says", list_boat: "The boat that came to a lamp", list_chart: "The circles, on a chart",
     filters_stencil: "The name on the filter", room_cinema: "Forty seats", almost_sela: "Behind the steps", date_sela: "A shape that isn't a circle", close_sela: "The argument at nineteen hundred",
@@ -71,7 +71,7 @@ const CREW_HOURS = {
     custody_shared: "The second key", sunlamp: "The hour of yellow light", eaten: "What Tomas told her", request: "The request, with Vess", circle_brush: "Number one"
   },
   vess: {
-    mugs: "The third mug", six_mugs: "After the mugs",
+    good_night: "Good night to a buoy", good_night_after: "The radio, turned off", mugs: "The third mug", six_mugs: "After the mugs",
     dawn_door: "The door that wasn't a fault", dawn_room: "Her cabin", dawn_loose: "Letting Dawnbreak go", vess_boarding: "She came aboard", vess_offer: "What she asked you", vess_transmission: "The last long message",
     radio_desk: "The spare half of the headset", radio_first: "Year five", dawn_box: "The complaints box", dawn_slips: "The complaints box, again", dawn_hum: "Twenty-six steps", dawn_leave: "Annual leave",
     words: "Radio check", words_right: "The words she'd got wrong", blue: "Her board game", blue_log: "Another game", date_vess: "Something at your hatch", close_vess: "Your headset, on its hook",
@@ -171,6 +171,7 @@ function crewAhead(who) {
     if (f[`want_${who}`] && !f[`had_${who}`] && !crewStoriesOver()) out.push(`What you said to ${them} isn't the end of it. ${they}'ll come back to you.`);
     else if (!f[`want_${who}`] && early && !f.lull && !ownShut(who)) out.push(`${they}'s about to do something without asking you.`);
   }
+  if (f[OWN_ALARMS[who]] && !f[`${OWN_ALARMS[who]}_end`] && !crewStoriesOver()) out.push(`${they} hasn't got over that alarm. ${they}'ll come back to it.`); // SUN-WHOSE-ALARM-01
   if (state.promises[who] === "made" && !crewStoriesOver()) out.push(`You gave ${them} your word, and it hasn't been tested yet.`);
   if (!f.junctionChoice && !f.final && (["lena", "jiro", "sela", "vess"].includes(who) || LATE_HOURS[who]?.open())) out.push(`An hour off shift, near the end. ${they}'ll be one of those who ask for it.`);
   return out;
