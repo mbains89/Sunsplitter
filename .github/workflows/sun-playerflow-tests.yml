@@ -17,7 +17,7 @@ env:
   NODE_VERSION: "22.16.0"
 
 jobs:
-  # SUN-QUICK-CHECKS-01: four machines share the files, so a pull request waits about 3 minutes and not 11.
+  # SUN-QUICK-CHECKS-01: four machines share the files, so a pull request waits about 4 minutes and not 11.
   part:
     name: playerflow-part
     if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
