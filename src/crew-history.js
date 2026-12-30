@@ -1,5 +1,5 @@
 // Sunsplitter — crew-history.js
-// SUN-YOU-AND-THEM-01 (L-105, Manraj 2026-12-30): on a crew member's page, what the two of you have done this run, how things
+// SUN-YOU-AND-THEM-01 (L-108, Manraj 2026-12-30): on a crew member's page, what the two of you have done this run, how things
 // stand, and what can still happen. The board over it says the same in a word or two under each name.
 //
 // WHERE IT COMES FROM: the hours are read from the Backlog (src/engine-backlog.js), which keeps every screen of the run and the
