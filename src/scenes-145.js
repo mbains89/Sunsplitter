@@ -42,7 +42,11 @@ function whoElse(...order) { return order.find(who => isAlive(who)) || null; }
 
 function ownDue(who, id) {
   if (!state.flags.vault_sacrifice || !ownHas(OWN_STORIES[who][0]) || state.flags[`want_${who}`] || !hisClear(id) || hisJust(who)) return false;
-  return bandCorridor(id) || (["tomas", "jiro", "vess"].includes(who) ? id === "act3_vault_face" : herQuiet(id));
+  if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
+  if (OWN_LATE.includes(who)) return bandCorridor(id) || id === "act3_vault_face";
+  // In the order that they were drawn: whoever has waited longest is first.
+  const line = ownStories().map(key => [key, ownWho(key)]).filter(([key, other]) => !OWN_LATE.includes(other) && !state.flags[ownFlag(key)] && !ownShut(other) && !hisJust(other));
+  return line[0][1] === who && (bandCorridor(id) || herQuiet(id) || (id === "observation_nightshift" && !!state.flags.vault_sacrifice));
 }
 function ownBack(who, id) {
   return !!state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !hisJust(who) &&
