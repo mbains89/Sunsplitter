@@ -53,7 +53,7 @@ LIVES_BEATS.hour_chair = { cast: [], due: id => (id === "act3_spine_next" ? act3
 // them. first and trouble: [key, button, what happens, what it moves]. log, ask, sign: when you wake up. after: What Remains.
 const HOURS = {
   lena: {
-    chair: `You don't sit down straight away. You look at the chair first, the way you'd look at a bed that somebody has just got out of. The left arm's worn. There are four cold cups. Whoever sits here isn't sleeping, and isn't eating, and grinds their teeth. You'd have them off duty by noon, if there were anybody to send.`,
+    chair: `You look at the chair before you sit in it, the way you'd look at a bed that somebody has just got out of. There are four cold cups. Whoever sits here isn't sleeping, and grinds their teeth.`,
     vault: {
       future: `They let the corridors go dark, for the sake of the cylinders. You've turned that over on a good many nights. You'd like to hate it. You keep finding that you'd only like somebody else to have had to do it.`,
       living: `They let a good part of the vault go, so that nobody you know had to be a body. You've never thanked them. You don't know how you'd put it on a chart.`,
@@ -94,7 +94,7 @@ They've forty minutes left, and an hour was never going to be enough. You've got
     }
   },
   elias: {
-    chair: `You don't sit. You've never liked a chair with its back to a door, and this one has two doors. You stand behind it with a hand on the top. From here you can see what the Commander sees: a row of lamps, and every one of them is somebody.`,
+    chair: `You don't sit. You've never liked a chair with its back to a door, and this one has two doors. You stand behind it. The board's a row of lamps, and every one of them is somebody.`,
     vault: {
       future: `They kept the vault, and let the corridors go. It's the order that you'd have given. You'd thought that it would make you like them better.`,
       living: `They let the vault pay for the lights. You told them not to. You walk those corridors every night, and they're lit, and you've stopped being sure what you'd have said to the people in them.`,
@@ -134,7 +134,7 @@ You've read a lot of files. Nobody who'd read them would sleep like that.`,
     }
   },
   mira: {
-    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell, because there are two dull places on the deck where their heels go, and only the heels. You get out a wrench. Then you put it back. It isn't your chair.`,
+    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell by the marks on the deck, where only their heels go. You get out a wrench. Then you put it back. It isn't your chair.`,
     vault: {
       future: `You had your hand on the switch. They said the vault, and the ring went dark. You timed how long it was before anybody spoke. You've never told them the figure.`,
       living: `You had your hand on the switch. They said the living, and a number went down that you can't put back up. You'd asked for an order. You hadn't known until then which one you were asking for.`,
@@ -175,7 +175,7 @@ It's ninety seconds to the aft pump, if you run. Then there'd be nobody in the c
     }
   },
   tomas: {
-    chair: `It's a very good chair. You made yourself one out of seed sacks, in the annex, and you used to talk to it. You say good evening to this one. There are sixty lamps in front of you, and you know what two of them are for.`,
+    chair: `It's a very good chair. You made yourself one out of seed sacks once, and you used to talk to it. There are sixty lamps in front of you, and you know what two of them are for.`,
     vault: {
       future: `They kept the vault. You ate a third of yours, so you aren't the man to say anything. But it was dark in the ring when they brought you in, and people were feeling their way along the wall, and they moved over for you.`,
       living: `They spent some of the vault, to keep people warm. Somebody told you that on your first night here. You lay there and cried, and you said that it was the drip.`,
@@ -215,7 +215,7 @@ You know a certain amount about hiding food. You only know about it from the oth
     }
   },
   amara: {
-    chair: `God, the state of it. There's a crumb down the side that has been there since the launch. You give the seat a wipe with your sleeve before you sit, the way you would on a bus. You're only minding it.`,
+    chair: `God, the state of it. There's a crumb down the side that has been there since the launch. You give the seat a wipe with your sleeve, the way you would on a bus. You're only minding it.`,
     vault: {
       future: `They let the ring go dark, for the sake of the cylinders, and you lost a row of beans to the cold. You've it down on their page: one row. You haven't decided what it comes to.`,
       living: `They kept the lights on, so your beans lived. That's down on their page as well. You've never been able to work out what you'd charge a person for that, or what they'd charge you.`,
@@ -256,7 +256,7 @@ You lick the pencil. You could settle it tonight, with nobody looking.`,
     }
   },
   jiro: {
-    chair: `The window's 1.4 meters across. The one in the blister was forty centimeters, and you sat in front of it for nineteen days. So you begin by counting. One window. Two hatches. One chair. One person. You're used to one person.`,
+    chair: `The window's 1.4 meters across. The one in the blister was forty centimeters, and you sat in front of it for nineteen days, on your own. So you count. One window. Two hatches. One chair. One person.`,
     vault: {
       future: `They kept the vault. You'd have given the same order, and you weren't there to be asked. You've done the sum four times since. It comes out the same. You go on doing it.`,
       living: `They spent part of the vault on people who were breathing. One of those is you, now. You've put that into the sum, and it doesn't come out the way that it used to.`,
@@ -296,7 +296,7 @@ You could put it right from where you're sitting, with one push. Everything that
     }
   },
   sela: {
-    chair: `The chair is too big for you. Your feet do not reach. You sit in the middle of it with your hands in your lap, as you would in a room where somebody had told you to wait. There is a great deal of window, and all of it is looking at you.`,
+    chair: `The chair is too big for you. Your feet do not reach. You sit in the middle of it with your hands in your lap. There is a great deal of window, and all of it is looking at you.`,
     vault: {
       future: `They let the ring go dark, to keep the ones who are not born. You read those names aloud, one each day. You have tried to be angry about it. It is difficult when you know some of them.`,
       living: `They spent some of the ones who are not born. You read those names aloud, one each day, and now there are not so many to read. You have not told the Commander. They did not ask, and you think that they know.`,
@@ -339,7 +339,7 @@ Nobody has ever asked you whether a thing may be done.`,
     }
   },
   vess: {
-    chair: `0300. Commander relieved. Chair, warm. Board, green. Operator, Vess. You say it aloud, for the recorder. Then you remember that you don't have to. You did this for six years. The difference is that there's breathing on the channel. You've got them all open, and it's coming out of every one.`,
+    chair: `0300. Commander relieved. Board, green. Operator, Vess. You did this for six years. The difference is that there's breathing on the channel. You've got them all open, and it's coming out of every one.`,
     vault: {
       future: `You've read the vault order. They kept the ones who haven't been born. The ring's dark because of it, and somebody has put tape along the floor so that you won't walk into things. The tape's not in the order. You looked.`,
       living: `You've read the vault order. They kept the lights on for whoever was breathing. You weren't on the list. You were breathing somewhere else at the time. You still read it, when you can't sleep.`,
@@ -388,17 +388,32 @@ function hourView(who) {
   const now = wordNow(who), view = HOURS[who].view;
   return state.romance[who] && view.love && !now.broken ? view.love : now.close && !now.broken ? view.close : now.wary || now.broken ? view.wary : view.mid;
 }
+// What they say when they take the watch off you: [the second telling, the third].
+const HOUR_TAKES_OVER = {
+  lena: [`You're gray. Lie down. One hour. I'm not asking.`, `Doctor's orders. I've waited months to say that to you.`],
+  elias: [`One hour, Commander. I've got the doors.`, `My watch. Go.`],
+  mira: [`You've made three errors since midnight. Sleep for an hour. I'll watch the board.`, `I've read the card on what to do. I wrote the card.`],
+  tomas: [`Give me that. You've an hour, and I've slept. I don't know what half of it does, but I can shout.`, `I'll keep an eye on it. You keep both of yours shut.`],
+  amara: [`Go and lie down, love. I'll mind it for an hour. What's the worst I could do?`, `Off with you. If it sinks, I'll give you a shout.`],
+  jiro: [`I've got the watch. Sixty minutes. I'll count them.`, `You've got an hour. I've set a clock. I've set a second one.`],
+  sela: [`You should lie down. I will sit in the chair for an hour. I will not touch anything that is red.`, `I have asked, and it is my turn. Good night.`],
+  vess: [`Commander relieved, 0300. That's you. Go to bed.`, `I've got the channel. You're off the air.`]
+};
 function hourOpens(who) {
-  const first = crew[who].first, whole = who === "sela" || who === "vess" ? `${first}` : crew[who].name;
+  const first = crew[who].first, whole = who === "sela" || who === "vess" ? `${first}` : crew[who].name, [second, third] = HOUR_TAKES_OVER[who].map(line => `${first}: ${line}`);
   return inTelling(`You only sit down on the edge of the bunk to do up a boot. That's the last that the Commander knows about it.
 
 It's three in the morning. For the next hour you're somebody else. You're ${whole}, and you've got the watch.`,
-  `You've been up for thirty-one hours. ${first} takes the cup out of your hand, and says an hour, and you're asleep before you've finished saying no.
+  `You've been up for thirty-one hours. ${first} takes the cup out of your hand.
 
-So for an hour you aren't the Commander. You're ${whole}. It's three in the morning, and the ship's yours.`,
-  `The Commander has to sleep some time, and somebody has to have the chair. Tonight it's ${first}.
+${second}
 
-It's three in the morning. The Commander's asleep, two hatches away. You aren't the Commander. You're ${whole}, until four.`);
+You're asleep before you've finished saying no. So for an hour you aren't the Commander. You're ${whole}. It's three in the morning, and the ship's yours.`,
+  `The Commander has to sleep some time, and somebody has to have the chair.
+
+${third}
+
+The Commander's asleep, two hatches away. You're ${whole}, until four.`);
 }
 const hourMoves = (who, { effects, trust, affinity } = {}) => ({ ...(effects ? { effects } : {}), ...(trust ? { trust: { [who]: trust } } : {}), ...(affinity ? { affinity: { [who]: affinity } } : {}) });
 
@@ -424,7 +439,7 @@ registerScenes({
       const who = hourWho();
       if (!who) return ABSENT_CAST_TEXT;
       const { chair, vault } = HOURS[who];
-      return `${hourOpens(who)}\n\n${chair}\n\n${vault[state.flags.vault_sacrifice] ? `${vault[state.flags.vault_sacrifice]}\n\n` : ``}${hourView(who)}`;
+      return `${hourOpens(who)}\n\n${chair}\n\n${vault[state.flags.vault_sacrifice] ? `${vault[state.flags.vault_sacrifice]}\n\n` : ``}${hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
     },
     get choices() {
       const who = hourWho();

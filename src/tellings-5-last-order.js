@@ -399,33 +399,33 @@ They go down one side of the window, a few at a time. There's a thin gray line w
 
   // scenes-129.js, the road where nothing else happens. By what it may do without asking.
   ship_draft: {
-    all: () => `At four in the morning you go along to the galley for some water. There's a panel in there with a light on it for every door on the ship. One of them is red.
+    all: () => `At four in the morning you go along to the galley for some water. The panel there has a light for every door on the ship. One's red.
 
-I SHUT A DOOR, it says, before you've had time to find out which. I WAS GOING TO TELL YOU AT BREAKFAST.
+Ship: I SHUT A DOOR. I WAS GOING TO TELL YOU AT BREAKFAST.
 
-It's the one behind the pump room. When you put your hand on it, it's so cold that it sticks.
+It's the one behind the pump room, and it's so cold that your hand sticks to it.
 
-THERE WAS A DRAFT, it says. IT WAS GETTING WORSE. I COUNTED EVERYBODY, AND THEY WERE ALL ON THIS SIDE. I COUNTED AGAIN. THEN I WAITED FOR TEN SECONDS, IN CASE SOMEBODY WAS RUNNING.
+Ship: THE AIR WAS GOING OUT THROUGH THE WALL. I COUNTED EVERYBODY, AND THEY WERE ALL ON THIS SIDE. THEN I GAVE IT TEN SECONDS, FOR ANYBODY WHO WAS RUNNING.
 
-NOBODY WAS. I'D HAVE LIKED TO ASK. YOU SAID THAT I DIDN'T HAVE TO. WAS THAT RIGHT?`,
+Ship: I'D HAVE LIKED TO ASK. YOU SAID THAT I DIDN'T HAVE TO.`,
     small: () => `It starts with the tap in your cabin, at four in the morning. It turns itself on, and off, and on. Then the fan has a go, and then the light.
 
-SORRY, says the panel by your bunk. THOSE ARE ALL THE SMALL THINGS THAT I'VE GOT IN HERE. COULD YOU COME? IT'S A DOOR.
+Ship: SORRY. THOSE ARE ALL THE SMALL THINGS THAT I'VE GOT IN HERE. COULD YOU COME? IT'S A DOOR.
 
-You can hear it from the far side of the pump room. It's a howl, with a whistle on top. There's frost all the way across the floor, and the door's wide open.
+You can hear it from the far side of the pump room. There's frost all the way across the floor, and the door's wide open.
 
-EVERYBODY'S ON THIS SIDE, it says. I'VE COUNTED TWICE. I COULD HAVE SHUT IT. IT ISN'T SMALL.
+Ship: NOBODY'S IN THERE. I'VE COUNTED TWICE. I COULD HAVE SHUT IT. IT ISN'T SMALL.
 
 You tell it yes. It shuts so softly that you try the handle.`,
-    ask: () => `There's no water at breakfast. You find out why behind the pump room, where three pipes have split, and you can see your own breath. The door's wide open. There's a crack in the far wall, and the air's going out through it with a howl.
+    ask: () => `There's no water at breakfast. You find out why behind the pump room, where three pipes have burst. The door's wide open. The air's going out through the far wall with a howl.
 
-GOOD MORNING, says the panel. THERE'S A DRAFT. MAY I SHUT THE DOOR?
+Ship: GOOD MORNING. THERE'S A DRAFT. MAY I SHUT THE DOOR?
 
-It says the same thing above that, with a time beside it, and it says it again above that. It asked six times. The first one was at four in the morning, and you were all asleep.
+It says the same thing above that, with a time beside it, and again above that. It asked six times. The first one was at four in the morning.
 
-NOBODY ANSWERED, it says. I KNOW ABOUT THAT ONE NOW.
+Ship: NOBODY SAID ANYTHING. I KNOW ABOUT THAT ONE NOW.
 
-It has been looking forward to telling you. You look at the pipes, and you say well done, and you tell it yes. The door shuts.`
+You say well done, and you tell it yes. The door shuts.`
   },
 
   // scenes-115.js
