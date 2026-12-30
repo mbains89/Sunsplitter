@@ -735,6 +735,7 @@ function endingFeatureLines(title) {
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     hisEndingLine(), // SUN-HIS-OWN-STORY-01 (L-095)
     herEndingLine(), // SUN-HER-OWN-STORY-01 (L-097)
+    sofaEndingLine(), // SUN-MEN-EARLY-01
     bandEndingLine(title), blueEndingLine(), // SUN-IN-ON-IT-01 (L-099)
     handsEndingLine(), // SUN-OVERRULED-01 (L-085)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
