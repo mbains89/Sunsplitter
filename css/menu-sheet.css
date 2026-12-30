@@ -425,6 +425,16 @@
   color: var(--dim);
 }
 
+.where-you-were .where-you-were-note {
+  margin-top: 14px;
+  color: #e0e0e0;
+  font-style: italic;
+}
+
+.where-you-were-note .backlog-order-label {
+  font-style: normal;
+}
+
 .where-you-were ul {
   list-style: none;
   margin: 14px 0;
