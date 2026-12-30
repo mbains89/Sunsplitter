@@ -86,7 +86,9 @@ for (const engine of ["chromium", "webkit"]) {
       await page.evaluate(() => { turnShowWhole(); document.getElementById("main").scrollTop = 0; });
       await page.waitForTimeout(400);
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
-      await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
+      // Twice: Safari's engine can lay the picture out again after the first scroll, and the choice moves by a line.
+      const align = () => page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
+      await align(); await page.waitForTimeout(300); await align();
       await page.waitForFunction(() => !document.getElementById("choices-more").classList.contains("hidden"));
       assert.equal(await page.textContent("#choices-more-btn"), "2 more below", `${at}: the cue does not count the choices`);
       // SUN-IPHONE-POLISH-02: it is a bar the width of the choices, so it never sits on part of a line of one.

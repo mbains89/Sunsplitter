@@ -85,7 +85,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     const f = state.flags, sac = f.vault_sacrifice, shape = ideologyShape();
     const near = closeSupper(); // SUN-SECOND-READING-01
     let t = near ? `You hear them from the corridor. There are two kettles going, because one was never enough, and everybody's talking at once.\n\nYou stand outside for a minute with your hand on the hatch. It sounds like one supper.${voicesFor("future").length && voicesFor("living").length ? ` If you listen for longer, it's two.` : ``}\n\n` : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${visibleLivingCrewCount() <= 4 ? ` There are hardly enough of you left to empty one.` : ``}\n\n`;
-    t += fileFactionLine();
+    t += fileFactionLine() + ownSupperLine(); // SUN-OWN-STORY-01
     if (roomFixed("kitchen") && smallStores()) t += supperAside(7, `One loaf has come up from the big kitchen. Everybody has worked out for themselves what a slice of it comes to, and nobody has said.\n\n`); // SUN-THIRD-READING-01
     else if (roomFixed("kitchen")) t += supperAside(7, near ? `The bread has come up from the big kitchen, and it has nearly gone.\n\n` : `The long table is laid for everybody. It has been laid since Tuesday. Somebody goes down twice a day to turn the bread over.\n\n`); // SUN-REBUILD-SHIP-01
     if (near) { /* they're still at it */ }
@@ -246,7 +246,7 @@ She looks back down the spine, the way that they've come.
     const near = closeSupper(); // SUN-SECOND-READING-01
     let t = near ? `You're late for supper, and they've saved you a place. They've saved you two of them, as it turns out, one by each of the kettles. Everybody's shouting at you to come and sit down.\n\n${voicesFor("future").length && voicesFor("living").length ? `It takes you a moment to see that it's a question.` : `You take the nearest. They cheer, a bit.`}\n\n`
       : `You stop in the hatch of the galley with a cup in your hand. There are two kettles in there now, and you find that you have to think about it.${visibleLivingCrewCount() <= 4 ? ` It's a great many kettles for so few people.` : ``}\n\n`;
-    t += fileFactionLine();
+    t += fileFactionLine() + ownSupperLine(); // SUN-OWN-STORY-01
     if (roomFixed("kitchen") && smallStores()) t += supperAside(7, `There's a loaf from the big kitchen. Somebody has marked it out with a ruler before they cut it.\n\n`); // SUN-THIRD-READING-01
     else if (roomFixed("kitchen")) t += supperAside(7, near ? `There was bread, from the big kitchen. There's a crust, and somebody has kept it for you.\n\n` : `The bread's up from the big kitchen. It has been cut down the middle, very fairly, and each half has gone to a kettle.\n\n`); // SUN-REBUILD-SHIP-01
     if (near) { /* they're still at it */ }

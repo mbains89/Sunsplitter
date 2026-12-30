@@ -36,6 +36,9 @@ const VERSION = "0.36";
 //   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"), his_at (the corridor hour of the last first half). Read by that file, the endings and What Remains.
 //   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
 //   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
+//   SUN-OWN-STORY-01 (L-107), src/scenes-145.js and 146: own (this run's four stories in which somebody comes by themselves, joined with "-") and own_was (last run's, and the run's before);
+//   want_<who> (what you said to what they did) and had_<who> (what you said the second time; "done" | "left" when they had died): the values are in those files and in src/engine-save.js. want_at (the corridor hour of
+//   the last first half). Read by those files, the supper, the crew sheet and the endings.
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
 //   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
 //   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
@@ -190,7 +193,24 @@ function drawEventOrder() {
   drawAside(); // SUN-SMALL-GAMES-01
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
   drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
+  state.flags.own = drawOwn(); // SUN-OWN-STORY-01, after the last, for the same reason
 }
+
+// SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
+// is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
+// told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
+const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar"], jiro: ["two_for_it", "jiro_gap"], sela: ["ladle"], vess: ["mugs", "words"] };
+const OWN_DRAW = 4;
+// Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
+const OWN_LATE = ["tomas", "jiro", "vess"];
+function drawOwn() {
+  const was = String(state.flags.own_was || "").split("-").filter(Boolean), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
+  const order = drawnOrder(Object.keys(OWN_STORIES)).split("-").sort((a, b) => waited(b) - waited(a)), four = [];
+  for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
+  return four.map(who => OWN_STORIES[who].find(key => !was.includes(key)) || OWN_STORIES[who].slice().sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]).join("-");
+}
+function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return list.length === OWN_DRAW && new Set(list.map(ownWho)).size === OWN_DRAW; }
+function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.length <= OWN_DRAW * 2 && new Set(list).size === list.length && list.every(ownWho); }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.

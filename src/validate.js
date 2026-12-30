@@ -79,7 +79,7 @@
       for (const k of Object.keys(sc)) {
         if (!ALLOWED_KEYS.has(k)) errors.push(`${id}: illegal key "${k}" (allowed: text, choices, onEnter, image, asks)`);
       }
-      // SUN-CONVERSATION-01 (L-107): what can be asked before anything is decided. A function that returns { who, say, answer }, two at most.
+      // SUN-CONVERSATION-01: what can be asked before anything is decided. A function that returns { who, say, answer }, two at most.
       if (sc.asks !== undefined) {
         let asks = null;
         try { asks = typeof sc.asks === "function" ? sc.asks() : null; } catch (e) { errors.push(`${id}: asks threw: ${e.message}`); }

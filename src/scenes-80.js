@@ -57,7 +57,7 @@ function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
   const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
   // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
-  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : Object.keys(LIVES_BEATS).find(isDue);
+  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : (!again && ownTurn(id)) || Object.keys(LIVES_BEATS).find(isDue); // ownTurn: scenes-145.js
   if (owed.includes(beat)) beat = livesTurn(owed);
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
@@ -69,6 +69,7 @@ function livesHandoff(id) {
 // the supper. From there on nobody has a story: you tell them, the ship asks, Sela asks, and you give the last order. When more are owed than
 // there are places left, two share a place. Only the last place takes whatever is left.
 const LIVES_SECOND = { tap_part: "all", sofa_out: "all", rob_back: "elias", rob_left: "elias", lander_down: "jiro", blue_log: "vess", coat_done: "elias", coat_left: "elias", pot_up: "tomas", pot_left: "tomas", star: "jiro",
+  unfit_hers: "lena", off_duty: "elias", six_percent: "mira", her_voice: "amara", ladle_hers: "sela", penance: "tomas", full_house: "jiro", six_mugs: "vess", want_left: "all", // SUN-OWN-STORY-01
   frame_twice: "sela", words_right: "vess", hair: "mira", tune_left: "mira", jar_open: "amara" };
 function livesOwed(id) { return Object.keys(LIVES_SECOND).filter(key => livesCast(key) && LIVES_BEATS[key].due(id)); }
 // Never the same person twice running, while there's anybody else.

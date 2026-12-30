@@ -31,6 +31,7 @@ const HER_ORDER = { 1: ["mira", "vess", "amara"], 2: ["amara", "mira", "vess"], 
 const HER_FIRST = { mira: "tune", amara: "jar", vess: "words" };
 function herShut(who) { return state.dead.includes(who) || !!state.romance[who] || (who === "amara" && !!state.romance.amara_tomas) || state.promises[who] === "broken"; }
 function herStories() {
+  if (ownStories()) return Object.keys(HER_FIRST).filter(who => ownHas(HER_FIRST[who])); // SUN-OWN-STORY-01, src/scenes-145.js
   return (HER_ORDER[state.flags.round] || HER_ORDER[1]).filter(who => state.flags[HER_FIRST[who]] || !herShut(who)).slice(0, 2);
 }
 function herDue(who, id) { return hisClear(id) && herStories().includes(who) && !state.flags[HER_FIRST[who]] && !hisJust(who); }

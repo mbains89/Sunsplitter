@@ -11,6 +11,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const r = {}; resetRunState(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
   const said = (text, before = "") => { const line = spokenLine(text, before); return line && [line.who, line.parts.filter(p => p.said).map(p => p.text).join(" ")]; };
+  r.own = {};
   r.lines = [said("Sela: You are standing on it."), said('"It drips," says Mira. She looks up.'), said('"It drips," she says.', "Mira has the pipe in both hands."), said('"It drips," she says.', "Mira and Lena are at the pipe."),
     said('"No," says Mira. "Yes," says Lena.'), said("Lena's list says 'do not touch'."), said("You go on.")];
   // Every way on that free time offers in whole runs.
@@ -19,19 +20,22 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     let a = 7300 + run >>> 0; const roll = Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     cancelCinematic(); localStorage.clear(); resetRunState(); beginFreshCampaign({ persist: false }); cancelCinematic();
     state.flags.round = String(run % 3 + 1); showScene("wake");
-    const opened = []; let from = null;
+    const opened = [], came = []; let from = null, own = null;
     for (let n = 0; n < 330 && state.scene !== "ending_check"; n++) {
       const scene = scenes[state.scene], all = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [], list = all.filter(choiceIsOpen);
-      if (from) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
+      if (from) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
+      // Somebody's own story, begun from their page: it's over in a few screens, and back where it was begun or at somebody else's moment.
+      if (own && (state.scene === own.home || LIVES_BEATS[state.scene] || ++own.screens > 8)) { if (own.screens > 8) bad["does not come back: " + own.id] = 1; else r.own[own.id] = 1; own = null; }
       if (freeTimeOn()) for (const c of list.filter(c => c !== all[all.length - 1])) {
         seen.add(c.next);
         if (!freeDoName(c)) bad["no short name: " + c.next] = 1;
         for (const who of freeDoWho(c)) if (!isAlive(who)) bad["on a dead person's page: " + c.next] = 1;
       }
       if (!list.length) break;
-      const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next]);
-      const c = hang && hang.length && roll() < 0.6 ? hang[0] : list[Math.floor(roll() * list.length)];
-      if (HANGOUTS[c.next]) { from = c.next; const before = spineWalks(); makeChoice(c); if (spineWalks() !== before + 1) bad["takes no hour: " + c.next] = 1; } else makeChoice(c);
+      const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
+      const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];
+      if (freeTimeOn() && c.flag?.lives_next && !HANGOUTS[c.next]) { if (came.includes(c.next)) bad["came twice: " + c.next] = 1; came.push(c.next); own = { id: c.next, home: state.scene, screens: 0 }; }
+      if (freeTimeOn() && c.flag?.hangouts) { if (HANGOUTS[c.next]) from = c.next; const before = spineWalks(); makeChoice(c); if (spineWalks() !== before + 1) bad["takes no hour: " + c.next] = 1; } else makeChoice(c);
       cancelCinematic();
     }
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
@@ -41,6 +45,8 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
 assert.deepEqual(out.bad, []);
 assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(scene => ["act3_spine_next", "spine_late"].includes(scene)), `hang-outs lead back to free time: ${JSON.stringify(out.homes)}`);
+
+assert.ok(Object.keys(out.own).length >= 12, `people's own stories, begun from their page: ${Object.keys(out.own).join(" ")}`);
 
 const playwright = await loadPlaywright();
 let browser = null;
@@ -78,7 +84,7 @@ if (browser) {
           const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)[A-Z][a-z]+: /g, "$1");
           // The name stands over the line, so "says Mira" goes. Nothing else does.
           const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.classList.contains("choice-reply")).map(text).join("\n"));
-          let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));
+          let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|asks?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));
           const stray = blocks.map(p => p.textContent).find(part => /[.!?] "( |$)/.test(part)); if (stray) out.bad.push(`${id}: a space before the closing quote: ${stray.slice(-60)}`);
           if (entry.s === id && !document.querySelector("#asks") && (lost.length || i < shown.length)) out.bad.push(`${id}: not as it was written: ${lost.slice(0, 5).join(" ")} / ${shown.slice(i, i + 5).join(" ")}`);
           out.screens++;
@@ -96,4 +102,4 @@ if (browser) {
     assert.ok(long / screens < 0.06, `${long} of ${screens} screens have buttons out of sight`);
   } finally { await browser.close(); server.close(); }
 }
-console.log(`PASS sun-playerflow-turn: ${out.seen} ways to spend free time, each with a name; ${browser ? `${screens} screens in ${pages} pages, nothing lost and nothing to scroll` : "browser half NOT_AVAILABLE"}`);
+console.log(`PASS sun-playerflow-turn: ${out.seen} ways to spend free time, each with a name; ${Object.keys(out.own).length} halves of people's own stories begun from their page; ${browser ? `${screens} screens in ${pages} pages, nothing lost and nothing to scroll` : "browser half NOT_AVAILABLE"}`);

@@ -37,6 +37,12 @@ const FREE_DO = {
   quiet_amara: ["Look in on her"], quiet_mira: ["Wake her"], quiet_sela: ["Look in on her"],
   offshift_lena: ["Answer her", "lena"], offshift_elias: ["Let him in", "elias"], offshift_mira: ["Meet her", "mira"], offshift_tomas: ["Eat with him", "tomas"], offshift_amara: ["Go to her", "amara"],
   offshift_jiro: ["Hear his numbers", "jiro"], filters_stencil: ["Her ritual", "sela"], offshift_vess: ["See what she's kept", "vess"],
+  // Something of their own that they have for you (OWN_OPEN, src/scenes-145.js).
+  unfit: ["Hear what she's written"], unfit_hers: ["Ask how she is"], locked_in: ["When did he sleep?"], off_duty: ["Is he sleeping?"], coat_measure: ["Stand still for him"], coat_done: ["See what he's made"],
+  cold_water: ["What has she turned off?"], six_percent: ["See the heater"], tune: ["See what she's made"], hair: ["Bring her music box"], confession: ["Have supper with him"], penance: ["Hear the rest"],
+  pot: ["Take his tin"], pot_up: ["Show him what grew"], your_voice: ["Who's on the intercom?"], her_voice: ["Look in on her"], jar: ["What's in her jar?"], jar_open: ["Open the jar"],
+  two_for_it: ["Help him find the ship"], full_house: ["The four o'clock fix"], star: ["Why is he running?"], ladle: ["What's she hiding?"], ladle_hers: ["Ask about the ladle"],
+  mugs: ["See what she broke"], six_mugs: ["Look in on her"], words: ["Hear her read"], words_right: ["Hear her get it right"],
   // Nobody's in particular: these stay in the list, and so does a noise that you don't know the reason for.
   warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
   baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
@@ -48,9 +54,12 @@ const FREE_AROUND = ["book_slate", "lead_prompt"];
 // of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written. Each scene leaves by lives_back.
 const HANGOUTS = {};
 function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+// What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
+// hisHours counts (src/scenes-136.js) have theirs already.
 function hangoutDoors() {
   const done = hangoutsDone(), taken = new Set(), doors = [];
   if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
+  for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
   for (const [id, h] of Object.entries(HANGOUTS)) {
     const whose = [].concat(h.who);
     if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
