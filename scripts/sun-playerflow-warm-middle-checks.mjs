@@ -14,7 +14,7 @@ import { ROOT } from "./verify/shared.mjs";
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`
-  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own. The played runs below have them.
+  ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own. The played runs below have them.
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "hub_elias_hour", "book", "radio", "outside_with"];
   const start = (doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     Object.assign(state.flags, { hydro: "full", hour: "lena", vault_sacrifice: "future", ship_memory: "proper_seal", margin_committed: true, position_certain: true, act1_left: "none", calls_left: "none", telling: "a", lives_draw: "poppies-eaten-half", course_marks: "hive-diner-probe-mirror", matter_two: "none", matter_end: "none", evening_from: 0, evening: 0, evening_at: 0 }, more);

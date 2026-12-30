@@ -20,7 +20,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {
-  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
+  ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   globalThis.__cn = {
     start(o = {}) {
       localStorage.clear(); resetRunState();
@@ -120,7 +120,7 @@ const nights = run((cast, names) => {
     const gone = [...(c.dead || []), ...(c.missing || [])], label = `cast ${n} run ${k}`, sat = [];
     C.show("cards_table");
     let steps = 0;
-    while (state.scene.startsWith("cards_")) {
+    while (state.scene.startsWith("cards_") || state.scene === "lead_tonight") {
       if (++steps > 25) { errors.push(`${label}: no way out`); break; }
       for (const who of gone) if (C.text().includes(names[who])) errors.push(`${label}: ${who} is gone and in ${state.scene}`);
       const open = C.choices();

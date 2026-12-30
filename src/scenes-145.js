@@ -12,6 +12,7 @@
 //   flags.own, and goes on as it was.
 //   first half    the quiet stretch after the vault order (not Tomas, Jiro or Vess), the vault at night, or the corridor.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
+//   want_left comes once in a run at most, for the first of them.
 //   To take them out: take the first name out of each row of OWN_STORIES.
 // PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, and no promise to them broken (ownShut).
 // STATE WRITES: flags own, own_was, want_<who>, had_<who>, want_at (the corridor hour of the last first half); cohesion; trust and affinity
@@ -67,7 +68,7 @@ livesAhead({ // scenes-139.js
   penance: { cast: ["tomas"], due: id => ownBack("tomas", id) },
   full_house: { cast: ["jiro"], due: id => ownBack("jiro", id) },
   six_mugs: { cast: ["vess"], due: id => ownBack("vess", id) },
-  want_left: { cast: [], due: id => hisLate(id) && !!ownGone() }
+  want_left: { cast: [], due: id => hisLate(id) && !!ownGone() && !CREW_ORDER.some(who => ["done", "left"].includes(state.flags[`had_${who}`])) }
 });
 
 // ─── For free time: what somebody has for you right now, as a choice, or null. ───

@@ -467,6 +467,7 @@ function beginFreshCampaign(opts) {
   if (opts.terms) applyRunTerms(opts.terms); // SUN-RUN-TERMS-01
   if (opts.unsigned) state.flags.first = "unsigned"; // SUN-ONE-EVENING-01
   if (opts.commander) applyCommanderTokens(opts.commander); // SUN-REVIEW-SAVES-01: all of it is in the first save
+  setHabits(opts.habits); // SUN-TWO-HABITS-01
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -509,9 +510,9 @@ function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
-  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
+  // SUN-COMMANDER-PAST-01, SUN-TWO-HABITS-01: and so do who the Commander was, and what they're like.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past, habits } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past, habits })) return;
   applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -778,7 +779,7 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
   if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
+  const list = scenes[id].choices, open = nightChoices(id, habitChoices(id, typeof list === "function" ? list() : list)).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
   if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
@@ -954,7 +955,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))); // SUN-BUTTON-ORDER-01
+  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1007,6 +1008,7 @@ function showScene(id, opts) {
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
+  holdDraw(id); // SUN-HOLD-IT-01
 
   renderStatus();
 
@@ -1229,6 +1231,8 @@ function setSceneRevealChrome(pending) {
   const controls = document.getElementById("reveal-controls");
   const main = document.getElementById("main");
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
+  const hold = document.getElementById("hold-it");
+  if (hold) hold.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
   // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.
@@ -1782,7 +1786,7 @@ function refreshChoiceCostLabels() {
 function formatTagHtml(tag) {
   if (!tag || typeof tag !== "string") return "";
   const allowed = { private: "private", bond: "bond" };
-  const label = allowed[tag];
+  const label = allowed[tag] || (HABITS[tag] ? HABITS[tag].name.toLowerCase() : ""); // SUN-TWO-HABITS-01
   if (!label) return "";
   return ` <span class="choice-tag">[${label}]</span>`;
 }

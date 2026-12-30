@@ -63,11 +63,12 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she is gone before the charts are rolled up.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "Dismissed. Get some rest — that's an order that includes you, Jiro.", flag: { said_brief: "rest" }, next: "observation_nightshift" },
       { text: "Ask him what is down there.", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`"A surface I can chart, and whatever is under it, which I can't," Jiro says. "It may be water. I have no figure for that." He begins to roll up the charts, and stops. "I can tell you to the hour when we'd find out. I have not been able to say that about anything for some time."`] },
-      { text: "Go after Amara.", next: "amara_rows", alive: "amara" }
-    ]
+      { text: "Go after Amara.", next: "amara_rows", alive: "amara" },
+      ...talkOffer("brief")
+    ]; }
   },
 
   observation_nightshift: {

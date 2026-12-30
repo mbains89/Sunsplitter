@@ -211,7 +211,7 @@ function drawOwn() {
 }
 function isOwnDraw(value, runs) {
   const keys = typeof value === "string" ? value.split("-") : [];
-  return keys.length % OWN_DRAW === 0 && keys.length <= OWN_DRAW * runs && keys.every((key, i) => {
+  return keys.length > 0 && keys.length % OWN_DRAW === 0 && keys.length <= OWN_DRAW * runs && keys.every((key, i) => {
     const who = ownWho(key), run = keys.slice(i - i % OWN_DRAW, i);
     return !!who && !run.some(other => ownWho(other) === who);
   });
@@ -439,7 +439,7 @@ function eventHandoff(id) {
 //   apart; nothing, small; or "cold" after a promise broken to her). close_told is what debt_notice has said, so that it says each line
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // SUN-UNDER-PRESSURE-01 (L-100), src/scenes-141.js: press ("sent" | "spared" | "self"), press_who (the partner), press_how ("asked" | "gone"),
-//   press_for (who went in her place), home_end ("rule" | "held" | "apart"), and waited ("<partner>_<who died>" | "no").
+//   press_held ("all" | "shared", SUN-HOLD-IT-01), press_for (who went in her place), home_end ("rule" | "held" | "apart"), and waited ("<partner>_<who died>" | "no").
 // SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
@@ -1531,7 +1531,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
+    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsHabitsFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

@@ -83,7 +83,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 
 | Person | Always true | Drawn, or true only later |
 |---|---|---|
-| **The Commander** | Woken in medical. Came aboard with nothing. Taps the frame twice before going through a hatch. Two people in ring hydroponics were struck off the list so that the Commander's name could clear | Who they were before: a judge, a strike leader, a captain, or nobody (§7) |
+| **The Commander** | Woken in medical. Came aboard with nothing. Taps the frame twice before going through a hatch. Two people in ring hydroponics were struck off the list so that the Commander's name could clear | Who they were before: a judge, a strike leader, a captain, or nobody (§7). Up to two habits, picked on the same form (L-104) |
 | **Dr. Lena Voss**, medical | Trauma surgeon from the orbital hospitals who lost her whole staff. Dying of what she took in the docking collar. The Commander is told in `aftermath`, not before. Has one bottle of whiskey left. Gives a number where others would give comfort. Uses the Commander's name only in private | The list, in pen, of who to treat first (secret) |
 | **Elias Kane**, security | Checked names against the list on the pad side. Sealed the tube at 80 seconds and not 90, with four faces that he knew on the other side. Holds the Commander's file. Walks rounds at 0400, logs twelve exits, and the thirteenth is Vess's collar. Mends jackets. Wanted to be a tailor, like an uncle who had a shop. Eats standing up | The spare suit (secret). Takes command for six days, or fails to |
 | **Mira Solis**, engineer | Drives. Never jokes, and is funny anyway. Mended a music box when she was nine. Has a name for the ship, and won't say what it is. Ran the main cable past Jiro's blister on the first night and didn't know that anyone was in there | The weld tested once and signed for twice (secret) |
@@ -198,7 +198,7 @@ forty-one of your yeses, and thirty-nine were right). Amara: you gave your suppe
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
 **The hour** (your partner, two runs in three, in place of the quarrel, L-100, `src/scenes-141.js`): when the air or the heat goes, somebody has to hold a flap open in the main
 air trunk, or turn a wheel between the vault's two skins, for an hour. A mask is good for forty minutes, and it's sixty degrees by the vault. There's a slate by the hatch for names,
-and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking.
+and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking. If you go yourself (`press_in`), she's behind you at forty minutes, and you can let her have the rest: then it's yours and hers (flag `press_held` "shared").
 Afterward there may be a rule: she hears an order before the others do. Mira has a list of fifty-three things that could ever want a person to hold them. Amara's brother was
 eleven when he went into the bog after a calf, and their mother hit him with a wet towel all the way up the field.
 **What each of them wants, and who gets on whose nerves** (asked on the crew sheet, `want` and `nerves` in `src/crew-word.js`; `artifacts/VOICE_CARDS.md`): Elias pulled out one of Lena's stitches and put it
@@ -221,6 +221,10 @@ literal, it's a little hurt, and it's never a threat. It learned the wrong lesso
 what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed
 a towel for everybody it left, and asks if they'll be cross (nobody tells it whether there's anybody there); in The Yellow Circle it asks for a circle of its own; in
 The Quiet Ship it offers its half a watt; anywhere else there's another draft, and another door, and it counts first, or asks, or doesn't take silence for a yes.
+**Saying nothing** (SUN-LET-THEM-TALK-01, `src/scenes-142.js`): over the food in the bunks, the last tank of coolant, Jiro's date and the two who are both right, the Commander can
+say nothing, and the talk goes on. Elias gives up the keys (or a padlock) and eats Amara's half a ration bar. Mira empties the tank into the pump and has her arm done warm. Lena asks for a seat at the window,
+on the left. Elias and Vess hang two handsets, so that berth fourteen can be shut and she still hears everybody. Jiro wipes the number off himself. Lena and Tomas don't settle it.
+**Who leads** (SUN-WHO-LEADS-01, `src/scenes-143.js`): six later private hours have one more button, "Don't go yet." Then she asks who leads: you, her, or nobody and slowly. She remembers the answer the next time (flag `lead_<who>`), twice in a run at most. Not with Amara and Tomas together, and not with everybody. The hours themselves were not changed. A new private hour that ends in a bed joins `LEAD_AFTER`; the passages name no place, so that they fit any of them.
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,

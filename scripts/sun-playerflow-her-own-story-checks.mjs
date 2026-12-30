@@ -13,7 +13,7 @@ import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
-  hisStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own, and come first where both are due
+  ownStories = () => null; hisStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own, and come first where both are due
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], r = { errors: [], rows: [], pictures: {} };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; };
   const start = ({ dead = [], flags = {}, telling = "a", promises = {}, romance = [], late = false, doors = 0 } = {}) => {

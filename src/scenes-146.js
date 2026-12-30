@@ -271,7 +271,7 @@ The last page of her log is about somebody who had left rice in the pan. She'd u
         mira: ["Open it up. Find out if she was right.", `It takes you a week. There's a crack in the back seam, as long as a fingernail. You mend it, badly. Then you take the tag off.`, "Carry on with her list.", `You come back tomorrow, and you do the next one. After a few days there's somebody else's writing on it as well.`],
         tomas: ["Open them, and pass them round.", `It's peaches. Everybody gets one and a half. Nobody can swallow, for a minute, and then they can.`, "Put them back in the stores.", `You put them behind the flour, where they'd been. You leave the paper on the shelf.`],
         jiro: ["Take the four o'clock fix.", `It takes you an hour and ten minutes, and it's wrong. You write it in his book anyway. Next to it you put ONE. Then you look at the other chair, and you cross that out.`, "Turn off the lamp.", `You leave the chair where it is. You're there in the dark for longer than you meant to be.`],
-        vess: ["Hang it on the hook with the others.", `Nobody drinks out of it. Somebody does wash it, now and then, and hangs it up again with the label facing out.`, "Leave it there. It says not to touch.", `So you don't.`]
+        vess: ["Hang it with the others.", `Nobody drinks out of it. Somebody does wash it, now and then, and hangs it up again with the label facing out.`, "Leave it there. It says not to touch.", `So you don't.`]
       }[who];
       return [
         { text: did, next: "lives_back", effects: { cohesion: 1 }, flag: { [`had_${who}`]: "done" }, reply: [didReply] },
