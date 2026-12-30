@@ -193,7 +193,7 @@ function backlogLastAnswer() {
 
 // Stored text is shape-checked on load but not trusted: everything is escaped before it becomes markup.
 function backlogEntryHtml(entry) {
-  return "<li>" + choiceReplyHtml((entry.r || []).map(escapeHtml)) + (entry.t ? rememberedTextHtml(escapeHtml(entry.t), entry.m) : "") +
+  return "<li>" + choiceReplyHtml((entry.r || []).map(escapeHtml)) + (entry.t ? sceneHeadHtml(entry.s) + rememberedTextHtml(escapeHtml(entry.t), entry.m) : "") +
     (entry.c ? `<p class="backlog-order"><span class="backlog-order-label">Your order</span> ${escapeHtml(entry.c)}</p>` : "") + "</li>";
 }
 
