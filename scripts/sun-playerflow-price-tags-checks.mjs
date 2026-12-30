@@ -359,7 +359,7 @@ function persistenceChecks(errors) {
 function sourceChecks(errors) {
   const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const style = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
-  const title = readFileSync(resolve(ROOT, "css/title-start.css"), "utf8");
+  const menu = readFileSync(resolve(ROOT, "css/menu-sheet.css"), "utf8");
   for (const id of ["btn-show-costs", "btn-show-costs-meta"]) {
     const tag = index.match(new RegExp(`<button id="${id}"[^>]*>`))?.[0] || "";
     if (!tag.includes('type="button"') || !tag.includes('aria-pressed="true"') || !tag.includes('onclick="toggleShowCosts()"')) {
@@ -369,7 +369,7 @@ function sourceChecks(errors) {
   const meta = index.match(/<div id="meta"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || "";
   if (!/<div class="meta-actions">[\s\S]*id="btn-show-costs-meta"/.test(meta)) errors.push("in-run Costs toggle is not in the existing footer actions");
   if (!/aria-label="Show costs on choices"[^>]*>Costs</.test(index)) errors.push("footer toggle accessible name must contain its visible label");
-  if (!/<div class="reader-setting-actions" role="group" aria-label="Reader setting">/.test(index)) errors.push("title reader-setting group missing");
+  if (!/<div class="set-group" role="group" aria-labelledby="settings-playing">\s*<button id="btn-show-costs"/.test(index)) errors.push("Show costs is not in the Playing group of Settings");
   if (/role="alert"|class="[^"]*toast/.test(index)) errors.push("a notification surface appeared in index.html");
   // The pulse must live before style.css's unterminated .new-run-confirm-chip block, or browsers nest it away.
   const brokenAt = style.indexOf(".new-run-confirm-chip {");
@@ -377,7 +377,7 @@ function sourceChecks(errors) {
   if (pulseAt < 0 || (brokenAt >= 0 && pulseAt > brokenAt)) errors.push("stat pulse rule missing or placed where browsers drop it");
   const reduced = style.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n\}/g) || [];
   if (!reduced.some(block => /\.stat-value\.stat-pulse\s*\{[^}]*animation:\s*none/.test(block))) errors.push("stat pulse ignores prefers-reduced-motion");
-  if (!/#title-screen #btn-show-costs\[aria-pressed="true"\]/.test(title)) errors.push("title toggle has no pressed state");
+  if (!/\.set-row\[aria-pressed="true"\]::after/.test(menu)) errors.push("the Settings toggle has no pressed state");
 }
 
 export function sunPlayerflowPriceTagsChecks() {
