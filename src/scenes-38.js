@@ -26,13 +26,18 @@ Whatever you say next, it'll have been all round the ship by supper.`;
     ]
   },
   dying: {
-    get text() { return `The man on the table is Marcus Rourke. Docking crew. You barely knew him. He couldn't keep a number in his head, so there are numbers all the way up the inside of one arm, in pen, under the blood.
-
-${isAlive("lena") ? `Lena doesn't look up. "Chest full of shrapnel, from the ring," she says. "If I open him, he dies. If I don't, he dies slower. I've used the last of the stabilizers."` : ""}
-
+    asks: () => [{ who: "lena", say: "Can he hear us?", answer: "Lena: Yes. So mind what you say." }],
+    get text() { return `The man on the next cot is Marcus Rourke, docking crew. You barely knew him. He couldn't keep a number in his head, so there are numbers all the way up one arm, in pen, under the blood.
+${isAlive("lena") ? `
+Lena: Chest full of shrapnel, from the ring. If I open him, he dies. If I don't, he dies slower.
+` : ""}
 Rourke's eyes find yours. There's something that he wants to tell you. He tries three times, and it's only blood.
+${isAlive("elias") ? `
+Elias: We haven't got time for the dying, Commander.
 
-${isAlive("elias") ? `"We haven't got time for the dying, Commander," says Elias, from the hatch. He says it quietly, because the man can hear.` : ""}`; },
+He says it quietly, because the man can hear.
+` : ""}
+${isAlive("lena") ? `Lena: Do I use everything on the shelf for him, or do I stop?` : `What do you do for him?`}`; },
     choices: [
       { text: "Stay with him until he dies.", next: "rourke_end", effects: { cohesion: 6, supplies: -2 }, flag: { rourke: "stayed" } },
       { text: "Tell Lena to stop. Save the medicine for somebody who'll live.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },
@@ -111,7 +116,7 @@ ${isAlive("mira") ? `Mira Solis, the drive engineer, has been watching from the 
 
 It goes on for a while. Everybody's waiting, and they each think that one of the others is going to start. Out in the corridor somebody has begun to cry, and is trying to do it without being heard.
 
-${isAlive("elias") ? `"Commander," says Elias. "We need orders. Now."` : ""}
+${isAlive("elias") ? `Elias: Commander. We need orders. Now.` : ""}
 
 Somewhere in the middle of that, Rourke dies. He doesn't make any noise about it, and it's a moment before anybody notices. ${isAlive("lena") ? `Lena covers his face. She doesn't look at you while she does it.` : ""}
 

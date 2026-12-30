@@ -158,7 +158,10 @@ function nightClueAt(sceneId) {
 // Called by showScene for every screen, resumed or not, so both tellings of a scene have it.
 function nightText(sceneId, text) {
   const clue = nightClueAt(sceneId), see = clue && (typeof clue.see === "function" ? clue.see() : clue.see);
-  return see ? `${String(text).trimEnd()}\n\n${see}` : text;
+  if (!see) return text;
+  // A scene that ends on what you're asked keeps that last.
+  const [, body, asked] = /^([^]*?)(\n\n[^\n"]*\?)?$/.exec(String(text).trimEnd());
+  return `${body}\n\n${see}${asked || ""}`;
 }
 function nightChoices(sceneId, choices) {
   const clue = nightClueAt(sceneId);

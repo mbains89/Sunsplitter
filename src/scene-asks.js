@@ -1,0 +1,61 @@
+// Sunsplitter — scene-asks.js
+// SUN-KEY-SCENES-01 (Manraj 2026-12-30): what you can ask before you answer, on the scenes that are told more than one way. It's the background
+// that a scene had to explain before. It decides nothing and costs nothing: who, what you say, what they say. Two at most, and only of
+// people who are in the room or on the line. An answer isn't something you need for the choice, and it's true in every telling.
+// A scene that's told one way has its `asks` beside its text. The drawing is src/conversation.js. STATE WRITES: none.
+const SCENE_ASKS = {
+  wake: () => [
+    { who: "elias", say: "Who's missing?", answer: "Elias: Brother Tomas, who grows things. Jiro Okada, who knows where we are. They both got aboard. Then the ring tore." }
+  ],
+  vault_reveal: () => [
+    { who: "mira", say: "What happens to them if it warms up?", answer: "Mira: Some of them stop. They don't start again. I can tell you how many. I can't tell you which." },
+    { who: "lena", say: "What does eleven degrees do to people?", answer: "Lena: They don't sleep. Then they get ill. Then they come to me, and you've seen my shelf." }
+  ],
+  status: () => [
+    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Then the hull. Then us. I could be wrong about the order of the last two." },
+    { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if you halve it. They'll hate you for it. They'll be alive to, mind." }
+  ],
+  lead_prompt: () => [
+    { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
+    { who: "elias", say: "What would you do?", answer: "Elias: Rules. They wouldn't like me. They'd sleep." }
+  ],
+  seal_or_food: () => [
+    { who: "elias", say: "How bad is that seal?", answer: "Elias: It whistles at night. Sometimes it stops. I don't like it when it stops." },
+    { who: "amara", say: "How hungry are they?", answer: "Amara: They've stopped talking about food, love. It's when they stop that I start counting." }
+  ],
+  crisis: () => [
+    { who: "mira", say: "Can you cut it without losing us all?", answer: "Mira: I've cut plenty of doors. I haven't cut one that was bent. I won't give you a number that I'd have to make up." },
+    { who: "elias", say: "Could you really shut it on them?", answer: "Elias: Yes. I know what they're called. I'd still do it. Somebody has to say it out loud." }
+  ],
+  aftermath: () => [
+    { who: "lena", say: "Who else knows?", answer: "Lena: You. And me, and I'd sooner that I didn't." }
+  ],
+  past_leak: () => [
+    { who: "elias", say: "Who else have you told?", answer: "Elias: Nobody. I'd rather have a commander that I know something about than no commander." }
+  ],
+  transmission: () => state.past_known_by?.elias ? [] : [
+    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd want to know. I'd also want the fuel. I've written both of those down." : "Mira: Go. Then I'd be cross about the fuel for a month. That isn't advice." }
+  ],
+  vault_voice: () => [
+    { who: "mira", say: "Is it alive?", answer: "Mira: No. I took the back off and looked. It's doing a job, and nobody has told it that the job's over." }
+  ],
+  vault_sacrifice: () => state.flags.vault_sacrifice ? [] : [
+    { who: "mira", say: "How many embryos would we lose?", answer: "Mira: About a quarter of them. They don't come back." },
+    { who: "lena", say: "What happens to you all if the ring goes cold?", answer: "Lena: We live in our coats, in the dark, for as long as we live in here. I can keep people breathing. I can't make them like it." }
+  ],
+  lamp_on: () => livesTaken() ? [] : [
+    { who: "lena", say: "Are you happy?", answer: "Lena: Don't be disgusting. Yes." }
+  ],
+  act2_tether_sighting: () => [
+    { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
+    { who: "amara", say: "What's he got in there?", answer: "Amara: Everything I'd have brought myself, love, if I'd had longer arms. We'd eat properly." }
+  ],
+  act2_tether_manifest: () => [
+    { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
+    { who: "tomas", say: "What was it like out there?", answer: "Tomas: Green, and very quiet. I talked to the beans. By the end I was letting them finish." }
+  ],
+  vess_signal: () => [
+    { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Six years is a long time to keep up a trick." }
+  ]
+};
+for (const [id, asks] of Object.entries(SCENE_ASKS)) scenes[id].asks = () => asks().filter(ask => isAlive(ask.who));

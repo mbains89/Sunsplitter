@@ -200,41 +200,40 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
   },
 
   vess_signal: () => {
-    const f = state.flags;
+    const f = state.flags, mira = isAlive("mira");
     let t = `Somebody is calling you on the long-range radio, and this time it isn't a recording.${{
       chase: f.tug ? ` It isn't the tug. The tug is a long way behind you.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
       ignore: ` It isn't the one that you logged and left. This one stops, to give you a chance to answer.`,
       study: ` It isn't the one that you got forty percent of. This one gives its whole name.`
     }[f.signal] || ``}
 
-"Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge."
+Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge.
 
-She has been alone on a wreck for six years, and she has been following you for eleven months.`;
-    if (isAlive("mira")) t += `\n\n"We can meet her once," says Mira. "If we miss her, there isn't a second time. It takes fuel, and we don't get it back. And her relay has to run on our power, so everything else will run on less."`;
-    else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power, so everything else would run on less.`;
-    if (isAlive("elias")) t += `\n\n"She's had her ear against our wall for eleven months," says Elias. "I'd let her in. Then I'd ask her what she knows."`;
-    return `${t}
+She has been alone on a wreck for six years. She has been following you for eleven months.`;
+    if (mira) t += `\n\nMira: We can meet her once. If we miss her, there isn't a second time. It takes fuel, and we don't get it back.
 
-${f.power === "cut" ? `The lights that you cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.
-
-${anyLeftBehind() ? `She's still waiting. Nobody mentions the last person who waited for you.` : `She's still waiting. She's very good at it.`}`;
+Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
+    else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power. ${f.power === "cut" ? `The lights that you cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
+    if (isAlive("elias")) t += `\n\nElias: She's had her ear against our wall for eleven months. I'd let her in. Then I'd ask her what she knows.`;
+    if (anyLeftBehind()) t += `\n\nNobody mentions the last person who waited for you.`;
+    return `${t}\n\nVess: I can wait. I'm very good at it. Are you there?`;
   },
 
   vess_boarding: () => {
     const f = state.flags;
     let t = `${f.collar_end ? `The pressure comes level, with a groan that goes the whole length of the ship.` : `What's left of her ship can't steer. You bring yours round to it, and the collars meet, with a groan that goes from one end to the other.`} The hatch opens.
 
-This is Vess. She's twenty-two, and she's tall, and most of her is elbows. Her suit has been mended so often that you can't tell what color it was. Her hair is long and nearly white, and it's tied back so neatly that you wonder who it was for.${{
-      living: ` It's warm on your side. She puts one hand out into it, before the rest of her comes through.`,
-      future: ` It's dark on your side, because the vault has the power. She nods at it, as if it were somebody that she knew.`
+This is Vess. She's twenty-two, and she's tall, and most of her is elbows. Her hair is long and nearly white, and it's tied back so neatly that you wonder who it was for.${{
+      living: `\n\nIt's warm on your side. She puts one hand out into it, before the rest of her comes through.`,
+      future: `\n\nIt's dark on your side, because the vault has the power. She nods at it, as if it were somebody that she knew.`
     }[f.vault_sacrifice] || ``}
 
-"Commander," she says. "You're in my log. I read out our dead every night, so that somebody had, and then I read out your ship's number, and then I turned off the light."
+Vess: Commander. You're in my log. I read out our dead every night, so that somebody had, and then I read out your ship's number, and then I turned off the light.
 
 Her voice is quite level until the last word. She coughs, and tells you what time it is.`;
-    if (isAlive("lena")) t += `\n\nLena has her by the elbow. "Six years of the same air," she says. "I want your blood, and I want to look at your bones. You can have five minutes."`;
+    if (isAlive("lena")) t += `\n\nLena: Six years of the same air. I want your blood, and I want to look at your bones. You can have five minutes.`;
     if (isAlive("amara")) t += `\n\nAmara has brought something hot, in a cup. Vess holds it under her face with both hands. It's a while before she remembers that you can drink it.`;
-    return t;
+    return `${t}\n\nVess: I'd a list of things to say to you. Eleven months, it took. I can't find it. What happens now?`;
   },
 
   // SUN-SECOND-TELLING-02: the same offer, on a form.
