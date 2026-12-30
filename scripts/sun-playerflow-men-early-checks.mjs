@@ -3,7 +3,8 @@
 //   1. each part comes where it is due, once, survives Continue, goes on to the scene it stood in front of, and costs nothing;
 //   2. nobody who is dead, not aboard or not on terms with you is in it, and each picture shows only somebody who's there;
 //   3. every answer leaves a line for the ending, and the men a line for What Remains that doesn't give the secret away;
-//   4. in whole runs the first time with Elias comes before the ring breaks, somebody's first night follows, and by Sela's map at least four
+//   4. nothing is long: 80 words or so before the buttons, 40 in an answer, six in a button's first sentence;
+//   5. in whole runs the first time with Elias comes before the ring breaks, somebody's first night follows, and by Sela's map at least four
 //      screens with the men have been, and six and a half on average.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -49,7 +50,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (state.scene !== to) r.errors.push(at + ": went on to " + state.scene);
       if (!reload() || state.flags[key] !== c.flag[key]) r.errors.push(at + ": the answer is lost on Continue");
       if (LIVES_BEATS[id].due(to)) r.errors.push(at + ": due again");
-      r.rows.push({ name: at, id, src, dead: o.dead || [], here: o.here || [], all, answer: key + "=" + c.flag[key], end: sofaEndingLine(), remains: ["elias", "tomas", "jiro"].map(sofaRemains) });
+      r.rows.push({ name: at, id, src, dead: o.dead || [], here: o.here || [], all, words: [value(scenes[id].text), ...[].concat(c.reply).map(l => l.text || l), c.text.split(/[.?!]/)[0]].map(t => t.split(/\\s+/).length), answer: key + "=" + c.flag[key], end: sofaEndingLine(), remains: ["elias", "tomas", "jiro"].map(sofaRemains) });
     } };
   for (const telling of ["a", "b"]) walk("sofa " + telling, "sofa", "coolant_trade", { here: [], flags: { ...EARLY.flags, telling } });
   for (const dead of [[], ["elias"]]) { walk("tomas " + dead, "sofa_new", "act2_spine_next", { here: ["tomas"], dead, flags: SAT }); walk("jiro " + dead, "sofa_new", "observation_nightshift", { here: ["jiro"], dead, flags: SAT }); }
@@ -74,6 +75,7 @@ const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara
 for (const row of out.rows) {
   assert.ok(existsSync(resolve(ROOT, row.src)), row.src);
   assert.doesNotMatch(row.all + row.end + row.remains.join(""), /undefined|NaN|\[object|—|\bboys\b|\blads\b|the men\b/, row.name);
+  assert.ok(row.words[0] <= 85 && row.words[1] <= 42 && row.words[2] <= 7, `${row.name}: long, ${row.words}`);
   assert.doesNotMatch(row.all, / {2}|\n{3}/, `${row.name}: a gap in the text`);
   for (const who of row.dead) assert.doesNotMatch(row.all, new RegExp(`\\b(says|said) ${NAME[who]}\\b|\\b${NAME[who]} (says|said|looks|moves|comes|leans|lies|puts)\\b`), `${row.name}: ${who} is dead`);
   if (row.id !== "sofa_out") for (const who of ["tomas", "jiro"].filter(w => !row.here.includes(w))) assert.doesNotMatch(row.all, new RegExp(NAME[who]), `${row.name}: ${who} isn't aboard`);
