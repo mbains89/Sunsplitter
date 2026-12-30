@@ -1005,6 +1005,8 @@ body::before {
   margin: auto 0 0;
   padding: 0 0 var(--safe-bottom, 0px);
   background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg); /* out to both edges of the screen */
+  clip-path: inset(0 -100vmax);
 }
 
 .page-bar .btn {
