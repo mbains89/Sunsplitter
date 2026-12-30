@@ -49,16 +49,6 @@ function playChunk(runtime, picker, chunk, runs) {
     persistSave = () => true;
     // The headless DOM stub keeps old buttons when the engine clears #choices with
     // innerHTML = "", so a long realm slows down quadratically. Clear them as a browser would.
-    const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", {
-        configurable: true,
-        get: () => html,
-        set: value => { html = String(value); choicesEl.children.length = 0; }
-      });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
     let seed = ${chunkSeed};
     // Same LCG constants as the coverage harness, multiplied with Math.imul so the arithmetic
     // stays exact; a plain double product loses the low bits and falls into a ~10k-draw cycle.

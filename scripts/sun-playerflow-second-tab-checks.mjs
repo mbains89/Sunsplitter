@@ -68,12 +68,6 @@ const expect = (ok, message) => { if (!ok) fail(message); return ok; };
 // In each realm: a seeded picker over the choices a player could press, one choice step (an ending
 // starts the next run the way Play Again does, without its cinematic), and a quick read of the bar.
 const TAB_HELPERS = seed => `(() => {
-  const choicesEl = document.getElementById("choices");
-  if (choicesEl && !choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   let seed = ${seed};
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   const enabled = c => c && choiceIsOpen(c);
