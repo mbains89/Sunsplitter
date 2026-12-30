@@ -823,11 +823,17 @@ function foldScreen(id, exit) {
 // Over the limit, on a run that folds screens, they leave out these paragraphs, the first listed first: each repeats what
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
-  time_pass: [200, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+  // SUN-SHORTER-SCREENS-01: the limits leave room for the answer to the last order, which stands above the text.
+  time_pass: [150, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
     "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations",
     "put your planet up on the galley screen", "ball of tape on a string", "The planet's numbers keep coming in", "The plants aren't dead", "The plants are holding on", "The lights work, on every deck", "All the lights are on",
-    "Rourke has been moved to somewhere colder", "Rourke isn't in medbay any more", "Somebody has moved Rourke to a colder part"]],
+    "Rourke has been moved to somewhere colder", "Rourke isn't in medbay any more", "Somebody has moved Rourke to a colder part",
+    "four hundred and twenty-six days", "a list of suggestions by the galley door", "still on course for the planet with no sun", "They leave a little gap in the conversation", "who's going to have a birthday on the way", "They've stopped asking you where",
+    "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
+  aftermath: [150, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
+    "It had to be the whole ring", "He doesn't say that he's sorry", "of the bunks", "empty bunk", "The air still tastes of metal", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early"]],
+  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "tell the ones in the glass", "It takes her three goes to say it"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
     "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
