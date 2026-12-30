@@ -362,7 +362,7 @@ registerScenes({
     choices: quarrelChoices("sela")
   },
   mend_sela: {
-    image: "images/quiet_sela.jpg",
+    image: "images/mend_sela.jpg", // SUN-GPT-PICTURES-01
     onEnter: () => quarrelEnter("sela"),
     text: () => mendText("sela"),
     get choices() { return mendChoices("sela"); }

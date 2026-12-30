@@ -15,10 +15,10 @@ const FACE_REVEAL = [
 const LOCKED_HASHES = {
   // Stage zip intentionally refreshed these HITL bytes — pin tip hashes, do not revert JPEGs.
   "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
-  "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
+  "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   "images/observation_bridge_alt_2.jpg": "bd39f540276e44b9c5c8d26da9f7e7fe7b8f5e19d6e15861ca4de07485bb8a55",
-  "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf",
+  "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961",
   "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
   "images/corridor_variant.jpg": "6878b95f603fc7addcd5108c5c98f5317200923003ede04e6f8812d4d839886f"
 };
