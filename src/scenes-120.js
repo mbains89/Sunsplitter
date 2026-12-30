@@ -159,7 +159,7 @@ function roomsNext() {
 }
 
 // ─── The three times of asking ───
-// SUN-THIRD-RUN-01: told three ways, one to a round (runRound, src/second-telling.js), so that a third run has its own.
+// SUN-THIRD-RUN-01: told three ways, one to a round (runRound, src/tellings.js), so that a third run has its own.
 
 const ROOMS_TOLD = {
   // First: before the vault fault, with one room's worth of parts.
