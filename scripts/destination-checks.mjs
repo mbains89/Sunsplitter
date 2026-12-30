@@ -102,7 +102,7 @@ function exerciseDestination(fixtures, mode) {
       if (mode === "route") {
         resetRunState(); display("status");
         if (f.opening === "ration") click("Ration the food first.");
-        else if (f.opening === "repairs") click("The air and the hull.");
+        else if (f.opening === "repairs") click("Mend the ship first");
         else {
           click("Find us somewhere to go first.");
           click(f.planet === "committed" ? "Set course for it." : "Not yet. Mend");

@@ -89,9 +89,9 @@ export function pregnancyLenaChecks(runtime) {
       mark("tomas", "warned"); display("pregnancy_check");
       const next = tomas === "alive" ? "tomas_break" : "act3_lethal_elias_order";
       const expectedChoices = [
-        { text: "\"Yes, it's possible. Let's be ready for either.\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
-        { text: "\"Make sure that it doesn't happen.\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
-        { text: "\"That's private.\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
+        { text: "\\"Yes, it's possible. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
+        { text: "\\"Make sure that it doesn't happen.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
+        { text: "\\"That's private.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
         { text: "Refuse to talk about it.", next, flag: { pregnancy_risk: "unknown" } }
       ];
       expect(JSON.stringify(scenes.pregnancy_check.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(expectedChoices), "medical descriptor changed");
@@ -137,7 +137,7 @@ export function pregnancyLenaChecks(runtime) {
       state.integrity = state.cohesion = state.supplies = state.embryos = 0;
       display("pregnancy_check");
       expect(gameplayChoiceButtons().filter(b => !b.disabled).length === 1, "zero-resource exit changed");
-      click("End the discussion.");
+      click("Refuse to talk about it.");
       expect(state.flags.pregnancy_risk === "unknown" && state.scene === "act3_lethal_elias_order", "floor did not advance unchanged");
     }
   `);

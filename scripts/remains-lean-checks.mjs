@@ -38,7 +38,7 @@ function exerciseRemainsLean() {
     localStorage.clear();
     resetRunState();
     display("vault_reveal");
-    click("Living priority");
+    click("Warm the crew.");
     expect(state.flags.vault_priority === "living" && state.ideology.future === 0 && state.ideology.living === 6,
       "Living vault_reveal lean drifted");
     display("vault_sacrifice");

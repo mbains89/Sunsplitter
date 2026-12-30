@@ -47,7 +47,7 @@ export function epilogueChecks(runtime) {
     display("debt_notice");
     expect(html().includes("says Lena") && html().includes("says Amara"), "early recap lost");
     expect(!html().includes(group) && !html().includes("Vess"), "future encounter invented");
-    click("It's a bit colder");
+    click("Don't explain yourself.");
     expect(state.scene === "act2_tether_sighting", "early onward route changed");
     // Admit the recovered-Tomas/Jiro context; exercise Vess's actual boarding.
     state.recovered.tomas = state.recovered.jiro = true;
@@ -77,7 +77,7 @@ export function epilogueChecks(runtime) {
     expect(!scenes.intimacy_window.choices.some(c => c.next === "romance_amara_tomas"), "used group restored in private window");
     expect(!scenes.act3_spine_next.choices.some(c => c.next === "romance_amara_tomas"), "used group restored on spine");
     expect(!scenes.vess_offer.choices.some(c => c.next === "vess_transmission"), "used Vess offer restored");
-    click("It's a bit colder");
+    click("Don't explain yourself.");
     expect(state.scene === "act3_spine_next", "later onward Continue failed");
     const after = JSON.parse(before); after.scene = "act3_spine_next";
     expect(snapshot() === JSON.stringify(after), "free onward choice replayed encounter state");
