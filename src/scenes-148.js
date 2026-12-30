@@ -7,7 +7,7 @@
 // SCENE_IDS: wire, wire_after (Amara), rounded, rounded_after (Jiro), red_light, red_light_after (Sela), good_night, good_night_after (Vess)
 // SPINE: moments in LIVES_BEATS, left by lives_back. They are stories in OWN_STORIES (src/state.js), so one comes in the place of a quieter story of the
 //   same person's, and a run has one at most (OWN_ALARMS, drawOwn). A run with an alarm is no longer than one without.
-//   first half    the corridor, never next to one of the three late alarms.
+//   first half    the quiet stretch after the vault order (Amara, Sela), the vault at night (Jiro, Vess), or the corridor. Never next to one of the three late alarms.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
 //   To take them out: empty OWN_ALARMS, and take its four names out of OWN_STORIES.
 // PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, and somebody else alive.
@@ -19,12 +19,14 @@
 //   Dawnbreak's dead aloud every night (docs/STORY_BIBLE.md).
 // IMAGE: REUSE hydroponics.jpg (nobody in it), quiet_amara.jpg, jiro.jpg, vault_interior_alt.jpg (nobody in it), sela.jpg, vess_transmission.jpg,
 //   vess_signal_2.jpg. Wanted: a claw as long as the ship's spine, closed round the stern.
-// CHRONOLOGY: a night in the corridor; some weeks later, or a night after the late crisis.
+// CHRONOLOGY: a night after the vault order; some weeks later, or a night after the late crisis.
 // ═════════════════════════════════════════════════════════════════
 
 function alarmDue(who, id) {
-  const key = OWN_ALARMS[who];
-  return ownHas(key) && !state.flags[key] && !nearlyAlone() && id === "act3_spine_next" && bandCorridor(id) && hisClear(id) && !hisJust(who) && state.flags.call_back !== act3SpineSpent() && (who !== "sela" || state.embryos >= 20);
+  const key = OWN_ALARMS[who], corridor = id === "act3_spine_next" && bandCorridor(id) && state.flags.call_back !== act3SpineSpent();
+  if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
+  if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
+  return corridor || (OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id));
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];

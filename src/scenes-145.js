@@ -34,7 +34,10 @@ function ownStories() {
   if (!state.flags.own) return null;
   const drawn = state.flags.own.split("-"), spare = Object.keys(OWN_STORIES).filter(who => !drawn.some(key => ownWho(key) === who)).map(who => OWN_STORIES[who][0]);
   const all = [...drawn, ...spare], begun = all.filter(key => state.flags[ownFlag(key)]);
-  return [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, OWN_DRAW);
+  const four = [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, OWN_DRAW), alarms = Object.values(OWN_ALARMS), has = key => alarms.includes(key);
+  if (!drawn.some(has) || four.some(has)) return four;
+  const other = four.find(key => !begun.includes(key) && OWN_ALARMS[ownWho(key)]); // SUN-WHOSE-ALARM-01: whoever's alarm it was can't have it, so it's somebody else's
+  return four.map(key => key === other ? OWN_ALARMS[ownWho(key)] : key);
 }
 function ownHas(key) { return (ownStories() || []).includes(key); }
 // Somebody else who's here, for a line in passing: the first of these who is alive and aboard.

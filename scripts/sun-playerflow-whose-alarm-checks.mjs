@@ -66,5 +66,5 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 assert.equal(Object.keys(out.drawn).length, 4, "all four are drawn");
 assert.ok(out.without <= 15, `${out.without} runs of 60 were drawn without one`);
-assert.ok(out.tally.came >= 12, `only ${out.tally.came} of ${out.tally.runs} runs had one`);
+assert.ok(out.tally.came >= 20, `only ${out.tally.came} of ${out.tally.runs} runs had one`);
 console.log(`sun-playerflow-whose-alarm: drawn ${JSON.stringify(out.drawn)}, none in ${out.without} of 60; ${out.tally.came} of ${out.tally.runs} whole runs had one, ${out.tally.finished} were finished.`);

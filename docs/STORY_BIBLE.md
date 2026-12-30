@@ -264,7 +264,7 @@ and nobody asked. Her brother used to ring her every birthday at six in the morn
 tins that nobody took; what he wants to be forgiven for is the thirty-one kinds of seed. *Jiro* says that the four o'clock fix takes two. The instructions say ONE OPERATOR, and there is a hook for
 the lamp. *Vess* breaks mugs on purpose, because people shout at each other and nobody shouts at her. There are six left. Whoever has died in between leaves it unfinished, and you find it.
 
-**Whose alarm it is** (L-109, `src/scenes-148.js`; one in a run at most, in the corridor, about one run in two). Lena, Elias, Mira and Tomas each have an emergency of their own. These are the
+**Whose alarm it is** (L-109, `src/scenes-148.js`; one in a run at most, any time between the vault order and the late crisis). Lena, Elias, Mira and Tomas each have an emergency of their own. These are the
 other four's, and each is their own mistake. *Amara* took the wire off the fire alarm to run a heater for her seedlings, and the bay burned. Later she rings the bell at four every morning, and waits to be told off.
 *Jiro* rounded one number, on a Tuesday, and the ship flew into ice. Later he does the same sum six times. *Sela* put tape over a red lamp on the vault's board for two days, because she wished to mend it by herself.
 Later she puts red tape on everything that's wrong aboard, the Commander included. *Vess* said good night on the radio every night to something that she took for a buoy. It was a salvage drone, and it took that for permission.
