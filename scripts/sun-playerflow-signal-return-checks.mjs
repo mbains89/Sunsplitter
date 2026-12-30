@@ -40,12 +40,6 @@ const PRELUDE = `
   if (!globalThis.__realPersistSave) globalThis.__realPersistSave = persistSave;
   persistSave = () => true;
   const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const story = () => document.getElementById("story").innerHTML;
   const listOf = id => { const sc = scenes[id]; return (typeof sc.choices === "function" ? sc.choices() : sc.choices) || []; };
   const enabled = c => c && choiceIsOpen(c);

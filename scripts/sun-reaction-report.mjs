@@ -88,15 +88,6 @@ function playChunk(runtime, { chunkSeed, runs, measure, scenes, bindings }) {
     // The headless DOM stub keeps old buttons when the engine clears #choices with
     // innerHTML = "", so a long realm slows down quadratically. Clear them as a browser would.
     const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", {
-        configurable: true,
-        get: () => html,
-        set: value => { html = String(value); choicesEl.children.length = 0; }
-      });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
     let seed = ${chunkSeed};
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;
