@@ -17,7 +17,7 @@ const SEEDS = [5101, 5202, 5303];
 const MAX_STEPS = 400;
 const EFFECTS_MARKUP = /choice-effects|effect-pro|effect-con|can't go (?:lower|higher now)|\(all (?:that's left|it can take)\)/;
 const TRUST_TEMPLATE = /^[A-Z][a-z]+ won't take this from you yet\.$/;
-const STAT_IDS = { survivors: "stat-survivors", integrity: "stat-integrity", cohesion: "stat-cohesion", supplies: "stat-supplies", embryos: "stat-embryos" };
+const STAT_IDS = { survivors: "stat-survivors", integrity: "stat-integrity", cohesion: "stat-cohesion", supplies: "stat-supplies" };
 
 // One seeded run through the rendered buttons. `storedSetting` is written to storage before the
 // first render (null = leave storage empty), so ON runs exercise the persisted-preference path.
@@ -84,7 +84,7 @@ function seededWalk(seed, storedSetting) {
         if (pulsing) pulses += 1;
       }
       const announcer = document.getElementById("stat-announcer").textContent;
-      const expected = "Ship status: " + after.survivors + " survivors, hull integrity " + state.integrity + "%, cohesion " + state.cohesion + "%, supplies " + state.supplies + "%, embryos " + state.embryos + "%.";
+      const expected = "Ship status: " + after.survivors + " survivors, hull integrity " + state.integrity + "%, cohesion " + state.cohesion + "%, supplies " + state.supplies + "%.";
       if (!document.getElementById("ending-title").textContent && announcer !== expected) problems.push(scene + ": stat announcer drifted: " + announcer);
     }
     return {

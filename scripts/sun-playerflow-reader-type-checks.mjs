@@ -49,7 +49,7 @@ const SURFACES = {
   ".choice-reason": [0.72, null],
   ".choice-effects": [0.78, null], // cost tags scale with their choice (Muse and lead, 2026-11-26)
   ".ending-text": [1, 1.75],
-  ".cinematic-caption": [1.1, 1.7]
+  ".cinematic-caption": [1.0625, 1.45]
 };
 const VIEWPORTS = [[360, 640], [390, 844], [640, 360], [844, 390], [1280, 720], [1440, 900]];
 // The first screen; the screen with the most choices; one of the longest scenes, with a plate.
@@ -165,9 +165,9 @@ function sourceChecks(errors) {
   const engine = readEngineSource(ROOT);
   const links = [...index.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
   if (links[links.length - 1] !== "css/reader-settings.css") errors.push(`B: css/reader-settings.css must be the last stylesheet (last is ${links[links.length - 1]})`);
-  const group = index.match(/<div class="reader-settings-actions" role="group" aria-label="Reader settings">([\s\S]*?)<\/div>/)?.[1] || "";
-  const order = ["text-pace-chip", "btn-text-pace", "text-size-chip", "btn-text-size", "line-spacing-chip", "btn-line-spacing"].map(id => group.indexOf(`id="${id}"`));
-  if (order.some(i => i < 0) || order.some((i, n) => n && i < order[n - 1])) errors.push("B: the Reader settings group must hold text pace, then size, then spacing, each chip before its button");
+  const group = index.match(/<div class="set-group" role="group" aria-labelledby="settings-reading">([\s\S]*?)<\/div>/)?.[1] || "";
+  const order = ["btn-text-pace", "text-pace-chip", "btn-text-size", "text-size-chip", "btn-line-spacing", "line-spacing-chip"].map(id => group.indexOf(`id="${id}"`));
+  if (order.some(i => i < 0) || order.some((i, n) => n && i < order[n - 1])) errors.push("B: the Reader settings group must hold text pace, then size, then spacing, each chip after its button");
   for (const [id, fn, chip] of [["btn-text-size", "cycleTextSize()", "text-size-chip"], ["btn-line-spacing", "cycleLineSpacing()", "line-spacing-chip"]]) {
     const tag = index.match(new RegExp(`<button id="${id}"[^>]*>`))?.[0] || "";
     if (!tag.includes('type="button"') || !tag.includes(`onclick="${fn}"`) || !tag.includes(`aria-describedby="${chip}"`)) errors.push(`B: ${id} must be a native button calling ${fn}, described by #${chip}`);
@@ -238,17 +238,21 @@ async function browserChecks(errors, summary, requireBrowser) {
       // Into a run, past the intro, with paced text.
       await page.evaluate(() => { localStorage.setItem("sunsplitter_text_pace_v1", "paced"); persistSave = () => true; beginFreshCampaign({ persist: false }); showScreen("game"); renderStatus(); setShowCostsOnChoices(true); });
 
-      // SUN-THE-TURN-01: a screen that comes in pages on an upright phone has its lines a little closer, and so has one with many buttons.
-      const sceneLeading = await page.evaluate(() => turnOn()) ? 1.6 : 1.72;
+      // SUN-THE-TURN-01: a screen that comes in pages on an upright phone has its lines a little closer, and so has one with many
+      // buttons; on the picture (SUN-CLEAN-LOOK-01) the letters are a little larger and the lines closer again.
+      const turning = await page.evaluate(() => turnOn());
+      const LOOK = `(() => { const on = (id, name) => document.getElementById(id).classList.contains(name);
+        return on("app", "turn-over") ? [1.06, 1.36, 1.25] : on("main", "turn-tight") ? [1.02, 1.4, 1.2] : on("main", "turn") ? [1.02, 1.5, 1.25] : [1.02, 1.72, 1.4]; })()`;
 
       // C1: at standard the page computes exactly what it computes without the stylesheet.
       await page.evaluate(() => showScene("wake"));
+      const look = await page.evaluate(LOOK);
       const withSheet = await page.evaluate(MEASURE);
       const without = await page.evaluate(`(() => { const l = document.querySelector('link[href="css/reader-settings.css"]'); l.disabled = true; const m = ${MEASURE}; l.disabled = false; return m; })()`);
       for (const surface of Object.keys(SURFACES)) {
         if (!withSheet[surface]) { errors.push(`C ${name}: no ${surface} to measure`); continue; }
         if (JSON.stringify(withSheet[surface]) !== JSON.stringify(without[surface])) errors.push(`C ${name}: at standard ${surface} computes ${withSheet[surface]} but ${without[surface]} without the reader stylesheet`);
-        const rem = SURFACES[surface][0], leading = surface === ".scene-text" ? sceneLeading : SURFACES[surface][1];
+        const rem = surface === ".scene-text" ? look[0] : SURFACES[surface][0], leading = surface === ".scene-text" ? look[1] : surface === ".choice-btn" ? look[2] : SURFACES[surface][1];
         const fs = parseFloat(withSheet[surface][0]);
         if (Math.abs(fs - rem * 16) > 0.01) errors.push(`C ${name}: at standard ${surface} is ${fs}px, today's is ${rem * 16}px`);
         if (leading && Math.abs(parseFloat(withSheet[surface][1]) - rem * 16 * leading) > 0.05) errors.push(`C ${name}: at standard ${surface} leading is ${withSheet[surface][1]}, today's is ${rem * 16 * leading}px`);
@@ -260,7 +264,7 @@ async function browserChecks(errors, summary, requireBrowser) {
           for (const spacing of SPACINGS) {
             combos++;
             const where = `C ${name} ${scene} ${size}/${spacing}`;
-            const m = await page.evaluate(async ({ scene, size, spacing }) => {
+            const m = await page.evaluate(async ({ scene, size, spacing, LOOK }) => {
               setTextSize(size); setLineSpacing(spacing);
               const main = document.getElementById("main");
               main.scrollTop = 0;
@@ -280,6 +284,7 @@ async function browserChecks(errors, summary, requireBrowser) {
               o.plate = wrap.classList.contains("visible") ? rect(wrap) : null;
               const text = document.querySelector("#story .scene-text");
               const cs = getComputedStyle(text);
+              o.look = eval(LOOK);
               o.font = parseFloat(cs.fontSize); o.line = parseFloat(cs.lineHeight);
               const controls = document.getElementById("reveal-controls");
               o.pending = !!sceneReveal && !controls.classList.contains("hidden");
@@ -315,10 +320,10 @@ async function browserChecks(errors, summary, requireBrowser) {
               o.choiceOverflow = Math.max(0, ...buttons.map(b => b.scrollWidth - b.clientWidth), ...tags.map(t => Math.ceil(t.getBoundingClientRect().right - t.closest(".choice-btn").getBoundingClientRect().right)));
               main.scrollTop = 0;
               return o;
-            }, { scene, size, spacing });
+            }, { scene, size, spacing, LOOK });
             const wantAttrs = [size === "standard" ? null : size, spacing === "standard" ? null : spacing];
             if (JSON.stringify(m.attrs) !== JSON.stringify(wantAttrs)) errors.push(`${where}: <html> attributes ${JSON.stringify(m.attrs)}`);
-            const wantFont = 1.02 * 16 * SIZE_FACTOR[size];
+            const wantFont = m.look[0] * 16 * SIZE_FACTOR[size], sceneLeading = m.look[1];
             if (Math.abs(m.font - wantFont) > 0.05) errors.push(`${where}: scene text ${m.font}px, want ${wantFont.toFixed(2)}px`);
             if (Math.abs(m.line - wantFont * sceneLeading * SPACING_FACTOR[spacing]) > 0.1) errors.push(`${where}: scene leading ${m.line}px, want ${(wantFont * sceneLeading * SPACING_FACTOR[spacing]).toFixed(2)}px`);
             if (m.docOverflow > 0 || m.bodyOverflow > 0 || m.mainOverflow > 0) errors.push(`${where}: horizontal overflow (document ${m.docOverflow}px, body ${m.bodyOverflow}px, #main ${m.mainOverflow}px)`);
@@ -332,7 +337,7 @@ async function browserChecks(errors, summary, requireBrowser) {
             if (size === "standard" && spacing === "standard") baseline[key] = m;
             else {
               const base = baseline[key];
-              for (const part of sceneLeading === 1.6 ? ["status", "meta"] : ["status", "meta", "plate"]) // in pages the plate gives the text the room it needs
+              for (const part of turning ? ["status", "meta"] : ["status", "meta", "plate"]) // in pages the plate gives the text the room it needs
               {
                 if (JSON.stringify(m[part]) !== JSON.stringify(base[part])) errors.push(`${where}: ${part} rect ${JSON.stringify(m[part])} differs from standard ${JSON.stringify(base[part])}`);
               }
@@ -340,7 +345,7 @@ async function browserChecks(errors, summary, requireBrowser) {
             if (!m.choices) errors.push(`${where}: no choices rendered`);
             else if (!m.lastReach.inView || !m.lastReach.hit || m.lastReach.right > m.lastReach.vw) errors.push(`${where}: the last choice cannot be reached (${JSON.stringify(m.lastReach)})`);
             if (m.pending) {
-              if (sceneLeading !== 1.6 && m.sticky !== m.roomy) errors.push(`${where}: Read on sticky=${m.sticky} but #main roomy=${m.roomy}`);
+              if (!turning && m.sticky !== m.roomy) errors.push(`${where}: Read on sticky=${m.sticky} but #main roomy=${m.roomy}`);
               if (size === "standard" && spacing === "standard") standardMinMain = Math.min(standardMinMain, m.mainH);
               if (m.sticky) {
                 stickyChecked++;
@@ -361,7 +366,8 @@ async function browserChecks(errors, summary, requireBrowser) {
         const c = getComputedStyle(document.querySelector("#story .scene-text")).fontSize;
         return [a, b, c, document.documentElement.hasAttribute("data-text-size")];
       });
-      if (live[0] !== "16.32px" || live[1] !== "24.48px" || live[2] !== "16.32px" || live[3]) errors.push(`C ${name}: cycling on screen gave ${JSON.stringify(live)}`);
+      const px = n => Math.round(parseFloat(n) * 100) / 100;
+      if (px(live[0]) !== px(look[0] * 16) || px(live[1]) !== px(look[0] * 24) || px(live[2]) !== px(look[0] * 16) || live[3]) errors.push(`C ${name}: cycling on screen gave ${JSON.stringify(live)}`);
       for (const e of pageErrors) errors.push(`C ${name}: page error ${e}`);
       await context.close();
     }));

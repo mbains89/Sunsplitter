@@ -1,5 +1,5 @@
 // SUN-IPHONE-POLISH-01 — how the game handles on a phone.
-//   A. Source: the title's settings sit inside #title-settings behind the Settings button; the phone view writes no
+//   A. Source: the title's settings sit inside #settings-view behind the Settings button; the phone view writes no
 //      run, save or ship memory; the choices cue is out of the tab order, because the choices themselves are in it.
 //   B. In chromium and in webkit, at 390x664 and 320x568: the title opens with the settings away, and Settings opens
 //      and closes them; the Commander form opens at its top with 44px fields; after the last Read on every choice
@@ -14,9 +14,9 @@ import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const source = readFileSync(resolve(ROOT, "src/phone-view.js"), "utf8").replace(/\/\/.*$/gm, "");
-const box = index.slice(index.indexOf('id="title-settings"'), index.indexOf('aria-label="Problem report"'));
+const box = index.slice(index.indexOf('id="settings-view"'), index.indexOf('id="offline-line"'));
 for (const id of ["btn-show-costs", "btn-content-notice", "btn-text-pace", "btn-text-size", "btn-line-spacing", "btn-reading-font", "btn-dim-read", "btn-sound", "btn-cover-nudity"]) {
-  assert.ok(box.includes(`id="${id}"`), `A: ${id} is not inside the title's Settings`);
+  assert.ok(box.includes(`id="${id}"`), `A: ${id} is not inside Settings`);
 }
 assert.ok(!/localStorage|persistSave|shipMemory|\bstate\b/.test(source), "A: src/phone-view.js must stay presentation only");
 assert.ok(/id="choices-more"[^>]*aria-hidden="true"/.test(index) && /id="choices-more-btn"[^>]*tabindex="-1"/.test(index), "A: the choices cue must stay out of the tab order");
@@ -44,7 +44,7 @@ for (const engine of ["chromium", "webkit"]) {
       assert.equal(await page.isVisible("#btn-text-size"), false, `${at}: the settings are open on the title`);
       await page.tap("#btn-title-settings");
       assert.equal(await page.isVisible("#btn-text-size"), true, `${at}: Settings did not open them`);
-      await page.tap("#btn-title-settings");
+      await page.tap("#menu-close");
       assert.equal(await page.isVisible("#btn-text-size"), false, `${at}: Settings did not close them`);
       // SUN-ONE-EVENING-01: a first run meets the form after the opening (scripts/sun-playerflow-one-evening-checks.mjs). It is the same form.
       await page.evaluate(() => { showCommanderCreate(); });
@@ -107,8 +107,7 @@ for (const engine of ["chromium", "webkit"]) {
       // The picture.
       const place = await page.evaluate(() => document.getElementById("main").scrollTop);
       const tapPicture = async () => {
-        const b = await page.evaluate(() => { const r = document.getElementById("scene-image-wrap").getBoundingClientRect(); return [r.left + 20, r.top + 20]; });
-        await page.touchscreen.tap(...b);
+        await page.tap("#turn-picture"); // SUN-CLEAN-LOOK-01: the words are on it, so a button takes them off
         await page.waitForSelector("#plate-viewer.visible");
       };
       await tapPicture();

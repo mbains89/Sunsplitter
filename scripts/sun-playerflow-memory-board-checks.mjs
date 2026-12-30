@@ -95,7 +95,7 @@ function staticChecks(errors) {
   const ending = elementMarkup(HTML, "ending-screen");
   const ids = [...ending.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   const clicks = [...ending.matchAll(/\bonclick="([^"]+)"/g)].map(m => m[1]);
-  if (JSON.stringify(ids) !== JSON.stringify(["ending-image-wrap", "ending-image", "ending-title", "ending-text", "ending-next-hint", "btn-what-remains"])) {
+  if (JSON.stringify(ids) !== JSON.stringify(["ending-image-wrap", "ending-image", "ending-title", "ending-text", "btn-what-remains"])) {
     errors.push(`#ending-screen element ids changed: ${ids.join(", ")}`);
   }
   if (JSON.stringify(clicks) !== JSON.stringify(["showWhatRemains()", "playAgain()"])) errors.push(`#ending-screen actions changed: ${clicks.join(", ")}`);
@@ -416,7 +416,7 @@ function realRunChecks(errors) {
     Math.random = rnd;
     const enabled = c => c && choiceIsOpen(c);
     const screenOf = id => { const el = document.getElementById(id); return JSON.stringify([el.className, [...el.classList.values]]); };
-    const endingDom = () => JSON.stringify(["ending-screen", "ending-image-wrap", "ending-title", "ending-text", "ending-next-hint", "btn-what-remains"]
+    const endingDom = () => JSON.stringify(["ending-screen", "ending-image-wrap", "ending-title", "ending-text", "btn-what-remains"]
       .map(id => { const el = document.getElementById(id); return [id, el.textContent, el.children.length, [...el.classList.values].filter(c => c !== "hidden")]; }));
     const out = [];
     localStorage.removeItem(${JSON.stringify(KEY)});

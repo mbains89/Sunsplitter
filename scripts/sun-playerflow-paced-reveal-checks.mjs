@@ -385,7 +385,7 @@ export function sunPlayerflowPacedRevealChecks() {
     check(flow.every(i => i >= 0) && flow[0] < flow[1] && flow[1] < flow[2], "G: reading order must be story, reveal controls, choices");
     check(/id="reveal-controls" class="hidden"/.test(index), "G: reveal controls must start hidden");
     check(/id="reveal-next"[^>]*aria-label=/.test(index) && /id="reveal-all"[^>]*aria-label=/.test(index), "G: reveal controls need aria-labels");
-    check(/<div class="title-actions">[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from the title utilities");
+    check(/<div id="settings-view"[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from Settings");
     check(/<div class="meta-actions">\s*<button id="meta-text-pace"/.test(index), "G: Text setting missing from the in-run meta bar");
     check(/#choices\.reveal-pending\s*\{\s*display:\s*none;/.test(css), "G: pending choices are not hidden");
     // The short-desktop rule that puts choices after the text lives in pc-viewport.css since #510.

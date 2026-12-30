@@ -7,13 +7,12 @@ import { ROOT } from "./verify/shared.mjs";
 export function playtestCrewCharacterScreenChecks(runtime) {
   const errors = [];
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  const panelCss = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
   const sheetCss = readFileSync(resolve(ROOT, "css/crew-sheet.css"), "utf8");
   const runtimeSrc = readFileSync(resolve(ROOT, "src/engine-crew-sheet.js"), "utf8");
   if (!html.includes('id="crew-sheet"') || !html.includes('id="crew-sheet-close"') || !html.includes('id="crew-sheet-image"')) {
     errors.push("index missing full-screen crew sheet markup");
   }
-  if (!sheetCss.includes("position: fixed") || !sheetCss.includes("#crew-sheet.visible") || !panelCss.includes("max-height: min(36dvh, 260px)")) {
+  if (!sheetCss.includes("position: fixed") || !sheetCss.includes("#crew-sheet.visible") || !sheetCss.includes("max-height: min(72dvh, 560px)")) {
     errors.push("sheet overlay CSS missing or crew-panel height contract dropped");
   }
   if (!runtimeSrc.includes("officialBodysuitSrc") || !runtimeSrc.includes("images/bodysuit_lena.jpg") || !runtimeSrc.includes("closeCrewSheet")) {
@@ -38,7 +37,7 @@ export function playtestCrewCharacterScreenChecks(runtime) {
         panel: panel.classList.contains("visible"),
         sheet: sheet.classList.contains("visible") && !sheet.classList.contains("hidden"),
         chips: (panel.innerHTML.match(/crew-chip/g) || []).length,
-        count: panel.innerHTML.includes("Crew ·"),
+        count: /crew-count[^>]*>\\d+ aboard/.test(panel.innerHTML),
         lenaChip: panel.innerHTML.includes('data-crew="lena"')
       };
       renderCrewPanel("lena");
@@ -46,7 +45,7 @@ export function playtestCrewCharacterScreenChecks(runtime) {
         sheet: sheet.classList.contains("visible") && !sheet.classList.contains("hidden"),
         name: document.getElementById("crew-sheet-name").textContent,
         trust: !document.getElementById("crew-sheet-facts").textContent.includes("Trust:"),
-        condition: document.getElementById("crew-sheet-facts").textContent.includes("Condition: Alive"),
+        condition: document.getElementById("crew-sheet-facts").textContent.includes("Condition:") === false,
         portrait: img && (img.__ssManagedSource === "images/bodysuit_lena.jpg" || img.getAttribute("src") === "images/bodysuit_lena.jpg"),
         alt: img ? img.alt : ""
       };

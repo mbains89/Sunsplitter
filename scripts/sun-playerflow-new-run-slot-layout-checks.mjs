@@ -67,7 +67,7 @@ const MEASURE = `(() => {
     open: !!(dialog && dialog.classList.contains("visible") && !dialog.classList.contains("hidden")),
     commander: (() => { const c = document.getElementById("commander-create"); return !!(c && c.classList.contains("visible")); })(),
     game: !document.getElementById("game-screen").classList.contains("hidden"),
-    panelRect: rect(panel), okRect: rect(ok), chipRect: rect(document.getElementById("new-run-confirm-chip")),
+    panelRect: rect(dialog), okRect: rect(ok), chipRect: rect(document.getElementById("new-run-confirm-chip")),
     panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
     panelScrolls: panel ? panel.scrollHeight > panel.clientHeight + 1 : null,
     resumeInColumn: (() => { const r = rect(document.getElementById("btn-resume")), t = rect(document.getElementById("title-screen")); return r && t ? r.y - t.y : null; })(),

@@ -49,7 +49,8 @@ for (const engine of ["chromium", "webkit"]) {
     await page.waitForFunction(() => document.getElementById("scene-image").naturalWidth > 0);
     for (const [width, height] of SIZES) {
       await page.setViewportSize({ width, height });
-      const seen = await page.evaluate(() => ["visible", "visible minimized", "visible intimate", "visible intimate minimized"].map(name => {
+      // The plain layout: a turn on an upright phone sizes the picture itself (sun-playerflow-turn-checks).
+      const seen = await page.evaluate(() => (document.getElementById("app").classList.remove("turning", "turn-over"), ["visible", "visible minimized", "visible intimate", "visible intimate minimized"]).map(name => {
         const wrap = document.getElementById("scene-image-wrap");
         wrap.style.transition = "none"; wrap.className = name;
         const box = wrap.getBoundingClientRect();
@@ -101,7 +102,7 @@ for (const engine of ["chromium", "webkit"]) {
     await opened;
     assert.equal(await slow.locator("#boot-line").count(), 0, `${engine}: the loading line stayed`);
     assert.equal(await slow.locator("#title-screen").isVisible(), true, `${engine}: the first screen did not follow it`);
-    assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'"].map(f => document.fonts.check(f)); }), [true, true], `${engine}: the game's typefaces did not load`);
+    assert.deepEqual(await slow.evaluate(async () => { await document.fonts.ready; return ["400 16px 'IBM Plex Sans'"].map(f => document.fonts.check(f)); }), [true], `${engine}: the game's typeface did not load`);
     await slow.close();
     console.log(`B ${engine}: the picture holds at ${SIZES.length} sizes, no field zooms, the report opens and copies, a missing file recovers`);
   } finally { await browser.close(); }

@@ -66,17 +66,15 @@ const LICENSE = {
   sha256: "caafcccfb70fc72458fcbda812ec8f0a06cb300cbabb87eabbb30b946124394b",
   upstreamBlob: "bb867823f2408fb8d2b3af5cb118b4bc0cd61972"
 };
-// SUN-FAST-OPEN-01: the game's own typefaces, as published in @fontsource/ibm-plex-sans 5.3.1 and
-// @fontsource/share-tech-mono 5.3.1 (npm), byte for byte, each with its SIL Open Font License 1.1 file.
+// SUN-FAST-OPEN-01: the game's own typeface, as published in @fontsource/ibm-plex-sans 5.3.1 (npm),
+// byte for byte, with its SIL Open Font License 1.1 file.
 // SUN-SELA-CARD-01: @fontsource/patrick-hand 6.0.1 the same way, for the writing on Sela's card.
 const GAME_FONTS = new Map([
   ["OFL-IBM-Plex-Sans.txt", "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"],
-  ["OFL-Share-Tech-Mono.txt", "9909bc951ab73dcf212a1675aab327ffafa853c2b8e8d11a066b1bcc57afeefb"],
   ["OFL-Patrick-Hand.txt", "377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1"],
   ["ibm-plex-sans-latin-400-normal.woff2", "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"],
   ["ibm-plex-sans-latin-600-normal.woff2", "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"],
-  ["patrick-hand-latin-400-normal.woff2", "8723fc99da059fa2aef8232e579d16eb57407ac66f4ec29ecbffe2c3aeed3d49"],
-  ["share-tech-mono-latin-400-normal.woff2", "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"]
+  ["patrick-hand-latin-400-normal.woff2", "8723fc99da059fa2aef8232e579d16eb57407ac66f4ec29ecbffe2c3aeed3d49"]
 ]);
 // The upstream naming table (name IDs 1, 2, 4, 6 and the version string, 5).
 const NAMES = { 1: "OpenDyslexic", 2: "Regular", 4: "OpenDyslexic Regular", 5: "Version 0.990;Glyphs 3.3.1 (3343)", 6: "OpenDyslexic-Regular" };
@@ -184,26 +182,18 @@ function sourceChecks(errors) {
   }
   if (/OpenDyslexic-Regular|fonts\/|rel="preload"/.test(index)) errors.push("B: index.html must not preload or link the font (a reader on standard downloads nothing)");
   if (/document\.fonts\.load\s*\(|new\s+FontFace\s*\(/.test(engine)) errors.push("B: the engine must not load the font from script");
-  const group = index.match(/<div class="reader-settings-actions" role="group" aria-label="Reader settings">([\s\S]*?)<\/div>/)?.[1] || "";
-  const order = ["btn-line-spacing", "reading-font-chip", "btn-reading-font"].map(id => group.indexOf(`id="${id}"`));
-  if (order.some(i => i < 0) || order[1] < order[0] || order[2] < order[1]) errors.push("B: the Reader settings group holds the font chip and button after Spacing, chip first");
+  const group = index.match(/<div class="set-group" role="group" aria-labelledby="settings-reading">([\s\S]*?)<\/div>/)?.[1] || "";
+  const order = ["btn-line-spacing", "btn-reading-font", "reading-font-chip"].map(id => group.indexOf(`id="${id}"`));
+  if (order.some(i => i < 0) || order[1] < order[0] || order[2] < order[1]) errors.push("B: the Reader settings group holds the font after Spacing, button first");
   const tag = index.match(/<button id="btn-reading-font"[^>]*>/)?.[0] || "";
   if (!tag.includes('type="button"') || !tag.includes('onclick="cycleReadingFont()"') || !tag.includes('aria-describedby="reading-font-chip"')) errors.push("B: btn-reading-font must be a native button calling cycleReadingFont(), described by #reading-font-chip");
   if (tag.includes("aria-pressed")) errors.push("B: btn-reading-font cycles; it carries no pressed state");
   if (!/id="reading-font-chip"[^>]*role="status"/.test(index)) errors.push("B: #reading-font-chip must be a role=status chip");
-  if (!index.includes(`>${CHIPS.standard}</p>`) || !index.includes(`>${BUTTONS.standard}</button>`)) errors.push("B: the markup starts at the standard strings");
+  if (!index.includes(`>${CHIPS.standard}</p>`) || !index.includes("<span>Font</span><span class=\"sr-only\">: </span><em>standard</em></button>")) errors.push("B: the markup starts at the standard strings");
   const meta = index.match(/<div class="meta-actions">[\s\S]*?<\/div>/)?.[0] || "";
   if (/reading-font|ReadingFont/.test(meta)) errors.push("B: the in-run bar is full; the font goes in the Menu sheet (T2), not the bar");
-  // In a run: the Menu sheet's Reader settings, after Spacing, as a twin of the title control (#598).
-  const sheet = index.slice(index.indexOf('<section id="menu-sheet"'), index.indexOf("</section>", index.indexOf('<section id="menu-sheet"')));
-  const sheetOrder = ["menu-line-spacing", "menu-reading-font", "menu-reading-font-chip"].map(id => sheet.indexOf(`id="${id}"`));
-  if (sheetOrder.some(i => i < 0) || sheetOrder[1] < sheetOrder[0] || sheetOrder[2] < sheetOrder[1]) errors.push("B: the Menu sheet holds the font row after Spacing, button then chip, as its other rows");
-  const sheetTag = sheet.match(/<button id="menu-reading-font"[^>]*>/)?.[0] || "";
-  if (!sheetTag.includes('type="button"') || !sheetTag.includes(`onclick="cycleReadingFont()"`) || !sheetTag.includes('aria-describedby="menu-reading-font-chip"') || sheetTag.includes("aria-pressed")) errors.push("B: #menu-reading-font must be a native button calling cycleReadingFont(), described by its chip, with no pressed state");
-  if (!/id="menu-reading-font-chip"[^>]*role="status"/.test(sheet) || !sheet.includes(`>${CHIPS.standard}</p>`) || !sheet.includes(`>${BUTTONS.standard}</button>`)) errors.push("B: the sheet's font chip is a role=status chip, and the row starts at the standard strings");
-  const menuJs = readFileSync(resolve(ROOT, "src/menu-sheet.js"), "utf8");
-  if (!menuJs.includes('["menu-reading-font", "btn-reading-font", "menu-reading-font-chip", "reading-font-chip"]')) errors.push("B: src/menu-sheet.js must mirror the font row from its title twin (MENU_SETTING_TWINS)");
-  if (!/font:\s*\(\)\s*=>\s*cycleReadingFont\(\)/.test(menuJs)) errors.push("B: cycleReadingFont() must call cycleReadingFont()");
+  // SUN-CLEAN-LOOK-01: every setting stands once, in the menu sheet, which the title opens as well.
+  if (index.split(/onclick="cycleReadingFont\(\)"/).length !== 2) errors.push("B: the font has more than one button, or none");
   for (const text of [...Object.values(CHIPS), ...Object.values(BUTTONS)]) {
     if (CLAIM_WORDS.test(text)) errors.push(`B: "${text}" reads as a claim that the typeface helps (D3(a): named, no claim)`);
   }
@@ -224,10 +214,6 @@ function headlessChecks(errors, summary) {
     o.cycle = []; o.attrs = []; o.uis = [];
     for (let i = 0; i < 3; i++) { o.cycle.push(cycleReadingFont()); o.attrs.push(document.documentElement.getAttribute("data-reading-font")); o.uis.push(ui()); }
     o.stored = localStorage.getItem(${JSON.stringify(KEY)});
-    // The Menu sheet's twin: it toggles through the same setter and mirrors the title's strings.
-    const sheetUi = () => [document.getElementById("menu-reading-font").textContent, document.getElementById("menu-reading-font-chip").textContent];
-    o.sheet = [];
-    for (let i = 0; i < 2; i++) { cycleReadingFont(); o.sheet.push([readReadingFont(), document.documentElement.getAttribute("data-reading-font"), ...sheetUi(), ...ui()]); }
     o.bogus = setReadingFont("OpenDyslexic");
     setTextSize("largest"); setLineSpacing("open"); setReadingFont("opendyslexic");
     o.together = ["data-text-size", "data-line-spacing", "data-reading-font"].map(a => document.documentElement.getAttribute(a));
@@ -247,7 +233,6 @@ function headlessChecks(errors, summary) {
   if (!eq(out.uis, [[BUTTONS.opendyslexic, CHIPS.opendyslexic], [BUTTONS.standard, CHIPS.standard], [BUTTONS.opendyslexic, CHIPS.opendyslexic]])) errors.push(`C: the controls read ${JSON.stringify(out.uis)}`);
   if (out.stored !== "opendyslexic") errors.push(`C: the setting is stored as ${JSON.stringify(out.stored)} in ${KEY}`);
   const sheetWant = [["standard", null, BUTTONS.standard, CHIPS.standard, BUTTONS.standard, CHIPS.standard], ["opendyslexic", "opendyslexic", BUTTONS.opendyslexic, CHIPS.opendyslexic, BUTTONS.opendyslexic, CHIPS.opendyslexic]];
-  if (!eq(out.sheet, sheetWant)) errors.push(`C: the Menu sheet's Font must toggle the setting and mirror the title (got ${JSON.stringify(out.sheet)})`);
   if (out.bogus !== "standard") errors.push(`C: setting an unknown value gave ${out.bogus}, want standard`);
   if (!eq(out.together, ["largest", "open", "opendyslexic"])) errors.push(`C: size, spacing and font must sit together on <html> (got ${JSON.stringify(out.together)})`);
   if (out.blockedThrew || !eq(out.blocked, ["opendyslexic", "opendyslexic", BUTTONS.opendyslexic])) errors.push(`C: with storage blocked the toggle still holds for the session (got ${JSON.stringify(out.blocked)})`);
@@ -286,7 +271,7 @@ function headlessChecks(errors, summary) {
     if (/reading_?font|readingFont|opendyslexic/i.test(saved.after[name])) errors.push(`C: the setting leaked into the ${name}`);
   }
   if (/reading_font|readingFont|opendyslexic/i.test(readFileSync(resolve(ROOT, "src/state.js"), "utf8"))) errors.push("C: src/state.js must not name the reading font (it is not run state)");
-  summary.push(`C: default standard; the button toggles standard > opendyslexic and back, sets and removes data-reading-font and stores ${KEY}; the Menu sheet's twin toggles the same setting and mirrors the title; ${cases.length} stored values read as expected; blocked storage still toggles for the session; snapshot, save and export unchanged`);
+  summary.push(`C: default standard; the button toggles standard > opendyslexic and back, sets and removes data-reading-font and stores ${KEY}; ${cases.length} stored values read as expected; blocked storage still toggles for the session; snapshot, save and export unchanged`);
 }
 
 // ---------- D. the private package ----------
@@ -463,10 +448,11 @@ async function browserChecks(errors, summary, requireBrowser) {
       // sheet itself is chrome and keeps its type.
       await s.page.evaluate(() => { showScene("wake"); finishSceneReveal("setting"); });
       await s.page.click("#btn-menu");
-      await s.page.click("#menu-reading-font");
-      const sheet = await s.page.evaluate(() => [document.getElementById("menu-reading-font").textContent, document.getElementById("menu-reading-font-chip").textContent,
-        document.getElementById("btn-reading-font").textContent, document.getElementById("menu-sheet").classList.contains("visible"), getComputedStyle(document.getElementById("menu-reading-font-chip")).fontFamily]);
-      if (JSON.stringify(sheet.slice(0, 4)) !== JSON.stringify([BUTTONS.opendyslexic, CHIPS.opendyslexic, BUTTONS.opendyslexic, true]) || isFont(sheet[4])) errors.push(`E1: the Menu sheet's Font did not toggle, mirror and stay open, or the sheet changed type (${JSON.stringify(sheet)})`);
+      await s.page.click("#menu-settings-open");
+      await s.page.click("#btn-reading-font");
+      const sheet = await s.page.evaluate(() => [document.getElementById("btn-reading-font").textContent, document.getElementById("reading-font-chip").textContent,
+        document.getElementById("menu-sheet").classList.contains("visible"), getComputedStyle(document.getElementById("reading-font-chip")).fontFamily]);
+      if (JSON.stringify(sheet.slice(0, 3)) !== JSON.stringify([BUTTONS.opendyslexic, CHIPS.opendyslexic, true]) || isFont(sheet[3])) errors.push(`E1: the Menu sheet's Font did not toggle and stay open, or the sheet changed type (${JSON.stringify(sheet)})`);
       await s.page.click("#menu-close");
       await s.page.evaluate(() => document.fonts.ready);
       const on = await s.page.evaluate(() => [getComputedStyle(document.querySelector("#story .scene-text")).fontFamily, document.fonts.check('16px "OpenDyslexic"')]);

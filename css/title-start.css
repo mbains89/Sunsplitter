@@ -436,6 +436,11 @@
   color: var(--text);
 }
 
+/* Three lines of room, whatever slot is picked, so that Start stays where it is. */
+.new-run-confirm-chip {
+  min-height: 4.7em;
+}
+
 .run-more summary {
   min-height: 48px;
   padding: 12px 4px;
@@ -453,6 +458,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* While it asks, only the question is there. */
+.saved-runs-actions:has(#saved-runs-delete-confirm.visible) .run-more {
+  display: none;
 }
 
 .saved-runs-delete-confirm.visible {

@@ -470,3 +470,31 @@
 #choice-made b { color: var(--bright); font-weight: 600; text-decoration: underline; text-decoration-color: #5a636f; text-underline-offset: 4px; }
 
 #choices .choice-effects > span:last-child { margin-right: 0; }
+
+/* Side by side where there's the width for it: the portrait stands still, whole, and the page moves beside it. */
+@media (min-width: 720px) {
+  #crew-sheet.visible:not(.whole) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 34rem);
+    justify-content: center;
+    align-items: start;
+    column-gap: 16px;
+  }
+  #crew-sheet:not(.whole) #crew-sheet-top {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    background: var(--bg);
+  }
+  #crew-sheet:not(.whole) #crew-sheet-portrait-wrap.visible {
+    grid-column: 1;
+    top: calc(52px + var(--safe-top));
+    width: auto;
+    height: min(calc(100dvh - 68px - var(--safe-top)), 810px);
+  }
+  #crew-sheet:not(.whole) #crew-sheet-portrait-wrap.visible + #crew-sheet-body {
+    grid-column: 2;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+}
