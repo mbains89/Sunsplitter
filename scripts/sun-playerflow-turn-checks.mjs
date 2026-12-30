@@ -66,7 +66,10 @@ async function oneConversation(browser, home) {
   const bar = () => page.evaluate(() => [...document.querySelectorAll("#turn-bar button")].filter(b => b.offsetWidth && getComputedStyle(b).visibility === "visible").sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.textContent.replace("▾", "").trim()));
   assert.deepEqual(await bar(), ["Picture only", "Show all", "Read on"], "while there is more to read");
   assert.equal(await page.locator("#story p.spoken > img").count(), 0, "no second face for somebody who is in the picture");
-  while (await page.evaluate(() => !!sceneReveal)) await page.locator("#main").tap({ position: { x: 190, y: 120 } });
+  for (let at = await page.evaluate(() => turnAt); await page.evaluate(() => !!sceneReveal); at++) {
+    await page.locator("#main").tap({ position: { x: 190, y: 120 } });
+    assert.equal(await page.evaluate(() => turnAt), at + 1, "a tap turns one page");
+  }
   assert.deepEqual(await bar(), ["Picture only", "Read back", "Ask Lena"], "at the choice");
   const asked = await page.evaluate(() => state.scene);
   await page.locator("#turn-ask").tap();
@@ -99,6 +102,31 @@ async function oneConversation(browser, home) {
     return { before, held, made, after: document.getElementById("stat-survivors").textContent };
   });
   assert.equal(died.held, died.before); assert.equal(Number(died.after), Number(died.before) - 1); assert.doesNotMatch(died.made, /Hull/);
+  // The names of whoever was moved stand where the thumb is. A tap on one reads on; they open a page once the answer has been read back.
+  await page.evaluate(() => {
+    scenes.turn_names = { text: `${"One line of the scene, and then ".repeat(12)}\n\n${"Another line of it, and then ".repeat(12)}\n\nWhat now?`, choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
+    sceneImages.turn_names = sceneImages.intro_lena;
+    showScene("intro_lena"); makeChoice({ text: "Sit down beside her.", next: "turn_names", trust: { lena: 5, mira: -5 }, reply: "She moves over." });
+  });
+  const name = page.locator('#choice-made [data-crew="lena"]'), sheet = page.locator("#crew-sheet");
+  const tapName = async () => { const box = await name.boundingBox(); await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); };
+  assert.ok(await name.isVisible());
+  const was = await page.evaluate(() => turnAt);
+  await tapName();
+  assert.ok(!await sheet.isVisible(), "a tap to read on opened somebody's page");
+  assert.equal(await page.evaluate(() => turnAt), was + 1, "a tap on a name reads on");
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
+  await tapName();
+  assert.ok(!await sheet.isVisible(), "a name that is out of sight opened a page");
+  await page.locator("#turn-read-back").tap(); await page.waitForTimeout(60);
+  await tapName();
+  assert.ok(await sheet.isVisible(), "read back, a name opens the page");
+  await page.locator("#crew-sheet-close").tap();
+  // A map: beside its places a tap reads on, and nothing opens.
+  await page.evaluate(() => { showScene("course_men"); turnBegins(null); });
+  assert.ok(await page.evaluate(() => turnMaps().length > 0 && turnPages.length > 1), "course_men begins with its map");
+  await page.evaluate(() => turnMaps().map(el => el.querySelector("svg") || el).pop().dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  assert.equal(await page.evaluate(() => turnAt), 1, "a tap on the map reads on");
   await page.close();
 }
 
