@@ -159,7 +159,12 @@ async function playChecks(browser, base, asked, errors, summary) {
 
   // Four short paragraphs, so that nobody here waits for a reader to get through a real page.
   const long = "status";
-  await page.evaluate(id => { scenes[id].text = () => ["Lena is at the first bed.", "The ship has a thing to say.", "Vess comes in after that.", "Mira has the last word here."].join("\n\n"); }, long);
+  await page.evaluate(id => {
+    // Its text is a getter, so an assignment would be dropped without a word.
+    Object.defineProperty(scenes[id], "text", { value: () => ["Lena is at the first bed.", "The ship has a thing to say.", "Vess comes in after that.", "Mira has the last word here."].join("\n\n"), configurable: true });
+    showScene(id, { skipOnEnter: true, resume: true });
+    if (!document.getElementById("story").textContent.includes("Mira has the last word here.")) throw new Error("the short page is not the one on the screen");
+  }, long);
 
   asked.length = 0;
   await walkIn(long, ["lena-1", "ship-2", "vess-3", "mira-4"]);

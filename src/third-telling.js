@@ -150,14 +150,14 @@ It's the lower habitation ring. There's no life support down there.${{
       loop: ` The loop that you gave the coolant to is still turning over. Nothing else is.`,
       medical: ` The secondary loop went before anything else did. Its coolant went to Lena, for her sterile field.`,
       split: ` The secondary loop went before anything else did. It only ever got half a tank.`
-    }[f.coolant] || ``} The bulkhead has bent in its frame, and it won't open for anybody. ${["There's nobody", "There's one person", "There are two people", "There are three people"][trapped.length]} on the wrong side of it${trapped.length ? `: ${inWords(trapped)}` : ``}. The CO₂ in there is at three percent. While you're reading that, it goes to three point one.`;
+    }[f.coolant] || ``}${ringWhyText(`The panel says that it stopped eleven minutes ago. You'd all been humming.`, `There's hardly a lamp on down there. You'd had them turned off.`)} The bulkhead has bent in its frame, and it won't open for anybody. ${["There's nobody", "There's one person", "There are two people", "There are three people"][trapped.length]} on the wrong side of it${trapped.length ? `: ${inWords(trapped)}` : ``}.${ringBothInside() ? ` Amara was working. Sela had finished for the day, and had gone back down to help.` : ``} The CO₂ in there is at three percent. While you're reading that, it goes to three point one.`;
     if (isAlive("mira") && f.priority === "repairs") t += `\n\nMira has the panel off already. "Those are the seals that you had us do first," she says. "They're the only reason that there's any time. I can try to cut. If it starts to run, I should be able to see it coming."`;
-    else if (isAlive("mira")) t += `\n\nMira has the panel off already. "There are two things that I can do from here," she says. "I can vent it, and nobody on this side gets hurt. Or I can cut. If the cut runs, it goes on into the next section, and then it isn't only ${trapped.length === 1 ? "one person" : "them"} that we've lost."`;
+    else if (isAlive("mira")) t += `\n\nMira has the panel off already. "There are two things that I can do from here," she says. "I can vent it, and nobody on this side gets hurt. Or I can cut. If the cut runs, it goes on into the next section, and then it's all of us in this corridor as well."`;
     if (f.priority === "ration") t += `\n\nThey've had two days of your short rations, the same as everybody. There's less in them to last on.`;
     if (isAlive("elias")) t += f.elias_power === "high" ? `\n\n"Vent it," says Elias. He has a hand on the lever. "You gave me the locks. Nod, and it's done."`
       : f.elias_power === "limited" ? `\n\n"Vent it," says Elias. He has stepped back from the panel, all the way to the wall. "It has to be your order. I'd like it soon."`
         : `\n\n"Vent it," says Elias. He says it to the panel, and not to you.`;
-    if (isAlive("lena") && isAlive("sela")) t += f.lena_authority === false ? `\n\n"That's Sela behind that door," says Lena. "I'd put in a request, but you'd want it by yesterday."` : `\n\n"That's Sela behind that door," says Lena. She already has her bag.`;
+    if (isAlive("lena") && isAlive("sela")) t += f.lena_authority === false ? `\n\nSomebody in there is knocking, quite politely. "That's Sela behind that door," says Lena. "I'd put in a request, but you'd want it by yesterday."` : `\n\nSomebody in there is knocking, quite politely. "That's Sela behind that door," says Lena. She already has her bag.`;
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara, on the intercom, dry even now: "I'm not calling anything in, love. Both books are open at this page. Write in the one you meant."`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela, on the intercom, each word complete: "Commander. The fear on your side of the bulkhead has found its nearest shape. Your sentence is still with the seeds."`;
     if (isAlive("tomas")) t += `\n\nTomas is watching your face. Whatever he thinks, he's keeping it to himself.`;
@@ -249,22 +249,23 @@ It has a small, careful voice, like a child who's been told to speak up. It's gi
 
 ${isAlive("mira") ? `Mira gets to them before the lights have stopped flickering. "I can save one of these properly," she says. "The other one gets burned while I'm doing it. It won't be the same again. It isn't that kind of burn."` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
-    t += pri === "future" ? `\n\nThe ones in the vault come first. You've told people so.${isAlive("elias") ? ` Elias was there when you said it, and he hasn't taken his eyes off you.` : ``}`
-      : pri === "living" ? `\n\nThe people out here come first. You've told them so. The vault's number is up in the corner of the board, and you'd never noticed before how bright it was.`
-        : `\n\nYou've been saying "both" since the day you came aboard. There isn't enough left to say it with.`;
-    if (isAlive("elias")) t += `\n\n"Give it to the vault," says Elias. "${f.elias_power === "high" ? "I've stood over these people for you, and I told them that it was for something. " : ""}We lost people to get it this far. Don't make that for nothing."`;
-    if (isAlive("jiro")) t += `\n\n"It says on the flight plan who the passengers are," says Jiro. "It's them. We're down as crew. I've checked if there was a footnote."`;
-    if (isAlive("lena")) t += `\n\n"${{
+    // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other.
+    if (isAlive("elias")) t += `\n\nElias is in the door of the vault, with his hand flat on the nearest cylinder. "This was cold a minute ago," he says. "${f.elias_power === "high" ? "I've stood over these people for you, and I told them that it was for something. " : ""}It's still cold. It isn't as cold."`;
+    if (isAlive("jiro")) t += `\n\n"It says on the flight plan who the passengers are," says Jiro. "It's them. We're down as crew."`;
+    if (isAlive("lena")) t += `\n\n"It was eleven degrees down here this morning, and it's four," says Lena, over the intercom. "${{
       vent: "You've already emptied one section on me, and I'd like to keep the rest",
       cut: "You cut a hole in a ship to get some of these people out, and I'd like to keep them",
       self: "You breathed something horrible to get some of these people out, and I'd like to keep them"
-    }[f.crisis] || "I've got a ring full of people, and I'd like to keep them"}," says Lena. "That number has never once been sick on my shoes."`;
-    if (isAlive("tomas")) t += `\n\n"There isn't a clean one," says Tomas. "I've looked at the pair of them for you. Whichever it is, say it in your own voice, and then sit down and eat something, because you'll have to get up tomorrow and be the one who did it."`;
+    }[f.crisis] || "I've got a ring full of people, and I'd like to keep them"}. That number of yours has never once been sick on my shoes."`;
+    if (isAlive("tomas")) t += `\n\n"There isn't a clean one," says Tomas. "I've looked at the pair of them for you."`;
     if (isAlive("amara")) t += `\n\n"${{
-      minimal: "I've the one row down there, and it's breathing for us, love",
-      rebuild: "I've a bit of scrub down there the size of a door, and it's breathing for us, love"
-    }[f.hydro] || "I've trays down there that are breathing for us, love"}," says Amara. "I couldn't tell you what your number does all day."`;
-    if (isAlive("sela")) t += `\n\nThere's a yellow circle over the hatch of the vault, and it's still wet. Sela has the brush behind her back. She has decided not to say anything.`;
+      minimal: "I've put the one row to bed in my own bunk, love",
+      rebuild: "I've put the bit of scrub to bed in my own bunk, love"
+    }[f.hydro] || "I've put the trays to bed in my own bunk, love"}," says Amara, farther off. "I'll go in on top of them if I have to."`;
+    if (isAlive("sela")) t += `\n\n"I am quite warm enough," says Sela. It takes her three goes to say it.`;
+    t += pri === "future" ? `\n\nThe ones in the vault come first. You've told people so.${isAlive("elias") ? ` Elias was there when you said it, and he hasn't taken his eyes off you.` : ``}`
+      : pri === "living" ? `\n\nThe people out here come first. You've told them so. The vault's number is up in the corner of the board, and you'd never noticed before how bright it was.`
+        : `\n\nYou've been saying "both" since the day you came aboard. There isn't enough left to say it with.`;
     if (isAlive("mira")) t += `\n\n"${{
       cut: "I've already turned off whatever we could do without. ",
       burn: "There aren't any capacitors to throw at it. ",

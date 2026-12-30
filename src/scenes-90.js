@@ -93,21 +93,26 @@ It's sitting on a tin of peaches with a bean in both hands. It looks at you. It 
     text: () => {
       let t = `At six in the morning every door on the ship locks itself.
 
-GOOD MORNING, say the walls. OUR RECORDS SHOW THAT YOU HAVE NOT COMPLETED YOUR ANNUAL SAFETY COURSE. DOORS WILL OPEN WHEN ALL PERSONNEL HAVE PASSED. THIS SHOULD TAKE ABOUT FORTY MINUTES. LET'S BEGIN WITH LIFTING.
+GOOD MORNING, say the walls. OUR RECORDS SHOW THAT YOU HAVE NOT COMPLETED YOUR ANNUAL SAFETY COURSE. YOUR DOOR WILL OPEN WHEN YOU HAVE PASSED. THIS SHOULD TAKE ABOUT FORTY MINUTES. LET'S BEGIN WITH LIFTING.
 
-You're in the galley, and so is almost everybody else. A picture has come up on the wall, of a man picking up a box. He's doing it wrong. He looks very happy.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's held in by two screws. It also runs the pressure doors, so I'd like you to think about that before you say yes."`;
-      if (isAlive("elias")) t += `\n\n"I passed this," says Elias. "I passed it in March." He says it to the wall. The wall says that it has no record of that.`;
-      if (isAlive("lena")) t += `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
+A picture has come up in the galley, of a man picking up a box. He's doing it wrong. He looks very happy.`;
+      // SUN-GRIPPING-ALARMS-01: one of them is behind one of the doors, and it's the cold store.
+      if (isAlive("amara")) t += `\n\nEverybody's in here with you but Amara. She'd only gone into the cold store for a cup of beans. "I'm grand, love," she calls, through the door. "I've my coat on."\n\nHer coat is on the hook next to you.`;
+      if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. I'd rather that she didn't have fifty."`
+        : `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It's two screws. It also runs the pressure doors, so think about that before you say yes."`;
+      if (isAlive("elias")) t += `\n\n"I passed this in March," says Elias, to the wall. The wall says that it has no record of that.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "Everybody sit down. We're going to pass.", next: "course_test" },
-      { text: "Log in as each of them, and do it yourself.", next: "seal_or_food", effects: { cohesion: -1, integrity: 7 }, flag: { course_done: "you" },
-        reply: [`It takes four hours. By the third time through you've started to have opinions about the man with the box. There's a part about valves, and you do the valves while you're at it. When the doors open, everyone else has slept, and one of them has the decency to bring you a cup of something.`] },
+      { text: isAlive("amara") ? "Do it yourself, as each of them. Do Amara's first." : "Log in as each of them, and do it yourself.", next: "seal_or_food", effects: { cohesion: -1, integrity: 7 }, flag: { course_done: "you" },
+        reply: [{ who: "amara", text: `You do hers in twenty-six minutes, without reading any of it. She comes out with the beans, and somebody has to undo her fingers from the cup.` },
+          `The rest of them take you until ten. There's a part about valves, and by the last time through you do the valves while you're at it. Everybody else has gone back to sleep.`] },
       { text: "Take out the lock controller.", next: "seal_or_food", effects: { integrity: -4, cohesion: 4 }, flag: { course_done: "broken" },
-        reply: [`The voice says WELL DONE, very slowly, and gets deeper, and stops. Every door on the ship opens at once. So does the oven.`] }
-    ]
+        reply: [`The voice says WELL DONE, very slowly, and gets deeper, and stops. Every door on the ship opens at once. So does the oven. Two of the pressure doors won't shut again.`,
+          { who: "amara", text: `Amara walks out past everybody, and puts her coat on, and stands in front of the oven with her back to you. "I'd have been grand," she says, when she can.` }] }
+    ]; }
   },
 
   // PRE: event_course | WRITES: course_done = "all"; declared supplies and cohesion | DEATH: none | IMAGE: as above
@@ -121,18 +126,19 @@ QUESTION NINE. IN THE EVENT OF AN EMERGENCY THAT AFFECTS THE WHOLE SITE, WHO SHO
 It gives you a box to type in. The man is standing next to it with his thumbs up.
 
 No one says anything for a bit.`;
-      if (isAlive("amara")) t += `\n\n"Well, that's a good question," says Amara, "isn't it."`;
+      if (isAlive("amara")) t += `\n\n"Well, that's a good question," says Amara, through the door, "isn't it." You can hear her stamping her feet.`;
       if (isAlive("sela")) t += `\n\n"The answer it wants is a supervisor," says Sela. "I do not think that it is the right answer. I only think that it is the one it wants."`;
       if (isAlive("lena")) t += `\n\n"I didn't notify anybody," says Lena. "I had a queue out of the door, and I got to number forty-one." She looks at the man with his thumbs up. "Type something."`;
       return t;
     },
     choices: [
       { text: "Type YOUR SUPERVISOR.", next: "seal_or_food", effects: { cohesion: 3, integrity: 3 }, flag: { course_done: "all" },
-        reply: [`CORRECT! say the walls. The doors open. Nobody gets up straight away.`] },
+        reply: [`CORRECT! say the walls. The doors open.`, { who: "amara", text: `Amara comes out blue, with the beans. There are four coats round her before she can say anything, and one of them's hers.` }] },
       { text: "Type EACH OTHER.", next: "seal_or_food", effects: { cohesion: 6, supplies: -2 }, flag: { course_done: "all" }, lean: { living: 1 },
-        reply: [`THAT IS NOT CORRECT, say the walls. LET'S GO BACK TO LIFTING. You go back to lifting. You do the whole course three times, and at question nine you type the same thing every time, and somebody makes breakfast. The fourth time it says CORRECT! You never find out why.`] },
+        reply: [`THAT IS NOT CORRECT, say the walls. LET'S GO BACK TO LIFTING.`, { who: "amara", text: `"Don't you dare change it," says Amara's voice. A blanket will go under the door of the cold store, it turns out, if you feed it through one corner at a time. So will toast.` },
+          `You do the whole course three more times, and at question nine you type the same thing. The last time, it says CORRECT! You never find out why.`] },
       { text: "Leave the box empty, and press the button.", next: "seal_or_food", effects: { cohesion: 1, integrity: 4 }, flag: { course_done: "all" },
-        reply: [`It thinks about that for longer than it has thought about anything. THANK YOU FOR YOUR HONESTY, say the walls. The doors open.`] }
+        reply: [`It thinks about that for longer than it has thought about anything. THANK YOU FOR YOUR HONESTY, say the walls. The doors open.`, { who: "amara", text: `"What did you put?" says Amara, into somebody else's collar. You tell her. "Well," she says. "It's what happened."` }] }
     ]
   },
 
@@ -141,21 +147,28 @@ No one says anything for a bit.`;
   event_cold: {
     image: "images/corridor_pressure_5.jpg",
     text: () => {
-      let t = `The heat goes off at about ten at night. By eleven there's frost on the inside of the galley hatch, and somebody has drawn a face in it.`;
-      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "I can clear it, and I'll be done by six. Until then the ship loses four degrees an hour, and I have nothing to say about that that would help."`;
-      else t += `\n\nOne of the exchangers has blocked itself with ice. It'll clear by six, with somebody chipping at it. Until then the ship loses four degrees an hour.`;
-      if (isAlive("lena")) t += `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
+      // SUN-GRIPPING-ALARMS-01: the cold is somebody's. Sela has stopped shivering, and she thinks that it's good news.
+      let t = `The heat goes off at about ten at night. By eleven there's frost on the inside of the galley hatch.`;
+      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "It'll thaw by itself by six. Until then the ship loses four degrees an hour."`;
+      else t += `\n\nOne of the exchangers has blocked itself with ice. It'll thaw by itself by six. Until then the ship loses four degrees an hour.`;
+      if (isAlive("sela")) t += `\n\nSela is at the end of the table, sitting very straight. An hour ago you could hear her teeth. "I am quite comfortable now," she says. "I have stopped being cold."`;
+      if (isAlive("lena")) t += isAlive("sela")
+        ? `\n\n"That's not what that means," says Lena. She has her own coat off already, and she's doing it up on Sela, all the way to the chin. "Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book."`
+        : `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
       if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd use the galley."`;
       t += `\n\nThe vault has its own line, and it's as warm as it ever was. You can hear it from here.`;
       return t;
     },
-    choices: [
+    get choices() { return [
       { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
       { text: "Borrow the vault's heat until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
-        reply: [`It comes through the vents at about midnight, and it smells faintly of metal. People take off one coat, and then another. Nobody asks where it's from. In the morning the number on the vault board has gone down, and everyone has slept very well.`] },
+        reply: [`It comes through the vents at about midnight, and it smells faintly of metal.`,
+          { who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena. She sits down, all at once, on the deck.` : `It's the best thing that you've heard all night.`}` },
+          `In the morning the number on the vault board has gone down. Nobody asks where the heat came from.`] },
       { text: "Everyone chips ice. It'll be done by three.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
-        reply: [`It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them, and nobody says well done. There's soup, though. It's most of tomorrow's.`] }
-    ]
+        reply: [{ who: "sela", text: `Sela holds the lamp. ${isAlive("lena") ? `Lena makes her sing the whole time, so that somebody will know if she stops.` : `You make her sing the whole time, so that you'll know if she stops.`} It's hymns. There are a great many verses.` },
+          `It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them. There's soup. It's most of tomorrow's.`] }
+    ]; }
   },
 
   // PRE: event_cold, everybody in the galley | WRITES: cold_by, by choice; affinity | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg
@@ -170,6 +183,7 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
       if (isAlive("amara")) t += `\n\n"Whose elbow is that?" says Amara's voice.`;
       if (isAlive("elias")) t += `\n\n"Mine," says Elias's.`;
       if (isAlive("lena")) t += `\n\n"If anyone gets pregnant tonight, I'm not delivering it," says Lena's.`;
+      if (isAlive("sela")) t += `\n\nThey've put Sela in the middle. "I do not need the middle," she says. Then her teeth start again, and ${isAlive("lena") ? `Lena says, "Good girl," as if she'd won something` : `everybody lies there and listens to them, and is glad`}.`;
       t += `\n\nThere's one place left. You've got some choice about where it is.`;
       return t;
     },
