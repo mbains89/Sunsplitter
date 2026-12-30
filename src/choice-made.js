@@ -7,10 +7,16 @@
 const CHOICE_MADE_STATS = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
 function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, (state.trust[who] || 0) + (state.affinity[who] || 0)])); }
 
-// `chosen` is "" when there was only one button, and nothing was chosen.
-function noteChoiceMade(chosen, statsBefore, feltBefore) {
-  const story = document.getElementById("story"), text = typeof story.querySelector === "function" && story.querySelector(".scene-text"), stats = statusPulseSnapshot(), felt = crewFeelings();
-  if (!text || typeof text.prepend !== "function") return;
+// Before the order: how things stood. `chosen` is "" when there was only one button, and nothing was chosen. Null without a page to print on.
+function choiceMadeFrom(choice) {
+  if (typeof document.getElementById("story").prepend !== "function") return null;
+  return { chosen: gameplayChoiceButtons().length > 1 ? choice.text : "", statsBefore: statusPulseSnapshot(), feltBefore: crewFeelings() };
+}
+// And after it, on the new screen.
+function noteChoiceMade(from) {
+  const text = from && document.querySelector("#story .scene-text");
+  if (!text) return;
+  const { chosen, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings();
   const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => stats[key] !== statsBefore[key]).map(key => {
     const by = stats[key] - statsBefore[key];
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;

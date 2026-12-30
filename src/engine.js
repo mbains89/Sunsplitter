@@ -2383,7 +2383,7 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), feltBefore = crewFeelings(), wasChoice = gameplayChoiceButtons().length > 1, from = state.scene;
+  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene;
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2410,7 +2410,7 @@ function makeChoice(choice) {
   showScene(choice.next);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
-  noteChoiceMade(wasChoice ? choice.text : "", statusBefore, feltBefore); // SUN-WHAT-CHANGED-01
+  noteChoiceMade(made); // SUN-WHAT-CHANGED-01
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
