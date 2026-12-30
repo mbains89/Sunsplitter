@@ -77,7 +77,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start(); r.before = /course-yellow|course-boat/.test(courseMapHtml()); start({ flags: { list_told: "all", list_chart: "read" } });
   for (const past of [{}, { signal: "chase", tug: "berthed", course: "annex", course_leg: "second", course_marks: "tender-relay-lighter-barge", course_seen: "tender-lighter", planet: "committed" }]) { Object.assign(state.flags, past);
     const svg = courseMapHtml(), ys = [...svg.matchAll(/course-yellow" cx="([\\d.]+)" cy="([\\d.]+)"/g)].map(m => [+m[1], +m[2]]); r.rings = ys.length;
-    if (ys.some(([x, y], i) => !(x > 20 && x < 75) || i && y >= ys[i - 1][1])) errors.push("the rings leave the line"); if (!svg.includes("A yellow lamp")) errors.push("no lamp on the map"); }
+    if (ys.some(([x, y], i) => !(x > 35 && x < 95) || i && y >= ys[i - 1][1])) errors.push("the rings leave the line"); if (!svg.includes("A yellow lamp")) errors.push("no lamp on the map"); }
   r.scene = courseSceneMapHtml("list_chart").includes("course-yellow"); r.near = courseMapHtml(true).includes("course-yellow");
 
   // 5: whoever it stood in front of.

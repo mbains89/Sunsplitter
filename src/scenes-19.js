@@ -23,21 +23,19 @@ act3_lethal_lena_clock: {
     // SUN-PROMISE-FORWARD-01 seam: the clock only ever follows a tested shared line pre-crisis.
     const seam = (state.promises.lena === "kept" || state.promises.lena === "broken")
       ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``;
-    let t = seam + `An alarm goes off in medbay. It's the one for patients, and there aren't any patients.
+    let t = seam + `An alarm goes off in medbay. It's the one for patients, and there aren't any patients. Lena has got hold of the edge of the bench. She looks round the room for whoever it is.
 
-Lena has got hold of the edge of the bench. She looks round the room for whoever it is, and she picks up the slate, so as to be ready.
+Lena: Who's hurt?
 
-"Who's hurt?" she says.
+There's only one trace up on the wall, and it has gone over the red line. She drew that line herself, ${leftBehind("jiro") ? "and she wouldn't say what it was for" : "on the day that Jiro did her sum for her"}.
 
-There's only one trace up on the wall. It has gone over the red line. She drew that line herself, ${leftBehind("jiro") ? "and she wouldn't say what it was for" : "on the day that Jiro did her sum for her"}. She looks at it for about as long as it takes to read a name.
-
-"Oh," says Lena. "It's me. Well, put me down."`;
+Lena: Oh. It's me. Well, put me down.`;
 
     // SUN-OPENING-01: the first order you gave her comes back on her own chart. Text only.
     if (state.flags.lena_authority === true) {
-      t += `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask. She doesn't look up to see whether you still mean it.`;
+      t += `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask.`;
     } else if (state.flags.lena_authority === false) {
-      t += `\n\nShe fills in the line. Then she turns the slate round, and holds out the stylus.\n\n"You wanted your name on anything big," she says. "If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign."`;
+      t += `\n\nLena: You wanted your name on anything big. If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign.`;
     }
 
     if (state.flags.lena_regen) {
@@ -45,13 +43,13 @@ There's only one trace up on the wall. It has gone over the red line. She drew t
     }
     // SUN-ROMANCE-ARC-01 (L-050): the private debt lands inside the hard decision. Text only.
     if (state.romance.lena) {
-      t += `\n\nShe says the next part quietly. "Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart," says Lena. "If you spend anything on me, spend it on the doctor. I don't want it as a present."`;
+      t += `\n\nLena: Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. If you spend anything on me, spend it on the doctor. I don't want it as a present.`;
     }
 
-    t += `\n\n${state.supplies >= 8 ? `There are enough sterile packs left to build a sealed trauma circuit, if you open nearly all of them, and it would keep her on her feet. It wouldn't mend her. Or you could run it off` : `A sealed trauma circuit would keep her on her feet. It wouldn't mend her. There aren't enough sterile packs left to build one, but you could run it off`} the bus that feeds the vault cradles, and then the number for the vault would go down by ten.
-
-If you don't do either, Lena can finish the watch. She won't be starting another one.`;
-    return t + livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
+    t += `\n\nLena: ${state.supplies >= 8 ? `Open nearly all of the sterile packs, and we can build a trauma circuit. It won't mend me. It'll hold me up. Or run it off the vault's cradles, and they lose ten.`
+      : `A trauma circuit won't mend me. It'll hold me up. There aren't enough sterile packs left to build one. Run it off the vault's cradles, and they lose ten.`}`;
+    t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
+    return `${t}\n\nLena: If it's neither, I can finish the watch. I won't be starting another one. What do I write?`;
   },
   get choices() {
     if (!isAlive("lena")) {

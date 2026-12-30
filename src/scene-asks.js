@@ -1,6 +1,6 @@
 // Sunsplitter — scene-asks.js
 // SUN-KEY-SCENES-01 (Manraj 2026-12-30): what you can ask before you answer, on the scenes that are told more than one way. It's the background
-// that a scene had to explain before. It decides nothing and costs nothing: who, what you say, what they say. Two at most, and only of
+// that a scene had to explain before. It decides nothing and costs nothing: who, what you say, what they say. Three at most, and only of
 // people who are in the room or on the line. An answer isn't something you need for the choice, and it's true in every telling.
 // A scene that's told one way has its `asks` beside its text. The drawing is src/conversation.js. STATE WRITES: none.
 const SCENE_ASKS = {
@@ -53,6 +53,32 @@ const SCENE_ASKS = {
   act2_tether_manifest: () => [
     { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
     { who: "tomas", say: "What was it like out there?", answer: "Tomas: Green, and very quiet. I talked to the beans. By the end I was letting them finish." }
+  ],
+  act3_reckoning_pattern: () => [
+    { who: "mira", say: "How can he still have air?", answer: "Mira: The blister scrubs its own. It was built for one person. Nobody thought that it would do nineteen days." },
+    { who: "lena", say: "Will he know who we are?", answer: "Lena: He'll know. He'll be rude about how long we took, if I'm lucky." }
+  ],
+  act3_reckoning_heading: () => [
+    { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
+    { who: "lena", say: "How long has he got?", answer: "Lena: Less than he'd tell you." }
+  ],
+  act3_reckoning_cut: () => [
+    { who: "jiro", say: "How did you stand it?", answer: "Jiro: I had an appointment every four hours. I was never late." },
+    { who: "jiro", say: "Are you hurt?", answer: "Jiro: My knees. There wasn't anywhere to walk to." }
+  ],
+  act3_reckoning_briefing: () => [
+    { who: "jiro", say: "What if we miss it?", answer: "Jiro: Then we go past, and I look for something else. I haven't seen anything else." },
+    { who: "lena", say: "Does it hurt?", answer: "Lena: On ladders. So I've gone off ladders." }
+  ],
+  act3_lethal_lena_clock: () => lenaSaysNo() ? [] : [
+    { who: "lena", say: "How long have you known?", answer: "Lena: Since the first night. I'd hoped to be wrong. I'm not, usually." },
+    { who: "lena", say: "Which would you pick?", answer: "Lena: I'm the patient. You don't ask the patient. She's biased." }
+  ],
+  act3_vault_face: () => [
+    { who: isAlive("sela") ? "sela" : "elias", say: "How long will it take?", answer: isAlive("sela") ? "Sela: More than three hundred years. I have not made plans for after." : "Elias: Longer than I've got. I'll leave the list somewhere tidy." }
+  ],
+  observation_nightshift: () => [
+    { who: "jiro", say: "Do you miss Earth?", answer: "Jiro: I miss knowing what day it was without having to work it out." }
   ],
   vess_signal: () => [
     { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Six years is a long time to keep up a trick." }

@@ -129,7 +129,7 @@ function livesClockLine() {
   if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
   return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
 
-"I haven't opened it," he says. "I'm asking."
+Elias: I haven't opened it. I'm asking.
 
 You have never heard him ask for anything.`;
 }

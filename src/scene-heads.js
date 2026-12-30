@@ -219,7 +219,7 @@ const SCENE_HEADS = {
 
   // The course map and its places
   course_men: "On watch | Two things in the log",
-  course_open: "The course map | Fuel for one short trip",
+  course_open: "The course map | Fuel for one trip. Where to?",
   stop_tender: "Off course | An empty fuel ship",
   tender_sign: "The fuel ship | It wants Rourke's signature",
   tender_done: "The fuel ship | It says goodbye",
@@ -279,7 +279,7 @@ const SCENE_HEADS = {
   eaten_row: "Growing bay | One green shoot",
 
   // Jiro, in the cut-off navigation dome
-  act3_reckoning_pattern: "Engineering | Jiro is alive",
+  act3_reckoning_pattern: "Engineering | Something is nudging the ship",
   act3_reckoning_heading: "Bridge | Do you burn the fuel to reach Jiro?",
   left_jiro: "Bridge | You're leaving Jiro behind",
   left_jiro_quiet: "Around the ship | Jiro's signals stop",
@@ -300,7 +300,7 @@ const SCENE_HEADS = {
   prom_line: "Medbay | One machine, two patients",
   prom_line_keep: "Medbay | You left the machine where it was",
   prom_line_break: "Medbay | You gave Lena the machine",
-  act3_lethal_lena_clock: "Medbay | Lena's time is running out",
+  act3_lethal_lena_clock: "Medbay | What do you spend to keep Lena going?",
   act3_lethal_lena_sterile: "Medbay | You used the clean packs on Lena",
   act3_lethal_lena_power: "Medbay | You gave Lena the vault's power",
   act3_lethal_lena_end: "Medbay | Lena's last shift",

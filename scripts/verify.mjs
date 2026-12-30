@@ -200,7 +200,6 @@ function mobileUsabilityContractChecks() {
     ["--touch: 48px", "48px phone touch contract"],
     ["min-width: var(--touch)", "two-dimensional compact-control touch target"],
     ["#crew-panel", "bounded crew panel"],
-    ["max-height: min(36dvh, 260px)", "crew-panel height boundary"],
     ["overflow-y: auto", "independent phone scrolling"],
     ["@media (max-width: 360px)", "compact phone footer"],
     ["@media (max-width: 480px) and (max-height: 700px)", "short-phone layout"],
@@ -210,27 +209,26 @@ function mobileUsabilityContractChecks() {
   for (const [rule, label] of requiredRules.slice(1)) {
     if (!cssSource.includes(rule)) errors.push(`0.34 mobile contract missing ${label}`);
   }
+  // SUN-CLEAN-LOOK-01: the crew board is everybody's face, in a grid, and css/crew-sheet.css draws it.
+  const crewSource = readFileSync(resolve(ROOT, "css/crew-sheet.css"), "utf8");
+  if (!crewSource.includes("max-height: min(72dvh, 560px)")) errors.push("0.34 mobile contract missing crew-panel height boundary");
   const controlBlock = selector => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return cssSource.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]*)\\}`, "m"))?.[1] || "";
   };
-  for (const selector of [".choice-btn", ".btn", ".crew-chip", "#meta button"]) {
+  for (const selector of [".choice-btn", ".btn", "#meta button"]) {
     if (!/min-height:\s*var\(--touch\)/.test(controlBlock(selector))) {
       errors.push(`0.34 ${selector} lost the 48px minimum touch height`);
     }
   }
-  for (const selector of [".crew-chip", "#meta button"]) {
+  for (const selector of ["#meta button"]) {
     if (!/min-width:\s*var\(--touch\)/.test(controlBlock(selector))) {
       errors.push(`0.34 ${selector} lost the 48px minimum touch width`);
     }
   }
-  const chipFlex = controlBlock(".crew-chip");
-  if (!/flex:\s*1 1 /.test(chipFlex) || !/text-align:\s*center/.test(chipFlex)) {
-    errors.push("crew name chips must flex-grow when few and flex-shrink when many");
-  }
-  const chipsRow = controlBlock("#crew-panel .crew-chips");
-  if (!/display:\s*flex/.test(chipsRow) || !/flex-wrap:\s*wrap/.test(chipsRow)) {
-    errors.push("crew name chips must wrap as a flex row on phone width");
+  const chip = crewSource.match(/\.face,\n\.crew-chip \{([^}]*)\}/)?.[1] || "", row = crewSource.match(/#crew-panel \.crew-chips \{([^}]*)\}/)?.[1] || "";
+  if (!/min-height:\s*var\(--touch\)/.test(chip) || !/text-align:\s*center/.test(chip) || !/display:\s*grid/.test(row) || !/repeat\(var\(--faces, 4\), minmax\(0, 1fr\)\)/.test(row)) {
+    errors.push("crew faces must keep the 48px touch height and share the row in equal columns");
   }
   const appBlock = cssSource.match(/#app\s*\{([\s\S]*?)\}/)?.[1] || "";
   if (!/height:\s*100%/.test(appBlock) || !/max-height:\s*100%/.test(appBlock) || /100dvh/.test(appBlock)) {
@@ -291,8 +289,8 @@ function accessibilitySourceChecks() {
   for (const [fragment, label] of requiredHtml) {
     if (!indexSource.includes(fragment)) errors.push(`0.34 accessibility contract missing ${label}`);
   }
-  if ((indexSource.match(/class="stat" role="group" aria-label=/g) || []).length !== 5) {
-    errors.push("0.34 ship-status values are not grouped with five full accessible labels");
+  if ((indexSource.match(/class="stat" role="group" aria-label=/g) || []).length !== 4) {
+    errors.push("0.34 ship-status values are not grouped with four full accessible labels");
   }
   for (const id of ["tone-heading", "title-heading", "ending-title", "what-remains-heading"]) {
     if (!new RegExp(`<h1[^>]+id=["']${id}["']`).test(indexSource)) {

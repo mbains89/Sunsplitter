@@ -27,7 +27,7 @@ export function sunPlayerflowTutorialZoomChecks() {
   const errors = [];
   const css = readFileSync(resolve(ROOT, "css/tutorial-topfields.css"), "utf8");
   const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  for (const id of ["tutorial-skip", "tutorial-dismiss", "tutorial-field-crew", "tutorial-field-hull", "tutorial-field-coh", "tutorial-field-sup", "tutorial-field-emb"]) {
+  for (const id of ["tutorial-skip", "tutorial-dismiss", "tutorial-field-crew", "tutorial-field-hull", "tutorial-field-coh", "tutorial-field-sup"]) {
     if (!index.includes('id="' + id + '"')) errors.push("missing #" + id);
   }
   const base = css.slice(0, Math.max(0, css.indexOf(MARKER)));

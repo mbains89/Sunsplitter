@@ -64,6 +64,8 @@
   border-radius: 14px;
   background: var(--bubble);
   color: var(--bright);
+  font-size: 1.0625rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 

@@ -152,7 +152,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 ### UI and save model
 
 - Mobile-first remains the primary composition through 0.35. PC at 0.36 is a second composition of the same build, not a port.
-- Art stays pinned while scene text scrolls below or beside it according to active composition.
+- The picture stays still. On a phone held upright the words stand on it (L-110); elsewhere the text scrolls beside or below it.
 - Choices remain stacked, legible, and touch/keyboard safe. There is no platform-specific story branch.
 - Primary interface is scene text, context, choices, and minimal utilities—not a conventional HUD, dashboard, notification layer, or quest surface.
 - Disabled choices disclose an honest reason. They do not disappear in ways that falsify cost or causality.
@@ -160,6 +160,13 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - A reader setting on the title and in the meta bar takes the tags off.
   - Disabled choices keep their honest reason, and a trust lock names a living, recovered person or no one.
   - Nothing is clamped or hidden after the fact (L-021).
+- **L-110 (2026-12-30), the turn (`src/turn.js`, `src/conversation.js`):** on a phone held upright a scene is read on its picture, a line or two to a tap, and its buttons come last. No word of a scene is left out.
+  - "Picture only" takes the words off the picture at any time. "Show all" and "Read back" have the whole text.
+  - Whoever speaks is named, with their face, wherever that's certain. A name that isn't certain isn't shown.
+  - `asks: () => [{ who, say, answer }]` holds up to two questions. They cost nothing, decide nothing, and wait behind one "Ask" button.
+  - The top bar shows crew, hull, cohesion and supplies. The embryos show on a choice that costs them, and in the Menu.
+  - One typeface, one gold button to a screen, and each reader setting in one place (Settings, from the title or the Menu).
+- **L-111 (2026-12-30), free time (`src/free-time.js`):** when nothing needs the Commander, everybody's face is on the screen, all the same size. A tap opens somebody's page, with what the two of you can do now. `HANGOUTS` holds what can be done at any time, and `ownReady` brings their own story there.
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
   - Resume, re-render and Continue show the scene whole. Choices appear after the last paragraph.
   - The plate may push in slowly inside its frame, only within the crop Muse has cleared, and never under reduced motion.

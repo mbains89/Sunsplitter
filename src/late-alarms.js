@@ -172,25 +172,23 @@ function lenaSaysNoText() {
 
 There's a red line across it. She drew it herself, and said that if she ever went over it she'd stop work. It has been rubbed out and drawn again, a bit higher up. It's been done three times.
 
-She sees you looking.
+Lena: It's my chart.
 
-"It's my chart," says Lena.
+She's over the first line, and the second. She went over the third at breakfast. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`} She knows that. She's the one who counted them.
 
-You ask her where she is today. She's over the first line, and the second. She went over the third at breakfast. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`} She knows that. She's the one who counted them.
+Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${f.lena_authority === true ? `
 
-"No," she says. "I've told people no all my life, and mostly I was right. I'm allowed to say it about me."${f.lena_authority === true ? `
+Lena: You gave me the last word on who gets treated. The first day. That's the word.` : f.lena_authority === false ? `
 
-"You gave me the last word on who gets treated," she says. "The first day. That's the word."` : f.lena_authority === false ? `
+Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.` : ``}${f.lena_regen ? `
 
-She holds out the slate and the stylus. "You wanted your name on every major intervention," she says. "This is me not having one. Sign for that."` : ``}${f.lena_regen ? `
+Lena: And I've had one dose already that somebody else could have had.` : ``}${state.romance.lena ? `
 
-"And I've had one dose already that somebody else could have had," says Lena.` : ``}${state.romance.lena ? `
+Lena: I'm saying it to the Commander. You, I'd rather not say it to.` : ``}
 
-She drops her voice. "I'm saying it to the Commander," she says. "You, I'd rather not say it to."` : ``}
+${some ? `The thumb goes away down the corridor, with a bandage on. Lena watches it go.` : `She finishes the bandage. She doesn't let go of your hand straightaway.`}${livesClockLine()}
 
-${some ? `The thumb goes away down the corridor, with a bandage on. Lena watches it go.` : `She finishes the bandage. She doesn't let go of your hand straightaway.`}
-
-"Who does that," she says, "if I'm lying in there with a tube in my arm? There's nobody else on this ship who can do a thumb."${livesClockLine()}`;
+Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 }
 
 // Whoever learns it. Sela has the steadiest hands aboard.
