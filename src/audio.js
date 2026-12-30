@@ -294,7 +294,7 @@ const SOUND_TOUCHES = [
   // the third tellings (src/tellings-*.js), and the corridor on a third run
   ["There are two knocks. You open the hatch", "door"],
   ["Something over the bench has started to ring", "monitor"],
-  ["and you can hear a brush", "brush"],
+  ["I said that I had a brush", "brush"],
   ["one button and then all of them", "spoons"],
   ["and they're shoving at each other", "pumps"],
   ["The other kettle boils, and there's nobody next to it", "kettles"],

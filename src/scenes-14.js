@@ -91,20 +91,16 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
       }
       t += `\n\nThe air that comes out is stale. Inside there's a man, and a great deal of paper: nineteen days of positions, one every four hours, worked out by hand, and nobody to report them to. Jiro hands out the logs first. Then he comes out himself.`;
       // SUN-SECOND-RUN-01: he comes back to the crew this run still has. Text only.
-      if (state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela")) {
-        t += `\n\nHe looks along the corridor at who has come to meet him, and then looks along it again. He gets as far as "Where is" and doesn't pick a name.`;
-      } else if (isAlive("sela")) {
-        t += `\n\nSela is at the front of the corridor. She holds up nineteen fingers, in two goes. He nods. It is the right number.`;
-      }
-      if (state.flags.burn_unverified) {
-        t += `\n\nOn the way in he asks for the burn log. He reads it once, top to bottom, at his own pace.\n\nJiro: Logged.`;
-      }
+      t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
+        state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nHe looks along the corridor at who has come to meet him, and then looks along it again. He gets as far as "Where is" and doesn't pick a name.`,
+        state.flags.burn_unverified && `\n\nOn the way in he asks for the burn log. He reads it once, top to bottom, at his own pace.\n\nJiro: Logged.`,
+        isAlive("sela") && `\n\nSela is at the front of the corridor. She holds up nineteen fingers, in two goes. He nods. It is the right number.`);
       if (isAlive("tomas") && state.recovered.tomas && !state.flags.tomas_scapegoated) {
-        t += `\n\nTomas has come down for it. The two of them look at each other.\n\nTomas: Rourke.\n\nHe doesn't say anything else, and he walks away before anybody can.`;
+        t += `\n\nTomas has come down for it. The two of them look at each other. "Rourke," says Tomas. He doesn't say anything else, and he walks away before anybody can.`;
       } else if (isAlive("tomas") && state.recovered.tomas && state.flags.tomas_scapegoated) {
         t += `\n\nTomas doesn't come down for it. Everybody notices, and nobody says so.`;
       }
-      t += `\n\nJiro stands up as straight as nineteen days will let him, with the logs against his chest.\n\nJiro: I know exactly where we are. You won't like how far it is. Who do I tell?`;
+      t += `\n\nJiro: I know exactly where we are. You won't like how far it is. Who do I tell?`;
       return t;
     },
     // SUN-FIRST-WORDS-01: Tomas can be followed only when he was there to walk away.

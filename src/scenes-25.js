@@ -97,10 +97,13 @@ function supperText(w) {
   // SUN-ELIAS-FILE-01, SUN-OWN-STORY-01: how one of them is now, somebody who hasn't just spoken if there is one. Then nobody brings up anything else.
   const mine = CREW_ORDER.filter(who => who !== "mira" && ownNow(who)), one = mine.find(who => ![saying("future"), saying("living")].includes(who)) || mine[0];
   const own = fileFactionLine() + (one ? `${ownNow(one)}\n\n` : "");
-  t += supperTrim(own + livesCupLine() + w.asides(near), !own); // SUN-EMPTY-PLACE-01
-  const standing = factionStanding();
-  if (standing) t += `${standing}\n\n`;
-  if (isAlive("mira") && (ownNow("mira") || !near)) t += `${ownNow("mira") || w.mira}\n\n`;
+  // SUN-FEWER-TAPS-01: one of these, and not all of them: how they are now, what somebody brings up, or how they are with you.
+  // An empty ship's trust and somebody left behind go first; after them whatever an order of yours did; and small talk goes last.
+  const standing = factionStanding(), asides = livesCupLine() + w.asides(near), heavy = new RegExp(`(^|\n)${SUPPER_MARK}[A-H]`).test(asides); // SUN-EMPTY-PLACE-01
+  if (own) t += own;
+  else if (standing && (state.cohesion <= 0 || leftStandingLine() || !heavy)) t += `${standing}\n\n`;
+  else t += supperTrim(asides);
+  if (isAlive("mira") && ownNow("mira") && !own) t += `${ownNow("mira")}\n\n`;
   return t + (isAlive("mira") ? `Mira: ${near ? w.asks.near : w.asks.mira}` : isAlive("vess") ? `Vess: ${w.asks.vess}` : w.asks.nobody);
 }
 const supperLovers = () => ["mira", "lena"].some(who => state.romance[who] && isAlive(who)) || !!state.romance.amara_tomas && isAlive("amara") && isAlive("tomas");
@@ -158,12 +161,11 @@ const SUPPER_FIRST = () => ({
     if (hasMark("sela", "spoken") && isAlive("sela")) t += supperAside(11, `Sela has painted a yellow circle on both of the kettles.`);
     return t;
   },
-  mira: `Mira takes hers to the door, and stands there with it. She won't sit with either.`,
   asks: {
-    mira: `Commander, if you have to choose again, who's first? The people in this room, or the vault?`,
-    near: `We all get on, Commander, and we still don't agree. If you have to choose, who's first: us, or the vault?`,
-    vess: `Question for the log, Commander. If you have to choose again, who's first: us, or the vault?`,
-    nobody: `They've stopped talking. If you have to choose again, who's first: the people in this room, or the vault?`
+    mira: `If you have to choose again, who's first: the people in this room, or the vault?`,
+    near: `If you have to choose, Commander, who's first: us, or the vault?`,
+    vess: `Question for the log, Commander. Who's first: us, or the vault?`,
+    nobody: `They've stopped talking. Who's first: the people in this room, or the vault?`
   }
 });
 

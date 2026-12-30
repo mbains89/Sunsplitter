@@ -30,10 +30,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`));
 
+let full = 0;
 const NUMBER = { offshift_open: /\b44\b/, faction_split: /\b16\b/, final_choice: /\b5\b/ };
 for (const { id, dead, flags, line, text } of out.rows) {
   const at = `${id} ${JSON.stringify(flags)} without ${dead.join(", ") || "nobody"}`, parts = text.split("\n\n");
   assert.match(line, NUMBER[id], at);
+  if (id === "faction_split" && !parts.includes(line)) { full++; continue; } // SUN-FEWER-TAPS-01: a supper that has enough on it leaves the number out
   assert.equal(parts.filter(p => p === line).length, 1, `${at}: once`);
   assert.equal(parts.indexOf(line), parts.length - 2, `${at}: in front of the question`);
   if (dead.includes("jiro")) assert.doesNotMatch(line, /Jiro takes/, at);

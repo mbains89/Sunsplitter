@@ -254,7 +254,8 @@ const DAYS_LEFT = {
 // In front of the last paragraph, which is the one that asks for an answer.
 function daysLeftText(id, text) {
   const line = supperBriefed() && eventOrderDrawn("act1") && state.crisisPath != null ? daysLeftMoved(id, DAYS_LEFT[id]()) : "", at = text.lastIndexOf("\n\n");
-  return line && at > 0 ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
+  return line && at > 0 && (id !== "faction_split" || screenHasRoom(text)) ? // SUN-FEWER-TAPS-01: the supper has enough on it
+    `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
 }
 for (const id of Object.keys(DAYS_LEFT)) {
   const scene = scenes[id], told = Object.getOwnPropertyDescriptor(scene, "text");
