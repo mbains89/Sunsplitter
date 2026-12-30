@@ -116,42 +116,26 @@ registerScenes({
       if (isAlive("jiro")) trapped.push("Jiro Okada");
       if (isAlive("sela")) trapped.push("Sela");
       const countWord = ["No", "One", "Two", "Three"][trapped.length];
-      let t = `It isn't a loud alarm. Everybody's on their feet before you've heard it properly.\n\nLife support has gone on the lower habitation ring, and the CO₂ is climbing.${{
+      const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
+      let t = `It isn't a loud alarm. Life support has gone on the lower habitation ring, and the CO₂ is climbing. ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${inWords(trapped)}.${ringBothInside() ? ` Amara was on shift. Sela had only taken her a cup of tea.` : ``}`;
+      const why = `${{
         loop: ` The loop that got the coolant is holding. Nothing else down there is.`,
         medical: ` The secondary loop went first. The coolant that it needed is in Lena's sterile field.`,
         split: ` The secondary loop went first. It was running on half a tank.`
-      }[state.flags.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped.join("")}.${ringBothInside() ? ` Amara was on shift. Sela had only taken her a cup of tea.` : ``}\n\n${isAlive("mira") ? "Mira has got to the panel first." : ""}`;
-
-      if (isAlive("mira") && state.flags.priority === "repairs") {
-        t += `\n\n"We did those seals early," she says, "and that gives us a few minutes. I can try to cut them out. It isn't as likely to run as it would have been."`;
-      } else if (isAlive("mira")) {
-        t += `\n\n"I can vent the section, and nobody out here gets hurt," she says. "Or I can try to cut them out. A cut can run. If it runs, it comes through here, and we lose more than ${countWord.toLowerCase()}."`;
-      }
-
-      if (state.flags.priority === "ration") {
-        t += `\n\nThey've been on short rations for two days, in there as well. They haven't got as much to last on.`;
-      }
-
-      if (isAlive("elias")) t += state.flags.elias_power === "high"
-        ? `\n\n"Vent it," says Elias. He has moved everybody back from the door already. "It takes me nine seconds."\n\n`
-        : state.flags.elias_power === "limited"
-          ? `\n\n"Vent it," says Elias. He's standing well away from the panel. "I'm waiting on your order."\n\n`
-          : `\n\n"Vent it," says Elias. "Quickly."\n\n`;
-      if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
-        ? `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena. "Do you need it in writing?"\n\n`
-        : `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena.${isAlive("elias") ? ` "Say it again, Elias. Look at me this time."` : ``}\n\n`;
+      }[f.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)}${f.priority === "ration" ? ` They've been on short rations for two days, in there as well. They haven't got as much to last on.` : ``}`.trim();
+      if (why) t += `\n\n${why}`;
+      if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. It isn't as likely to run as it would have been.`
+        : `\n\nMira: I can vent the section, and nobody out here gets hurt. Or I can try to cut them out. A cut can run. If it runs, it comes through here, and we lose more than ${countWord.toLowerCase()}.`;
+      if (elias) t += f.elias_power === "high" ? `\n\nElias: Vent it. It takes me nine seconds.`
+        : f.elias_power === "limited" ? `\n\nElias: Vent it. I'm waiting on your order.` : `\n\nElias: Vent it. Quickly.`;
+      if (isAlive("lena") && isAlive("sela")) t += `\n\nSomebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\nLena: That'll be Sela. ${f.lena_authority === false ? `Do you need it in writing?` : elias ? `Say it again, Elias. Look at me this time.` : ``}`.trimEnd();
       // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.
-      if (isAlive("amara") && state.promises.amara === "made") {
-        t += `Amara, on the intercom: "You gave me your word about this, love. I'm still breathing. I only mention it."\n\n`;
-      }
-      if (isAlive("sela") && state.promises.sela === "made") {
-        t += `Sela, on the intercom: "Commander. I can hear that you are all afraid out there. You promised me something about that."\n\n`;
-      }
-      if (isAlive("tomas")) t += `Tomas looks at you, and at nobody else.\n\n`;
-      t += `You've got less than four minutes.`;
-      return t;
+      if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
+      if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that I would not be what it costs.`;
+      if (isAlive("tomas")) t += `\n\nTomas looks at you, and at nobody else.`;
+      return `${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`;
     },
     get choices() { return [
       { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },

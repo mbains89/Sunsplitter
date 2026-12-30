@@ -55,7 +55,7 @@ function headlessChecks(errors, summary) {
     o.counts = [got.length, past.length, runBacklog.entries.length];
     o.replies = past.filter(e => e.r).length;
     o.bad = past.map((e, i) => {
-      const want = [...(e.r || []).map(escapeHtml), ...e.t.split(/\\n\\n+/).filter(p => p.trim()).map(escapeHtml), escapeHtml(e.c || "")].map(p => p.replace(/\\n/g, "<br>"));
+      const want = [...(e.r || []).flatMap(line => line.split(/\\n\\n+/)).map(escapeHtml), ...e.t.split(/\\n\\n+/).filter(p => p.trim()).map(escapeHtml), escapeHtml(e.c || "")].map(p => p.replace(/\\n/g, "<br>"));
       let at = 0;
       return want.every(p => { const hit = got[i].indexOf(p, at); if (hit < 0) return false; at = hit + p.length; return true; }) ? null : e.s;
     }).filter(Boolean);
@@ -75,8 +75,8 @@ function headlessChecks(errors, summary) {
   })()`));
   const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   if (r.closedOpen !== false || !r.menuFirst || r.opened !== true) errors.push("A: the Backlog must open only from the open Menu, which always opens on its own view");
-  if (!eq(r.empty, [0, "Nothing to read back yet. Screens join the backlog once you give an order.", true])) errors.push(`A: an unplayed run's Backlog reads ${JSON.stringify(r.empty)}`);
-  if (!eq(r.view, [true, false, true, "Backlog", "backlog-back"])) errors.push(`A: the open Backlog is ${JSON.stringify(r.view)}`);
+  if (!eq(r.empty, [0, "Nothing to read back yet. What you've read is kept here once you give an order.", true])) errors.push(`A: an unplayed run's Backlog reads ${JSON.stringify(r.empty)}`);
+  if (!eq(r.view, [true, false, true, "Read back", "backlog-back"])) errors.push(`A: the open Backlog is ${JSON.stringify(r.view)}`);
   if (r.note) errors.push(`A: a whole backlog shows the note "${r.note}"`);
   if (r.counts[0] !== r.counts[1] || r.counts[2] < 25 || r.currentShown) errors.push(`A: the list must hold every screen left and not the current one (${r.counts.join("/")})`);
   if (!r.replies) errors.push("A: the played run kept no reply, so replies were not checked");
@@ -148,7 +148,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       }
       if (strays.size) errors.push(`B ${name}: Tab left the Backlog's controls for ${[...strays].join(", ")}`);
       await press("#backlog-back");
-      for (let i = 0; i < 3; i++) await press("#menu-text-size");
+      for (let i = 0; i < 3; i++) await page.evaluate(() => cycleTextSize());
       await press("#menu-backlog-open");
       const large = await page.evaluate(LAYOUT);
       if (Math.abs(large.size - at.size * 1.5) > 0.1 || large.overflow) errors.push(`B ${name}: Size: largest did not reach the Backlog cleanly (${at.size} -> ${large.size})`);

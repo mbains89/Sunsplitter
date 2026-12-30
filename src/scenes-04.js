@@ -10,17 +10,15 @@ function signalSpoonsText() {
   if (state.past_known_by && state.past_known_by.elias) return `The signal is still repeating when you get back to the galley. The spoons are where they were, and so's yours.`;
   let t = `The speaker in the galley has been picking it up since breakfast. It's a voice, worn nearly through. It says a few letters, and then a position, and then it starts again.
 
-"It isn't the vault," says Mira. "I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Going to look"} costs fuel, and days. Don't ask me what it costs to leave it alone. I haven't got a figure, and I've been trying since four this morning."
+Mira: It isn't the vault. I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Going to look"} costs fuel, and days.
 
 Somebody has drawn a line down the middle of the table with a wet finger. People are putting their spoons down on one side or the other.`;
-  t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} on the side by the door. ${go[0] === "amara" ? `"If it was us out there, love, I'd want somebody to come," says Amara.` : `"It is asking," says Sela. "I do not know what else it could be doing."`}`
+  t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} by the door, to go.\n\n${go[0] === "amara" ? `Amara: If it was us out there, love, I'd want somebody to come.` : `Sela: It is asking. I do not know what else it could be doing.`}`
     : `\n\nThere's nothing on the side by the door. You know whose would have been there.`;
-  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} on the side by the kettle. ${stay[0] === "elias" ? `"It gives a position, and nobody can make out the name," says Elias. "That's how I'd set a trap."${isAlive("amara") ? ` "You'd set one for your own granny," says Amara, from the other side of the room.` : ``}` : `"I've got enough people to keep alive," says Lena.`}`;
+  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} by the kettle, to stay.\n\n${stay[0] === "elias" ? `Elias: It gives a position, and nobody can make out the name. That's how I'd set a trap.${isAlive("amara") ? `\n\nAmara: You'd set one for your own granny.` : ``}` : `Lena: I've got enough people to keep alive.`}`;
   return `${t}
 
-Mira's is still in her cup. "I'm the one who has to fly it," she says.
-
-There's one more on the table, and it's yours.`;
+Mira: Mine's still in my cup. I'm the one who has to fly it. Where are you putting yours?`;
 }
 function signalSpoonsChoices(heardElias) {
   const amara = isAlive("amara");
@@ -94,25 +92,23 @@ She comes with her head back against the stars and her mouth open, looking furio
       if (before()) return before().leak.text(); // SUN-COMMANDER-PAST-01: src/scenes-111.js to 114
       const told = toldOtherwise("past_leak"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
-      return `Elias is waiting when you leave the blister.
-
-${{
+      return `Elias is waiting when you leave the blister. ${{
       together: `He has waited until the corridor is empty, which takes longer now that people sit together.`,
       watch: `He gave you a list when you asked him for one. It turns out that there was a page he didn't mention.`
     }[state.flags.leadership] || `He doesn't raise his voice. When he's angry it gets shorter.`}
 
-"I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records. I've kept them quiet. A ship with no commander is worse than a ship with you.${{
-      vent: ` And when the lower ring had to be vented, you gave the order yourself. You didn't look round for help.`,
-      cut: ` I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
-      self: ` Then you went in after them yourself. I helped you force the access. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
-    }[state.flags.crisis] || ``}"
+Elias: I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records.${{
+      vent: `\n\nElias: When the lower ring had to be vented, you gave the order yourself. You didn't look round for help. So I've kept them quiet.`,
+      cut: `\n\nElias: I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
+      self: `\n\nElias: You went into the lower ring yourself. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
+    }[state.flags.crisis] || ``}
 
-He lets that sit.
+Elias: ${{
+      high: `You gave me this ship's security. You should know what I hold.`,
+      limited: `You kept security in your own hands. You never had this part.`
+    }[state.flags.elias_power] || `I'm not asking for a confession. I'm telling you.`} A ship with no commander is worse than a ship with you.
 
-"${{
-      high: `I'm not asking for a confession. You gave me this ship's security. You should know what I hold.`,
-      limited: `I'm not asking for a confession. You kept security in your own hands. You never had this part.`
-    }[state.flags.elias_power] || `I'm not asking for a confession. I'm telling you.`} If this crew comes apart, I'll use them."`;
+Elias: If this crew comes apart, I'll use them. Is there anything you want on the record?`;
     },
     get choices() { return before() ? before().leak.choices.map(c => ({ ...c, next: "transmission" })) : [
       { text: "Admit it. It's true.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you've finished, he nods once. "It's yours now," he says. "I've been carrying it about. I didn't like it." He doesn't offer you the records, and he does hold the hatch.` }] },

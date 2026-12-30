@@ -976,7 +976,8 @@ function getSaveMeta(slot) {
       savedAt: data.savedAt || 0,
       survivors: data.survivors,
       deadCount: Array.isArray(data.dead) ? data.dead.length : 0,
-      livingCrew: visibleLivingCrewCountFrom(data.dead, data.recovered)
+      livingCrew: visibleLivingCrewCountFrom(data.dead, data.recovered),
+      aboard: visibleLivingCrewFrom(Array.isArray(data.dead) ? data.dead : [], data.recovered || {})
     };
   } catch (e) {
     return null;
@@ -1733,7 +1734,9 @@ function syncSavingOffTitle() {
   if (chip) {
     chip.textContent = SAVING_OFF_NOTICE;
     chip.classList.remove("hidden");
+    chip.classList.add("saving-off");
   }
+  paintTitleRun(null);
   // The chip carries the line on the title, so the status lines below do not repeat it, and a save
   // failure posted before saving was known to be off gives way to it.
   for (const id of ["title-save-status", "saved-runs-status"]) {
@@ -1800,6 +1803,40 @@ function saveRunStanding(meta) {
   return (meta.livingCrew != null ? meta.livingCrew + " alive · " : "") + lost;
 }
 
+// SUN-CLEAN-LOOK-01: a saved run as its card shows it: where it stands, who's aboard, and the face of somebody who is.
+function runWhere(meta) {
+  if (!meta || meta.finished) return meta ? "This run is finished" : "";
+  const head = sceneHead(meta.scene);
+  return head ? head.title : "";
+}
+function runAboard(meta) {
+  if (!meta || meta.livingCrew == null) return "";
+  return `${meta.livingCrew} aboard, ${meta.deadCount ? meta.deadCount + " lost" : "nobody lost"}`;
+}
+// Whoever the scene is about, if its heading names somebody aboard; else the first who is.
+function runFace(meta) {
+  if (!meta || !meta.aboard || !meta.aboard.length) return "";
+  const where = runWhere(meta);
+  return meta.aboard.find(key => where.includes(crewFirstName(key))) || meta.aboard[(meta.slot - 1) % meta.aboard.length];
+}
+// The dot, the slot's name and its line stay for a screen reader (aria-labelledby); the card is what is seen.
+const RUN_RING = `<svg class="run-ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.9C6.8 2.7 2.9 6.9 3 12.2c.1 5.3 4.3 8.9 9.3 8.8 5.2-.1 8.8-4.1 8.7-9.2C20.9 6.9 17.3 3.3 11.5 3.3"/></svg>`;
+function paintRunCard(prefix, row) {
+  const label = document.getElementById(`${prefix}-row-${row.slot}`);
+  if (!label || typeof label.querySelector !== "function") return;
+  const old = label.querySelectorAll(".run-face, .run-card");
+  old.forEach(el => el.remove());
+  const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
+  words.classList.toggle("sr-only", !!meta);
+  if (!meta) return;
+  const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
+  words.insertAdjacentHTML("beforebegin", (face ? `<img class="run-face" src="images/face/${face}.jpg" alt="">` : "") +
+    `<span class="run-card saved-runs-row-text" aria-hidden="true">${row.current ? `<span class="run-here">${RUN_RING}You're here</span>` : ""}` +
+    `<span class="saved-runs-row-name">${escapeHtml(runWhere(meta) || row.name)}</span>` +
+    `<span class="saved-runs-row-detail">${escapeHtml(runAboard(meta))}</span>` +
+    `<span class="saved-runs-row-detail">${escapeHtml([meta.callsign, when].filter(Boolean).join(", "))}</span></span>`);
+}
+
 // One slot's row, computed from that slot alone. kind: filled, finished, empty or unreadable.
 // current: this is the slot Continue resumes (passed in, so every row compares against one answer).
 function savedRunRow(slot, currentSlot) {
@@ -1819,7 +1856,8 @@ function savedRunRow(slot, currentSlot) {
     kind: readable ? (meta && meta.finished ? "finished" : "filled") : (unreadable ? "unreadable" : "empty"),
     current: readable && slot === currentSlot,
     name: "",
-    detail: ""
+    detail: "",
+    meta
   };
   if (readable) {
     const when = formatSaveWhen(meta && meta.savedAt);
@@ -1898,6 +1936,7 @@ function renderSavedRuns(selectSlot) {
     }
     const label = document.getElementById("saved-runs-row-" + row.slot);
     if (label && typeof label.setAttribute === "function") label.setAttribute("data-kind", row.kind);
+    paintRunCard("saved-runs", row);
   }
   const chosen = rows[selected - 1];
   // SUN-DELETE-SLOT-01: the delete confirm stays only on the row it names, in an open dialog, and only
@@ -2102,6 +2141,16 @@ function refreshTitleResumeUI() {
   paintTitleSaveState();
 }
 
+// The title's one line about the run that Continue goes on with. Without one, the prologue stands there.
+function paintTitleRun(meta) {
+  const line = document.getElementById("title-run"), title = document.getElementById("title-screen");
+  if (!line || !title) return;
+  const where = runWhere(meta);
+  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : (where ? where.replace(/[.]?$/, /[?!]$/.test(where) ? " " : ". ") : "") + runAboard(meta) + ".";
+  line.classList.toggle("hidden", !meta);
+  title.classList.toggle("has-run", !!meta);
+}
+
 // SUN-SECOND-TAB-GUARD-01: the repaint alone, so that another tab's save repaints the title without closing them.
 function paintTitleSaveState() {
   const resumeBtn = document.getElementById("btn-resume");
@@ -2148,6 +2197,7 @@ function paintTitleSaveState() {
       resumeMeta.textContent = "";
     }
   }
+  paintTitleRun(has ? getSaveMeta(resumeSlot) : null);
   const used = readable.length + unreadable.length;
   if (beginBtn) {
     // "New run" when any slot holds a run Continue could load; unreadable bytes alone keep "Begin"
@@ -2168,6 +2218,7 @@ function paintTitleSaveState() {
   }
   const saveChip = document.getElementById("title-save-chip");
   if (saveChip) {
+    saveChip.classList.remove("saving-off");
     if (used) {
       saveChip.textContent = `Saved on this device · ${used} of ${SAVE_SLOT_COUNT} slots used`;
       saveChip.classList.remove("hidden");

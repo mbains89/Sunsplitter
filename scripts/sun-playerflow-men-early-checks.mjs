@@ -60,7 +60,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // Whole runs.
   [hisStories, herStories, bandStories, blueShut, ownStories] = real; persistSave = () => true; r.runs = [];
-  const MEN = ["history_elias", "bond_elias", "bond_elias_mending", "coat_measure", "coat_done", "tap", "tap_flood", "tap_part", "rob", "rob_night", "rob_back", "lander", "lander_crowd", "lander_down", "pot", "pot_up", "jiro_gap", "star", "bond_jiro", "bond_jiro_distance", "bond_tomas", "quiet_tomas", "sofa", "sofa_new", "sofa_out"];
+  const MEN = ["history_elias", "bond_elias", "bond_elias_mending", "coat_measure", "coat_done", "tap", "tap_flood", "tap_part", "rob", "rob_night", "rob_back", "lander", "lander_crowd", "lander_down", "pot", "pot_up", "jiro_gap", "star", "bond_jiro", "bond_jiro_distance", "bond_tomas", "quiet_tomas", "sofa", "sofa_new", "sofa_out",
+    "locked_in", "off_duty", "confession", "penance", "two_for_it", "full_house", "rounded", "rounded_after", ...Object.keys(HANGOUTS).filter(id => ["elias", "tomas", "jiro"].includes([].concat(HANGOUTS[id].who)[0]))]; // their own stories (L-107), and what you can do with them in free time
   for (let run = 0; run < 24; run++) { Math.random = seededRandom(900 + run * 71); beginFreshCampaign({}); const seq = [];
     for (let i = 0; i < 500 && state.scene !== "ending_check" && !state.flags.list_chart; i++) { seq.push(state.scene); let open = value(scenes[state.scene].choices).filter(choiceIsOpen); if (!open.length) break;
       const stay = open.filter(c => c.text !== SPINE_LEAVE && !/^(left_|act2_leave)/.test(c.next || "")); if (stay.length) open = stay; makeChoice(open[Math.floor(Math.random() * open.length)]); }

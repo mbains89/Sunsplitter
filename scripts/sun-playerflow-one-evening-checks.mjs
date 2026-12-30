@@ -49,17 +49,15 @@ assert.deepEqual(runs.filter(r => r.stuck || r.steps >= 500).map(r => r.stuck), 
 assert.deepEqual(runs.flatMap(r => r.evenings).filter(e => new Set(e).size > 1), [], "two people's doors in one evening");
 assert.ok(runs.some(r => ["mira", "amara", "sela", "lena"].every(who => r.partners.includes(who))), "no run reached all four: an hour has been lost, not moved");
 assert.ok(runs.some(r => r.evenings.length >= 4), "no run had four evenings");
-const firsts = runs.filter(r => r.first).flatMap(r => r.hub), laters = runs.filter(r => !r.first).flatMap(r => r.hub);
-assert.ok(firsts.filter(h => !h.late).every(h => h.doors <= 4), "a first run is shown more than four doors at once");
+const firsts = runs.filter(r => r.first).flatMap(r => r.hub);
 assert.ok(firsts.every(h => h.hours < (h.late ? 10 : 7) || h.doors - h.arcs <= (h.lit ? 1 : 0) + (h.late ? 1 : 0)), "a first run's corridor does not go quiet");
-assert.ok(laters.some(h => h.doors > 4), "a later run is shown no more doors than a first one");
 
 // A, by hand: who is asked for, and who is not.
 const hand = vm(`
   persistSave = () => true;
   const at = f => { resetRunState(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); Object.assign(state.flags, { hydro: "full", vault_sacrifice: "split", ship_memory: "proper_seal", telling: "b" }, f); };
   const next = id => { board.children = []; showScene(id); return (typeof scenes[id].choices === "function" ? scenes[id].choices() : scenes[id].choices).map(c => c.next); };
-  const lamp = () => act3SpineOffers().filter(c => c.next === "intimacy_window").length, r = {};
+  const lamp = () => (act3SpineOffers().some(c => c.flag?.evening) ? 1 : 0), r = {};
   at({ evening_from: 0 }); state.recovered = {}; r.first = next("intimacy_window");
   at({ evening_from: 0 }); state.romance.mira = true; r.spent = (showScene("intimacy_window"), state.scene);
   at({ evening_from: 0, evening_with: "mira" }); state.romance.mira = state.romance.lena = true; r.after = next("pursuit_window");

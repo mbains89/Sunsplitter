@@ -65,7 +65,7 @@ function sourceErrors() {
   if (!livingCastSource.includes('requireLivingCast("warmth_meal", ["tomas"], "act3_spine_next")')) {
     errors.push("warmth_meal Tomas living-cast drifted");
   }
-  if (!engineSource.includes('setManagedImageSource(img, "images/onboarding_background.jpg")')) {
+  if (!engineSource.includes('setManagedImageSource(img, currentEndingArt || "images/onboarding_background.jpg")')) {
     errors.push("intro cinematic bookend plate drifted");
   }
   if (!engineSource.includes('"Landfall": () => ["images/ending_landfall_ice.jpg"')) {

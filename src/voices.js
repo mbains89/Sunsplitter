@@ -32,14 +32,11 @@ function readVoices() {
 
 function syncVoicesControls() {
   const voices = readVoices();
-  const btn = document.getElementById("btn-voices");
-  if (btn) btn.textContent = `Voices: ${voices}`;
+  paintSetting("btn-voices", `Voices: ${voices}`);
   const chip = document.getElementById("voices-chip");
   if (chip) chip.textContent = VOICES_CHIPS[voices];
-  for (const id of ["voices-setting", "menu-voices-setting"]) {
-    const row = document.getElementById(id);
-    if (row) row.classList.toggle("hidden", !VOICE_LINES.length);
-  }
+  const row = document.getElementById("voices-setting");
+  if (row) row.classList.toggle("hidden", !VOICE_LINES.length);
 }
 
 function toggleVoices() {

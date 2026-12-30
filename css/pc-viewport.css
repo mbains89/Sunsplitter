@@ -59,21 +59,17 @@ body,
     max-height: min(36dvh, 240px);
   }
 
-  #title-screen,
-  #ending-screen,
-  #tone-screen {
+  #ending-screen {
     min-height: 0;
     justify-content: flex-start;
     overflow-y: auto;
   }
 
-  #title-screen .title-actions,
-  #ending-screen #btn-what-remains,
-  .content-notice-actions {
+  #ending-screen #btn-what-remains {
     position: sticky;
     bottom: 0;
     z-index: 2;
-    background: rgba(8, 9, 11, 0.96);
+    background: rgba(12, 15, 19, 0.96);
   }
 }
 
@@ -126,6 +122,9 @@ body,
    After the short-desktop block above, so a short window 1024px or wider takes this layout too.
    Portrait, tablets and desktops 501px or taller never match. */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  /* Two lines more of the scene itself. */
+  .scene-title { display: none; }
+
   /* Muse crop check (#533): the plate now sits at the left edge, where some Android landscape
      phones report a side cutout inset (8-18px of the plate fell under it in emulation). Pad the
      sides by the safe area so no part of the plate hides under a cutout; zero wherever insets
@@ -188,13 +187,6 @@ body,
   }
 }
 
-.cinematic-actions {
-  position: sticky;
-  bottom: 0;
-  z-index: 3;
-  background: rgba(8, 9, 11, 0.88);
-}
-
 /* SUN-036-TUTORIAL-PHONE-STICKY-01 — sticky only at phone-or-wider so phone base rules control. */
 @media (min-width: 600px) {
   .tutorial-actions {
@@ -232,13 +224,6 @@ body,
     color: HighlightText;
   }
 
-  #cinematic-pause[aria-pressed="true"] {
-    border: 3px solid Highlight;
-    outline: 2px solid Highlight;
-    text-decoration: underline;
-    color: HighlightText;
-  }
-
   .choice-btn:disabled,
   .choice-btn.disabled {
     color: GrayText;
@@ -246,11 +231,9 @@ body,
   }
 
   /* SUN-PRICE-TAGS-01: the costs toggle and the one-shot status pulse survive forced colours. */
-  #btn-show-costs[aria-pressed="true"],
   #btn-show-costs-meta[aria-pressed="true"],
-  #btn-cover-nudity[aria-pressed="true"],
   #meta-cover-nudity[aria-pressed="true"],
-  #menu-show-costs[aria-pressed="true"] {
+  .set-row[aria-pressed="true"] {
     border: 3px solid Highlight;
     text-decoration: underline;
   }

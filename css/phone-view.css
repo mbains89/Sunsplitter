@@ -2,53 +2,15 @@
    css/reader-settings.css, which stays last. src/phone-view.js does the moving parts. */
 
 /* ---- Title ---- */
-/* Continue is the one filled button. The rule in css/style.css looked for New run right after the
-   save line, and the save chip now stands between them, so both were filled. */
-.title-actions #btn-resume:not(.hidden) ~ #btn-begin {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-#title-settings {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 14px 12px 4px;
-  border: 1px solid var(--border);
-  background: rgba(8, 9, 11, 0.72);
-}
-
-/* Each line of explanation sits against the button it explains, with the space after the button. */
-#title-settings > div {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-#title-settings p {
-  flex: none;
-  margin: 0 0 4px;
-  font: 400 13px/1.4 var(--font-ui);
-  color: #d8e4f0;
-  text-align: center;
-}
-
-#title-settings .btn {
-  flex: none;
-  margin-bottom: 16px;
-}
-
-#btn-title-settings[aria-expanded="true"] {
-  border-color: var(--text);
-}
-
 #title-screen #commander-create select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 16px; /* SUN-IPHONE-READY-01: Safari zooms the page into any field under 16px, and stays zoomed */
   min-height: var(--touch);
   padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 1px;
+  border-radius: 8px;
   background-color: var(--panel-2);
   color: var(--text);
   /* SUN-IPHONE-POLISH-02: the engine's own box can stay white under the pale text, so the arrow is drawn here. */
@@ -62,72 +24,8 @@
   background-size: 6px 6px;
 }
 
-#title-screen #commander-create [role="group"] .btn {
-  padding-inline: 10px;
-  letter-spacing: 0.06em;
-}
-
-@media (max-width: 799px) {
-  /* While the Commander is being made, only that is on the title. */
-  #title-screen:has(#commander-create.visible) :is(.prologue, .title-contract, .ship-remembers, .game-subtitle,
-    #btn-resume, #resume-meta, #title-save-chip, #title-save-note, #btn-memory-board, #btn-saved-runs,
-    #btn-title-settings, #title-settings, #title-save-status, [aria-label="Problem report"]) {
-    display: none !important;
-  }
-
-  #title-screen #commander-create {
-    margin-top: 0;
-  }
-
-  /* The four seals in two columns of finger-sized rows. */
-  #title-screen #commander-create #commander-seal-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
-  }
-
-  #title-screen #commander-create #commander-seal-group legend {
-    grid-column: 1 / -1;
-  }
-
-  #title-screen #commander-create #commander-seal-group label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin: 0;
-    padding: 0;
-  }
-
-  #commander-seal-group input {
-    width: 20px;
-    height: 20px;
-    flex: none;
-    accent-color: var(--accent);
-  }
-}
-
-/* ---- Intro and ending slides: the filled button is the one that goes on, not the one that skips. ---- */
-@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
-  .cinematic-actions #cinematic-next {
-    background: var(--accent-dim);
-    border-color: var(--accent-dim);
-    color: #fff;
-    order: 4;
-  }
-
-  .cinematic-actions #cinematic-skip {
-    background: rgba(8, 9, 11, 0.78);
-    border-color: #d7dde4;
-    color: #f4f6f8;
-    order: 3;
-  }
-}
-
 /* ---- The bars at the top and bottom of a scene: small print a little larger. ---- */
 @media (max-width: 480px) {
-  .stat-label { font-size: 0.72rem; }
-  .stat-value { font-size: 1rem; }
   #meta button { font-size: 0.8rem; padding-inline: 6px; color: var(--text); }
   #meta .save-hint { font-size: 0.7rem; }
 }
@@ -156,7 +54,6 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
   cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
@@ -199,7 +96,7 @@
   width: 24px;
   height: 24px;
   padding: 4px;
-  background: rgba(8, 9, 11, 0.62);
+  background: rgba(12, 15, 19, 0.62);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -255,10 +152,6 @@
 }
 
 /* ---- Endings and What Remains ---- */
-.ending-text {
-  color: #d0d4d8; /* the story's own colour: this is the last page of it */
-}
-
 @media (max-width: 1023px) {
   #ending-screen {
     padding: 12px 4px 20px;
@@ -317,135 +210,25 @@
 @media (max-width: 799px), (orientation: landscape) and (max-height: 500px) {
   .menu-chip,
   .menu-group-heading,
-  .crew-count,
-  #crew-panel .crew-chip,
-  #crew-panel .crew-detail,
-  #title-save-chip,
-  #resume-meta,
-  #commander-create-chip,
-  .commander-req,
-  .commander-opt {
+  .commander-create-chip {
     font-size: 13px;
-  }
-
-  /* A person's page is read, not glanced at: the story's typeface, and it follows the Size setting. */
-  #crew-sheet-role,
-  #crew-sheet-facts,
-  #crew-sheet-bio {
-    font-family: var(--font-ui);
-    font-size: calc(1rem * var(--reader-size, 1));
-    line-height: 1.55;
   }
 }
 
 /* ---- Safari's own zoom (the "Aa" menu, 125% to 200%) makes the page as narrow as 195px. Nothing may be
    cut off there, and Menu must stay on the screen: it also holds the settings this bar leaves out. ---- */
 @media (max-width: 319px) {
-  .menu-top {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-
-  #menu-close {
-    flex: 1 1 100%;
-    margin-left: 0;
-    white-space: normal;
-  }
-
-  #title-screen #commander-create #commander-seal-group {
-    grid-template-columns: 1fr;
-  }
-
-  #title-screen #commander-create [role="group"] {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #title-screen #commander-create [role="group"] .btn {
-    width: 100%;
-    min-width: 0;
-  }
-
   .stat {
     padding-inline: 2px;
-  }
-
-  .stat-label,
-  .stat-value {
-    letter-spacing: 0;
   }
 }
 
 @media (max-width: 249px) {
-  #title-screen .game-title,
-  #cinematic-heading {
-    font-size: 1.15rem;
-    letter-spacing: 0.08em;
-  }
-
   #meta-text-pace,
   #btn-show-costs-meta {
     display: none;
   }
 
-  #crew-panel .crew-chip {
-    padding-inline: 2px;
-    letter-spacing: 0;
-  }
-}
-
-/* ---- A phone held sideways. ---- */
-@media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
-  /* A person's picture beside their words, not a stamp above them. */
-  #crew-sheet.visible {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    align-items: start;
-    column-gap: 20px;
-    padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
-  }
-
-  #crew-sheet-close {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  #crew-sheet-portrait-wrap.visible {
-    height: calc(100dvh - 92px);
-    width: calc((100dvh - 92px) * 784 / 1168);
-    max-height: none;
-    margin: 0;
-    position: sticky;
-    top: 0;
-  }
-
-  #crew-sheet-body {
-    margin: 0;
-  }
-
-  /* The title: the words on the left, the buttons on the right, so that Continue and New run are there at once. */
-  #title-screen:not(:has(#commander-create.visible)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
-    align-content: start;
-    column-gap: 20px;
-  }
-
-  #title-screen.hidden {
-    display: none;
-  }
-
-  #title-screen:not(:has(#commander-create.visible)) > * {
-    grid-column: 1;
-  }
-
-  #title-screen:not(:has(#commander-create.visible)) > .title-actions {
-    grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: start;
-  }
 }
 
 /* A paragraph takes the reading cursor when "Read on" or "Show all" brings it in. It is not a control. */

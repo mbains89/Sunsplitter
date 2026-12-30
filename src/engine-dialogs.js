@@ -83,6 +83,7 @@ function renderNewRunPicker(selectSlot) {
     }
     const label = document.getElementById("new-run-row-" + row.slot);
     if (label && typeof label.setAttribute === "function") label.setAttribute("data-kind", row.kind);
+    paintRunCard("new-run", row);
   }
   const chosen = selected ? rows[selected - 1] : null;
   const words = newRunChoiceText(chosen);

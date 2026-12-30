@@ -265,7 +265,7 @@ function sourceChecks(errors) {
     const tag = index.match(new RegExp(`<button id="${id}"[^>]*>`))?.[0] || "";
     if (!tag.includes('type="button"') || !tag.includes('aria-pressed="false"') || !tag.includes('onclick="toggleCoverNudity()"')) errors.push(`G: ${id} is not a native toggle button with aria-pressed`);
   }
-  if (!/<div class="title-actions">[\s\S]*id="btn-cover-nudity"[\s\S]*<\/div>/.test(index)) errors.push("G: the setting is missing from the title utilities");
+  if (!/<div id="settings-view"[\s\S]*id="btn-cover-nudity"[\s\S]*<\/div>/.test(index)) errors.push("G: the setting is missing from Settings");
   if (!/id="cover-nudity-chip"[^>]*role="status"/.test(index)) errors.push("G: the title chip is missing or silent");
   const meta = index.match(/<div id="meta"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || "";
   if (!/<div class="meta-actions">\s*<button id="meta-text-pace"[\s\S]*id="meta-cover-nudity"/.test(meta)) errors.push("G: the in-run toggle is not in the footer actions after the text setting");

@@ -1,21 +1,8 @@
 // SUN-IPHONE-POLISH-01: how the game handles on a phone. Presentation only: nothing here reads or
 // writes the run, the save or the ship memory, and no scene text or choice changes.
-//   1. The title's settings sit behind one Settings button.
-//   2. A tap on a scene's or an ending's picture shows it over the whole screen.
-//   3. Once one choice is on screen and others sit below the edge, a small cue says how many.
+//   1. A tap on a scene's or an ending's picture shows it over the whole screen.
+//   2. Once one choice is on screen and others sit below the edge, a small cue says how many.
 // The rules are in css/phone-view.css.
-
-// ---- 1. Title ----
-function toggleTitleSettings() {
-  const box = document.getElementById("title-settings");
-  const button = document.getElementById("btn-title-settings");
-  if (!box || !button) return false;
-  const open = box.classList.contains("hidden");
-  box.classList.toggle("hidden", !open);
-  button.setAttribute("aria-expanded", String(open));
-  if (open) showPanelFromTop(button);
-  return open;
-}
 
 // Bring the top of a panel that has just opened to the top of #main.
 function showPanelFromTop(el) {
@@ -24,7 +11,7 @@ function showPanelFromTop(el) {
   try { main.scrollTop += el.getBoundingClientRect().top - main.getBoundingClientRect().top - 12; } catch (e) { /* layout-free hosts */ }
 }
 
-// ---- 2. The picture, full screen ----
+// ---- 1. The picture, full screen ----
 if (typeof MODAL_DIALOG_PRIMARY === "object") MODAL_DIALOG_PRIMARY["plate-viewer"] = "plate-viewer-close";
 if (typeof MODAL_DIALOG_CANCEL === "object") MODAL_DIALOG_CANCEL["plate-viewer"] = () => closePlateViewer();
 
@@ -77,7 +64,7 @@ function cancelPlateTap() {
   plateTapTimer = null;
 }
 
-// ---- 3. Choices below the edge ----
+// ---- 2. Choices below the edge ----
 const CHOICES_CUE_HEIGHT = 44; // css/phone-view.css, #choices-more-btn
 // How much of the bottom of #main the cue takes while it shows. None on a wide screen, which has no cue.
 function choicesCueRoom() {

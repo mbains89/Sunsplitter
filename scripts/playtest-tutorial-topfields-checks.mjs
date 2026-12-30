@@ -3,14 +3,14 @@ import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const TOPFIELDS = ["Crew", "Hull", "Coh", "Sup", "Emb"];
+const TOPFIELDS = ["Crew", "Hull", "Cohesion", "Supplies"];
 
 function readOptional(path) {
   try { return readFileSync(path, "utf8"); }
   catch (_) { return ""; }
 }
 
-// SUN-PLAYTEST-TUTORIAL-TOPFIELDS-01 — overlay names the five HUD cells; Skip still starts.
+// SUN-PLAYTEST-TUTORIAL-TOPFIELDS-01 — overlay names the four HUD cells; Skip still starts.
 export function playtestTutorialTopfieldsChecks(runtime) {
   const errors = [];
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
@@ -37,8 +37,8 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       errors.push(`tutorial overlay lost ${label} copy`);
     }
   }
-  if (!html.includes('id="stat-survivors"') || !html.includes(">Crew<") || !html.includes(">Hull<") || !html.includes(">Coh<") || !html.includes(">Sup<") || !html.includes(">Emb<")) {
-    errors.push("status bar lost Crew/Hull/Coh/Sup/Emb labels");
+  if (!html.includes('id="stat-survivors"') || !html.includes(">Crew<") || !html.includes(">Hull<") || !html.includes(">Cohesion<") || !html.includes(">Supplies<")) {
+    errors.push("status bar lost Crew/Hull/Cohesion/Supplies labels");
   }
   if (!css.includes("#tutorial-overlay") || !css.includes("#tutorial-topfields")) {
     errors.push("tutorial overlay CSS missing");
@@ -66,7 +66,7 @@ export function playtestTutorialTopfieldsChecks(runtime) {
         document.getElementById("tutorial-copy") && document.getElementById("tutorial-copy").textContent,
         document.getElementById("tutorial-topfields") && document.getElementById("tutorial-topfields").textContent
       ].join(" ");
-      const labels = ["Crew", "Hull", "Coh", "Sup", "Emb"].map(label => copy.includes(label));
+      const labels = ["Crew", "Hull", "Cohesion", "Supplies"].map(label => copy.includes(label));
       const afterIntro = {
         game: !document.getElementById("game-screen").classList.contains("hidden"),
         overlayOpen: overlay && !overlay.classList.contains("hidden") && overlay.classList.contains("visible"),
@@ -101,7 +101,7 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       errors.push("tutorial overlay did not open after the first order on a fresh start");
     }
     if (fixture.afterIntro && fixture.afterIntro.labels.some(ok => !ok)) {
-      errors.push("tutorial overlay does not surface Crew/Hull/Coh/Sup/Emb");
+      errors.push("tutorial overlay does not surface Crew/Hull/Cohesion/Supplies");
     }
     if (!fixture.afterIntro || !fixture.afterIntro.skip) {
       errors.push("tutorial Skip control #tutorial-skip missing at runtime");

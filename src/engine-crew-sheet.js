@@ -59,16 +59,21 @@ function openCrewSheet(key) {
   const bioEl = document.getElementById("crew-sheet-bio");
   if (nameEl) nameEl.textContent = c.name;
   if (roleEl) roleEl.textContent = role;
-  const factLines = ["Condition: " + condition], mood = crewMood(key); // src/crew-word.js
+  const factLines = dead || cause ? ["Condition: " + condition] : [], mood = crewMood(key); // src/crew-word.js
   if (mood) factLines.push("Today: " + mood);
   if (factsEl) factsEl.textContent = factLines.join("\n");
   if (bioEl) bioEl.textContent = (dead && c.bioDead) || c.bio || "";
   const history = document.getElementById("crew-sheet-history");
   if (history) history.innerHTML = crewHistoryHtml(key); // SUN-YOU-AND-THEM-01, src/crew-history.js
+  paintFreeTimeNow(key); // SUN-FREE-TIME-01, src/free-time.js
   crewSheetKey = key;
   const board = document.getElementById("crew-panel"), back = document.getElementById("crew-sheet-close");
-  if (back) back.textContent = board && board.classList.contains("visible") ? "Back to crew" : "Back";
+  if (back) back.setAttribute("aria-label", board && board.classList.contains("visible") ? "Back to crew" : "Back");
+  const topName = document.getElementById("crew-sheet-top-name");
+  if (topName) topName.textContent = c.name;
+  toggleCrewPicture(false);
   sheet.scrollTop = 0;
+  crewSheetScrolled();
   paintCrewWords(key);
   const img = document.getElementById("crew-sheet-image");
   const wrap = document.getElementById("crew-sheet-portrait-wrap");
@@ -99,6 +104,25 @@ function turnCrewSheet(by) {
   crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || crewSheetReturnFocus;
   document.getElementById(by < 0 ? "crew-sheet-prev" : "crew-sheet-next")?.focus();
 }
+// The portrait on its own, all of it, and back.
+function toggleCrewPicture(on) {
+  const sheet = document.getElementById("crew-sheet"), button = document.getElementById("crew-sheet-picture");
+  if (!sheet || !button) return;
+  const whole = typeof on === "boolean" ? on : !sheet.classList.contains("whole");
+  if (whole) sheet.scrollTop = 0;
+  sheet.classList.toggle("whole", whole);
+  button.setAttribute("aria-pressed", String(whole));
+}
+// Once the page has come up to the buttons at the top, they stand on a bar of their own, with the name.
+function crewSheetScrolled() {
+  const sheet = document.getElementById("crew-sheet"), top = document.getElementById("crew-sheet-top"), name = document.getElementById("crew-sheet-name");
+  if (!sheet || !top || !name || typeof name.getBoundingClientRect !== "function") return;
+  top.classList.toggle("solid", sheet.scrollTop > 0 && name.getBoundingClientRect().top < top.getBoundingClientRect().bottom);
+}
+whenPageReady(() => {
+  const sheet = document.getElementById("crew-sheet");
+  if (sheet && typeof sheet.addEventListener === "function") sheet.addEventListener("scroll", crewSheetScrolled, { passive: true });
+});
 // SUN-A-WORD-WITH-01: the questions (src/crew-word.js), for somebody who is there to be asked. The answer stands under them
 // until another is asked for or the sheet is closed. Presentation only: nothing is written to the run.
 function paintCrewWords(key) {
@@ -131,7 +155,7 @@ function crewWordButtons() {
     const close = document.getElementById("crew-sheet-close");
     // Back, the two that turn the page, the rest of the history and the questions are the sheet's tabbable controls. Capture
     // before the gameplay and Crew disclosure listeners, allowing their native activation.
-    const more = typeof sheet.querySelectorAll === "function" ? Array.from(sheet.querySelectorAll("#crew-sheet-prev, #crew-sheet-next, summary")) : [];
+    const more = typeof sheet.querySelectorAll === "function" ? Array.from(sheet.querySelectorAll("#crew-sheet-picture, #crew-sheet-prev, #crew-sheet-next, #crew-sheet-now button:not(:disabled), summary")) : [];
     const controls = [close, ...more, ...crewWordButtons()].filter(Boolean), at = controls.indexOf(event.target);
     if (event.key === "Tab") {
       const next = controls[at < 0 ? 0 : (at + (event.shiftKey ? controls.length - 1 : 1)) % controls.length];

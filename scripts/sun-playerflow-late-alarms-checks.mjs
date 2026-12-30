@@ -58,7 +58,7 @@ assert.deepEqual(out.secondBack, ["act3_spine_next", true, "tomas", "act3_spine_
 assert.ok(/crackers/.test(out.secondLines[0]) && /slept in them/.test(out.secondLines[1]));
 assert.equal(out.third, "tomas_break", "the third waits for the way out");
 assert.deepEqual([out.dead, out.older, out.crisis], ["act3_spine_next", "act3_spine_next", true]);
-assert.deepEqual(out.quiet, ["intimacy_window"], "a quiet corridor still has its private evening");
+assert.ok(out.quiet.length > 0 && out.quiet.every(next => /^(bond|pursuit|romance)_/.test(next)), "a quiet corridor still has its private evening"); // SUN-FREE-TIME-01: on their own pages
 assert.ok(out.doors > 0 && out.open > 1);
 assert.equal(Object.keys(out.deaths).length, 6);
 for (const [id, [dead, words, speech]] of Object.entries(out.deaths)) assert.ok(dead && words >= 45 && words <= 110 && !speech, `${id}: ${words} words`);

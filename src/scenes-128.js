@@ -106,7 +106,7 @@ function shareOpen(who) {
 // The hours of the corridor's seven that these take: one for the date with whoever this run's story is about, one for each time you're asked.
 function arcHours() {
   const f = state.flags;
-  return (CLOSE_PARTNERS.some(who => f[`date_${who}`]) ? 1 : 0) + Object.keys(ARC_SHARES).filter(who => f[`share_${who}`]).length + hisHours() + bandTaken(); // SUN-HIS-OWN-STORY-01, SUN-IN-ON-IT-01
+  return (CLOSE_PARTNERS.some(who => f[`date_${who}`]) ? 1 : 0) + Object.keys(ARC_SHARES).filter(who => f[`share_${who}`]).length + hisHours() + bandTaken() + hangoutsDone().length; // SUN-HIS-OWN-STORY-01, SUN-IN-ON-IT-01
 }
 
 // The doors, two at most, and whoever has had the least of you first. They aren't hours of the corridor's own, except where arcHours says.

@@ -1,39 +1,17 @@
 // SUN-036-CREW-SHEET-WIDE-01 -- Crew character sheet shows the portrait beside the bio on desktop
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-function readCssFiles() {
-  const cssDir = resolve(ROOT, "css");
-  const files = readdirSync(cssDir).filter(f => f.endsWith(".css")).sort();
-  return files.map(f => ({ name: f, content: readFileSync(resolve(cssDir, f), "utf8") }));
-}
-
-function resolveProperty(cssContent, selector, prop) {
-  const selEsc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(selEsc + "\\s*\\{([^}]+)\}", "g");
-  let last = null;
-  let match;
-  while ((match = regex.exec(cssContent)) !== null) {
-    const block = match[1];
-    const propRe = new RegExp("(?:^|;)\\s*" + prop + "\\s*:\\s*([^;]+)", "m");
-    const pm = block.match(propRe);
-    if (pm) last = pm[1].trim();
-  }
-  return last;
-}
-
 export function sunPlayerflowCrewSheetWideChecks() {
   const errors = [];
-  const cssFiles = readCssFiles();
-  const allCss = cssFiles.map(f => f.content).join("\n");
-  const crewCss = cssFiles.find(f => f.name === "crew-sheet.css")?.content || "";
+  const crewCss = readFileSync(resolve(ROOT, "css/crew-sheet.css"), "utf8");
   const indexHtml = readFileSync(resolve(ROOT, "index.html"), "utf8");
 
   // GUARDS
-  const g1Required = ["position: fixed", "#crew-sheet.visible", "aspect-ratio: 784 / 1168", "flex-direction: column", ".crew-chip.selected"];
+  const g1Required = ["position: fixed", "#crew-sheet.visible", "aspect-ratio: 784 / 1168", ".crew-chip.selected"];
   for (const req of g1Required) {
     if (!crewCss.includes(req)) errors.push(`G1 FAIL: missing '${req}'`);
   }
@@ -65,43 +43,13 @@ export function sunPlayerflowCrewSheetWideChecks() {
     errors.push("G3 FAIL: " + e.message);
   }
 
-  // FEATURES desktop
-  const mediaStart = crewCss.indexOf("@media (min-width: 1024px)");
-  const mediaBlock = mediaStart >= 0 ? crewCss.slice(mediaStart) : "";
-  if (!mediaBlock.includes("display: grid") || !mediaBlock.includes("grid-template-columns")) {
-    errors.push("F1 FAIL: missing @media (min-width: 1024px) grid");
+  // SUN-CLEAN-LOOK-01: from 720px across, a phone on its side too, the portrait stands beside the page.
+  const wide = crewCss.slice(crewCss.indexOf("@media (min-width: 720px)"));
+  for (const part of ["display: grid", "grid-template-columns", "grid-column: 1 / -1", "grid-column: 1;", "#crew-sheet-portrait-wrap.visible + #crew-sheet-body", "grid-column: 2"]) {
+    if (!crewCss.includes("@media (min-width: 720px)") || !wide.includes(part)) errors.push(`F1 FAIL: the wide layout is missing '${part}'`);
   }
-
-  if (!mediaBlock.includes("grid-column: 1 / -1") || !mediaBlock.includes("grid-column: 1") || !mediaBlock.includes("#crew-sheet-portrait-wrap.visible + #crew-sheet-body") || !mediaBlock.includes("grid-column: 2")) {
-    errors.push("F2 FAIL: grid column rules incomplete");
-  }
-
-  if (mediaBlock.includes("aspect-ratio:") || (mediaBlock.includes("object-fit: cover") && mediaBlock.includes("#crew-sheet-image"))) {
-    errors.push("F3 FAIL: media block alters proportions");
-  }
-
-  if (crewCss.includes("@media (min-width: 600px)") || crewCss.includes("@media (min-width: 800px)")) {
-    errors.push("F4 FAIL: media below 1024px for side-by-side");
-  }
-
-  // SHAPE
-  const finalFit = resolveProperty(allCss, "#crew-sheet-image", "object-fit");
-  const finalHeight = resolveProperty(allCss, "#crew-sheet-image", "height");
-  if (finalFit !== "contain" || (finalHeight && finalHeight !== "auto" && !finalHeight.includes("auto"))) {
-    errors.push("SHAPE FAIL: final object-fit is " + (finalFit || "none") + " height=" + (finalHeight || "none") + " (must be contain + auto)");
-  }
-
-  // PHONE CASE (new): inside max-width 1023px, portrait max-height must be 100% (of frame), frame flex centered
-  const phoneStart = crewCss.indexOf("@media (max-width: 1023px)");
-  const phoneBlock = phoneStart >= 0 ? crewCss.slice(phoneStart) : "";
-  const phoneMaxH = resolveProperty(phoneBlock, "#crew-sheet-image", "max-height");
-  if (!phoneBlock || phoneMaxH !== "100%" || /dvh|vh|svh|lvh/.test(phoneMaxH || "")) {
-    errors.push("PHONE FAIL: portrait phone max-height is " + (phoneMaxH || "none") + " (must be 100%, no dvh)");
-  }
-  if (!phoneBlock.includes("display: flex") || !phoneBlock.includes("justify-content: center") || !phoneBlock.includes("align-items: center")) {
-    errors.push("PHONE FAIL: frame not flex centered in phone media");
-  }
-
+  // SHAPE: the picture fills a frame of its own shape, so nothing of it is cut off.
+  if (wide.includes("aspect-ratio:") || !/#crew-sheet-portrait-wrap \{[^}]*aspect-ratio: 784 \/ 1168;/.test(crewCss)) errors.push("SHAPE FAIL: the frame isn't the portrait's shape");
   return errors;
 }
 

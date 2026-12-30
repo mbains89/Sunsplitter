@@ -6,8 +6,8 @@ registerScenes({
   priority_repairs: {
     get text() {
       let t = isAlive("mira") && isAlive("amara") ? `You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull. By the second night they've stopped telling each other so.\n\n` : ``;
-      if (isAlive("elias")) t += `Elias comes to look at it. "That'll hold a month," he says. "Then what?"\n\n`;
-      if (isAlive("amara")) t += `"Then we've had a month, love," says Amara. "Hold the torch."\n\n${isAlive("elias") ? `He holds it for four hours.\n\n` : ``}`;
+      if (isAlive("elias")) t += `Elias comes to look at it.\n\nElias: That'll hold a month. Then what?\n\n`;
+      if (isAlive("amara")) t += `Amara: Then we've had a month, love. Hold the torch.\n\n${isAlive("elias") ? `He holds it for four hours.\n\n` : ``}`;
       return t + `The nav station stays dark. Jiro cleared the hatch with the rest of you, and nobody has heard from him since the breach.`;
     },
     choices: [
@@ -18,8 +18,8 @@ registerScenes({
   priority_ration: {
     get text() {
       let t = `You read out the rations yourself, standing up. It's half portions, and the water is measured, and nobody keeps anything back.`;
-      if (isAlive("lena")) t += `\n\n"Good," says Lena. "And if anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient."`;
-      if (isAlive("sela")) t += `\n\n"This does not taste of anything," says Sela. She tries it again, to be fair to it.${isAlive("amara") ? ` "It's not meant to, love," says Amara. "It's when it does that you want to tell me."` : ` Nobody argues.`}`;
+      if (isAlive("lena")) t += `\n\nLena: Good. And if anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`;
+      if (isAlive("sela")) t += `\n\nSela: This does not taste of anything.\n\nShe tries it again, to be fair to it.${isAlive("amara") ? `\n\nAmara: It's not meant to, love. It's when it does that you want to tell me.` : ` Nobody argues.`}`;
       return t + `\n\nAt supper you're served last. ${isAlive("elias") ? `Elias looks into your bowl, and he doesn't hide it. ` : `Everybody looks into your bowl. `}It's half full, like the others. After that, people start to eat.`;
     },
     choices: [
@@ -28,17 +28,16 @@ registerScenes({
     ]
   },
   priority_planet: {
-    get text() { return `You ask for anywhere at all. Everything on the ship that can still look gets pointed outward, and for nine hours people find reasons to walk past the navigation board.
-
-${isAlive("mira") ? `"I have one," says Mira. She has printed it, so that it'll be harder to argue with. "It's a planet, and it hasn't got a star. It came loose from wherever it was made, and it's been going along in the dark by itself ever since. It says 'possible subsurface ocean.' It doesn't say how possible. It's fourteen months at current thrust, if I ever get you any."` : ""}
-
-${isAlive("elias") ? `Elias thinks about it. "I've had worse postings," he says.${isAlive("mira") ? ` "Name one," says Mira. He thinks about it for the rest of the meeting.` : ` "Not many."`}` : ""}
-
-${isAlive("lena") ? `"Fourteen months," says Lena. "That's a prognosis. I can work with a prognosis."` : ""}
-
-${isAlive("sela") ? `"It has no sun," says Sela. She looks at the yellow paint on her thumb. "Then it is as well that somebody is bringing one."
-
-` : ""}There's nobody in the chair at the navigation board. It's still turned the way that its owner left it.`; },
+    get text() {
+      const mira = isAlive("mira"), elias = isAlive("elias");
+      let t = `You ask for anywhere at all. For nine hours everything on the ship that can still look is pointed outward. There's nobody in the chair at the navigation board. It's still turned the way that its owner left it.`;
+      if (mira) t += `\n\nMira: I have one. It's a planet, and it hasn't got a star. It's been going along in the dark by itself. It says 'possible subsurface ocean.' It doesn't say how possible.\n\nMira: It's fourteen months at current thrust, if I ever get you any.`;
+      else t += `\n\nThe board has found one planet. It hasn't got a star, and it's fourteen months away.`;
+      if (elias) t += `\n\nElias: I've had worse postings.${mira ? `\n\nMira: Name one.\n\nHe thinks about it for the rest of the meeting.` : ``}`;
+      if (isAlive("lena")) t += `\n\nLena: Fourteen months. That's a prognosis. I can work with a prognosis.`;
+      if (isAlive("sela")) t += `\n\nSela: It has no sun. Then it is as well that somebody is bringing one.`;
+      return `${t}\n\n${mira ? `Mira: Do I set the course?` : `Do you set the course?`}`;
+    },
     choices: [
       { text: "Set course for it.", next: "commit_planet", effects: { cohesion: 7 }, flag: { planet: "committed" } },
       { text: "Not yet. Mend the ship first.", next: "hydroponics", effects: { cohesion: -3 }, flag: { planet: "deferred" } }

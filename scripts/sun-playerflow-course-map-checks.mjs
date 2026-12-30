@@ -153,9 +153,9 @@ const out = run(`
 
   // H. the Menu view
   const shut = id => document.getElementById(id).classList.contains("hidden");
-  fresh("tender-relay"); showCourseView(true);
+  fresh("tender-relay"); showMenuView("course");
   if (!document.getElementById("course-view").innerHTML.includes("<svg") || shut("course-view") || !shut("menu-body")) bad.push("the Menu's map view does not open");
-  showCourseView(false);
+  showMenuView("menu");
   if (document.getElementById("course-view").innerHTML || !shut("course-view") || shut("menu-body")) bad.push("the Menu's map view does not close");
   return { bad: [...new Set(bad)].slice(0, 20), walks: count.walks, pictures: Object.values(COURSE_SHAPES).map(shape => shape[0]).concat("sky", "ship") };
 `);
