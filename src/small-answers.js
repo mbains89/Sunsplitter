@@ -144,7 +144,7 @@ const SMALL_ANSWERS = {
     fold: `"I said that the deck would keep," says Tomas, and he taps his shirt pocket. "It's been keeping for some time now. I only mention it."` } },
   corner: { who: ["tomas", "jiro"], at: ["corridor"], lines: { // pair_grudge_settle
     carried: `Tomas and Jiro come past with a crate between them. They've left one corner free. They don't say anything about it. They slow down.`,
-    left: `Tomas and Jiro come past with a crate between them. "Eleven kilos," says Jiro. "Eleven kilos on your side," says Tomas. They've been the whole length of the ship.` } },
+    left: `Tomas and Jiro come past with a crate between them. "Twelve kilos," says Jiro. "Twelve kilos on your side," says Tomas. They've been the whole length of the ship.` } },
   meal: { who: ["tomas"], at: ["corridor"], lines: { // warmth_meal
     second: `"I counted up the seconds, from that first green supper," says Tomas. "You were one of them. It's the only vote we've held aboard that went all one way."`,
     go: `Your bowl from that first green supper is back on its shelf. You don't remember returning it. "I went and fetched it," says Tomas. "That's half of what I asked for."` } },

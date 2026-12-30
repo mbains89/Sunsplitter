@@ -58,7 +58,7 @@ It has been thinking about Tube 3 all night. It asked, and nobody answered, and 
 ${lastVoices({
     lena: `"It asked if it could open the medicine cabinet," says Lena. "I was bleeding at the time."`,
     tomas: `"I was in the shower," says Tomas, "with the soap on, and I had to go out into the corridor and type yes, and then it thanked me."`,
-    mira: `"It's asked me about the pumps eleven times," says Mira. "It's right to ask. I'd like it to be right more quietly."`,
+    mira: `"It's asked me about the pumps fourteen times," says Mira. "It's right to ask. I'd like it to be right more quietly."`,
     amara: `"I told it yes to everything, love," says Amara. "Then it asked if it could believe me."`,
     vess: `"I had six years of nobody asking me anything," says Vess. Half a beat. "I'd forgotten how annoying it is."`,
     jiro: `"It's thirty-one requests an hour," says Jiro. "Each."`,
@@ -131,7 +131,7 @@ Mostly it counts. There's a panel hung on a nail beside it now. ${out ? OUT : "O
     t += `\n\n` + {
       all: who ? `You told it to do whatever it thought was right. It has put every light on that it's got, inside and out, from one end of the ship to the other. She looks like a town.` : `You told it to do whatever it thought was right. It has put every light on that it's got, inside and out, from one end of the ship to the other. She looks like a town. You haven't seen a town for a long time.`,
       small: who ? `LIGHTS ARE A SMALL THING, says the panel. I'VE PUT THEM ALL ON. You go and look. She's lit up from one end to the other, like a town.` : `Lights were on the list of small things. It has put them all on, from one end of the ship to the other. She looks like a town. You haven't seen a town for a long time.`,
-      ask: who ? `MAY I PUT THE LIGHTS ON? says the panel. ALL OF THEM? It has asked you nine times in a minute. You say yes to the first one, and you can hear them going on, one deck after another, for as long as it takes. She looks like a town.` : `It couldn't ask you, and you were the only one to ask. It has put on one light, over the hatch, and there's a note about it on the panel. I'M SORRY. I COULDN'T FIND YOU TO ASK.`
+      ask: who ? `MAY I PUT THE LIGHTS ON? says the panel. ALL OF THEM? It has asked you six times in a minute. You say yes to the first one, and you can hear them going on, one deck after another, for as long as it takes. She looks like a town.` : `It couldn't ask you, and you were the only one to ask. It has put on one light, over the hatch, and there's a note about it on the panel. I'M SORRY. I COULDN'T FIND YOU TO ASK.`
     }[f.leave_to];
     return t + (who ? `\n\n${IN}, says the panel. It waits. ${IN}.\n\nThe hatch is shut, because of the air. IT ISN'T LOCKED, it says, though nobody had said anything. THAT'S DIFFERENT. I CHECKED.`
       : `\n\nThe hatch is shut, because of the air. When you put your hand on it, it isn't locked. ONE IN, says the panel. THAT'S EVERYBODY.`);
@@ -263,7 +263,7 @@ const shipDidChoices = {
     return [
       { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`The square blinks.\n\nWOULD YOU SAY IT AGAIN, PLEASE? says the panel. You say it again. I'VE PUT IT WITH THE OTHERS, it says. You ask it how many others there are. ONE, it says.`] },
 small ? { text: "Type: WAKE ME LIKE THAT WHENEVER IT'S A DOOR.", flag: "wake", reply: [`WHAT IF IT'S ONLY A SMALL DOOR? says the panel.\n\nYou tell it that there aren't any small doors. The light by your bunk goes off, and on again. IT'S ONLY A TEST, it says.`] }
-        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`WHAT KIND OF NOISE? says the panel.\n\nYou tell it that anything will do. The next night at four it plays you eleven seconds of a kettle. IT'S ONLY A TEST, it says. DID I DO IT RIGHT?`] },
+        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`WHAT KIND OF NOISE? says the panel.\n\nYou tell it that anything will do. The next night at four it plays you half a minute of a kettle. IT'S ONLY A TEST, it says. DID I DO IT RIGHT?`] },
       { text: "Type: THANK YOU FOR COUNTING.", flag: "thanks", reply: [`I ALWAYS COUNT NOW, says the panel. I DO IT WHEN THERE ISN'T A DOOR.\n\nIt tells you the number. It's right. You hadn't known how much you'd wanted to hear somebody else say it.`] }
     ];
   }

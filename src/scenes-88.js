@@ -84,7 +84,7 @@ You look at the saucer. It was full last night. You know that it was, because yo
       { text: "Fill it up again.", next: "lives_back", effects: { supplies: -1, cohesion: 3 }, flag: { cat: "fed" }, affinity: { amara: 2 },
         reply: [{ who: "amara", text: `"There," says Amara, to the ducts. "The Commander says you can stay." She says it in a voice that you haven't heard her use on a person.` }] },
       { text: "\"Search the ship. Every deck. I want it found.\"", next: "lives_back", effects: { integrity: 3 }, flag: { cat: "hunted" }, trust: { elias: 3 },
-        reply: [{ who: "elias", text: `It takes them two days. They find a split seal, two loose panels, eleven missing spoons and somebody's left sock. They have never been so thorough about anything. "No cat," says Elias. "It must have moved."` }] },
+        reply: [{ who: "elias", text: `It takes them two days. They find a split seal, two loose panels, fourteen missing spoons and somebody's left sock. They have never been so thorough about anything. "No cat," says Elias. "It must have moved."` }] },
       { text: "\"There is no cat.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { cat: "denied" }, trust: { elias: 1 },
         reply: [`There's a long silence. They don't argue. They look at you as if you'd said it about one of them.`, { who: "elias", text: `The next day the saucer isn't there any more. It takes you a week to find where they've moved it to. It's behind a door with a sign on it that says NOTHING IN HERE.` }] }
     ]

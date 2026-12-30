@@ -93,7 +93,7 @@ registerScenes({
         : `The window's open. It isn't going to stay open.\n\n`;
       t += `You can't see the planet. You can see where it is, because there aren't any stars there. At breakfast it's a hole about as big as a coin. By supper the hole has got an edge.\n\n`;
       if (state.flags.patch === "failed") t += `Deck 4 is still open, from the turn that got you here. The ring groans whenever the jets fire.\n\n`;
-      if (isAlive("jiro")) t += `"There's one corridor, and we get one pass at it," says Jiro. "I can put us down the middle. That's where the braking's hardest, and we pick our ground. Or I can take the shallow edge. It's gentler, and the ground picks us. I've run it nine times. There isn't a third one."\n\n`;
+      if (isAlive("jiro")) t += `"There's one corridor, and we get one pass at it," says Jiro. "I can put us down the middle. That's where the braking's hardest, and we pick our ground. Or I can take the shallow edge. It's gentler, and the ground picks us. I've run it sixteen times. There isn't a third one."\n\n`;
       else if (isAlive("vess")) t += `${isRecovered("jiro") ? `Jiro's corridor is on the board, in his own figures. ` : ``}"Corridor's good," says Vess. "Middle brakes hard, and we pick our ground. Edge is easy, and the ground picks us. I've flown a ship alone. This one, I'd like some help. Say which."\n\n`;
       else t += `There isn't a navigator left aboard. The corridor's on the board all the same. Down the middle the braking's hardest, and you pick your ground. Along the shallow edge it's gentler, and the ground picks you.\n\n`;
       if (isAlive("mira")) t += `"The middle loads the frame past its last inspection," says Mira. "Or we throw the stores out in front of us, and let them do some of the braking. The drive doesn't mind what it throws. It won't know that some of it was supper."\n\n`;
@@ -107,8 +107,8 @@ registerScenes({
       const mira = isAlive("mira"), jiro = isAlive("jiro");
       return [
         { text: "Down the middle. Let the frame take it.", next: "landfall_ground", requires: { integrity: { min: 40 } }, effects: { integrity: -5 }, flag: { landfall_pass: "centre" },
-          reply: mira ? [`It takes eleven minutes. Somewhere aft the metal says one long word, and stops.`, { who: "mira", text: `"Four ribs have buckled," says Mira. "They're the four that I said. The keel's straight."` }]
-            : [`It takes eleven minutes. Somewhere aft the metal says one long word, and stops. The keel's still straight.`] },
+          reply: mira ? [`It takes six minutes. Somewhere aft the metal says one long word, and stops.`, { who: "mira", text: `"Four ribs have buckled," says Mira. "They're the four that I said. The keel's straight."` }]
+            : [`It takes six minutes. Somewhere aft the metal says one long word, and stops. The keel's still straight.`] },
         { text: "Down the middle, and throw the stores out ahead of us.", next: "landfall_ground", requires: { supplies: { min: 8 } }, effects: { supplies: -8 }, flag: { landfall_pass: "stores" },
           reply: isAlive("tomas") ? [`The stores go out ahead of you in one bright line.`, { who: "tomas", text: `"I've counted that lot every week since I came aboard, and now I've counted it out," says Tomas. "It's the best use that anybody ever made of the paste."` }]
             : [`The stores go out ahead of you in one bright line. The frame doesn't make a sound.`] },

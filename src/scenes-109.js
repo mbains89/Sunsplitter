@@ -63,7 +63,7 @@ There's plate, off the decks that you won't need again. There's gas for the torc
       { text: "The garden. We can hold our breath going through a hatch.", next: "winter_name", flag: { winter_built: "garden" },
         reply: [`On the first night, frost grows all over the inside of the plate, in the shape of leaves, before any of the real ones have come up.`, ...winterSaid("amara", `"Showing off," says Amara.`)] },
       { text: "The room. Somewhere to be that isn't the ship.", next: "winter_name", flag: { winter_built: "hall" },
-        reply: [`It's nine meters long, and there isn't anything in it. People come and stand there and talk too loudly, because there's an echo, and it's theirs.`] }
+        reply: [`It's eight meters long, and there isn't anything in it. People come and stand there and talk too loudly, because there's an echo, and it's theirs.`] }
     ]; }
   },
 
@@ -72,7 +72,7 @@ There's plate, off the decks that you won't need again. There's gas for the torc
     image: "images/corridor_in_mist.jpg",
     text: () => `At the top of every page in the ship's log there's a box for where you are. It has been flashing since you landed. PLEASE NAME THIS LOCATION, it says. SUGGESTIONS: HOME. HOME (2). MY LOCATION.
 
-Nobody had meant to hold a vote. But on the ninth day somebody chalks a word on the wall beside the hatch, and by supper there are more of them under it.
+Nobody had meant to hold a vote. But on the sixth day somebody chalks a word on the wall beside the hatch, and by supper there are more of them under it.
 
 ${winterWords().map(who => WINTER_WORDS[who].says).join("\n\n")}
 

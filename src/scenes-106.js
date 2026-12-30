@@ -25,7 +25,7 @@ const TEN_MINUTES = {
   lena: `Lena sits down. "I've been given a number before," she says. "It takes about four minutes to get used to."`,
   elias: `Elias goes round and does up everybody's collar, one after another. He hasn't done his own.`,
   amara: `"Well, I'm not dying with wet feet," says Amara, and she pulls her other boots out from under the bench.`,
-  jiro: `Jiro has started a list of what it could be. He has got as far as nine.`,
+  jiro: `Jiro has started a list of what it could be. He has got as far as six.`,
   vess: `"For the log," says Vess, "I've done this once on my own." There's a gap. "This is better."`
 };
 

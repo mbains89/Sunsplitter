@@ -79,7 +79,7 @@ You ask him if that's a lot.
 He goes back to the top, to see if it's still true. "There isn't a column for it," he says.`,
     choices: [
       { text: "\"How many of them were you?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vault_count: "asked" }, trust: { jiro: 3 },
-        reply: [{ who: "jiro", text: `"None," says Jiro. "I've been here nine times. I haven't opened it." He looks at the wheel. "I'd make it sixty-two. I'd be changing the figure."` }] },
+        reply: [{ who: "jiro", text: `"None," says Jiro. "I've been here seven times. I haven't opened it." He looks at the wheel. "I'd make it sixty-two. I'd be changing the figure."` }] },
       { text: "Open it for him.", next: "lives_back", effects: { cohesion: 2 }, flag: { vault_count: "opened" }, trust: { jiro: 4 },
         reply: [{ who: "jiro", text: `"Sixty-two," says Jiro, and he writes it down.` },
           `You both stand there, in the cold, and look at all of it. After six minutes he says, "Yes," and you shut the door.`] },
