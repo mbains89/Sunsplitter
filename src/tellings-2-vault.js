@@ -11,15 +11,21 @@ Object.assign(TOLD_AGAIN, {
     const know = f.planet === "committed" ? "You gave us a course. Going to look means coming off it, and it" : "Going to look";
     if (isAlive("jiro")) return `Jiro has heard somebody calling on the radio. He has written it on a card, because he didn't want to say it in the corridor. HUMAN VOICE, it says. REPEATING. NOT US.
 
-"It says some letters, and then it gives a position," he says. "There's nothing at the position, on any chart that I have. To go and look is fuel and days, and we wouldn't get them back. If we don't go, then we heard it and we didn't go. It may be somebody who needs help. It may be somebody who's looking for us. I can't tell you which, and I dislike that very much."`;
+Jiro: It says some letters, and then it gives a position. There's nothing at the position, on any chart that I have.
+
+Jiro: To go and look is fuel and days, and we wouldn't get them back. If we don't go, then we heard it and we didn't go.
+
+Jiro: It may be somebody who needs help. It may be somebody who's looking for us. Do we go?`;
     if (isAlive("mira")) return `${{
       burn: `You left Mira no drive to look after, so she has been listening to the radio. She hands you the headset.`,
       risk: `Mira has been listening to the radio on her way between two jobs. She hands you the headset.`
-    }[f.power] || `Mira has been listening to the radio. She hands you the headset, to see whether you hear it, too.`} It's a voice, very faint. It says a few letters and some numbers, and then it says them again.
+    }[f.power] || `Mira has been listening to the radio. She hands you the headset, to see whether you hear it, too.`} It's a voice, very faint. It says some numbers, and then it says them again.
 
-"It's a person," says Mira. "It isn't an echo of us. I checked for us first. The numbers are a position, and there's nothing there on any chart that I have.
+Mira: It's a person. It isn't an echo of us. I checked for us first. The numbers are a position, and there's nothing there on any chart.
 
-"${know} costs fuel, and days, and we wouldn't get them back. If we don't go, then we heard it, and we didn't go. It could be somebody who needs help. It could be somebody who's looking for us. I have no percentage for that."`;
+Mira: ${know} costs fuel, and days, and we wouldn't get them back. If we don't go, then we heard it, and we didn't go.
+
+Mira: It could be somebody who needs help. It could be somebody who's looking for us. Do we go?`;
     return `The receiver has found something, and there's nobody on watch to tell. It's a voice, or it was one once. It says a few letters and a position, and then it says them again. There's nothing at that position on any chart you've got.
 
 The board has worked out what it would cost to go and look: fuel, and days, and you wouldn't get them back. It has no figure for what it costs not to.`;
@@ -27,20 +33,23 @@ The board has worked out what it would cost to go and look: fuel, and days, and 
 
   vault_voice: () => {
     const f = state.flags, vented = f.crisis === "vent" && !isAlive("amara") && !isAlive("sela"), mira = isAlive("mira"), tomas = isAlive("tomas");
+    const who = mira ? "Mira" : tomas ? "Tomas" : "";
     let t = `The panel by the vault hatch has started to talk. You hear it from the end of the corridor, and you take it for a child.
 
-It was meant to report to somebody when the ship got there. ${{ living: `You took its power away, and it thinks that must mean we have arrived.`, future: `You kept its power on, so it stayed up.` }[f.vault_priority]
-      || `The power dipped, and it woke up, and it thinks that we have arrived.`} It reads out the cargo, and then it reads out everybody who has died. ${vented
+It was meant to report to somebody when the ship got there. ${{ living: `You took its power away, and it thinks that must mean that you've arrived.`, future: `You kept its power on, so it stayed up.` }[f.vault_priority]
+      || `The power dipped, and it woke up, and it thinks that you've arrived.`}
+
+First it reads out the cargo. Then it reads out everybody who has died. ${vented
       ? `It finishes with Marcus Rourke, Amara Vale and Sela.${f.ring === "fault" ? ` After the last two it gives a cause. ORDERED, it says. That isn't what you've got in the log.` : ``} Nobody has told it about them.`
       : `It finishes with Marcus Rourke. Nobody has told it about him.`}${["berthed", "stripped", "answered"].includes(f.tug)
       ? ` Then it reads the two off the tug, with their berths.` : ``}`;
     if (tomas) t += `\n\nTomas is on the floor with his back against the hatch. He has been coming down here every night. He asks you not to tell anybody.`;
-    if (mira || tomas) {
+    if (who) {
       const extra = [];
       if (isAlive("amara")) extra.push(`Amara brought it a cutting, in a cup.`);
       if (isAlive("sela")) extra.push(`Sela asked it what it was called.`);
       if (isAlive("elias")) extra.push(`Elias wants it turned off.`);
-      t += `\n\n"People come down here to listen to it," says ${mira ? "Mira" : "Tomas"}. "${extra.join(" ")}${extra.length ? ` ` : ``}What do you want done with it?"`;
+      t += `\n\n${who}: People come down here to listen to it.${extra.length ? ` ${extra.join(" ")}` : ``}\n\n${who}: What do you want done with it?`;
     } else t += `\n\nIt isn't alive. It's only doing as it was told, for people who aren't coming.`;
     return t;
   },
@@ -164,30 +173,32 @@ They're at the back of the commissioning log. She has marked the place with a fe
     if (hat === "living") return `The heating comes back on in the ring. In the vault the number goes down, and it stops, and it won't be going up again. For the first time in weeks it's warm enough to take your coat off. Nobody does.`;
     if (hat === "future") return `The vault comes back up, and the number holds. In the ring the pipes tick for a while as they cool, and then they stop ticking. People go and get their other blankets.`;
     if (hat === "split") return `You give half to each. Both of the numbers go down, and both of them stop, a little lower than you could have stood if there'd been only one.`;
-    const pri = f.vault_priority || "both";
-    let t = `The power has failed in two places at once: the vault, and the ring where you all live. ${isAlive("mira") ? `Mira has a hand on each breaker. "I can bring one of them back all the way," she says. "The other one won't get better."` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
+    const pri = f.vault_priority || "both", mira = isAlive("mira"), elias = isAlive("elias");
+    let t = `The power has failed in two places at once: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: I can bring one of them back all the way. The other one won't get better.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nThe vault was already losing. You signed for that, a while ago. Whatever goes now comes off the smaller number.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths.
-    if (isAlive("elias")) t += `\n\nElias is at the vault, reading it out. "First row's gone amber," he says. "That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}"`;
-    if (isAlive("lena")) t += `\n\nLena's on the intercom, from the bunks. "It's two degrees down here," she says. "${{
-      vent: "I've two bunks that nobody's going to sleep in. I don't want a third",
-      cut: ringBothInside() ? "The two that you cut out of that wall are in one bunk. They're breathing slower than I am" : "I can see my breath",
-      self: ringBothInside() ? "The two that you went in and fetched are in one bunk. They're breathing slower than I am" : "I can see my breath"
-    }[f.crisis] || "I've got people in one bunk, under everything I own. They're breathing slower than I am"}."`;
-    if (isAlive("amara")) t += `\n\n"${{
-      minimal: "I've the one row in with us, love",
-      rebuild: "I've the ugly little garden in with us, love"
-    }[f.hydro] || "I've the best of the trays in with us, love"}," says Amara's voice.`;
-    t += pri === "future" ? `\n\nYou've always said that this was for the ones in the vault.${isAlive("elias") ? ` Elias has stopped counting, to see if you'll say it now.` : ``}`
+    if (elias) t += `\n\nElias: First row in the vault's gone amber. That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}`;
+    if (isAlive("lena")) t += `\n\nLena: It's two degrees down here in the bunks. ${{
+      vent: "There are two that nobody's going to sleep in. I don't want a third.",
+      cut: ringBothInside() ? "The two that you cut out of that wall are in one. They're breathing slower than I am." : "I can see my breath.",
+      self: ringBothInside() ? "The two that you went in and fetched are in one. They're breathing slower than I am." : "I can see my breath."
+    }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`;
+    if (isAlive("amara")) t += `\n\nAmara: ${{
+      minimal: "I've the one row in with us, love.",
+      rebuild: "I've the ugly little garden in with us, love."
+    }[f.hydro] || "I've the best of the trays in with us, love."}`;
+    t += pri === "future" ? `\n\nYou've always said that this was for the ones in the vault.${elias ? ` Elias has stopped counting, to see if you'll say it now.` : ``}`
       : pri === "living" ? `\n\nYou've always said that the living come first. The screen next to you is still counting the others.`
         : `\n\nYou've kept them both going until now. It was a good trick, and it's over.`;
-    if (isAlive("mira")) t += `\n\n"${{
+    const last = `${{
       cut: "I've turned down everything that turns down. ",
       burn: "There are no capacitors to burn this time. ",
       risk: "I looked for a third way. "
-    }[f.power] || ""}${isAlive("elias") && pri !== "future" ? "Elias, I can see it. Stop reading it out. " : ""}Say which," says Mira.`;
-    return t;
+    }[f.power] || ""}${elias && pri !== "future" ? "Elias, I can see it. Stop reading it out. " : ""}`;
+    return `${t}\n\n${mira ? `Mira: ${last}The vault, or the ring?` : `Which one do you bring back?`}`;
   },
+
+  // SUN-SECOND-TELLING-02: the boots first, or the needle first.,
 
   ship_interrupt: () => {
     const waiting = { bond_mira: "mira", bond_amara: "amara", bond_sela: "sela", bond_lena: "lena" }[state.flags.interrupt_return];
@@ -239,42 +250,48 @@ He bites the thread. He puts the jacket over the back of the chair by the hatch,
     const f = state.flags, mira = isAlive("mira");
     if (livesTaken()) return `Somebody is swearing outside medbay, very quietly, at two in the morning.
 
-It's Elias. He's cross-legged on the deck with his back against the hatch, trying to thread a needle by the light of the exit sign. There's a doctor's coat in his lap, with one of the pockets pulled inside out.
+It's Elias. He's cross-legged on the deck with his back against the hatch, trying to thread a needle by the light of the exit sign. There's a doctor's coat in his lap.
 
-"Hold that," he says, and he gives you the end of the thread. So you hold it.
+Elias: Hold that.
 
-"It's always this pocket. She keeps an oxygen key in it, and the corner goes through." He gets the needle threaded, and takes his end back. "She thinks it's the laundry. She left them a note."
+You hold the end of the thread.
+
+Elias: It's always this pocket. She keeps an oxygen key in it, and the corner goes through. She thinks it's the laundry. She left them a note.
 
 ${state.romance.lena
-      ? `He does four stitches before he says the rest. "I've got the doors at night. So I know which ones you go in at, Commander, and what time you come out. There isn't a report. I thought that I'd tell you there isn't."`
-      : `He does four stitches before he says the rest. "The night you sat up with her, I had the doors. I heard something, and I went for my sidearm. It was her, laughing." He pulls the thread tight. ${mira ? `"Mira told me to put it away."` : `"I put it away again. Nobody saw."`}`}
+      ? `He does four stitches before he says the rest.
 
-"Have you ever told her?"
+Elias: I've got the doors at night. So I know which ones you go in at, Commander, and what time you come out. There isn't a report. I thought that I'd tell you there isn't.`
+      : `He does four stitches before he says the rest.
 
-"It's one sentence," says Elias. "I started on it after the lower ring. I've had the verb in three different places."
+Elias: The night you sat up with her, I had the doors. I heard something, and I went for my sidearm. It was her, laughing.${mira ? ` Mira told me to put it away.` : ` I put it away again. Nobody saw.`}`}
 
-He turns the pocket the right way out, and puts his whole fist in it, to see if it holds. Then he lifts the coat up to you by the shoulders, as if there were somebody in it.`;
+You: Have you ever told her?
+
+Elias: It's one sentence. I started on it after the lower ring. I've had the verb in three different places.
+
+He turns the pocket the right way out, and puts his fist in it, to see if it holds. Then he lifts the coat up to you by the shoulders, as if there were somebody in it.`;
     let t = `You see the boots first. They're under the second cot in medbay, with the toes in line and the laces tucked in. It's after two in the morning, and somebody has left a lamp on.
 
-Elias Kane is in the cot. His feet stick out at the end of the blanket, in one gray sock and one blue one, and he's snoring. You'd have said that he didn't know how.
+Elias is in the cot, in one gray sock and one blue one, and he's snoring. You'd have said that he didn't know how.
 
-Lena has the chair, and she has her bare feet up on the edge of his mattress. She's wearing her doctor's coat, and nothing that you can see under it. She's writing up somebody's blood pressure. She notices you looking, and she finishes the line.
+Lena has the chair, and she has her bare feet up on the edge of his mattress. She's wearing her doctor's coat, and nothing that you can see under it.
 
-"If you wake him I'll have you arrested," says Lena, "and he'd have to do it. He's been asleep since ten."\n\n`;
+Lena: If you wake him I'll have you arrested, and he'd have to do it. He's been asleep since ten.\n\n`;
     t += {
-      self: `"It was when you were in that bed," she says. "I couldn't get him out of the room. He'd been carrying your ship about all day, and he didn't know where to put it down. I said that he could put it down there."`,
-      vent: `"It was the lower ring," she says. "Mira wouldn't eat with him, and she wouldn't eat with me. You were eating in your quarters. He put his tray down across from mine, and said that somebody had to. He didn't say what."`,
-      cut: `"It was after the wall," she says. "He brought me the hull figure, at three in the morning. I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`
-    }[f.crisis] || `"He brought me the hull figure one night, at three in the morning," she says. "I hadn't asked for it. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias."`;
-    if (mira) t += `\n\nShe caps her pen. "He stops outside engineering first. He does it every night. He waits there until he hears Mira drop something, and then he comes along here. I've decided that I like it."`;
-    if (hasMark("lena", "declined")) t += `\n\n"I did ask you before I asked him," says Lena. "You'll remember. I'd like us both to go on not talking about it."`;
+      self: `Lena: It was when you were in that bed. I couldn't get him out of the room. He'd been carrying your ship about all day. I said that he could put it down there.`,
+      vent: `Lena: It was the lower ring. Mira wouldn't eat with him, and she wouldn't eat with me. He put his tray down across from mine, and said that somebody had to.`,
+      cut: `Lena: It was after the wall. He brought me the hull figure, at three in the morning. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias.`
+    }[f.crisis] || `Lena: He brought me the hull figure one night, at three in the morning. The night after that he brought it again, and it hadn't changed. I said, sit down, Elias.`;
+    if (mira) t += `\n\nLena: He stops outside engineering first. He waits there until he hears Mira drop something, and then he comes along here. I've decided that I like it.`;
+    if (hasMark("lena", "declined")) t += `\n\nLena: I did ask you before I asked him. You'll remember. I'd like us both to go on not talking about it.`;
     return t + `
+
+Lena: He wanted to know how many months I've got, and he wanted it on paper. He read it. He folded it up, and put it in his boot, and then he took the boot off.
 
 She looks along the blanket at the socks.
 
-"We're not hiding. Nobody asked. He wanted to know how many months I've got, and he wanted it on paper, so I wrote it on paper. He read it. He folded it up, and put it in his boot, and then he took the boot off."
-
-Behind you the corridor goes all the way down into the dark, with a door every few meters. Nobody has tried one of the handles since ten o'clock.`;
+Lena: So nobody has tried a door handle since ten o'clock. We're not hiding, Commander. What are you going to do about it?`;
   },
 
   course_men: () => {
@@ -290,62 +307,70 @@ The other is a movement. Every few hours, something nudges the ring of the ship,
   },
 
   act2_tether_sighting: () => {
-    const f = state.flags, jiro = isAlive("jiro"), lately = rescueSettled("jiro") ? "" : "just ";
-    let t = `The light behind the ship is a garden. It's the agri-annex, which tore off on the first night, and it's four kilometers back with its lamps still on. Somebody alive has been keeping them on. There's one name on the annex roster: Brother Tomas, grower.
+    const f = state.flags, jiro = isAlive("jiro"), lately = rescueSettled("jiro") ? "" : "just ", mira = isAlive("mira");
+    let t = `There's a light behind the ship, and it's a garden: the agri-annex, which tore off on the first night. It's four kilometers back, with its lamps still on.
+
+Somebody alive has been keeping them on. There's one name on the annex roster: Brother Tomas, grower.
 
 ${{
       future: `You've ${lately}turned off the heat in the corridors, for people who haven't been born. This one has.`,
       living: `You've ${lately}taken power from the vault, so that everybody aboard could be warm. It turns out that it wasn't everybody.`
-    }[f.vault_sacrifice] || (jiro ? `You went out for Jiro, and you were glad about it for days. This was behind you the whole time.` : `Four kilometers. You could walk it in an hour, if there were anything to walk on.`)}`;
-    if (isAlive("mira")) t += `\n\n"It's falling behind by eleven meters a second," says Mira. "In nine hours it starts to turn end over end, and then nobody can catch it. We can slow down and meet it. That takes eleven hundred liters of the reserve water, and we don't get it back."`;
+    }[f.vault_sacrifice] || (jiro ? `You went out for Jiro, and you were glad about it for days. This was behind you the whole time.` : `You could walk it in an hour, if there were anything to walk on.`)}`;
+    if (mira) t += `\n\nMira: It's falling behind by eleven meters a second. In nine hours it starts to turn end over end, and then nobody can catch it.
+
+Mira: We can slow down and meet it. That takes eleven hundred liters of the reserve water, and we don't get it back.`;
     else t += `\n\nIn nine hours it starts to turn end over end, and then nobody can catch it. To slow down and meet it takes eleven hundred liters of the reserve water, and you don't get it back.`;
     if (isAlive("elias")) {
-      const tug = `"We turned round for two dead people, Commander," says Elias. "I'd turn round for a live one."`;
+      const tug = `Elias: We turned round for two dead people, Commander. I'd turn round for a live one.`;
       t += `\n\n${{
-        chase: { berthed: tug, stripped: tug, answered: tug, shut: `"We turned round for that tug, and we didn't open it," says Elias. "I'd like to open this one."` }[f.tug]
-          || `"We went after a voice, and there was nobody on the end of it," says Elias. "This one's on the list."`,
-        ignore: `"We let the last one go by," says Elias. "I said that was right. I'm not saying it now."`
-      }[f.signal] || `"Nine hours," says Elias. "One of them's suits. So, eight."`}`;
+        chase: { berthed: tug, stripped: tug, answered: tug, shut: `Elias: We turned round for that tug, and we didn't open it. I'd like to open this one.` }[f.tug]
+          || `Elias: We went after a voice, and there was nobody on the end of it. This one's on the list.`,
+        ignore: `Elias: We let the last one go by. I said that was right. I'm not saying it now.`
+      }[f.signal] || `Elias: Nine hours. One of them's suits. So, eight.`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
         t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
       }
     }
-    if (isAlive("lena") && f.crisis === "vent") t += `\n\n"I can treat thin, and I can treat half blind," says Lena. "I couldn't treat the lower ring."`;
+    if (isAlive("lena") && f.crisis === "vent") t += `\n\nLena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`;
     if (isAlive("amara")) {
-      t += `\n\nAmara has her forehead against the glass. "${{
+      t += `\n\nAmara: ${{
         full: "I've a few trays in here that I'm very proud of, and there's the whole rest of the world out there, on a bit of string.",
         minimal: "You left me the one row, and there's an entire garden out there, with a man in it."
-      }[f.hydro] || "That's every growing thing there is, and poor Tomas."} It's only water, love. I'm the one who'll be short of it."`;
+      }[f.hydro] || "That's every growing thing there is, and poor Tomas."} It's only water, love. I'm the one who'll be short of it.`;
       if (state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
         t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
       }
     }
-    if (jiro) t += `\n\n"I can fly the match on half of that number," says Jiro. "I'd like to."`;
-    return t;
+    if (jiro) t += `\n\nJiro: I can fly the match on half of that water. I'd like to.`;
+    return `${t}\n\n${mira ? `Mira: Do we go back for him?` : `Do you go back for him?`}`;
   },
+
+  // SUN-SECOND-TELLING-02: the hatch at the end of the tether, by what you'd got ready for.,
 
   // SUN-SECOND-TELLING-02: the hatch at the end of the tether, by what you'd got ready for.
   act2_tether_dock: () => {
     const f = state.flags, jiro = isAlive("jiro");
     let t = f.tether_rushed
-      ? `The garden hits the ship much too fast. The bang goes all the way up the spine and comes back. Through the strip you watch the trays go over, one rack and then the next, and then there's only mud, running down the inside of the glass. But the collar has sealed.`
+      ? `The garden hits the ship much too fast. Through the strip you watch the trays go over, one rack and then the next, and then there's only mud, running down the inside of the glass. But the collar has sealed.`
       : `The garden comes in slowly. It takes eight minutes, and the collar closes on it with a noise like somebody putting down a cup. Through the strip you can see the trays, all of them, green to the edges. Not one of them has moved.
 
 The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You've had one tree's worth already. This is a whole field.` : `You'd forgotten that it had a smell.`}`;
     if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed
-      ? `\n\n"It has sealed," says Sela, on the line, from outside. Nobody asks her for anything more.`
-      : `\n\nSela rode it in. "The light is green," she says on the line, and a moment later, "It is still green."`;
+      ? `\n\nSela: It has sealed.\n\nShe says it on the line, from outside. Nobody asks her for anything more.`
+      : `\n\nSela rode it in.\n\nSela: The light is green. It is still green.`;
     else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira rode it in. She reads out the pressure at the seal, and then she reads it out again, in case anybody would like to write it down.`;
     else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias rode it in. He climbs down, and he checks the hatch, and the line, and the hatch. Then he breathes out.`;
     else if (!["sela", "mira", "elias"].some(who => f[`tether_hand_${who}`])) t += `\n\nYou rode it in, with your own two hands on the line. It takes you a minute to let go of it.`;
-    t += `\n\nThen there's a man in the hatch, very thin, holding on to the frame, with his eyes screwed up against the light. It's Brother Tomas. `;
+    t += `\n\nThen there's a man in the hatch, very thin, with his eyes screwed up against the light. It's Brother Tomas. `;
     t += f.tether_rushed
       ? `He has both arms round one tray. It's the only one that's still green.`
       : `He turns round first, and tells the trays that he won't be long.`;
-    if (jiro) t += `\n\n"Is there anybody who didn't make it?" he says. "Rourke," says Jiro. "He was the first." Tomas waits, to see whether there's going to be a list.`;
-    t += `\n\n${jiro ? `"They tell me that you got Jiro before me," he says to you. "You did right. You can't steer by a turnip. But you'd` : `He works out which one of you is the Commander. "You'd`} better go in and count the trays before you shake my hand," says Tomas. "Then see how you feel about it."`;
-    return t;
+    if (jiro) t += `\n\nTomas: Is there anybody who didn't make it?\n\nJiro: Rourke. He was the first.\n\nTomas waits, to see whether there's going to be a list.\n\nTomas: They tell me that you got Jiro before me, Commander. You did right. You can't steer by a turnip.`;
+    else t += `\n\nHe works out which one of you is the Commander.`;
+    return `${t}\n\nTomas: You'd better go in and count the trays before you shake my hand. Then see how you feel about it.`;
   },
+
+  // SUN-SECOND-TELLING-02: Tomas hands over the list, where the first telling has him say it to the ceiling.,
 
   // SUN-SECOND-TELLING-02: Tomas hands over the list, where the first telling has him say it to the ceiling.
   act2_tether_manifest: () => {
@@ -354,23 +379,25 @@ The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You
     if (f.tether_hand_elias && isAlive("elias")) t += ` Elias is still in decon. You can hear him timing the rinse.`;
     else if (f.tether_hand_mira && isAlive("mira")) t += ` Mira is still in decon. She has asked twice what the third rinse is for.`;
     else if (f.tether_hand_sela && isAlive("sela")) t += ` Sela is still in decon, and it's very quiet in there.`;
-    t += ` He waits until the hatch has shut, and then he pushes a notebook across the blanket to you.
+    t += `
 
-"I ate the seeds," he says. "A third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and I sprouted it in the trays, and it didn't taste of anything at all. ${lena && f.vault_sacrifice === "future"
+He waits until the hatch has shut, and then he pushes a notebook across the blanket to you.
+
+Tomas: I ate the seeds. A third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
+
+Tomas: ${lena && f.vault_sacrifice === "future"
       ? `Your doctor tells me that you left the corridors cold sooner than touch the vault. So you'll know what I was supposed to do.`
       : lena && f.vault_sacrifice === "living"
         ? `Your doctor tells me that you took from the vault yourself, so that people could breathe. So I'm not the first. I'm only the first who chewed.`
-        : `You'd have had it from the stock count by Friday, and I wanted to get in ahead of it.`}"
+        : `You'd have had it from the stock count by Friday, and I wanted to get in ahead of it.`}
 
-It's all written down, in pencil: a date, a name, a weight. The first is on the sixth day. Hokkaidō cold-line rice. At the bottom of every page he has put WITH THANKS.
-
-"I'd like the others to be told," says Tomas. "That's only what I'd like. You've a ship to run, and you'll put down whatever you think it can stand to hear."`;
+It's all written down, in pencil: a date, a name, a weight. The first is Hokkaidō cold-line rice. At the bottom of every page he has put WITH THANKS.`;
     // SUN-WEAK-SCENES-01: how the lower ring was written up
-    const board = `\n\n"I could read your casualty board from here," he says. "Lower ring, two names`;
-    if (f.ring === "fault") t += `${board}, pressure failure. I was a chaplain for a long time, Commander. Nobody lowers their voice for a pressure failure."`;
-    else if (f.ring === "carried") t += `${board}, and in another hand it says that you went in and brought them out yourself. I thought, that's somebody I could give the book to."`;
-    else if (f.ring === "named") t += `${board}, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to."`;
-    return t;
+    const board = `\n\nTomas: I could read your casualty board from here. Lower ring, two names`;
+    if (f.ring === "fault") t += `${board}, pressure failure. I was a chaplain for a long time, Commander. Nobody lowers their voice for a pressure failure.`;
+    else if (f.ring === "carried") t += `${board}, and that you went in and brought them out yourself. I thought, that's somebody I could give the book to.`;
+    else if (f.ring === "named") t += `${board}, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to.`;
+    return `${t}\n\nTomas: I'd like the others to be told. You've a ship to run, though. What will you put down?`;
   },
 
   act2_tether_lie: () => {
@@ -389,49 +416,51 @@ Object.assign(TOLD_THIRD, {
     if (state.past_known_by && state.past_known_by.elias) {
       return `You go back to the signal, and it's just where you'd left it, telling an empty room the same few letters and the same place. The log's open next to it. There's a line on the page for your order, and there's nothing on the line.`;
     }
-    if (isAlive("jiro")) return `Jiro asks you to sit down. He has never asked anybody to sit down. He turns the speaker round so that it's facing you.
+    if (isAlive("jiro")) return `Jiro asks you to sit down. He has never asked anybody to sit down. He turns the speaker round so that it's facing you. It's faint. There are some letters, and there's a position, and then there are the same letters.
 
-It's faint. There are some letters, and there's a position, and then there are the same letters.
-
-"That's a person, or it was made out of one," says Jiro. "It isn't us, and it isn't the vault. I've looked up the position on every chart aboard, and it's empty. I asked myself if I'd made a mistake, and I've listed the ones that I could have made, and I hadn't."
+Jiro: That's a person, or it was made out of one. It isn't us, and it isn't the vault. I've looked up the position on every chart aboard, and it's empty.
 
 He turns it down, but not off.
 
-"If we go, it's fuel and it's days, and we don't get those again. If we don't go, it carries on, and I'll know that it's carrying on. It might not be anybody friendly. I'd sooner say that now than have you think of it later, on your own."`;
+Jiro: If we go, it's fuel and it's days, and we don't get those again. If we don't go, it carries on, and I'll know that it's carrying on.
+
+Jiro: It might not be anybody friendly. I'd sooner say that now. What shall I plot?`;
     if (isAlive("mira")) return `${{
       burn: `There's no drive for Mira to look after, so she has been going round turning things off, to hear what's left. This is what's left.`,
       risk: `Mira has the cross-tie in one ear, and something else in the other. She takes that one out, and gives it to you.`
-    }[f.power] || `Mira has turned off everything in the room that hums. She holds up one finger. After a while you can hear it, too.`}
+    }[f.power] || `Mira has turned off everything in the room that hums. She holds up one finger. After a while you can hear it, too.`} It's a few letters, and then a position, very faint. Then it's the same letters.
 
-It's a few letters, and then a position, very faint. Then it's the same letters, after exactly the same gap.
+Mira: It's somebody. It isn't ours, and it isn't the vault's. The position's real enough. I've looked, and there isn't anything at it.
 
-"It's somebody," says Mira. "It isn't ours, and it isn't the vault's. Those were the first two things that I ruled out. The position's real enough. I've looked, and there isn't anything at it."
+She has ruled two columns on the back of a work order. One says GO, and it's full. The other says DON'T GO, and there isn't anything in it.
 
-She has ruled two columns on the back of a work order. The one that says GO is full. "${f.planet === "committed" ? "We'd be coming off the course that you gave us. That's fuel, and that's days" : "That's fuel, and that's days"}, and it's all spent for good," says Mira. The other column says DON'T GO, and there isn't anything in it. "I've been at that one for an hour. I don't know what to put."`;
+Mira: ${f.planet === "committed" ? "We'd be coming off the course that you gave us. That's fuel, and that's days" : "That's fuel, and that's days"}, and it's all spent for good.
+
+Mira: I've been at the other column for an hour. What do I put?`;
     return `There's something on the receiver. It's been there for days, by the look of the log, and nobody was listening. It's a few letters and a position, in what used to be a voice. You look up the position, and it's empty.
 
 You work out what it would cost to go. It's fuel, and it's days, and you'd never see either of them again. Then you try to work out what it would cost to leave it, and you find that you've ruled a line, and written nothing under it.`;
   },
 
   vault_voice: () => {
-    const f = state.flags, vented = f.crisis === "vent" && !isAlive("amara") && !isAlive("sela");
-    let t = `Somebody has left a cup of tea on the deck outside the vault. There's nobody there. The panel on the wall is talking.
+    const f = state.flags, vented = f.crisis === "vent" && !isAlive("amara") && !isAlive("sela"), who = isAlive("mira") ? "Mira" : isAlive("tomas") ? "Tomas" : "";
+    let t = `Somebody has left a cup of tea on the deck outside the vault. There's nobody there. The panel on the wall is talking, in a small, careful voice, like a child who's been told to speak up.
 
-It has a small, careful voice, like a child who's been told to speak up. Halfway through a sentence about cargo, it starts on the dead. ${vented
+Halfway through a sentence about cargo, it starts on the dead. ${vented
       ? `The last three are Marcus Rourke, Amara Vale and Sela.${f.ring === "fault" ? ` With the last two there's a reason. ORDERED, it says. The log says something different, and it was you who wrote the log.` : ``} You go back through the records, and nobody ever put them in.`
       : `The last of them is Marcus Rourke. Nobody ever put him in the records.`}${["berthed", "stripped", "answered"].includes(f.tug)
       ? ` Then there are two more, off the tug, and it has the numbers of their berths.` : ``}`;
     const why = { living: `You took some of its power, and that woke it up.`, future: `You left its power on when you turned everything else down, so it never went to sleep.` }[f.vault_priority]
       || `The power dipped, and that woke it up.`;
-    if (isAlive("mira")) t += `\n\n"At the other end, there'd have been a crew here who wanted to know how the cargo was," says Mira. "${why} So it's telling them. It has a job, and it hasn't been told that this isn't the place."`;
-    else t += `\n\nAt the other end, there'd have been a crew here who wanted to know how the cargo was. The power dipped, and that woke it up, and so it's telling them. There isn't anybody in there. It has a job, and it hasn't been told that this isn't the place.`;
-    if (isAlive("tomas")) t += `\n\nTomas gets up when he sees you. He'd been sitting in the dark, a little way along. "I only come to keep it company," he says. "I'd be obliged if that didn't get about."`;
-    if (isAlive("mira") || isAlive("tomas")) {
+    if (isAlive("mira")) t += `\n\nMira: ${why} It's meant to tell somebody at the other end how the cargo is. It hasn't been told that this isn't the place.`;
+    else t += `\n\nAt the other end, there'd have been a crew here who wanted to know how the cargo was. The power dipped, and that woke it up, and so it's telling them. It has a job, and it hasn't been told that this isn't the place.`;
+    if (isAlive("tomas")) t += `\n\nTomas gets up when he sees you. He'd been sitting in the dark, a little way along.\n\nTomas: I only come to keep it company. I'd be obliged if that didn't get about.`;
+    if (who) {
       const extra = [];
       if (isAlive("amara")) extra.push(`Amara's given it a plant.`);
       if (isAlive("sela")) extra.push(`Sela wished it good night, and then she waited, in case.`);
       if (isAlive("elias")) extra.push(`Elias would like the wire cut.`);
-      t += `\n\n"It's getting visitors," says ${isAlive("mira") ? "Mira" : "Tomas"}.${extra.length ? ` "${extra.join(" ")}"` : ``}`;
+      t += `\n\n${who}: It's getting visitors.${extra.length ? ` ${extra.join(" ")}` : ``}\n\n${who}: So does it stay on?`;
     }
     return t;
   },
@@ -441,73 +470,78 @@ It has a small, careful voice, like a child who's been told to speak up. Halfway
     if (hat === "living") return `You give it to the ring. The fans pick up, and you can feel it on your face. In the vault the number starts to drop, and it goes on for longer than you'd thought, and then it stops. That's the number now. Nobody can make it go back.`;
     if (hat === "future") return `You give it to the vault. The number there holds. It's the same as it was this morning. Then the fans in the ring run down, one after another, and you can hear people working out what that means.`;
     if (hat === "split") return `You give each of them some, and it isn't enough for either. They both stay on. There are two numbers up on the board now that will only ever get smaller.`;
-    const pri = f.vault_priority || "both";
+    const pri = f.vault_priority || "both", mira = isAlive("mira");
     let t = `Two breakers go at once, with a bang that you can feel in your teeth. One of them's the vault. The other's the ring that you all live in.
 
-${isAlive("mira") ? `Mira has got to them already. "I can save one of these properly," she says. "The other one gets burned while I'm doing it, and it won't be the same again."` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
+${mira ? `Mira: I can save one of these properly. The other one gets burned while I'm doing it, and it won't be the same again.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
     // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other.
-    if (isAlive("elias")) t += `\n\nElias is in the door of the vault, with his hand flat on the nearest cylinder. "This was colder a minute ago," he says.${f.elias_power === "high" ? ` "You had me stand over people so that this would get there."` : ``}`;
-    if (isAlive("jiro")) t += `\n\n"It says on the flight plan who the passengers are," says Jiro. "It's them. We're down as crew."`;
-    if (isAlive("lena")) t += `\n\n"It's four degrees down here," says Lena, over the intercom. "${{
-      vent: "You've already emptied one section on me, and I'd like to keep the rest",
-      cut: "You cut a hole in a ship to get some of these people out, and I'd like to keep them",
-      self: "You breathed something horrible to get some of these people out, and I'd like to keep them"
-    }[f.crisis] || "I've got a ring full of people, and I'd like to keep them"}."`;
-    if (isAlive("tomas")) t += `\n\n"There isn't a clean one," says Tomas. "I've looked at the pair of them for you."`;
-    if (isAlive("amara")) t += `\n\n"${{
-      minimal: "I've put the one row to bed in my own bunk, love",
-      rebuild: "I've put the bit of scrub to bed in my own bunk, love"
-    }[f.hydro] || "I've put the trays to bed in my own bunk, love"}," says Amara, farther off.`;
-    if (isAlive("sela")) t += `\n\n"I am quite warm enough," says Sela. It takes her three goes to say it.`;
+    if (isAlive("elias")) t += `\n\nElias is in the door of the vault, with his hand flat on the nearest cylinder.\n\nElias: This was colder a minute ago.${f.elias_power === "high" ? ` You had me stand over people so that this would get there.` : ``}`;
+    if (isAlive("jiro")) t += `\n\nJiro: It says on the flight plan who the passengers are. It's them. We're down as crew.`;
+    if (isAlive("lena")) t += `\n\nLena: It's four degrees down here in the ring. ${{
+      vent: "You've already emptied one section on me, and I'd like to keep the rest.",
+      cut: "You cut a hole in a ship to get some of these people out, and I'd like to keep them.",
+      self: "You breathed something horrible to get some of these people out, and I'd like to keep them."
+    }[f.crisis] || "I've got people in here, and I'd like to keep them."}`;
+    if (isAlive("tomas")) t += `\n\nTomas: There isn't a clean one. I've looked at the pair of them for you.`;
+    if (isAlive("amara")) t += `\n\nAmara: ${{
+      minimal: "I've put the one row to bed in my own bunk, love.",
+      rebuild: "I've put the bit of scrub to bed in my own bunk, love."
+    }[f.hydro] || "I've put the trays to bed in my own bunk, love."}`;
+    if (isAlive("sela")) t += `\n\nSela: I am quite warm enough.\n\nIt takes her three goes to say it.`;
     t += pri === "future" ? `\n\nThe ones in the vault come first. You've told people so.${isAlive("elias") ? ` Elias was there when you said it, and he hasn't taken his eyes off you.` : ``}`
       : pri === "living" ? `\n\nThe people out here come first. You've told them so. You'd never noticed before how bright the vault's number was.`
         : `\n\nYou've been saying "both" since the day you came aboard. There isn't enough left to say it with.`;
-    if (isAlive("mira")) t += `\n\n"${{
+    return `${t}\n\n${mira ? `Mira: ${{
       cut: "I've already turned off whatever we could do without. ",
       burn: "There aren't any capacitors to throw at it. ",
       risk: "There isn't a clever way round this one. "
-    }[f.power] || ""}I have one hand free," says Mira. "Tell me which of them it goes on."`;
-    return t;
+    }[f.power] || ""}I have one hand free. Which of them does it go on?` : `You have one hand free. Which of them does it go on?`}`;
   },
+
+  // SUN-THIRD-RUN-02: the reel of thread, or her hand up for quiet.,
 
   // SUN-THIRD-RUN-02: the reel of thread, or her hand up for quiet.
   lamp_on: () => {
     const f = state.flags, mira = isAlive("mira");
     if (livesTaken()) return `A reel of black thread comes rolling down the corridor at two in the morning. It goes past your boot, and hits the wall, and falls over.
 
-You follow it back. At the other end there's Elias, on the deck outside medbay, with a needle between his teeth and a doctor's coat over his knees. He holds out his hand for the reel. You give it to him.
+You follow it back. Elias is on the deck outside medbay, with a needle between his teeth and a doctor's coat over his knees. You give him the reel.
 
-"The pocket," he says, when he's got the needle out. "She carries an oxygen key in it. It weighs more than the pocket does." He wets the thread. "I do it when she's asleep. It's been every week. She told me that they've got a very good laundry here."
+Elias: The pocket. She carries an oxygen key in it. It weighs more than the pocket does. I do it when she's asleep, every week. She told me that they've got a very good laundry here.
+
+He sews for a bit.
 
 ${state.romance.lena
-      ? `He sews for a bit. "I'm on this door at night," he says. "You go in, and you come out, and I look at the other wall. I thought you should know that there's somebody looking at the other wall."`
-      : `He sews for a bit. "You kept her company, one night," he says. "I could hear it from here. She's got a laugh. ${mira ? `I asked Mira if it was a pump.` : `I'd put it down as a pump.`} I've still got it in the log as a pump."`}
+      ? `Elias: I'm on this door at night. You go in, and you come out, and I look at the other wall. I thought you should know that there's somebody looking at the other wall.`
+      : `Elias: You kept her company, one night. I could hear it from here. She's got a laugh. ${mira ? `I asked Mira if it was a pump.` : `I'd put it down as a pump.`} I've still got it in the log as a pump.`}
 
-You ask him if he's ever going to say anything.
+You: Are you ever going to say anything?
 
-"I had it worked out, by the lower ring," says Elias. "It was one sentence. Then I took a word out, and it fell down."
+Elias: I had it worked out, by the lower ring. It was one sentence. Then I took a word out, and it fell down.
 
 He bites the thread off. He folds the coat in three, with the pocket on top, and he holds it out to you on both hands, like something with a flag on it.`;
-    let t = `Lena puts her hand up before you're properly through the door. It means stop, and it means be quiet. It's after two in the morning. There's one lamp on in medbay, with a chart propped in front of it to keep the light off the bed.
+    let t = `Lena puts her hand up before you're properly through the door. It means stop, and it means be quiet. It's after two in the morning, and there's one lamp on in medbay.
 
-She has the chair pulled up to the second cot, and one bare leg over the edge of the mattress. Her doctor's coat is open, and what she has on under it was never meant for visitors. Elias Kane is asleep on the cot, on his face. He has one hand shut round her ankle, as if somebody had told him to guard it.
+She has the chair pulled up to the second cot, and one bare leg over the edge of the mattress. Her doctor's coat is open, and what she has on under it was never meant for visitors.
 
-"I can't move," she says, very low. She seems pleased about it. "It's been four hours. I've done all of the charts that I can reach."\n\n`;
+Elias Kane is asleep on the cot, on his face. He has one hand shut round her ankle, as if somebody had told him to guard it.
+
+Lena: I can't move. It's been four hours. I've done all of the charts that I can reach.\n\n`;
     t += {
-      self: `"I'd got you in this bed, with your lungs," she says. "He was running your ship, and he'd come in every hour, and look at you, and go out again. About the ninth time I moved my feet, so that he could sit on the end."`,
-      vent: `"You remember what supper was like, after the lower ring," she says. "Mira took hers away, and you didn't come. There were six chairs, and him, and me. He moved down one every night. It took him till the Thursday."`,
-      cut: `"You'd cut the wall," she says. "He came at three in the morning, to tell me what the hull was. I told him that I was a doctor. He came the next night, and told me again. So I got up, and put the kettle on."`
-    }[f.crisis] || `"He came at three in the morning, to tell me what the hull was," she says. "I told him that I was a doctor. He came the next night, and told me again. So I got up, and put the kettle on."`;
-    if (mira) t += `\n\nShe reaches for another chart, and can't get to it. "He goes the long way round, past engineering," she says. "He likes to know that Mira's still in there, being rude to something. Then he comes here. I'd think less of him if he didn't."`;
-    if (hasMark("lena", "declined")) t += `\n\n"You had the first offer," says Lena. "You were very nice about it. That's the last time that either of us brings it up."`;
+      self: `Lena: I'd got you in this bed, with your lungs. He was running your ship, and he'd come in every hour, and look at you. About the ninth time I moved my feet, so that he could sit on the end.`,
+      vent: `Lena: You remember what supper was like, after the lower ring. There were six chairs, and him, and me. He moved down one every night. It took him till the Thursday.`,
+      cut: `Lena: You'd cut the wall. He came at three in the morning, to tell me what the hull was. I told him that I was a doctor. He came the next night, and told me again.`
+    }[f.crisis] || `Lena: He came at three in the morning, to tell me what the hull was. I told him that I was a doctor. He came the next night, and told me again.`;
+    if (mira) t += `\n\nLena: He goes the long way round, past engineering. He likes to know that Mira's still in there, being rude to something. I'd think less of him if he didn't.`;
+    if (hasMark("lena", "declined")) t += `\n\nLena: You had the first offer. You were very nice about it. That's the last time that either of us brings it up.`;
     return `${t}
 
 His boots are by the bed. They're side by side, and they've been polished.
 
-"We'd have told you, if you'd asked," says Lena. "He asked me how long I've got, and I said months. He asked for that in writing. I thought, well, that's that. Then he sat down there and unlaced his boots."
+Lena: He asked me how long I've got, and he asked for that in writing. I thought, well, that's that. Then he sat down there and unlaced his boots.
 
-It's a good lock on that hatch, and nobody has checked it since ten. The ship seems to be managing.`;
+Lena: Nobody has checked that hatch since ten. The ship seems to be managing. Is it going to be allowed to?`;
   },
 
   course_men: () => {
@@ -523,97 +557,102 @@ The second one says RING MOVED AGAIN. There aren't any words under that. There a
   },
 
   act2_tether_sighting: () => {
-    const f = state.flags, jiro = isAlive("jiro"), lately = rescueSettled("jiro") ? "" : "just ";
-    let t = `There's a line on the roster through Brother Tomas. He was the grower in the agri-annex, and he'd been a hospital chaplain before that, and the annex went in the breach.
+    const f = state.flags, jiro = isAlive("jiro"), mira = isAlive("mira"), lately = rescueSettled("jiro") ? "" : "just ";
+    let t = `There's a line on the roster through Brother Tomas. He was the grower in the agri-annex, and the annex went in the breach.
 
-This morning the scope has found the annex. It's four kilometers astern, all in one piece, and it's drifting. It's lit up green from the inside. Plants don't turn on their own lamps.
+This morning the scope has found it. It's four kilometers astern, all in one piece, and it's lit up green from the inside. Plants don't turn on their own lamps.
 
 ${{
       future: `You've ${lately}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
       living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you were out by one.`
     }[f.vault_sacrifice] || (jiro ? `You've had Jiro home for days. There were two of them out there, and only one of them had a way to knock.` : `From the window it's about as big as the light over a fire exit.`)}`;
-    if (isAlive("mira")) t += `\n\n"It's going away from us at eleven meters a second, and that figure's going up," says Mira. "After nine hours it starts to roll, and you can't dock with something that's rolling. To match it, we'd have to throw something out of the back of us. All we've got enough of is water. It's eleven hundred liters, from the reserve. I've been trying to get that number down. That's it down."`;
+    if (mira) t += `\n\nMira: It's going away from us at eleven meters a second. After nine hours it starts to roll, and you can't dock with something that's rolling.
+
+Mira: To match it, we'd have to throw eleven hundred liters out of the back of us, from the water reserve. I've been trying to get that number down. That's it down.`;
     else t += `\n\nThe board gives it nine hours. After that it starts to roll, and nothing can dock with it. To match it, you'd have to throw eleven hundred liters of the reserve water out of the back of the ship. That's as low as the number goes.`;
     if (isAlive("elias")) {
-      const dead = `He puts his finger on the roster, on the line. "We went after that tug, and they'd been dead for days. This one's got his lamp on."`;
-      t += `\n\n"It's nine hours, and I want one of them for the suits," says Elias. "You can have the other eight to think." ${{
+      const dead = `We went after that tug, and they'd been dead for days. This one's got his lamp on.`;
+      t += `\n\nElias: ${{
         chase: { berthed: dead, stripped: dead, answered: dead,
-          shut: `He puts his finger on the roster, on the line. "We went all the way to that tug, and we never looked inside. I'd like to look inside this."` }[f.tug]
-          || `He puts his finger on the roster, on the line. "That signal never told us who it was. I know who this is."`,
-        ignore: `He puts his finger on the roster, on the line. "I told you to leave the last one. I had a lot to say about fuel. I haven't today."`
-      }[f.signal] || ``}`;
+          shut: `We went all the way to that tug, and we never looked inside. I'd like to look inside this.` }[f.tug]
+          || `That signal never told us who it was. I know who this is.`,
+        ignore: `I told you to leave the last one. I had a lot to say about fuel. I haven't today.`
+      }[f.signal] || `It's nine hours, and I want one of them for the suits. You can have the other eight to think.`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
         t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
       }
     }
-    if (isAlive("lena")) t += `\n\n"If it's him, he's been eating seeds, and staring at grow lamps," says Lena. "So I'll be getting somebody who's half blind, and about half the size. I've got things for that. ${f.crisis === "vent" ? "I hadn't got anything for the lower ring." : "I haven't got anything for dead."}"`;
+    if (isAlive("lena")) t += `\n\nLena: I'll be getting somebody who's half blind, and about half the size. I've got things for that. ${f.crisis === "vent" ? "I hadn't got anything for the lower ring." : "I haven't got anything for dead."}`;
     if (isAlive("amara")) {
-      t += `\n\n${{
-        full: `"And me so proud of my few green trays," says Amara. "He's had the whole garden out there with him, in the cold."`,
-        minimal: `"You left me the one row," says Amara, "and there he is with the whole garden, out in the cold."`
-      }[f.hydro] || `"That's Tomas, and that's the whole garden," says Amara. "I'd said goodbye to the pair of them."`} She has her hand flat on the scope, as if you could warm it. "Spend the water, love. I'll go thirsty, and I'll complain, and you're not to listen to me."`;
+      t += `\n\nAmara: ${{
+        full: `And me so proud of my few green trays. He's had the whole garden out there with him, in the cold.`,
+        minimal: `You left me the one row, and there he is with the whole garden, out in the cold.`
+      }[f.hydro] || `That's Tomas, and that's the whole garden. I'd said goodbye to the pair of them.`} Spend the water, love. I'll complain, and you're not to listen to me.`;
       if (state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
         t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
       }
     }
-    if (jiro) t += `\n\n"He ought to be ninety kilometers back," says Jiro. "We burned the engine when you came for me, and he's still there. So he's been throwing out his own water, to stay with us. I make it that he has about a day of that left." He already has the plot out, with a line on it. "I could match him on half of what you've been told. I'd be glad of something to fly."`;
-    if (isAlive("sela")) t += `\n\n"He has been keeping a garden for people who could not see it," says Sela. "I would like to tell him that we can see it now."`;
-    return t;
+    if (jiro) t += `\n\nJiro: I could match him on half of what you've been told. I'd be glad of something to fly.`;
+    if (isAlive("sela")) t += `\n\nSela: He has been keeping a garden for people who could not see it. I would like to tell him that we can see it now.`;
+    return `${t}\n\n${mira ? `Mira: Nine hours. Do I open the valve?` : `Nine hours. Do you open the valve?`}`;
   },
 
   act2_tether_dock: () => {
     const f = state.flags, jiro = isAlive("jiro");
     let t = f.tether_rushed
-      ? `You hit it, and it hits you back. Somebody's cup goes the whole length of the corridor. Through the strip you see the garden get up, all of it, and lie down again the other way, and after that you can't see anything, because the glass is brown. There's nothing the matter with the collar. It's as tight as a drum.
+      ? `You hit it, and it hits you back. Through the strip you see the garden get up, all of it, and lie down again the other way, and after that you can't see anything, because the glass is brown. There's nothing the matter with the collar.
 
 The hatch opens, and it comes out over your boots. It's water, and soil, and a great many small leaves.`
-      : `It takes eight minutes, and you only know that it's over because people have started to breathe. The ring has the collar. Through the strip there's a garden, in rows, and nobody has spilled a spoonful of it.
+      : `It takes eight minutes, and you only know that it's over because people have started to breathe. Through the strip there's a garden, in rows, and nobody has spilled a spoonful of it.
 
 The hatch opens, and for a moment nobody goes in. ${f.tug_tree ? `It's what that one tree smelled of, and there are four walls of it.` : `It's the smell. It's wet soil, and you'd have said that you didn't miss it.`}`;
     if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed
       ? `\n\nSela was on the line for it. She says one word, and it's that it has sealed, and she stays out there for some time afterward.`
-      : `\n\nSela was on the line for it. "I could see the light for the whole of the way," she says. "It did not go out once."`;
-    else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira was on the line for it. She gives you the pressure at the collar, to two places. "That's a good number," she says, and you can hear how long she'd been waiting to say it.`;
-    else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias was on the line for it. He checks the line, the collar and the hatch, and he says the name of each of them out loud. Then he says, "In."`;
+      : `\n\nSela was on the line for it.\n\nSela: I could see the light for the whole of the way. It did not go out once.`;
+    else if (f.tether_hand_mira && isAlive("mira")) t += `\n\nMira was on the line for it. She gives you the pressure at the collar, to two places.\n\nMira: That's a good number.`;
+    else if (f.tether_hand_elias && isAlive("elias")) t += `\n\nElias was on the line for it. He checks the line, the collar and the hatch, and he says the name of each of them out loud.\n\nElias: In.`;
     else if (!["sela", "mira", "elias"].some(who => f[`tether_hand_${who}`])) t += `\n\nYou were on the line for it yourself. There wasn't anybody to tell how it was going, so you'd told the line.`;
-    t += `\n\nHe comes out sideways, feeling along the wall, because he can't see where the sill is. He's had grow lamps in his eyes since the breach, and nothing to eat that you'd call a meal. His jacket would go round him twice. His fingernails are black. `;
+    t += `\n\nBrother Tomas comes out sideways, feeling along the wall, because he can't see where the sill is. He's had grow lamps in his eyes since the breach. His jacket would go round him twice. `;
     t += f.tether_rushed
       ? `There's one tray held against his front, and it's green. He'd put himself between it and the wall.`
       : `He goes back in for a moment, to turn down a lamp. He'd never have left a room with them all on.`;
-    if (jiro) t += `\n\nJiro's there to meet him. He has brought a chart with him, and he can't think why. "Who's dead?" says Tomas. "Rourke," says Jiro. "He went first." Then he opens out the chart, and looks at that.`;
-    t += `\n\nThe chalk's already out. He's up on the board before he's got as far as the bend, and nobody has found him a bed.`;
-    t += `\n\n${jiro ? `"You'll be the Commander," says Tomas. "You fetched the man with the maps before the man with the beans. I'd have worried about you, if you hadn't."` : `"You'll be the Commander," says Tomas. "They all looked at you before they looked at me."`} He gets hold of your sleeve. "Don't you thank me yet. You go in there and count the trays. Then come back and do it, if it's still what you want to do."`;
+    if (jiro) t += `\n\nTomas: Who's dead?\n\nJiro: Rourke. He went first.`;
+    t += `\n\n${jiro ? `Tomas: You'll be the Commander. You fetched the man with the maps before the man with the beans. I'd have worried about you, if you hadn't.` : `Tomas: You'll be the Commander. They all looked at you before they looked at me.`}
+
+He gets hold of your sleeve.
+
+Tomas: Don't you thank me yet. You go in there and count the trays. Then come back and do it, if it's still what you want to do.`;
     return t;
   },
 
   act2_tether_manifest: () => {
     const f = state.flags, lena = isAlive("lena");
     let t = lena
-      ? `Lena has put Tomas in the bed by the wall, and hung up a blanket to keep the light off him. "He'll do," she says. "He's had his fluids, and he's had a talking-to." Then she finds that there's something she needs from next door.`
+      ? `Lena has put Tomas in the bed by the wall, and hung up a blanket to keep the light off him. Then she finds that there's something she needs from next door.`
       : `Somebody has put Tomas in the bed by the wall, and hung up a blanket to keep the light off him. There's a drip in his arm. He's been told not to touch it, and he's looking at it.`;
     if (f.tether_hand_elias && isAlive("elias")) t += ` Elias is still in decon, standing up straight for it.`;
     else if (f.tether_hand_mira && isAlive("mira")) t += ` Mira is still in decon, having words with the timer.`;
     else if (f.tether_hand_sela && isAlive("sela")) t += ` Sela is still in decon. She has asked if she can keep the soil.`;
     t += `
 
-"I've buried a good many people," says Tomas. "There's a way to begin, and once you've begun, it goes along by itself. I've been lying here looking for the way to begin this, and I don't believe that there is one."
+Tomas: I've buried a good many people. There's a way to begin that. I've been lying here looking for the way to begin this, and I don't believe that there is one.
 
-He puts his hands together on the blanket, and takes them apart again.
-
-"${lena && f.vault_sacrifice === "future"
+Tomas: ${lena && f.vault_sacrifice === "future"
       ? `Your doctor says that you put your own people in the dark, sooner than hurt the vault. I rather wish that she hadn't told me that first.`
       : lena && f.vault_sacrifice === "living"
         ? `Your doctor says that you hurt the vault yourself, so that people could breathe. It was kind of her to tell me that first.`
-        : `It'll be in the stock list, so I'd like to say it before the stock list does.`} I had the seeds for the vault out there with me, and I ate them. I had a third, near enough. I sprouted them in the trays, a kind at a time, and there were thirty-one kinds. I began on the sixth day with the Hokkaidō rice. That was for the first field. It kept me alive, and it tasted of nothing whatever, and I said grace."
+        : `It'll be in the stock list, so I'd like to say it before the stock list does.`}
 
-Then he gives you the names. He does all thirty-one, in order, and he doesn't hurry. It's the voice that he'd have for a graveside. When he's finished, you find that you've stood up.
+Tomas: I had the seeds for the vault out there with me, and I ate them. A third, near enough. I began on the sixth day with the Hokkaidō rice, and I said grace.
 
-"That's the whole of it," says Tomas. "What you say to the rest of them is for you to settle. I'd sooner that they knew. But you know what they can bear, and I don't, and if you ask me to keep it shut, I can do that. I've had the training."`;
+Then he gives you the names. He does all thirty-one, in order, and he doesn't hurry. When he's finished, you find that you've stood up.`;
     // SUN-WEAK-SCENES-01: how the lower ring was written up
-    if (f.ring === "fault") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, pressure failure. Nobody has mentioned it to me. People can't generally stop telling you about a pressure failure."`;
-    else if (f.ring === "carried") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, and somebody has written next to them that it was you who went in for them. It doesn't say who gave the order. I've nothing to say to you about it yet. But it made this easier to say."`;
-    else if (f.ring === "named") t += `\n\nHe's quiet for a bit. "There's a board across from this bed, with the casualties on it," he says. "I've been practicing my reading. Lower ring, two names, and next to those there's yours, and ordered. I've nothing to say to you about it yet. But it made this easier to say."`;
-    return t;
+    if (f.ring === "fault") t += `\n\nTomas: There's a board across from this bed. Lower ring, two names, pressure failure. People can't generally stop telling you about a pressure failure. Nobody has mentioned it.`;
+    else if (f.ring === "carried") t += `\n\nTomas: There's a board across from this bed. Lower ring, two names, and somebody has written that it was you who went in for them. It made this easier to say.`;
+    else if (f.ring === "named") t += `\n\nTomas: There's a board across from this bed. Lower ring, two names, and next to those there's yours, and ordered. It made this easier to say.`;
+    return `${t}
+
+Tomas: I'd sooner that the others knew. But you know what they can bear, and I don't. Do we tell them, or do I keep it shut?`;
   }
 });
 

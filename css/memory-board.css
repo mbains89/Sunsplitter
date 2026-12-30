@@ -55,8 +55,6 @@
 .memory-ending-title {
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #e4e4e4;
 }
 
@@ -67,8 +65,6 @@
   color: var(--focus);
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .memory-forks {
@@ -90,8 +86,6 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--dim);
 }
 
@@ -147,7 +141,7 @@
   margin: 16px auto 0;
   padding: 12px;
   border: 1px solid rgba(242, 243, 245, 0.28);
-  background: rgba(8, 9, 11, 0.92);
+  background: rgba(12, 15, 19, 0.92);
 }
 
 #memory-forget-confirm.visible {

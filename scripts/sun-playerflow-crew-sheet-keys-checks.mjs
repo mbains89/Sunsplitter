@@ -24,7 +24,7 @@ const startRun = async (options = {}) => {
   context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options });
   page = await context.newPage();
   await page.goto(url);
-  await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
+  await page.getByRole("button", { name: "I am 18 or over", exact: true }).click();
   await page.locator("#btn-begin").click();
   // SUN-ONE-EVENING-01: a first run has no form here. It comes after Lena.
   await page.locator("#cinematic-skip").click();
@@ -87,7 +87,7 @@ test("the questions are asked by keyboard, inside the sheet, and change nothing"
   await page.evaluate(() => { closeCrewSheet(); state.flags.priority = "repairs"; openCrewSheet("elias"); });
   const before = await snapshot(), seen = [];
   const questions = await page.evaluate(() => Object.keys(CREW_QUESTIONS).length);
-  for (const id of ["crew-sheet-prev", "crew-sheet-next"]) { await page.keyboard.press("Tab"); assert.equal(await page.evaluate(() => document.activeElement.id), id); } // SUN-YOU-AND-THEM-01
+  for (const id of ["crew-sheet-picture", "crew-sheet-prev", "crew-sheet-next"]) { await page.keyboard.press("Tab"); assert.equal(await page.evaluate(() => document.activeElement.id), id); } // SUN-YOU-AND-THEM-01
   for (let n = 0; n < questions; n++) {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");

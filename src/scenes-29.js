@@ -138,7 +138,7 @@ registerScenes({
         t += `The maintenance records have the forecasts in them, and they're dated before any warning went out. Whoever wrote the passenger lists had longer than the people on the pads were told.\n\n`;
       }
       if (isAlive("amara")) {
-        t += `Amara: "I was on the station's secondary ring with the manifest in my hands. There was still a line, love, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge."\n\n`;
+        t += `Amara: I was on the station's secondary ring with the manifest in my hands. There was still a line, love, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
       }
       if (isAlive("tomas")) {
         t += `Tomas will not call anyone evil. "I've sat with families," he says. "There'd be three stories of the one night, and nobody lying."\n\n`;

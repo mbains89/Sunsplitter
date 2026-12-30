@@ -161,24 +161,26 @@ The other isn't a light. It is a line in the attitude log. Something is nudging 
       const told = toldOtherwise("course_open"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
       if (told) return told;
       const reach = courseReach(), second = state.flags.course_leg === "second";
+      const mira = isAlive("mira");
       if (reach.length === 1) {
         return `The tender's fuel is sitting in the small tanks, and it is good for exactly one more stop.
 
-The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}.`;
+The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}. Do you go and see?`;
       }
       let t = `${second ? `The small tanks have filled again. There is one more short burn in them, out and back.` : `There is a little fuel in the small tanks. It is good for one short trip, out and back.`} Two strange things are close enough to go and look at, and there is only enough for one.
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
       // The second time of asking, nobody says again what they said at the first.
       const blister = state.flags.course === "blister", eased = !courseSeen().length;
-      if (second && blister && isAlive("jiro")) t += `\n\n"Two more," says Jiro. "Somebody had a thumb on one of them, so I've drawn it again."`;
-      else if (isAlive("jiro")) t += `\n\n"I can place them both to the meter," says Jiro. "Please don't ask me what they are."`;
-      else if (second && isAlive("elias")) t += `\n\n"Same terms," says Elias. "You get one. You don't get to know about the other."`;
-      else if (isAlive("elias")) t += `\n\n"One of them," says Elias. "I'd want to know what I was leaving behind me, too. You don't get that."`;
-      if (second && isAlive("mira")) t += eased
-        ? `\n\n"Or give the fuel to the hull again," says Mira. "There's always another frame."`
-        : `\n\n"Or give the fuel to the hull," says Mira. "The frames aft sound as if they're about to go."`;
-      else if (isAlive("mira")) t += `\n\n"Or give the fuel to the hull," says Mira. "I've asked four times. It's in the log."`;
+      if (second && blister && isAlive("jiro")) t += `\n\nJiro: Two more. Somebody had a thumb on one of them, so I've drawn it again.`;
+      else if (isAlive("jiro")) t += `\n\nJiro: I can place them both to the meter. Please don't ask me what they are.`;
+      else if (second && isAlive("elias")) t += `\n\nElias: Same terms. You get one. You don't get to know about the other.`;
+      else if (isAlive("elias")) t += `\n\nElias: One of them. I'd want to know what I was leaving behind me, too. You don't get that.`;
+      if (second && mira) t += eased
+        ? `\n\nMira: Or give the fuel to the hull again. There's always another frame.`
+        : `\n\nMira: Or give the fuel to the hull. The frames aft sound as if they're about to go.`;
+      else if (mira) t += `\n\nMira: Or give the fuel to the hull. I've asked four times. It's in the log.`;
+      t += `\n\n${mira ? `Mira: What's it for, this time?` : `What do you want it for?`}`;
       return t;
     },
     get choices() {
@@ -250,6 +252,7 @@ function courseShapeHtml(at, x) {
   const shape = COURSE_SHAPES[at.label];
   if (!shape) return "";
   const [name, w, h] = shape;
+  if (name !== "earth") x = Math.min(x, 146 - w / 2); // clear of the names, which begin at 152
   return `<image class="course-shape${at.kind === "missed" ? " course-lost" : ""}" href="images/map_${name}.webp" x="${x - w / 2}" y="${name === "earth" ? at.y - 66 : at.y - h / 2}" width="${w}" height="${h}"/>`;
 }
 
@@ -280,7 +283,7 @@ function courseMapHtml(near) {
     const glow = { light: ["blue", 27], boat: ["yellow", 22], here: ["amber", 48] }[at.kind];
     const drawn = (at.side ? `<path class="course-spur" d="M${at.x} ${y + 16} Q${at.x + 8} ${y + 2} ${x} ${y}"/>` : "") +
       (glow ? `<circle cx="${x}" cy="${y}" r="${glow[1]}" fill="url(#map-glow-${glow[0]})"/>` : "") +
-      (at.kind === "here" ? `<image class="course-shape" href="images/map_ship.webp" x="${x - 50}" y="${y - 36}" width="100" height="73"/><circle class="course-ring" cx="${x}" cy="${y}" r="41"/>` : "") +
+      (at.kind === "here" ? `<image class="course-shape" href="images/map_ship.webp" x="${x - 50}" y="${y - 36}" width="100" height="73"/><path class="course-ring" transform="translate(${x - 54} ${y - 54}) scale(4.5)" d="M12.6 2.9C6.8 2.7 2.9 6.9 3 12.2c.1 5.3 4.3 8.9 9.3 8.8 5.2-.1 8.8-4.1 8.7-9.2C20.9 6.9 17.3 3.3 11.5 3.3"/>` : "") +
       (at.kind === "reached" || at.kind === "missed" ? courseShapeHtml(at, x) : "") +
       (at.kind === "light" || at.kind === "boat" ? `<circle class="course-dot course-${at.kind}" cx="${x}" cy="${y}" r="4"/>` : "") +
       (at.kind === "light" ? `<path class="course-sight" d="M${x} ${y - 19} v9 m0 20 v9 M${x - 19} ${y} h9 m20 0 h9 M${x - 12} ${y} a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0"/>` : "") +
@@ -305,7 +308,10 @@ function drawingTap(event) {
   if (!spot || !list) return;
   const choices = scenes[state.scene].choices, order = (typeof choices === "function" ? choices() : choices)[spot.dataset.go];
   const button = order && [...list.querySelectorAll("button")].find(b => b.textContent.includes(order.text));
-  if (!button || !button.offsetParent) return;
+  if (!button) return;
+  // SUN-THE-TURN-01: the buttons come with the last page, so a tap on a place goes on to it. "Read back" has the rest.
+  for (let n = 0; n < 40 && sceneReveal && turnPages; n++) readOnFromControl({ detail: 1 });
+  if (!button.offsetParent) return;
   for (const other of document.querySelectorAll(".drawing-picked, .drawing-pointed")) other.classList.remove("drawing-picked", "drawing-pointed");
   spot.classList.add("drawing-pointed");
   button.classList.add("drawing-picked");

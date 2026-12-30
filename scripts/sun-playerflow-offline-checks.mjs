@@ -82,7 +82,7 @@ assert.ok(!/localStorage|sunsplitter_/.test(worker) && !/setItem|persistSave/.te
 assert.ok(!/https?:\/\//.test(worker), "the worker names a site");
 for (const file of ["app.webmanifest", ...[...html.matchAll(/href="(icons\/app_icon[^"]+)"/g)].map(m => m[1]), ...manifest.icons.map(icon => icon.src)]) assert.ok(existsSync(resolve(ROOT, file)), file);
 assert.match(html, /<link rel="manifest" href="app\.webmanifest">/); assert.match(html, /<link rel="apple-touch-icon" href="icons\/app_icon_180\.png">/);
-assert.match(html, /<p id="offline-line" class="menu-chip hidden">/); assert.match(html, /<p id="home-screen-note" class="title-save-status hidden">/);
+assert.match(html, /<p id="offline-line" class="set-note hidden">/); assert.match(html, /<p id="home-screen-note" class="title-save-status hidden">/);
 // SUN-SAFARI-SAVES-01: the line about Safari and a week away is for Safari on an iPhone, and not for the Home Screen.
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
 for (const [userAgent, standalone, shown] of [[`${IPHONE} Version/18.0 Mobile/15E148 Safari/604.1`, false, true], [`${IPHONE} Version/18.0 Mobile/15E148 Safari/604.1`, true, false],

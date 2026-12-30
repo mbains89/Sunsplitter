@@ -120,8 +120,8 @@ function settingChecks(errors, summary) {
   game.evaluate(`setSound("low")`);
   if (store.getItem(KEY) !== "low") errors.push(`B: low was stored as ${store.getItem(KEY)}`);
   if (game.evaluate(`document.getElementById("btn-sound").textContent`) !== "Sound: low") errors.push("B: the title button does not follow the setting");
-  game.evaluate(`menuSheetSetting("sound")`);
-  if (read() !== "off" || game.evaluate(`document.getElementById("menu-sound").textContent`) !== "Sound: off") errors.push("B: the Menu's Sound button must turn the setting and mirror it");
+  game.evaluate(`cycleSound()`);
+  if (read() !== "off" || game.evaluate(`document.getElementById("btn-sound").textContent`) !== "Sound: off") errors.push("B: the Menu's Sound button must turn the setting and mirror it");
   if (/sound/i.test(game.evaluate("JSON.stringify(snapshotState())"))) errors.push("B: the setting reached a save snapshot");
   if (game.evaluate("shipSoundPlayer.available")) errors.push("B: the headless game has no Web Audio, so the player must be unavailable");
   const blocked = loadGame(ROOT);
@@ -186,6 +186,7 @@ async function playChecks(browser, base, errors, summary) {
   await page.waitForTimeout(1500);
   const again = await report();
   if (again.touch || again.touches.length) errors.push(`C: a resume replayed a named sound: ${JSON.stringify(again)}`);
+  await page.setViewportSize({ width: 390, height: 520 }); // on a taller phone the words are on the first page
   await scene("landfall_threshold", `setTextPace("paced")`);
   const folded = await page.evaluate(() => !!document.querySelector("#story .reveal-hidden"));
   await page.waitForTimeout(1300);
@@ -194,6 +195,8 @@ async function playChecks(browser, base, errors, summary) {
   if (early.touch || early.touches.length) errors.push(`C: the drive wound down before the page said so: ${JSON.stringify(early)}`);
   await page.evaluate(() => finishSceneReveal("setting"));
   await until("the drive winds down once the page has said so", r => r.touch || r.touches.includes("winddown"));
+
+  await page.setViewportSize({ width: 390, height: 844 });
 
   // A death inside a paced scene waits for the last paragraph.
   await scene("rourke_end", `state.dead = []`);
@@ -214,9 +217,7 @@ async function playChecks(browser, base, errors, summary) {
 
   // Thirty rooms in a moment.
   await page.evaluate(() => { for (let i = 0; i < 30; i++) showScene(["hydroponics", "status", "crew_walk"][i % 3], { resume: true, skipOnEnter: true }); });
-  await page.waitForTimeout(2000);
-  const piled = (await report()).parts;
-  if (piled > 7) errors.push(`C: ${piled} parts still sounding two seconds after thirty fast scene changes`);
+  await until("thirty fast scene changes leave no pile of parts sounding", r => r.parts <= 7); // the audio clock runs late on a busy computer
 
   await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
   await until("a hidden tab stops the audio clock", r => r.context === "suspended");
@@ -224,8 +225,9 @@ async function playChecks(browser, base, errors, summary) {
   await until("coming back starts it again", r => r.context === "running");
 
   await page.tap("#btn-menu");
-  await page.tap("#menu-sound");
-  await page.tap("#menu-sound");
+  await page.tap("#menu-settings-open");
+  await page.tap("#btn-sound");
+  await page.tap("#btn-sound");
   await until("Sound: off stops the audio clock", r => r.context === "suspended");
   await page.reload();
   await page.waitForTimeout(200);

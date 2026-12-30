@@ -1,9 +1,9 @@
 /* Sunsplitter — grimdark industrial UI
    Version 0.24.7 — Compact minimize size fix */
 
-/* SUN-FAST-OPEN-01: the game's two typefaces come with the game. They were a stylesheet on another site, which
-   the page waited for before it drew anything, and which then sent for the files from a third. Same families,
-   Latin letters, licences beside them. */
+/* SUN-FAST-OPEN-01: the game's typeface comes with the game. It was a stylesheet on another site, which
+   the page waited for before it drew anything, and which then sent for the files from a third. Same family,
+   Latin letters, licence beside it. */
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
@@ -16,14 +16,6 @@
   font-family: "IBM Plex Sans";
   src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Share Tech Mono";
-  src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -46,29 +38,33 @@
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: 1.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: #e4e4e4;
 }
 
 :root {
-  --bg: #08090b;
-  --panel: #101216;
-  --panel-2: #161a20;
-  --border: #2a3038;
-  --border-hot: #5c3030;
-  --text: #c4c8ce;
-  --dim: #8a919c;
+  /* SUN-CLEAN-LOOK-01 (Manraj 2026-12-30): one typeface, quiet surfaces, one gold button. */
+  --bg: #0c0f13;
+  --panel: #151a20;
+  --panel-2: #1d232b;
+  --border: #303740;
+  --border-hot: #303740;
+  --text: #d5dae0;
+  --bright: #f0f2f5;
+  --dim: #adb5bf;
+  --gold: #f2b961;
+  --you: #9cc7ea;
+  --bubble: #101318f5;
+  --choice: #28303bf7;
   --accent: #d16a6a;
   --accent-dim: #5c2424;
-  --danger: #dc6262;
-  --ok: #4ca873;
-  --pro: #4caf70;
-  --con: #dc6262;
+  --danger: #f28c82;
+  --ok: #78d3a3;
+  --pro: #78d3a3;
+  --con: #f28c82;
   --cyan: #3a7a8a;
-  --focus: #f2c14e;
+  --focus: #f2b961;
   --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Share Tech Mono", "Consolas", "Courier New", monospace;
+  --font-mono: var(--font-ui);
   --touch: 48px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
@@ -95,11 +91,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 20% 0%, rgba(90, 30, 30, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(30, 60, 70, 0.1) 0%, transparent 45%),
-    linear-gradient(180deg, #0a0c10 0%, #08090b 40%, #0b0d11 100%);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 1rem; /* respects browser/user text-size preferences */
@@ -158,217 +150,65 @@ body::before {
 /* ---- Status bar ---- */
 #status {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border-bottom: 1px solid var(--border-hot);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 52px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.stat {
-  background: var(--panel);
-  padding: 10px 4px 9px;
-  text-align: center;
-}
+.stat, #btn-crew { padding: 6px 4px 7px; line-height: 1.25; }
+.stat-label { color: var(--dim); font-size: 0.82rem; line-height: 1.25; }
+.stat-value { display: block; color: var(--bright); font-size: 1rem; font-weight: 600; line-height: 1.25; }
 
-.stat-label {
-  color: var(--dim);
-  font-size: 0.68rem; /* floor — never collapse below readable */
-  margin-bottom: 3px;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-
-.stat-value {
-  font-weight: 500;
-  font-size: 1rem;
-  font-family: var(--font-mono);
-  line-height: 1.2;
-}
-
-.stat-value.low { color: var(--danger); }
-.stat-value.mid { color: #c9a227; }
-.stat-value.high { color: var(--ok); }
-
-/* SUN-PRICE-TAGS-01 — after a choice, a value that changed pulses once.
-   Feedback on the existing bar, not a notification layer. Colour of the
-   number (low/mid/high) is left alone; only a brief neutral wash fades. */
-.stat-value.stat-pulse {
+/* How much of it there is, as a bar under the number. */
+.stat-value[style]::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 3px 8px 0;
   border-radius: 2px;
-  animation: stat-pulse 1.1s ease-out 1;
+  background: linear-gradient(var(--level-color, #5cc48b) 0 0) left / var(--level) 100% no-repeat #2a323c;
+  transition: background-size 0.35s;
 }
+.stat-value.low { --level-color: #e0705f; }
+.stat-value.mid { --level-color: #e2b04a; }
+.stat-value.high { --level-color: #5cc48b; }
 
-@keyframes stat-pulse {
-  from { background-color: rgba(242, 193, 78, 0.3); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.3); }
-  to { background-color: rgba(242, 193, 78, 0); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0); }
-}
+/* SUN-PRICE-TAGS-01 — after a choice, a value that changed takes its color for a moment. */
+.stat-value.stat-pulse { animation: stat-pulse 0.9s ease-out 1; }
+.stat-up { --moved: var(--pro); }
+.stat-down { --moved: var(--con); }
+@keyframes stat-pulse { 0%, 60% { color: var(--moved); } }
 
 /* The existing Crew disclosure now occupies the former Surv cell. */
 #crew-stat { padding: 0; }
 
-#btn-crew {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+#btn-crew, #btn-menu {
   width: 100%;
   height: 100%;
   min-width: var(--touch);
   min-height: var(--touch);
-  padding: 10px 4px 9px;
   border: 0;
-  background: var(--panel);
-  color: var(--text);
+  background: none;
+  color: var(--bright);
   font: inherit;
-  text-transform: inherit;
   cursor: pointer;
   touch-action: manipulation;
   outline-offset: -3px;
 }
+#btn-crew { display: flex; flex-direction: column; align-items: center; }
+#btn-menu { display: grid; place-items: center; padding: 0; }
+#btn-menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-#btn-crew .stat-label {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#btn-crew:hover,
+#btn-crew:hover, #btn-menu:hover,
 #btn-crew[aria-expanded="true"] { background: var(--panel-2); }
 
-/* Compact status on narrow phones — raise label floor vs 0.52rem */
-@media (max-width: 400px) {
-  #status {
-    font-size: 0.68rem;
-  }
-  .stat {
-    padding: 8px 2px 7px;
-  }
-  #btn-crew { padding: 8px 2px 7px; }
-  .stat-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.02em;
-  }
-  .stat-value {
-    font-size: 0.92rem;
-  }
-}
-
-/* ---- Light crew panel ---- */
-#crew-panel {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 12px 10px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
-  color: var(--dim);
-  flex-shrink: 0;
-  max-height: min(36dvh, 260px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-#crew-panel.visible {
-  display: flex;
-}
-
-/* SUN-CREW-BOARD-LANDSCAPE-01 — CSS-only "more" cue for the board's own scroller. A soft band
-   shows at the bottom edge only while content sits below the fold, and at the top edge only
-   while content sits above it. The panel-coloured covers scroll with the content (local) and
-   hide the bands whenever that edge is reached, so a board that fits paints as before. */
-#crew-panel {
-  background:
-    linear-gradient(var(--panel) 18px, rgba(16, 18, 22, 0)) center top / 100% 32px no-repeat local,
-    linear-gradient(rgba(16, 18, 22, 0), var(--panel) 14px) center bottom / 100% 32px no-repeat local,
-    radial-gradient(farthest-side at 50% 0, rgba(196, 200, 206, 0.28), rgba(196, 200, 206, 0)) center top / 100% 16px no-repeat scroll,
-    radial-gradient(farthest-side at 50% 100%, rgba(196, 200, 206, 0.34), rgba(196, 200, 206, 0)) center bottom / 100% 18px no-repeat scroll,
-    var(--panel);
-}
-
-/* The flex column used to shrink the facts box to its 1.4em floor, so on a short board only the
-   name line had layout height. Keep the box as tall as its lines; the board scrolls instead. */
-#crew-panel .crew-detail {
-  flex-shrink: 0;
-}
-
-#crew-panel .crew-chip {
-  scroll-margin: 6px;
-}
-
-#crew-panel .crew-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.crew-chip {
-  flex: 1 1 5.5rem;
-  text-align: center;
-  padding: 6px 10px;
-  min-width: var(--touch);
-  min-height: var(--touch);
-  border: 1px solid var(--border);
-  border-radius: 1px;
-  color: var(--text);
-  background: var(--panel-2);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  line-height: 1.2;
-}
-
-.crew-chip:active {
-  border-color: var(--accent-dim);
-  background: #1a1e26;
-}
-
-.crew-chip.dead {
-  color: var(--dim);
-  text-decoration: line-through;
-  border-color: transparent;
-  background: transparent;
-}
-
-.crew-chip.favored {
-  border-color: var(--accent-dim);
-  color: #e0c0c0;
-}
-
-.crew-chip.selected {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(154, 58, 58, 0.25);
-}
-
-@media (max-width: 480px) {
-  .crew-chip {
-    flex: 1 1 calc(33.333% - 6px);
-  }
-  /* SUN-PHONE-UI-POLISH-01 — room for the selected person's whole detail (Condition,
-     Trust, Romance) under up to nine names, so it no longer clips or scrolls inside. */
-  #crew-panel {
-    max-height: min(46dvh, 300px);
-  }
-}
-
-.crew-detail {
-  font-size: 0.78rem;
-  color: var(--text);
-  line-height: 1.4;
-  padding: 4px 2px 0;
-  min-height: 1.4em;
-}
-
-.crew-detail .dim {
-  color: var(--dim);
+@media (max-width: 359px) {
+  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
+  .stat, #btn-crew { padding-inline: 1px; }
+  .stat-label { font-size: 0.76rem; }
 }
 
 /* ---- Main scroll ---- */
@@ -384,7 +224,7 @@ body::before {
   padding-bottom: 20px;
 }
 
-#title-screen, #ending-screen {
+#title-screen, #ending-screen, #tone-screen {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -395,40 +235,13 @@ body::before {
   min-height: calc(100dvh - 100px);
 }
 
-.game-title {
-  font-family: var(--font-mono);
-  font-size: 2.2rem;
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #e4e4e4;
-  margin-bottom: 8px;
-  text-shadow: 0 0 24px rgba(154, 58, 58, 0.25);
-}
-
-.game-subtitle {
-  font-family: var(--font-mono);
-  color: var(--dim);
-  font-size: 0.82rem;
-  margin-bottom: 40px;
-  letter-spacing: 0.08em;
-}
-
-.prologue {
-  max-width: 420px;
-  color: var(--dim);
-  font-size: 1rem;
-  margin-bottom: 36px;
-  line-height: 1.75;
-}
-
 /* ---- Scene art (0.21.3 pin; 0.24.7 expand full-width → minimize on scroll) ---- */
 #scene-image-wrap {
   display: none;
   flex-shrink: 0;
   margin: 0 auto;
   border: 1px solid var(--border);
-  border-radius: 1px;
+  border-radius: 8px;
   overflow: hidden;
   background: #0d0d0f;
   box-shadow:
@@ -510,7 +323,6 @@ body::before {
   }
   .game-title {
     font-size: 1.7rem;
-    letter-spacing: 0.16em;
   }
 }
 
@@ -618,7 +430,6 @@ body::before {
   display: block;
   margin-bottom: 3px;
   font-size: 0.78em;
-  letter-spacing: 0.04em;
   color: #9fb4bd;
 }
 .scene-title {
@@ -657,7 +468,7 @@ body::before {
   font-family: var(--font-ui);
   cursor: pointer;
   transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.08s;
-  border-radius: 1px;
+  border-radius: 8px;
   line-height: 1.4;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -727,7 +538,6 @@ body::before {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--dim);
-  letter-spacing: 0.02em;
 }
 
 .choice-effects {
@@ -735,14 +545,12 @@ body::before {
   margin-top: 5px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.02em;
 }
 
 .choice-tag {
   margin-left: 0.4em;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.03em;
   color: var(--dim);
   opacity: 0.9;
   font-weight: 400;
@@ -759,68 +567,49 @@ body::before {
 }
 
 .btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 12px 28px;
+  background: var(--panel-2);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--bright);
+  padding: 12px 18px;
   min-height: var(--touch);
-  font-size: 0.9rem;
-  font-family: var(--font-mono);
+  font: 600 1rem/1.25 var(--font-ui);
   cursor: pointer;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: all 0.12s;
+  transition: transform 0.12s, filter 0.12s, background-color 0.12s;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-.btn:hover {
-  border-color: var(--accent);
-  color: #fff;
-}
+.btn:hover { background: #28303b; }
 
-.btn:active {
-  background: #1a1e26;
-  transform: scale(0.98);
-}
-
-.btn-primary {
-  border-color: var(--accent-dim);
-  background: var(--accent-dim);
-}
-
-.btn-primary:hover {
-  background: #a04545; /* white on it reads at 6:1; on --accent it was 3.5:1 */
-  border-color: var(--accent);
-}
+/* The one thing to do next. There is only ever one on a screen. */
+.btn-primary, .btn-primary:hover { background: var(--gold); color: #17110a; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn:active, .btn-primary:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
 
 .ending-title {
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   margin-bottom: 16px;
-  color: #e0e0e0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bright);
 }
 
 .ending-subheading {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin: 0 0 12px;
-  color: #bdbdbd;
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bright);
 }
 
 .ending-text {
   max-width: 520px;
-  color: var(--dim);
-  line-height: 1.75;
   margin-bottom: 32px;
+  padding: 0 4px;
+  color: var(--text);
+  line-height: 1.75;
   white-space: pre-wrap;
   text-align: left;
-  font-size: 1rem;
-  padding: 0 4px;
 }
 
 /* SUN-REMAINS-PAGE-01: one line for each person; a tap opens the rest. */
@@ -831,7 +620,7 @@ body::before {
 .remains-folds > p,
 .remains-folds > details {
   margin: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--border);
 }
 
 .remains-folds > p,
@@ -855,7 +644,7 @@ body::before {
   content: "+";
   position: absolute;
   left: 6px;
-  color: #bdbdbd;
+  color: var(--dim);
 }
 
 .remains-folds details[open] > summary::before {
@@ -898,7 +687,6 @@ body::before {
   padding: 8px 10px;
   min-width: var(--touch);
   min-height: var(--touch);
-  letter-spacing: 0.04em;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -932,11 +720,9 @@ body::before {
   width: 100%;
   max-width: 520px;
   margin: 0 auto 20px;
-  border: 1px solid var(--border);
-  border-radius: 1px;
+  border-radius: 8px;
   overflow: hidden;
   background: #0d0d0f;
-  box-shadow: 0 0 0 1px rgba(139, 58, 58, 0.12);
 }
 
 #ending-image-wrap.visible {
@@ -957,213 +743,9 @@ body::before {
   #ending-image {
     max-height: 240px;
   }
-  .ending-title {
-    font-size: 1.15rem;
-  }
   #main {
     padding: 12px 12px 20px;
   }
-}
-
-/* ---- 0.18 Onboarding / tone contract ---- */
-#tone-screen {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: left;
-  padding: 24px 16px;
-  min-height: calc(100vh - 100px);
-  min-height: calc(100dvh - 100px);
-  overflow: hidden;
-}
-
-#tone-screen .tone-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.88) 55%, rgba(8, 9, 11, 0.95) 100%),
-    url("../images/light/onboarding_background.webp") center / cover no-repeat;
-  z-index: 0;
-  pointer-events: none;
-}
-
-#tone-screen .tone-panel {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 420px;
-  background: rgba(16, 18, 22, 0.88);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--accent-dim);
-  padding: 22px 18px 24px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-}
-
-.tone-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
-.tone-title {
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #e4e4e4;
-  margin-bottom: 12px;
-}
-
-.tone-body {
-  color: var(--text);
-  font-size: 0.98rem;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-
-/* SUN-TESTER-READY-01: who the game is for, before anything else about it. */
-.tone-adults {
-  color: #f0f0f0;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.tone-list {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0;
-}
-
-.tone-list li {
-  position: relative;
-  padding: 6px 0 6px 14px;
-  color: var(--dim);
-  font-size: 0.92rem;
-  line-height: 1.45;
-  border-bottom: 1px solid rgba(42, 48, 56, 0.6);
-}
-
-.tone-list li:last-child {
-  border-bottom: none;
-}
-
-.tone-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 1px;
-}
-
-#tone-screen .btn {
-  width: 100%;
-}
-
-.title-contract {
-  max-width: 420px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  margin: -18px auto 28px;
-  line-height: 1.5;
-}
-
-@media (max-width: 480px) {
-  #tone-screen {
-    padding: 16px 12px;
-    justify-content: flex-end;
-    padding-bottom: calc(24px + var(--safe-bottom));
-  }
-  #tone-screen .tone-panel {
-    padding: 18px 14px 20px;
-  }
-  .tone-title {
-    font-size: 1.15rem;
-  }
-  .prologue {
-    font-size: 0.95rem;
-    margin-bottom: 28px;
-  }
-}
-
-/* ---- 0.19 Save / Resume ---- */
-.title-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
-}
-
-.title-actions .btn {
-  width: 100%;
-  min-height: var(--touch);
-}
-
-.save-transfer-actions {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-}
-
-.save-transfer-actions .btn {
-  flex: 1 1 0;
-  font-size: 0.82rem;
-}
-
-.title-save-status {
-  min-height: 1.3em;
-  margin: 0;
-  color: var(--ok);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.title-save-status.error {
-  color: var(--con);
-}
-
-#btn-begin.btn-primary {
-  /* When Continue is primary, New run is secondary-looking */
-}
-
-.title-actions #btn-resume:not(.hidden) + .resume-meta + #btn-begin {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--dim);
-  box-shadow: none;
-}
-
-.title-actions #btn-resume:not(.hidden) + .resume-meta + #btn-begin:hover,
-.title-actions #btn-resume:not(.hidden) + .resume-meta + #btn-begin:active {
-  color: var(--text);
-  border-color: var(--border-hot);
-}
-
-.resume-meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--dim);
-  letter-spacing: 0.03em;
-  margin: -2px 0 4px;
-  text-align: center;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 #meta .meta-actions {
@@ -1306,21 +888,11 @@ body::before {
     max-height: min(20dvh, 140px);
   }
 
-  /* SUN-PHONE-UI-POLISH-01 — was min(30dvh, 180px); the selected detail clipped. */
-  #crew-panel {
-    max-height: min(46dvh, 300px);
-  }
-
-  #tone-screen,
-  #title-screen,
   #ending-screen {
     min-height: 0;
     justify-content: flex-start;
   }
 
-  #tone-screen {
-    overflow: visible;
-  }
 }
 
 /* Browser zoom can create a short viewport wider than a phone breakpoint. */
@@ -1339,13 +911,6 @@ body::before {
     max-height: min(20dvh, 140px);
   }
 
-  /* SUN-PHONE-UI-POLISH-01 — was min(30dvh, 180px); the selected detail clipped. */
-  #crew-panel {
-    max-height: min(44dvh, 180px);
-  }
-
-  #tone-screen,
-  #title-screen,
   #ending-screen {
     min-height: 0;
     justify-content: flex-start;
@@ -1375,69 +940,8 @@ body::before {
   outline: none;
 }
 
-.prologue p + p { margin-top: 1.55em; }
-
-/* 0.35 still-image beats: controls never share the text scroller. */
-#main.cinematic-active { padding: 0; max-width: none; overflow: hidden; }
-#cinematic-screen {
-  position: relative;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  isolation: isolate;
-  background: #08090b;
-}
-#cinematic-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  animation: cinematic-drift 18s ease-out both;
-}
-#cinematic-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(8,9,11,.68), rgba(8,9,11,.78) 42%, #08090b);
-}
-.cinematic-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-  padding: clamp(24px, 8vh, 80px) 24px 24px;
-  color: #e8ebef;
-}
-#cinematic-heading {
-  font: 1.6rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  margin: 0 auto 2rem;
-  max-width: 36rem;
-}
-.cinematic-caption { max-width: 36rem; margin: 0 auto; font-size: 1.1rem; line-height: 1.7; }
-#cinematic-progress { margin-top: 1.5rem; font: .85rem var(--font-mono); }
-.cinematic-actions {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 12px 16px;
-  background: #08090b;
-}
-.cinematic-actions .btn { width: 100%; min-width: 0; margin: 0; white-space: normal; }
-#cinematic-skip { grid-column: 1 / -1; }
-.cinematic-paused #cinematic-image { animation-play-state: paused; }
-@keyframes cinematic-drift { from { opacity: .65; transform: scale(1); } to { opacity: 1; transform: scale(1.025); } }
-
 /* ---- 0.34 accessibility: honor reduced-motion preferences ---- */
 @media (prefers-reduced-motion: reduce) {
-  #cinematic-image { animation: none !important; }
   #scene-image-wrap,
   .choice-btn,
   .btn,
@@ -1469,32 +973,15 @@ body::before {
   min-width: 12rem;
 }
 
-.title-save-chip {
-  margin: 0.35rem 0 0.75rem;
-  padding: 0.4rem 0.65rem;
-  border-radius: 8px;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #d8e4f0;
-  background: rgba(18, 28, 40, 0.85);
-  border: 1px solid rgba(120, 170, 220, 0.35);
-  max-width: 28rem;
-}
-.title-save-chip.hidden { display: none !important; }
-
-/* SUN-TESTER-READY-01: where the run is kept. The chip above says so instead when saving is off. */
-.title-save-note,
 .report-chip {
-  margin: 0.35rem 0 0.75rem;
-  font: 400 13px/1.45 system-ui, sans-serif;
-  color: #d8e4f0;
-  max-width: 28rem;
+  margin: 6px 0 12px;
+  color: var(--dim);
 }
 
 /* SUN-SAY-HOW-01: the crew start a new part of the page, under this button. */
 #what-remains-screen > #btn-report-remains {
   margin-bottom: 32px;
 }
-.title-save-chip:not(.hidden) ~ .title-save-note { display: none; }
 
 .report-text {
   display: block;
@@ -1507,269 +994,4 @@ body::before {
   border: 1px solid var(--border);
 }
 
-.new-run-confirm-chip {
-  margin: 0.25rem 0 0.5rem;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #e0c8a8;
-}
-.export-import-chip {
-  margin: 0 0 0.45rem;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #c8d4e0;
-}
-.save-transfer-actions:has(#btn-export-save:not(.hidden)) .export-import-chip {
-  color: #d8ecff;
-}
 
-.content-notice-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  width: 100%;
-}
-.content-notice-chip {
-  margin: 0;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #c8d4e0;
-  text-align: center;
-}
-.commander-create-chip {
-  margin: 0.15rem 0 0.55rem;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #c8d4e0;
-}
-.commander-req { font-weight: 600; color: #e0c8a8; font-size: 0.85em; }
-.commander-opt { font-weight: 600; color: #a8b8c8; font-size: 0.85em; }
-
-/* SUN-SAVED-RUNS-01 — the title's Saved runs dialog (L-052, design S-2). A fixed layer over the
-   title with its own scroll, so the title column (and Continue's place on a phone) does not move.
-   Rows are native radios; actions are two columns, each button at least the 48px touch height.
-   SUN-NEW-RUN-SLOT-01 (design S-3): the New run slot picker is the same layer, panel and rows. */
-#title-screen #saved-runs.visible,
-#title-screen #new-run-confirm.visible {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
-  background: rgba(8, 9, 11, 0.8);
-}
-.saved-runs-panel {
-  width: 100%;
-  max-width: 440px;
-  max-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-sizing: border-box;
-  padding: 16px 14px 12px;
-  background: rgba(16, 18, 22, 0.98);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--accent-dim);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  text-align: left;
-  color: var(--text);
-  text-shadow: none;
-}
-.saved-runs-title {
-  margin: 0 0 6px;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #f2f3f5;
-}
-.saved-runs-help {
-  margin: 0 0 12px;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-.saved-runs-slots {
-  min-width: 0;
-  margin: 0 0 12px;
-  padding: 0;
-  border: 0;
-}
-.saved-runs-slots legend {
-  margin: 0 0 6px;
-  padding: 0;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #c8d4e0;
-}
-.saved-runs-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  min-height: 48px;
-  box-sizing: border-box;
-  margin: 0 0 6px;
-  padding: 10px 10px 10px 12px;
-  border: 1px solid var(--border);
-  border-left-width: 4px;
-  cursor: pointer;
-}
-.saved-runs-row:has(input:checked) {
-  border-color: #f2c14e;
-  background: rgba(42, 33, 24, 0.6);
-}
-.saved-runs-row:has(input:focus-visible) {
-  outline: 3px solid #f2c14e;
-  outline-offset: 2px;
-}
-.saved-runs-row input {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  margin: 1px 0 0;
-  accent-color: #f2c14e;
-}
-.saved-runs-row-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.saved-runs-row-name {
-  font-weight: 600;
-  color: #f2f3f5;
-  overflow-wrap: anywhere;
-}
-.saved-runs-row-detail {
-  font-size: 0.85rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.saved-runs-row[data-kind="unreadable"] .saved-runs-row-name {
-  color: #f0a0a0;
-}
-.saved-runs-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-/* Short landscape screens (844x390): the actions stick to the bottom of the panel, so Load,
-   Export, Import and Close stay on screen while the rows scroll. */
-@media (max-height: 480px) {
-  .saved-runs-actions {
-    position: sticky;
-    bottom: -12px;
-    margin: 0 -14px -12px;
-    padding: 8px 14px 12px;
-    background: rgb(16, 18, 22); /* opaque: rows scrolling under it must not show through */
-    border-top: 1px solid var(--border);
-    z-index: 1;
-  }
-}
-/* Rows held always (the chip, then the buttons), so selecting an empty slot does not shift them.
-   SUN-DELETE-SLOT-01: a run's row has five buttons (Load, Export, Import, Delete, Close), so phones hold
-   three rows of two; from 480px wide three columns hold them in two rows (below). */
-#title-screen #saved-runs .saved-runs-actions {
-  grid-template-rows: auto minmax(48px, auto) minmax(48px, auto) minmax(48px, auto);
-}
-#title-screen #saved-runs .save-transfer-actions {
-  display: contents;
-}
-#title-screen #saved-runs .export-import-chip {
-  order: -1;
-  grid-column: 1 / -1;
-  margin: 0;
-  text-align: left;
-}
-#title-screen #saved-runs .saved-runs-actions .btn,
-#title-screen #new-run-confirm .saved-runs-actions .btn {
-  width: 100%;
-  padding: 10px 8px;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.saved-runs-status {
-  margin: 10px 0 0;
-  text-align: left;
-}
-/* SUN-NEW-RUN-SLOT-01 — the picker's line says what Start will do to the selected slot; it heads the
-   actions, so at short heights it sticks to the bottom edge with Cancel and Start. Start is
-   disabled until a slot is chosen when every slot holds a run (O-3(A): no default then). */
-#title-screen #new-run-confirm .new-run-confirm-chip {
-  grid-column: 1 / -1;
-  min-height: 2.7em; /* two lines, so the buttons do not move when the line wraps */
-  margin: 0;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-/* Phones: the unreadable-slot line can run to three lines (at 390px it depends on the system font,
-   found by SUN-CI-BROWSER-01), so hold three. */
-@media (max-width: 480px) {
-  #title-screen #new-run-confirm .new-run-confirm-chip {
-    min-height: 4.05em;
-  }
-}
-/* Disabled Start keeps no hover, focus or press look (the desktop title states in title-start.css). */
-#title-screen #new-run-confirm .saved-runs-actions .btn:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-  transform: none;
-  outline: none;
-  border-style: solid;
-  background-color: transparent;
-}
-/* A title dialog ignores the pointer for its first 400ms (engine-dialogs.js armTitleDialog), so the tap or
-   click that opened it cannot also press something inside it. The picker's backdrop still takes the
-   tap, so it cannot reach the title behind. */
-#title-screen #new-run-confirm.arming .new-run-panel,
-#title-screen #commander-create.arming {
-  pointer-events: none;
-}
-/* At short heights the line and buttons stick over the rows' bottom edge: keep a row that takes
-   focus (on open, or by arrow key) scrolled clear above them. */
-@media (max-height: 480px) {
-  #title-screen #new-run-confirm .new-run-panel {
-    scroll-padding-bottom: 8rem;
-  }
-}
-
-/* SUN-DELETE-SLOT-01 (design S-4) — Delete's confirm takes the place of the selected row's actions:
-   its question where the chip was, Cancel and "Delete Slot N" in the first row of buttons, the other
-   rows held empty, so opening it does not move the panel. The chip and the question hold one height. */
-#title-screen #saved-runs .saved-runs-delete-confirm.visible {
-  display: contents;
-}
-#title-screen #saved-runs .export-import-chip,
-#title-screen #saved-runs .saved-runs-delete-question {
-  min-height: 2.7em; /* two lines */
-}
-#title-screen #saved-runs .saved-runs-delete-question {
-  order: -1;
-  grid-column: 1 / -1;
-  margin: 0;
-  font: 600 12px/1.35 system-ui, sans-serif;
-  color: #f0c8a0;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-/* The narrowest phones (320px): the unreadable save's question runs to three lines, so hold three. */
-@media (max-width: 340px) {
-  #title-screen #saved-runs .export-import-chip,
-  #title-screen #saved-runs .saved-runs-delete-question {
-    min-height: 4.05em;
-  }
-}
-/* From 480px wide the panel is 440px: three columns, so a run's five buttons take two rows, and the
-   sticky actions on a phone held sideways (844x390) keep the height they had before Delete. */
-@media (min-width: 480px) {
-  #title-screen #saved-runs .saved-runs-actions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto minmax(48px, auto) minmax(48px, auto);
-  }
-}
-/* "Download unreadable save" runs to three lines in a third of the panel, which grew that row and
-   moved the panel when the unreadable row was chosen; it spans two columns instead. */
-@media (min-width: 480px) {
-  #title-screen #saved-runs #btn-export-unreadable {
-    grid-column: span 2;
-  }
-}

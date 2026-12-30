@@ -20,7 +20,7 @@ export function sunPlayerflowTutorialPhoneStickyChecks() {
   const css = readFileSync(resolve(ROOT, "css/tutorial-topfields.css"), "utf8");
   const pc = readFileSync(resolve(ROOT, "css/pc-viewport.css"), "utf8");
   const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  for (const id of ["tutorial-field-crew", "tutorial-field-hull", "tutorial-field-coh", "tutorial-field-sup", "tutorial-field-emb"]) {
+  for (const id of ["tutorial-field-crew", "tutorial-field-hull", "tutorial-field-coh", "tutorial-field-sup"]) {
     if (!index.includes('id="' + id + '"')) errors.push("missing #" + id);
   }
   // Zoom block must remain intact

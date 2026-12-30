@@ -19,8 +19,8 @@ const gains = json(`(() => {
   return { low: at(40, 10), across: at(60, 10), high: at(70, 10), top: at(85, 10), one: at(90, 1), loss: at(90, -10), full: at(100, 5), trust: at(70, 10, "cohesion"), food: at(70, 10, "supplies"), vault: at(70, 10, "embryos") };
 })()`);
 assert.deepEqual(gains, {
-  low: [10, "[+10 Hull]"], across: [8, "[+8 Hull]"], high: [6, "[+6 Hull]"], top: [4, "[+4 Hull]"], one: [1, "[+1 Hull]"],
-  loss: [-10, "[-10 Hull]"], full: [0, "[Hull can't go higher now]"], trust: [6, "[+6 Cohesion]"], food: [6, "[+6 Supplies]"], vault: [10, "[+10 Embryos]"]
+  low: [10, "+10 Hull"], across: [8, "+8 Hull"], high: [6, "+6 Hull"], top: [4, "+4 Hull"], one: [1, "+1 Hull"],
+  loss: [-10, "-10 Hull"], full: [0, "Hull can't go higher now"], trust: [6, "+6 Cohesion"], food: [6, "+6 Supplies"], vault: [10, "+10 Embryos (now 70%)"]
 });
 
 // C, D.

@@ -24,7 +24,7 @@ const seen = ask(fresh(), `
   return { shown, clean, kept, again, short: INTRO_SLIDE_TEXT, crew: OPENING_CREW, faces: PLATE_FACES };`);
 assert.equal(seen.shown.length, 11);
 assert.equal(new Set(seen.shown.map(s => s[0])).size, 11, "a picture comes twice");
-assert.equal(seen.shown[10][3], "11 / 11");
+assert.equal(seen.shown[10][3], "11 of 11");
 assert.deepEqual(seen.crew.flatMap(s => s.who), ["elias", "lena", "mira", "amara", "sela", "tomas", "jiro", "rourke"]);
 assert.ok(seen.clean, "the opening wrote in the run");
 assert.equal(seen.kept, "1");

@@ -29,7 +29,7 @@ export function speechFailures(text, absent) {
   const failures = [];
   for (const { key, name } of absent) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const attribution = new RegExp(`\\b${escaped}(?:\\s+(?:(?:says|asks|replies|answers|whispers|murmurs|calls|shouts|adds|interrupts|nods|shakes|steps|stands|waits|watches|leans|looks|turns|takes|puts|sends|slides|offers|hands|touches|reaches)\\b|(?:is|are)\\s+(?:still\\s+)?(?:saying|asking|waiting|standing|watching|speaking)\\b)|:\\s*["“])`, "g");
+    const attribution = new RegExp(`\\b${escaped}(?:\\s+(?:(?:says|asks|replies|answers|whispers|murmurs|calls|shouts|adds|interrupts|nods|shakes|steps|stands|waits|watches|leans|looks|turns|takes|puts|sends|slides|offers|hands|touches|reaches)\\b|(?:is|are)\\s+(?:still\\s+)?(?:saying|asking|waiting|standing|watching|speaking)\\b)|:\\s+["“A-Z])`, "g");
     for (const match of text.matchAll(attribution)) {
       const start = Math.max(text.lastIndexOf("\n", match.index), text.lastIndexOf(".", match.index), text.lastIndexOf("!", match.index)) + 1;
       const prefix = text.slice(start, match.index);

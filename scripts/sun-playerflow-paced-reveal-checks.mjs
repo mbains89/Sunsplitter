@@ -111,7 +111,7 @@ export function sunPlayerflowPacedRevealChecks() {
           try { showScene(id); } catch (e) { return { error: String(e && e.message || e) }; }
           const html = document.getElementById("story").innerHTML;
           const text = scenes[state.scene] && scenes[state.scene].text;
-          return { html, landed: state.scene, view: __view(), rawParas: typeof text === "string" ? text.split(/\\n\\n+/).filter(p => p.trim()).length : null, // SUN-EMPTY-PARAGRAPHS-01: blank ones are not rendered
+          return { html, landed: state.scene, free: freeTimeOn(), view: __view(), rawParas: typeof text === "string" ? text.split(/\\n\\n+/).filter(p => p.trim()).length : null, // SUN-EMPTY-PARAGRAPHS-01: blank ones are not rendered
             markupParas: (html.match(/<p>/g) || []).length,
             words: (html.match(/<p>[\\s\\S]*?<\\/p>/g) || []).join(" ").replace(/<[^>]+>/g, " ").trim().split(/\\s+/).filter(Boolean).length };
         };
@@ -131,7 +131,7 @@ export function sunPlayerflowPacedRevealChecks() {
       check(paced.html === instant.html, `B1 ${id}: paced markup differs from instant markup`);
       check(v.blocks === paced.markupParas, `B1 ${id}: ${v.blocks} blocks for ${paced.markupParas} rendered paragraphs`);
       if (paced.rawParas != null) check(v.blocks === paced.rawParas, `B1 ${id}: ${v.blocks} blocks for ${paced.rawParas} authored paragraphs`);
-      const shouldPace = v.blocks >= 2 && paced.words >= 40;
+      const shouldPace = v.blocks >= 2 && paced.words >= 40 && !paced.free; // free time is a board of faces (SUN-FREE-TIME-01)
       if (shouldPace) {
         pacedScenes++;
         check(v.pending && v.shown === 1 && v.hidden === v.blocks - 1, `B1 ${id}: expected first paragraph only: ${JSON.stringify(v)}`);
@@ -340,7 +340,7 @@ export function sunPlayerflowPacedRevealChecks() {
     const css = readFileSync(resolve(ROOT, "css/paced-reveal.css"), "utf8");
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     check(css.includes("@media (prefers-reduced-motion: reduce)"), "E: paced-reveal.css has no reduced-motion block");
-    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", ".reveal-mark", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
+    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
       check(reduced.includes(needle), `E: reduced-motion block does not cover ${needle}`);
     }
     const fade = css.match(/animation:\s*reveal-fade-in\s+(\d+)ms/);
@@ -385,7 +385,7 @@ export function sunPlayerflowPacedRevealChecks() {
     check(flow.every(i => i >= 0) && flow[0] < flow[1] && flow[1] < flow[2], "G: reading order must be story, reveal controls, choices");
     check(/id="reveal-controls" class="hidden"/.test(index), "G: reveal controls must start hidden");
     check(/id="reveal-next"[^>]*aria-label=/.test(index) && /id="reveal-all"[^>]*aria-label=/.test(index), "G: reveal controls need aria-labels");
-    check(/<div class="title-actions">[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from the title utilities");
+    check(/<div id="settings-view"[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from Settings");
     check(/<div class="meta-actions">\s*<button id="meta-text-pace"/.test(index), "G: Text setting missing from the in-run meta bar");
     check(/#choices\.reveal-pending\s*\{\s*display:\s*none;/.test(css), "G: pending choices are not hidden");
     // The short-desktop rule that puts choices after the text lives in pc-viewport.css since #510.

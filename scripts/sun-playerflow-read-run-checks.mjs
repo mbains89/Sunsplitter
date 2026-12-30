@@ -33,7 +33,7 @@ for (const engine of ["chromium", "webkit"]) {
       beginFreshCampaign();
       const early = openRunLog(); // refused inside a run
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
-        const open = [...document.querySelectorAll("#choices button")].filter(b => !b.disabled && b.onclick);
+        const open = [...document.querySelectorAll("#choices .choice-btn")].filter(b => !b.disabled && b.onclick);
         open[Math.floor(rnd() * open.length)].onclick();
       }
       Math.random = real;

@@ -31,7 +31,6 @@ const FONT_LICENSES = [
   [/^fonts\/OpenDyslexic-/, FONT_LICENSE_PATH],
   [/^fonts\/ibm-plex-sans-/, "fonts/OFL-IBM-Plex-Sans.txt"],
   [/^fonts\/patrick-hand-/, "fonts/OFL-Patrick-Hand.txt"], // SUN-SELA-CARD-01
-  [/^fonts\/share-tech-mono-/, "fonts/OFL-Share-Tech-Mono.txt"]
 ];
 const FONT_LICENSE_PATHS = new Set(FONT_LICENSES.map(([, path]) => path));
 
@@ -831,8 +830,7 @@ function buildPrivateDrafts({ commit, tree, version, root, runtimeFiles, externa
       path: "index.html",
       requiredStatements: [
         "Adult sexual content is permanent.",
-        "Named characters die. Deaths stick.",
-        "Choices have weight. The Future and the Living will both ask for blood."
+        "Named characters die. Deaths stick."
       ]
     },
     {

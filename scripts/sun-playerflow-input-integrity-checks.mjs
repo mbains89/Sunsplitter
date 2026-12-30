@@ -81,7 +81,7 @@ function checks() {
         const button = prepare(fixture), label = width + "x" + height + " seed=" + fixture.seed + " " + sequence;
         const source = scenes[state.scene];
         const offer = (typeof source.choices === "function" ? source.choices() : source.choices)
-          .find(c => button.innerHTML.includes(c.text));
+          .find(c => button.innerHTML.includes(c.text) || button.innerHTML.includes(escapeHtml(c.text)));
         check(!!offer, label + " rendered offer found");
         if (sequence.includes("tap") || sequence.startsWith("touchstart")) {
           emit(button, "touchstart"); emit(button, "touchend");

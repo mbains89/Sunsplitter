@@ -1,5 +1,5 @@
 // SUN-IPHONE-POLISH-01 — how the game handles on a phone.
-//   A. Source: the title's settings sit inside #title-settings behind the Settings button; the phone view writes no
+//   A. Source: the title's settings sit inside #settings-view behind the Settings button; the phone view writes no
 //      run, save or ship memory; the choices cue is out of the tab order, because the choices themselves are in it.
 //   B. In chromium and in webkit, at 390x664 and 320x568: the title opens with the settings away, and Settings opens
 //      and closes them; the Commander form opens at its top with 44px fields; after the last Read on every choice
@@ -14,9 +14,9 @@ import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const source = readFileSync(resolve(ROOT, "src/phone-view.js"), "utf8").replace(/\/\/.*$/gm, "");
-const box = index.slice(index.indexOf('id="title-settings"'), index.indexOf('aria-label="Problem report"'));
+const box = index.slice(index.indexOf('id="settings-view"'), index.indexOf('id="offline-line"'));
 for (const id of ["btn-show-costs", "btn-content-notice", "btn-text-pace", "btn-text-size", "btn-line-spacing", "btn-reading-font", "btn-dim-read", "btn-sound", "btn-cover-nudity"]) {
-  assert.ok(box.includes(`id="${id}"`), `A: ${id} is not inside the title's Settings`);
+  assert.ok(box.includes(`id="${id}"`), `A: ${id} is not inside Settings`);
 }
 assert.ok(!/localStorage|persistSave|shipMemory|\bstate\b/.test(source), "A: src/phone-view.js must stay presentation only");
 assert.ok(/id="choices-more"[^>]*aria-hidden="true"/.test(index) && /id="choices-more-btn"[^>]*tabindex="-1"/.test(index), "A: the choices cue must stay out of the tab order");
@@ -44,7 +44,7 @@ for (const engine of ["chromium", "webkit"]) {
       assert.equal(await page.isVisible("#btn-text-size"), false, `${at}: the settings are open on the title`);
       await page.tap("#btn-title-settings");
       assert.equal(await page.isVisible("#btn-text-size"), true, `${at}: Settings did not open them`);
-      await page.tap("#btn-title-settings");
+      await page.tap("#menu-close");
       assert.equal(await page.isVisible("#btn-text-size"), false, `${at}: Settings did not close them`);
       // SUN-ONE-EVENING-01: a first run meets the form after the opening (scripts/sun-playerflow-one-evening-checks.mjs). It is the same form.
       await page.evaluate(() => { showCommanderCreate(); });
@@ -83,10 +83,14 @@ for (const engine of ["chromium", "webkit"]) {
 
       // Text that arrives whole: no cue over it while the choices are all below. With one choice in, the cue counts
       // the other two and brings them in.
-      await page.evaluate(() => { document.getElementById("main").scrollTop = 0; });
+      await page.evaluate(() => { turnShowWhole(); document.getElementById("main").scrollTop = 0; });
       await page.waitForTimeout(400);
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
-      await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
+      // The picture gets smaller over the first moments of a scroll, and the choices move with it: until both keep still.
+      await page.evaluate(async () => {
+        const main = document.getElementById("main"), off = () => gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(), tall = () => document.getElementById("scene-image-wrap").offsetHeight;
+        for (let still = 0, n = 0, was = -1; still < 3 && n < 40; n++) { const now = tall(); still = now === was && Math.abs(off()) <= 1 ? still + 1 : 0; was = now; main.scrollTop += off(); await new Promise(done => setTimeout(done, 100)); }
+      });
       await page.waitForFunction(() => !document.getElementById("choices-more").classList.contains("hidden"));
       assert.equal(await page.textContent("#choices-more-btn"), "2 more below", `${at}: the cue does not count the choices`);
       // SUN-IPHONE-POLISH-02: it is a bar the width of the choices, so it never sits on part of a line of one.
@@ -96,14 +100,14 @@ for (const engine of ["chromium", "webkit"]) {
         return { side: Math.max(...shown.map(b => Math.max(cue.left - b.left, b.right - cue.right))), foot: Math.abs(cue.bottom - edge), height: cue.height - choicesCueRoom(), over: Math.max(...shown.map(b => b.bottom - cue.top)) };
       });
       assert.ok(bar.side <= 1 && bar.foot <= 1 && Math.abs(bar.height) <= 1 && bar.over <= 1, `${at}: the cue covers part of a choice (${JSON.stringify(bar)})`);
+      await page.waitForTimeout(600); // the picture folds away as the text moves, and that can bring them all in
       for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(700); }
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue never brought the last choice in`);
 
       // The picture.
       const place = await page.evaluate(() => document.getElementById("main").scrollTop);
       const tapPicture = async () => {
-        const b = await page.evaluate(() => { const r = document.getElementById("scene-image-wrap").getBoundingClientRect(); return [r.left + 20, r.top + 20]; });
-        await page.touchscreen.tap(...b);
+        await page.tap("#turn-picture"); // SUN-CLEAN-LOOK-01: the words are on it, so a button takes them off
         await page.waitForSelector("#plate-viewer.visible");
       };
       await tapPicture();

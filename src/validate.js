@@ -6,7 +6,7 @@
 // Also: next-target graph, flag read/write, romance gate consistency, image map hygiene.
 
 (function () {
-  const ALLOWED_KEYS = new Set(["text", "choices", "onEnter", "image"]);
+  const ALLOWED_KEYS = new Set(["text", "choices", "onEnter", "image", "asks"]);
   const ALLOWED_CHOICE_KEYS = new Set([
     "text", "next", "effects", "affinity", "flag", "lean", "requires",
     "trust", "alive", "aliveAll", "aliveAny", "mark", "remember", "tag", "reply"
@@ -77,7 +77,13 @@
       const desc = Object.getOwnPropertyDescriptor(sc, "text");
       if (!desc && sc.text === undefined) errors.push(`${id}: missing text`);
       for (const k of Object.keys(sc)) {
-        if (!ALLOWED_KEYS.has(k)) errors.push(`${id}: illegal key "${k}" (allowed: text, choices, onEnter, image)`);
+        if (!ALLOWED_KEYS.has(k)) errors.push(`${id}: illegal key "${k}" (allowed: text, choices, onEnter, image, asks)`);
+      }
+      // SUN-CONVERSATION-01: what can be asked before anything is decided. A function that returns { who, say, answer }, two at most.
+      if (sc.asks !== undefined) {
+        let asks = null;
+        try { asks = typeof sc.asks === "function" ? sc.asks() : null; } catch (e) { errors.push(`${id}: asks threw: ${e.message}`); }
+        if (!Array.isArray(asks) || asks.length > 2 || asks.some(a => !a || !a.say || !a.answer || Object.keys(a).some(k => !["who", "say", "answer"].includes(k)))) errors.push(`${id}: asks must be a function that returns up to two of { who, say, answer }`);
       }
       const choiceList = collectChoiceLists(sc, id, warnings);
       nextGraph[id] = new Set();

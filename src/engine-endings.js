@@ -211,9 +211,19 @@ function remainsPart(id, text) {
   if (head) head.classList.toggle("hidden", !text);
 }
 
+// Everybody who was aboard: a face for whoever is alive, and for the dead a name struck through.
+function remainsFaces() {
+  const box = document.getElementById("what-remains-faces");
+  if (!box) return;
+  box.innerHTML = `<h2 id="what-remains-faces-heading" class="ending-subheading">Who made it</h2><ul class="faces" aria-labelledby="what-remains-faces-heading">` +
+    visibleCrewKeys().map(who => { const alive = isAlive(who), name = crewFirstName(who);
+      return `<li class="face${alive ? "" : " face-dead"}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="">` : "<i></i>"}<b>${name}</b>${alive ? "" : "<span>dead</span>"}</li>`; }).join("") + "</ul>";
+}
+
 function showWhatRemains() {
   const el = document.getElementById("what-remains-text");
   if (!el) return;
+  remainsFaces();
   const facts = whatRemainsFacts();
   el.textContent = facts.length ? facts.join("\n\n") : "What remains of this run is thin — names, debts, and the corridor you just left.";
   // SUN-CREW-EPILOGUES-01: one paragraph per crew member under the reflection lines, in its own
