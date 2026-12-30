@@ -292,7 +292,7 @@ const SOUND_TOUCHES = [
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
   ["The pipes tick all night", "cooling"],
-  // the third tellings (src/third-telling.js), and the corridor on a third run
+  // the third tellings (src/tellings-*.js), and the corridor on a third run
   ["There are two knocks. You open the hatch", "door"],
   ["Something over the bench has started to ring", "monitor"],
   ["and you can hear a brush", "brush"],
