@@ -79,7 +79,7 @@ It goes well for two decks. Then you get to the bend by the berths, and it jams 
     onEnter: () => { const who = sofaNewcomer(state.flags.lives_next); if (!who || !isAlive(who)) return "lives_back"; },
     get text() {
       const elias = sofaElias();
-      if (sofaNewcomer(state.flags.lives_next) === "jiro") return `It's three in the morning, and Jiro is measuring the sofa in the corridor. He came aboard yesterday. "It's thirty centimeters too long," he says. "It can't have got in here."
+      if (sofaNewcomer(state.flags.lives_next) === "jiro") return `It's long after lights out, and Jiro is measuring the sofa in the corridor. He came aboard yesterday. "It's thirty centimeters too long," he says. "It can't have got in here."
 
 ${elias ? `"I was there," says Elias, who's on his rounds.` : `You tell him that there were two of you, and who the other one was. It takes a while. He writes E. KANE on his drawing, very small.`}
 

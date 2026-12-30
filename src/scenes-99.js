@@ -33,7 +33,7 @@ function toothAloneText() {
   const name = lastOneName(), two = state.flags.matter_two;
   let t = `You can't stand it.
 
-It's ten past four in the morning. You can't open your mouth properly, and you can't close it. You can feel your own pulse in your ear. ${name ? `${name} has asked you a question about tomorrow, and it was an important one, and what you said was "Out."` : `You've been trying to think about tomorrow, and you've only got as far as "Out."`}`;
+It's the middle of the night. You can't open your mouth properly, and you can't close it. You can feel your own pulse in your ear. ${name ? `${name} has asked you a question about tomorrow, and it was an important one, and what you said was "Out."` : `You've been trying to think about tomorrow, and you've only got as far as "Out."`}`;
   if (two === "returned") t += `\n\nThe bottle's empty. It ran out at noon.`;
   else if (two === "owned") t += `\n\nThe bottle's empty. ${name ? `${name} holds it upside down over a rag and hits the bottom of it, twice, for you.` : `You hold it upside down over a rag and hit the bottom of it, twice, in case.`}`;
   else if (name) t += `\n\n${name} has had it all ready for weeks. There's a chair, and a lamp, and a bowl.`;
@@ -57,7 +57,7 @@ It's at the bottom on the left, near the back. It has hurt since the day of the 
 
 You've begun to run the ship round it. You drink on the right. You take reports from the right. You've noticed that you say yes to things if it means that you won't have to go on talking.
 
-There's one bottle of clove oil aboard. It's about as big as your thumb. It's on the medical shelf, behind the splints, and it's meant for somebody who really needs it.`,
+There's one bottle of clove oil aboard. It's a small one. It's on the medical shelf, behind the splints, and it's meant for somebody who really needs it.`,
     get choices() {
       return [
         { text: isAlive("lena") ? "Tell Lena." : "Tell somebody.", next: "later_back", effects: { cohesion: 3 }, flag: { matter_one: "told" }, trust: { lena: 5 },
@@ -140,7 +140,7 @@ Nobody looks at you. They're all not looking at you so hard that you can feel it
       if (nearlyAlone()) return toothAloneText();
       let t = `You can't stand it.
 
-It's ten past four in the morning. You can't open your mouth properly, and you can't close it. You can feel your own pulse in your ear. Somebody has asked you a question about tomorrow, and it was an important one, and what you said was "Out."`;
+It's the middle of the night. You can't open your mouth properly, and you can't close it. You can feel your own pulse in your ear. Somebody has asked you a question about tomorrow, and it was an important one, and what you said was "Out."`;
       t += { fuss: `\n\nThey've had it all ready for weeks. There's a chair, and a lamp, and a bowl. It turns out that there's been a rota.`, hush: `\n\nThey're all up. They've got dressed. None of them has mentioned it, and they're standing round a chair with a lamp on it, looking at the ceiling.`, torn: `\n\nThey're all up. They've promised that they won't laugh. One of them has already had to leave.`, meant: `\n\nYou had thought that you'd have to go and wake somebody. But they're there when you open the hatch, in the corridor, with a chair. They've brought the blanket.`, owned: `\n\nThe bottle's empty. Somebody holds it upside down over a rag and hits the bottom of it, twice, for you.`, returned: `\n\nThe bottle's empty. It ran out at noon, and whoever wrote the label has added, "Come and find us."` }[state.flags.matter_two] || ``;
       return `${t}
 

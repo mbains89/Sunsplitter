@@ -309,7 +309,7 @@ Or she can burn the drive capacitors, and everybody keeps their lights. "Those c
     get text() {
       const f = state.flags, who = storesKeepers();
       // SUN-GRIPPING-ALARMS-01: it's Elias who has walked past it, hungry, every night.
-      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it. He has never done that.\n\n"Two people are keeping food back," he says. "I go past both of them on my rounds, at four in the morning. I'm hungry then. I haven't touched it. I'd like to know if that was stupid."\n\n` : ``;
+      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it. He has never done that.\n\n"Two people are keeping food back," he says. "I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid."\n\n` : ``;
       t += who.length === 2 ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}` : `Two people have been holding back a little food.`;
       t += ` ${f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
         : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.`

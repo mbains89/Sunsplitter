@@ -68,7 +68,7 @@ She turns the wrench, and the joint lets go. It runs over her hands and down thr
   vault_count: {
     image: "images/jiro_vault_count.jpg",
     onEnter: () => { if (!livesCast("vault_count")) return "lives_back"; },
-    text: `Jiro is at the vault door, with a tablet. It's twenty to four in the morning. He isn't down for the vault, and the door's shut.
+    text: `Jiro is at the vault door, with a tablet. It's the middle of the night. He isn't down for the vault, and the door's shut.
 
 "It has opened sixty-one times since the launch," says Jiro. "I've been through the log twice."
 
