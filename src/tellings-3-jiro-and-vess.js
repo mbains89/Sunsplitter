@@ -346,7 +346,7 @@ Elias: Somebody's telling it to.`;
     if (leftBehind("tomas")) t += `\n\nNobody mentions the annex. You can hear them not mentioning it.`;
     if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.priority === "ration" ? "You all went short, and somebody will have said a few words over the paste, and all that time there he was" : "I used to tell myself that nobody had it worse than I did, out there, and all that time there he was"}, working. I've a thing to say to that man. It'll keep until he's had a wash.`;
     if (isAlive("lena")) {
-      t += `\n\nLena: Get him in before he's too tired to do it. ${f.crisis === "self" ? "Four minutes of it, and you tried to tip me. " : ""}He'll have a head like a dropped plate, and he won't make a fuss. I don't like it when they don't.`;
+      t += `\n\nLena: Get him in before he's too tired to do it. ${f.crisis === "self" ? "Four minutes, and you tried to tip me. " : ""}He'll have a head like a dropped plate, and he won't make a fuss. I don't like it when they don't.`;
       if (state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
         t += `\n\nShe has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
       }
@@ -362,42 +362,40 @@ Elias: Somebody's telling it to.`;
 
   act3_reckoning_cut: () => {
     const f = state.flags;
-    let t = `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. He's giving you the time.
+    let t = `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time.
 
-It takes six hours, and you can hear him all the way through it, once a minute. ${isAlive("elias")
+It takes six hours to cut through to him. ${isAlive("elias")
       ? f.elias_power === "limited"
         ? `Elias wouldn't light the torch until he'd had it from you as an order. Now he has it, and he won't let anybody spell him.`
         : `Elias has the torch, and he won't let anybody spell him.`
-      : `You pass the torch along when your arms go.`} Then the last edge drops, and the tapping stops, as if somebody had put down a pencil.
+      : `You pass the torch along when your arms go.`} Then the last edge drops, and the tapping stops.
 
-It's all paper in there. It's pinned to the walls, and it's hung across the middle on a wire, like washing. He has worked out where he was every four hours, for nineteen days, and he has kept every sheet. He won't come out until you've got them all.
+It's all paper in there, hung up on a wire, like washing. He has worked out where he was every four hours, for nineteen days. He won't come out until you've got every sheet.
 
 Jiro: Mind that one. It isn't quite dry.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has
     if (f.crisis === "vent" && !isAlive("amara") && !isAlive("sela")) t += `\n\nThen he's out, and he looks for two people who aren't there. He doesn't ask. He looks at you until you have to look at something else.`;
-    else if (isAlive("sela")) t += `\n\nThere's a row of chalk marks on the deck where he steps out. They're in fives, with four left over at the end. Sela has the chalk.\n\nJiro: Yes. That's what I made it.`;
+    else if (isAlive("sela")) t += `\n\nSela has chalked the days on the deck where he steps out. They're in fives, with four left over.\n\nJiro: Yes. That's what I made it.`;
     if (f.burn_unverified) t += `\n\nJiro: Somebody flew here on my old numbers.\n\nHe holds out his hand for the burn log, and he reads it standing up. When he gives it back, he looks a little pale.`;
-    if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is at the back. He's been there for the whole of it, and he hasn't said why.\n\nTomas: Rourke died.\n\nHe looks as if he'd meant there to be more to it than that. Then he goes, before anybody can help him.`;
+    if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is at the back.\n\nTomas: Rourke died.\n\nHe'd meant there to be more to it than that. He goes before anybody can help him.`;
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas isn't there. He'd sent back that he was busy, and he hadn't said what with.`;
     return `${t}\n\nJiro: We aren't lost. I'd like to say that first. It's only that there's nothing near us. Shall I show you?`;
   },
 
   act3_reckoning_briefing: () => {
     const f = state.flags;
-    let t = `Jiro has turned off the galley lights and stood one lamp on the floor. That's where you started. He walks away from it, counting under his breath, out of the hatch and down the corridor, until all you've got is his voice.
+    let t = `Jiro has stood a lamp on the floor, in the dark. That's where you started. He walks away from it, counting, until all you've got is his voice.
 
 Jiro: This is us. To inside forty kilometers. You can put the lights on.
-
-He comes back with the rest of it on a card.
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four. I'm counting from the breach. There's one way in, and one go at it.`;
     if (f.planet || f.margin_spent_extra) t += `\n\nJiro: ${f.planet ? `The fourteen months was from the first sweep. You can stop using it.` : ``}${f.planet && f.margin_spent_extra ? ` ` : ``}${f.margin_spent_extra ? `We waited before we burned, so it's a narrower way in than it was.` : ``}`;
     if (f.planet === "deferred") t += `\n\nIt's the planet that you'd said could wait. Everybody knows that it is, and they're all careful not to look at you. It has a date now. It hasn't got an order.`;
-    else if (f.planet !== "committed") t += `\n\nHe'd forgotten that you wouldn't know what it's a way into. He draws it on the back of the card. It's a planet, ice over rock, and it doesn't belong to any star. He looks at the circle, and then he shades it in.`;
+    else if (f.planet !== "committed") t += `\n\nHe'd forgotten that you wouldn't know what it's a way into, so he draws it. It's a planet, ice over rock, and it doesn't belong to any star. He shades the circle in.`;
     else t += `\n\nYou'd told them about that planet when it was hardly more than a rumor. Now it has opening hours.`;
     t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault. ${f.vault_sacrifice === "living" ? `We don't have most of a vault. I thought that I'd better be the one to say so.` : `I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
-      t += `\n\nLena: He's done one for me as well. I asked him to. It's ninety to a hundred and twenty days, and it's sound. I went over it for mistakes, and I was quite thorough.
+      t += `\n\nLena: He's done one for me as well. I asked him to. It's ninety to a hundred and twenty days. I went over it for mistakes, and I was quite thorough.
 
 Jiro: I'm sorry.
 
@@ -406,7 +404,7 @@ Lena: Don't be. You've got lovely clear figures.`;
     }
     if (isAlive("sela")) t += `\n\nSela: I am glad that I have been told. I expect to be less glad later on. I would like it remembered, for Jiro, that I was glad first.`;
     if (isAlive("amara")) t += `\n\nAmara has the loan of his pencil. She writes on the back of her hand, and pulls her sleeve down over it. By the time that he wants the pencil back, she's gone.`;
-    return `${t}\n\nJiro: That's all that I know. Does anybody want the rest of the card?`;
+    return `${t}\n\nJiro: That's all that I know. What does anybody want to ask me?`;
   },
 
   act3_lethal_lena_clock: () => {
@@ -441,7 +439,7 @@ It's Sela. She's sitting on a crate at the manifest terminal. She holds up one f
 
 Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor. Thank you. I do not like to stop in the middle of a person.
 
-Sela: I read one out every day, so that somebody has. There are one hundred forty thousand and six, and I know how that will end. So I started close to Noor, to be sure of meeting one who was called something.
+Sela: I read one out every day. There are one hundred forty thousand and six, and I know how that will end. So I started close to Noor, to be sure of meeting one who was called something.
 
 Sela: Nearly everybody has left the box empty. I think that they were being kind. These two could not manage to be kind. They had a daughter for the length of one form.
 
