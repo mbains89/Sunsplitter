@@ -18,25 +18,25 @@ registerScenes({
       const told = toldOtherwise("act3_crisis_declare"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
       const sac = state.flags.vault_sacrifice;
-      let t = `Two alarms go off inside the same hour, at opposite ends of the ship.\n\n`;
-      t += `One is the air. Something is growing in the scrubber trunks, and it's eating the filters. The other is the vault. The spine that carries the heat away from it is full, and the hatch is getting warm.\n\n`;
+      let t = `Two alarms go off inside the same hour, at opposite ends of the ship. One is the air. Something is growing in the pipes, and it's eating the filters. The other is the vault. It can't get rid of its heat, and the hatch is getting warm.\n\n`;
       if (sac === "living") t += `The vault has gone short since the fault, because you gave its power to the corridors. Nobody is surprised about the hatch.\n\n`;
-      else if (sac === "future") t += `The corridors have gone short since the fault, because you gave their power to the vault. The scrubbers are on the same line. Nobody is surprised about the air.\n\n`;
+      else if (sac === "future") t += `The corridors have gone short since the fault, because you gave their power to the vault. Nobody is surprised about the air.\n\n`;
       else t += `They were both hurt in the fault, and neither of them was ever put right.\n\n`;
-      t += isAlive("mira") ? `Mira has carried the last spare pump up from engineering, and now she's sitting on it. "It goes on the scrubbers or it goes on the spine," she says. "Whichever one gets it is fixed. I'll sign that. The other one we do by hand, and I won't sign anything."\n\n`
-        : `There's one spare pump left in engineering. It will go on the scrubbers, or it will go on the spine. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
-      if (isAlive("lena") && isAlive("jiro")) t += `"People can't hold their breath while you think about it," says Lena.\n\n"Nor can the others," says Jiro. He means the vault.\n\n`;
-      else if (isAlive("lena")) t += `"People can't hold their breath while you think about it," says Lena.\n\n`;
-      else if (isAlive("jiro")) t += `"The hatch goes up a degree while you think about it," says Jiro. "I'm only telling you the rate."\n\n`;
-      if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.`;
-      else t += Object.keys(crewLean).some(who => who !== "rourke" && isAlive(who)) ? closeDeclareLine() || `Everybody has stopped talking, so that you can.` : `The alarms go on. There's nobody else to turn them off.`;
+      t += isAlive("mira") ? `Mira has carried the last spare pump up from engineering, and now she's sitting on it.\n\nMira: Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
+        : `There's one spare pump left in engineering. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
+      if (isAlive("lena") && isAlive("jiro")) t += `Lena: People can't hold their breath while you think about it.\n\nJiro: Nor can the ones in the vault.\n\n`;
+      else if (isAlive("lena")) t += `Lena: People can't hold their breath while you think about it.\n\n`;
+      else if (isAlive("jiro")) t += `Jiro: The hatch goes up a degree while you think about it. I'm only telling you the rate.\n\n`;
+      if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.\n\n`;
+      else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
+      t += isAlive("mira") ? `Mira: So who gets the pump? The air, or the vault?` : `Who gets the pump: the air, or the vault?`;
       return t;
     },
     choices: [
       { text: "Put the pump on the vault. We'll fight for the air by hand.", next: "breath_onset",
-        reply: [{ who: "mira", text: `"On the vault," says Mira, and picks it up. "Then tell everybody to breathe slowly. I mean it. It helps."` }] },
+        reply: [{ who: "mira", text: `Mira: On the vault. Then tell everybody to breathe slowly. I mean it. It helps.` }] },
       { text: "Put the pump on the air. We'll save the vault by hand.", next: "custody_onset",
-        reply: [{ who: "mira", text: `"On the air," says Mira, and picks it up. An hour later the corridors smell of nothing at all, and she's back. "That's the easy one done. Bring gloves."` }] }
+        reply: [{ who: "mira", text: `An hour later the corridors smell of nothing at all.\n\nMira: That's the easy one done. Bring gloves.` }] }
     ]
   },
 

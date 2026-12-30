@@ -21,42 +21,40 @@ act3_lethal_mira_board: {
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved directive promise was tested just before this.
     const seam = state.promises.mira === "kept" ? `It's all yours now, and so is the next thing that breaks.\n\n`
       : state.promises.mira === "broken" ? `The hull fails eleven percent less often now. That isn't the same as never.\n\n` : ``;
-    let t = seam + `The second loop in the drive has got two pumps, and they've started to push against each other. You can feel it in the handrail.
+    let t = seam + `There's a hum in the handrail outside the drive bay. Two pumps in there are pushing against each other. The board says that the cutoff between them is OPEN. It isn't, and the bay's getting hotter by the minute.
 
-There's a cutoff between them. The board says that it's OPEN. The bay's getting hotter by the minute, so it isn't, and anything you do from here only makes it hotter.`;
+Mira: What's broken?
 
-    if (state.flags.coolant === "loop") {
-      t += `\n\nYou gave this loop the tank, once. That bought it three weeks, and they've gone. This is something new that has broken on the same old line.`;
-    } else if (state.flags.coolant === "medical") {
-      t += `\n\nThe tank went to Lena, for Mira's arm. All that's left behind the loop is the sealed reserve, and that only works once.`;
-    } else if (!state.flags.coolant) { // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
-      t += `\n\nThere was never a tank to spare for this loop. There's only the sealed reserve, and that works once.`;
-    } else {
-      t += `\n\nYou split the tank, so both of them lasted longer. Neither of them has any left.`;
-    }
+She's asking the drive, because that's who'd know.
 
-    t += `\n\n"What's broken?" says Mira. She says it to the trace, because that's who'd know.
+`;
+    t += {
+      loop: `You gave this loop the tank, once. That bought it three weeks, and they've gone.`,
+      medical: `The tank went to Lena, for Mira's arm. All that's left behind the loop is the sealed reserve, and that only works once.`
+    }[state.flags.coolant] || (state.flags.coolant ? `You split the tank, so both of them lasted longer. Neither of them has any left.`
+      : `There was never a tank to spare for this loop. There's only the sealed reserve, and that works once.`); // SUN-EARLY-EVENTS-01: nobody ever had to choose about the tank in this run
+    t += `
 
-"The contactor has welded itself shut," she says, "and the motor that's meant to open it has stripped. ${{
+Mira: The contactor has welded itself shut. ${{
       burn: `The capacitors would have thrown it clear, and we burned the capacitors. `,
       risk: `It carried all that load for us, for as long as it could. `
-    }[state.flags.power] || ``}Twelve minutes. Then the heat gets to the wall."
+    }[state.flags.power] || ``}Twelve minutes. Then the heat gets to the wall.
 
-You could let the sealed reserve into the bay, all of it at once, and that would knock the contactor open. You could cut the transfer collar off, and a piece of the drive would go with it for good. Or somebody could mend it. You'd stand at the phase board in there, and bring the two lines together by hand, with the door sealed behind you to keep the heat in.
+Mira: If we let the reserve into the bay, all of it, that knocks it open. If we cut the transfer collar off, a piece of the drive goes with it, for good.
 
-It takes longer to bring them together than a suit will last.`;
+Mira: Or somebody mends it, by hand, at the board in there, with the door sealed. It takes longer to bring them together than a suit will last.`;
 
     if (state.romance.mira && state.pursuit.mira) {
       t += `\n\nMira takes off her command key, and puts it in your hand.
 
-"I'm going in," she says. "You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto."`;
+Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto.`;
     } else {
-      t += `\n\nMira points through the window at the phase board. "I can do it before the wall goes," she says. "Nobody else can. I can't send myself, though. You'd have to say it."`;
+      t += `\n\nMira: I can do it before the wall goes. Nobody else can. I can't send myself, though. You'd have to say it.`;
     }
     // SUN-CALLBACKS-01: the answer she was given at the schematic, applied. Text only.
-    if (hasMark("mira", "drive_first")) t += `\n\n"You told me once that the ship comes first," she says. "I wrote it down. I'm only pointing out that it's written down."`;
-    else if (hasMark("mira", "people_first")) t += `\n\n"You told me once that the people come first," she says. "I'm a person. I'm also the repair. I've done that sum twice, and it comes out different."`;
-    return t + livesBoardLine() + roomsWayLine("mira"); // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
+    if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`;
+    else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`;
+    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: That's eleven minutes now. What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -83,9 +81,8 @@ It takes longer to bring them together than a suit will last.`;
         requires: { integrity: { min: 18 } },
         alive: "mira",
         reply: [
-          `It takes three charges. A long piece of the drive goes past the window, turning over, with the cut end still red.`,
-          `The two pumps have stopped fighting, because there's only one of them now. When the drive comes back it's quieter, and it isn't as strong.`,
-          { who: "mira", text: `Mira reads the new limit, and then she reads it again. "That's the most she'll do, from now on," she says. "I'll put it on the board. I'd sooner put that than the other thing."` }
+          `A long piece of the drive goes past the window, turning over, with the cut end still red. The pumps have stopped fighting. There's only one of them now.`,
+          { who: "mira", text: `Mira: That's the most she'll do, from now on. I'd sooner write that up than the other thing.` }
         ]
       },
       ...livesPhaseChoice(state.romance.mira ? "mira_root_cause" : "faction_split"),
@@ -93,8 +90,8 @@ It takes longer to bring them together than a suit will last.`;
       ...(tugTanksAboard() ? [tugTanksOrder(state.romance.mira ? "mira_root_cause" : "faction_split")] : []), // SUN-BRANCHES-LATER-01
       {
         text: volunteer
-          ? "Accept her decision. Seal the bay behind her."
-          : "Send Mira in, and seal the bay behind her. She won't come out.",
+          ? "Let Mira go in. She won't come out."
+          : "Send Mira in. She won't come out.",
         next: "act3_lethal_mira_end",
         alive: "mira"
       }
@@ -263,7 +260,9 @@ act3_lethal_mira_end: {
 
 The shudder goes out of the deck. You hadn't noticed how long you'd been clenching your teeth. It's a clean repair. It will still be a clean repair in ten years.
 
-The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.`;
+The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.
+
+Mira is dead.`;
 
     if (state.dying && state.dying.mira === "would not leave the board") {
       t += `\n\nYou're still holding her command key. You've held it so hard that you can read the number off your palm.`;

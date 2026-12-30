@@ -100,9 +100,9 @@ function livesOwnCircle() {
   const lost = livesLost().map(who => crew[who].first);
   if (!lost.length) return "";
   const names = whatRemainsJoinNames(lost), one = lost.length === 1;
-  if (toldThird()) return `\n\nBefore you ever heard the reading, you'd passed ${one ? `a circle` : `some circles`} on the other wall. "${names}," says Sela. "I did ${one ? `that one` : `those`} at the time. I did not wait for a list."`;
-  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking. "${one ? `That is` : `Those are`} ${names}," says Sela. "${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end."`
-    : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry. "That is ${names}," says Sela. "Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did."`;
+  if (toldThird()) return `\n\nBefore you ever heard the reading, you'd passed ${one ? `a circle` : `some circles`} on the other wall.\n\nSela: ${names}. I did ${one ? `that one` : `those`} at the time. I did not wait for a list.`;
+  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking.\n\nSela: ${one ? `That is` : `Those are`} ${names}. ${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end.`
+    : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry.\n\nSela: That is ${names}. Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did.`;
 }
 
 // time_pass: two small signs, before anything has been said.
@@ -254,6 +254,13 @@ function livesRemainsFirst(who) {
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;
   return hisRemains(who) || herRemains(who) || bandRemains(who) || blueRemains(who) || livesStoryRemains(who) || ordinaryRemains(who); // SUN-HIS-OWN-STORY-01, SUN-CREW-LIVES-02, SUN-UNUSED-ART-SCENES-01
+}
+
+// SUN-VOTES-FINALE-01: names_up, for all three tellings. The words of two of them are in src/tellings-5-last-order.js.
+function namesText(w) {
+  const f = state.flags;
+  return [w.start, f.dawn_end && w.dawn, w.found + pressHandsLine() + livesOwnCircle(), // SUN-EMPTY-PLACE-01
+    state.romance.sela && state.romance.vess && w.both, ["measured", "carried", "waited"].includes(f.dawn_door) ? w.straight : w.silent, w.ask].filter(Boolean).join("\n\n");
 }
 
 registerScenes({
@@ -486,32 +493,31 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
     text: () => {
       const told = toldOtherwise("names_up"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
-      const f = state.flags;
-      let t = `The all-ship speaker wakes you. It is Vess, reading a list.
+      return namesText({
+        start: `The all-ship speaker wakes you. It's Vess, reading out everybody who was on her ship. She reads a name, and then she says one thing about them. After each one there's a gap, and in the gap there's a small wet scraping sound.
 
-She reads a name, and then she says one thing about them. "Couldn't whistle," she says. "Took sugar. Owed me a pencil." After each one there is a gap, and in the gap there is a small wet scraping sound.\n\n`;
-      if (f.dawn_end) t += `You have heard this once before, with your hand on a cold lever. Nobody else has.\n\n`;
-      t += `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela is on her knees in front of her with a brush. There is a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
+Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
+        dawn: `You have heard this once before, with your hand on a cold lever. Nobody else has.`,
+        found: `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela's on her knees in front of her with a brush. There's a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
 
-"We filled in a form," says Sela. "The form asks who authorized it. We wrote, both of us."
+Sela: We filled in a form. It asks who authorized it. We wrote, both of us.
 
-"I've logged the relay power," says Vess. "Under crew."
-
-"It is a great deal of yellow," says Sela. "I knew that before I began."
-
-Vess lets go of the handset key. "I used to do this by myself," she says. "It takes half as long with two." She works it out. "It doesn't, actually. It takes longer. I don't know why I said that."${pressHandsLine()}`;
-      t += livesOwnCircle(); // SUN-EMPTY-PLACE-01
-      if (state.romance.sela && state.romance.vess) t += `\n\n"We have also compared notes about you," says Sela.\n\n"It was very informative," says Vess.`;
-      t += ["measured", "carried", "waited"].includes(f.dawn_door)
-        ? `\n\nThere is one left. Vess presses the key. "My mother," she says. "Stand up straight." Sela puts that one a little higher than the rest.`
-        : `\n\nThere is one left. Vess presses the key. "My mother," she says, and then she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`;
-      return t;
+Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually. I don't know why I said that.`,
+        both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
+        straight: `There's one left. Vess presses the key.\n\nVess: My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
+        silent: `There's one left. Vess presses the key.\n\nVess: My mother.\n\nThen she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`,
+        ask: `Sela: We did not ask you first. May we finish?`
+      });
     },
+    asks: () => [
+      { who: "vess", say: "Who are they all?", answer: "Vess: Dawnbreak's crew. They're all dead but me. I've read the list out every night, so that it gets read." },
+      { who: "sela", say: "Aren't your knees sore?", answer: "Sela: Yes. They are only knees." }
+    ].filter(ask => isAlive(ask.who)),
     choices: [
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
-        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round. "It is recognizable," she says.` }] },
+        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round.\n\nSela: It is recognizable.` }] },
       { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
-        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `"Noted," says Vess. She presses the key and reads his name again, with that after it.` }] },
+        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.\n\nShe presses the key and reads his name again, with that after it.` }] },
       { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },
         reply: [`They scrub from opposite ends. When they meet in the middle they look at each other and start to laugh, and they can't stop. Neither of them will tell you why. The yellow doesn't all come off.`] }
     ]

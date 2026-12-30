@@ -82,6 +82,33 @@ const SCENE_ASKS = {
   ],
   vess_signal: () => [
     { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Six years is a long time to keep up a trick." }
+  ],
+
+  // the late alarms (SUN-LATE-ALARMS-TALK-01)
+  tomas_break: () => [
+    { who: "tomas", say: "How long has it been like this?", answer: "Tomas: A good while. In the annex there was only me to let down, and I let myself off." }
+  ],
+  act3_lethal_tomas_cost: () => tomasPaysForVault() || tomasSaysNo() ? [] : [
+    { who: "tomas", say: "What's in the annex?", answer: "Tomas: The roots, and the algae, and the trays that I carried home. There are things in there that there aren't any more of, anywhere." },
+    { who: "tomas", say: "Why does it have to be you?", answer: "Tomas: Because otherwise I'd be in here, listening to how it went for somebody else. I've done that job." }
+  ],
+  act3_lethal_elias_order: () => eliasInside() ? [] : [
+    { who: "elias", say: "What's on the other side of it?", answer: "Elias: Outside. On this side it's the berths, and whoever's off shift." },
+    { who: "elias", say: "Couldn't somebody else go in?", answer: "Elias: Yes. Then I'd be the one out here, not opening the door. No." }
+  ],
+  act3_lethal_mira_board: () => [
+    { who: "mira", say: "What's the reserve for?", answer: "Mira: This. It's the last cold that we've got. If it happens again, there won't be anything to put in." },
+    { who: "mira", say: "How sure are you about the suit?", answer: "Mira: Very. I'd like to be wrong. I went through it looking for where I was wrong." }
+  ],
+  act3_crisis_declare: () => [
+    { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
+    { who: "elias", say: "What would you do?", answer: "Elias: Pick one. Then not talk about the other one until it's over." }
+  ],
+  breath_hub: () => [
+    { who: "mira", say: "How long have we got?", answer: "Mira: It eats a filter every six hours. A change takes me four. That holds until I need to sleep." }
+  ],
+  custody_hub: () => [
+    { who: "mira", say: "What happens if we wait?", answer: "Mira: It goes up a degree a shift. They stop being any good, one row after another, starting from the outside." }
   ]
 };
 for (const [id, asks] of Object.entries(SCENE_ASKS)) scenes[id].asks = () => asks().filter(ask => isAlive(ask.who));
