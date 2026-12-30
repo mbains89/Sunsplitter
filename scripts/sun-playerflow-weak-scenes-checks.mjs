@@ -55,7 +55,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   resetRunState(); r.hours.none = privateHourTaken();
   state.flags.ship_interrupt_fired = true; r.hours.after = privateHourTaken();
   state.flags.interrupt_return = "bond_mira"; r.hours.before = privateHourTaken();
-  resetRunState(); r.sides = list("faction_split").filter(c => /^Pick a side/.test(c.text)).map(c => ({ text: c.text, lean: c.lean }));
+  resetRunState(); r.sides = list("faction_split").filter(c => /^Side with/.test(c.text)).map(c => ({ text: c.text, lean: c.lean }));
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const table = (...gone) => {
     resetRunState(); for (const k of ["tomas", "jiro", "vess"]) state.recovered[k] = true;

@@ -147,8 +147,8 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Keep all of them. None of them has to win.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
-      { text: "Go by the records. Somebody wrote them down at the time.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
+      { text: "Keep all of the stories.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
+      { text: "Go by the records.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
       { text: "Leave it alone. The dead can't answer, and there's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
@@ -202,7 +202,7 @@ registerScenes({
       const opts = eveningDoors();
       // On one of the corridor's evenings the way out is the corridor. It pays nothing, and it is said once.
       if (state.flags.evening) return [...opts, { text: "Walk on. Ask whoever it is to leave the lamp off from now on.", next: "act3_spine_next", flag: { evening_off: true } }];
-      opts.push({ text: "Keep the private hours for work. Move on.", next: "debt_notice", effects: { integrity: 1 } });
+      opts.push({ text: "Go back to work instead.", next: "debt_notice", effects: { integrity: 1 } });
       return opts;
     }
   },
