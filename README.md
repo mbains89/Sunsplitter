@@ -23,7 +23,7 @@ Claude-compatible repository clients also load [`CLAUDE.md`](CLAUDE.md), which i
 - `src/scenes-*.js` — the scenes; `src/tellings-*.js` — the same scenes told another way for a later run, one file for each part of the story
 - `images/` — the pictures (`images/light/` is made from them)
 - `scripts/` — the checks; nothing in here is part of the game
-- `artifacts/`, `docs/` — authority, specialist and historical documents
+- `artifacts/`, `docs/` — authority and specialist documents. Finished tickets and reports are in git's history only; [`779c000e`](https://github.com/mbains89/sunsplitter/tree/779c000eeda7c6fff19c0af218b0ce8a622b32d8) is the last commit that holds the old ones
 
 ## Changing something
 

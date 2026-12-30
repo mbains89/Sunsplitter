@@ -583,7 +583,7 @@ Work allowed now:
 
 ### Playtest response (post-0.35, pre-0.36)
 
-Not a version mint. Does **not** open 0.36. Owner Sun Playtest closed 2026-09-03; ordered follow-ups are listed in `artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md`. Current ticket on the version lane: `SUN-PLAYTEST-ART-EVENT-AUDIT-01` (audit + in-tree retargets + Grok briefs). Pack note `SUN-ART-BODY-REFERENCE-01` is documented in that plan; the audit PR does not generate `body_ref` bytes or wire them. Style bible draft `artifacts/SUN_ART_STYLE_BIBLE.md` must be owner-approved before grok.com event or body_ref chats; generation is offloaded off Grok Bot / Cursor. ART-R2 broad binary campaign remains held; Grok briefs are instructions, not wiring authority.
+Not a version mint. Does **not** open 0.36. Owner Sun Playtest closed 2026-09-03; its follow-ups are done, and the plan, the art audit and the Grok briefs are in git's history. Style bible draft `artifacts/SUN_ART_STYLE_BIBLE.md` must be owner-approved before grok.com event or body_ref chats; generation is offloaded off Grok Bot / Cursor. ART-R2 broad binary campaign remains held; Grok briefs are instructions, not wiring authority.
 
 **Hard holds:** PR 45/46; do not mint 0.36; no certify; last certified `0.28.1d`; NO-PUBLISH; live Netlify pin `a91a26d` (no PIN-02 remint); L-025–L-028 not reopened here.
 
@@ -1170,7 +1170,7 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | 0.33 | Named playtest active at `685d400`; bugs stay here; ART-R2 held |
 | 0.34 | Phone a11y/perf matrix passes |
 | 0.35 | Private package + private itch path proven; no publication |
-| Playtest response | Post-0.35 / pre-0.36 version-lane follow-ups; see `SUN_PLAYTEST_RESPONSE_PLAN.md`; 0.36 not opened |
+| Playtest response | Post-0.35 / pre-0.36 version-lane follow-ups, done; 0.36 not opened |
 | 0.36 | Same browser game works on PC without phone regression; paint on tip, not certified |
 | 0.37 | Wave 1 Deeper Crew: romance arcs, callbacks, friction, per-crew epilogues; gate 1 = Manraj's run plus one stranger's full read |
 | 0.38 | Wave 2 Replay Tools: backlog, three slots, gallery, memory board, remembered endings, reader settings; gate 2 = 3–5 stranger playtest |
@@ -1182,6 +1182,6 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | 0.44 | Frozen RC survives rehearsal |
 | 1.0 | Owner-authorized public release at exact verified identity |
 
-**Current next action:** Wave 1, 0.37 Deeper Crew (§14A), starting with `SUN-ROMANCE-ARC-01` (Lena). The earlier instruction stands for version paint: `SUN_PLAYTEST_RESPONSE_PLAN.md` is history, and the paint rule is unchanged. Do not mint or open 0.36 as a certified version; wave paint moves only when Manraj names it.
+**Current next action:** Wave 1, 0.37 Deeper Crew (§14A), starting with `SUN-ROMANCE-ARC-01` (Lena). The earlier instruction stands for version paint: the playtest response plan is history, and the paint rule is unchanged. Do not mint or open 0.36 as a certified version; wave paint moves only when Manraj names it.
 
 **Hard holds that survive every later version in this file:** leave PR 45/46; ART-R2 held; no certify; last certified `0.28.1d`; no auto-Netlify; no main close-out; no leftover drain.
