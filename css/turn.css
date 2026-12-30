@@ -121,9 +121,9 @@
 #turn-bar :is(#turn-ask.turn-gold, #reveal-next) { background: var(--gold); color: #17110a; font-weight: 600; box-shadow: none; }
 #turn-bar #reveal-controls { position: static; flex-direction: row-reverse; gap: 4px; margin: 0; padding: 0; background: none; box-shadow: none; }
 #turn-bar #reveal-next { min-width: 104px; padding: 0 16px; }
-#turn-bar .reveal-mark { display: none; }
 #turn-bar.turn-wait #reveal-controls { visibility: hidden; }
 @media (max-width: 359px) { #turn-bar { padding-inline: 4px; } #turn-bar button { padding: 0 8px; } #turn-bar #reveal-next { min-width: 88px; } }
+@media (max-width: 300px) { #turn-bar { gap: 0; } #turn-bar button { padding: 0 6px; font-size: 0.82rem; } #turn-bar #reveal-next { min-width: 72px; padding: 0 10px; } }
 
 /* On a phone held upright the line at the very bottom is only there when a save has gone wrong. The rest of it is in the menu. */
 @media (max-width: 1023px) and (orientation: portrait) {

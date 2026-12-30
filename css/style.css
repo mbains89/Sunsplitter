@@ -206,7 +206,7 @@ body::before {
 #btn-crew[aria-expanded="true"] { background: var(--panel-2); }
 
 @media (max-width: 359px) {
-  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 44px; }
+  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
   .stat, #btn-crew { padding-inline: 1px; }
   .stat-label { font-size: 0.76rem; }
 }
@@ -581,11 +581,11 @@ body::before {
 }
 
 .btn:hover { background: #28303b; }
-.btn:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
 
 /* The one thing to do next. There is only ever one on a screen. */
 .btn-primary, .btn-primary:hover { background: var(--gold); color: #17110a; }
 .btn-primary:hover { filter: brightness(1.06); }
+.btn:active, .btn-primary:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
 
 .ending-title {
   margin-bottom: 16px;
@@ -607,6 +607,7 @@ body::before {
   margin-bottom: 32px;
   padding: 0 4px;
   color: var(--text);
+  line-height: 1.75;
   white-space: pre-wrap;
   text-align: left;
 }

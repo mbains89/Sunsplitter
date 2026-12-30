@@ -657,7 +657,7 @@ const MEASURE = `(() => {
     vw: document.documentElement.clientWidth, vh: window.innerHeight,
     docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     open: !!(dialog && dialog.classList.contains("visible") && !dialog.classList.contains("hidden")),
-    panel: rect(panel), panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
+    panel: rect(document.getElementById("saved-runs")), panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
     panelScrolls: panel ? panel.scrollHeight > panel.clientHeight + 1 : null,
     shown: ids.filter(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0; }),
     selected: [1, 2, 3].find(n => document.getElementById("saved-runs-slot-" + n).checked) || null,
@@ -737,6 +737,7 @@ async function browserChecks(requireBrowser) {
       const open = await m();
       if (!open.open) { fail(`${name}: Saved runs did not open`); await context.close(); continue; }
       fits(open, "open");
+      await page.evaluate(() => { document.querySelector(".run-more").open = true; });
       // Each row's actions, with Delete, at size.
       const expectShown = {
         1: ["saved-runs-load", "btn-export-save", "btn-import-save", "saved-runs-delete", "saved-runs-close"],
@@ -851,6 +852,7 @@ async function browserChecks(requireBrowser) {
       await B.locator("#btn-resume").waitFor({ state: "visible", timeout: 5000 }).catch(() => {});
       await B.click("#btn-saved-runs");
       await B.click("#saved-runs-row-1");
+      await B.click("#saved-runs-more");
       await B.click("#saved-runs-delete");
       await B.click("#saved-runs-delete-ok");
       const bSaw = await B.evaluate(() => document.getElementById("saved-runs-status").textContent);

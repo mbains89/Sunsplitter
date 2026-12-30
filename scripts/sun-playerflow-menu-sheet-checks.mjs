@@ -47,7 +47,8 @@ function markupChecks(errors) {
   if (HTML.indexOf('id="menu-sheet"') < HTML.indexOf('id="crew-sheet"')) errors.push("A: #menu-sheet goes after #crew-sheet (design §4)");
   const sheet = elementMarkup(HTML, "menu-sheet") || "";
   const stops = [...sheet.matchAll(/<button\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
-  const wantStops = ["backlog-back", ...SHEET_STOPS, ...SETTINGS_STOPS];
+  // Load and Save stand there only when another tab has taken or cleared the slot; hidden, Tab passes them by.
+  const at = SHEET_STOPS.indexOf("menu-saved-runs"), wantStops = ["backlog-back", ...SHEET_STOPS.slice(0, at), "menu-load", "menu-save", ...SHEET_STOPS.slice(at), ...SETTINGS_STOPS];
   if (stops.join(",") !== wantStops.join(",")) errors.push(`A: the sheet's controls are ${stops.join(",")}; expected ${wantStops.join(",")}`);
   const handlers = { "menu-close": "closeMenuSheet()", "menu-body-close": "closeMenuSheet()", "menu-crew": "menuCrew()", "menu-settings-open": "openSettingsView()", "menu-saved-runs": "menuSavedRuns()", "menu-return-title": "menuReturnToTitle()",
     "btn-text-pace": "toggleTextPace()", "btn-text-size": "cycleTextSize()", "btn-line-spacing": "cycleLineSpacing()", "btn-reading-font": "cycleReadingFont()", "btn-dim-read": "toggleDimRead()", "btn-show-costs": "toggleShowCosts()", "btn-sound": "cycleSound()", "btn-voices": "toggleVoices()", "btn-cover-nudity": "toggleCoverNudity()" };

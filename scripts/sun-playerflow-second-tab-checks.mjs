@@ -376,7 +376,8 @@ function realmChecks() {
   expect(SLOT1.every(key => store.get(key) === null), `${label}: A's next choice wrote the emptied slot back`);
   expect(bar(A).error && bar(A).text === `Slot 1 was deleted in another tab · not saving here · Save in Menu to keep this run there`,
     `${label}: A shows ${JSON.stringify(bar(A))}`);
-  expect(A.evaluate("saveGame()") === true && store.get("sunsplitter_save_v3") === seen(A, 1), `${label}: A's Save did not write the run back`);
+  expect(A.evaluate(`openMenuSheet() && !document.getElementById("menu-save").classList.contains("hidden") && document.getElementById("menu-load").classList.contains("hidden")`), `${label}: the Menu doesn't offer Save`);
+  expect(A.evaluate("menuSaveGame()") === true && store.get("sunsplitter_save_v3") === seen(A, 1), `${label}: A's Save did not write the run back`);
   // A store cleared in another tab is not a delete: the emptied slot stays free, as before.
   label = "store cleared in another tab";
   store.reset();
@@ -586,7 +587,10 @@ async function browserChecks(requireBrowser) {
     };
     await A.evaluate("__tabStep()");
     await A.evaluate(() => window.dispatchEvent(new Event("pagehide")));
-    await menu("menu-save");
+    await A.click("#btn-menu"); // its run is still there, so there is nothing to save again: only Load
+    expect(await A.isHidden("#menu-save") && await A.isVisible("#menu-load"), `${label}: the Menu doesn't offer the other tab's run`);
+    await A.click("#menu-close");
+    await settle();
     const asked = [];
     const answer = accept => dialog => { asked.push(dialog.message()); return accept ? dialog.accept() : dialog.dismiss(); };
     const dismiss = answer(false);

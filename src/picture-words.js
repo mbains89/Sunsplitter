@@ -72,7 +72,7 @@ const PICTURE_WORDS = new Map([
   ["competence_watch", "Mira at a lit grid, Lena by a cabinet of vials, Amara over seedlings and Sela painting yellow circles."],
   ["coolant_trade", "One tall, frosted tank on a trolley in a wet corridor."],
   ["correction_burn", "The ship from outside, its engine burning blue-white."],
-  ["corridor", "Vess sits on the floor of a long corridor beside a small speaker."],
+  ["corridor", "Vess lies on a dark blanket in a corridor, one hand on an old speaker, a lamp beside her."],
   ["corridor_bunks_music", "A dark corridor and a lit doorway. Inside are rows of empty bunks, with a small speaker on the floor."],
   ["corridor_growing_light", "The main corridor. Green light and wet leaves spill from an open hatch on the right."],
   ["corridor_half_dark", "The main corridor with every second lamp dead, frost on the pipes, and a hand lamp burning on the floor."],
@@ -149,13 +149,13 @@ const PICTURE_WORDS = new Map([
   ["mira_warped_hatch", "Mira at an open panel in red light. Behind her the wall has bent, and a hand is pressed to a hatch window."],
   ["mouse_in_stores", "A mouse sits up on a tin beside a bean sack with a hole in it."],
   ["night_amara", "Amara naked, alone with you."],
-  ["observation", "Elias and Tomas, their backs to us, look out at the stars."],
+  ["observation", "Elias sits on a bench and Tomas stands beside him with his arms folded, a window of stars behind them."],
   ["observation_bridge", "The empty bridge in red light, the curve of a planet in the windows."],
-  ["observation_bridge_alt", "Elias stands by a window of stars. Amara leans in from the deck above."],
+  ["observation_bridge_alt", "Elias and Amara sit on the deck by a small lamp, a window of stars behind them. He holds a mug."],
   ["observation_bridge_alt_2", "An empty chart table beside a tall window full of blue light."],
   ["observation_bridge_alt_3", "The empty bridge. One chair stands under a white lamp, with stars in the windows behind it."],
   ["observation_crew", "Dark figures at a window, looking out at drifting wreckage."],
-  ["observation_nightshift", "Jiro sits across a table from you, stars in the window behind him."],
+  ["observation_nightshift", "Jiro leans on a table with a chart and a lamp on it, stars in the window behind him."],
   ["observation_nightshift_ask", "Jiro sits across the table, his hands flat on it, stars behind him."],
   ["observation_nightshift_leave", "Jiro rolls up a paper chart on the table between you."],
   ["observation_reckon", "Two people stand apart at a window, their backs to us."],
@@ -174,6 +174,8 @@ const PICTURE_WORDS = new Map([
   ["opening_listen", "Mira sits against a wall of open pipes and cables, writing in a big logbook and looking at you."],
   ["opening_seeds", "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil."],
   ["opening_blister", "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world."],
+  ["mend_sela", "Sela leans on a table and looks at you. Bread on a plate, and a row of crumbs by her hand."], // SUN-GPT-PICTURES-01
+  ["evening_sela", "Sela, yellow paint on her cheek, draws a yellow line on your shoulder with one finger."], // SUN-GPT-PICTURES-01
   ["opening_hatch", "Lena stands at a big round hatch, shut behind her, one hand on its lock, looking at you."], // SUN-OPENING-PICTURES-03
   ["bond_sela", "Sela sits cross-legged on the deck, mixing yellow paint on a plate. A yellow circle drips on the wall."], // SUN-SELA-PICTURES-01
   ["close_sela", "Sela sits across a table from you with some pages in her hands, one shoulder bare, looking at you."],
