@@ -21,7 +21,8 @@ function noteChoiceMade(from) {
     const by = stats[key] - statsBefore[key];
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;
   });
-  const people = LIVING_CREW_KEYS.filter(who => isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
+  // When somebody has just died, what the others think of you can wait. It's on their pages.
+  const people = LIVING_CREW_KEYS.filter(who => stats.survivors >= statsBefore.survivors && isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
     const way = felt[who] > feltBefore[who] ? "warmer" : "colder", name = crew[who].first;
     return `<button type="button" data-crew="${who}" aria-label="${name} is ${way} to you now. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${way}</span></button>`;
   });

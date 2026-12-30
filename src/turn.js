@@ -28,7 +28,8 @@ function turnBegins(still) {
   turnPieces();
   const made = document.getElementById("choice-made"), blocks = sceneRevealBlocks(), free = freeTimeOn();
   const replies = blocks.filter(p => p.classList.contains("choice-reply")).length;
-  if ((made || replies) && replies < blocks.length) {
+  // With nobody's answer to read, what you chose stands over the first lines of the new screen, and takes no tap of its own.
+  if (replies && replies < blocks.length) {
     // The answer has the screen to itself, whatever has been read before. A screen of faces waits behind it.
     sceneReveal = { blocks, shown: replies };
     blocks.forEach((p, index) => p.classList.toggle("reveal-hidden", index >= replies));
@@ -41,17 +42,29 @@ function turnBegins(still) {
       wrap.append(img);
     }
   }
+  else if (sceneReveal) turnTogether(blocks, 0);
   turnFits();
+}
+
+// A tap brings enough to be worth it: short pieces come together. `from` is what was shown before the tap. The last piece comes with the buttons, on its own tap.
+const TURN_WORDS_LEAST = 20, TURN_WORDS_MOST = 45;
+let turnFresh = 1;
+function turnTogether(blocks, from) {
+  const words = p => p.textContent.trim().split(/\s+/).length;
+  let shown = sceneReveal.shown, sum = blocks.slice(from, shown).reduce((n, p) => n + words(p), 0);
+  while (turnOn() && !turnWhole && sum < TURN_WORDS_LEAST && shown < blocks.length - 1 && sum + words(blocks[shown]) <= TURN_WORDS_MOST) { sum += words(blocks[shown]); showRevealBlock(blocks[shown++]); }
+  sceneReveal.shown = shown;
+  turnFresh = shown - from;
 }
 
 // A paragraph that would push the picture off the screen comes in two or three pieces, between sentences. No word is left out.
 function turnPieces() {
   const main = document.getElementById("main"), wrap = turnPicture(), text = document.querySelector("#story .scene-text");
   if (!wrap || !text || freeTimeOn()) return;
-  const room = main.clientHeight + wrap.offsetHeight - 88 - Math.min(wrap.offsetHeight, TURN_PICTURE_GOOD), waiting = !!sceneReveal;
+  const room = main.clientHeight + wrap.offsetHeight - 88 - (main.clientHeight + wrap.offsetHeight) * TURN_PICTURE_GOOD - (text.querySelector(".scene-head")?.offsetHeight || 0), waiting = !!sceneReveal;
   let cut = false;
   for (const p of [...text.querySelectorAll("p")]) {
-    if (p.closest("#choice-made") || !p.__line && p.children.length) continue;
+    if (p.closest("#choice-made") || p.classList.contains("choice-reply") || !p.__line && p.children.length) continue;
     const hidden = p.classList.contains("reveal-hidden"); p.classList.remove("reveal-hidden");
     const pieces = Math.ceil((p.offsetHeight - (p.__line ? 24 : 0)) / (room - (p.__line ? 24 : 0)));
     p.classList.toggle("reveal-hidden", hidden);
@@ -85,15 +98,16 @@ function turnPieces() {
 // How tall the picture stands on this screen: as tall as it may, so long as the longest piece of the text fits under it. It's worked out
 // once, so that the picture doesn't jump from one piece to the next. Only the buttons may take more room.
 let turnSize = null;
-const TURN_PICTURE_LEAST = 150, TURN_PICTURE_GOOD = 264;
-function turnFits(least = 1) {
+const TURN_PICTURE_LEAST = 128, TURN_PICTURE_GOOD = 0.52; // px, and a part of the room between the bars
+function turnFits(least = sceneReveal ? turnFresh : 1) {
   const main = document.getElementById("main"), game = document.getElementById("game-screen"), wrap = turnPicture();
   if (!turnOn() || turnWhole || !main || typeof document.querySelector !== "function") return;
   const text = document.querySelector("#story .scene-text"), app = document.getElementById("app");
   if (!text) return;
-  const about = el => el.id === "choice-made" || el.classList.contains("choice-reply");
-  const all = [...text.children], shown = () => all.filter(el => !el.classList.contains("reveal-hidden"));
+  const about = el => el.id === "choice-made" || el.classList.contains("choice-reply"), said = all => all.some(el => el.classList.contains("choice-reply"));
+  const head = text.querySelector(".scene-head"), all = [...text.children].filter(el => el !== head), shown = () => all.filter(el => !el.classList.contains("reveal-hidden"));
   if (freeTimeOn()) {
+    head?.classList.add("turn-past");
     if (!shown().some(el => !about(el))) return;
     if (sceneReveal) { finishSceneReveal("pointer"); }
     all.forEach(el => el.classList.toggle("turn-past", about(el)));
@@ -107,21 +121,26 @@ function turnFits(least = 1) {
   const total = main.clientHeight + (wrap ? wrap.offsetHeight : 0);
   if (!turnSize) {
     turnPictureHeight(wrap, null);
-    const full = wrap ? wrap.offsetHeight : 0;
+    const full = wrap ? total * TURN_PICTURE_GOOD : 0;
     const hidden = all.filter(el => el.classList.contains("reveal-hidden"));
     hidden.forEach(el => el.classList.remove("reveal-hidden"));
-    const longest = Math.max(all.filter(about).reduce((sum, el) => sum + height(el), 0), ...all.filter(el => !about(el)).map(height));
+    const answer = all.filter(about).reduce((sum, el) => sum + height(el), 0), longest = Math.max(0, ...all.filter(el => !about(el)).map(height)) + (head?.offsetHeight || 0);
     hidden.forEach(el => el.classList.add("reveal-hidden"));
-    turnSize = { full: Math.max(TURN_PICTURE_LEAST + 40, Math.min(full, total - pad - longest - 56)) };
+    const fit = text => Math.max(TURN_PICTURE_LEAST, Math.min(full, total - pad - text - 46));
+    turnSize = { answer: fit(answer), story: fit(longest) };
   }
   const parts = shown(), story = parts.filter(el => !about(el));
   parts.forEach(el => el.classList.remove("turn-past"));
-  if (story.length) { parts.filter(about).forEach(el => el.classList.add("turn-past")); turnDropStill(); }
+  const overFirst = !said(all) && sceneReveal && sceneReveal.shown <= turnFresh; // what you chose, over the first lines
+  if (story.length) { if (!overFirst) parts.filter(about).forEach(el => el.classList.add("turn-past")); turnDropStill(); }
+  head?.classList.toggle("turn-past", !story.length); // the heading is the new scene's, not the answer's
   const keep = [...story], rest = () => game.offsetHeight;
-  let tall = wrap ? turnSize.full : 0;
+  let tall = wrap ? turnSize[story.length ? "story" : "answer"] : 0;
   const room = () => total - pad - tall;
+  // With the buttons there, the heading goes before the picture gets any smaller than it must.
   while (story.length && keep.length > least && rest() > room()) keep.shift().classList.add("turn-past");
-  if (wrap && rest() > room()) tall = Math.max(TURN_PICTURE_LEAST, total - pad - rest());
+  if (head && !sceneReveal && rest() > total - pad - Math.min(tall, TURN_PICTURE_LEAST + 40)) head.classList.add("turn-past");
+  if (wrap && rest() > room()) tall = total - pad - rest() >= TURN_PICTURE_LEAST - 30 ? total - pad - rest() : TURN_PICTURE_LEAST;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, total - pad - tall)}px`;
   main.scrollTop = 0;

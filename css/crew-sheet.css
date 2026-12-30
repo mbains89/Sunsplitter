@@ -315,7 +315,7 @@
 #main.turn .scene-text p { margin-bottom: 0.7em; margin-top: 0; }
 #main.turn .scene-text { line-height: 1.6; }
 #free-time.reveal-hidden { display: none; }
-#app.free-time .scene-text > p.free-past { display: none; }
+#app.free-time .scene-text > p.free-past, #app.free-time .scene-head { display: none; }
 
 /* SUN-CONVERSATION-01: who says it, with their face, and what they say. What they do meanwhile is quieter. */
 .scene-text p.spoken { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-content: start; }
@@ -323,10 +323,23 @@
 .scene-text .speaker { grid-column: 2; font: 600 0.92em/1.3 var(--font-ui); color: #f0b765; }
 .scene-text p.spoken > .line { grid-column: 2; color: #eceff2; }
 .scene-text p.spoken > .line i { font-style: normal; color: #a4abb5; }
+.scene-text p.spoken:not(:has(> img)) { display: block; }
+.scene-text p.spoken:not(:has(> img)) > .line { display: block; }
 .scene-text p.spoken[data-who="you"] .speaker, .scene-text .chose .speaker { color: #9cc7ea; margin-right: 6px; }
 .scene-text p.choice-reply.spoken { padding-left: 14px; }
-#choices[data-say]::before, #choices[data-do]::before { content: "What do you do?"; display: block; margin-bottom: 6px; color: #a4abb5; font-size: 0.95rem; }
-#choices[data-say]::before { content: "What do you say?"; }
-#asks { display: grid; gap: 6px; margin-bottom: 8px; }
-#asks button { min-height: 44px; padding: 8px 14px; border: 1px dashed #5a636f; background: none; color: #cfd6de; font: 400 1rem/1.35 var(--font-ui); text-align: left; cursor: pointer; }
-#app.free-time #choices::before { content: none; }
+#choice-question, #asks p { flex-basis: 100%; margin: 0; color: #b9c0c9; font: 400 0.95rem/1.35 var(--font-ui); }
+#choice-question { color: #f0f0f0; font-weight: 600; }
+#asks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#asks button { min-height: 44px; padding: 8px 12px; border: 1px dashed #5a636f; background: none; color: #cfd6de; font: 400 1rem/1.35 var(--font-ui); text-align: left; cursor: pointer; }
+#main.turn .scene-head { margin: 0 0 10px; padding: 0; border: 0; }
+#main.turn .scene-text .choice-reply { margin-bottom: 0; padding-top: 8px; padding-bottom: 8px; }
+#main.turn .card-folded { display: none; }
+#main.turn #choices { gap: 7px; }
+#main.turn #choices > button { padding: 9px 14px; min-height: 44px; line-height: 1.35; margin: 0; }
+#main.turn #choices .choice-effects { display: inline-block; margin: 0; }
+#main.turn #story { padding-top: 4px; }
+#main.turn #choices .choice-label { display: inline; }
+#main.turn #choices .choice-effects { display: inline-block; white-space: nowrap; }
+#main.turn #choices .choice-effects { margin-left: 4px; }
+.face em { display: block; font-style: normal; color: #a4abb5; }
+#main.turn .scene-text #choice-made { margin-bottom: 10px; }

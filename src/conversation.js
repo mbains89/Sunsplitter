@@ -35,7 +35,12 @@ function spokenLine(paragraph, before = "") {
     if (!names.length) return null;
     who = SPEAKERS[names[names.length - 1]];
   } else if (you) who = "you";
-  else return null;
+  else {
+    // Nobody is said to speak: "Amara has her forehead against the glass. "It's only water."" It's hers if she starts it and nobody else is in it.
+    const names = [...new Set([...outside.matchAll(new RegExp(`\\b(${SPEAKER_NAMES})\\b`, "g"))].map(m => m[1]))];
+    if (names.length !== 1 || !outside.startsWith(`${names[0]} `) || /\b(?:somebody|everybody|nobody|they|written|reads|sign|note)\b/i.test(outside)) return null;
+    who = SPEAKERS[names[0]];
+  }
   if (who !== "you" && !isAlive(who)) return null;
   // A tag that only says who is speaking has been said by the name.
   const tag = `(?:(?:says|asks) (?:${SPEAKER_NAMES}|he|she)|(?:${SPEAKER_NAMES}|he|she) (?:says|asks)|you (?:say|ask))`;
@@ -45,10 +50,11 @@ function spokenLine(paragraph, before = "") {
     // A word or two in quotation marks inside a sentence isn't somebody speaking.
     if (piece.startsWith('"') && /^"[a-z]/.test(piece) && !(told && /,$/.test(open.text))) {
       if (told) open.text += ` ${piece}`; else parts.push({ said: false, text: piece });
-    } else if (piece.startsWith('"')) parts.push({ said: true, text: piece.slice(1, -1) });
+    } else if (piece.startsWith('"')) { if (open?.said) open.text += ` ${piece.slice(1, -1)}`; else parts.push({ said: true, text: piece.slice(1, -1) }); }
     else if (told && /^[.,;:!?]/.test(piece)) open.text += piece;
     else {
       const last = parts[parts.length - 1];
+      if (last?.said && new RegExp(`^ ${tag},? $`, "i").test(piece)) continue; // "All of us," you say, "or nobody."
       const rest = last?.said ? piece.replace(new RegExp(`^ ${tag}([.,])`, "i"), (all, stop) => { if (stop === ".") { last.text = last.text.replace(/,$/, "."); return ""; } return all; }) : piece;
       if (rest.trim()) parts.push({ said: false, text: rest.trim() });
     }
@@ -78,19 +84,35 @@ function drawConversation() {
   const list = document.getElementById("choices"), scene = scenes[state.scene];
   if (typeof list.prepend !== "function") return;
   const orders = gameplayChoiceButtons();
-  list.toggleAttribute("data-say", orders.length > 1 && orders.some(btn => btn.__ssChoice?.text.startsWith('"')));
-  list.toggleAttribute("data-do", orders.length > 1 && !orders.some(btn => btn.__ssChoice?.text.startsWith('"')));
+  document.getElementById("choice-question")?.remove();
+  if (turnOn() && !freeTimeOn() && orders.length > 1) {
+    // The question stands right over the answers to it, whatever has been asked in between.
+    const title = sceneHead(state.scene)?.title || "", label = document.createElement("p");
+    label.id = "choice-question";
+    label.textContent = title.endsWith("?") ? title : orders.some(btn => btn.__ssChoice?.text.startsWith('"')) ? "Your answer" : "What do you do?";
+    orders[0].before(label);
+  }
   document.getElementById("asks")?.remove();
   const asks = typeof scene?.asks === "function" ? scene.asks().filter(a => !a.who || isAlive(a.who)).slice(0, 2) : [];
-  if (!asks.length) return;
+  const card = turnOn() && document.querySelector("#story .blessing");
+  if (!asks.length && !card) return;
   const box = document.createElement("div");
   box.id = "asks";
+  if (card) {
+    // On a phone what she has written down waits behind a button, so that what she says and your answers stay together.
+    const look = document.createElement("button");
+    look.type = "button"; look.textContent = "Look at her card"; card.classList.add("card-folded");
+    look.onclick = () => { card.classList.remove("card-folded"); look.remove(); card.scrollIntoView({ block: "start" }); };
+    box.append(look);
+  }
+  if (asks.length) box.insertAdjacentHTML("afterbegin", "<p>Ask first. It's free.</p>");
   for (const ask of asks) {
     const btn = document.createElement("button");
     btn.type = "button"; btn.textContent = ask.say;
     btn.onclick = event => {
       event.stopPropagation();
       btn.remove();
+      if (!box.querySelector("button")) box.remove();
       const text = document.querySelector("#story .scene-text");
       for (const line of [`You: ${ask.say}`, ...String(ask.answer).split("\n\n")]) {
         const p = document.createElement("p"), said = spokenLine(line);

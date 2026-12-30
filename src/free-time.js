@@ -90,8 +90,8 @@ function paintFreeTime() {
   board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "There's time for one more visit." : `There's time for ${visits} more visits.`}</p>` : "") +
     `<div class="faces">${visibleCrewKeys().filter(who => who !== "rourke").map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
-      const word = !alive ? "dead" : now.length > 1 ? `${now.length} things to do` : now[0] || "busy";
-      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}</span></button>`;
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <em>+${now.length - 1} more</em>` : "";
+      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
   story.prepend(board);
   // One line of the story is enough over a choice of people, and whatever somebody says. The Backlog has the rest.

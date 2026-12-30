@@ -1269,7 +1269,7 @@ function beginSceneReveal(opts) {
   const blocks = rerender ? [] : sceneRevealBlocks();
   dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
-  if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+  if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || !turnOn() && sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
     noteBlocksRead(blocks);
     return false;
   }
@@ -1305,7 +1305,7 @@ function revealScrollTarget(v) {
 function scrollRevealedIntoView(block, keepChoice) {
   const main = document.getElementById("main");
   const controls = document.getElementById("reveal-controls");
-  if (!block || !main || typeof block.getBoundingClientRect !== "function" || typeof main.getBoundingClientRect !== "function") return;
+  if (!block || !main || turnOn() || typeof block.getBoundingClientRect !== "function" || typeof main.getBoundingClientRect !== "function") return;
   try {
     const offset = main.scrollTop - main.getBoundingClientRect().top - (main.clientTop || 0);
     const box = block.getBoundingClientRect();
@@ -1390,6 +1390,7 @@ function advanceSceneReveal(source) {
     const added = reveal.blocks.slice(reveal.shown, shown);
     added.forEach(showRevealBlock);
     reveal.shown = shown;
+    if (shown < reveal.blocks.length) turnTogether(reveal.blocks, reveal.shown - added.length);
     if (source !== "setting" && reveal.shown < reveal.blocks.length) sayRevealed(added);
   }
   if (reveal.shown < reveal.blocks.length) {
