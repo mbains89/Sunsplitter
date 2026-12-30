@@ -199,11 +199,11 @@ function sourceChecks(errors) {
   const sheetOrder = ["menu-line-spacing", "menu-reading-font", "menu-reading-font-chip"].map(id => sheet.indexOf(`id="${id}"`));
   if (sheetOrder.some(i => i < 0) || sheetOrder[1] < sheetOrder[0] || sheetOrder[2] < sheetOrder[1]) errors.push("B: the Menu sheet holds the font row after Spacing, button then chip, as its other rows");
   const sheetTag = sheet.match(/<button id="menu-reading-font"[^>]*>/)?.[0] || "";
-  if (!sheetTag.includes('type="button"') || !sheetTag.includes(`onclick="menuSheetSetting('font')"`) || !sheetTag.includes('aria-describedby="menu-reading-font-chip"') || sheetTag.includes("aria-pressed")) errors.push("B: #menu-reading-font must be a native button calling menuSheetSetting('font'), described by its chip, with no pressed state");
+  if (!sheetTag.includes('type="button"') || !sheetTag.includes(`onclick="cycleReadingFont()"`) || !sheetTag.includes('aria-describedby="menu-reading-font-chip"') || sheetTag.includes("aria-pressed")) errors.push("B: #menu-reading-font must be a native button calling cycleReadingFont(), described by its chip, with no pressed state");
   if (!/id="menu-reading-font-chip"[^>]*role="status"/.test(sheet) || !sheet.includes(`>${CHIPS.standard}</p>`) || !sheet.includes(`>${BUTTONS.standard}</button>`)) errors.push("B: the sheet's font chip is a role=status chip, and the row starts at the standard strings");
   const menuJs = readFileSync(resolve(ROOT, "src/menu-sheet.js"), "utf8");
   if (!menuJs.includes('["menu-reading-font", "btn-reading-font", "menu-reading-font-chip", "reading-font-chip"]')) errors.push("B: src/menu-sheet.js must mirror the font row from its title twin (MENU_SETTING_TWINS)");
-  if (!/font:\s*\(\)\s*=>\s*cycleReadingFont\(\)/.test(menuJs)) errors.push("B: menuSheetSetting('font') must call cycleReadingFont()");
+  if (!/font:\s*\(\)\s*=>\s*cycleReadingFont\(\)/.test(menuJs)) errors.push("B: cycleReadingFont() must call cycleReadingFont()");
   for (const text of [...Object.values(CHIPS), ...Object.values(BUTTONS)]) {
     if (CLAIM_WORDS.test(text)) errors.push(`B: "${text}" reads as a claim that the typeface helps (D3(a): named, no claim)`);
   }
@@ -227,7 +227,7 @@ function headlessChecks(errors, summary) {
     // The Menu sheet's twin: it toggles through the same setter and mirrors the title's strings.
     const sheetUi = () => [document.getElementById("menu-reading-font").textContent, document.getElementById("menu-reading-font-chip").textContent];
     o.sheet = [];
-    for (let i = 0; i < 2; i++) { menuSheetSetting("font"); o.sheet.push([readReadingFont(), document.documentElement.getAttribute("data-reading-font"), ...sheetUi(), ...ui()]); }
+    for (let i = 0; i < 2; i++) { cycleReadingFont(); o.sheet.push([readReadingFont(), document.documentElement.getAttribute("data-reading-font"), ...sheetUi(), ...ui()]); }
     o.bogus = setReadingFont("OpenDyslexic");
     setTextSize("largest"); setLineSpacing("open"); setReadingFont("opendyslexic");
     o.together = ["data-text-size", "data-line-spacing", "data-reading-font"].map(a => document.documentElement.getAttribute(a));

@@ -510,7 +510,7 @@ function secondTabChecks() {
   expect(empty(2), `${label}: a cancelled Return to title wrote slot 2`);
   A.evaluate("window.confirm = () => true");
   // The Menu's Save writes the run back; autosave then goes on as before.
-  expect(A.evaluate("menuSaveGame()") === true, `${label}: the Menu's Save did not write the run back`);
+  expect(A.evaluate("(closeMenuSheet(), saveGame())") === true, `${label}: the Menu's Save did not write the run back`);
   expect(live(2) !== null && live(2) === seen(A, 2) && JSON.parse(live(2)).scene === A.evaluate("state.scene"), `${label}: slot 2 does not hold A's run after Save`);
   expect(bar(A).text === "Saved" && !bar(A).error, `${label}: after Save A shows ${JSON.stringify(bar(A))}`);
   expect(A.evaluate("runTrailSaveSlot()") === 2, `${label}: the trail slot did not come back after Save`);

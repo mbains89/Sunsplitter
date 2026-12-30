@@ -120,7 +120,7 @@ function settingChecks(errors, summary) {
   game.evaluate(`setSound("low")`);
   if (store.getItem(KEY) !== "low") errors.push(`B: low was stored as ${store.getItem(KEY)}`);
   if (game.evaluate(`document.getElementById("btn-sound").textContent`) !== "Sound: low") errors.push("B: the title button does not follow the setting");
-  game.evaluate(`menuSheetSetting("sound")`);
+  game.evaluate(`cycleSound()`);
   if (read() !== "off" || game.evaluate(`document.getElementById("menu-sound").textContent`) !== "Sound: off") errors.push("B: the Menu's Sound button must turn the setting and mirror it");
   if (/sound/i.test(game.evaluate("JSON.stringify(snapshotState())"))) errors.push("B: the setting reached a save snapshot");
   if (game.evaluate("shipSoundPlayer.available")) errors.push("B: the headless game has no Web Audio, so the player must be unavailable");

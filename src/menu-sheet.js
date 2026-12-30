@@ -27,17 +27,6 @@ const MENU_VIEWS = {
 };
 let menuFromTitle = false; // the title's Settings: there is no Menu to go back to
 
-// A row in Settings: its name on the left and what it stands at on the right. Read aloud, "Size: large".
-function paintSetting(id, text) {
-  const row = document.getElementById(id);
-  if (!row || row.textContent === text) return;
-  row.textContent = text;
-  const at = text.indexOf(": ");
-  if (at > 0 && typeof row.prepend === "function") {
-    row.innerHTML = `<span>${escapeHtml(text.slice(0, at))}</span><span class="sr-only">: </span><em>${escapeHtml(text.slice(at + 2))}</em>`;
-  }
-}
-
 const MENU_RETURN_TITLE_CHIP = "Saves first";
 // After Play Again and before the new run's first order, the slot still holds the finished run, and
 // autosave leaves it there (preserveCompletedSlotUntilChoice). Return to title does the same.

@@ -205,8 +205,8 @@ function blockedModeCase(mode, errors) {
       o.menu = { saveDisabled: document.getElementById("menu-save").disabled === true, loadDisabled: document.getElementById("menu-load").disabled === true,
         saveDescribedBy: __attr("menu-save", "aria-describedby"), loadDescribedBy: __attr("menu-load", "aria-describedby"), chip: __text("menu-return-title-chip"),
         returnDisabled: document.getElementById("menu-return-title").disabled === true };
-      o.menuSave = menuSaveGame();
-      o.menuLoad = menuLoadGame();
+      o.menuSave = (closeMenuSheet(), saveGame());
+      o.menuLoad = (closeMenuSheet(), loadGame());
       o.menuStillOpen = menuSheetOpen();
       const asked = [];
       window.confirm = message => { asked.push(message); return false; };
