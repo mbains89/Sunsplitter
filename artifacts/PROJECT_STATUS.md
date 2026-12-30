@@ -34,7 +34,7 @@ Per AGENTS.md v2: Manraj owns product, canon, art, locks and every publish actio
 
 ## Landed since the live version (close-out .44, PR #890, 2026-12-29)
 
-Older rows, word for word: [`archive/STATUS_ROWS_434_TO_889.md`](archive/STATUS_ROWS_434_TO_889.md). After a close-out goes live, its rows move to a file there.
+Older rows are in git's history, word for word: [PR 434 to 889](https://github.com/mbains89/sunsplitter/blob/779c000eeda7c6fff19c0af218b0ce8a622b32d8/artifacts/archive/STATUS_ROWS_434_TO_889.md). After a close-out goes live, its rows can go: name the commit that still holds them here.
 
 | PR | Ticket | Player-visible change |
 |---|---|---|
@@ -110,7 +110,7 @@ Older rows, word for word: [`archive/STATUS_ROWS_434_TO_889.md`](archive/STATUS_
    - The scene spends two bible beats once each: the "Dawnbreak log, personal" register and the day she stops correcting "Captain" (the correcting reflex itself had never shipped; the scene shows one correction before the one she lets stand).
 
 12. **Amara, from SUN-ROMANCE-ARC-04 (Wave 1):**
-   - **"Amara route parked"** (TICKET_QUEUE standing hold; origin: the `prom_r_amara` non-trigger note, SUN_PLAYTEST_ART_EVENT_AUDIT_01 §113–127) forbids rewriting the romance-trigger gates without a repro. This ticket does not touch them: `romanceOpen`, `bond_amara`, `romance_amara_1` and `prom_r_amara` are unchanged and the repro check still passes. Say whether the hold stays as written or is lifted now that L-050 names her arc.
+   - **"Amara route parked"** (TICKET_QUEUE standing hold; origin: the `prom_r_amara` non-trigger note, SUN_PLAYTEST_ART_EVENT_AUDIT_01 §113–127, in git's history) forbids rewriting the romance-trigger gates without a repro. This ticket does not touch them: `romanceOpen`, `bond_amara`, `romance_amara_1` and `prom_r_amara` are unchanged and the repro check still passes. Say whether the hold stays as written or is lifted now that L-050 names her arc.
    - ~~Her end state sits behind `offshift_amara`, which needs an attributable death.~~ **Ruled 2026-11-08 (decision 12 widened, "approved, continue"), landed in #534.** Every partner's last scene now follows a late hour, whoever was picked. `eligAmara` is unchanged for the junction; with no death her late hour is the kettle and her stay choice only, with no new prose.
    - Unruled PX-5 items on her: D03 (vent delay and the second night as one transaction), D07 (should a prior decline close the shared-bay offer; is full hydro an intentional gate; should the shared bay feed debt and What Remains) and F03 (the shared bay's "or at least no refusal" — the audit asks for affirmative, separate consent from both). None touched here.
    - The scene spends the bible's handwritten favor ledger (opened to the Commander's page).

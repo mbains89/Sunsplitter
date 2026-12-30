@@ -21,7 +21,7 @@ Rules that bind every role:
 - Chats do not share memory. Coordination happens through the repository (PRs, PR comments, `docs/TICKET_QUEUE.md`) and through docs saved in the Sunsplitter project. Anything a later session must know goes in one of those places.
 - The lead does not rule a lock, approve a new art plate, or change canon alone. It proposes, Manraj rules, the lead records.
 
-The Grok program office, Build/GPT-Codex and Art bot lanes are retired as of this contract. Their tickets, receipts and reports stay in the repository as history. Where ROADMAP §1, ROADMAP §17 or LOCKS name Grok as steward or Build as implementer, read **Lead**; this file controls until those sections are rewritten.
+The Grok program office, Build/GPT-Codex and Art bot lanes are retired as of this contract. Their tickets, receipts and reports are in the repository's git history (the last commit that holds them all is [`779c000e`](https://github.com/mbains89/sunsplitter/tree/779c000eeda7c6fff19c0af218b0ce8a622b32d8)). A finished report leaves the working copy; git keeps it. Where ROADMAP §1, ROADMAP §17 or LOCKS name Grok as steward or Build as implementer, read **Lead**; this file controls until those sections are rewritten.
 
 ## 2. Sources of truth
 

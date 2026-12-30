@@ -742,7 +742,7 @@ async function main() {
     add("0.35 What Remains lean matches recorded order weights", remainsLeanChecks(runtime));
     add("0.35 opening path shows only the pinned prologue, slide lines and plates", openingBackstoryChecks(runtime));
     add("SUN-V035-ART-R2-PLAYTEST-CLOSE-01 named-scene cluster already satisfied", artR2PlaytestCloseChecks(runtime));
-    add("SUN-PLAYTEST-ART-EVENT-AUDIT-01 mappings + Grok brief standing rule", playtestArtEventAuditChecks(runtime));
+    add("SUN-PLAYTEST-ART-EVENT-AUDIT-01 pictures stay where they were put", playtestArtEventAuditChecks(runtime));
     add("scene text render purity + one-shot entry writes", renderPurityChecks(runtime));
     add("truthful public-resource status + blocker feedback", resourceFeedbackChecks(runtime));
     add("FH-01B same-tap payment + parked-save compatibility", sameTapPaymentChecks(runtime));

@@ -23,7 +23,7 @@ Claude-compatible repository clients also load [`CLAUDE.md`](CLAUDE.md), which i
 - `src/scenes-*.js` — the scenes; `src/second-telling.js` and `src/third-telling.js` — the same scenes for a later run
 - `images/` — the pictures (`images/light/` is made from them)
 - `scripts/` — the checks; nothing in here is part of the game
-- `artifacts/`, `docs/` — authority, specialist and historical documents
+- `artifacts/`, `docs/` — authority and specialist documents. Finished tickets and reports are in git's history only; [`779c000e`](https://github.com/mbains89/sunsplitter/tree/779c000eeda7c6fff19c0af218b0ce8a622b32d8) is the last commit that holds the old ones
 
 ## Changing something
 
@@ -32,6 +32,7 @@ Claude-compatible repository clients also load [`CLAUDE.md`](CLAUDE.md), which i
 - **A picture:** `scripts/swap-picture.py` makes the light copy and moves the one fingerprint (in `scripts/sun-playerflow-nudity-filter-checks.mjs`).
 - **A check:** a file `scripts/sun-playerflow-<name>-checks.mjs` runs by itself. Take `ROOT`, Playwright and the web server from `scripts/check-helpers.mjs`. Check what the player gets, not how a sentence is worded, unless the wording is a ruling.
 - **Before a push:** `node scripts/guards/run-all.mjs` (seconds) also finds dead code, copied setup and lost scenes. `node scripts/verify.mjs` takes about a minute.
+- **The live site:** `node scripts/build-live-copy.mjs <empty folder> <commit>` makes the files for a deploy: the same game without the code's comments, about a fifth less to download (L-101). Nothing else ever needs building.
 
 The current runtime baseline, release-label integrity, validation evidence, and blockers are recorded in `artifacts/PROJECT_STATUS.md`. Do not infer them from filenames or stale headers.
 
