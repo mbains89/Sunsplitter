@@ -38,15 +38,10 @@
 // in the bar at 360x640, 844x390 and 1280x800, and a single page's 200 seeded choices. When Playwright or Chromium is
 // missing (CI has no browser) part 2 prints NOT_AVAILABLE and part 1 still decides; pass
 // --require-browser to fail instead.
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { execSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { join } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SLOT1 = ["sunsplitter_save_v3", "sunsplitter_save_v3_staging", "sunsplitter_save_v3_backup", "sunsplitter_save_v2"];
 const SLOT2 = ["sunsplitter_save_v3_slot2", "sunsplitter_save_v3_slot2_staging", "sunsplitter_save_v3_slot2_backup"];
 const SLOT3 = ["sunsplitter_save_v3_slot3", "sunsplitter_save_v3_slot3_staging", "sunsplitter_save_v3_slot3_backup"];
@@ -487,22 +482,6 @@ function singleTabChecks() {
 }
 
 // ---------- Part 2: Chromium ----------
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png",
-  ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
-
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try {
-    const globalRoot = execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    candidates.push(pathToFileURL(createRequire(join(globalRoot, "x")).resolve("playwright")).href);
-  } catch { /* no global npm */ }
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch { /* next */ }
-  }
-  return null;
-}
 
 // Every page of the context: content notice and tutorial already seen, so the title is the first screen.
 function initPage() {
@@ -519,18 +498,8 @@ async function browserChecks(requireBrowser) {
     if (requireBrowser) fail(line);
     return { ran: false, line };
   }
-  const server = createServer(async (req, res) => {
-    try {
-      const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-      const file = resolve(ROOT, "." + (path === "/" ? "/index.html" : path));
-      if (file !== ROOT && !file.startsWith(ROOT + sep)) { res.writeHead(403); res.end(); return; }
-      const body = await readFile(file);
-      res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
-      res.end(body);
-    } catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(done => server.listen(0, "127.0.0.1", done));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

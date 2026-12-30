@@ -4,11 +4,10 @@
 //   2. answers on the next screen, and writes nothing but that person's affinity;
 //   3. leaves out Tomas's walk down the corridor when he did not come to the blister.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const ARRIVALS = [
   { id: "act2_tether_dock", next: "act2_tether_manifest", flags: { tether_rushed: true }, recovered: [], texts: ["wrong order", "to have counted it", ""], who: ["tomas", "tomas", ""], exit: "Get him to medbay." },
   { id: "act2_tether_dock", next: "act2_tether_manifest", flags: {}, recovered: [], texts: ["wrong order", "corrects it by three", ""], who: ["tomas", "tomas", ""], exit: "Get him to medbay." },

@@ -14,11 +14,10 @@
 //   F. the last Read on from the keyboard: the focused first choice does not push the paragraph's top off.
 // A real-browser hand run covers the same ground: `node scripts/sun-browser-bot.mjs --viewport iphone13
 // --input touch` fails with READON_BLIND when a tap reveals text the reader cannot see.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame, readEngineSource } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // A layout model over the harness stubs. Paragraphs stack in #main's content in order; a paragraph's
 // height comes from its length at a fixed line width. The Read on bar follows the last shown

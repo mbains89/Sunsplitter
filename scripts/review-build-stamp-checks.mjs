@@ -1,10 +1,8 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { EXPECTED_SCRIPTS } from "./verify/shared.mjs";
+import { resolve } from "node:path";
+import { ROOT, EXPECTED_SCRIPTS } from "./verify/shared.mjs";
 
 // SUN-037-REVIEW-BUILD-01 — stamp stays hidden unless the package manifest has a 40-hex sourceCommit.
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export function reviewBuildStampChecks() {
   const errors = [];

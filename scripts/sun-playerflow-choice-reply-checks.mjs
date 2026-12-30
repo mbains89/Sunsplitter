@@ -3,11 +3,9 @@
 // render order, dead/absent speaker dropped, carried across an onEnter redirect, never in the
 // save, dropped on resume and at an ending, and the validator's shape rules.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

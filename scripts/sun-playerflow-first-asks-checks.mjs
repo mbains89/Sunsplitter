@@ -4,11 +4,10 @@
 //   2. nobody dead is named in one, whoever has died, and nothing in one says whether the Commander is a man or a woman;
 //   3. Amara and Tomas both say yes out loud before the Commander answers, and there are three answers, each with somewhere to go.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const r = { errors: [], sela: "", read: 0 }, value = v => typeof v === "function" ? v() : v, CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const SCENES = { lena: ["romance_lena_1", "romance_lena_sex", "bond_lena", "pursuit_lena", "pursuit_lena_sex", "lena_shower", "lena_rear"], mira: ["bond_mira", "romance_mira_1", "pursuit_mira", "pursuit_mira_sex", "mira_shower", "mira_rear"],

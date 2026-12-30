@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-CREW-CHARACTER-SCREEN-01 / SUN-PLAYTEST-CREW-SHEET-01 — sheet hides numeric hidden stats.
 // SUN-CREW-BOARD-FOLLOW-CLARITY-01 — first Crew open shows the board; sheet waits for a name.

@@ -45,7 +45,7 @@ function openPlateViewer(event) {
   cancelPlateTap();
   const from = plateSourceNow();
   const viewer = document.getElementById("plate-viewer");
-  if (!from || !viewer || (typeof openModalDialogElement === "function" && openModalDialogElement())) return false;
+  if (!from || !viewer || openModalDialogElement()) return false;
   const img = document.getElementById("plate-viewer-image");
   // Set the engine's way, so "Cover nudity in pictures" covers it here too.
   setManagedImageSource(img, from.__ssManagedSource);

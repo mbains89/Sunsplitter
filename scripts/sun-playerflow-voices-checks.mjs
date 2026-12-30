@@ -8,12 +8,10 @@
 //      that go round the table, nothing on a resume, silence after a missing file, and off fetches nothing.
 import { createServer } from "node:http";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, extname, normalize, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { extname, normalize, resolve, sep } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_voices_v1";
 const SPEAKERS = ["ship", "lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
 
@@ -70,13 +68,6 @@ function lineChecks(errors, summary) {
   const blocked = loadGame(ROOT);
   if (blocked.evaluate(`localStorage.setItem = () => { throw new Error("blocked"); }; toggleVoices(); readVoices()`) !== "off") errors.push("B: with storage blocked, the setting does not hold for the session");
   summary.push("B: a line speaks whole or not at all, in reading order; the setting is remembered, or kept for the session");
-}
-
-async function loadChromium() {
-  try {
-    if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) return (await import(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href)).chromium;
-    return createRequire(import.meta.url)("playwright").chromium;
-  } catch (e) { return null; }
 }
 
 // Half a second of a quiet tone. The browser reads what a file is from the file, not from its name.
@@ -236,7 +227,7 @@ async function playChecks(browser, base, asked, errors, summary) {
 const errors = [], summary = [], asked = [];
 tableChecks(errors, summary);
 lineChecks(errors, summary);
-const chromium = await loadChromium();
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) summary.push("C: NOT_AVAILABLE (no Playwright here); the browser half did not run");
 else {
   const server = await serve(asked);

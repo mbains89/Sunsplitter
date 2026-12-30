@@ -62,7 +62,7 @@ registerScenes({
           ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's me, or near enough. I'd like to hear you say that nobody's to blame for having been rescued."`
           : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
-        const first = typeof firstAttributableDeath === "function" ? firstAttributableDeath() : null;
+        const first = firstAttributableDeath();
         if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
         else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
       } else {

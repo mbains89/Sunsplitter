@@ -4,11 +4,10 @@
 //   3. the walk is only for a living partner who wasn't wronged; every answer sends the run on, survives Continue, has a line in the ending and changes no number;
 //   4. somebody who has died is a name on a door and nothing else, and Sela never shortens a word.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; };
   const PAIRS = { lena_elias: { lamp: "left" }, mira_jiro: { half: "told" }, sela_vess: { request: "granted" }, amara_mira: { spoon: "told" } };

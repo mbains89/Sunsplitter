@@ -6,12 +6,10 @@
 // CI installs both engines (sun-browser). An engine that is not installed says so and does not run.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createRequire } from "node:module";
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { extname, resolve, sep } from "node:path";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let rules = 0;
 for (const name of readdirSync(resolve(ROOT, "css")).filter(n => n.endsWith(".css"))) {
   const css = readFileSync(resolve(ROOT, "css", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -24,8 +22,7 @@ for (const name of readdirSync(resolve(ROOT, "css")).filter(n => n.endsWith(".cs
 assert.ok(rules >= 10, "the picture's rules were not found");
 console.log(`A: ${rules} rules for the picture's box, each with a stated width`);
 
-let playwright = null;
-try { playwright = createRequire(import.meta.url)("playwright"); } catch { /* none here */ }
+const playwright = await loadPlaywright();
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 let dropOnce = "";

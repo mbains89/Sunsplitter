@@ -7,11 +7,10 @@
 //   4. the list is only put up when there is a date on it, and nobody dead or adrift is on it;
 //   5. the ending remembers which it was.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], value = v => typeof v === "function" ? v() : v;
   const start = ({ dead = [], adrift = [], trust = 60, flags = {}, known = true, telling = "a" } = {}) => {

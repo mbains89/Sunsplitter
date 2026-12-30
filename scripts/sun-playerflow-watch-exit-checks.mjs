@@ -13,11 +13,8 @@
 //   3. the same fails in seeded real play from a fresh campaign (uniform picks; at the junction the
 //      exit, when shown, is taken half the time).
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // Shared by both realms: the witness, the exit, and a forward walk that must never revisit the hour.
 const HELPERS = `

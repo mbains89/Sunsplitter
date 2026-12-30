@@ -8,11 +8,9 @@
 //   4. the four deaths: nobody dead speaks in them, and each names what it leaves behind;
 //   5. seeded whole runs all end, and every drawn call is played at most once.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`

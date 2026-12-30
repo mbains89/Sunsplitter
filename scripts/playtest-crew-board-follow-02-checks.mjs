@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-CREW-BOARD-FOLLOW-02 — residual living-board after Jiro/CREW line.
 // Shipped already as PR #193 @ 167aee17 (Vess) and PR #192 @ 97eda1a3 (Jiro),

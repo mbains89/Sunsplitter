@@ -298,8 +298,7 @@ function closeMemoryBoard() {
   hideMemoryForgetConfirm(false);
   const origin = memoryBoardOrigin;
   if (origin === "what-remains") showScreen("what-remains");
-  else if (typeof showTitleScreen === "function") showTitleScreen();
-  else showScreen("title");
+  else showTitleScreen();
   const opener = document.getElementById(MEMORY_BOARD_OPENERS[origin]);
   if (opener && !opener.classList.contains("hidden") && typeof opener.focus === "function") opener.focus();
   return true;
@@ -315,7 +314,7 @@ function showMemoryForgetConfirm() {
   memoryBoardConfirmBackground.forEach(([el]) => { el.inert = true; });
   panel.classList.remove("hidden");
   panel.classList.add("visible");
-  if (typeof focusModalDialog === "function") focusModalDialog("memory-forget-confirm");
+  focusModalDialog("memory-forget-confirm");
   return true;
 }
 
@@ -328,7 +327,7 @@ function hideMemoryForgetConfirm(restoreFocus = true) {
   memoryBoardConfirmBackground.forEach(([el, inert]) => { el.inert = inert; });
   memoryBoardConfirmBackground = [];
   if (!wasOpen) return;
-  if (restoreFocus && typeof restoreModalDialogFocus === "function") restoreModalDialogFocus("memory-forget-confirm");
+  if (restoreFocus) restoreModalDialogFocus("memory-forget-confirm");
   else if (typeof modalDialogOpeners === "object") delete modalDialogOpeners["memory-forget-confirm"];
 }
 
@@ -341,9 +340,9 @@ function cancelMemoryForget() {
 function confirmMemoryForget() {
   hideMemoryForgetConfirm(false);
   const forgot = [
-    typeof shipMemoryForget !== "function" || shipMemoryForget(),
-    typeof privateHoursForget !== "function" || privateHoursForget(), // SUN-READ-AGAIN-01
-    typeof readBeforeForget !== "function" || readBeforeForget() // SUN-READ-BEFORE-01
+    shipMemoryForget(),
+    privateHoursForget(), // SUN-READ-AGAIN-01
+    readBeforeForget() // SUN-READ-BEFORE-01
   ].every(Boolean);
   memoryBoardOrigin = "title";
   closeMemoryBoard();
@@ -380,7 +379,7 @@ function handleMemoryBoardKeydown(event) {
   if (event.altKey || event.ctrlKey || event.metaKey) return false;
   const screen = document.getElementById("memory-screen");
   if (!screen || screen.classList.contains("hidden")) return false;
-  if (typeof openModalDialogElement === "function" && openModalDialogElement()) return false;
+  if (openModalDialogElement()) return false;
   if (typeof event.preventDefault === "function") event.preventDefault();
   return closeMemoryBoard();
 }

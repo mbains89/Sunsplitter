@@ -1,10 +1,8 @@
 // SUN-TETHER-FLOOR-01 — act2_tether_sighting always renders an enabled exit.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const probe = balances => JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   resetRunState();

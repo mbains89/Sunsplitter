@@ -11,11 +11,8 @@
 //   - What Remains prints the reader's death once: the death line carries it and the promise line is the
 //     fatal variant with no death clause; the epilogue does not repeat it.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;

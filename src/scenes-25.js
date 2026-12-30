@@ -196,7 +196,7 @@ registerScenes({
       t += supperAside(6, bareSupperLine()); // SUN-SECOND-READING-01
 
       // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
-      const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
+      const seated = side => voicesFor(side).map(endingFirstName);
       const listed = names => `${inWords(names)} ${names.length === 1 ? "sits" : "sit"}`;
       const future = seated("future"), living = seated("living");
       if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and how long they'd last, and what it has cost to bring them this far.\n\n`;

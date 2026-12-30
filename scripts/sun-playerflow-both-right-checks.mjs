@@ -6,11 +6,10 @@
 //   3. only the two of them speak, in both tellings, and the scene leaves for where the run was going;
 //   4. a save keeps the answer, and the ending remembers it, or says nothing when one of the two has died since.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], value = v => typeof v === "function" ? v() : v;
   const start = ({ dead = [], love = [], flags = {}, crisis = "breath", stats = {} } = {}) => {

@@ -7,11 +7,10 @@
 //   5. no romance is started, barred or ended by any of it; a save keeps it; the endings and What Remains read;
 //   6. Sela never shortens a word, and the Commander has no gender.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], value = v => typeof v === "function" ? v() : v, texts = [], FOUR = ["lena", "mira", "amara", "sela"];
   const start = (dead = [], flags = {}) => { cancelCinematic(); resetRunState(); kill("rourke", "test"); for (const w of dead) kill(w, "test");

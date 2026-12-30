@@ -6,11 +6,10 @@
 //   3. nobody dead or never aboard is named, except the one who was left, in the Commander's own mind;
 //   4. no run is offered more than two of them, nor a crew of one any.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = []; let answers = 0;
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = ["tomas", "jiro", "vess"];

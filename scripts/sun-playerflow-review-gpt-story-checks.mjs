@@ -2,11 +2,10 @@
 // SUN-REVIEW-GPT-STORY-01: what a second outside review found in the story. A line that counts people counts the ones who
 // are there; a line that remembers something remembers what happened; and an answer that can be paid for is offered.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate(`JSON.stringify((() => {
+const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const wrong = [], all = LIVING_CREW_KEYS, say = (ok, what) => { if (!ok) wrong.push(what); };
   const start = (living, flags = {}, stats = {}) => {
     localStorage.clear(); resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; kill("rourke", "test");

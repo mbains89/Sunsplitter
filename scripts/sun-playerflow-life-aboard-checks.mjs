@@ -6,11 +6,10 @@
 //   5. the planet goes by only when everybody has been told about it and the ship wasn't turned, and never after the alarm;
 //   6. the evening of stories is told for each partner, for several, for somebody who has died, and for a run with nobody.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], NUMBERS = ["integrity", "cohesion", "supplies", "embryos", "survivors"];
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; };

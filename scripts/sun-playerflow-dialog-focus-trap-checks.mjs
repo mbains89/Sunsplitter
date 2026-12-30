@@ -6,32 +6,16 @@
 // covered without editing this file. A real-browser pass is in the PR body.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, elementMarkup } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HTML = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const SEEN_KEY = "sunsplitter_tutorial_seen_v1";
 
-// Inner markup of the element carrying id="<id>", matched to its own closing tag.
-function elementMarkup(id) {
-  const open = new RegExp(`<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>`).exec(HTML);
-  assert.ok(open, `index.html has no #${id}`);
-  const tag = open[1];
-  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
-  re.lastIndex = open.index + open[0].length;
-  let depth = 1;
-  for (let m; (m = re.exec(HTML));) {
-    depth += m[1] ? -1 : 1;
-    if (!depth) return HTML.slice(open.index + open[0].length, m.index);
-  }
-  throw new Error(`#${id} never closes in index.html`);
-}
-
 // Tab stops in DOM order: controls, minus unchecked radios in a group that has a checked one.
 function markupStops(id) {
-  const controls = [...elementMarkup(id).matchAll(/<(button|select|input|textarea)\b([^>]*)>/g)].map(([, tag, attrs]) => {
+  const controls = [...elementMarkup(HTML, id).matchAll(/<(button|select|input|textarea)\b([^>]*)>/g)].map(([, tag, attrs]) => {
     const attr = name => (new RegExp(`\\b${name}="([^"]*)"`).exec(attrs) || [])[1];
     return { tag, id: attr("id") || "", type: attr("type") || "", name: attr("name") || "", checked: /\bchecked\b/.test(attrs) };
   });

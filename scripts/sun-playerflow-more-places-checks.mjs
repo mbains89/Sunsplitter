@@ -8,11 +8,10 @@
 //   5. a run draws four of the twelve places, and never one that the run before it had;
 //   6. the endings and the late corridor remember each answer, and a run that never went hears nothing.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   lateWear = () => {}; // the vault screen, which every stop leads to, wears the ship: that is sun-playerflow-tenser-numbers' to check
   const errors = [], walks = {}, HOME = "act3_vault_face"; // course_back sends a second stop on to the vault

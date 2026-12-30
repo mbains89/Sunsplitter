@@ -7,11 +7,9 @@
 //   D. on a first run Begin asks nothing, the Commander form comes between Lena and Elias, a reload in the middle of it
 //      comes back to it, and Escape signs what is on it. From the second run the form comes first, as before.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let rt = loadGame(ROOT);
 const vm = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const board = document.getElementById("choices"); ${body} })())`, 60_000));
 

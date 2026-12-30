@@ -19,16 +19,12 @@
 //      horizontal overflow, the status bar, meta bar and plate unchanged from standard, the last
 //      choice scrolled to and hit-testable, and a pending Read on either in normal flow or sticky
 //      with at least three of the scene's lines above it.
-import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { execSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame, readEngineSource } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SIZE_KEY = "sunsplitter_text_size_v1";
 const SPACING_KEY = "sunsplitter_line_spacing_v1";
 const SIZES = ["standard", "large", "larger", "largest"];
@@ -194,20 +190,6 @@ function sourceChecks(errors) {
   if (!/Math\.max\(REVEAL_STICKY_MIN_HEIGHT,/.test(engine)) errors.push("B: the sticky threshold must never drop below REVEAL_STICKY_MIN_HEIGHT");
 }
 
-// ---------- C. Chromium ----------
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try { candidates.push(pathToFileURL(createRequire(join(execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(), "x")).resolve("playwright")).href); } catch {}
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch {}
-  }
-  return null;
-}
-
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
-
 // In the page: the computed size and leading of every reading surface. .choice-reason is only in
 // a locked choice and .choice-effects only on a choice with costs, so a probe of each is added to
 // the first choice and removed again.
@@ -230,14 +212,8 @@ async function browserChecks(errors, summary, requireBrowser) {
     if (requireBrowser) errors.push(line); else summary.push(line);
     return;
   }
-  const server = createServer(async (req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-    try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(ok => server.listen(0, "127.0.0.1", ok));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

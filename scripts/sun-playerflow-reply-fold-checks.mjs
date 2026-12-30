@@ -13,11 +13,9 @@
 // (no reply fold): guards 3 and 4 cover it here; its text, writes and choices are pinned in verify.mjs
 // (vessCourseRetirementChecks).
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RETIRED = {
   hold_bolts_again: "act3_spine_next", hold_bolts_silent: "act3_spine_next",
   breath_word_given: "breath_hub", breath_word_refused: "breath_hub",

@@ -1,11 +1,9 @@
 // SUN-034-PLATE-PREFETCH-01 — next enabled plates are warmed without touching state.
 // Drives real scripts through simulate.loadGame. Does not edit game code.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 function installImage(runtime) {
   runtime.evaluate(`(() => {

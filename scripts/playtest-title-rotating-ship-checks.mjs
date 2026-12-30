@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-TITLE-ROTATING-SHIP-01 — title/start has a slow in-tree ship rotation.
 export function playtestTitleRotatingShipChecks(runtime) {

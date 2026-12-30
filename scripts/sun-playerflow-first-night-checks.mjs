@@ -7,11 +7,10 @@
 //   D. the board is empty until a run has found something, lists only that, and prints the account only once it is shown; Rourke's hands follow it; forgetting the ship clears it.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const proto = Object.getPrototypeOf(document.getElementById("title-screen"));

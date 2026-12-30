@@ -1,9 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { playtestMobileReadFollow02Checks } from "./playtest-mobile-read-follow-02-checks.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-MOBILE-READ-RECONFIRM-01 — after PR201. Reconfirm follow-02 +
 // resume-meta token + official opening lines. No CSS remint.

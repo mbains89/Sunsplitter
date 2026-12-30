@@ -32,11 +32,10 @@
 //   --max-percent P  exit 1 when the overall no-reaction share is above P percent (for later CI)
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame, readScriptManifest } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHUNK = 10;
 const MAX_STEPS = 700;
 

@@ -11,11 +11,8 @@
 //   - Ruling (a): in seeded real play no promise resolves in the same choice that kills its holder,
 //     and each promise sentence renders at most twice in a run (make and quote-back).
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;

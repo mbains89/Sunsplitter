@@ -1,10 +1,8 @@
 // SUN-MIDGAME-THIRD-CONSEQUENCE-01 — static proof that faction_split pays
 // Green Tether disclosure flags (manifest_exposed | manifest_lie).
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 export function midgameThirdConsequenceChecks() {
   const errors = [];

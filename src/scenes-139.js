@@ -136,7 +136,7 @@ Everybody listens to it for a minute. That's fifteen.
 "It'll only be a washer," says ${elias ? "Elias" : "Tomas"}.`;
     },
     get choices() {
-      const jiro = bandMen().includes("jiro"), elias = bandMen().includes("elias");
+      const jiro = bandMen().includes("jiro");
       const list = [
         { text: "\"It is only a washer. Who's got a wrench?\"", next: "tap_flood", flag: { tap: "wrench" } },
         { text: "\"Somebody watch the door for Mira.\"", next: "tap_flood", flag: { tap: "door" } },

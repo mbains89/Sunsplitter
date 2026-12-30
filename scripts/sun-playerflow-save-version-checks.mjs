@@ -1,10 +1,8 @@
 // SUN-CODEX-001 — a migrated run keeps its compatibility rules across refreshes.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const saveKey = "sunsplitter_save_v3";
 const legacyKey = "sunsplitter_save_v2";
 const prevention = "It will not become a problem. Handle prevention.";

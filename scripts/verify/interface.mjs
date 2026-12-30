@@ -206,17 +206,6 @@ export function suppliesReserveChecks(runtime) {
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
     const fresh = state.supplies;
-    const originalFreshState = freshState;
-    let fallback;
-    try {
-      freshState = undefined;
-      state.supplies = 0;
-      resetRunState();
-      fallback = state.supplies;
-    } finally {
-      freshState = originalFreshState;
-    }
-
     const saves = [0, 4, 41, 61, 83, 100].map(supplies => {
       localStorage.clear();
       resetRunState();
@@ -251,12 +240,10 @@ export function suppliesReserveChecks(runtime) {
     const unpaidButton = gameplayChoiceButtons()[0];
     const unpaidDisabled = unpaidButton.disabled;
     const unpaidActivated = activateGameplayChoice(unpaidButton, {});
-    return { fresh, fallback, saves, declared: paid.effects.supplies, afterSpend, afterRender,
+    return { fresh, saves, declared: paid.effects.supplies, afterSpend, afterRender,
       unpaidDisabled, unpaidActivated, unpaidScene: state.scene, unpaidSupplies: state.supplies };
   })()`);
-  if (fixture.fresh !== 61 || fixture.fallback !== 61) {
-    errors.push(`finite opening Supplies mismatch: fresh=${fixture.fresh}, fallback=${fixture.fallback}`);
-  }
+  if (fixture.fresh !== 61) errors.push(`finite opening Supplies mismatch: fresh=${fixture.fresh}`);
   for (const save of fixture.saves) {
     if (!save.saved || !save.loaded || !save.loadedAgain || !save.exactSave ||
         save.first !== save.supplies || save.after !== save.supplies) {

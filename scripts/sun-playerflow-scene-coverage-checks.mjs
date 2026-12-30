@@ -4,11 +4,9 @@
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;

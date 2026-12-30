@@ -7,11 +7,10 @@
 //   D. a run with terms survives export and import, and a made-up term is refused.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(ROOT);
 const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const select = /<select id="commander-terms"[\s\S]*?<\/select>/.exec(html)[0];

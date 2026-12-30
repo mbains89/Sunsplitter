@@ -11,11 +11,10 @@
 //   6. every ending but none of the older saves remembers what was opened and what wasn't.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(root);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], pictures = new Set(); let screens = 0;

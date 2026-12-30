@@ -19,11 +19,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame, readScriptManifest } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
 const RUNS = Number(process.env.SHIP_MEMORY_ISOLATION_RUNS) || 200;
 const CHUNK = 20;

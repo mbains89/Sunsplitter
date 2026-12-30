@@ -12,11 +12,10 @@
 //   8. SUN-CREW-LIVES-05: what two people are to each other gives a way out of the order that would kill one of them, at
 //      its price, once, and not when the other is dead.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 // Every one of these has to come up in play.
 const MET = ["lamp_on", "packs_gone", "refuse_ring", "refuse_door", "names_up", "poppies", "poppies_left", "poppies_spent", "sunlamp", "sunlamp_empty", "sunlamp_late", "eaten", "eaten_row", "rounds", "rounds_alone", "half_second", "half_after", "half_left", "plate", "plate_left", "plate_late", "dose", "dose_late", "dose_left", "noise", "noise_late", "bearing", "bearing_late", "request", "request_late"];
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {

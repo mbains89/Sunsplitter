@@ -4,11 +4,10 @@
 //   B. whoever says it is alive and aboard, and both briefings name the ten in the stores;
 //   C. Lena and Mira speak of the airlock when it was opened, and never otherwise; a partner is named only when she is alive.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const wrong = [], tally = { open: 0, blocked: 0, hungry: 0 };

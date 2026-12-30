@@ -272,8 +272,8 @@ function rawSnapshotFormatIsNewer(raw) {
   }
 }
 
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 function validSnapshotShape(data) {
-  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   if (!isRecord(data)) return false;
   if (snapshotFormatIsNewer(data)) return false;
 
@@ -309,7 +309,7 @@ function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
-  else loadedGameVersion = (typeof VERSION !== "undefined" ? VERSION : "0.25");
+  else loadedGameVersion = VERSION;
   // Resources
   state.survivors = typeof data.survivors === "number" ? data.survivors : state.survivors;
   state.integrity = typeof data.integrity === "number" ? data.integrity : state.integrity;
@@ -398,7 +398,6 @@ function validImportedSnapshot(data) {
   ]);
   if (Object.keys(data).some(key => !allowedTopLevel.has(key))) return false;
   if (data.gameVersion != null && (!data.gameVersion.trim() || data.gameVersion.length > 32)) return false;
-  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const isCrewKey = key => Object.prototype.hasOwnProperty.call(crew, key);
   const validMap = (map, validKey, validValue) => map == null ||
     Object.entries(map).every(([key, value]) => validKey(key) && validValue(value, key));
@@ -800,9 +799,9 @@ function commitImportedSave(raw, slot) {
   noteSaveSlotSeen(slot, raw);
   const pointed = writeCurrentSlotPointer(slot);
   // SUN-MEMORY-STORE-01 (L-054): the imported run has faced no hard calls in this slot yet.
-  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot);
+  shipMemoryClearTrail(slot);
   // L-062: the imported save replaced this slot's save, so the slot's backlog goes with it.
-  if (typeof backlogClear === "function") backlogClear(slot);
+  backlogClear(slot);
   updateMetaSaveHint();
   refreshTitleResumeUI();
   flashSaveStatus(pointed ? "Imported · Continue to load" : `Imported into Slot ${slot} · open it from Saved runs`);
@@ -1100,7 +1099,7 @@ function clearSaveStatusLines(isStale) {
 function reportSaveSlotTaken(slot) {
   const notice = saveSlotTakenNotice(slot);
   const el = document.getElementById("save-status");
-  if (typeof syncMenuReturnTitleChip === "function") syncMenuReturnTitleChip();
+  syncMenuReturnTitleChip();
   if (el && el.textContent === notice && el.classList.contains("visible")) return;
   flashSaveStatus(notice, true, true);
 }
@@ -1164,18 +1163,18 @@ function followSaveStorageEvent(event) {
     return !!el && !el.classList.contains("hidden");
   };
   // SUN-ONE-EVENING-01: the Commander form in the middle of a first run is on the title's page, and it is still that run.
-  const signing = typeof commanderSigning !== "undefined" && !!commanderSigning;
+  const signing = !!commanderSigning;
   if (showing("title-screen") && !signing) {
     // The New run flow closes only when the slot it would replace changed; any other save repaints
     // the title behind it (paintTitleSaveState is the repaint that leaves the flow open).
-    const target = typeof newRunTargetSlot === "function" ? newRunTargetSlot() : activeSaveSlot;
+    const target = newRunTargetSlot();
     if (["new-run-confirm", "commander-create"].some(showing) && newRunSlotChanged(target)) {
       refreshTitleResumeUI();
       reportNewRunSlotChanged(target);
     } else {
       paintTitleSaveState();
       // SUN-NEW-RUN-SLOT-01: an open slot picker shows the slots too; repaint it in place.
-      if (typeof refreshNewRunPickerInPlace === "function") refreshNewRunPickerInPlace();
+      refreshNewRunPickerInPlace();
     }
     return;
   }
@@ -1233,7 +1232,7 @@ function putSaveBytes(key, value) {
     localStorage.setItem(key, value);
   } catch (e) {
     // SUN-READ-BEFORE-01: the marks of what has been read go first. They're worth less than the hours.
-    const spare = [typeof readBeforeMakeRoom === "function" && readBeforeMakeRoom, typeof privateHoursMakeRoom === "function" && privateHoursMakeRoom].filter(Boolean);
+    const spare = [readBeforeMakeRoom, privateHoursMakeRoom].filter(Boolean);
     let last = e;
     for (const makeRoom of spare) {
       if (!makeRoom()) continue;
@@ -1322,7 +1321,7 @@ function persistSave(opts) {
   try {
     // L-062: the slot's backlog never takes the room this transaction needs; it is written again,
     // bound to the new save, once the save has verified.
-    if (typeof backlogClear === "function") backlogClear(slot);
+    backlogClear(slot);
     // Stage and verify before touching the live slot. If a prior slot exists,
     // preserve its exact bytes until the replacement has also verified.
     putSaveBytes(slotKeys.staging, json);
@@ -1389,7 +1388,7 @@ function persistSave(opts) {
   } catch (e) { /* committed live slot already verified */ }
   noteSaveSlotSeen(slot, json);
   // L-062: the run's backlog, bound to this save by savedAt. Best effort; never changes the result.
-  if (typeof backlogWrite === "function") backlogWrite(slot, snap.savedAt);
+  backlogWrite(slot, snap.savedAt);
   if (!silent) flashSaveStatus("Saved");
   else clearSaveWriteFailure();
   updateMetaSaveHint();
@@ -1446,7 +1445,7 @@ function loadGame() {
     // SUN-SECOND-TAB-GUARD-01: this tab now plays the slot from the save it just read.
     noteSaveSlotSeen(slot, raw);
     loadedGameVersion = pendingLegacyResume.loadedGameVersion;
-    if (typeof backlogRestore === "function") backlogRestore(pendingLegacyResume.backlog); // L-062
+    backlogRestore(pendingLegacyResume.backlog); // L-062
     if (!persistSave({ silent: true, slot })) {
       showTitleKeepingSaveStatus();
       return false;
@@ -1473,7 +1472,7 @@ function loadGame() {
   // Continue of a slot another tab saved over gives it back to this tab.
   noteSaveSlotSeen(slot, raw);
   // L-062: the slot's backlog, kept only when it is bound to this save; otherwise a gap.
-  if (typeof backlogLoad === "function") backlogLoad(slot, data.savedAt);
+  backlogLoad(slot, data.savedAt);
   showScreen("game");
   renderStatus();
   // A save parked on a retired answer screen has not entered its exit yet (SUN-DIET-REPLY-FOLD-01):
@@ -1489,7 +1488,7 @@ function loadGame() {
       snapshot: snapshotState(),
       loadedGameVersion,
       slot,
-      backlog: typeof backlogSnapshot === "function" ? backlogSnapshot() : null // L-062
+      backlog: backlogSnapshot() // L-062
     };
     showTitleKeepingSaveStatus();
     return false;
@@ -1498,7 +1497,7 @@ function loadGame() {
   writeCurrentSlotPointer(slot);
   updateMetaSaveHint();
   flashSaveStatus("Resumed");
-  if (typeof showWhereYouWere === "function") showWhereYouWere(data.savedAt); // SUN-WHERE-YOU-WERE-01
+  showWhereYouWere(data.savedAt); // SUN-WHERE-YOU-WERE-01
   return true;
 }
 
@@ -1557,7 +1556,7 @@ function clearSave(slot) {
     for (const key of saveSlotStorageKeys(saveSlotArg(slot))) localStorage.removeItem(key);
   } catch (e) { /* ignore */ }
   remarkNewRunSlot(saveSlotArg(slot)); // SUN-SECOND-TAB-GUARD-01: this tab's own write
-  if (typeof backlogClear === "function") backlogClear(saveSlotArg(slot)); // L-062: cleared with the save
+  backlogClear(saveSlotArg(slot)); // L-062: cleared with the save
   updateMetaSaveHint();
   refreshTitleResumeUI();
 }
@@ -1615,7 +1614,7 @@ function updateMetaSaveHint() {
   }
   const d = new Date(meta.savedAt);
   const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  const paint = (typeof VERSION !== "undefined" ? String(VERSION) : "");
+  const paint = String(VERSION);
   el.textContent = (paint ? "v" + paint + " · " : "") + "Slot " + meta.slot + " · " + clock;
   if (paint) el.setAttribute("data-paint", paint);
   else el.removeAttribute("data-paint");
@@ -2065,8 +2064,8 @@ function deleteSaveSlot(slot) {
   if (readCurrentSlotPointer() === slot) {
     try { localStorage.removeItem(SAVE_POINTER_KEY); } catch (e) { /* continueSlot() passes over an empty slot anyway */ }
   }
-  if (typeof backlogClear === "function") backlogClear(slot); // L-062: cleared with the save
-  if (typeof shipMemoryClearTrail === "function") shipMemoryClearTrail(slot); // L-054: this slot's trail only
+  backlogClear(slot); // L-062: cleared with the save
+  shipMemoryClearTrail(slot); // L-054: this slot's trail only
   updateMetaSaveHint();
   refreshTitleResumeUI();
   flashSaveStatus(`Slot ${slot} deleted`);
@@ -2118,7 +2117,7 @@ function paintTitleSaveState() {
     if (has) {
       const m = getSaveMeta(resumeSlot);
       const when = formatSaveWhen(m && m.savedAt);
-      const paint = (typeof VERSION !== "undefined" ? String(VERSION) : "");
+      const paint = String(VERSION);
       // v0.36 · Slot 2 · Ash · 5 alive · 1 lost · Nov 13, 09:58 PM
       resumeMeta.textContent =
         (paint ? "v" + paint + " · " : "") +

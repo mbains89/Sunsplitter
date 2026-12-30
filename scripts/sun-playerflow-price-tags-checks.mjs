@@ -7,11 +7,11 @@
 // once with the setting OFF and once ON. The two runs must follow the same path to the same
 // state: the setting is presentation only.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_show_costs_v1";
 const SEEDS = [5101, 5202, 5303];
 const MAX_STEPS = 400;

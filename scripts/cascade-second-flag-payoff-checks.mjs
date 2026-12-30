@@ -5,10 +5,8 @@
 // Not a remint of SUN-MIDGAME-DELAYED-CONSEQUENCE-01/02 (those pay on
 // faction_split in src/scenes-25.js). This host is src/scenes-26.js.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 export function cascadeSecondFlagPayoffChecks() {
   const errors = [];

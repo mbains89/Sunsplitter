@@ -6,11 +6,10 @@
 //   5. what comes of it is there four nights later, or not at all when too few are left, and has its line at the last order and in the ending;
 //   6. nobody dead is named, and Sela never shortens a word.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], CALL = "act3_lethal_mira_board", LATE = "act3_crisis_declare", value = v => typeof v === "function" ? v() : v;
   const TELL = { 1: "b", 2: "a", 3: "a" };

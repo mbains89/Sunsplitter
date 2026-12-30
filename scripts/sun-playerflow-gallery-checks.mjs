@@ -27,12 +27,11 @@
 // Browser (only where Playwright resolves; CI has none, so it prints NOT_AVAILABLE there):
 //   K  no horizontal scroll at 360×640 and 1280×800 on the title, grid and viewer; 6 and 12 tiles.
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame, readEngineSource } from "./simulate.mjs";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
 const COVER_KEY = "sunsplitter_cover_nudity_v1";
 const INDEX = readFileSync(resolve(ROOT, "index.html"), "utf8");
@@ -510,9 +509,8 @@ function checkLayoutRules(errors) {
 }
 
 async function browserChecks(errors) {
-  let chromium;
-  try { ({ chromium } = createRequire(import.meta.url)("playwright")); }
-  catch (e) { return "NOT_AVAILABLE (playwright does not resolve here)"; }
+  const chromium = (await loadPlaywright())?.chromium;
+  if (!chromium) return "NOT_AVAILABLE (playwright does not resolve here)";
   let browser;
   try { browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] }); }
   catch (e) { return `NOT_AVAILABLE (chromium did not launch: ${String(e.message).split("\n")[0]})`; }

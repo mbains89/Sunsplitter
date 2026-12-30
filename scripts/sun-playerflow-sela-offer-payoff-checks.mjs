@@ -10,11 +10,10 @@
 // shared, (2) a non-partner never gets it, (3) a dead Sela never gets it, and (4) it writes nothing.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LEAD = "Before the log closes, Sela speaks to you alone.";
 const CLOSE = "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it.";
 // The last thing custody_after says, by answer. Sela's line comes before it.

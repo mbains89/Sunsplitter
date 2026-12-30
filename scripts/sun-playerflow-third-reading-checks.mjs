@@ -7,11 +7,10 @@
 //   5. a long calm is broken for three people as well as for four, and for a ship with nothing left to lose;
 //   6. in the first telling, the key and the roster are still there after the first ten minutes.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const o = {}, read = id => { state.scene = id; const t = scenes[id].text; return String(typeof t === "function" ? t() : t); };
   const start = ({ stats = {}, dead = [], recovered = ["tomas", "jiro", "vess"], flags = {}, crisis = "breath" } = {}) => {

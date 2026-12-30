@@ -7,11 +7,10 @@
 //   3. nobody dead is named, and Sela never shortens a word;
 //   4. every answer has its line in What Remains; a run that never ran out has none; the whole of a wasteful run meets it once.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 120_000));
 
 const out = run(`

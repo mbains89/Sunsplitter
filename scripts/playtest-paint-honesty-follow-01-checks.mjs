@@ -1,9 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { playtestCacheBustFollow02Checks } from "./playtest-cache-bust-follow-02-checks.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-PAINT-HONESTY-FOLLOW-01 — paint is 0.36 after BOUNDARY open.
 export function playtestPaintHonestyFollow01Checks() {

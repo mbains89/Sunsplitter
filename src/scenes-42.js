@@ -297,8 +297,7 @@ Or she can burn the drive capacitors, and everybody keeps their lights. "Those c
       // Depleted runs retain their original order. Legacy resumes retain the
       // already offered stores scene even without the sceneEntered marker.
       if (!entry.resume && !eventOrderDrawn("act1") && !state.flags.coolant && state.supplies >= 6 && state.cohesion >= 13) {
-        const coolantAvailable = scenes.coolant_trade.choices.some(c =>
-          (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects));
+        const coolantAvailable = scenes.coolant_trade.choices.some(choiceIsOpen);
         if (coolantAvailable && Math.random() < 0.5) return "coolant_trade";
       }
       if (!entry.resume && !state.flags.stores_who) drawStoresKeepers();

@@ -1,10 +1,9 @@
 // SUN-PLAYERFLOW-COST-02 — refuse unpaid choices atomically, including stale clicks.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 function crisisRuntime(balances = {}) {
   const runtime = loadGame(ROOT);

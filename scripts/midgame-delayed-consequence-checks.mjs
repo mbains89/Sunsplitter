@@ -1,10 +1,8 @@
 // SUN-MIDGAME-DELAYED-CONSEQUENCE-01/02 — static proof that faction_split pays
 // changeorders (PR #311) and manifest (SUN-MIDGAME-DELAYED-CONSEQUENCE-02).
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 export function midgameDelayedConsequenceChecks() {
   const errors = [];

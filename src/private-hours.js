@@ -113,7 +113,7 @@ function privateHoursWho(id) {
 function privateHoursName(who) {
   if (who === "all") return "All of them"; // SUN-FIRST-DATES-01
   if (who === "amara_tomas") return "Amara and Tomas";
-  return typeof crewFirstName === "function" ? crewFirstName(who) : who;
+  return crewFirstName(who);
 }
 
 function privateHoursText(value) {
@@ -283,13 +283,6 @@ function privateHoursHas(book) {
 
 // ─── The screen: a list, and one hour or ending open to read ───
 
-function privateHoursEl(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text) el.textContent = text;
-  return el;
-}
-
 function privateHoursOpen() {
   const screen = document.getElementById("hours-screen");
   return !!(screen && !screen.classList.contains("hidden"));
@@ -322,10 +315,10 @@ function renderPrivateHoursList() {
   const book = privateHoursRead();
   const section = (heading, rows) => {
     if (!rows.length) return;
-    const group = privateHoursEl("section", "hours-group");
-    group.appendChild(privateHoursEl("h2", "ending-subheading", heading));
+    const group = memoryBoardElement("section", "hours-group");
+    group.appendChild(memoryBoardElement("h2", "ending-subheading", heading));
     for (const [id, label, open] of rows) {
-      const button = privateHoursEl("button", "btn hours-entry", label);
+      const button = memoryBoardElement("button", "btn hours-entry", label);
       button.type = "button";
       button.id = id;
       button.onclick = () => { privateHoursReturnFocus = id; open(); };
@@ -352,9 +345,9 @@ function readPrivateHour(title, parts) {
   if (heading) heading.textContent = title;
   let shown = "";
   for (const part of parts) {
-    if (part.i && part.i !== shown && typeof galleryRenderableStems === "function" && galleryRenderableStems().has(part.i) && !GALLERY_WITHHELD.has(part.i)) {
+    if (part.i && part.i !== shown && galleryRenderableStems().has(part.i) && !GALLERY_WITHHELD.has(part.i)) {
       shown = part.i;
-      const frame = privateHoursEl("span", "hours-picture");
+      const frame = memoryBoardElement("span", "hours-picture");
       const img = document.createElement("img");
       img.alt = "";
       img.setAttribute("decoding", "async");
@@ -363,12 +356,12 @@ function readPrivateHour(title, parts) {
       page.appendChild(frame);
       setManagedImageSource(img, galleryPlateSource(part.i));
     }
-    const text = privateHoursEl("div", "scene-text hours-text");
+    const text = memoryBoardElement("div", "scene-text hours-text");
     text.innerHTML = sceneTextHtml(escapeHtml(part.t)); // kept in the browser, so it's words here and never markup
     page.appendChild(text);
-    if (part.c) page.appendChild(privateHoursEl("p", "hours-order", part.c));
+    if (part.c) page.appendChild(memoryBoardElement("p", "hours-order", part.c));
     if (part.a.length) {
-      const answer = privateHoursEl("div", "scene-text hours-text");
+      const answer = memoryBoardElement("div", "scene-text hours-text");
       answer.innerHTML = choiceReplyHtml(part.a.map(escapeHtml));
       page.appendChild(answer);
     }
@@ -391,7 +384,7 @@ function closePrivateHour() {
 }
 
 function openPrivateHours() {
-  if (typeof galleryScreenOpen !== "function" || !galleryScreenOpen() || !privateHoursHas(privateHoursRead())) return false;
+  if (!galleryScreenOpen() || !privateHoursHas(privateHoursRead())) return false;
   privateHoursClearReader();
   document.getElementById("hours-index").classList.remove("hidden");
   renderPrivateHoursList();

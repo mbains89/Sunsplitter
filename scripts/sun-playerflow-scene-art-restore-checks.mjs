@@ -1,10 +1,8 @@
 // SUN-CODEX-007 — lifecycle restoration must respect the active screen.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let passed = 0;
 let failed = 0;
 function check(label, action) {

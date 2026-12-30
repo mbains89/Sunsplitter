@@ -7,11 +7,10 @@
 //   5. a stored value that is not a line is dropped, and the rest of the ship's memory survives it.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const r = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const out = {}, form = document.getElementById("log-line"), input = document.getElementById("log-line-text"), chip = document.getElementById("log-line-chip");

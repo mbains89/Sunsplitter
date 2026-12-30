@@ -8,11 +8,10 @@
 //   E. the next run never draws the same person again, from memory or from the slot's own save;
 //   F. a run with a secret survives export and import; a made-up holder is refused.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
 
 const clues = run(`return SECRET_HOLDERS.map(k => [k, SECRETS[k].trunk, SECRETS[k].trace]);`);

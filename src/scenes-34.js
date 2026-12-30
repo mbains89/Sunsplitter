@@ -122,7 +122,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       closeTell();
     },
     get text() {
-      const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
+      const debt = relationshipDebtors();
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `The private hours end again. The ship did not wait for these either.\n\n`;
@@ -163,7 +163,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
     },
     get choices() {
       const next = debtNoticeNext();
-      const eliasCool = typeof relationshipDebtors === "function" && relationshipDebtors().includes("elias");
+      const eliasCool = relationshipDebtors().includes("elias");
       // SUN-PRIVATE-HOURS-01: same two exits on a later return (pinned); the replies are new.
       if (rescueSettled("tomas")) {
         return [

@@ -8,11 +8,10 @@
 //   6. the page names its manifest and icons, and they exist.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import vm from "node:vm";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFileSync(resolve(ROOT, path), "utf8");
 const SITE = "https://game.test/", href = request => typeof request === "string" ? new URL(request, SITE).href : request.url;
 

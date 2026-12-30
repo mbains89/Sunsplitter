@@ -7,11 +7,10 @@
 //   5. nobody dead is named, Sela never shortens a word, no text is broken, and with two partners the second goes in;
 //   6. the corridor, her last moment, the last order and What Remains know how it ended, also when she has died.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = CLOSE_PARTNERS, ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = "offshift_open", HUB = { breath: "breath_hub", custody: "custody_hub" };
   const clear = () => { document.getElementById("choices").children = []; };

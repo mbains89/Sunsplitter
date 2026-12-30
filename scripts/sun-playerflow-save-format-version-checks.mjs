@@ -7,11 +7,8 @@
 // Drives the real scripts through simulate.loadGame; each case starts from cleared storage in a
 // fresh runtime.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 const PRELUDE = `
   localStorage.clear();

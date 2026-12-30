@@ -6,11 +6,10 @@
 // SUN-SAVED-RUNS-01); plates recorded after the face gate, never from prefetch, never from non-plate pictures;
 // nothing in snapshotState or the export; clearSave, New run and Play Again leave memory alone.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
 
 // Same LCG as the no-repeat-lap runner; clears the #choices stub the way a browser would.

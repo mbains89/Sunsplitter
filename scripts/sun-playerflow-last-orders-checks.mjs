@@ -4,11 +4,10 @@
 //   2. nothing is missing or doubled in any state that a run can bring, and nobody dead speaks or is spoken of as living;
 //   3. the form, read, comes back to a short screen; an older save has the first telling.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], rnd = seededRandom(37001), pick = list => list[Math.floor(rnd() * list.length)];
   const NEW = "The log is open at a clean page|open at a clean page|one line on the page in the log";

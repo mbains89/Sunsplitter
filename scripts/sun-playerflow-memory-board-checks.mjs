@@ -22,14 +22,12 @@
 //  9. Layout rules that keep #main from scrolling sideways (minmax(0, 1fr) tracks, wrapping labels).
 // Browser (when Playwright resolves; it is not installed in CI): no horizontal scroll at 360×640
 // and 1280×800 with a full store, and the confirm's focus trap and Escape in real Chromium.
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, elementMarkup } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HTML = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const CSS = readFileSync(resolve(ROOT, "css/memory-board.css"), "utf8");
 const KEY = "sunsplitter_ship_memory_v1";
@@ -89,39 +87,24 @@ function fullMemory() {
   });
 }
 
-// Inner markup of the element carrying id="<id>", matched to its own closing tag.
-function elementMarkup(id) {
-  const open = new RegExp(`<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>`).exec(HTML);
-  assert.ok(open, `index.html has no #${id}`);
-  const tag = open[1];
-  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
-  re.lastIndex = open.index + open[0].length;
-  let depth = 1;
-  for (let m; (m = re.exec(HTML));) {
-    depth += m[1] ? -1 : 1;
-    if (!depth) return HTML.slice(open.index + open[0].length, m.index);
-  }
-  throw new Error(`#${id} never closes in index.html`);
-}
-
 function staticChecks(errors) {
   for (const id of ["game-screen", "status", "meta", "crew-panel", "crew-sheet", "tutorial-overlay", "cinematic-screen", "ending-screen", "tone-screen"]) {
-    if (/memory-board|openMemoryBoard|memory-screen|MemoryForget/i.test(elementMarkup(id))) errors.push(`#${id} markup carries a memory board control`);
+    if (/memory-board|openMemoryBoard|memory-screen|MemoryForget/i.test(elementMarkup(HTML, id))) errors.push(`#${id} markup carries a memory board control`);
   }
   // The ending screen keeps exactly the markup it had before the What Remains entry.
-  const ending = elementMarkup("ending-screen");
+  const ending = elementMarkup(HTML, "ending-screen");
   const ids = [...ending.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   const clicks = [...ending.matchAll(/\bonclick="([^"]+)"/g)].map(m => m[1]);
   if (JSON.stringify(ids) !== JSON.stringify(["ending-image-wrap", "ending-image", "ending-title", "ending-text", "ending-next-hint", "btn-what-remains"])) {
     errors.push(`#ending-screen element ids changed: ${ids.join(", ")}`);
   }
   if (JSON.stringify(clicks) !== JSON.stringify(["showWhatRemains()", "playAgain()"])) errors.push(`#ending-screen actions changed: ${clicks.join(", ")}`);
-  const remains = elementMarkup("what-remains-screen");
+  const remains = elementMarkup(HTML, "what-remains-screen");
   if (!/id="btn-memory-board-remains"[^>]*onclick="openMemoryBoard\('what-remains'\)"/.test(remains)) errors.push("What Remains has no Memory board entry");
   if (remains.indexOf("btn-memory-board-remains") < remains.indexOf('id="what-remains-crew"')) errors.push("What Remains entry is not after the crew paragraphs");
   const titleActions = /<div class="title-actions">[\s\S]*?<input id="save-import-file"/.exec(HTML);
   if (!titleActions || !/id="btn-memory-board"[^>]*onclick="openMemoryBoard\('title'\)"/.test(titleActions[0])) errors.push("title actions have no Memory board entry");
-  const screen = elementMarkup("memory-screen");
+  const screen = elementMarkup(HTML, "memory-screen");
   if (!/id="memory-forget-confirm"[^>]*role="dialog"[^>]*aria-modal="true"/.test(screen)) errors.push("Forget confirm is not an aria-modal dialog inside the board");
   if (!screen.includes("Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.")) errors.push("Forget confirm text changed");
   if (/\d/.test(screen.replace(/<[^>]*>/g, ""))) errors.push("board markup prints a number");
@@ -513,9 +496,8 @@ function realRunChecks(errors) {
 }
 
 async function browserChecks(errors) {
-  let chromium;
-  try { ({ chromium } = createRequire(import.meta.url)("playwright")); }
-  catch (error) { return "NOT_AVAILABLE (playwright not installed; static layout rules checked instead)"; }
+  const chromium = (await loadPlaywright())?.chromium;
+  if (!chromium) return "NOT_AVAILABLE (playwright not installed; static layout rules checked instead)";
   const browser = await chromium.launch();
   const notes = [];
   try {

@@ -2,10 +2,8 @@
 // one screen after faction_split paid it (SUN-MIDGAME-DELAYED-CONSEQUENCE-01). SUN-RECAP-HONESTY-01
 // trimmed that restatement; this check now proves the payoff prints once, on faction_split.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 export function cascadeAllusivePayoffChecks() {
   const errors = [];

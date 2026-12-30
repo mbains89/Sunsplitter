@@ -8,15 +8,9 @@
 //   B. Chromium at 360x640, 390x844, 844x390 (touch) and 1440x900: opens on the newest entry with no
 //      sideways overflow, 48px buttons, focus trapped, keyboard scroll, Size reaches it. Without
 //      Playwright (CI) B prints NOT_AVAILABLE; --require-browser makes that a failure.
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const plain = value => JSON.parse(JSON.stringify(value));
 
 // Installed in the vm and in the page: plays n affordable first choices.
@@ -96,18 +90,6 @@ function headlessChecks(errors, summary) {
   summary.push(`A: headless: ${r.counts[1]} left screens listed in order with their orders (${r.replies} with replies), the current screen left out; empty and gap notes; stored text escaped; Escape steps back; nothing changed by reading`);
 }
 
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try { candidates.push(pathToFileURL(createRequire(join(execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(), "x")).resolve("playwright")).href); } catch {}
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch {}
-  }
-  return null;
-}
-
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const VIEWPORTS = [[360, 640, true], [390, 844, true], [844, 390, true], [1440, 900, false]];
 const LAYOUT = `(() => {
   const panel = document.querySelector("#menu-sheet .menu-panel"), box = id => document.getElementById(id).getBoundingClientRect();
@@ -123,13 +105,7 @@ async function browserChecks(errors, summary, requireBrowser) {
   const unavailable = why => { const line = `B: NOT_AVAILABLE — ${why}`; if (requireBrowser) errors.push(line); else summary.push(line); };
   const pw = await loadPlaywright();
   if (!pw) return unavailable("Playwright is not installed here (CI has no browser); run this file where it is");
-  const server = createServer(async (req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!path.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
-    try { const body = await readFile(path); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(ok => server.listen(0, "127.0.0.1", ok));
+  const { server, home } = await serveGame();
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
@@ -150,7 +126,7 @@ async function browserChecks(errors, summary, requireBrowser) {
         localStorage.setItem("sunsplitter_tutorial_seen_v1", "1");
         localStorage.setItem("sunsplitter_text_pace_v1", "instant");
       });
-      await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+      await page.goto(home + "index.html");
       await page.waitForFunction(() => typeof openBacklogView === "function" && typeof beginFreshCampaign === "function");
       await page.evaluate(`${PLAY} beginFreshCampaign({ persist: true }); __play(30);`);
       const press = selector => touch ? page.tap(selector) : page.click(selector);

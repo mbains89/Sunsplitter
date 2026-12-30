@@ -131,8 +131,7 @@ function drawRooms() {
 }
 // Every list of `n` rooms there can be, for the save reader.
 function roomLists(n) {
-  const some = (keys, k) => k < 1 ? [[]] : keys.flatMap((key, i) => some(keys.slice(i + 1), k - 1).map(rest => [key, ...rest]));
-  return some(ROOM_KEYS, n).map(keys => keys.join("-"));
+  return listsOf(ROOM_KEYS, n).map(keys => keys.join("-"));
 }
 
 function roomsOn() { return roomsListed("rooms_draw").length > 0; }

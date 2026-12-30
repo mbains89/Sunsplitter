@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame, simulateRun } from "./simulate.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const guardsOnly = process.argv.includes("--guards-only");
 const saveKey = "sunsplitter_save_v3";
 let passed = 0;

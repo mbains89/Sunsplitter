@@ -6,11 +6,10 @@
 //   4. after the order the number is 3 for a ship that holds course, 0 for the others, and nothing for one that landed;
 //   5. nothing on the last screen says that there is plenty of time.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], value = v => typeof v === "function" ? v() : v;
   const start = ({ dead = [], flags = {}, crisis = "breath", known = true } = {}) => {

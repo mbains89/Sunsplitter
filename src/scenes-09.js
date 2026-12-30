@@ -82,11 +82,7 @@ registerScenes({
         { text: quarrel ? quarrel.back : "Back down a step. Give ground on what started this.", next: "arc_living_4", effects: { cohesion: 6, integrity: -2, supplies: -2 }, lean: { living: 2 }, affinity: { tomas: 8, lena: 4 }, trust: { tomas: 10 }, mark: { conflict: "backed" }, ...(quarrel ? { reply: quarrel.backed } : {}) },
         { text: quarrel ? quarrel.hold : "Hold the line. The orders stand as given.", next: "arc_living_4", effects: { cohesion: -8, integrity: 3 }, lean: { future: 2 }, affinity: { elias: 8, tomas: -8 }, trust: { elias: 8, tomas: -12 }, mark: { conflict: "held" }, ...(quarrel ? { reply: quarrel.held } : {}) }
       ];
-      const enabled = routes.some(choice =>
-        (!choice.requires || meetsRequirements(choice.requires)) &&
-        (!choice.effects || canAffordEffects(choice.effects))
-      );
-      if (!enabled) {
+      if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Walk past.", next: "arc_living_4" });
       }
       return routes;
@@ -119,11 +115,7 @@ registerScenes({
         { text: "Burn supplies to keep the ring warm and lit.", next: "vault_sacrifice", effects: { supplies: -8, cohesion: 5, integrity: 3 }, lean: { living: 3 }, affinity: { amara: 4, lena: 4 }, requires: { supplies: { min: 10 } }, reply: [`The ring stays warm and lit.`, { who: "amara", text: `Amara marks the cost on the yield sheet in red, and under it, in pencil: worth it.` }, { who: "lena", text: `Lena stops logging cold injuries for the week.` }] },
         { text: "Save the stores. People will be cold.", next: "vault_sacrifice", effects: { supplies: 3, cohesion: -6, integrity: 2 }, lean: { future: 2 }, affinity: { elias: 5, jiro: 3 }, reply: [`The ring goes colder by a degree a day until it stops. People start sleeping in their jackets, and then stop mentioning it.`, { who: "elias", text: `"Correct," Elias says, and checks the margin figure twice, as if the number might be warmer than the corridor.` }] }
       ];
-      const enabled = routes.some(choice =>
-        (!choice.requires || meetsRequirements(choice.requires)) &&
-        (!choice.effects || canAffordEffects(choice.effects))
-      );
-      if (!enabled) {
+      if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Leave the board as it stands.", next: "vault_sacrifice", reply: [`The board stays as it stands. The shortages schedule themselves.`] });
       }
       return routes;
@@ -189,11 +181,7 @@ registerScenes({
         { text: "Everything to the vault. Nothing in there is lost.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
         { text: "Everything to the people who are breathing. The vault gets hurt.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
       ];
-      const enabled = routes.some(choice =>
-        (!choice.requires || meetsRequirements(choice.requires)) &&
-        (!choice.effects || canAffordEffects(choice.effects))
-      );
-      if (!enabled) {
+      if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Neither of them can take all of it. Let them both be hurt.", next: "vault_sacrifice", effects: { embryos: -12, integrity: -5, cohesion: -4 }, flag: { vault_sacrifice: "split" }, lean: { future: 3, living: 3 }, affinity: { mira: 6 } });
       }
       return routes;

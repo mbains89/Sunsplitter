@@ -211,7 +211,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       return t;
     },
     get choices() {
-      const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
+      const debt = relationshipDebtors();
       const opts = [];
       const committed = state.flags.planet === "committed";
       // Hold course needs Jiro or Mira trusting enough — structural dependence

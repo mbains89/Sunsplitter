@@ -120,7 +120,7 @@ registerScenes({
       const ret = state.flags.interrupt_return;
       const canReturn = ret && scenes[ret] && (!scenes[ret].onEnter || true);
       return [
-        { text: "Go back. The door might still be open.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (typeof hasOpenRomanceGates === "function" && hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
+        { text: "Go back. The door might still be open.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
         { text: "Leave it for tonight.", next: "debt_notice" }
       ];
     }

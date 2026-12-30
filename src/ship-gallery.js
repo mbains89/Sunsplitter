@@ -105,9 +105,9 @@ function galleryRenderableStems() {
   try { if (typeof PLATE_FACE_FALLBACK === "object" && PLATE_FACE_FALLBACK) Object.values(PLATE_FACE_FALLBACK).forEach(addPath); } catch (e) { /* none */ }
   try { [SPINE_PLATES, SPINE_PLATES_HURT, SPINE_PLATES_LATE].forEach(list => list.forEach(addPath)); } catch (e) { /* none */ }
   try { Object.values(ORDER_OUT).forEach(order => addPath(order.image)); } catch (e) { /* none */ }
-  if (typeof resolveSceneImage === "function") addCode(resolveSceneImage);
-  if (typeof resolveSceneImageUngated === "function") addCode(resolveSceneImageUngated);
-  if (typeof resolveEnding === "function") addCode(resolveEnding);
+  addCode(resolveSceneImage);
+  addCode(resolveSceneImageUngated);
+  addCode(resolveEnding);
   galleryRenderableCache = stems;
   return stems;
 }
@@ -121,7 +121,7 @@ function galleryShowsStem(stem) {
 function renderGallery() {
   let plates = [];
   try {
-    const memory = typeof shipMemoryRead === "function" ? shipMemoryRead() : null;
+    const memory = shipMemoryRead();
     if (memory && Array.isArray(memory.plates)) plates = memory.plates;
   } catch (e) {
     plates = [];

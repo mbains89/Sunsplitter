@@ -8,11 +8,10 @@
 //   5. the memory board's line names no ending, branch or person, and the legend goes with the markers;
 //   6. faction_split prints at most four standing lines. None of it writes state.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const TITLES = ["The Living Ship", "Still Burning", "Fracture", "The Long Dark", "The Quiet Ship", "Landfall", "The Yellow Circle", "The Way Back"];

@@ -1,9 +1,7 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-NEW-RUN-01 — title NEW RUN with a save must confirm then commander then wake/intro.
 export function playtestNewRunChecks(runtime) {

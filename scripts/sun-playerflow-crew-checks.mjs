@@ -1,10 +1,9 @@
 // SUN-TESTS-PLAYERFLOW-01 — crew panel open/close keeps run state; dead/unrecovered do not get choice buttons.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "rourke", "vess"];
 
 export function sunPlayerflowCrewChecks() {
