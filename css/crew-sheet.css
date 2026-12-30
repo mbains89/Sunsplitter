@@ -91,6 +91,12 @@
   color: var(--dim);
 }
 
+@media (min-width: 700px) {
+  #what-remains-faces .faces {
+    --faces: 5;
+  }
+}
+
 @media (max-width: 480px) and (min-width: 350px) {
   #crew-panel .crew-chips,
   #what-remains-faces .faces {

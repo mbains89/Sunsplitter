@@ -112,6 +112,17 @@ function endingAhead() {
   return "The Long Dark";
 }
 
+// One picture for each ending, with nobody in it. The memory board shows it too.
+const ENDING_ART = {
+  "The Yellow Circle": "images/ending_yellow_circle.jpg",
+  "Landfall": "images/ending_landfall_ice.jpg",
+  "The Way Back": "images/ending_way_back.jpg",
+  "The Living Ship": "images/ending_living_ship.jpg",
+  "The Quiet Ship": "images/ending_quiet_ship.jpg",
+  "Still Burning": "images/ending_still_burning.jpg",
+  "Fracture": "images/ending_fracture.jpg",
+  "The Long Dark": "images/ending_ship.jpg"
+};
 function resolveEnding() {
   // L-024 Option B: ending resolution never invents a result for an untested promise.
   // Only an authored promise-test scene may change "made" to "kept" or "broken".
@@ -132,14 +143,14 @@ function resolveEnding() {
 
   const title = endingAhead();
   const [art, body] = {
-    "The Yellow Circle": () => ["images/ending_yellow_circle.jpg", buildYellowCircleText(vaultSac)],
-    "Landfall": () => ["images/ending_landfall_ice.jpg", buildLandfallText(shape, planet, final)],
-    "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
-    "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
-    "The Quiet Ship": () => ["images/ending_quiet_ship.jpg", buildQuietShipText(deadNames, shape, final)],
-    "Still Burning": () => ["images/ending_still_burning.jpg", buildStillBurningText(crisis, shape, final)],
-    "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
-    "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
+    "The Yellow Circle": () => [ENDING_ART["The Yellow Circle"], buildYellowCircleText(vaultSac)],
+    "Landfall": () => [ENDING_ART["Landfall"], buildLandfallText(shape, planet, final)],
+    "The Way Back": () => [ENDING_ART["The Way Back"], buildWayBackText()],
+    "The Living Ship": () => [ENDING_ART["The Living Ship"], buildLivingShipText(futureVoices, livingVoices, emb, final)],
+    "The Quiet Ship": () => [ENDING_ART["The Quiet Ship"], buildQuietShipText(deadNames, shape, final)],
+    "Still Burning": () => [ENDING_ART["Still Burning"], buildStillBurningText(crisis, shape, final)],
+    "Fracture": () => [ENDING_ART["Fracture"], buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
+    "The Long Dark": () => [ENDING_ART["The Long Dark"], buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();
   let text = body;
 
@@ -248,6 +259,7 @@ function showWhatRemains() {
   renderNotebooks(); // SUN-NOTEBOOK-01
   renderShipLink(); // SUN-SEND-A-SHIP-01
   showLogLineForm(); // SUN-LOG-LINE-01
+  remainsAt = "remains-page-faces";
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
   if (heading && typeof heading.focus === "function") {
