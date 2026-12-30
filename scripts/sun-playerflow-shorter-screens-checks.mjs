@@ -23,7 +23,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (let i = 0; i < 300 && !document.getElementById("ending-title").textContent; i++) {
       if (commanderSigning) confirmCommanderCreate();
       const open = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
-      const words = document.getElementById("story").innerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, "").replace(/<[^>]+>/g, " ").split(/\\s+/).filter(Boolean).length;
+      const words = document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\\/div>/, "").replace(/<svg[\\s\\S]*?<\\/svg>/g, "").replace(/<[^>]+>/g, " ").split(/\\s+/).filter(Boolean).length;
       run.push([state.scene, words]);
       if (!open.length || state.scene === "vault_sacrifice") break;
       open[Math.floor(rnd() * open.length)].onclick(); cancelCinematic();
