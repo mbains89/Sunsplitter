@@ -88,7 +88,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
         : `Elias did all of it. Two people offered him a rest, and he told each of them that he was nearly there.`
       : `You did it an hour each. Nobody talked.`}
 
-The air that comes out has been breathed too often. Then a roll of paper comes out, and another: nineteen days of star charts, one every four hours, all worked out by hand. There wasn't anybody that he could send them to.
+A piece of the wall lies on the deck, ticking. The air in there has been breathed too often. Then a roll of paper comes out, and another: nineteen days of star charts, one every four hours, all worked out by hand. There wasn't anybody that he could send them to.
 
 After the last roll there's a man. He looks at the edge of the hole, and runs his thumb along it.
 
