@@ -5,6 +5,8 @@
 //   3. "Text: instant" and "Show all" keep the marks too, and a screen that was left waiting keeps none;
 //   4. only marks are stored, never words, at most READ_BEFORE_MAX of them; a bad value reads as empty;
 //   5. a full store costs no save: the marks go first, then the kept private hours; "Forget this ship" clears them.
+//   6. SUN-DIM-READ-01: nothing is dimmed until a run has been finished here; then every paragraph read before is, and no new
+//      one; coming back to a saved screen dims nothing; the setting turns it off and stays out of the run.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -39,6 +41,14 @@ const r = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   localStorage.setItem = (key, value) => { if (key === "probe") throw new Error("full"); real(key, value); }; let threw = false; try { putSaveBytes("probe", "3"); } catch (e) { threw = true; } order.push(threw);
   localStorage.setItem = real; out.order = order; out.kept = hasReadBefore(words[0]);
   noteRead(words); confirmMemoryForget(); out.forgot = [localStorage.getItem(READ_BEFORE_KEY), hasReadBefore(words[0])];
+  // Dimmed.
+  const dim = () => blocks().map(p => p.classList.contains("read-before"));
+  localStorage.clear(); resetRunState(); noteRead(words.filter((w, i) => i !== 3)); go("vault_reveal"); const firstRun = dim();
+  shipMemoryUpdate(m => { m.runs = 1; return m; }); localStorage.removeItem(READ_BEFORE_KEY); noteRead(words.filter((w, i) => i !== 3)); go("vault_reveal"); const later = dim();
+  cached = null; story.innerHTML = ""; showScene("vault_reveal", { skipOnEnter: true, resume: true });
+  out.dim = [firstRun.some(Boolean), later.every((d, i) => d === (i !== 3)), dim().some(Boolean)];
+  const root = document.documentElement = document.createElement("html"), button = document.getElementById("btn-dim-read"), run = JSON.stringify({ ...snapshotState(), savedAt: 0 }), seen = () => [readDimRead(), button.textContent, root.getAttribute("data-dim-read") || ""];
+  syncDimRead(); out.setting = [seen(), (toggleDimRead(), seen()), localStorage.getItem(DIM_READ_KEY), (toggleDimRead(), seen()), run === JSON.stringify({ ...snapshotState(), savedAt: 0 })];
   return out;
 })())`));
 
@@ -55,4 +65,6 @@ assert.deepEqual(r.bad, [true, true, true, true]);
 assert.deepEqual(r.order, ["1", null, true, "2", null, true], "a save never fails for the sake of the marks");
 assert.ok(r.kept, "the session keeps the marks that storage gave up");
 assert.deepEqual(r.forgot, [null, false]);
+assert.deepEqual(r.dim, [false, true, false], "only on a later run, only what was read before, and not on coming back");
+assert.deepEqual(r.setting, [["on", "Read before: dimmed", ""], ["off", "Read before: as new", "off"], "off", ["on", "Read before: dimmed", ""], true]);
 console.log("PASS sun-playerflow-read-before: a tap for each new paragraph and none for the rest; marks only; saves come first");

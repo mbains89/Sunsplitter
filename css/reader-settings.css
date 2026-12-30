@@ -52,6 +52,11 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
   line-height: calc(1.75 * var(--reader-leading));
 }
 
+/* SUN-DIM-READ-01: a paragraph read before, on a later run (src/read-before.js). A little darker, and still easy to read. */
+html:not([data-dim-read]) .scene-text > p.read-before {
+  color: #949ba6;
+}
+
 /* What somebody aboard answers on the crew board, and the page about them under it (SUN-SEND-A-SHIP-02). */
 #crew-sheet-answer {
   font-size: calc(1rem * var(--reader-size));
@@ -72,6 +77,7 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
 .reader-settings-actions .text-size-chip,
 .reader-settings-actions .line-spacing-chip,
 .reader-settings-actions .reading-font-chip,
+.reader-settings-actions .dim-read-chip,
 .reader-settings-actions .sound-chip,
 .reader-settings-actions .voices-chip {
   flex: 1 0 100%;

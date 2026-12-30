@@ -181,6 +181,10 @@
             <p id="menu-reading-font-chip" class="menu-chip" role="status">Standard · the usual typeface</p>
           </div>
           <div class="menu-setting">
+            <button id="menu-dim-read" type="button" class="btn" onclick="menuSheetSetting('dim')" aria-describedby="menu-dim-read-chip">Read before: dimmed</button>
+            <p id="menu-dim-read-chip" class="menu-chip" role="status">Dimmed · on a later run, new text stands out</p>
+          </div>
+          <div class="menu-setting">
             <button id="menu-show-costs" type="button" class="btn" onclick="menuSheetSetting('costs')" aria-pressed="false" aria-describedby="menu-show-costs-chip">Show costs on choices</button>
             <p id="menu-show-costs-chip" class="menu-chip" role="status">Off · choices show no costs · locked choices still say why</p>
           </div>
@@ -450,6 +454,8 @@
           <button id="btn-line-spacing" class="btn" type="button" onclick="cycleLineSpacing()" aria-describedby="line-spacing-chip">Spacing: standard</button>
           <p id="reading-font-chip" class="reading-font-chip" role="status">Standard · the usual typeface</p>
           <button id="btn-reading-font" class="btn" type="button" onclick="cycleReadingFont()" aria-describedby="reading-font-chip">Font: standard</button>
+          <p id="dim-read-chip" class="dim-read-chip" role="status">Dimmed · on a later run, new text stands out</p>
+          <button id="btn-dim-read" class="btn" type="button" onclick="toggleDimRead()" aria-describedby="dim-read-chip">Read before: dimmed</button>
         </div>
         <div class="reader-settings-actions" role="group" aria-label="Sound setting">
           <p id="sound-chip" class="sound-chip" role="status">On · the ship, and a little music</p>
