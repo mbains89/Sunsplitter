@@ -9,7 +9,7 @@ export function vaultPriorityChecks(runtime) {
     return ["living", "both", "future"].map(priority => {
       resetRunState();
       state.flags.vault_priority = priority;
-      const choice = scenes.lena_dying.choices.find(item => /vault should outrank/i.test(item.text));
+      const choice = scenes.lena_dying.choices.find(item => /vault should come before/i.test(item.text));
       makeChoice(choice);
       return {
         priority,
