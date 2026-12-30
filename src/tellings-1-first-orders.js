@@ -5,7 +5,7 @@
 Object.assign(TOLD_AGAIN, {
   wake: () => {
     const lena = isAlive("lena") && isAlive("rourke"), elias = isAlive("elias");
-    let t = `You wake up on a cot in the medical bay of the Sunsplitter. She was built to carry thousands of people away from Earth. She left in the night with nine.`;
+    let t = `You wake up on a cot in the medical bay of the Sunsplitter. She was built to carry thousands of people away from Earth. She left in the night, in a hurry, with nine.`;
     if (lena) t += `\n\nA man is dying on the next cot. The docking ring tore open, with him in it. Dr. Lena Voss is counting his breaths for him, out loud.
 
 Lena: This is Rourke. He's got an hour, if I'm lucky. You're awake, so that's one thing.`;

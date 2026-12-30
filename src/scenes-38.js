@@ -8,6 +8,8 @@ registerScenes({
       const told = toldOtherwise("wake"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
       if (told) return told;
       return `The medical bay smells of ozone and blood. Somebody has put a blanket over you, and it isn't yours. There's a status board above the door. It has been listing launch errors for some time, and it has got as far as page nine.
+
+The official story is that the cascade gave you hours, maybe two days. Nobody in here has said that it's wrong. They've only stopped saying it.
 ${isAlive("lena") && isAlive("rourke") ? `
 Dr. Lena Voss is bent over the man on the next table.
 
