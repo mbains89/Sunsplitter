@@ -238,7 +238,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
   }
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs, begun });
-})())`, 100_000));
+})())`, 240_000)); // up to 450 whole runs, and GitHub is half as fast as a desk
 
 assert.deepEqual(out.errors, []);
 for (const [name, due] of Object.entries(out.due)) assert.ok(due, `${name} is due and did not play`);

@@ -995,7 +995,7 @@ function showScene(id, opts) {
       // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
       // show unless the reader has turned off "Show costs on choices".
       const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
-      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
+      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects, id === "final_choice" && c.flag && c.flag.final === "hold");
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
       btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");
@@ -1749,8 +1749,9 @@ function meetsRequirements(req) {
   return true;
 }
 
-function formatEffectsHtml(effects) {
-  if (!effects || typeof effects !== "object") return "";
+// vault: the last order, for the planet, says what the ship still carries to it.
+function formatEffectsHtml(effects, vault) {
+  if (!effects || typeof effects !== "object") { if (!vault) return ""; effects = {}; }
   const labels = {
     integrity: "Hull",
     cohesion: "Cohesion",
@@ -1786,6 +1787,7 @@ function formatEffectsHtml(effects) {
     if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
     parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
   }
+  if (vault) parts.push(`<span>${state.embryos}% of the embryos are alive</span>`);
   return parts.length ? ` <span class="choice-effects">${parts.join(" ")}</span>` : "";
 }
 
@@ -2198,6 +2200,7 @@ const PLATE_FACES = {
   "images/opening_seeds.jpg": ["tomas"],
   "images/opening_blister.jpg": ["jiro"],
   "images/opening_hatch.jpg": ["lena"], // SUN-OPENING-PICTURES-03
+  "images/mend_sela.jpg": ["sela"], "images/evening_sela.jpg": ["sela"], // SUN-GPT-PICTURES-01
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };

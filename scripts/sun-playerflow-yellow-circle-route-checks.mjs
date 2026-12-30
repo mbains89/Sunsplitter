@@ -22,7 +22,7 @@ const PLATES = {
   circle_brush: "images/sun_drawing_adult.jpg",
   circle_table: "images/hydroponics.jpg",
   circle_evening: "images/corridor_variant_2.jpg",
-  circle_evening_hour: ["images/art_r2_empty_berths.jpg", "images/rear_vess.jpg", "images/pursuit_mira.jpg", "images/amara_tomas_2.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
+  circle_evening_hour: ["images/art_r2_empty_berths.jpg", "images/rear_vess.jpg", "images/pursuit_mira.jpg", "images/evening_sela.jpg", "images/amara_tomas_2.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   circle_log: "images/observation_bridge_alt_3.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];

@@ -65,12 +65,12 @@ html:not([data-dim-read]) .scene-text > p.read-before {
 }
 
 .cinematic-caption {
-  font-size: calc(17px * var(--reader-size));
+  font-size: calc(1.0625rem * var(--reader-size));
   line-height: calc(1.45 * var(--reader-leading));
 }
 
 #settings-sample {
-  font-size: calc(17px * var(--reader-size));
+  font-size: calc(1.0625rem * var(--reader-size));
   line-height: calc(1.45 * var(--reader-leading));
 }
 
