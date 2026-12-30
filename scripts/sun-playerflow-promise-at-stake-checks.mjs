@@ -130,13 +130,6 @@ for (const picker of PICKERS) {
     const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;
     const results = JSON.parse(game.evaluate(`JSON.stringify((() => {
       persistSave = () => true;
-      const choicesEl = document.getElementById("choices");
-      if (!choicesEl.__clearsOnInnerHTML) {
-        let html = choicesEl.innerHTML;
-        Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html,
-          set: value => { html = String(value); choicesEl.children.length = 0; } });
-        choicesEl.__clearsOnInnerHTML = true;
-      }
       const LINES = ${JSON.stringify(LINES)};
       if (!globalThis.__atStakeShowScene) globalThis.__atStakeShowScene = showScene;
       let log = null;

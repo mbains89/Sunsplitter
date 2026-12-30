@@ -79,10 +79,10 @@ class ElementStub {
   constructor(id = "") {
     this.id = id;
     this.textContent = "";
+    this.children = [];
     this.innerHTML = "";
     this.className = "";
     this.classList = new ClassList();
-    this.children = [];
     this.attributes = new Map();
     this.disabled = false;
     this.onclick = null;
@@ -91,6 +91,9 @@ class ElementStub {
     this.alt = "";
     this.type = "";
   }
+  // As in a browser: new words for an element take what was in it away. Without this the buttons of every screen stayed.
+  get innerHTML() { return this.markup; }
+  set innerHTML(value) { this.markup = String(value); this.children = []; }
   appendChild(child) { this.children.push(child); return child; }
   addEventListener() {}
   removeAttribute(name) { this.attributes.delete(name); if (name === "src") this.src = ""; }

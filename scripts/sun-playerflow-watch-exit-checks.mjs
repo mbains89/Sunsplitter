@@ -20,8 +20,6 @@ import { ROOT } from "./verify/shared.mjs";
 const HELPERS = `
   persistSave = () => true;
   if (typeof shipMemoryRecordRun === "function") shipMemoryRecordRun = () => {};
-  const choicesEl = document.getElementById("choices");
-  let html = ""; Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: v => { html = String(v); choicesEl.children.length = 0; } });
   const EXIT = "Go back to the watch.";
   const enabled = c => c && choiceIsOpen(c);
   const choicesOf = id => { const sc = scenes[id]; const raw = sc && sc.choices; return ((typeof raw === "function" ? raw.call(sc) : raw) || []).filter(enabled); };
