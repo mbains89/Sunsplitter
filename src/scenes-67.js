@@ -138,12 +138,13 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
       remember(`Spent an ordinary night with ${suiteName(who)}, in a pink room with hot water.`);
     },
     text: () => suitePartners().includes(state.flags.suite_with) ? SUITE_NIGHTS[state.flags.suite_with] : `The room is empty. The lights have been left on.`,
-    choices: [
+    get choices() { return [
       { text: "Make the bed before you go.", next: "course_back",
         reply: [`It takes a long time to make a round bed. You put the card back on the pillow. There's a pencil on a string, so you write under it: "It was lovely. Thank you, Jo."`] },
       { text: "Leave it as it is.", next: "course_back",
-        reply: [`You leave it as it is, with the pillows on the floor. It was built for exactly that, and it had waited long enough.`] }
-    ]
+        reply: [`You leave it as it is, with the pillows on the floor. It was built for exactly that, and it had waited long enough.`] },
+      ...leadOffer("suite_night")
+    ]; }
   },
 
   // PRE: the course map | WRITES: sail = "silent", by choice | DEATH: none
