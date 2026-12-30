@@ -25,6 +25,7 @@ function turnBegins(still) {
   turnDropStill();
   document.getElementById("main").classList.toggle("turn", turnOn());
   if (!turnOn()) return;
+  turnPieces();
   const made = document.getElementById("choice-made"), blocks = sceneRevealBlocks(), free = freeTimeOn();
   const replies = blocks.filter(p => p.classList.contains("choice-reply")).length;
   if ((made || replies) && replies < blocks.length) {
@@ -43,11 +44,49 @@ function turnBegins(still) {
   turnFits();
 }
 
+// A paragraph that would push the picture off the screen comes in two or three pieces, between sentences. No word is left out.
+function turnPieces() {
+  const main = document.getElementById("main"), wrap = turnPicture(), text = document.querySelector("#story .scene-text");
+  if (!wrap || !text || freeTimeOn()) return;
+  const room = main.clientHeight + wrap.offsetHeight - 88 - Math.min(wrap.offsetHeight, TURN_PICTURE_GOOD), waiting = !!sceneReveal;
+  let cut = false;
+  for (const p of [...text.querySelectorAll("p")]) {
+    if (p.closest("#choice-made") || !p.__line && p.children.length) continue;
+    const hidden = p.classList.contains("reveal-hidden"); p.classList.remove("reveal-hidden");
+    const pieces = Math.ceil((p.offsetHeight - (p.__line ? 24 : 0)) / (room - (p.__line ? 24 : 0)));
+    p.classList.toggle("reveal-hidden", hidden);
+    if (pieces < 2) continue;
+    // The sentences, each with whether it's said aloud.
+    const sentences = (p.__line ? p.__line.parts : [{ said: false, text: p.textContent }]).flatMap(part => (part.text.match(/[^.!?]+[.!?]*\s*/g) || [part.text]).map(one => ({ said: part.said, text: one.trim() })));
+    const whole = sentences.reduce((sum, one) => sum + one.text.length, 0), groups = [[]];
+    let sum = 0;
+    for (const one of sentences) {
+      if (groups.length < pieces && groups[groups.length - 1].length && sum + one.text.length / 2 > whole * groups.length / pieces) groups.push([]);
+      groups[groups.length - 1].push(one); sum += one.text.length;
+    }
+    let last = p;
+    groups.forEach((group, index) => {
+      const piece = index ? p.cloneNode(false) : p;
+      if (p.__line) {
+        const parts = [];
+        for (const one of group) { const end = parts[parts.length - 1]; if (end && end.said === one.said) end.text += ` ${one.text}`; else parts.push({ ...one }); }
+        piece.innerHTML = spokenHtml({ who: p.getAttribute("data-who"), parts });
+      } else piece.textContent = group.map(one => one.text).join(" ");
+      if (index) { last.after(piece); last = piece; }
+    });
+    cut = true;
+  }
+  if (!cut || !waiting) return;
+  const blocks = sceneRevealBlocks();
+  sceneReveal = { blocks, shown: 1 };
+  blocks.forEach((p, index) => p.classList.toggle("reveal-hidden", index >= 1));
+}
+
 // How tall the picture stands on this screen: as tall as it may, so long as the longest piece of the text fits under it. It's worked out
 // once, so that the picture doesn't jump from one piece to the next. Only the buttons may take more room.
 let turnSize = null;
-const TURN_PICTURE_LEAST = 120;
-function turnFits() {
+const TURN_PICTURE_LEAST = 150, TURN_PICTURE_GOOD = 264;
+function turnFits(least = 1) {
   const main = document.getElementById("main"), game = document.getElementById("game-screen"), wrap = turnPicture();
   if (!turnOn() || turnWhole || !main || typeof document.querySelector !== "function") return;
   const text = document.querySelector("#story .scene-text"), app = document.getElementById("app");
@@ -81,7 +120,7 @@ function turnFits() {
   const keep = [...story], rest = () => game.offsetHeight;
   let tall = wrap ? turnSize.full : 0;
   const room = () => total - pad - tall;
-  while (story.length && keep.length > 1 && rest() > room()) keep.shift().classList.add("turn-past");
+  while (story.length && keep.length > least && rest() > room()) keep.shift().classList.add("turn-past");
   if (wrap && rest() > room()) tall = Math.max(TURN_PICTURE_LEAST, total - pad - rest());
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, total - pad - tall)}px`;

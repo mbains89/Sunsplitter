@@ -1004,6 +1004,7 @@ function showScene(id, opts) {
   }
   paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
   turnOrders(); // SUN-THE-TURN-01, src/turn.js
+  drawConversation(); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
 

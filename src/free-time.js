@@ -42,6 +42,24 @@ const FREE_DO = {
 };
 const FREE_AROUND = ["book_slate", "lead_prompt"];
 
+// SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
+// on (`who`, or a list of two), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
+// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written. Each scene leaves by lives_back.
+const HANGOUTS = {};
+function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+function hangoutDoors() {
+  const done = hangoutsDone(), taken = new Set(), doors = [];
+  if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
+  for (const [id, h] of Object.entries(HANGOUTS)) {
+    const whose = [].concat(h.who);
+    if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
+    whose.forEach(who => taken.add(who));
+    doors.push({ text: h.text, next: id, aliveAll: whose, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene } });
+  }
+  return doors;
+}
+function freeDoName(c) { return HANGOUTS[c.next]?.title || FREE_DO[c.next]?.[0] || ""; }
+
 function freeTimeOn() { return !!FREE_TIME[state.scene]; }
 function freeDoWho(c) {
   if (FREE_AROUND.includes(c.next)) return [];
@@ -71,7 +89,7 @@ function paintFreeTime() {
   board.id = "free-time";
   board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "There's time for one more visit." : `There's time for ${visits} more visits.`}</p>` : "") +
     `<div class="faces">${visibleCrewKeys().filter(who => who !== "rourke").map(who => {
-      const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => FREE_DO[btn.__ssChoice.next]?.[0] || "Go and see");
+      const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
       const word = !alive ? "dead" : now.length > 1 ? `${now.length} things to do` : now[0] || "busy";
       return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}</span></button>`;
     }).join("")}</div>`;
@@ -93,7 +111,7 @@ function paintFreeTimeNow(who) {
     const c = real.__ssChoice, copy = document.createElement("button");
     copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
     const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
-    copy.innerHTML = FREE_DO[c.next] ? `<b>${escapeHtml(FREE_DO[c.next][0])}</b>${label}` : label;
+    copy.innerHTML = freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label;
     copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
     box.append(copy);
   }

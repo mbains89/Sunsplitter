@@ -28,7 +28,7 @@ function noteChoiceMade(from) {
   if (!chosen && !numbers.length && !people.length) return;
   const box = document.createElement("div");
   box.id = "choice-made";
-  box.innerHTML = (chosen ? `<p class="chose"><span>You chose:</span> ${escapeHtml(chosen)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
+  box.innerHTML = (chosen ? chosen.startsWith('"') ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(chosen.replace(/^"([^"]*)"$/, "$1"))}</p>` : `<p class="chose"><span>You chose:</span> ${escapeHtml(chosen)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
   text.prepend(box);
   box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
 }

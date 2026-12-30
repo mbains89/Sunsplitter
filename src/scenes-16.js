@@ -367,7 +367,7 @@ registerScenes({
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
     get choices() {
-      return [...lateSpineOffers(), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
+      return [...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
     }
   },
 
@@ -448,7 +448,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = [...arcs, ...offers]; // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
+      const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = [...arcs, ...offers, ...hangoutDoors()]; // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
       // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
       const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
