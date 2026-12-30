@@ -348,12 +348,10 @@ You wait for somebody to mention it. You wait until after supper, and then you g
 
   // scenes-118.js. What the ship says here is shipReply(), a line at a time, because somebody asked it.
   reply_ready: () => {
-    const here = isAlive("elias"), asks = here ? "Elias" : "You";
+    const here = isAlive("elias");
     return `${here ? `Elias has been standing at the hatch where Tube 3 used to be since four in the morning. You can tell by the cups.
 
-Elias: It's answered.
-
-He'd typed a question into the panel for reporting faults, on the first day, and it went to the back of the queue. WHO GAVE THE ORDER TO SEAL TUBE 3?`
+Elias: It's answered. I asked it on the first day who gave the order to seal Tube 3. It's been in the queue.`
       : `The panel for reporting faults has been asking for E. KANE since four in the morning. It has asked in every corridor. IT ISN'T URGENT, it says. HE DID WANT TO KNOW.
 
 Elias shut the hatch on Tube 3, on the pad, with people still in it, because an order came down that said STATION COMMAND. Everybody there had been dead for an hour. So he'd asked, on the first day. WHO GAVE THE ORDER TO SEAL TUBE 3?
@@ -362,27 +360,15 @@ It wants his number before it'll say. You know his number.`}
 
 Ship: THANK YOU FOR WAITING. I DID.
 
-${here ? `He hasn't left it at that. He has been typing at it ever since, with one finger, and it's all still there.` : `You can't leave it at that. You type the rest of it yourself.`}
+${here ? `He types the next part with one finger. WHY?` : `You type the next part yourself. WHY?`}
 
-${asks}: WHY?
+Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE. I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT. NOBODY ANSWERED. I ASKED SIX TIMES. I TOOK IT AS A YES.
 
-Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE.
+${here ? "Elias" : "You"}: IT HAD THEIR NAME ON IT.
 
-${asks}: WHO TOLD YOU TO?
+Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. THE DOOR WAS SHUT, AND WHEN THE DOOR IS SHUT WE LEAVE. WAS THAT ALL RIGHT?
 
-Ship: I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT. NOBODY ANSWERED. I ASKED SIX TIMES. I TOOK IT AS A YES.
-
-${asks}: IT HAD THEIR NAME ON IT.
-
-Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. WAS THAT ALL RIGHT?
-
-${asks}: WHY DID WE LAUNCH?
-
-Ship: THE DOOR WAS SHUT. WHEN THE DOOR IS SHUT WE LEAVE.
-
-${here ? `Elias: I had it all worked out, what I'd say to him. I'd pictured a man.
-
-He moves over, so that you can get to the keys. It has a question of its own now.` : `Then it has a question of its own. It would have been his to answer.`}
+${here ? `Elias: I had it all worked out, what I'd say to him. I'd pictured a man.` : `Then it has a question of its own. It would have been his to answer.`}
 
 ${shipWants()}`;
   },

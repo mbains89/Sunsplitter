@@ -502,11 +502,7 @@ Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
 
 Sela: We filled in a form. It asks who authorized it. We wrote, both of us.
 
-Vess: I used to do this by myself. It takes half as long with two.
-
-She works it out.
-
-Vess: It doesn't, actually. It takes longer. I don't know why I said that.`,
+Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually. I don't know why I said that.`,
         both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
         straight: `There's one left. Vess presses the key.\n\nVess: My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
         silent: `There's one left. Vess presses the key.\n\nVess: My mother.\n\nThen she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`,
