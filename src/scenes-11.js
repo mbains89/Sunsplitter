@@ -9,7 +9,7 @@ const TETHER_LOOSE = {
 };
 function tetherOrders(who) {
   return [
-    { text: "Bring it home.", next: "act2_tether_dock" },
+    { text: "Pull it in.", next: "act2_tether_dock" },
     { text: `Take your hand off the winch. Let ${crewFirstName(who)} do it.`, next: "act2_tether_dock", trust: { [who]: -2 }, reply: [{ who, text: TETHER_LOOSE[who] }] }
   ];
 }
