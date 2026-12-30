@@ -142,6 +142,7 @@
   margin-bottom: 0;
   padding-top: 18px;
   background: linear-gradient(to top, var(--bg) 70%, rgba(8, 9, 11, 0));
+  box-shadow: 0 20px 0 var(--bg); /* #main's own padding is under it, and the next lines showed through there */
 }
 
 #reveal-controls button {

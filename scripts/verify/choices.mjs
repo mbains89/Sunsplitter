@@ -565,7 +565,7 @@ export function resourceFeedbackChecks(runtime) {
     const clampedPositive = formatEffectsHtml({ cohesion: 5 });
 
     // SUN-PRICE-TAGS-01: cost labels are honest when shown, absent from enabled
-    // buttons by default, and disabled reasons are identical either way.
+    // buttons when turned off, and disabled reasons are identical either way.
     resetRunState();
     state.embryos = 100;
     const ceilingDirect = formatEffectsHtml({ embryos: 5 });
@@ -587,6 +587,7 @@ export function resourceFeedbackChecks(runtime) {
     localStorage.removeItem(SHOW_COSTS_KEY);
     showCostsSessionValue = null;
     const costsDefault = showCostsOnChoices();
+    setShowCostsOnChoices(false);
     vaultCostState();
     const costsOff = buttonsFor("vault_voice");
     setShowCostsOnChoices(true);
@@ -644,17 +645,17 @@ export function resourceFeedbackChecks(runtime) {
   if (!fixture.conservation.disabled || fixture.conservation.reason !== "Needs 4 Hull; 3 available") {
     errors.push(`arc_future_2 deterministic public-resource reason mismatch: ${JSON.stringify(fixture.conservation)}`);
   }
-  if (!fixture.clampedPositive.includes("+1 Cohesion (clamped)")) {
+  if (!fixture.clampedPositive.includes("+1 Cohesion (all it can take)")) {
     errors.push(`clamped positive effect display changed: ${JSON.stringify(fixture.clampedPositive)}`);
   }
-  if (!fixture.ceilingDirect.includes('<span class="effect-pro">Embryos already at ceiling</span>')) {
+  if (!fixture.ceilingDirect.includes('<span class="effect-pro">Embryos can\'t go higher now</span>')) {
     errors.push(`ceiling effect display changed: ${JSON.stringify(fixture.ceilingDirect)}`);
   }
 
-  // SUN-PRICE-TAGS-01 — default OFF: enabled buttons carry no effects markup; disabled keep reasons.
-  const effectsMarkup = /choice-effects|effect-pro|effect-con|already at (?:ceiling|floor)|\(clamped\)/;
+  // SUN-COSTS-SHOWN-01 (L-106): on by default. Turned off, enabled buttons carry no effects markup; disabled keep reasons.
+  const effectsMarkup = /choice-effects|effect-pro|effect-con|can't go (?:lower|higher now)|\(all (?:that's left|it can take)\)/;
   const byText = (buttons, text) => buttons.find(button => button.html.includes(text)) || null;
-  if (fixture.costsDefault !== false) errors.push("Show costs on choices is not OFF by default");
+  if (fixture.costsDefault !== true) errors.push("Show costs on choices is not ON by default");
   const offEnabled = fixture.costsOff.filter(button => !button.disabled);
   const offDisabled = fixture.costsOff.filter(button => button.disabled);
   if (!offEnabled.length || !offEnabled.some(button => button.effectsHtml)) {
@@ -674,10 +675,10 @@ export function resourceFeedbackChecks(runtime) {
     const disable = byText(buttons, "Turn the voice off.");
     const restrict = byText(buttons, "Lock the corridor.");
     const untouched = byText(buttons, "Do nothing about it.");
-    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>]</span>')) {
+    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>]</span>')) {
       errors.push(`setting ON (${label}): Turn the voice off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
-    if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull already at ceiling</span>')) {
+    if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>')) {
       errors.push(`setting ON (${label}): Lock the corridor lost its honest cost label: ${JSON.stringify(restrict)}`);
     }
     if (!untouched || effectsMarkup.test(untouched.html)) {

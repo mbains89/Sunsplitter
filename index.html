@@ -109,7 +109,11 @@
   <section id="crew-panel" class="hidden" role="region" aria-labelledby="btn-crew"></section>
 
   <section id="crew-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="crew-sheet-name">
-    <button id="crew-sheet-close" type="button" class="btn" onclick="closeCrewSheet()">Back to crew</button>
+    <div id="crew-sheet-top">
+      <button id="crew-sheet-close" type="button" class="btn" onclick="closeCrewSheet()">Back to crew</button>
+      <button id="crew-sheet-prev" type="button" class="btn" onclick="turnCrewSheet(-1)" aria-label="The one before"><span aria-hidden="true">‹</span></button>
+      <button id="crew-sheet-next" type="button" class="btn" onclick="turnCrewSheet(1)" aria-label="The next one"><span aria-hidden="true">›</span></button>
+    </div>
     <div id="crew-sheet-portrait-wrap">
       <img id="crew-sheet-image" alt="" />
     </div>
@@ -117,6 +121,8 @@
       <h2 id="crew-sheet-name"></h2>
       <p id="crew-sheet-role"></p>
       <div id="crew-sheet-facts"></div>
+      <!-- SUN-YOU-AND-THEM-01 (L-105): what the two of you have done, and what is left. src/crew-history.js -->
+      <div id="crew-sheet-history"></div>
       <div id="crew-sheet-ask" class="hidden" role="group" aria-labelledby="crew-sheet-ask-heading">
         <h3 id="crew-sheet-ask-heading">The last time you asked</h3>
         <div id="crew-sheet-questions"></div>
@@ -449,7 +455,7 @@
         <div id="title-settings" class="hidden">
         <div class="reader-setting-actions" role="group" aria-label="Reader setting">
           <p id="show-costs-chip" class="show-costs-chip">Off · choices show no costs · locked choices still say why</p>
-          <button id="btn-show-costs" class="btn" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-describedby="show-costs-chip">Show costs on choices</button>
+          <button id="btn-show-costs" class="btn" type="button" onclick="toggleShowCosts()" aria-pressed="true" aria-describedby="show-costs-chip">Show costs on choices</button>
         </div>
         <div class="content-notice-actions" role="group" aria-label="Content notice">
           <p id="content-notice-chip" class="content-notice-chip" role="status">Shows the content notice again · nothing is reset</p>
@@ -658,7 +664,7 @@
     <span id="save-status" class="save-status" aria-live="polite"></span>
     <div class="meta-actions">
       <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a new paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
-      <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
+      <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="true" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
       <button id="meta-cover-nudity" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-label="Cover nudity in pictures" title="Cover nudity in pictures">Cover nudity</button>
       <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" title="Save, load, reader settings, return to title">Menu</button>
     </div>
@@ -831,6 +837,8 @@ function acknowledgeTone() {
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
 <script src="src/crew-word.js"></script>
+<script src="src/crew-history.js"></script>
+<script src="src/choice-made.js"></script>
 <script src="src/away-note.js"></script>
 <script src="src/late-alarms.js"></script>
 <script src="src/button-order.js"></script>

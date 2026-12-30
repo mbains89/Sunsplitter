@@ -217,3 +217,71 @@
     height: min(50dvh, 560px);
   }
 }
+
+/* SUN-YOU-AND-THEM-01 (L-105): you and them. What is left, and what you've done, in the story's own type. */
+#crew-sheet-top {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  position: sticky;
+  top: -12px; /* the sheet's own padding */
+  z-index: 1;
+  margin: -12px -14px 0;
+  padding: 12px 14px 8px;
+  background: var(--bg);
+}
+
+#crew-sheet-close { margin-right: auto; }
+
+#crew-sheet-prev,
+#crew-sheet-next {
+  min-width: 56px;
+  padding-inline: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+#crew-sheet-history { margin: 14px 0 20px; font-size: calc(1rem * var(--reader-size, 1)); line-height: 1.5; }
+#crew-sheet-history:empty { display: none; }
+#crew-sheet-history h3 { font-size: 1.12em; font-weight: 600; color: #e4e4e4; margin-bottom: 4px; }
+#crew-sheet-history h4 { font-size: 1em; font-weight: 600; color: #e4e4e4; margin: 16px 0 4px; }
+#crew-sheet-history ul,
+#crew-sheet-history ol { list-style: none; }
+#crew-sheet-history li { padding: 8px 0; border-top: 1px solid var(--border); }
+#crew-sheet-history li:first-child { border-top: 0; }
+#crew-sheet-history .crew-past b { display: block; font-weight: 600; }
+#crew-sheet-history .crew-past span,
+#crew-sheet-history .crew-none,
+#crew-sheet-history .crew-marks { color: #a4abb5; }
+#crew-sheet-history .crew-ahead li { padding-left: 16px; position: relative; }
+#crew-sheet-history .crew-ahead li::before { content: ""; position: absolute; left: 0; top: calc(8px + 0.55em); width: 6px; height: 6px; background: var(--focus); }
+#crew-sheet-history .crew-marks { margin-top: 12px; }
+#crew-sheet-history summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; border-top: 1px solid var(--border); }
+#crew-sheet-history summary::-webkit-details-marker { display: none; }
+#crew-sheet-history details[open] > summary { display: none; }
+#crew-sheet-history details ol { border-top: 1px solid var(--border); }
+
+.crew-chip-word { display: block; margin-top: 2px; font-size: 13px; color: #e0b98a; letter-spacing: 0; }
+.crew-chip.dead .crew-chip-word { display: none; }
+
+/* SUN-WHAT-CHANGED-01: what you chose, what it moved and the answer to it stand together in one box, over the new scene. */
+#choice-made,
+.scene-text p.choice-reply {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid #5a636f;
+  background: rgba(255, 255, 255, 0.045);
+}
+.scene-text #choice-made + p,
+.scene-text p.choice-reply + p { margin-top: 1.1em; }
+.scene-text #choice-made + p.choice-reply,
+.scene-text p.choice-reply + p.choice-reply { margin-top: 0; padding-top: 0; }
+.scene-text #choice-made .chose { margin: 0; color: #e4e4e4; }
+.scene-text #choice-made .chose span { color: #a4abb5; }
+#choice-made .moved { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font: 400 0.9em/1.3 var(--font-ui); }
+#choice-made .moved > span { margin: 0; padding: 6px 0; }
+#choice-made button { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#choice-made b { color: #e4e4e4; font-weight: 600; text-decoration: underline; text-decoration-color: #5a636f; text-underline-offset: 4px; }
+
+#choices .choice-effects > span:last-child { margin-right: 0; }

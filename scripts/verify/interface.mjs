@@ -109,7 +109,7 @@ export function crewOverviewChecks(runtime) {
     }
   };
   if (fixture.opened.expanded !== "true" ||
-      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None recorded") ||
+      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None so far") ||
       !fixture.opened.html.includes("Condition: Alive")) errors.push("HUD Crew does not immediately show Lena's existing stats");
   if (fixture.opened.survivors !== 9) errors.push("mechanical survivors resource must remain 9 at wake");
   countMatchesLiving(fixture.opened, "wake open", 6);
@@ -124,7 +124,7 @@ export function crewOverviewChecks(runtime) {
     if (fixture.opened.html.includes('data-crew="' + key + '"')) errors.push(`unrecovered ${key} leaked into Crew overview`);
   }
   const expected = {
-    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None recorded"],
+    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None"],
     vess: ["Condition: Alive", "Trust: 67/100", "Romance: Recorded this run"],
     deadVess: ["Condition: Dead", "&lt;fault&gt; &amp; loss", "Trust (last recorded): 67/100", "Romance: Recorded this run", 'data-crew="vess"'],
     amara: ["Romance: Shared Amara–Tomas encounter recorded"],

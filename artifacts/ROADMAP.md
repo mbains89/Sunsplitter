@@ -156,8 +156,8 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Choices remain stacked, legible, and touch/keyboard safe. There is no platform-specific story branch.
 - Primary interface is scene text, context, choices, and minimal utilities—not a conventional HUD, dashboard, notification layer, or quest surface.
 - Disabled choices disclose an honest reason. They do not disappear in ways that falsify cost or causality.
-- **L-058 (2026-11-06), costs after the order (D14):** enabled choices carry no cost tags by default; the cost shows after the order on the existing status bar.
-  - A reader setting on the title and in the meta bar restores the tags.
+- **L-106 (2026-12-30), costs on the button (replaces the default of L-058, 2026-11-06):** every open choice says what it costs and what it gives the ship. Whose trust it moves is told only after the order.
+  - A reader setting on the title and in the meta bar takes the tags off.
   - Disabled choices keep their honest reason, and a trust lock names a living, recovered person or no one.
   - Nothing is clamped or hidden after the fact (L-021).
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
