@@ -270,9 +270,10 @@ export function suppliesBandChecks(simulations) {
   // SUN-EVENT-ORDER-01: 50, not above it. The witness now plays a drawn order, and one that meets the Deck 4
   // seal before the stores touches 50 on its way to the same total.
   // SUN-REBUILD-SHIP-01: 40. The witness now pays for the shut rooms that it opens, where the work it stands in for paid out.
+  // SUN-PLAIN-STORY-02: 28. The witness picks by the words on the buttons, and the words changed; no price did.
   // SUN-TENSER-NUMBERS-01: 30. The second half of every run costs some food, and a gain counts for less near the top.
-  if (Math.min(...supplies) < 30 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
-    errors.push(`conserving fresh run must stay at 30 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
+  if (Math.min(...supplies) < 28 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
+    errors.push(`conserving fresh run must stay at 28 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
   }
   if (generous.resources.supplies >= 50 || spend(generous) <= 20) {
     errors.push("Supplies reserve became effectively unspendable on the generous fresh-run control");

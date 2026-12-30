@@ -45,7 +45,7 @@ Elias hasn't been watching the table. He has been watching your hands.
   says: {
     wake: { at: "last", line: () => `You lie still and listen to her, the way you would to somebody's chest. There's something open that ought to be shut, forward, on the left. She isn't the Patience. You listen again, to make sure.` },
     intro_lena: { at: "end",
-      fix: raw => !state.memories.includes(before().wake.memory) ? raw : raw.replace("Rourke died while you were asking for a report.", "Rourke died while you were trying the hatch.").replace("He died in the middle of your question. She has written down which one.", "He died while you had your back to him. She has written down what you were doing."),
+      fix: raw => !state.memories.includes(before().wake.memory) ? raw : raw.replace("Rourke died while you were asking for a report.", "Rourke died while you were trying the hatch.").replace("He died in the middle of your question", "He died while you had your back to him").replace("She has written down which one.", "She has written down what you were doing."),
       line: () => `${opensOtherwise() ? "" : "She has turned to go, and she turns back. "}"They teach the Patience," she says. "I had a whole afternoon on it. I'd have shut it, too. I wouldn't have slept, either.${opensOtherwise() ? "" : " I'd give you something, but I haven't got anything."}"` },
     intro_elias: { at: "last", line: () => `"They asked me about you," he says. "When they wanted somebody for this. I told them to pick the one who'd already shut a door."` },
     status: { at: "last", line: () => `You've counted them twice before you notice that you're doing it. On the last ship it used to come out at twenty-five. You'd do it again, every time, in case.` },

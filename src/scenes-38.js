@@ -20,7 +20,7 @@ The official story is that the cascade gave you hours, maybe two days. Nobody in
 Whatever you say next, it'll have been all round the ship by supper.`;
     },
     choices: [
-      { text: "Sit up. Take command. Demand what Lena and Elias already know.", aliveAll: ["lena", "elias"], next: "intro_lena", effects: { cohesion: 3 }, flag: { rourke: "ignored" } },
+      { text: "Take command. Ask Lena and Elias how bad it is.", aliveAll: ["lena", "elias"], next: "intro_lena", effects: { cohesion: 3 }, flag: { rourke: "ignored" } },
       { text: "Go to the dying man first.", alive: "rourke", next: "dying", effects: { cohesion: 5 } },
       { text: "Say nothing yet.", next: "silence", effects: { cohesion: -4 } }
     ]
@@ -34,9 +34,9 @@ Rourke's eyes find yours. There's something that he wants to tell you. He tries 
 
 ${isAlive("elias") ? `"We haven't got time for the dying, Commander," says Elias, from the hatch. He says it quietly, because the man can hear.` : ""}`; },
     choices: [
-      { text: "Stay with him until the end. No one dies alone if you can help it.", next: "rourke_end", effects: { cohesion: 6, supplies: -2 }, flag: { rourke: "stayed" } },
-      { text: "Order Lena to stop. Save it for somebody who'll live.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },
-      { text: "Ask Lena what she needs to try anyway.", alive: "lena", next: "rourke_try", effects: { supplies: -9, cohesion: 2 }, flag: { rourke: "tried" } }
+      { text: "Stay with him until he dies.", next: "rourke_end", effects: { cohesion: 6, supplies: -2 }, flag: { rourke: "stayed" } },
+      { text: "Tell Lena to stop. Save the medicine for somebody who'll live.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },
+      { text: "Tell Lena to try and save him, whatever it takes.", alive: "lena", next: "rourke_try", effects: { supplies: -9, cohesion: 2 }, flag: { rourke: "tried" } }
     ]
   },
   rourke_end: {
@@ -52,8 +52,8 @@ ${isAlive("elias") ? `Elias has been standing on the other side of the hatch, so
 
 ${isAlive("mira") ? `Mira Solis, the drive engineer, is behind him, and she flinches.` : ""} ${isAlive("sela") ? `Sela has come as well. She's twenty. She looks at Rourke, and she doesn't look away.` : ""}`; },
     choices: [
-      { text: "Stay a moment longer. Then find Lena.", flag: { said_bay: "stay" }, alive: "lena", next: "intro_lena", affinity: { lena: 8 }, effects: { cohesion: 2 } },
-      { text: "Leave him covered. There are people who need you.", flag: { said_bay: "covered" }, next: "intro_lena", affinity: { elias: 5 }, effects: { cohesion: -2 } }
+      { text: "Stay a moment longer.", flag: { said_bay: "stay" }, alive: "lena", next: "intro_lena", affinity: { lena: 8 }, effects: { cohesion: 2 } },
+      { text: "Leave him. There are people who need you.", flag: { said_bay: "covered" }, next: "intro_lena", affinity: { elias: 5 }, effects: { cohesion: -2 } }
     ],
     onEnter: () => {
       kill("rourke", "died with company");
@@ -71,8 +71,8 @@ ${isAlive("elias") ? `Elias nods, once, as if you'd got a sum right.` : ""}
 
 There's a chart on the end of the table. TREATMENT STOPPED, it says now, BY ORDER, and the time.`; },
     choices: [
-      { text: "Face Lena. Own the order.", flag: { said_bay: "owned" }, alive: "lena", next: "intro_lena", affinity: { lena: -4 }, effects: { cohesion: -2 }, reply: [{ who: "lena", text: `She's taking her gloves off, a finger at a time, and laying them flat on the tray. "I heard you the first time, Commander," says Lena.` }] },
-      { text: "Don't stay. Go and see to the others.", flag: { said_bay: "walked" }, next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 }, reply: [`You're out in the corridor before anybody has closed his eyes for him.`, { who: "elias", text: `"I'll see to it," says Elias.` }] }
+      { text: "Tell Lena that it was your order, not hers.", flag: { said_bay: "owned" }, alive: "lena", next: "intro_lena", affinity: { lena: -4 }, effects: { cohesion: -2 }, reply: [{ who: "lena", text: `She's taking her gloves off, a finger at a time, and laying them flat on the tray. "I heard you the first time, Commander," says Lena.` }] },
+      { text: "Go and see to the others.", flag: { said_bay: "walked" }, next: "intro_lena", affinity: { elias: 6 }, effects: { cohesion: -3 }, reply: [`You're out in the corridor before anybody has closed his eyes for him.`, { who: "elias", text: `"I'll see to it," says Elias.` }] }
     ],
     onEnter: () => {
       kill("rourke", "ordered to stop treatment");
@@ -93,8 +93,8 @@ ${isAlive("lena") ? `Lena strips off her gloves. "I told you," she says. She doe
 
 ${isAlive("mira") ? `Mira Solis, the drive engineer, has been watching from the hatch. She isn't looking at him. She's looking at you, as if you were a reading that she hadn't expected.` : ""}`; },
     choices: [
-      { text: "Thank Lena for trying. Then keep moving.", flag: { said_bay: "thanked" }, alive: "lena", next: "intro_lena", affinity: { lena: 8 }, effects: { cohesion: 2 }, reply: [{ who: "lena", text: `"Don't thank me," says Lena, and she bins the gloves. "Forty-three minutes, and he's just as dead. I'm putting him down as tried, though. I'm not putting him down as wasted."` }] },
-      { text: "Say nothing. The cost is already clear.", flag: { said_bay: "quiet" }, next: "intro_lena", affinity: { mira: 4 }, effects: { cohesion: -1 } }
+      { text: "Thank Lena for trying.", flag: { said_bay: "thanked" }, alive: "lena", next: "intro_lena", affinity: { lena: 8 }, effects: { cohesion: 2 }, reply: [{ who: "lena", text: `"Don't thank me," says Lena, and she bins the gloves. "Forty-three minutes, and he's just as dead. I'm putting him down as tried, though. I'm not putting him down as wasted."` }] },
+      { text: "Say nothing.", flag: { said_bay: "quiet" }, next: "intro_lena", affinity: { mira: 4 }, effects: { cohesion: -1 } }
     ],
     onEnter: () => {
       const alreadyDead = state.dead.includes("rourke");
@@ -117,8 +117,8 @@ Somewhere in the middle of that, Rourke dies. He doesn't make any noise about it
 
 After that they all look at you.`; },
     choices: [
-      { text: "Break the silence. Find Lena.", flag: { said_bay: "called" }, alive: "lena", next: "intro_lena", effects: { cohesion: 2 }, reply: [{ who: "lena", text: `"Lena," you say. It comes out like somebody else's voice. She looks up, and then the whole room starts to move again.` }] },
-      { text: "Break the silence. Demand a status report from whoever will give one.", flag: { said_bay: "status" }, next: "intro_lena", effects: { cohesion: -1 }, affinity: { elias: 4 }, reply: [`"Status," you say, to the whole room. "Anyone."`, { who: "elias", text: `Elias gets there first. "One dead," he says. "The hull's holding, for now. For anything worse than that, you want the doctor."` }] }
+      { text: "Speak to Lena.", flag: { said_bay: "called" }, alive: "lena", next: "intro_lena", effects: { cohesion: 2 }, reply: [{ who: "lena", text: `"Lena," you say. It comes out like somebody else's voice. She looks up, and then the whole room starts to move again.` }] },
+      { text: "Ask everybody for a report.", flag: { said_bay: "status" }, next: "intro_lena", effects: { cohesion: -1 }, affinity: { elias: 4 }, reply: [`"Status," you say, to the whole room. "Anyone."`, { who: "elias", text: `Elias gets there first. "One dead," he says. "The hull's holding, for now. For anything worse than that, you want the doctor."` }] }
     ],
     onEnter: () => {
       kill("rourke", "died in silence while orders waited");

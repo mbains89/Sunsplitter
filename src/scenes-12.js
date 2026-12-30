@@ -111,7 +111,7 @@ registerScenes({
     onEnter: () => { if (secretComesDue()) return "dark_named"; }, // SUN-CREW-SECRET-01: nobody asked in time
     text: () => `${isAlive("tomas") ? "Somebody has found Tomas a berth, and a cup, and a pair of boots that nearly match.\n\n" : ""}It's the middle of a shift. There's a list of things to mend, and nobody has crossed anything off it yet.`,
     get choices() {
-      const opts = [ { text: "Back to the work.", next: "act3_reckoning_pattern" } ];
+      const opts = [ { text: "Back to work.", next: "act3_reckoning_pattern" } ];
       // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): Lena and Tomas on Rourke, once ("ration it").
       // Listed after the spine exit so the deterministic walkers keep their path.
       if (isAlive("lena") && isAlive("tomas") && !state.flags.pair_triage) {

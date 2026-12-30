@@ -57,12 +57,12 @@ It's the one by the laundry. There are scratches in the paint, round the edge of
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Paint four hundred. Then nobody can say which ones matter.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? { who: "sela", text: `"Four hundred," says Sela. She looks into the tin. "I will need a bigger pot."` } : `You start that night, at the blind corner by the galley. The first one isn't very round.`,
+        opts.push({ text: "Paint four hundred more, so that nobody can tell which are real.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? { who: "sela", text: `"Four hundred," says Sela. She looks into the tin. "I will need a bigger pot."` } : `You start that night, at the blind corner by the galley. The first one isn't very round.`,
           !visibleLivingCrewCount() ? `It takes you most of a watch to do eleven. You've got nothing else to do, and it's surprising how much better you feel.`
           : nearlyAlone() ? `The two of you do eleven, before supper. Nobody could say that they were good.`
           : `By the next watch there are eleven new ones, and one of them has a face. ${isAlive("sela") ? `Hers are the round ones. Somebody will have to go back and spoil those.` : `Nobody will say who did it.`}`] });
       }
-      opts.push({ text: "Paint them out. Nobody can cut what they can't find.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was. There are twenty-three of them.${spineCircles() ? ` Nobody goes near the ones along the spine.` : ``}`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
+      opts.push({ text: "Paint over them.", next: "final_choice", effects: { cohesion: -4, integrity: 1 }, flag: { sun_doctrine: "scrubbed" }, lean: { future: 2 }, affinity: { elias: 6, sela: -12, jiro: -4 }, trust: { sela: -10 }, reply: [`It takes ${nearlyAlone() ? "you" : "two people"} a whole shift, and all of the gray. When it dries, you can still see where each one was. There are twenty-three of them.${spineCircles() ? ` Nobody goes near the ones along the spine.` : ``}`, { who: "sela", text: `Afterward Sela asks whether she can have the roller. "There is still some yellow on it," she says.${state.romance.sela ? ` She turns it over. "You did the one over my bunk as well. I had thought that you might leave me that one."` : ``}` }] });
       opts.push({ text: "\"Leave them. I won't hide a thing from my own crew.\"", next: "final_choice", effects: { cohesion: 1 }, flag: { sun_doctrine: "silent" }, lean: { living: 1 }, reply: [nearlyAlone() ? `You sit down on the deck with your back to number nine. It's quite warm.${lastOneName() ? ` After a bit ${lastOneName()} sits down as well.` : ``} In the end you go and get the knife out again, and you cut the bread.`
         : `You sit down on the deck with your back to number nine. It's quite warm. After a bit somebody else sits down, and then somebody else. It goes on until about four in the morning. Then somebody gets up, and fetches the bread knife out of its drawer, and cuts everybody some bread with it.`] });
       return opts;
@@ -84,7 +84,7 @@ ${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" 
 
 You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [
-      { text: "Hold the turn. The hull pays for it.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
+      { text: "Hold the turn. The hull will be damaged.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Stop the turn. Find some other way to finish.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
@@ -226,11 +226,11 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       if (!holdOffered) {
         // no hold option after an aborted burn
       } else if (order.by === "jiro") {
-        opts.push({ text: committed ? "Hold course for the rogue planet. We finish what we started." : "Set course for the rogue planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
+        opts.push({ text: committed ? "Keep going to the planet." : "Set a course for the planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
       } else if (order.by === "mira") {
-        opts.push({ text: committed ? "Hold course. Mira can keep the drive honest." : "Set course for the rogue planet. Mira can keep the drive honest.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
+        opts.push({ text: committed ? "Keep going to the planet. Mira can nurse the drive." : "Set a course for the planet. Mira can nurse the drive.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
       } else {
-        opts.push({ text: committed ? "Hold course anyway. You're short of the hands you need, and it will be a rougher ride." : "Set course for the rogue planet anyway. You're short of the hands you need, and it will be a rougher ride.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
+        opts.push({ text: committed ? "Keep going to the planet anyway. You're short of hands, and it'll be rough." : "Set a course for the planet anyway. You're short of hands, and it'll be rough.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
       }
       // SUN-NEW-PLAYER-01: a crew that holds together can land on empty stores. Offered only when the stores are all that
       // is in the way, and it pays with what is left of them.
@@ -238,7 +238,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         const effects = { cohesion: -HUNGRY_COHESION - (order.by === "rough" ? 3 : 0) };
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
-        opts.push({ text: "Set course, and put the rest of the food in the drive. Ask them to go hungry for it.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
+        opts.push({ text: "Set a course, and burn the rest of the food to get there. Ask them to go hungry.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
           reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `"We'll have this on the ground," he says. "I'd like to know what it tastes like on the ground."` }]
             : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
@@ -246,18 +246,18 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
       if (!debt.includes("amara") && !debt.includes("tomas")) {
-        opts.push({ text: (committed ? "Abandon the destination." : "Leave the destination unset.") + " Spend the remaining fuel on speed and comfort.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
+        opts.push({ text: (committed ? "Give up on the planet." : "Don't go anywhere.") + " Use the fuel to live well.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Spend the remaining fuel on comfort anyway. Some of them won't thank you for it.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
+        opts.push({ text: "Use the fuel to live well anyway. Some of them won't thank you for it.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
-      opts.push({ text: "Turn the ship around. Take them back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
+      opts.push({ text: "Turn round. Go back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
-        opts.push({ text: "Turn the ship. Send a final transmission into the dark and then go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
+        opts.push({ text: "Send one last message, and go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
       }
-      opts.push({ text: "Keep them alive one day at a time. No speeches. No grand purpose.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
+      opts.push({ text: "Keep them alive, a day at a time. No destination.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
       // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
-      if (!state.flags.form && holdOffered) opts.push({ text: "Before that, look over the form. Who's left, and what you ordered.", next: "reckon_summary" });
+      if (!state.flags.form && holdOffered) opts.push({ text: "First, look back at what you ordered, and who's left.", next: "reckon_summary" });
       return opts;
     }
   },
