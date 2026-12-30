@@ -25,7 +25,7 @@ function act3SpineHours() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     !eveningCounted() && (state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted")),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end, ...CLOSE_PARTNERS.map(who => f[`bath_${who}`])].filter(Boolean).length;
 }
 
 // SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.
@@ -73,7 +73,7 @@ const SPINE_KINDS = {
   pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
   pair_burn_archive: "friction", pair_fix_track: "friction",
   warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
-  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
+  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening", bath_lena: "private", bath_mira: "private", bath_amara: "private", bath_sela: "private", bath_vess: "private"
 };
 const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
 const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that was seven buttons under a short paragraph
