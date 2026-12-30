@@ -388,6 +388,7 @@ function safeImportTree(value, depth, budget) {
   return true;
 }
 
+let saveFlagDomains = null; // which words each flag may hold: made at the first save that is read, and kept (SUN-SCENE-COVERAGE-02)
 function validImportedSnapshot(data) {
   if (!safeImportTree(data, 0, { count: 0 }) || !validSnapshotShape(data)) return false;
   const schema = data.v == null ? MIN_IMPORT_SCHEMA_VERSION : data.v;
@@ -418,7 +419,7 @@ function validImportedSnapshot(data) {
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
-  const flagDomains = {
+  const flagDomains = saveFlagDomains = saveFlagDomains || {
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
@@ -1618,6 +1619,7 @@ function clearSaveWriteFailure() {
   });
 }
 
+const SAVE_CLOCK = new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }); // once: a new one for every save is slow
 function updateMetaSaveHint() {
   const el = document.getElementById("save-hint");
   if (!el) return;
@@ -1628,8 +1630,7 @@ function updateMetaSaveHint() {
     el.removeAttribute("data-paint");
     return;
   }
-  const d = new Date(meta.savedAt);
-  const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const at = new Date(meta.savedAt), clock = isNaN(at) ? "" : SAVE_CLOCK.format(at); // a changed file can hold a time that is none
   const paint = String(VERSION);
   el.textContent = (paint ? "v" + paint + " · " : "") + "Slot " + meta.slot + " · " + clock;
   if (paint) el.setAttribute("data-paint", paint);

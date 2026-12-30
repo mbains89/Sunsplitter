@@ -2191,6 +2191,7 @@ const PLATE_FACES = {
   "images/opening_listen.jpg": ["mira"],
   "images/opening_seeds.jpg": ["tomas"],
   "images/opening_blister.jpg": ["jiro"],
+  "images/opening_hatch.jpg": ["lena"], // SUN-OPENING-PICTURES-03
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };

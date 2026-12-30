@@ -51,10 +51,15 @@ jobs:
           set -euo pipefail
           npm install --global --no-fund --no-audit "playwright@${PLAYWRIGHT_VERSION}"
           # A download that hangs is started again: it used to hold every pull request for up to twenty minutes.
-          for try in 1 2 3; do
+          for try in 1 2 3 4; do
             if timeout --kill-after=5 150 playwright install --with-deps chromium webkit; then exit 0; fi
             echo "::warning::installing the browsers did not finish (try $try)"
+            # The apt-get it started belongs to root, so it outlives the timeout and holds the lock. What it has fetched is kept.
+            sudo pkill -x apt-get || true
+            timeout 60 bash -c 'while pgrep -x "apt-get|dpkg" > /dev/null; do sleep 1; done' || true
             sudo dpkg --configure -a || true
+            # Its first server sometimes sends 250 kB a second, for 222 MB. From the second try on, Ubuntu's own is used (next in the runner's list).
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt || true
           done
           exit 1
 
