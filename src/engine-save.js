@@ -550,6 +550,8 @@ function validImportedSnapshot(data) {
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
     want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
+    wire: ["shut", "space", "woke"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm"], good_night_end: ["you", "all", "log"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01
@@ -597,7 +599,7 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);

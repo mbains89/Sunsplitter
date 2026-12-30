@@ -17,7 +17,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     before = four; last = [{ ...state.flags, ...Object.fromEntries(keys.map(key => [ownFlag(key), "x"])) }];
   }
   // Whoever was drawn and never got their turn has it in the next run.
-  for (let i = 0; i < 40; i++) { resetRunState(); Math.random = seededRandom(i); state.flags.own_was = "unfit-coat-ladle-tune-jar-confession-two_for_it"; if (!drawOwn().split("-").includes("mugs")) errors.push("Vess has never had a turn, and doesn't get one"); }
+  for (let i = 0; i < 40; i++) { resetRunState(); Math.random = seededRandom(i); state.flags.own_was = "unfit-coat-ladle-tune-jar-confession-two_for_it"; if (!drawOwn().split("-").some(key => ownWho(key) === "vess")) errors.push("Vess has never had a turn, and doesn't get one"); }
   for (const who of WHO) { if (turns[who] !== 20) errors.push(who + " had " + turns[who] + " turns of 40"); if (OWN_STORIES[who].length > 1 && told[who].some((key, i) => i && key === told[who][i - 1])) errors.push(who + " has the same story twice running"); }
   for (const bad of ["unfit-unfit-mugs-ladle", "unfit-mugs", "nobody-mugs-ladle-pot", 3]) if (isOwnDraw(bad)) errors.push("a draw that can't be: " + bad);
 

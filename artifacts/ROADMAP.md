@@ -959,7 +959,7 @@ Manraj, 2026-12-30 11:07 UTC: "What else can we do to make the characters person
 - **One thing without asking** (SUN-OWN-STORY-01, `src/scenes-145.js` and `146.js`). Each of the eight does something that nobody told them to, and it's about what they want (`src/crew-word.js`, `want`). You answer, and some weeks later you see what your answer did. Seventeen short scenes: at most 80 words before the buttons, and an order first on each button.
 - **Equal turns.** Somebody came to you by themselves four times in a run before this, and still does. The draw (`drawOwn`, `src/state.js`) gives a run four people and the next run the other four, so everybody has the same share over any two runs. Whoever has two stories gets the one they haven't had lately. Runs are the same length.
 - **To start one by tapping somebody**: `ownReady(who)` says whether somebody has something for you, and which scene it is. It is there for free time (SUN-THE-TURN).
-- **Not built yet:** the emergencies that belong to somebody.
+- **Whose alarm it is** (SUN-WHOSE-ALARM-01, L-109, `src/scenes-148.js`). An emergency that is one person's own mistake, and they say so while it's going on. Lena, Elias, Mira and Tomas had one each. Now Amara, Jiro, Sela and Vess do. A run has one of the four at most, in the place of a quieter story of the same person's, so runs are the same length. Some weeks later you see what it did to them. Nobody can die in one.
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
