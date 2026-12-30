@@ -92,7 +92,7 @@ const LEADS = {
     }
   }
 };
-const LEAD_ANSWERS = { me: "\"I do.\"", her: "\"You do.\"", slow: "\"Nobody. Slowly.\"" };
+const LEAD_ANSWERS = { me: "\"I lead tonight.\"", her: "\"You lead. I'll do as I'm told.\"", slow: "\"Nobody leads. Slowly.\"" };
 
 // Every value of lead_<who>: one answer, or the two in order.
 function leadValues() { const all = Object.keys(LEAD_ANSWERS); return [...all, ...all.flatMap(a => all.map(b => `${a}-${b}`))]; }
