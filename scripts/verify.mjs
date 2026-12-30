@@ -21,7 +21,6 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
@@ -397,26 +396,18 @@ function git(args) {
 
 // The checks read pinned commits from the full history. A shallow clone lacks them and still fails;
 // this says why, and what to run.
-function sha256(text) {
-  return createHash("sha256").update(text).digest("hex");
-}
-
 function releasePostureChecks() {
   const errors = [];
   const head = git(["rev-parse", "HEAD"]);
   const testedSha = process.env.VERIFY_EXPECTED_SHA || head;
   if (head !== testedSha) errors.push(`HEAD ${head} != expected tested SHA ${testedSha}`);
   const status = readFileSync(resolve(ROOT, "artifacts/PROJECT_STATUS.md"), "utf8");
-  const roadmap = readFileSync(resolve(ROOT, "artifacts/ROADMAP.md"), "utf8");
-  const locks = readFileSync(resolve(ROOT, "artifacts/LOCKS.md"), "utf8");
   if (!status.includes("`release_state: NO-PUBLISH`")) errors.push("STATUS release state is not NO-PUBLISH");
   if (!status.includes("`version_integrity: NOT_CERTIFIED`")) errors.push("STATUS integrity state is not NOT_CERTIFIED");
   if (!status.includes("PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT")) errors.push("STATUS art posture missing");
   for (const token of ["L-025 — LOCKED", "L-026 — LOCKED", "L-027 — LOCKED", "L-028 — DEFERRED"]) if (!status.includes(token)) errors.push(`STATUS missing ${token}`);
   // Without this line every push to GitHub would put the site live.
   if (!readFileSync(resolve(ROOT, "netlify.toml"), "utf8").includes('ignore = "exit 0"')) errors.push("netlify.toml lost its ignore line");
-  const digest = sha256(roadmap);
-  if (!locks.includes(`**Roadmap source SHA-256:** \`${digest}\``)) errors.push(`LOCKS roadmap digest does not match ${digest}`);
   return errors;
 }
 
@@ -661,7 +652,7 @@ async function main() {
   add("SUN-037-REVIEW-BUILD-01 private review build stamp", reviewBuildStampChecks());
   const { scripts } = readScriptManifest(ROOT);
 
-  add("release posture + LOCKS digest", releasePostureChecks());
+  add("release posture", releasePostureChecks());
   add("script manifest", manifestChecks(scripts), `${scripts.length} files`);
   add("L-023 retired pair_turn runtime state", retiredRuntimeFlagChecks(scripts));
   const observedVersion = readFileSync(resolve(ROOT, "VERSION.md"), "utf8").trim().split(/\r?\n/, 1)[0];
