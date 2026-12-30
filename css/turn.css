@@ -34,7 +34,8 @@
 #main.turn #choices { gap: 7px; }
 #main.turn #choices > button { min-height: 44px; margin: 0; padding: 9px 14px; }
 #main.turn #choices .choice-label { display: inline; }
-#main.turn #choices .choice-effects { display: inline-block; margin: 0 0 0 4px; white-space: nowrap; }
+#main.turn #choices .choice-effects { display: inline-block; margin: 0 0 0 4px; }
+#main.turn #choices .choice-effects > span { display: inline-block; }
 #main.turn #hold-line { min-height: 3em; }
 #main.turn #hold-pad { min-height: 88px; }
 /* Many buttons, or long ones: closer together, so that they're all in sight. */
