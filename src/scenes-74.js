@@ -191,12 +191,13 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
       remember(`Spent a night with ${who === "all" ? nightAllNames() : who === "amara_tomas" ? "Amara and Tomas" : crewFirstName(who)} on the way back.`);
     },
     text: () => nightAllHas(state.flags.turn_watch) ? nightAllText("turn") : landfallPartners().includes(state.flags.turn_watch) ? TURN_HOURS[state.flags.turn_watch] : `The berth is empty. The lamp has been left on.`,
-    choices: [
+    get choices() { return [
       { text: "Stay until morning.", next: "turn_who",
         reply: `There has been no morning on this ship in all the time that you've had her. There is something a little like one now, about the width of a finger, on the wall by the hatch.` },
       { text: "Lie awake, and listen to the ship going the right way.", next: "turn_who",
-        reply: `She sounds exactly as she did before. You lie there for a long time, trying to hear the difference.` }
-    ]
+        reply: `She sounds exactly as she did before. You lie there for a long time, trying to hear the difference.` },
+      ...leadOffer("turn_watch_hour")
+    ]; }
   },
 
   // PRE: turn_who (src/scenes-79.js) | WRITES: turn_last by choice | DEATH: none
