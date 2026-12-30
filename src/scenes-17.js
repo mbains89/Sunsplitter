@@ -57,7 +57,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
       const told = toldOtherwise("vess_offer"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
       if (told) return told;
       // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
-      let t = `You're up in the observation blister when Vess climbs the ladder. She has left the suit at the bottom of it. What she has on under it is clean, and she has pressed the collar with something hot. She comes and stands much too close to you. She looks at the gap, and she takes a step back, and now it's much too far.${{
+      let t = `You're up in the observation blister when Vess climbs the ladder. She has left the suit at the bottom of it. What she has on under it is clean, and she has brushed her hair, and then by the look of it gone back and brushed it again. She comes and stands much too close to you. She looks at the gap, and she takes a step back, and now it's much too far.${{
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
         stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`
       }[state.flags.dawn_end] || ``}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
