@@ -15,7 +15,7 @@ BEFORE.yard = {
       text: "Four thousand people built her. For eleven weeks you kept every one of them on the wrong side of the gate, in the rain, until somebody agreed to talk about the air filters." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "On the last night they offered you a chair. It was the one on the bridge. You called it off at six in the morning, on your own. Nobody voted. By nine they were all back at work." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. You know who wired them, and how tired they were. In the medical bay, a man is dying on the next table, and you open your eyes." }
   ],
 
