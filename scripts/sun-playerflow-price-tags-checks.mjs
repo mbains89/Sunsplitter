@@ -1,4 +1,4 @@
-// SUN-PRICE-TAGS-01 — enabled choice buttons say what they cost and give (SUN-COSTS-SHOWN-01, L-104); the reader
+// SUN-PRICE-TAGS-01 — enabled choice buttons say what they cost and give (SUN-COSTS-SHOWN-01, L-106); the reader
 // setting "Show costs on choices" takes the labels off again, and nothing else; disabled reasons are the
 // same either way; trust locks read in one plain template that never voices the dead; the
 // setting persists and still works when storage is blocked; changed status values pulse once.

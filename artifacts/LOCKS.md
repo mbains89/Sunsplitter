@@ -98,7 +98,7 @@ Manraj ruled these on 2026-11-06 in the Orchestrator lead chat, each as the lead
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
 | L-057 | LOCKED | A choice may carry `reply`: one to three lines that open the next screen once. Presentation only, never saved; a dead or unrecovered speaker's line is dropped | ROADMAP §2 architecture | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
-| L-058 | LOCKED | Disabled choices keep their honest reason, and a reader setting turns the cost tags of the enabled ones on and off (D14). The default it set, off, was replaced by L-104 on 2026-12-30 | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
+| L-058 | LOCKED | Disabled choices keep their honest reason, and a reader setting turns the cost tags of the enabled ones on and off (D14). The default it set, off, was replaced by L-106 on 2026-12-30 | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
 | L-059 | LOCKED | Paced paragraph reveal by default, with a paced/instant reader setting; scenes show whole on resume; choices follow the last paragraph; plate push-in only within Muse's cleared crop (D15) | ROADMAP §2 UI and save model | 2026-11-06 | Manraj | `a6db6d50e7cd97cbf27515150812aa9dcd43dbdc` |
 
 The same day Manraj named the Orchestrator chat the lead (STATUS decision 16), and ruled that Myth and Muse reads may run in the lead chat as independent reviewers (decision 15). Those are process rulings, recorded in STATUS, not locks.
@@ -233,8 +233,8 @@ From Manraj's own playtest. "Could we have something where I can click on a crew
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-104 | LOCKED | Every open choice says what it costs and what it gives the ship, before the tap. The reader setting turns it off. Whose trust it moves is told only afterward. Replaces the default that L-058 set | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (decision card, "Yes, costs and gains") | `9c354eaa` |
 | L-105 | LOCKED | A crew member's page says what the two of you have done this run, what is left, and whether romance is open. It names where to look and never what will happen, and it is true: what it lists can still come, and nothing comes that it called closed | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (message, 11:01 UTC) | `9c354eaa` |
+| L-106 | LOCKED | Every open choice says what it costs and what it gives the ship, before the tap. The reader setting turns it off. Whose trust it moves is told only afterward. Replaces the default that L-058 set | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (decision card, "Yes, costs and gains") | `9c354eaa` |
 
 ## Held, deferred, rejected, and limited
 

@@ -652,7 +652,7 @@ export function resourceFeedbackChecks(runtime) {
     errors.push(`ceiling effect display changed: ${JSON.stringify(fixture.ceilingDirect)}`);
   }
 
-  // SUN-COSTS-SHOWN-01 (L-104): on by default. Turned off, enabled buttons carry no effects markup; disabled keep reasons.
+  // SUN-COSTS-SHOWN-01 (L-106): on by default. Turned off, enabled buttons carry no effects markup; disabled keep reasons.
   const effectsMarkup = /choice-effects|effect-pro|effect-con|can't go (?:lower|higher now)|\(all (?:that's left|it can take)\)/;
   const byText = (buttons, text) => buttons.find(button => button.html.includes(text)) || null;
   if (fixture.costsDefault !== true) errors.push("Show costs on choices is not ON by default");

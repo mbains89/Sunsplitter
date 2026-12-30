@@ -102,7 +102,7 @@ function revisitTone() {
   syncShipRemembersLine("tone-remembers", shipRemembersToneLine());
 }
 
-// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". SUN-COSTS-SHOWN-01 (L-104, Manraj 2026-12-30): ON
+// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". SUN-COSTS-SHOWN-01 (L-106, Manraj 2026-12-30): ON
 // until the reader turns it off.
 // Presentation only: never serialized into run state or save data, and it never
 // changes what a choice does. Disabled choices keep their honest reason either way.
