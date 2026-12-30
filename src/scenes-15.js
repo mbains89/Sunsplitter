@@ -86,7 +86,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro: Where we are, I can give you to forty kilometers. Why, I can't give you at all. There isn't a column for it.\n\nHe moves the lamp an inch, and it isn't any better.\n\nJiro: Not tonight.`,
+    text: `Jiro: Where we are, I can give you to forty kilometers. Why, I can't give you at all.\n\nHe moves the lamp an inch, and it isn't any better.\n\nJiro: Not tonight.`,
     choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
   },
 

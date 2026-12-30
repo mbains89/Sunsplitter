@@ -215,7 +215,7 @@ It says who has got the galley, and who has got the filters. He's put everybody 
 There are forty-two of them. ${nightName(a)} has fetched an eraser, and put it down on the ledge, and gone away again. That was this morning. Everybody has been past it since.
 
 It's ten to midnight.${lamp}`;
-      return `At four in the morning you're awake, and you don't know why.
+      return `You're awake in the dark, and you don't know why.
 
 Then you do. Every night since the pad, at four in the morning, somebody has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
 

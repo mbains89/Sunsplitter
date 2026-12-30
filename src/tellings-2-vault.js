@@ -164,7 +164,7 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
 
   records_changeorders: () => `"I have two pieces of paper that nobody signed," says Mira.
 
-They're at the back of the commissioning log. She has marked the place with a feeler gauge. Change order 4417 brings the launch forward. Change order 4491 brings it forward again, inside the same month. Under REASON there's a box on each of them, about the size of a stamp, and both of the boxes are empty.
+They're at the back of the commissioning log. She has marked the place with a feeler gauge. Change order 4417 brings the launch forward. Change order 4491 brings it forward again, inside the same month. Under REASON there's a small box on each of them, and both of the boxes are empty.
 
 "I've measured everything on this ship that has a size," she says. "This is a hole, and I can give you its edges. I can't give you what was in it." She squares the two pages up against the desk. The record terminal is on, a hand's width away. She looks at that, and then at you.`,
 
@@ -271,7 +271,7 @@ You: Have you ever told her?
 Elias: It's one sentence. I started on it after the lower ring. I've had the verb in three different places.
 
 He turns the pocket the right way out, and puts his fist in it, to see if it holds. Then he lifts the coat up to you by the shoulders, as if there were somebody in it.`;
-    let t = `You see the boots first. They're under the second cot in medbay, with the toes in line and the laces tucked in. It's after two in the morning, and somebody has left a lamp on.
+    let t = `You see the boots first. They're under the second cot in medbay, with the toes in line and the laces tucked in. It's very late, and somebody has left a lamp on.
 
 Elias is in the cot, in one gray sock and one blue one, and he's snoring. You'd have said that he didn't know how.
 
@@ -295,14 +295,15 @@ Lena: So nobody has tried a door handle since ten o'clock. We're not hiding, Com
   },
 
   course_men: () => {
-    let t = `There are two things in the log that nobody has explained.
+    const mira = isAlive("mira"), elias = isAlive("elias");
+    let t = `There are two question marks in the night log, and every watch makes them bigger.
 
-One is a green light, behind the ship. It has been noted again and again, on different watches, always with a question mark.
+${elias ? "Elias: A green light, astern. Every watch has written it down. Nobody has written down what it is." : "The first is by a green light, astern. Every watch has written it down, and nobody has written down what it is."}
 
-The other is a movement. Every few hours, something nudges the ring of the ship, very slightly. Nobody has put a question mark by that. Nobody thought that it was a question.`;
-    if (isAlive("mira")) t += `\n\n"You've found them both," says Mira. "I hoped that it was only me. I have hands enough to go after one of them today. The other can have whatever we have left."`;
-    else if (isAlive("elias")) t += `\n\n"I've got hands for one of those today," says Elias. "The other one waits. It might not wait. Pick."`;
-    else t += `\n\nThere are hands enough to go after one of them today. The other will have to wait, and it might not.`;
+${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a push at all. It's regular. I don't like that it's regular." : "The second is by the ring. Something pushes on it, every few hours. It's hardly a push at all, but it's regular."}`;
+    if (mira) t += `\n\nMira: I can send a crew to find out about one of those today, and only one. Which do you want to know about?`;
+    else if (elias) t += `\n\nElias: We can find out about one of those today. The other one waits, and it might not like waiting. Which?`;
+    else t += `\n\nYou can find out about one of those today, and only one. Which do you want to know about?`;
     return t;
   },
 
@@ -521,7 +522,7 @@ You: Are you ever going to say anything?
 Elias: I had it worked out, by the lower ring. It was one sentence. Then I took a word out, and it fell down.
 
 He bites the thread off. He folds the coat in three, with the pocket on top, and he holds it out to you on both hands, like something with a flag on it.`;
-    let t = `Lena puts her hand up before you're properly through the door. It means stop, and it means be quiet. It's after two in the morning, and there's one lamp on in medbay.
+    let t = `Lena puts her hand up before you're properly through the door. It means stop, and it means be quiet. It's very late, and there's one lamp on in medbay.
 
 She has the chair pulled up to the second cot, and one bare leg over the edge of the mattress. Her doctor's coat is open, and what she has on under it was never meant for visitors.
 
@@ -545,14 +546,14 @@ Lena: Nobody has checked that hatch since ten. The ship seems to be managing. Is
   },
 
   course_men: () => {
-    let t = `Somebody has pinned a card to the board, with a pencil on a string. It has two headings.
+    const mira = isAlive("mira"), elias = isAlive("elias");
+    let t = `Somebody has pinned a card to the board. GREEN LIGHT, ASTERN, it says. Under that, people have written STILL THERE, all the way down.
 
-The first one says GREEN LIGHT, ASTERN. Under it, people have written STILL THERE, one after another, all the way down.
-
-The second one says RING MOVED AGAIN. There aren't any words under that. There are only ticks, with a time next to each of them. If you stand back, you can see how even the spaces are.`;
-    if (isAlive("mira")) t += `\n\n"I put that up, and I was hoping that somebody would write that it was nothing," says Mira. "I can spare people for one of them today. The other gets me, when I've finished. You'd better say which."`;
-    else if (isAlive("elias")) t += `\n\n"I can crew one of those today," says Elias. "I've tried it on paper with two. Somebody has to be in both places."`;
-    else t += `\n\nThere are people enough to go and see about one of them today. You pick up the pencil, to put a ring round it, and then you stand there.`;
+Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the spaces between them are very even.`;
+    if (mira) t += `\n\nMira: I put that up. I was hoping that somebody would write that it was nothing.`;
+    if (mira) t += `\n\nMira: I can spare a crew for one of them now. The other gets me, when I've finished. Which do I put a ring round?`;
+    else if (elias) t += `\n\nElias: I can crew one of those now. I've tried it on paper with two, and somebody has to be in both places. Which do I put a ring round?`;
+    else t += `\n\nThere's a crew for one of them now, and nobody for the other. You pick up the pencil. Which do you put a ring round?`;
     return t;
   },
 
