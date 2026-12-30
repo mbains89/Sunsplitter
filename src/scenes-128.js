@@ -192,7 +192,7 @@ function nightAllNames() { return whatRemainsJoinNames(landfallPartners().filter
 // SUN-NIGHT-PICTURES-01: whose picture it is, on each of those three nights. Everybody else keeps the empty bunks.
 const NIGHT_PLATES = {
   landfall: { vess: "images/afterglow_vess.jpg", sela: "images/pursuit_sela.jpg", amara: "images/night_amara.jpg", amara_tomas: "images/amara_tomas_afterglow.jpg" },
-  circle: { vess: "images/rear_vess.jpg", mira: "images/pursuit_mira.jpg", amara_tomas: "images/amara_tomas_2.jpg" },
+  circle: { vess: "images/rear_vess.jpg", mira: "images/pursuit_mira.jpg", sela: "images/evening_sela.jpg", amara_tomas: "images/amara_tomas_2.jpg" },
   turn: { vess: "images/afterglow_vess.jpg", amara_tomas: "images/amara_tomas_intimate.jpg" }
 };
 function nightPlate(where, value) {
