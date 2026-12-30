@@ -3,9 +3,9 @@
 //   2. everybody has a line for every place and one place that's wrong for them; there's always a way to do it with nobody hurt;
 //      nobody dies, and whoever is hurt is named once afterward and in What Remains;
 //   3. whoever has put themselves down is wrong for it, and bandaged hands are kept off the wheel;
-//   4. the first button waits until every place has a name; leaving it to them always works; Continue keeps the slate;
+//   4. a place that's left empty is taken, and by somebody who shouldn't; the button reads the slate when it's pressed; Continue keeps the slate;
 //   5. Sela never shortens a word, and nobody is named who isn't there;
-//   6. in Chromium at 390 px: rub out, send, the button opens, and the run goes on.
+//   6. in Chromium at 390 px: rub out, send, and the run goes on.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -30,13 +30,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         times++; r.met++; const crewHere = postsCrew(), dead = LIVING_CREW_KEYS.filter(who => !isAlive(who)).map(crewFirstName), was = state.dead.length, text = scenes.posts.text();
         if (state.flags.posts_to !== want) r.errors.push("goes on to " + state.flags.posts_to + ", not " + want); if (crewHere.length < 4) r.errors.push("too few");
         for (const [post, who] of Object.entries(postsVolunteers())) { r.asked[who + " " + post] = 1; if (postFit(post, who) !== "bad") r.errors.push(who + " is right to ask for " + post); if (postsSlate()[post] !== who) r.errors.push(who + " isn't on the slate"); }
-        const first = scenes.posts.choices; if (POST_KEYS.some(p => !postsSlate()[p]) !== !!first[0].wait || first[1].wait) r.errors.push("which button waits");
         if (!fill("good")) r.errors.push("no way to do it well with " + crewHere);
         const kind = ["good", "bad", "leave", "any"][(run >> 1) % 4];
         if (kind !== "leave") for (const [post, who] of Object.entries(fill(kind === "any" ? "good" : kind))) state.flags["post_" + post] = who;
         const raw = (saveGame(), localStorage.getItem(SAVE_KEY)); if (raw) { const slate = JSON.stringify(postsSlate()); resumeGame(); if (state.scene !== "posts" || JSON.stringify(postsSlate()) !== slate) r.errors.push("Continue loses the slate"); }
-        const c = scenes.posts.choices[kind === "leave" ? 1 : 0]; if (!choiceIsOpen(c)) { r.errors.push(kind + " isn't open"); break; }
-        const hurts = POST_KEYS.filter(p => postFit(p, c.flag["post_" + p]) === "bad").length; if (kind === "good" && hurts || kind === "bad" && !hurts || new Set(POST_KEYS.map(p => c.flag["post_" + p])).size !== 4) r.errors.push(kind + ": " + JSON.stringify(c.flag));
+        const c = scenes.posts.choices[0]; if (!choiceIsOpen(c)) { r.errors.push(kind + " isn't open"); break; }
+        const flag = c.flag, hurts = POST_KEYS.filter(p => postFit(p, flag["post_" + p]) === "bad").length; if (kind === "good" && hurts || ["bad", "leave"].includes(kind) && !hurts || new Set(POST_KEYS.map(p => flag["post_" + p])).size !== 4) r.errors.push(kind + ": " + JSON.stringify(flag));
         r.said.push([dead, text, ...c.reply]); clear(); makeChoice(c); r.ends[state.flags.posts_end] = (r.ends[state.flags.posts_end] || 0) + 1; const hurt = postsHurt(); for (const h of hurt) r.hurt[h.who] = 1;
         if (state.dead.length !== was) r.errors.push("somebody died"); if (state.scene !== want) r.errors.push("went to " + state.scene + ", not " + want);
         for (const h of hurt) if (!whatRemainsPostsFact().includes(crewFirstName(h.who))) r.errors.push("nobody says that " + h.who + " was hurt"); if (!!hurt.length !== /[a-z]/.test(postsAfterLine()) && state.flags.posts_end !== "well") r.errors.push("afterward");
@@ -72,11 +71,11 @@ else {
     assert.equal(await page.evaluate(() => state.scene), "posts"); assert.ok(!await page.locator("#posts-board").isVisible(), "the slate is up before the text is read");
     await page.evaluate(() => finishSceneReveal("setting")); await page.waitForTimeout(700);
     const place = post => page.locator(`#posts-board [data-post="${post}"]`), name = who => page.locator(`#posts-board [data-who="${who}"]`), go = page.locator("#choices button").first();
-    assert.match(await place("crawl").textContent(), /Jiro$/); assert.match(await place("door").textContent(), /Elias$/); assert.ok(await go.isDisabled());
+    assert.match(await place("crawl").textContent(), /Jiro$/); assert.match(await place("door").textContent(), /Elias$/);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + "-1.png" });
     await place("crawl").tap(); await name("mira").tap(); assert.match(await page.locator("#posts-said").textContent(), /I put half of it there/);
     await place("door").tap(); await name("sela").tap(); await name("elias").tap(); await name("jiro").tap();
-    assert.match(await place("wheel").textContent(), /Elias$/); assert.match(await place("count").textContent(), /Jiro$/); assert.ok(await go.isEnabled(), "four names, and the button waits");
+    assert.match(await place("wheel").textContent(), /Elias$/); assert.match(await place("count").textContent(), /Jiro$/);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + "-2.png", fullPage: true });
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll("#posts-board button")].some(b => b.getBoundingClientRect().height < 44)); assert.ok(!wide, "too wide, or a button that's too small");
     await go.tap(); assert.deepEqual(await page.evaluate(() => [state.scene, state.flags.posts_end]), ["breath_trunks", "well"]);

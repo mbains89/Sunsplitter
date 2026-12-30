@@ -8,7 +8,8 @@
 //   that was picked there; flags.posts_to is the way on. Once a run.
 // HOW IT'S PLAYED: a slate (#posts-board) with the four places on it, and everybody who's left underneath. Tap a name, and it goes in the
 //   next empty place; tap a place, and it's empty again. One or two have put themselves down already, and they're wrong for it.
-//   Each of them says something when they're given a place, and whoever is wrong for it gives it away. The second button leaves it to them.
+//   Each of them says something when they're given a place, and whoever is wrong for it gives it away. An empty place is taken by
+//   whoever would ask for it, so leaving it to them is possible, and isn't wise.
 // WHO IS GOOD AT WHAT: POSTS_FIT. Everybody has one place that they should never be sent to, for a reason that the run has told you
 //   or their manner does, and at least one that suits them. Four people or more, so there's always a way to do it with nobody hurt.
 // PRECONDITIONS: a run with a drawn event order, four people or more, and the hub's own answer already picked and paid for.
@@ -121,28 +122,37 @@ function postsHandoff(id) {
 function postsSlate() {
   return Object.fromEntries(POST_KEYS.map(post => [post, isAlive(state.flags["post_" + post] || "") ? state.flags["post_" + post] : ""]));
 }
-// If you leave it to them: whoever has asked for a place gets it, and the rest are sensible about it.
-function postsSettled() {
-  const slate = { ...Object.fromEntries(POST_KEYS.map(post => [post, ""])), ...postsVolunteers() }, rank = ["good", "", "bad"];
-  const free = post => postsCrew().filter(who => !Object.values(slate).includes(who) && !(post === "wheel" && pressHands(who)))
-    .sort((a, b) => rank.indexOf(postFit(post, a)) - rank.indexOf(postFit(post, b)));
-  for (const post of ["wheel", "count", "crawl", "door"]) if (!slate[post]) slate[post] = free(post)[0] || "";
+// The slate as it will be held: a place that you've left empty goes to whoever shouts first, and that's whoever would ask for it.
+function postsHeld() {
+  const slate = postsSlate();
+  for (const post of POST_KEYS) {
+    const free = [...Object.keys(POSTS_ASKED[post]), ...postsCrew()].filter(who => isAlive(who) && !Object.values(slate).includes(who) && !(post === "wheel" && pressHands(who)));
+    slate[post] = slate[post] || free[0] || "";
+  }
   return slate;
 }
+const postsWrong = slate => POST_KEYS.filter(post => slate[post] && postFit(post, slate[post]) === "bad");
+const postsRight = slate => POST_KEYS.every(post => slate[post] && postFit(post, slate[post]) === "good");
 
-function postsOrder(text, slate) {
-  const next = state.flags.posts_to || (state.crisisPath === "custody" ? "custody_after" : "breath_after");
-  const wait = POST_KEYS.every(post => slate[post]) ? "" : "There's a place with nobody in it.";
-  if (wait) return { text, next, wait };
-  const fits = POST_KEYS.map(post => postFit(post, slate[post])), bad = fits.filter(fit => fit === "bad").length, best = fits.every(fit => fit === "good");
-  const effects = bad ? (state.integrity > 10 ? { integrity: -bad } : {}) : { cohesion: best ? 4 : 2 };
-  return {
-    text, next, effects, flag: { ...Object.fromEntries(POST_KEYS.map(post => ["post_" + post, slate[post]])), posts_end: bad ? "hurt" : best ? "well" : "held" },
-    trust: Object.fromEntries(POST_KEYS.map((post, i) => [slate[post], { good: 3, bad: -4 }[fits[i]] || 1])),
-    reply: [...["count", "crawl", "wheel", "door"].map(post => POSTS_DONE[post][slate[post]]),
-      bad ? `Then it's sixty, and it has held. You can hear somebody running, with a bag.` : `Then it's sixty, and nothing happens. It goes on not happening. "Is that it?" somebody says. That's it.`]
-  };
-}
+// One button. What it does is read when it's pressed, because the names change under it.
+const POSTS_GO = {
+  text: "Everyone to their posts.",
+  get next() { return state.flags.posts_to || (state.crisisPath === "custody" ? "custody_after" : "breath_after"); },
+  get effects() {
+    const slate = postsHeld(), wrong = postsWrong(slate).length;
+    return wrong ? (state.integrity > 10 ? { integrity: -wrong } : {}) : { cohesion: postsRight(slate) ? 4 : 2 };
+  },
+  get flag() {
+    const slate = postsHeld();
+    return { ...Object.fromEntries(POST_KEYS.filter(post => slate[post]).map(post => ["post_" + post, slate[post]])), posts_end: postsWrong(slate).length ? "hurt" : postsRight(slate) ? "well" : "held" };
+  },
+  get trust() { const slate = postsHeld(); return Object.fromEntries(POST_KEYS.filter(post => slate[post]).map(post => [slate[post], { good: 3, bad: -4 }[postFit(post, slate[post])] || 1])); },
+  get reply() {
+    const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "", both = (...posts) => posts.map(said).filter(Boolean).join("\n\n");
+    return [both("count", "crawl"), both("wheel", "door"), postsWrong(slate).length ? `Then it's sixty, and it has held. You can hear somebody running, with a bag.`
+      : `Then it's sixty, and nothing happens. It goes on not happening. "Is that it?" somebody says. That's it.`].filter(Boolean);
+  }
+};
 
 registerScenes({
   // PRE: postsHandoff | WRITES: post_<place>, posts_end; declared integrity or cohesion, trust | DEATH: none | IMAGE: people-free
@@ -154,9 +164,9 @@ registerScenes({
 
 There are four places that have to be held, all at the same moment, and there's a slate for the names. ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join(" ")}
 
-You can rub out any name that you like. They'll each be on their own in there, for a minute, with whatever they're like.`;
+You can rub out any name that you like. A place that you leave empty goes to whoever shouts first. They'll each be on their own in there, for a minute, with whatever they're like.`;
     },
-    get choices() { return [postsOrder("Everybody to your posts.", postsSlate()), postsOrder("Put the chalk down. Let them settle it between them.", postsSettled())]; }
+    choices: [POSTS_GO]
   }
 });
 
@@ -172,7 +182,7 @@ const POSTS_HURT = {
   mira: `Mira's shoulder has gone black. She has been round all the clocks on the ship, and now they agree with her.`,
   vess: `Vess has a plaster over one eye. At night you can hear her through the wall, practicing with a clock. "One," she says. "Two. Late."`
 };
-const postsHurt = () => state.flags.posts_end === "hurt" ? POST_KEYS.filter(post => state.flags["post_" + post] && postFit(post, state.flags["post_" + post]) === "bad").map(post => ({ post, who: state.flags["post_" + post] })) : [];
+const postsHurt = () => state.flags.posts_end === "hurt" ? postsWrong(Object.fromEntries(POST_KEYS.map(post => [post, state.flags["post_" + post]]))).map(post => ({ post, who: state.flags["post_" + post] })) : [];
 function postsAfterLine() {
   const hurt = postsHurt().filter(({ who }) => isAlive(who));
   if (hurt.length) return hurt.slice(0, 2).map(({ who }) => `${POSTS_HURT[who]}\n\n`).join("");
@@ -213,7 +223,6 @@ function postsTap(post, who) {
     postsAt = "";
   }
   postsDraw("posts");
-  drawChoices("posts");
   persistSave({ silent: true });
   const box = document.getElementById("posts-board");
   (box.querySelector(post ? `[data-post="${post}"]` : "#posts-names button:not([disabled])") || box.querySelector("button")).focus({ preventScroll: true });

@@ -843,69 +843,8 @@ function rememberedTextHtml(raw, line) {
   return line ? html.slice(0, at) + rememberedLineHtml(line) + html.slice(at) : html;
 }
 
-// The buttons under the text. SUN-POSTS-01 draws them again when a name goes up on the slate.
-function drawChoices(id) {
-  const scene = scenes[id], renderedRevision = choiceRenderRevision;
-  const choicesEl = document.getElementById("choices");
-  choicesEl.innerHTML = "";
-
-  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
-  const showCosts = showCostsOnChoices();
-  choiceList.forEach(c => {
-    // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
-    if (!choiceHasItsPeople(c)) return;
-
-    const requirementsMet = !c.requires || meetsRequirements(c.requires);
-    const unpaid = c.effects && !canAffordEffects(c.effects);
-    const gated = !requirementsMet || unpaid || !!c.wait;
-    const btn = document.createElement("button");
-    btn.className = "choice-btn" + (gated ? " disabled" : "");
-    btn.type = "button";
-    const renderedChoiceNumber = choicesEl.children.length + 1;
-    if (renderedChoiceNumber <= 9) btn.setAttribute("aria-keyshortcuts", String(renderedChoiceNumber));
-    const tagHtml = formatTagHtml(c.tag);
-    if (gated) {
-      btn.disabled = true;
-      let reason = c.wait || (requirementsMet ? "" : formatRequiresReason(c.requires));
-      if (!reason && unpaid) reason = formatUnpaidEffectsReason(c.effects);
-      if (!reason) reason = "Requirements not met";
-      btn.innerHTML = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>` +
-        (reason ? `<span class="choice-reason">${escapeHtml(reason)}</span>` : "");
-    } else {
-      // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
-      // show only when the reader turns on "Show costs on choices".
-      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
-      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
-      btn.__ssChoiceLabelHtml = labelHtml;
-      btn.__ssChoiceEffectsHtml = effectsHtml;
-      btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");
-      btn.onclick = event => {
-        if (btn.disabled || renderedRevision !== choiceRenderRevision) return;
-        const pointerClick = event && event.detail > 0;
-        const now = Date.now();
-        // SUN-PACED-REVEAL-01: the tap or key that revealed the choices cannot also commit one.
-        if (now - revealSettledAt < REVEAL_SETTLE_MS) return;
-        // Native keyboard/programmatic clicks have detail 0. Pointer bursts
-        // must finish before a new scene can accept another pointer choice.
-        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
-        if (!canAffordEffects(c.effects)) return;
-        if (pointerClick) lastChoicePointerCommitAt = now;
-        makeChoice(c);
-      };
-    }
-    choicesEl.appendChild(btn);
-  });
-
-  const enabledChoices = gameplayChoiceButtons().filter(btn => !btn.disabled);
-  if (enabledChoices.length === 1) {
-    const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
-    enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
-  }
-  prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
-}
-
 function showScene(id, opts) {
-  ++choiceRenderRevision;
+  const renderedRevision = ++choiceRenderRevision;
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
@@ -1006,7 +945,62 @@ function showScene(id, opts) {
     privateHoursNoteScreen(id, raw, replyLines, imgSrc, runBacklog.entries[runBacklog.entries.length - 2]);
   }
 
-  drawChoices(id);
+  const choicesEl = document.getElementById("choices");
+  choicesEl.innerHTML = "";
+
+  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
+  const showCosts = showCostsOnChoices();
+  choiceList.forEach(c => {
+    // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
+    if (!choiceHasItsPeople(c)) return;
+
+    const requirementsMet = !c.requires || meetsRequirements(c.requires);
+    const unpaid = c.effects && !canAffordEffects(c.effects);
+    const gated = !requirementsMet || unpaid;
+    const btn = document.createElement("button");
+    btn.className = "choice-btn" + (gated ? " disabled" : "");
+    btn.type = "button";
+    const renderedChoiceNumber = choicesEl.children.length + 1;
+    if (renderedChoiceNumber <= 9) btn.setAttribute("aria-keyshortcuts", String(renderedChoiceNumber));
+    const tagHtml = formatTagHtml(c.tag);
+    if (gated) {
+      btn.disabled = true;
+      let reason = requirementsMet ? "" : formatRequiresReason(c.requires);
+      if (!reason && unpaid) reason = formatUnpaidEffectsReason(c.effects);
+      if (!reason) reason = "Requirements not met";
+      btn.innerHTML = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>` +
+        (reason ? `<span class="choice-reason">${escapeHtml(reason)}</span>` : "");
+    } else {
+      // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
+      // show only when the reader turns on "Show costs on choices".
+      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
+      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
+      btn.__ssChoiceLabelHtml = labelHtml;
+      btn.__ssChoiceEffectsHtml = effectsHtml;
+      btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");
+      btn.onclick = event => {
+        if (btn.disabled || renderedRevision !== choiceRenderRevision) return;
+        const pointerClick = event && event.detail > 0;
+        const now = Date.now();
+        // SUN-PACED-REVEAL-01: the tap or key that revealed the choices cannot also commit one.
+        if (now - revealSettledAt < REVEAL_SETTLE_MS) return;
+        // Native keyboard/programmatic clicks have detail 0. Pointer bursts
+        // must finish before a new scene can accept another pointer choice.
+        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
+        if (!canAffordEffects(c.effects)) return;
+        if (pointerClick) lastChoicePointerCommitAt = now;
+        makeChoice(c);
+      };
+    }
+    choicesEl.appendChild(btn);
+  });
+
+  const enabledChoices = gameplayChoiceButtons().filter(btn => !btn.disabled);
+  if (enabledChoices.length === 1) {
+    const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
+    enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
+  }
+  prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
   postsDraw(id); // SUN-POSTS-01
 
@@ -1633,7 +1627,7 @@ function choiceHasItsPeople(c) {
 
 // A choice that can be picked now: its people are here, and the ship can pay for it.
 function choiceIsOpen(c) {
-  return choiceHasItsPeople(c) && !c.wait && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
+  return choiceHasItsPeople(c) && (!c.requires || meetsRequirements(c.requires)) && (!c.effects || canAffordEffects(c.effects));
 }
 
 function canAffordEffects(effects) {
