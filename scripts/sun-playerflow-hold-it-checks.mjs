@@ -52,7 +52,10 @@ else {
       await touch.send("Input.dispatchTouchEvent", { type, touchPoints });
       for (let i = 0; i < 200 && await page.evaluate(() => !!(holdNow && holdNow.down)) !== (type === "touchStart"); i++) await new Promise(done => setTimeout(done, 25));
     };
-    const start = async (id, flags = {}) => { await page.evaluate(`showScreen("game"); (${START})(${JSON.stringify(id)}, ${JSON.stringify(flags)}); finishSceneReveal("setting")`); await page.clock.runFor(1000); await pad.scrollIntoViewIfNeeded(); await page.clock.runFor(600); };
+    const start = async (id, flags = {}) => { await page.evaluate(`showScreen("game"); (${START})(${JSON.stringify(id)}, ${JSON.stringify(flags)}); finishSceneReveal("setting")`);
+      // Until the picture is in, the pad can still move, and the thumb would land on a button.
+      for (let i = 0; i < 400 && !await page.evaluate(() => { const img = document.getElementById("scene-image"); return img.complete && img.naturalWidth > 0; }); i++) await new Promise(done => setTimeout(done, 25));
+      await page.clock.runFor(1000); await pad.scrollIntoViewIfNeeded(); await page.clock.runFor(600); };
     const down = async () => { const b = await pad.boundingBox(); await send("touchStart", [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); return b; };
 
     await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true");
