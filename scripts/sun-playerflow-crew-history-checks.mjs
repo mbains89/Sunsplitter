@@ -1,4 +1,4 @@
-// SUN-YOU-AND-THEM-01 (L-103) and SUN-WHAT-CHANGED-01: what a crew member's page says about the two of you is true, and the screen after
+// SUN-YOU-AND-THEM-01 (L-105) and SUN-WHAT-CHANGED-01: what a crew member's page says about the two of you is true, and the screen after
 // an order says what you chose and what it moved.
 //   A. Whole runs without a page: nothing of somebody's comes to the player that their page didn't list the screen before, no romance
 //      begins that it called closed, nothing is still listed at the last order, and the dead have nothing left.
