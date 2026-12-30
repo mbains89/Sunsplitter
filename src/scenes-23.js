@@ -42,8 +42,6 @@ Elias: I've got sealant for one door. Or the brace comes off the outside, and th
 
 Elias: Or it's done by hand. The handle's on the inside. The suit runs out before the leak does.
 
-He doesn't move the finger.
-
 Elias: If I go in, nobody comes in after me. Not till the gauge is flat.`;
     return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },

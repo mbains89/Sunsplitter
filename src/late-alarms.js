@@ -22,15 +22,13 @@ function eliasInsideText() {
   return `${["kept", "broken"].includes(state.promises.elias) ? "The ship is not finished with Deck 4.\n\n" : ""}By the time you get down the ladder, the door at Station B-four is shut. ${{
     proper_seal: `Your seal is holding. It's the frame next to it that has gone.`,
     open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
-  }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`}
-
-You look round for Elias. He's on the other side.
+  }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
 Elias: The catch is bent. It won't stay down by itself. So I'm sitting on it.
 
 You: Why didn't you wait for me?
 
-Elias: It takes you four minutes to get here. It'd have been in the bunks in six. I didn't care for what was left.
+Elias: It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
 
 Elias: It's twenty minutes till the pressure's flat. There are nine in the suit. Nobody opens this before the gauge says so. That's a rule. I wrote it.
 
@@ -117,17 +115,15 @@ Mira: ${{
 
 Mira: The whole of the sealed reserve, all at once, would crack the weld. Or we cut the transfer collar, and the loop goes overboard, and so does a piece of the drive.
 
-She's holding up a finger for each. She puts the hand in her pocket.
+She has three fingers up. She puts the hand in her pocket.
 
 You: What's the third one?
 
 Mira: There isn't a third one.
 
-You wait.
+You wait. She takes the hand out again.
 
-Mira: Somebody goes in, and brings the pumps together by hand. It's the only one that's a repair. I can do it before the wall goes. I can't do it before the suit does.
-
-Mira: I left it off the list. I've never left anything off a list.`;
+Mira: Somebody goes in, and brings the pumps together by hand. It's the only repair. I can do it before the wall goes. I can't do it before the suit does. I left it off the list. I've never done that.`;
   if (state.romance.mira && state.pursuit.mira) t += `
 
 She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.

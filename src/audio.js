@@ -237,7 +237,6 @@ const SOUND_TOUCHES = [
   ["It still has the shape of a patch", "spoons"],
   ["politely, one rivet after another", "spoons"],
   ["Two pumps in there are pushing against each other", "pumps"],
-  ["Something in the drive loop has started to knock", "pumps"],
   ["the one for patients, and there aren't any patients", "monitor"],
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],

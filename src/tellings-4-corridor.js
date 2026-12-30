@@ -252,17 +252,13 @@ Object.assign(TOLD_THIRD, {
     t += `There's a sheet of paper on the deck outside Station B-four, and it's moving. ${{
       proper_seal: `Your seal is as good as the day that you paid for it. It's the frame beside it that has bent, and pushed the door out of its track.`,
       open_wound: `The seam that people have been walking past a little faster every week has cracked from end to end, and pushed the door out of its track.`
-    }[f.ship_memory] || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`}
-
-Elias puts his boot on the paper.
+    }[f.ship_memory] || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
 
 Elias: Six minutes. Then it's through here, and it's where people sleep.
 
 Elias: All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
 
-Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open. Say that back to me.
-
-You say it back to him.`;
+Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open.`;
     return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: Right. Is it the sealant, the brace, or me?`;
   },
 
