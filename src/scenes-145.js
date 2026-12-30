@@ -118,7 +118,7 @@ const OWN_NOW = {
     boring: `Vess is complaining about the washing-up. Nobody's listening to her. She couldn't be happier.`, list: `Vess is complaining about the washing-up. Nobody's listening to her. She couldn't be happier.`,
     enough: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.`, together: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.` }
 };
-function ownNow(who) { return (isAlive(who) && OWN_NOW[who][state.flags[`had_${who}`]]) || ""; }
+function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[state.flags[`had_${who}`]]) || ""; }
 function ownSupperLine() {
   const lines = nearlyAlone() ? [] : CREW_ORDER.map(ownNow).filter(Boolean);
   return lines.length ? `${lines.join(" ")}\n\n` : "";
