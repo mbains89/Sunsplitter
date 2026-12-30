@@ -60,6 +60,7 @@
 #free-time .face-now span { color: #f0b765; }
 #free-time .face-dead b { text-decoration: line-through; color: #a4abb5; }
 #crew-sheet-now { display: grid; gap: 8px; margin: 12px 0 4px; }
+#crew-sheet-now .choice-effects > span:last-child { margin-right: 0; }
 #crew-sheet-now:empty { display: none; }
 /* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
 #app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
