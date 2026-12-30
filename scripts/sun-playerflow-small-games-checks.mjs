@@ -34,6 +34,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const list = () => scenes[state.scene].choices.filter(c => !c.alive || isAlive(c.alive));
   const pick = c => { const was = METERS.map(k => state[k]), from = state.scene; document.getElementById("choices").children = []; makeChoice(c);
     METERS.forEach((k, i) => { if (state[k] !== Math.max(0, Math.min(100, was[i] + statChange(k, (c.effects || {})[k] || 0, was[i])))) errors.push(from + " paid " + k + " wrong for " + c.text); }); };
+  // Save, start afresh, Continue: the same screen. Once for each way walked, at its end, since each shorter way is walked as well.
+  const resumes = () => { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
+        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); };
   // 2. after whichever event is first
   for (const first of Object.keys(EVENT_GROUPS.act1.entries)) { start(first); if (state.scene !== EVENT_GROUPS.act1.entries[first]) errors.push("the locker came before " + first);
     let met = 0; for (let i = 0; i < 40 && state.scene !== "time_pass"; i++) { if (state.scene === "locker_tag") met++; pick(list().find(c => canAffordEffects(c.effects))); }
@@ -43,8 +46,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const holds of LOCKER_HOLDS) for (const o of [{}, { dead: ["mira", "lena"] }, { dead: ["elias", "sela", "amara"] }, { dead: ALL.slice(0, 5), stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } }]) for (const code of o.dead ? ["6050"] : ["6050", "3367"]) {
     const go = trail => { start("hum", { ...o, flags: { locker_holds: holds, locker_code: code } });
       state.flags.act1_now = "hum"; state.flags.act1_left = "seal"; showScene("event_hum"); pick(list().find(c => canAffordEffects(c.effects))); if (state.scene !== "locker_tag") { errors.push("no locker, at " + state.scene); return; }
-      for (const n of trail) { pick(list()[n]); answers++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      for (const n of trail) { pick(list()[n]); answers++; }
+      if (trail.length) resumes();
       if (!state.scene.startsWith("locker_")) { if (state.scene !== "seal_or_food") errors.push("leads to " + state.scene); const f = state.flags; ends[f.locker_end || f.locker] = lockerEndingLine();
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("does not import: " + JSON.stringify(f));
         if (!(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(lockerEndingLine())) errors.push("the ending leaves it out"); return; }
@@ -73,8 +76,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { shop_limit: limit, act1_left: "none" }); delete state.flags.act1_now; document.getElementById("choices").children = []; showScene("transmission");
       if (state.scene !== "shop_open") { errors.push("no shop, at " + state.scene); return; } let crates = 0;
       for (const n of trail) { if (state.scene === "shop_crate") { crates++; const calm = !/[A-Z' ]{8,}!/.test(flat()); if (calm !== (crates === Number(limit))) errors.push("crate " + crates + " of " + limit + " says the wrong thing"); }
-        pick(list()[n]); visits++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+        pick(list()[n]); visits++; }
+      if (trail.length) resumes();
       if (state.scene === "shop_bill" && crates !== Number(limit)) errors.push("billed after " + crates + " of " + limit);
       if (!state.scene.startsWith("shop_")) { if (state.scene !== "transmission") errors.push("the shop leads to " + state.scene); shops[state.flags.shop] = shopEndingLine(); if (shopHandoff("transmission") !== "transmission") errors.push("the shop opens twice");
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a shop run does not import"); if (!(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(shopEndingLine())) errors.push("the ending leaves the shop out"); return; }
@@ -89,9 +92,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { duct_rule: rule, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "duct_noise") { errors.push("no noise, at " + state.scene); return; } let wrong = 0, right = 0;
       for (const n of trail) { if (state.scene === "duct_fork") DUCT_FORKS[ductStep() - 1].ways[n][0] === rule ? right++ : wrong++;
-        pick(list()[n]); visits++; const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at);
+        pick(list()[n]); visits++; const at = state.scene;
         if (at === "duct_found" && (right !== 3 || wrong > 1) || at === "duct_stuck" && wrong !== 2) errors.push(at + " after " + right + " right and " + wrong + " wrong"); }
+      if (trail.length) resumes();
       if (!state.scene.startsWith("duct_")) { if (state.scene !== "seal_or_food") errors.push("the ducts lead to " + state.scene); ducts[state.flags.duct] = 1;
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a duct run does not import"); if (!ductEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(ductEndingLine())) errors.push("the ending leaves the ducts out"); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);
@@ -108,8 +111,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { chess_who: who, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "chess_board") { errors.push("no chess set, at " + state.scene); return; }
       for (const n of trail) { pick(list()[n]); visits++; }
-      if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (trail.length) resumes();
       if (["chess_right", "chess_wrong"].includes(state.scene) && (state.scene === "chess_right") !== (state.flags.chess_asked === who)) errors.push(state.flags.chess_asked + " named for " + who + " leads to " + state.scene);
       if (!state.scene.startsWith("chess_")) { if (state.scene !== "seal_or_food") errors.push("the chess set leads to " + state.scene); chess[state.flags.chess] = chessEndingLine();
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a chess run does not import"); if (!chessEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(chessEndingLine())) errors.push("the ending leaves the chess set out"); return; }
@@ -125,8 +127,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { wakeup_fix: fix, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "wakeup_box") { errors.push("no wake-up call, at " + state.scene); return; }
       for (const n of trail) { pick(list()[n]); visits++; }
-      if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (trail.length) resumes();
       if (!state.scene.startsWith("wakeup_")) { const f = state.flags; if (state.scene !== "seal_or_food") errors.push("the wake-up call leads to " + state.scene); wake[f.wakeup] = 1;
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a wake-up run does not import"); if (!wakeupEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(wakeupEndingLine().replace(/"/g, "&quot;")) && !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(wakeupEndingLine())) errors.push("the ending leaves out " + f.wakeup);
         const heard = ["kept", "plain"].includes(f.wakeup); if (heard !== scenes.time_pass.text.includes("At half past six every morning your own voice")) errors.push("time_pass, " + f.wakeup); return; }
@@ -144,8 +145,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (state.scene !== "lost_crate") { errors.push("no crate, at " + state.scene); return; }
       let right = 0; for (const n of trail) { const c = list()[n], step = lostAsked().length, owner = c.alive && LOST_THINGS[lostDrawn()[step]].who; if (c.alive) { asks[lostDrawn()[step] + c.alive] = 1; if (c.alive === owner) right++; if ((c.reply[0].text === LOST_THINGS[lostDrawn()[step]].yes) !== (c.alive === owner)) errors.push("the wrong answer from " + c.alive); } pick(c); visits++; }
       if (lostRight() !== right) errors.push("counted " + lostRight() + " of " + right);
-      if (trail.length) { const seen = flat(), at = state.scene; persistSave({ silent: true }); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
-        if (!resumeGame() || state.scene !== at || !seen.includes(flat())) errors.push("Continue changed " + at); }
+      if (trail.length) resumes();
       if (!state.scene.startsWith("lost_")) { if (state.scene !== "seal_or_food") errors.push("the crate leads to " + state.scene); crate[state.flags.lost_end] = 1;
         if (!validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) errors.push("a crate run does not import"); if (!lostEndingLine() || !(buildEndingFooter([], "Still Burning", "lena") + endingLeftAboard("Still Burning")).includes(lostEndingLine())) errors.push("the ending leaves out " + state.flags.lost_end); return; }
       const text = scenes[state.scene].text(); if (/undefined|\\[object|null|—/.test(text)) errors.push("text at " + state.scene);

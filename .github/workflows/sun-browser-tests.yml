@@ -58,6 +58,8 @@ jobs:
             sudo pkill -x apt-get || true
             timeout 60 bash -c 'while pgrep -x "apt-get|dpkg" > /dev/null; do sleep 1; done' || true
             sudo dpkg --configure -a || true
+            # Its first server sometimes sends 250 kB a second, for 222 MB. From the second try on, Ubuntu's own is used (next in the runner's list).
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt || true
           done
           exit 1
 
