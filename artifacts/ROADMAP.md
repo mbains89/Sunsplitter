@@ -944,11 +944,12 @@ Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tes
 - **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
 - **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
 
-### Ideas from other games, 2026-12-30 (L-103)
+### Ideas from other games, 2026-12-30 (L-103, L-104)
 
 Manraj asked what makes similar games fun, and picked eight of nine ideas, 2026-12-30 09:55 UTC: "Build it: Everyone to their posts, What they hold against you, A note while you were away, Let them talk, Hold it shut, Two habits, Who leads tonight, Show me what's new. No: You remember this". Each is its own ticket, and each can come out without the others.
 
 - **Hold it shut** (SUN-HOLD-IT-01, `src/hold-it.js`). Three moments can be held: the winch while somebody rides the line to the annex (`act2_tether_hand_<name>`, every run), Amara's joint (`water_joint`), and the flap or the wheel when the Commander takes the hour themselves (`press_in`, new). The thumb stays on a pad while four or five short lines go by. Letting go gives a moment to take hold again, and then it's an answer: the rider brings it in alone, the trays go under the leak, or she does the last twenty minutes. Always the scene's own buttons as well. A call or another app doesn't count as letting go. To take one out: take its line out of `HOLDS`.
+- **Two habits** (SUN-TWO-HABITS-01, `src/habits.js`, L-104). Six to choose from on the Commander form, two at most: light sleeper, good with your hands, never forgets a name, terrible liar, has to know, jokes at the wrong moment. Thirty buttons in all, each in a scene that was there already, with the habit's name in front. What a button does is copied from the scene's own order (`as`), so nothing about balance or the branches changes. What Remains says which two. To take one out: take its line out of `HABITS`, and its row out of the form.
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
