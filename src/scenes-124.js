@@ -52,77 +52,79 @@ const ALMOST_DATES = {
     image: "images/observation_bridge_alt_2.jpg",
     text: () => `Lena has put a crate by the observation window, and a clean surgical drape over the crate. There's a menu, in her handwriting. It has three dishes on it, and they're all the same dish.
 
-"I've booked," she says. "They nearly didn't have a table."
+Lena: I've booked. They nearly didn't have a table. If you say anything medical, there's a washer goes in the jar. I'm four down already.
 
-There's a specimen jar next to the forks. Anybody who says something medical has to put a washer in it. It's her rule. By the end of the soup she's four washers down.
+${state.dying && state.dying.lena ? `Lena: I've got months, and you've seen the chart, so I'm not spending any of it on small talk. What's your favorite color? Quickly.` : `Lena: I'm no good at small talk. I only ever meet people when they're bleeding. What's your favorite color? Quickly.`}
 
-${state.dying && state.dying.lena ? `"I've got months, and you've seen the chart," she says. "So I'm not spending any of it on small talk. What's your favorite color? Quickly."` : `"I'm no good at small talk," she says. "I only ever meet people when they're bleeding. What's your favorite color? Quickly."`}
+You tell her. She thinks about it with her whole face, as if it were a symptom. She catches herself, and puts in another washer.
 
-You tell her. She thinks about it with her whole face, as if it were a symptom, and then she catches herself doing it, and puts another washer in the jar.
+It's the longest you've ever seen her go without looking at anybody's hands. Then she's looking at yours.
 
-It's the longest you've ever seen her go without looking at anybody's hands. Then she's looking at yours.`,
-    kiss: [`Kiss her, across the menu.`, `The jar goes over. There are washers all along the deck.`, `"Leave them," says Lena, against your mouth. A bit later she says, "That's an elevated pulse," and she feels about on the crate for a washer, without looking.`],
-    wait: [`"Same table tomorrow?"`, `"They're very busy," says Lena. She gets a pen out, and looks down the empty page of a ward diary, and takes her time over it. She writes you in. She writes you in for the day after as well.`],
-    friend: [`"I needed a friend more than I needed dinner."`, `Lena doesn't pretend that she hasn't understood. She turns her cup round by the handle. "I've got a vacancy for one," she says. "The hours are terrible." She puts the last of the soup into your bowl.`]
+Lena: Will there be anything else?`,
+    kiss: [`Kiss her, across the menu.`, `The jar goes over. There are washers all along the deck.`, `Lena: Leave them.\n\nShe says it against your mouth. She feels about on the crate for a washer, without looking.\n\nLena: That's an elevated pulse.`],
+    wait: [`"Same table tomorrow?"`, `Lena: They're very busy.\n\nShe gets a pen out, and looks down the empty page of a ward diary, and takes her time over it. She writes you in. She writes you in for the day after as well.`],
+    friend: [`"I needed a friend more than I needed dinner."`, `She doesn't pretend that she hasn't understood. She turns her cup round by the handle.\n\nLena: I've got a vacancy for one. The hours are terrible.\n\nShe puts the last of the soup into your bowl.`]
   },
   mira: {
     image: "images/quiet_mira.jpg",
     text: () => `Mira wakes you at 0304. She has a blanket, and a wrench for tapping on things, and a plan.
 
-"I looked up what people do," she says. "There was dinner, or there was music. I can't cook."
+Mira: I looked up what people do. There was dinner, or there was music. I can't cook.
 
-She takes you down behind the drive bay, to a place where one of the big ribs of the hull comes in through the wall. She puts the blanket round both of you, because it's cold there. She puts her ear against the metal. Then she takes you by the chin, and puts yours there too, the way that she'd seat a valve.
+She takes you down behind the drive bay, where one of the big ribs of the hull comes in through the wall. She puts the blanket round both of you, and she puts your ear against the metal, the way that she'd seat a valve.
 
-"The sun side cools at ten past three," she says. "It shortens by two millimeters. Wait."
+Mira: The sun side cools at ten past three. It shortens by two millimeters. Wait.
 
-You wait. You can feel her counting.
+It's one note, very low, for eleven seconds. It comes up through your teeth. It's as if somebody the size of a town had thought of something nice.
 
-It's one note, very low, and it goes on for eleven seconds. It comes up through your teeth. It's as if somebody the size of a town had thought of something nice.
+Her face is about four inches away.
 
-"Nobody else knows that she does that," says Mira. Her face is about four inches away. She's still listening, only it isn't to the ship.`,
-    kiss: [`Kiss her.`, `She holds perfectly still for about a second. Then she doesn't.`, `"I had that down for the fourth date," says Mira, some time afterward. She sounds out of breath, and pleased. "We're ahead of schedule."`],
-    again: `"I've kissed you before," says Mira, some time afterward. She sounds out of breath, and pleased. "That one had music. I'll have to log it separately."`,
-    wait: [`"Does she do it every night?"`, `"Every night," says Mira. "Ten past three. It's very reliable." She tucks the blanket in on your side. "You could come and check that it's reliable. You'd need a lot of nights, to be sure."`],
-    friend: [`"Thank you for telling me. I'm glad I'm your friend."`, `"Friend," says Mira. She tries how it fits, and she nods. "That's a good fitting. It doesn't work loose." She lets you keep the blanket. She stays to hear it stop ringing, with her shoulder against yours.`]
+Mira: Nobody else knows that she does that. Did you like it?`,
+    kiss: [`Kiss her.`, `She holds perfectly still for about a second. Then she doesn't.`, `Mira: I had that down for the fourth date.\n\nShe's out of breath, and pleased.\n\nMira: We're ahead of schedule.`],
+    again: `Mira: I've kissed you before. That one had music. I'll have to log it separately.\n\nShe's out of breath, and pleased.`,
+    wait: [`"Does she do it every night?"`, `Mira: Every night. Ten past three. You could come and check that it's reliable. You'd need a lot of nights, to be sure.\n\nShe tucks the blanket in on your side.`],
+    friend: [`"I did. I'm glad I'm your friend."`, `She tries how that fits, and she nods.\n\nMira: Friend. That's a good fitting. It doesn't work loose.\n\nShe lets you keep the blanket. She stays to hear it stop ringing, with her shoulder against yours.`]
   },
   amara: {
     image: "images/hydroponics.jpg",
-    text: () => `There's a plate on the bench in the growing bay, and one strawberry on the plate. It's about the size of a thumbnail.
+    text: () => `There's a plate on the bench in the growing bay, and one strawberry on the plate. Amara has combed the soil out of her hair, and she has made herself a pair of earrings out of copper wire.
 
-Amara has combed the soil out of her hair. She has made herself a pair of earrings out of copper wire, and she keeps touching one of them to see that it's there.
+Amara: That's the first off the plant. I had it hid from everyone. I've been turning it to the light for nine days, like a baby. Sit down, love.
 
-"That's the first off the plant," she says. "I had it hid from everyone. I've been turning it to the light for nine days like a baby. Sit down, love."
+She cuts it in two, and moves the bigger half over to your side, and dares you to say something. You make it last for four minutes.
 
-She cuts it in two with a grafting knife. She looks at the halves. She moves the bigger one over to your side, and dares you to say something.
+Amara: A fella brought me to a hotel once. There was a harp in the corner. This is better. I could never talk to that harp.
 
-You both make it last. It takes you about four minutes to eat half a strawberry. She shuts her eyes.
+She hums something, not in tune, and pulls you up to dance. You go round and round the beans.
 
-"I'd a boyfriend once who brought me to a hotel," she says. "There was a fella in the corner with a harp." She licks the knife. "This is better. I could never talk to that harp." She starts to hum something. It isn't in tune. She puts out a hand for you to get up and dance.
-
-There's room for about two steps in any direction. You go round and round the beans.`,
-    kiss: [`Kiss her.`, `She tastes of strawberry, and so do you.`, `"There, now," says Amara. She has left a handprint on the back of your shirt, in soil. She turns you round to have a look at it, and she won't tell you what's funny.`],
-    wait: [`"When's the next one ripe?"`, `"There's one that'll be ready Thursday week," says Amara. "It's a small one. You'd have to come and talk to it." She goes on dancing. She has her chin on your shoulder. "Every day, I'd say. They notice."`],
-    friend: [`"You're the best friend I've got on this ship."`, `"Ah," says Amara. It takes her once round the beans. Then she gives you a squeeze that you can feel in your ribs. "I'd sooner be told than be left guessing, love," she says. "You still owe me for the bread, so."`]
+Amara: Well, love? What are you thinking?`,
+    kiss: [`Kiss her.`, `She tastes of strawberry, and so do you.`, `Amara: There, now.\n\nShe has left a handprint on the back of your shirt, in soil. She turns you round to have a look at it, and she won't tell you what's funny.`],
+    wait: [`"When's the next one ripe?"`, `Amara: Thursday week. It's a small one. You'd have to come and talk to it. Every day, I'd say. They notice.\n\nShe goes on dancing, with her chin on your shoulder.`],
+    friend: [`"You're the best friend I've got on this ship."`, `It takes her once round the beans. Then she gives you a squeeze that you can feel in your ribs.\n\nAmara: Ah. I'd sooner be told than be left guessing, love. You still owe me for the bread, so.`]
   },
   sela: {
     image: "images/corridor_pressure_4.jpg",
     text: () => {
       const told = [isAlive("lena") && `Lena said that I should wash.`, isAlive("elias") && `Elias said that I should not be late.`, isAlive("mira") && `Mira said ninety minutes, with a break.`,
-        isAlive("amara") && `Amara said that I should let you talk about yourself, and that I would find that you did not need any help with it.`, isAlive("tomas") && `Tomas said that I should bring something to eat.`].filter(Boolean).slice(0, 4);
+        isAlive("amara") && `Amara said that I should let you talk about yourself.`, isAlive("tomas") && `Tomas said that I should bring something to eat.`].filter(Boolean).slice(0, 4);
       return `Sela is outside your door at the exact minute. She has washed. She has two biscuits in a clean cloth.
 
-"I have not been on one of these before," she says. "I asked everybody how it is done. ${told.length ? told.join(" ") : `Nobody had been on one lately.`} I have done all of it. I do not know what comes next. I believe that we walk."
+Sela: I have not been on one of these before. I asked everybody how it is done. I do not know what comes next. I believe that we walk.
 
-You walk. It's a big ship, and she knows all of it by hand. She shows you a pipe that's warm for no reason, and a door that says PULL and has to be pushed. She shows you a place where somebody in the shipyard wrote HELLO on the inside of a panel, for nobody.
+Sela: ${told.length ? told.join(" ") : `Nobody had been on one lately.`}
 
-At the far end she gives you one of the biscuits. She has been wanting to eat hers for an hour. You can tell, because she eats it in two bites, and then she looks at yours.
+You walk. She knows all of the ship by hand. She shows you a place where somebody in the shipyard wrote HELLO on the inside of a panel, for nobody.
 
-"Is this it?" she says. "Is it going well? I would not know. I am asking because I am happy, and I would like to be sure that I am happy about the correct thing."`;
+At the far end she eats her biscuit in two bites, and then she looks at yours.
+
+Sela: I am asking because I am happy, and I would like to be sure that I am happy about the correct thing.
+
+Sela: Is this it? Is it going well?`;
     },
-    kiss: [`"It's going very well." Kiss her.`, `She keeps her eyes open for the first part, so as not to miss it. Then she shuts them.`, `"Nobody told me about that," says Sela. She thinks back over it. "Nobody warned me at all. I will have to speak to them."`],
-    again: `"I had thought that I knew about that already," says Sela. She thinks back over it. "It is different when one has been for a walk first. I will have to go for more walks."`,
-    wait: [`"It's going well. It isn't finished, either."`, `"Good," says Sela. "I would not have liked to use it all up." She takes your arm for the walk back. She does it carefully, as if she had read how. She doesn't let go of it at your door until she has worked out when the next one is.`],
-    friend: [`"It's a good walk with a friend."`, `"I see," says Sela. She does see. She looks at the word HELLO for a little while. "Then I have been on a walk with a friend," she says, "and that is something that I had not done before, either." She breaks the last of the biscuit, and gives you the larger piece.`]
+    kiss: [`"It's going very well." Kiss her.`, `She keeps her eyes open for the first part, so as not to miss it. Then she shuts them.`, `Sela: Nobody told me about that.\n\nShe thinks back over it.\n\nSela: Nobody warned me at all. I will have to speak to them.`],
+    again: `Sela: I had thought that I knew about that already.\n\nShe thinks back over it.\n\nSela: It is different when one has been for a walk first. I will have to go for more walks.`,
+    wait: [`"It's going well. It isn't finished, either."`, `Sela: Good. I would not have liked to use it all up.\n\nShe takes your arm for the walk back, carefully, as if she had read how. She doesn't let go of it at your door until she has worked out when the next one is.`],
+    friend: [`"It's a good walk with a friend."`, `She looks at the word HELLO for a little while.\n\nSela: I see. Then I have been on a walk with a friend. That is something that I had not done before, either.\n\nShe breaks your biscuit, and gives you the larger piece.`]
   }
 };
 
@@ -139,13 +141,11 @@ registerScenes({
 
 ${asked.map(who => ALMOST_NOTES[who]).join("\n\n")}
 
-You read them standing up, in the corridor, with your boots half undone. Then you go through them again.
-
-You've got one free hour before the next watch. You had been going to sleep in it.`;
+You've got one free hour before the next watch. Whose is it?`;
     },
     get choices() {
       return [...almostAsked().map(who => ({ text: ALMOST_GO[who], next: `almost_${who}`, flag: { almost: who } })),
-        { text: `Put them all in your pocket, and go to sleep.`, next: "lives_back", flag: { almost: "none" }, effects: { integrity: 1 },
+        { text: `Your own. Put them all in your pocket, and go to sleep.`, next: "lives_back", flag: { almost: "none" }, effects: { integrity: 1 },
           reply: [`You sleep for the whole hour. In the morning you tell each of them the same thing, that you were asleep, and each of them says that she only meant if you were passing.`] }];
     }
   },
