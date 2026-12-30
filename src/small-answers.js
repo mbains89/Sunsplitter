@@ -52,9 +52,9 @@ const SMALL_ANSWERS = {
     called: `"The first thing you said on that first day was my name," says Lena. "I've never known what to do with that."`,
     status: `"The first day, you said one word to the whole room, and it was 'status,'" says Lena. "Well. Red."` } },
   months: { who: ["lena"], at: ["vault_sacrifice"], place: "last", when: () => !state.flags.vault_sacrifice, lines: { // aftermath, lena_dying
-    matter: `"You promised me that the work would matter," says Lena, so that only you can hear. "This is it. This is the work."`,
-    outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena, so that only you can hear. "Don't ask me today."`,
-    moved: `"I told you how long I've got, and you had somewhere to be," says Lena, so that only you can hear. "I didn't mind. But look up while you do this one."` } },
+    matter: `"You promised me that the work would matter," says Lena. She has turned the intercom down, so that nobody else will hear. "This is it. This is the work."`,
+    outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. She has turned the intercom down, so that nobody else will hear. "Don't ask me today."`,
+    moved: `"I told you how long I've got, and you had somewhere to be," says Lena. She has turned the intercom down, so that nobody else will hear. "I didn't mind. But look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "Four, a pause, four more. I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,
     going: `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."` } },
