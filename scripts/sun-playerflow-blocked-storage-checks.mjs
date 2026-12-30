@@ -113,12 +113,6 @@ const PRELUDE = `
     savedRunsDescribedBy: __attr("btn-saved-runs", "aria-describedby"),
     status: __text("title-save-status"), off: typeof savingIsOff === "function" ? savingIsOff() : null
   });
-  const __choicesEl = document.getElementById("choices");
-  if (!__choicesEl.__clears) {
-    let html = __choicesEl.innerHTML;
-    Object.defineProperty(__choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); __choicesEl.children.length = 0; } });
-    __choicesEl.__clears = true;
-  }
   const __enabled = c => c && choiceIsOpen(c);
   let __seed = 20261125;
   const __rnd = () => { __seed = (Math.imul(__seed, 1103515245) + 12345) & 0x7fffffff; return __seed / 0x7fffffff; };

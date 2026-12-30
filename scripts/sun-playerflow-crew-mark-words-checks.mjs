@@ -196,14 +196,6 @@ export function sunPlayerflowCrewMarkWordsChecks() {
   // Part 4: seeded real play.
   const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     persistSave = () => true;
-    const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", {
-        configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; }
-      });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
     const panel = document.getElementById("crew-panel");
     let seed = ${SEED};
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
