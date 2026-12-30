@@ -80,7 +80,7 @@ The ship was built for one launch day, and left on another. Nobody has told the 
       if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
       if (isAlive("amara")) t += `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
       if (isAlive("lena")) t += `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
-      if (isAlive("sela")) t += `Sela is on her third go at the same circle. "The first two were not wrong," she says. "They were early."\n\n`;
+      if (isAlive("sela")) t += `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
       t += `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
       return t;
     },

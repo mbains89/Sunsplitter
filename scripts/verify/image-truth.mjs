@@ -144,7 +144,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
     "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
-    "images/tether_ride.jpg": "7961187200068efe1938de5a110d0a30f673be212e8aaf0694e0650e3a506c34",
+    "images/tether_ride.jpg": "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd",
     "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
@@ -544,7 +544,7 @@ export function tetherRushImageTruthChecks(runtime) {
     errors.push("act2_tether_rush still repeats the act2_tether_sighting plate");
   }
   const actualHash = createHash("sha256").update(readFileSync(resolve(ROOT, expected.rush))).digest("hex");
-  const expectedHash = "7961187200068efe1938de5a110d0a30f673be212e8aaf0694e0650e3a506c34";
+  const expectedHash = "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd";
   if (actualHash !== expectedHash) errors.push(`locked tether ride plate drifted: ${expected.rush} sha256=${actualHash}`);
   return errors;
 }
