@@ -17,7 +17,7 @@ const SEEN_KEY = "sunsplitter_tutorial_seen_v1";
 function markupStops(id) {
   const controls = [...elementMarkup(HTML, id).matchAll(/<(button|select|input|textarea)\b([^>]*)>/g)].map(([, tag, attrs]) => {
     const attr = name => (new RegExp(`\\b${name}="([^"]*)"`).exec(attrs) || [])[1];
-    return { tag, id: attr("id") || "", type: attr("type") || "", name: attr("name") || "", checked: /\bchecked\b/.test(attrs) };
+    return { tag, id: attr("id") || "", type: attr("type") || "", name: attr("name") + (attr("type") === "checkbox" ? " " + attr("value") : ""), checked: /\bchecked\b/.test(attrs) };
   });
   return controls.filter(c => c.type !== "radio" || c.checked || !controls.some(o => o.type === "radio" && o.name === c.name && o.checked));
 }
