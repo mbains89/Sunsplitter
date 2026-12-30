@@ -83,14 +83,19 @@ function paintFreeTime() {
   for (const btn of gameplayChoiceButtons()) {
     const c = btn.__ssChoice;
     if (freeDoWho(c).length) { btn.classList.add("on-a-page"); btn.removeAttribute("aria-keyshortcuts"); }
-    else if (FREE_DO[c.next]) btn.querySelector(".choice-label").insertAdjacentHTML("afterbegin", `<b>${escapeHtml(FREE_DO[c.next][0])}</b> `);
+    else if (FREE_DO[c.next]) {
+      const label = btn.querySelector(".choice-label"), more = document.createElement("span");
+      more.className = "free-more"; more.append(...label.childNodes);
+      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next][0])}</b> `; label.append(more);
+      btn.classList.add("free-aboard");
+    }
   }
   const visits = freeTimeVisits(), board = document.createElement("div");
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "There's time for one more visit." : `There's time for ${visits} more visits.`}</p>` : "") +
-    `<div class="faces">${visibleCrewKeys().filter(who => who !== "rourke").map(who => {
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") +
+    `<div class="faces" style="--faces:${visibleCrewKeys().filter(who => who !== "rourke").length === 5 ? 5 : 4}">${visibleCrewKeys().filter(who => who !== "rourke").map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
-      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <em>+${now.length - 1} more</em>` : "";
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <em>+${now.length - 1}</em>` : "";
       return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
   story.prepend(board);

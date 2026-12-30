@@ -291,7 +291,7 @@
 #free-time { margin-bottom: 16px; }
 #free-time h2 { font-size: 1.2rem; font-weight: 600; color: #f0f0f0; }
 #free-time p { margin: 2px 0 0; color: #a4abb5; }
-#free-time .faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; margin-top: 10px; }
+#free-time .faces { display: grid; grid-template-columns: repeat(var(--faces, 4), minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 #free-time .face { display: flex; flex-direction: column; min-width: 0; padding: 0 0 6px; border: 1px solid var(--border); background: var(--panel); color: #a4abb5; font: 400 13px/1.25 var(--font-ui); text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #free-time .face img, #free-time .face i { display: block; width: 100%; height: auto; aspect-ratio: 288 / 428; }
 #free-time .face b { margin-top: 5px; font-size: 15px; font-weight: 600; color: #e4e4e4; }
@@ -341,5 +341,16 @@
 #main.turn #choices .choice-label { display: inline; }
 #main.turn #choices .choice-effects { display: inline-block; white-space: nowrap; }
 #main.turn #choices .choice-effects { margin-left: 4px; }
-.face em { display: block; font-style: normal; color: #a4abb5; }
+.face em { font-style: normal; color: #c9ced6; }
 #main.turn .scene-text #choice-made { margin-bottom: 10px; }
+/* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
+#app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
+#app.free-time #main.turn #story { display: contents; }
+#app.free-time #main.turn #free-time { order: 1; margin-bottom: 10px; }
+#app.free-time #main.turn #free-time h2 { display: inline; margin-right: 8px; }
+#app.free-time #main.turn #free-time h2 + p { display: inline; }
+#app.free-time #main.turn #choices { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 0; }
+#app.free-time #main.turn #choices > * { grid-column: 1 / -1; }
+#app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: left; }
+#app.free-time #main.turn .free-more { display: none; }
+#app.free-time #main.turn .scene-text { order: 3; margin-top: 14px; font-size: 0.95em; }

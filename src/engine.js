@@ -1013,6 +1013,7 @@ function showScene(id, opts) {
   // SUN-PACED-REVEAL-01: hold later paragraphs and the choices until the player
   // reads on. Resume and re-render paths always arrive whole.
   beginSceneReveal(opts);
+  if (!turnHeld) turnBegins("", !!(opts && opts.resume)); // SUN-THE-TURN-01, src/turn.js
 
   // A choice replaces the focused button. Move the reading cursor to the new
   // passage without disturbing the explicit scroll reset above.
@@ -1384,26 +1385,24 @@ function sayRevealed(blocks) {
 function advanceSceneReveal(source) {
   const reveal = sceneReveal;
   if (!reveal) return false;
+  if (turnPages) return turnNext(source); // SUN-THE-TURN-01, src/turn.js
   const block = reveal.blocks[reveal.shown];
   if (block) {
     const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
     const added = reveal.blocks.slice(reveal.shown, shown);
     added.forEach(showRevealBlock);
     reveal.shown = shown;
-    if (shown < reveal.blocks.length) turnTogether(reveal.blocks, reveal.shown - added.length);
     if (source !== "setting" && reveal.shown < reveal.blocks.length) sayRevealed(added);
   }
   if (reveal.shown < reveal.blocks.length) {
     setSceneRevealChrome(true);
     followRevealedBlock(block);
-    turnFits();
     return true;
   }
   finishSceneReveal(source, block);
   // Keep the last paragraph in view with the choices under it. From a keyboard control, focusing the
   // first choice has just scrolled that choice in, which could push the paragraph's top off screen.
   followRevealedBlock(block, source === "control-key");
-  turnFits();
   return true;
 }
 
@@ -2416,7 +2415,8 @@ function makeChoice(choice) {
   backlogRecordOrder(state.scene, choice.text);
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
-  showScene(choice.next);
+  turnHeld = true;
+  try { showScene(choice.next); } finally { turnHeld = false; }
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
   noteChoiceMade(made); // SUN-WHAT-CHANGED-01
