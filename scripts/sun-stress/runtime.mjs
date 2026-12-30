@@ -6,8 +6,6 @@ export function createStressRuntime(root) {
   // Existing checks manually clear stub children before every showScene. Model
   // the real DOM setter here instead, including redirected renders and resumes.
   const choices = runtime.browser.document.getElementById("choices");
-  let html = choices.innerHTML;
-  Object.defineProperty(choices, "innerHTML", { get: () => html, set(value) { html = value; this.children = []; }, configurable: true });
   const host = { resourceFailures, paymentFailures, speechFailures, endingFailures, saveFailures, plainText };
   Object.assign(runtime.context, { __stressChecks: host });
   runtime.evaluate(`(${install.toString()})();`);

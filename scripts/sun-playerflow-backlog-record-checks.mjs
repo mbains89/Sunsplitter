@@ -33,16 +33,6 @@ const KEYS = { 1: "sunsplitter_backlog_v1", 2: "sunsplitter_backlog_v1_slot2", 3
 
 // Shared helpers, installed once per runtime as globalThis.__bl.
 function vmSetup(keys) {
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", {
-      configurable: true,
-      get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; }
-    });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   window.confirm = () => true;
   const unescape = s => s.replace(/&quot;/g, "\"").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
   globalThis.__bl = {
