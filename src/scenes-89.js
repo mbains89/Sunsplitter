@@ -37,6 +37,7 @@ function closeTakes() {
 }
 function closeOthers(who) { return CLOSE_PARTNERS.filter(key => key !== who && state.romance[key] && isAlive(key)); }
 function closeCold(who) { return state.promises[who] === "broken"; }
+// The one whose story this is remembers the late crisis. The others' last moments can come at any time, so they don't name it (arcGuest, src/scenes-128.js).
 function closeCrisis() { return state.crisisPath === "breath" ? "the air" : "the heat"; }
 function closeFirst(...keys) { return keys.find(isAlive) || null; }
 
@@ -260,7 +261,7 @@ Lena gives you the handover sheet. She has typed it. Every line has a name on it
 
 "I asked you for one thing," says Lena. "I asked you not to kill anybody to keep me. I'm still here. I look at that bed, and I'm still here." She takes the two pills, one after the other. "I'll treat you. I'll treat you as well as I've ever treated anybody. I'd just rather not be looked at while I take these."`;
       const did = state.flags.close_did;
-      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `While ${closeCrisis()} was bad, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," she said, and went to see to number one.
+      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `${arcGuest() ? `On the worst of the nights` : `While ${closeCrisis()} was bad`}, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," she said, and went to see to number one.
 
 Now it's late, and nobody has a number. You've had your boots off for an hour. She has told you the whole of a very long story about a surgeon and a goat. `;
       t += {
@@ -335,7 +336,7 @@ She doesn't say what the test was. You've never known her not to say what the te
 
 She shuts the drawer. There was nothing in it.`;
       const did = state.flags.close_did;
-      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `The whole time that ${closeCrisis()} was bad, Mira called you Commander, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you, now that it's over, with the graph rolled up under her arm.\n\n`;
+      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `${arcGuest() ? `Mira called you Commander for days` : `The whole time that ${closeCrisis()} was bad, Mira called you Commander`}, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you, now that it's over, with the graph rolled up under her arm.\n\n`;
       t += {
         away: `"There's a hole in it four nights wide," she says. She unrolls it, and there is. "It isn't the bearing." She says it as if she were reporting a crack. "It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
         bearing: `"I kept the old bearing," she says. "It's been by my bunk. I've been comparing you." She puts it into your hand. It's cold, and it weighs about as much as a tin of peas. "It isn't the bearing. It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
@@ -407,7 +408,7 @@ She pinches out a leaf.
 
 "I'd have told you, only I wasn't asked about that pocket either. There was somebody breathing in it. You gave me your word on that, and I'd put it somewhere safe." She pinches out another one. "It's only a house. There's a very nice family in it now. They've no children, and they're quiet, and they've never promised me a thing."`;
       const did = state.flags.close_did;
-      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `While ${closeCrisis()} was bad, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too. "I'd sooner you were hungry than talked about," she told you afterward.
+      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `${arcGuest() ? `When things were tight` : `While ${closeCrisis()} was bad`}, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too. "I'd sooner you were hungry than talked about," she told you afterward.
 
 There's something new on the end of the bean rack. It's a floor plan, on the back of a seed packet. Several people have been at it.${isAlive("jiro") ? ` There's a north arrow, and it's correct.` : ``}${isAlive("elias") ? ` Both doors have been marked in red.` : ``}${isAlive("sela") ? ` There's a very small yellow circle in the kitchen.` : ``}\n\n`;
       t += {
@@ -490,7 +491,7 @@ She squares up some pages that aren't there.
 
 Afterward she stays where she is.
 
-"When ${closeCrisis()} was bad, you gave me an order, and I did it at once," says Sela. "I did not ask. I would like you to know that I did that for the Commander. I would not have done it at once for you." She thinks about whether that's right, and it is. "I have to keep the two of you apart. I would like it if you helped."`;
+"${arcGuest() ? "Before all this was over" : `When ${closeCrisis()} was bad`}, you gave me an order, and I did it at once," says Sela. "I did not ask. I would like you to know that I did that for the Commander. I would not have done it at once for you." She thinks about whether that's right, and it is. "I have to keep the two of you apart. I would like it if you helped."`;
     },
     get choices() {
       if (closeCold("sela")) return [
@@ -551,7 +552,7 @@ You tell her what it's called.
     onEnter: () => quarrelEnter("vess"),
     text: () => {
       const did = state.flags.close_did;
-      let t = dateLateLine("vess") + quarrelLateLine("vess") + homeLateLine("vess") + `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
+      let t = dateLateLine("vess") + quarrelLateLine("vess") + homeLateLine("vess") + `${arcGuest() ? `Vess ran the channel for twenty-two hours in one go` : `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours`}. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
 
 Tonight she has come to where you are. `;
       t += {
