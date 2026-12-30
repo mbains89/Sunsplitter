@@ -1546,7 +1546,7 @@ function refreshRevealRoom() {
     const main = document.getElementById("main");
     if (!main || typeof main.addEventListener !== "function") return;
     main.addEventListener("click", event => {
-      if (!sceneReveal || event.defaultPrevented) return;
+      if (!sceneReveal || turnPages || event.defaultPrevented) return; // on a phone the tap belongs to src/turn.js: two listeners would turn two pages
       const game = document.getElementById("game-screen");
       if (!game || game.classList.contains("hidden")) return;
       if (keyboardTargetIsInteractive(event.target)) return;
