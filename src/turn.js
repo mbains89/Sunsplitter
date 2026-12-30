@@ -335,11 +335,11 @@ function turnOrders() {
 
 (function wireTurn() {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
-  // A tap anywhere on the text goes on. A button, a link or a selection is left alone.
+  // A tap anywhere on the text goes on, or on a map beside its places. A picture that stands over the text opens full size (src/phone-view.js). A button, a link or a selection is left alone.
   document.addEventListener("click", event => {
     const at = event.target;
-    if (!sceneReveal || !turnPages || !at || typeof at.closest !== "function" || !at.closest("#main") || at.closest("button, a, summary, svg")) return;
-    if (String(window.getSelection?.() || "")) return;
+    if (!sceneReveal || !turnPages || !at || typeof at.closest !== "function" || !at.closest("#main") || at.closest("button, a, summary, [data-go]")) return;
+    if (openModalDialogElement() || String(window.getSelection?.() || "")) return;
     if (document.getElementById("app").classList.contains("turn-back")) return turnReadBack(); // read back: down to where you were
     turnNext("pointer");
   });
