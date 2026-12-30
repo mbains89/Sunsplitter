@@ -141,12 +141,13 @@ function postsEnd(slate) {
 }
 
 // One button. What it does is read when it's pressed, because the names change under it.
+const POSTS_PRICE = { 0: {}, 1: { integrity: -1 }, 2: { integrity: -2 }, 3: { integrity: -3 }, 4: { integrity: -4 }, held: { cohesion: 2 }, well: { cohesion: 4 } };
 const POSTS_GO = {
   text: "Everyone to their posts. Start the sixty seconds.",
   get next() { return state.flags.posts_to || (state.crisisPath === "custody" ? "custody_after" : "breath_after"); },
   get effects() {
     const slate = postsHeld(), wrong = postsWrong(slate).length;
-    return wrong ? (state.integrity > 10 ? { integrity: -wrong } : {}) : { cohesion: postsRight(slate) ? 4 : 2 };
+    return wrong ? POSTS_PRICE[state.integrity > 10 ? wrong : 0] : postsRight(slate) ? POSTS_PRICE.well : POSTS_PRICE.held;
   },
   get flag() {
     const slate = postsHeld();

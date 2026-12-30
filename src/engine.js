@@ -110,7 +110,7 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;

@@ -5,7 +5,7 @@
 //   3. whoever has put themselves down is wrong for it, and bandaged hands are kept off the wheel;
 //   4. a place that's left empty is taken, and by somebody who shouldn't; the button reads the slate when it's pressed; Continue keeps the slate;
 //   5. Sela never shortens a word, and nobody is named who isn't there;
-//   6. in Chromium at 390 px: rub out, send, and the run goes on.
+//   6. in Chromium at 390 px: "Costs" doesn't give it away; rub out, send, and the run goes on.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -73,6 +73,7 @@ else {
     const place = post => page.locator(`#posts-board [data-post="${post}"]`), name = who => page.locator(`#posts-board [data-who="${who}"]`), go = page.locator("#choices button").first();
     assert.match(await place("crawl").textContent(), /Jiro$/); assert.match(await place("door").textContent(), /Elias$/);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + "-1.png" });
+    await page.evaluate(() => setShowCostsOnChoices(true)); assert.doesNotMatch(await go.textContent(), /\[|\d/, "the price tag says whether the slate is right"); await page.evaluate(() => setShowCostsOnChoices(false));
     await place("crawl").tap(); await name("mira").tap(); assert.match(await page.locator("#posts-said").textContent(), /I put half of it there/);
     await place("door").tap(); await name("sela").tap(); await name("elias").tap(); await name("jiro").tap();
     assert.match(await place("wheel").textContent(), /Elias$/); assert.match(await place("count").textContent(), /Jiro$/);
