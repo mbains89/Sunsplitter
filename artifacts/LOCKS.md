@@ -2,8 +2,7 @@
 
 **Owner:** Manraj  
 **Lock steward:** Lead (Claude, per `AGENTS.md` v2)  
-**Full decision language:** [`ROADMAP.md`](ROADMAP.md)  
-**Roadmap source SHA-256:** `3de2f541ed067e25d7f48837170b55a4ea80c986023ed36f5f7abe8b1ec4a444`
+**Full decision language:** [`ROADMAP.md`](ROADMAP.md)
 
 This ledger gives decisions durable identities. IDs are never reused or renumbered. A row may change disposition only when Manraj approves and the lead records the ruling; prior meaning remains recoverable in Git. This file does not paraphrase detailed scope: the cited roadmap section remains authoritative.
 
@@ -224,7 +223,8 @@ Manraj was asked "Which of the last two cuts should I make?" and chose "Both": "
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-101 | LOCKED | The files that go to the live site may be a copy of the repository's own without comments and the spaces that lines begin with (`scripts/build-live-copy.mjs`). The repository runs as it is written; no bundler, nothing to install, and no name, string or picture changes | ROADMAP §2 architecture | 2026-12-30 | Manraj (decision card, "Both") | `779c000eeda7c6fff19c0af218b0ce8a622b32d8` |
+| L-101 | LOCKED | The files that go to the live site may be a copy of the repository's own without comments and the spaces that lines begin with (`scripts/build-live-copy.mjs`). The repository runs as it is written; nothing to install, and no name, string or picture changes | ROADMAP §2 architecture | 2026-12-30 | Manraj (decision card, "Both") | `779c000eeda7c6fff19c0af218b0ce8a622b32d8` |
+| L-102 | LOCKED | On the live site, and only there, the scripts of `src/` may be one file, joined in loading order by `scripts/build-live-copy.mjs`. The repository keeps its separate files and has no bundler | ROADMAP §2 architecture | 2026-12-30 | Manraj (decision card "Join the game's scripts into one file on the live site?", "Yes, join them") | `41611fcd34dfe9228a0ed27b8f95451d88adc83b` |
 
 ## Held, deferred, rejected, and limited
 
