@@ -103,7 +103,7 @@ for (const [label, , scene, free, kept] of exits) { assert.equal(scene, "act3_sp
 // 5.
 const settled = run(() => {
   const B = globalThis.__tb, out = { marks: {}, end: {} };
-  const at = (o) => { B.start(o); B.show("final_choice"); return B.text(); };
+  const at = (o) => { B.start(o); B.show(o.form ? "final_choice" : "reckon_summary"); return B.text(); };
   for (const book of [undefined, "closed", "run", "hold", "leave"]) for (const sun of ["doctrine", "scrubbed", "silent"]) {
     const t = at({ flags: { book, sun_doctrine: sun } });
     out.marks[`${book} ${sun}`] = [t.includes("Paints them out."), t.includes("\"Leaves them.\"") , t.includes("washing-up riding on yourself")];

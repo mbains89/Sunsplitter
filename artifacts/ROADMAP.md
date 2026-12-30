@@ -889,6 +889,7 @@ Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes t
 - **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
 - They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
 - To take a story out: take its lines out of `LIVES_BEATS` in that file.
+- **Earlier** (SUN-MEN-EARLY-01, 2026-12-30). Manraj, from a run past halfway on the live version: "very limited guy bonding time". The second story waits on the way into the corridor, before any door, and three one-screen scenes about a stuck sofa (`src/scenes-147.js`) start in the first days with Elias, go on with Tomas's or Jiro's first night aboard, and end with all of them. They take no corridor hour, because counting one made the rarest private hours rarer. To take them out: take their lines out of `LIVES_BEATS` in `src/scenes-144.js`.
 
 ### Tenser numbers, 2026-12-26 (L-082)
 
@@ -943,12 +944,13 @@ Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tes
 - **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
 - **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
 
-### Ideas from other games, 2026-12-30 (L-103, L-104)
+### Ideas from other games, 2026-12-30 (L-103 to L-105)
 
 Manraj asked what makes similar games fun, and picked eight of nine ideas, 2026-12-30 09:55 UTC: "Build it: Everyone to their posts, What they hold against you, A note while you were away, Let them talk, Hold it shut, Two habits, Who leads tonight, Show me what's new. No: You remember this". Each is its own ticket, and each can come out without the others.
 
 - **Hold it shut** (SUN-HOLD-IT-01, `src/hold-it.js`). Three moments can be held: the winch while somebody rides the line to the annex (`act2_tether_hand_<name>`, every run), Amara's joint (`water_joint`), and the flap or the wheel when the Commander takes the hour themselves (`press_in`, new). The thumb stays on a pad while four or five short lines go by. Letting go gives a moment to take hold again, and then it's an answer: the rider brings it in alone, the trays go under the leak, or she does the last twenty minutes. Always the scene's own buttons as well. A call or another app doesn't count as letting go. To take one out: take its line out of `HOLDS`.
 - **Two habits** (SUN-TWO-HABITS-01, `src/habits.js`, L-104). Six to choose from on the Commander form, two at most: light sleeper, good with your hands, never forgets a name, terrible liar, has to know, jokes at the wrong moment. Thirty buttons in all, each in a scene that was there already, with the habit's name in front. What a button does is copied from the scene's own order (`as`), so nothing about balance or the branches changes. What Remains says which two. To take one out: take its line out of `HABITS`, and its row out of the form.
+- **Everyone to their posts** (SUN-POSTS-01, `src/scenes-144.js`, L-105). One scene, `posts`, between the answer to the late crisis and the work itself, in a run with four people or more. A slate with four places: the crawl space, the wheel, the count and the door. One or two of the crew have put themselves down already, for the place that they shouldn't have. Tap a place to rub it out, tap a name to send somebody; what they say to it gives them away. An empty place goes to whoever shouts first. Then all four are told at once. Whoever is hurt is seen again when the crisis is over, and in What Remains. It is one more screen in a run. Nobody dies of it: Manraj, 2026-12-30, "No, but they can get hurt" (decision card).
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 

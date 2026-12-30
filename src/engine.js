@@ -111,7 +111,7 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
@@ -849,7 +849,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = postsHandoff(laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes; SUN-POSTS-01: the slate, once the crisis has its answer
   state.scene = id;
   if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -1007,6 +1007,7 @@ function showScene(id, opts) {
   drawConversation(); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
   holdDraw(id); // SUN-HOLD-IT-01
+  postsDraw(id); // SUN-POSTS-01
 
   renderStatus();
 
@@ -1230,8 +1231,7 @@ function setSceneRevealChrome(pending) {
   const controls = document.getElementById("reveal-controls");
   const main = document.getElementById("main");
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
-  const hold = document.getElementById("hold-it");
-  if (hold) hold.classList.toggle("reveal-pending", pending);
+  for (const board of ["hold-it", "posts-board"].map(id => document.getElementById(id))) if (board) board.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
   // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.

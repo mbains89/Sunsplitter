@@ -12,7 +12,8 @@ import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = createStressRuntime(ROOT);
-const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
+rt.evaluate(`LIVES_BEATS.sofa.due = () => false;`); // SUN-MEN-EARLY-01: it comes among these, and has a check of its own
+const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 60_000));
 
 const out = run(`
   const bad = [];

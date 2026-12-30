@@ -104,7 +104,8 @@ const late = run((partners) => {
     uninvited: (O.start({ flags: { outside_with: who } }), O.show("outside_cycle"), state.scene)
   };
   out.pending = offered({ flags: { outside_with: "vess" }, romance: ["vess"] });
-  out.orders = ["nine", "four", "lockers", undefined].map(w => { O.start({ flags: { outside_weld: w } }); O.show("final_choice"); return O.text().includes("frame twenty-eight"); });
+  out.orders = ["nine", "four", "lockers", undefined].map(w => { O.start({ flags: { outside_weld: w, sun_doctrine: "silent" } }); O.show("reckon_summary"); // SUN-SHORT-HUBS-01
+    return O.text().includes("frame twenty-eight"); });
   return out;
 }, PARTNERS);
 for (const who of PARTNERS) assert.deepEqual(late[who], { partner: true, stranger: false, broken: false, uninvited: "act3_spine_next" }, who);

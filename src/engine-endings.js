@@ -264,25 +264,25 @@ function landfallGate() {
 // It gives the reason and never the ending. need: the stores that the order asks for.
 const LANDFALL_SAID = {
   jiro: {
-    open: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice, and then I had Tomas check it, because he wants it more than I do."`,
-    openAlone: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice."`,
-    vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since I came aboard. I don't get to six."`,
-    hands: n => `"I can point us at it," Jiro says. "Landing is six stations, all manned. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
-    spent: () => `"I can point us at it," Jiro says. "There's nothing to start a town with. The plan opens with the restart package, and we burned that keeping this room warm. I'm in this room. I'm only reading you the plan."`,
-    embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. The plan starts with sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
-    hull: () => `"I can point us at it," Jiro says. "The corridor brakes harder than the hull will stand now. We'd get there. I can't give you a position for afterward."`,
-    crew: () => `"I can point us at it," Jiro says. "Landing is nineteen minutes of everybody doing what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
+    open: () => `"We could land there," Jiro says. "One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do."`,
+    openAlone: () => `"We could land there," Jiro says. "One pass. I've checked that twice."`,
+    vent: () => `"I can point us at it," Jiro says. "Landing takes six people who answer when you call them. I've counted. I don't get to six."`,
+    hands: n => `"I can point us at it," Jiro says. "Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one."`,
+    spent: () => `"I can point us at it," Jiro says. "There's nothing to start a town with. We burned that, keeping this room warm. I'm in this room. I'm only reading you the plan."`,
+    embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
+    hull: () => `"I can point us at it," Jiro says. "The hull won't stand the braking. We'd get there. I can't give you a position for afterward."`,
+    crew: () => `"I can point us at it," Jiro says. "Landing takes a crew who do what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
     asked: () => `"I can point us at it," Jiro says. "But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one."`,
     short: (need, have) => `"It needs ${need} in the stores before we go down," he says. "We have ${have}."`
   },
   mira: {
-    open: () => `"The numbers close," Mira says. "Hull, vault, hands. I've been over them since yesterday, looking for the one that doesn't. We could land this ship."`,
-    vent: () => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and each of them has to believe the voice on the loop. I've timed how long people take to answer you since the airlock. It's four seconds too long."`,
-    hands: n => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and there are ${n} of us. I tried to automate the rest. It fails in the second minute, every time."`,
-    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. The plan starts with the restart package, and we spent that on heat. I'm warm, so I can't complain about it accurately."`,
-    embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. The plan starts at sixty-five percent of the vault. We're at ${n}."`,
+    open: () => `"We could land this ship," Mira says. "I've been over the numbers since yesterday, looking for the one that doesn't close."`,
+    vent: () => `"The drive will take us there," Mira says. "Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long."`,
+    hands: n => `"The drive will take us there," Mira says. "Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time."`,
+    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. We spent it on heat. I'm warm, so I can't complain about it accurately."`,
+    embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}."`,
     hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
-    crew: () => `"The drive will take us there," Mira says. "Landing is nineteen minutes of people handing each other numbers. This crew isn't handing each other the salt."`,
+    crew: () => `"The drive will take us there," Mira says. "Landing takes people who hand each other numbers. This crew isn't handing each other the salt."`,
     asked: () => `"The drive will take us there," Mira says. "Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there."`,
     short: (need, have) => `"Braking needs ${need} in the stores," she says. "We have ${have}."`
   },
@@ -735,6 +735,7 @@ function endingFeatureLines(title) {
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
     hisEndingLine(), // SUN-HIS-OWN-STORY-01 (L-095)
     herEndingLine(), // SUN-HER-OWN-STORY-01 (L-097)
+    sofaEndingLine(), // SUN-MEN-EARLY-01
     bandEndingLine(title), blueEndingLine(), // SUN-IN-ON-IT-01 (L-099)
     handsEndingLine(), // SUN-OVERRULED-01 (L-085)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
@@ -913,6 +914,8 @@ function beforeLastOrderLine() {
   if (home) return `${home}\n\n`;
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
+// SUN-SHORT-HUBS-01: one voice before the last order. Whoever is closest, or the crew about their vote, or the ship.
+function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice"))).trim(); }
 
 // The closing image, aboard: one for a partner, one for someone close who is not.
 const CLOSING_PARTNER = {

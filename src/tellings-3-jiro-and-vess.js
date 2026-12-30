@@ -8,22 +8,17 @@ Object.assign(TOLD_AGAIN, {
     if (reach.length === 1) return `There's one more trip in the small tanks, thanks to the tender, and then they're dry.
 
 The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}.`;
-    let t = second
-      ? `The small tanks have filled up again. Nobody put anything in them. It's drips, from everywhere, and it's enough to take the ship round the corner once and bring it back.`
-      : `There's a bit of fuel in the small tanks. You couldn't land on it, and you couldn't save anybody with it. You could go round the corner and come back.`;
-    t += `
-
-${second ? `Two things are near enough, one on each side of you.` : `The one that you left for later is still on the board, and it's too far. But there are two others that are near enough, one on each side of you.`}
+    let t = `${second ? `There's fuel in the small tanks again. It's drips, from everywhere, and it's enough to go round the corner once and come back.` : `There's a bit of fuel in the small tanks. You couldn't save anybody with it. You could go round the corner and come back.`} Two things are near enough to visit, and you can only visit one of them.
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"There are two more of them," says Jiro. "I'm sorry. I only do where."`;
-    else if (isAlive("jiro")) t += `\n\n"I can tell you where they are," says Jiro. "Then people ask me the next question, and I have to say that I don't know. I've never got used to it."`;
+    else if (isAlive("jiro")) t += `\n\n"I can tell you where they are," says Jiro. "Then people ask me the next question, and I have to say that I don't know."`;
     else if (second && isAlive("elias")) t += `\n\n"One," says Elias. "And you don't find out about the other. You'd think it'd get easier."`;
     else if (isAlive("elias")) t += `\n\n"You'll wonder about the one you don't pick," says Elias. "I would. It doesn't help."`;
     if (second && isAlive("mira")) t += !courseSeen().length
-      ? `\n\n"Or we stay in," says Mira. "The frames liked it last time. I have the graph."`
-      : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I've had six nights of it, and everybody tells me that they can't hear anything."`;
-    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I take the weight off the aft frames. Nobody ever hears 'aft frames' and looks pleased. I've been watching your faces."`;
+      ? `\n\n"Or we stay in, and I mend the hull with it," says Mira. "The frames liked it last time. I have the graph."`
+      : `\n\n"Or we stay in, and I mend the hull with it," says Mira. "One of the frames has started to tick. Everybody tells me that they can't hear anything."`;
+    else if (isAlive("mira")) t += `\n\n"Or we stay in, and I mend the hull with it," says Mira. "Nobody ever looks pleased when I say that. I've been watching your faces."`;
     return t;
   },
 
@@ -271,22 +266,17 @@ Object.assign(TOLD_THIRD, {
     if (reach.length === 1) return `The tender's fuel will do one more stop. After that the small tanks are empty, and there's nothing left to fill them with.
 
 There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}.`;
-    let t = second
-      ? `Somebody has been round the small tanks with a dipstick again. It's the leavings of everything else. It comes to one more trip, out and home.`
-      : `The small tanks have a hand's width of fuel in the bottom. You won't reach a rescue on that, and you won't set her down anywhere. It's enough to go and look at something, and come home.`;
-    t += `
-
-${second ? `You can get to two marks with that, and neither of them is on the way to the other.` : `The mark that you put off is still out of reach. Two more have come up on the board since then, close by, and neither of them is on the way to the other.`}
+    let t = `${second ? `Somebody has been round the small tanks with a dipstick again. It comes to one more trip, out and home.` : `The small tanks have a hand's width of fuel in the bottom. You won't reach a rescue on that. It's enough to go and look at something, and come home.`} There are two somethings, and neither of them is on the way to the other.
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're very good ones. Nobody ever says so."`;
-    else if (isAlive("jiro")) t += `\n\n"They're both exactly where I say they are," says Jiro. "I'd like to tell you more than that. I've never liked guessing out loud."`;
+    else if (isAlive("jiro")) t += `\n\n"They're both exactly where I say they are," says Jiro. "I've never liked guessing out loud."`;
     else if (second && isAlive("elias")) t += `\n\n"Pick one," says Elias. "I still think about the last lot."`;
-    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."${isAlive("mira") ? ` He doesn't say who, and he doesn't look at Mira.` : ``}`;
+    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one."`;
     if (second && isAlive("mira")) t += !courseSeen().length
-      ? `\n\n"Or I could have it for the frames again," says Mira. "They've been quiet since the last time. I keep stopping to listen to it."`
-      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none.${isAlive("elias") ? ` Elias said, 'Only a millimeter.' I'm not speaking to Elias.` : ``}"`;
-    else if (isAlive("mira")) t += `\n\n"Or I could have it for the aft frames," says Mira. "Four minutes, and they stop talking for a month. I know it isn't a story. I know you'll all want the story."`;
+      ? `\n\n"Or I could have it for the hull again," says Mira. "It's been quiet since the last time. I keep stopping to listen to it."`
+      : `\n\n"Or I could have it for the hull," says Mira. "There's a frame aft that moves when you put your hand on it."`;
+    else if (isAlive("mira")) t += `\n\n"Or I could have it for the hull," says Mira. "I know it isn't a story. I know you'll all want the story."`;
     return t;
   },
 

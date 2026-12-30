@@ -123,6 +123,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
+- **The old lines.** Turning the ship over to them by hand takes sixty seconds and four people: one in the crawl space with the hatch shut, one on the wheel, one counting on every speaker, one to shut a door on forty (`posts`, src/scenes-144.js). Who is wrong for which place: Jiro and Amara the crawl space, Lena and Sela the wheel, Mira and Vess the count, Elias and Tomas the door.
 - **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of a quarter of an hour. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday. It goes by once in a run: every second run of three sees it from the window with everybody instead (`aboard_pass`, src/scenes-132.js).
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
@@ -251,6 +252,10 @@ spring. Her mother never told her; she let her go on thinking that it was the tu
 behind the turf, and hid the jar in the pram with Amara on top. The first cup went out on the back step for whoever couldn't come in, and it was always empty by the morning (the dog).
 Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
 on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
+
+**The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
+because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
+out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.
 
 **In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for two weeks, with Mira's card on it that said
 DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira
