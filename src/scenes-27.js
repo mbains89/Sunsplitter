@@ -57,6 +57,7 @@ registerScenes({
       // SUN-RECAP-HONESTY-01: the newest private memory, never a logged order or public act.
       const privateMemory = lastPrivateMemory();
       if (privateMemory) t += `\nThere isn't a box for this one. ${privateMemory}\n`;
+      if (state.flags.sun_doctrine && lastOrderLooksBack()) t += `\n${lastOrderLooksBack()}\n`; // SUN-SHORT-HUBS-01
       t += `\nAt the bottom there's a line for your name. Under that there's one more line, for the last order, and it's blank.`;
       return t;
     },
