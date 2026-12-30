@@ -84,7 +84,7 @@ Tomas: So who pays for it? The mouths, the ship, or me?`;
           alive: "tomas",
           reply: [
             { who: stranded, text: `The oxygen goes in so hard that the wall rings. ${name} comes through before it gives.` },
-            { who: "tomas", text: `Tomas: Eight out of the stores. Write the name next to it. Then people will know what they got for it.` }
+            { who: "tomas", text: `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.` }
           ]
         },
         {
@@ -95,7 +95,7 @@ Tomas: So who pays for it? The mouths, the ship, or me?`;
           alive: "tomas",
           reply: [
             { who: stranded, text: `The rack goes white, and then it's empty. It holds for as long as it takes ${name} to crawl back through.` },
-            { who: "tomas", text: `Tomas: Eight from the vault.` },
+            { who: "tomas", text: `Tomas: The vault paid for that one.` },
             { who: "tomas", text: `He has got hold of ${name}'s suit tag, and he doesn't seem to want to give it back.` }
           ]
         },
@@ -132,7 +132,7 @@ Tomas: So who pays for it? The mouths, the ship, or me?`;
         alive: "tomas",
         reply: [
           `The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`,
-          { who: "tomas", text: `Tomas: Seven from the spine. I'll bear it in mind when I'm watering.` }
+          { who: "tomas", text: `Tomas: Then it's the spine that paid. I'll bear it in mind when I'm watering.` }
         ]
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
