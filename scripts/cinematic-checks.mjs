@@ -16,7 +16,7 @@ export function cinematicChecks(runtime) {
       if (handleGameplayKeydown({ key: "1" })) return false;
       if (skip) finishCinematic();
       else { advanceCinematic(); advanceCinematic(); advanceCinematic(); }
-      if (currentCinematic || cinematicTimer !== null || state.scene !== "wake") return false;
+      if (currentCinematic || state.scene !== "wake") return false;
       if (document.getElementById("game-screen").classList.contains("hidden")) return false;
       if (finishCinematic() !== false || JSON.stringify(state) !== live || localStorage.getItem(SAVE_KEY) !== saved) return false;
       if (document.getElementById("cinematic-image").__ssManagedSource) return false;
@@ -32,15 +32,16 @@ export function cinematicChecks(runtime) {
       const title = document.getElementById("ending-title").textContent;
       const text = document.getElementById("ending-text").textContent;
       const art = currentEndingArt;
-      if (document.getElementById("cinematic-image").__ssManagedSource !== "images/onboarding_background.jpg") return false;
-      if (document.getElementById("cinematic-text").textContent !== text.split(/\\n\\n+/)[0]) return false;
+      if (document.getElementById("cinematic-image").__ssManagedSource !== (art || "images/onboarding_background.jpg")) return false;
+      // SUN-CLEAN-LOOK-01: read by taps, whole and in order, the last paragraph alone; the last tap is What remains.
+      if (currentCinematic.frames.join("\\n\\n") !== text.split(/\\n\\n+/).filter(p => p.trim()).join("\\n\\n") || currentCinematic.frames.at(-1).includes("\\n\\n")) return false;
       if (skip) finishCinematic(); else while (currentCinematic) advanceCinematic();
-      if (document.getElementById("ending-screen").classList.contains("hidden")) return false;
+      if (document.getElementById(skip ? "ending-screen" : "what-remains-screen").classList.contains("hidden")) return false;
       if (JSON.stringify(state) !== live || localStorage.getItem(SAVE_KEY) !== saved) return false;
       if (document.getElementById("ending-title").textContent !== title || document.getElementById("ending-text").textContent !== text || currentEndingArt !== art) return false;
-      if (document.getElementById("ending-image").__ssManagedSource !== art) return false;
-      showWhatRemains(); showScreen("ending");
-      if (currentCinematic) return false;
+      if (skip) showWhatRemains();
+      showScreen("ending"); // What Remains leads back to the whole of it
+      if (currentCinematic || document.getElementById("ending-image").__ssManagedSource !== art) return false;
     }
     return true;
   })()`);
@@ -62,50 +63,33 @@ export function cinematicChecks(runtime) {
     playAgain();
     if (!preserveCompletedSlotUntilChoice || currentCinematic.kind !== "intro") return false;
     window.dispatchEvent({ type: "pagehide" });
-    if (!currentCinematic.paused || cinematicTimer !== null || document.getElementById("cinematic-image").__ssManagedSource) return false;
+    if (document.getElementById("cinematic-image").__ssManagedSource) return false;
     window.dispatchEvent({ type: "pageshow" });
-    if (!currentCinematic.paused || document.getElementById("cinematic-image").__ssManagedSource !== "images/art_r2_empty_berths.jpg") return false;
+    if (document.getElementById("cinematic-image").__ssManagedSource !== "images/art_r2_empty_berths.jpg") return false;
     finishCinematic();
     if (localStorage.getItem(SAVE_KEY) !== completed || !preserveCompletedSlotUntilChoice) return false;
     makeChoice(scenes.wake.choices[0]);
     return localStorage.getItem(SAVE_KEY) !== completed && !preserveCompletedSlotUntilChoice;
   })()`);
-  check("timer, pause, reduced motion, stale callbacks, and Escape", `(() => {
-    const oldTimeout = setTimeout, oldClear = clearTimeout, oldMedia = window.matchMedia;
-    let seq = 0;
-    const timers = new Map();
+  check("the opening moves only for the reader, goes back, and Escape leaves it", `(() => {
+    // SUN-CLEAN-LOOK-01: there is no timer any more, so nothing to pause, and nothing for reduced motion to stop.
+    const oldTimeout = setTimeout;
+    let asked = 0;
     try {
-      setTimeout = callback => { timers.set(++seq, callback); return seq; };
-      clearTimeout = id => timers.delete(id);
-      window.matchMedia = () => ({ matches: false });
+      setTimeout = () => { asked++; return 0; };
       resetRunState(); showCinematic("intro");
-      if (cinematicTimer !== null || currentCinematic.index !== 0 || currentCinematic.paused) return false;
-      if (document.getElementById("cinematic-back").textContent !== "Back to title") return false;
-      document.getElementById("cinematic-body").scrollTop = 150;
-      toggleCinematicPause();
-      // SUN-REVIEW-SCREENS-01: slide 1 waits, so the first press starts it.
-      if (cinematicTimer === null || currentCinematic.paused) return false;
-      if (document.getElementById("cinematic-body").scrollTop !== 150) return false;
-      const stale = timers.get(cinematicTimer);
-      if (!stale) return false;
-      toggleCinematicPause();
-      stale(); if (currentCinematic.index !== 0) return false;
-      toggleCinematicPause();
-      for (let frame = 0; frame < 3; frame++) {
-        timers.get(cinematicTimer)();
-        if (currentCinematic && document.getElementById("cinematic-body").scrollTop !== 0) return false;
-      }
-      if (currentCinematic || state.scene !== "wake") return false;
-      showCinematic("intro"); stale();
+      const body = document.getElementById("cinematic-body");
+      if (asked || currentCinematic.index !== 0) return false;
+      if (document.getElementById("cinematic-back").getAttribute("aria-label") !== "Back to title") return false;
+      body.scrollTop = 150; advanceCinematic();
+      if (asked || currentCinematic.index !== 1 || body.scrollTop !== 0) return false;
+      retreatCinematic();
       if (currentCinematic.index !== 0) return false;
       let prevented = false;
       document.dispatchEvent({ type: "keydown", key: "Escape", preventDefault() { prevented = true; this.defaultPrevented = true; } });
-      if (!prevented || currentCinematic) return false;
-      window.matchMedia = () => ({ matches: true });
-      showCinematic("intro");
-      return currentCinematic.paused && cinematicTimer === null;
+      return prevented && !currentCinematic && state.scene === "wake";
     } finally {
-      cancelCinematic(); setTimeout = oldTimeout; clearTimeout = oldClear; window.matchMedia = oldMedia;
+      cancelCinematic(); setTimeout = oldTimeout;
       showTitleScreen();
     }
   })()`);

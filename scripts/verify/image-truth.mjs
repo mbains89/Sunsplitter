@@ -96,7 +96,7 @@ export function romanceAmara1ImageTruthChecks(runtime) {
     "images/amara_single_amber.jpg": "1b09ab2d430d6751455b8b230137cf35f4ce23ff8688bd7f970f41505cf5cba3",
     "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
     "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737", // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
-    "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
+    "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -146,7 +146,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
     "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
     "images/tether_ride.jpg": "7961187200068efe1938de5a110d0a30f673be212e8aaf0694e0650e3a506c34",
     "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
-    "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
+    "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -208,7 +208,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
     "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
     "images/bond_elias.jpg": "084655c278e2c398843a26885eceeab517117b0da8656a7ccb57029e514d1db8",
-    "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
+    "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -286,7 +286,7 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
   const expectedHashes = {
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
     "images/bond_elias.jpg": "084655c278e2c398843a26885eceeab517117b0da8656a7ccb57029e514d1db8",
-    "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
+    "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -402,9 +402,9 @@ export function romanceMira1ImageTruthChecks(runtime) {
     // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
     "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
-    "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
+    "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
     "images/bodysuit_mira.jpg": "8b902308cd93489332629b004ec17e5a7b9675d9ae006391554c82690193229b",
-    "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf"
+    "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
     resetRunState();
@@ -735,7 +735,7 @@ export function offshiftVessImageTruthChecks(runtime) {
     }
   }
   const actualHash = createHash("sha256").update(readFileSync(resolve(ROOT, expected))).digest("hex");
-  if (actualHash !== "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf") {
+  if (actualHash !== "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961") {
     errors.push(`official Vess portrait bytes drifted: ${actualHash}`);
   }
   return errors;

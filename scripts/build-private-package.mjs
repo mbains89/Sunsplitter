@@ -830,8 +830,7 @@ function buildPrivateDrafts({ commit, tree, version, root, runtimeFiles, externa
       path: "index.html",
       requiredStatements: [
         "Adult sexual content is permanent.",
-        "Named characters die. Deaths stick.",
-        "Choices have weight. The Future and the Living will both ask for blood."
+        "Named characters die. Deaths stick."
       ]
     },
     {

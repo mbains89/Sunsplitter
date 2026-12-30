@@ -202,9 +202,10 @@ async function playChecks(browser, base, asked, errors, summary) {
   // The setting, from the Menu.
   await page.evaluate(() => { setTextPace("instant"); syncVoicesControls(); });
   await page.tap("#btn-menu");
-  await page.locator("#menu-voices").scrollIntoViewIfNeeded();
-  await page.tap("#menu-voices");
-  if ((await page.textContent("#menu-voices")) !== "Voices: off" || (await page.textContent("#btn-voices")) !== "Voices: off") errors.push("C: the Menu and the title do not both say Voices: off");
+  await page.tap("#menu-settings-open");
+  await page.locator("#btn-voices").scrollIntoViewIfNeeded();
+  await page.tap("#btn-voices");
+  if ((await page.textContent("#btn-voices")) !== "Voices: off") errors.push("C: Settings does not say Voices: off");
   asked.length = 0;
   await walkIn(long, ["lena-1"]);
   await hears("voices off", "", 2500);

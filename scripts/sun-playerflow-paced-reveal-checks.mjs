@@ -340,7 +340,7 @@ export function sunPlayerflowPacedRevealChecks() {
     const css = readFileSync(resolve(ROOT, "css/paced-reveal.css"), "utf8");
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     check(css.includes("@media (prefers-reduced-motion: reduce)"), "E: paced-reveal.css has no reduced-motion block");
-    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", ".reveal-mark", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
+    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
       check(reduced.includes(needle), `E: reduced-motion block does not cover ${needle}`);
     }
     const fade = css.match(/animation:\s*reveal-fade-in\s+(\d+)ms/);
@@ -385,7 +385,7 @@ export function sunPlayerflowPacedRevealChecks() {
     check(flow.every(i => i >= 0) && flow[0] < flow[1] && flow[1] < flow[2], "G: reading order must be story, reveal controls, choices");
     check(/id="reveal-controls" class="hidden"/.test(index), "G: reveal controls must start hidden");
     check(/id="reveal-next"[^>]*aria-label=/.test(index) && /id="reveal-all"[^>]*aria-label=/.test(index), "G: reveal controls need aria-labels");
-    check(/<div class="title-actions">[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from the title utilities");
+    check(/<div id="settings-view"[\s\S]*id="btn-text-pace"[\s\S]*<\/div>/.test(index), "G: Text setting missing from Settings");
     check(/<div class="meta-actions">\s*<button id="meta-text-pace"/.test(index), "G: Text setting missing from the in-run meta bar");
     check(/#choices\.reveal-pending\s*\{\s*display:\s*none;/.test(css), "G: pending choices are not hidden");
     // The short-desktop rule that puts choices after the text lives in pc-viewport.css since #510.
