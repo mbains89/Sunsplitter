@@ -5,21 +5,19 @@
 // The repository stays as it is written, and still runs as it is: this is only for a deploy (Manraj, 2026-12-30, L-101).
 // Taken out of src/, css/ and sw.js: comments, and the spaces that lines begin with. No name, string or line of the story is
 // touched. Every script is read again afterwards, and has to come to the same words in the same order as the original.
-// Uses the parser that Node.js carries; nothing to install.
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseScript, runWithParser } from "./node-parser.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const LIVE = ["index.html", "VERSION.md", "sw.js", "app.webmanifest", "netlify.toml", "css", "src", "images", "fonts", "icons"];
 
 function tokens(code) {
-  const acorn = createRequire(import.meta.url)("internal/deps/acorn/acorn/dist/acorn");
   const list = [];
-  acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", onToken: token => list.push(token) });
+  parseScript(code, { onToken: token => list.push(token) });
   return list;
 }
 
@@ -58,9 +56,7 @@ export function buildLiveCopy(target, commit = "HEAD") {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.execArgv.includes("--expose-internals")) {
-    process.exit(spawnSync(process.execPath, ["--expose-internals", ...process.argv.slice(1)], { stdio: "inherit" }).status ?? 1);
-  }
+  runWithParser();
   const [target, commit = "HEAD"] = process.argv.slice(2);
   if (!target) throw new Error("say which empty folder it goes in");
   buildLiveCopy(resolve(target), commit);
