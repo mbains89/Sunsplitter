@@ -79,14 +79,14 @@ const POSTS_DONE = {
     lena: `Lena does the crawl space on her back, and coughs the whole way. "There's nothing wrong with me," she says, on the channel, "that isn't also wrong with this floor."`,
     elias: `Elias fills the crawl space from side to side. He finds the lever by counting rivets. He'd looked at the drawing first.`,
     mira: `Mira doesn't take a light into the crawl space. You can hear her in there, talking to somebody, quite kindly. It's the lever.`,
-    amara: `The hatch shuts behind Amara, and you can hear her stop. She's back in the lower ring. Then she goes for the lever with both hands, in the dark, and she doesn't care what's in the way. It goes over. There's blood on it afterward, up to the handle.`,
+    amara: `The hatch shuts behind Amara, and you can hear her stop. She was shut in the lower ring when it failed, and now she's back there. Then she goes for the lever with both hands, in the dark, and she doesn't care what's in the way. It goes over. There's blood on it afterward, up to the handle.`,
     sela: `Sela goes into the crawl space with her arms by her sides, like something being posted. You can hear her whistling. It's the wrong tune, and it's exactly on the beat.`,
     tomas: `Tomas talks to the crawl space all the way along it, as if it were a nervous dog. When he gets to the lever, you can hear him thank it.`,
     jiro: `Somebody shuts the hatch behind Jiro. He was shut in for nineteen days, and he said yes to this, because he always does. The lever goes over on the right second. Then he can't find the way out, and it's a straight line. When they get to him he has split his forehead on the roof, and he's telling the time to somebody who isn't there.`,
     vess: `Vess lies down in the crawl space, and sighs. "Nobody can see me," she says, on the channel, very happily. The lever goes over on the second. She has to be asked twice to come out.`
   },
   wheel: {
-    lena: `Lena gets the wheel round as far as it has to go. Then her arms stop. They don't shake first. They stop, and she looks at them as if they were somebody else's. It spins back, and it takes her with it. "Two ribs," says Lena, from the floor. "I'd have told you that it was three, if you'd asked nicely."`,
+    lena: `Lena gets the wheel round as far as it has to go. But she has been ill ever since the docking collar, and halfway through the minute her arms stop. She looks at them as if they were somebody else's. It spins back, and it takes her with it. "Two ribs," says Lena, from the floor. "I'd have told you that it was three, if you'd asked nicely."`,
     elias: `Elias takes hold of the wheel. It doesn't move after that. You'd think that somebody had welded it.`,
     mira: `Mira puts a wrench through the wheel, and sits on the wrench. "Nobody said that it had to be arms," she says.`,
     amara: `Amara gets her back against the wheel, and tells it what she thinks of its mother. It doesn't move. She's still telling it at seventy.`,
@@ -97,7 +97,7 @@ const POSTS_DONE = {
   },
   door: {
     lena: `On forty Lena has her hand flat on the door. She gives it one more second, because she always does. Then she shuts it.`,
-    elias: `On forty Elias doesn't shut the door. There's nobody in the corridor. He looks down it all the same, at four people who aren't there, and he gives them the ten seconds. Then he shuts it, and by that time it's coming down by itself, and his hand's still on the edge.`,
+    elias: `On forty Elias doesn't shut the door. He shut one at the launch, with four people that he knew on the other side of it. There's nobody in this corridor. He waits ten seconds for them all the same, and by that time the door's coming down by itself, and his hand's on the edge.`,
     mira: `On forty Mira shuts the door. It isn't thirty-nine, and it isn't forty-one. She gives the door a small nod.`,
     amara: `On forty Amara puts her head out, shouts down the corridor that the bar's closed, and shuts the door with her hip.`,
     sela: `On thirty-nine Sela says good-bye to the corridor. On forty she shuts the door. Somebody asks her afterward if it was hard. "It was a door," says Sela.`,
@@ -134,9 +134,15 @@ function postsHeld() {
 const postsWrong = slate => POST_KEYS.filter(post => slate[post] && postFit(post, slate[post]) === "bad");
 const postsRight = slate => POST_KEYS.every(post => slate[post] && postFit(post, slate[post]) === "good");
 
+function postsEnd(slate) {
+  const wrong = postsWrong(slate);
+  return wrong.length ? `Then it's sixty, and it has worked. ${inWords(wrong.map(post => crewFirstName(slate[post])))} ${wrong.length > 1 ? "are hurt. They were in the wrong places" : "is hurt. It was the wrong place"}, and it was your slate.`
+    : `Then it's sixty, and it has worked, and nobody's hurt. "Is that it?" somebody says. That's it.`;
+}
+
 // One button. What it does is read when it's pressed, because the names change under it.
 const POSTS_GO = {
-  text: "Everyone to their posts.",
+  text: "Everyone to their posts. Start the sixty seconds.",
   get next() { return state.flags.posts_to || (state.crisisPath === "custody" ? "custody_after" : "breath_after"); },
   get effects() {
     const slate = postsHeld(), wrong = postsWrong(slate).length;
@@ -149,8 +155,7 @@ const POSTS_GO = {
   get trust() { const slate = postsHeld(); return Object.fromEntries(POST_KEYS.filter(post => slate[post]).map(post => [slate[post], { good: 3, bad: -4 }[postFit(post, slate[post])] || 1])); },
   get reply() {
     const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "", both = (...posts) => posts.map(said).filter(Boolean).join("\n\n");
-    return [both("count", "crawl"), both("wheel", "door"), postsWrong(slate).length ? `Then it's sixty, and it has held. You can hear somebody running, with a bag.`
-      : `Then it's sixty, and nothing happens. It goes on not happening. "Is that it?" somebody says. That's it.`].filter(Boolean);
+    return [both("count", "crawl"), both("wheel", "door"), postsEnd(slate)].filter(Boolean);
   }
 };
 
@@ -160,11 +165,12 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const asked = postsVolunteers();
-      return `Before any of it can start, the ship has to go over to the old lines, by hand. It takes sixty seconds. ${state.crisisPath === "custody" ? `While it's happening, there's nothing between you and the heat.` : `While it's happening, there isn't any air coming at all.`}
+      return `${state.crisisPath === "custody" ? `Moving the heat begins with the cooling off. For sixty seconds nothing on the ship is holding it back, and four things have to be done by hand, all at the same moment, or it all goes into the rooms where you sleep.`
+        : `Cleaning the air begins with turning it off. For sixty seconds every fan on the ship has to stop, and four things have to be done by hand, all at the same moment, or the bad air goes everywhere at once.`}
 
-There are four places that have to be held, all at the same moment, and there's a slate for the names. ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join(" ")}
+So four people each take a place, and you say who. There's a slate on the wall for the names. ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join(" ")}
 
-You can rub out any name that you like. A place that you leave empty goes to whoever shouts first. They'll each be on their own in there, for a minute, with whatever they're like.`;
+You can change that. Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. If you leave a place empty, it goes to whoever shouts first.`;
     },
     choices: [POSTS_GO]
   }
@@ -173,20 +179,20 @@ You can rub out any name that you like. A place that you leave empty goes to who
 // ─── Afterward: whoever was hurt, two at most, in breath_after and custody_after, and in What Remains ───
 
 const POSTS_HURT = {
-  jiro: `Jiro has four stitches in his forehead, and he sleeps with his door open. Nobody has said anything about it. Somebody has brought him a wedge.`,
-  amara: `Amara's knuckles are taped up. She has stopped telling people that she's grand, so she probably will be.`,
-  lena: `Lena has strapped up her own ribs. She'd like somebody to ask her how she is, so that she can bite them.`,
-  sela: `Sela has her arm in a sling. She has painted a yellow circle on it, so that people will look at that.`,
-  elias: `Elias has two fingers in a splint. He's sewing with the other hand, and he won't let anybody see it.`,
-  tomas: `Tomas has his arm in a splint, and he deals the cards with the other one. He has been very polite to you.`,
-  mira: `Mira's shoulder has gone black. She has been round all the clocks on the ship, and now they agree with her.`,
-  vess: `Vess has a plaster over one eye. At night you can hear her through the wall, practicing with a clock. "One," she says. "Two. Late."`
+  jiro: `Jiro has four stitches in his forehead from the crawl space, and he sleeps with his door open. Nobody has said anything about it. Somebody has brought him a wedge.`,
+  amara: `Amara's knuckles are taped up, from the crawl space. She has stopped telling people that she's grand, so she probably will be.`,
+  lena: `Lena has strapped up her own ribs, after the wheel. She'd like somebody to ask her how she is, so that she can bite them.`,
+  sela: `Sela has her arm in a sling, after the wheel. She has painted a yellow circle on it, so that people will look at that.`,
+  elias: `Elias has two fingers in a splint, after the door. He's sewing with the other hand, and he won't let anybody see it.`,
+  tomas: `Tomas has his arm in a splint, after the door, and he deals the cards with the other one. He has been very polite to you.`,
+  mira: `Mira's shoulder has gone black, after the count. She has been round all the clocks on the ship, and now they agree with her.`,
+  vess: `Vess has a plaster over one eye, after the count. At night you can hear her through the wall, practicing with a clock. "One," she says. "Two. Late."`
 };
 const postsHurt = () => state.flags.posts_end === "hurt" ? postsWrong(Object.fromEntries(POST_KEYS.map(post => [post, state.flags["post_" + post]]))).map(post => ({ post, who: state.flags["post_" + post] })) : [];
 function postsAfterLine() {
   const hurt = postsHurt().filter(({ who }) => isAlive(who));
   if (hurt.length) return hurt.slice(0, 2).map(({ who }) => `${POSTS_HURT[who]}\n\n`).join("");
-  return state.flags.posts_end === "well" && !state.flags.press ? `The slate's still up, with the four names on it. People slow down when they go past, and stand up a bit straighter.\n\n` : "";
+  return state.flags.posts_end === "well" && !state.flags.press ? `The slate's still up, with the four names on it. Nobody got hurt that day, and people know who chose. People slow down when they go past, and stand up a bit straighter.\n\n` : "";
 }
 function whatRemainsPostsFact() {
   const hurt = postsHurt(), at = { crawl: "in the crawl space", wheel: "on the wheel", count: "on the count", door: "on the door" };
@@ -206,7 +212,7 @@ function postsDraw(id) {
   const slate = postsSlate(), placed = Object.values(slate), over = postsCrew().filter(who => !placed.includes(who));
   if (!postsAt || slate[postsAt]) postsAt = POST_KEYS.find(post => !slate[post]) || "";
   box.innerHTML = `<div id="posts-places">${POST_KEYS.map(post => `<button type="button" data-post="${post}" class="${post === postsAt ? "post-next" : ""}" aria-label="${POSTS[post][0]}: ${slate[post] ? `${crewFirstName(slate[post])}. Tap to rub it out` : post === postsAt ? "nobody yet. The next name goes here" : "nobody yet"}"><span class="post-place"><b>${POSTS[post][0]}</b><small>${POSTS[post][1]}</small></span><span class="post-who">${slate[post] ? crewFirstName(slate[post]) : "\u00b7 \u00b7 \u00b7"}</span></button>`).join("")}</div>
-<p id="posts-said" role="status">${postsLine || (over.length ? "Tap a name to send somebody. Tap a place to rub it out." : "Tap a place to rub it out.")}</p>
+<p id="posts-said" role="status">${postsLine || (over.length ? "Tap a name down here, and it goes in the marked place. Tap a place to empty it." : "Tap a place to empty it.")}</p>
 <div id="posts-names">${over.map(who => `<button type="button" data-who="${who}"${postsAt ? "" : " disabled"}>${crewFirstName(who)}</button>`).join("")}</div>`;
 }
 function postsTap(post, who) {
