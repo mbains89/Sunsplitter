@@ -13,9 +13,12 @@ const RUNS = 14;
 // What each of these scenes is called on the page before it comes.
 const LISTED = { bond_elias: "quiet hour", bond_tomas: "An hour with him", quiet_tomas: "An hour with him", bond_jiro: "star tracker", jiro_gap: "later than he says|to show you", cards_table: "card game",
   radio_desk: "night watch", vess_bunk: "berth of her own", coat_measure: "to show you", pot: "to show you", tune: "to show you", jar: "to show you", words: "to show you",
-  coat_done: "isn't finished", pot_up: "isn't finished", star: "isn't finished", hair: "isn't finished", jar_open: "isn't finished", words_right: "isn't finished" };
+  coat_done: "isn't finished", pot_up: "isn't finished", star: "isn't finished", hair: "isn't finished", jar_open: "isn't finished", words_right: "isn't finished",
+  unfit: "without asking", locked_in: "without asking", cold_water: "without asking", your_voice: "without asking", ladle: "without asking", confession: "without asking", two_for_it: "without asking", mugs: "without asking", // SUN-OWN-STORY-01
+  unfit_hers: "the end of it", off_duty: "the end of it", six_percent: "the end of it", her_voice: "the end of it", ladle_hers: "the end of it", penance: "the end of it", full_house: "the end of it", six_mugs: "the end of it" };
 const WHOSE = { bond_elias: "elias", bond_tomas: "tomas", quiet_tomas: "tomas", bond_jiro: "jiro", jiro_gap: "jiro", cards_table: "tomas", radio_desk: "vess", vess_bunk: "vess", coat_measure: "elias",
-  pot: "tomas", tune: "mira", jar: "amara", words: "vess", coat_done: "elias", pot_up: "tomas", star: "jiro", hair: "mira", jar_open: "amara", words_right: "vess" };
+  pot: "tomas", tune: "mira", jar: "amara", words: "vess", coat_done: "elias", pot_up: "tomas", star: "jiro", hair: "mira", jar_open: "amara", words_right: "vess",
+  unfit: "lena", locked_in: "elias", cold_water: "mira", your_voice: "amara", ladle: "sela", confession: "tomas", two_for_it: "jiro", mugs: "vess", unfit_hers: "lena", off_duty: "elias", six_percent: "mira", her_voice: "amara", ladle_hers: "sela", penance: "tomas", full_house: "jiro", six_mugs: "vess" };
 
 const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   localStorage.clear(); localStorage.setItem("sunsplitter_text_pace_v1", "instant"); persistSave = () => true; window.confirm = () => true;

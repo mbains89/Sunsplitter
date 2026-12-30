@@ -952,6 +952,15 @@ Manraj asked what makes similar games fun, and picked eight of nine ideas, 2026-
 - **Two habits** (SUN-TWO-HABITS-01, `src/habits.js`, L-104). Six to choose from on the Commander form, two at most: light sleeper, good with your hands, never forgets a name, terrible liar, has to know, jokes at the wrong moment. Thirty buttons in all, each in a scene that was there already, with the habit's name in front. What a button does is copied from the scene's own order (`as`), so nothing about balance or the branches changes. What Remains says which two. To take one out: take its line out of `HABITS`, and its row out of the form.
 - **Everyone to their posts** (SUN-POSTS-01, `src/scenes-144.js`, L-105). One scene, `posts`, between the answer to the late crisis and the work itself, in a run with four people or more. A slate with four places: the crawl space, the wheel, the count and the door. One or two of the crew have put themselves down already, for the place that they shouldn't have. Tap a place to rub it out, tap a name to send somebody; what they say to it gives them away. An empty place goes to whoever shouts first. Then all four are told at once. Whoever is hurt is seen again when the crisis is over, and in What Remains. It is one more screen in a run. Nobody dies of it: Manraj, 2026-12-30, "No, but they can get hurt" (decision card).
 
+### The crew at the heart of it, 2026-12-30 (L-107)
+
+Manraj, 2026-12-30 11:07 UTC: "What else can we do to make the characters personalities more memorable and make the characters more compelling. I want the characters to be at the heart of the story". Offered a run built around two of the crew, Manraj chose at 11:16 UTC: "No, keep all eight equal".
+
+- **One thing without asking** (SUN-OWN-STORY-01, `src/scenes-145.js` and `146.js`). Each of the eight does something that nobody told them to, and it's about what they want (`src/crew-word.js`, `want`). You answer, and some weeks later you see what your answer did. Seventeen short scenes: at most 80 words before the buttons, and an order first on each button.
+- **Equal turns.** Somebody came to you by themselves four times in a run before this, and still does. The draw (`drawOwn`, `src/state.js`) gives a run four people and the next run the other four, so everybody has the same share over any two runs. Whoever has two stories gets the one they haven't had lately. Runs are the same length.
+- **To start one by tapping somebody**: `ownReady(who)` says whether somebody has something for you, and which scene it is. It is there for free time (SUN-THE-TURN).
+- **Not built yet:** the emergencies that belong to somebody.
+
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
 Manraj, 2026-12-28 16:29 UTC: "the yellow circle story arc with sela seems dumb, can we redo that whole arc?" Offered three directions, Manraj answered at 17:45 UTC: "lets go with direction 1, they can also represent location on the sector map".

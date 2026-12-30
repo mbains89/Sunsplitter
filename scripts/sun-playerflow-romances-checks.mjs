@@ -14,7 +14,7 @@ const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = ["lena", "mira", "amara", "sela", "vess"], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const clear = () => { document.getElementById("choices").children = []; };
-  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
+  ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     if (!o.old) Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: (o.romance || []).includes("vess") ? "cat-eaten-half" : "cat-half-ifme" });
     Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50 }); Object.assign(state.flags, { farewell: "names", hour: "lena", order_by: "wait", leave_to: "small", call_now: "mira", vess_intimate: true, junctionChoice: "none", rounds: "bed", rounds_end: "own" }, o.flags); Object.assign(state.promises, o.promises);

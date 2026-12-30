@@ -256,6 +256,14 @@ behind the turf, and hid the jar in the pram with Amara on top. The first cup we
 Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
 on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
 
+**One thing without asking** (L-107, `src/scenes-145.js` and `146.js`; four of the eight in a run, the other four in the next, and never the Commander's partner). Each does something
+nobody told them to, and later comes back to what you said. *Lena* signs a paper that makes you unfit for duty for a day; later it's her own name on the form. *Elias* locks everybody in,
+so that he can shut his eyes for an hour; he had been asleep on his feet at door seven. *Mira* turns off the hot water, because the heater will split along its back seam in nine days.
+It depends on you: turned back on, it splits, and she had slept in front of it; left off, there was nothing wrong with it; opened, there's a crack as long as a fingernail, and it stays mended. *Amara* does everybody's voice, and gives an order in yours, because it's her birthday
+and nobody asked. Her brother used to ring her every birthday at six in the morning and sing it flat. *Sela* steals the big ladle, because she had never taken a thing. *Tomas* owns up to two
+tins that nobody took; what he wants to be forgiven for is the thirty-one kinds of seed. *Jiro* says that the four o'clock fix takes two. The instructions say ONE OPERATOR, and there is a hook for
+the lamp. *Vess* breaks mugs on purpose, because people shout at each other and nobody shouts at her. There are six left. Whoever has died in between leaves it unfinished, and you find it.
+
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
 out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.
