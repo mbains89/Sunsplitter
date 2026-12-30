@@ -162,12 +162,6 @@ assert.deepEqual(selaSites.sort(), [...SELA_DEATH_SITES].sort(), `guard: Sela de
 const RUNS = 100;
 const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   let seed = 4127;
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   Math.random = rnd;
