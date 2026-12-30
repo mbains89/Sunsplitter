@@ -342,6 +342,16 @@
             <label><input type="radio" name="commander-before" value="coat"><span><b>Nobody</b> <span class="commander-before-about">You drove the bus out to the pad. The Commander got off, and left a jacket.</span></span></label>
             <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
           </fieldset>
+          <fieldset class="commander-field" id="commander-habit-group">
+            <legend>Two habits <span class="commander-opt">(optional, two at most)</span></legend>
+            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It costs the same as the others there. Sometimes it gets you into trouble.</p>
+            <label><input type="checkbox" name="commander-habit" value="sleeper"><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="hands"><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="names"><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="liar"><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="nosy"><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="joker"><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
+          </fieldset>
           <label class="commander-field">Callsign <span class="commander-req">(required)</span>
             <select id="commander-callsign" aria-label="Callsign">
               <option value="Ash">Ash</option>
@@ -842,7 +852,9 @@ function acknowledgeTone() {
 <script src="src/private-hours.js"></script>
 <script src="src/read-before.js"></script>
 <script src="src/hold-it.js"></script>
+<script src="src/habits.js"></script>
 <script src="src/offline.js"></script>
+<script src="src/scene-heads.js"></script>
 <script src="src/tellings.js"></script>
 <script src="src/tellings-1-first-orders.js"></script>
 <script src="src/tellings-2-vault.js"></script>
