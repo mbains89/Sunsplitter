@@ -29,7 +29,7 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor: `wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `rounds_elias ball_tomas wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -93,7 +93,7 @@ const SOUND_SCENE_BEDS = {
   galley: `faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips tomas_break room_kitchen`,
+    file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
   baths: `room_baths breath_bath custody_bath baths_evening baths_hour`,

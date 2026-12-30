@@ -67,20 +67,6 @@ function costText() {
   return `${t}\n\n${anyLeftBehind() ? `Nobody in the room mentions the last person that you worked this out for.` : `The channel's open.`} She has left you the full interval to answer in.`;
 }
 
-const SPINE_KINDS = {
-  intimacy_window: "private", romance_amara_tomas: "private", bond_mira: "private", bond_amara: "private", bond_sela: "private", bond_lena: "private",
-  pursuit_mira: "private", pursuit_amara: "private", pursuit_sela: "private", pursuit_lena: "private", bond_elias: "bond", bond_tomas: "bond", quiet_tomas: "bond", bond_jiro: "bond", jiro_gap: "bond", vess_bunk: "bond",
-  pair_shield_cold: "friction", pair_grudge_settle: "friction", pair_favor_confront: "friction", pair_seal_ledger: "friction",
-  pair_burn_archive: "friction", pair_fix_track: "friction",
-  warmth_meal: "life", warmth_laughter: "life", warmth_music: "life",
-  cards_table: "evening", outside_lock: "evening", book_slate: "evening", radio_desk: "evening", baths_evening: "evening", cinema_evening: "evening"
-};
-const SPINE_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 2 };
-const SPINE_SHOWN = 5; // SUN-CORRIDOR-01: it was six, and with the way out that was seven buttons under a short paragraph
-// SUN-ONE-EVENING-01: a first run sees four doors at a time, and its evenings (the cards, the hull, the Book, the radio)
-// wait for the second stop.
-const FIRST_ROOM = { private: 1, bond: 1, friction: 1, life: 1, evening: 0 };
-const FIRST_SHOWN = 4;
 // The corridor goes quiet after seven doors, and after eight in all (ten until SUN-SHIP-WRITES-01 and SUN-OVERRULED-01, whose screens take the last two) with the second stop. Nothing is cut: the doors not
 // opened are there on the next run. SUN-WARM-MIDDLE-01: it is one limit for every run, and an evening behind somebody's
 // own door takes the place of one of the others. A player close to several people used to get all of both, one after
@@ -117,7 +103,9 @@ const SPINE_RETURNS = [
   `Somebody has wiped the grime off one wall panel. Just the one, as high as an arm can reach.`,
   `For once, nothing in the spine needs you. It lasts for about a minute.`,
   `One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.`,
-  `The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it.`
+  `The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it.`,
+  `There's a boot in the spine corridor, on its own, standing up straight.`,
+  `Two of the lamps have gone out since you last came by. The deck between them is very dark, and quite easy to cross.`
 ];
 // SUN-SPINE-LINES-01: the same walk in a run told the second way. These were the most repeated words in the game.
 const SPINE_RETURNS_AGAIN = [
@@ -138,7 +126,9 @@ const SPINE_RETURNS_AGAIN = [
   `The deck plates ring in order as you walk on them. The ninth one is flat, and it always has been.`,
   `Somebody has turned the emergency chair round to face the wall. You sit down in it. It's a good bit of wall.`,
   `The fans drop to their night speed all together, and for a second it's as if the ship had sat down.`,
-  `You've stopped counting the steps along here. Your feet haven't. They slow down by themselves at the end.`
+  `You've stopped counting the steps along here. Your feet haven't. They slow down by themselves at the end.`,
+  `Somebody has wedged the third hatch open with a spoon. It's holding.`,
+  `There's a draft along the deck here, and it goes the other way from yesterday's.`
 ];
 // SUN-THIRD-RUN-03: and on every third run.
 const SPINE_RETURNS_THIRD = [
@@ -159,24 +149,10 @@ const SPINE_RETURNS_THIRD = [
   `There's a clean square on the deck where a toolbox has stood for weeks. Somebody must have needed it.`,
   `The cold comes up through the gratings in patches. You learn where they are, the way you would in a lake.`,
   `Somebody has chalked a hopscotch on the deck plates, as far as six. It's scuffed, so it's been tried.`,
-  `You've come past so many times today that the lamps have stopped going out behind you.`
+  `You've come past so many times today that the lamps have stopped going out behind you.`,
+  `Somebody has polished one rung of the ladder. It's only the one.`,
+  `You can smell bread, all the way along, and there isn't any bread.`
 ];
-
-// `taken` is how many of the places other doors have (SUN-FIRST-DATES-01).
-function act3SpineShown(offers, taken = 0) {
-  const room = Object.assign({}, firstRun() ? FIRST_ROOM : SPINE_ROOM);
-  // SUN-CORRIDOR-01: when several crew or several evenings are waiting, they take turns, a different one at each visit, so
-  // that the same buttons don't stand here all the way through. Read from the count of visits, so a reload shows the same.
-  const turn = act3SpineSpent();
-  const rota = kind => { const list = offers.filter(c => SPINE_KINDS[c.next] === kind); return list.map((_, i) => list[(i + turn) % list.length]); };
-  // SUN-HIS-OWN-STORY-01: his door came up in one run out of three, so in a run with his story it stands first until it's been opened.
-  const first = offers.filter(c => c.next === "bond_jiro" && hisStories().includes("jiro"));
-  room.bond += first.length; // the others still take turns behind it
-  const queue = [...offers.filter(c => !["bond", "evening"].includes(SPINE_KINDS[c.next])), ...first, ...rota("bond").filter(c => !first.includes(c)), ...rota("evening")];
-  const shown = new Set(queue.filter(c => room[SPINE_KINDS[c.next]]-- > 0).slice(0, (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken));
-  for (const c of queue) if (shown.size < (firstRun() ? FIRST_SHOWN : SPINE_SHOWN) - taken) shown.add(c);
-  return offers.filter(c => shown.has(c));
-}
 
 // SUN-ONE-EVENING-01: the evenings after the first. A door opens again once something else in the corridor has filled
 // the time between, or once there is nothing else left. Every evening either uses up a door or turns the lamp off.
@@ -309,7 +285,7 @@ function lateSpineOffers() {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
   }
   const arcs = arcDoors(opts.length > 0); // SUN-FIRST-DATES-01
-  return [...arcs, ...(arcs.length ? act3SpineShown(opts, arcs.length) : opts)].map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
+  return [...arcs, ...opts].map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
 }
 
 function spineLateDue() {
@@ -318,7 +294,7 @@ function spineLateDue() {
 
 // SUN-WHOLE-RUN-02: with several partners, most of what goes on with them takes none of the corridor's hours, so the hours alone
 // can't tell one visit from the next. How far each of those stories has got is counted as well, and choosing a door leaves arc_last.
-function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), state.flags.bunks ? 1 : 0); }
+function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length); }
 function spineBackFromHer() { return String(state.flags.arc_last || "").endsWith(`-${act3SpineSpent()}`); }
 
 // SUN-ONE-STORY-01: the late corridor is walked up to six times, so it has a line for each.
@@ -438,8 +414,6 @@ registerScenes({
           `\n\nThere's a list of work. People stop talking about something else when you come along to read it, and you know what it is, because you were there.`,
           `\n\nThe work's all down on a sheet by the ladder. People give you a look over the top of it. It's quite a friendly look, and it knows where you've been.`);
         else t += inTelling(`\n\nThere's still work.`, `\n\nThere's a list of work.`, `\n\nThe work's all down on a sheet by the ladder.`);
-        if (act3SpineOffers().length > act3SpineShown(act3SpineOffers()).length) t += inTelling(` There are more hatches open along here than you can look into at once.`, ` Half the hatches are open, and you can't stand in all of them.`,
-          ` There's somebody in every other hatch who'd like a word. You won't get to them all.`);
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {

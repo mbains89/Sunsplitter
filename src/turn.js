@@ -32,8 +32,8 @@ function turnStill() {
 }
 function turnDropStill() { document.getElementById("turn-still")?.remove?.(); }
 
-// Called when a new screen is there, with the lines about the order that led to it. A run that's opened again starts at the first page of its screen.
-function turnBegins(still, resumed = false) {
+// Called when a new screen is there, with the lines about the order that led to it.
+function turnBegins(still) {
   turnPages = null; turnAt = 0;
   turnDropStill();
   const on = turnOn(), text = on && turnText();
@@ -41,12 +41,7 @@ function turnBegins(still, resumed = false) {
   if (!text) return;
   const room = turnRoom(), wrap = turnPicture();
   document.getElementById("main").classList.remove("turn-tight");
-  if (!freeTimeOn()) {
-    turnPieces(text.querySelectorAll("p"), room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
-    // The buttons are many, or long: only the end of the last piece stands over them, three lines at least.
-    const last = text.lastElementChild;
-    if (last?.tagName === "P") turnPieces([last], Math.max(84, room - (wrap ? TURN_PICTURE_LEAST : 0) - turnButtons(true)));
-  }
+  if (!freeTimeOn()) turnCut(text, room, wrap);
   turnLay();
   const answer = turnPages[0]?.answer;
   if (freeTimeOn() && answer) {
@@ -59,12 +54,17 @@ function turnBegins(still, resumed = false) {
     img.id = "turn-still"; img.alt = ""; img.src = still;
     wrap.append(img);
   }
-  // Pages that this browser has shown before are passed over, as "Read on" does (SUN-READ-BEFORE-01).
-  while (!resumed && turnAt < turnPages.length - 1 && !turnPages[turnAt].answer && turnKnown(turnPages[turnAt])) turnAt++;
   turnShow("setting");
 }
 function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
+// The pieces that the text comes in.
+function turnCut(text, room, wrap) {
+  turnPieces(text.querySelectorAll("p"), room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
+  // The buttons are many, or long: only the end of the last piece stands over them, three lines at least.
+  const last = text.lastElementChild;
+  if (last?.tagName === "P") turnPieces([last], Math.max(84, room - (wrap ? TURN_PICTURE_LEAST : 0) - turnButtons(true)));
+}
 // How much room the buttons take, before they're shown; tight is the closer setting, for when they're many.
 function turnButtons(tight = false) {
   const main = document.getElementById("main"), all = ["choices", "hold-it"].map(id => document.getElementById(id)), waiting = all.map(el => el.classList.contains("reveal-pending"));
@@ -111,7 +111,7 @@ function turnLay() {
   turnPages.push({ els: [...els, ...tail], last: true, maps: maps > 0 && turnTall([...els, ...tail]) + maps + turnButtons(true) + 10 <= room });
 }
 
-// "Read on", or a tap on the text.
+// "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
 function turnNext(source) {
   if (turnAt >= turnPages.length - 1) return false;
   do turnAt++; while (turnAt < turnPages.length - 1 && turnKnown(turnPages[turnAt]));
@@ -126,6 +126,7 @@ function turnShow(source) {
     sceneReveal = { blocks, shown: blocks.length };
     finishSceneReveal(source, first);
   } else {
+    blocks.forEach(p => p.classList.toggle("reveal-hidden", !passed.has(p))); // what hasn't been read yet: a named sound waits for its words (src/audio.js)
     sceneReveal = { blocks, shown: blocks.filter(p => passed.has(p)).length };
     setSceneRevealChrome(true);
     if (source !== "setting") sayRevealed(now.els);
@@ -198,7 +199,8 @@ function turnPieces(all, room) {
       if (p.__line) {
         const parts = [];
         for (const one of group) { const end = parts[parts.length - 1]; if (end && end.said === one.said) end.text += ` ${one.text}`; else parts.push({ ...one }); }
-        piece.innerHTML = spokenHtml({ who: p.getAttribute("data-who"), parts });
+        piece.__line = { who: p.getAttribute("data-who"), parts };
+        piece.innerHTML = spokenHtml(piece.__line);
       } else piece.textContent = group.map(one => one.text).join(" ");
       if (index) { last.after(piece); last = piece; }
     });
@@ -242,6 +244,7 @@ function turnAgain() {
   if (!turnPages) return;
   if (!turnOn()) { if (sceneReveal) finishSceneReveal("setting"); document.getElementById("main").classList.remove("turn"); return turnShowWhole(); }
   const piece = turnPages[turnAt].els.find(el => el.tagName === "P");
+  if (!freeTimeOn()) turnCut(turnText(), turnRoom(), turnPicture());
   turnLay();
   turnAt = Math.max(0, turnPages.findIndex(page => page.els.includes(piece)));
   turnShow("setting");

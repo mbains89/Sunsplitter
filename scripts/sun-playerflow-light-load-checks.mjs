@@ -147,7 +147,7 @@ for (const engineName of ["chromium", "webkit"]) {
     await page.evaluate(() => showScene("wake"));
     const spoken = () => page.evaluate(() => document.getElementById("reveal-announcer").textContent);
     assert.equal(await spoken(), "", say("a new scene starts with something already said"));
-    const second = await page.evaluate(() => sceneReveal.blocks[1].textContent);
+    const second = await page.evaluate(() => turnPages[1].els.map(el => el.textContent).join(" "));
     await page.evaluate(() => { document.getElementById("reveal-next").focus(); readOnFromControl({ detail: 1 }); });
     assert.equal(await spoken(), second, say("Read on does not read the new paragraph out"));
     const cursor = await page.evaluate(() => { const next = sceneReveal.blocks[sceneReveal.shown]; showAllFromControl({ detail: 1 }); return [document.activeElement === next, document.getElementById("reveal-announcer").textContent]; });

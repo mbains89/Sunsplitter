@@ -1014,7 +1014,7 @@ function showScene(id, opts) {
   // SUN-PACED-REVEAL-01: hold later paragraphs and the choices until the player
   // reads on. Resume and re-render paths always arrive whole.
   beginSceneReveal(opts);
-  if (!turnHeld) turnBegins("", !!(opts && opts.resume)); // SUN-THE-TURN-01, src/turn.js
+  if (!turnHeld) turnBegins(""); // SUN-THE-TURN-01, src/turn.js
 
   // A choice replaces the focused button. Move the reading cursor to the new
   // passage without disturbing the explicit scroll reset above.
@@ -1157,8 +1157,9 @@ function syncReaderTypeControls() {
 function readerTypeChanged() {
   applyReaderType();
   syncReaderTypeControls();
-  // Larger lines need more room under a sticky Read on (watchRevealRoom).
+  // Larger lines need more room under a sticky Read on (watchRevealRoom), and other pages (src/turn.js).
   refreshRevealRoom();
+  turnAgain();
 }
 
 function setTextSize(step) {

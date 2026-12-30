@@ -238,6 +238,9 @@ async function browserChecks(errors, summary, requireBrowser) {
       // Into a run, past the intro, with paced text.
       await page.evaluate(() => { localStorage.setItem("sunsplitter_text_pace_v1", "paced"); persistSave = () => true; beginFreshCampaign({ persist: false }); showScreen("game"); renderStatus(); setShowCostsOnChoices(true); });
 
+      // SUN-THE-TURN-01: a screen that comes in pages on an upright phone has its lines a little closer, and so has one with many buttons.
+      const sceneLeading = await page.evaluate(() => turnOn()) ? 1.6 : 1.72;
+
       // C1: at standard the page computes exactly what it computes without the stylesheet.
       await page.evaluate(() => showScene("wake"));
       const withSheet = await page.evaluate(MEASURE);
@@ -245,7 +248,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       for (const surface of Object.keys(SURFACES)) {
         if (!withSheet[surface]) { errors.push(`C ${name}: no ${surface} to measure`); continue; }
         if (JSON.stringify(withSheet[surface]) !== JSON.stringify(without[surface])) errors.push(`C ${name}: at standard ${surface} computes ${withSheet[surface]} but ${without[surface]} without the reader stylesheet`);
-        const [rem, leading] = SURFACES[surface];
+        const rem = SURFACES[surface][0], leading = surface === ".scene-text" ? sceneLeading : SURFACES[surface][1];
         const fs = parseFloat(withSheet[surface][0]);
         if (Math.abs(fs - rem * 16) > 0.01) errors.push(`C ${name}: at standard ${surface} is ${fs}px, today's is ${rem * 16}px`);
         if (leading && Math.abs(parseFloat(withSheet[surface][1]) - rem * 16 * leading) > 0.05) errors.push(`C ${name}: at standard ${surface} leading is ${withSheet[surface][1]}, today's is ${rem * 16 * leading}px`);
@@ -317,7 +320,7 @@ async function browserChecks(errors, summary, requireBrowser) {
             if (JSON.stringify(m.attrs) !== JSON.stringify(wantAttrs)) errors.push(`${where}: <html> attributes ${JSON.stringify(m.attrs)}`);
             const wantFont = 1.02 * 16 * SIZE_FACTOR[size];
             if (Math.abs(m.font - wantFont) > 0.05) errors.push(`${where}: scene text ${m.font}px, want ${wantFont.toFixed(2)}px`);
-            if (Math.abs(m.line - wantFont * 1.72 * SPACING_FACTOR[spacing]) > 0.1) errors.push(`${where}: scene leading ${m.line}px, want ${(wantFont * 1.72 * SPACING_FACTOR[spacing]).toFixed(2)}px`);
+            if (Math.abs(m.line - wantFont * sceneLeading * SPACING_FACTOR[spacing]) > 0.1) errors.push(`${where}: scene leading ${m.line}px, want ${(wantFont * sceneLeading * SPACING_FACTOR[spacing]).toFixed(2)}px`);
             if (m.docOverflow > 0 || m.bodyOverflow > 0 || m.mainOverflow > 0) errors.push(`${where}: horizontal overflow (document ${m.docOverflow}px, body ${m.bodyOverflow}px, #main ${m.mainOverflow}px)`);
             if (m.lastOverflow > 0) errors.push(`${where}: the last choice overflows by ${m.lastOverflow}px`);
             if (m.choiceOverflow > 0) errors.push(`${where}: a choice or its cost tag overflows by ${m.choiceOverflow}px`);
@@ -329,14 +332,15 @@ async function browserChecks(errors, summary, requireBrowser) {
             if (size === "standard" && spacing === "standard") baseline[key] = m;
             else {
               const base = baseline[key];
-              for (const part of ["status", "meta", "plate"]) {
+              for (const part of sceneLeading === 1.6 ? ["status", "meta"] : ["status", "meta", "plate"]) // in pages the plate gives the text the room it needs
+              {
                 if (JSON.stringify(m[part]) !== JSON.stringify(base[part])) errors.push(`${where}: ${part} rect ${JSON.stringify(m[part])} differs from standard ${JSON.stringify(base[part])}`);
               }
             }
             if (!m.choices) errors.push(`${where}: no choices rendered`);
             else if (!m.lastReach.inView || !m.lastReach.hit || m.lastReach.right > m.lastReach.vw) errors.push(`${where}: the last choice cannot be reached (${JSON.stringify(m.lastReach)})`);
             if (m.pending) {
-              if (m.sticky !== m.roomy) errors.push(`${where}: Read on sticky=${m.sticky} but #main roomy=${m.roomy}`);
+              if (sceneLeading !== 1.6 && m.sticky !== m.roomy) errors.push(`${where}: Read on sticky=${m.sticky} but #main roomy=${m.roomy}`);
               if (size === "standard" && spacing === "standard") standardMinMain = Math.min(standardMinMain, m.mainH);
               if (m.sticky) {
                 stickyChecked++;

@@ -1,0 +1,76 @@
+/* Sunsplitter — turn.css
+   How a screen plays: conversations (src/conversation.js), pages on a phone (src/turn.js) and free time (src/free-time.js). */
+
+/* SUN-CONVERSATION-01: who says it, with their face, and what they say. What they do meanwhile is quieter. */
+.scene-text p.spoken { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-content: start; }
+.scene-text p.spoken > img { grid-row: 1 / span 2; width: 44px; height: auto; }
+.scene-text .speaker { grid-column: 2; font: 600 0.92em/1.3 var(--font-ui); color: #f0b765; }
+.scene-text p.spoken > .line { grid-column: 2; color: #eceff2; }
+.scene-text p.spoken > .line i { font-style: normal; color: #a4abb5; }
+.scene-text p.spoken:not(:has(> img)), .scene-text p.spoken:not(:has(> img)) > .line { display: block; }
+.scene-text p.spoken[data-who="you"] .speaker, .scene-text .chose .speaker { margin-right: 6px; color: #9cc7ea; }
+.scene-text p.choice-reply.spoken { padding-left: 14px; }
+#choice-question, #asks p { flex-basis: 100%; margin: 0; color: #b9c0c9; font: 400 calc(0.95rem * var(--reader-size, 1))/1.35 var(--font-ui); }
+#choice-question { color: #f0f0f0; font-weight: 600; }
+#asks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#asks button { min-height: 44px; padding: 8px 12px; border: 1px dashed #5a636f; background: none; color: #cfd6de; font: 400 calc(1rem * var(--reader-size, 1))/1.35 var(--font-ui); text-align: left; cursor: pointer; }
+/* A button says the order first. */
+#choices .choice-label > b, #choices .choice-order, #crew-sheet-now .choice-btn > b { font-weight: 600; color: #f0f0f0; }
+#choices .choice-label > b, #crew-sheet-now .choice-btn > b { display: block; }
+
+/* SUN-THE-TURN-01: a screen on a phone, a page at a time. */
+#story .turn-past { display: none; }
+#scene-image-wrap.turn-sized, #scene-image-wrap.intimate.turn-sized { max-height: var(--turn-picture); width: calc(var(--turn-picture) * 784 / 1168); }
+#turn-still { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(0.82) contrast(1.06); }
+#main.turn #story { margin-bottom: 10px; padding-top: 4px; }
+#main.turn .scene-head { margin: 0 0 10px; padding: 0; border: 0; }
+#main.turn .scene-text { line-height: calc(1.6 * var(--reader-leading, 1)); }
+#main.turn .scene-text p { margin-top: 0; margin-bottom: 0.7em; }
+#main.turn .scene-text p:last-child, #main.turn .scene-text #choice-made { margin-bottom: 10px; }
+#main.turn .scene-text .choice-reply { margin-bottom: 0; padding-top: 8px; padding-bottom: 8px; }
+#main.turn .card-folded { display: none; }
+#main.turn #reveal-controls, #main.turn #choices { margin-top: auto; }
+#main.turn.reveal-active.reveal-roomy #reveal-controls { position: static; margin-bottom: 0; padding-top: 0; background: none; box-shadow: none; }
+#main.turn #choices { gap: 7px; }
+#main.turn #choices > button { min-height: 44px; margin: 0; padding: 9px 14px; }
+#main.turn #choices .choice-label { display: inline; }
+#main.turn #choices .choice-effects { display: inline-block; margin: 0 0 0 4px; white-space: nowrap; }
+#main.turn #hold-line { min-height: 3em; }
+#main.turn #hold-pad { min-height: 88px; }
+/* Many buttons, or long ones: closer together, so that they're all in sight. */
+#main.turn-tight .scene-text { line-height: calc(1.45 * var(--reader-leading, 1)); }
+#main.turn-tight #choices { gap: 5px; }
+#main.turn-tight #choices > button { padding: 5px 12px; line-height: calc(1.25 * var(--reader-leading, 1)); }
+#main.turn-tight #choices .choice-label { font-size: 0.94em; }
+#main.turn-tight #choices .choice-label > b { display: inline; }
+
+/* SUN-FREE-TIME-01: everybody aboard, to be picked by face. */
+#app.free-time #scene-image-wrap, #app.free-time .scene-text > p.free-past, #app.free-time .scene-head, #free-time.reveal-hidden, #choices .on-a-page { display: none; }
+#free-time { margin-bottom: 16px; }
+#free-time h2 { font-size: 1.2rem; font-weight: 600; color: #f0f0f0; }
+#free-time p { margin: 2px 0 0; color: #a4abb5; }
+#free-time .faces { display: grid; grid-template-columns: repeat(var(--faces, 4), minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+#free-time .face { display: flex; flex-direction: column; min-width: 0; padding: 0 0 6px; border: 1px solid var(--border); background: var(--panel); color: #a4abb5; font: 400 13px/1.25 var(--font-ui); text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#free-time .face img, #free-time .face i { display: block; width: 100%; height: auto; aspect-ratio: 288 / 428; }
+#free-time .face b { margin-top: 5px; font-size: 15px; font-weight: 600; color: #e4e4e4; }
+#free-time .face em { font-style: normal; color: #c9ced6; }
+#free-time .face-now { border-color: var(--focus); }
+#free-time .face-now span { color: #f0b765; }
+#free-time .face-dead b { text-decoration: line-through; color: #a4abb5; }
+#crew-sheet-now { display: grid; gap: 8px; margin: 12px 0 4px; }
+#crew-sheet-now:empty { display: none; }
+/* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
+#app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
+#app.free-time #main.turn #story { display: contents; }
+#app.free-time #main.turn #free-time { order: 1; margin-bottom: 10px; }
+#app.free-time #main.turn #free-time h2 { display: inline; margin-right: 8px; }
+#app.free-time #main.turn #free-time h2 + p { display: inline; }
+#app.free-time #main.turn #choices { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 0; }
+#app.free-time #main.turn #choices > * { grid-column: 1 / -1; }
+#app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: left; }
+#app.free-time #main.turn .free-more { display: none; }
+#app.free-time #main.turn .scene-text { order: 3; margin-top: 14px; font-size: 0.95em; }
+/* What you can do together comes first on somebody's page: the portrait stays whole, and gives it the room. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  body:has(#app.free-time) #crew-sheet #crew-sheet-portrait-wrap.visible { max-height: 30vh; }
+}

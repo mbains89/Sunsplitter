@@ -47,10 +47,11 @@ const out = run(`
   return r;`);
 assert.equal(out.room, true);
 assert.equal(out.full[0], 0, "an evening takes no door's place");
-assert.ok(out.full[1] && out.full[2].length === 1, "a quiet corridor lost its lamp");
+assert.ok(out.full[1] && out.full[2].length >= 1, "a quiet corridor lost its lamp");
 assert.equal(out.firstFull, 0);
-assert.deepEqual(out.gap, [[], [], ["intimacy_window"]], "two doors between one evening and the next");
-assert.deepEqual([out.running, out.second, out.secondAgain, out.secondLater], [[], ["intimacy_window"], [], ["intimacy_window"]], "whoever still waits has the second stop");
+const lamps = list => list.map(doors => doors.length > 0); // whose lamps are on is on their own pages (SUN-FREE-TIME-01)
+assert.deepEqual(lamps(out.gap), [false, false, true], "two doors between one evening and the next");
+assert.deepEqual(lamps([out.running, out.second, out.secondAgain, out.secondLater]), [false, true, false, true], "whoever still waits has the second stop");
 assert.deepEqual(out.only, [["bond_mira", true, 1, "mira", "mira"], ["bond_amara", true, 1, "amara", "amara"], ["bond_sela", true, 1, "sela", "sela"], ["bond_lena", true, 1, "lena", "lena"]]);
 assert.deepEqual([out.bay, out.again], ["romance_amara_tomas", "pursuit_mira"]);
 assert.deepEqual(out.closed, ["act3_spine_next", null], "a closed door does not end the evening");

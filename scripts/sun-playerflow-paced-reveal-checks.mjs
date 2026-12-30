@@ -111,7 +111,7 @@ export function sunPlayerflowPacedRevealChecks() {
           try { showScene(id); } catch (e) { return { error: String(e && e.message || e) }; }
           const html = document.getElementById("story").innerHTML;
           const text = scenes[state.scene] && scenes[state.scene].text;
-          return { html, landed: state.scene, view: __view(), rawParas: typeof text === "string" ? text.split(/\\n\\n+/).filter(p => p.trim()).length : null, // SUN-EMPTY-PARAGRAPHS-01: blank ones are not rendered
+          return { html, landed: state.scene, free: freeTimeOn(), view: __view(), rawParas: typeof text === "string" ? text.split(/\\n\\n+/).filter(p => p.trim()).length : null, // SUN-EMPTY-PARAGRAPHS-01: blank ones are not rendered
             markupParas: (html.match(/<p>/g) || []).length,
             words: (html.match(/<p>[\\s\\S]*?<\\/p>/g) || []).join(" ").replace(/<[^>]+>/g, " ").trim().split(/\\s+/).filter(Boolean).length };
         };
@@ -131,7 +131,7 @@ export function sunPlayerflowPacedRevealChecks() {
       check(paced.html === instant.html, `B1 ${id}: paced markup differs from instant markup`);
       check(v.blocks === paced.markupParas, `B1 ${id}: ${v.blocks} blocks for ${paced.markupParas} rendered paragraphs`);
       if (paced.rawParas != null) check(v.blocks === paced.rawParas, `B1 ${id}: ${v.blocks} blocks for ${paced.rawParas} authored paragraphs`);
-      const shouldPace = v.blocks >= 2 && paced.words >= 40;
+      const shouldPace = v.blocks >= 2 && paced.words >= 40 && !paced.free; // free time is a board of faces (SUN-FREE-TIME-01)
       if (shouldPace) {
         pacedScenes++;
         check(v.pending && v.shown === 1 && v.hidden === v.blocks - 1, `B1 ${id}: expected first paragraph only: ${JSON.stringify(v)}`);

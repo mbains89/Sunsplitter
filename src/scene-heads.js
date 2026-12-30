@@ -337,6 +337,13 @@ const SCENE_HEADS = {
   warmth_meal: "Growing bay | Supper together",
   warmth_laughter: "Main corridor | Somebody is telling a joke",
   warmth_music: "Empty bunks | Music",
+  // Hanging out in free time (src/hangouts-men.js)
+  wrestle_elias: "Galley | Elias has never lost at this",
+  rounds_elias: "Main corridor | Elias goes round and tries every door",
+  drink_tomas: "Galley | Tomas has made something to drink",
+  ball_tomas: "Main corridor | A game of football, more or less",
+  cards_jiro: "Galley | Jiro doesn't like losing at cards",
+  noodles_jiro: "Galley | Jiro makes noodles with a ruler",
   cards_table: "Galley | Cards. Who do you sit across from?",
   cards_hand: "Galley | Your hand of cards",
   cards_show: "Galley | You show your cards",

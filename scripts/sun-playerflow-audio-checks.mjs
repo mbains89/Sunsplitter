@@ -186,6 +186,7 @@ async function playChecks(browser, base, errors, summary) {
   await page.waitForTimeout(1500);
   const again = await report();
   if (again.touch || again.touches.length) errors.push(`C: a resume replayed a named sound: ${JSON.stringify(again)}`);
+  await page.setViewportSize({ width: 390, height: 520 }); // on a taller phone the words are on the first page
   await scene("landfall_threshold", `setTextPace("paced")`);
   const folded = await page.evaluate(() => !!document.querySelector("#story .reveal-hidden"));
   await page.waitForTimeout(1300);
@@ -194,6 +195,8 @@ async function playChecks(browser, base, errors, summary) {
   if (early.touch || early.touches.length) errors.push(`C: the drive wound down before the page said so: ${JSON.stringify(early)}`);
   await page.evaluate(() => finishSceneReveal("setting"));
   await until("the drive winds down once the page has said so", r => r.touch || r.touches.includes("winddown"));
+
+  await page.setViewportSize({ width: 390, height: 844 });
 
   // A death inside a paced scene waits for the last paragraph.
   await scene("rourke_end", `state.dead = []`);

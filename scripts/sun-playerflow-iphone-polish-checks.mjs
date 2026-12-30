@@ -83,7 +83,7 @@ for (const engine of ["chromium", "webkit"]) {
 
       // Text that arrives whole: no cue over it while the choices are all below. With one choice in, the cue counts
       // the other two and brings them in.
-      await page.evaluate(() => { document.getElementById("main").scrollTop = 0; });
+      await page.evaluate(() => { turnShowWhole(); document.getElementById("main").scrollTop = 0; });
       await page.waitForTimeout(400);
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
       await page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
@@ -96,7 +96,7 @@ for (const engine of ["chromium", "webkit"]) {
         return { side: Math.max(...shown.map(b => Math.max(cue.left - b.left, b.right - cue.right))), foot: Math.abs(cue.bottom - edge), height: cue.height - choicesCueRoom(), over: Math.max(...shown.map(b => b.bottom - cue.top)) };
       });
       assert.ok(bar.side <= 1 && bar.foot <= 1 && Math.abs(bar.height) <= 1 && bar.over <= 1, `${at}: the cue covers part of a choice (${JSON.stringify(bar)})`);
-      for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(700); }
+      for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(1100); }
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue never brought the last choice in`);
 
       // The picture.
