@@ -231,7 +231,7 @@ This is Vess. She's twenty-two, and she's tall, and most of her is elbows. Her h
 Vess: Commander. You're in my log. I read out our dead every night, so that somebody had, and then I read out your ship's number, and then I turned off the light.
 
 Her voice is quite level until the last word. She coughs, and tells you what time it is.`;
-    if (isAlive("lena")) t += `\n\nLena: Six years of the same air. I want your blood, and I want to look at your bones. You can have five minutes.`;
+    if (isAlive("lena")) t += `\n\nLena: Six years of the same air. I want her blood, and I want to look at her bones. You can have her for five minutes.`;
     if (isAlive("amara")) t += `\n\nAmara has brought something hot, in a cup. Vess holds it under her face with both hands. It's a while before she remembers that you can drink it.`;
     return `${t}\n\nVess: I'd a list of things to say to you. Eleven months, it took. I can't find it. What happens now?`;
   },
@@ -450,45 +450,46 @@ You read that one again, out loud. It sounds like somebody being called in for s
   // SUN-THIRD-RUN-02: the time, read out to nobody.
   vess_signal: () => {
     const f = state.flags, mira = isAlive("mira");
-    let t = `The long-range board is telling you the time.
-
-It's a woman's voice, and it's quite flat. It says the hour, and the minute, and then it says a date. ${mira ? `Mira has her hand up for quiet. "It isn't ours," she says. "I've been taking the noise off that channel since breakfast. She was underneath."` : `It isn't the ship's voice. The filters have been taking the noise off that channel since breakfast, and she was underneath.`} The log says that there's been something on that channel for eleven months. There's been a crew for less than that.${{
+    let t = `The long-range board is telling you the time. It's a woman's voice, and it's quite flat. It says the hour, and the minute, and then it says a date.${{
       chase: f.tug ? ` The tug never sounded like this.` : ` You turned the ship round once for a signal, and it never turned into anybody. This is somebody.`,
       ignore: ` You logged a signal once, and left it. It never stopped to breathe. This one does.`,
       study: ` You got forty percent of a name out of a signal once. This isn't that name. You can hear all of it.`
     }[f.signal] || ``}
 
-"Authentication request, protocol three," she says. "Dawnbreak fragment. One aboard. That's me. I'm the survivor, there isn't another. Request docking on your aft collar. Acknowledge." Then she tells you the time again.
+${mira ? `Mira: It isn't ours. I've been taking the noise off that channel since breakfast. She was underneath.` : `It isn't the ship's voice. The filters have been taking the noise off that channel since breakfast, and she was underneath.`}
 
-She's had nobody to tell for six years.`;
-    if (mira) t += `\n\nMira is drawing on the back of her hand, because it's nearer than the board. "She goes past us once," she says. "There. We'd have to burn to meet her, and we don't get that back. And she's got a relay that has to be kept running, and it'd be running off us."`;
-    else t += `\n\nThe board has drawn two lines, and they cross once. You'd have to burn to meet her, and you don't get that back. She has a relay that has to be kept running, and it would be running off you.`;
-    if (isAlive("elias")) t += `\n\n"She has our number," says Elias. "She's had it all this time, and she waited till she was close to say so. I'd have done the same. That's what worries me."`;
-    return `${t}
+Vess: Protocol three, authentication request. Dawnbreak fragment. One aboard. That's me. I'm Vess. I'm the survivor, there isn't another. May I dock on your aft collar? Acknowledge.
 
-It has to be now. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.
+She's had nobody to tell for six years. She has been on your channel for eleven months.`;
+    if (mira) t += `\n\nMira: She goes past us once. We'd have to burn to meet her, and we don't get that back.
 
-${anyLeftBehind() ? `Nobody says anything about the last time. She has stopped reading out the minutes.` : `She has stopped reading out the minutes. It's so that she'll hear you.`}`;
+Mira: And she's got a relay that has to be kept running, off us. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.`;
+    else t += `\n\nThe board has drawn two lines, and they cross once. You'd have to burn to meet her, and you don't get that back. She has a relay that has to be kept running, off you. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.`;
+    if (isAlive("elias")) t += `\n\nElias: She has our number. She's had it all this time, and she waited till she was close to say so. I'd have done the same. That's what worries me.`;
+    if (anyLeftBehind()) t += `\n\nNobody says anything about the last time.`;
+    return `${t}\n\nVess: I've stopped reading out the time. It's so that I'll hear you. Have you got room?`;
   },
+
+  // SUN-THIRD-RUN-02: everybody at the collar, before the hatch.,
 
   // SUN-THIRD-RUN-02: everybody at the collar, before the hatch.
   vess_boarding: () => {
     const f = state.flags;
-    let t = `Nobody has arranged it, but everybody who can be spared is standing at the aft collar, and somebody has swept the deck.
+    let t = `Nobody has arranged it, but everybody who can be spared is standing at the aft collar, and somebody has swept the deck. ${f.collar_end ? `The needle comes up to the line and stays there.` : `The fragment can't steer. You've had to put the collar over it, like a cup over a spider.`} The hatch opens about a hand's width, and stops.
 
-${f.collar_end ? `The needle comes up to the line and stays there, and the ship lets out a long, low complaint.` : `The fragment can't steer. You've had to put the collar over it, like a cup over a spider, and the whole ship complains about it.`} The hatch opens about a hand's width, and stops. "Is it all right?" says somebody on the other side. Then it opens.
+Vess: Is it all right?
 
-It's a very tall young woman in a suit that's mostly patches. She's twenty-two. She has to duck, and she's so used to ducking that she does it again on your side, where there isn't anything. Her hair's nearly white. It comes down past her collar, and there isn't a strand of it out of place. She's Vess, and she did the comms on Dawnbreak.${{
-      living: ` The warm air has got to her. You can see it go up her sleeves. She shuts her eyes, and she doesn't seem to know that she's done it.`,
-      future: ` She looks along the dark corridor behind you. "You're feeding something," she says. "Good. I turned mine off a bit at a time as well."`
+Then it opens. It's a very tall young woman in a suit that's mostly patches. She's twenty-two. She has to duck, and she's so used to ducking that she does it again on your side, where there isn't anything.${{
+      living: `\n\nThe warm air has got to her. She shuts her eyes, and she doesn't seem to know that she's done it.`,
+      future: `\n\nVess: It's dark. You're feeding something. Good. I turned mine off a bit at a time as well.`
     }[f.vault_sacrifice] || ``}
 
-"I had something ready," she says to you. "I've had eleven months, with your number in my log, every night. First I did the names of my crew, out loud. Then I did you. You were the only one on the list who could've answered." It goes wrong on "answered." She puts it right, and says it again.
+Vess: I had something ready. I've had eleven months, with your number in my log. Every night I did the names of my crew, out loud. Then I did you. You were the only one on the list who could've answered.
 
-Somebody has already found a pen, and put VESS on the board.`;
-    if (isAlive("lena")) t += `\n\n"I'm a doctor, and I'm going to be a nuisance," says Lena. She already has two fingers on Vess's wrist. "That's six years of one person's air. I'll want blood, and I'll want to see you walk. You may say hello first."`;
+It goes wrong on "answered." She puts it right, and says it again.`;
+    if (isAlive("lena")) t += `\n\nLena: I'm a doctor, and I'm going to be a nuisance. That's six years of one person's air. I'll want blood, and I'll want to see you walk. You may say hello first.`;
     if (isAlive("amara")) t += `\n\nAmara gives her a cup. It's hot, and she doesn't say what's in it. Vess thanks her for it, and then she thanks the cup.`;
-    return t;
+    return `${t}\n\nVess: Is this the part where you say something?`;
   },
 
   // SUN-THIRD-RUN-02: written on her hand.

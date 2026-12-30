@@ -7,17 +7,17 @@ registerScenes({
     get text() {
       const told = toldOtherwise("wake"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
       if (told) return told;
-      return `The medical bay smells of ozone and blood. Somebody has put a blanket over you, and it isn't yours.
+      return `The medical bay smells of ozone and blood. Somebody has put a blanket over you, and it isn't yours. There's a status board above the door. It has been listing launch errors for some time, and it has got as far as page nine.
+${isAlive("lena") && isAlive("rourke") ? `
+Dr. Lena Voss is bent over the man on the next table.
 
-There's a status board above the door. It has been listing launch errors for some time, and it has got as far as page nine.
+Lena: Marcus Rourke. Docking crew. He won't last the hour. How many fingers? Never mind. You'll do.
+` : ""}${isAlive("elias") ? `
+Elias Kane is at the hatch with his arms folded, counting who's left. It isn't taking him long.
 
-${isAlive("lena") && isAlive("rourke") ? `Dr. Lena Voss is bent over the man on the next table. He won't last the hour.` : ""} ${isAlive("elias") ? `Elias Kane is at the hatch with his arms folded, counting who's left. It isn't taking him long.` : ""}
-
-Further down the ship there are some other voices. There ought to be a great many more of them.
-
-The official story is that the cascade gave you hours, maybe two days. Nobody in here has said that it's wrong. They've only stopped saying it.
-
-Whatever you say next, it'll have been all round the ship by supper.`;
+Elias: Six of us can stand. We're all waiting for you, Commander.
+` : ""}
+Whatever you say next, it'll have been all round the ship by supper. What do you say?`;
     },
     choices: [
       { text: "Take command. Ask Lena and Elias how bad it is.", aliveAll: ["lena", "elias"], next: "intro_lena", effects: { cohesion: 3 }, flag: { rourke: "ignored" } },

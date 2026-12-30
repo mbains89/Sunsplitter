@@ -93,11 +93,11 @@ for (const row of fixtures.rows) {
   expect(!row.wrote, `${label}: rendering ${line.scene} changed promise or flag state`);
   if (row.key === "amara" || row.key === "sela") {
     const name = row.key === "amara" ? "Amara" : "Sela";
-    const speaks = row.paragraphs.filter(p => p.startsWith(name + ","));
+    const speaks = row.paragraphs.filter(p => p.startsWith(name + ",") || p.startsWith(name + ":"));
     expect(row.dead ? speaks.length === 0 : speaks.length <= 1, `${label}: ${name} speaks ${speaks.length} times on the crisis screen`);
     if (shown) {
       const i = row.paragraphs.indexOf(row.seen[row.key]);
-      expect(i >= 0 && row.paragraphs[row.paragraphs.length - 1].startsWith("You've got less than four minutes"), `${label}: crisis no longer ends on the four-minute line`);
+      expect(i >= 0 && /less than four minutes/.test(row.paragraphs[row.paragraphs.length - 1]), `${label}: crisis no longer ends on the four-minute line`);
     }
   }
   if (shown) quoted.push([row.key, row.seen[row.key]]);

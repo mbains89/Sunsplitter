@@ -811,13 +811,22 @@ const SPARE_PARAGRAPHS = {
     "Rourke has been moved to somewhere colder", "Rourke isn't in medbay any more", "Somebody has moved Rourke to a colder part",
     "four hundred and twenty-six days", "a list of suggestions by the galley door", "still on course for the planet with no sun", "They leave a little gap in the conversation", "who's going to have a birthday on the way", "They've stopped asking you where",
     "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
-  aftermath: [150, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
-    "It had to be the whole ring", "He doesn't say that he's sorry", "of the bunks", "empty bunk", "The air still tastes of metal", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early"]],
-  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "It takes her three goes to say it", "There isn't a clean one", "who the passengers are"]],
+  // SUN-KEY-SCENES-01: the scenes that are conversations. What somebody says about the choice stays, and so does anything about a promise.
+  aftermath: [120, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
+    "It had to be the whole ring", "of the bunks", "empty bunk", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early",
+    "his cross in both hands", "with his cross shut", "the last eleven seconds", "the same metallic knock", "at the back of your throat", "in the back of your throat", "tastes of pennies", "her pigment stick", "It's a long time before Amara looks up"]],
+  vault_sacrifice: [110, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "I am quite warm enough", "It takes her three goes to say it", "There isn't a clean one", "talk about at supper", "who the passengers are", "We were the escort"]],
+  lamp_on: [150, ["stops outside engineering first", "still goes past engineering", "the long way round, past engineering", "She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits"]],
+  vault_voice: [110, ["Amara brought it", "People come down here", "It's getting visitors", "pair of pliers"]],
+  act2_tether_sighting: [130, ["seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
+  act2_tether_dock: [130, ["It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
+  act2_tether_manifest: [130, ["It's all written down", "stock count by Friday", "off a manifest", "before the stock list does"]],
+  vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of", "taking the noise off that channel"]],
+  vess_boarding: [130, ["something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
+  priority_planet: [110, ["That's a prognosis"]],
   faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
     "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
-    "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
-  act2_tether_sighting: [260, ["The annex was built to carry seeds", "He has been keeping a garden for people who could not see it"]]
+    "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]]
 };
 
 function tightText(id, raw) {

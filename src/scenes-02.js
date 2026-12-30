@@ -34,9 +34,9 @@ registerScenes({
   cut_out: {
     get text() {
       const mira = isAlive("mira");
-      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has warped, so it won't come away clean. It has to be taken out a strip at a time, and every strip screams.`;
+      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has to come out a strip at a time, and every strip screams.`;
       if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
-      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray, and the edges are still orange. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take her. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
+      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take her. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
       if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
       t += `\n\n${mira ? `Mira: There's room for one. In another minute there's room for two, if they've got another minute. Who's first?` : `There's room for one. In another minute there'll be room for two, if they have another minute. Who's first?`}`;
       return t;

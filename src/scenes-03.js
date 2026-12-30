@@ -22,8 +22,8 @@ function ringReturnText() {
   if (["sela", "amara", "both"].includes(state.flags.ring) && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the cut, by who came through the hole first
     t += {
-      sela: `Sela has got Amara by the wrist. She had it through the hole, and she has it now, while Lena tries to get a cuff on that arm. "She'll let go when she lets go," says Amara. "Do the other one."`,
-      amara: `Amara won't sit down. She's standing behind Sela's chair, with both hands on the back of it. "You'd a girl of twenty in there," she says to you, "and you took me." She isn't thanking you.\n\n"It was fifty-one seconds," says Sela. "It is not a large number. I would like her to sit."`,
+      sela: `Sela has got Amara by the wrist. She had it through the hole, and she has it now, while Lena tries to get a cuff on that arm.\n\nAmara: She'll let go when she lets go. Do the other one.`,
+      amara: `Amara won't sit down. She's standing behind Sela's chair, with both hands on the back of it.\n\nAmara: You'd a girl of twenty in there, and you took me.\n\nShe isn't thanking you.\n\nSela: It was fifty-one seconds. It is not a large number. I would like her to sit.`,
       both: `Sela and Amara are on one cot, because neither of them will be moved to the other. They have each got a burn across the shoulder, one on the left and one on the right. Lena does them both with the same piece of gauze.`
     }[state.flags.ring].replaceAll("Lena", isAlive("lena") ? "Lena" : "somebody") + `\n\n`;
     if (storesKeepers().includes("sela")) t += {
@@ -35,10 +35,10 @@ function ringReturnText() {
       : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big.\n\n`;
   } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
-    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen, and she shouts at you every time. "They listen to you," she says. "God knows why. Don't you ever make me do that again."\n\n`;
+    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen, and she shouts at you every time.\n\nLena: They listen to you. God knows why. Don't you ever make me do that again.\n\n`;
     t += {
-      mask_sela: `Sela comes and sits by the cot. She has washed the mask. "There were three minutes in it," she says. "I used two. I was going to give it back, and then you fell down."`,
-      mask_amara: `Amara has the next cot. She talks all night, about a woman she knew who kept goats on a roof. In the morning she says, "You'd the one mask, you eejit," and turns over, and sleeps for eleven hours.`,
+      mask_sela: `Sela comes and sits by the cot. She has washed the mask.\n\nSela: There were three minutes in it. I used two. I was going to give it back, and then you fell down.`,
+      mask_amara: `Amara has the next cot. She talks all night, about a woman she knew who kept goats on a roof. In the morning she says one more thing, and turns over, and sleeps for eleven hours.\n\nAmara: You'd the one mask, you eejit.`,
       mask_kept: `You kept the mask on, and so you could lift, and so everybody is alive. They both know it. Sela has a new cough. Each time, she looks over to see whether you heard, and then she looks sorry.`
     }[state.flags.ring] + `\n\n`;
     if (isAlive("elias")) t += `Elias had the ship while you were in there. He gives it back four minutes early.\n\n`;
@@ -52,58 +52,29 @@ registerScenes({
     get text() {
       const told = toldOtherwise("aftermath"); // SUN-AFTER-THE-RING-01, SUN-THIRD-RUN-01
       if (told) return told;
-      let t = `Afterward you count.\n\n`;
-      const livingN = visibleLivingCrewCount();
-      t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
-
-      if (state.flags.crisis === "vent") {
-        const ventedBunks = (state.dead || []).filter(who => {
-          const cause = state.deathCause && state.deathCause[who];
-          return typeof cause === "string" && /vented/i.test(cause);
-        }).length;
-        const bunkWord = ({ 1: "One", 2: "Two", 3: "Three", 4: "Four" })[ventedBunks] || String(ventedBunks);
-        t += ventedBunks === 1 ? `${bunkWord} empty bunk.` : `${bunkWord} empty bunks.`;
-        t += ` The air recyclers still carry a faint metallic taste`;
-        if (isAlive("lena")) t += ` that Lena says is not chemical`;
-        t += `.\n\n`;
+      const f = state.flags, livingN = visibleLivingCrewCount();
+      let t = `Afterward you count. ${livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.` : `None of the crew are still alive.`}\n\n`;
+      if (f.crisis === "vent") {
+        const ventedBunks = (state.dead || []).filter(who => /vented/i.test(String(state.deathCause?.[who] || ""))).length;
+        t += `${{ 1: "One", 2: "Two", 3: "Three", 4: "Four" }[ventedBunks] || ventedBunks} empty bunk${ventedBunks === 1 ? `` : `s`}. The air recyclers still carry a faint metallic taste${isAlive("lena") ? ` that Lena says is not chemical` : ``}.\n\n`;
         t += ringVentedText();
-        if (isAlive("tomas")) t += `Tomas sits on the floor of the common area with his cross in both hands and does not move when people pass.\n`;
-        if (isAlive("mira")) t += `Mira has disabled the intercom channel that still loops the last eleven seconds.\n`;
-        if (isAlive("elias")) t += `Elias does not apologize.\n`;
-        t += `\n`;
+        if (isAlive("tomas")) t += `Tomas sits on the floor of the common area with his cross in both hands and does not move when people pass.\n\n`;
+        if (isAlive("mira")) t += `Mira has disabled the intercom channel that still loops the last eleven seconds.\n\n`;
       } else if (ringReturnText()) {
         t += ringReturnText();
-      } else if (state.flags.crisis === "cut") {
-        if (isAlive("amara")) t += `Amara sits with her back to a bulkhead and will not speak for the first hour.\n`;
-        if (isAlive("jiro") && isAlive("sela")) t += `Jiro holds Sela until she finally sleeps.\n`;
-        else if (isAlive("jiro")) t += `Jiro stands near the sealed bulkhead and does not answer when spoken to.\n`;
-        else if (isAlive("sela")) t += `Sela sits against the bulkhead with her pigment stick unopened.\n`;
-        if (isAlive("mira")) t += `Mira has not left engineering. The ship still makes the same metallic knock.\n`;
-        if (isAlive("amara")) t += `\nWhen Amara finally looks up she says your name once, as if testing whether it still works.\n`;
-        t += `\n`;
       } else {
-        // self_risk
-        if (isAlive("amara")) t += `Amara sits with her back to a bulkhead and will not speak.\n`;
-        if (isAlive("jiro") && isAlive("sela")) t += `Jiro holds Sela until she finally sleeps.\n`;
-        else if (isAlive("sela")) t += `Sela is quiet. The yellow circle above the bulkhead has not changed.\n`;
-        if (isAlive("mira")) t += `Mira has not left engineering. The ship still makes the same metallic knock.\n`;
-        t += `\nYou can still taste the exposure in the back of your throat.`;
-        if (isAlive("lena")) t += ` Lena checked your oxygen levels twice.`;
-        t += `\n\n`;
+        if (isAlive("amara")) t += `Amara sits with her back to a bulkhead and will not speak${f.crisis === "cut" ? ` for the first hour. When she finally looks up she says your name once, as if testing whether it still works` : ``}.\n\n`;
+        if (isAlive("jiro") && isAlive("sela")) t += `Jiro holds Sela until she finally sleeps.\n\n`;
+        else if (f.crisis === "cut" && isAlive("jiro")) t += `Jiro stands near the sealed bulkhead and does not answer when spoken to.\n\n`;
+        else if (isAlive("sela")) t += `Sela sits against the bulkhead with her pigment stick unopened.\n\n`;
+        if (isAlive("mira")) t += `Mira has not left engineering. The ship still makes the same metallic knock.\n\n`;
+        if (f.crisis !== "cut") t += `You can still taste the exposure in the back of your throat.\n\n`;
       }
 
-      if (state.flags.leadership === "together") {
-        t += `People come to you without being ordered. They want to know what happens next. They still believe the answer might include them.\n\n`;
-      } else if (state.flags.leadership === "hard") {
-        t += `People wait for orders. They do not offer opinions.`;
-        if (isAlive("elias")) t += ` Elias reports that compliance is high and that two of the remaining survivors have stopped eating full rations without being told.`;
-        t += `\n\n`;
-      } else {
-        t += `People watch you more carefully than before.`;
-        if (state.flags.elias_list === "four" && isAlive("elias") && isAlive("mira")) t += ` Mira has seen Elias's list. She has only told him that it isn't in alphabetical order.`;
-        else if (isAlive("elias")) t += ` The names Elias gave you have not been forgotten. Neither has the fact that you asked for them.`;
-        t += `\n\n`;
-      }
+      if (f.leadership === "together") t += `People come to you without being ordered. They want to know what happens next. They still believe the answer might include them.\n\n`;
+      else if (f.leadership === "hard") t += `People wait for orders. They do not offer opinions.\n\n`;
+      else t += `People watch you more carefully than before.${f.elias_list === "four" && isAlive("elias") && isAlive("mira") ? ` Mira has seen Elias's list. She has only told him that it isn't in alphabetical order.`
+        : isAlive("elias") ? ` The names Elias gave you have not been forgotten. Neither has the fact that you asked for them.` : ``}\n\n`;
 
       const fav = favoritism();
       if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") {
@@ -111,11 +82,14 @@ registerScenes({
       }
 
       // Lena's confession only if alive
-      if (isAlive("lena")) {
-        t += `Lena finds you in the observation blister. "I've brought everyone's chart up to date," she says. "I left one out.\n\n"${state.flags.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : state.flags.lena_authority === false ? "You wanted to approve the major things. This one is past approving. My own readings." : "My own readings."} The first hour, before anybody woke you, I went into the docking collar to get Rourke out, and I didn't stop to find a suit. It isn't reversible. I have months, not years. Fewer, if we keep taking risks."`;
-      } else {
-        t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;
-      }
+      if (isAlive("lena")) t += `Lena finds you in the observation blister.
+
+Lena: I've brought everyone's chart up to date. I left one out. ${f.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : f.lena_authority === false ? "You wanted to approve the major things. This one is past approving. It's mine." : "It's mine."}
+
+Lena: The first hour, before anybody woke you, I went into the docking collar to get Rourke out. I didn't stop to find a suit. It isn't reversible.
+
+Lena: I have months, not years. Fewer, if we keep taking risks. That's my report, Commander. Have you got anything for me?`;
+      else t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;
       return t;
     },
     get choices() {

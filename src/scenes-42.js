@@ -16,15 +16,19 @@ function windowText() {
     ration: `Under it, smaller, somebody else has put: HAS IT HAD ITS RATION.`,
     planet: `Under it, somebody else has drawn a small planet, with a face. The face isn't sure either.`
   }[state.flags.priority] || `Next to it, somebody else has put a tick.`;
-  return `Elias finds you in the observation blister. He doesn't say good morning. He points at the window behind you.
-
-There's writing on the glass, in grease pencil, in among the stars. You've been standing with your back to it.
+  return `Elias finds you in the observation blister. He points at the window behind you. There's writing on the glass, in grease pencil, in among the stars.
 
 WHO SAID YOU COULD, it says. ${under}
 
-"It's been there since breakfast," says Elias. "Everybody's been in for a look. Nobody told me about it. I had to find it." He has a cloth in his hand, and it's clean. "I haven't rubbed it out. If I do that, it's an answer."
+Elias: It's been there since breakfast. Everybody's been in for a look. Nobody told me about it. I had to find it.
 
-He looks at his boots, and then at you. "They're sitting up in twos, Commander. By the weekend it'll be sides." He holds out the cloth. "So who did?"`;
+He has a cloth in his hand, and it's clean.
+
+Elias: I haven't rubbed it out. If I do that, it's an answer. They're sitting up in twos, Commander. By the weekend it'll be sides.
+
+He holds out the cloth.
+
+Elias: So who did say you could?`;
 }
 
 const STORES_KEPT = {
