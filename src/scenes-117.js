@@ -31,15 +31,30 @@ const FAREWELL_WITH = {
 };
 // Who tells you, or has to be told, how long they'll be there.
 const FAREWELL_SAYS = {
-  jiro: `"Relative velocity, zero," says Jiro. He has to stop for a moment. "They'll be there until we light the drive."`,
-  mira: `"They'll keep up," says Mira. "It's the same speed and the same heading. Nothing changes that until the drive's lit."`,
-  vess: `"They'll keep up with us," says Vess. "Until the drive's lit." She looks for as long as the door will let her. "That's further than I thought."`,
-  lena: `"How long will they stay there?" says Lena. Until the drive is lit, you tell her. "Then nobody's to touch it before breakfast," she says.`,
-  elias: `Elias counts them. "They'll keep pace until we light the drive," he says. "I asked."`,
-  tomas: `"So they're coming with us," says Tomas. They are, you tell him, until the drive is lit. "Well, that's something," he says.`,
-  amara: `"Would you look at that," says Amara. "They're coming along." It's only until the drive is lit, you tell her. "I know, love," she says. "Let me have it till then."`,
-  sela: `"They are coming with us," says Sela. It's only until the drive is lit, you tell her. "Until then they are coming with us," she says.`
+  jiro: `Jiro: Relative velocity, zero.\n\nHe has to stop for a moment.\n\nJiro: They'll be there until we light the drive.`,
+  mira: `Mira: They'll keep up. It's the same speed and the same heading. Nothing changes that until the drive's lit.`,
+  vess: `Vess: They'll keep up with us. Until the drive's lit.\n\nShe looks for as long as the door will let her.\n\nVess: That's further than I thought.`,
+  lena: `Lena: How long will they stay there?\n\nYou: Until the drive is lit.\n\nLena: Then nobody's to touch it before breakfast.`,
+  elias: `Elias: They'll keep pace until we light the drive. I asked.`,
+  tomas: `Tomas: So they're coming with us.\n\nYou: Until the drive is lit.\n\nTomas: Well, that's something.`,
+  amara: `Amara: Would you look at that. They're coming along.\n\nYou: Only until the drive is lit.\n\nAmara: I know, love. Let me have it till then.`,
+  sela: `Sela: They are coming with us.\n\nYou: Only until the drive is lit.\n\nSela: Until then they are coming with us.`
 };
+// SUN-VOTES-FINALE-01: who asks what's to be done, now that the words for it don't fit. Each telling begins with somebody else.
+const FAREWELL_ASKS = {
+  tomas: `I know the words for this. They're all about earth. What do we do instead, Commander?`,
+  sela: `I asked if there are words for this. They are all about earth. What do we do?`,
+  amara: `The words I know are all about earth, love. What'll we do for them?`,
+  lena: `The words for this are all about earth. They're no use. So what do we do?`,
+  elias: `The manual has words for this. They're about earth. What do you want done, Commander?`,
+  vess: `I've only got the words for a log, and they're short. What do we do for them?`,
+  mira: `I looked up the words. They need a planet. What do we do instead?`,
+  jiro: `The words for this are all about earth, and I know how far that is. What do we do?`
+};
+function farewellAsks() {
+  const who = inTelling(["tomas", "elias", "amara"], ["amara", "lena", "tomas"], ["sela", "vess", "mira"]).concat(Object.keys(FAREWELL_ASKS)).find(isAlive);
+  return who ? `${crew[who].first}: ${FAREWELL_ASKS[who]}` : `There are words for this. You look them up. They're all about earth.\n\nSo what do you do for them?`;
+}
 
 const inLowerRing = who => ["vented with the lower ring", "vented at twenty"].includes((state.deathCause || {})[who]);
 // Who is in the cold section, the longest there first. In the lower ring, only the two you went in for were ever brought out.
@@ -87,16 +102,16 @@ registerScenes({
         : `It's in the manual, on a page that nobody had ever opened.`;
       const third = toldThird(); // SUN-THIRD-RUN-05
       let t = third ? THIRD_LATE.farewell(again, order, crowd, name) : toldAgain()
-        ? `Your cup goes up off the table by itself, and the tea comes out of it and stays there, in a ball.\n\nThe ship has stopped turning${again}. You signed for it an hour ago. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays with you. ${order}\n\n`
-        : `The ship has stopped turning${again}.\n\nIt has to, for this. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays where you left it. ${order}\n\n`;
-      if (!third) t += crowd ? `So you've all come down to the aft lock, and they've been brought up from the cold section. It didn't take long. They don't weigh anything.`
-        : name ? `So you and ${name} have brought them up from the cold section to the aft lock. It didn't take long. They don't weigh anything.`
-        : `So you've brought them up from the cold section to the aft lock. There was nobody to take the other end. There didn't need to be. They don't weigh anything.`;
+        ? `Your cup goes up off the table by itself, and the tea comes out of it and stays there, in a ball.\n\nThe ship has stopped turning${again}. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays with you. ${order}\n\n`
+        : `The ship has stopped turning${again}. It has to, for this. If you let go of anything outside while she's turning, she throws it. If you wait until she's still, it stays where you left it. ${order}\n\n`;
+      if (!third) t += crowd ? `So you've all come down to the aft lock, and the dead have been brought up from the cold section. It didn't take long. They don't weigh anything.`
+        : name ? `So you and ${name} have brought the dead up from the cold section to the aft lock. It didn't take long. They don't weigh anything.`
+        : `So you've brought the dead up from the cold section to the aft lock. There was nobody to take the other end. There didn't need to be. They don't weigh anything.`;
       t += `\n\n${all.map(who => FAREWELL_WITH[who]).join(" ")} `;
       t += crowd ? `Nobody has owned up to any of it.` : name ? `You did some of that. ${name} did the rest.` : `You did all of that yourself, and it still takes you a moment to look at it.`;
       const shut = [...new Set(state.dead)].filter(who => inLowerRing(who) && !all.includes(who));
       if (shut.length) t += `\n\n${whatRemainsJoinNames(shut)} ${shut.length === 1 ? "isn't" : "aren't"} here. The lower ring is still shut. You've never asked anybody to open it.`;
-      t += third ? `\n\n${THIRD_LATE.farewellWords(crowd, name)}` : crowd ? `\n\nSomebody asks if there are words for this. There are. They're all about earth.` : name ? `\n\n${name} asks if there are words for this. There are. They're all about earth.` : `\n\nThere are words for this. You look them up. They're all about earth.`;
+      t += `\n\n${farewellAsks()}`;
       return t;
     },
     get choices() {
