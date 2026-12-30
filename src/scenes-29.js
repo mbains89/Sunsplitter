@@ -52,7 +52,8 @@ function eveningDoors() {
     else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
   }
   if (eveningWalkIn()) {
-    opts.push({ text: "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
+    // SUN-READY-PLAYTEST-01: with her own door open as well, she isn't alone and in company on one screen.
+    opts.push({ text: opts.some(c => c.alive === "amara") ? "Go to the growing bay late, when Amara won't be alone." : "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
   }
   return opts;
 }

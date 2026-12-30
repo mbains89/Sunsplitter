@@ -336,7 +336,7 @@ She doesn't say what the test was. You've never known her not to say what the te
 
 She shuts the drawer. There was nothing in it.`;
       const did = state.flags.close_did;
-      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `${arcGuest() ? `Mira called you Commander for days` : `The whole time that ${closeCrisis()} was bad, Mira called you Commander`}, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you, now that it's over, with the graph rolled up under her arm.\n\n`;
+      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `${arcGuest() ? `Mira called you Commander for days` : `The whole time that ${closeCrisis()} was bad, Mira called you Commander`}, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you${arcGuest() ? `` : `, now that it's over`}, with the graph rolled up under her arm.\n\n`;
       t += {
         away: `"There's a hole in it four nights wide," she says. She unrolls it, and there is. "It isn't the bearing." She says it as if she were reporting a crack. "It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
         bearing: `"I kept the old bearing," she says. "It's been by my bunk. I've been comparing you." She puts it into your hand. It's cold, and it weighs about as much as a tin of peas. "It isn't the bearing. It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,

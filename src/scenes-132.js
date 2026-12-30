@@ -19,7 +19,7 @@
 // IMAGE: REUSE observation_bridge_alt_2, alarm_panel_green, four_notes_door, berth_door_ajar and corridor_bunks_music (people-free). Wanted: a sock on a heater under a red lamp;
 //   a table with three legs in the long passage; a bunk with a paper sign over it;
 //   a dark planet that is only a round gap in the stars.
-// CHRONOLOGY: the planet goes by in the first week after the last order. Then day ten, the week after that, about a month, and some weeks more.
+// CHRONOLOGY: the planet goes by in the first week after the last order. Then most of a month, the week after that, some days, and some weeks more.
 // ═════════════════════════════════════════════════════════════════
 
 const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
