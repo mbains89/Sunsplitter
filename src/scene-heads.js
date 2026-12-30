@@ -209,6 +209,7 @@ const SCENE_HEADS = {
   share_vess: "Radio room | You and Vess talk about it",
 
   talk_on: "You said nothing | They carry on without you",
+  lead_tonight: "The same night | Who leads?",
 
   // The course map and its places
   course_men: "On watch | Two things in the log",
