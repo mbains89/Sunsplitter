@@ -35,7 +35,7 @@ function ringReturnText() {
       : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big.\n\n`;
   } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
-    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen. "Don't make a habit of it," she says. "You're the only person they still listen to."\n\n`;
+    if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen, and she shouts at you every time. "They listen to you," she says. "God knows why. Don't you ever make me do that again."\n\n`;
     t += {
       mask_sela: `Sela comes and sits by the cot. She has washed the mask. "There were three minutes in it," she says. "I used two. I was going to give it back, and then you fell down."`,
       mask_amara: `Amara has the next cot. She talks all night, about a woman she knew who kept goats on a roof. In the morning she says, "You'd the one mask, you eejit," and turns over, and sleeps for eleven hours.`,

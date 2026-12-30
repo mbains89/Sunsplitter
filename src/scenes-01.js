@@ -139,7 +139,7 @@ registerScenes({
           : `\n\n"Vent it," says Elias. "Quickly."\n\n`;
       if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
         ? `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena. "Do you need it in writing?"\n\n`
-        : `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena.\n\n`;
+        : `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena.${isAlive("elias") ? ` "Say it again, Elias. Look at me this time."` : ``}\n\n`;
       // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.

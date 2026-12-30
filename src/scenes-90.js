@@ -100,7 +100,7 @@ A picture has come up in the galley, of a man picking up a box. He looks very ha
       if (isAlive("amara")) t += `\n\nEverybody's in here with you but Amara. She'd only gone into the cold store for a cup of beans. "I'm grand, love," she calls, through the door. "I've my coat on."\n\nHer coat is on the hook next to you.`;
       if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. She can't have fifty."`
         : `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It also runs the pressure doors, so think about that before you say yes."`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "I'd enjoy it. It also runs the pressure doors, so think about that before you say yes."`;
       if (isAlive("elias")) t += `\n\n"I passed this in March," says Elias, to the wall. The wall says that it has no record of that.`;
       return t;
     },
@@ -149,7 +149,7 @@ No one says anything for a bit.`;
     text: () => {
       // SUN-GRIPPING-ALARMS-01: the cold is somebody's. Sela has stopped shivering, and she thinks that it's good news.
       let t = `The heat goes off at about ten at night. By eleven there's frost on the inside of the galley hatch.`;
-      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "It'll thaw by itself by six. Until then the ship loses four degrees an hour."`;
+      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "It'll thaw by itself by six. Before anybody asks, no, I can't hit it. We lose four degrees an hour until then."`;
       else t += `\n\nOne of the exchangers has blocked itself with ice. It'll thaw by itself by six. Until then the ship loses four degrees an hour.`;
       if (isAlive("sela")) t += `\n\nSela is at the end of the table, sitting very straight. An hour ago you could hear her teeth. "I am quite comfortable now," she says. "I have stopped being cold."`;
       if (isAlive("lena")) t += isAlive("sela")
@@ -229,10 +229,10 @@ There were hundreds of people who were supposed to be here, and somebody very ki
       let t = `The ship has started to sing.
 
 It's one note. It comes out of the long duct on the habitation deck, and it goes on for as long as the fans do. It isn't loud. You can feel it in your back teeth, though, and if you hum anything at all you find that you're humming that.`;
-      if (isAlive("mira")) t += `\n\nMira finds it in ten minutes. "There's a split in the duct, forty millimeters long," she says. "The air goes past it like breath over the top of a bottle. It's a G. It's also a leak, and it'll get longer."`;
+      if (isAlive("mira")) t += `\n\nMira finds it in ten minutes. "It isn't a hum. It's a leak," she says. "The duct has split, forty millimeters, and the air goes past it like breath over a bottle. It's a G. It'll get longer. Will everybody please stop telling me that it's pretty?"`;
       else t += `\n\nIt's a split in the duct, about as long as your finger. The air goes past it like breath over the top of a bottle. It'll get longer.`;
-      if (isAlive("sela")) t += `\n\nSela has moved her blanket so that she's underneath it. "It was so quiet before," she says. "I had not said so to anyone."`;
-      if (isAlive("elias")) t += `\n\n"I can't hear anything behind it," says Elias. "If somebody's in trouble down there, I want to hear them. I can't hear past that."`;
+      if (isAlive("sela")) t += `\n\nSela has moved her blanket so that she's underneath it. "I would like it to stay," she says. "It was so quiet before. I had not said so to anyone."`;
+      if (isAlive("elias")) t += `\n\n"It goes," says Elias. "If somebody's in trouble down there, I can't hear them past that." He says it to you, because Sela is looking at him.`;
       return t;
     },
     choices: [
