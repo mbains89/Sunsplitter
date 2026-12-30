@@ -66,7 +66,7 @@ Tomas: I was in goal for the hospital chaplains. We lost every match, and we had
 
 He bends his knees.
 
-Tomas: Go on, then. Be kind to an old man.`, "You and Tomas played football in the corridor, with six socks.", [
+Tomas: Go on, then. I'm ready. I'm never ready.`, "You and Tomas played football in the corridor, with six socks.", [
       ["Shoot at the left bucket.", `He goes the right way, and he goes too late. The ball goes in the bucket, and so does Tomas, up to the shoulder.\n\nTomas: One nil.`, 7, 2],
       ["\"Swap. I'll go in goal.\"", `He takes a very long run at it. He misses the ball, and his boot comes off, and you save that.\n\nTomas: I'll take it!`, 7, 3],
       ["Shoot gently. Let him save it.", `He goes over sideways, and he comes up with the ball in both arms.\n\nTomas: Did you see that?\n\nHe knows what you did. You can see him decide not to mind.`, 5, 5]
