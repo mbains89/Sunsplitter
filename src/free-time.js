@@ -37,7 +37,7 @@ const FREE_DO = {
   offshift_lena: ["Answer her", "lena"], offshift_elias: ["Let him in", "elias"], offshift_mira: ["Meet her", "mira"], offshift_tomas: ["Eat with him", "tomas"], offshift_amara: ["Go to her", "amara"],
   offshift_jiro: ["Hear his numbers", "jiro"], filters_stencil: ["Her ritual", "sela"], offshift_vess: ["See what she's kept", "vess"],
   // Nobody's in particular: these stay in the list, and so does a noise that you don't know the reason for.
-  warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull outside"], book_slate: ["Find out what's rattling"],
+  warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
   baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
 };
 const FREE_AROUND = ["book_slate", "lead_prompt"];

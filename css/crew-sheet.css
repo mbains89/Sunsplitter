@@ -354,3 +354,7 @@
 #app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: left; }
 #app.free-time #main.turn .free-more { display: none; }
 #app.free-time #main.turn .scene-text { order: 3; margin-top: 14px; font-size: 0.95em; }
+/* What you can do together comes first on somebody's page in free time: the portrait stays whole, and gives it the room. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  body:has(#app.free-time) #crew-sheet #crew-sheet-portrait-wrap.visible { max-height: 30vh; }
+}
