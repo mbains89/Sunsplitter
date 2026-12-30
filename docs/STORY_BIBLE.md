@@ -218,6 +218,9 @@ literal, it's a little hurt, and it's never a threat. It learned the wrong lesso
 what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed
 a towel for everybody it left, and asks if they'll be cross (nobody tells it whether there's anybody there); in The Yellow Circle it asks for a circle of its own; in
 The Quiet Ship it offers its half a watt; anywhere else there's another draft, and another door, and it counts first, or asks, or doesn't take silence for a yes.
+**Saying nothing** (SUN-LET-THEM-TALK-01, `src/scenes-142.js`): over the food in the bunks, the last tank of coolant, Jiro's date and the two who are both right, the Commander can
+say nothing, and the talk goes on. Elias gives up the keys (or a padlock) and eats Amara's half a ration bar. Mira empties the tank into the pump and has her arm done warm. Lena asks for a seat at the window,
+on the left. Elias and Vess hang two handsets, so that berth fourteen can be shut and she still hears everybody. Jiro wipes the number off himself. Lena and Tomas don't settle it.
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
