@@ -239,7 +239,7 @@ function courseStations() {
 }
 
 // SUN-MAP-LOOK-01: the little ships and stations, each by the name it has on the map, with how wide and how tall it is drawn. The
-// pictures are images/map_<name>.webp, made in code (no picture generator). One is asked for only once its place has a name.
+// pictures are images/map_<name>.webp, made with GPT Image 2.6 (picked by Manraj). One is asked for only once its place has a name.
 const COURSE_SHAPES = {
   "Earth": ["earth", 212, 212], "The rogue planet": ["planet", 92, 92], "The pad tug": ["tug", 74, 58], "The looping signal": ["signal", 60, 60], "Dawnbreak": ["dawnbreak", 88, 53],
   "The agri-annex": ["annex", 80, 62], "The severed blister": ["blister", 66, 58], "Fuel tender nine": ["tender", 72, 56], "The mail buoy": ["relay", 62, 48],

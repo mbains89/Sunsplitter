@@ -18,7 +18,7 @@
 //   effects, trust, affinity and lean. The flags of the rooms themselves are listed in src/state.js.
 // DEATH EXPOSURE: none. A room is one more way out of a deadly order or a crisis; it never takes one away.
 // DEAD SPEECH/APPEARANCE: every line is gated by isAlive. Tomas, Jiro and Vess are not aboard at the first two repairs.
-// IMAGE: none on rooms_plan, which shows a drawing of the ship (roomsPlanHtml). Wanted: a plate for each room.
+// IMAGE: none on rooms_plan, which shows the ship cut open (roomsPlanHtml, images/map_ship_plan.webp). Wanted: a plate for each room.
 // ═════════════════════════════════════════════════════════════════
 
 // name: in the middle of a sentence. order and hint: the button. label and use: the drawing, what it is called there and what it is for. warm: which end
