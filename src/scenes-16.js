@@ -489,30 +489,30 @@ registerScenes({
     text: () => {
       if (toldAgain()) return toldOtherwise("vess_signal"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-02
       if (opensOtherwise()) return costText(); // SUN-OTHER-MIDDLE-01
-      let t = `The long-range board lights on a carrier that has lived in the noise floor for eleven months, longer than the ship has had a crew. `;
+      let t = `There's somebody in the static. She has been in it for eleven months, and that's longer than the ship has had a crew. `;
       if (isAlive("mira")) {
-        t += `Mira's filters finally pull a clean string.`;
+        t += `Mira has been taking the static off her in layers, like old paint. "There," she says. "Nobody talk."`;
       } else {
-        t += `The automatic filters finally pull a clean string.`;
+        t += `Tonight the filters have got down to her.`;
       }
       // SUN-SECOND-RUN-01: what became of the earlier looping signal (flags.signal), which nothing
       // used to say. It stays unexplained; it only is not her. Text only.
       t += {
-        chase: state.flags.tug ? `\n\nIt is not the string you turned the ship for. The tug went quiet behind you a long time ago. This was underneath it.` // SUN-TUG-BRANCH-01
-          : `\n\nIt is not the looping string you turned the ship for. That one thinned out and never became anybody. This was underneath it.`,
-        ignore: `\n\nThe last carrier you logged only repeated itself. This one is asking for something.`,
-        study: `\n\nIt is not the string you had decoded, forty percent of a name and then nothing. This one gives all of it.`
+        chase: state.flags.tug ? `\n\nIt isn't what you turned the ship for. The tug went quiet behind you a long time ago. This was underneath it.` // SUN-TUG-BRANCH-01
+          : `\n\nIt isn't the one that you turned the ship for. That one went thin, and never became anybody. This was underneath it.`,
+        ignore: `\n\nThe last one that you logged only repeated itself. This one is asking for something.`,
+        study: `\n\nIt isn't the one that you had decoded. That was forty percent of a name, and then nothing. This one gives you all of it.`
       }[state.flags.signal] || ``;
-      t += `\n\nAuthentication request. Protocol three. Dawnbreak fragment. Sole survivor. Docking on your aft collar. Acknowledge.\n\nThe voice is flat, timestamped, log-trained — a woman who has been her own captain for six years.`;
+      t += `\n\n"Authentication request, protocol three," says the voice. "Dawnbreak fragment. Sole survivor. Request docking on your aft collar. Acknowledge." It's a woman's voice, quite flat, and she gives the time after it. She has been her own captain for six years. Then, much faster: "Please. That isn't in the protocol."`;
       if (isAlive("mira")) {
-        t += `\n\nThe board shows the intercept geometry: relative velocity is matchable, and there is no second window on this heading. Mira does not look away from the board. "Reaction-mass cost isn't optional. The bus will have to run degraded to keep her relay core online."`;
+        t += `\n\n"We can meet her once, on this heading," says Mira, to the board. "It takes all the reaction mass that we'd kept back. Her relay would hang off our power, so everything else runs low, and I'll be the one who's up with it at four in the morning. I'm not saying don't."`;
       } else {
-        t += `\n\nThe geometry is clear from the boards: matchable, but the environmental bus will run degraded to power her relay core. No second window.`;
+        t += `\n\nThe board has worked it out. You can meet her once, on this heading. Her relay would hang off your power, so everything else would run low.`;
       }
       if (isAlive("elias")) {
-        t += `\n\n"Eleven months of listening," Elias says. "She already knows our hull ID. Decide whether that's a gift or a problem after she's aboard."`;
+        t += `\n\n"Eleven months she's been listening to us," says Elias. "She has our number. I don't like it. So bring her in, and I can not like it from close up."`;
       }
-      t += `\n\nMatching the fragment requires an immediate docking burn. The reaction mass it takes does not come back. The environmental bus will have to be re-routed; ${state.flags.power === "cut" ? `the lights you cut will stay cut` : `lights will be dimmer on the outer ring`} and the air will cycle slower.\n\n${anyLeftBehind() ? `She is waiting. Nobody in the room says what happened the last time somebody was.` : `She is waiting for an answer.`}`;
+      t += `\n\nIt would have to be now. What you burn doesn't come back, ${state.flags.power === "cut" ? `the lights that you cut would stay cut` : `the lights would be dimmer on the outer ring`}, and the air would go round more slowly.\n\n${anyLeftBehind() ? `She's waiting. Nobody in the room says what happened the last time that somebody was.` : `She's waiting for an answer.`}`;
       return t;
     },
     get choices() { return saidOtherwise([

@@ -426,7 +426,7 @@ export function vessCourseRetirementChecks(runtime) {
         flag: choice.flag || null
       })),
       retired: !scenes.vess_cost && retiredSceneExit("vess_cost") === "vess_signal",
-      carriesCost: /The reaction mass it takes does not come back/.test(renderText("vess_signal"))
+      carriesCost: /What you burn doesn.t come back/.test(renderText("vess_signal"))
     };
 
     const legacy = snapshotState();

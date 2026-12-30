@@ -12,8 +12,8 @@ registerScenes({
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people breathing it. Each voice only while alive.
       let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker, and people have started taking the ladders slowly.\n\n`;
-      if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. It eats a filter every six hours. A change takes me four," she says. "That holds until I need to sleep."\n\n`;
-      if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. I'd like to stop writing 'tired.'"\n\n`;
+      if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. Don't stand on it," she says. "It eats a filter every six hours. A change takes me four. That holds until I need to sleep."\n\n`;
+      if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well."\n\n`;
       // SUN-WEAK-SCENES-01: some of the people breathing it have breathed bad air before
       const ring = state.flags.ring;
       if (["mask_sela", "mask_amara"].includes(ring)) t += `You knew it before the gauge did. Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;

@@ -13,7 +13,7 @@ const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = new Set(), got = new Set(), rnd = seededRandom(20261225), one = list => list[Math.floor(rnd() * list.length)];
   const WHO = Object.keys(CREW_WORDS), LATE = ["tomas", "jiro", "vess"], ASK = Object.keys(CREW_QUESTIONS);
-  const words = WHO.flatMap(who => ASK.flatMap(q => CREW_WORDS[who][q].map(([, t]) => t)));
+  const words = WHO.flatMap(who => ASK.flatMap(q => CREW_WORDS[who][q].map(([, t]) => t))).concat(WHO.flatMap(who => CREW_MOODS[who].map(([, t]) => t)));
   if (new Set(words).size !== words.length) errors.add("an answer is written twice");
   for (const who of WHO) for (const q of ASK) { const rows = CREW_WORDS[who][q]; if (rows.length < 3) errors.add(who + " " + q + ": only " + rows.length); if (rows.at(-1)[0] || rows.slice(0, -1).some(([when]) => !when)) errors.add(who + " " + q + ": the last row, and only that, has no condition"); }
   const about = { lena: ["elias"], elias: ["mira", "lena"], mira: ["elias"], amara: ["sela"], sela: ["amara"] };
@@ -29,6 +29,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const w of WHO) { if (isAlive(w) && rnd() < (often ? 0.4 : 0.05)) kill(w, "test"); state.trust[w] = one([10, 40, 90]); if (rnd() < 0.15) state.romance[w] = true; if (rnd() < 0.1) state.promises[w] = "broken"; }
     state.supplies = one([5, 60]); state.integrity = one([10, 60]); state.cohesion = one([10, 50, 90]);
     const before = JSON.stringify(state);
+    for (const who of WHO) { const mood = crewMood(who); if (!!mood !== wordsOpen(who)) errors.add(who + ": a mood with nobody to have it, or none"); got.add(mood); }
     for (const who of WHO) for (const q of ASK) {
       const t = crewWord(who, q), at = who + " " + q;
       const boarding = trail && { tomas: "act2_tether_dock", jiro: "act3_reckoning_cut", vess: "vess_boarding" }[who] === runBacklog.entries[0].s;
