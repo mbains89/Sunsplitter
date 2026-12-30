@@ -7,6 +7,7 @@ const live = [
   "scripts/guards/hollow-stub.mjs",
   "scripts/guards/tip-sync-churn.mjs",
   "scripts/guards/portrait-fallback.mjs",
+  "scripts/guards/tidy-code.mjs",
 ];
 const replays = [
   ["scripts/guards/hollow-stub.mjs", "--replay-416"],
@@ -18,6 +19,7 @@ const replays = [
 ];
 const passes = [
   ["scripts/guards/tip-sync-churn.mjs", "--replay-roadmap"],
+  ["scripts/guards/tidy-code.mjs", "--self-test"],
 ];
 
 let failed = 0;

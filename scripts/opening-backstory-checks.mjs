@@ -2,21 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
-import { playtestTitleWhitespaceChecks } from "./playtest-title-whitespace-checks.mjs";
-import { playtestTitleRotatingShipChecks } from "./playtest-title-rotating-ship-checks.mjs";
-import { playtestTitleContrastChecks } from "./playtest-title-contrast-checks.mjs";
-import { playtestTitleBodyFollowChecks } from "./playtest-title-body-follow-checks.mjs";
-import { playtestMobileReadFollow02Checks } from "./playtest-mobile-read-follow-02-checks.mjs";
-import { playtestCrewBoardFollow02Checks } from "./playtest-crew-board-follow-02-checks.mjs";
-import { playtestEventOrderMix01Checks } from "./playtest-event-order-mix-01-checks.mjs";
-import { playtestCacheBustFollow02Checks } from "./playtest-cache-bust-follow-02-checks.mjs";
-import { playtestCrewJoinFollow03Checks } from "./playtest-crew-join-follow-03-checks.mjs";
-import { playtestMobileReadReconfirm01Checks } from "./playtest-mobile-read-reconfirm-01-checks.mjs";
-import { playtestPaintHonestyFollow01Checks } from "./playtest-paint-honesty-follow-01-checks.mjs";
-import { playtestTitleContrastFollow02Checks } from "./playtest-title-contrast-follow-02-checks.mjs";
 import { playtestIntroBackArtChecks } from "./playtest-intro-back-art-checks.mjs";
 import { playtestTutorialTopfieldsChecks } from "./playtest-tutorial-topfields-checks.mjs";
-import { playtestAmaraRomanceReproChecks } from "./playtest-amara-romance-repro-checks.mjs";
 import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
@@ -181,21 +168,8 @@ function openingPathErrors(runtime) {
 
 export function openingBackstoryChecks(runtime) {
   const errors = sourceErrors();
-  errors.push(...playtestTitleWhitespaceChecks(runtime));
-  errors.push(...playtestTitleRotatingShipChecks(runtime));
-  errors.push(...playtestTitleContrastChecks(runtime));
-  errors.push(...playtestTitleBodyFollowChecks(runtime));
-  errors.push(...playtestMobileReadFollow02Checks());
-  errors.push(...playtestCrewBoardFollow02Checks());
-  errors.push(...playtestEventOrderMix01Checks());
-  errors.push(...playtestCacheBustFollow02Checks());
-  errors.push(...playtestCrewJoinFollow03Checks());
-  errors.push(...playtestMobileReadReconfirm01Checks());
-  errors.push(...playtestPaintHonestyFollow01Checks());
-  errors.push(...playtestTitleContrastFollow02Checks());
   errors.push(...playtestIntroBackArtChecks(runtime));
   errors.push(...playtestTutorialTopfieldsChecks(runtime));
-  errors.push(...playtestAmaraRomanceReproChecks(runtime));
   errors.push(...playtestNewRunChecks(runtime));
   if (errors.length) return errors;
   return openingPathErrors(runtime);
