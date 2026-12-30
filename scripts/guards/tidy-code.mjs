@@ -8,6 +8,7 @@
  *   UNKNOWN_NAME  the game uses a name that nothing declares where it is used: a slip of the pen, or something that was renamed.
  *                 In a line that few runs reach, no played run would find it;
  *   TWICE         two src files declare the same name at the top. The later one takes the place of the first without a word;
+ *   LOCKS_TWICE   two locks in artifacts/LOCKS.md have the same number;
  *   SCENE_GONE    a scene of the base branch is gone. A save can be parked on it: give it an exit in
  *                 RETIRED_SCENE_EXITS (src/engine-save.js).
  *  --self-test runs each rule on a small bad example. */
