@@ -105,7 +105,7 @@ There's room for about two steps in any direction. You go round and round the be
     friend: [`"You're the best friend I've got on this ship."`, `"Ah," says Amara. It takes her once round the beans. Then she gives you a squeeze that you can feel in your ribs. "I'd sooner be told than be left guessing, love," she says. "You still owe me for the bread, so."`]
   },
   sela: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => {
       const told = [isAlive("lena") && `Lena said that I should wash.`, isAlive("elias") && `Elias said that I should not be late.`, isAlive("mira") && `Mira said ninety minutes, with a break.`,
         isAlive("amara") && `Amara said that I should let you talk about yourself, and that I would find that you did not need any help with it.`, isAlive("tomas") && `Tomas said that I should bring something to eat.`].filter(Boolean).slice(0, 4);
@@ -129,9 +129,9 @@ At the far end she gives you one of the biscuits. She has been wanting to eat he
 registerScenes({
 
   // PRE: before time_pass, two or more of the four living | WRITES: almost by choice | DEATH: none
-  // IMAGE: images/four_notes_door.jpg when there are four notes, or REUSE images/corridor_pressure_4.jpg
+  // IMAGE: images/four_notes_door.jpg when there are four notes, or REUSE images/corridor_variant_2.jpg
   almost: {
-    get image() { return almostAsked().length === 4 ? "images/four_notes_door.jpg" : "images/corridor_pressure_4.jpg"; },
+    get image() { return almostAsked().length === 4 ? "images/four_notes_door.jpg" : "images/corridor_variant_2.jpg"; },
     onEnter: () => { if (almostAsked().length < 2) return "lives_back"; },
     text: () => {
       const asked = almostAsked(), many = numberWord(asked.length);

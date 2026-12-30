@@ -19,9 +19,9 @@
 registerScenes({
 
   // PRE: troubleHandoff, collar_trouble = "word" | WRITES: collar_end by choice; declared integrity and cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   trouble_word: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => {
       let t = `The collar's holding. There's one hatch left between you, and it's shut.
 
@@ -47,9 +47,9 @@ Nobody aboard has any idea what it is today.
   },
 
   // PRE: troubleHandoff, collar_trouble = "mike" | WRITES: collar_end by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   trouble_mike: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/corridor_pressure_3.jpg",
     text: () => {
       let t = `The collar's holding, and the air on both sides is nearly the same. There are a few minutes to wait. Somebody has left the channel to the lock open.
 

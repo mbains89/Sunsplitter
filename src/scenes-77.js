@@ -226,9 +226,9 @@ It comes into the lock by itself and settles, and puts out its lamp. There are t
   },
 
   // PRE: tug "shut", at the vault face | WRITES: tug_end by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
   tug_tape: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/corridor_pressure_4.jpg",
     text: () => {
       const who = ["mira", "lena", "amara", "elias", "sela"].find(isAlive);
       let t = who === "mira" ? `"There's a camera on the loading arm," Mira says. "It's for insurance claims. I was looking at the elbow bearing." She has put a tablet down in front of you, with the picture stopped. "I've watched it once. I'd prefer not to do that again, so please hold it yourself."`

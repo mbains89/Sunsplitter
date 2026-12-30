@@ -126,9 +126,9 @@ const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that
 registerScenes({
 
   // PRE: hub offer, at least three living | WRITES: drift "none" when it is put off | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   drift_bell: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `There is a bearing at the hub of the ship that wants dressing. It can't be dressed while it is turning, and the turning is what keeps everybody's feet on the deck.${state.flags.farewell ? ` She has been stopped once already, for the dead. Nobody thought about a bearing that night.` : ``}
 
 An hour, says the work order. There is a list pinned under it of things to be tied down. The list runs to four pages, and somebody has written at the bottom: "and yourselves."

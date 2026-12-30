@@ -432,9 +432,9 @@ registerScenes({
     }
   },
 
-  // PRE: hour_chair | WRITES: hour_did by choice | DEATH: none | IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // PRE: hour_chair | WRITES: hour_did by choice | DEATH: none | IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
   hour_alone: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/observation_bridge_alt_3.jpg",
     onEnter: () => { if (!hourWho() || !isAlive(hourWho())) return "lives_back"; },
     text: () => hourWho() ? HOURS[hourWho()].trouble : ABSENT_CAST_TEXT,
     get choices() {

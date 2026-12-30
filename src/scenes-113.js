@@ -62,7 +62,7 @@ Elias hasn't been watching the table. He has been watching your hands.
   },
 
   event: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     text: () => `At three in the morning the alarm goes off, on every deck. It's you. You did it. You're standing at the end of the corridor with a stopwatch.
 
 There are nine pressure doors between the berths and the bow. You want every one of them shut, with everybody on the right side of it.${beforeCrew({

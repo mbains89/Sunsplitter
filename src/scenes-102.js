@@ -69,9 +69,9 @@ function wakeupEndingLine() {
 
 registerScenes({
 
-  // PRE: asideHandoff | WRITES: wakeup_say, or wakeup = "old", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
+  // PRE: asideHandoff | WRITES: wakeup_say, or wakeup = "old", by choice | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   wakeup_box: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `Every morning at half past six, a man says GOOD MORNING, PIONEERS out of the wall on the habitation deck. He was recorded on Earth, and he was having a wonderful day. The tape's been wearing out. This morning he said it for twenty minutes, very slowly, in the voice of a dying cow.
 
 There's a box on the wall under the speaker, with a red button on it, and a label.
@@ -87,7 +87,7 @@ You look both ways along the corridor. You hold down the button. The box says, R
 
   // PRE: one part said | WRITES: wakeup_say, by choice | DEATH: none | IMAGE: as above
   wakeup_more: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `"${wakeupWords()[0] || WAKEUP_PARTS[0].brisk}"
 
 LOVELY, says the box. AND WHAT DO WE HAVE TO LOOK FORWARD TO?
@@ -98,7 +98,7 @@ You hadn't thought about that. You've still got your thumb on the button, and it
 
   // PRE: two parts said | WRITES: wakeup_say, by choice | DEATH: none | IMAGE: as above
   wakeup_last: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `"${wakeupWords()[1] || WAKEUP_PARTS[1].brisk}"
 
 SUPER, says the box. AND HOW WOULD YOU LIKE TO SAY GOODBYE?
@@ -109,7 +109,7 @@ A little red light comes on. You've got about four seconds.`,
 
   // PRE: three parts said | WRITES: wakeup, by choice; declared integrity, supplies and cohesion | DEATH: none | IMAGE: as above
   wakeup_play: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `The box thinks about it. Something goes round inside, and clicks, and then it plays you back.
 
 ${state.flags.wakeup_fix === "clapping" ? `First there's a gong. Then about four hundred people start clapping. Then it's you, and you sound as if you're at the bottom of a bucket.` : `It's you, and you sound as if you're at the bottom of a bucket.`}
@@ -133,7 +133,7 @@ IMPROVED! says the box.`,
 
   // PRE: wakeup = "kept" | "plain" | WRITES: wakeup = "knock", by choice; declared cohesion and supplies | DEATH: none | IMAGE: as above
   wakeup_morning: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => {
       const tone = wakeupTone(), says = {
         kind: [["amara", `"Was that you?" says Amara. "I thought I'd died, and somebody was being nice about it."`], ["lena", `Lena has written down the time. "Four people got up the first time," she says. "I'd like to keep it on prescription."`],
