@@ -184,7 +184,7 @@ registerScenes({
       let t = near ? `One kettle isn't enough for all of you anymore, so there are two, one at each end. Everybody's at the same table. It's loud. Somebody is telling a story with a ladle.\n\n${voicesFor("future").length && voicesFor("living").length ? `It takes you a while to hear that there are two conversations.` : `It takes you a while to hear that it's one long conversation, and that nobody has mentioned the other side of it.`}\n\n`
         : visibleLivingCrewCount() <= 4 ? `There are few enough of you left to sit at one table. You don't. There are two kettles in the galley now, and nobody decided it.\n\n`
         : `There are two kettles in the galley now. Nobody decided it.\n\n`;
-      t += fileFactionLine(); // SUN-ELIAS-FILE-01
+      t += fileFactionLine() + ownSupperLine(); // SUN-ELIAS-FILE-01, SUN-OWN-STORY-01
       if (roomFixed("kitchen") && smallStores()) t += supperAside(7, `There's bread up from the big kitchen. It's one loaf, and it has been cut so thin that you can see the lamp through it.\n\n`); // SUN-THIRD-READING-01
       else if (roomFixed("kitchen")) t += supperAside(7, near ? `There's bread up from the big kitchen, in two baskets, and one of them has gone round twice.\n\n` : `Nobody has been down to the long table since the day before yesterday. The bread's still being made. It comes up here in two baskets.\n\n`); // SUN-REBUILD-SHIP-01
       // SUN-CORRIDOR-PACE-01: the evening they had together, if they had one.

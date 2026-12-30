@@ -354,6 +354,11 @@ function lastCourseMarks(slot) {
 function lastLives(slot) {
   return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
 }
+// SUN-OWN-STORY-01 (L-106): the four who had a story of their own in that run, and then the four from the run before it.
+function lastOwn(slot) {
+  const last = lastRuns(slot).find(flags => isOwnDraw(flags.own, 1));
+  return last ? [last.own, isOwnDraw(last.own_was, 2) ? last.own_was : ""].filter(Boolean).join("-").split("-").slice(0, OWN_DRAW * 2).join("-") : null;
+}
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
@@ -376,7 +381,7 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -417,6 +422,7 @@ function beginFreshCampaign(opts) {
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
+  const lastOwns = lastOwn(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
   const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = nextTelling(lastTelling);
@@ -445,6 +451,7 @@ function beginFreshCampaign(opts) {
     if (lastHour) state.flags.hour_was = lastHour;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
+    if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)

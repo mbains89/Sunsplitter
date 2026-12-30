@@ -54,6 +54,7 @@ function crewWord(who, question) {
 function crewMood(who) {
   if (!wordsOpen(who)) return "";
   const now = wordNow(who);
+  if (!now.broken && !now.love && ownMood(who)) return ownMood(who); // SUN-OWN-STORY-01, src/scenes-145.js
   return CREW_MOODS[who].find(([when]) => !when || when(now))[1];
 }
 const CREW_MOODS = {
@@ -156,6 +157,8 @@ const CREW_WORDS = {
       [c => c.told, `"Time," said Lena. "You'd think I'd have something cleverer." Then she told you that you were standing badly, and pushed your shoulders back herself.`],
       [c => c.treated, `"A boring patient," said Lena. "Somebody who comes in every week for a year, to complain about a knee. I might be here for some of that now."`],
       [c => c.love, `"You, in a chair, eating something, with me watching," said Lena. "It isn't romantic. I've been thinking about it all day."`],
+      [c => ["signed", "sat"].includes(c.f.had_lena), `"Another one of those days off," said Lena. "I went to bed, and nobody died. I've been furious about it all week."`],
+      [c => c.f.had_lena === "kept", `"My day off," said Lena. "I asked for it, and I'm still here. I'm not cross. I've got it written down."`],
       [c => c.late, `"Eight hours when nobody needs me," said Lena. "That's a lie. I'd last about two."`],
       [null, `"For one person on this ship to sit down when I tell them to," said Lena. "You can start."`]
     ],
@@ -205,6 +208,8 @@ const CREW_WORDS = {
     want: [
       [c => c.broken, `"Somebody who does what they say," said Elias. "It needn't be you."`],
       [c => c.love, `"This," said Elias. He thought about whether to say any more. "And a lock on it."`],
+      [c => ["round", "both"].includes(c.f.had_elias), `"Nothing," said Elias. He seemed to be checking. "I had it. I was asleep."`],
+      [c => c.f.had_elias === "watch", `"To hear you snoring when I go by," said Elias. "Then I know that it's working."`],
       [c => c.over, `"To leave a door open and go to bed," said Elias. "I tried it last night. I got up."`],
       [c => c.ring, `"For somebody to tell me I'm off duty," said Elias. "You never have. I wouldn't know what to do. I'd like to hear it, though."`],
       [null, `"Nobody running," said Elias. "That's all. People don't run with good news."`]
@@ -250,6 +255,8 @@ const CREW_WORDS = {
       [null, `"Somebody has used my ten-millimeter wrench," said Mira. "It was back in the right slot, and it was the wrong way up. I'm going to ask everybody, one at a time."`]
     ],
     want: [
+      [c => ["listen", "signed"].includes(c.f.had_mira), `"I've had it," said Mira. "The heater. It's still mended. I'd like a second one, to be sure that it wasn't luck."`],
+      [c => ["note", "again", "right"].includes(c.f.had_mira), `"For people to be told when I'm wrong, and when I'm right," said Mira. "Both. With the date."`],
       [c => c.torn, `"Plate steel," said Mira. "I know that other people say something nice. I want forty square meters of it, eight millimeters thick."`],
       [c => c.wary, `"I'd like you to say, 'Mira was right,' with other people in the room," said Mira. "Once. I'd make a note of the time, and I'd never bring it up again."`],
       [c => c.love, `"To be sure," said Mira. "I'm at ninety-one percent. I've never been at ninety-one about a person. Don't say anything. You'll move it."`],
@@ -296,6 +303,8 @@ const CREW_WORDS = {
     want: [
       [c => c.broken, `"I'd like you to come to supper, Commander," said Brother Tomas, very politely. "You needn't say anything about it."`],
       [c => c.love, `"I've got it," said Brother Tomas. "It's very inconvenient. I keep on wanting it."`],
+      [c => c.f.had_tomas === "sela", `"One word off a sentence," said Tomas. "She said 'not yet.' I'm waiting for her to stop saying the first part."`],
+      [c => ["too", "no", "vault"].includes(c.f.had_tomas), `"I asked for it already," said Tomas. "You were there. I didn't get what I'd wanted, and I've slept ever since. How are you sleeping?"`],
       [c => c.f.manifest === "read", `"To give somebody a handful of seed, and for that to put it right," said Brother Tomas. He looked at his hands. "I expect that you meant something more like socks."`],
       [c => c.over, `"A row of beans, and somebody to complain to about the slugs," said Brother Tomas. "We haven't got any slugs. I find that I miss them."`],
       [null, `"To be shouted at, I think," said Brother Tomas. "Everybody has been so careful with me since I was found. I was hoping that by now somebody would have told me I was in the way."`]
@@ -343,6 +352,8 @@ const CREW_WORDS = {
     want: [
       [c => c.broken, `"Nothing from you, Commander," said Amara. She calls everybody "love."`],
       [c => c.love, `"For you to ask me that again with your boots off," said Amara.`],
+      [c => ["told", "flat"].includes(c.f.had_amara), `"Do you know, somebody asked me that on Tuesday," said Amara, "and I told them. I was at it for an hour. You'll have to come back when I've thought of more."`],
+      [c => c.f.had_amara === "badly", `"To hear you do me again, love," said Amara. "In front of people. I've been telling them about it."`],
       [c => c.hungry, `"Butter," said Amara. "A pound of it, and a spoon, and nobody looking."`],
       [c => c.over, `"To go home," said Amara. "I know, love. I know that it's not there. You asked me what I want. You didn't ask me what I'd settle for."`],
       [null, `"Do you know, you're the first who's asked?" said Amara. "They ask me what's for supper." She thought about it for so long that something burned. "I'd like somebody to cook for me, so."`]
@@ -386,6 +397,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.love, `"For you to stay until I've finished the page," said Jiro. "I could finish it faster. I'm not going to."`],
+      [c => !!c.f.had_jiro, `"More chairs," said Jiro. He heard how that sounded. "One more chair," he said. "To be accurate."`],
       [c => c.over, `"To stand on something," said Jiro. "I've only ever drawn the line that goes there. I'd like to be at the end of one, and find out that I was four meters out."`],
       [c => c.wary, `"For you to read a page down to the bottom," said Jiro. "The part that matters is always at the bottom. I know that it's a fault. That's still where it is."`],
       [null, `"I've put a second chair in observation," said Jiro. "It's for the charts." He thought about it. "Charts don't need a chair."`]
@@ -430,6 +442,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.love, `"I would like to dance with you, and to be bad at it," said Sela. "And I would like you not to tell me that I was good."`],
+      [c => !!c.f.had_sela, `"I am making a list," said Sela. "There is a ladle on it already, and I have crossed that out. I did not know that they could be crossed out."`],
       [c => c.over, `"A door with a key," said Sela. "I would leave it open. But it would be me who had left it open."`],
       [c => c.alive("elias") && c.ring, `"I want to beat Elias at cards," said Sela. "He lets me win. I have told him that if he does it again, I will not speak to him for a week. He could see that I meant it."`],
       [null, `"Something that was not given to me," said Sela. "I have a bunk, and a blanket, and a cup, and I have said thank you for each of them. I am tired of saying thank you."`]
@@ -472,6 +485,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.love, `"I'd like you to look for me first, when you come into a room," said Vess, very fast. "Cancel that. No. Don't cancel it. Message ends."`],
+      [c => !!c.f.had_vess, `"For somebody else to do Thursdays," said Vess. "It's always me on Thursdays. It isn't FAIR." She looked delighted.`],
       [c => c.over, `"For nothing to happen, and for me not to notice," said Vess. "I nearly did it yesterday. Then I noticed."`],
       [c => c.late, `"For somebody to shout my name," said Vess. "When it goes wrong, you all shout for each other, and you all know which way to run. I'd like to be one of the ones you shout for."`],
       [null, `"To be ordinary," said Vess. "I came in, and somebody said, 'Oh, it's only Vess.' I went out and came in again, to see if they'd say it twice."`]
