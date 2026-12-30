@@ -156,8 +156,8 @@ const POSTS_GO = {
   },
   get trust() { const slate = postsHeld(); return Object.fromEntries(POST_KEYS.filter(post => slate[post]).map(post => [slate[post], { good: 3, bad: -4 }[postFit(post, slate[post])] || 1])); },
   get reply() {
-    const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "";
-    return [...["count", "crawl", "wheel", "door"].map(said), postsEnd(slate)].filter(Boolean);
+    const slate = postsHeld(), said = post => slate[post] ? POSTS_DONE[post][slate[post]] : "", both = (...posts) => posts.map(said).filter(Boolean).join("\n\n");
+    return [both("count", "crawl"), both("wheel", "door"), postsEnd(slate)].filter(Boolean);
   }
 };
 
