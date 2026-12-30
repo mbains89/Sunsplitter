@@ -41,6 +41,8 @@
 #main.turn-tight .scene-text { line-height: calc(1.45 * var(--reader-leading, 1)); }
 #main.turn-tight #choices { gap: 5px; }
 #main.turn-tight #choices > button { padding: 5px 12px; line-height: calc(1.25 * var(--reader-leading, 1)); }
+#main.turn-tight #choices:has(> .turn-half) { display: grid; grid-template-columns: 1fr 1fr; }
+#main.turn-tight #choices:has(> .turn-half) > :not(.turn-half) { grid-column: 1 / -1; }
 #main.turn-tight #choices .choice-label { font-size: 0.94em; }
 #main.turn-tight #choices .choice-label > b { display: inline; }
 

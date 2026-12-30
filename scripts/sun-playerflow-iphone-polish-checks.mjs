@@ -96,7 +96,8 @@ for (const engine of ["chromium", "webkit"]) {
         return { side: Math.max(...shown.map(b => Math.max(cue.left - b.left, b.right - cue.right))), foot: Math.abs(cue.bottom - edge), height: cue.height - choicesCueRoom(), over: Math.max(...shown.map(b => b.bottom - cue.top)) };
       });
       assert.ok(bar.side <= 1 && bar.foot <= 1 && Math.abs(bar.height) <= 1 && bar.over <= 1, `${at}: the cue covers part of a choice (${JSON.stringify(bar)})`);
-      for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(1100); }
+      await page.waitForTimeout(600); // the picture folds away as the text moves, and that can bring them all in
+      for (let n = 0; n < 8 && await page.isVisible("#choices-more-btn"); n++) { await page.tap("#choices-more-btn"); await page.waitForTimeout(700); }
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue never brought the last choice in`);
 
       // The picture.

@@ -41,7 +41,7 @@ function turnBegins(still) {
   if (!text) return;
   const room = turnRoom(), wrap = turnPicture();
   document.getElementById("main").classList.remove("turn-tight");
-  if (!freeTimeOn()) turnCut(text, room, wrap);
+  turnCut(text, room, wrap);
   turnLay();
   const answer = turnPages[0]?.answer;
   if (freeTimeOn() && answer) {
@@ -60,14 +60,17 @@ function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P
 
 // The pieces that the text comes in.
 function turnCut(text, room, wrap) {
-  turnPieces(text.querySelectorAll("p"), room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
+  const all = [...text.querySelectorAll(":scope > p")], replies = all.filter(p => p.classList.contains("choice-reply")), made = document.getElementById("choice-made");
+  if (!freeTimeOn()) turnPieces(all.filter(p => !replies.includes(p)), room - (wrap ? room * TURN_PICTURE_GOOD : 0) - TURN_BAR);
+  // An answer stands under what you chose, and a long one goes on over the page.
+  turnPieces(replies, Math.max(110, room - (wrap ? TURN_PICTURE_LEAST : 0) - TURN_BAR - 20 - (made ? turnTall([made]) : 0)));
   // The buttons are many, or long: only the end of the last piece stands over them, three lines at least.
   const last = text.lastElementChild;
-  if (last?.tagName === "P") turnPieces([last], Math.max(84, room - (wrap ? TURN_PICTURE_LEAST : 0) - turnButtons(true)));
+  if (last?.tagName === "P" && !freeTimeOn()) turnPieces([last], Math.max(84, room - (wrap ? TURN_PICTURE_LEAST : 0) - turnButtons(true)));
 }
 // How much room the buttons take, before they're shown; tight is the closer setting, for when they're many.
 function turnButtons(tight = false) {
-  const main = document.getElementById("main"), all = ["choices", "hold-it"].map(id => document.getElementById(id)), waiting = all.map(el => el.classList.contains("reveal-pending"));
+  const main = document.getElementById("main"), all = ["choices", "hold-it", "posts-board"].map(id => document.getElementById(id)).filter(Boolean), waiting = all.map(el => el.classList.contains("reveal-pending"));
   all.forEach(el => el.classList.remove("reveal-pending")); main.classList.toggle("turn-tight", tight);
   const tall = turnTall(all);
   all.forEach((el, at) => el.classList.toggle("reveal-pending", waiting[at])); main.classList.remove("turn-tight");
@@ -139,11 +142,16 @@ function turnShow(source) {
   main.classList.remove("turn-tight");
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
   let rest = game.offsetHeight;
-  if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); rest = game.offsetHeight; }
+  if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); turnPairs(); rest = game.offsetHeight; }
   const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;
   main.scrollTop = 0;
+}
+// Short buttons stand two in a row, when there are many: "Ask Lena.", "Ask Elias."
+function turnPairs() {
+  const short = gameplayChoiceButtons().map(btn => btn.textContent.trim().length <= 20 ? btn : null);
+  for (let i = 0; i < short.length - 1; i++) if (short[i] && short[i + 1]) { short[i].classList.add("turn-half"); short[++i].classList.add("turn-half"); }
 }
 // Free time: the faces, and one line of the story.
 function turnFaces() {
@@ -180,7 +188,7 @@ function turnShowWhole() {
 // A paragraph that would push the picture off the screen comes in two or three pieces, between sentences. No word is left out.
 function turnPieces(all, room) {
   for (const p of [...all]) {
-    if (p.closest("#choice-made") || p.classList.contains("choice-reply") || !p.__line && p.children.length) continue;
+    if (!p.__line && p.children.length) continue;
     const hidden = p.classList.contains("reveal-hidden"); p.classList.remove("reveal-hidden");
     const pieces = Math.ceil((p.offsetHeight - (p.__line ? 24 : 0)) / (room - (p.__line ? 24 : 0)));
     p.classList.toggle("reveal-hidden", hidden);
@@ -244,7 +252,7 @@ function turnAgain() {
   if (!turnPages) return;
   if (!turnOn()) { if (sceneReveal) finishSceneReveal("setting"); document.getElementById("main").classList.remove("turn"); return turnShowWhole(); }
   const piece = turnPages[turnAt].els.find(el => el.tagName === "P");
-  if (!freeTimeOn()) turnCut(turnText(), turnRoom(), turnPicture());
+  turnCut(turnText(), turnRoom(), turnPicture());
   turnLay();
   turnAt = Math.max(0, turnPages.findIndex(page => page.els.includes(piece)));
   turnShow("setting");
