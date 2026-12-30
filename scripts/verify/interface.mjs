@@ -191,7 +191,7 @@ export function accessibilityRuntimeChecks(runtime) {
   if (fixture.invalidAlternatives.length) {
     errors.push(`scene image alternative failures: ${JSON.stringify(fixture.invalidAlternatives.slice(0, 5))}`);
   }
-  if (fixture.statusAnnouncement !== "Ship status: 6 survivors, hull integrity 62%, cohesion 48%, supplies 61%, embryos 100%.") {
+  if (fixture.statusAnnouncement !== "Ship status: 6 survivors, hull integrity 62%, cohesion 48%, supplies 61%.") {
     errors.push(`status announcement drifted: ${JSON.stringify(fixture)}`);
   }
   if (fixture.crewExpanded !== "true") errors.push("Crew disclosure did not announce expanded state");
@@ -481,11 +481,12 @@ export function contentNoticeRevisitChecks(runtime) {
   const indexSource = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const engineSource = readEngineSource(ROOT);
   const cssSource = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
-  const titleBlock = indexSource.match(/<div id="title-screen"[\s\S]*?<section id="cinematic-screen"/)?.[0] || "";
-  if (!titleBlock.includes('id="btn-content-notice"') || !titleBlock.includes('onclick="revisitTone()"')) {
+  // SUN-CLEAN-LOOK-01: it stands in Settings, which the title opens.
+  const titleBlock = indexSource.match(/<div id="settings-view"[\s\S]*?<\/section>/)?.[0] || "";
+  if (!indexSource.includes('id="btn-title-settings"') || !titleBlock.includes('id="btn-content-notice"') || !titleBlock.includes('onclick="revisitTone()"')) {
     errors.push("title/utilities missing content-notice revisit control");
   }
-  if (!titleBlock.includes('id="content-notice-chip"') || !titleBlock.includes("Revisit content notice")) {
+  if (!titleBlock.includes('id="content-notice-chip"') || !titleBlock.includes("Content notice")) {
     errors.push("content-notice clarity chip/label missing on title");
   }
   if (!indexSource.includes("Adult sexual content is permanent.")) {

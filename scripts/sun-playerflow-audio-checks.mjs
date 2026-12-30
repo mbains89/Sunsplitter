@@ -121,7 +121,7 @@ function settingChecks(errors, summary) {
   if (store.getItem(KEY) !== "low") errors.push(`B: low was stored as ${store.getItem(KEY)}`);
   if (game.evaluate(`document.getElementById("btn-sound").textContent`) !== "Sound: low") errors.push("B: the title button does not follow the setting");
   game.evaluate(`cycleSound()`);
-  if (read() !== "off" || game.evaluate(`document.getElementById("menu-sound").textContent`) !== "Sound: off") errors.push("B: the Menu's Sound button must turn the setting and mirror it");
+  if (read() !== "off" || game.evaluate(`document.getElementById("btn-sound").textContent`) !== "Sound: off") errors.push("B: the Menu's Sound button must turn the setting and mirror it");
   if (/sound/i.test(game.evaluate("JSON.stringify(snapshotState())"))) errors.push("B: the setting reached a save snapshot");
   if (game.evaluate("shipSoundPlayer.available")) errors.push("B: the headless game has no Web Audio, so the player must be unavailable");
   const blocked = loadGame(ROOT);
@@ -227,8 +227,9 @@ async function playChecks(browser, base, errors, summary) {
   await until("coming back starts it again", r => r.context === "running");
 
   await page.tap("#btn-menu");
-  await page.tap("#menu-sound");
-  await page.tap("#menu-sound");
+  await page.tap("#menu-settings-open");
+  await page.tap("#btn-sound");
+  await page.tap("#btn-sound");
   await until("Sound: off stops the audio clock", r => r.context === "suspended");
   await page.reload();
   await page.waitForTimeout(200);

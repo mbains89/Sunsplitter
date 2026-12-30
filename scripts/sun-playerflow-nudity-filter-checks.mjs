@@ -20,7 +20,7 @@ const MAX_STEPS = 400;
 // picture was added, replaced or removed. Look at the changed picture, list it in
 // NUDITY_PICTURES (src/engine.js) or leave it off, then move this pin and AUDITED below.
 // This is the only place that holds it; scripts/swap-picture.py moves it by itself.
-const AUDITED_IMAGES_TREE = "be3a4d3572736b334840979af6922ec40c0621ca"; // + SUN-OPENING-PICTURES-03, Lena at the hatch, clothed, looked at (was 0bab4726); + SUN-OPENING-PICTURES-02, clothed
+const AUDITED_IMAGES_TREE = "f13e4112cf68b0215129e7f4934568055dccd1ef"; // + SUN-GPT-PICTURES-02, seven, all clothed, looked at (was 97275435); + SUN-GPT-PICTURES-01, eleven, all clothed, looked at (was be3a4d35); + SUN-OPENING-PICTURES-03, Lena at the hatch, clothed, looked at (was 0bab4726); + SUN-OPENING-PICTURES-02, clothed
 // The audited list: a bare breast, genitals or bare buttocks, or plainly nude with those hidden.
 const AUDITED = [
   "afterglow_amara.jpg", "afterglow_lena.jpg", "afterglow_mira.jpg", "afterglow_sela.jpg", "afterglow_vess.jpg",
@@ -265,7 +265,7 @@ function sourceChecks(errors) {
     const tag = index.match(new RegExp(`<button id="${id}"[^>]*>`))?.[0] || "";
     if (!tag.includes('type="button"') || !tag.includes('aria-pressed="false"') || !tag.includes('onclick="toggleCoverNudity()"')) errors.push(`G: ${id} is not a native toggle button with aria-pressed`);
   }
-  if (!/<div class="title-actions">[\s\S]*id="btn-cover-nudity"[\s\S]*<\/div>/.test(index)) errors.push("G: the setting is missing from the title utilities");
+  if (!/<div id="settings-view"[\s\S]*id="btn-cover-nudity"[\s\S]*<\/div>/.test(index)) errors.push("G: the setting is missing from Settings");
   if (!/id="cover-nudity-chip"[^>]*role="status"/.test(index)) errors.push("G: the title chip is missing or silent");
   const meta = index.match(/<div id="meta"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || "";
   if (!/<div class="meta-actions">\s*<button id="meta-text-pace"[\s\S]*id="meta-cover-nudity"/.test(meta)) errors.push("G: the in-run toggle is not in the footer actions after the text setting");

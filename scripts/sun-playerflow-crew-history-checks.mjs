@@ -67,13 +67,13 @@ try {
     const order = { text: "Sit down <beside> her.", next: "aftermath", effects: { cohesion: -3 }, trust: { lena: 5, elias: -5 } };
     showScene("intro_lena"); makeChoice(order); });
   const made = page.locator("#choice-made");
-  assert.match(await made.innerText(), /You chose:\s+Sit down <beside> her\./);
+  assert.match(await made.innerText(), /^You\s+Sit down <beside> her\./);
   assert.match(await made.innerText(), /−3 Cohesion/);
   assert.match((await made.innerText()).replace(/\s+/g, " "), /Lena ▲ warmer Elias ▼ colder/);
   await made.locator('[data-crew="lena"]').tap();
   const sheet = page.locator("#crew-sheet");
   assert.match(await sheet.innerText(), /You and Lena[\s\S]*What's left[\s\S]*What you've done[\s\S]*The first talk, outside medbay\s+Sit down <beside> her\./);
-  assert.equal(await page.locator("#crew-sheet-close").textContent(), "Back");
+  assert.equal(await page.locator("#crew-sheet-close").getAttribute("aria-label"), "Back");
   await page.locator("#crew-sheet-next").tap();
   assert.match(await sheet.innerText(), /You and Elias/);
   assert.ok(await page.evaluate(() => { const s = document.getElementById("crew-sheet"); return s.scrollWidth <= s.clientWidth; }), "D: the page is wider than the phone");

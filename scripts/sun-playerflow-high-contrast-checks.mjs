@@ -33,13 +33,6 @@ export function sunPlayerflowHighContrastChecks() {
       }
     },
     {
-      name: "intro pause pressed",
-      ok: () => {
-        const rule = ruleFor(parsed, '#cinematic-pause[aria-pressed="true"]');
-        return rule && rule.body.includes("Highlight") && (rule.body.includes("underline") || rule.body.includes("outline"));
-      }
-    },
-    {
       name: "disabled choice",
       ok: () => {
         const disabled = ruleFor(parsed, ".choice-btn:disabled");
@@ -60,7 +53,7 @@ export function sunPlayerflowHighContrastChecks() {
     return errors;
   }
   cases.forEach((item, index) => {
-    if (!item.ok()) errors.push(`case ${index + 1}/5 failed: ${item.name}`);
+    if (!item.ok()) errors.push(`case ${index + 1}/4 failed: ${item.name}`);
   });
   for (const needle of pcViewportChecks(ROOT)) errors.push(`pc-viewport needle: ${needle}`);
   return errors;
@@ -72,5 +65,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error("FAIL sun-playerflow-high-contrast", errors);
     process.exit(1);
   }
-  console.log("PASS sun-playerflow-high-contrast 5/5 (forced-colors block; selected chip, crew open, pause pressed, disabled choice, focus-visible; pc-viewport needles hold)");
+  console.log("PASS sun-playerflow-high-contrast 4/4 (forced-colors block; selected chip, crew open, disabled choice, focus-visible; pc-viewport needles hold)");
 }

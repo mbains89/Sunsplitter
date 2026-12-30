@@ -109,7 +109,7 @@ function checkEntry(errors) {
   const calls = [...INDEX.matchAll(/openGallery\(/g)].length;
   const title = INDEX.slice(INDEX.indexOf('<div id="title-screen"'), INDEX.indexOf('<section id="cinematic-screen"'));
   if (calls !== 1 || !/<div class="title-actions">[\s\S]*id="btn-gallery"[^>]*onclick="openGallery\(\)"/.test(title)) errors.push("A: the gallery must have exactly one entry, the title's Gallery button");
-  if (!/id="btn-gallery" class="btn hidden"/.test(INDEX)) errors.push("A: the Gallery button must start hidden in the markup");
+  if (!/id="btn-gallery" class="btn btn-quiet hidden"/.test(INDEX)) errors.push("A: the Gallery button must start hidden in the markup");
   const meta = INDEX.slice(INDEX.indexOf('<div id="meta"'), INDEX.indexOf("<script"));
   if (/gallery/i.test(meta)) errors.push("A: the in-run bar names the gallery");
   return out;

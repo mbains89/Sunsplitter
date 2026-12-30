@@ -51,6 +51,20 @@ function syncMenuReturnTitleChip() {
     : saveSlotTakenElsewhere(activeSaveSlot) ? saveSlotTakenChip(activeSaveSlot)
     : menuKeepsFinishedRun() ? MENU_RETURN_TITLE_CHIP_KEPT : MENU_RETURN_TITLE_CHIP;
   chip.classList.toggle("long", chip.textContent !== MENU_RETURN_TITLE_CHIP);
+  // What to press when this run isn't being saved any more: the other tab's run, or this one written back.
+  const taken = !savingIsOff() && saveSlotTakenElsewhere(activeSaveSlot) ? saveSlotTaken[activeSaveSlot] : "";
+  document.getElementById("menu-load").classList.toggle("hidden", taken !== "tab");
+  document.getElementById("menu-save").classList.toggle("hidden", taken !== "deleted");
+}
+
+function menuSaveGame() {
+  closeMenuSheet();
+  return saveGame();
+}
+
+function menuLoadGame() {
+  closeMenuSheet();
+  return loadGame();
 }
 
 function menuKeepsFinishedRun() {
@@ -132,8 +146,6 @@ function menuViewOpen(view) {
   const el = document.getElementById(MENU_VIEWS[view][0]);
   return menuSheetOpen() && !!el && !el.classList.contains("hidden");
 }
-function backlogViewOpen() { return menuViewOpen("backlog"); }
-function courseViewOpen() { return menuViewOpen("course"); }
 
 // The kept screens the player has left, oldest first.
 function backlogPastEntries() {

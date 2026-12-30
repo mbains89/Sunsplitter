@@ -619,7 +619,7 @@ export function resourceFeedbackChecks(runtime) {
 
   for (const statusCase of fixture.statusCases) {
     const expectedClass = statusCase.value < 30 ? "low" : statusCase.value < 60 ? "mid" : "high";
-    for (const key of ["integrity", "cohesion", "supplies", "embryos"]) {
+    for (const key of ["integrity", "cohesion", "supplies"]) {
       const rendered = statusCase[key];
       if (rendered.text !== `${statusCase.value}%`) {
         errors.push(`${key} status text ${JSON.stringify(rendered.text)} != ${statusCase.value}%`);
@@ -675,7 +675,7 @@ export function resourceFeedbackChecks(runtime) {
     const disable = byText(buttons, "Turn the voice off.");
     const restrict = byText(buttons, "Lock the corridor.");
     const untouched = byText(buttons, "Do nothing about it.");
-    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects">[<span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>]</span>')) {
+    if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects"><span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span></span>')) {
       errors.push(`setting ON (${label}): Turn the voice off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
     if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>')) {

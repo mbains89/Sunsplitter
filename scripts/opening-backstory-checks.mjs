@@ -75,8 +75,8 @@ function sourceErrors() {
   if (!indexSource.includes(`id="intro-line-1"`) || !indexSource.includes(`id="intro-line-2"`) || !indexSource.includes(`id="intro-line-3"`)) {
     errors.push("title prologue intro-line ids missing");
   }
-  if (!engineSource.includes("still reuses the already-resolved ending, never new prose.")) {
-    errors.push("engine no longer documents that the ending cinematic reuses the resolved ending");
+  if (!engineSource.includes(': endingFrames(document.getElementById("ending-text").textContent)')) {
+    errors.push("the ending's slides are no longer the ending's own words");
   }
   if (!/const slides = intro \? introSlides\(\) : null;/.test(engineSource) || !/INTRO_SLIDE_TEXT\.map\(/.test(engineSource)) {
     errors.push("intro cinematic no longer reads INTRO_SLIDE_TEXT");
@@ -84,8 +84,8 @@ function sourceErrors() {
   if (engineSource.includes('showCinematic("intro")') === false) {
     errors.push("start path no longer shows the existing intro cinematic");
   }
-  if (!engineSource.includes(`setManagedImageSource(img, "${EXISTING_PLATE}")`)) {
-    errors.push("ending cinematic no longer uses the existing onboarding plate");
+  if (!engineSource.includes(`setManagedImageSource(img, currentEndingArt || "${EXISTING_PLATE}")`)) {
+    errors.push("ending cinematic lost its own picture, or the plate it falls back on");
   }
   for (const plate of INTRO_SLIDE_ART) {
     if (!engineSource.includes(`"${plate}"`)) {
