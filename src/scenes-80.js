@@ -331,7 +331,7 @@ It occurs to you that for the last four hours nobody on this ship has been count
     },
     get choices() {
       if (livesTaken()) return [
-        { text: "\"Give it to her yourself. And say the sentence. She can decide what to do with it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
+        { text: "\"Give it to her yourself. And say the sentence.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
           reply: [`He is in there for about a minute. He comes out without the coat.`, { who: "elias", text: `"She said thank you," says Elias. "She said she's known about the pocket since the second week. She said no." He thinks about it. "She was very decent. I'd sooner have been shot." He is on the doors at ten, the same as always.` }] },
         { text: "Take the coat. \"I'll see that she gets it.\"", next: "lives_back", flag: { lamp: "carried" }, affinity: { lena: 4 }, trust: { elias: -4 },
           reply: [{ who: "lena", text: `Lena puts it on. Her hand goes into the pocket and stops. "You didn't do this," she says. You tell her who did. She stands there for a while with her hand in the pocket. "Somebody ought to have told me," she says.` }] },

@@ -119,7 +119,7 @@ function supperTruthOrder(old) {
     reply: name ? [`You ask ${name} to stay for a minute after supper. There's nowhere else to go, so it comes out sounding like a joke.`]
       : [`You put a note up by the hatch. SUPPER, EVERYBODY. STAY FOR A FEW MINUTES AFTER, PLEASE. People read it, and then they look at you.`] };
   if (nearlyAlone()) return old;
-  return { ...old, text: "Take down the list by the galley door. Ask each of them where they'd go.", next: "reckon_course",
+  return { ...old, text: "Ask each of them where they'd go.", next: "reckon_course",
     reply: [`You unpin the list. It leaves a clean square on the wall. By the end of the shift everybody has noticed the square, and nobody is late for supper.`] };
 }
 // The film in the rebuilt cinema (src/scenes-123.js) goes on to the same place, with a button of its own.

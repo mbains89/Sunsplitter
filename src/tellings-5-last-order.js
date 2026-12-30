@@ -95,11 +95,11 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     t += supperAside(6, bareSupperLine());
     const seated = side => voicesFor(side).map(endingFirstName);
     const future = seated("future"), living = seated("living");
-    if (future.length) t += `At the one by the hatch you've got ${inWords(future)}, doing sums out loud. How many in the vault. How many years they'd keep. What's been paid for them already.\n\n`;
-    if (living.length) t += `At the one by the sink you've got ${inWords(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
+    if (future.length) t += `By the hatch it's ${inWords(future)}, doing sums out loud: how many there are in the vault, and what's been paid for them already.\n\n`;
+    if (living.length) t += `By the sink it's ${inWords(living)}, going through who looks tired${isAlive("amara") || isAlive("tomas") ? `, and which of the trays has taken` : ``}.\n\n`;
     if (!near && !future.length !== !living.length) t += `The other one gets filled all the same, and goes cold.\n\n`;
     if (!future.length && !living.length) t += `No one stops at either for longer than it takes to fill a cup. There's hardly any talk at all.\n\n`;
-    if (isAlive("mira") && !near) t += supperAside(11, `Mira doesn't sit. She tries both of them with the back of her hand, takes a cup from the hotter, and drinks it standing up, by the door.\n\n`);
+    if (isAlive("mira") && !near) t += `Mira doesn't sit. She drinks hers standing up, by the door.\n\n`;
     t += (sac === "future" ? `You can see everybody's breath. The heat has gone to the vault, and you're the one who sent it.`
       : sac === "living" ? `You could take your coat off in here. The vault paid for that. The figure is chalked on the wall${isAlive("jiro") ? `, and Jiro has picked the one seat that can't see it` : ``}.`
       : shape === "future" ? `They've kept a place for you on the vault's side, and they haven't asked. The corridors are colder than they were, and people can add.`
@@ -256,11 +256,11 @@ She looks back down the spine, the way that they've come.
     t += supperAside(6, bareSupperLine());
     const seated = side => voicesFor(side).map(endingFirstName);
     const future = seated("future"), living = seated("living");
-    if (future.length) t += `Round the dented one it's ${inWords(future)}, with the vault down on a piece of paper: how many there are, and how long there is, and what it's come to so far.\n\n`;
-    if (living.length) t += `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}, with a list of who's got a cough, and who's been up and walking about at four in the morning${isAlive("amara") || isAlive("tomas") ? `, and what's come through in the trays` : ``}.\n\n`;
-    if (!near && !future.length !== !living.length) t += `The other kettle boils, and there's nobody next to it. Somebody gets up, and sees to it, and goes back to where they were.\n\n`;
+    if (future.length) t += `Round the dented one it's ${inWords(future)}, with the vault down on a piece of paper: how many there are, and what it's come to so far.\n\n`;
+    if (living.length) t += `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}, with a list of who's got a cough, and who's been up at four in the morning${isAlive("amara") || isAlive("tomas") ? `, and what's come through in the trays` : ``}.\n\n`;
+    if (!near && !future.length !== !living.length) t += `The other kettle boils, and there's nobody next to it.\n\n`;
     if (!future.length && !living.length) t += `Nobody's sitting at either. People come in for hot water, and take it away with them.\n\n`;
-    if (isAlive("mira") && !near) t += supperAside(11, `Mira has brought her own stool. She has put it down in the hatch, so you have to step over her.\n\n`);
+    if (isAlive("mira") && !near) t += `Mira has brought her own stool. She has put it down in the hatch, so you have to step over her.\n\n`;
     t += (sac === "future" ? `You sent the heat to the vault. They're all eating with their hats on.`
       : sac === "living" ? `It's lovely and warm. That's the vault's, and the number's up on the wall, to say so.${isAlive("jiro") ? ` Jiro hung a dishcloth over it, and somebody took the dishcloth down.` : ``}`
       : shape === "future" ? `Nobody asks which of them you're coming to. They've seen what you do when it matters. They've felt it, too. It's perishing in the corridors.`
