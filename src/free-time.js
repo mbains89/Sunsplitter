@@ -43,6 +43,7 @@ const FREE_DO = {
   pot: ["Take his tin"], pot_up: ["Show him what grew"], your_voice: ["Who's on the intercom?"], her_voice: ["Look in on her"], jar: ["What's in her jar?"], jar_open: ["Open the jar"],
   two_for_it: ["Help him find the ship"], full_house: ["The four o'clock fix"], star: ["Why is he running?"], ladle: ["What's she hiding?"], ladle_hers: ["Ask about the ladle"],
   mugs: ["See what she broke"], six_mugs: ["Look in on her"], words: ["Hear her read"], words_right: ["Hear her get it right"],
+  wire_after: ["Why the bells?"], rounded_after: ["Why is he late?"], red_light_after: ["Ask about the tape"], good_night_after: ["Sit by the radio"],
   // Nobody's in particular: these stay in the list, and so does a noise that you don't know the reason for.
   warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
   baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
