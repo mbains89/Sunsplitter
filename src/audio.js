@@ -242,7 +242,7 @@ const SOUND_TOUCHES = [
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
   ["It's ticking, like a car that's just been switched off", "cooling"],
-  ["is trying door handles", "handles"],
+  ["trying every door handle", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
   ["She goes twenty-six steps", "steps"],

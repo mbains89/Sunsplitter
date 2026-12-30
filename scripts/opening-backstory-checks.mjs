@@ -32,7 +32,8 @@ const INTRO_SLIDE_ART = [
 // SUN-CONTINUITY-01: the head count lives in the title prologue; wake keeps the official story only.
 const EXISTING_WAKE_OFFICIAL = "The official story is that the cascade gave you hours, maybe two days.";
 // SUN-NEW-PLAYER-01: a first run is told the second telling, which says the same of the cascade.
-const TOLD_AGAIN_OFFICIAL = "They'll tell you that it was the cascade, and that it gave you hours, or two days at the most.";
+// SUN-PLAIN-STORY-02: the first telling opens on the premise instead of the official account, which boarding_stories still gives.
+const TOLD_AGAIN_OFFICIAL = "She left in the night, in a hurry, with nine.";
 const PROLOGUE_HEAD_COUNT = "Nine of you cleared the hatch.";
 const INVENTED_OPENING = [
   "standoff operation",

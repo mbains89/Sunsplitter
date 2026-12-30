@@ -144,10 +144,10 @@ registerScenes({
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.
       if (isAlive("amara") && state.promises.amara === "made") {
-        t += `Amara, on the intercom: "You gave me your word about this, love. I'm still breathing. I only mention it."\n\n`;
+        t += `Amara, on the intercom: "You told me you'd never open that valve on the living, love. Well, I'm living."\n\n`;
       }
       if (isAlive("sela") && state.promises.sela === "made") {
-        t += `Sela, on the intercom: "Commander. I can hear that you are all afraid out there. You promised me something about that."\n\n`;
+        t += `Sela, on the intercom: "Commander. I can hear that you are all afraid out there. You said that I would not be what it costs."\n\n`;
       }
       if (isAlive("tomas")) t += `Tomas looks at you, and at nobody else.\n\n`;
       t += `You've got less than four minutes.`;

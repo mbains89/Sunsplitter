@@ -411,9 +411,6 @@ function surfaceChecks(errors) {
 function realRunChecks(errors) {
   const runtime = boot();
   const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
-    const choicesEl = document.getElementById("choices");
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
     let seed = ${SEED};
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;

@@ -689,7 +689,7 @@ export function resourceFeedbackChecks(runtime) {
     }
   }
   // SUN-TENSER-NUMBERS-01: four points at 98 are worth one, and the button says one.
-  const leaveClamped = byText(fixture.clampedRendered, "Leave it.");
+  const leaveClamped = byText(fixture.clampedRendered, "Leave it on,");
   if (!leaveClamped || leaveClamped.disabled || !leaveClamped.html.includes('<span class="effect-pro">+1 Cohesion</span>')) {
     errors.push(`setting ON: rendered clamped label changed: ${JSON.stringify(leaveClamped)}`);
   }

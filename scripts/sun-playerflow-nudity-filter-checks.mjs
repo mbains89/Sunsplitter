@@ -191,9 +191,6 @@ function heldCoverChecks(errors) {
 function playChunk(seed, on) {
   return JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     persistSave = () => true;
-    const choicesEl = document.getElementById("choices");
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
     localStorage.clear();
     if (${on}) localStorage.setItem(${JSON.stringify(KEY)}, "1");
     let seed = ${seed};
