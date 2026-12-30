@@ -1,4 +1,4 @@
-// SUN-OWN-STORY-01 (L-106) — each of the eight does one thing without asking (src/scenes-145.js and 146.js).
+// SUN-OWN-STORY-01 (L-107) — each of the eight does one thing without asking (src/scenes-145.js and 146.js).
 import assert from "node:assert/strict";
 import { ROOT } from "./check-helpers.mjs";
 import { loadGame } from "./simulate.mjs";

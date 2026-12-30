@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-146.js
-// SUN-OWN-STORY-01 (L-106): Tomas, Jiro and Vess each do one thing without asking you.
+// SUN-OWN-STORY-01 (L-107): Tomas, Jiro and Vess each do one thing without asking you.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

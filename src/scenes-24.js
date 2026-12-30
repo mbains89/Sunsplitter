@@ -68,7 +68,7 @@ It takes longer to bring them together than a suit will last.`;
     const volunteer = state.romance.mira && state.pursuit.mira;
     return [
       {
-        text: "Open the sealed reserve, and flood the bay with it.", flag: { said_mira: "reserve" },
+        text: "Flood the bay with the reserve. Mira stays out.", flag: { said_mira: "reserve" },
         next: "act3_lethal_mira_reserve",
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
@@ -77,7 +77,7 @@ It takes longer to bring them together than a suit will last.`;
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
       {
-        text: "Cut the collar loose. Mira stays out of there, and the drive is weaker for good.", flag: { said_mira: "collar" },
+        text: "Throw part of the drive away. Mira stays out.", flag: { said_mira: "collar" },
         next: state.romance.mira ? "mira_root_cause" : "faction_split",
         effects: { integrity: -8 },
         requires: { integrity: { min: 18 } },
@@ -94,7 +94,7 @@ It takes longer to bring them together than a suit will last.`;
       {
         text: volunteer
           ? "Accept her decision. Seal the bay behind her."
-          : "Order Mira in, and seal the bay behind her.",
+          : "Send Mira in, and seal the bay behind her. She won't come out.",
         next: "act3_lethal_mira_end",
         alive: "mira"
       }

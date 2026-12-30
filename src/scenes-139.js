@@ -9,7 +9,7 @@
 //   rob (then rob_night)        Elias wants somebody to try to rob him. The left boot. He'll be in it.
 //   lander (then lander_crowd)  Jiro has a landing game that he can't win, and it gets out.
 //   Two of the three in a run (bandStories), a different one sitting out in each of three runs. The first comes out of the ninety-one days,
-//   if everybody who is coming is aboard by then, and otherwise at the vault at night. The second comes in the corridor. Each takes one of the
+//   if everybody who is coming is aboard by then, and otherwise at the vault at night. The second comes on the way into the corridor. Each takes one of the
 //   corridor's hours, once two of the late alarms have been (bandTaken, read by arcHours).
 //   tap_part, rob_back, rob_left, lander_down    two corridor hours later at the earliest, or after the late crisis (bandBack).
 //   While they're about, the corridor doesn't offer the laughter that you only listen to from round a corner (warmth_laughter).
@@ -44,7 +44,8 @@ function bandGathered() { return ["tomas", "jiro"].every(who => isRecovered(who)
 function bandDue(story, id) {
   if (!bandStories().includes(story) || state.flags[story] || !hisClear(id) || BAND.some(hisJust)) return false;
   if (!bandHours()) return bandStories()[0] === story && ((id === "act3_lethal_lena_clock" && !!state.flags.months && bandGathered()) || ["act3_vault_face", "vess_signal"].includes(id) || bandCorridor(id));
-  return bandCorridor(id) && act3SpineSpent() > (state.flags.band_at || 0);
+  // SUN-MEN-EARLY-01: the second waits on the way into the corridor, before any door. If it can't come there, it comes after one.
+  return id === "act3_spine_next" && state.crisisPath == null && !act3SpineSpent() && !corridorCallDue() || bandCorridor(id) && act3SpineSpent() > (state.flags.band_at || 0);
 }
 // The corridor, but never in the place of an alarm that's about to break into it (corridorCallDue, src/state.js).
 function bandCorridor(id) { return hisCorridor(id) && !(id === "act3_spine_next" && corridorCallDue()); }
@@ -104,7 +105,7 @@ function bandRemains(who) {
   if (who === "tomas" && f.lander_how && bandBy("lander").includes("tomas")) return ` He landed a ship once, by talking to it, and he wouldn't do it again in case he spoiled it.`;
   if (f.tap_over && bandBy("tap").includes(who)) return { elias: ` He put out the lights in the whole berth row once, mending a tap.`, tomas: ` He held his thumb over a pipe for three hours, and he couldn't bend it until the Sunday.`, jiro: ` He read the manual out loud from page one, with the water coming down.` }[who];
   if (who === "mira" && f.tap_end) return ` She made one part too many, to see what you'd all do.`;
-  return "";
+  return sofaRemains(who); // SUN-MEN-EARLY-01
 }
 
 registerScenes({

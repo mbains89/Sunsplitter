@@ -7,7 +7,7 @@ let act2TetherAllusionsOnEntry = { elias: false, amara: false };
 function tetherRiders() {
   const riders = ["elias", "mira", "sela"].filter(isAlive);
   if (!riders.length) return [{ text: "You ride it yourself.", next: "act2_tether_dock" }];
-  return riders.map(who => ({ text: `${crew[who].first} rides the tether.`, next: "act2_tether_hand_" + who }));
+  return riders.map(who => ({ text: `${crew[who].first} goes out on the line.`, next: "act2_tether_hand_" + who }));
 }
 
 registerScenes({
@@ -72,8 +72,8 @@ ${{
     },
     get choices() {
       const routes = [
-        { text: "Vent the reserve. Match the drift.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
-        { text: "Hard intercept. Catch it fast and keep the water.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
+        { text: "Slow down with the reserve water, and fetch it gently.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
+        { text: "Catch it fast. Keep the water, and risk the garden.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
       ];
       if (isAlive("jiro")) routes.push({ text: "Let Jiro fly the match. Vent half.", next: "act2_tether_vent", effects: { supplies: -3 }, flag: { tether_jiro: true }, trust: { jiro: 3 }, lean: { living: 1 } });
       // SUN-TETHER-FLOOR-01: both routes cost; with no reserve water and no hull margin the scene
@@ -82,7 +82,7 @@ ${{
         routes.push({ text: "No water to vent and no hull to spare. Hard intercept on what is left.", next: "act2_tether_rush", lean: { future: 1 } });
       }
       // SUN-LEFT-BEHIND-01 (L-066): the rescue can be refused. Listed last, so the deterministic walkers keep their path.
-      routes.push({ text: "Hold course. Let the annex go.", next: "left_tomas", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { amara: -8 }, trust: { amara: -10, lena: -4, sela: -4, elias: -2 } });
+      routes.push({ text: "Let it go. Tomas goes with it.", next: "left_tomas", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { amara: -8 }, trust: { amara: -10, lena: -4, sela: -4, elias: -2 } });
       return routes;
     }
   },

@@ -36,7 +36,7 @@ const VERSION = "0.36";
 //   pot ("kept" | "asked" | "no") and pot_end ("safe" | "listed" | "seed" | "trays" | "shelf"), star ("told" | "far" | "named"), his_at (the corridor hour of the last first half). Read by that file, the endings and What Remains.
 //   SUN-HER-OWN-STORY-01 (L-097), src/scenes-138.js: tune ("fast" | "slow" | "hum" | "no") and tune_end ("nine" | "dusted" | "played" | "logged" | "wound"),
 //   jar ("rules" | "noise" | "boots") and jar_end ("crowd" | "elias" | "step"), words ("supper" | "straight" | "yours") and words_end ("known" | "said" | "looked"), her_at (the corridor hour of the last first half). Read there too.
-//   SUN-OWN-STORY-01 (L-106), src/scenes-145.js and 146: own (this run's four stories in which somebody comes by themselves, joined with "-") and own_was (last run's, and the run's before);
+//   SUN-OWN-STORY-01 (L-107), src/scenes-145.js and 146: own (this run's four stories in which somebody comes by themselves, joined with "-") and own_was (last run's, and the run's before);
 //   want_<who> (what you said to what they did) and had_<who> (what you said the second time; "done" | "left" when they had died): the values are in those files and in src/engine-save.js. want_at (the corridor hour of
 //   the last first half). Read by those files, the supper, the crew sheet and the endings.
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
@@ -196,7 +196,7 @@ function drawEventOrder() {
   state.flags.own = drawOwn(); // SUN-OWN-STORY-01, after the last, for the same reason
 }
 
-// SUN-OWN-STORY-01 (L-106): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
+// SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
 // is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
 // told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
 const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar"], jiro: ["two_for_it", "jiro_gap"], sela: ["ladle"], vess: ["mugs", "words"] };
@@ -435,6 +435,7 @@ function eventHandoff(id) {
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // SUN-UNDER-PRESSURE-01 (L-100), src/scenes-141.js: press ("sent" | "spared" | "self"), press_who (the partner), press_how ("asked" | "gone"),
 //   press_held ("all" | "shared", SUN-HOLD-IT-01), press_for (who went in her place), home_end ("rule" | "held" | "apart"), and waited ("<partner>_<who died>" | "no").
+// SUN-POSTS-01 (L-105), src/scenes-144.js: post_crawl, post_wheel, post_count, post_door (who stood there), posts_to and posts_end ("well" | "held" | "hurt").
 // SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
@@ -1530,7 +1531,7 @@ function whatRemainsFacts() {
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
-  if (crisis) facts.push(crisis);
+  if (crisis) facts.push([crisis, whatRemainsPostsFact()].filter(Boolean).join(" "));
   const promise = whatRemainsPromiseFact();
   if (promise && facts.length < 6) facts.push(promise);
   const relational = whatRemainsRelationalFact();

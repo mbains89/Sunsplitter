@@ -45,7 +45,7 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
+    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right sofa sofa_new sofa_out tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
   bridge: `two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -64,7 +64,7 @@ const SOUND_SCENE_BEDS = {
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
@@ -122,7 +122,7 @@ const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sai
   turn_over turn_light mirror_lights probe_answer turn_pass`.trim().split(/\s+/));
 // The strain cue: an order is wanted and every answer costs somebody. It is on the asking, never on
 // what came of it, so it says nothing about who will live.
-const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub file_spent
+const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub posts file_spent
   file_count act3_crisis_declare ship_interrupt act3_lethal_lena_clock act3_lethal_mira_board
   act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk`.trim().split(/\s+/));
 // The play cue: a puzzle, a joke or a small mystery, with nobody in any danger from it.
@@ -242,7 +242,7 @@ const SOUND_TOUCHES = [
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
   ["It's ticking, like a car that's just been switched off", "cooling"],
-  ["is trying door handles", "handles"],
+  ["trying the door handles", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
   ["She goes twenty-six steps", "steps"],

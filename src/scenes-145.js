@@ -1,5 +1,5 @@
 // Sunsplitter — scenes-145.js
-// SUN-OWN-STORY-01 (L-106): each of the eight does one thing without asking you, and what you say to it changes them.
+// SUN-OWN-STORY-01 (L-107): each of the eight does one thing without asking you, and what you say to it changes them.
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════

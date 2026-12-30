@@ -21,7 +21,7 @@ Nothing feels wrong. You notice that you're checking.`;
       return t;
     },
     choices: [
-      { text: "Take us to the blister.", next: "act3_reckoning_cut" }
+      { text: "Go to Jiro.", next: "act3_reckoning_cut" }
     ]
   },
 
@@ -41,7 +41,7 @@ Nothing feels wrong. You notice that you're checking.`;
       return t;
     },
     choices: [
-      { text: "Take us to the blister.", next: "act3_reckoning_cut" }
+      { text: "Go to Jiro.", next: "act3_reckoning_cut" }
     ]
   },
 
@@ -63,7 +63,7 @@ The burn goes off a full cycle late, on ${isAlive("mira") ? "Mira's figures" : "
       return t;
     },
     choices: [
-      { text: "Take us to the blister.", next: "act3_reckoning_cut" }
+      { text: "Go to Jiro.", next: "act3_reckoning_cut" }
     ]
   },
 

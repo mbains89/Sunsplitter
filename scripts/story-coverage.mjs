@@ -5,7 +5,8 @@
 //   node scripts/story-coverage.mjs src/scenes-141.js    only these files, the same way
 //   --seconds 50   how long to play (four games at once, some 500 whole runs)
 // New runs are played as a player starts them: first, second and third runs, every past, habits, harder starts, half of them close to one
-// person. A line at 0% is not always wrong: some need three people dead at once. A whole scene at 0% is, unless only an older save
+// person. 0% is sure. A share that is far above that of the lines around it may be wrong: Node loses count after some "a ? b : c".
+// A line at 0% is not always wrong: some need three people dead at once. A whole scene at 0% is, unless only an older save
 // plays it.
 import { execFileSync, fork } from "node:child_process";
 import { readFileSync } from "node:fs";

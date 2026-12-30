@@ -87,6 +87,7 @@ test("the questions are asked by keyboard, inside the sheet, and change nothing"
   await page.evaluate(() => { closeCrewSheet(); state.flags.priority = "repairs"; openCrewSheet("elias"); });
   const before = await snapshot(), seen = [];
   const questions = await page.evaluate(() => Object.keys(CREW_QUESTIONS).length);
+  for (const id of ["crew-sheet-prev", "crew-sheet-next"]) { await page.keyboard.press("Tab"); assert.equal(await page.evaluate(() => document.activeElement.id), id); } // SUN-YOU-AND-THEM-01
   for (let n = 0; n < questions; n++) {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");

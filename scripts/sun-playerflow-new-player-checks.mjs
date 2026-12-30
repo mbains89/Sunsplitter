@@ -36,7 +36,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const text = read("final_choice"), blocked = text.includes("not a landing"), hungry = scenes.final_choice.choices.some(c => /hungry/.test(c.text));
     if (/undefined|null|NaN/.test(text)) wrong.push("words: " + JSON.stringify(f));
     if (!isAlive("jiro") && /Jiro says/.test(text) || !isAlive("mira") && /Mira says/.test(text)) wrong.push("the dead speak: " + JSON.stringify(f));
-    const course = land(f, "Set course for the rogue planet");
+    const course = land(f, "Set a course for the planet");
     if (course !== null && course === blocked) wrong.push((blocked ? "lands, and was told it could not: " : "does not land, and was told it could: ") + JSON.stringify(f));
     tally[blocked ? "blocked" : "open"]++;
     if (hungry) { tally.hungry++; if (blocked || land(f, "Ask them to go hungry") !== true) wrong.push("hungry for nothing: " + JSON.stringify(f)); }
