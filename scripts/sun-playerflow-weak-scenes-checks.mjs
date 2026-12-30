@@ -92,7 +92,7 @@ assert.match(out.tin[1][0], /from the galley shelf/); assert.equal(out.tin[1][1]
 assert.deepEqual(out.hours, { none: false, after: true, before: false });
 assert.equal(out.sides.length, 2, "choosing a side is two orders");
 assert.ok(out.sides[0].lean.living > 0 && out.sides[1].lean.future > 0, "each side leans its own way");
-const there = who => new RegExp(`\\b${who} (and \\w+ )?(sits?|has|says|takes|looks|moves|puts|asks|knows|found|answers|still)\\b|says ${who}\\b|(^|\\n|, )${who}(,| and) [\\w, ]*\\bsit\\b|\\b${who}'s reports`);
+const there = who => new RegExp(`\\b${who} (and \\w+ )?(sits?|has|says|takes|looks|moves|puts|asks|knows|found|answers|still)\\b|says ${who}\\b|(^|\\n|, |\\. )${who}(,| and) [\\w, ]*\\bsit\\b|\\b${who}'s reports`);
 for (const who of ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela"]) assert.match(out.table.full, there(who), `${who} is at the table`);
 for (const [who, text] of out.table.gone) assert.doesNotMatch(text, there(who), `${who} is dead and at the table`);
 for (const [pair, text] of out.table.pairs) for (const who of pair) assert.doesNotMatch(text, there(who), `${pair.join(" and ")} are dead: ${who} is at the table`);

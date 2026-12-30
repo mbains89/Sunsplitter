@@ -73,7 +73,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 for (const { at, dead, all } of out.rows) {
   assert.ok(all.trim() || at.startsWith("last"), `${at} without ${dead}: nothing`); assert.doesNotMatch(all, /undefined|\[object|\bNaN\b|\bnull\b|\u2014/, `${at} without ${dead}`);
   for (const who of dead) assert.ok(!all.includes(NAMES[who]), `${at}: ${who} is dead`);
-  for (const [line] of all.matchAll(/"[^"]*"(?=,? says Sela)|(?<=says Sela\. )"[^"]*"/g)) assert.doesNotMatch(line, /\w'(t|m|s|re|ve|ll|d)\b/, `Sela shortens: ${line}`);
+  for (const [line] of all.matchAll(/"[^"]*"(?=,? says Sela)|(?<=says Sela\. )"[^"]*"|(?<=^Sela: ).*$/gm)) assert.doesNotMatch(line, /\w'(t|m|s|re|ve|ll|d)\b/, `Sela shortens: ${line}`);
 }
 assert.equal(new Set(out.ends.filter(e => e.line).map(e => e.vote_end)).size, 9);
 if (process.argv.includes("--print")) for (const { at, dead, all } of out.rows) console.log(`\n=== ${at} without ${dead}\n${all}`);

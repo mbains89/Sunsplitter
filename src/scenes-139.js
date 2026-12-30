@@ -155,45 +155,53 @@ Everybody listens to it for a minute. That's fifteen.
     get text() {
       const by = bandBy("tap"), elias = by.includes("elias"), tomas = by.includes("tomas"), jiro = by.includes("jiro"), hand = elias ? "Elias" : "Tomas";
       const open = {
-        wrench: `There is a wrench. ${hand} has had it up his sleeve the whole time. He gives the tap a quarter of a turn, and it comes off in his hand.`,
-        manual: `There is a manual. Jiro starts at page one, because that's where it starts. "Congratulations on your new ship," he reads. By then ${hand} has given the tap a quarter of a turn, and it has come off in his hand.`,
-        door: `You watch the door. So you don't see it. You hear a wrench go round, a quarter of a turn. Then you hear ${hand} say, "Ah."`,
-        bed: `You get as far as your own hatch. Then there's a bang, and a hiss, and somebody shouts a word that you wouldn't have thought ${jiro ? "Jiro" : "he"} knew. You go back. The tap has come off in ${hand}'s hand.`
-      }[state.flags.tap];
-      const thumb = tomas ? `Tomas puts his thumb over the end of the pipe, and that stops it. Then it comes out of the pipe next door. "I've got this one," says Tomas. "Somebody else will have to have that one. I can't let go of this one."`
-        : `Jiro puts his thumb over the end of the pipe, and that stops it. Then it comes out of the pipe next door. "That's a second pipe," says Jiro. He hasn't got a second hand. He's holding the torch.`;
-      const under = elias ? `Elias is under the floor, turning off everything that turns. The galley goes dark. The whole berth row goes dark. A long way off, something stops humming that has hummed since the day you came aboard. "Not that," says Elias, and it starts again.`
-        : `You're under the floor, turning off everything that turns. The galley goes dark. The whole berth row goes dark. A long way off, something stops humming that has hummed since the day you came aboard. "Not that!" everybody shouts, and you turn it on again.`;
-      const book = jiro && (tomas || elias) ? `\n\n${tomas ? `Jiro has the torch in his teeth, and he's holding the manual up over his head. ` : ``}"It says that before you start you should turn the water off," ${tomas ? "he says" : "says Jiro"}. "It's on page forty."` : ``;
-      const laugh = tomas ? `Then Tomas starts to laugh. He still has his thumb stuck out, because he can't get it to bend. After that it's no use. You all have to sit down in it.` : `Then Jiro laughs. You've never heard him do it, and it's a sort of honk. After that it's no use. You all have to sit down in it.`;
-      return `${open}
+        wrench: `${hand} has had a wrench up his sleeve the whole time. He gives the tap a quarter of a turn, and it comes off in his hand.`,
+        manual: `There is one. Jiro starts at page one, because that's where it starts.
 
-It's surprising how far water goes. It hits the ceiling, and it comes back down on everybody.
+Jiro: Congratulations on your new ship.
+
+${hand} gives the tap a quarter of a turn, and it comes off in his hand.`,
+        door: `You watch the door, so you don't see it. You only hear a wrench go round.
+
+${hand}: Ah.
+
+The tap has come off in his hand.`,
+        bed: `You get as far as your own hatch. Then there's a bang, and a hiss, and a word that you wouldn't have thought ${jiro ? "Jiro" : "he"} knew. When you get back, the tap's in ${hand}'s hand.`
+      }[state.flags.tap];
+      const thumb = tomas ? `Tomas: I've got my thumb over this pipe. Now it's coming out of that one. Somebody else will have to have that one. I can't let go.`
+        : `Jiro: I've got my thumb over this pipe. That's a second pipe. I'd need a second hand. I'm holding the torch.`;
+      const under = elias ? `Elias is under the floor, turning off everything that turns. The lights go out all along the berth row.
+
+Elias: Not that one.`
+        : `You're under the floor, turning off everything that turns. The lights go out all along the berth row.
+
+Tomas: Not that one! Put it back!`;
+      const book = jiro ? `\n\n${state.flags.tap === "manual" ? `Jiro has got as far as page forty.` : tomas ? `Jiro has found the manual, and he's reading it out to everybody, from page one.` : `The manual's open on the floor, in the water. Jiro's reading it out, from page one.`}
+
+Jiro: It says that before you start, you should turn the water off.` : ``;
+      const laugh = tomas ? `Then Tomas starts to laugh, because he can't get his thumb to bend. After that it's no use. You all have to sit down in it.` : `Then Jiro laughs. You've never heard him do it, and it's a sort of honk. After that it's no use. You all have to sit down in it.`;
+      return `${open} The water hits the ceiling, and it comes back down on everybody.
 
 ${thumb}
 
 ${under}${book}
 
-It takes until four. Nobody has given an order since about half past one. At the end of it the tap's on, and you're all standing in water up to the ankles, looking at it.
+By four the tap's on, and you're all standing in water up to the ankles. It doesn't drip. ${jiro ? "Jiro counts" : "You count"} a whole minute. ${laugh}
 
-It doesn't drip.
+There's a bit of brass on the deck, as big as a walnut, with a hole through it. It has come out of something. Nobody can say what.
 
-Nobody breathes. ${jiro ? "Jiro counts" : "You count"} a whole minute. ${laugh}
-
-"What's that?" says ${hand}.
-
-It's on the deck between your feet. It's made of brass, and it's about as big as a walnut, with a hole through it and a little arm on one side. It has come out of something. Nobody can say what.`;
+${elias ? `Elias: That's one over. What do we tell Mira?` : `Tomas: Oh dear. There's one over. What are we going to say to Mira?`}`;
     },
     get choices() {
-      const by = bandBy("tap").filter(isAlive), elias = by.includes("elias"), jiro = by.includes("jiro"), fast = elias ? "Elias" : "Tomas", other = jiro ? "Jiro" : "Tomas";
+      const by = bandBy("tap").filter(isAlive), elias = by.includes("elias"), fast = elias ? "Elias" : "Tomas";
       const give = (a, t) => ({ affinity: Object.fromEntries(by.map(who => [who, a])), trust: Object.fromEntries(by.map(who => [who, t])) });
       return [
         { text: "Put it in your pocket. Nobody saw it.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "pocket" }, ...give(5, 3), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
-          reply: [`Everybody looks at the ceiling.`, { who: "mira", text: `In the morning Mira turns the tap on, and off, and on. She looks at the deck, which has never been so clean. "Somebody has done this properly," she says. "Was there anything over?"\n\n"No," says ${fast}, much too fast.` }] },
-        { text: "\"We tell her about it. All of us, at breakfast.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "told" }, ...give(3, 5), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
-          reply: [{ who: "mira", text: `You stand in a row in front of her, and you tell her everything, except for the part. Mira looks along the row. "It doesn't drip," she says.\n\n"No," says ${other}.\n\n"Then I didn't read my own card," says Mira. "What have you got behind your back?"\n\n"Nothing," says ${fast}.` }] },
-        { text: "\"Whoever she catches with it did it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "game" }, ...give(6, 2), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
-          reply: [`"Done," says ${fast}, before anybody has had time to think about it.`, `Mira turns the tap on in the morning, and off. "Who did this?" she says. Nobody knows. You all sit down to breakfast, with very clean faces, and there's something hard at the bottom of your bowl.`] }
+          reply: [`In the morning Mira turns the tap on, and off, and on. Everybody looks at the ceiling.`, { who: "mira", text: `Mira: Somebody has done this properly. Was there anything over?` }, `${fast}: ${elias ? `No. Nothing. No.` : `Over? No. Why would there be?`}`] },
+        { text: "\"We tell her. All of us, at breakfast.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "told" }, ...give(3, 5), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
+          reply: [`You stand in a row in front of her, and you tell her everything, except for the part.`, { who: "mira", text: `Mira: It doesn't drip. So I'll say that I didn't read my own card. What have you got behind your back?` }, `${fast}: Nothing.`] },
+        { text: "\"Hide it. Whoever she catches with it did it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "game" }, ...give(6, 2), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
+          reply: [`${fast}: Done.`, `In the morning Mira asks who did this. Nobody knows. You all sit down to breakfast, with very clean faces, and there's something hard at the bottom of your bowl.`] }
       ];
     }
   },
@@ -206,53 +214,47 @@ It's on the deck between your feet. It's made of brass, and it's about as big as
       const lost = bandLost("tap"), men = bandHere("tap"), mira = isAlive("mira");
       if (lost.length) {
         const who = lost[0];
-        return `The brass part has been missing since ${crew[who].first} died. It had gone round for weeks, from boot to bunk to breakfast, and it was his turn, and nobody has looked for it.
+        return `The brass part from the tap has been missing since ${crew[who].first} died. It had gone round for weeks, from boot to bunk to breakfast. It was his turn to hide it.
 
-You find it.
+Today you find it.
 
 ${{
-          elias: `It's in the lining of your jacket. He'd unpicked the seam, and put it in, and sewn it up again. The stitches are so small that you'd never have known, if you hadn't caught the cloth on a hatch. He must have done it at night, with you asleep, and the jacket on its hook a meter from your head.`,
-          tomas: `It's in with the seed. You've gone to see what there is to plant, and there's a packet that's heavier than the others. BRASS, it says on it, in his big round writing. SOW THINLY. KEEP MOIST. MAY NOT COME UP.`,
-          jiro: `It's in the case with the star tracker. There's a slip of paper wound round it, with a row of figures. POSITION OF PART, it says. CONFIRMED TO WITHIN ONE BOX. He has signed it, and he's put the time.`
+          elias: `It's in the lining of your jacket. He'd unpicked the seam, and put it in, and sewn it up again. The stitches are so small that you'd never have known. He must have done it at night, with you asleep a meter away.`,
+          tomas: `It's in with the seed, in a packet that's heavier than the others. BRASS, it says, in his big round writing. SOW THINLY. KEEP MOIST. MAY NOT COME UP.`,
+          jiro: `It's in the case with the star tracker, with a slip of paper round it. POSITION OF PART, it says. CONFIRMED TO WITHIN ONE BOX. He has signed it, and he's put the time.`
         }[who]}
 
-You sit down on the deck with it. ${men.length ? `After a while ${bandNames(men)} ${men.length > 1 ? "come and sit" : "comes and sits"} down there as well. You pass it along, and it comes back.` : `It weighs about as much as an egg.`}
+${men.length ? `You sit down on the deck with it. After a while ${bandNames(men)} ${men.length > 1 ? "come and sit" : "comes and sits"} there as well.
 
-It was a very good place. You'd never have looked there.`;
+${{ elias: `Elias: Good place. I walked past that every night. So whose turn is it?`, tomas: `Tomas: Oh, that's a good place. We'd never have looked there. Whose turn is it now?`, jiro: `Jiro: I'd made a list of forty places. That wasn't on it. Whose turn is it now?` }[men[0]]}` : `You sit down on the deck with it. It weighs about as much as an egg. You'd never have looked there. Whose turn is it now?`}`;
       }
       const spots = [`It was in your boot, on the first Monday.`];
-      if (men.includes("elias")) spots.push(`You put it in Elias's sewing tin. He found it with his thumb, and he didn't say a word.`);
-      if (men.includes("tomas")) spots.push(`Tomas came across it in a tray of beans, with a label on it, and a stick for it to climb.`);
-      if (men.includes("jiro")) spots.push(`Jiro worked out where it would turn up next. He wrote it down, and he sealed the paper, and he was right. It was in his own left shoe.`);
-      const round = `The brass part has been going round for weeks. Nobody has ever said that it's a game.
-
-${spots.join(" ")}`;
+      if (men.includes("elias")) spots.push(`You put it in Elias's sewing tin.`);
+      if (men.includes("tomas")) spots.push(`Tomas came across it in a tray of beans, with a stick for it to climb.`);
+      if (men.includes("jiro")) spots.push(`Jiro worked out where it would turn up next, and he was right. It was in his own left shoe.`);
+      const round = `The brass part from the tap has been going round for weeks. Nobody has ever said that it's a game. ${spots.join(" ")}`;
       if (!mira) return `${round}
 
-Today ${bandNames(men)} ${men.length > 1 ? "have" : "has"} asked you to come down to engineering, and to bring it with you.
-
-There's a drawing pinned up on the inside of Mira's cupboard door. It's very exact, and it's to scale. It's the part. NOT FROM THE TAP, she has written underneath. NOT FROM ANYTHING. LEAVE UNDER GALLEY FLOOR, NIGHT BEFORE. SEE WHAT THEY DO IF THERE'S ONE OVER.
+Today ${bandNames(men)} ${men.length > 1 ? "have" : "has"} asked you to bring it to engineering. There's a drawing of it inside Mira's cupboard door. NOT FROM THE TAP, she has written. NOT FROM ANYTHING. LEAVE UNDER GALLEY FLOOR, NIGHT BEFORE. SEE WHAT THEY DO IF THERE'S ONE OVER.
 
 Next to that there's a graph, with a line for each of you. It goes up to the day that she died.
 
-It's quiet in there for some time.
+You: She told us not to touch it. She wrote it on a card.
 
-"She told us not to touch it," you say. "She wrote it on a card."
+${men.includes("elias") ? `Elias: She knew us.` : men.includes("tomas") ? `Tomas: She knew that we would.` : `Jiro: That was the bait.`}
 
-"${men.includes("elias") ? `She knew us," says Elias.` : men.includes("tomas") ? `She knew that we would," says Tomas.` : `That was the bait," says Jiro.`} And that's what does it. You have to hold on to the cupboard.`;
+And that's what does it. You have to hold on to the cupboard. When you can talk again, what do you do?`;
       return `${round}
 
-Tonight it's in your soup. You find that out with your teeth. You look round the table, and ${men.length > 1 ? `${bandNames(men)} are eating as if they'd never seen food before` : `${bandNames(men)} is eating as if he'd never seen food before`}.
+Tonight it's in your soup. You find that out with your teeth. ${men.length > 1 ? `${bandNames(men)} are eating as if they'd never seen food before` : `${bandNames(men)} is eating as if he'd never seen food before`}.
 
-Mira puts down her spoon. "How long are you going to keep that up?" she says.
+Mira: How long are you going to keep that up? The brass piece. It isn't from the tap. It isn't from anything. I made it, and I left it under the galley floor the night before.
 
-Nobody knows what she means.
+${men.includes("elias") ? `Elias: You'd have had to know that we'd touch it.` : `${crew[men[0] || "tomas"].first}: But you'd have had to know that we'd touch it.`}
 
-"The brass piece," says Mira. "It isn't from the tap. It isn't from anything. I made it, and I left it under the galley floor the night before. I wanted to see what you'd do if there was one over." She has some more soup. "I thought that you'd come and ask me. I gave it until the Friday. I've got a graph."
+Mira: I wrote DO NOT TOUCH on it.
 
-${men.includes("elias") ? `Elias has turned round very slowly. "You'd have had to know that we'd touch it," he says.` : `"You'd have had to know that we'd touch it," says ${crew[men[0] || "tomas"].first} slowly.`}
-
-"I wrote DO NOT TOUCH on it," says Mira.`;
+Mira: I wanted to see what you'd do if there was one over. I thought that you'd come and ask me. I gave it until the Friday. Then I started a graph. Were you ever going to tell me?`;
     },
     get choices() {
       const lost = bandLost("tap"), men = bandHere("tap");
@@ -260,25 +262,25 @@ ${men.includes("elias") ? `Elias has turned round very slowly. "You'd have had t
         const name = crew[lost[0]].first;
         const list = [{ text: `Put it back where it was. It's still ${name}'s turn.`, next: "lives_back", effects: { cohesion: 1 }, flag: { tap_end: lost[0] }, remember: `${name} had hidden the brass part before he died. You put it back.`,
           reply: [men.length ? `You put it back exactly as it was. Nobody asks how long for.` : `You put it back exactly as it was. You go past there more often than you need to.`] }];
-        if (men.length) list.push({ text: `Wait until ${crew[men[0]].first} isn't looking.`, next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "on" }, affinity: { [men[0]]: 6 }, remember: `${name} had hidden the brass part before he died. You passed it on.`,
+        if (men.length) list.push({ text: `Hide it on ${crew[men[0]].first}. Wait until he isn't looking.`, next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "on" }, affinity: { [men[0]]: 6 }, remember: `${name} had hidden the brass part before he died. You passed it on.`,
           reply: [{ who: men[0], text: { elias: `Elias finds it at four in the morning, on his rounds. You hear the boots stop. They stay stopped for a while. Then they come back along the row, on tiptoe, toward your hatch.`,
-            tomas: `Tomas finds it in his bread. He takes it out and looks at it. "Oh, you terrible people," says Tomas. He has to wipe his eyes, and he's smiling, and he puts it in his top pocket and does up the button.`,
-            jiro: `Jiro finds it in the morning, on top of his charts, in the exact middle of the ocean of nothing that you're flying through. He gets his ruler, and he takes its position. "It's moving again," says Jiro.` }[men[0]] }] });
+            tomas: `Tomas finds it in his bread.\n\nTomas: Oh, you terrible people.\n\nHe has to wipe his eyes, and he's smiling. He puts it in his top pocket and does up the button.`,
+            jiro: `Jiro finds it in the morning, in the exact middle of his chart. He gets his ruler, and he takes its position.\n\nJiro: It's moving again.` }[men[0]] }] });
         else list.push({ text: "Keep it.", next: "lives_back", flag: { tap_end: "kept" }, remember: `${name} had hidden the brass part before he died.`, reply: [`You put it in your pocket. Every so often you find it there, and it surprises you.`] });
         return list;
       }
-      const first = men[0] || "tomas", on = { text: `Hide it on ${crew[first].first} before anybody has stopped ${isAlive("mira") ? "talking" : "laughing"}.`, next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "on" }, affinity: { [first]: 7 }, trust: { [first]: 2 },
+      const first = men[0] || "tomas", on = { text: `Hide it on ${crew[first].first}. ${isAlive("mira") ? "They're all still talking." : "They're all still laughing."}`, next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "on" }, affinity: { [first]: 7 }, trust: { [first]: 2 },
         remember: "The part left over from the tap was never from the tap. Mira had made it.",
-        reply: [{ who: first, text: { elias: `"I had it Tuesday," says Elias, when he finds it. "It isn't my turn." It's the longest argument that you've ever heard him have. By the end of it there's a rota.`,
-          tomas: `Tomas finds it when he puts his hat on. "I've been a chaplain for most of my life," he says, "and I've never wanted to get even with anybody before. It's wonderful."`,
-          jiro: `"There was a one in five chance that it would be me," says Jiro, looking into his cup. "I'd like it noted that it's been me four times."` }[first] }] };
+        reply: [{ who: first, text: { elias: `Elias: I had it Tuesday. It isn't my turn.\n\nIt's the longest argument that you've ever heard him have. By the end of it there's a rota.`,
+          tomas: `Tomas finds it when he puts his hat on.\n\nTomas: I've been a chaplain for most of my life, and I've never wanted to get even with anybody before. It's wonderful.`,
+          jiro: `Jiro finds it in his cup.\n\nJiro: There was a one in five chance that it would be me. I'd like it noted that it's been me four times.` }[first] }] };
       if (!isAlive("mira")) return [on, { text: "Draw the next bit of the graph.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "graph" }, remember: "The part left over from the tap was never from the tap. Mira had made it.",
         reply: [`You use her ruler, and you do it the way that she'd have wanted, with the days along the bottom. Then you all take it up to the galley, and you hang it where everybody can see how badly they're doing.`] }];
       return [
         { text: "\"Can we see the graph?\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "graph" }, affinity: { mira: 4, [first]: 3 }, trust: { mira: 3 }, remember: "The part left over from the tap was never from the tap. Mira had made it.",
-          reply: [{ who: "mira", text: `She has it with her. There's a line for each of you, and yours is the lowest. "You put it back in the same place twice," says Mira. "I was embarrassed for you."` }] },
+          reply: [{ who: "mira", text: `Mira: I've got it with me. Yours is the lowest line. You put it back in the same place twice. I was embarrassed for you.` }] },
         { text: "Say nothing. Put it in Mira's pocket when she gets up.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "mira" }, affinity: { mira: 7, [first]: 3 }, trust: { mira: 2 }, remember: "The part left over from the tap was never from the tap. Mira had made it. Now it's her turn.",
-          reply: [{ who: "mira", text: `She gets as far as the hatch. Then she stops, and puts her hand in her pocket. She stands there with her back to you all.\n\n"Oh," says Mira. Her ears have gone pink. "I'm in it."` }] },
+          reply: [{ who: "mira", text: `She gets as far as the hatch. Then she stops, and puts her hand in her pocket. Her ears have gone pink.\n\nMira: Oh. I'm in it.` }] },
         on
       ];
     }
@@ -294,30 +296,33 @@ ${men.includes("elias") ? `Elias has turned round very slowly. "You'd have had t
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro");
       const open = toldAgain() ? `Elias shuts your hatch behind him, and he checks that it's shut, and then he looks under your bunk.
 
-"I want to be robbed," he says.
+Elias: I want to be robbed.
 
 You wait for the rest of it.
 
-"On the pad somebody tried it twice a week. They'd be after keys, or a pass. One of them went for my hat." He sounds quite fond of them. "It's been months. Nobody has so much as leaned on me. I'm getting slow, and you only find that out on the day."`
+Elias: On the pad somebody tried it twice a week. They'd be after keys, or a pass. It's been months. Nobody has so much as leaned on me. I'm getting slow, and you only find that out on the day.`
         : `Elias sits down across from you. He never sits down. You put your cup on the table, and you wait to hear who has died.
 
-"Nobody has tried to rob me," says Elias.
+Elias: Nobody has tried to rob me.
 
 You ask him if he'd say that again.
 
-"On the pad it was twice a week. Keys, passes. One of them went for my hat." He turns his cup a quarter of a turn. "It's been months. I'm getting slow. You only find that out on the day."`;
-      const plot = `${tomas && jiro ? `You tell Tomas and Jiro in the dry store, in the dark, with the door shut.` : `You tell ${tomas ? "Tomas" : "Jiro"} in the dry store, in the dark, with the door shut.`}${tomas ? ` Tomas has to sit down on a sack. "In it," he says, when he can. "Oh, God love him."` : ``}${jiro ? ` Jiro has got his pencil out already. "He passes the galley at four in the morning and seven seconds," says Jiro. "He has been early once. It was by two."` : ``}`;
+Elias: Twice a week, on the pad. Keys. Passes. One of them went for my hat. Here, nothing. If I've gone soft I'd like to know before it matters.`;
       return `${open}
 
-He wants something stolen. You can have help. You've got until Sunday. He won't make it easy, and he won't tell anybody. He thinks about what it should be, and then he looks under the table.
+He wants something stolen by Sunday, and he won't make it easy. He thinks about what.
 
-"Left boot," says Elias.
+Elias: Left boot.
 
-You ask him where he keeps it.
+You: Where do you keep it?
 
-"I'll be in it," says Elias.
+Elias: I'll be in it.
 
-${plot}`;
+You tell ${tomas && jiro ? `Tomas and Jiro` : tomas ? `Tomas` : `Jiro`} in the dry store, in the dark, with the door shut.${tomas ? `
+
+Tomas: In it? Oh, God love him.${jiro ? `` : ` And how are we going to do that?`}` : ``}${jiro ? `
+
+Jiro: He passes the galley at four in the morning and seven seconds. He has been early once. It was by two. So how do we do it?` : ``}`;
     },
     get choices() {
       const men = bandMen(), list = [];
@@ -457,29 +462,25 @@ RIGHT BOOT, it says. UNTIL SUNDAY. I WON'T HELP. KANE.`;
     image: "images/observation_nightshift_leave.jpg",
     onEnter: () => bandStart("lander"),
     get text() {
-      const open = toldAgain() ? `You're going past navigation, late, when you hear it. It goes beep, beep, beep, and then it goes crunch.
+      const open = toldAgain() ? `You're going past navigation, late, when you hear it. It goes beep, beep, beep, and then it goes crunch. When you put your head in, Jiro sits on the keyboard. It goes crunch.
 
-You wait. It does it again.
+Jiro: I was checking the buttons.
 
-When you put your head in, Jiro sits on the keyboard. It goes crunch.
+He looks at you, and he gives it up, and he moves over.`
+        : `There's a noise that comes out of navigation at night. Beep, beep, beep, and then a crunch. Tonight you go in. Jiro turns round so fast that he knocks his stool over.
 
-"I was checking the buttons," says Jiro. He looks at you, and he gives it up, and he moves over.`
-        : `There's a noise that comes out of navigation at night. It goes beep, beep, beep, and then it goes crunch.
-
-Jiro turns round so fast that he knocks his stool over.
-
-"It was in the test menu," he says. "It's for checking the buttons."`;
+Jiro: It was in the test menu. It's for checking the buttons.`;
       return `${open}
 
-There's a small gray ship on the screen, made out of six lines. There's a flat place underneath it, marked FIELD. The ship's upside down in the field, and it's in more than one piece.
+There's a small gray ship on the screen, made out of six lines. It's upside down in a field. LANDINGS, it says, 0. CRASHES, 206.
 
-He has his hand over the score. You go on standing there until he takes it away. LANDINGS, it says, 0. CRASHES, 206.
+Jiro: I can fly. I can put this ship next to a door in the dark, to the width of my hand. It's the stopping.
 
-"I can fly," says Jiro. "I can put this ship next to a door in the dark, to the width of my hand. That's only getting near to things. It's the stopping." He straightens up his pencil. "They put me in for pilot. I failed the landing fourteen times. Then they told me that I had a gift for maps."
+Jiro: They put me in for pilot. I failed the landing fourteen times. Then they told me that I had a gift for maps.
 
-He looks at the wall. It's the one with the planet on it.
+Jiro: If we ever do go down, the ship does the last part by itself. I've read the page that says so. I thought that I'd practice anyway.
 
-"If we ever do go down, the ship does the last part by itself," says Jiro. "I've read the page that says so a good many times. I thought that I'd practice anyway."`;
+Jiro: You won't tell anybody, will you?`;
     },
     choices: [
       { text: "\"Move over. Let me have a go.\"", next: "lander_crowd", flag: { lander: "go" }, affinity: { jiro: 6 }, trust: { jiro: 3 } },
@@ -495,44 +496,50 @@ He looks at the wall. It's the one with the planet on it.
     get text() {
       const by = bandBy("lander"), elias = by.includes("elias"), tomas = by.includes("tomas");
       const open = {
-        go: `You hit the field at four hundred meters a second, sideways. "That's faster than I've ever done it," says Jiro. He sounds a good deal better. "Go again."
+        go: `You hit the field at four hundred meters a second, sideways.
+
+Jiro: That's faster than I've ever done it. Go again.
 
 It's the two of you laughing that gives it away.`,
-        watch: `He hits the field. He hits it again. You don't say a word. You do breathe in, the fifth time, just before the end. "I know," says Jiro.
+        watch: `He hits the field. He hits it again. You don't say a word. You do breathe in, the fifth time, just before the end.
+
+Jiro: I know.
 
 You keep it quiet. It's the crunch that gives it away.`,
         secret: `You don't tell anybody. He doesn't, either. It's the crunch. You can hear it all along the berth row, and people have begun to lie awake for it.`
       }[state.flags.lander];
       const bits = [];
-      if (elias) bits.push(`Elias won't land. He brings it down to fifty meters, and he has a look at the field, and he goes back up. "One way in," says Elias. "No cover." It turns out that if you go up far enough you don't come down. So that's where he leaves it. Jiro has to write something, so he writes STILL UP.`);
-      if (tomas) bits.push(`Tomas has one go. He doesn't look at the numbers. He talks to it all the way down, very quietly, as if it had got itself stuck up a tree, and it lands. It doesn't even bounce. LANDINGS, says the screen, 1.
+      if (elias) bits.push(`Elias: One way in. No cover. I'm not putting it down there.
 
-"Is that good?" says Tomas.
+He goes up so far that he never comes down, and he leaves it like that. Jiro has to write something, so he writes STILL UP.`);
+      if (tomas) bits.push(`Tomas talks to it all the way down, very quietly, as if it had got itself stuck up a tree. It lands. It doesn't even bounce.
 
-"What was your rate of descent?" says Jiro. He's gone white. "What was your angle?"
+Tomas: Is that good?
 
-"My what?" says Tomas. He won't do it again. He says that he'd only spoil it.`);
+Jiro: What was your angle?
+
+Tomas: My what?`);
       return `${open}
 
-By the end of the week there's a list on the wall, and you can't get near the table. Jiro has ruled it himself. It has a column for RESULT. HOLE, it says. HOLE. HOLE. HOLE.
+By the end of the week you can't get near the table. Jiro has put a list on the wall, with a column for RESULT. HOLE, it says. HOLE. HOLE. HOLE.
 
 ${bits.join("\n\n")}
 
-Then it's Jiro's turn, and everybody leans over his chair and tells him what to do. "Left," they say. "Other left." It's hot in there, and it smells of socks, and nobody can hear the beeps. He was meant to have a section of eight, and a room that sounded like this.
+Then it's Jiro's turn, and everybody leans over his chair. He was meant to have a section of eight, and a room that sounded like this. He crashes it six times running. You've never seen anybody so happy.
 
-He crashes it six times running. You've never seen anybody so happy.`;
+Jiro: That's a hole. Has anybody else got any advice?`;
     },
     get choices() {
       const by = bandBy("lander").filter(isAlive), mate = by.includes("tomas") ? "tomas" : "elias";
       const all = n => Object.fromEntries(by.map(who => [who, who === "jiro" ? n + 3 : n]));
       return [
         { text: "Give him some advice. Give him a great deal of advice.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "shout" }, affinity: all(4), trust: { jiro: 3 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
-          reply: [{ who: "jiro", text: `Crunch. "That one was yours," says Jiro. He writes your initials on it. By the time you go to bed you've got a dozen of them.` }] },
+          reply: [{ who: "jiro", text: `Jiro: That one was yours.\n\nHe writes your initials next to the hole. By the time you go to bed you've got a dozen of them.` }] },
         { text: "\"Everybody out. Let the man fly.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_how: "out" }, affinity: { jiro: 5 }, trust: { jiro: 7 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
-          reply: [{ who: "jiro", text: `They go. It's very quiet. Jiro lines it up, and he takes his time, and he hits the field just as hard as he did before.\n\n"You can let them back in," says Jiro. "It wasn't them."` }] },
+          reply: [{ who: "jiro", text: `They go. It's very quiet. Jiro takes his time, and he hits the field just as hard as he did before.\n\nJiro: You can let them back in. It wasn't them.` }] },
         { text: "Bet your pudding on him.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "bet" }, affinity: all(5), trust: { jiro: 4 }, remember: "Jiro has a landing game that he can't win. You bet your pudding on him, every night.",
-          reply: [{ who: mate, text: mate === "tomas" ? `Tomas takes the bet, and he eats your pudding in front of you, with real sorrow. You bet it again the next night, and the night after that.` : `Elias takes the bet. He eats your pudding in front of you, standing up, with no expression at all. You bet it again the next night, and the night after that.` },
-            { who: "jiro", text: `"That's seven puddings," says Jiro, on the seventh night. He's kept count. "Nobody has ever lost a pudding on me before."` }] }
+          reply: [{ who: mate, text: mate === "tomas" ? `Tomas takes the bet, and he eats your pudding in front of you, with real sorrow. You bet it again the next night.` : `Elias takes the bet. He eats your pudding in front of you, standing up, with no expression at all. You bet it again the next night.` },
+            { who: "jiro", text: `Jiro: That's seven puddings. Nobody has ever lost a pudding on me before.` }] }
       ];
     }
   },

@@ -50,7 +50,7 @@ for (const { dead, tug, telling, image, text, choices } of out.rows) {
   assert.doesNotMatch(all, /undefined|\[object|\bNaN\b/, at);
   for (const fact of [/THANK YOU FOR WAITING\. I DID\./, /I ASKED STATION COMMAND IF I COULD SHUT THE DOOR FOR A MOMENT\. NOBODY ANSWERED/, /I TOOK IT AS A YES/, /WHEN THE DOOR IS SHUT WE LEAVE/]) assert.match(text, fact, at);
   assert.ok(text.includes(tug ? "STILL 339 PEOPLE" : "STILL 341 PEOPLE"), at);
-  assert.equal(/says Elias|Elias (is|reaches|types|says)/.test(all), !gone, `${at}: Elias`);
+  assert.equal(/says Elias|^Elias: |Elias (is|reaches|types|says)/m.test(all), !gone, `${at}: Elias`);
   assert.equal(image, `images/${telling === "b" && !gone ? "aftermath_seal_holds" : "fault_panel_reply"}.jpg`, `${at}: ${image}`);
   assert.equal(choices.length, 3);
 }

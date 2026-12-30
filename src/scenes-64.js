@@ -33,143 +33,209 @@ const SECRET_TRACES = {
 const SECRETS = {
   lena: {
     trunk: "ring", trace: "spirit", image: "images/lena.jpg",
-    asked: `"You're the first to ask," says Lena. "I had that at even odds." She pulls the medbay hatch shut behind you both.`,
-    caught: `At the top of the hour Lena comes round the corner with a rack of blood samples under her arm, and sees you on the floor of the closet. "Well," she says. "That's presenting as an ambush."`,
-    came: `Lena pulls the medbay hatch shut behind you. "The forty minutes in the power log are mine," she says. "You should have had that from me weeks ago. Sit down."`,
-    show: () => `At night she runs everybody's blood through the one analyzer that still tells the truth. What comes out of it is a list, in pen. It has the whole crew on it, in an order.
+    asked: `Lena: You're the first to ask. I had that at even odds.
 
-"If the air goes short again, I won't have four minutes to think," she says. "So I've done the thinking. That's who I reach for first. That's who I don't get to."
+She pulls the medbay hatch shut behind you both, and gets a page out of a drawer.`,
+    caught: `At the top of the hour Lena comes round the corner with a rack of blood samples, and sees you on the floor of the closet.
 
-Your name is there. It isn't at the top. Hers is at the bottom, with the odds written beside it.
+Lena: Well. That's presenting as an ambush. You'd better come and see.`,
+    came: `Lena pulls the medbay hatch shut behind you.
 
-"I eat with these people. Then every third night I come in here and put them in order." She doesn't look at the page. "If they knew, they'd never let me touch them again. If I don't do it, somebody dies while I'm deciding."`,
+Lena: The forty minutes in the power log are mine. You should have had that from me weeks ago. Sit down.`,
+    show: () => `Every third night she runs everybody's blood through the one analyzer that still tells the truth. What comes out of it is a list, in pen, with the whole crew on it, in an order.
+
+Lena: If the air goes short again, I won't have four minutes to think. So I've done the thinking. That's who I reach for first. That's who I don't get to.
+
+Your name isn't at the top. Hers is at the bottom, with the odds beside it.
+
+Lena: If they knew, they'd never let me touch them again. If I don't do it, somebody dies while I'm deciding.
+
+Lena: You've read it now. What do I do with it?`,
     kept: { text: "\"Keep it, and keep it up to date. Nobody else needs to know.\"", trust: { lena: 10 }, affinity: { lena: 6 }, lean: { future: 1 },
-      reply: `"Then that's two of us with it," says Lena. She folds the page into the box of gloves that nobody else can wear. "I'd say it halves the weight. It doesn't. I checked."` },
+      reply: `Lena: Then that's two of us with it. I'd say it halves the weight. It doesn't. I checked.
+
+She folds the page into the box of gloves that nobody else can wear.` },
     told: { text: "\"Put it on the wall. They should hear it from us.\"", effects: { cohesion: -3 }, trust: { lena: 4 }, lean: { living: 1 },
-      reply: `People read it one at a time. By evening somebody has crossed out their own name and written it in two places lower down, to let another one up. Lena looks at the handwriting for a long time. She doesn't correct it.` },
+      reply: `People read it one at a time. By evening somebody has crossed out their own name, and written it in two places lower down, to let another one up.
+
+Lena looks at the handwriting for a long time. She doesn't correct it.` },
     ended: { text: "\"Burn it. When it happens, treat whoever is in front of you.\"", effects: { cohesion: 3 }, trust: { lena: -4 }, affinity: { lena: 4 }, lean: { living: 1 },
-      reply: `"That's worse medicine," says Lena. She burns it in a steel dish, and she watches until it's ash. "It's a better doctor, though. I'd forgotten that those were two things."` },
+      reply: `Lena: That's worse medicine.
+
+She burns it in a steel dish, and she watches until it's ash.
+
+Lena: It's a better doctor, though. I'd forgotten that those were two things.` },
     found: `Nobody has touched the breaker since Lena died. You follow the ring trunk into medbay, to a drawer behind the analyzer, and a page in her writing.
 
-It has the whole crew on it, in an order. It is who she would have reached for first if the air went short, and who she would not have got to. She had redone it every third night, from everybody's blood. Her own name is at the bottom, with the odds beside it.`,
+It has the whole crew on it, in an order. It's who she'd have reached for first if the air went short, and who she wouldn't have got to. She did it again every third night. Her own name is at the bottom, with the odds beside it.
+
+Do you let the others see it?`,
     after: { kept: "Lena still redoes her list. You are the only one who knows whose name is where.", told: "Lena's list is still on the medbay wall. There are more names in other people's handwriting on it now than in hers.", ended: "Lena never wrote the list again. She has it by heart, and she has told you that she's trying to forget it." },
     gone: { kept: "Lena's list is still the only one aboard. Nobody has written another.", told: "Lena's list is still the only one aboard. Nobody has written another." },
     remains: { kept: "The missing forty minutes were hers. She kept a list of who she would save first, and you kept it with her.", told: "The missing forty minutes were hers. Her list of who she would save first went up on the wall, and the crew rewrote it.", ended: "The missing forty minutes were hers. She burned her list of who she would save first, because you asked her to." }
   },
   elias: {
     trunk: "spine", trace: "watch", image: "images/elias.jpg",
-    asked: `"Yes, Commander," Elias says. He is already walking. "Bring a lamp."`,
-    caught: `You don't hear anyone come. There is only a hand on the door, and then Elias, looking at you on his crate. "Good spot," he says. "I picked it."`,
-    came: `Elias is outside your hatch when you open it. "Forty minutes in the power log, Commander," he says. "Mine. Walk with me."`,
-    show: () => `He unlocks the last suit locker in the row. There is one suit in it, and a breathing pack on charge. Nine days of air. Nine days of food. The suit has been taken in at the shoulders and the legs, in small tight stitches.
+    asked: `Elias: Yes, Commander. Bring a lamp.
 
-${isAlive("mira") ? `The tape on the chest says SOLIS.
+He's already walking.`,
+    caught: `You don't hear anyone come. There's only a hand on the door, and then Elias, looking at you on his crate.
 
-"Ship goes bad," Elias says. "One person walks out of it. Nine days for something to change."
+Elias: Good spot. I picked it. Come on.`,
+    came: `Elias is outside your hatch when you open it.
 
-"Does she know?"
+Elias: Forty minutes in the power log, Commander. Mine. Walk with me.`,
+    show: () => `He unlocks the last suit locker in the row. There's one suit in it, and a pack with nine days of air. The suit has been taken in at the shoulders and the legs, in small tight stitches. ${isAlive("mira") ? `The tape on the chest says SOLIS. That's Mira.` : `There was a name on the chest. The tape has been unpicked, one stitch at a time.`}
 
-"No. She'd log it."` : `There was a name on the chest. The tape has been unpicked, one stitch at a time.
+Elias: Ship goes bad, one person walks out of it. Nine days for something to change.
 
-"Ship goes bad," Elias says. "One person walks out of it. Nine days for something to change."
+${isAlive("mira") ? `You: Does she know?
 
-"Who is it for now?"
+Elias: No. She'd log it.` : `You: Who is it for now?
 
-"Haven't decided. I keep it charged."`}
+Elias: Haven't decided. I keep it charged.`}
 
-He shuts the locker. "It's air the rest of you aren't breathing, Commander. I don't dispute it."`,
+Elias: It's air the rest of you aren't breathing. I don't dispute it. What are your orders?`,
     kept: { text: "\"Lock it. I was never here.\"", trust: { elias: 10 }, affinity: { elias: 6 },
-      reply: `"You were never here," Elias agrees. He locks it and tries the handle once. Then he puts the second key in your hand, and closes your fingers on it, and says nothing about it at all.` },
+      reply: `Elias: You were never here.
+
+He locks it, and tries the handle once. Then he puts the second key in your hand, and closes your fingers on it, and says nothing about it at all.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `Elias does it at the evening meal, in eleven words. "There's one suit. Nine days' air. It has no name."${isAlive("mira") ? ` Mira looks at him. She looks at the stitching. She goes back to her food, and it is a while before she remembers to chew.` : ` Nobody asks whose it was.`}` },
+      reply: () => `He does it at supper.
+
+Elias: There's one suit. Nine days' air. It has no name.
+
+${isAlive("mira") ? `Mira looks at him. She looks at the stitching. She goes back to her food, and it's a while before she remembers to chew.` : `Nobody asks whose it was.`}` },
     ended: { text: "\"Break it up. The air goes back to everybody.\"", effects: { supplies: 4, integrity: 2 }, trust: { elias: -8 }, lean: { living: 1 },
-      reply: `He strips the pack himself and signs it into stores. In the morning your jacket is back on its hook, the one with the torn cuff that you had left out for mending. The cuff is still torn.` },
+      reply: `He strips the pack himself, and signs it into stores. In the morning your jacket is back on its hook, the one that you'd left out for him to mend. The cuff is still torn.` },
     found: () => `Nobody has touched the breaker since Elias died. You follow the spine trunk to the last suit locker in the row, and the second key on his ring opens it.
 
-There is one suit in it, and a breathing pack, almost full. Nine days of air. Nine days of food. It would never have fitted him. It has been taken in at the shoulders and the legs, in small tight stitches${isAlive("mira") ? `, and the tape on the chest says SOLIS` : `, and there is a pale place on the chest where the name has been taken off`}.`,
+There's one suit in it, and a pack with nine days of air. It would never have fitted him. It has been taken in at the shoulders and the legs, in small tight stitches${isAlive("mira") ? `, and the tape on the chest says SOLIS. It was for Mira` : `, and there's a pale place on the chest where the name has been taken off`}.
+
+Do you tell the others?`,
     after: { kept: "There is a key in your pocket to the last suit locker in the row. Elias has never asked if you still have it.", told: "The last suit locker in the row isn't locked anymore. The suit has no name on it. Everybody knows how long the pack lasts.", ended: "Elias still walks past the last suit locker in the row. There is nothing in it. He tries the handle anyway." },
     gone: { kept: "The suit in the last locker of the row is still there. Nobody has worn it.", told: "The suit in the last locker of the row is still there. Nobody has worn it." },
     remains: { kept: "The missing forty minutes were his. He kept one suit and nine days of air for one person, and gave you the second key.", told: "The missing forty minutes were his. He had kept one suit and nine days of air for one person, and you had him tell the crew about it.", ended: "The missing forty minutes were his. He had kept one suit and nine days of air for one person, and you had it broken up for stores." }
   },
   mira: {
     trunk: "spine", trace: "spirit", image: "images/mira.jpg",
-    asked: `"Correct," says Mira. "I was going to report it when I had a result. I've had the result for some time. Come with me."`,
-    caught: `Mira opens the closet, sees you, and looks at her watch. "You've been in here for at least fifty minutes," she says. "You could have asked. It would have taken one."`,
-    came: `"I have a fault to report," says Mira. "It's mine. It's the forty minutes in the power log. I should have reported it on the first night, and I'm reporting it now."`,
-    show: () => `The cable ends at the aft frame, at a weld as long as your arm. There is a rig clamped over it, the kind that listens to metal.
+    asked: `Mira: Correct. I was going to report it when I had a result. I've had the result for some time. Come with me.`,
+    caught: `Mira opens the closet, sees you, and looks at her watch.
 
-"I signed this on the pad," she says. "There were nine minutes left before the hatch. It needed two tests. I did one. I wrote two."
+Mira: You've been in here for at least fifty minutes. You could have asked. It would have taken one. Come with me.`,
+    came: `Mira: I have a fault to report. It's mine. It's the forty minutes in the power log. I should have reported it on the first night, and I'm reporting it now.`,
+    show: () => `The cable ends at the aft frame, at a weld as long as your arm. There's a rig clamped over it, the kind that listens to metal.
 
-She turns up the rig so that you can hear it. There is a tick, very small. There is a long wait. There is another tick.
+Mira: I signed for this on the pad. It needed two tests, and there were nine minutes left before the hatch shut. I did one. I wrote two.
 
-"The crack has grown two millimeters since we launched. At that rate it holds for ten months, plus or minus four." She turns the sound down again. "If I report it, I report what I did. That isn't an engineering reason. I've come here every third night to look for the engineering reason."`,
+She turns up the rig. There's a tick, very small. There's a long wait. There's another tick.
+
+Mira: That's a crack. It holds for ten months, plus or minus four.
+
+Mira: If I report it, I report what I did. That isn't an engineering reason. I've looked for the engineering reason every third night.
+
+Mira: I haven't found one. What do I do?`,
     kept: { text: "\"Mend it at night. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
-      reply: `"One bead every third night," says Mira. "It'll take fifteen weeks. I can do that without being asked a question." She unclamps the rig. "I want it noted that I'm glad you know. I don't have a unit for it."` },
-    told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
-      reply: `She reads it out at the change of watch. "Mira. Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help." It's quiet for a moment. Then people start asking her which tools to bring.` },
-    ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
-      reply: `It takes her two shifts and most of the welding stock. She does the first test, and then she does the second one. Then she does the second one again. "Two," she says to the log, and she holds the key down for longer than the word needs.` },
-    found: `Nobody has touched the breaker since Mira died. You follow the spine trunk to the aft frame, and a weld as long as your arm. There is a rig clamped over it, still listening, on its own cell. It ticks. After a long wait it ticks again.
+      reply: `Mira: One bead every third night. It'll take fifteen weeks. I can do that without being asked a question.
 
-There is a card tied to the clamp, in her printing. MIRA. ERROR. ONE TEST PERFORMED, TWO RECORDED. ROOT CAUSE: NINE MINUTES. The line for corrective action has a lot of dates beside it, every third night, and nothing else. Under them she has written how to fix it.`,
+She unclamps the rig.
+
+Mira: I want it noted that I'm glad you know. I don't have a unit for it.` },
+    told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
+      reply: `She reads it out at the change of watch.
+
+Mira: Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help.
+
+It's quiet for a moment. Then people start asking her which tools to bring.` },
+    ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
+      reply: `It takes her two shifts, and most of the welding stock. She does the first test, and then the second one. Then she does the second one again.
+
+Mira: Two.
+
+She says it to the log, and holds the key down for longer than the word needs.` },
+    found: `Nobody has touched the breaker since Mira died. You follow the spine trunk to the aft frame, and a weld as long as your arm. There's a rig clamped over it, still listening. It ticks. After a long wait it ticks again. The weld is cracked.
+
+There's a card tied to the clamp, in her printing. ERROR. ONE TEST PERFORMED, TWO RECORDED. ROOT CAUSE: NINE MINUTES. Under that she has written how to fix it.
+
+Do you tell the others what she did?`,
     after: { kept: "Mira finished the aft frame one bead at a time. The log has never said why.", told: "The weld on the aft frame has a lot of initials scratched beside it. Mira's are first, and smallest.", ended: "The weld on the aft frame has been tested twice. Mira still puts her hand on it on the way past." },
     gone: { kept: "Mira's card is still tied to the weld on the aft frame. You have started on the first line of it.", told: "The weld on the aft frame was finished from the card that Mira left on it. It was tested twice." },
     remains: { kept: "The missing forty minutes were hers. She had signed for a test that she never did, and she was putting it right at night, with only you knowing.", told: "The missing forty minutes were hers. She had signed for a test that she never did. She read that out to the crew, and they came to help.", ended: "The missing forty minutes were hers. She had signed for a test that she never did. In the end she did it twice." }
   },
   amara: {
     trunk: "ring", trace: "kept", image: "images/amara.jpg",
-    asked: `"You took your time, love," says Amara. "I've had a speech ready for a week. It's a good one. You'll not need it if you come and look."`,
-    caught: `Amara backs in through the door with a cup in each hand, and finds you beside her blanket. She looks at you. She looks at the second cup. "I bring one for the beans," she says. "They won't mind. Budge up."`,
-    came: `"The forty minutes in the power log," says Amara. "They're mine, love. I kept thinking you'd ask, and then I kept being glad that you hadn't. I don't like what that says about me. Come and look."`,
-    show: () => `Behind the last grow rack there is a drying cabinet that isn't on any plan. It is full. Beans, seed heads and leaf, all in twists of paper, and every twist has a weight on it.
+    asked: `Amara: You took your time, love. I've had a speech ready for a week. It's a good one. You'll not need it if you come and look.`,
+    caught: `Amara backs in through the door with a cup in each hand, and finds you beside her blanket. She looks at the second cup.
 
-"There's two numbers for everything I pick," she says. "One's for you, and one's for this. It would feed everybody aboard for six days.${state.flags.hydro === "minimal" ? " Most of it's from before you had me down to the one row." : ""}"
+Amara: I bring one for the beans. They won't mind. Come and look, so.`,
+    came: `Amara: The forty minutes in the power log. They're mine, love. I kept thinking you'd ask, and then I kept being glad that you hadn't. I don't like what that says about me. Come and look.`,
+    show: () => `Behind the last grow rack there's a drying cabinet that isn't on any plan. It's full of beans and seed heads, in twists of paper.
+
+Amara: There's two numbers for everything I pick. One's for you, and one's for this. It'd feed everybody aboard for six days.
 
 ${{
-      seize: `"You had two people's tins put out on a table, for less than this. I was standing there."`,
-      vote: `"We voted on it, all of us. One store for everybody. There was one hand that stayed down." She holds it up, and has a look at it. "That was this one."`,
-      ignore: `"You let the others keep their few tins. I did notice that. I nearly told you then."`
-    }[state.flags.stores] || `"I've not touched a bean of it myself."`}
+      seize: `Amara: You had two people's tins put out on a table, for less than this. I was standing there.`,
+      vote: `Amara: We voted on it. One store for everybody. There was one hand that stayed down. That was this one.`,
+      ignore: `Amara: You let the others keep their few tins. I did notice that. I nearly told you then.`
+    }[state.flags.stores] || `Amara: I've not touched a bean of it myself.`}
 
-She has the ledger with her, and one page of it is folded over. Everybody has a share written down, you as well.
+She has the ledger with her. Everybody has a share written down, you as well.
 
-"You'd have spent it. I'm not being cruel. Something would have gone wrong, and you'd have had a very good reason."`,
+Amara: Something would have gone wrong, love, and you'd have spent it. Will you spend it now?`,
     kept: { text: "Fold the page back over. \"I never saw the number.\"", trust: { amara: 10 }, affinity: { amara: 8 }, lean: { living: 1 },
-      reply: `"That's a debt," says Amara, and she writes it down on your page: one silence. She shows it to you before she closes the book. "I'll not say when I'm calling it in. You'll know by the smell of beans."` },
+      reply: `Amara: That's a debt. I'm putting it down on your page. One silence. I'll not say when I'm calling it in. You'll know by the smell of beans.` },
     told: { text: "\"Open it to everyone. You stay on the door.\"", effects: { cohesion: 4, supplies: 3 }, trust: { amara: 3 }, lean: { living: 1 },
-      reply: `She reads the page out, names and shares. There's a silence when she's finished, and it isn't a kind one. Then somebody asks if there's any of the leaf that you can make tea from. "There is," says Amara, "and you'll wash the cup."` },
-    ended: { text: "\"All of it goes into ship's stores tonight.\"", effects: { supplies: 9, cohesion: -2 }, trust: { amara: -8 },
-      reply: `She carries it down herself. It takes four trips, and she won't be helped. "There'll be a very good reason," she says at the end of it, a bit out of breath. "I hope it's a grand one."` },
-    found: `Nobody has touched the breaker since Amara died. You follow the ring trunk to the back of the last grow rack, and a drying cabinet that isn't on any plan. It has gone cold. It is full of beans and seed heads and leaf, in twists of paper, and every twist has a weight on it in her writing.
+      reply: `She reads the page out, names and shares. There's a silence when she's finished, and it isn't a kind one. Then somebody asks if there's any of the leaf that you can make tea from.
 
-There is a ledger page folded up on the top shelf. Everybody aboard has a share written down, enough for six days. At the bottom she has written: for when there's a very good reason.`,
+Amara: There is, and you'll wash the cup.` },
+    ended: { text: "\"All of it goes into ship's stores tonight.\"", effects: { supplies: 9, cohesion: -2 }, trust: { amara: -8 },
+      reply: `She carries it down herself. It takes four trips, and she won't be helped.
+
+Amara: You'll have a very good reason for it, Commander. I hope it's a grand one.` },
+    found: `Nobody has touched the breaker since Amara died. You follow the ring trunk to the back of the last grow rack, and a drying cabinet that isn't on any plan. It's full of beans and seed heads, in twists of paper, with a weight on each of them in her writing.
+
+There's a ledger page folded up on the top shelf. Everybody aboard has a share written down, enough for six days. At the bottom she has written: for when there's a very good reason.
+
+Do you tell the others?`,
     after: { kept: "There is a cabinet behind the last grow rack that isn't on any plan. Now and then Amara taps the ledger as she goes past you, and says nothing.", told: "Amara keeps the door of the drying cabinet, and a list of who still owes her a clean cup.", ended: "There is one number for the trays now. Amara tells you it before you ask, and she watches you write it down." },
     gone: { kept: "Amara's cabinet is still behind the last grow rack. Nobody else knows to look for it.", told: "Amara's cabinet is still behind the last grow rack. Nobody has come up with a good enough reason yet." },
     remains: { kept: "The missing forty minutes were hers. She had six days of food put by for everyone, and you never saw the number.", told: "The missing forty minutes were hers. She had six days of food put by for everyone, and she read the page out.", ended: "The missing forty minutes were hers. She had six days of food put by for everyone, and you put it into stores." }
   },
   sela: {
     trunk: "spine", trace: "kept", image: "images/sela.jpg",
-    asked: `Sela puts the lid on her pigment before she answers. "I hoped that it would be you who asked," she says. "I also hoped that nobody would. I will show you."`,
-    caught: `Sela stops in the doorway. She has a cup in one hand. "You have found my blanket," she says. There is no blame in it. She holds the door for you. "Then you had better see the rest."`,
-    came: `"I have given you a false number," says Sela. "I have given it every time that you asked. The forty minutes in the power log are part of it. I would like to stop now."`,
-    show: () => `She takes you down behind the second row of cylinders, to one tray with its own small lamp. The label on it is green. The glass under the label is white all the way through.
+    asked: `Sela puts the lid on her pigment before she answers.
 
-"These were lost on the night of the breach," she says. "There are one hundred and eighty-eight. The panel would have reported it. I gave the tray its own power, and now the panel reports that they are well."
+Sela: I hoped that it would be you who asked. I also hoped that nobody would. I will show you.`,
+    caught: `Sela stops in the doorway, with a cup in one hand. She holds the door for you.
 
-There is a card beside the lamp. She has written out their names. Where there was no name she has ruled a line, and left it empty.
+Sela: You have found my blanket. Then you had better see the rest.`,
+    came: `Sela: I have given you a false number. I have given it every time that you asked. The forty minutes in the power log are part of it. I would like to stop now.`,
+    show: () => `She takes you down behind the second row of cylinders, to one tray of embryos with its own small lamp. The label on it is green. The glass is white all the way through.
 
-"I come and sit with them. I know what they are. I know what the power costs." She is standing very straight. "If I report them, someone will clear the tray. And then there will not be."
+Sela: These were lost on the night of the breach. There are one hundred and eighty-eight. I gave the tray its own power, and now the panel reports that they are well.
 
-She does not finish it.`,
+There's a card beside the lamp, with their names. Where there was no name she has ruled a line.
+
+Sela: I come and sit with them. I know what they are. I know what the power costs. If I report them, someone will clear the tray.
+
+She's standing very straight.
+
+Sela: What will you do?`,
     kept: { text: "\"Leave the lamp on. I have not been down here.\"", trust: { sela: 10 }, affinity: { sela: 8 },
-      reply: `"That was a lie," says Sela, "and I am grateful for it. I find that I can hold both." She moves over, and there is room on the step for two.` },
-    told: { text: "\"Give me the true number. Then we'll all come down here.\"", effects: { embryos: -1, cohesion: 5 }, trust: { sela: 5 }, lean: { living: 1 },
-      reply: `She reads the card aloud to the whole crew, the names and the empty lines both, and she gives every empty line the same length of time. Nobody leaves. When it is done she takes the green label off, and writes a new one herself.` },
-    ended: { text: "\"Turn it off. The ones still living need the power.\"", effects: { integrity: 4, embryos: -1 }, trust: { sela: -8 }, lean: { future: 1 },
-      reply: `She lays one hand on the glass, and turns the switch with the other. "It is done," she says. "You were correct. I would like you to go up without me, please."` },
-    found: `Nobody has touched the breaker since Sela died. You follow the spine trunk down behind the second row of cylinders, to one tray with a small lamp of its own, which has gone out. The label on it is green. The glass under the label is white all the way through.
+      reply: `Sela: That was a lie, and I am grateful for it. I find that I can hold both.
 
-There is a card beside the lamp, in her careful hand. It has one hundred and eighty-eight lines, and most of them have been left empty. At the top it says: lost on the night of the breach. At the bottom it says: I told the Commander that they were well.`,
+She moves over, and there's room on the step for two.` },
+    told: { text: "\"Give me the true number. Then we'll all come down here.\"", effects: { embryos: -1, cohesion: 5 }, trust: { sela: 5 }, lean: { living: 1 },
+      reply: `She reads the card aloud to the whole crew, and she gives every empty line the same length of time as a name. Nobody leaves. When it's done she takes the green label off, and writes a new one herself.` },
+    ended: { text: "\"Turn it off. The ones still living need the power.\"", effects: { integrity: 4, embryos: -1 }, trust: { sela: -8 }, lean: { future: 1 },
+      reply: `She lays one hand on the glass, and turns the switch with the other.
+
+Sela: It is done. You were correct. I would like you to go up without me, please.` },
+    found: `Nobody has touched the breaker since Sela died. You follow the spine trunk down behind the second row of cylinders, to one tray of embryos with a small lamp of its own, which has gone out. The label on it is green. The glass is white all the way through.
+
+There's a card beside the lamp, in her careful hand, with one hundred and eighty-eight lines. At the top it says: lost on the night of the breach. At the bottom it says: I told the Commander that they were well.
+
+Do you tell the others?`,
     after: { kept: "There is a lamp on behind the second row of cylinders. Some nights Sela is there, and some nights you are.", told: "One tray in the vault has a label that says what it is. Somebody has always just dusted it.", ended: "One tray in the vault is dark. Sela still goes down there. She takes a lamp of her own." },
     gone: { kept: "Sela's card is still beside the tray, behind the second row of cylinders. Most nights now you light the lamp.", told: "Sela's card is still beside the tray, behind the second row of cylinders. Most nights now somebody lights the lamp." },
     remains: { kept: "The missing forty minutes were hers. She sat with a tray that was lost on the first night, and you left the lamp on.", told: "The missing forty minutes were hers. She had sat alone with a tray that was lost on the first night, until she read its card to the whole crew.", ended: "The missing forty minutes were hers. She had sat with a tray that was lost on the first night, and you had her turn it off." }

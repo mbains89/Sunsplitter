@@ -872,17 +872,17 @@ const LATE_WEAR_LINES = {
     `The cold down here gets into the frames, and they've started to say so. There's less on the supper list this week, too.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
-    `The shaking has already warped two doors, and it has had half a shelf of the food down onto the deck.`,
-    `The shaking has been at the dry store. There's food all along the corridor, and a long new crack in the wall above it.`,
-    `Behind you something heavy comes off the wall of the galley, and then several lighter things that sound like supper.`),
+    `The shaking has already warped two doors, and half a shelf of the food is on the deck.`,
+    `There's food all along the corridor, shaken out of the dry store, and a long new crack above it.`,
+    `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
-    `The cold has got in behind the dry store as well. You'll be eating around that for a while.`,
-    `It isn't only this wall. There's frost on the inside of the dry store, and the crates down that side are ruined.`,
+    `The cold has got in behind the dry store as well, and some of the food's gone.`,
+    `There's frost inside the dry store as well, and the crates down that side are ruined.`,
     `The next frame along has started to tick. The one after that is where you keep the food.`),
   act3_crisis_declare: () => inTelling(
-    `Some of it is gone whatever you choose. There's a frame at the bow that has already warped, and nobody's going to finish that supper.`,
+    `A frame at the bow has already warped, and nobody's going to finish that supper.`,
     `The heat has got into the frames, and into the dry store behind them. You can smell which crates.`,
-    `By the time that you've read both of them, a frame at the bow has gone soft, and the dry store smells wrong.`),
+    `A frame at the bow has gone soft already, and the dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
     `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
     `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
@@ -902,16 +902,19 @@ function lateWear(id) {
 
 function lateWearText(id, raw) {
   if (!wearsAt(id)) return raw;
-  const line = LATE_WEAR_LINES[id](), at = String(raw).trimEnd().lastIndexOf("\n\n");
-  // SUN-SHORT-VOTES-01: the vote ends on what they're asking you.
-  return id === "faction_split" && at > 0 ? `${raw.slice(0, at)}\n\n${line}${raw.slice(at)}` : `${raw}\n\n${line}`;
+  return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
+}
+// SUN-LATE-ALARMS-TALK-01: a line that joins a screen's text at its end. A screen that ends on a question keeps the question last.
+function beforeQuestion(raw, line, always) {
+  const text = String(raw).trimEnd(), at = text.lastIndexOf("\n\n");
+  return at > 0 && (always || text.endsWith("?")) ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : `${raw}\n\n${line}`;
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.
 function runTermsText(id, raw, resumed) {
   const terms = runTerms();
   if (!terms) return raw;
-  const lines = [String(raw)];
+  const lines = [];
   const slip = [];
   if (terms.slip.integrity && RUN_TERMS_HULL[id]) slip.push(RUN_TERMS_HULL[id]);
   if (terms.slip.supplies && RUN_TERMS_STORES[id]) slip.push(RUN_TERMS_STORES[id]);
@@ -919,7 +922,7 @@ function runTermsText(id, raw, resumed) {
   if (runTermsBreaking) state.flags.terms_broken_at = id;
   if (runTermsBreaking || (resumed && state.flags.terms_broken_at === id)) lines.push(`You told them that nobody else would die. They are all very careful not to say so.`);
   runTermsBreaking = false;
-  return lines.join("\n\n");
+  return lines.length ? beforeQuestion(raw, lines.join("\n\n")) : String(raw);
 }
 
 // What Remains: one line on how the run started and what came of it.

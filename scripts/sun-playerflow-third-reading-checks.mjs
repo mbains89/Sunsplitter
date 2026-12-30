@@ -46,7 +46,7 @@ assert.ok(!out.fine.includes("shelves") && out.fine.length, "a full ship is not 
 assert.equal(out.thin[0], "shelves"); assert.notEqual(out.thin[1], "supper", "the promises wait behind both lines");
 assert.deepEqual(out.torn.slice(0, 2).sort(), ["plates", "shelves"]);
 assert.equal(out.turns, "supper"); assert.deepEqual(out.bare, ["shelves", "supper"]);
-assert.deepEqual(out.vess, ["string", "string", "undefined"]); assert.deepEqual(out.quiet, [true, false]); assert.ok(out.trunks.every(([left, due, says]) => left && says === !due), JSON.stringify(out.trunks)); assert.ok(out.trunks.some(row => row[1]));
+assert.deepEqual(out.vess, ["string", "string", "undefined"]); assert.deepEqual(out.quiet, [true, false]); assert.ok(out.trunks.every(([left, , says]) => left && !says), JSON.stringify(out.trunks)); assert.ok(out.trunks.some(row => row[1]));
 for (const [supplies, loaf, plenty] of out.bread) assert.deepEqual([loaf, plenty], supplies === 4 ? [true, false] : [false, true], `bread at ${supplies}`);
 assert.deepEqual(out.child, { true: [true, true, false, true], false: [false, false, false, false], unknown: [true, false, false, false], undefined: [false, false, false, false] });
 assert.equal(out.noLena, false);

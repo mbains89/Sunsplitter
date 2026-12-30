@@ -138,10 +138,6 @@ const OWN_NOW = {
 };
 function ownHad(who) { return state.flags[`had_${who}`] || state.flags[`${OWN_ALARMS[who]}_end`]; } // SUN-WHOSE-ALARM-01
 function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[ownHad(who)]) || ""; }
-function ownSupperLine() {
-  const lines = nearlyAlone() ? [] : CREW_ORDER.map(ownNow).filter(Boolean);
-  return lines.length ? `${lines.join(" ")}\n\n` : "";
-}
 
 const OWN_ENDS = {
   lena: { signed: `Lena takes one day off in seven. She does the forms for it herself, and she brings them to you to sign.`, sat: `Lena goes to bed when she's told. You have to say it twice, and mean it.`, kept: `Lena never did get her day off. She has it in writing that you owe her one.` },

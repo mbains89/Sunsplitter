@@ -28,26 +28,22 @@ act3_lethal_elias_order: {
     // SUN-PROMISE-FORWARD-01 seam: pre-crisis, a resolved Deck Four promise was tested just before this.
     let t = (state.promises.elias === "kept" || state.promises.elias === "broken")
       ? `The ship hasn't finished with Deck 4.\n\n` : ``;
-    if (state.flags.ship_memory === "proper_seal") {
-      t += `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes.
+    t += {
+      proper_seal: `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes. The wall folds up round Station B-four, quite slowly, like somebody shutting a book.`,
+      open_wound: `Deck 4 opens along the seam that never got its patch. The plate behind it has begun to lean, and it's leaning on Station B-four.`
+    }[state.flags.ship_memory] || `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
+    t += `
 
-The wall folds up round Station B-four, quite slowly, like somebody shutting a book. The board says that the door there is CLOSED. The air's still going out of it.`;
-    } else if (state.flags.ship_memory === "open_wound") {
-      t += `Deck 4 opens along the seam that never got its patch. First there's a white line of frost. Then the plate behind it begins to lean. The board says that the door at Station B-four is CLOSED, and the air's still going out of it.`;
-    } else {
-      t += `The thin patch on Deck 4 comes off one bolt at a time. It still has the shape of a patch. It just isn't keeping anything in. The board says that the door at Station B-four is CLOSED, and the air's still going out of it.`;
-    }
+Elias has the map against the wall, and one finger on B-four. The board says that the door there is CLOSED.
 
-    t += `\n\nElias looks at the map before he looks at the gauge. "Six minutes," he says. "Then it's in with the berths. That door isn't shut. The board's lying."
+Elias: The board's lying. The air's still going. Six minutes, and it's in with the berths.
 
-You could force it home from this side, with the last of the sealant that's rated for it. You could blow the brace off the outside of the hull, and let the leak go out that way, and you'd never get that piece of the ship back. Or it can be done by hand. There's a wheel, and it's on the inside.
+Elias: I've got sealant for one door. Or the brace comes off the outside, and the leak goes out that way. So does that piece of the ship.
 
-By hand, it takes longer than there's air in the suit.
+Elias: Or it's done by hand. The handle's on the inside. The suit runs out before the leak does.
 
-Elias has put one finger on B-four, on the map, and he leaves it there.
-
-"If somebody goes in, nobody goes in after him," he says. "Not till the gauge is flat."`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias"); // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
+Elias: If I go in, nobody comes in after me. Not till the gauge is flat.`;
+    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("elias")) {
@@ -73,30 +69,29 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
         requires: { integrity: { min: 17 } },
         alive: "elias",
         reply: [
-          `The charges go off in order. The brace turns away into the dark, with a good deal of the frame still on it, and the hull drops by seven.`,
-          `The leak goes out after it. B-four bangs shut by itself, and nobody has had to go near it.`,
-          { who: "elias", text: `Elias gets out his map of the ship, and rubs out a corner of it. "We don't go down that side anymore," he says.` }
+          `The charges go off in order, and the brace turns away into the dark. B-four bangs shut by itself. Elias rubs out a corner of his map.`,
+          { who: "elias", text: `Elias: We don't go down that side anymore.` }
         ]
       },
       {
         text: volunteers
-          ? "Accept Elias's assessment. Seal him into Station B-four."
-          : "Send Elias in, and shut the door behind him. He won't come out.",
+          ? "Let Elias go in. He won't come out."
+          : "Send Elias in. He won't come out.",
         next: "act3_lethal_elias_end",
         alive: "elias"
       }
     ];
     // SUN-CREW-LIVES-01: the two who would not share a deck, on the same handle.
     if (livesMiraTries()) opts.splice(2, 0, {
-      text: "Let Mira try it, with Elias on the other end of the bar.",
+      text: "Let Mira try it, with Elias. Two of them, on one bar, from out here.",
       next: "act3_lethal_mira_board",
       effects: { integrity: -3, supplies: -3 },
       requires: { integrity: { min: 13 }, supplies: { min: 3 } },
       aliveAll: ["elias", "mira"],
       reply: [
-        { who: "mira", text: `"On three," says Mira. "I count evenly. You don't."` },
-        `It takes both of them, and a pipe, and most of a locker of patch stock. The dog goes home with a bang that you feel in your teeth. The gauge goes flat.`,
-        { who: "mira", text: `Her sleeve is torn to the elbow. Elias looks at it. "It can wait until Thursday," says Mira.` }
+        { who: "mira", text: `Mira: On three. I count evenly. You don't.` },
+        `It takes both of them, and a pipe, and most of a locker of patch stock. The door goes home with a bang. Elias looks at Mira's sleeve. It's torn to the elbow.`,
+        { who: "mira", text: `Mira: It can wait until Thursday.` }
       ]
     });
     opts.splice(2, 0, ...livesHandleChoice(), ...roomsWayChoice("elias", "act3_lethal_mira_board")); // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
@@ -186,6 +181,8 @@ act3_lethal_elias_end: {
 You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. In the habitation ring somebody is asking whose turn it is to wash up.
 
 There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
+
+Elias is dead.
 
 It was his own rule. You stand there for all eleven.`;
   },

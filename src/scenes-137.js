@@ -78,98 +78,116 @@ function listCardHtml(id) {
 // ─── The numbers in front ───
 
 const LIST_FINDS = {
-  mira: () => `Mira has the ship's drawings out on the galley table, held down with four mugs. She has put the yellow circles on them in pencil, all but the one on the bottom of her own console.
+  mira: () => `Mira has the ship's drawings out on the galley table. She has put Sela's yellow circles on them, in pencil.
 
-"I was using them to count doors," says Mira. "Then I saw this." She puts a finger on one circle, and runs it along to the next, and the next. There's a line under all of them. "That's the power to the vault. It's inside the wall. It isn't marked anywhere, on purpose. I've been looking at it for an hour, and I'd like it to be a coincidence."`,
-  jiro: () => `Jiro has the ship's drawings out on the galley table, held down with four mugs. He has put the yellow circles on them in pencil.
+Mira: I was using them to count doors. Then I saw this. They're all in one line, and so is the power to the vault. It's inside the wall. I'd like that to be a coincidence.`,
+  jiro: () => `Jiro has the ship's drawings out on the galley table. He has put Sela's yellow circles on them, in pencil.
 
-"I'd been using them to find my way to breakfast," says Jiro. "Then I plotted them. Things that people paint aren't in a line, as a rule." He puts a finger on one circle, and runs it along to the next, and the next. "It's the power to the vault. It's inside the wall, and it isn't on any sign. I came to find you before I had an opinion."`,
-  elias: () => `Elias has the ship's drawings out on the galley table, held down with four mugs. He has put the yellow circles on them in pencil.
+Jiro: I'd been finding my way to breakfast by them. Then I plotted them. It's one line, and it's the power to the vault, inside the wall. I came to get you before I had an opinion.`,
+  elias: () => `Elias has the ship's drawings out on the galley table. He has put Sela's yellow circles on them, in pencil.
 
-"I was making a list of what wanted painting out," says Elias. He puts a finger on one circle, and runs it along to the next, and the next. "Power to the vault. It's in the wall. It's off every sign, on purpose. All twenty-three."`,
-  "": () => `You've got the ship's drawings out on the galley table, held down with four mugs. You were only looking for the draft.
+Elias: I was making a list of what wanted painting out. Twenty-three circles. One line. It's the power to the vault. It's in the wall, and it's off every sign, on purpose.`,
+  "": () => `You've got the ship's drawings out on the galley table. You were only looking for the draft. You've put Sela's yellow circles on them, in pencil.
 
-You put the yellow circles on in pencil, because they're easier to count than doors. Then you run a finger from one to the next, and the next. There's a line under all of them. It's the power to the vault. It's inside the wall, and it isn't on any sign, on purpose.`
+They're all in one line. It's the power to the vault. It's inside the wall, and it isn't on any sign, on purpose.`
 };
 // The second run: the wall is warm. The third: Elias had two of them down for that crate.
 const LIST_WARM = {
-  mira: `Mira takes the panel off number seven. Behind it there's a cable as thick as your arm. "That's the power to the vault," she says. "It's all of it. They left it off the signs, so that nobody would know where to cut."`,
-  jiro: `Jiro takes the panel off number seven. Behind it there's a cable as thick as your arm. He looks along the wall, the way that it goes. "That only goes to one place," he says. "It isn't on the signs. I expect that they'd thought about somebody like us."`,
-  elias: `Elias takes the panel off number seven. Behind it there's a cable as thick as your arm. "Vault," says Elias. "That's the lot. It's off the signs, so that nobody knows where to cut."`,
-  "": `You take the panel off number seven. Behind it there's a cable as thick as your arm, and it only goes to one place. It's the power to the vault. It isn't on any sign, so that nobody would know where to cut.`
+  mira: `Mira takes the panel off. Behind it there's a cable as thick as your arm.
+
+Mira: That's the power to the vault. They left it off the signs, so that nobody would know where to cut.`,
+  jiro: `Jiro takes the panel off. Behind it there's a cable as thick as your arm.
+
+Jiro: That only goes to one place. It's the power to the vault, and it isn't on the signs. I expect that they'd thought about somebody like us.`,
+  elias: `Elias takes the panel off. Behind it there's a cable as thick as your arm.
+
+Elias: Vault. That's the lot. It's off the signs, so that nobody knows where to cut.`,
+  "": `You take the panel off. Behind it there's a cable as thick as your arm, and it only goes to one place. It's the power to the vault. It isn't on any sign, so that nobody would know where to cut.`
 };
 function listCloth() {
-  return `"It was on a cloth at home, over the table," says Sela. "Nobody should be born who has not been asked. I had always thought that it was about manners."`;
+  return `Sela: It was on a cloth at home, over the table. Nobody should be born who has not been asked. I had always thought that it was about manners.`;
 }
 function listBench() {
-  return state.flags.before === "bench" ? `\n\n"They had me ask you for the berth as well," she says to you. "I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it."` : ``;
+  return state.flags.before === "bench" ? `\n\nSela: They had me ask you for the berth as well. I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it.` : ``;
 }
 // Everything that she says about the card before anybody has read it properly.
 function listCardSays() {
-  return `"It came with the crate," says Sela. "${state.flags.list_held ? `You held the string for me. ` : ``}I was to paint one at each place, and a man would come aboard after me and say the words." She turns the card round, so that it's the right way up for you. "I know it by heart now. I say it in the evenings."
+  const held = state.flags.list_held;
+  return inTelling(`Sela: The card came with the crate. I was to paint one at each place, and a man would come aboard after me and say the words.${held ? ` You held the string for me.` : ``}
 
-There are twenty-three lines, and she has ticked them all. Whoever wrote it went over the big letters twice.`;
+There are twenty-three lines, and she has ticked them all. Whoever wrote them went over the big letters twice.`,
+    `Sela: They gave me this card with the crate. There is a circle for every line. A man was to come after me, and read them the blessing.${held ? ` You had the other end of my string.` : ``}
+
+It has twenty-three lines, all ticked. The first letter of each one is thicker than the rest.`,
+    `Sela: He was going to say the words. They are on my card, one line for each circle.${held ? ` You know how I measured them.` : ``} You may both look.
+
+Twenty-three lines, and twenty-three ticks. The big letters have been inked in more than once.`);
 }
 function listLinesText() {
   const finder = listFinder(["mira", "jiro", "elias"]);
   if (!isAlive("sela")) return `Somebody needed a coat, and nobody was wearing Sela's. There was a card in the pocket.
 
-It isn't in her writing. It's a blessing, and it has a number at each end of every line. The ones in front are paces from the hatch. She'd ticked them off as she went, very small, with a yellow pencil. You know some of the words. She used to say them while she painted.
+It's a blessing, in twenty-three lines. The number in front of each is paces from the hatch. She had ticked them off as she painted, very small, in yellow pencil. Whoever wrote it went over the big letters twice.
 
-${nearlyAlone() ? `You put it next to the ship's drawings.` : `Somebody fetches the ship's drawings, and you put it next to them.`} Every one of her circles is on the same line. It's the power to the vault. It runs inside the wall, and it isn't on any sign, so that nobody would know where to cut.
+${nearlyAlone() ? `You put it next to the ship's drawings.` : `Somebody fetches the ship's drawings.`} Her circles are all on one line. It's the power to the vault. It's inside the wall, and it isn't on any sign, so that nobody would know where to cut.
 
-${{ mira: `"She asked me what was behind the panels," says Mira. "I said cable. She said that she'd be careful not to drip on it." She pushes the card across to you. "What is that? What does it say?"`,
-    jiro: `Jiro turns the card over, to see if there's anything on the back. There isn't. "I'd like to know what I'm looking at," he says.`,
-    elias: `Elias reads the card twice. He hands it to you. "What's it say?" says Elias. "Not the words. What's it say?"` }[finder] || `So you read it again, slowly. Whoever wrote it went over the big letters twice.`}`;
-  const asks = { mira: `"So what is it?" says Mira. She's asking you.`, jiro: `Jiro looks at you over the top of it. "What would you call that?" he says.`, elias: `Elias looks at the card, and then at you. "What's it say?" says Elias.` };
-  if (toldThird() && isAlive("elias")) return `Elias wants a word, and he wants it with the door shut.
+${{ mira: `Mira: She asked me what was behind the panels. I said cable. She said that she'd be careful not to drip on it.
 
-"I had the hatch, on the pad side," he says. "There were two down for Sela's crate. A girl with a box, and a man with a bag. He'd got a cutter in the bag, so I sent him back for a form. He went off to complain about me." He thinks about that. "He'd have been about eleven minutes."
+Mira: You read it. What is it?`,
+    jiro: `Jiro: There's nothing on the back. I looked. I'd like to know what I'm holding. What would you call it?`,
+    elias: `Elias: I've read it twice. Never mind the words. What is it?` }[finder] || `So you read it again, slowly. What is it?`}`;
+  if (toldThird() && isAlive("elias")) return `Elias wants a word, with the door shut. He has the ship's drawings under his arm.
 
-He has got the ship's drawings under his arm. When he spreads them out there are twenty-three crosses on them, in pencil, all on one line. "I wondered what a blessing wanted with a cutter," says Elias. "So I had a panel off. It's the power to the vault. She's all the way along it."
+Elias: I had the hatch, on the pad side. Two were down for Sela's crate: a girl with a box, and a man with a bag. There was a cutter in the bag, so I sent him back for a form.
 
-The door was shut. It wasn't locked. Sela has a cup in each hand, because she'd thought that you might like some tea.
+Elias: He never got aboard. I wondered what a blessing wanted with a cutter. So I had a panel off. It's the power to the vault. Her circles are all the way along it.
 
-"He was going to say the words," she says. "They are on my card. You may both look."
+The door wasn't locked. Sela has a cup in each hand, because she'd thought that you might like some tea.
 
 ${listCardSays()}
 
-${asks.elias}`;
-  if (toldAgain()) return `Sela is standing in the corridor with her hand flat on number six.
+Elias: I don't like it. What does that say to you?`;
+  if (toldAgain()) return `Sela is standing in the corridor with her hand flat on one of her yellow circles.
 
-"Would you put your hand here?" she says. You do. The wall's warm. It isn't warm a foot to the left. "And here," says Sela, at number seven. "They are all like that. It is in the blessing. I thought that it was only a thing to say."
+Sela: Would you put your hand here? It is warm. They are all like that. It is in the blessing, and I thought that it was only a thing to say.
 
 ${LIST_WARM[finder]}
 
-Sela has taken a card out of her pocket, to show you the place. ${listCardSays()}
-
-${asks[finder] || `She's waiting for you to say something about it.`}`;
-  return `${LIST_FINDS[finder]()}
-
-Sela has come in for her tea. She looks at the pencil line for a long time.
-
-"They are all in the right places," she says. She's pleased. She gets the card out, so that you can check.
+Sela has taken a card out of her pocket.
 
 ${listCardSays()}
 
-${asks[finder] || `She drinks her tea, and waits for you to say something about it.`}`;
+${{ mira: `Mira: That isn't only a blessing. What is it?`, jiro: `Jiro: What would you call that, Commander?`, elias: `Elias: What's it say? Not the words. What's it say?` }[finder] || `Sela: You are frowning at it. What do you think that it is?`}`;
+  return `${LIST_FINDS[finder]()}
+
+Sela has come in for her tea. She sees the pencil line, and she's pleased.
+
+Sela: They are all in the right places. You may check.
+
+${listCardSays()}
+
+${{ mira: `Mira: Somebody chose those places. So what is it?`, jiro: `Jiro: I still haven't got an opinion. Have you? What is it?`, elias: `Elias: That's no way to bless a ship. What is it?` }[finder] || `Sela: You have read it three times now. Is something wrong with it?`}`;
 }
 
 // What it says, down the side.
 const LIST_WHY = {
-  mira: `"You'd need all of them," says Mira. "The ship goes round one cut by itself. It's good at that. But you could do one a week, and I'd have put it down to wear." She isn't looking at anybody. "I'd have signed for it. Every week."`,
-  jiro: `"One wouldn't do it," says Jiro. "The ship goes round one by itself. You'd want all twenty-three, and you'd do one a week, so that it looked like an old ship. I'd have logged them." He counts something on his fingers. "I think I'd have seen it by about the nineteenth."`,
-  elias: `"One's no use," says Elias. "Ship goes round it. You'd do the lot. One a week, and it's wear." He thinks about it. "I'd have been looking for somebody in a hurry."`,
+  mira: `Mira: That's a cut at every circle. The ship goes round one by itself. But do one a week, and I'd have put it down to wear. I'd have signed for it. Every week.`,
+  jiro: `Jiro: One cut wouldn't do it. The ship goes round one by itself. You'd cut at every circle, one a week, so that it looked like an old ship. I think I'd have seen it by about the nineteenth.`,
+  elias: `Elias: One cut's no use. The ship goes round it. You'd cut at every circle, one a week, and it's wear. I'd have been looking for somebody in a hurry.`,
   "": `One cut wouldn't do it. The ship goes round a thing like that by itself. You'd need all twenty-three, and if you did one a week it would only look like wear. You'd have signed for every one of them.`
 };
 function listWordsText() {
-  const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]), name = finder && crewFirstName(finder), read = state.flags.list_read;
-  const found = read === "order" ? `You put your hand flat on the card, so that there's only the edge of it showing. Then there's only the first letter of every line, and you run your finger down them.`
-    : read === "lullaby" && sela ? `She gets as far as the lambs. She keeps her place with one finger, on the big letters, down the side. The finger has stopped.
+  const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]), name = finder && crewFirstName(finder), read = state.flags.list_read, alone = nearlyAlone();
+  const found = read === "order" ? `You put your hand flat on the card, so that only the edge of it shows. Now there's only the first letter of every line. You run your finger down them.`
+    : read === "lullaby" && sela ? `Sela says it out loud, with one finger on the big letters. At the lambs, the finger stops.
 
-"Oh," says Sela. She goes back up to the top. This time she doesn't say the lines. She only says the letters.`
-    : finder ? `Then ${name} puts a hand flat on the card, so that there's only the edge of it showing. "Read me that," says ${name}. It's the first letter of every line.`
-    : `You read it once more before you put it away. This time your thumb's over the lines, and there's only the first letter of each of them showing.`;
+Sela: Oh.
+
+She goes back up to the top. This time she only says the letters.`
+    : finder ? `${name} puts a hand flat on the card, so that only the edge of it shows. It's the first letter of every line.
+
+${name}: Read me that.`
+    : `You read it once more before you put it away. This time your thumb's over the lines, and only the first letter of each of them shows.`;
   const t = `${found}
 
 CUT THE LINE TO THE CHILDREN.
@@ -177,47 +195,51 @@ CUT THE LINE TO THE CHILDREN.
 `;
   if (!sela) return `${t}${LIST_WHY[finder]}
 
-${{ mira: `"She didn't know," says Mira. "She'd have told me. She told me when she'd used my cup."`,
-    jiro: `"She didn't know," says Jiro. "You don't measure twice for a thing like that. She's measured twice."`,
-    elias: `"There were two down for that crate," says Elias. "The other one had a cutter in his bag. I sent him back for a form." He looks at the ticks. "Nobody told her. You'd not tick them off like that."` }[finder] || `You look at the ticks for a long time. She didn't know. Nobody takes that much care over a thing like that.`}`;
-  return `${t}${nearlyAlone() ? `You don't say anything.` : `Nobody says anything.`}
+${{ mira: `Mira: She didn't know. She'd have told me. She told me when she'd used my cup. ${alone ? `What do we do with it?` : `Who are we going to tell?`}`,
+    jiro: `Jiro: She didn't know. You don't measure twice for a thing like that, and she's measured twice. ${alone ? `Where do we put it?` : `Who else should hear this?`}`,
+    elias: `Elias: There were two down for that crate. The other one had a cutter in his bag. I sent him back for a form.
 
-"I have been saying it to them," says Sela. "In the evenings, at the vault door. It has children in it. I thought that it was theirs."
+Elias: Nobody told her. You'd not tick them off like that. ${alone ? `What do we do with it?` : `Who hears about this?`}` }[finder] || `You look at the ticks for a long time. She didn't know. Nobody takes that much care over a thing like that. What do you do with the card?`}`;
+  return `${t}Sela: I have been saying it to them, in the evenings, at the vault door. It has children in it. I thought that it was theirs.
 
 ${LIST_WHY[finder]}
 
-${toldThird() && isAlive("elias") ? `` : `"He had a cutter in his bag," says Sela. "I had thought that it was for the crate."
+${toldThird() && isAlive("elias") ? `` : `Sela: He had a cutter in his bag. I had thought that it was for the crate.
 
-`}${listCloth()} She turns the card over, and there's nothing on the back. "I have been so careful with the edges."${listBench()}`;
+`}${listCloth()}${listBench()}
+
+Sela: I have been so careful with the edges. ${alone ? `What is to be done with it now?` : `Must the others know?`}`;
 }
 
 // ─── The numbers behind ───
 
 const LIST_READS = {
-  jiro: () => `It's the other numbers that have kept Jiro up, the ones down the right-hand side.
+  jiro: () => `The other numbers on Sela's card have kept Jiro up, the ones at the end of each line.
 
-"${isAlive("sela") ? `She` : `Sela`} had them down as hymns," he says. "I know some hymns. There isn't one that's three thousand and eleven. And they go up by a hundred and thirty-one, every line." He has the card in one hand, and the chart in the other. "They're positions. There's one for every week, for twenty-three weeks. That's where a thing would be, if it was keeping up with us."
+Jiro: ${isAlive("sela") ? `She` : `Sela`} had them down as hymns. They go up by a hundred and thirty-one, every line. They're positions. One for every week, for twenty-three weeks. It's where a thing would be, if it was keeping up with us.
 
-He has marked them in yellow. They run along the course like beads on a string.
+He has marked them on the chart in yellow, like beads on a string.
 
-"So I looked where it ought to be today," says Jiro. "There's something there. I've had it in the log since I came aboard as our own lamp, coming back at us off the drive."`,
-  vess: () => `Vess has asked if she can borrow the card. She has had it for an hour, and she has got the headset on.
+Jiro: So I looked where it ought to be today. There's something there. I've had it in the log all this time as our own lamp.`,
+  vess: () => `Vess has borrowed Sela's card for an hour, and she has got the headset on.
 
-"${isAlive("sela") ? `She` : `Sela`} thought that the other numbers were hymns," says Vess. Half a beat. "A hundred and thirty-one apart, all the way down. They'd be terrible hymns. They're pickups. You stand at the place, on the day, and you get collected. There's one for every week, for twenty-three weeks."
+Vess: ${isAlive("sela") ? `She` : `Sela`} thought that the other numbers were hymns. A hundred and thirty-one apart, all the way down. They'd be terrible hymns.
 
-She has marked them on the chart in yellow. They run along the course like beads on a string.
+Vess: They're pickups. You stand at the place, on the day, and you get collected. There's one for every week, for twenty-three weeks.
 
-"I called this week's," says Vess. "Something said good evening."`,
-  mira: () => `Mira has the card propped against the chart table, and she's glaring at the numbers down the right-hand side.
+She has marked them in yellow, all along your course.
 
-"${isAlive("sela") ? `She` : `Sela`} had these down as hymns," says Mira. "They go up by a hundred and thirty-one every time. Hymns don't. I tried them as pressures, and I tried them as part numbers. Then I tried them as places."
+Vess: I called this week's. Something said good evening.`,
+  mira: () => `Mira has Sela's card propped against the chart table, and she's glaring at the numbers down the right-hand side.
 
-She has marked them on the chart in yellow. There's one for every week, for twenty-three weeks, and they run along the course like beads on a string.
+Mira: ${isAlive("sela") ? `She` : `Sela`} had these down as hymns. They go up by a hundred and thirty-one every time. Hymns don't. I tried them as pressures. I tried them as part numbers. Then I tried them as places.
 
-"That's something keeping up with us," says Mira. "I looked where it should be today. There's a lamp."`,
-  "": () => `Nobody has thought about the other numbers on the card. Sela had them down as hymns. You're reading it for the fourth time, late one night, when you see that they go up by a hundred and thirty-one every line.
+There are twenty-three places, a week apart. She has put them on the chart in yellow.
 
-So you try them on the chart. They're places. There's one for every week, for twenty-three weeks, and when you've marked them in yellow they run along the course like beads on a string. It's where a thing would be, if it was keeping up with you.
+Mira: Something is keeping up with us. I looked where it should be today, and there's a lamp.`,
+  "": () => `Sela had the other numbers on the card down as hymns. Late one night you see that they go up by a hundred and thirty-one every line. So you try them on the chart.
+
+They're places, one for every week, for twenty-three weeks. When you've marked them in yellow they run along your course like beads on a string. It's where a thing would be, if it was keeping up with you.
 
 You look where it ought to be today, and there's a lamp there.`
 };
@@ -227,19 +249,17 @@ function listLeakLine(reader) {
   const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(!sela ? ["elias", "mira", "jiro"] : toldThird() ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
   if (reader === knew) return `You'd said that nobody was to hear about it. So ${name} has waited until everybody else is asleep.\n\n`;
   return sela ? `You'd said that nobody was to hear about it. Then ${name} asked Sela what was on her card, and Sela told ${{ jiro: "him" }[reader] || "her"}. She'd said that she would.\n\n`
-    : `You'd said that nobody was to hear about it. Then ${name} wanted the drawings, and got them down off the locker, and the card was rolled up inside.\n\n`;
+    : `You'd said that nobody was to hear about it. Then ${name} got the drawings down off the locker, and the card was rolled up inside.\n\n`;
 }
 function listChartText() {
   const reader = listFinder(inTelling(["jiro", "vess", "mira"], ["vess", "jiro", "mira"], ["mira", "vess", "jiro"]));
   return `${listLeakLine(reader)}${LIST_READS[reader]()}
 
-One cut a week, and somewhere to be fetched from every week, in case he had to stop early. Somebody had thought about him a great deal.
+One cut a week, and a boat every week to fetch the man home. It's out there now. It's very small, and it's yellow, and it isn't far away.
 
-What's out there is very small, and it's yellow, and it isn't far away.${isAlive("sela") ? `
+${isAlive("sela") ? `Sela: That is how I was to walk back. They did tell me that I would be able to walk back.` : `Sela had told everybody that she was only going to hand over a box, and walk back.`}
 
-"That is how I was to walk back," says Sela. She has stood up. "They did tell me that I would be able to walk back."` : `
-
-She'd told everybody that she was only going to hand over a box, and walk back.`}`;
+${{ jiro: `Jiro: It's close enough to see a lamp. Do we show it one?`, vess: `Vess: It's holding for an answer. Does it get one?`, mira: `Mira: It would come if we signaled. Do we want it to?` }[reader] || `Do you call it in, or do you leave it alone?`}`;
 }
 
 // The boat: one seat, and a voice that takes you for him.
@@ -349,16 +369,20 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
   list_lines: {
     get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : "images/sela_card.jpg"); },
     text: () => listLinesText(),
+    asks: () => isAlive("sela") ? [
+      { who: "sela", say: "What do you think they're for?", answer: "Sela: So that the ship would be blessed. I still think that they look very well." },
+      ...(toldThird() && isAlive("elias") ? [] : [{ who: "sela", say: "Did the man ever come?", answer: "Sela: No. The ship left. I have wondered if he is cross with me." }])
+    ] : [],
     get choices() {
       const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
       return [
         { text: "\"It's a lullaby.\"", next: "list_words", flag: { list_read: "lullaby" }, ...(sela ? { affinity: { sela: 2 } } : {}),
-          reply: [sela ? { who: "sela", text: `"Yes," says Sela. "That is what I thought." She says it for you, to show you how it goes. She has a nice voice for it, because she isn't trying to have one.` }
+          reply: [sela ? { who: "sela", text: `Sela: Yes. That is what I thought. I will show you how it goes.\n\nShe has a nice voice for it, because she isn't trying to have one.` }
             : `It is, too. You say it out loud, down to the bottom, and it's very pretty.`] },
         { text: "\"It's directions. It goes from the main hatch to the vault.\"", next: "list_words", flag: { list_read: "way" },
-          reply: [{ mira: `"Yes," says Mira. "Under your hand the wall is warm. In the bend. Near the washing. You could do it in the dark." She still isn't happy with it. "So why write it as a poem?"`,
-            jiro: `"They're good ones," says Jiro. "A turn, a landmark, how far you've got. I'd be proud of those." He goes on looking at it. "I don't know why you'd dress them up as a hymn."`,
-            elias: `"It is," says Elias. "Warm wall. Bend. Laundry. Last door." He doesn't give you the card back. "You'd give a man a drawing for that. You'd not write him a poem."` }[finder] || `It is. There's the bend, and there's the laundry, and there's the last door. You could do it in the dark. But you'd draw somebody a plan for that. You wouldn't write them a poem.`] },
+          reply: [{ mira: `Mira: Yes. The warm wall. The bend. The washing. You could do it in the dark. So why write it as a poem?`,
+            jiro: `Jiro: They're good ones. A turn, a landmark, how far you've got. I'd be proud of those. I don't know why you'd dress them up as a hymn.`,
+            elias: `Elias: It is. Warm wall. Bend. Laundry. Last door. You'd give a man a drawing for that. You'd not write him a poem.` }[finder] || `It is. There's the bend, and there's the laundry, and there's the last door. You could do it in the dark. But you'd draw somebody a plan for that. You wouldn't write them a poem.`] },
         { text: "\"It's an order. Look at it again.\"", next: "list_words", flag: { list_read: "order" }, ...(finder ? { trust: { [finder]: 3 } } : {}) }
       ];
     }
@@ -369,25 +393,26 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
     get image() { return scenes.list_lines.image; },
     onEnter: () => { state.flags.lives_more = true; },
     text: () => listWordsText(),
+    asks: () => isAlive("sela") ? [{ who: "sela", say: "Did you know?", answer: "Sela: No. I would have asked them why. I think that is the reason they did not tell me." }] : [],
     get choices() {
       const sela = isAlive("sela");
       if (nearlyAlone()) return [
         { text: "Put the card somewhere safe.", next: "lives_back", flag: { list_told: "kept" }, effects: { cohesion: 1 },
-          reply: [sela ? { who: "sela", text: `"There is nobody to tell," says Sela. "I had been getting ready to tell them." She sits down. "I did not know that I would be sorry not to."` } : `You put it in the drawer with the bread knife, and then you think about that, and you take it out again and keep it on you.`] },
+          reply: [sela ? { who: "sela", text: `Sela: There is nobody to tell. I had been getting ready to tell them. I did not know that I would be sorry not to.` } : `You put it in the drawer with the bread knife, and then you think about that, and you take it out again and keep it on you.`] },
         { text: "Walk the line, and look at every one of them.", next: "lives_back", flag: { list_told: "all" },
           reply: [`It takes you an hour. They're good circles. At every one of them the wall's warm, and you'd never once noticed.`] }
       ];
       const salt = livesOthers("sela")[0], opts = [
-        { text: "Tell everybody, tonight, before somebody else works it out.", next: "lives_back", flag: { list_told: "all" }, ...(sela ? { trust: { sela: 3 } } : {}),
-          reply: [`You say it at supper, with the card propped up against the pot. You can see them finding it, one after another, going down the side. Then somebody asks how long it'd take a person to get through the wall, and nobody looks round to see who asked.`,
-            sela ? { who: "sela", text: `"About ten minutes," says Sela. She has gone quite white. "Twenty-three times. I have seen the cutter. I would sooner that you heard it from me."` } : `Somebody works it out, on the back of a ration slip. It's about ten minutes, twenty-three times.`] },
+        { text: "Tell everybody tonight. Somebody else will work it out.", next: "lives_back", flag: { list_told: "all" }, ...(sela ? { trust: { sela: 3 } } : {}),
+          reply: [`You say it at supper, with the card propped up against the pot. They find it one after another, going down the side. Then somebody asks how long it'd take a person to get through the wall.`,
+            sela ? { who: "sela", text: `Sela: About ten minutes. Twenty-three times. I have seen the cutter. I would sooner that you heard it from me.` } : `Somebody works it out, on the back of a ration slip. It's about ten minutes, twenty-three times.`] },
         { text: "\"Nobody hears about this.\"", next: "lives_back", flag: { list_told: "kept" }, effects: { cohesion: 1 },
-          reply: [sela && toldAgain() && !toldThird() ? `You put the panel back yourself, and you do up all four screws. One of them won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings yourself, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
-            sela ? { who: "sela", text: `"I will not bring it up," says Sela. "But I am no use at it. If somebody asks me, I will tell them."` } : `All through supper you can hear yourself not mentioning it.`] }
+          reply: [sela && toldAgain() && !toldThird() ? `You put the panel back yourself. One of the screws won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
+            sela ? { who: "sela", text: `Sela: I will not bring it up. But I am no use at it. If somebody asks me, I will tell them.` } : `All through supper you can hear yourself not mentioning it.`] }
       ];
-      if (sela) opts.splice(1, 0, { text: "\"It's hers to tell. When she wants to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },
-        reply: [`She wants to that night. She stands up at supper with the card, and she reads out all twenty-three lines. Then she reads out the letters.`,
-          { who: "sela", text: `"I am the one who drew them," says Sela. "I thought that I should say so, before anybody had to work it out." She sits down. It's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
+      if (sela) opts.splice(1, 0, { text: "\"It's yours to tell, Sela. When you want to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },
+        reply: [`She wants to that night. She stands up at supper, and she reads out all twenty-three lines. Then she reads out the letters.`,
+          { who: "sela", text: `Sela: I am the one who drew them. I thought that I should say so, before anybody had to work it out.\n\nIt's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
       return opts;
     }
   },
@@ -401,7 +426,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
         { text: "Blink a lamp at it. See if it comes.", next: "list_boat" },
         { text: "Leave it alone. Nobody aboard is waiting for a lift.", next: "lives_back", flag: { list_boat: "passed" }, effects: { cohesion: 1 },
           reply: [`It keeps up with you for two more weeks, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
-            ...(isAlive("sela") ? [{ who: "sela", text: `Sela goes to look at it in the evenings, until she can't tell it from the others. "It was a kind thing to send," she says. "I would have liked to know who it was for."` }] : [])] }
+            ...(isAlive("sela") ? [{ who: "sela", text: `Sela: It was a kind thing to send. I would have liked to know who it was for.` }] : [])] }
       ];
     }
   },
