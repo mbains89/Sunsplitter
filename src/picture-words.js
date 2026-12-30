@@ -174,6 +174,7 @@ const PICTURE_WORDS = new Map([
   ["opening_listen", "Mira sits against a wall of open pipes and cables, writing in a big logbook and looking at you."],
   ["opening_seeds", "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil."],
   ["opening_blister", "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world."],
+  ["opening_hatch", "Lena stands at a big round hatch, shut behind her, one hand on its lock, looking at you."], // SUN-OPENING-PICTURES-03
   ["bond_sela", "Sela sits cross-legged on the deck, mixing yellow paint on a plate. A yellow circle drips on the wall."], // SUN-SELA-PICTURES-01
   ["close_sela", "Sela sits across a table from you with some pages in her hands, one shoulder bare, looking at you."],
   ["quarrel_sela", "Sela sits on a bunk in a vest and shorts, hands on a folded gray blanket. There's a yellow circle on the wall."],
