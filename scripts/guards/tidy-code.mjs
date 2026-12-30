@@ -123,6 +123,12 @@ function baseSceneIds(sha) {
   }
 }
 
+// Two pull requests that are written at the same time can take the same number for a new lock.
+function locksTwice(locks) {
+  const ids = [...locks.matchAll(/^\| (L-\d+\w?) \|/gm)].map(match => match[1]);
+  return [...new Set(ids.filter((id, n) => ids.indexOf(id) !== n))].map(id => `artifacts/LOCKS.md: ${id} stands for two locks. Give the newer one the next free number, everywhere it is named.`);
+}
+
 function selfTest() {
   const src = { "src/a.js": "function used() {}\nfunction idle() {}\nused();\nif (typeof used === \"function\") used(); // idle\n" };
   const bad = [
@@ -130,7 +136,8 @@ function selfTest() {
     copiedSetup({ "scripts/x.mjs": "const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), \"..\");\nhttp.createServer(() => {});" }),
     scenesGone(["wake", "gone", "folded"], ["wake"], ["folded"]),
     unknownNames({ "src/a.js": "const a = { b: 1 }, { c, d: [e] } = a;\nfunction f(g = e) { try { return a.b + c + g; } catch (h) { return () => h + typo; } }\n" }),
-    unknownNames({ "src/a.js": "function f() {}", "src/b.js": "const f = 1;" })
+    unknownNames({ "src/a.js": "function f() {}", "src/b.js": "const f = 1;" }),
+    locksTwice("| L-001 | LOCKED | a |\n| L-002 | LOCKED | b, see L-001 |\n| L-001 | LOCKED | c |")
   ];
   if (bad.some(errors => errors.length !== 1)) throw new Error(`tidy-code self-test: ${JSON.stringify(bad)}`);
   console.log("tidy-code self-test: pass (one of each caught)");
@@ -145,6 +152,7 @@ function main() {
     ...deadCode(src, [page, ...Object.values(checks), ...Object.values(read("scripts/verify", ".mjs"))]),
     ...alwaysTrue(src),
     ...unknownNames({ ...src, ...inline }),
+    ...locksTwice(readFileSync(resolve(ROOT, "artifacts/LOCKS.md"), "utf8")),
     ...copiedSetup(Object.fromEntries(Object.entries(checks).filter(([path]) => !OWN_SETUP.includes(path))))
   ];
   const base = process.env.GUARD_BASE_SHA;
