@@ -3,7 +3,9 @@
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const { chromium } = await loadPlaywright(), { server, home } = await serveGame(), browser = await chromium.launch();
+const chromium = (await loadPlaywright())?.chromium;
+if (!chromium) { console.log("sun-playerflow-remains-pages: NOT_AVAILABLE (no browser here)"); process.exit(0); }
+const { server, home } = await serveGame(), browser = await chromium.launch();
 try {
   for (const [width, height] of [[320, 568], [390, 664], [1280, 800]]) {
     const at = `${width}x${height}`, page = await browser.newPage({ viewport: { width, height } }), errors = [];
