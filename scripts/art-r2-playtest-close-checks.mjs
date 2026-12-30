@@ -52,7 +52,7 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
 
 const LOCKED_HASHES = {
   "images/romance_lena_1.jpg": "67a79c21d13c72d2e91648f1141cc6171422e579b6702db26d496d6068ae39f4",
-  "images/observation_bridge_alt_2.jpg": "bd39f540276e44b9c5c8d26da9f7e7fe7b8f5e19d6e15861ca4de07485bb8a55",
+  "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
   "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",

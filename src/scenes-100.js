@@ -160,7 +160,7 @@ There's nobody there. There's been nobody there for a hundred million miles. The
     ]
   },
   hive: {
-    when: () => ["aboard", "honey", "told"].includes(state.flags.hive), image: "images/observation_bridge_alt_2.jpg",
+    when: () => ["aboard", "honey", "told"].includes(state.flags.hive), image: "images/observation_bridge_alt_3.jpg",
     text: () => state.flags.hive === "aboard" ? `The bees have swarmed.
 
 They've come all the way up from hydroponics, by the main spine, in a cloud, keeping to the left. They've gone past the galley, and the medbay, and four open hatches. They've settled on the bridge. They're on your chair.

@@ -174,9 +174,9 @@ registerScenes({
   // PRE: a breath answer is committed | WRITES: SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 4):
   //   racks, garden or black sleep keep a made promise to a living Tomas (breath_trunks breaks it)
   // DEATH: none | DEAD SPEECH/APPEARANCE: Tomas speaks only while alive; a dead Tomas gets no result
-  // IMAGE: REUSE images/corridor_pressure_4.jpg; no new art request
+  // IMAGE: REUSE images/corridor_variant_3.jpg; no new art request
   breath_after: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     onEnter: () => {
       if (state.promises.tomas === "made" && isAlive("tomas") &&
           ["racks", "garden", "blacksleep", ...BREATH_WAYS].includes(state.flags.breath_answer)) {
