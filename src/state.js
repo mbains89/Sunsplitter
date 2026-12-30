@@ -415,6 +415,7 @@ function eventHandoff(id) {
 //   once a run. Read by that file, debt_notice, livesHas and What Remains.
 // SUN-UNDER-PRESSURE-01 (L-100), src/scenes-141.js: press ("sent" | "spared" | "self"), press_who (the partner), press_how ("asked" | "gone"),
 //   press_held ("all" | "shared", SUN-HOLD-IT-01), press_for (who went in her place), home_end ("rule" | "held" | "apart"), and waited ("<partner>_<who died>" | "no").
+// SUN-POSTS-01 (L-105), src/scenes-144.js: post_crawl, post_wheel, post_count, post_door (who stood there), posts_to and posts_end ("well" | "held" | "hurt").
 // SUN-BEING-A-COUPLE-01 (L-050), src/scenes-126.js: quarrel_for (the other late crew story, whose place it takes), quarrel ("said" |
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
@@ -1510,7 +1511,7 @@ function whatRemainsFacts() {
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
-  if (crisis) facts.push(crisis);
+  if (crisis) facts.push([crisis, whatRemainsPostsFact()].filter(Boolean).join(" "));
   const promise = whatRemainsPromiseFact();
   if (promise && facts.length < 6) facts.push(promise);
   const relational = whatRemainsRelationalFact();

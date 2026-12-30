@@ -160,7 +160,7 @@ You can rub out any name that you like. They'll each be on their own in there, f
   }
 });
 
-// ─── Afterward: the first of them who was hurt, in breath_after and custody_after, and in What Remains ───
+// ─── Afterward: whoever was hurt, two at most, in breath_after and custody_after, and in What Remains ───
 
 const POSTS_HURT = {
   jiro: `Jiro has four stitches in his forehead, and he sleeps with his door open. Nobody has said anything about it. Somebody has brought him a wedge.`,
@@ -172,19 +172,16 @@ const POSTS_HURT = {
   mira: `Mira's shoulder has gone black. She has been round all the clocks on the ship, and now they agree with her.`,
   vess: `Vess has a plaster over one eye. At night you can hear her through the wall, practicing with a clock. "One," she says. "Two. Late."`
 };
-function postsHurt() {
-  const post = state.flags.posts_end === "hurt" && POST_KEYS.find(key => state.flags["post_" + key] && postFit(key, state.flags["post_" + key]) === "bad");
-  return post ? { post, who: state.flags["post_" + post] } : null;
-}
+const postsHurt = () => state.flags.posts_end === "hurt" ? POST_KEYS.filter(post => state.flags["post_" + post] && postFit(post, state.flags["post_" + post]) === "bad").map(post => ({ post, who: state.flags["post_" + post] })) : [];
 function postsAfterLine() {
-  const hurt = postsHurt();
-  if (hurt) return isAlive(hurt.who) ? `${POSTS_HURT[hurt.who]}\n\n` : "";
+  const hurt = postsHurt().filter(({ who }) => isAlive(who));
+  if (hurt.length) return hurt.slice(0, 2).map(({ who }) => `${POSTS_HURT[who]}\n\n`).join("");
   return state.flags.posts_end === "well" && !state.flags.press ? `The slate's still up, with the four names on it. People slow down when they go past, and stand up a bit straighter.\n\n` : "";
 }
 function whatRemainsPostsFact() {
-  const hurt = postsHurt(), place = hurt && POSTS[hurt.post][0].toLowerCase();
-  if (hurt) return `You had ${crewFirstName(hurt.who)} ${{ crawl: `in ${place}`, wheel: `on ${place}`, count: `doing ${place}`, door: `on ${place}` }[hurt.post]} for the worst minute of it, and ${pressWords(hurt.who).he} was hurt.`;
-  return state.flags.posts_end === "well" ? "You had four people in four places for the worst minute of it, and each of them was the right one." : "";
+  const hurt = postsHurt(), at = { crawl: "in the crawl space", wheel: "on the wheel", count: "on the count", door: "on the door" };
+  if (hurt.length) return `For the worst minute of it you had ${inWords(hurt.map(({ post, who }) => `${crewFirstName(who)} ${at[post]}`))}, and ${hurt.length > 1 ? "they were" : `${pressWords(hurt[0].who).he} was`} hurt.`;
+  return state.flags.posts_end === "well" ? "For the worst minute of it you had four people in four places, and each of them was the right one." : "";
 }
 
 // ─── The slate ───
