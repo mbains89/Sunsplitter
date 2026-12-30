@@ -733,7 +733,7 @@ function endingFeatureLines(title) {
     replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     farewellEndingLine(), // SUN-FAREWELL-01
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
-    ownEndingLine(), // SUN-OWN-STORY-01 (L-106)
+    ownEndingLine(), // SUN-OWN-STORY-01 (L-107)
     hisEndingLine(), // SUN-HIS-OWN-STORY-01 (L-095)
     herEndingLine(), // SUN-HER-OWN-STORY-01 (L-097)
     sofaEndingLine(), // SUN-MEN-EARLY-01

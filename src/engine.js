@@ -355,7 +355,7 @@ function lastCourseMarks(slot) {
 function lastLives(slot) {
   return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
 }
-// SUN-OWN-STORY-01 (L-106): the four who had a story of their own in that run, and then the four from the run before it.
+// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then the four from the run before it.
 function lastOwn(slot) {
   const last = lastRuns(slot).find(flags => isOwnDraw(flags.own));
   if (!last) return null;
