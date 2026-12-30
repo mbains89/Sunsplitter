@@ -231,7 +231,7 @@ registerScenes({
   talk_on: {
     get image() { const { from } = talkNow(); return resolveSceneImage(from, scenes[from]); },
     text: () => talkNow().now.text(),
-    choices: () => {
+    get choices() {
       const talk = talkNow();
       return [...talk.now.orders(), ...(talk.last ? [] : [{ text: "Say nothing.", next: "talk_on", flag: { talk: `${talk.key}-2` } }])];
     }
