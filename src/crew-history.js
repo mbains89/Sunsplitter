@@ -20,6 +20,7 @@ const CREW_HOURS = {
     dose: "The dose, and Mira's seven hours", dose_late: "The pen torch", pair_triage_chart: "Tomas on the chart"
   },
   elias: {
+    sofa: "Got a sofa stuck in the corridor", sofa_out: "Tried to get the sofa out",
     intro_elias: "The keys to the gun locker", past_leak: "What he knows about you", lead_prompt: "How you'd run it", history_elias: "Where Rourke was hit", prom_make_elias: "The Deck Four seal",
     act3_lethal_elias_order: "The order for Deck 4", aftermath_seal: "The hatch that he'd passed", pair_shield_cold: "After Mira", coat_measure: "A piece of string",
     coat_done: "The gray coat", rob: "His left boot", rob_night: "The boot, that night", rob_back: "The boot comes back", stripe: "The tin of yellow paint", stripe_late: "The stripe on the door", plate: "Eating standing up",
@@ -36,6 +37,7 @@ const CREW_HOURS = {
     pair_burn_archive: "Her and Jiro, one screen", custody_severed: "She went out with the cutter", commit_planet: "The blank line on her clipboard"
   },
   tomas: {
+    sofa_new: "His first night aboard", sofa_out: "Tried to get the sofa out",
     act2_spine_next: "His first list", hold_bolts: "The vault's deck bolts", prom_make_tomas: "Sprouts in a tin", quiet_tomas: "Socks on the bench", tomas_break: "The same bowl, three times",
     act3_lethal_tomas_cost: "The collar on the annex", pot: "The tin of dirt", pot_up: "Something came up in it", tap: "The galley tap", tap_flood: "The flood", cards_table: "Cards in the galley",
     pair_grudge_settle: "Him and Jiro, not speaking", pair_seal_ledger: "The argument with Elias", eaten: "What he ate", eaten_row: "One green blade", pair_triage_chart: "Lena's chart"
@@ -48,6 +50,7 @@ const CREW_HOURS = {
     plate: "Making Elias sit down", dark_named: "The dark, and a name"
   },
   jiro: {
+    sofa_new: "His first night aboard", sofa_out: "Tried to get the sofa out",
     vault_count: "Counting outside the vault", book_slate: "The slate behind the heater", book_bet: "A clean corner of the slate", star: "It has moved", lander: "Beep, beep, crunch",
     lander_crowd: "A crowd at the landing", lander_down: "The last landing", bearing: "The error at the end of the corridor", sill: "The obstruction", sill_late: "The locked door", observation_nightshift: "The chart, on the night shift",
     drift_blister: "The stars, standing still", share_mira: "The third log, with Mira", pair_grudge_settle: "Him and Tomas, not speaking", pair_burn_archive: "Him and Mira, one screen",
@@ -71,6 +74,7 @@ const CREW_HOURS = {
 
 // Whose scene a screen was, for this person, or "".
 function crewHourTitle(who, id) {
+  if (id === "sofa_new" && sofaFirst() !== who) return ""; // Tomas or Jiro, whoever came aboard first
   const own = CREW_HOURS[who]?.[id];
   if (own) return own;
   const hour = PRIVATE_HOURS[id];

@@ -38,8 +38,9 @@ function sofaEndingLine() {
     room: `There's a sofa in the common area. The plastic has gone from the middle of it, where people sit.`,
     legs: `Somewhere behind the ship there are four short wooden legs. They're going the same way that you are.` }[state.flags.sofa_end] || "";
 }
+function sofaFirst() { const how = state.flags.sofa_new; return ["slept", "asked", "pass"].includes(how) ? "tomas" : how ? "jiro" : ""; }
 function sofaRemains(who) {
-  const f = state.flags, first = ["slept", "asked", "pass"].includes(f.sofa_new) ? "tomas" : f.sofa_new ? "jiro" : "";
+  const f = state.flags, first = sofaFirst();
   if (who === "elias" && f.sofa_end) return ` He told everybody that the sofa was stuck. He'd had the legs off it since the second night.`;
   if (who === "elias" && f.sofa) return ` He got a sofa stuck in a corridor once, and he said that it was a checkpoint.`;
   if (who === first) return who === "tomas" ? ` He shared out his last ration bar on his first night aboard.` : ` He proved that the sofa couldn't have got into the corridor, and then he sat down on it.`;
