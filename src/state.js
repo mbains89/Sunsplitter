@@ -2080,12 +2080,9 @@ function lastPrivateHour() {
   return last;
 }
 
-// Register scene maps; throw on duplicate IDs so act splits cannot silently collide
+// Every scene by its id. A file registers its own; two scenes with one id is an error, so that files cannot silently collide.
+var scenes = {};
 function registerScenes(map) {
-  if (!map || typeof map !== "object") return;
-  if (typeof scenes === "undefined" || !scenes) {
-    scenes = {};
-  }
   for (const id of Object.keys(map)) {
     if (Object.prototype.hasOwnProperty.call(scenes, id)) {
       throw new Error('[Sunsplitter] duplicate scene id: "' + id + '"');
