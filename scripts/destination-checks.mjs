@@ -57,13 +57,18 @@ function exerciseDestination(fixtures, mode) {
       "setup lost committed-course truth");
     // SUN-DIET-MEMORY-FOLD-01: the folded ship_memory_payoff text opens the first arrival only; the
     // aborted-burn return has already collected those debts.
-    expect(html().includes("You walk the ship once, before the last order.") === (state.flags.patch !== "aborted"),
+    expect(html().includes("There is one order left to give, and it settles where the ship goes.") === (state.flags.patch !== "aborted"),
       "memory preamble printed on the wrong arrival");
     // SUN-RECAP-HONESTY-01: from 0.25 the run has met the B-four breach, and the preamble says so.
     const memoryLines = { proper_seal: "Deck 4's proper seal still holds.", jury_rig: "Deck 4's thin patch has already let go once, at B-four.",
       open_wound: "Deck 4 has already opened once, along the seam that was never finished." };
     const memoryLine = memoryLines[state.flags.ship_memory] || "Nothing on Deck 4 is complaining, for once.";
-    expect(html().includes(memoryLine) === (state.flags.patch !== "aborted"), "memory preamble lost the Deck 4 state");
+    // SUN-SHORT-HUBS-01: the order itself names Deck 4 only when a turn would try it; the form's look back always does.
+    expect(lastOrderLooksBack().includes(memoryLine), "the look back lost the Deck 4 state");
+    const atRisk = { jury_rig: "Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.",
+      open_wound: "Deck 4 was never sealed. A long burn will find the soft place." };
+    for (const [memory, line] of Object.entries(atRisk)) expect(html().includes(line) === (state.flags.patch !== "aborted" && state.flags.ship_memory === memory),
+      "the last order lost the Deck 4 warning");
     const hold = choices.find(c => c.flag && c.flag.final === "hold");
     const oldLabels = {
       jiro: "Keep going to the planet.",

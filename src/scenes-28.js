@@ -136,7 +136,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         t += `${nearlyAlone() ? `The bridge is quiet.` : `Everybody who's left is on the bridge.`} There is one order left to give, and it settles where the ship goes.\n\n`;
         // SUN-SHORT-HUBS-01: only what bears on this order. The rest of what you've left on the ship is on the form (lastOrderLooksBack).
         const mem = state.flags.ship_memory;
-        if (mem === "jury_rig") t += `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
+        if (mem === "jury_rig") t += isGameVersionBefore(loadedGameVersion, "0.25") ? `Deck 4 is held by a thin patch. A hard turn would ask it for more than it has.\n\n` : `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
         else if (mem === "open_wound") t += `Deck 4 was never sealed. A long burn will find the soft place.\n\n`;
       } else {
         // The hinge above already frames the final orders on first arrival; the abort return keeps
