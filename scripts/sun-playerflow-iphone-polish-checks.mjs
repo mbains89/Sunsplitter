@@ -86,9 +86,11 @@ for (const engine of ["chromium", "webkit"]) {
       await page.evaluate(() => { turnShowWhole(); document.getElementById("main").scrollTop = 0; });
       await page.waitForTimeout(400);
       assert.equal(await page.isVisible("#choices-more-btn"), false, `${at}: the cue covers text that is still to be read`);
-      // Twice: Safari's engine can lay the picture out again after the first scroll, and the choice moves by a line.
-      const align = () => page.evaluate(() => { const main = document.getElementById("main"); main.scrollTop += gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(); });
-      await align(); await page.waitForTimeout(300); await align();
+      // The picture gets smaller over the first moments of a scroll, and the choices move with it: until both keep still.
+      await page.evaluate(async () => {
+        const main = document.getElementById("main"), off = () => gameplayChoiceButtons()[0].getBoundingClientRect().bottom - main.getBoundingClientRect().bottom + choicesCueRoom(), tall = () => document.getElementById("scene-image-wrap").offsetHeight;
+        for (let still = 0, n = 0, was = -1; still < 3 && n < 40; n++) { const now = tall(); still = now === was && Math.abs(off()) <= 1 ? still + 1 : 0; was = now; main.scrollTop += off(); await new Promise(done => setTimeout(done, 100)); }
+      });
       await page.waitForFunction(() => !document.getElementById("choices-more").classList.contains("hidden"));
       assert.equal(await page.textContent("#choices-more-btn"), "2 more below", `${at}: the cue does not count the choices`);
       // SUN-IPHONE-POLISH-02: it is a bar the width of the choices, so it never sits on part of a line of one.
