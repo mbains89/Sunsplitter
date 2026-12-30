@@ -1060,7 +1060,7 @@ Manraj asked for new romance scenes that Grok can make pictures for, and ruled t
 
 - **An hour out with each of them** (SUN-FIRST-DATES-01, `src/scenes-128.js`): Lena cuts your hair, Mira makes a sky out of a filter drum, Amara hangs a swing in the cargo well, Sela draws you, and Vess throws washers at your hatch. It takes one of the corridor's hours.
 - **Everybody's whole story.** The first partner's plays by itself, as before. The others' are doors in the corridor and on the late watch, two at a time at most, so only a player who wants them has a longer run.
-- **An evening in the baths with each of them** (SUN-BATHS-ROMANCE-01, `src/hangouts-baths.js`), once the baths are open: a short talk, then the private hour under the showers as it was, a new one, or just company. Each takes one of the corridor's hours.
+- **An evening in the baths with each of them** (SUN-BATHS-ROMANCE-01, `src/hangouts-baths.js`), on her own page in free time once the baths are open: a short talk, then the private hour under the showers as it was, a new one, or just company. Each takes one of the corridor's hours.
 - **Two people who are together can ask you in,** both of them, to your face. A no closes nothing else.
 - **The bed that they built,** for two partners or more; the last night before landing, at the lamp and on the way back can be spent with all of them; and the closing lines of the endings name everybody.
 - No private hour is changed, no meter is added, and nobody can die in any of it. The six scenes have pictures from the game until the new ones are made and approved.
