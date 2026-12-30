@@ -10,7 +10,7 @@
 // PRECONDITIONS: a run with a drawn event order; four people or more; cohesion of BOTH_WARM or more; a pair (bothPair):
 //   Vess, who has asked for berth fourteen, and Elias; Lena and Tomas; or Amara and Jiro, once there's a date to count to, and a dinner to leave.
 //   Neither of the two is with the Commander.
-// STATE WRITES: flag both ("door_open" | "door_shut" | "door_half" | "sit_let" | "sit_stop" | "sit_half" | "count_on" | "count_off" |
+// STATE WRITES: flag both ("door_open" | "door_shut" | "door_half" | "door_talk" | "sit_let" | "sit_stop" | "sit_half" | "count_on" | "count_off" |
 //   "count_in"); declared cohesion; trust and affinity of the two.
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: only the two of the pair speak, and bothPair asks isAlive for both of them.
@@ -85,6 +85,7 @@ function bothEndingLine() {
     door_open: `Elias still sits outside berth fourteen from ten until six. He brings something to mend. He has stopped threading the needle.`,
     door_shut: `Vess goes to sleep at breakfast most days, with her head on the table and everybody talking. People pass the salt over her.`,
     door_half: `Berth fourteen is open on the odd hours and shut on the even ones. Elias and Vess are both up anyway. They've got very good at cards.`,
+    door_talk: `There's a handset over berth fourteen, and another up in the row. Last thing at night Elias says "Clear" into one of them, and Vess says "Clear" out of the other.`,
     sit_let: `The chair is still outside medbay, and it has a cushion now. Lena does her charts with the hatch shut.`,
     sit_stop: `Lena hums at night, when she thinks that there's nobody there. Tomas's lamp is on until she stops.`,
     sit_half: `Every other night there's nobody outside medbay. Lena has been heard to say good night to the chair.`,
@@ -113,7 +114,8 @@ registerScenes({
             { who: "tomas", text: `Tomas has brought a cushion. He's on page forty of the pump. "She coughed at three," he says. "I didn't go in. I only stood up."` }] },
         { text: "\"Go to bed, Tomas.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "sit_stop" }, trust: { lena: 5, tomas: -6 }, affinity: { lena: 4, tomas: -6 },
           reply: [{ who: "tomas", text: `"You're probably right," says Tomas. He goes. He leaves the chair where it is, with the book on it, face down, to keep his place.` },
-            `You go past medbay at two in the morning, and somebody's humming in there. You didn't know that Lena hummed.\n\nYou go past the berths. Tomas's lamp is on. He's lying on top of the blankets with his boots on.`] }
+            `You go past medbay at two in the morning, and somebody's humming in there. You didn't know that Lena hummed.\n\nYou go past the berths. Tomas's lamp is on. He's lying on top of the blankets with his boots on.`] },
+        ...talkOffer("sit")
       ];
       if (bothPair() === "count") return [
         { text: "\"Wipe it off, Amara.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "count_off" }, trust: { amara: 5, jiro: -6 }, affinity: { amara: 4, jiro: -6 },
@@ -124,7 +126,8 @@ registerScenes({
             { who: "jiro", text: `"They only used to see it once a day," says Jiro.` }, { who: "amara", text: `"I know, love," says Amara. "I've been counting them."` }] },
         { text: "\"It stays on the door.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "count_on" }, trust: { jiro: 5, amara: -6 }, affinity: { jiro: 4, amara: -6 },
           reply: [{ who: "amara", text: `"Right so," says Amara. She folds up the cloth, and then she takes her plate and goes and has her dinner with the beans.` },
-            `By the end of the week there are more people in with the beans than there are in the galley. Jiro has the bench to himself. He can see the number very well from there.`] }
+            `By the end of the week there are more people in with the beans than there are in the galley. Jiro has the bench to himself. He can see the number very well from there.`] },
+        ...talkOffer("count")
       ];
       return [
         { text: "\"She can have her door open.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "door_open" }, trust: { vess: 5, elias: -6 }, affinity: { vess: 4, elias: -6 },
@@ -136,7 +139,8 @@ registerScenes({
         { text: "\"It gets shut at ten, like all the others.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "door_shut" }, trust: { elias: 5, vess: -6 }, affinity: { elias: 4, vess: -6 },
           reply: [{ who: "vess", text: `"Acknowledged," says Vess. She doesn't argue. You'd have liked her to argue.` },
             { who: "elias", text: `Elias sleeps through his alarm. It's never happened before, and two people go to see if he's dead.` },
-            `At breakfast Vess puts her head down on the table, in the middle of all the noise. She's asleep before anybody can move her cup.`] }
+            `At breakfast Vess puts her head down on the table, in the middle of all the noise. She's asleep before anybody can move her cup.`] },
+        ...talkOffer("door")
       ];
     }
   }

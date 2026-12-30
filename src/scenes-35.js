@@ -69,7 +69,8 @@ registerScenes({
           flag: { coolant: "split" },
           reply: patient ? [`Lena does it in twenty minutes, and the table is warm by the end of it. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira, with her good hand on the pump. "In a week I'll come and ask you again, and there won't be a tank."`]
             : [`The pump gets a week out of its half. The table stays cold for about as long.`]
-        }
+        },
+        ...talkOffer("coolant")
       ];
     },
     image: "images/coolant_trade.jpg"
