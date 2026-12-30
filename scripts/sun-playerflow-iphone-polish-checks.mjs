@@ -15,12 +15,12 @@ import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 const index = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const source = readFileSync(resolve(ROOT, "src/phone-view.js"), "utf8").replace(/\/\/.*$/gm, "");
 const box = index.slice(index.indexOf('id="title-settings"'), index.indexOf('aria-label="Problem report"'));
-for (const id of ["btn-show-costs", "btn-content-notice", "btn-text-pace", "btn-text-size", "btn-line-spacing", "btn-reading-font", "btn-sound", "btn-cover-nudity"]) {
+for (const id of ["btn-show-costs", "btn-content-notice", "btn-text-pace", "btn-text-size", "btn-line-spacing", "btn-reading-font", "btn-dim-read", "btn-sound", "btn-cover-nudity"]) {
   assert.ok(box.includes(`id="${id}"`), `A: ${id} is not inside the title's Settings`);
 }
 assert.ok(!/localStorage|persistSave|shipMemory|\bstate\b/.test(source), "A: src/phone-view.js must stay presentation only");
 assert.ok(/id="choices-more"[^>]*aria-hidden="true"/.test(index) && /id="choices-more-btn"[^>]*tabindex="-1"/.test(index), "A: the choices cue must stay out of the tab order");
-console.log("A: eight settings behind one button; the phone view writes nothing");
+console.log("A: nine settings behind one button; the phone view writes nothing");
 
 const playwright = await loadPlaywright();
 const { server, home: url } = await serveGame();

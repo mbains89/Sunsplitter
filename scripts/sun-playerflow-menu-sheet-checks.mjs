@@ -26,7 +26,7 @@ const HTML = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const plain = value => JSON.parse(JSON.stringify(value));
 
 // The Menu view's controls. "Back to Menu" shows only in the Backlog view (sun-playerflow-backlog-view-checks).
-const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-course-open", "menu-save", "menu-load", "menu-return-title", "menu-report", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-show-costs", "menu-sound", "menu-voices"];
+const SHEET_STOPS = ["menu-close", "menu-backlog-open", "menu-course-open", "menu-save", "menu-load", "menu-return-title", "menu-report", "menu-text-pace", "menu-text-size", "menu-line-spacing", "menu-reading-font", "menu-dim-read", "menu-show-costs", "menu-sound", "menu-voices"];
 
 // ---------- A. markup ----------
 function markupChecks(errors) {
@@ -49,7 +49,7 @@ function markupChecks(errors) {
   const wantStops = ["backlog-back", ...SHEET_STOPS];
   if (stops.join(",") !== wantStops.join(",")) errors.push(`A: the sheet's controls are ${stops.join(",")}; expected ${wantStops.join(",")}`);
   const handlers = { "menu-close": "closeMenuSheet()", "menu-save": "menuSaveGame()", "menu-load": "menuLoadGame()", "menu-return-title": "menuReturnToTitle()",
-    "menu-text-pace": "menuSheetSetting('pace')", "menu-text-size": "menuSheetSetting('size')", "menu-line-spacing": "menuSheetSetting('spacing')", "menu-reading-font": "menuSheetSetting('font')", "menu-show-costs": "menuSheetSetting('costs')", "menu-sound": "menuSheetSetting('sound')", "menu-voices": "menuSheetSetting('voices')" };
+    "menu-text-pace": "menuSheetSetting('pace')", "menu-text-size": "menuSheetSetting('size')", "menu-line-spacing": "menuSheetSetting('spacing')", "menu-reading-font": "menuSheetSetting('font')", "menu-dim-read": "menuSheetSetting('dim')", "menu-show-costs": "menuSheetSetting('costs')", "menu-sound": "menuSheetSetting('sound')", "menu-voices": "menuSheetSetting('voices')" };
   for (const [id, fn] of Object.entries(handlers)) {
     const tag = new RegExp(`<button id="${id}"[^>]*>`).exec(sheet)?.[0] || "";
     if (!tag.includes('type="button"') || !tag.includes(`onclick="${fn}"`)) errors.push(`A: #${id} must be a native button calling ${fn}`);

@@ -32,6 +32,7 @@ const MENU_SETTING_TWINS = [
   ["menu-text-size", "btn-text-size", "menu-text-size-chip", "text-size-chip"],
   ["menu-line-spacing", "btn-line-spacing", "menu-line-spacing-chip", "line-spacing-chip"],
   ["menu-reading-font", "btn-reading-font", "menu-reading-font-chip", "reading-font-chip"], // SUN-READER-FONT-01
+  ["menu-dim-read", "btn-dim-read", "menu-dim-read-chip", "dim-read-chip"], // SUN-DIM-READ-01
   ["menu-show-costs", "btn-show-costs", "menu-show-costs-chip", "show-costs-chip"],
   ["menu-sound", "btn-sound", "menu-sound-chip", "sound-chip"], // SUN-AUDIO-01
   ["menu-voices", "btn-voices", "menu-voices-chip", "voices-chip"] // SUN-VOICES-PLAYER-01
@@ -41,6 +42,7 @@ const MENU_SETTING_ACTIONS = {
   size: () => cycleTextSize(),
   spacing: () => cycleLineSpacing(),
   font: () => cycleReadingFont(),
+  dim: () => toggleDimRead(),
   costs: () => toggleShowCosts(),
   sound: () => cycleSound(),
   voices: () => toggleVoices()

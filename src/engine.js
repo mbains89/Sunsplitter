@@ -1258,6 +1258,7 @@ function beginSceneReveal(opts) {
   sayRevealed([]);
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
   const blocks = rerender ? [] : sceneRevealBlocks();
+  dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
   if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
     noteBlocksRead(blocks);
