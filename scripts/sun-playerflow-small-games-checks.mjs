@@ -14,6 +14,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate(`LIVES_BEATS.sofa.due = () => false;`); // SUN-MEN-EARLY-01: it comes among these, and has a check of its own
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = Object.keys(LOCKER_CLUES), METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   let sharp = 0, pairs = 0;
