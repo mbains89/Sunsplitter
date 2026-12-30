@@ -248,9 +248,9 @@ function blockedModeCase(mode, errors) {
   if (t.savedRunsDisabled === readable || t.savedRunsDescribedBy !== "title-save-chip") fail(`Saved runs should be ${readable ? "enabled read-only" : "disabled"} with the chip as its reason (disabled ${t.savedRunsDisabled}, ${t.savedRunsDescribedBy})`);
   if (r.dialog.load !== true || r.dialog.import !== true || r.dialog.loadDescribedBy !== "export-import-chip" || r.dialog.chip !== NOTICE) fail(`Saved runs is not read-only: ${JSON.stringify(r.dialog)}`);
   if (t.status) fail(`the title status line repeats or adds "${t.status}"`);
-  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: false, nudity: false };
+  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: true, nudity: false };
   if (JSON.stringify(r.settings) !== JSON.stringify(defaults)) fail(`reader settings did not read their defaults: ${JSON.stringify(r.settings)}`);
-  const changed = { size: "large", spacing: "relaxed", costs: true, nudity: true };
+  const changed = { size: "large", spacing: "relaxed", costs: false, nudity: true };
   if (JSON.stringify(r.changed) !== JSON.stringify(changed) || JSON.stringify(r.changedRead) !== JSON.stringify(changed)) {
     fail(`a reader setting did not change for the session: ${JSON.stringify(r.changed)} / ${JSON.stringify(r.changedRead)}`);
   }

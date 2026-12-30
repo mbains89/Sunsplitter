@@ -1,0 +1,28 @@
+// Sunsplitter — choice-made.js
+// SUN-WHAT-CHANGED-01 (Manraj 2026-12-30): the first lines of the screen after an order. What you chose, in the button's own words,
+// and what it moved: the ship's numbers, and whoever feels different about you now. A tap on a name opens their page.
+// The answer to the order (SUN-CHOICE-REPLY-01) follows it, and then the new scene.
+// STATE WRITES: none. It isn't kept, so a resumed run opens without it. What the order did to somebody is never told before the tap.
+
+const CHOICE_MADE_STATS = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
+function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, (state.trust[who] || 0) + (state.affinity[who] || 0)])); }
+
+// `chosen` is "" when there was only one button, and nothing was chosen.
+function noteChoiceMade(chosen, statsBefore, feltBefore) {
+  const story = document.getElementById("story"), text = typeof story.querySelector === "function" && story.querySelector(".scene-text"), stats = statusPulseSnapshot(), felt = crewFeelings();
+  if (!text || typeof text.prepend !== "function") return;
+  const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => stats[key] !== statsBefore[key]).map(key => {
+    const by = stats[key] - statsBefore[key];
+    return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;
+  });
+  const people = LIVING_CREW_KEYS.filter(who => isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
+    const way = felt[who] > feltBefore[who] ? "warmer" : "colder", name = crew[who].first;
+    return `<button type="button" data-crew="${who}" aria-label="${name} is ${way} to you now. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${way}</span></button>`;
+  });
+  if (!chosen && !numbers.length && !people.length) return;
+  const box = document.createElement("div");
+  box.id = "choice-made";
+  box.innerHTML = (chosen ? `<p class="chose"><span>You chose:</span> ${escapeHtml(chosen)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
+  text.prepend(box);
+  box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
+}

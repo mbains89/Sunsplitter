@@ -1,5 +1,5 @@
-// SUN-PRICE-TAGS-01 — enabled choice buttons carry no cost tags by default; the reader setting
-// "Show costs on choices" brings back exactly today's honest labels; disabled reasons are the
+// SUN-PRICE-TAGS-01 — enabled choice buttons say what they cost and give (SUN-COSTS-SHOWN-01, L-104); the reader
+// setting "Show costs on choices" takes the labels off again, and nothing else; disabled reasons are the
 // same either way; trust locks read in one plain template that never voices the dead; the
 // setting persists and still works when storage is blocked; changed status values pulse once.
 //
@@ -15,7 +15,7 @@ import { ROOT } from "./verify/shared.mjs";
 const KEY = "sunsplitter_show_costs_v1";
 const SEEDS = [5101, 5202, 5303];
 const MAX_STEPS = 400;
-const EFFECTS_MARKUP = /choice-effects|effect-pro|effect-con|already at (?:ceiling|floor)|\(clamped\)/;
+const EFFECTS_MARKUP = /choice-effects|effect-pro|effect-con|can't go (?:lower|higher now)|\(all (?:that's left|it can take)\)/;
 const TRUST_TEMPLATE = /^[A-Z][a-z]+ won't take this from you yet\.$/;
 const STAT_IDS = { survivors: "stat-survivors", integrity: "stat-integrity", cohesion: "stat-cohesion", supplies: "stat-supplies", embryos: "stat-embryos" };
 
@@ -98,8 +98,8 @@ function seededWalk(seed, storedSetting) {
 
 function seededRunChecks(errors, summary) {
   for (const seed of SEEDS) {
-    const off = seededWalk(seed, null);
-    const on = seededWalk(seed, "1");
+    const off = seededWalk(seed, "0");
+    const on = seededWalk(seed, null);
     for (const line of off.problems) errors.push(`seed ${seed} OFF: ${line}`);
     for (const line of on.problems) errors.push(`seed ${seed} ON: ${line}`);
     if (!off.ending || !on.ending) errors.push(`seed ${seed}: run did not reach an ending (off="${off.ending}" on="${on.ending}")`);
@@ -229,7 +229,7 @@ function disabledReasonChecks(errors) {
 }
 
 function persistenceChecks(errors) {
-  // Default OFF and the toggle on both controls.
+  // Default ON and the toggle on both controls.
   const writer = loadGame(ROOT);
   const toggled = writer.evaluate(`(() => {
     localStorage.clear();
@@ -237,6 +237,7 @@ function persistenceChecks(errors) {
     const pressed = () => ["btn-show-costs", "btn-show-costs-meta"].map(id => document.getElementById(id).getAttribute("aria-pressed"));
     const chip = () => document.getElementById("show-costs-chip").textContent;
     const out = { defaultOn: showCostsOnChoices(), defaultPressed: pressed(), defaultChip: chip() };
+    toggleShowCosts();
     out.firstToggle = toggleShowCosts();
     out.rawOn = localStorage.getItem(${JSON.stringify(KEY)});
     out.onPressed = pressed();
@@ -261,9 +262,9 @@ function persistenceChecks(errors) {
     })();
     return out;
   })()`);
-  if (toggled.defaultOn !== false) errors.push("Show costs is not OFF by default");
-  if (JSON.stringify(toggled.defaultPressed) !== '["false","false"]') errors.push(`controls not unpressed by default: ${toggled.defaultPressed}`);
-  if (!/^Off\b/.test(toggled.defaultChip)) errors.push(`title chip does not say Off by default: ${toggled.defaultChip}`);
+  if (toggled.defaultOn !== true) errors.push("Show costs is not ON by default");
+  if (JSON.stringify(toggled.defaultPressed) !== '["true","true"]') errors.push(`controls not pressed by default: ${toggled.defaultPressed}`);
+  if (!/^On\b/.test(toggled.defaultChip)) errors.push(`title chip does not say On by default: ${toggled.defaultChip}`);
   if (toggled.firstToggle !== true || toggled.rawOn !== "1" || JSON.stringify(toggled.onPressed) !== '["true","true"]' || !/^On\b/.test(toggled.onChip)) {
     errors.push(`toggle ON did not persist or sync both controls: ${JSON.stringify(toggled)}`);
   }
@@ -276,7 +277,7 @@ function persistenceChecks(errors) {
     errors.push(`in-run toggle did not repaint the current buttons in place without touching state: ${JSON.stringify(inRun)}`);
   }
 
-  // A fresh page reads the stored preference; anything but "1" is OFF.
+  // A fresh page reads the stored preference; only "0" is OFF.
   const reader = loadGame(ROOT);
   const read = reader.evaluate(`(() => {
     const out = {};
@@ -297,9 +298,9 @@ function persistenceChecks(errors) {
   if (toggled.rawFinal !== "1" || read.on !== true || read.pressed !== "true" || read.rendered !== true) {
     errors.push(`stored preference did not carry into a fresh page: ${JSON.stringify(read)}`);
   }
-  if (read.garbage !== false) errors.push("an unrecognised stored value did not fall back to OFF");
+  if (read.garbage !== true) errors.push("an unrecognised stored value did not fall back to ON");
 
-  // Storage blocked entirely: default OFF, and the toggle still works for the session.
+  // Storage blocked entirely: default ON, and the toggle still works for the session.
   const blocked = loadGame(ROOT);
   const blockedResult = blocked.evaluate(`(() => {
     const out = {};
@@ -322,9 +323,9 @@ function persistenceChecks(errors) {
     out.backRendered = render();
     return out;
   })()`);
-  if (blockedResult.threw || blockedResult.threwBack || blockedResult.defaultOn !== false || blockedResult.defaultRendered !== false ||
-      blockedResult.toggle !== true || blockedResult.afterToggle !== true || blockedResult.toggledRendered !== true ||
-      blockedResult.pressed !== "true" || blockedResult.toggleBack !== false || blockedResult.backRendered !== false) {
+  if (blockedResult.threw || blockedResult.threwBack || blockedResult.defaultOn !== true || blockedResult.defaultRendered !== true ||
+      blockedResult.toggle !== false || blockedResult.afterToggle !== false || blockedResult.toggledRendered !== false ||
+      blockedResult.pressed !== "false" || blockedResult.toggleBack !== true || blockedResult.backRendered !== true) {
     errors.push(`setting did not survive blocked storage: ${JSON.stringify(blockedResult)}`);
   }
 
@@ -361,7 +362,7 @@ function sourceChecks(errors) {
   const title = readFileSync(resolve(ROOT, "css/title-start.css"), "utf8");
   for (const id of ["btn-show-costs", "btn-show-costs-meta"]) {
     const tag = index.match(new RegExp(`<button id="${id}"[^>]*>`))?.[0] || "";
-    if (!tag.includes('type="button"') || !tag.includes('aria-pressed="false"') || !tag.includes('onclick="toggleShowCosts()"')) {
+    if (!tag.includes('type="button"') || !tag.includes('aria-pressed="true"') || !tag.includes('onclick="toggleShowCosts()"')) {
       errors.push(`${id} is not a native toggle button with aria-pressed`);
     }
   }
