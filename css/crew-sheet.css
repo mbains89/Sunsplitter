@@ -79,6 +79,8 @@
   margin-bottom: 8px;
 }
 
+#crew-sheet-facts { white-space: pre-line; } /* the condition, and under it how they are with you today */
+
 /* SUN-A-WORD-WITH-01: the questions, and the answer under them in the story's own type. */
 #crew-sheet-ask {
   margin: 4px 0 14px;

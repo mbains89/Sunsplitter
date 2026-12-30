@@ -169,7 +169,7 @@ registerScenes({
         cut: "I've already dimmed what we could spare. ",
         burn: "There are no capacitors to spend this time. ",
         risk: "There's no third option this time. I looked. "
-      }[state.flags.power] || ""}I need an order."`;
+      }[state.flags.power] || ""}I need an order. I don't need anybody's feelings about it."`;
       return t;
     },
     get choices() {

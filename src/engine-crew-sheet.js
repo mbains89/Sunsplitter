@@ -59,9 +59,8 @@ function openCrewSheet(key) {
   const bioEl = document.getElementById("crew-sheet-bio");
   if (nameEl) nameEl.textContent = c.name;
   if (roleEl) roleEl.textContent = role;
-  const factLines = [
-    "Condition: " + condition
-  ];
+  const factLines = ["Condition: " + condition], mood = crewMood(key); // src/crew-word.js
+  if (mood) factLines.push("Today: " + mood);
   if (factsEl) factsEl.textContent = factLines.join("\n");
   if (bioEl) bioEl.textContent = (dead && c.bioDead) || c.bio || "";
   paintCrewWords(key);

@@ -18,7 +18,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // The game drops a reply line whose speaker is gone, so this does too.
   const said = r => (r || []).filter(x => !x.who || isAlive(x.who)).map(x => typeof x === "string" ? x : x.text).join(" ");
   const VOICES = [
-    ["breath_hub", "mira", "in chalk"], ["breath_hub", "lena", "stop writing 'tired.'"],
+    ["breath_hub", "mira", "in chalk"], ["breath_hub", "lena", "that's air as well"],
     ["breath_racks", "sela", "reads out the ones"], ["breath_trunks", "elias", "My hands won't close"],
     ["breath_blacksleep", "jiro", "fix when I wake"],
     ["custody_onset", "mira", "climbing one a shift"], ["custody_hub", "amara", "say it to our faces"],
