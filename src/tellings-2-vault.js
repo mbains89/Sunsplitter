@@ -169,7 +169,7 @@ They're at the back of the commissioning log. She has marked the place with a fe
     if (f.embryo_ceiling === "lowered") t += `\n\nThe vault was already losing. You signed for that, a while ago. Whatever goes now comes off the smaller number.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths.
     if (isAlive("elias")) t += `\n\nElias is at the vault, reading it out. "First row's gone amber," he says. "That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}"`;
-    if (isAlive("lena")) t += `\n\nLena's on the intercom, from the bunks. "It's two degrees in here," she says. "${{
+    if (isAlive("lena")) t += `\n\nLena's on the intercom, from the bunks. "It's two degrees down here," she says. "${{
       vent: "I've two bunks that nobody's going to sleep in. I don't want a third",
       cut: ringBothInside() ? "The two that you cut out of that wall are in one bunk. They're breathing slower than I am" : "I can see my breath",
       self: ringBothInside() ? "The two that you went in and fetched are in one bunk. They're breathing slower than I am" : "I can see my breath"
@@ -307,7 +307,7 @@ ${{
         ignore: `"We let the last one go by," says Elias. "I said that was right. I'm not saying it now."`
       }[f.signal] || `"Nine hours," says Elias. "One of them's suits. So, eight."`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
-        t += `\n\n"Deck Four pushed back another fragment last night," he says, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
+        t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
       }
     }
     if (isAlive("lena") && f.crisis === "vent") t += `\n\n"I can treat thin, and I can treat half blind," says Lena. "I couldn't treat the lower ring."`;

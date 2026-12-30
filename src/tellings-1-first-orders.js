@@ -210,7 +210,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
     if (isAlive("elias")) t += f.elias_power === "high" ? `\n\n"Vent it," says Elias. "I can have it sealed before you've finished nodding."`
       : f.elias_power === "limited" ? `\n\n"Vent it," says Elias. He has put both hands in his pockets, so that you can see where they are. "When you say, Commander."`
         : `\n\n"Vent it," says Elias. "Now."`;
-    if (isAlive("lena") && isAlive("sela")) t += `\n\nThere are three taps on the other side of the door, very even.\n\n"That's Sela," says Lena.${f.lena_authority === false ? ` She looks at you. "Shall I fetch you a form?"` : ``}`;
+    if (isAlive("lena") && isAlive("sela")) t += `\n\nSomebody is knocking on the other side of the door, very evenly.\n\n"That's Sela," says Lena.${f.lena_authority === false ? ` She looks at you. "Shall I fetch you a form?"` : ``}`;
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara, on the intercom: "You gave me your word about this, love. I'm still breathing. I only mention it."`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela, on the intercom: "Commander. I can hear that you are all afraid out there. You promised me something about that."`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
