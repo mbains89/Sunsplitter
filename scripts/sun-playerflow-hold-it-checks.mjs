@@ -56,7 +56,11 @@ else {
       // Until the picture is in, the pad can still move, and the thumb would land on a button.
       for (let i = 0; i < 400 && !await page.evaluate(() => { const img = document.getElementById("scene-image"); return img.complete && img.naturalWidth > 0; }); i++) await new Promise(done => setTimeout(done, 25));
       await page.clock.runFor(1000); await pad.scrollIntoViewIfNeeded(); await page.clock.runFor(600); };
-    const down = async () => { const b = await pad.boundingBox(); await send("touchStart", [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); return b; };
+    // On a busy machine the page can still be scrolling, whatever its clock says: the thumb goes down once the pad stays where it is.
+    const still = async () => { let box = await pad.boundingBox();
+      for (let i = 0, same = 0; i < 200 && same < 4; i++) { await new Promise(done => setTimeout(done, 50)); const now = await pad.boundingBox(); same = Math.abs(now.y - box.y) < .01 ? same + 1 : 0; box = now; }
+      return box; };
+    const down = async () => { const b = await still(); await send("touchStart", [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); return b; };
 
     await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true");
     await down(); await page.clock.runFor(500); await send("touchEnd"); await page.clock.runFor(6000); assert.equal(await at(), "act2_tether_hand_elias", "a tap isn't a hold");

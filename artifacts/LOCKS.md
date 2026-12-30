@@ -237,7 +237,7 @@ From Manraj's own playtest. "Could we have something where I can click on a crew
 
 | ID | Disposition | Subject | Authority | ruled_date | ruled_by | landing_sha |
 |---|---|---|---|---|---|---|
-| L-105 | LOCKED | A crew member's page says what the two of you have done this run, what is left, and whether romance is open. It names where to look and never what will happen, and it is true: what it lists can still come, and nothing comes that it called closed | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (message, 11:01 UTC) | `9c354eaa` |
+| L-108 | LOCKED | A crew member's page says what the two of you have done this run, what is left, and whether romance is open. It names where to look and never what will happen, and it is true: what it lists can still come, and nothing comes that it called closed | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (message, 11:01 UTC) | `9c354eaa` |
 | L-106 | LOCKED | Every open choice says what it costs and what it gives the ship, before the tap. The reader setting turns it off. Whose trust it moves is told only afterward. Replaces the default that L-058 set | ROADMAP §2 UI and save model | 2026-12-30 | Manraj (decision card, "Yes, costs and gains") | `9c354eaa` |
 
 ## Held, deferred, rejected, and limited
