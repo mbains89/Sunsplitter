@@ -32,7 +32,7 @@ function ringReturnText() {
     }[state.flags.stores] || ``;
     t += state.flags.priority === "repairs"
       ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
-      : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big, and there was nobody in it. You'll be walking round that part of the ship for the rest of the voyage.\n\n`;
+      : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big. You'll be walking round that part of the ship for the rest of the voyage.\n\n`;
   } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
     if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen. She doesn't scold you. "Don't make a habit of it," she says. "You're the only person they still listen to."\n\n`;

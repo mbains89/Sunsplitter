@@ -58,6 +58,13 @@ function daysPassText() {
   return base;
 }
 
+// SUN-GRIPPING-ALARMS-01: why the alarm was late or the ring was dark, when it was one of the early orders. One line at most,
+// and only where the coolant hasn't said it already. Text only.
+function ringWhyText(sung, dark) {
+  const f = state.flags;
+  return f.coolant ? `` : f.hum === "kept" ? ` ${sung}` : f.power === "cut" ? ` ${dark}` : ``;
+}
+
 registerScenes({
 
 
@@ -113,12 +120,12 @@ registerScenes({
         loop: ` The loop that got the coolant is holding. Nothing else down there is.`,
         medical: ` The secondary loop went first. The coolant that it needed is in Lena's sterile field.`,
         split: ` The secondary loop went first. It was running on half a tank.`
-      }[state.flags.coolant] || ``} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped.join("")}.\n\n${isAlive("mira") ? "Mira has got to the panel first." : ""}`;
+      }[state.flags.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)} ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)}` : trapped.join("")}.${ringBothInside() ? ` Amara was on shift. Sela had only taken her a cup of tea.` : ``}\n\n${isAlive("mira") ? "Mira has got to the panel first." : ""}`;
 
       if (isAlive("mira") && state.flags.priority === "repairs") {
         t += `\n\n"We did those seals early," she says, "and that gives us a few minutes. I can try to cut them out. It isn't as likely to run as it would have been."`;
       } else if (isAlive("mira")) {
-        t += `\n\n"I can vent the section, and nobody out here gets hurt," she says. "Or I can try to cut them out. A cut can run. If it runs, we lose more than ${countWord.toLowerCase()}."`;
+        t += `\n\n"I can vent the section, and nobody out here gets hurt," she says. "Or I can try to cut them out. A cut can run. If it runs, it comes through here, and we lose more than ${countWord.toLowerCase()}."`;
       }
 
       if (state.flags.priority === "ration") {
@@ -131,8 +138,8 @@ registerScenes({
           ? `\n\n"Vent it," says Elias. He's standing well away from the panel. "I'm waiting on your order."\n\n`
           : `\n\n"Vent it," says Elias. "Quickly."\n\n`;
       if (isAlive("lena") && isAlive("sela")) t += state.flags.lena_authority === false
-        ? `"Sela's in there," says Lena. "Do you need that in writing?"\n\n`
-        : `"Sela's in there," says Lena.\n\n`;
+        ? `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena. "Do you need it in writing?"\n\n`
+        : `Somebody's knocking on the metal, from the inside. It's three knocks, and a gap, and three more.\n\n"That'll be Sela," says Lena.\n\n`;
       // SUN-PROMISE-AT-STAKE-01 (decision 27a): venting here kills the holder, so the promise is never
       // resolved here; a living holder behind the bulkhead alludes to it instead (never quotes it).
       // This scene renders once per run, so no one-shot flag. WRITES: none.

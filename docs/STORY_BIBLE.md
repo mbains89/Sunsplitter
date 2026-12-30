@@ -162,6 +162,11 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
 | The sunrise panels | The ship runs one every day at six, on Earth time. If you cut the power, Sela turns them off herself (`power_crisis`) |
 | The wire in Mira's arm | Above the left wrist, from the breach. It comes out when you settle the coolant tank, warm or cold. She keeps all her fingers either way (`coolant_trade`) |
+| Why both were in the lower ring | It was Amara's shift. Sela had no reason to be there but Amara. Sela is the one who knocks (`crisis`) |
+| The vault order | Elias is at the vault, and Lena is in the berths with whoever is left, on the intercom. Mira has the two breakers, by the vault door (`vault_sacrifice`) |
+| The night without heat (drawn) | The exchanger thaws by itself by six. Sela stops shivering, and Lena knows what that means (`event_cold`) |
+| The locked doors (drawn) | Amara is shut in the cold store, at nine below, without her coat (`event_course`) |
+| The food in the drawers (drawn) | Elias found it. He goes past it hungry at four every morning, and has never touched it (`private_stores`) |
 | The blanket on Deck 4 | Elias sleeps against the bad seal, on the wrong side of the next door. In the same weeks Amara gives her food away, mostly to Sela (`seal_or_food`) |
 | The complaints box | Vess's crew's, 206 slips. The next is number 207 |
 | The relay chair | Vess has worn one arm of it pale. That took six years, so it was hers on Dawnbreak |
