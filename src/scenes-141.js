@@ -13,7 +13,8 @@
 // ALSO: the evening after somebody dies at an alarm (night_after, src/scenes-135.js) has one more answer, which is to go home. The
 //   crew do without you that night. If you stay with them instead, she doesn't ask you before she goes in (pressCold).
 // PRECONDITIONS: flags.close and close_did, its partner living, no promise broken to her, and three people or more.
-// STATE WRITES: flags press_who, press ("sent" | "spared" | "self"), press_how ("asked" | "gone"), press_for (who went in her place) and
+//   press_in      in the trunk or the gap yourself, after "go yourself": hold on to the end, or let her have the rest (src/hold-it.js)
+// STATE WRITES: flags press_held ("all" | "shared"), press_who, press ("sent" | "spared" | "self"), press_how ("asked" | "gone"), press_for (who went in her place) and
 //   home_end ("rule" | "held" | "apart"); waited ("<partner>_<who died>" | "no"); night_<who> "home"; declared integrity and cohesion; trust and affinity.
 // DEATH EXPOSURE: none. Whoever goes in is hurt, and gets over it: a cough after the air, sore hands after the heat.
 // DEAD SPEECH/APPEARANCE: the partner is the cast; whoever goes in her place is read from isAlive, and is checked again at home.
@@ -274,8 +275,43 @@ function pressChoices(who) {
       reply: [{ who, text: PRESS_SENT[who]() }] },
     { text: gone ? `"Come out. That's an order." Send ${name} in.` : `Rub ${wrote} out, and send ${name}.`, next: "lives_back", flag: { ...flag("spared"), press_for: other }, effects: { cohesion: -4 }, trust: { [who]: -4, [other]: -4 }, affinity: { [who]: 2 },
       reply: [{ who: other, text: `${gone ? `It takes her a while to come out. ` : ``}${pressOutcome(other, gone)}` }, { who, text: PRESS_SPARED[who](other) }] },
-    { text: gone ? "Go in, and change places with her." : `Rub ${wrote} out, and go yourself.`, next: "lives_back", flag: flag("self"), effects: { integrity: -4 }, trust: { [who]: -2 }, affinity: { [who]: 4 },
-      reply: [`${pressAir() ? `You lie there with your arm up. After a while you couldn't say which of you is holding up the other.` : `You turn the wheel. After a while it's turning you.`} Outside, two things go wrong that somebody ought to have given an order about, and nobody does.`, { who, text: PRESS_SELF[who] }] }
+    { text: gone ? "Go in, and change places with her." : `Rub ${wrote} out, and go yourself.`, next: "press_in", flag: flag("self"), effects: { integrity: -4 }, trust: { [who]: -2 }, affinity: { [who]: 4 } }
+  ];
+}
+
+// SUN-HOLD-IT-01: you're in there. The mask is good for forty minutes, and at forty minutes she's behind you.
+const PRESS_FORTY = {
+  lena: `"That's forty," says Lena. She isn't on the channel. She's behind you, with a mask on, and her sleeves rolled up. "You've stopped making sense. I've two good arms, and I'm not doing anything with them. Let go, you great fool, or don't."`,
+  mira: `"Forty minutes," says Mira. She isn't on the channel. She's behind you, with a light on her head. "You're eleven percent weaker than when you went in. I can see it on the needle. I'm not asking you to let go. I'm telling you what the needle says."`,
+  amara: `"Are you there, love?" says Amara. She isn't on the channel. She's behind you, in her socks. "That's your forty minutes. There's room for two, if nobody breathes in. And I'm not going back out there to be looked at, so you may as well let me have a hold of it."`,
+  sela: `"It has been forty minutes," says Sela. She isn't on the channel. She is behind you, with her mask on, and very straight for somebody who's lying down. "You do not have to say anything," she says. "You would only have to let go."`,
+  vess: `"Forty minutes," says Vess. "You've stopped answering in words." Half a beat. She isn't on the channel. She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
+};
+const PRESS_SHARED = {
+  lena: `She does the last twenty, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
+  mira: `"Nineteen minutes and forty seconds," says Mira, when you're both outside. "And your forty. It doesn't add up to sixty, because there was a bit where we'd both got hold of it." She thinks about that bit. "I'd do it that way again," she says.`,
+  amara: `You come out backward, the pair of you, and there isn't a way of doing it that looks well. "Not one word," says Amara, to the whole corridor. Then she sits down on the deck, all at once, and laughs until she coughs.`,
+  sela: `She says nothing for twenty minutes, and neither do you. On the way out she stops at the slate. She puts the circle back, and she writes your name next to it.`,
+  vess: `"Relieved at forty-one," says Vess, for the log. "By me." She does the rest with her shoulder against yours. "It's much shorter with two," she says. "Nobody ever told me that."`
+};
+const pressInWho = () => state.flags.press_who || "lena";
+function pressInText() {
+  return `${pressAir() ? `The trunk's as wide as your shoulders, and you have to go along it on your elbows. The flap's at the far end. You get your arm under it, and you push, and all the air on the ship goes past your face.
+
+After a while you couldn't say which of you is holding up the other.`
+    : `The gap's as wide as your shoulders, and you have to go in sideways. The wheel's at the far end. You get both hands on it, and you lean, and it moves.
+
+After a while it's turning you.`} Outside, two things go wrong that somebody ought to have given an order about, and nobody does.
+
+${PRESS_FORTY[pressInWho()]}`;
+}
+function pressInChoices() {
+  const who = pressInWho();
+  return [
+    { text: "Don't let go.", next: "lives_back", flag: { press_held: "all" }, reply: [{ who, text: PRESS_SELF[who] }] },
+    { text: "Let go. Let her have the rest.", next: "lives_back", flag: { press_held: "shared" }, trust: { [who]: 4 },
+      reply: [pressAir() ? `The flap comes down. For about four seconds there isn't any air going anywhere. Then there's an arm next to yours, and it goes up again.`
+        : `The wheel stops. For about four seconds nothing's going round. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who] }] }
   ];
 }
 
@@ -285,6 +321,7 @@ function pressAfterLine() {
   if (!f.press || !isAlive(who) || nearlyAlone()) return "";
   const name = crewFirstName(who), other = f.press_for && isAlive(f.press_for) ? crewFirstName(f.press_for) : "";
   if (f.press === "sent") return `People have started keeping a seat for ${name}, near the ${pressAir() ? "door, where the air's best" : "tap, where it's cool"}. Nobody says what it's for. They look at you a bit longer than they used to, and they do what you ask them.\n\n`;
+  if (f.press_held === "shared") return `There are two names on the slate, yours and ${name === "Sela" ? "a yellow circle" : `${name}'s`}, and somebody has drawn a line under the pair of them.\n\n`;
   if (f.press === "self") return `Somebody has written your name on the slate, afterward, in very neat chalk, and underlined it.\n\n`;
   return `${f.press_how === "gone" ? `You ordered ${name} out on the open channel, and everybody heard you.` : `The slate's still up. There's a clean patch on it, about as long as a name, and everybody knows whose.`}${other ? ` ${pressAir() ? `When ${other} coughs` : `When ${other} drops something`}, people look at ${name}, and then at you.` : ``}\n\n`;
 }
@@ -533,10 +570,12 @@ function homeEnter(who) {
 }
 // Whoever went in her place, if they're still here to be talked about like this.
 function homeOther() { const key = state.flags.press_for; return key && isAlive(key) ? key : null; }
+// Forty of those minutes were yours, if she had the rest of them.
+function pressMinutes(text) { return state.flags.press_held === "shared" ? text.replace("sixty-seven", "forty") : text; }
 function homeText(who) {
   const f = state.flags, gone = f.press_how === "gone", other = homeOther();
   if (!HOME[who][f.press] || f.press === "spared" && !other) return `Neither of you has said anything about that hour. ${crewFirstName(who)} sits down on the end of the bunk, and looks at the wall.\n\n${who === "sela" ? `"It was to have been me," says Sela. "I am not able to stop knowing it."` : `"It was meant to be me," says ${crewFirstName(who)}. "I can't seem to stop knowing it."`}`;
-  let t = HOME[who][f.press](gone, other && crewFirstName(other), pressWords(other));
+  let t = pressMinutes(HOME[who][f.press](gone, other && crewFirstName(other), pressWords(other)));
   if (other && arcPartners().includes(other) && !closeCold(other)) t += `\n\n${HOME_BOTH[who](crewFirstName(other))}`;
   return t;
 }
@@ -544,7 +583,7 @@ function homeChoices(who) {
   const ends = HOME_ENDS[who][state.flags.press];
   if (!ends) return [{ text: "Go on.", next: "lives_back" }];
   return HOME_ORDER[who].map(home_end => ({ text: ends[home_end][0], next: "lives_back", flag: { home_end },
-    ...{ rule: { trust: { [who]: 6 } }, held: { affinity: { [who]: 6 } }, apart: { affinity: { [who]: -4 } } }[home_end], reply: [{ who, text: ends[home_end][1] }] }));
+    ...{ rule: { trust: { [who]: 6 } }, held: { affinity: { [who]: 6 } }, apart: { affinity: { [who]: -4 } } }[home_end], reply: [{ who, text: pressMinutes(ends[home_end][1]) }] }));
 }
 
 // ─── What stays of it. Text only. ───
@@ -585,7 +624,7 @@ function homeLastOrderLine(near) {
 function homeRemainsLine(who) {
   const f = state.flags;
   if (f.press_who !== who || arcOf(who).close_end === "cold") return "";
-  const what = { sent: ` You sent her in for an hour, once, and stood outside and listened to it.`, spared: ` You kept her out of the worst hour, once, and sent somebody else.`, self: ` You took the worst hour for yourself, once, and it had been hers.` }[f.press];
+  const what = { sent: ` You sent her in for an hour, once, and stood outside and listened to it.`, spared: ` You kept her out of the worst hour, once, and sent somebody else.`, self: f.press_held === "shared" ? ` You took the worst hour for yourself, once, and let her have the end of it.` : ` You took the worst hour for yourself, once, and it had been hers.` }[f.press];
   return what + ({
     lena: { rule: ` She heard every order first, after that, and shouted at most of them.`, held: ` She never did get it to add up.`, apart: ` She called it the right order, and turned to the wall.` },
     mira: { rule: ` After that she was told things in person, face visible. It was a cheap part.`, held: ` She kept a gap for it in her log, about as wide as a finger and thumb.`, apart: ` She left the line in her log open.` },
@@ -628,6 +667,12 @@ registerScenes({
     onEnter: () => pressEnter("vess"),
     text: () => pressText("vess"),
     get choices() { return pressChoices("vess"); }
+  },
+  press_in: {
+    get image() { return pressImage(); },
+    onEnter: () => { if (state.flags.press !== "self" || !isAlive(state.flags.press_who)) return "lives_back"; },
+    text: () => pressInText(),
+    get choices() { return pressInChoices(); }
   },
   home_lena: {
     image: "images/lena.jpg",

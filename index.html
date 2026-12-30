@@ -504,6 +504,10 @@
         <button id="reveal-next" type="button" onclick="readOnFromControl(event)" aria-label="Read on"><span class="reveal-mark" aria-hidden="true">▾</span> Read on</button>
         <button id="reveal-all" type="button" onclick="showAllFromControl(event)" aria-label="Show all of this scene and its choices">Show all</button>
       </div>
+      <div id="hold-it" class="hidden" aria-hidden="true">
+        <p id="hold-line"></p>
+        <div id="hold-pad"><span id="hold-label"></span><span id="hold-how"></span></div>
+      </div>
       <div id="choices" role="group" aria-label="Choices"></div>
       <div id="choices-more" class="hidden" aria-hidden="true"><button id="choices-more-btn" type="button" tabindex="-1" onclick="showMoreChoices()"></button></div>
     </div>
@@ -837,6 +841,7 @@ function acknowledgeTone() {
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>
 <script src="src/read-before.js"></script>
+<script src="src/hold-it.js"></script>
 <script src="src/offline.js"></script>
 <script src="src/tellings.js"></script>
 <script src="src/tellings-1-first-orders.js"></script>
