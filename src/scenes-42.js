@@ -177,8 +177,8 @@ registerScenes({
       { text: "Hard rules, and no arguing.", next: "lead_hard", effects: { cohesion: -7, integrity: 6, supplies: 2 }, flag: { leadership: "hard" } },
       { text: "\"Who's talking against me? I want names.\"", alive: "elias", next: "lead_watch", effects: { cohesion: -11, integrity: 2 }, flag: { leadership: "watch" } }
     ], [
-      { text: "\"Nobody did. It's all of us, or it's nobody.\" Leave it up, and say so at supper." },
-      { text: "Take the cloth and wipe it off. There'll be rules on the wall by tonight." },
+      { text: "\"Nobody did. It's all of us, or it's nobody.\" Leave it up." },
+      { text: "Wipe it off. Put up rules instead." },
       { text: "\"Never mind who said I could. Who's saying that I can't?\"" }
     ]); }
   },

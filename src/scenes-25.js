@@ -3,8 +3,8 @@
 // Strict scene shape only: text | choices | onEnter | image
 // The end of faction_split, for both of its tellings.
 // SUN-SHORTER-SUPPER-01: the supper had a line for nearly everything a run had done, and came to 460 words. The things that people
-// bring up over the kettles are marked with a weight here (1 is the heaviest), and the three heaviest are told, in their own order.
-const SUPPER_ASIDES = 3, SUPPER_MARK = "\u0002";
+// bring up over the kettles are marked with a weight here (1 is the heaviest). SUN-SHORT-VOTES-01: the heaviest one is told.
+const SUPPER_ASIDES = 1, SUPPER_MARK = "\u0002";
 const supperAside = (weight, line) => line ? SUPPER_MARK + String.fromCharCode(64 + weight) + line : "";
 function supperTrim(text) {
   const parts = text.split("\n\n"), kept = parts.filter(p => p[0] === SUPPER_MARK).sort((a, b) => a.charCodeAt(1) - b.charCodeAt(1)).slice(0, SUPPER_ASIDES);
@@ -16,7 +16,7 @@ function factionStanding() {
   const say = inTelling;
   let t = "";
   // SUN-ENDINGS-01: what
-  // stands between the Commander and the crew is told as the three strongest lines, not as all of them.
+  // stands between the Commander and the crew is told as its strongest line, not as all of them.
   const standing = [];
   if (leftStandingLine()) standing.push(leftStandingLine()); // SUN-LEFT-BEHIND-01
   if (f.cascade_truth === "open") standing.push(say(`The cascade records are pinned up by the door. People read them with their backs to you.`,
@@ -77,17 +77,17 @@ function factionStanding() {
   else if (f.mid_arc === "living") standing.push(say(`The work that you chose, back in the middle, was all for the warm end of the ship. The people from the cold end still bring it up.`,
     `"It was the ring you went to see to," somebody says, "when there was a choice." They've been saving it.`,
     `"I noticed what got seen to, that time that we couldn't do it all," says somebody from the cold end. "It was the ring." They're talking to their cup.`));
-  if (standing.length) t += `${standing.slice(0, 3).join("\n\n")}\n\n`;
+  if (standing.length) t += `${standing[0]}\n\n`;
   if (state.cohesion <= 0) t += `Nobody passes you anything. They do as they're told, and then they stop.\n\n`;
   else if (state.cohesion <= 12) t += `If you want a hand with anything now, you have to ask for it twice.\n\n`;
-  if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
+  else if (state.supplies <= 0) t += `There's nothing left in the stores. Whatever you spend next will be somebody, or it'll be the hull.\n\n`;
   else if (state.supplies <= 8 && !closeSupper()) t += `There's so little left in the stores that asking for a spoon starts an argument.\n\n`;
-  if (closeSupper()) return t + say(`They've gone quiet, and they're looking at you. They'd do nearly anything for each other. It hasn't made them agree. They'd like you to say something now, while it's still a good evening.`,
-    `It has gone quiet, all the way along. They like each other, and they like you, and tomorrow they'll still want two different things. Somebody has to say so. They've all agreed that it's you.`,
-    `They've run out of other things to talk about, and they've all turned round on the benches. Nobody's angry. They'd only like to know which of them you're going to have to say sorry to.`);
-  t += say(`They've gone quiet, and they're looking at you. The next order will not be answered the same way by everyone.`,
-    `The talk has stopped, at both ends of the room, and both of the kettles are off. Whatever you say next, half of them are going to hear it wrong.`,
-    `Somebody turns off the light over the stove, and after that there's nobody talking. They've each got an idea of what you ought to say. It isn't the same idea.`);
+  if (closeSupper()) return t + say(`They've gone quiet, and they're looking at you. They'd do nearly anything for each other, and they still don't agree. If it comes to it again, who's first: the people in this room, or the vault?`,
+    `It has gone quiet, all the way along. They like each other, and they still want two different things. They've agreed that you should say it: who matters more, them or the vault?`,
+    `They've all turned round on the benches. Nobody's angry. They'd only like to know where they stand with you, next to the vault, and which of them you're going to have to say sorry to.`);
+  t += say(`They've gone quiet, and they're looking at you. If it comes to it again, who's first: the people in this room, or the vault? They won't all like the answer.`,
+    `The talk has stopped, at both ends of the room. They want to hear it from you: who matters more, them or the vault? Half of them are going to hear it wrong.`,
+    `Somebody turns off the light over the stove, and nobody's talking. They're waiting for you to say where they stand with you, next to the vault. They've each got an idea of what you ought to say.`);
   return t.trimEnd();
 }
 
@@ -199,11 +199,11 @@ registerScenes({
       const seated = side => voicesFor(side).map(endingFirstName);
       const listed = names => `${inWords(names)} ${names.length === 1 ? "sits" : "sit"}`;
       const future = seated("future"), living = seated("living");
-      if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and how long they'd last, and what it has cost to bring them this far.\n\n`;
+      if (future.length) t += `${listed(future)} by the first one. ${future.length === 1 ? `The talk there is` : `They talk`} about how many there are in the vault, and what it has cost to bring them this far.\n\n`;
       if (living.length) t += `${listed(living)} by the ${future.length ? "other" : "warm"} one. ${living.length === 1 ? `The talk there is` : `They talk`} about who isn't sleeping${isAlive("amara") || isAlive("tomas") ? `, and what has come up in the trays` : ``}.\n\n`;
       if (!near && !future.length !== !living.length) t += `Nobody sits by the other one. Somebody still fills it.\n\n`;
       if (!future.length && !living.length) t += `Nobody sits by either of them for long enough to argue. The ship is mostly quiet.\n\n`;
-      if (isAlive("mira") && !near) t += supperAside(11, `Mira takes hers from whichever is hot, and goes back to engineering with it.\n\n`);
+      if (isAlive("mira") && !near) t += `Mira takes hers from whichever is hot, and goes back to engineering with it.\n\n`;
 
       // SUN-RECAP-HONESTY-01: a vault choice says which way the ship went, so the lean is not said as well.
       if (sac === "future") t += `The power went to the vault, and people come in here in their coats.\n\n`;

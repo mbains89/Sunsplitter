@@ -875,7 +875,10 @@ function lateWear(id) {
 }
 
 function lateWearText(id, raw) {
-  return wearsAt(id) ? `${raw}\n\n${LATE_WEAR_LINES[id]()}` : raw;
+  if (!wearsAt(id)) return raw;
+  const line = LATE_WEAR_LINES[id](), at = String(raw).trimEnd().lastIndexOf("\n\n");
+  // SUN-SHORT-VOTES-01: the vote ends on what they're asking you.
+  return id === "faction_split" && at > 0 ? `${raw.slice(0, at)}\n\n${line}${raw.slice(at)}` : `${raw}\n\n${line}`;
 }
 
 // The scene's text with this run's terms in it: the slip at its ten places, and the promise when it breaks.

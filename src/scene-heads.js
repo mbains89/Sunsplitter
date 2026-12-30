@@ -587,7 +587,7 @@ const SCENE_HEADS = {
   aftermath_seal_order: "Main corridor | Whose order was it?",
   aftermath_seal_holds: "Main corridor | The seal held",
   reply_ready: "Tube 3 | Elias's question gets an answer",
-  faction_split: "Galley | The crew have split in two",
+  faction_split: "Galley | The living or the vault: who comes first?",
   reckon_public: "Galley | You read out everything you did",
   reckon_suppress: "Galley | You told them not to talk about it",
   reckon_memory: "Galley | How they'll remember it",
