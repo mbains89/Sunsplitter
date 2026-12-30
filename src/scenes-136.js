@@ -25,7 +25,7 @@
 // CHRONOLOGY: a plain day in the middle of the run; some weeks later, or a night after the late crisis.
 // ═════════════════════════════════════════════════════════════════
 
-// Who sits out this run is last in its row. `round` goes 1, 2, 3 and round again (src/second-telling.js).
+// Who sits out this run is last in its row. `round` goes 1, 2, 3 and round again (src/tellings.js).
 const HIS_ORDER = { 1: ["elias", "jiro", "tomas"], 2: ["tomas", "jiro", "elias"], 3: ["elias", "tomas", "jiro"] };
 const HIS_FIRST = { elias: "coat", tomas: "pot", jiro: "jiro_gap" };
 function hisShut(who) { return state.dead.includes(who) || (who === "elias" && (state.promises.elias === "broken" || miraDiedByCommanderCall())); }
