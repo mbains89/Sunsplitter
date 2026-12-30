@@ -4,7 +4,7 @@
 //
 // - HABITS[key].at[scene] is one more order at the end of that scene's list. It goes where one of the scene's own orders goes (`as` picks
 //   it out by its flag) and writes and costs exactly what that one does. What's different is what you say, and what comes of it.
-//   Some of them get you into trouble. There are no points in it, no level, and no screen is added.
+//   The button says which order it is, wherever that matters later. Some of them get you into trouble. There are no points in it, no level, and no screen is added.
 // - who: everybody that the button or the answer names. The button isn't there without them. when: anything else it needs.
 // STATE WRITES: flag habits ("<key>" or "<key>-<key>", in the order of HABITS) at the start; trust and affinity where `trust` says so.
 // The past (L-071) is who you were, and is asked from the second run. This is what you're like, and a first run has it too.
@@ -16,15 +16,15 @@ const habitSaid = (who, text) => ({ who, text });
 
 const HABITS = {
   sleeper: { name: "Light sleeper", fact: "You heard most of it through a wall.", at: {
-    list_string: { as: c => c.flag.list_held === "string", who: ["sela"], text: `"I've heard you at it. You count out loud, even when you whisper."`,
+    list_string: { as: c => c.flag.list_held === "string", who: ["sela"], text: `Hold the string. "I've heard you at it. You count out loud, even when you whisper."`,
       reply: habitThen(habitSaid("sela", `"Then somebody has been keeping me company," says Sela. "I did not know that." She gives you the end of the string again.`)) },
     time_pass: { as: c => c.next === "crisis", text: `Go. You're up already. You heard it before the alarm did.`,
       reply: () => [`There was a tick in the pipe, about four seconds earlier. By the time that the lights change you've got one boot on. You've stopped wondering how you know.`] },
-    lamp_on: { as: c => c.flag.lamp === "left", who: ["lena", "elias"], text: `"He's been snoring since ten past. I can hear it from my bunk."`,
+    lamp_on: { as: c => c.flag.lamp === "left", who: ["lena", "elias"], text: `Let him sleep. "He's been snoring since ten past. I can hear it from my bunk."`,
       reply: habitThen(habitSaid("lena", `"From your bunk?" says Lena. She puts the pen down. "What else can you hear from your bunk?" You tell her that you hear most things. "Then you can take the door watch," says Lena, "and forget about the last hour."`)) },
     tap: { as: c => c.flag.tap === "wrench", who: ["elias"], text: `"That's fifteen. It was sixteen on Sunday."`,
       reply: () => [`They all turn round and look at you. "Two weeks," says Elias. You nod. "You could have said," he says. You'd thought that it was only you.`] },
-    observation_nightshift: { as: c => c.flag.said_june === "lie", who: ["jiro"], text: `"I know. I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
+    observation_nightshift: { as: c => c.flag.said_june === "lie", who: ["jiro"], text: `Let it lie. "I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
       reply: () => [habitSaid("jiro", `"Twelve past," says Jiro. He looks very pleased. "I'd thought that nobody knew where I was." He moves the lamp along, so that some of it's yours. Neither of you says any more about June.`)] }
   } },
   hands: { name: "Good with your hands", fact: "You mended several things that weren't broken.", at: {
@@ -41,33 +41,33 @@ const HABITS = {
       reply: () => [habitSaid("tomas", `Tomas watches you do three. "I've had that wrench upside down since the launch, haven't I?" he says. You tell him that it works both ways. "You're very kind," says Tomas. "I'd sooner that you'd said so before the first two hundred."`)] }
   } },
   names: { name: "Never forgets a name", fact: "You never forgot a name.", at: {
-    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], text: `"Marcus Rourke. You'll ask me first, and you'll use their names."`, trust: { elias: 2 },
-      reply: () => [habitSaid("elias", `Elias stops, with his hand on a door. "I didn't know that it was Marcus," he says. He shuts the door more quietly than the others. "Understood. When one of your corridors goes wrong at three in the morning, I'll ask you first. And I'll ask you who."`)] },
-    lead_prompt: { as: c => c.flag.leadership === "watch", who: ["elias"], text: `"I know which four you asked. Which of them is talking against me?"`,
-      reply: () => [habitSaid("elias", `You tell him which four. You get them right, and you get what shift they were on. Elias puts his cup down. "I wouldn't do that where they can hear you," he says.`)] },
-    dark_named: { as: c => c.flag.secret_end === "kept", who: ["sela"], text: `Read the card through, and give it back. Then say them.`,
+    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], text: `Keep the keys yourself. "You'll ask me first, and you'll tell me who it is, by name."`, trust: { elias: 2 },
+      reply: () => [habitSaid("elias", `Elias stops, with his hand on a door. "I had them down as numbers," he says. He shuts the door more quietly than the others. "Understood. When somebody won't turn up at three in the morning, I'll ask you first. And I'll tell you who."`)] },
+    lead_prompt: { as: c => c.flag.leadership === "watch", who: ["elias"], text: `Name everybody who's talking against you, and ask him if you've missed one.`,
+      reply: () => [habitSaid("elias", `You get them all, and you get which shift they said it on. "That's everybody," says Elias. He puts his cup down. "I wouldn't do that where they can hear you," he says.`)] },
+    dark_named: { as: c => c.flag.secret_end === "kept", who: ["sela"], text: `Leave the lamp on, and learn all their names off the card.`,
       reply: () => [habitSaid("sela", `It takes you a long time. You say all of the names, in order, and for every empty line you leave a gap. Sela follows with her finger. She only stops you once, and it's because she has spelled one wrong. "Now you will not be able to put them down," says Sela. You know. That's how it works. She moves over, and there is room on the step for two.`)] },
-    vess_boarding: { as: c => c.flag.said_vess === "answer", who: ["vess"], text: `Say all of it. Her rank, her name, and the name of her ship.`, trust: { vess: 2 },
+    vess_boarding: { as: c => c.flag.said_vess === "answer", who: ["vess"], text: `Welcome her with all of it: her rank, her name, and the name of her ship.`, trust: { vess: 2 },
       reply: () => [habitSaid("vess", `Nobody has said the whole of it for six years. Vess is standing to attention before she can stop herself. "Present," she says. Half a beat. "Sorry," says Vess. "I've always been the one who reads them out."`)] },
     hands_up: { as: c => c.flag.vote_how === "half", text: `Go round the table, by name, with what each of them said. Then: "Four nights."`,
       reply: habitThen(`You go all the way round. You don't get one of them wrong, and it's that which does it. It's a good deal harder to be angry with somebody who was listening.`) }
   } },
   liar: { name: "Terrible liar", fact: "Nobody ever believed you when you said that you were fine.", at: {
-    aftermath: { as: c => c.next === "lena_dying", who: ["lena"], text: `"You look very well."`,
+    aftermath: { as: c => c.next === "lena_dying", who: ["lena"], text: `Stay, and tell her that she looks very well. She'll see through it.`,
       reply: () => [habitSaid("lena", `"You're the worst liar that I've ever met," says Lena, "and I've worked with surgeons." She isn't sorry to have heard it. She moves along, so that there's room at the window.`)] },
-    past_leak: { as: c => c.flag.past === "owned", who: ["elias"], text: `"I don't know what you're talking about."`,
+    past_leak: { as: c => c.flag.past === "owned", who: ["elias"], text: `"I don't know what you're talking about." He'll have it out of you in a minute.`,
       reply: habitThen(habitSaid("elias", `Elias waits. He's very good at it. You can feel it coming up out of your collar. "That's your ears as well, now," says Elias. "Go on. Tell me properly." So you do.`)) },
-    act2_tether_manifest: { as: c => c.next === "act2_tether_truth", who: ["tomas"], text: `"It's breach loss. I'll tell them that it was breach loss."`, trust: { tomas: 3 },
+    act2_tether_manifest: { as: c => c.next === "act2_tether_truth", who: ["tomas"], text: `Offer to lie for him. You'll go red, and then you'll have to tell the crew.`, trust: { tomas: 3 },
       reply: () => [habitSaid("tomas", `"You've gone red," says Tomas. You say that it's the lamps. He has a look at the lamps, and then he has another look at you. "We'd better tell them together," says Tomas.`)] },
-    dark_named: { as: c => c.flag.secret_end === "kept", who: ["sela"], text: `"I was never here. I haven't seen a thing."`,
-      reply: () => [habitSaid("sela", `"You have gone the same color as the lamp," says Sela. "Please do not say that to anybody else. They would come straight down here to look." She moves over, and there is room on the step for two.`)] },
-    rob: { as: c => c.flag.rob === "laces", who: ["elias", "tomas"], text: `Your plan. You'll keep him talking, and one of them can get the boot.`,
+    dark_named: { as: c => c.flag.secret_end === "kept", who: ["sela"], text: `Leave the lamp on, and promise to lie about it.`,
+      reply: () => [habitSaid("sela", `"I was never here," you tell her. "You have gone the same color as the lamp," says Sela. "Please do not say that to anybody else. They would come straight down here to look." She moves over, and there is room on the step for two.`)] },
+    rob: { as: c => c.flag.rob === "laces", who: ["elias", "tomas"], text: `Your plan. You'll keep him talking, while somebody else gets the boot.`,
       reply: () => [habitSaid("tomas", `"God, no," says Tomas. "You'd have told him what we were after before he'd sat down." He pats you on the arm. "We'll put you under the table," he says. "Nobody can see your face from there. You can do the laces."`)] }
   } },
   nosy: { name: "Has to know", fact: "You read a great many things that weren't yours.", at: {
-    aftermath: { as: c => c.next === "lena_dying", who: ["lena"], text: `Take the chart off her, and turn over the page.`,
+    aftermath: { as: c => c.next === "lena_dying", who: ["lena"], text: `Stay with Lena, and read the rest of her chart.`,
       reply: () => [habitSaid("lena", `"That's private," says Lena. You've got to the third page. It says there that she isn't sleeping, and that she has been told to eat more, and by whom, and what she said to them. "Well, don't stop now," says Lena. "Nobody else has ever read it. How does it end?"`)] },
-    past_leak: { as: c => c.flag.past === "owned", who: ["elias"], text: `Take the folder out from under his arm, and read it.`,
+    past_leak: { as: c => c.flag.past === "owned", who: ["elias"], text: `Take the folder off him and read it. Then own up.`,
       reply: habitThen(habitSaid("elias", `You read all of it, standing up, and you don't skip the bad page. The last sheet isn't about you. It's a very careful drawing of a buttonhole. "That's mine," says Elias, and he takes that one back. "Now you say it," he says. So you do.`)) },
     debt_notice: { as: c => c.flag.said_door === "data", when: () => !state.flags.said_door && visibleLivingCrewCount() >= 3, text: `Stop outside the galley, and listen to what they say about you.`,
       reply: () => [`They aren't being unkind. They've got a bet on. You'd have lost it. Then somebody opens the door, and there isn't any way of standing next to a door that looks like something else.`] },
@@ -77,15 +77,15 @@ const HABITS = {
       reply: habitThen(`REQUEST 61. THE COMMANDER TALKS WHEN ASLEEP. MAY I ANSWER? Somebody has typed NO. Somebody else has typed YES, and that one's later. You go back down to the bottom of the page.`) }
   } },
   joker: { name: "Jokes at the wrong moment", fact: "You were very funny, and never when it would have helped.", at: {
-    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], text: `"Like an egg."`,
+    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], text: `"Like an egg." Keep the keys yourself, so that he has to ask you first.`,
       reply: () => [habitSaid("elias", `Elias looks at you. "I've boiled one," he says. You can't tell whether he means it. He gives you the keys, one at a time, as if you might drop them. "You keep these," says Elias. "I'll ask you first. I'd like it to be a real answer, when I do."`)] },
-    status: { as: c => c.flag.priority === "ration", who: ["mira", "lena"], text: `"Lunch."`,
+    status: { as: c => c.flag.priority === "ration", who: ["mira", "lena"], text: `"Lunch." They'll take it as an order to ration the food.`,
       reply: () => [`Nobody laughs. Mira writes it down. Then she looks at the number for food, and she writes a smaller one underneath. "That is what comes first, then," says Lena. You hadn't meant it as an order. It turns out that they all are.`] },
-    coat_measure: { as: c => c.flag.coat === "supper", who: ["elias"], text: `"Prison, probably."`,
+    coat_measure: { as: c => c.flag.coat === "supper", who: ["elias"], text: `"Prison, probably. Or anywhere that I can sit down."`,
       reply: () => [habitSaid("elias", `Elias ties a knot for it. "They take your belt," he says. "So, a good waistband." He does your other wrist. It's some time before he says anything else. "And something that you could sit about in," says Elias. "I'll do it for supper. It's the same cut."`)] },
-    vess_boarding: { as: c => c.flag.said_vess === "answer", who: ["vess"], text: `"You've missed supper."`,
+    vess_boarding: { as: c => c.flag.said_vess === "answer", who: ["vess"], text: `Make a joke of it. "You've missed supper."`,
       reply: () => [habitSaid("vess", `"By six years," says Vess. Then, half a beat later, she laughs. It gives her such a fright that she puts her hand up to her mouth, to find out where it came from. "Received," she says, through her fingers.`)] },
-    faction_split: { as: c => c.flag.reckon === "public" && !c.flag.side, when: () => visibleLivingCrewCount() >= 3, text: `"Is it somebody's birthday?"`,
+    faction_split: { as: c => c.flag.reckon === "public" && !c.flag.side, when: () => visibleLivingCrewCount() >= 3, text: `"Is it somebody's birthday?" That'll bring all of it out into the open.`,
       reply: () => [`Somebody laughs. It's at the wrong end of the room, and somebody at the other end asks what was funny. Then everybody's on their feet, and it's all out in the open, and you started it.`] }
   } }
 };
