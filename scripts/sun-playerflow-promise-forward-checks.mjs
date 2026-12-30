@@ -77,18 +77,15 @@ expect(out.ventEntered === "prom_vent" && out.ventPatient === "jiro", `pocket te
 expect(out.repeated.length === 0, `Jiro repeats a prom_line sentence at prom_vent: ${JSON.stringify(out.repeated)}`);
 expect(out.ventCountsOn, "prom_vent after a kept shared line lost Jiro's count-on line");
 expect(out.ventAlone, "prom_vent without a shared-line test lost Jiro's original line");
-const seams = { lena: "The two of you got past the shared line.", elias: "The ship hasn't finished with Deck 4.", mira: ["It's all yours now, and so is the next thing that breaks.", "The hull fails eleven percent less often now."] };
 const lethals = { lena: ["act3_lethal_lena_clock", "prom_line"], elias: ["act3_lethal_elias_order", "prom_deck4"], mira: ["act3_lethal_mira_board", "prom_direct"] };
 for (const who of ["lena", "elias", "mira"]) out[who].forEach((r, i) => {
   const [lethal, test] = lethals[who];
-  const seam = Array.isArray(seams[who]) ? seams[who][i] : seams[who];
   expect(r.entered === test, `${who}[${i}]: ${lethal} entered ${r.entered}, not ${test}`);
   expect(r.outcome.startsWith(test + "_"), `${who}[${i}]: outcome ${r.outcome}`);
   expect(r.back === lethal, `${who}[${i}]: outcome returned to ${r.back}, not ${lethal}`);
-  expect(r.opening.startsWith(seam), `${who}[${i}]: ${lethal} does not open on its seam: ${r.opening}`);
 });
 for (const [key, text] of [["plainClock", "An alarm goes off in medbay"], ["plainOrder", "The thin patch on Deck 4"], ["plainBoard", "There's a hum in the handrail outside"]]) {
-  expect(out[key].startsWith(text), `${key} opens with a seam without a test: ${out[key]}`);
+  expect(out[key].startsWith(text), `${key} opens on something else: ${out[key]}`);
 }
 expect(out.ladder[0] === "prom_line" && out.ladder[1] === "prom_direct" && !/^act3_lethal/.test(out.ladder[2]),
   `post-crisis ladder changed: ${JSON.stringify(out.ladder)}`);
@@ -97,4 +94,4 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL " + failure);
   process.exit(1);
 }
-console.log("PASS sun-playerflow-promise-forward: shared line, Deck Four and directive tests open their lethals and return to them, seams only after a test, proper_seal tested, post-crisis ladder unchanged; Jiro does not repeat his shared-line sentence at the pocket test");
+console.log("PASS sun-playerflow-promise-forward: shared line, Deck Four and directive tests open their lethals and return to them, proper_seal tested, post-crisis ladder unchanged; Jiro does not repeat his shared-line sentence at the pocket test");

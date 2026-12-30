@@ -58,7 +58,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       // 0.27.2 allusion carriers: one-shot, anti-gotcha only
       if (isAlive("lena") && state.promises.lena === "made" &&
           (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
-        t += `\n\nLena has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," she says, so that only you can hear. "I check it more often than I check you."`;
+        t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
       }
       if (isAlive("sela") && state.promises.sela === "made" &&
           (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {

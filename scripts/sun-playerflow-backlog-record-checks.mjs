@@ -137,7 +137,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const toldNext = [], reallyFold = foldScreen;
         foldScreen = (id, exit) => {
           const words = scenes[id].text;
-          if (FOLDED_SCREENS.has(id)) toldNext.push(...String(typeof words === "function" ? words() : words).split(/\n\n+/).filter(part => part.trim()));
+          if (FOLDED_SCREENS.has(id)) toldNext.push(...tightText(id, String(typeof words === "function" ? words() : words)).split(/\n\n+/).filter(part => part.trim()));
           reallyFold(id, exit);
         };
         B.click(btn);

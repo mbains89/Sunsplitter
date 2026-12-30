@@ -69,7 +69,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
       isAlive("tomas") && state.recovered.tomas && `\n\nTomas: Then he's been sitting out there ${f.priority === "ration" ? "while you all went short, and you thought that he was one of the reasons" : "for nineteen days, listening to nobody come"}. I know what that's like.`,
       isAlive("lena") && `\n\nLena: Nineteen days of his own breath. ${f.crisis === "self" ? "You had four minutes of it, and you couldn't do up your buttons. " : ""}Go and get him.`);
     if (isAlive("lena") && state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
-      t += `\n\nLena has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," she says, so that only you can hear. "I check it more often than I check you."`;
+      t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
       t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
@@ -334,11 +334,11 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
     if (leftBehind("tomas")) t += `\n\nNobody mentions the annex. You can hear them not mentioning it.`;
     // SUN-FEWER-TAPS-01: one of the three says something
     t += firstSaid(
-      isAlive("sela") && `\n\nSela: He could not see if anybody had noticed. He did it again anyway, and he was not late. People ask me what the circles are for. I am going to tell them about this.`,
       isAlive("tomas") && state.recovered.tomas && `\n\nTomas: ${f.priority === "ration" ? "You all went short, and somebody will have said a few words over the paste, and all that time there he was" : "I used to tell myself that nobody had it worse than I did, out there, and all that time there he was"}, working. I've a thing to say to that man. It'll keep until he's had a wash.`,
+      isAlive("sela") && `\n\nSela: He could not see if anybody had noticed. He did it again anyway, and he was not late. People ask me what the circles are for. I am going to tell them about this.`,
       isAlive("lena") && `\n\nLena: Get him in before he's too tired to do it. ${f.crisis === "self" ? "Four minutes, and you tried to tip me. " : ""}He'll have a head like a dropped plate, and he won't make a fuss. I don't like it when they don't.`);
     if (isAlive("lena") && state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
-      t += `\n\nLena has her two fingers on your wrist before you've noticed. "Inventory: one promise, stable," she says, so that only you can hear. "I check it more often than I check you."`;
+      t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
       t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;

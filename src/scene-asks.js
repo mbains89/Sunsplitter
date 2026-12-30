@@ -61,7 +61,7 @@ const SCENE_ASKS = {
   act3_reckoning_pattern: () => [
     { who: "mira", say: "How can he still have air?", answer: "Mira: The blister scrubs its own. It was built for one person. Nobody thought that it would do nineteen days." },
     { who: "lena", say: "Will he know who we are?", answer: "Lena: He'll know. He'll be rude about how long we took, if I'm lucky." },
-    ...(isAlive("tomas") && !toldThird() ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference." }] : [])
+    ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference." }] : [])
   ],
   act3_reckoning_heading: () => [
     { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
@@ -73,7 +73,8 @@ const SCENE_ASKS = {
   ],
   act3_reckoning_briefing: () => [
     { who: "jiro", say: "What if we miss it?", answer: "Jiro: Then we go past, and I look for something else. I haven't seen anything else." },
-    { who: "lena", say: "Does it hurt?", answer: "Lena: On ladders. So I've gone off ladders." },
+    state.flags.rourke === "stopped" ? { who: "lena", say: "Is Rourke's chart still in there?", answer: "Lena: It still reads: treatment stopped, by order. I haven't amended it. Both entries stand." }
+      : { who: "lena", say: "Does it hurt?", answer: "Lena: On ladders. So I've gone off ladders." },
     { who: "sela", say: "Are you all right, Sela?", answer: "Sela: I would rather know. I understand if others would not. They may be angry with the ice. They should not be angry with Jiro." }
   ],
   act3_lethal_lena_clock: () => lenaSaysNo() ? [] : [

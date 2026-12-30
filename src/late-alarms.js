@@ -104,12 +104,16 @@ Mira: It's the switch between the two pumps. It's welded, and they're pushing ag
   }[f.power] || ""}We have twelve minutes. Then the heat's in the wall.
 
 Mira: ${{
-    loop: "You gave me a tank for this loop, and I used it. ",
-    medical: "The tank that would've cooled it went on my arm. ",
-    split: "I had half a tank for it. That's gone. "
+    loop: "I've used the tank you gave me. ",
+    medical: "The tank for it went on my arm. ",
+    split: "The half tank's gone. "
   }[f.coolant] || ""}The whole of the sealed reserve, all at once, would crack the weld. Or we cut the transfer collar, and the loop goes overboard, and so does a piece of the drive.
 
-She has three fingers up. You ask what the third one is.
+She has three fingers up. You ask what the third one is, and she puts the hand in her pocket.
+
+Mira: There isn't a third one.
+
+You wait. She takes the hand out again.
 
 Mira: Somebody goes in, and brings the pumps together by hand. It's the only repair. I can do it before the wall goes. I can't do it before the suit does. I left it off the list. I've never done that.`;
   if (state.romance.mira && state.pursuit.mira) t += `

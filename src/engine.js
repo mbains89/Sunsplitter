@@ -805,7 +805,7 @@ function foldScreen(id, exit) {
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
   // SUN-SHORTER-SCREENS-01: the limits leave room for the answer to the last order, which stands above the text.
-  time_pass: [5, ["There's a new yellow circle farther down", "There's another yellow circle by the ladder", "forty paces on from the last one", "People stop at the bay on their way", "to walk through. Amara has put up a sign", "say good morning to one plant each", "The bay smells of wet cardboard", "Everything's still running. Mira has told you", "goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+  time_pass: [5, ["There's a new yellow circle farther down", "There's another yellow circle by the ladder", "forty paces on from the last one", "People stop at the bay on their way", "Amara has put up a sign that says", "say good morning to one plant each", "The bay smells of wet cardboard", "Everything's still running. Mira has told you", "goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
     "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations",
     "put your planet up on the galley screen", "ball of tape on a string", "The planet's numbers keep coming in", "The plants aren't dead", "The plants are holding on", "The lights work, on every deck", "All the lights are on",
@@ -864,9 +864,8 @@ const SPARE_PARAGRAPHS = {
   act3_lethal_elias_order: [130, ["taped up on the outer lock", "clean square of paint on the outer lock"]]
 };
 
-// SUN-FEWER-TAPS-01: six paragraphs are about five taps on a phone. On a screen that has as many, the lines that code adds
-// stay out: a small answer waits for a screen with room, and a line about the Commander's past is left unsaid. What a screen costs is always told.
-const SCREEN_ROOM = 6;
+// SUN-FEWER-TAPS-01: on a screen that has this many paragraphs, a small answer (src/small-answers.js) waits for one with room.
+const SCREEN_ROOM = 9;
 const screenHasRoom = raw => String(raw).split(/\n\n+/).filter(p => p.trim()).length < SCREEN_ROOM;
 
 function tightText(id, raw) {

@@ -105,7 +105,7 @@ const MONTHS_ALARMS = {
 };
 function monthsAlarmText(id, text) {
   const [who, line] = MONTHS_ALARMS[id], at = text.lastIndexOf("\n\n");
-  return state.flags.months === who && isAlive(who) && at > 0 && screenHasRoom(text) ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
+  return state.flags.months === who && isAlive(who) && at > 0 ? `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
 }
 for (const id of Object.keys(MONTHS_ALARMS)) {
   const scene = scenes[id], told = Object.getOwnPropertyDescriptor(scene, "text");

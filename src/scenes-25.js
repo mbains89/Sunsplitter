@@ -99,7 +99,7 @@ function supperText(w) {
   const own = fileFactionLine() + (one ? `${ownNow(one)}\n\n` : "");
   // SUN-FEWER-TAPS-01: one of these, and not all of them: how they are now, what somebody brings up, or how they are with you.
   // An empty ship's trust and somebody left behind go first; after them whatever an order of yours did; and small talk goes last.
-  const standing = factionStanding(), asides = livesCupLine() + w.asides(near), heavy = new RegExp(`(^|\n)${SUPPER_MARK}[A-F]`).test(asides); // SUN-EMPTY-PLACE-01
+  const standing = factionStanding(), asides = livesCupLine() + w.asides(near), heavy = new RegExp(`(^|\n)${SUPPER_MARK}[A-H]`).test(asides); // SUN-EMPTY-PLACE-01
   if (own) t += own;
   else if (standing && (state.cohesion <= 0 || leftStandingLine() || !heavy)) t += `${standing}\n\n`;
   else t += supperTrim(asides);

@@ -200,7 +200,7 @@ Mira: It has welded. ${{
 
 Mira: ${{
       loop: `Your tank bought this loop three weeks. `,
-      medical: `The tank that would have cooled it went on my arm. `,
+      medical: `The tank for it went on my arm. `,
       split: `Half a tank lasted until yesterday. `
     }[f.coolant] || ``}The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
 
@@ -255,14 +255,14 @@ Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. 
     const f = state.flags;
     let t = `Mira is talking to the drive, in the voice that you'd use to a horse. The paint on the bay door has started to blister.
 
-Mira: The two pumps have fallen out, and they're shoving at each other. The cutout says that it's open, and it's welded shut. ${{
-      loop: `You gave it a whole tank once. It ran cool for three weeks. `,
-      medical: `The tank that was meant for it went on my arm. `,
-      split: `You gave it half a tank, and it's had its half. `
-    }[f.coolant] || ``}${{
-      burn: "If we still had the capacitors, I could shock it loose. They went on the lights. ",
-      risk: "That's the one that I ran the cross-tie through. It has been very patient with me. "
-    }[f.power] || ""}In twelve minutes the heat's in the wall. Then we don't have a wall.
+Mira: The two pumps have fallen out, and they're shoving at each other. The cutout has welded shut. ${{
+      burn: "The capacitors would have shocked it loose. ",
+      risk: "My cross-tie did that. "
+    }[f.power] || {
+      loop: `It's had its tank. `,
+      medical: `Its tank went on my arm. `,
+      split: `It's had its half a tank. `
+    }[f.coolant] || ""}In twelve minutes the heat's in the wall. Then we don't have a wall.
 
 Mira: The sealed reserve goes in, all of it, and the cold cracks the weld. Or we cut the collar, and the whole loop goes over the side. We don't get that piece of the drive back.
 
