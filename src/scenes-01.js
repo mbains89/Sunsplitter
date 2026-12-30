@@ -1,7 +1,7 @@
 // Sunsplitter — scenes-01.js
 // 0.28.1c size hygiene. Pure mechanical. mid-a: time_pass + crisis
 // Strict scene shape only: text | choices | onEnter | image
-// time_pass, the first telling: the days, and what your orders have made of them. The second is in src/second-telling.js.
+// time_pass, the first telling: the days, and what your orders have made of them. The second is in src/tellings-1-first-orders.js.
 function daysPassText() {
   let base = `The days go by. There isn't any sun, so you have to take the clock's word for it.${{
     together: ` People have started to turn up for meals at the same time. Nobody told them to.`,
