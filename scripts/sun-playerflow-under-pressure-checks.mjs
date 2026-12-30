@@ -41,11 +41,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       for (let i = 0; i < 3; i++) {
         start(who, { waited }, { path, dead, also }); if (go(HUB[path]) !== press) { errors.push(at + ": no hour, " + state.scene); break; }
         read(at, dead.filter(w => w !== lost), text()); r.texts++; if (i === 0 && more.length === 0) { reload(at); r.asked[who + (lost ? " gone" : "")] = text().slice(-300); }
-        const how = lost ? "gone" : "asked", c = scenes[press].choices[i]; read(at + " reply " + i, dead, said(c)); clear(); makeChoice(c); r.ways++;
+        const how = lost ? "gone" : "asked", c = scenes[press].choices[i]; if (i < 2) read(at + " reply " + i, dead, said(c)); clear(); makeChoice(c); r.ways++;
+        if (i === 2) { if (state.scene !== "press_in") { errors.push(at + ": not in there, " + state.scene); continue; } read(at + " in there", dead, text()); if (more.length === 0) reload(at + " in there"); // SUN-HOLD-IT-01
+          const hold = scenes.press_in.choices[r.ways % 2]; read(at + " after forty minutes", dead, said(hold)); clear(); makeChoice(hold); }
         const f = state.flags; if (state.scene !== HUB[path] || f.press !== ["sent", "spared", "self"][i] || f.press_who !== who || f.press_how !== how || f.lives_next !== undefined) errors.push(at + " " + i + ": " + [state.scene, f.press, f.press_how]);
         if (i === 1 && (!isAlive(f.press_for) || f.press_for === who || also[0] && f.press_for !== also[0])) errors.push(at + ": sends " + f.press_for);
         if (go(HUB[path]) === press) errors.push(at + ": twice"); if (go(LATE) === home) errors.push(at + ": home before the crisis is over");
-        const kept = { press: f.press, press_who: who, press_how: how, press_for: f.press_for };
+        const kept = { press: f.press, press_who: who, press_how: how, press_for: f.press_for, press_held: f.press_held };
         start(who, { waited, ...kept }, { path, dead, also, after: true }); const line = pressAfterLine(); read(at + " corridor", dead, line); go(path + "_after"); if (!text().replace(/\\s+/g, " ").includes(line.trim().replace(/\\s+/g, " "))) errors.push(at + ": the corridor does not know");
         for (let j = 0; j < 3; j++) {
           start(who, { waited, ...kept }, { path, dead, also, after: true }); if (go(LATE) !== home) { errors.push(at + ": not home, " + state.scene); continue; }

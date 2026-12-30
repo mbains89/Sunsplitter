@@ -1,6 +1,19 @@
 // Sunsplitter — scenes-11.js
 // 0.28.1c size hygiene. Pure mechanical. crises: tether hands + dock
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-HOLD-IT-01: you're at the winch while somebody rides the line. Letting go of it isn't a disaster. It's only noticed.
+const TETHER_LOOSE = {
+  elias: `The drum runs, and then it stops running. Elias has got it. He brings the last of it in by himself, hand over hand, and it takes him six minutes. "Next time, say," says Elias.`,
+  mira: `The drum runs, and then it stops running. "I've got it," says Mira. She brings the last of it in by herself, and she gives you the load on every meter. "I'm not complaining," she says. "I'm telling you what it weighs."`,
+  sela: `The drum runs, and then it stops running. "You have let go," says Sela, on the line. She isn't cross. She sounds interested. She brings the last of it in by herself, and she says nothing else until it's done.`
+};
+function tetherOrders(who) {
+  return [
+    { text: "Bring it home.", next: "act2_tether_dock" },
+    { text: `Take your hand off the winch. Let ${crewFirstName(who)} do it.`, next: "act2_tether_dock", trust: { [who]: -2 }, reply: [{ who, text: TETHER_LOOSE[who] }] }
+  ];
+}
+
 registerScenes({
 
   // PRE: living Elias offered from tether approach; Tomas not dead (requireLivingCast)
@@ -21,9 +34,7 @@ registerScenes({
       t += `\n\nThen there are four kilometers of nothing under his boots, and you can't hear any difference in his voice. "There's light round the aft seam," he says. "${rushed ? "Coming in fast. It's going to bang." : "Coming in slow. It'll hold."} Ready."`;
       return t;
     },
-    choices: [
-      { text: "Bring it home.", next: "act2_tether_dock" }
-    ]
+    get choices() { return tetherOrders("elias"); }
   },
 
   act2_tether_hand_mira: {
@@ -37,9 +48,7 @@ She reads you numbers all the way out: how far, how fast, how cold the seam is. 
 
 ${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to be fourteen. I was hoping that I'd got it wrong. Ready."` : `"Two meters a second," says Mira. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. Ready."`}`;
     },
-    choices: [
-      { text: "Bring it home.", next: "act2_tether_dock" }
-    ]
+    get choices() { return tetherOrders("mira"); }
   },
 
   act2_tether_hand_sela: {
@@ -48,9 +57,7 @@ ${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to 
     text: () => `Nobody has to show Sela twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
 
 On the line she gives you the range, and nothing else. At two hundred meters she says something that isn't a number. "There is green light coming through the strip," says Sela. "It is the correct color. I wanted somebody else to know that, in case I am busy afterward."`,
-    choices: [
-      { text: "Bring it home.", next: "act2_tether_dock" }
-    ]
+    get choices() { return tetherOrders("sela"); }
   },
 
   act2_tether_dock: {
