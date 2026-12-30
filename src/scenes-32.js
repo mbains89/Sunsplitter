@@ -39,7 +39,7 @@ registerScenes({
       if (!eveningSpent() && hasOpenRomanceGates()) {
         t += `There's time to knock on one more door. It comes out of the same hour.\n\n`;
       }
-      const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
+      const debt = relationshipDebtors();
       if (debt.length && !again) {
         t += `${whatRemainsJoinNames(debt)} ${debt.length === 1 ? "goes" : "go"} quiet when you walk past.`;
       }

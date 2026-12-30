@@ -10,11 +10,9 @@
 // chip; the engine binds its own click handler to those objects and the check calls that handler.
 // The real-browser version (mouse, touch, keyboard) is scripts/sun-playerflow-crew-sheet-keys-checks.mjs.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const panel = document.getElementById("crew-panel");

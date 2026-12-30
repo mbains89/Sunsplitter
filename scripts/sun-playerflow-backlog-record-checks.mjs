@@ -20,11 +20,9 @@
 // Prints the measured write cost per choice.
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = Number(process.env.BACKLOG_RECORD_RUNS) || 40;
 const CHUNK = 20;
 const MAX_STEPS = 700;

@@ -1,8 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-EVENT-ORDER-MIX-01 — living-cast order honesty after PR196.
 // Stores/coolant may mix. Tomas → Jiro → Vess recoveries may not.

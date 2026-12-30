@@ -6,14 +6,9 @@
 //   D. Chromium: on a phone held sideways the Menu has its settings beside everything else, and the report is one column;
 //   E. Chromium: there's no sound while the notice for adults is up, and the button that answers it starts the sound.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const wrong = [], say = (ok, what) => { if (!ok) wrong.push(what); };
   localStorage.clear(); resetRunState(); kill("rourke", "test"); state.scene = "status"; showScreen("game");
@@ -29,21 +24,14 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 })())`));
 assert.deepEqual(wrong, []);
 
-let chromium = null;
-try { chromium = createRequire(import.meta.url)("playwright").chromium; } catch (e) { /* CI has no browser */ }
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) console.log("C to E: NOT_AVAILABLE, no Playwright here");
 else {
-  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
-  const server = createServer((req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html"));
-    try { if (!path.startsWith(ROOT + sep)) throw new Error("outside"); const body = readFileSync(path); res.writeHead(200, { "Content-Type": types[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch (e) { res.writeHead(404); res.end(); }
-  });
-  await new Promise(done => server.listen(0, "127.0.0.1", done));
+  const { server, home } = await serveGame();
   const browser = await chromium.launch();
   try {
     const page = await (await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage();
-    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await page.goto(home);
     await page.waitForTimeout(300);
     const context = () => page.evaluate(() => shipSoundPlayer.report().context);
     await page.touchscreen.tap(8, 200); await page.keyboard.press("ArrowDown"); await page.waitForTimeout(200);

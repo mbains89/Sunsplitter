@@ -8,13 +8,10 @@
 //   5. a script error on the page is in the next report;
 //   6. the notice names the kinds of adult and hard content that the story has.
 import assert from "node:assert/strict";
-import http from "node:http";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
-import { dirname, extname, join, normalize, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = await readFile(join(ROOT, "index.html"), "utf8");
 assert.match(html, /This game is for adults\. Do not play if you are under 18\./, "the notice does not say who the game is for");
 for (const said of [/Explicit sex and nudity, in words and in pictures/, /under your command/, /Deaths stick/, /suffocation/, /pregnancy and termination/, /private recordings made public/]) {
@@ -23,18 +20,11 @@ for (const said of [/Explicit sex and nudity, in words and in pictures/, /under 
 const reportSource = await readFile(join(ROOT, "src/report.js"), "utf8");
 assert.doesNotMatch(reportSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage/, "the report must not send or store anything");
 
-let chromium;
-try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { /* CI without a browser */ }
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) { console.log("PASS sun-playerflow-tester-ready (static half; no browser here)"); process.exit(0); }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
-const server = http.createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^\/+/, "") || "index.html";
-  try { const body = await readFile(join(ROOT, path)); res.writeHead(200, { "content-type": TYPES[extname(path)] || "text/plain" }); res.end(body); }
-  catch { res.writeHead(404); res.end(); }
-});
-await new Promise(done => server.listen(0, "127.0.0.1", done));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { server, home } = await serveGame();
+const origin = home.slice(0, -1);
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["clipboard-read", "clipboard-write"] });

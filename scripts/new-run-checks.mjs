@@ -1,9 +1,7 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { titleChromeKeyboardChecks } from "./title-chrome-keyboard-checks.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 export function newRunChecks(runtime) {
   const errors = [];

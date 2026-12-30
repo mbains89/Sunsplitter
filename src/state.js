@@ -208,10 +208,11 @@ function drawLives() {
     return of.filter(key => picked.includes(key)); // written order, so that a draw has one spelling
   }).join("-");
 }
+// Every way to take `n` of `keys`, in their written order.
+const listsOf = (keys, n) => n < 1 ? [[]] : keys.flatMap((key, i) => listsOf(keys.slice(i + 1), n - 1).map(rest => [key, ...rest]));
 // Every draw there can be, for the save reader.
 function livesDraws() {
-  const some = (keys, n) => n < 1 ? [[]] : keys.flatMap((key, i) => some(keys.slice(i + 1), n - 1).map(rest => [key, ...rest]));
-  return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => some(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
+  return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => listsOf(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
 }
 
 function eventsLeft(group) {
@@ -1830,7 +1831,7 @@ function renderStatus() {
   const announcement = `Ship status: ${livingCrew} survivors, hull integrity ${state.integrity}%, cohesion ${state.cohesion}%, supplies ${state.supplies}%, embryos ${state.embryos}%.`;
   const announcer = document.getElementById("stat-announcer");
   if (announcer && announcer.textContent !== announcement) announcer.textContent = announcement;
-  if (typeof renderCrewPanel === "function") renderCrewPanel();
+  renderCrewPanel();
 }
 
 // SUN-CLEAN-HOOKS-01: other files join in a screen change here, instead of each wrapping showScreen in its own function.
@@ -1853,8 +1854,8 @@ function showScreen(id) {
   const main = document.getElementById("main");
   if (main) main.scrollTop = 0;
   if (main) main.classList.toggle("cinematic-active", id === "cinematic");
-  if (id !== "cinematic" && typeof cancelCinematic === "function") cancelCinematic();
-  if (typeof releaseInactiveArtForScreen === "function") releaseInactiveArtForScreen(id);
+  if (id !== "cinematic") cancelCinematic();
+  releaseInactiveArtForScreen(id);
   ["tone-screen", "title-screen", "cinematic-screen", "game-screen", "ending-screen", "what-remains-screen", "gallery-screen", "hours-screen", "memory-screen", "run-log-screen", "status", "meta", "crew-panel"].forEach(x => {
     const el = document.getElementById(x);
     if (el) el.classList.add("hidden");
@@ -1877,7 +1878,7 @@ function showScreen(id) {
     const el = document.getElementById("title-screen");
     if (el) el.classList.remove("hidden");
     const sub = document.getElementById("game-subtitle");
-    if (sub && typeof VERSION !== "undefined") sub.textContent = "v" + VERSION;
+    if (sub) sub.textContent = "v" + VERSION;
   }
   if (id === "game") {
     document.getElementById("game-screen").classList.remove("hidden");
@@ -1945,9 +1946,6 @@ function attributableDeath(who) {
   return c.includes("ordered") || c.includes("refused the order") ||
          c.includes("enforced") || c.includes("paid for it") ||
          c.includes("vented");
-}
-function anyAttributableDeath() {
-  return (state.dead || []).some(attributableDeath);
 }
 // SUN-CONSENT-WORDING-01 (item 20, ruled 2026-11-25): Elias's shield breaks when Mira dies by
 // Commander call (CHARACTER_BIBLE §2). Moving the shared medical line to Lena is that call, though

@@ -9,11 +9,10 @@
 //   6. choosing a side says which side;
 //   7. (SUN-LAST-TABLE-01) the supper before it seats the living only, and nobody else is talked of as if they were there.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const read = id => { const s = scenes[id]; return typeof s.text === "function" ? s.text() : s.text; };
   const list = id => { const s = scenes[id]; return (typeof s.choices === "function" ? s.choices() : s.choices) || []; };

@@ -8,11 +8,10 @@
 //   6. nobody else aboard is named, no text is broken, Sela's hour has no shortened word, and the Commander is only ever "they";
 //   7. waking up, you're shown the log and not what they did, and What Remains knows it.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], CALL = "act3_crisis_declare", BACK = "act3_spine_next";
   const clear = () => { document.getElementById("choices").children = []; };

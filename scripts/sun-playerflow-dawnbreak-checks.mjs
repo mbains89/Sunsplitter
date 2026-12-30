@@ -6,11 +6,10 @@
 //   4. no screen traps a player with nothing left;
 //   5. her offer, her bunk and the endings remember it, with her alive and with her dead, and a run that never went hears nothing.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], walks = new Set(), SCENES = ["dawn_hatch", "dawn_box", "dawn_door", "dawn_room", "dawn_loose"];
   const start = (o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); state.recovered.tomas = state.recovered.jiro = true; for (const w of o.dead || []) { if (w === "vess") state.recovered.vess = true; kill(w, "test"); }

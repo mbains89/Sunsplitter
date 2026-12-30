@@ -4,11 +4,10 @@
 //   2. each of them still has an order that can be given, and the orders keep the flags that the endings read;
 //   3. with three people left, the crowd is back.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const ids = ["faction_split", "reckon_suppress", "reckon_memory", "reckon_truth", "sun_payoff", "breath_trunks"];

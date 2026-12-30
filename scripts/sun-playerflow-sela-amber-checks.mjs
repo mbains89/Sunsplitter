@@ -4,11 +4,9 @@
 // and no resources; her reply follows; dead and unpartnered Sela never render the pair; prom_price and
 // custody_shared carry the vow as text only; the ending footer and the Yellow Circle text cite the answer.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

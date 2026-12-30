@@ -7,11 +7,10 @@
 //   D. a first run flies it without being asked; later runs find it chosen on the Commander panel, and can take another; it is offered once;
 //   E. the link has nothing in it but what was drawn: not the callsign, not an order; the words that go with it count who is alive.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 Object.assign(rt.context, { btoa, atob }); // every browser has them
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random, fact = "Somebody sent you this ship.";

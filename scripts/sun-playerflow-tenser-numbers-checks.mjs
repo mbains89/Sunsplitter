@@ -6,11 +6,9 @@
 //      printed there, nothing is worn down to nothing by it, and no run gets stuck;
 //   D. a player who sets out to land can do it on every start.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = createStressRuntime(ROOT);
 const json = code => JSON.parse(rt.evaluate(`JSON.stringify(${code})`, 600000));
 

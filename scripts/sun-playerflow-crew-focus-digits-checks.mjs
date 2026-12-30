@@ -3,11 +3,9 @@
 // Found by scripts/sun-browser-bot.mjs: a phone/keys run pressed "2" sixty times on seal_or_food
 // with focus on #btn-crew and never advanced.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const rows = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

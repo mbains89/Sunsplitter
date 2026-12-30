@@ -5,11 +5,9 @@
 // after its test. Myth read: once prom_line runs first with Jiro as the patient and the line is kept,
 // prom_vent must not render Jiro's prom_line sentence a second time (real-play repro before the fix:
 // measure.mjs seed 41, random picker, chunk seed 41008, run 18).
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 
 const out = runtime.evaluate(`(() => {

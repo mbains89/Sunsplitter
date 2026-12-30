@@ -2,11 +2,8 @@
 // Begin without the new-run confirm. The title still fails closed (no Continue, no Export; 0.32).
 // SUN-UNREADABLE-EXPORT-01 (Manraj 2026-11-05): the raw bytes can be downloaded from their own button.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 function probe(mutate) {
   const runtime = loadGame(ROOT);

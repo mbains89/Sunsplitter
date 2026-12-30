@@ -7,11 +7,10 @@
 //   5. SUN-OTHER-MIDDLE-01: so do Elias in the blister and Vess on the radio; her answer comes back;
 //   6. the endings know what the voice was told, and it asks once more after a landing.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "amara", "sela"], IDS = ["transmission", "vault_voice", "lead_prompt", "vess_signal"], prose = [];
   const start = ({ telling = "a", dead = [], flags = {} } = {}) => {

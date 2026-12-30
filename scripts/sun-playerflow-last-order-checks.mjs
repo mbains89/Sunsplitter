@@ -7,11 +7,10 @@
 //   4. the four orders read nothing like each other, and each answer is told in the ending, once;
 //   5. a save in the middle of it comes back to it, and a value that isn't on the list, or belongs to another order, is dropped.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], ENTRY = { hold: "landfall_window", comfort: "circle_count", endure: "circle_count", transmission: "last_warm", turn: "turn_count" };
   const RUNS = {

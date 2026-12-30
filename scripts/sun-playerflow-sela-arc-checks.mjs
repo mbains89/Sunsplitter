@@ -10,11 +10,9 @@
 //   8. SUN-SELA-CARD-01: the card is on the screen in three scenes, its first letters say what the game says they do, its other numbers go up by 131,
 //      its ninth line is by the laundry, and the two lines that Sela changes turn it into what the ending says.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = ["tomas", "jiro", "vess"], errors = [], r = { rows: 0, sela: "", openings: {}, met: {} };

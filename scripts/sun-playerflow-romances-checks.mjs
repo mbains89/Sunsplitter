@@ -7,11 +7,10 @@
 //   5. the morning after, being turned down, the crisis order, the recap form and What Remains know about it, and a run
 //      without a romance never meets any of it.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = ["lena", "mira", "amara", "sela", "vess"], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
   const clear = () => { document.getElementById("choices").children = []; };

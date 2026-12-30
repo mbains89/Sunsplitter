@@ -694,7 +694,7 @@ She looks back down the spine, the way that they've come.
     else if (f.cards_night) t += supperAside(8, `${isAlive("tomas") ? "Tomas's cards" : "The cards"} are on the shelf in the middle. Everybody knows whose deal it is.\n\n`);
     t += livesCupLine(); // SUN-EMPTY-PLACE-01
     t += supperAside(6, bareSupperLine());
-    const seated = side => voicesFor(side).map(name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0]);
+    const seated = side => voicesFor(side).map(endingFirstName);
     const future = seated("future"), living = seated("living");
     if (future.length) t += `Round the dented one it's ${inWords(future)}, with the vault down on a piece of paper: how many there are, and how long there is, and what it's come to so far.\n\n`;
     if (living.length) t += `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}, with a list of who's got a cough, and who's been up and walking about at four in the morning${isAlive("amara") || isAlive("tomas") ? `, and what's come through in the trays` : ``}.\n\n`;

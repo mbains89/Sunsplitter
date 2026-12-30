@@ -6,11 +6,10 @@
 //   4. one can be read and not the other; the run, but for the flag, is as it was; the next ending has two again;
 //   5. the one that was read is kept to read again from the gallery, a damaged one isn't, and Forget this ship clears it.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = new Set(), rnd = seededRandom(4021), one = list => list[Math.floor(rnd() * list.length)], $ = id => document.getElementById(id);
   const WHO = Object.keys(NOTEBOOKS), LATE = ["tomas", "jiro", "vess"], shown = id => !$(id).classList.contains("hidden");

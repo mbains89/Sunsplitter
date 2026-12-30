@@ -7,11 +7,10 @@
 //   5. the supper that you grew remembers that the annex has gone, and the quiet hour that the tap has been mended;
 //   6. the second time round, the power log, the hour that's left of the night and the warm rail are said in other words.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const LOVES = ["lena", "mira", "amara", "sela", "vess"], TELLINGS = { 1: { round: "1", telling: "b" }, 2: { round: "2", telling: "a" }, 3: { round: "3", telling: "b" } };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; }, errors = [], r = { hands: 0, walks: 0, longest: 0, nights: 0, alarm: "" };

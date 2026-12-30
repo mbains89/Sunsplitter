@@ -10,11 +10,10 @@
 //   6. the last nights, the endings and What Remains know all of them.
 //   7. each last night shows the right partner's own picture, and nobody who is not in the room (SUN-NIGHT-PICTURES-01).
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], WHO = CLOSE_PARTNERS, ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], HUB = "act3_spine_next", r = { answers: 0, whole: 0 };
   const clear = () => { document.getElementById("choices").children = []; };

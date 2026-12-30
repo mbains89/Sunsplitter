@@ -58,12 +58,10 @@
   function validate() {
     const errors = [];
     const warnings = [];
-    if (typeof ROMANCEABLE !== "undefined") {
-      const runtimeIds = [...ROMANCEABLE].sort();
-      const validatorIds = [...ROMANCE_IDS].sort();
-      if (JSON.stringify(runtimeIds) !== JSON.stringify(validatorIds)) {
-        errors.push(`romance validator IDs ${validatorIds.join(",")} != runtime IDs ${runtimeIds.join(",")}`);
-      }
+    const runtimeIds = [...ROMANCEABLE].sort();
+    const validatorIds = [...ROMANCE_IDS].sort();
+    if (JSON.stringify(runtimeIds) !== JSON.stringify(validatorIds)) {
+      errors.push(`romance validator IDs ${validatorIds.join(",")} != runtime IDs ${runtimeIds.join(",")}`);
     }
     if (typeof scenes === "undefined" || !scenes || typeof scenes !== "object") {
       console.error("[Sunsplitter validate] scenes object missing");

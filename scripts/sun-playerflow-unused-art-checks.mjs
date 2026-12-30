@@ -4,11 +4,10 @@
 //   3. the two new scenes come where they are due, one in a run at most, survive Continue, go on to the scene they stood in front of, and price nothing.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], r = { errors: [], pictures: {}, rows: [], places: {} };

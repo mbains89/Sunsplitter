@@ -53,14 +53,8 @@ registerScenes({
       const told = toldOtherwise("aftermath"); // SUN-AFTER-THE-RING-01, SUN-THIRD-RUN-01
       if (told) return told;
       let t = `Afterward you count.\n\n`;
-      const livingN = (typeof visibleLivingCrewCount === "function")
-        ? visibleLivingCrewCount()
-        : null;
-      if (livingN == null) {
-        t += `The living remain.\n\n`;
-      } else {
-        t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
-      }
+      const livingN = visibleLivingCrewCount();
+      t += livingN ? `${numberWord(livingN).replace(/^./, c => c.toUpperCase())} of the crew ${livingN === 1 ? "is" : "are"} still alive.\n\n` : `None of the crew are still alive.\n\n`;
 
       if (state.flags.crisis === "vent") {
         const ventedBunks = (state.dead || []).filter(who => {
@@ -111,11 +105,9 @@ registerScenes({
         t += `\n\n`;
       }
 
-      if (typeof favoritism === "function") {
-        const fav = favoritism();
-        if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") {
-          t += `Elias's glance lands on ${crew[fav.favored] ? crew[fav.favored].name.split(" ").pop() : fav.favored} a fraction longer than on anyone else. The gap is already public.\n\n`;
-        }
+      const fav = favoritism();
+      if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") {
+        t += `Elias's glance lands on ${crew[fav.favored] ? crew[fav.favored].name.split(" ").pop() : fav.favored} a fraction longer than on anyone else. The gap is already public.\n\n`;
       }
 
       // Lena's confession only if alive

@@ -5,11 +5,10 @@
 //   C. a run in another slot still follows the last one; with no last run, or a damaged one, a new ship is drawn; a wrong value of the flag is refused at import;
 //   D. the Commander panel lists it only when there is a last run, and What Remains starts it for the same Commander.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random;
   const start = (seed, opts) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };

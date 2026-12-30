@@ -4,11 +4,9 @@
 // non-partner goes straight to faction_split; a dead Mira never renders the pair; offshift_mira
 // and the ending footer cite the answer from run facts.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

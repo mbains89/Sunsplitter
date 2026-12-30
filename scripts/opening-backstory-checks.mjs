@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
 import { playtestTitleWhitespaceChecks } from "./playtest-title-whitespace-checks.mjs";
 import { playtestTitleRotatingShipChecks } from "./playtest-title-rotating-ship-checks.mjs";
@@ -19,14 +18,13 @@ import { playtestIntroBackArtChecks } from "./playtest-intro-back-art-checks.mjs
 import { playtestTutorialTopfieldsChecks } from "./playtest-tutorial-topfields-checks.mjs";
 import { playtestAmaraRomanceReproChecks } from "./playtest-amara-romance-repro-checks.mjs";
 import { playtestNewRunChecks } from "./playtest-new-run-checks.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-V035-OPENING-BACKSTORY-01. The opening uses the in-tree title prologue and plates and invents
 // no cascade backstory. SUN-OPENING-01: the intro slides no longer replay the prologue; they carry
 // their own three lines (INTRO_SLIDE_TEXT, src/engine-opening.js), pinned here word for word.
 // SUN-OPENING-SHOTS-01: those three are what a device shows once it has seen the long opening, which has checks of its own
 // (scripts/sun-playerflow-opening-shots-checks.mjs).
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const EXISTING_INTRO_LINES = [
   "Earth failed in a cascade measured in hours.",

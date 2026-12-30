@@ -12,13 +12,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
-import { createRequire } from "node:module";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { extname, resolve, sep } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...parts) => resolve(ROOT, ...parts);
 
 function jpegSize(data) {
@@ -78,8 +76,7 @@ assert.deepEqual(engine.strangers, [], "src/picture-words.js names someone PLATE
 assert.deepEqual(engine.gone.filter(stem => !pictures.includes(stem)), [], "src/picture-words.js describes a picture that is not there");
 console.log(`B: elements load the copies, the rest of the game names the pictures; ${engine.gone.length} pictures have a sentence`);
 
-let playwright = null;
-try { playwright = createRequire(import.meta.url)("playwright"); } catch { /* none here */ }
+const playwright = await loadPlaywright();
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
 const held = new Map(); // path -> the promise it waits for
 let missing = "";

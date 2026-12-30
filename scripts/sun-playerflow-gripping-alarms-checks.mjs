@@ -5,11 +5,10 @@
 //   3. the night without heat is Sela's, the locked doors are Amara's, and the hidden food is Elias's to walk past;
 //   4. no reply to those names somebody who is dead.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const ALL = ["lena", "elias", "mira", "amara", "sela"];
   const read = (id, telling, flags = {}, dead = []) => {

@@ -1,8 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { resolve } from "node:path";
+import { ROOT } from "./verify/shared.mjs";
 
 // SUN-PLAYTEST-CACHE-BUST-FOLLOW-02 — residual paint/cache honesty after PR197.
 export function playtestCacheBustFollow02Checks() {

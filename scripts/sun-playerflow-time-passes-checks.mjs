@@ -6,11 +6,9 @@
 //   4. two answers at least are open to a ship with nothing left, and every one survives Continue, goes on to the scene it stood in front of, and leaves something behind;
 //   5. in whole runs no evening is missing or told twice, and a date never comes straight after a death.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   bandStories = () => []; // SUN-IN-ON-IT-01: its scenes come straight out of the long middle, and have a check of their own

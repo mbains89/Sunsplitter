@@ -1,15 +1,12 @@
-import { pictureTree } from "./verify/shared.mjs";
+import { ROOT, pictureTree } from "./verify/shared.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
 
 // SUN-PLAYTEST-ART-EVENT-AUDIT-01. Audit table + one in-tree retarget +
 // Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const IMAGES_TREE = "0bab47267ef5af23ab576535693901ae1352dbbe"; // + SUN-OPENING-PICTURES-02, five of the opening, clothed, all looked at (was f901e3f7); + SUN-OPENING-PICTURES-01, three of the opening, clothed, all looked at (was cafd087e); + SUN-SELA-PICTURES-01, four of Sela, clothed, all looked at (was b1854264); + SUN-SELA-CARD-02, the card on a drawing, nobody in it, looked at (was f946e303); + SUN-VESS-NIGHT-SWAP-01, night_vess taken out (was bdaab77b); + SUN-VESS-WINDOW-01, one of Manraj's, listed as nude and not looked at (was 8ad7eb7f); + SUN-UNUSED-ART-SCENES-01, ten new, clothed, all looked at (was 3ad3edfa); + SUN-NIGHT-PICTURES-01, 4 pictures of Manraj's, listed as nude by name and not looked at (was 9111fe2c); + SUN-GROK-REDOS-02, eight new or replaced, none with nudity (was fc0ecffe); + SUN-GROK-REDOS-01, the medbay and two empty bridges made again, one old deck kept under a second name (was 669583f8); + SUN-DATE-PICTURES-01, 6 pictures, all looked at, none with nudity (was 06f90b0f); + SUN-ONE-MORE-01, five new, clothed (was 616ce3b9); + SUN-ART-REVIEW-01, 28 new or replaced and 31 sharper copies, none with nudity (was 24e49fe6 after SUN-NEW-PICTURES-01)
 const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
 const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
@@ -109,15 +106,6 @@ const LOCKED_HASHES = {
   "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
   "images/corridor_variant.jpg": "6878b95f603fc7addcd5108c5c98f5317200923003ede04e6f8812d4d839886f"
 };
-
-function git(args) {
-  const result = spawnSync("git", args, {
-    cwd: ROOT, encoding: "utf8",
-    env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" }
-  });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || args.join(" "));
-  return result.stdout.trim();
-}
 
 function sha256(relativePath) {
   return createHash("sha256").update(readFileSync(resolve(ROOT, relativePath))).digest("hex");

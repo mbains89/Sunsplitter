@@ -8,11 +8,10 @@
 //   F. the smallest burn for Jiro costs something when there's enough, and is never shut;
 //   G. the dead you went in for aren't out on the old heading, and the ones you let go of are.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate(`JSON.stringify((() => {
+const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const wrong = [], say = (ok, what) => { if (!ok) wrong.push(what); };
   const start = (flags = {}, dead = [], more = {}) => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     Object.assign(state.flags, { telling: "a" }, flags); for (const who of dead) kill(who, "test"); Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, more); };

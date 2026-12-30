@@ -1,48 +1,11 @@
 // SUN-036-HIGH-CONTRAST-01 — forced-colors keeps selected, open, pressed, disabled, and focus distinct.
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { pcViewportChecks } from "./pc-viewport-checks.mjs";
+import { ROOT, cssRules, cssBlock } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SYSTEM = ["Highlight", "HighlightText", "CanvasText", "GrayText", "ButtonText"];
-
-function forcedBlock(css) {
-  const marker = "@media (forced-colors: active)";
-  const start = css.indexOf(marker);
-  if (start < 0) return null;
-  const open = css.indexOf("{", start);
-  if (open < 0) return null;
-  let depth = 0;
-  for (let i = open; i < css.length; i++) {
-    if (css[i] === "{") depth++;
-    else if (css[i] === "}") {
-      depth--;
-      if (depth === 0) return css.slice(open + 1, i);
-    }
-  }
-  return null;
-}
-
-function rules(block) {
-  const out = [];
-  let i = 0;
-  while (i < block.length) {
-    const open = block.indexOf("{", i);
-    if (open < 0) break;
-    const selector = block.slice(i, open);
-    let depth = 1;
-    let j = open + 1;
-    while (j < block.length && depth) {
-      if (block[j] === "{") depth++;
-      else if (block[j] === "}") depth--;
-      j++;
-    }
-    out.push({ selector, body: block.slice(open + 1, j - 1) });
-    i = j;
-  }
-  return out;
-}
 
 function ruleFor(parsed, needle) {
   return parsed.find(rule => rule.selector.includes(needle)) || null;
@@ -51,8 +14,8 @@ function ruleFor(parsed, needle) {
 export function sunPlayerflowHighContrastChecks() {
   const errors = [];
   const css = readFileSync(resolve(ROOT, "css/pc-viewport.css"), "utf8");
-  const block = forcedBlock(css);
-  const parsed = block ? rules(block) : [];
+  const block = cssBlock(css, "@media (forced-colors: active)");
+  const parsed = block ? cssRules(block) : [];
   const cases = [
     {
       name: "selected crew chip",

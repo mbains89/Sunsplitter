@@ -2,11 +2,10 @@
 // SUN-VESS-LOGS-ONLY-01: Vess can have the last long-range window without the private hour, the private hour is
 // where it was, and everything that says later where the window went says the right one.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const wrong = JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate(`JSON.stringify((() => {
+const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const wrong = [], say = (ok, what) => { if (!ok) wrong.push(what); };
   const start = () => {
     localStorage.clear(); resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; kill("rourke", "test");

@@ -7,11 +7,9 @@
 // crew order and each is visited once. Mira's last scene sits at the Act III board and is checked
 // in real play only. A seeded real-play romancer (uniform junction pick) closes the loop.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;

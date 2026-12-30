@@ -1,10 +1,9 @@
 // SUN-036-CREW-SHEET-WIDE-01 -- Crew character sheet shows the portrait beside the bio on desktop
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { ROOT } from "./verify/shared.mjs";
 
 function readCssFiles() {
   const cssDir = resolve(ROOT, "css");

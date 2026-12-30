@@ -19,11 +19,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame, readScriptManifest } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
 const RUNS = Number(process.env.SHIP_MEMORY_ISOLATION_RUNS) || 200;
 const CHUNK = 20;
@@ -32,7 +31,7 @@ const MAX_STEPS = 700;
 const SEED = 54;
 const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "otherRoadLine", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm"];
 const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryClearTrail", "shipMemoryRecordRun"];
-// SUN-SHIP-REMEMBERS-01: the engine places the three lines; it calls each reader only behind a typeof guard.
+// SUN-SHIP-REMEMBERS-01: the engine places these lines, each in one place.
 const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
 // SUN-SHIP-ECHOES-01: the only other screens that may carry a line, one each, when the last run gives cause.
 const ECHO_SCENES = new Set(["status", "vault_sacrifice", "act2_tether_sighting", "final_choice", "act3_crisis_declare", "breath_onset", "custody_onset",
@@ -169,15 +168,11 @@ export function shipMemoryIsolationStaticChecks(root = ROOT) {
   for (const hook of ENGINE_LINE_HOOKS) {
     // One place prints the line. `!!hook()` only asks whether there is one (runKnown, src/engine-dialogs.js) and prints nothing.
     const calls = [...engineCode.matchAll(new RegExp(`(?<!!!)\\b${hook}\\s*\\(`, "g"))].length;
-    const guards = [...engineCode.matchAll(new RegExp(`typeof\\s+${hook}\\s*===\\s*"function"\\s*\\?\\s*${hook}\\s*\\(`, "g"))].length;
     if (calls !== 1) errors.push(`engine calls ${hook} ${calls} times, expected once`);
-    else if (guards !== 1) errors.push(`engine calls ${hook} without the typeof guard`);
   }
   for (const hook of ENGINE_HOOKS) {
     const calls = [...engineCode.matchAll(new RegExp(`\\b${hook}\\s*\\(`, "g"))].length;
-    const guards = [...engineCode.matchAll(new RegExp(`typeof\\s+${hook}\\s*===\\s*"function"\\s*\\)\\s*${hook}\\s*\\(`, "g"))].length;
     if (!calls) errors.push(`engine never calls ${hook}`);
-    else if (calls !== guards) errors.push(`engine calls ${hook} without the typeof guard`);
   }
   return errors;
 }

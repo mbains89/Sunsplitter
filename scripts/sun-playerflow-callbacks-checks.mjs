@@ -2,11 +2,9 @@
 // Each one renders only when its run fact is set and its speaker is alive, renders identically
 // twice without writing state, and leaves the host scene's choices unchanged.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 // [name, scene, speaker, needle, setup that makes the fact true]
 const CASES = [

@@ -34,16 +34,11 @@
 // the other page deletes it, keeps it empty, and the Menu's Save writes it back. When Playwright or
 // Chromium is missing (CI has no browser) part 2 prints NOT_AVAILABLE and part 1 still decides; pass
 // --require-browser to fail instead.
-import { readFile } from "node:fs/promises";
-import { readdirSync, readFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { execSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 // Every storage key the game names (the storage-keys check holds the recorded list).
 const ALL_KEYS = [...new Set(readdirSync(SRC).filter(name => name.endsWith(".js"))
@@ -637,22 +632,6 @@ function secondTabChecks() {
 // ---------- Part 2: Chromium ----------
 const VIEWPORTS = [[360, 640], [390, 844], [844, 390], [1440, 900]];
 const MIN_TARGET = 44;
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png",
-  ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
-
-async function loadPlaywright() {
-  const candidates = [];
-  if (process.env.SUNSPLITTER_PLAYWRIGHT_MODULE) candidates.push(pathToFileURL(resolve(process.env.SUNSPLITTER_PLAYWRIGHT_MODULE)).href);
-  candidates.push("playwright");
-  try {
-    const globalRoot = execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    candidates.push(pathToFileURL(createRequire(join(globalRoot, "x")).resolve("playwright")).href);
-  } catch { /* no global npm */ }
-  for (const candidate of candidates) {
-    try { const mod = await import(candidate); return mod.default || mod; } catch { /* next */ }
-  }
-  return null;
-}
 
 // Storage a page starts with: tone acknowledged, tutorial seen, slot 1 filled (Harbor), slot 2
 // unreadable, slot 3 finished, pointer on slot 1.
@@ -718,18 +697,8 @@ async function browserChecks(requireBrowser) {
     if (requireBrowser) fail(line);
     return { ran: false, line };
   }
-  const server = createServer(async (req, res) => {
-    try {
-      const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-      const file = resolve(ROOT, "." + (path === "/" ? "/index.html" : path));
-      if (file !== ROOT && !file.startsWith(ROOT + sep)) { res.writeHead(403); res.end(); return; }
-      const body = await readFile(file);
-      res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
-      res.end(body);
-    } catch { res.writeHead(404); res.end(); }
-  });
-  await new Promise(done => server.listen(0, "127.0.0.1", done));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const { server, home } = await serveGame();
+  const url = home + "index.html";
   let browser;
   try {
     browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });

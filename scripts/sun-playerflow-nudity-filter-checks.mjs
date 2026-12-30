@@ -4,13 +4,12 @@
 // the audited list is covered wherever a picture can appear, and stays covered while the next
 // picture is still loading. It is presentation only: the same seeds walk the same path to the
 // same state with it on or off, the text is identical, and it never enters the save.
-import { pictureTree } from "./verify/shared.mjs";
+import { ROOT, pictureTree } from "./verify/shared.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { loadGame } from "./simulate.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_cover_nudity_v1";
 const PICTURE_IDS = ["scene-image", "crew-sheet-image", "cinematic-image", "ending-image", "what-remains-image"];
 const SEEDS = [6101, 6202, 6303, 6404, 6505, 6606];

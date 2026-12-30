@@ -136,7 +136,7 @@ function resolveEnding() {
     "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
     "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
     "The Quiet Ship": () => ["images/ending_quiet_ship.jpg", buildQuietShipText(deadNames, shape, final)],
-    "Still Burning": () => ["images/ending_still_burning.jpg", buildStillBurningText(crisis, shape, final, planet)],
+    "Still Burning": () => ["images/ending_still_burning.jpg", buildStillBurningText(crisis, shape, final)],
     "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
     "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();
@@ -144,10 +144,10 @@ function resolveEnding() {
 
   // Attachment footer
   if (title !== "The Yellow Circle") {
-    text += buildEndingFooter(deadNames, title, fav, shape);
+    text += buildEndingFooter(deadNames, title, fav);
   }
 
-  const debt = typeof relationshipDebtors === "function" ? relationshipDebtors() : [];
+  const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
     text += `\n\n${whatRemainsJoinNames(debt)} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
@@ -163,9 +163,9 @@ function resolveEnding() {
   showScreen("ending");
   // SUN-MEMORY-STORE-01 (L-054): one record per finished run, after the ending text is set.
   // SUN-SECOND-TAB-GUARD-01: a run this tab no longer saves reads and clears the trail of no slot.
-  if (typeof shipMemoryRecordRun === "function") shipMemoryRecordRun(title, runTrailSaveSlot());
+  shipMemoryRecordRun(title, runTrailSaveSlot());
   // SUN-READ-AGAIN-01 (L-054): the ending as printed, to read again from the gallery.
-  if (typeof privateHoursNoteEnding === "function") privateHoursNoteEnding(title, [text, endingLeftAboard(title)].filter(Boolean).join("\n\n"), art);
+  privateHoursNoteEnding(title, [text, endingLeftAboard(title)].filter(Boolean).join("\n\n"), art);
 }
 
 // SUN-REMAINS-PAGE-01: What Remains had grown to some seven hundred words in one column. Each paragraph shows its first
@@ -213,14 +213,14 @@ function remainsPart(id, text) {
 function showWhatRemains() {
   const el = document.getElementById("what-remains-text");
   if (!el) return;
-  const facts = typeof whatRemainsFacts === "function" ? whatRemainsFacts() : [];
+  const facts = whatRemainsFacts();
   el.textContent = facts.length ? facts.join("\n\n") : "What remains of this run is thin — names, debts, and the corridor you just left.";
   // SUN-CREW-EPILOGUES-01: one paragraph per crew member under the reflection lines, in its own
   // element so the 3–6 reflection lines (L-008) and the checks that pin them are unchanged.
   const crewEl = document.getElementById("what-remains-crew");
   const crewHeading = document.getElementById("what-remains-crew-heading");
   if (crewEl) {
-    const paragraphs = typeof crewEpilogues === "function" ? crewEpilogues() : [];
+    const paragraphs = crewEpilogues();
     crewEl.textContent = paragraphs.join("\n\n");
     const last = lastPrivateHour();
     foldRemains(crewEl, paragraphs, first => !!last && last.split("_").some(who => first.startsWith(crewFirstName(who) + " ")));
@@ -234,9 +234,9 @@ function showWhatRemains() {
   // SUN-SAME-SHIP-01: an older save drew nothing, so there is no ship to fly again.
   const same = document.getElementById("btn-same-ship");
   if (same) same.classList.toggle("hidden", !state.flags.act1_drawn);
-  if (typeof renderNotebooks === "function") renderNotebooks(); // SUN-NOTEBOOK-01
-  if (typeof renderShipLink === "function") renderShipLink(); // SUN-SEND-A-SHIP-01
-  if (typeof showLogLineForm === "function") showLogLineForm(); // SUN-LOG-LINE-01
+  renderNotebooks(); // SUN-NOTEBOOK-01
+  renderShipLink(); // SUN-SEND-A-SHIP-01
+  showLogLineForm(); // SUN-LOG-LINE-01
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
   if (heading && typeof heading.focus === "function") {
@@ -583,7 +583,7 @@ function buildQuietShipText(deadNames, shape, final) {
   return text;
 }
 
-function buildStillBurningText(crisis, shape, final, planet) {
+function buildStillBurningText(crisis, shape, final) {
   let text = isAlive("mira") ? `The ship holds. Mira has been over the figures, and she says that it shouldn't.\n\n` : `The ship holds. Nobody can tell you why.\n\n`;
   const night = lastNightLine("Still Burning");
   if (night) text += `${night}\n\n`;
@@ -659,7 +659,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   return text.trimEnd();
 }
 
-function buildEndingFooter(deadNames, title, fav, shape) {
+function buildEndingFooter(deadNames, title, fav) {
   let text = "";
   if (deadNames.length && title !== "The Quiet Ship") {
     text += `\n\n${deadNames.join(". ")}. ${nearlyAlone() ? "You still say" : "Somebody still says"} the name${deadNames.length > 1 ? "s" : ""} at supper.`;

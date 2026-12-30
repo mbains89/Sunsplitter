@@ -7,11 +7,9 @@
 //   5. the lock is offered only with a living partner whose promise is not broken, and cannot be entered otherwise;
 //   6. every screen survives Continue, and the last orders remember the plates.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 const CAST = Object.keys(NAMES);
 const PARTNERS = ["lena", "mira", "amara", "sela", "vess"];

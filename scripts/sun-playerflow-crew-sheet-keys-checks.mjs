@@ -2,34 +2,18 @@
 // Runs where Playwright is (the sun-browser workflow, or by hand; CHROMIUM_PATH names an installed Chromium). Elsewhere it
 // says NOT_AVAILABLE.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
 import { after, afterEach, before, beforeEach, test } from "node:test";
-const { chromium } = (() => { try { return createRequire(import.meta.url)("playwright"); } catch { return {}; } })();
+import { loadPlaywright, serveGame } from "./check-helpers.mjs";
+const { chromium } = (await loadPlaywright()) || {};
 if (!chromium) {
   console.log("PASS sun-playerflow-crew-sheet-keys (NOT_AVAILABLE: no Playwright here, so nothing ran)");
   process.exit(0);
 }
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
 let server, browser, context, page, url;
 
 before(async () => {
-  server = createServer(async (req, res) => {
-    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-    const path = resolve(root, "." + (pathname === "/" ? "/index.html" : pathname));
-    if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    try {
-      const body = await readFile(path);
-      res.writeHead(200, { "Content-Type": types[extname(path)] || "application/octet-stream" }).end(body);
-    } catch { res.writeHead(404).end(); }
-  });
-  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
-  url = `http://127.0.0.1:${server.address().port}`;
+  ({ server, home: url } = await serveGame());
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
 });
 after(async () => {

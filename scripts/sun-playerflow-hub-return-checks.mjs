@@ -18,17 +18,15 @@
 // returns in a row, and a closing line once only the Continue exit is left. The first visit no
 // longer puts the vault light "behind you", since it follows Vess's arrival.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RETURN_LINE = "The vault light is still on. The work order under it hasn't gotten any shorter.";
 const CORRIDOR_LINES = [
   "Back in the spine corridor. The deck hums underfoot.",
   "The corridor again. Down the spine, a hatch cycles shut and settles.",
   "You step back into the spine. The air handlers hold their one low note.",
-  ...JSON.parse(loadGame(resolve(dirname(fileURLToPath(import.meta.url)), "..")).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))")),
+  ...JSON.parse(loadGame(ROOT).evaluate("JSON.stringify(SPINE_RETURNS.slice(3))")),
   "One of the hatches has been propped open with a rolled-up work glove. You leave it where it is.",
   "The deck is warm in one place, over a pipe. There are scuff marks where people have stopped to stand on it."
 ];

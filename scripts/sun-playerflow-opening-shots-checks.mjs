@@ -8,11 +8,10 @@
 //   5. it still counts as seen for this visit when storage is blocked, and it writes nothing in the run.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fresh = () => loadGame(ROOT);
 const ask = (rt, body) => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
 

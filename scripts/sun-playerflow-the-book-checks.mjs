@@ -7,11 +7,9 @@
 //   5. the two open bets settle on what the run did: the marks in final_choice, the last order in every
 //      ending that prints it, and never on a run that closed the book, never found it or lost Jiro.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const run = (fn, ...args) => JSON.parse(rt.evaluate(`JSON.stringify((${fn})(${args.map(a => JSON.stringify(a)).join(",")}))`, 60_000));
 rt.evaluate(`(${() => {

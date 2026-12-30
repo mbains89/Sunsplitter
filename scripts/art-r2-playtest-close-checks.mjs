@@ -1,16 +1,12 @@
-import { pictureTree } from "./verify/shared.mjs";
+import { ROOT, pictureTree } from "./verify/shared.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
 
 // SUN-V035-ART-R2-PLAYTEST-CLOSE-01. Cluster closeout for the PLAYTEST_SUN
 // art/event mismatches already retargeted by PRs 133–141. Proof only: no
 // story edits, no new plates, no ART-R2 campaign.
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const ART_R2_PLAYTEST_CLOSE_SCENES = {
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plates for Lena/Elias living paths.
@@ -80,12 +76,6 @@ const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
 ];
-
-function git(args) {
-  const result = spawnSync("git", args, { cwd: ROOT, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || args.join(" "));
-  return result.stdout.trim();
-}
 
 function sha256(relativePath) {
   return createHash("sha256").update(readFileSync(resolve(ROOT, relativePath))).digest("hex");

@@ -7,11 +7,10 @@
 //   4. a crew or a ship with nothing left still has a way on;
 //   5. the crew, the reckoning, the endings and What Remains remember it, and a run that refused nobody hears nothing.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], walks = {};
   const ROUTES = { tomas: { from: "act2_tether_sighting", first: "left_tomas", rescue: "act2_tether_rush", home: "act2_spine_next", before: [] },

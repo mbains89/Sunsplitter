@@ -8,11 +8,10 @@
 //   6. Vess on Elias's route knows what was done about his roster;
 //   7. in whole runs, 1 and 2 hold.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], TELLINGS = { 1: { round: "1", telling: "b" }, 2: { round: "2", telling: "a" }, 3: { round: "3", telling: "b" } };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; }, errors = [], r = { planet: {}, owed: {}, kept: {}, circles: {}, echoes: {}, rounds: {}, runs: 0, seen: 0, form: 0 };

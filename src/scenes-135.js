@@ -66,7 +66,7 @@ const MONTHS_WITH = {
 };
 
 function monthsText() {
-  const f = state.flags, here = livesOthers(""), jiro = isAlive("jiro"), lena = isAlive("lena"), elias = isAlive("elias");
+  const f = state.flags, jiro = isAlive("jiro"), lena = isAlive("lena"), elias = isAlive("elias");
   let t = inTelling(
     `It's the quiet that wakes you up.
 

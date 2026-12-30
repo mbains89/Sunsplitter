@@ -4,11 +4,10 @@
 // Run: node scripts/sun-bughunt-01-checks.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame, readEngineSource } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT, { includeValidator: false });
 const evalGame = source => runtime.evaluate(source);
 

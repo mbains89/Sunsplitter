@@ -5,11 +5,10 @@
 //   3. the two deaths have the causes they always had, and nobody dead says anything;
 //   4. whole runs meet both forms, and end.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 200_000));
 const ORDER = "act3_lethal_elias_order", BOARD = "act3_lethal_mira_board";
 

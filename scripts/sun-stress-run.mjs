@@ -2,12 +2,11 @@
 // SUN-037-CODEX-STRESS-01: fresh, seeded, real-button playthroughs.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { createStressRuntime, runSeed } from "./sun-stress/runtime.mjs";
 import { selfChecks } from "./sun-stress/self-checks.mjs";
+import { ROOT as root } from "./verify/shared.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const options = { seed: 37001, runs: 3000, maxSteps: 600, saveEvery: 20 };
 let output = null, selfTest = false;

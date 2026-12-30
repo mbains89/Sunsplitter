@@ -4,11 +4,10 @@
 //   2. the text never prints "undefined" or an object, and reading it writes no state;
 //   3. nobody dead is named by a line that needs them there.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const ROURKE = ["stayed", "stopped", "tried", "ignored"], RULE = ["together", "hard", "watch"], GRID = ["living", "future"];
 const HYDRO = ["full", "minimal", "rebuild"], POWER = ["cut", "burn", "risk"], RING = ["vent", "cut", "self"], SIGNAL = ["chase", "ignore", "study"];
 const READS = [

@@ -5,11 +5,10 @@
 //   3. it survives Continue and an import; the vent scene knows, and nobody who died in it says anything on that screen;
 //   4. Amara remembers it later, and nobody dead does; Sela never shortens a word.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = createStressRuntime(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], r = { errors, vented: {} }, ASK = "Open the channel. Talk to them first.";
   const start = ({ drawn = true, stats = {}, dead = [] } = {}) => {

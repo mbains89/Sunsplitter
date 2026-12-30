@@ -1,9 +1,7 @@
 // SUN-STILL-BURNING-CORRIDOR-01 — runtime proof that course_briefed pays corridor days.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MONTHS_HOLD = "Fourteen months. No guarantee.";
 // SUN-FLAT-SCREENS-01: the same fourteen months, in the words the screen uses now.
 const MONTHS_TRUTH = "It's fourteen months away, and the ship has to last that long in one piece.";

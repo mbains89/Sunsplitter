@@ -14,11 +14,10 @@
 //      are byte-identical with the store empty and full; no line appears on those screens.
 //   F  paced reveal: the wake line is one more paragraph; Read on reaches it before the choices.
 import { pathToFileURL } from "node:url";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY = "sunsplitter_ship_memory_v1";
 const ENDING_IDS = ["yellow_circle", "landfall", "living_ship", "quiet_ship", "still_burning", "fracture", "long_dark", "way_back"];
 // The setups of sun-playerflow-endings-checks.mjs, tightened so each reaches its own title (checked).

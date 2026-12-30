@@ -7,11 +7,10 @@
 //   4. reading it changes neither the run, the backlog nor storage, and Continue asks for it once, with the save's time.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rt = loadGame(ROOT);
 const r = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const HOUR = 3600000, now = 1e12, out = {};

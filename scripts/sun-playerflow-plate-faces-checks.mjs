@@ -5,11 +5,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const runtime = loadGame(ROOT);
 const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const crewKeys = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];

@@ -5,11 +5,10 @@
 //   3. every screen has a free way on, with nothing left in the stores;
 //   4. the endings remember each answer once, and a run that never went hears nothing.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const rt = loadGame(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   lateWear = () => {}; // the vault screen, which every stop leads to, wears the ship: that is sun-playerflow-tenser-numbers' to check
   const errors = [], walks = {}, STOPS = { lighter: ["stop_lighter", "lighter_ward", "lighter_book"], barge: ["stop_barge", "barge_aisle", "barge_lift"] };

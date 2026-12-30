@@ -14,11 +14,9 @@
 //      runtime, resumeGame) to print the live screen, replies stripped, as
 //      sun-playerflow-resume-text-checks.mjs does.
 import assert from "node:assert/strict";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS_PER_PICKER = 150;
 const CHUNK = 25;
 const RELOAD_EVERY = 3;

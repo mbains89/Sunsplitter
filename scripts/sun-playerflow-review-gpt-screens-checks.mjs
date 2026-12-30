@@ -10,13 +10,10 @@
 //   H. Chromium: the gallery keeps its place when the phone is turned with a picture open.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
-import { dirname, extname, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const wrong = [], say = (ok, what) => { if (!ok) wrong.push(what); };
   const buttons = () => Array.from(document.getElementById("choices").children).map(b => b.innerHTML);
@@ -39,22 +36,15 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 assert.deepEqual(wrong, []);
 assert.match(readFileSync(resolve(ROOT, "src/audio.js"), "utf8"), /the hull knocks twice", "twoknocks"\][^]*twoknocks: \[3, [^\n]*\[\[0, 0\.2\], \[0\.9, 0\.17\]\]/, "D");
 
-let chromium = null;
-try { chromium = createRequire(import.meta.url)("playwright").chromium; } catch (e) { /* CI has no browser */ }
+const chromium = (await loadPlaywright())?.chromium;
 if (!chromium) console.log("E to H: NOT_AVAILABLE, no Playwright here");
 else {
-  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
-  const server = createServer((req, res) => {
-    const path = resolve(ROOT, "." + decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html"));
-    try { if (!path.startsWith(ROOT + sep)) throw new Error("outside"); const body = readFileSync(path); res.writeHead(200, { "Content-Type": types[extname(path)] || "application/octet-stream" }); res.end(body); }
-    catch (e) { res.writeHead(404); res.end(); }
-  });
-  await new Promise(done => server.listen(0, "127.0.0.1", done));
+  const { server, home } = await serveGame();
   const browser = await chromium.launch();
   try {
     const open = async (width, height, setup) => {
       const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
-      await page.goto(`http://127.0.0.1:${server.address().port}/`);
+      await page.goto(home);
       await page.click("#tone-screen .btn-primary");
       await page.evaluate(setup);
       await page.waitForTimeout(100);
