@@ -47,7 +47,11 @@ else {
     page.on("pageerror", error => errors.push(String(error)));
     await page.clock.install({ time: 1e12 }); await page.goto(home); await page.clock.pauseAt(1e12 + 6e5); // only runFor moves it, however slow the machine is
     const touch = await page.context().newCDPSession(page), pad = page.locator("#hold-pad"), at = () => page.evaluate(() => state.scene);
-    const send = (type, touchPoints = []) => touch.send("Input.dispatchTouchEvent", { type, touchPoints });
+    // The page may get a touch a moment after the browser says that it was sent, so wait until the pad has it before the clock goes on.
+    const send = async (type, touchPoints = []) => {
+      await touch.send("Input.dispatchTouchEvent", { type, touchPoints });
+      for (let i = 0; i < 200 && await page.evaluate(() => !!(holdNow && holdNow.down)) !== (type === "touchStart"); i++) await new Promise(done => setTimeout(done, 25));
+    };
     const start = async (id, flags = {}) => { await page.evaluate(`showScreen("game"); (${START})(${JSON.stringify(id)}, ${JSON.stringify(flags)}); finishSceneReveal("setting")`); await page.clock.runFor(1000); await pad.scrollIntoViewIfNeeded(); await page.clock.runFor(600); };
     const down = async () => { const b = await pad.boundingBox(); await send("touchStart", [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); return b; };
 
