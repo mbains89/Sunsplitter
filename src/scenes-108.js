@@ -42,9 +42,9 @@ function newsEndingLine() {
 registerScenes({
 
   // PRE: the late calls are over, the crisis hasn't begun, and the crew is close | WRITES: said_news by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   good_news: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     text: () => toldAgain() ? `You only find it because you've pulled the galley door shut behind you, to get at the mop.
 
 There's a sheet of paper taped to the back of the door. NOT FOR THE COMMANDER, it says at the top. Underneath there's a list, and you know all of the handwriting.

@@ -107,7 +107,7 @@ One of them is lying to you, very politely, once a night. You'd like to know whi
 
   // PRE: three nights | WRITES: chess_asked, or chess = "quiet", by choice | DEATH: none | IMAGE: as above
   chess_table: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `At breakfast you keep your eyes open. There's one chair too few, so you offer them yours.`;
       if (isAlive("elias")) t += `\n\nElias looks at the chair, and then at you, and says that he's fine standing up. He had the late watch, and his eyes are red. He hasn't touched his food. One of the cans on the shelf has its label facing the wall, and he turns it round.`;
@@ -128,7 +128,7 @@ One of them is lying to you, very politely, once a night. You'd like to know whi
 
   // PRE: the right name | WRITES: chess, by choice; declared supplies, integrity and cohesion; affinity | DEATH: none | IMAGE: as above
   chess_right: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const who = chessPlayer(), name = crewFirstName(who);
       return `You don't say anything. You push the salt across the table, two squares, toward ${name}.
@@ -158,7 +158,7 @@ ${{
 
   // PRE: the wrong name | WRITES: chess, by choice; declared cohesion | DEATH: none | IMAGE: as above
   chess_wrong: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const asked = Object.keys(CHESS_PLAYERS).includes(state.flags.chess_asked) ? state.flags.chess_asked : "mira", name = crewFirstName(asked);
       return `You don't say anything. You push the salt across the table, two squares, toward ${name}.

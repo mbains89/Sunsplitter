@@ -114,9 +114,9 @@ registerScenes({
   },
 
   // PRE: book_slate | WRITES: none on entry | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   book_pinned: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => {
       const lines = [], took = who => state.romance[who] && isAlive(who);

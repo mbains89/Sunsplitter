@@ -114,9 +114,9 @@ It should take four people a shift. It takes you three days. You come out to sle
   },
 
   // PRE: breath_hub, Vess living, Dawnbreak seen | WRITES: breath_answer; small affinity by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   breath_oneroom: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { state.flags.breath_answer = "oneroom"; },
     text: () => {
       let t = `It's the galley, because the galley has a tap.

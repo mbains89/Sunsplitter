@@ -40,9 +40,9 @@ function tenEndingLine() {
 registerScenes({
 
   // PRE: after the crisis and a long calm, in a run told the second way, four people or more | WRITES: ten by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ten_minutes: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const seen = Object.keys(TEN_MINUTES).filter(isAlive).slice(0, 4).map(who => typeof TEN_MINUTES[who] === "function" ? TEN_MINUTES[who]() : TEN_MINUTES[who]);
       return `The speaker in the galley ceiling says, "Ten minutes."
@@ -84,9 +84,9 @@ They've all looked at you, by now, at least once.`;
   },
 
   // PRE: from ten_minutes | WRITES: ten_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ten_zero: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (!state.flags.ten) return "later_back"; },
     text: () => {
       const with_ = landfallPartners()[0], hand = with_ && with_ !== "amara_tomas" ? `${crewFirstName(with_)} has got hold of your sleeve.` : `Somebody has got hold of your sleeve.`;

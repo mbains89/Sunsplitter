@@ -310,10 +310,10 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
   },
 
   // PRE: before the late crisis, once hands_up has been answered | WRITES: vote_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_half_dark.jpg, corridor_variant_3.jpg, observation_bridge_alt_2.jpg or after_supper_cold.jpg (people-free)
+  // IMAGE: REUSE images/corridor_half_dark.jpg, galley.jpg, observation_bridge_alt_2.jpg or after_supper_cold.jpg (people-free)
   hands_after: {
-    get image() { const f = state.flags; return f.vote_how === "live" ? { cold: "images/corridor_half_dark.jpg", warm: "images/corridor_half_dark.jpg", aloud: "images/observation_bridge_alt_2.jpg" }[f.vote] || "images/corridor_variant_3.jpg"
-      : f.vote_how === "half" ? "images/after_supper_cold.jpg" : "images/corridor_variant_3.jpg"; },
+    get image() { const f = state.flags; return f.vote_how === "live" ? { cold: "images/corridor_half_dark.jpg", warm: "images/corridor_half_dark.jpg", aloud: "images/observation_bridge_alt_2.jpg" }[f.vote] || "images/galley.jpg"
+      : f.vote_how === "half" ? "images/after_supper_cold.jpg" : "images/galley.jpg"; },
     onEnter: () => state.flags.vote_how && visibleLivingCrewCount() >= 3 ? undefined : "lives_back",
     text: () => {
       const f = state.flags;
