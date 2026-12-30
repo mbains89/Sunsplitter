@@ -18,8 +18,8 @@ registerScenes({
   priority_ration: {
     get text() {
       let t = `You read out the rations yourself, standing up. It's half portions, and the water is measured, and nobody keeps anything back.`;
-      if (isAlive("lena")) t += `\n\n"It's right," says Lena. "I'd have said it this morning, if you hadn't."`;
-      if (isAlive("sela")) t += `\n\nSela asks whether the paste is meant to taste of nothing.${isAlive("amara") ? ` "It is, love," says Amara. "It's when it tastes of something that you want to tell me."` : ` Nobody answers her.`}`;
+      if (isAlive("lena")) t += `\n\n"Good," says Lena. "And if anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient."`;
+      if (isAlive("sela")) t += `\n\n"This does not taste of anything," says Sela. She tries it again, to be fair to it.${isAlive("amara") ? ` "It's not meant to, love," says Amara. "It's when it does that you want to tell me."` : ` Nobody argues.`}`;
       return t + `\n\nAt supper you're served last. ${isAlive("elias") ? `Elias looks into your bowl, and he doesn't hide it. ` : `Everybody looks into your bowl. `}It's half full, like the others. After that, people start to eat.`;
     },
     choices: [
@@ -32,7 +32,7 @@ registerScenes({
 
 ${isAlive("mira") ? `"I have one," says Mira. She has printed it, so that it'll be harder to argue with. "It's a planet, and it hasn't got a star. It came loose from wherever it was made, and it's been going along in the dark by itself ever since. It says 'possible subsurface ocean.' It doesn't say how possible. It's fourteen months at current thrust, if I ever get you any."` : ""}
 
-${isAlive("elias") ? `Elias thinks about it. "I've had worse postings," he says. "Not many."` : ""}
+${isAlive("elias") ? `Elias thinks about it. "I've had worse postings," he says.${isAlive("mira") ? ` "Name one," says Mira. He thinks about it for the rest of the meeting.` : ` "Not many."`}` : ""}
 
 ${isAlive("lena") ? `"Fourteen months," says Lena. "That's a prognosis. I can work with a prognosis."` : ""}
 
@@ -72,7 +72,7 @@ She holds the torch out to you.
     choices: [
       { text: "Light the whole bay. Real food, and something living.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
       { text: "Take the torch, and pick one row.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `You put the light on the nearest row. It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
-      { text: "Strip the dead racks, and build her something smaller.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, Commander. You may as well be useful."` }] }
+      { text: "Strip the dead racks, and build her something smaller.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
     ]
   },
   crew_walk: {

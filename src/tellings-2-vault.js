@@ -200,7 +200,7 @@ ${isAlive("mira") ? `Mira has a hand on each breaker. "I can bring one of them b
       cut: "I've turned down everything that turns down. ",
       burn: "There are no capacitors to burn this time. ",
       risk: "I looked for a third way. "
-    }[f.power] || ""}Say which," says Mira.`;
+    }[f.power] || ""}${isAlive("elias") && pri !== "future" ? "Elias, I can see it. Stop reading it out. " : ""}Say which," says Mira.`;
     return t;
   },
 
