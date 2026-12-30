@@ -72,6 +72,8 @@
 #app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: left; }
 #app.free-time #main.turn .free-more { display: none; }
 #app.free-time #main.turn .scene-text { order: 3; margin-top: 14px; font-size: 0.95em; }
+/* Two rows of faces and the buttons under them, on one screen of a shorter phone. */
+@media (max-height: 720px) { #app.free-time #main.turn .face :is(img, i) { width: 86%; margin: 0 auto; } }
 /* What you can do together comes first on somebody's page: the portrait stays whole, and gives it the room. */
 @media (max-width: 1023px) and (orientation: portrait) {
   body:has(#app.free-time) #crew-sheet #crew-sheet-portrait-wrap.visible { max-height: 30vh; }

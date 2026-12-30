@@ -77,19 +77,21 @@ function freeTimeButtons(who) { return freeTimeOn() ? gameplayChoiceButtons().fi
 function paintFreeTime() {
   const story = document.getElementById("story"), list = document.getElementById("choices");
   if (typeof story.prepend !== "function") return;
-  const on = freeTimeOn(), app = document.getElementById("game-screen");
+  const on = freeTimeOn();
   document.getElementById("app").classList.toggle("free-time", on);
   if (!on) return;
+  const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
   for (const btn of gameplayChoiceButtons()) {
     const c = btn.__ssChoice;
     if (freeDoWho(c).length) { btn.classList.add("on-a-page"); btn.removeAttribute("aria-keyshortcuts"); }
-    else if (FREE_DO[c.next]) {
+    else if (FREE_DO[c.next] || btn === exit) {
       const label = btn.querySelector(".choice-label"), more = document.createElement("span");
       more.className = "free-more"; more.append(...label.childNodes);
-      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next][0])}</b> `; label.append(more);
+      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
       btn.classList.add("free-aboard");
     }
   }
+  if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = freeTimeVisits(), board = document.createElement("div");
   board.id = "free-time";
   board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") +
