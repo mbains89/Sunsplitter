@@ -12,7 +12,7 @@ const runtime = loadGame(ROOT);
 
 const out = runtime.evaluate(`(() => {
   persistSave = () => true;
-  const screen = () => document.getElementById("story").innerHTML.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+  const screen = () => document.getElementById("story").innerHTML.replace(/<div class="scene-head"[^]*?<\\/div>/, "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
   const quotes = text => (text.match(/"[^"]{12,}"/g) || []).map(q => q.replace(/[",.]+$/g, "").replace(/^"/, ""));
   const pick = (id, i) => { const raw = scenes[id].choices; makeChoice((typeof raw === "function" ? raw.call(scenes[id]) : raw)[i]); };
   const fresh = () => {
