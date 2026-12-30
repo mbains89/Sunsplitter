@@ -13,7 +13,7 @@
 //   refuse_*      before arc_future_2 / arc_living_2 / vess_signal / faction_split    one refusal a run
 //   names_up      before faction_split, after the crisis    Sela and Vess
 // PRECONDITIONS: a run started since SUN-EVENT-ORDER-01 (older saves are untouched) and LIVES_BEATS below.
-// STATE WRITES: flags lamp, packs, refusal, refusal_end, names_up, lives_next; declared integrity, cohesion and
+// STATE WRITES: flags lamp, packs, refusal, refusal_end, names_up, lives_next, lives_last (LIVES_SECOND below); declared integrity, cohesion and
 //   supplies; trust, affinity and one lean; elias_power when his keys are taken; packs_gone clears dying.lena, as
 //   act3_lethal_lena_sterile does, and costs the same eight supplies.
 // DEATH EXPOSURE: none.
@@ -55,13 +55,26 @@ function livesCast(beat) { return LIVES_BEATS[beat].cast.every(isAlive); }
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
-  if (id === "final_choice" && state.scene === "reckon_summary") return id; // SUN-WHOLE-RUN-01: everybody is on the bridge, and you have only turned round to read the form
-  const beat = Object.keys(LIVES_BEATS).find(key => livesCast(key) && LIVES_BEATS[key].due(id));
+  const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
+  // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
+  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : Object.keys(LIVES_BEATS).find(isDue);
+  if (owed.includes(beat)) beat = livesTurn(owed);
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
-  if (id === "final_choice" && state.scene !== "lives_back") state.flags.lives_more = true; // SUN-WHOLE-RUN-01: the last place there is, so one more may come before it
+  if (LIVES_SECOND[beat]) state.flags.lives_last = beat;
+  if (last ? owed.includes(beat) : !again && owed.filter(key => key !== beat).length > livesPlacesLeft(id)) state.flags.lives_more = true;
   return beat;
 }
+// SUN-LAST-STRETCH-01: after the late crisis, the second halves of the crew's own stories come a place apart, and all of them are told before
+// the supper. From there on nobody has a story: you tell them, the ship asks, Sela asks, and you give the last order. When more are owed than
+// there are places left, two share a place. Only the last place takes whatever is left.
+const LIVES_SECOND = { tap_part: "all", rob_back: "elias", rob_left: "elias", lander_down: "jiro", blue_log: "vess", coat_done: "elias", coat_left: "elias", pot_up: "tomas", pot_left: "tomas", star: "jiro",
+  frame_twice: "sela", words_right: "vess", hair: "mira", tune_left: "mira", jar_open: "amara" };
+function livesOwed(id) { return Object.keys(LIVES_SECOND).filter(key => livesCast(key) && LIVES_BEATS[key].due(id)); }
+// Never the same person twice running, while there's anybody else.
+function livesTurn(owed) { return owed.find(key => LIVES_SECOND[key] !== LIVES_SECOND[state.flags.lives_last]) || owed[0]; }
+function livesLastPlace(id) { return id === "faction_split" && state.crisisPath != null && !!state.flags.junctionChoice; }
+function livesPlacesLeft(id) { return livesLastPlace(id) ? 0 : ["aftermath_seal", "offshift_open"].includes(id) || !isAlive("elias") ? 1 : 2; }
 
 // ─── Lines in other people's scenes. Text only. ───
 
@@ -384,7 +397,7 @@ Nobody says anything.
 
 "He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
 
-"She's had it down nine days," says Elias.
+"She's had it down eight days," says Elias.
 
 "I was at the board when the ring vented," says Mira. "You gave the order. I've been over both of those, and I can find where they come from. He stood well clear of the panel, and he asked for it."
 

@@ -218,7 +218,7 @@ Her voice goes. She waits for it to come back.
     text: () => {
       let t = `There are two clocks on this ship that matter. Mira's runs the drive. Jiro's says where you are. They're supposed to agree, and they are half a second apart.
 
-It's eleven at night. Mira and Jiro are side by side on the bench with both logs open, looking for the reason. They have done this every night since he could sit up.
+It's ten at night. Mira and Jiro are side by side on the bench with both logs open, looking for the reason. They have done this every night since he could sit up.
 
 "The error is in the nav clock," says Mira.
 
@@ -252,7 +252,7 @@ Elias goes past the hatch. He goes past it every night. Tonight he looks in, and
     get image() { return state.flags.half === "one" ? "images/jiro.jpg" : "images/observation_nightshift.jpg"; }, // SUN-JIRO-PICTURES-01: until there is one of the two of them
     onEnter: () => { if (!livesCast("half_after")) return "lives_back"; },
     text: () => state.flags.half === "one"
-      ? `Jiro is on the bench in engineering, by himself, with his log open on his knees. It's eleven at night.
+      ? `Jiro is on the bench in engineering, by himself, with his log open on his knees. It's ten at night.
 
 "The nav clock has developed an error," he says. "Half a second. I reported it to Mira at ten past two, and again at supper."
 
@@ -301,7 +301,7 @@ On Deck 2 the alarm is still going. You could see to it yourself. Or you could w
     onEnter: () => { if (!halfLeft()) return "lives_back"; },
     text: () => {
       const jiro = halfLeft() === "jiro";
-      return jiro ? `It's eleven at night, and Jiro is on the bench in engineering, at one end of it. He has both of the logs. He has the engineering clock on his left and the nav clock on his right.
+      return jiro ? `It's ten at night, and Jiro is on the bench in engineering, at one end of it. He has both of the logs. He has the engineering clock on his left and the nav clock on his right.
 
 They are half a second apart.
 
@@ -310,7 +310,7 @@ They are half a second apart.
 He looks at the clocks, first one and then the other.
 
 "I can tell you exactly how long," says Jiro.`
-      : `It's eleven at night, and Mira is on the bench in engineering, at one end of it. She has both of the logs. She has carried the nav clock down from the console and put it next to her own.
+      : `It's ten at night, and Mira is on the bench in engineering, at one end of it. She has both of the logs. She has carried the nav clock down from the console and put it next to her own.
 
 They are half a second apart.
 

@@ -174,7 +174,7 @@ ${quarrelFact("vess")} She takes the headset off, and it leaves a mark in her ha
 // The first line of the making up: how it was left.
 const QUARREL_LEFT = {
   lena: { said: `She has picked two. She hasn't told you which.`, sorry: `Her name is still on the roster, with a hole through it.`, left: `Nobody has brought you any tea.` },
-  mira: { said: `The cup has been cold every morning.`, sorry: `You've said "I don't know" to her eleven times since then. She has thanked you for each of them.`, left: `She has been sleeping on the inside, against the wall, where she can't get out.` },
+  mira: { said: `The cup has been cold every morning.`, sorry: `You've said "I don't know" to her six times since then. She has thanked you for each of them.`, left: `She has been sleeping on the inside, against the wall, where she can't get out.` },
   amara: { said: `You've had your supper put in front of you every night, and she has stayed until she'd seen you swallow.`, sorry: `You've eaten everything that she gave you. She has watched you do it, and talked to other people.`, left: `The button's on the end of the bean rack, on a saucer. Nobody has said anything about it.` },
   sela: { said: `Neither of you has stopped, exactly. You've only been busy.`, sorry: `Every morning you've asked her if it has stopped. Every morning she has thought about it, and said, "No."`, left: `She has said good morning to the circle, and then, after a while, to your boots.` },
   vess: { said: `The six o'clock report has been very correct.`, sorry: `You've left the headset on every night. She hasn't used it. Each of you has been lying there listening to the other one not say anything.`, left: `The six o'clock report has been three lines long.` }

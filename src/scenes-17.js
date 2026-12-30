@@ -56,37 +56,33 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
     text: () => {
       const told = toldOtherwise("vess_offer"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
       if (told) return told;
-      let t = `Vess finds you in the observation blister before the first full watch is over. The suit is off; the underlayer is clean enough to show she cared about the first impression. She stands too close or too far — the distance is wrong in both directions.${{
+      // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
+      let t = `You're up in the observation blister when Vess climbs the ladder. She has left the suit at the bottom of it. What she has on under it is clean, and she has pressed the collar with something hot. She comes and stands much too close to you. She looks at the gap, and she takes a step back, and now it's much too far.${{
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
-        stripped: ` There is still a coil of good wire over her shoulder. She has forgotten it's there.`
+        stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`
       }[state.flags.dawn_end] || ``}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
-"It's early," she says. "Confirmed, it's early. I waited six years for a suitable time, and I don't recommend it."
+"It's early," says Vess. "Confirmed, it's early. I waited six years for a good time, and I don't recommend it."
 
-"I have read the manuals on pair-bonding under isolation. The success rate is low. The failure mode is worse. I am offering the attempt. You may refuse. The refusal will be logged as a clean decision."`;
+She takes a breath, and the rest of it comes out in one go. "There's a chapter in the manual. Two people, a long way from anybody. Most of them don't last, and it's a small ship to not last in. I've read it twice. I'd still like to try it, with you. That's the offer. If it's a no, it goes in the log as a no, with nothing after it, and I'll say good morning to you just the same."`;
       // Informed / run-reading first offer — cites actual run state
       if (state.flags.vault_sacrifice === "future") {
-        t += `\n\n"Your vault order's in the traffic. You kept the package. Confirmed, that's the arithmetic. I was the remainder in some arithmetic once. It's quiet."`;
+        t += `\n\n"Your vault order's in the traffic," she says. "You kept the vault whole. I can't fault the sums. I was what got left over from somebody's sums, once. It's very quiet."`;
       } else if (state.flags.vault_sacrifice === "living") {
-        t += `\n\n"Your vault order's in the traffic. You kept the living. I checked the sender. I thought it might be an old message."`;
+        t += `\n\n"Your vault order's in the traffic," she says. "You kept the living. I checked the date on it. I thought that it must be an old one."`;
       }
       const deadNamed = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
       if (deadNamed.length) {
-        t += `\n\n"I heard the casualty list. ${whatRemainsJoinNames(deadNamed)}. I said ${deadNamed.length === 1 ? "the name" : "their names"} once when the beacon logged the update. That's all I can offer the dead."`;
+        t += `\n\n"I heard the casualty list," she says. "${whatRemainsJoinNames(deadNamed)}. I said ${deadNamed.length === 1 ? "the name" : "the names"} once, when the beacon logged it. I said ${deadNamed.length === 1 ? "it" : "them"} properly. I'd want somebody to."`;
       }
       // Minimal cross-route seed: awareness as witnessed fact only
       const activeRoms = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
       if (activeRoms.length) {
-        const names = whatRemainsJoinNames(activeRoms);
-        if (activeRoms.length === 1) {
-          t += `\n\n"Your private channels are not as sealed as the manuals assume. One of them is still warm. ${names}. I'm not asking you to close it. I'm asking whether there's room for a second log."`;
-        } else {
-          t += `\n\n"Your private channels are not as sealed as the manuals assume. Some of them are still warm. ${names}. I'm not asking you to close them. I'm asking whether there's room for a second log."`;
-        }
+        t += `\n\n"And your private channels leak," she says. "Somebody should've told you. There's ${whatRemainsJoinNames(activeRoms)}. I'm not asking you to close ${activeRoms.length === 1 ? "it" : "them"}. I'm asking whether there's room for a second log."`;
       } else {
-        t += `\n\n"I've been talking to this hull longer than you've been answering. I only need the one yes. I've never had one. I don't know what comes after it."`;
+        t += `\n\n"I called this hull for most of a year before anybody picked up," she says. "So I can wait. But I only need the one yes. I've never had one. I don't know what you do next."`;
       }
-      t += `\n\nShe waits. The flatness is a skill; the waiting is not.`;
+      t += `\n\nThen she's finished, and she stands there. She can keep her voice flat. She's had practice. She can't do anything about her hands.`;
       return t;
     },
     get choices() {

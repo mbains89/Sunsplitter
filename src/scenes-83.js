@@ -76,7 +76,7 @@ function livesMoreRemains(who) {
   if (who === "mira" && f.dose) return ` She slept for seven hours, once, and went to look for a doctor.`;
   if (who === "vess" && f.request) return ` She filed a form to ask if she could hold Sela's hand.`;
   if (who === "vess" && f.noise) return ` She could find her mother in an hour of engine noise, by the tapping of a pencil.`;
-  if (who === "sela" && f.request) return ` She considered it for nine days, and told Vess that she would like it very much.`;
+  if (who === "sela" && f.request) return ` She considered it for eight days, and told Vess that she would like it very much.`;
   if (who === "sela" && f.bearing) return ` She said the names with her face to the sun, once she knew where it was.`;
   if (who === "jiro" && f.bearing) return ` He worked out where the sun was, and it was for somebody else.`;
   return livesPoolRemains(who); // SUN-CREW-LIVES-04

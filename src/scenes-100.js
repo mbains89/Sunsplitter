@@ -80,7 +80,7 @@ It's a cargo log. It was meant to copy itself from the bridge, every hour, in ca
 
 They had the same first morning as you. It has the same alarms, at the same minutes. Somebody sat in a chair like yours and gave the same orders. You go down it with your finger. It's the same. It's the same. It's the same.
 
-On the ninth day it's different.
+On the eighth day it's different.
 
 You've got your thumb over the line.${isAlive("jiro") ? `\n\n"I should like to know," says Jiro. "I should also like not to. I'm afraid that they are about equal."` : isAlive("sela") ? `\n\n"It will be a very small thing," says Sela. "I think that is why you have your thumb on it."` : ``}`,
     choices: [
@@ -103,7 +103,7 @@ It does it the next day as well. It isn't a recording of the same thing. She mus
 On Thursday it's: "Good morning. It's seven. I've met someone, actually."`,
     choices: [
       { text: "Put it on every speaker.", effects: { cohesion: 6 },
-        reply: `Nobody's late for breakfast any more. They stand about with their cups and look up. On the ninth day she doesn't mention him, and nobody can eat. On the tenth she says, "Good morning! Sorry about yesterday. It's fine," and somebody actually cheers.` },
+        reply: `Nobody's late for breakfast any more. They stand about with their cups and look up. On the sixth day she doesn't mention him, and nobody can eat. On the seventh she says, "Good morning! Sorry about yesterday. It's fine," and somebody actually cheers.` },
       { text: "Keep it to yourself.", effects: { cohesion: 3, integrity: 2 },
         reply: `It's four minutes a day, and nobody wants anything from you in it. You lie there with your arm over your eyes. She's thinking of going back to college. She thinks that she'll probably never do it. "You should," you say, every morning, to the ceiling.` }
     ]
@@ -138,7 +138,7 @@ It's activity sheets. There's a maze, and a rocket to color in, and a word searc
       { text: "Take one each. The rest are for the vault.", effects: { cohesion: 6 }, trust: { sela: 4, amara: 4 },
         reply: () => `You stack them outside the vault door. It takes a day and a half. For supper everybody wears the hat, and nobody says anything about it. ${isAlive("elias") ? `Elias has done his rocket in black, right up to the lines. It's extremely good.` : `Somebody has done their rocket in black, right up to the lines. It's extremely good.`}` },
       { text: "It's paper and wax. We can burn it.", effects: { integrity: 4, supplies: 3 }, trust: { mira: 4 },
-        reply: `It burns for eleven days, very evenly, and it keeps the frost off the aft frame. The flame goes blue, and then red, and then a sort of orange. People find that they need to go and check on it. You've kept back one box, and you haven't told anyone what's in it.` }
+        reply: `It burns for two weeks, very evenly, and it keeps the frost off the aft frame. The flame goes blue, and then red, and then a sort of orange. People find that they need to go and check on it. You've kept back one box, and you haven't told anyone what's in it.` }
     ]
   },
   knock: {
@@ -181,7 +181,7 @@ ${isAlive("lena") ? `"It's six weeks," says Lena. "It's all that they get, whate
           : `Somebody carries her along the spine under a glass. She goes round every bean flower in the place, one after another, like an inspector. That was in the morning. The beans set that week, every one of them, right up to the lamps.` },
       { text: () => state.flags.hive === "aboard" ? "Get a box, and a sheet. Ask them nicely." : "Leave her where she is. She chose it.", effects: { cohesion: 3, supplies: 3 }, trust: { amara: 3, mira: 3 },
         reply: () => state.flags.hive === "aboard" ? `You hold the box underneath, and give the chair one knock. They drop into it all together, with a sound like a coat being put down. There's a comb the size of your hand on the headrest. It has taken them forty minutes. Nobody will ever get the smell out, and nobody's going to try.`
-          : `She likes the clock. It's warm, and it hums, and it's nearly the right note. She's there for nine more days. People have their cups on that side of the table, and lower their voices, and in all that time nobody slams a single door.` }
+          : `She likes the clock. It's warm, and it hums, and it's nearly the right note. She's there for another week. People have their cups on that side of the table, and lower their voices, and in all that time nobody slams a single door.` }
     ]
   },
   diner: {
@@ -207,8 +207,8 @@ There's a slip tucked in at the edge. ${state.flags.diner === "pie" ? `"You only
         reply: () => state.flags.diner_end === "closed" ? `Nobody goes out now without writing it down, and nobody comes in without somebody saying "In," and doing the space. It saves a life in the second week. It's only that somebody looked at the page, and saw a gap, and went to see.`
           : `There aren't any plates. You sit round it on the deck, like people round a fire. It's much too sweet. Somebody gets it in their hair. It's the first thing that anyone has eaten since the pad that wasn't, in some way, sensible.` },
       { text: () => state.flags.diner_end === "closed" ? "Sign in the ones we've lost." : "Half now. Half for when we need it.", effects: { cohesion: 4, supplies: 3 }, trust: { tomas: 4, elias: 3 },
-        reply: () => state.flags.diner_end === "closed" ? `You do it with the pencil, one at a time, and it's quite quick. IN, you put, and the hour. You wouldn't have thought that it would help. There's a paper cup in the bottom of the parcel, and in that there are eleven sachets of sugar, folded up in a napkin.`
-          : `The second half goes in the cold store, behind a sign that says DO NOT. In the next month there are nine bad days, and on each of them somebody goes and looks at it. They come back a good deal better. As far as you know, nobody ever touches it.` }
+        reply: () => state.flags.diner_end === "closed" ? `You do it with the pencil, one at a time, and it's quite quick. IN, you put, and the hour. You wouldn't have thought that it would help. There's a paper cup in the bottom of the parcel, and in that there are a dozen sachets of sugar, folded up in a napkin.`
+          : `The second half goes in the cold store, behind a sign that says DO NOT. In the next month there are six bad days, and on each of them somebody goes and looks at it. They come back a good deal better. As far as you know, nobody ever touches it.` }
     ]
   },
   probe: {

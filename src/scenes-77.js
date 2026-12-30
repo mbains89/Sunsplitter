@@ -340,7 +340,7 @@ She goes twenty-six steps, and turns, and comes twenty-six steps back. It's the 
 "All quiet, Commander," she says. Then she hears herself, and stops.
 
 "It's the filters," says Vess. "They're ours. Hers. You put them in the walls, and the cells, and the wire. I said to. They're good filters." She puts her hand on the bulkhead. "She hums, this ship, she always has, but she used to hum in the wrong place. Now it's right. I wake up and I can hear that I'm the only one aboard, so I get up and stand the watch." She looks at her feet. "I know I'm not. I know it by the time I've got my boots on."`;
-      if (isAlive("lena")) t += `\n\nLena has a note about it. It says "Eleven nights. Has not mentioned it. Would like to be asked."`;
+      if (isAlive("lena")) t += `\n\nLena has a note about it. It says "Ten nights. Has not mentioned it. Would like to be asked."`;
       return t;
     },
     choices: [
