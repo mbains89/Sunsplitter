@@ -20,11 +20,9 @@
 .deck-name { font-size: 14px; font-weight: 600; fill: #dfe3e6; }
 .deck-use { font-size: 12px; fill: #c3c9cd; }
 .deck-edge { fill: none; stroke: #2a3035; stroke-width: 1.4; }
-.deck-hatch { fill: none; stroke: #1e2327; stroke-width: 3; }
-.deck-halo { fill: #ff9d2e; opacity: 0.3; }
-.deck-lock { fill: none; stroke: #9be9fa; stroke-width: 1.7; }
-.deck-bolt { stroke-width: 7.5; }
+.deck-cover { fill: #0b0f13; }
 
+.deck-open .deck-dim { opacity: 0.6; }
 .deck-open .deck-edge { stroke: #ffbe5c; stroke-width: 2.2; }
 .deck-open .deck-name { fill: #ffd58a; }
 .deck-open .deck-use { fill: #f3dcb4; }

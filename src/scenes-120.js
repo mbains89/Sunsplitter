@@ -312,40 +312,35 @@ registerScenes({
 // people live in are one picture (images/map_ship_plan.webp), and the seven others are laid over it: one that this run hasn't got is
 // hatched, a shut one is a locked door, one that has been opened shows its own picture, and one that the frost has had is white.
 const ROOMS_DECK = [
-  [{ label: "Bridge", wide: true }],
-  [{ label: "Medbay" }, { key: "surgery" }],
-  [{ label: "Galley" }, { key: "kitchen" }],
-  [{ label: "Berths" }, { key: "cinema" }],
-  [{ label: "Growing bay" }, { key: "baths" }],
-  [{ key: "archive" }, { key: "suits" }],
-  [{ label: "The vault", wide: true }],
-  [{ key: "lathe" }, { label: "Engine room" }]
+  { top: 34.5, tall: 35.5, cells: [{ label: "Bridge" }] },
+  { top: 76, tall: 53.7, cells: [{ label: "Medbay" }, { key: "surgery" }] },
+  { top: 134.5, tall: 53, cells: [{ label: "Galley" }, { key: "kitchen" }] },
+  { top: 191.7, tall: 53.7, cells: [{ label: "Berths" }, { key: "cinema" }] },
+  { top: 249.7, tall: 53, cells: [{ label: "Growing bay" }, { key: "baths" }] },
+  { top: 307, tall: 53, cells: [{ key: "archive" }, { key: "suits" }] },
+  { top: 364.5, tall: 42.5, cells: [{ label: "The vault" }] },
+  { top: 412.5, tall: 51, cells: [{ key: "lathe" }, { label: "Engine room" }] }
 ];
 function roomState(key) {
   return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key ? "gone" : "shut";
 }
 function roomsPlanHtml() {
   if (!roomsOn()) return "";
-  const GAP = 6, TOP = 32, LEFT = 30, WIDE = 280, HALF = 136, asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
-  let y = TOP;
-  const cells = ROOMS_DECK.map(row => {
-    const top = y, tall = row[0].wide ? 38 : 52, foot = top + tall;
-    y = foot + GAP;
-    return row.map((cell, c) => {
-      const x = LEFT + (c ? WIDE - HALF : 0), text = (kind, at, words) => `<text class="deck-${kind}" x="${x + 7}" y="${at}">${escapeHtml(words)}</text>`;
-      if (!cell.key) return text("name", foot - 8, cell.label);
-      const room = ROOMS[cell.key], kind = roomState(cell.key), picture = { open: cell.key, shut: "shut", gone: "frost" }[kind];
-      return `<g class="deck-room deck-${kind}"${asking && kind === "shut" ? ` data-go="${roomsOffered().indexOf(cell.key)}"` : ""}>` +
-        (kind === "open" ? `<rect class="deck-halo" x="${x - 5}" y="${top - 5}" width="${HALF + 10}" height="${tall + 10}" rx="7"/>` : "") +
-        (picture ? `<image href="images/map_room_${picture}.webp" x="${x}" y="${top}" width="${HALF}" height="${tall}"/>` : `<path class="deck-hatch" d="${Array.from({ length: 7 }, (_, i) => `M${x + 3 + i * 14} ${foot - 2} l${tall - 4} -${tall - 4}`).join(" ")}"/>`) +
-        `<rect class="deck-edge" x="${x - 0.5}" y="${top - 0.5}" width="${HALF + 1}" height="${tall + 1}" rx="3"/>` +
-        (kind === "shut" ? `<path class="deck-lock" d="M${x + 120.4} ${top + 11} v-3.5 a3.6 3.6 0 0 1 7.2 0 v3.5"/><path class="deck-lock deck-bolt" d="M${x + 118.5} ${top + 14.5} h11"/>` : "") +
-        text("name", foot - 20, room.label) + text("use", foot - 6, { none: "Never built", gone: "Lost to the frost" }[kind] || room.use) + `</g>`;
-    }).join("");
-  }).join("");
+  const asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
+  // The picture has every room lit. A room that isn't open is covered: a shutter, the frost, or a frame with nothing in it.
+  const cells = ROOMS_DECK.map(row => row.cells.map((cell, c) => {
+    const { top, tall } = row, foot = top + tall, x = c ? 173.5 : 31.5, wide = row.cells.length === 1 ? 277.5 : c ? 135.5 : 134.5, box = `x="${x}" y="${top}" width="${wide}" height="${tall}"`;
+    const text = (kind, at, words) => `<text class="deck-${kind}" x="${x + 8}" y="${at}">${escapeHtml(words)}</text>`, shade = `<rect class="deck-dim" ${box} fill="url(#deck-shade)"/>`;
+    if (!cell.key) return shade + text("name", foot - 8, cell.label);
+    const room = ROOMS[cell.key], kind = roomState(cell.key), cover = { shut: "room_shut", gone: `frost_${cell.key}`, none: "room_none" }[kind];
+    return `<g class="deck-room deck-${kind}"${asking && kind === "shut" ? ` data-go="${roomsOffered().indexOf(cell.key)}"` : ""}>` +
+      (cover ? `<rect class="deck-cover" ${box}/><image href="images/map_${cover}.webp" ${box} preserveAspectRatio="none"/>` : "") + shade +
+      (kind === "none" ? "" : `<rect class="deck-edge" ${box} rx="4"/>`) +
+      text("name", foot - 21, room.label) + text("use", foot - 7, { none: "Never built", gone: "Lost to the frost" }[kind] || room.use) + `</g>`;
+  }).join("")).join("");
   const said = kind => ROOM_KEYS.filter(room => roomState(room) === kind).map(room => ROOMS[room].name);
   const heard = [["open", "lit"], ["shut", "shut"], ["gone", "lost to the frost"], ["none", "never built"]].map(([kind, word]) => said(kind).length ? `${word}: ${said(kind).join(", ")}` : "").filter(Boolean).join("; ");
-  return `<svg class="deck-plan" viewBox="0 0 340 512" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}"><image href="images/map_ship_plan.webp" width="340" height="512"/>${cells}</svg>`;
+  return `<svg class="deck-plan" viewBox="0 0 340 512" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}"><defs><linearGradient id="deck-shade" x2="0" y2="1"><stop offset=".35" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".82"/></linearGradient></defs><image href="images/map_ship_plan.webp" width="340" height="512"/>${cells}</svg>`;
 }
 // Stands above the text of the screen that asks, where a picture would be.
 function roomsSceneHtml(id) {
