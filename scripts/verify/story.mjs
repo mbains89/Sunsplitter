@@ -490,7 +490,7 @@ export function commanderIdentityChecks(runtime) {
   ];
   const approvedCommanderImageHashes = {
     "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
-    "images/final_choice.jpg": "685c3c21c05c660aa43ac252329bbe7c145d9afa5182ae79d76393487954a547",
+    "images/final_choice.jpg": "e5ec58cac27e445f50cfeda636d5656a8c3cff8c162a4d5d61756de3fbc4521c",
     "images/shower_lena.jpg": "cd0981c0d0e8b31f589658a77591aa73996547707567016d0f6a2a4f119cd097"
   };
 
