@@ -121,8 +121,8 @@
 
 #reveal-controls {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   margin: 0 0 10px;
 }
@@ -147,44 +147,29 @@
 
 #reveal-controls button {
   background: none;
-  border: 1px solid transparent;
-  color: var(--dim);
+  border: 0;
+  border-radius: 12px;
+  color: #d5dae0;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font: 400 0.97rem/1.2 var(--font-ui);
   min-width: var(--touch);
   min-height: var(--touch);
-  padding: 10px 12px;
+  padding: 10px 14px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
+/* As on an upright phone: at the right, under the thumb, with "Show all" beside it. */
 #reveal-controls #reveal-next {
-  color: var(--text);
-  padding-left: 0;
+  min-width: 104px;
+  background: var(--gold);
+  color: #17110a;
+  font-weight: 600;
 }
 
-#reveal-controls button:hover,
-#reveal-controls button:active {
-  color: #fff;
-  border-color: var(--border);
-}
-
-#reveal-controls #reveal-next:hover,
-#reveal-controls #reveal-next:active {
-  padding-left: 12px;
-}
-
-.reveal-mark {
-  display: inline-block;
-  color: var(--focus);
-  animation: reveal-mark-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes reveal-mark-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
+#reveal-controls button:hover { background: var(--panel-2); }
+#reveal-controls #reveal-next:hover { background: var(--gold); filter: brightness(1.06); }
+#reveal-controls button:active { transform: scale(0.985); filter: brightness(0.85); }
 
 /* ---- Plate drift: the cinematic's slow push-in, without its opacity ramp, so a
    scene plate is never dimmed. The image scales inside #scene-image-wrap
@@ -229,7 +214,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-text p.reveal-fade,
   #choices.reveal-fade,
-  .reveal-mark,
   #scene-image.plate-drift-a,
   #scene-image.plate-drift-b {
     animation: none !important;

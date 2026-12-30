@@ -340,7 +340,7 @@ export function sunPlayerflowPacedRevealChecks() {
     const css = readFileSync(resolve(ROOT, "css/paced-reveal.css"), "utf8");
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     check(css.includes("@media (prefers-reduced-motion: reduce)"), "E: paced-reveal.css has no reduced-motion block");
-    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", ".reveal-mark", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
+    for (const needle of [".scene-text p.reveal-fade", "#choices.reveal-fade", "#scene-image.plate-drift-a", "#scene-image.plate-drift-b", "animation: none !important"]) {
       check(reduced.includes(needle), `E: reduced-motion block does not cover ${needle}`);
     }
     const fade = css.match(/animation:\s*reveal-fade-in\s+(\d+)ms/);

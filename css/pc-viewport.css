@@ -122,6 +122,9 @@ body,
    After the short-desktop block above, so a short window 1024px or wider takes this layout too.
    Portrait, tablets and desktops 501px or taller never match. */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  /* Two lines more of the scene itself. */
+  .scene-title { display: none; }
+
   /* Muse crop check (#533): the plate now sits at the left edge, where some Android landscape
      phones report a side cutout inset (8-18px of the plate fell under it in emulation). Pad the
      sides by the safe area so no part of the plate hides under a cutout; zero wherever insets

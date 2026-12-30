@@ -120,11 +120,20 @@
   display: none;
 }
 
-@media (min-width: 1024px) and (min-height: 640px) {
+@media (min-width: 600px) {
   #crew-panel .crew-chips {
     grid-template-columns: repeat(9, minmax(0, 92px));
-    justify-content: center;
   }
+}
+
+/* On its side a phone has room for the board or the scene, not both. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #app:has(#crew-panel.visible) > :is(#scene-image-wrap, #main) {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
   .crew-detail {
     display: block;
     color: var(--dim);

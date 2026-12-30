@@ -266,6 +266,7 @@
   position: sticky;
   bottom: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 16px -16px -18px;
   padding: 10px 16px 18px;

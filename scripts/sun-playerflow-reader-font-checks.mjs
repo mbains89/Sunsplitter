@@ -232,7 +232,6 @@ function headlessChecks(errors, summary) {
   if (!eq(out.attrs, ["opendyslexic", null, "opendyslexic"])) errors.push(`C: <html> data-reading-font ran ${JSON.stringify(out.attrs)}; standard removes it`);
   if (!eq(out.uis, [[BUTTONS.opendyslexic, CHIPS.opendyslexic], [BUTTONS.standard, CHIPS.standard], [BUTTONS.opendyslexic, CHIPS.opendyslexic]])) errors.push(`C: the controls read ${JSON.stringify(out.uis)}`);
   if (out.stored !== "opendyslexic") errors.push(`C: the setting is stored as ${JSON.stringify(out.stored)} in ${KEY}`);
-  const sheetWant = [["standard", null, BUTTONS.standard, CHIPS.standard, BUTTONS.standard, CHIPS.standard], ["opendyslexic", "opendyslexic", BUTTONS.opendyslexic, CHIPS.opendyslexic, BUTTONS.opendyslexic, CHIPS.opendyslexic]];
   if (out.bogus !== "standard") errors.push(`C: setting an unknown value gave ${out.bogus}, want standard`);
   if (!eq(out.together, ["largest", "open", "opendyslexic"])) errors.push(`C: size, spacing and font must sit together on <html> (got ${JSON.stringify(out.together)})`);
   if (out.blockedThrew || !eq(out.blocked, ["opendyslexic", "opendyslexic", BUTTONS.opendyslexic])) errors.push(`C: with storage blocked the toggle still holds for the session (got ${JSON.stringify(out.blocked)})`);

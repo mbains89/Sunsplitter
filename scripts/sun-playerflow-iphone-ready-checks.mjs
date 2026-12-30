@@ -50,7 +50,7 @@ for (const engine of ["chromium", "webkit"]) {
     for (const [width, height] of SIZES) {
       await page.setViewportSize({ width, height });
       // The plain layout: a turn on an upright phone sizes the picture itself (sun-playerflow-turn-checks).
-      const seen = await page.evaluate(() => (document.getElementById("app").classList.remove("turning", "turn-over"), ["visible", "visible minimized", "visible intimate", "visible intimate minimized"]).map(name => {
+      const seen = await page.evaluate(() => (document.getElementById("app").classList.remove("turning", "turn-over"), document.getElementById("turn-bar").classList.add("hidden"), ["visible", "visible minimized", "visible intimate", "visible intimate minimized"]).map(name => {
         const wrap = document.getElementById("scene-image-wrap");
         wrap.style.transition = "none"; wrap.className = name;
         const box = wrap.getBoundingClientRect();
