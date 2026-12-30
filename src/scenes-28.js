@@ -50,7 +50,7 @@ It's the one by the laundry. There are scratches in the paint, round the edge of
         spine: `"Nobody has touched the ones along the spine," says Sela. "Those are in a row, and they are people. Mine are by themselves, and there are twenty-three. A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross."`,
         jiro: `"If you paint them out, you'd have twenty-three gray patches," says Jiro. "They'd be just as easy to count."`,
         elias: { fetched: `Elias has brought a tin of gray paint.`, stays: `"There's one at the end of the corridor that stays," he says. "The rest is up to you."`, bound: `"I'm bound to offer," he says. He hasn't taken the lid off.`,
-          rest: `"You can't cut what you can't find," he says.` },
+          rest: `"You can't cut what you can't find," he says${isAlive("jiro") ? `, mostly to Jiro` : ``}.` },
         close: `Everybody has stopped to look at the wall. It's easier than looking at each other.`
       });
     },
