@@ -77,6 +77,7 @@ Older rows are in git's history, word for word: [PR 434 to 889](https://github.c
 | this PR | SUN-STEADY-CHECK-01 | **No new lock.** The game does not change. The check that takes a script away in Safari's engine failed once on GitHub and passed on the same files: it took the script away for one request only, so a browser that asks a second time by itself gets it after all (the likely cause; it can't be repeated here). The script now stays away until the check has looked |
 | 931 | SUN-QUICK-CHECKS-02 | **No new lock.** The game does not change. The stand-in page that the checks play on kept the buttons of every screen it had shown, so long checks got slower with each one, until `landfall-route` stopped on GitHub after three minutes. It now clears an element as a browser does (65 seconds became 18), and the 23 copies of a way round it are out |
 | 927 | SUN-STORY-COVERAGE-01 | **No new lock.** The game does not change. `scripts/story-coverage.mjs` plays some 400 whole runs in a minute and says which lines of the story they met, all of them or only those written since a commit. For writers; it is not a check |
+| this PR | SUN-SAFARI-SAVES-01 | **No new lock (story call 1095).** In Safari on an iPhone, the bottom of the title screen says that Safari can delete runs after a week away, and that the Home Screen keeps them. Nowhere else |
 
 ## Open
 
