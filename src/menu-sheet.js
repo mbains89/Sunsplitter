@@ -146,8 +146,6 @@ function menuViewOpen(view) {
   const el = document.getElementById(MENU_VIEWS[view][0]);
   return menuSheetOpen() && !!el && !el.classList.contains("hidden");
 }
-function backlogViewOpen() { return menuViewOpen("backlog"); }
-function courseViewOpen() { return menuViewOpen("course"); }
 
 // The kept screens the player has left, oldest first.
 function backlogPastEntries() {
