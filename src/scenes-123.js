@@ -4,7 +4,8 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: baths_evening, baths_hour, cinema_evening
-// SPINE: offered by eveningOffers (src/scenes-16.js) at either corridor stop, once each; they go back to act3_spine_next.
+// SUN-BATHS-ROMANCE-01: a partner has her own door, and a talk first (src/hangouts-baths.js). baths_hour comes after either.
+// SPINE: offered by eveningOffers (src/scenes-16.js) at either corridor stop, once each; they go back to act3_spine_next, baths_hour by way of lives_back.
 //   A run with either room isn't offered warmth_laughter, whose picture warmth_music also shows.
 //   roomsSupperChoices gives faction_split an answer from the big kitchen, and one from the cinema if the film hasn't been seen.
 // PRECONDITIONS: the room was opened; baths_hour needs a partner by landfallPartners: a romance, living, no broken promise.
@@ -92,12 +93,15 @@ Later on, you all lie in a row and look at the painted sea.
 };
 const BATHS_PLATES = { lena: "images/shower_lena.jpg", mira: "images/shower_mira.jpg", amara: "images/shower_amara.jpg", sela: "images/shower_sela.jpg", vess: "images/shower_vess.jpg", amara_tomas: "images/romance_amara_tomas.jpg" };
 const bathsPartners = () => landfallPartners().filter(who => BATHS_NIGHTS[who]);
+const bathsWith = () => state.flags.bath_with || state.flags.baths_night; // whose private hour it is
 
 // Read by eveningOffers, once each.
 function roomsEvenings() {
   const f = state.flags, opts = [];
   if (!roomsOn()) return opts;
-  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
+  const partner = bathsNext(); // SUN-BATHS-ROMANCE-01, src/hangouts-baths.js: a partner's door stands in for the light until she has had her evening
+  if (partner) opts.push(bathsDoor(partner));
+  else if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
   if (cinemaDue()) opts.push({ text: "Somebody has chalked TONIGHT on the door of the cinema.", next: "cinema_evening" });
   return opts;
 }
@@ -132,7 +136,7 @@ There's one set of wet footprints going in, and there are none coming out.`;
       return t;
     },
     get choices() {
-      const opts = bathsPartners().map(who => ({ text: `Go in to ${suiteName(who)}, and lock the door.`, next: "baths_hour", tag: "private", effects: { cohesion: 1 }, flag: { baths_night: who } }));
+      const opts = bathsPartners().filter(who => !state.flags[`bath_${who}`]).map(who => ({ text: `Go in to ${suiteName(who)}, and lock the door.`, next: "baths_hour", tag: "private", effects: { cohesion: 1 }, flag: { baths_night: who, bath_with: who } }));
       if (!nearlyAlone()) opts.push({ text: opts.length ? "Knock on some doors on your way. Everybody who's still up." : "It's nobody's birthday. Knock on some doors anyway.", next: "act3_spine_next", effects: { cohesion: 5 }, flag: { baths_night: "all" },
         reply: [`They come down in blankets, saying that they were asleep. Within ten minutes there's a race. Within twenty there's a dispute about the race, and a committee.`,
           isAlive("elias") ? `It's settled by Elias, who wins the next one by a length and a half, and won't discuss it.` : `It's settled by having another one.`] });
@@ -145,18 +149,18 @@ There's one set of wet footprints going in, and there are none coming out.`;
   // PRE: baths_evening with a living partner whose promise is not broken | WRITES: one private memory | DEATH: none
   // IMAGE: REUSE the partner's shower plate, gated by PLATE_FACES
   baths_hour: {
-    get image() { return bathsPartners().includes(state.flags.baths_night) ? BATHS_PLATES[state.flags.baths_night] : "images/custody_onset.jpg"; },
+    get image() { return bathsPartners().includes(bathsWith()) ? BATHS_PLATES[bathsWith()] : "images/custody_onset.jpg"; },
     onEnter: () => {
-      const who = state.flags.baths_night;
-      if (!bathsPartners().includes(who)) return "act3_spine_next";
+      const who = bathsWith();
+      if (!bathsPartners().includes(who)) return "lives_back";
       remember(`Spent a night with ${suiteName(who)} in the baths, with the showers running.`);
     },
-    text: () => bathsPartners().includes(state.flags.baths_night) ? BATHS_NIGHTS[state.flags.baths_night] : `The showers have been turned off. The water has gone flat again.`,
+    text: () => bathsPartners().includes(bathsWith()) ? BATHS_NIGHTS[bathsWith()] : `The showers have been turned off. The water has gone flat again.`,
     get choices() { return [
-      { text: "Turn the showers off, one at a time.", next: "act3_spine_next",
-        get reply() { return [visibleLivingCrewCount() <= (state.flags.baths_night === "amara_tomas" ? 2 : 1) ? `When the last one stops you can hear it: there's nobody outside, waiting for a turn. You stay where you are until the drains have finished.`
+      { text: "Turn the showers off, one at a time.", next: "lives_back",
+        get reply() { return [visibleLivingCrewCount() <= (bathsWith() === "amara_tomas" ? 2 : 1) ? `When the last one stops you can hear it: there's nobody outside, waiting for a turn. You stay where you are until the drains have finished.`
           : `When the last one stops you can hear it: there's somebody outside, waiting for a turn, and whistling so that you'll know.`]; } },
-      { text: "Leave them running a bit longer.", next: "act3_spine_next",
+      { text: "Leave them running a bit longer.", next: "lives_back",
         reply: [`It's an unforgivable waste of hot water. In the morning it's on the board, in Commander's hours, under MAINTENANCE.`] },
       ...leadOffer("baths_hour")
     ]; }

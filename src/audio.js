@@ -96,7 +96,7 @@ const SOUND_SCENE_BEDS = {
     file_count dawn_slips tomas_break room_kitchen`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
-  baths: `room_baths breath_bath custody_bath baths_evening baths_hour`,
+  baths: `room_baths breath_bath custody_bath baths_evening baths_hour bath_lena bath_mira bath_amara bath_sela bath_vess baths_slow`,
   cinema: `cinema_evening`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
@@ -108,7 +108,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour lead_tonight`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour baths_slow lead_tonight`.trim().split(/\s+/));
 
 // The company tune: people in one room with nothing on fire. Only while there is still company to keep.
 const SOUND_COMPANY_SCENES = new Set(`warmth_meal warmth_laughter warmth_music cards_table cards_hand cards_show

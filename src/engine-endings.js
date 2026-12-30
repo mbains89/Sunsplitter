@@ -69,6 +69,7 @@ const ENDING_MEMORIES = [
   [/^You kept the orphan beacon/, "You and Vess found a ship that's still saying its own name to nobody. You never told the others."],
   [/^Spent the last night before landing with (.+?)\.?$/, "You spent the last night before the landing with $1. Neither of you had slept, and you didn't mind."],
   [/^Spent an ordinary night with (.+?)(?:, in a pink room.*|\.)?$/, "You had an ordinary night with $1 once. You've thought about it more than about most of the others."],
+  [/^Spent a night with (.+?) in the baths, and never/, "You spent a night with $1 in the baths, and the two of you never got as far as the showers. You can't smell warm tiles now without thinking of it."],
   [/^Spent a night with (.+?) in the baths/, "You spent a night with $1 in the baths, with the showers running. Somebody still brings up the water."],
   [/^Spent a night with (.+?) on the way back/, "You spent a night with $1 on the way back. For once there was nowhere that you had to be by morning."],
   [/^Played one more hand with (.+?), for clothes/, "You played one more hand with $1 once, for clothes. You still say that the cards were marked."],
