@@ -86,7 +86,7 @@ Older rows are in git's history, word for word: [PR 434 to 889](https://github.c
 | 941 | SUN-STEADY-CHECK-02 | **No new lock.** The game does not change. The "Hold it shut" check waits until the page has stopped moving before its thumb goes down, so it no longer fails by chance on a busy computer. The lock for a crew member's page is L-108 (it had L-105, which is "Everyone to their posts"), and a guard stops a lock number that is used twice |
 | 943 | SUN-OPENING-PICTURES-03 | **No new lock.** The first slide of the long opening has its own picture, picked and approved by Manraj on 2026-12-30: Lena, the last one through the hatch, with her hand on it (`opening_hatch`). With it every slide that was waiting for a picture has one. The words stay, and `fault_panel_reply` stays where the story uses it |
 | 944 | SUN-STEADY-CHECK-03 | **No new lock.** The game does not change. When the browsers for the checks download slowly, the next try no longer trips over the one before it |
-| this PR | SUN-SCENE-COVERAGE-02 | **No new lock.** The game does not change. The check that every scene can be reached had come to need 3,480 of its 4,000 runs, for one scene that waits on a rare answer. It now gives such answers on purpose, and needs 800 |
+| this PR | SUN-SCENE-COVERAGE-02 | **No new lock.** The game does not change. The check that every scene can be reached had come to need 3,480 of its 4,000 runs, for one scene that waits on a rare answer. It now gives such answers on purpose, and needs 800. And when the browsers for the checks come slowly, the next try uses another server |
 
 ## Open
 
