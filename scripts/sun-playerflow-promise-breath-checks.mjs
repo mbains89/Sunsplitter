@@ -142,13 +142,6 @@ function playChunk(runtime, picker, chunk, runs) {
   const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;
   return JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     persistSave = () => true;
-    const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html,
-        set: value => { html = String(value); choicesEl.children.length = 0; } });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
     let seed = ${chunkSeed};
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;

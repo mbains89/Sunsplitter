@@ -71,7 +71,7 @@ She taps it out for you on the console. Four taps, and a rest, and four taps.
       }
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nSela has something to say, and it's only to you. "I have inventoried what you have given me," she says. "It is one sentence. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
     }
     return t;
   },
@@ -79,7 +79,7 @@ She taps it out for you on the console. Four taps, and a rest, and four taps.
   // SUN-SECOND-TELLING-02: what comes out of the hole, in order.
   act3_reckoning_cut: () => {
     const f = state.flags;
-    let t = `It takes six hours to cut through to Jiro. ${isAlive("elias")
+    let t = `It takes six hours to cut through to Jiro. The buckled piece comes away, and lies on the deck, ticking. ${isAlive("elias")
       ? f.elias_power === "limited"
         ? `Elias waited until you'd said the word, and then he picked up the torch, and he hasn't put it down since.`
         : `Elias did all of it. Two people offered him a rest, and he told each of them that he was nearly there.`

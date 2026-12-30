@@ -31,12 +31,6 @@ const PRELUDE = `
   if (!globalThis.__realPersistSave) globalThis.__realPersistSave = persistSave;
   persistSave = () => true;
   const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const screen = () => ({ scene: state.scene, story: document.getElementById("story").innerHTML,
     labels: choicesEl.children.map(b => b.__ssChoiceLabelHtml || b.innerHTML) });
   const save = legacy => {
