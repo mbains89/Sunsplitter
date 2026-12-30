@@ -7,7 +7,7 @@
 //   (src/scenes-146.js has Tomas, Jiro and Vess, and want_left for whoever has died in between.)
 // SPINE: moments in LIVES_BEATS, played by livesHandoff and left by lives_back, as in scenes-136.js, whose places and guards these use.
 //   A run has four stories in which somebody comes to you by themselves, as it had before. All eight take turns at them now: four people in one run, the
-//   other four in the next (drawOwn, flags.own). Six of them have two stories, the one here and the one in scenes-136.js, 138.js or 63.js, and get
+//   other four in the next (drawOwn, flags.own), and whoever was drawn and never got here comes first in the next. Six of them have two stories, the one here and the one in scenes-136.js, 138.js or 63.js, and get
 //   the one that they haven't had lately. When somebody can't have theirs, somebody else stands in (ownStories). A run from before this has no
 //   flags.own, and goes on as it was.
 //   first half    the quiet stretch after the vault order (not Tomas, Jiro or Vess), the vault at night, or the corridor.
@@ -41,14 +41,17 @@ function ownHas(key) { return (ownStories() || []).includes(key); }
 function whoElse(...order) { return order.find(who => isAlive(who)) || null; }
 
 function ownDue(who, id) {
-  if (!ownHas(OWN_STORIES[who][0]) || state.flags[`want_${who}`] || !hisClear(id) || hisJust(who)) return false;
+  if (!state.flags.vault_sacrifice || !ownHas(OWN_STORIES[who][0]) || state.flags[`want_${who}`] || !hisClear(id) || hisJust(who)) return false;
   return bandCorridor(id) || (["tomas", "jiro", "vess"].includes(who) ? id === "act3_vault_face" : herQuiet(id));
 }
 function ownBack(who, id) {
   return !!state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !hisJust(who) &&
     (hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.want_at || 0) + 2));
 }
+// Tomas, Jiro and Vess come aboard later, and have fewer places than the others: where one of theirs is due, it goes ahead of everybody else's.
+function ownTurn(id) { return state.crisisPath == null && ["vess", "jiro", "tomas"].flatMap(who => OWN_STORIES[who]).find(key => ownHas(key) && livesCast(key) && LIVES_BEATS[key].due(id)); }
 function ownStart(who) { if (!isAlive(who)) return "lives_back"; state.flags.want_at = act3SpineSpent(); }
+// Not Amara or Sela: they can only die in the lower ring, and that comes before all of this.
 function ownGone() { return CREW_ORDER.find(who => state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !isAlive(who)); }
 
 livesAhead({ // scenes-139.js

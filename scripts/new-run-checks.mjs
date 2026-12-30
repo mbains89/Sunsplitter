@@ -92,7 +92,7 @@ export function newRunChecks(runtime) {
       if (game && flags.aside !== flags.aside_was) for (const flag of ["aside", "aside_was", "locker_code", "locker_holds", "locker_was", "shop_limit", "duct_rule", "chess_who", "chess_was", "wakeup_fix", "lost_bag"]) delete flags[flag]; // SUN-SMALL-GAMES-01
       const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
       if (livesDraws().includes(flags.lives_draw) && !early.some(key => String(flags.lives_was || "").split("-").includes(key))) { delete flags.lives_draw; delete flags.lives_was; }
-      if (isOwnDraw(flags.own, 1) && !flags.own_was) delete flags.own; // SUN-OWN-STORY-01: nobody has had a turn yet
+      if (isOwnDraw(flags.own) && !flags.own_was) delete flags.own; // SUN-OWN-STORY-01: nobody has had a turn yet
       if (Object.keys(MATTERS).includes(flags.matter) && flags.matter !== flags.matter_was) { delete flags.matter; delete flags.matter_was; } // SUN-SMALL-MATTERS-01
       if (roomLists(ROOMS_DRAWN).includes(flags.rooms_draw) && flags.rooms_draw !== flags.rooms_was && flags.rooms_draw.split("-").includes(flags.rooms_frail)) { // SUN-REBUILD-SHIP-01
         delete flags.rooms_draw; delete flags.rooms_frail; delete flags.rooms_was;

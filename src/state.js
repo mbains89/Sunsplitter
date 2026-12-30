@@ -197,25 +197,20 @@ function drawEventOrder() {
 }
 
 // SUN-OWN-STORY-01 (L-106): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
-// is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who weren't in the last one, and each of them has the story that hasn't been
-// told in the last two runs (own_was, last run's four and then the four before).
+// is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
+// told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
 const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar"], jiro: ["two_for_it", "jiro_gap"], sela: ["ladle"], vess: ["mugs", "words"] };
 const OWN_DRAW = 4;
-// Three of the five who are here from the start and one of the three who come later, or two of each: then the other half is the same mix.
+// Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
 const OWN_LATE = ["tomas", "jiro", "vess"];
 function drawOwn() {
-  const was = String(state.flags.own_was || "").split("-").filter(Boolean), last = was.slice(0, OWN_DRAW).map(ownWho), order = drawnOrder(Object.keys(OWN_STORIES)).split("-");
-  const late = order.filter(who => OWN_LATE.includes(who)), early = order.filter(who => !OWN_LATE.includes(who)), n = chance() < 0.5 ? 1 : 2;
-  const four = last.length ? order.filter(who => !last.includes(who)) : [...early.slice(0, OWN_DRAW - n), ...late.slice(0, n)];
-  return four.map(who => OWN_STORIES[who].find(key => !was.includes(key)) || OWN_STORIES[who][0]).join("-");
+  const was = String(state.flags.own_was || "").split("-").filter(Boolean), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
+  const order = drawnOrder(Object.keys(OWN_STORIES)).split("-").sort((a, b) => waited(b) - waited(a)), four = [];
+  for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
+  return four.map(who => OWN_STORIES[who].find(key => !was.includes(key)) || OWN_STORIES[who].slice().sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]).join("-");
 }
-function isOwnDraw(value, runs) {
-  const keys = typeof value === "string" ? value.split("-") : [];
-  return keys.length > 0 && keys.length % OWN_DRAW === 0 && keys.length <= OWN_DRAW * runs && keys.every((key, i) => {
-    const who = ownWho(key), run = keys.slice(i - i % OWN_DRAW, i);
-    return !!who && !run.some(other => ownWho(other) === who);
-  });
-}
+function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return list.length === OWN_DRAW && new Set(list.map(ownWho)).size === OWN_DRAW; }
+function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.length <= OWN_DRAW * 2 && new Set(list).size === list.length && list.every(ownWho); }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
 // the ones last run did not have (lives_was) before any that it did.

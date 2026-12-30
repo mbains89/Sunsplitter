@@ -7,17 +7,19 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const errors = [], WHO = Object.keys(OWN_STORIES), words = text => text.split(/\\s+/).filter(Boolean).length, turns = {}, told = [];
   // All eight take turns: nobody twice running, and everybody once in every two runs. Nobody has the same story again within two of their turns.
-  let before = [];
+  let before = [], last = []; lastRuns = () => last;
   for (let run = 0; run < 40; run++) {
-    Math.random = seededRandom(900 + run * 31); beginFreshCampaign({});
+    const was = run && lastOwn(1); Math.random = seededRandom(900 + run * 31); beginFreshCampaign({}); if (was) { state.flags.own_was = was; state.flags.own = drawOwn(); }
     const keys = state.flags.own.split("-"), four = keys.map(ownWho);
     if (new Set(four).size !== 4 || (run && four.some(who => before.includes(who)))) errors.push("run " + run + ": not the other four: " + keys);
     for (const key of keys) { const who = ownWho(key); turns[who] = (turns[who] || 0) + 1; (told[who] ||= []).push(key); }
     if (!validImportedSnapshot(snapshotState())) errors.push("a save with this draw isn't taken: " + keys);
-    before = four;
+    before = four; last = [{ ...state.flags, ...Object.fromEntries(keys.map(key => [ownFlag(key), "x"])) }];
   }
+  // Whoever was drawn and never got their turn has it in the next run.
+  for (let i = 0; i < 40; i++) { resetRunState(); Math.random = seededRandom(i); state.flags.own_was = "unfit-coat-ladle-tune-jar-confession-two_for_it"; if (!drawOwn().split("-").includes("mugs")) errors.push("Vess has never had a turn, and doesn't get one"); }
   for (const who of WHO) { if (turns[who] !== 20) errors.push(who + " had " + turns[who] + " turns of 40"); if (OWN_STORIES[who].length > 1 && told[who].some((key, i) => i && key === told[who][i - 1])) errors.push(who + " has the same story twice running"); }
-  for (const bad of ["unfit-unfit-mugs-ladle", "unfit-mugs", "nobody-mugs-ladle-pot", 3]) if (isOwnDraw(bad, 1)) errors.push("a draw that can't be: " + bad);
+  for (const bad of ["unfit-unfit-mugs-ladle", "unfit-mugs", "nobody-mugs-ladle-pot", 3]) if (isOwnDraw(bad)) errors.push("a draw that can't be: " + bad);
 
   // Every moment, with every answer to its first half, with everybody aboard and with nobody but that person.
   const FIRST = Object.fromEntries(WHO.map(who => [who, OWN_STORIES[who][0]])), late = ["tomas", "jiro", "vess"], seen = new Set(), ends_seen = [];

@@ -57,7 +57,7 @@ function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
   const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
   // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
-  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : Object.keys(LIVES_BEATS).find(isDue);
+  let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : (!again && ownTurn(id)) || Object.keys(LIVES_BEATS).find(isDue); // ownTurn: scenes-145.js
   if (owed.includes(beat)) beat = livesTurn(owed);
   if (!beat) return id;
   state.flags.lives_next = LIVES_BEATS[beat].back || id;

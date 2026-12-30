@@ -356,8 +356,10 @@ function lastLives(slot) {
 }
 // SUN-OWN-STORY-01 (L-106): the four who had a story of their own in that run, and then the four from the run before it.
 function lastOwn(slot) {
-  const last = lastRuns(slot).find(flags => isOwnDraw(flags.own, 1));
-  return last ? [last.own, isOwnDraw(last.own_was, 2) ? last.own_was : ""].filter(Boolean).join("-").split("-").slice(0, OWN_DRAW * 2).join("-") : null;
+  const last = lastRuns(slot).find(flags => isOwnDraw(flags.own));
+  if (!last) return null;
+  const told = Object.values(OWN_STORIES).flat().filter(key => last[ownFlag(key)]), was = isOwnList(last.own_was) ? last.own_was.split("-") : [];
+  return [...told, ...was.filter(key => !told.includes(key))].slice(0, OWN_DRAW * 2).join("-");
 }
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {

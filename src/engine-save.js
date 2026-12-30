@@ -595,8 +595,8 @@ function validImportedSnapshot(data) {
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
-    if (key === "own") return isOwnDraw(value, 1); // SUN-OWN-STORY-01
-    if (key === "own_was") return isOwnDraw(value, 2);
+    if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
+    if (key === "own_was") return isOwnList(value);
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);
