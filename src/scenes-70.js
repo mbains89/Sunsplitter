@@ -24,7 +24,7 @@ const TUG_COMPANY = {
     cabin: `Elias looks at the corners first. Then he looks at the two of them. "One suit," he says. "Two people. Nobody fought over it." He is quiet for long enough that you turn to check on him. "I don't see that often."`
   },
   mira: {
-    cabin: `Mira follows the lines from the tanks with one glove. "These are rated for four hours," she says. "They got a week out of them. That's somebody bleeding every line by hand, every hour, in shifts." She straightens a strap that did not need it. "It's very good work. I'd have liked to say so."`,
+    cabin: `Mira follows the lines from the tanks with one glove. "These are rated for four hours," she says. "They got a week out of them. That's somebody bleeding every line by hand, every hour. It's very good work. I'd have liked to say so."`,
     berths: `"The door worked," Mira says. "I want that in the log. Nothing was wrong with the door. Nobody asked it."`
   },
   lena: {
@@ -96,11 +96,11 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
     onEnter: () => { if (!tugCompanion()) return "vault_voice"; },
     text: () => {
       const who = tugCompanion();
-      let t = `The cabin is about the size of a lift. There is frost on every surface, and it glitters when your lamps move.
+      let t = `The cabin is about the size of a lift. There is frost on every surface.
 
 There are two seats and there are two people in them, belted in, facing forward. They have green shoulder patches: ring hydroponics. A thermal blanket has been tucked around them both.
 
-There was one suit aboard. They didn't use it for themselves. Its heater pack is strapped to a work boot on the deck between the seats, and its helmet is sitting upside down on top of the boot like a glass dome, with the last air line taped in at the collar. The boot is full of soil. In the soil, under the helmet, there is a lemon tree. It is as tall as your hand is long, and it has nine leaves.
+There was one suit aboard. They didn't use it for themselves. Its heater pack is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in at the collar. The boot is full of soil. In the soil, under the helmet, there is a lemon tree. It is as tall as your hand is long, and it has nine leaves.
 
 It is alive.
 
@@ -124,7 +124,7 @@ They did the sums on the wall, in pencil. One suit, two people: twenty hours eac
       const who = tugCompanion();
       let t = `The sender is taped up beside the left-hand seat. It says two things, turn about.
 
-The first is a crew ID. You know the format. There are three hundred and forty-one of them in your own inventory system, and it asks for them politely every morning.
+The first is a crew ID. There are three hundred and forty-one of them in your own inventory system, and it asks for them politely every morning.
 
 The second is the coordinates. They don't match any star, because they were never meant for a star. Deck two. Row C. Berths thirty-one and thirty-two.
 

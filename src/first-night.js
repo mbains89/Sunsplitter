@@ -24,7 +24,7 @@
 const NIGHT_CLUES = {
   // ── before the vault ──
   twelve: { at: "vault_voice", next: "arc_fork", shows: "outside",
-    see: `The voice has got on to the hull now. It reads out the strikes that the ship took on the way up. There are eleven, and each of them has a size and a speed.\n\n"Door six," it says. "Twelve." It doesn't give a size.`,
+    see: `Now it's reading out what hit the hull on the way up: eleven strikes, each with a size and a speed.\n\n"Door six," it says. "Twelve." It doesn't give a size.`,
     look: "Make it read the last one again.",
     reply: [`"Door six," it says. "Twelve." You ask it how big, and you ask it how fast.`, `"Door six," it says, very patiently. "Twelve."`],
     board: `The ship has a list of what hit it. Eleven of the lines have a size and a speed. The one after them only says DOOR 6. 12.`,

@@ -52,7 +52,7 @@ The instruments are in the top drawer, in order of size. They're all left-handed
     text: () => {
       let t = `It's a swimming bath. Nobody ever told you that you had a swimming bath.
 
-It's twenty meters long, and quite dry. There's a row of showers down one side of it, and a notice about running. The far wall has been painted to look like a beach. Whoever did it must have been working from a postcard, because halfway along the sea stops in a straight line, and there's the edge of a stamp.`;
+It's twenty meters long, and quite dry. There's a row of showers down one side of it, and a notice about running. The far wall has been painted to look like a beach, from a postcard. Halfway along the sea stops in a straight line, and there's the edge of a stamp.`;
       if (isAlive("mira")) t += `
 
 Mira finds the valve. There's a cough, a long way down, and then a brown noise, and then it runs clear.
