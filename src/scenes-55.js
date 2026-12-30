@@ -46,7 +46,7 @@ registerScenes({
     get choices() {
       const opts = [
         {
-          text: "Send the heat through the ring. The vault keeps what it's got, and people get burned.",
+          text: "Send the heat through the ring. People will get burned.",
           next: "custody_possession"
         },
         {

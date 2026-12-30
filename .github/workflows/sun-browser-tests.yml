@@ -50,7 +50,13 @@ jobs:
         run: |
           set -euo pipefail
           npm install --global --no-fund --no-audit "playwright@${PLAYWRIGHT_VERSION}"
-          playwright install --with-deps chromium webkit
+          # A download that hangs is started again: it used to hold every pull request for up to twenty minutes.
+          for try in 1 2 3; do
+            if timeout --kill-after=5 150 playwright install --with-deps chromium webkit; then exit 0; fi
+            echo "::warning::installing the browsers did not finish (try $try)"
+            sudo dpkg --configure -a || true
+          done
+          exit 1
 
       - name: Run the checks that have a browser half
         run: |

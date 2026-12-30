@@ -205,7 +205,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         const effects = { cohesion: -HUNGRY_COHESION - (order.by === "rough" ? 3 : 0) };
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
-        opts.push({ text: "Set a course, and burn the rest of the food to get there. Ask them to go hungry.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
+        opts.push({ text: "Set a course. They'll go hungry to get there.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
           reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `"We'll have this on the ground," he says. "I'd like to know what it tastes like on the ground."` }]
             : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
@@ -215,7 +215,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       if (!debt.includes("amara") && !debt.includes("tomas")) {
         opts.push({ text: (committed ? "Give up on the planet." : "Don't go anywhere.") + " Use the fuel to live well.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Use the fuel to live well anyway. Some of them won't thank you for it.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
+        opts.push({ text: "Use the fuel to live well anyway. Some won't thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn round. Go back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });

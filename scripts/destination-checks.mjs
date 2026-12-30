@@ -87,7 +87,7 @@ function exerciseDestination(fixtures, mode) {
     if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
       expect(comfort.text === (committed ? "Give up on the planet." : "Don't go anywhere.") +
         " Use the fuel to live well.", "comfort label invents an existing destination");
-    else expect(comfort.text === "Use the fuel to live well anyway. Some of them won't thank you for it.",
+    else expect(comfort.text === "Use the fuel to live well anyway. Some won't thank you.",
       "existing debt wording changed");
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable final exit");
   };
