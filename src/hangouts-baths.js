@@ -4,10 +4,10 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: bath_lena, bath_mira, bath_amara, bath_sela, bath_vess, baths_slow
-// SPINE: bathsNext() puts one door at a time in the corridor (roomsEvenings, src/scenes-123.js), at either stop. Each partner has one evening a run.
+// SPINE: none. It's on her own page in free time (HANGOUTS, src/free-time.js), at either stop of the corridor. Each partner has one evening a run.
 //   bath_<name> is a short talk with three answers: baths_hour (src/scenes-123.js, word for word as it was), baths_slow, or an hour that is only
 //   company. All of them leave by lives_back.
-// LENGTH: each evening is one of the corridor's hours (act3SpineHours). Once those are spent there's no second one.
+// LENGTH: each evening is one of the corridor's hours (hangoutsDone). Once those are spent, what's left is the light in the baths (baths_evening).
 // PRECONDITIONS: the baths open; a romance recorded this run, its partner living and not dying, and no promise broken to her (bunksPartners).
 // STATE WRITES: bath_<name> ("showers" | "slow" | "talk"), bath_with (whose private hour it is); affinity and trust; one private memory.
 // DEATH EXPOSURE: none.
@@ -19,15 +19,9 @@
 
 const bathsWaiting = who => roomsOn() && roomFixed("baths") && bunksPartners().includes(who) && !homeWaits(who) && !state.flags[`bath_${who}`] && state.flags.baths_night !== who;
 const bathsVisits = () => CLOSE_PARTNERS.filter(who => state.flags[`bath_${who}`]).length;
-// Whose door it is. With several partners a different one each time you're back in the corridor; read from the count, so a reload shows the same.
-function bathsNext() {
-  const waiting = CLOSE_PARTNERS.filter(bathsWaiting);
-  if (!waiting.length || bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL)) return null;
-  return waiting[act3SpineSpent() % waiting.length];
-}
-function bathsDoor(who) {
-  return { text: `Meet ${crew[who].first} in the baths. You'll have them to yourselves.`, next: `bath_${who}`, alive: who, tag: "bond", flag: { lives_next: state.crisisPath == null ? "act3_spine_next" : "spine_late" } };
-}
+// Whether somebody has it on her page now (hangoutDoors, src/free-time.js). Without that, the light in the baths is there for everybody.
+const bathsOnAPage = () => spinePaced() && !spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL) && CLOSE_PARTNERS.some(bathsWaiting);
+for (const who of CLOSE_PARTNERS) HANGOUTS[`bath_${who}`] = { who, title: "Meet in the baths", text: "Meet her in the baths. You'll have them to yourselves.", open: () => bathsWaiting(who) };
 
 // How the two of you stand: a quarrel that hasn't been made up, somebody else who's with you too, or neither.
 function bathsMood(who, { plain, sore, shared }) {
@@ -38,7 +32,7 @@ function bathsMood(who, { plain, sore, shared }) {
 function bathsLock() { return state.flags.room_baths === "reserve" && !state.flags.baths_night && !bathsVisits() ? `You had this door locked. The key's off its hook.\n\n` : ""; }
 // Two answers go on to a private hour, and one is company.
 function bathsAnswers(who, { slow, showers, talk }) {
-  const go = (how, next, [text, reply], more) => ({ text, next, flag: { [`bath_${who}`]: how, ...(how === "talk" ? {} : { bath_with: who }) }, effects: { cohesion: 1 }, ...more, ...(reply ? { reply: [{ who, text: reply }] } : {}) });
+  const go = (how, next, [text, reply, memory], more) => ({ text, next, flag: { [`bath_${who}`]: how, ...(how === "talk" ? {} : { bath_with: who }) }, effects: { cohesion: 1 }, ...more, ...(memory ? { remember: memory } : {}), ...(reply ? { reply: [{ who, text: reply }] } : {}) });
   return [
     go("slow", "baths_slow", slow, { tag: "private", affinity: { [who]: 4 } }),
     go("showers", "baths_hour", showers, { tag: "private", affinity: { [who]: 4 } }),
@@ -47,7 +41,7 @@ function bathsAnswers(who, { slow, showers, talk }) {
 }
 const bathsEnter = who => { if (!isAlive(who)) return "lives_back"; };
 
-// What Remains: one sentence. The hour under the showers has its own memory.
+// What Remains: one sentence. The private hours leave a memory of their own, and so does an evening that's only company.
 function bathRemainsLine(who) {
   return {
     lena: { slow: ` You washed her hair once, in the baths, and for a whole hour she did nothing about anybody.`, talk: ` She once went to sleep on your shoulder in the baths. She always denied it.` },
@@ -156,7 +150,7 @@ Lena: I'd like to be looked after. I'm no good at it. Be quick, before I change 
     get choices() { return bathsAnswers("lena", {
       slow: ["Wash her hair. She isn't allowed to help."],
       showers: ["Send her to the hot shower. Then go in after her.", `Lena: That's the first sensible order you've given.\n\nHer coat is on the tiles before she gets there. You give her five minutes.`],
-      talk: ["Sit down and hold her.", `She puts her head on your shoulder.\n\nLena: If I go to sleep, I'll deny it.\n\nShe's gone before she gets to the end of it. Your arm goes dead. You don't move it for two hours.`]
+      talk: ["Sit down and hold her.", `She puts her head on your shoulder.\n\nLena: If I go to sleep, I'll deny it.\n\nShe's gone before she gets to the end of it. Your arm goes dead. You don't move it for two hours.`, "Lena went to sleep on your shoulder in the baths. She denies it."]
     }); }
   },
 
@@ -179,7 +173,7 @@ Mira: I can mend this one in ten minutes. Or there's the water. I'd weigh four k
     get choices() { return bathsAnswers("mira", {
       slow: ["Get in the water with her. See what it does."],
       showers: ["\"Mend it. I'll come back.\" Join her under it.", `You walk once round the deck. When you get back the wrench is on the floor, and her clothes are next to it, folded.`],
-      talk: ["Hold the torch for her.", `There are eleven showers. It takes an hour.\n\nMira: You didn't ask me when it would be finished.\n\nShe leans on you, the way she'd lean on a wall that she had checked, and she stays there.`]
+      talk: ["Hold the torch for her.", `There are eleven showers. It takes an hour.\n\nMira: You didn't ask me when it would be finished.\n\nShe leans on you, the way she'd lean on a wall that she had checked, and she stays there.`, "You held the torch while Mira mended eleven showers."]
     }); }
   },
 
@@ -202,7 +196,7 @@ Amara: So. I can see to that back of yours. Or you can get in there and see to m
     get choices() { return bathsAnswers("amara", {
       slow: ["Lie down. Let her see to your back."],
       showers: ["Get in the water with her.", `She goes down the steps one at a time, with both hands on the rail. Halfway down, she turns out the lamp, so that you won't see her face.`],
-      talk: ["\"You go first. All the water's yours.\"", `Amara: First? Me?\n\nShe lies on the steps with her eyes shut for an hour, up to her chin in clean water, and you mind the door.\n\nAmara: I could get used to you, love.`]
+      talk: ["\"You go first. All the water's yours.\"", `Amara: First? Me?\n\nShe lies on the steps with her eyes shut for an hour, up to her chin in clean water, and you mind the door.\n\nAmara: I could get used to you, love.`, "You let Amara have the first of the water."]
     }); }
   },
 
@@ -225,7 +219,7 @@ Sela: One length. Whoever wins may ask for anything. The other may say no, but I
     get choices() { return bathsAnswers("sela", {
       slow: ["Race her. The winner may ask for anything."],
       showers: ["\"Show me the beach first.\" Follow her there.", `Sela: Then we need my lamp. I will carry it. You may carry the towels.\n\nShe walks on ahead of you, round the edge, leaving a row of wet feet.`],
-      talk: ["\"Teach me how you breathe.\"", `She puts one hand on your back and one on your stomach, and she tells you when. You swallow a good deal of water.\n\nSela: You hold it for too long. I think that you do that everywhere.`]
+      talk: ["\"Teach me how you breathe.\"", `She puts one hand on your back and one on your stomach, and she tells you when. You swallow a good deal of water.\n\nSela: You hold it for too long. I think that you do that everywhere.`, "Sela taught you how to breathe, in the baths."]
     }); }
   },
 
@@ -246,7 +240,7 @@ Vess: I talk all the time. It's how I know that I'm there. I'd like to try being
     get choices() { return bathsAnswers("vess", {
       slow: ["Turn off the lamp. Don't say a word."],
       showers: ["Turn on all the showers. Get in with her.", `Vess: All eleven?\n\nShe has gone before you've finished nodding. You can hear them come on, one after another, down both sides.`],
-      talk: ["\"Tell me about your day. All of it.\"", `She starts at six in the morning. There's a pump in it, and half a biscuit. You don't get out until your fingers have gone white.\n\nVess: End of report.\n\nHalf a beat.\n\nVess: Nobody's ever had the whole thing before.`]
+      talk: ["\"Tell me about your day. All of it.\"", `She starts at six in the morning. There's a pump in it, and half a biscuit. You don't get out until your fingers have gone white.\n\nVess: End of report.\n\nHalf a beat.\n\nVess: Nobody's ever had the whole thing before.`, "Vess told you the whole of her day, from six in the morning."]
     }); }
   },
 

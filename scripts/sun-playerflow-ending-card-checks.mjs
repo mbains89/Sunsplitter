@@ -44,7 +44,7 @@ for (const engine of ["chromium", "webkit"]) {
       Object.assign(state.flags, plan.flags);
       if (plan.sela) { mark("sela", "spoken"); }
       resolveEnding();
-      showWhatRemains();
+      showWhatRemains(); remainsBack(); // the last page
       return document.getElementById("ending-title").textContent;
     }, plan);
 
@@ -112,7 +112,7 @@ for (const engine of ["chromium", "webkit"]) {
     const refused = await page.evaluate(async () => {
       const real = HTMLCanvasElement.prototype.toBlob;
       HTMLCanvasElement.prototype.toBlob = () => { throw new DOMException("no", "SecurityError"); };
-      showWhatRemains();
+      showWhatRemains(); remainsBack(); // the last page
       await makeEndingCard();
       HTMLCanvasElement.prototype.toBlob = real;
       return [document.getElementById("ending-card-chip").textContent === ENDING_CARD_FAILED, document.getElementById("btn-ending-card").disabled, endingCard];

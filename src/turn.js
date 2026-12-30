@@ -56,6 +56,7 @@ function turnBegins(still) {
   turnPages = null; turnAt = 0;
   if (typeof document.getElementById("story").prepend !== "function") return;
   turnDropStill();
+  if (state.scene === "ending_check") return; // the ending has its own screen by now, and its own bar
   if (!turnLook()) { turnBar(); return; }
   const text = turnText();
   if (freeTimeOn() && text.querySelector(".choice-reply")) {

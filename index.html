@@ -494,57 +494,87 @@
       <button class="btn" type="button" onclick="playAgain()">Play Again</button>
     </div>
 
-    <div id="what-remains-screen" class="hidden">
-      <div id="what-remains-image-wrap">
-        <img id="what-remains-image" alt="" decoding="async" />
-      </div>
-      <h1 class="ending-title" id="what-remains-heading" tabindex="-1">What remains</h1>
-      <div id="what-remains-faces"></div>
-      <div class="ending-text" id="what-remains-text"></div>
-      <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
-      <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-      <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
-      <button id="btn-remains-folds" class="btn hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
-      <div class="ending-text" id="what-remains-crew"></div>
-      <h2 class="ending-subheading hidden" id="what-remains-ship-heading">Also aboard</h2>
-      <div class="ending-text hidden" id="what-remains-ship"></div>
-      <h2 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h2>
-      <div class="ending-text hidden" id="what-remains-road"></div>
-      <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
-        <h2 class="ending-subheading" id="notebooks-heading" tabindex="-1">Left on the table</h2>
-        <div class="ending-text hidden" id="notebook-page"></div>
-        <p id="notebook-chip" class="report-chip" role="status"></p>
-        <button id="btn-notebook-1" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
-        <button id="btn-notebook-2" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+    <!-- SUN-AFTER-THE-RUN-01: short pages, turned with the bar at the bottom (src/remains-pages.js). A page with nothing on it is passed by. -->
+    <div id="what-remains-screen" class="paged hidden">
+      <section class="remains-page" id="remains-page-faces">
+        <div id="what-remains-image-wrap">
+          <img id="what-remains-image" alt="" decoding="async" />
+        </div>
+        <h1 class="ending-title" id="what-remains-heading" tabindex="-1">What remains</h1>
+        <div id="what-remains-faces"></div>
       </section>
-      <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
-        <label for="log-line-text">Leave a line in the log</label>
-        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
-        <button class="btn" type="submit">Write it down</button>
-        <p id="log-line-chip" class="report-chip" role="status"></p>
-      </form>
-      <button id="btn-run-log" class="btn hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
-      <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
-      <img id="ending-card-preview" class="hidden" alt="" />
-      <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
-      <p id="ship-link-chip" class="report-chip" role="status"></p>
-      <button id="btn-ship-link" class="btn" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
-      <button id="btn-report-remains-end" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-      <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
-      <button class="btn" type="button" onclick="showScreen('ending')">Return to ending</button>
-      <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
-      <button class="btn" type="button" onclick="playAgain()">Play Again</button>
+      <section class="remains-page hidden" id="remains-page-run">
+        <h2 class="ending-title" tabindex="-1">How it went</h2>
+        <div class="ending-text" id="what-remains-text"></div>
+        <h3 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h3>
+        <div class="ending-text hidden" id="what-remains-road"></div>
+      </section>
+      <section class="remains-page hidden" id="remains-page-crew">
+        <h2 class="ending-title" id="what-remains-crew-heading" tabindex="-1">The crew</h2>
+        <div class="ending-text" id="what-remains-crew"></div>
+        <button id="btn-remains-folds" class="btn btn-quiet hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
+      </section>
+      <section class="remains-page hidden" id="remains-page-ship">
+        <h2 class="ending-title hidden" id="what-remains-ship-heading" tabindex="-1">Also aboard</h2>
+        <div class="ending-text hidden" id="what-remains-ship"></div>
+      </section>
+      <section class="remains-page hidden" id="remains-page-table">
+        <h2 class="sr-only" tabindex="-1">On the table, and in the log</h2>
+        <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
+          <h3 class="ending-title" id="notebooks-heading" tabindex="-1">Left on the table</h3>
+          <div class="ending-text hidden" id="notebook-page"></div>
+          <p id="notebook-chip" class="report-chip" role="status"></p>
+          <button id="btn-notebook-1" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+          <button id="btn-notebook-2" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+        </section>
+        <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
+          <label for="log-line-text">Leave a line in the log</label>
+          <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
+          <button class="btn" type="submit">Write it down</button>
+          <p id="log-line-chip" class="report-chip" role="status"></p>
+        </form>
+      </section>
+      <section class="remains-page hidden" id="remains-page-keep">
+        <h2 class="ending-title" tabindex="-1">Keep this run</h2>
+        <div class="set-group">
+          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
+          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')">Read the ending again</button>
+          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
+        </div>
+        <img id="ending-card-preview" class="hidden" alt="" />
+        <div class="set-group">
+          <button id="btn-ending-card" class="set-row" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
+          <p id="ending-card-chip" class="set-note" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
+          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
+          <p id="ship-link-chip" class="set-note" role="status"></p>
+          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
+          <p id="remains-report-chip" class="set-note">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+        </div>
+        <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
+      </section>
+      <div class="page-bar" role="group" aria-label="Pages">
+        <button id="remains-back" class="btn" type="button" onclick="remainsBack()">Skip to the end</button>
+        <p id="remains-progress" role="status"></p>
+        <button id="remains-next" class="btn btn-primary" type="button" onclick="remainsNext()">Next</button>
+      </div>
     </div>
 
-    <section id="gallery-screen" class="hidden" aria-labelledby="gallery-heading">
+    <section id="gallery-screen" class="paged hidden" aria-labelledby="gallery-heading">
       <h1 class="ending-title" id="gallery-heading" tabindex="-1">Gallery</h1>
-      <button id="gallery-hours" class="btn hidden" type="button" onclick="openPrivateHours()">Private hours and endings</button>
-      <ul id="gallery-grid" class="gallery-grid" aria-labelledby="gallery-heading"></ul>
-      <div class="gallery-pager" role="group" aria-label="Gallery pages">
-        <button id="gallery-earlier" class="btn hidden" type="button" onclick="galleryPage(-1)">Earlier</button>
-        <button id="gallery-more" class="btn hidden" type="button" onclick="galleryPage(1)">Later</button>
+      <div class="set-group">
+        <button id="gallery-hours" class="set-row hidden" type="button" onclick="openPrivateHours()">Private hours and endings</button>
       </div>
-      <button id="gallery-back" class="btn" type="button" onclick="closeGallery()">Back to title</button>
+      <div id="gallery-people" class="gallery-people hidden" role="group" aria-label="Whose pictures">
+        <button class="gallery-person" type="button" data-who="" onclick="showGalleryPerson('')"><i></i><b>All</b></button>
+      </div>
+      <ul id="gallery-grid" class="gallery-grid" aria-labelledby="gallery-heading"></ul>
+      <div class="page-bar">
+        <button id="gallery-back" class="btn" type="button" onclick="closeGallery()">Back to title</button>
+        <div class="gallery-pager" role="group" aria-label="Gallery pages">
+          <button id="gallery-earlier" class="btn hidden" type="button" onclick="galleryPage(-1)">Earlier</button>
+          <button id="gallery-more" class="btn btn-primary hidden" type="button" onclick="galleryPage(1)">Later</button>
+        </div>
+      </div>
       <div id="gallery-viewer" class="hidden" role="dialog" aria-modal="true" aria-label="Picture viewer">
         <div id="gallery-viewer-frame">
           <img id="gallery-viewer-image" alt="" decoding="async" />
@@ -557,30 +587,29 @@
       </div>
     </section>
 
-    <section id="hours-screen" class="hidden" aria-labelledby="hours-heading">
+    <section id="hours-screen" class="paged hidden" aria-labelledby="hours-heading">
       <div id="hours-index">
         <h1 class="ending-title" id="hours-heading" tabindex="-1">Private hours and endings</h1>
         <p class="ending-next-hint">Kept as you played them, to read again.</p>
         <div id="hours-list"></div>
-        <button id="hours-back" class="btn btn-primary" type="button" onclick="closePrivateHours()">Back to gallery</button>
+        <div class="page-bar"><button id="hours-back" class="btn btn-primary" type="button" onclick="closePrivateHours()">Back to gallery</button></div>
       </div>
       <article id="hours-reader" class="hidden" aria-labelledby="hours-reader-title">
         <h1 class="ending-title" id="hours-reader-title" tabindex="-1"></h1>
         <div id="hours-page"></div>
-        <button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button>
+        <div class="page-bar"><button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button></div>
       </article>
     </section>
 
     <!-- SUN-READ-RUN-01 (L-062): the finished run, first screen to ending. Filled when it opens. -->
-    <section id="run-log-screen" class="hidden" aria-labelledby="run-log-heading">
+    <section id="run-log-screen" class="paged hidden" aria-labelledby="run-log-heading">
       <h1 class="ending-title" id="run-log-heading" tabindex="-1">This run</h1>
-      <button class="btn" type="button" onclick="closeRunLog()">Return to what remains</button>
       <p id="run-log-note" class="ending-next-hint hidden"></p>
       <ol id="run-log-list" class="backlog-list scene-text" role="list"></ol>
-      <button class="btn btn-primary" type="button" onclick="closeRunLog()">Return to what remains</button>
+      <div class="page-bar"><button class="btn btn-primary" type="button" onclick="closeRunLog()">Return to what remains</button></div>
     </section>
 
-    <section id="memory-screen" class="hidden" aria-labelledby="memory-heading">
+    <section id="memory-screen" class="paged hidden" aria-labelledby="memory-heading">
       <h1 class="ending-title" id="memory-heading" tabindex="-1">Memory board</h1>
       <h2 class="ending-subheading" id="memory-endings-heading">Endings</h2>
       <ul id="memory-endings" class="memory-endings" aria-labelledby="memory-endings-heading"></ul>
@@ -598,9 +627,9 @@
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
-      <div class="memory-actions" role="group" aria-label="Memory board actions">
-        <button id="memory-back" class="btn btn-primary" type="button" onclick="closeMemoryBoard()">Back to title</button>
+      <div class="page-bar" role="group" aria-label="Memory board actions">
         <button id="memory-forget" class="btn hidden" type="button" onclick="showMemoryForgetConfirm()">Forget this ship</button>
+        <button id="memory-back" class="btn btn-primary" type="button" onclick="closeMemoryBoard()">Back to title</button>
       </div>
       <div id="memory-forget-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="memory-forget-copy">
         <p id="memory-forget-copy">Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.</p>
@@ -798,7 +827,6 @@ function acknowledgeTone() {
 <script src="src/scenes-146.js"></script>
 <script src="src/scenes-147.js"></script>
 <script src="src/scenes-148.js"></script>
-<script src="src/hangouts-baths.js"></script>
 <script src="src/keepsakes.js"></script>
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
@@ -807,6 +835,7 @@ function acknowledgeTone() {
 <script src="src/choice-made.js"></script>
 <script src="src/free-time.js"></script>
 <script src="src/hangouts-men.js"></script>
+<script src="src/hangouts-baths.js"></script>
 <script src="src/conversation.js"></script>
 <script src="src/turn.js"></script>
 <script src="src/away-note.js"></script>
@@ -825,6 +854,7 @@ function acknowledgeTone() {
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
+<script src="src/remains-pages.js"></script>
 <script src="src/ship-link.js"></script>
 <script src="src/notebooks.js"></script>
 <script src="src/run-log.js"></script>

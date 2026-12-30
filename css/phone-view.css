@@ -151,45 +151,29 @@
   max-width: 320px;
 }
 
-/* ---- Endings and What Remains ---- */
+/* ---- Endings ---- */
 @media (max-width: 1023px) {
   #ending-screen {
     padding: 12px 4px 20px;
   }
 
   /* The picture at a scene's size, in a frame its own shape. */
-  #ending-image-wrap.visible,
-  #what-remains-image-wrap.visible {
+  #ending-image-wrap.visible {
     width: min(100%, calc(min(56vh, 460px) * 784 / 1168));
     aspect-ratio: 784 / 1168;
   }
 
-  #ending-image,
-  #what-remains-image {
+  #ending-image {
     height: 100%;
     max-height: none;
   }
 
-  #ending-screen > .btn,
-  #what-remains-screen > .btn {
+  #ending-screen > .btn {
     display: block;
     width: 100%;
     max-width: 340px;
     margin: 0 auto 12px;
     padding-inline: 10px;
-  }
-
-  #what-remains-screen > .ending-title,
-  #what-remains-screen > .ending-subheading,
-  #what-remains-screen > .report-chip {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  #what-remains-screen > .report-chip {
-    margin-top: 16px;
-    max-width: 340px;
   }
 }
 

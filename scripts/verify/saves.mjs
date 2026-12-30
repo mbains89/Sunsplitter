@@ -475,7 +475,7 @@ export function playAgainChecks(runtime) {
     errors.push("Play Again still reloads the page instead of starting a fresh campaign");
   }
   const playAgainWires = (indexSource.match(/onclick="playAgain\(\)"/g) || []).length;
-  if (playAgainWires !== 2) errors.push(`Play Again wiring count ${playAgainWires} != 2`);
+  if (playAgainWires !== 1 || !/n === pages.length - 1\) playAgain\(\);/.test(readFileSync(resolve(ROOT, "src/remains-pages.js"), "utf8"))) errors.push(`Play Again wiring: ${playAgainWires} button, and the last page of What Remains`);
 
   const fixture = runtime.evaluate(`(() => {
     resetRunState();

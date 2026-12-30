@@ -4,7 +4,7 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: baths_evening, baths_hour, cinema_evening
-// SUN-BATHS-ROMANCE-01: a partner has her own door, and a talk first (src/hangouts-baths.js). baths_hour comes after either.
+// SUN-BATHS-ROMANCE-01: a partner has an evening on her own page, and a talk first (src/hangouts-baths.js). baths_hour comes after either.
 // SPINE: offered by eveningOffers (src/scenes-16.js) at either corridor stop, once each; they go back to act3_spine_next, baths_hour by way of lives_back.
 //   A run with either room isn't offered warmth_laughter, whose picture warmth_music also shows.
 //   roomsSupperChoices gives faction_split an answer from the big kitchen, and one from the cinema if the film hasn't been seen.
@@ -99,9 +99,8 @@ const bathsWith = () => state.flags.bath_with || state.flags.baths_night; // who
 function roomsEvenings() {
   const f = state.flags, opts = [];
   if (!roomsOn()) return opts;
-  const partner = bathsNext(); // SUN-BATHS-ROMANCE-01, src/hangouts-baths.js: a partner's door stands in for the light until she has had her evening
-  if (partner) opts.push(bathsDoor(partner));
-  else if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
+  // SUN-BATHS-ROMANCE-01, src/hangouts-baths.js: while a partner has it on her page, that stands in for the light.
+  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !bathsOnAPage() && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
   if (cinemaDue()) opts.push({ text: "Somebody has chalked TONIGHT on the door of the cinema.", next: "cinema_evening" });
   return opts;
 }

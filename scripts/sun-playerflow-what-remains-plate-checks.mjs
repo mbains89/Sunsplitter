@@ -13,14 +13,14 @@ function collectCss() {
 }
 
 function shapeBad(css, selector) {
-  // Fail if any rule that can reach the picture has cover/fill, fixed w+h, or aspect-ratio that forces change
+  // Fail if any rule that can reach the picture has cover/fill, fixed w+h, or aspect-ratio that isn't the picture's own
   const re = new RegExp(selector.replace(/[#.]/g, "\\$&") + "[^{]*\\{([^}]*)\\}", "g");
   let m;
   while ((m = re.exec(css)) !== null) {
     const body = m[1];
     if (/object-fit:\s*(cover|fill)/.test(body)) return true;
     if (/width:\s*[0-9]+px/.test(body) && /height:\s*[0-9]+px/.test(body)) return true;
-    if (/aspect-ratio:\s*[^;]+/.test(body) && !/aspect-ratio:\s*auto/.test(body)) return true;
+    if (/aspect-ratio:\s*[^;]+/.test(body) && !/aspect-ratio:\s*(auto|784 \/ 1168)/.test(body)) return true;
   }
   return false;
 }
@@ -84,29 +84,20 @@ export function sunPlayerflowWhatRemainsPlateChecks() {
     errors.push("FAIL: case SHAPE picture rule uses cover/fill, fixed width+height, or non-auto aspect-ratio");
   }
 
-  // F1 What Remains frame
-  if (!artCss.includes("#what-remains-image-wrap {") ||
-      !artCss.includes("#what-remains-image-wrap.visible") ||
-      !artCss.match(/#what-remains-image-wrap[^}]*max-width:\s*520px/)) {
-    errors.push("FAIL: case F1 What Remains frame rules missing or max-width >520 in art-panel.css");
+  // F1 the frame has the picture's own shape, and leaves room for everybody's face under it (SUN-AFTER-THE-RUN-01)
+  if (!artCss.includes("#what-remains-image-wrap.visible") ||
+      !artCss.match(/#what-remains-image-wrap \{[^}]*width:\s*calc\(min\([^}]*784 \/ 1168\);\s*aspect-ratio:\s*784 \/ 1168/)) {
+    errors.push("FAIL: case F1 What Remains frame is not the picture's own shape in art-panel.css");
   }
 
-  // F2 image rules + phone cap
-  if (!artCss.includes("#what-remains-image {") ||
-      !artCss.match(/#what-remains-image[^}]*max-height:\s*320px/) ||
-      !artCss.includes("object-fit: contain") ||
-      !artCss.match(/@media \(max-width:\s*480px\)[^}]*#what-remains-image[^}]*max-height:\s*240px/s)) {
-    errors.push("FAIL: case F2 What Remains image max-height/object-fit or 480px cap missing");
+  // F2 the whole picture in it
+  if (!artCss.match(/#what-remains-image \{[^}]*object-fit:\s*contain/)) {
+    errors.push("FAIL: case F2 What Remains picture is not shown whole");
   }
 
-  // F3 desktop composition
-  if (!artCss.includes("@media (min-width: 1024px)") ||
-      !artCss.includes("#ending-screen") ||
-      !artCss.includes("#what-remains-screen") ||
-      !artCss.includes("grid-template-columns") ||
-      !artCss.includes("grid-column: 1") ||
-      !artCss.includes("grid-column: 2")) {
-    errors.push("FAIL: case F3 desktop ≥1024px plate-beside-words grid missing");
+  // F3 beside the faces where the screen is wide
+  if (!styleCss.match(/@media \(orientation: landscape\) and \(min-width: 700px\) \{\s*#remains-page-faces \{[^}]*grid-template-columns/)) {
+    errors.push("FAIL: case F3 the picture does not stand beside the faces on a wide screen");
   }
 
   // F4 no forced-colors, no low min-width for side-by-side

@@ -49,6 +49,10 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (const flags of ends) { beginFreshCampaign({}); Object.assign(state.flags, flags); if (!validImportedSnapshot(snapshotState())) errors.push("a save with these isn't taken: " + JSON.stringify(flags)); }
   beginFreshCampaign({}); state.flags.wire = "eaten"; if (validImportedSnapshot(snapshotState())) errors.push("a save with an order that can't be is taken");
 
+  // Jiro's was drawn, he couldn't have it, and Amara's came instead: that was this run's alarm, and there isn't a third person's.
+  start("amara", WHO, { own: "locked_in-confession-rounded-unfit", wire: "shut" }); state.promises.jiro = "broken";
+  if (ownStories().filter(key => ALARMS.includes(key)).join() !== "wire") errors.push("after a stand-in's alarm the run still has " + ownStories().join("-"));
+
   // A poor ship: an alarm never comes to one that can't pay for at least two of its answers, prices and all, and it does come to one that can.
   const poor = { barred: 0, came: 0 };
   for (const who of Object.keys(OWN_ALARMS)) for (const integrity of [10, 11, 12, 13, 15, 40]) for (const supplies of [0, 2, 3, 4, 6, 40]) for (const cohesion of [0, 2, 3, 40]) for (const embryos of [20, 80]) {

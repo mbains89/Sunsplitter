@@ -25,7 +25,7 @@ function act3SpineHours() {
     f.pair_seal, f.pair_burn, f.pair_fix, f.quiet_tomas_done,
     !eveningCounted() && (state.romance.amara_tomas || hasMark("amara", "privacy_left") || hasMark("amara", "interrupted")),
     hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped"),
-    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end, ...CLOSE_PARTNERS.map(who => f[`bath_${who}`])].filter(Boolean).length;
+    hasMark("jiro", "bonded") || hasMark("jiro", "bond_skipped"), f.hub_elias_hour, f.cards_night, f.outside_with, f.book, f.radio, f.drift, f.jiro_gap, f.vess_bunk, f.baths_night, f.cinema_end].filter(Boolean).length;
 }
 
 // SUN-SPINE-PLATES-01: a run comes back to the spine about fifteen times, and every time showed one picture.

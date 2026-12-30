@@ -125,15 +125,15 @@ for (const engine of ["chromium", "webkit"]) {
 
       // The ending's buttons.
       const gaps = await page.evaluate(() => {
-        setCoverNudity(false); resolveEnding(); showScreen("ending"); showWhatRemains();
-        const rows = [...document.querySelectorAll("#what-remains-screen > .btn")].map(b => b.getBoundingClientRect()).filter(b => b.height);
+        setCoverNudity(false); resolveEnding(); showScreen("ending"); showWhatRemains(); remainsBack();
+        const rows = [...document.querySelectorAll("#remains-page-keep > :is(.set-group, .btn)")].map(b => b.getBoundingClientRect()).filter(b => b.height);
         return rows.slice(1).map((b, i) => Math.round(b.top - rows[i].bottom));
       });
-      assert.ok(gaps.length >= 3 && Math.min(...gaps) >= 8, `${at}: buttons on What Remains touch (${gaps})`);
+      assert.ok(gaps.length >= 2 && Math.min(...gaps) >= 8, `${at}: buttons on What Remains touch (${gaps})`);
       // SUN-REMAINS-PAGE-01: one line each, the rest a tap away, and every word of it still there.
       const folds = await page.evaluate(() => {
         for (const who of ["lena", "elias", "mira", "amara"]) state.promises[who] = "kept";
-        Object.assign(state.flags, { junctionChoice: "lena", lena_notes: "kept" }); state.romance.lena = true; showWhatRemains();
+        Object.assign(state.flags, { junctionChoice: "lena", lena_notes: "kept" }); state.romance.lena = true; showWhatRemains(); turnRemainsTo(document.getElementById("remains-page-crew"));
         const box = document.getElementById("what-remains-crew"), flat = text => text.replace(/\s+/g, " ").trim(), heads = [...box.querySelectorAll("summary")];
         return { whole: flat(box.textContent) === flat(crewEpilogues().join(" ")), open: [...box.querySelectorAll("details[open] > summary")].map(h => h.textContent.split(" ")[0]), count: heads.length,
           low: Math.min(...heads.map(h => h.getBoundingClientRect().height)), label: document.getElementById("btn-remains-folds").textContent };

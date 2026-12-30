@@ -24,7 +24,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const opened = [], came = []; let from = null, own = null;
     for (let n = 0; n < 330 && state.scene !== "ending_check"; n++) {
       const scene = scenes[state.scene], all = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [], list = all.filter(choiceIsOpen);
-      if (from) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
+      if (from && !["baths_hour", "baths_slow", "lead_tonight"].includes(state.scene)) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
       // Somebody's own story, begun from their page: it's over in a few screens, and back where it was begun or at somebody else's moment.
       if (own && (state.scene === own.home || LIVES_BEATS[state.scene] || ++own.screens > 8)) { if (own.screens > 8) bad["does not come back: " + own.id] = 1; else r.own[own.id] = 1; own = null; }
       if (freeTimeOn()) for (const c of list.filter(c => c !== all[all.length - 1])) {
@@ -44,9 +44,9 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
   r.never = Object.keys(HANGOUTS).filter(id => !r.met[id]);
-  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id]);
+  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && Object.values(HANGOUTS).filter(h => String(h.who) === String(HANGOUTS[id].who)).length > 1); // the baths are one evening each
   // What you did together is remembered as you did it.
-  r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.map(c => c.remember); return all.includes(undefined) || new Set(all).size !== all.length; });
+  r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.filter(c => c.next === "lives_back").map(c => c.remember); /* a private hour leaves its own */ return all.includes(undefined) || new Set(all).size !== all.length; });
   return { ...r, bad: Object.keys(bad), seen: seen.size, homes };
 })())`, 60_000));
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
