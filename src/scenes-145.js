@@ -48,8 +48,8 @@ function ownBack(who, id) {
   return !!state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !hisJust(who) &&
     (hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.want_at || 0) + 2));
 }
-// Tomas, Jiro and Vess come aboard later, and have fewer places than the others: where one of theirs is due, it goes ahead of everybody else's.
-function ownTurn(id) { return state.crisisPath == null && ["vess", "jiro", "tomas"].flatMap(who => OWN_STORIES[who]).find(key => ownHas(key) && livesCast(key) && LIVES_BEATS[key].due(id)); }
+// Tomas, Jiro and Vess come aboard later, and have fewer places than the others: in the corridor theirs go ahead of everybody else's.
+function ownTurn(id) { return bandCorridor(id) && ["vess", "jiro", "tomas"].flatMap(who => OWN_STORIES[who]).find(key => ownHas(key) && livesCast(key) && LIVES_BEATS[key].due(id)); }
 function ownStart(who) { if (!isAlive(who)) return "lives_back"; state.flags.want_at = act3SpineSpent(); }
 // Not Amara or Sela: they can only die in the lower ring, and that comes before all of this.
 function ownGone() { return CREW_ORDER.find(who => state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !isAlive(who)); }

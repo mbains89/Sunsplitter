@@ -37,7 +37,8 @@ function hisStories() {
 function hisClear(id) { return !LATER_SCENES[state.scene] && !Object.values(LATER_SCENES).some(later => later.due(id)) && !state.flags.lull && !/^act3_lethal|_end$/.test(state.scene) && !PRIVATE_HOURS[state.scene]; }
 function hisDue(who, id) { return hisClear(id) && hisStories().includes(who) && !state.flags[HIS_FIRST[who]] && !hisJust(who); }
 function hisJust(who) { return String(state.scene).includes(who); } // never straight after another scene of his
-function hisHours() { return ["coat", "pot", "want_jiro"].filter(key => state.flags[key]).length; } // either of Jiro's is an hour: jiro_gap counts by itself
+// SUN-OWN-STORY-01: and of the new ones, Elias's and Jiro's. With all of them counted the late alarms come close together; with none the evenings get long.
+function hisHours() { return ["coat", "pot", "want_elias", "want_jiro"].filter(key => state.flags[key]).length; } // jiro_gap is one of the corridor's own
 function hisLate(id) { return ["spine_late", ...LATE_WATCH].includes(id) && !!(state.flags.breath_answer || state.flags.custody_answer); }
 // SUN-LAST-STRETCH-01: his second half may come before the crisis as well, when two hours of the corridor have gone by since the last first half.
 // Not behind another story, and not in the place of somebody's first.
