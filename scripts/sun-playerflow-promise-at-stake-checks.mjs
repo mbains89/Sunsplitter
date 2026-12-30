@@ -13,8 +13,8 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const LINES = {
-  amara: { scene: "crisis", marker: "Both books are open at this page" },
-  sela: { scene: "crisis", marker: "has found its nearest shape" },
+  amara: { scene: "crisis", marker: "You gave me your word about this" },
+  sela: { scene: "crisis", marker: "I can hear that you are all afraid out there" },
   tomas_annex: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "It's the annex again" },
   tomas_throat: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "I said that I'd hold the vault to it" }
 };

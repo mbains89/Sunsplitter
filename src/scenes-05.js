@@ -105,10 +105,10 @@ Not an alarm. A voice. Soft, almost childlike, cycling through fragments of the 
       if (state.flags.past === "lena_only") state.past_known_by.lena = true;
     },
     get choices() { return voiceAsks() ? voiceAsksChoices() : [
-      { text: "Turn it off. It's a machine.", next: "arc_fork", effects: { cohesion: -3, integrity: 2 }, flag: { vault_voice: "off" }, lean: { future: 2 }, reply: [`You cut the audio at the panel. The voice stops partway through a name, and nobody in the room finishes it.`, { who: "elias", text: `Elias checks the cutoff himself and tags the breaker. "Off at the panel," he says. "Nobody turns it back on without your order, Commander."` }] },
-      { text: "Leave it. Let people hear what they need to hear.", next: "boarding_stories", effects: { cohesion: 4, supplies: -1 }, flag: { vault_voice: "on" }, lean: { living: 2 }, requires: { cohesion: { min: 30 } } },
-      { text: "Keep people out. From now on it's only you and Mira.", next: "arc_fork", effects: { cohesion: -1, integrity: 1 }, flag: { vault_voice: "restricted" }, requires: { trust: { mira: 40 } }, alive: "mira", reply: [{ who: "mira", text: `Mira locks the audio to two command keys and hands you one. "Status reports only, routed to us. If it starts reading names again, I find root cause before anyone calls it a ghost."` }] },
-      { text: "Don't touch it. Go back to work.", next: "arc_fork", reply: [`You leave the panel as it is. Behind you the voice goes on with the names, fainter at every hatch, until you cannot hear it.`] }
+      { text: "Turn the voice off.", next: "arc_fork", effects: { cohesion: -3, integrity: 2 }, flag: { vault_voice: "off" }, lean: { future: 2 }, reply: [`You cut the audio at the panel. The voice stops partway through a name, and nobody in the room finishes it.`, { who: "elias", text: `Elias checks the cutoff himself and tags the breaker. "Off at the panel," he says. "Nobody turns it back on without your order, Commander."` }] },
+      { text: "Leave it on, for anybody who wants to listen.", next: "boarding_stories", effects: { cohesion: 4, supplies: -1 }, flag: { vault_voice: "on" }, lean: { living: 2 }, requires: { cohesion: { min: 30 } } },
+      { text: "Lock the corridor. Only you and Mira go in.", next: "arc_fork", effects: { cohesion: -1, integrity: 1 }, flag: { vault_voice: "restricted" }, requires: { trust: { mira: 40 } }, alive: "mira", reply: [{ who: "mira", text: `Mira locks the audio to two command keys and hands you one. "Status reports only, routed to us. If it starts reading names again, I find root cause before anyone calls it a ghost."` }] },
+      { text: "Do nothing about it.", next: "arc_fork", reply: [`You leave the panel as it is. Behind you the voice goes on with the names, fainter at every hatch, until you cannot hear it.`] }
     ]; }
   },
 

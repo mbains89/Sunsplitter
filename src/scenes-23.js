@@ -59,7 +59,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
     const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
     const opts = [
       {
-        text: "Use the last of the sealant, and shut it from here.", flag: { said_elias: "sealant" },
+        text: "Use the last of the sealant. Nobody goes in.", flag: { said_elias: "sealant" },
         next: "act3_lethal_elias_sealant",
         effects: { supplies: -8 },
         requires: { supplies: { min: 8 } },
@@ -67,7 +67,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the brace result is the reply; act3_lethal_elias_brace retired.
       {
-        text: "Blow the brace off the outside. The door drops, and the hull pays.", flag: { said_elias: "brace" },
+        text: "Blow the brace off. The door drops, and the hull is damaged.", flag: { said_elias: "brace" },
         next: "act3_lethal_mira_board",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
@@ -81,7 +81,7 @@ Elias has put one finger on B-four, on the map, and he leaves it there.
       {
         text: volunteers
           ? "Accept Elias's assessment. Seal him into Station B-four."
-          : "Order Elias inside, and shut the door behind him.",
+          : "Send Elias in, and shut the door behind him. He won't come out.",
         next: "act3_lethal_elias_end",
         alive: "elias"
       }
