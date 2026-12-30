@@ -29,7 +29,8 @@ const CHUNK = 20;
 const RELOAD_EVERY = 5;
 const MAX_STEPS = 700;
 const SEED = 54;
-const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "otherRoadLine", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm"];
+const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "otherRoadLine", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm",
+  "dimBlocksRead"]; // SUN-DIM-READ-01: whether a run has ended here, for the shade of a paragraph
 const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryClearTrail", "shipMemoryRecordRun"];
 // SUN-SHIP-REMEMBERS-01: the engine places these lines, each in one place.
 const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];

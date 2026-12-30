@@ -22,8 +22,8 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     else if (isAlive("elias")) t += `\n\n"You'll wonder about the one you don't pick," says Elias. "I would. It doesn't help."`;
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or we stay in," says Mira. "The frames liked it last time. I have the graph."`
-      : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I'd like it to stop."`;
-    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I use it to take the weight off the aft frames. I've been listening to them all week."`;
+      : `\n\n"Or we stay in," says Mira. "One of the aft frames has started to tick. It's a very regular tick. I've had six nights of it, and everybody tells me that they can't hear anything."`;
+    else if (isAlive("mira")) t += `\n\n"Or we stay in," says Mira, "and I take the weight off the aft frames. Nobody ever hears 'aft frames' and looks pleased. I've been watching your faces."`;
     return t;
   },
 
@@ -38,7 +38,7 @@ You have to say so now, out loud, and have it written down. That's before anybod
     if (isAlive("elias")) t += f.tether_rushed ? `\n\n"We went in fast for the last one, and we bent something," says Elias. "I'd still go fast. He's on his own air, and we can't see the gauge."`
       : f.water_vented ? `\n\n"Last time, we had the clock," says Elias. "Nine hours. This time he's got it, and he can't tell us what it says. I'd go now."`
         : leftBehind("tomas") ? `\n\n"We let the last one go," says Elias. "I'm not bringing it up. This one's on his own air, and we can't see the gauge. That's all I'm saying."`
-          : `\n\n"He's on his own air," says Elias. "We can't see the gauge. I'd go now."`;
+          : `\n\n"He's on his own air," says Elias. "We can't see the gauge. I'd go now."${isAlive("mira") ? ` He says it to you, and he keeps his back to Mira while he does.` : ``}`;
     if (isAlive("tomas") && state.recovered.tomas) t += f.trays_dead
       ? `\n\nTomas stands up to say it. "Commander, you've lost one garden already getting a man home, and I can't very well complain, because I was the man. But that fuel is how we get down. If we get there and we can't stop, there'll be good ground going past the window, and all of us looking at it, and I'd like it written down that somebody said so."`
       : `\n\nTomas stands up to say it. "I'd like this written down, Commander. That fuel is how we get down. You mean to spend it on one man who can read the stars, and I'd want to go and get him too, but if we get there and we can't stop, there'll be good ground going past the window, and all of us looking at it, and him as well."`;
@@ -59,7 +59,7 @@ You have to say so now, out loud, and have it written down. That's before anybod
 
 She taps it out for you on the edge of the console. Four taps, and a rest, and four taps.
 
-"That's the ring," she says. "It's been nudging itself, a very little, every six hours, for nineteen days. I put it down as a bad sensor. A bad sensor isn't punctual. That's somebody's hand, and it's coming from the blister."`;
+"That's the ring," she says. "It's been nudging itself, a very little, every six hours, for nineteen days. I put it down as a bad sensor, and I was wrong. A bad sensor isn't punctual. That's somebody's hand, and it's coming from the blister."`;
       if (state.promises.mira === "made" && (entry.mira || (renderingSavedScene && f.prom_mira_alluded))) {
         t += `\n\nShe drops her voice. "Junction eleven quoted the dead at me again," says Mira. "I quoted you back. It let me in."`;
       }
@@ -307,14 +307,14 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}.`;
 ${second ? `You can get to two marks with that, and neither of them is on the way to the other.` : `The mark that you put off is still out of reach. Two more have come up on the board since then, close by, and neither of them is on the way to the other.`}
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
-    if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're good ones. That's all that I've got, again."`;
+    if (second && f.course === "blister" && isAlive("jiro")) t += `\n\n"Two positions," says Jiro. "They're very good ones. Nobody ever says so."`;
     else if (isAlive("jiro")) t += `\n\n"They're both exactly where I say they are," says Jiro. "I'd like to tell you more than that. I've never liked guessing out loud."`;
     else if (second && isAlive("elias")) t += `\n\n"Pick one," says Elias. "I still think about the last lot."`;
-    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."`;
+    else if (isAlive("elias")) t += `\n\n"There's fuel for one," says Elias. "So we'll never know if it was the right one. I don't mind that. Some people do."${isAlive("mira") ? ` He doesn't say who, and he doesn't look at Mira.` : ``}`;
     if (second && isAlive("mira")) t += !courseSeen().length
       ? `\n\n"Or I could have it for the frames again," says Mira. "They've been quiet since the last time. I keep stopping to listen to it."`
-      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none."`;
-    else if (isAlive("mira")) t += `\n\n"Or I could have it for the aft frames," says Mira. "If you push on them gently for four minutes, they stop talking for a month."`;
+      : `\n\n"Or I could have it for the frames," says Mira. "There's one aft that moves when you put your hand on it. It's a millimeter. It should be none.${isAlive("elias") ? ` Elias said, 'Only a millimeter.' I'm not speaking to Elias.` : ``}"`;
+    else if (isAlive("mira")) t += `\n\n"Or I could have it for the aft frames," says Mira. "Four minutes, and they stop talking for a month. I know it isn't a story. I know you'll all want the story."`;
     return t;
   },
 

@@ -34,7 +34,7 @@ registerScenes({
           study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
         }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}
 
-"The ring's been correcting itself for nineteen days. I logged it as a bad sensor, and it isn't. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand."`;
+"The ring's been correcting itself for nineteen days. I logged it as a bad sensor. I was wrong, and I initialed it, so everybody can see that I was wrong. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand."`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.mira === "made" &&
             (act3ReckoningAllusionsOnEntry.mira || (renderingSavedScene && state.flags.prom_mira_alluded))) {
@@ -89,7 +89,7 @@ And you have to say so now, in front of everybody, before anyone has seen one of
         ? `You promised these people a landing. You'd be betting it on numbers that you haven't seen.`
         : `You'd be betting the arrival on numbers that you haven't seen.`}`;
       if (isAlive("mira")) {
-        t += `\n\n"Give me forty minutes," Mira says, "and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, we're steering by numbers that are eleven days old, and I never checked them. I can't even tell you how wrong they are. That's what I don't like."`;
+        t += `\n\n"Give me forty minutes," Mira says, "and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, we're steering by numbers that are eleven days old, and I never checked them. I can't even tell you how wrong they are. I hate that."`;
       }
       if (isAlive("elias")) {
         t += state.flags.tether_rushed
@@ -98,7 +98,7 @@ And you have to say so now, in front of everybody, before anyone has seen one of
             ? `\n\n"For the last one we could read the clock," Elias says. "Nine hours. This time the clock is Jiro's air loop, and we can't read it. Every hour is his."`
             : leftBehind("tomas")
               ? `\n\n"You let the last one go," Elias says. "I'm not arguing it. This one is on his own air loop, and we can't read the clock. Every hour is his."` // SUN-LEFT-BEHIND-01
-              : `\n\n"His air loop is the clock we can't read," Elias says. "Every hour is his."`;
+              : `\n\n"We can't see his gauge," Elias says. "He can.${isAlive("mira") ? ` That's forty minutes of his air." He says it to you. He won't say it to Mira.` : `"`}`;
       }
       if (isAlive("tomas") && state.recovered.tomas) {
         t += state.flags.trays_dead ? `\n\nTomas says it in front of everyone, and he uses your rank. "Commander, that fuel is the difference between landing on soil and starving in orbit over it. You've already broken one garden to bring a man home, and I was the man, so I can say it. The stars will still be there. The food won't, and I've counted the mouths on this ship, and I've counted his."` : `\n\nTomas says it in front of everyone, and he uses your rank. "Commander, I'd like this in the log. That fuel is the difference between landing on soil and starving in orbit over it, and you mean to spend it to bring home one man who reads stars. The stars will still be there. The food won't, and I've counted the mouths on this ship, and I've counted his."`;

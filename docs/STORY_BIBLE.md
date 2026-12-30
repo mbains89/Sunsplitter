@@ -201,6 +201,9 @@ air trunk, or turn a wheel between the vault's two skins, for an hour. A mask is
 and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking. If you go yourself (`press_in`), she's behind you at forty minutes, and you can let her have the rest: then it's yours and hers (flag `press_held` "shared").
 Afterward there may be a rule: she hears an order before the others do. Mira has a list of fifty-three things that could ever want a person to hold them. Amara's brother was
 eleven when he went into the bog after a calf, and their mother hit him with a wet towel all the way up the field.
+**What each of them wants, and who gets on whose nerves** (asked on the crew sheet, `want` and `nerves` in `src/crew-word.js`; `artifacts/VOICE_CARDS.md`): Elias pulled out one of Lena's stitches and put it
+back in himself, neater. Amara moves his chair two inches a day. Mira stops at two decimal places, and Jiro asked her what the third one had done to her. Vess can hear him sort his hand, so she wins at cards. Sela
+hasn't decided yet whether she likes Vess, and Vess has logged it. Amara cuts up Sela's bread. Amara says "Commander" only when she's angry.
 **The last night on Earth** (asked on the crew sheet, `last` in `src/crew-word.js`; later in the run they say more): it got light at about two in the morning, there was no
 sound, and people took photographs. Nobody says what it was, and no two agree about the color. Lena was working down her queue, and number forty-one was a boy with a cut foot;
 her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
