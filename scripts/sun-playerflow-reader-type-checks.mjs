@@ -225,7 +225,8 @@ async function browserChecks(errors, summary, requireBrowser) {
   }
   let combos = 0, stickyChecked = 0, inFlow = 0, standardMinMain = Infinity, tagStates = 0;
   try {
-    for (const [width, height] of VIEWPORTS) {
+    // All the sizes at once: each is a page of its own, and most of the time goes by in waiting for pictures to settle.
+    await Promise.all(VIEWPORTS.map(async ([width, height]) => {
       const name = `${width}x${height}`;
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
       const page = await context.newPage();
@@ -359,7 +360,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       if (live[0] !== "16.32px" || live[1] !== "24.48px" || live[2] !== "16.32px" || live[3]) errors.push(`C ${name}: cycling on screen gave ${JSON.stringify(live)}`);
       for (const e of pageErrors) errors.push(`C ${name}: page error ${e}`);
       await context.close();
-    }
+    }));
 
     // Stored before load: applied before the first screen, and the title controls say so.
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
