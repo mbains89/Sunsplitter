@@ -15,7 +15,7 @@ registerScenes({
       remember("Committed the correction burn on unverified blister telemetry.");
     },
     text: () => {
-      let t = `The burn goes at the top of the hour. The numbers for it are eleven days old, and the man who wrote them down had been breathing his own breath for a week. It lasts for ninety seconds. The needle for the last of the fuel goes down, and you wait, out of habit, for it to come up again.
+      let t = `The burn goes at the top of the hour. The numbers for it are eleven days old, and nobody has checked them. It lasts for ninety seconds. The needle for the last of the fuel goes down, and you wait, out of habit, for it to come up again.
 
 Nothing feels wrong. You notice that you're checking.`;
       if (isAlive("mira")) {

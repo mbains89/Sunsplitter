@@ -97,7 +97,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 **Who is aboard when.** At the start: Lena, Elias, Mira, Amara, Sela. Tomas, Jiro and Vess count as absent until they are
 brought in, and must not speak, appear, vote or be named as present. Jiro's gate names him as missing, not as dead.
 
-**How each can die.** Amara and Sela, in the lower ring, if you vent it or the cut runs. Tomas, Jiro and Vess, by being left.
+**How each can die.** Amara and Sela, in the lower ring, if you vent it or the cut runs. Tomas, Jiro and Vess, by being left. Jiro or Vess also when you vent the pocket (`prom_vent`).
 Tomas, in the late danger with his suit. Lena, at her red limit. Elias, at Station B-four. Mira, at the phase board. A
 player can lose nobody but Rourke.
 
@@ -112,9 +112,11 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - Nine pressure doors between the berths and the bow. The last straight of the spine, up to the vault door, is ninety meters.
 - **Deck one:** the aft lock and its suits. **Deck two:** the berth rows, A to D. Row C, 31 and 32, are the two berths that
   belonged to the pair in the tug. Junction seventeen has a weld at sixty percent. **Deck three:** the breach, sealed; empty bunks and a chess
-  set. **Deck four:** the seal that you choose to fix, patch or leave.
+  set. **Deck four:** the seal that you choose to fix, patch or leave. Tube 3 was on the other side of it. The ship kept what was said at
+  that door on the last day, and plays it back in pieces (`prom_make_elias`, `prom_deck4`): the crew list, with berths, and half a minute of people
+  being put into a line. Four of Elias's own people were on the other side when Tube 3 was shut.
 - **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
-- **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it.
+- **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it. That one hangs off the hull on a buckled piece of the spine: one push from the whole ship swings it back in against the wall, where Jiro is cut out. The push takes most of the last fuel.
 - **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
 - **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off; in the first telling it also asks, once an hour, whether we have arrived. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
 - **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).

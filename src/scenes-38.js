@@ -94,7 +94,7 @@ It takes forty-three minutes. You hold the lamp, and after that you hold somethi
 
 Then she stops talking.` : `It takes forty-three minutes.`}
 
-Rourke dies anyway, and there's nothing left on the shelf.
+Rourke dies anyway, and half of what was on the shelf has gone with him.
 
 ${isAlive("lena") ? `Lena strips off her gloves. "I told you," she says. She doesn't say it as if she'd wanted to be right.` : ""}
 

@@ -838,7 +838,7 @@ const SPARE_PARAGRAPHS = {
   act3_vault_face: [6, ["Then she waits, about as long", "he goes dark red", "He turns the tablet round", "She has her finger next to the line", "She moves the lamp, and shifts along"]],
   act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
   hands_up: [8, ["So we thought hands", "we thought that we knew how", "One's nothing. One's a treat", "I did six winters like this", "I have painted a sun over my bunk", "in two coats, love", "I had every key on Dawnbreak", "I've nothing against a lock", "I am asked what it is for", "I always asked why", "I would like to be able to ask why", "I've carried out forty of them"]],
-  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "He's done it in ink"]],
+  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
   dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
   aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
   rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],

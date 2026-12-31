@@ -62,11 +62,11 @@ registerScenes({
     get text() {
       let t = `Elias is down at the Deck Four seal with a hand lamp. He has got his ear against the frame.`;
       if (state.flags.ship_memory) {
-        t += `\n\n"It gave back three pieces last night," he says. "Half a voice. Half of a crew list. I don't know what the other one is. It eats what was in there, and then it puts it together again. Nobody built it to do that."`;
+        t += `\n\n"It gave back three pieces last night," he says. "Half a voice. Half of a crew list. I don't know what the other one is. It kept what was said at this door on the last day, and it's putting it back together. Nobody built it to do that."`;
       } else {
-        t += `\n\n"Things are coming back up," he says. "The ship takes in what Deck Four used to be, and it comes out as records. Pieces of them. Nobody built it to do that."`;
+        t += `\n\n"Things are coming back up," he says. "The ship kept what was said at this door on the last day, when the tube was on the other side of it. Now it's coming out as records. Pieces of them. Nobody built it to do that."`;
       }
-      t += `\n\nHe turns the lamp off. "Four of my people were in there," he says. "If it gives one of them back, somebody's going to hear it before anybody else does."
+      t += `\n\nHe turns the lamp off. "Four of my people were on the other side when I shut it," he says. "If it gives one of them back, somebody's going to hear it before anybody else does."
 
 He waits. He isn't going to ask.`;
       return t;

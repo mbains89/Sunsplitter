@@ -58,7 +58,7 @@ registerScenes({
       const n = visibleLivingCrewCount() + 1, word = k => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][k];
       return `${toldAgain() ? `It's midnight. Elias is going backward past your hatch with one end of a sofa, and he wants you on the other.` : `Elias is at your hatch at midnight. He wants help to carry a sofa to the common area.`} "There are ${word(n)} of us," he says, "and ${word(n - 1)} chairs."
 
-It goes well for two decks. Then you get to the bend by the berths, and it jams right across the corridor. You're on one side of it, and Elias is on the other.
+It goes well as far as the bend by the berths. There it jams, right across the corridor. You're on one side of it, and Elias is on the other.
 
 "I measured the sofa," he says. "I didn't measure this." It won't move either way.`;
     },

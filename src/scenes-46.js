@@ -22,15 +22,15 @@ registerScenes({
 
 "I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to put me on it."`
         : v === "jiro"
-        ? `It went through the nav bay first. They carry Jiro in on a door, and the burns have already begun to go gray at the edges.
+        ? `Whatever it was, it went through the nav bay first. They carry Jiro in on a door, with his hands and his chest burned, and he goes on the line.
 
 ${state.promises.amara === "kept"
           ? `"Twice in one watch," he says. "Take the reading, Commander. It's worse than the last one."`
           : `"I've run out of margin twice before," he says. "Take the reading, Commander. Don't round it kindly."`}`
-        : `It went through the relay bench as well. Vess has walked here by herself. She isn't walking straight, and she says that she is.
+        : `Whatever it was, it went through the relay bench as well. Vess has walked here by herself, with both hands burned. She isn't walking straight, and she says that she is. She goes on the line.
 
 "On Dawnbreak, when there wasn't enough to go round, the rule was that the youngest goes without," says Vess. "I was the youngest for six years, and it never came up." She looks at the floor, where Lena is. "I thought that I'd mention it."`;
-      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line, and ${v === "mira" ? "Mira needs it" : `${name} is on it`}.
+      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line.
 
 Lena is on the floor before the alarm has finished. ${state.crisisPath == null ? "It's what she got from the docking collar, and it has come early." : "It's what she got from the docking collar. It was always going to pick a day."}
 
