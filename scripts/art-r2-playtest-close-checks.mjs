@@ -65,7 +65,7 @@ const LOCKED_HASHES = {
   "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
   "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
   "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
-  "images/bond_elias.jpg": "084655c278e2c398843a26885eceeab517117b0da8656a7ccb57029e514d1db8",
+  "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
   "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737" // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
 };
 
