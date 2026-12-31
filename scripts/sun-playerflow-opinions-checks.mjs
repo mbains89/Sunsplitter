@@ -84,6 +84,37 @@ for (const d of more) {
   }
 }
 
+// 1c. SUN-OPINIONS-03: Amara, Jiro, Sela and Vess, each in the alarm that is their own mistake (scenes-148.js).
+const own = run(() => {
+  __op.start(); state.scene = "act3_spine_next"; const out = [], fresh = JSON.parse(JSON.stringify(snapshotState()));
+  const refused = { amara: "shut", jiro: "his", sela: "held", vess: "talked" }, trusted = { amara: "beer", jiro: "list", sela: "hands", vess: "word" };
+  for (const who of Object.keys(OWN_ALARMS)) for (const orders of ["big", undefined]) for (const level of ["wary", "unsure", "trusts"]) {
+    const id = OWN_ALARMS[who], begin = () => { __op.start({ embryos: 60 }, { orders, own: id, vault_sacrifice: "split" }); __op.make(who, level); state.flags.lives_next = "act3_spine_next"; state.scene = id; };
+    begin(); const list = weighedChoices(id, scenes[id].choices), open = list.filter(choiceIsOpen), shut = list.filter(c => !choiceIsOpen(c)), key = c => c.flag[id];
+    const sums = open.map(c => ["integrity", "cohesion", "supplies", "embryos"].map(k => (c.effects || {})[k] || 0).join());
+    const row = { at: [who, orders || "old", level].join("/"), level: opinionOf(who), want: level, text: scenes[id].text, open: open.map(key), shut: shut.map(c => [key(c), formatRequiresReason(c.requires)]), no: opinionRefusal(who), refused: refused[who], trusted: trusted[who],
+      asks: (scenes[id].asks() || []).map(a => a.answer), same: orders ? sums.length - new Set(sums).size : 0, prices: sums, wrong: [], after: [] };
+    if (open.some(c => c.next !== "lives_back" || whoDiesOf(c).length)) row.wrong.push("an answer that kills, or leads somewhere else");
+    for (const answer of open.map(key)) { begin(); makeChoice(weighedChoices(id, scenes[id].choices).find(c => key(c) === answer)); cancelCinematic();
+      if (!LIVING_CREW_KEYS.every(isAlive)) row.wrong.push(answer + ": somebody died");
+      if (["integrity", "supplies", "cohesion"].some(k => state[k] < 0) || state.flags[id] !== answer) row.wrong.push(answer + ": not what was ordered");
+      if (!validImportedSnapshot({ ...fresh, flags: { [id]: answer } })) row.wrong.push(answer + ": a save that can't be opened");
+      const back = scenes[id + "_after"].text; if (/undefined|null|NaN/.test(back)) row.wrong.push(answer + ": a gap later"); row.after.push(back); }
+    // A ship that can hardly pay: whenever the alarm comes, there's an answer left.
+    let came = 0; for (const integrity of [10, 12, 13, 15, 40]) for (const supplies of [0, 3, 6, 40]) for (const cohesion of [0, 3, 40]) for (const embryos of [20, 80]) {
+      begin(); delete state.flags.lives_next; Object.assign(state, { integrity, supplies, cohesion, embryos, scene: "crew_walk" }); if (!alarmDue(who, "act3_vault_face") && !alarmDue(who, "act3_reckoning_pattern")) continue;
+      came++; if (!weighedChoices(id, scenes[id].choices).some(choiceIsOpen)) row.wrong.push(["stuck with", integrity, supplies, cohesion, embryos].join(" ")); }
+    if (!came) row.wrong.push("it never came to a poor ship"); out.push(row);
+  }
+  return out;
+});
+for (const d of own) {
+  assert.deepEqual(d.wrong, [], d.at); assert.equal(d.level, d.want, d.at); assert.equal(d.same, 0, `${d.at}: two orders with the same numbers`);
+  assert.deepEqual(d.shut, d.want === "wary" ? [[d.refused, d.no]] : [], `${d.at}: what is refused`);
+  assert.equal(d.open.includes(d.trusted), d.want === "trusts", `${d.at}: the way that only somebody who trusts you has`); assert.equal(d.open.length, { wary: 2, unsure: 3, trusts: 4 }[d.want], d.at);
+  assert.equal(d.asks.length, d.want === "wary" ? 1 : 0, `${d.at}: asking why`); assert.ok(d.text.split(/\s+/).length <= 115, `${d.at}: ${d.text.split(/\s+/).length} words`);
+}
+
 // 2. The last order, and Landfall: six who will.
 const last = run(() => {
   const all = LIVING_CREW_KEYS, out = [];
@@ -117,5 +148,5 @@ assert.ok(!words.fresh.includes("wary"), "somebody is wary of you before you've 
 assert.equal(words.bad, 0, "a reason isn't a plain sentence");
 assert.match(words.page, /Jiro is wary of you, and may say no to you\..*Holds against you:<\/b> You spent the vault to keep the crew warm\./s);
 assert.equal(words.board, "wary of you");
-if (process.argv.includes("--show")) { for (const d of door.filter(d => !d.at.endsWith("true"))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nASK ${JSON.stringify(d.asks?.[1] || "")}`); for (const l of last) console.log(`\n### ${l.at}\n${l.text}\nASK ${JSON.stringify(l.ask)}\nEND ${l.line}`); for (const d of more.filter(d => /big/.test(d.at) && (d.at.endsWith("false") || /wary/.test(d.at)))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nSHUT ${JSON.stringify(d.shut)}\nASK ${JSON.stringify(d.asks)}`); }
-console.log(`PASS opinions: ${door.length} times at Station B-four, ${more.length} with Lena, Mira and Tomas, ${last.length} last orders, and their pages`);
+if (process.argv.includes("--show")) { for (const d of door.filter(d => !d.at.endsWith("true"))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nASK ${JSON.stringify(d.asks?.[1] || "")}`); for (const l of last) console.log(`\n### ${l.at}\n${l.text}\nASK ${JSON.stringify(l.ask)}\nEND ${l.line}`); for (const d of own.filter(d => /big/.test(d.at))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.map((o, i) => `${o} ${d.prices[i]}`).join("\n> ")}\nSHUT ${JSON.stringify(d.shut)}\nASK ${JSON.stringify(d.asks)}`); for (const d of more.filter(d => /big/.test(d.at) && (d.at.endsWith("false") || /wary/.test(d.at)))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nSHUT ${JSON.stringify(d.shut)}\nASK ${JSON.stringify(d.asks)}`); }
+console.log(`PASS opinions: ${door.length} times at Station B-four, ${more.length} with Lena, Mira and Tomas, ${own.length} with Amara, Jiro, Sela and Vess, ${last.length} last orders, and their pages`);

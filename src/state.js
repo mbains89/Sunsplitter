@@ -402,6 +402,7 @@ function eventHandoff(id) {
 //   B-four without asking. Read by scenes-23.js and What Remains.
 // SUN-OPINIONS-02, src/opinion-alarms.js: what their opinion of you added: alarm_elias ("kept" | "out" | "shut"), alarm_lena ("half" | "herself"),
 //   alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less"). Read by scenes-19.js, tellings-5 and What Remains.
+// SUN-OPINIONS-03, the same for Amara, Jiro, Sela and Vess: wire "beer", rounded "list", red_light "hands", good_night "word" (src/scenes-148.js).
 // SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "ordered"),
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
