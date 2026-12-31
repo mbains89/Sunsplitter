@@ -86,7 +86,7 @@ registerScenes({
 
 Lena: I've brought everyone's chart up to date. I left one out. ${f.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : f.lena_authority === false ? "You wanted to approve the major things. This one is past approving. It's mine." : "It's mine."}
 
-Lena: The first hour, before anybody woke you, I went into the docking collar to get Rourke out. I didn't stop to find a suit. It isn't reversible.
+Lena: The first hour, before anybody woke you, I went into the docking collar to get Rourke out. I didn't stop to find a suit. So I'm dying.
 
 Lena: I have months, not years. Fewer, if we keep taking risks. That's my report, Commander. Have you got anything for me?`;
       else t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;
@@ -119,7 +119,7 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
       const opts = [
         { text: "Promise her that her work will matter.", flag: { said_months: "matter" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"It had better," says Lena. "I'm not doing it for the food."` }], effects: { cohesion: 2 }, affinity: { lena: 6 }, trust: { lena: 4 } },
-        { text: "Ask her if the vault should come before her treatment.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"I'd be a poor sort of doctor if I said no," says Lena. "And I'm not going to say yes. You'll have to be the one who says it. I'm sorry about that."` }], effects: { cohesion: -2 }, lean: { future: 2 } }
+        { text: "Ask her if the vault should come before her treatment.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"A good doctor would say yes," says Lena. "I can't. You'll have to be the one who says it." She takes your wrist, and counts your pulse, and then she counts it again.` }], effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
         opts.unshift({ text: "Keep hold of her hand, and stay the night.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });

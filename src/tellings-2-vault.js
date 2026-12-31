@@ -13,7 +13,7 @@ Object.assign(TOLD_AGAIN, {
 
 Jiro: It says some letters, and then it gives a position. There's nothing at the position, on any chart that I have.
 
-Jiro: To go and look is fuel and days, and we wouldn't get them back. If we don't go, then we heard it and we didn't go.
+Jiro: To go and look is fuel and days, and we wouldn't get them back.
 
 Jiro: It may be somebody who needs help. It may be somebody who's looking for us. Do we go?`;
     if (isAlive("mira")) return `${{
@@ -23,7 +23,7 @@ Jiro: It may be somebody who needs help. It may be somebody who's looking for us
 
 Mira: It's a person. It isn't an echo of us. I checked for us first. The numbers are a position, and there's nothing there on any chart.
 
-Mira: ${know} costs fuel, and days, and we wouldn't get them back. If we don't go, then we heard it, and we didn't go.
+Mira: ${know} costs fuel, and days, and we wouldn't get them back.
 
 Mira: It could be somebody who needs help. It could be somebody who's looking for us. Do we go?`;
     return `The receiver has found something, and there's nobody on watch to tell. It's a voice, or it was one once. It says a few letters and a position, and then it says them again. There's nothing at that position on any chart you've got.
@@ -174,7 +174,7 @@ They're at the back of the commissioning log. She has marked the place with a fe
     if (hat === "future") return `The vault comes back up, and the number holds. In the ring the pipes tick for a while as they cool, and then they stop ticking. People go and get their other blankets.`;
     if (hat === "split") return `You give half to each. Both of the numbers go down, and both of them stop, a little lower than you could have stood if there'd been only one.`;
     const pri = f.vault_priority || "both", mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The power has failed in two places at once: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: I can bring one of them back all the way. The other one won't get better.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
+    let t = `The power has failed in two places at once: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: I can bring one of them back. Save the vault, and we're cold and dark for good. Save the ring, and some of the embryos are gone.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nThe vault was already losing. You signed for that, a while ago. Whatever goes now comes off the smaller number.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths.
     if (elias) t += `\n\nElias: First row in the vault's gone amber. That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}`;
@@ -188,7 +188,7 @@ They're at the back of the commissioning log. She has marked the place with a fe
       rebuild: "I've the ugly little garden in with us, love."
     }[f.hydro] || "I've the best of the trays in with us, love."}`;
     t += pri === "future" ? `\n\nYou've always said that this was for the ones in the vault.${elias ? ` Elias has stopped counting, to see if you'll say it now.` : ``}`
-      : pri === "living" ? `\n\nYou've always said that the living come first. The screen next to you is still counting the others.`
+      : pri === "living" ? `\n\nYou've always said that the living come first.${elias ? ` Elias goes on counting the others.` : ``}`
         : `\n\nYou've kept them both going until now. It was a good trick, and it's over.`;
     const last = `${{
       cut: "I've turned down everything that turns down. ",
@@ -366,9 +366,9 @@ The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You
     t += f.tether_rushed
       ? `He has both arms round one tray. It's the only one that's still green.`
       : `He turns round first, and tells the trays that he won't be long.`;
-    if (jiro) t += `\n\nTomas: Is there anybody who didn't make it?\n\nJiro: Rourke. He was the first.\n\nTomas waits, to see whether there's going to be a list.\n\nTomas: They tell me that you got Jiro before me, Commander. You did right. You can't steer by a turnip.`;
+    if (jiro) t += `\n\nTomas: Is there anybody who didn't make it?\n\nJiro: Rourke. He was the first.\n\nTomas waits, to see whether there's going to be a list.\n\nTomas: They tell me that you got Jiro before me, Commander. You did right. Did he ask after me?`;
     else t += `\n\nHe works out which one of you is the Commander.`;
-    return `${t}\n\nTomas: You'd better go in and count the trays before you shake my hand. Then see how you feel about it.`;
+    return `${t}\n\nTomas: Before you shake my hand, will you go in and count the trays?`;
   },
 
   // SUN-SECOND-TELLING-02: Tomas hands over the list, where the first telling has him say it to the ceiling.,
@@ -384,7 +384,7 @@ The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You
 
 He waits until the hatch has shut, and then he pushes a notebook across the blanket to you.
 
-Tomas: I ate the seeds. A third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
+Tomas: It was me. I ate a third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
 
 Tomas: ${lena && f.vault_sacrifice === "future"
       ? `Your doctor tells me that you left the corridors cold sooner than touch the vault. So you'll know what I was supposed to do.`
@@ -398,7 +398,7 @@ It's all written down, in pencil: a date, a name, a weight. The first is Hokkaid
     if (f.ring === "fault") t += `${board}, pressure failure. I was a chaplain for a long time, Commander. Nobody lowers their voice for a pressure failure.`;
     else if (f.ring === "carried") t += `${board}, and that you went in and brought them out yourself. I thought, that's somebody I could give the book to.`;
     else if (f.ring === "named") t += `${board}, and then your own, and ORDERED. I don't say that I like it. But I thought, that's somebody I could give the book to.`;
-    return `${t}\n\nTomas: I'd like the others to be told. You've a ship to run, though. What will you put down?`;
+    return `${t}\n\nTomas: I'd like the others to be told, and I'll stay in the room for it. What will you put down?`;
   },
 
   act2_tether_lie: () => {
@@ -406,7 +406,7 @@ It's all written down, in pencil: a date, a name, a weight. The first is Hokkaid
     if (isAlive("tomas")) t += `\n\nTomas has to countersign. He reads it down to the bottom, and then he reads the bottom again. "You'd have been let off for the truth," he says. He calls you by your name, which he hasn't done since the dock, and he signs.`;
     if (isAlive("amara")) t += `\n\nIt takes Amara two days. She comes and stands beside you while you're washing your hands, with a tablet under her arm, and she takes the towel down, and holds on to it.
 
-"I'd an aunt who kept two sets of books," she says. "Lovely woman. It was how neat they were that gave her away." She hands you the towel. "I do the vault's sums as well as my own, love, and yours don't meet. That's all. I've not said it to a soul, and I'd rather not be the only one you've got to keep quiet for you."`;
+"I'd an aunt who kept two sets of books," she says. "Lovely woman. It was how neat they were that gave her away." She hands you the towel. "Yours don't meet either, love. I've not said it to a soul. I'd be obliged if you'd tell somebody yourself."`;
     return t;
   }
 });
@@ -437,7 +437,7 @@ She has ruled two columns on the back of a work order. One says GO, and it's ful
 
 Mira: ${f.planet === "committed" ? "We'd be coming off the course that you gave us. That's fuel, and that's days" : "That's fuel, and that's days"}, and it's all spent for good.
 
-Mira: I've been at the other column for an hour. What do I put?`;
+Mira: I've been at the other column for an hour. What do I put? Do we go?`;
     return `There's something on the receiver. It's been there for days, by the look of the log, and nobody was listening. It's a few letters and a position, in what used to be a voice. You look up the position, and it's empty.
 
 You work out what it would cost to go. It's fuel, and it's days, and you'd never see either of them again. Then you try to work out what it would cost to leave it, and you find that you've ruled a line, and written nothing under it.`;
@@ -474,7 +474,7 @@ Halfway through a sentence about cargo, it starts on the dead. ${vented
     const pri = f.vault_priority || "both", mira = isAlive("mira");
     let t = `Two breakers go at once, with a bang that you can feel in your teeth. One of them's the vault. The other's the ring that you all live in.
 
-${mira ? `Mira: I can save one of these properly. The other one gets burned while I'm doing it, and it won't be the same again.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
+${mira ? `Mira: I can save one of these. If it's the vault, the ring stays cold and dark for good. If it's the ring, some of the embryos are gone.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
     // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other.
     if (isAlive("elias")) t += `\n\nElias is in the door of the vault, with his hand flat on the nearest cylinder.\n\nElias: This was colder a minute ago.${f.elias_power === "high" ? ` You had me stand over people so that this would get there.` : ``}`;
@@ -622,7 +622,7 @@ The hatch opens, and for a moment nobody goes in. ${f.tug_tree ? `It's what that
 
 He gets hold of your sleeve.
 
-Tomas: Don't you thank me yet. You go in there and count the trays. Then come back and do it, if it's still what you want to do.`;
+Tomas: Don't you thank me yet. Will you go in there first, and count the trays?`;
     return t;
   },
 

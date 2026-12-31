@@ -82,11 +82,7 @@ Then there's only one crate left, and it takes two. They pick it up. They aren't
       // SUN-PAIR-WORDS-01: the words in L-020's register are kept.
       return `Elias gives the watch report in whole sentences. He never does that. There's nothing in any of them. When he has finished, he doesn't go.
 
-"You never asked what the job was for," he says. "She was what the job was for."
-
-He says it to the bulkhead, and he only says it the once.
-
-"You did the math. I'm not arguing the math. Live in it like I have to."
+"You never asked what the job was for," he says to the bulkhead. "It was Mira."
 
 He squares up the report with the edge of the desk. After that it's "Commander," and nothing on either side of it.
 

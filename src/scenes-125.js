@@ -143,7 +143,7 @@ First there's a thin gray edge in the window. Then there's a piece of the sky wi
         mira: `"She's leaning," says Mira. She has her hand on the wall. "Toward it. It's a tenth of a degree. I'll put her back."`,
         sela: `"I am waving to it," says Sela. "It is only polite."`,
         amara: `"Not a light on anywhere," says Amara. "We'd have had to bring our own, love."`,
-        vess: `"I've watched a lot of things go by," says Vess. Half a beat. "It's better in company."`,
+        vess: `"I've watched a lot of things go by," says Vess. "Move over. I can't see."`,
         lena: `"It's smaller than I thought," says Lena. "They mostly are, once you've got them on the table."`,
         elias: `Elias has been watching it for a light. "Nobody there," he says. "I'd have wanted to check."`
       }, orderApart() ? 1 : 2);

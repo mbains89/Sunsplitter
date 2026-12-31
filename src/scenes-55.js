@@ -13,7 +13,7 @@ registerScenes({
       let t = `The vault hatch is warm. You put your palm on it, and take it away again.\n\n`;
       if (isAlive("mira")) t += `"It's the pipe that takes the heat away," says Mira. "It's full. The vault is seven degrees over, and it's climbing one a shift. You won't see anything. They'll just stop being any good, one row after another, starting from the outside."\n\n`;
       else t += `The pipe that takes the heat away is full. The vault is seven degrees over, and it's climbing. You won't see anything. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
-      t += `The heat has to go somewhere. Every other pipe that could take it runs through a place where somebody sleeps, or back into the vault. It isn't a question for an engineer any more. It's about who has to live next to it, and who gets to say so.`;
+      t += `The heat has to go somewhere, and every pipe that could take it runs through a place where somebody sleeps.`;
       // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
       // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
       if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
@@ -36,7 +36,7 @@ registerScenes({
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
         : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       if (isAlive("amara")) t += `Amara: The easy way is through the ring, and the ring's where we sleep. If that's the order, Commander, you'll say it to our faces.\n\n`;
-      if (isAlive("mira")) t += `Mira: There's a junction outside the hull. Cut it, and the heat has somewhere to go. That's forty minutes in that cold. I know what it does to a hand. I wrote the limit.\n\n`;
+      if (isAlive("mira")) t += `Mira: Cut the junction outside the hull, and the heat goes out. It's forty minutes' work, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer.\n\n`;
       t += `Or the outer racks could thaw, and soak it up. What's in them would never be any good again.\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
@@ -206,8 +206,8 @@ registerScenes({
     },
     text: () => {
       let t = `The heat goes out of the walls a little at a time. The pipes tick all night.\n\n`;
-      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. The people in the ring haven't.\n\n`;
-      else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty. The number over the hatch has gone down, and it isn't going to go up again.\n\n`;
+      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. The people have burned hands.\n\n`;
+      else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
       else t += crisisWayAfter("custody"); // SUN-CRISIS-BRANCHES-01

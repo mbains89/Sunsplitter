@@ -14,9 +14,7 @@ registerScenes({
     text: () => {
       let t = `Vess writes down that you said yes. She puts the time. Then she gets out another form.
 
-"There's a second request," she says. "I didn't want you to think that it was why I'd made the first one." She clears her throat. "I can send one more message a long way, before the big dish goes for good. It could go to what's left of Dawnbreak, or it could go to Earth, if Earth's still on that side of us. After that we're out of reach. I've got six years of logs, and I'm the only one who's read them. I'd like there to be two."
-
-Nobody that far away would ever hear from this ship again.`;
+"Second request," says Vess. "I waited until you'd answered the first." She clears her throat. "There's one long message left in the big dish. After that we're out of reach of anybody. I've got six years of logs from Dawnbreak, and one person has read them. I'd like there to be two."`;
       if (isAlive("mira")) {
         t += `\n\nMira has the other half of the headset on. She has heard all of it. She doesn't say anything. She writes how many minutes are left on the board, and turns it so that you can see.`;
       }
@@ -30,7 +28,7 @@ Nobody that far away would ever hear from this ship again.`;
         reply: [`Vess sends them while you stand there. Every name goes first, in the order that she lost them, and then all six years. It takes four minutes. The dish holds until the last page, and after that it's only a dish.`,
           { who: "vess", text: `"Sent," says Vess. She watches the light until it goes out. "There's a copy for you. It's long. It isn't due back." She walks you as far as the hatch. "Good night, Commander," she says, and then, half a beat late, "I haven't had anybody to say that to."` }] },
       { text: "Keep it for the ship. Her logs can wait.", next: "act3_spine_next", affinity: { vess: 2 }, trust: { vess: -2 },
-        reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting," she says. "They've got very good at it." She stays, though. She'd only asked for that because she didn't know what else to ask for.` }] }
+        reply: [{ who: "vess", text: `"Understood," says Vess. She closes the request. "They won't mind waiting. They've got very good at it." She stays, though. "Third request," she says. "Say good night before you go."` }] }
     ]
   },
 

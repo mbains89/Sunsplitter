@@ -28,7 +28,7 @@ Lena: I'm quicker by myself. I'd like you to know that first. Do you want it?`;
 }
 function cabinetChoices(choices) {
   return saidOtherwise(choices, [
-    { text: "Close her hand on it. She doesn't have to ask you.",
+    { text: "Close her hand on it. She won't have to ask.",
       reply: [{ who: "lena", text: `Lena puts both of the keys on one string, and hangs it round her neck. She keeps hold of them for a moment, through her shirt. "Right," she says. "Then I'll try not to need it."` }] },
     { text: "Take the key. Nothing big gets done without you.",
       reply: [{ who: "lena", text: `"Then the last box waits for you," says Lena. "If you're asleep, I'll wake you. If you're at the far end of the ship, somebody will be lying here while you walk back. I'll write down how long it took."` }] }
@@ -51,13 +51,13 @@ Elias: This week they'll turn up, because they're frightened. Next week they'll 
 
 He puts the point of his pencil on the last line. ANYONE WHO DOESN'T TURN UP, it says, and then there's a space.
 
-Elias: I've left that one for you. I know what I'd put. What would you?`;
+Elias: I've left that one for you. I know what I'd put. What happens to somebody who doesn't turn up?`;
 }
 function rosterChoices(choices) {
   return saidOtherwise(choices, [
-    { text: "\"Put what you'd put.\" He runs security, and he sets the hours.",
+    { text: "\"You decide.\" He runs security, and he sets the hours.",
       reply: [{ who: "elias", text: `NO SUPPER, he writes. He doesn't have to think about it. Then he puts the keys to the gun locker on his belt. "If there's a name, you hear it from me first," he says.` }] },
-    { text: "\"Comes to see the Commander.\" Security stays with you. No freelancing.",
+    { text: "\"Send them to me.\" Security stays with you.",
       reply: [{ who: "elias", text: `COMES TO SEE THE COMMANDER, he writes. He reads it over. Then he takes the whole roster down off the wall, and gives it to you, with the pencil. "They'll come at three in the morning," says Elias. "They do."` }] }
   ]);
 }
@@ -86,7 +86,7 @@ function fuseChoices(choices) {
   return saidOtherwise(choices, [
     { text: "BERTHS. People will be warmer, and a few of the embryos won't last." },
     { text: "VAULT. Nothing in it is lost, and the berths stay cold, and everybody will know why." },
-    { text: "Both. Have her make a second one, out of the stores.",
+    { text: "Both. Have her make a second fuse, out of the stores.",
       reply: [{ who: "mira", text: `Mira makes it out of a door hinge and the copper from six good radios. It goes in next to the other one, and it hums. "That holds until it doesn't," she says. "I'll tell you which week. I won't be early."` }] }
   ]);
 }

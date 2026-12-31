@@ -875,19 +875,19 @@ const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
     `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
-    `The cold down here gets into the frames, and they've started to say so. There's less on the supper list this week, too.`,
+    `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
     `The shaking has already warped two doors, and half a shelf of the food is on the deck.`,
-    `There's food all along the corridor, shaken out of the dry store, and a long new crack above it.`,
+    `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
     `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and the crates down that side are ruined.`,
+    `There's frost inside the dry store as well, and some of the food's ruined.`,
     `The next frame along has started to tick. The one after that is where you keep the food.`),
   act3_crisis_declare: () => inTelling(
     `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the frames, and into the dry store behind them. You can smell which crates.`,
+    `The heat has got into the dry store. You can smell which crates.`,
     `A frame at the bow has gone soft already, and the dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
     `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,

@@ -9,7 +9,7 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const sac = state.flags.vault_sacrifice;
       // SUN-LAST-TABLE-01: the recap is a form, because it was one already.
-      let t = `There's a form for this. The Commander fills it in before the last order of a voyage, so that somebody can read it afterward.\n\n`;
+      let t = `There's a form for this. The Commander fills it in before the last order of a voyage.\n\n`;
       t += `Survivors: ${visibleLivingCrewCount()}. Hull ${state.integrity}%. Cohesion ${state.cohesion}%. Supplies ${state.supplies}%.\n`;
       t += `Embryos ${state.embryos}%.
 

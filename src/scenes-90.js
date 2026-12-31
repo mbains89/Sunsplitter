@@ -22,7 +22,7 @@ const COLD_BESIDE = {
   mira: `Mira lies as straight as a ruler. "You're thirty-six point nine," she says. "I'm thirty-six point one. It'll take about ten minutes." It takes about ten minutes. She doesn't move away when it's done.`,
   amara: `"Budge up," says Amara, and puts half a blanket over you that smells of tomatoes. She talks, very quietly, about nothing at all, about a dog that she had. You don't hear the end of it. You never do find out about the dog.`,
   sela: `Sela asks first. "May I?" she says. Then she puts her back against yours, carefully, like somebody setting down a glass. You can feel her breathing. At some point in the night she says a name, and it isn't yours, and you don't tell her.`,
-  elias: `Elias is on the outside, facing the door, with his boots on. "Somebody's got to be the wall," he says. He's as warm as an oven. It turns out that he snores, and that nobody aboard is brave enough to tell him.`
+  elias: `Elias is on the outside, facing the door, with his boots on. "Am I off duty, Commander?" he says. By the time you've answered, he's snoring. Nobody aboard is brave enough to tell him in the morning.`
 };
 
 // The line that time_pass keeps for each of them. Text only.
@@ -100,7 +100,7 @@ A picture has come up in the galley, of a man picking up a box. He looks very ha
       if (isAlive("amara")) t += `\n\nEverybody's in here with you but Amara. She'd only gone into the cold store for a cup of beans. "I'm grand, love," she calls, through the door. "I've my coat on."\n\nHer coat is on the hook next to you.`;
       if (isAlive("lena")) t += isAlive("amara") ? `\n\n"It's nine below in there," says Lena, quietly. "She can have forty minutes. She can't have fifty."`
         : `\n\n"He's going to hurt his back," says Lena, watching the man with the box.`;
-      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "I'd enjoy it. It also runs the pressure doors, so think about that before you say yes."`;
+      if (isAlive("mira")) t += `\n\n"I can take the lock controller out," says Mira. "It also runs the pressure doors, and I can't promise that they'll shut again."`;
       if (isAlive("elias")) t += `\n\n"I passed this in March," says Elias, to the wall. The wall says that it has no record of that.`;
       return t;
     },
@@ -161,7 +161,7 @@ No one says anything for a bit.`;
     },
     get choices() { return [
       { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
-      { text: "Borrow the vault's heat until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
+      { text: "Take heat from the vault until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
         reply: [`It comes through the vents at about midnight, and it smells faintly of metal.`,
           { who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena. She sits down, all at once, on the deck.` : `It's the best thing that you've heard all night.`}` },
           `In the morning the number on the vault board has gone down. Nobody asks where the heat came from.`] },

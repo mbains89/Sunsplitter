@@ -138,7 +138,7 @@ const BERTH_ANSWERS = {
     cold: `"I've brought you every fault on this ship, with the time that I found it," says Mira. "You had that one the whole way."` },
   tomas: { warm: `Tomas gets up and fills your cup, because it's the only one that's empty. "Drink that," he says. "I've never known it to put a thing right. But people do seem to like to have something in their hands."`,
     cold: `"I've put out a plate for you every night," says Tomas. He isn't angry. It would be easier if he were. "I'd have put it out anyway. I'd like to have known who I was doing it for."` },
-  amara: { warm: `"They were mine, those two," says Amara. "I'd made out their rota." She wipes her eyes with the back of her wrist, and it leaves soil. "I'm that angry with you, love. Stay where you are. I'm not finished, and I'll want you there when I am."`,
+  amara: { warm: `"They were mine, those two," says Amara. "I'd made out their rota." She wipes her eyes with the back of her wrist, and it leaves soil. "Stay where you are, Commander. I'm not finished with you, and I'll want you there when I am."`,
     cold: `"They were mine," says Amara. "I'd their names inked on two pairs of gloves." She gets up and goes out, and you can hear her in the passage, standing still. Then she comes back in and sits down. "Well, go on with your tea," she says.` },
   jiro: { warm: `"The passenger list never balanced," says Jiro. "I'd put it down to my adding up." He makes a small mark in his book. "Thank you. I prefer it to be you."`,
     cold: `"You had the right list the whole time," says Jiro, "and you let me go on working from the wrong one." He shuts his book. It's the only noise that he makes all evening.` },

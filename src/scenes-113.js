@@ -63,7 +63,7 @@ Elias hasn't been watching the table. He has been watching your hands.
 
   event: {
     image: "images/corridor_variant_3.jpg",
-    text: () => `At three in the morning the alarm goes off, on every deck. It's you. You did it. You're standing at the end of the corridor with a stopwatch.
+    text: () => `At three in the morning you sound the alarm, on every deck. You're standing at the end of the corridor with a stopwatch.
 
 There are nine pressure doors between the berths and the bow. You want every one of them shut, with everybody on the right side of it.${beforeCrew({
       lena: `Lena comes out with a bag in each hand and one boot on. She takes one look at you. "Oh, you utter swine," she says, and keeps running.`,
@@ -183,7 +183,7 @@ She winds the end of her headset round her finger.
 "I used to think about you. I didn't have a lot of people to choose from. I used to think, there's somebody else out there who's counting." The wire goes round again. "It said that there was a microphone on the door. They only said it once. I thought, somebody ought to ask about that."`,
         choices: [
           { end: "heard", text: "Tell her that you heard them knocking.", trust: { vess: 5 },
-            reply: [{ who: "vess", text: `"How long for?" says Vess. You tell her. She nods, and doesn't say that she's sorry, or that it wasn't your fault. "I listened to an empty channel for six years," she says. "You can stop. It doesn't mean that you've hung up on them."` }] },
+            reply: [{ who: "vess", text: `"How long for?" says Vess. You tell her. "That's how long they knocked," she says. "How long have you been listening?" You haven't told anybody that. "You can stop," says Vess. "It isn't hanging up on them."` }] },
           { end: "watch", text: "Ask her to walk the doors with you tonight.", affinity: { vess: 5 },
             reply: [{ who: "vess", text: `"All right," says Vess. She goes and gets her boots. She does the counting, out loud, and at every door she says a number and then waits, and you find out that you're supposed to say "present."` }] }
         ]

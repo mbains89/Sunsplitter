@@ -42,7 +42,7 @@ const CRISIS_WAYS = {
   },
   dawn: {
     due: () => isAlive("vess") && !!state.flags.dawn_end,
-    breath: { line: () => `Vess: You're trying to clean the whole ship. I never did. I kept one good room, and I opened the rest to outside until whatever it was had died. You'd all have to fit in the room.`,
+    breath: { line: () => `Vess: Don't clean the whole ship. I never did. Keep one good room, and open the rest to outside until whatever it is has died. Count heads first. I only ever had the one.`,
       choice: { text: "Do it Vess's way. Everybody in one room, and the rest open to space.", next: "breath_oneroom", alive: "vess", effects: { integrity: -4, cohesion: 2 } } },
     custody: { line: () => `Vess: When she ran hot I boiled the bath. Then I opened a window. It takes the heat with it. You only get to do it once per bath.`,
       choice: { text: "Do it Vess's way. Boil the water, and let it go.", next: "custody_steam", alive: "vess", effects: { supplies: -8 }, lean: { future: 1 } } }

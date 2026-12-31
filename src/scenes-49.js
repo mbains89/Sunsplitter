@@ -58,7 +58,7 @@ registerScenes({
       }
       // MAKE iff promises.tomas absent
       if (!state.promises.tomas) {
-        t += `${state.flags.trays_dead ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask. Words are cheap tonight. That's exactly when they're worth taking."`;
+        t += `${state.flags.trays_dead ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask."`;
       } else {
         // BREAK-ASK or FLOOR
         const made = [];
