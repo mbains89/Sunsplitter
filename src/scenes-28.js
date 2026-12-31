@@ -5,8 +5,8 @@
 // ahead (Deck 4 takes its share when it was patched or left open). One source for final_choice's text and its orders.
 function holdOrder() {
   const debt = relationshipDebtors();
-  const by = isAlive("jiro") && (state.trust.jiro || 0) >= 35 && !debt.includes("jiro") ? "jiro"
-    : isAlive("mira") && (state.trust.mira || 0) >= 40 && !debt.includes("mira") ? "mira" : "rough";
+  const by = isAlive("jiro") && !isWary("jiro") && !debt.includes("jiro") ? "jiro"
+    : isAlive("mira") && !isWary("mira") && !debt.includes("mira") ? "mira" : "rough";
   const deck4 = state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound";
   return { by, deck4, need: by === "rough" ? 12 : 10,
     cost: { integrity: (by === "rough" ? 4 : 0) + (deck4 ? 12 : 0), cohesion: (by === "rough" ? 3 : 0) + (deck4 ? 4 : 0) } };
@@ -179,10 +179,12 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
       // SUN-OVERRULED-01, SUN-SHIP-WRITES-01, SUN-SHORT-HUBS-01: one voice, and then the question.
       if (state.flags.patch !== "aborted" && !formRead && lastOrderPerson()) t += `${lastOrderPerson()}\n\n`;
+      if (state.flags.patch !== "aborted" && !formRead && whoIsWithYou()) t += `${whoIsWithYou()}\n\n`; // SUN-OPINIONS-01
       t += `What do you order?`;
       return t;
     },
     asks: () => [
+      whyNotAsk(), // SUN-OPINIONS-01
       { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
       { who: "jiro", say: "What if we don't go anywhere?", answer: "Jiro: Then this is where we live. I'd have to stop calling it a position, and start calling it an address." },
       !nearlyAlone() && { who: "lena", say: "How much more can they take?", answer: "Lena: One more hard thing. Anybody can do one. Don't ask me about two." }

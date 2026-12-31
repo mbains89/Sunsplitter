@@ -185,8 +185,8 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
 Elias: Six minutes. Then it's in the bunks. The last of the good sealant would shut it. Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
 
-Elias: Or I go in, and hold the handle down. That takes longer than there's air in the suit. If it's that, nobody opens up until the gauge is flat.`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: What's the order, Commander?`;
+${eliasByHand(`Elias: Or I go in, and hold the handle down. That takes longer than there's air in the suit. If it's that, nobody opens up until the gauge is flat.`)}`;
+    return t + eliasHidOneLine() + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: What's the order, Commander?`;
   },
 
   act3_lethal_mira_board: () => {
@@ -247,8 +247,8 @@ Object.assign(TOLD_THIRD, {
 
 Elias: Six minutes, and it's where people sleep. All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
 
-Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open.`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: Right. Is it the sealant, the brace, or me?`;
+${eliasByHand(`Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open.`)}`;
+    return t + eliasHidOneLine() + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: Right. Is it the sealant, ${isWary("elias") ? `or the brace` : `the brace, or me`}?`;
   },
 
   act3_lethal_mira_board: () => {
