@@ -62,7 +62,7 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela") || hasMark("sela", "spoken")) {
-        opts.push({ text: "Paint four hundred more, so that nobody can tell which are real.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? { who: "sela", text: `Sela: Four hundred.\n\nShe looks into the tin.\n\nSela: I will need a bigger pot.` } : `You start that night, at the blind corner by the galley. The first one isn't very round.`,
+        opts.push({ text: "Paint four hundred more, so that nobody can tell which are real.", next: "final_choice", effects: { cohesion: 5 }, flag: { sun_doctrine: "doctrine" }, lean: { living: 3 }, affinity: { sela: 10, jiro: 4, elias: -6 }, trust: { sela: 8 }, reply: [isAlive("sela") ? { who: "sela", text: `Sela: Four hundred. This time I choose where they go.\n\nShe looks into the tin.\n\nSela: I will need a bigger pot.` } : `You start that night, at the blind corner by the galley. The first one isn't very round.`,
           !visibleLivingCrewCount() ? `It takes you most of a watch to do eleven. You've got nothing else to do, and it's surprising how much better you feel.`
           : nearlyAlone() ? `The two of you do eleven, before supper. Nobody could say that they were good.`
           : `By the next watch there are eleven new ones, and one of them has a face. ${isAlive("sela") ? `Hers are the round ones. Somebody will have to go back and spoil those.` : `Nobody will say who did it.`}`] });

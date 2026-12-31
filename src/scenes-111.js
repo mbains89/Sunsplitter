@@ -65,7 +65,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
 By the evening there's a table in the corridor. You didn't put it there. It has one chair on your side and one on the other. In the middle, on a folded cloth, there's a bell. It has come off the galley timer.
 
 You look at that for a while.${beforeCrew({
-      sela: `"People like to know how long they have got," says Sela.`,
+      sela: `"I like to know how many mornings I have," says Sela.`,
       mira: `Mira has a cup with two names on it. "I can prove which one is older," she says. "I've brought photographs."`,
       lena: `Lena has made herself a number, out of the back of a dressing. It's number one. "I'm not queueing twice," she says.`
     })}`,
@@ -137,7 +137,7 @@ It takes six days. There's always somebody going in, and somebody coming out, an
     choice: { text: "Hold a hearing. Somebody has to speak for the vault.", effects: { embryos: -6, supplies: -3, cohesion: 1 } },
     text: () => {
       const said = {
-        sela: `"They cannot come," says Sela, "so I will say it for them. They would like to have been asked. That is all. They do not say no. They have never been asked for anything."`,
+        sela: `"They cannot come," says Sela, "so I will say it for them. They would like..." She stops. "No. I was going to give you their answer. Nobody has asked them. I have not asked them, either."`,
         jiro: `"There are more of them than of us," says Jiro. "They're also younger." He looks at his notes. "That's all I've got. I thought that there would be more."`,
         elias: `"They haven't got anybody," says Elias. "That's it. That's the case." He sits down, and then he gets up again. "They're not any trouble," he adds.`,
         tomas: `"I've sat with people who couldn't speak up," says Tomas. "You look at what they've got left, and you say that. This lot have got everything left. That's their case."`,
@@ -203,7 +203,7 @@ He looks at his hands.
 "They all came back. They said that you'd been very fair." He turns one hand over. "I've thought about that word a lot. I'd have liked it better if one of them had said that you were in a temper."`,
         choices: [
           { end: "names", text: "Ask him who they were.", trust: { tomas: 5 },
-            reply: [{ who: "tomas", text: `He tells you. He remembers every one, and what they did for a living, and what was wrong with them. It takes most of the night. "There," says Tomas. "Now there's two of us carrying it, and it's still heavy, but it's got handles."` }] },
+            reply: [{ who: "tomas", text: `He tells you. He remembers every one, and what they did for a living, and what was wrong with them. It takes most of the night. "There," says Tomas. "Now if I forget one of them, I can come and ask you."` }] },
           { end: "yes", text: "\"I'm in a temper now, if it helps.\"", affinity: { tomas: 5 },
             reply: [{ who: "tomas", text: `Tomas laughs so hard that he has to hold on to the table. "It does," he says. "It does help, God forgive me. Stay like that."` }] }
         ]

@@ -111,7 +111,7 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
         opts.push({ text: "Go after Tomas.", flag: { said_charts: "tomas" }, next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `Tomas: I'll be civil by the briefing. You can have that from me. Let me have the hour.` }] });
       }
-      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for nineteen days.` }] });
+      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for nineteen days. All of them are coming?` }] });
       return opts;
     }
   },

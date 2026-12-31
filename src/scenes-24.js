@@ -242,9 +242,7 @@ act3_lethal_mira_end: {
   },
   get text() {
     // SUN-LATE-ALARMS-01
-    let t = `On the board the two lines come together, until there's only one line.
-
-The shudder goes out of the deck. You hadn't noticed how long you'd been clenching your teeth. It's a clean repair. It will still be a clean repair in ten years.
+    let t = `On the board the two lines come together, until there's only one line. The shudder goes out of the deck. It's a clean repair. It will still be a clean repair in ten years.
 
 The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.
 

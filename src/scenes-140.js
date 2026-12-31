@@ -65,7 +65,7 @@ You sit down on the other side of the lid. She thinks about whether to tell you 
     },
     choices: [
       { text: "\"Can I be Blue?\"", next: "lives_back", flag: { blue: "blue" }, affinity: { vess: 7 }, trust: { vess: 4 }, remember: "Vess has a game for two that she played by herself for six years. You sat down on the other side.",
-        reply: [{ who: "vess", text: `She looks at the blue side, as if she was asking it something. "Blue says all right," says Vess.\n\nYou move a washer. She stares at it. "Blue would never do that," she says. "That's a terrible move." She's sitting up very straight. She hasn't the least idea what you're going to do next, and it's the best thing that has happened to her all week. "Go again," says Vess.` }] },
+        reply: [{ who: "vess", text: `She looks at the blue side, as if she was asking it something. "Blue says all right," says Vess.\n\nYou move a washer. She stares at it. "Blue would never do that," she says. "That's a terrible move." She's sitting up very straight. "Go again," says Vess.` }] },
       { text: "\"Deal me in. I'll be somebody new.\"", next: "lives_back", flag: { blue: "new" }, affinity: { vess: 6 }, trust: { vess: 5 }, remember: "Vess has a game for two that she played by herself for six years. You sat down on the other side.",
         reply: [{ who: "vess", text: `She finds you some brass nuts to be going on with. She beats you in six moves, and she's so surprised that she checks it.\n\n"I've never beaten anybody else," says Vess. She looks at you, and she can't stop looking. "There's a face on it," she says. "When you lose. Do it again."` }] },
       { text: "\"What's Blue like?\"", next: "lives_back", flag: { blue: "like" }, affinity: { vess: 5 }, trust: { vess: 7 }, remember: "Vess has a game for two that she played by herself for six years. You sat down on the other side.",
@@ -90,7 +90,7 @@ She turns it round, so that you can read it. She has put a pencil mark next to o
 
 You look at the six pencil marks.
 
-"That's how," says Vess. "That's the cheating. Blue let me win." Her voice cracks on it, and she waits until it's level. "That was me. There wasn't anybody else there. I must have done that, and I don't remember doing it."`;
+"Blue let me win," says Vess. Her voice cracks on it, and she waits until it's level. "That was me. There wasn't anybody else there. I must have done that, and I don't remember doing it."`;
     },
     get choices() { return [
       { text: state.flags.blue === "like" ? "\"You said that Blue had good manners.\"" : "\"Then somebody was looking after you.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { blue_end: "manners" }, affinity: { vess: 6 }, trust: { vess: 6 }, remember: "Vess found out how Blue cheated. Blue let her win on her birthdays.",

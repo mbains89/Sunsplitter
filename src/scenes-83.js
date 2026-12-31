@@ -24,7 +24,7 @@
 
 Object.assign(LIVES_BEATS, {
   plate: { cast: ["elias", "amara"], due: id => id === "time_pass" && livesHas("plate") && !state.flags.plate },
-  plate_left: { cast: ["elias"], due: id => id === "vault_sacrifice" && !!state.flags.plate && !state.flags.plate_end && !isAlive("amara") },
+  plate_left: { cast: ["elias"], due: id => livesVaultPlace(id) && !!state.flags.plate && !state.flags.plate_end && !isAlive("amara") },
   plate_late: { cast: ["elias", "amara"], due: id => id === "course_open" && !!state.flags.plate && !state.flags.plate_end },
   dose: { cast: ["lena", "mira"], due: id => id === "time_pass" && livesHas("dose") && !state.flags.dose },
   dose_late: { cast: ["lena", "mira"], due: id => id === "course_open" && !!state.flags.dose && !state.flags.dose_end },
@@ -237,7 +237,7 @@ Lena opens her mouth and shuts it again. You don't often get to see that.`,
 
 "I haven't got the time to sleep," says Lena. She says it lightly, and then she hears it. Nobody says anything. "That's a figure of speech," she says. "It's also a prognosis."
 
-"I know what it is," says Mira. "I've worked it out. You've got a certain number of hours, and you're spending all of them on us, and I don't think that you've checked the total." The torch is shining on her. She puts her hand up against it. "I'd like you to have some that aren't for anything. I don't know how to say it better than that. I turned off the lights."`;
+"I know," says Mira. "I've added up your hours." The torch is shining on her, and she puts her hand up against it. "They're all for us. I'd like you to have some that aren't for anything. So I turned off the lights."`;
       return t;
     },
     choices: [

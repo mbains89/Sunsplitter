@@ -21,7 +21,7 @@ registerScenes({
     get text() {
       let t = `Every berth has a card in a slot at the end, with a name on it. There's a family of four, all in a row. There's half a corridor for hydroponics. None of them got any further than the pad.
 
-Somebody has taped a list inside a locker door. It's only first names. A few have been crossed out in a different pen, and then whoever it was stopped, about halfway down.
+Somebody has taped a list of first names inside a locker door, and crossed a few of them out, and stopped halfway down.
 
 The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please.
 
@@ -35,7 +35,7 @@ The ship was built for one launch day, and left on another. Nobody has told the 
       if (!state.flags.manifest && isAlive("amara")) {
         return [
           {
-            text: "Read the names.",
+            text: "Read her list.",
             next: "berths_manifest",
             effects: { cohesion: 2 },
             flag: { manifest: "read" },
@@ -95,7 +95,7 @@ The ship was built for one launch day, and left on another. Nobody has told the 
   quiet_sela: {
     text: () => `Sela is sitting by the bulkhead that doesn't open any more. The others go past it quickly, and look at the other wall.
 
-She has a loose piece of plating on her knees, and she's painting a yellow circle on it. ${state.flags.list_held ? `It isn't one of the twenty-three. She has looked at the card twice, to be sure.` : `There are twenty-three to do on the walls. She has them on a card, with the paces, and the people who gave it to her said that it was a blessing. This one isn't on the card.`}
+She has a loose piece of plating on her knees, and she's painting a yellow circle on it. ${state.flags.list_held ? `It isn't one of the twenty-three. She has looked at the card twice, to be sure.` : `She has a card for the walls, with twenty-three circles on it and the paces for each. It's a blessing, the people who gave it to her said. This one isn't on the card.`}
 
 "I hope that it is allowed," says Sela. "I do not know who I would ask."
 

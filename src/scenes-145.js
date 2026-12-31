@@ -126,7 +126,7 @@ const OWN_NOW = {
     fair: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, own: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     mine: `Sela has your pen behind her ear. When you need to sign something, she lends it to you.`, given: `Sela lets her ladle go round the table by itself. She watches it the whole way.` },
   tomas: { too: `Tomas is eating while it's hot. He has a full bowl, and he isn't looking into anybody else's.`, no: `Tomas is eating while it's hot. He has a full bowl, and he isn't looking into anybody else's.`,
-    sela: `Tomas asks Sela something, across the table. "Not yet," says Sela. He nods, and he goes on eating. He looks quite happy.`, vault: `Tomas is eating while it's hot. He's kept a place next to him, and he won't say who it's for.` },
+    sela: `Tomas asks Sela, across the table, what she thinks. "I have not finished listening," says Sela. He nods, and he goes on eating.`, vault: `Tomas is eating while it's hot. He's kept a place next to him, and he won't say who it's for.` },
   jiro: { one: `Jiro gives somebody the time, and he says "about." Everybody looks up.`, aloud: `Jiro does the sum for the soup out loud. He gets it wrong, and he puts it right, and he goes on eating.`, night: `Jiro is telling them about the night that you flew the ship into a moon.`,
     lamp: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`, error: `Jiro has sat down at the loud end. He's lost at cards already, and he's asking for the rule in writing.`,
     chair: `Jiro has put out the chair next to his. He tells everybody who tries to sit in it that it's taken, until you do.`, asked: `Jiro has put out the chair next to his. "Would you like to sit here?" he says. He has been practicing.`,
@@ -186,13 +186,13 @@ registerScenes({
 
 "'The Commander is unfit for duty for twenty-four hours,'" says Lena. "'Four hours' sleep since Sunday. Put salt in the coffee. Said good night to a door.'" She turns the page round. "It needs two doctors to sign it. I've signed it twice."${isAlive("elias") ? `
 
-"It's legal," says Elias. He sounds impressed.` : ""}`;
+"It's legal," says Elias. He reads the form again. "I'd qualify."` : ""}`;
     },
     choices: [
       { text: "Go to bed. She can have the ship for a day.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_lena: "slept" }, affinity: { lena: 5 }, trust: { lena: 5 }, remember: "Lena took you off duty for a day, on paper, and you went.",
         reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom. No, they can't talk to the Commander, and does it hurt when they press on it?` }] },
       { text: "Tear it up. You're still in command.", next: "lives_back", effects: { cohesion: -1 }, flag: { want_lena: "torn" }, trust: { lena: -4 }, remember: "Lena tried to take you off duty, and you tore it up.",
-        reply: [{ who: "lena", text: `Lena picks up both halves, and she puts them in her pocket. "Of course," she says. She's very polite about it. She's polite to you for nine days.` }] },
+        reply: [{ who: "lena", text: `Lena picks up both halves, and she puts them in her pocket. "Of course," she says. She's polite to you for nine days.` }] },
       { text: "Send her to bed instead. She hasn't slept either.", next: "lives_back", flag: { want_lena: "first" }, affinity: { lena: 6 }, trust: { lena: 2 }, remember: "Lena tried to take you off duty. You sent her to bed instead.",
         reply: [{ who: "lena", text: `"I'm a doctor," says Lena. "It's different." She hears herself say it. She crosses out your name, and writes in her own. "Two hours," she says.` }] }
     ]
@@ -220,7 +220,7 @@ She has the same form with her. This time it's her own name on it, and the line 
       { text: "Sit with her until she's asleep.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_lena: "sat" }, affinity: { lena: 8 }, trust: { lena: 4 }, remember: "You sat with Lena until she went to sleep.",
         reply: [{ who: "lena", text: `"If you hold my hand, I'll break it," says Lena. She lasts four minutes. When you get up to go, she tells you to stand up straight. Her eyes are shut.` }] },
       { text: "Say no. You can't spare her yet.", next: "lives_back", flag: { had_lena: "kept" }, trust: { lena: 3 }, remember: "Lena asked you for a day off, and you couldn't give it to her.",
-        reply: [{ who: "lena", text: `"No," says Lena. "I'd have said the same." It takes her two goes to get up. "The awful thing is that I'm pleased," she says.` }] }
+        reply: [{ who: "lena", text: `"No," says Lena. "I'd have said the same." It takes her two goes to get up. "Put me down for tomorrow, too," she says.` }] }
     ]
   },
 
@@ -306,7 +306,7 @@ ${doubt ? `"It sounds all right to me," says ${crew[doubt].first}.
       { text: "Overrule her. Turn it back on.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_mira: "on" }, trust: { mira: -5 }, remember: "Mira turned off the hot water without asking, and you had it turned back on.",
         reply: [{ who: "mira", text: `She does it herself, in front of you. "It's on," says Mira. "I've written down the time, and who said so." Down the corridor somebody cheers. She doesn't look round.` }] },
       { text: "Have her open it up. You want to see this crack.", next: "lives_back", effects: { supplies: -1 }, flag: { want_mira: "apart" }, affinity: { mira: 5 }, trust: { mira: 3 }, remember: "Mira turned off the hot water without asking. You told her to take the heater apart.",
-        reply: [{ who: "mira", text: `"That's eleven hours," says Mira. She already has the spanner in her hand. You've made her day, and she'd be very surprised to hear it.` }] }
+        reply: [{ who: "mira", text: `"That's eleven hours," says Mira. She already has the spanner in her hand.` }] }
     ]
   },
 
@@ -425,7 +425,7 @@ It's been like this since you had them sing. ${asks ? `${crew[asks].first} wants
       ];
       return [
         { text: "Ask her again. This time, wait for the next bit.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "told" }, affinity: { amara: 9 }, trust: { amara: 4 }, remember: "You asked Amara about herself, and you waited for the answer.",
-        reply: [{ who: "amara", text: `"Small," says Amara. You wait. She looks at the hatch. "I'd a brother who was smaller," she says, and she sits down. It turns out that there was a next bit. It goes on until two.` }] },
+        reply: [{ who: "amara", text: `"Small," says Amara. You wait. She looks at the hatch. "I'd a brother who was smaller," she says, and she sits down. She talks until two.` }] },
         { text: "Offer to call them off.", next: "lives_back", flag: { had_amara: "grand" }, affinity: { amara: 5 }, trust: { amara: 5 }, remember: "The whole ship started asking Amara how she was. She isn't used to it.",
         reply: [{ who: "amara", text: `"You will not!" says Amara. She's shocked. "They mean it, the creatures." She goes off to be asked something else.` }] }
       ];

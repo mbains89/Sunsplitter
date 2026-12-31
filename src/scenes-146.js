@@ -37,7 +37,7 @@ registerScenes({
 
 It isn't true. You found those tins an hour ago, behind the flour. They're full.
 
-What he did eat, starving in the annex, was a third of the seed vault. Nobody has ever punished him for that.
+He did eat a third of the seed vault, starving in the annex. Nobody has ever punished him for that.
 
 He's looking straight at you.`;
     },
@@ -64,7 +64,7 @@ He's looking straight at you.`;
 
 He sits down across from you.
 
-"I ate them," says Tomas. "Thirty-one kinds of seed. I knew what they were, and I was hungry. I'd like to know if that can be forgiven. I can't find out by myself."`;
+"I ate them," says Tomas. "Thirty-one kinds of seed. I knew what they were, and I was hungry. On the wards, when somebody had a thing like that, they sent for me." He turns his cup round. "Who do I send for?"`;
     },
     get choices() {
       return [

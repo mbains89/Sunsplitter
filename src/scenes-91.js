@@ -48,7 +48,7 @@ const LOCKER_CLUES = {
   sela: { ask: "Ask Sela. He talked to her while she painted.", fits: code => code.includes("0"),
     yes: `"He liked my circles," says Sela. "He told me that there was one in his number, too. He was pleased about it. I thought that he meant a house."`,
     no: `"He liked my circles," says Sela. "He told me that he was sorry there was not one in his number. I thought that he meant a house."`,
-    note: fits => fits ? "Sela: there's a zero in it." : "Sela: there's no zero in it." }
+    note: fits => fits ? "Sela: there is a zero in it." : "Sela: there is no zero in it." }
 };
 
 // A save without a number never gets here; the first one stands in for a scene that is opened by itself.

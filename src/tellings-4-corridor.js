@@ -53,7 +53,7 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
 
 ${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it. Several of them have seen it twice.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
+The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
@@ -94,7 +94,7 @@ The heading is still good. You can have it, if you want it, and the ring will pa
     }
     if (isAlive("lena")) t += `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
     if (isAlive("elias")) t += `Elias has the end of the bench, by the hatch, with one leg over it, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) t += `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." She looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
+    if (isAlive("mira")) t += `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
     if (isAlive("jiro")) t += f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
     if (isAlive("amara")) t += `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) t += `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
@@ -122,7 +122,7 @@ The heading is still good. You can have it, if you want it, and the ring will pa
   outside_lock: () => {
     let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;
     if (state.integrity < 45) t += `You put your hand on the wall there. It's ticking, like a car that's just been switched off.\n\n`;
-    return t + `The plates are in a crate by the lock. There's a torch that has to be hit once before it lights. There are two suits, because nobody goes out alone. Whoever is in the other one has the far end of your line.\n\nYou're one of them. That leaves the line.`;
+    return t + `The plates are in a crate by the lock. There are two suits, because nobody goes out alone. Whoever is in the other one has the far end of your line.`;
   },
 
   radio_desk: () => `The relay bay is the only room on the ship that's darker when somebody's in it. Vess turns the lamps off so that she can hear.
@@ -133,7 +133,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
   radio_record: () => `There's a gap at the end of the rack, just wide enough for one more.
 
-"That one's this year's," says Vess. She has the blank in her hand already, and she's been warming it. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on." She looks at the blank. "I've loaded it twice since I came aboard, and I've taken it out twice. Choosing's the captain's job, and the last one was me. So it's you." She puts it into the machine, and she doesn't press anything. "What do we sound like, Commander?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nIt's a little while before either of you notices the "we."`}`,
+"That one's this year's," says Vess. She has the blank in her hand already. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on." She looks at the blank. "I've loaded it twice since I came aboard, and I've taken it out twice. Choosing's the captain's job, and the last one was me. So it's you." She puts it into the machine, and she doesn't press anything. "What do we sound like, Commander?"`,
 
   jiro_gap: () => {
     if (!isAlive("jiro")) return `There's nobody at the chart table. Somebody has put the lid on the pencils.`;
@@ -214,8 +214,8 @@ Mira: I'd go in. You've got two other ways to stop it. The rest is private, and 
       : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`
       : `
 
-Mira: It has to be me. Nobody else knows which of the two pumps is lying.`; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: Do we spend the reserve, or cut the drive, or do you send me in?`;
+Mira: It has to be me. Only I can tell which pump is lying. I meant to teach somebody.`; // SUN-FEWER-TAPS-01: one of the three
+    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: So do we spend something, or do you send me in?`;
   },
 
   tomas_break: () => {
@@ -229,7 +229,7 @@ Mira: It has to be me. Nobody else knows which of the two pumps is lying.`; // S
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There are more bowls out than there are people.\n\nTomas: That's Amara's, and that's Sela's. I never sat down with either of them.${table.length ? ` I did with ${names}. I put ${table.length > 1 ? "those" : "that one"} out last.` : ``}\n\n`;
     else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. You'd be amazed what you can hold up with a bowl.\n\n`;
-    return t + `Tomas: I can't go on telling them that it's free, being kind. One day I'll come apart in the middle of a sentence. I'd rather that you'd heard it from me.
+    return t + `Tomas: I can't go on telling them that it's free, being kind. One of these nights I'm going to cry into somebody's supper. I'd sooner that you knew first.
 
 Tomas: Next time, don't tell me it's settled. Tell me who paid.
 

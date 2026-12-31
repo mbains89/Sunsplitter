@@ -101,7 +101,7 @@ Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at th
       ignore: `Nobody mentions what's in other people's drawers.\n\n`,
       vote: `This one isn't going to a vote.\n\n`
     }[f.stores] || ``}`;
-    if (elias && amara) t += `Elias: It's about Amara. She isn't eating. She gives it to ${isAlive("sela") ? "Sela" : "whoever's nearest"}, and says that she ate earlier. Make it into food.\n\nAn hour later there's somebody else at your hatch.\n\nAmara: It's about Elias, love. He sleeps up against the Deck 4 door. If that seal goes, he means to shut himself in with it. Make the patch.`;
+    if (elias && amara) t += `Elias: It's about Amara. She gives her food to ${isAlive("sela") ? "Sela" : "whoever's nearest"}, and says that she ate earlier. I eat standing up. I see all the plates. Make it into food.\n\nAn hour later there's somebody else at your hatch.\n\nAmara: It's about Elias, love. He sleeps up against the Deck 4 door. If that seal goes, he means to shut himself in with it. Make the patch.`;
     else if (elias) t += `Elias: The board says that the Deck 4 seal's fine. I sleep next to it. It isn't.`;
     else if (amara) t += `Amara: The board says the Deck 4 seal's fine, love, and it isn't. I've had my hand on it.\n\nYou ask her when she last ate.\n\nAmara: Earlier.`;
     if (amara) return `${t}\n\nAmara: ${{
@@ -137,7 +137,7 @@ Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at th
     const first = {
       repairs: `They say you ask the ship how it's feeling, and nobody else.`,
       ration: `They say you've counted the tins and you've counted the people, and you wrote them on the same page.`,
-      planet: `They say you can see the planet from where you stand, and you can't see the galley.`
+      planet: `They say you've got a plan for the planet. They'd like one for supper.`
     }[state.flags.priority] || `They say you ask people things, and then they never find out what it was for.`;
     return `Elias has brought two cups up to the observation window. He gives you one.
 
@@ -202,7 +202,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that I would not be what it costs.`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
-    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `They've got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
+    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `${trapped.length > 1 ? `Amara and Sela have` : `${crewFirstName(trapped[0])} has`} got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
   },
 
   // SUN-AFTER-THE-RING-01: the first quiet hour. What was done in the ring is told by the helpers that both tellings have.,
@@ -247,7 +247,7 @@ Lena: Any more days like this one, and it's fewer. You're allowed to say somethi
       watch: `You asked him for a list, once. This wasn't on it.`
     }[f.leadership] || `He stands up when he sees you. He always does.`}
 
-Elias: I know how you got your place on this ship. Somebody else had it first. They were taken off the list to make room for you, and they're still on the ground.${{
+Elias: I checked the names on the pad, Commander. Two people were taken off the list to get you aboard. They're still on the ground.${{
       vent: `\n\nElias: You gave the order for the lower ring yourself. You didn't hide behind anybody. I noticed.`,
       cut: `\n\nElias: I nearly said it at the lower ring. You were spending hull on people I'd written off.`,
       self: `\n\nElias: You went into the lower ring on your stomach. That goes on the other side of the page. It doesn't come out even.`

@@ -179,7 +179,7 @@ function lenaPupil() { return ["sela", "amara", "tomas", "jiro", "vess", "mira"]
 function lenaSaysNoChoices() {
   const pupil = alarmTrusts("lena") ? lenaPupil() : null;
   return [
-    { text: "\"You're the patient. Sit down. That's an order.\"", flag: { said_lena: "sterile", alarm_lena: "ordered" }, next: "act3_lethal_lena_sterile",
+    { text: "\"Sit down. That's an order.\" Use the sterile packs on her.", flag: { said_lena: "sterile", alarm_lena: "ordered" }, next: "act3_lethal_lena_sterile",
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "lena", trust: { lena: -5 } },
     ...(pupil ? [{ text: `"Then teach ${crewFirstName(pupil)} to do a thumb. Tonight. After that you can say no."`, flag: { alarm_lena: "taught" }, next: "act3_lethal_lena_sterile",
       effects: { supplies: -5, cohesion: -3 }, requires: { supplies: { min: 5 }, cohesion: { min: 3 } }, aliveAll: ["lena", pupil], trust: { lena: 5, [pupil]: 3 } }] : []),
@@ -242,7 +242,7 @@ Somebody could go out in a suit, and push the collar home by hand. That's twelve
 
 Tomas: Nobody's going out there for beans.
 
-Tomas: I ate a third of that stock. I was on my own, and I wanted to go on living. So I do know what it's worth. It was worth it for somebody to have his dinner. It isn't worth somebody.${f.stores === "seize" ? `
+Tomas: I ate a third of that stock. I was on my own, and I wanted to go on living. I'd have fed it to any of you. I'd like to be counted in for supper tonight, too.${f.stores === "seize" ? `
 
 Tomas: You took food off two people once, so that it'd go round. That was before I came aboard. They were angry, and they were alive to be. Do that one again.` : f.stores === "vote" ? `
 

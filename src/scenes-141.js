@@ -141,8 +141,8 @@ function nightHomeChoice(dead) {
 // ─── The hour ───
 
 const pressJob = () => pressAir()
-  ? `There's a flap in the main air trunk, as big as a door. It has to stay open the whole time, whatever you decide to do about the rest, and the motor that holds it is full of gray stuff. So somebody has to crawl in there, and lie down, and hold it up. It'll take an hour. A mask is good for forty minutes.`
-  : `There's a wheel in the gap between the vault's two skins. It has to be kept turning the whole time, whatever you decide to do about the rest, or the pipe will burst, and the motor that turns it has cooked. So somebody has to stand in there, and do it by hand. It'll take an hour. It's sixty degrees. After forty minutes people start to make mistakes.`;
+  ? `The motor that holds the main air flap is full of gray stuff. Somebody has to crawl into the trunk, and hold a flap as big as a door open for an hour. A mask is good for forty minutes.`
+  : `The motor between the vault's two skins has cooked. Somebody has to stand in there and turn the wheel by hand for an hour, or the pipe bursts. It's sixty degrees. After forty minutes people start to make mistakes.`;
 
 // What she has to go on, from this run.
 function pressFact(who) {

@@ -52,9 +52,9 @@ registerScenes({
     text: () => {
       // SUN-DEATH-REACTIONS-01: the load line and the rumor are true only while their people exist.
       let t = deadSinceTether().length
-        ? `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. There are fewer of you to breathe than there were, and it hasn't helped.\n\n`
-        : state.flags.vault_sacrifice === "future" ? `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. The scrubbers have run slow since the vault took their power, and now they can't keep up at all.\n\n` // SUN-OPEN-PATHS-01
-        : `There's something growing in the air pipes. It's gray, and it's a film, and it eats filters. The scrubbers can't keep up. They have to do it for everybody you insisted on keeping alive.\n\n`;
+        ? `There's a gray film growing in the air pipes, and it eats filters. There are fewer of you to breathe than there were, and it hasn't helped.\n\n`
+        : state.flags.vault_sacrifice === "future" ? `There's a gray film growing in the air pipes, and it eats filters. The scrubbers have run slow since the vault took their power, and now they can't keep up at all.\n\n` // SUN-OPEN-PATHS-01
+        : `There's a gray film growing in the air pipes, and it eats filters. The scrubbers can't keep up. They have to do it for everybody you insisted on keeping alive.\n\n`;
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       if (isAlive("tomas")) {
         t += `Tomas has come to find you, and he has picked a place where people can hear.\n\n`;

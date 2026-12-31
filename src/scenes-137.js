@@ -118,7 +118,7 @@ function listCardSays() {
 There are twenty-three lines, and she has ticked them all. Whoever wrote them went over the big letters twice.`,
     `Sela: They gave me this card with the crate. There is a circle for every line. A man was to come after me, and read them the blessing.${held ? ` You had the other end of my string.` : ``}
 
-It has twenty-three lines, all ticked. The first letter of each one is thicker than the rest.`,
+It has twenty-three lines, all ticked, and each one starts with a number of paces. The first letters are thicker than the rest.`,
     `Sela: He was going to say the words. They are on my card, one line for each circle.${held ? ` You know how I measured them.` : ``} You may both look.
 
 Twenty-three lines, and twenty-three ticks. The big letters have been inked in more than once.`);
@@ -178,13 +178,13 @@ const LIST_WHY = {
 };
 function listWordsText() {
   const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]), name = finder && crewFirstName(finder), read = state.flags.list_read, alone = nearlyAlone();
-  const found = read === "order" ? `You put your hand flat on the card, so that only the edge of it shows. Now there's only the first letter of every line. You run your finger down them.`
+  const found = read === "order" ? `You cover the card with your hand, all but the first letter of each line, and you read down them.`
     : read === "lullaby" && sela ? `Sela says it out loud, with one finger on the big letters. At the lambs, the finger stops.
 
 Sela: Oh.
 
 She goes back up to the top. This time she only says the letters.`
-    : finder ? `${name} puts a hand flat on the card, so that only the edge of it shows. It's the first letter of every line.
+    : finder ? `${name} covers the card with one hand, all but the first letter of each line.
 
 ${name}: Read me that.`
     : `You read it once more before you put it away. This time your thumb's over the lines, and only the first letter of each of them shows.`;
@@ -412,7 +412,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
       ];
       if (sela) opts.splice(1, 0, { text: "\"It's yours to tell, Sela. When you want to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },
         reply: [`She wants to that night. She stands up at supper, and she reads out all twenty-three lines. Then she reads out the letters.`,
-          { who: "sela", text: `Sela: I am the one who drew them. I thought that I should say so, before anybody had to work it out.\n\nIt's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
+          { who: "sela", text: `Sela: I am the one who drew them. The Commander let me choose when to tell you. I wanted everybody to be here.\n\nIt's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
       return opts;
     }
   },
@@ -438,7 +438,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
     get choices() {
       const sela = isAlive("sela"), opts = [];
       if (sela) opts.push({ text: "Say nothing. It's hers to answer.", next: "lives_back", flag: { list_boat: "hers" }, trust: { sela: 8 }, effects: { cohesion: 2 },
-        reply: [{ who: "sela", text: `"No," says Sela.\n\nOH DEAR, says the boat. IS THERE A DIFFICULTY?\n\n"There are one hundred and forty thousand and six," says Sela. "I have read some of their names to them. I was sent to help you put them out, and nobody told me. I am telling you that it will not be done." She's holding on to the edge of the hatch with both hands.` },
+        reply: [{ who: "sela", text: `"No," says Sela.\n\nOH DEAR, says the boat. IS THERE A DIFFICULTY?\n\n"There are one hundred and forty thousand and six," says Sela. "I have read some of their names to them. I was sent to help you put them out, and nobody told me. It will not be done." She's holding on to the edge of the hatch with both hands.` },
           { who: "sela", text: `There's a pause. THERE'S A BOX FOR THE REASON, says the boat.\n\n"They were not asked," says Sela. "And nor was I."\n\nIt writes that down. You can hear it doing it. Then it wishes you both a pleasant evening, and she takes the flask.` }, ...listLoveReply()] });
       else opts.push({ text: "Tell it no. It isn't going to be done.", next: "lives_back", flag: { list_boat: "no" }, effects: { cohesion: 2 },
         reply: [`OH DEAR, says the boat. IS THERE A DIFFICULTY?\n\nYou tell it that there were two of them sent, and one of them's dead, and she never knew what she was doing. You tell it that she did it very well.\n\nTHERE'S A BOX FOR THAT, says the boat. It's quite a while before it goes.`] });

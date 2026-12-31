@@ -521,7 +521,7 @@ Afterward she stays where she is.
 
 "Commander, Dawnbreak," says Vess. "Radio check."
 
-You say that you can hear her. You can also see her. She's at the other end of the corridor, on the far side of the hatch, about ten meters away, with her back against the window.
+You say that you can hear her. You can also see her. She's ten meters away, on the far side of the hatch, with her back against the window.
 
 "It goes better like this," says the radio. "I did all of my talking like this. When you're in the room, your face does things, and I lose my place." There's a gap. "I had a manual, up to ${state.flags.vess_intimate ? "the first night" : "where you say yes"}. It doesn't say what people do after that. I've looked in the index."
 

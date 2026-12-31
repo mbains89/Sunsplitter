@@ -89,12 +89,12 @@ registerScenes({
       let t = `You say it on the open channel, so that nobody has to hear it from somebody else. We're turning around. We're going back to Earth.
 
 For a while there is only the sound of the fans. Then people start to come up to the bridge. Nobody has called them.\n\n`;
-      t += isAlive("jiro") ? `"I have the heading," Jiro says. "I've had it since the blister. I run it every night, after the real one, and I don't log it." He puts it on the board. "First she has to stop. Then she has to fall. It's longer back than it was out, and I can't give you a date that I'd sign."\n\n`
+      t += isAlive("jiro") ? `"I have the heading," Jiro says. "I've run it every night since the blister, after the real one. I don't log it." He puts it on the board. "It's longer back than it was out, and I can't give you a date that I'd sign."\n\n`
         : `The heading isn't hard. It's the one you came out on, read backwards. First she has to stop, and then she has to fall. It's longer back than it was out, and there is nobody aboard who could sign you a date.\n\n`;
       if (isAlive("mira")) t += `"The drive has one burn in it that's long enough to stop us," says Mira. "One. I want everyone to have heard me say the number."\n\n`;
       if (isAlive("lena")) t += `"It's longer than I've got, probably," Lena says. She says it to the whole room, in the voice that she uses for other people's results. "That isn't a vote. I just don't want anybody to find it out by doing the sum. I'd still like to be pointed at it."\n\n`;
-      if (isAlive("tomas")) t += `"There might be soil," says Tomas. "There might not. I've planted on worse odds than that. So has everybody who ever planted."\n\n`;
-      if (isAlive("amara")) t += `"There's a whole hydroponics cohort that never left the pad," Amara says. "I've had their trays for company all this time. If there's one of them sat there yet with a bag, I'd like to say sorry about the wait."\n\n`;
+      if (isAlive("tomas")) t += `"There might be soil," says Tomas. "There might not. I've planted on worse odds than that."\n\n`;
+      if (isAlive("amara")) t += `"My whole shift never left the pad," says Amara. "I've had their trays for company all this time. If there's one of them sat there yet with a bag, love, I'd like to say sorry about the wait."\n\n`;
       if (isAlive("vess")) t += `"I've never been," says Vess. Everybody looks at her. "What? I was born on a ship. My mother had a mug with it on."\n\n`;
       if (isAlive("elias")) t += `Elias has been counting who came up and who didn't. "Not everybody," he says to you quietly. "They're not angry. They'd packed, that's all. In their heads. They'd packed for the other place."\n\n`;
       t += `What nobody says is what they are all looking at you to say. You left because it was ending. Nobody aboard saw the end of it.`;
@@ -213,7 +213,7 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
       t += isAlive("jiro") ? `"There's only one way in that I trust," says Jiro, "and it comes round the night side first." He has clearly been putting off saying it. "So we'll see the dark half before anything else. All of it at once. In about twenty minutes."\n\n`
         : `The only way in that you trust comes round the night side first. You'll see the dark half before anything else, all of it at once, in about twenty minutes.\n\n`;
       t += shipNote("turn_light"); // SUN-SHIP-WRITES-01
-      t += `Everyone on the bridge has worked out what that means. If there are lights, you'll see them. If there aren't, you'll see that.\n\n`;
+      t += `If there are lights, you'll see them. If there aren't, you'll see that.\n\n`;
       t += isAlive("elias") ? `"Twenty minutes, Commander," Elias says. He has come to stand beside you, where he can't see any of the doors.` : `You have twenty minutes, and they are all looking at you.`;
       return t;
     },

@@ -53,10 +53,10 @@ const LATE_WATCH = ["aftermath_seal", "offshift_open", "faction_split"];
 
 Object.assign(LIVES_BEATS, {
   poppies: { cast: ["lena", "amara"], due: id => id === "time_pass" && livesHas("poppies") && !state.flags.poppies },
-  poppies_left: { cast: ["lena"], due: id => id === "vault_sacrifice" && !!state.flags.poppies && !state.flags.poppies_end && !isAlive("amara") },
+  poppies_left: { cast: ["lena"], due: id => livesVaultPlace(id) && !!state.flags.poppies && !state.flags.poppies_end && !isAlive("amara") },
   poppies_spent: { cast: ["lena", "amara"], due: id => id === "course_open" && !!state.flags.poppies && !state.flags.poppies_end && !!poppiesFor() },
   sunlamp: { cast: ["mira", "sela"], due: id => id === "time_pass" && livesHas("sunlamp") && !state.flags.sunlamp },
-  sunlamp_empty: { cast: ["mira"], due: id => id === "vault_sacrifice" && !!state.flags.sunlamp && !state.flags.sunlamp_end && !isAlive("sela") },
+  sunlamp_empty: { cast: ["mira"], due: id => livesVaultPlace(id) && !!state.flags.sunlamp && !state.flags.sunlamp_end && !isAlive("sela") },
   sunlamp_late: { cast: ["mira", "sela"], due: id => id === "course_open" && !!state.flags.sunlamp && !state.flags.sunlamp_end }
 });
 
@@ -220,7 +220,7 @@ Neither of you has said the words "lower ring". She said them once, the day afte
     text: () => {
       const who = poppiesFor(), f = state.flags;
       if (!who) return `The growing bay is quiet. The misters go on for a while, and stop.`;
-      let t = `You can hear them from the corridor, and that is how you know it's bad. Amara never raises her voice. She isn't raising it now. She is saying everything twice.\n\n`;
+      let t = `You can hear Amara from the corridor. You can always hear Amara from the corridor. This time there isn't a joke in it.\n\n`;
       if (f.poppies === "pulled") t += `"I kept three back," she tells you, before you're through the hatch. "You said pull them, and I pulled them, and three went into a boot under my bunk. Write it down. I don't care. Three heads. I cut them at night with a razor, the way you do, and it came to what you'd scrape off a plate."\n\n`;
       else t += `"Eleven heads," she tells you, before you're through the hatch. "I cut them at night with a razor, the way you do, and I sat up with them. It came to about a spoonful."\n\n`;
       t += `"I wrapped it up. I put it in her hand. I said, that's yours, that's for the end of it, and don't you be brave. And she gave it to ${crew[who].first}."\n\n`;
@@ -300,7 +300,7 @@ Mira is at the lighting panel, with her stopwatch.
 
 You wait. Nine minutes is a long time.
 
-"I know there's nobody there," says Mira. "A light that comes on for nobody is a fault. I find faults. I've had this one open since the lower ring, and I've traced it all the way back, and it's me. I can't close it."
+"A light that comes on for nobody is a fault," says Mira. "I've had this one open since the lower ring. I've traced it all the way back, and it's me. I can't close it."
 
 It is a good yellow. You never really looked at it before.`,
     choices: [

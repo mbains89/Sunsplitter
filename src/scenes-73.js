@@ -67,7 +67,7 @@ registerScenes({
       let t = `The burn isn't made, and the ship goes on the way it was going.
 
 For a while it looks like nothing at all. The green light is still there, aft and a little below. Each time you look it is only slightly smaller.`;
-      if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. She reads it out the way she reads everything. Then she leaves the board on that page.`;
+      if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. "Read that back to me." You do. She leaves the board on that page.`;
       if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
       t += `
 
@@ -101,7 +101,7 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
       if (isAlive("sela")) t += `\n\nSela has drawn a circle on the glass in yellow, around the place where it is. "It is wrong already," she says. "It will be more wrong tomorrow."`;
       if (isAlive("elias")) t += `\n\nElias has stood there for the whole nine hours. "Suit prep takes one," he says, to nobody. He has had the suit on since the first.`;
       if (isAlive("amara")) t += `\n\nAmara left when the last rack went dark. You can hear her in hydroponics, moving trays about that didn't need to be moved.`;
-      t += `\n\nThe roster by the hatch has a line on it for Brother Tomas, grower. There is nothing after his name. Nobody ever got as far as filling it in.`;
+
       t += leftWeightLine();
       return t;
     },
@@ -189,10 +189,10 @@ It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. 
       let t = `You don't answer. The board waits.
 
 She asks again. She leaves the full interval first, to the second, as you would if you had only ever had yourself to be polite to. It is the same request, in the same flat voice.`;
-      if (isAlive("mira")) t += `\n\n"She can't tell if we've heard her," says Mira. "On her side, no answer looks the same as no ship."`;
-      if (isAlive("elias")) t += `\n\n"She has our hull ID," Elias says. "She knows there's a ship. She doesn't know there's anybody on it."`;
+      if (isAlive("elias")) t += `\n\nElias: She's got our hull number, Commander. She knows there's a ship. She doesn't know there's anybody on it.`;
+      else if (isAlive("mira")) t += `\n\nMira: She can't tell if we've heard her. On her side, no answer looks the same as no ship.`;
       if (isAlive("jiro")) t += `\n\nJiro has put the intercept up where you can see it. He has not said anything about it. Nineteen days is written on his sleeve in grease pencil, from before, and he has pulled the sleeve down over his hand.`;
-      t += `\n\nThe geometry closes in forty minutes. She asks again.`;
+      t += `\n\nIn forty minutes it will be too late to meet her. She asks again.`;
       return t;
     },
     get choices() { return [

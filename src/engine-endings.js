@@ -290,7 +290,7 @@ function landfallGate() {
 const LANDFALL_SAID = {
   jiro: {
     open: () => `Jiro: We could land there. One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do.`,
-    openAlone: () => `Jiro: We could land there. One pass. I've checked that twice.`,
+    openAlone: () => `Jiro: We could land there. One pass. I've checked that twice. I'd like to.`,
     vent: () => `Jiro: I can point us at it. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
     hands: n => `Jiro: I can point us at it. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
     spent: () => `Jiro: I can point us at it. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
@@ -931,9 +931,9 @@ function closestLiving() {
 const BEFORE_LAST_ORDER = {
   lena: `Lena gets to you before you give the order.\n\nLena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.\n\nShe straightens your collar, which was straight.`,
   elias: `Elias gets to you before you give the order, and stands closer than he does on watch.\n\nElias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
-  mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you one for after. I want there to be an after. That's not a finding. I'm just telling you.`,
-  tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat. Then decide. Nobody ever chose well for other people on an empty stomach.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
-  amara: `Amara gets to you before you give the order.\n\nAmara: You'll pick, and some of us will hate it, and the beans will still want water. Don't choose so they'll love you. Choose so you can look at them.`,
+  mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it. You can put my initials under that.`,
+  tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
+  amara: `Amara gets to you before you give the order.\n\nAmara: I'd go back, love. There's a whole shift of mine on that pad with their bags packed. But you'll pick, and the beans will want water whichever way we go.`,
   jiro: `Jiro gets to you before you give the order.\n\nJiro: I have a fix, an error bar, and no opinion. Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
   sela: `Sela gets to you before you give the order.\n\nSela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
   vess: `Vess gets to you before you give the order.\n\nVess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`

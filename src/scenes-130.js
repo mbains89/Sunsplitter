@@ -56,13 +56,24 @@ const HANDS_READ = {
 // SUN-VOTES-FINALE-01: the one who read it out asks for the answer.
 const HANDS_ASK = {
   lena: `That's the count. So do we have it, or do I put this piece of paper away?`,
-  tomas: `So that's how we feel about it, Commander. May we have it?`,
+  tomas: `So that's how we feel about it, Commander. Will you change your order?`,
   amara: `There you are, love. Do we have it, or don't we?`,
   mira: `That's more up than down. Does that count, on this ship?`,
   jiro: `That's a majority, Commander. What happens to a majority here?`,
-  sela: `That is how many of us there are. Will you let us have it?`,
-  vess: `Vote's logged, Commander. Do we get it?`,
+  sela: `You have counted us. Will you do as we ask?`,
+  vess: `Vote's logged, Commander. Does your order stand?`,
   elias: `That's the count, Commander. Is it carried?`
+};
+// SUN-GPT-DIALOGUE-01: and has something to say when the answer is no.
+const HANDS_OVERRULED = {
+  lena: `Right. I'll put it in with the X-rays.`,
+  tomas: `Then we've said it, Commander, and you've heard it. Eat your supper.`,
+  amara: `Very good, Commander.`,
+  mira: `Then it doesn't count. I did ask.`,
+  jiro: `The order stands. So does the count. I'll keep them both.`,
+  sela: `No. I see. We did ask nicely.`,
+  vess: `Logged. Both parts.`,
+  elias: `Yes, Commander.`
 };
 const HANDS_UP = {
   cold: {
@@ -78,7 +89,7 @@ const HANDS_UP = {
   warm: {
     jiro: `Jiro: The number went down, and I was warm the whole time. I keep writing those next to each other.`,
     elias: `Elias: They can't put a hand up. So I've put up mine.`,
-    sela: `Sela: I have read their names. I would like to be able to read them without a blanket on.`,
+    sela: `Sela: I read them one name a day. Nobody told me to do that. I would like to do it without a blanket on.`,
     mira: `Mira: It's worth half a degree to the racks. It won't bring any back. It buys some margin for the rest. I like margin.`,
     vess: `Vess: I know what four nights in four is like. One's nothing. One's a treat.`,
     amara: `Amara: I'm fond of being warm. I'd be fonder of it if I hadn't gone down there and looked, love.`,
@@ -129,7 +140,7 @@ const HANDS_PAST = {
       ["stores", f => f.stores === "seize", `Lena: You had the food out of their bunks and on to this table. I'd have done the same. They haven't come to me with a headache since.`]
     ],
     elias: [
-      ["ring", f => f.ring === "fault", `Elias: I wrote the lower ring up as something else, for you. I offered. I've gone off it.`],
+      ["ring", f => f.ring === "fault", `Elias: I wrote up the lower ring as a pressure failure. That was my idea. This time I'm logging the order.`],
       ["leadership", f => f.leadership === "watch", `Elias: You asked me who was talking against you. I gave you three names. I'd sooner they put their hands up.`],
       ["leadership", f => f.leadership === "together", `Elias: You said that we'd hold together. This is us doing it.`],
       ["rourke", f => f.rourke === "stayed" || f.rourke === "tried", `Elias: You stopped for one man, the first morning. The rest of us were waiting for an order. I'd have liked to know why.`]
@@ -286,7 +297,7 @@ ${crewFirstName(reads)}: ${HANDS_READ[motion]()}
 
 ${state.flags.stores === "vote" ? `"You had us vote about the stores," somebody says. "So we thought that we knew how."` : `"We didn't know how you do this," somebody says. "So we thought hands."`}
 
-${down.length ? `${numberWord(up.length).replace(/^./, c => c.toUpperCase())} of them go up. There are ${numberWord(all.length)} people at the table, so you can do the sum.` : `They all go up. You count them anyway.`}
+${down.length ? `${numberWord(up.length).replace(/^./, c => c.toUpperCase())} hands go up, out of ${numberWord(all.length)}.` : `They all go up. You count them anyway.`}
 
 ${spoken.up.join("\n\n")}
 
@@ -300,11 +311,11 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
       const price = motion === "cold" ? spareable("integrity", 4) : motion === "aloud" ? spareable("integrity", 2) : spareable("supplies", 3);
       return [
         { text: "\"No. I gave an order, and it stands.\"", next: "lives_back", effects: { cohesion: -7, integrity: 3 }, flag: { vote: motion, vote_how: "fight" }, trust: { ...trust(up, -4), ...trust(down, 3) }, lean: { future: 1 },
-          reply: [`The hands come down one at a time. The last one takes a while.`, `${crewFirstName(up[0])}: Yes, Commander.\n\nThe piece of paper gets folded in half, and then in half again, until it won't go any smaller.`] },
+          reply: [`The hands come down one at a time. The last one takes a while.`, `${crewFirstName(up[0])}: ${HANDS_OVERRULED[up[0]] || `Yes, Commander.`}\n\nThe piece of paper gets folded in half, and then in half again, until it won't go any smaller.`] },
         { text: "\"Carried. Write it down.\"", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote: motion, vote_how: "live" }, trust: { ...trust(up, 3), ...trust(down, -1) }, lean: { living: 1 },
           reply: [`Nobody moves. They'd got ready for a much longer evening.`, `"Is that it?" somebody says. "Do we just have it now?" You tell them that they just have it now. Then you ask if you can have the salt.`] },
         { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half" },
-          reply: [`They look at each other. It isn't a yes. They go over it as if you'd handed them a plate with a crack in it.`, `${crewFirstName(up[0])}: Four nights.\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
+          reply: [`They look at each other. It isn't a yes.`, `${crewFirstName(up[0])}: Four nights.\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
       ];
     }
   },

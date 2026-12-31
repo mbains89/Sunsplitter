@@ -44,7 +44,7 @@ function livesBloodLine() {
 Mira: It's in the blood. So change the blood. There are ${livesOthers("lena").length} of us, and you. Lena said no at 14:20. I'll ask her again at half past.`;
   if (way === "amara") return `\n\nAmara has come up from the growing bay with one sleeve rolled to the shoulder.
 
-Amara: It's the blood that's gone bad. Well, we've blood. There's ${livesOthers("lena").length} of us standing around full of it.
+Amara: It's the blood that's gone bad. Well, we've blood. There's ${livesOthers("lena").length} of us standing around full of it. Put me down first, love.
 
 Lena: It isn't soup, Amara.`;
   return "";

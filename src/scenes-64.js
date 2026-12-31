@@ -222,7 +222,7 @@ She's standing very straight.
 
 Sela: What will you do?`,
     kept: { text: "\"Leave the lamp on. I have not been down here.\"", trust: { sela: 10 }, affinity: { sela: 8 },
-      reply: `Sela: That was a lie, and I am grateful for it. I find that I can hold both.
+      reply: `Sela: That was a lie. Thank you. I have not been here, either.
 
 She moves over, and there's room on the step for two.` },
     told: { text: "\"Give me the true number. Then we'll all come down here.\"", effects: { embryos: -1, cohesion: 5 }, trust: { sela: 5 }, lean: { living: 1 },

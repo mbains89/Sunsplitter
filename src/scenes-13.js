@@ -111,7 +111,9 @@ ${state.flags.planet === "committed" ? `You promised these people a landing. You
         opts.push({ text: "Hear Tomas out first. Then go, a day late.", next: "act3_reckoning_delay", effects: { supplies: -4, cohesion: -1 } });
       }
       // SUN-REVIEW-STORY-01: it was free, and came to the same as the burn that wasn't. The wait costs something, and never the way out (L-021).
-      opts.push({ text: "Go slowly, and save some fuel. It'll take a day longer.", next: "act3_reckoning_burn_stale", effects: spareable("cohesion", 2) });
+      opts.push({ text: "Go slowly, and save some fuel. It'll take a day longer.", next: "act3_reckoning_cut", effects: spareable("cohesion", 2), flag: { burn_unverified: true, course_option_lost: true, margin_committed: true },
+        remember: "Committed a slow correction burn on unverified blister telemetry.", // SUN-GPT-DIALOGUE-01: its answer was the fast burn's, and spent the fuel that it saves
+        reply: [`It's a small burn, on numbers that are eleven days old. When it ends there's still a little fuel in the tanks.`, `It takes a day longer, and that's another day of breathing his own air.`] });
       // SUN-LEFT-BEHIND-01 (L-066)
       opts.push({ text: "Keep the fuel. Leave Jiro out there.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;

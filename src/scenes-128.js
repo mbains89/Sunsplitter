@@ -368,7 +368,7 @@ You open it and look over the edge. You're at the top of the ladder here, a full
 
 "Hold your position," says Vess.
 
-She puts the rest of them in her pocket, and she climbs. It takes her a while. She jingles. She comes up into the light from your door with her hair all over the place, and she stops when her face is just below yours.
+She puts the rest of them in her pocket, and she climbs. She jingles. She stops when her face is just below yours.
 
 "We had one good film, on Dawnbreak," says Vess. She hasn't any breath, and she won't wait for it. "I've seen it two hundred times. There's somebody at a window. There's somebody down below, and he throws stones at it. We don't have any stones. Then he goes up the wall. There's a plant on it. We don't have the plant. And then he gets to the top, and he's there, and they look at each other."
 
@@ -400,7 +400,7 @@ It's bunks, side by side, tied together with about forty meters of orange cargo 
 
 That's ${names}. They all look at you.
 
-"We had a meeting," says ${all.length ? crew[all[0]].first : "somebody"}. "It was about you. You weren't invited."\n\n`;
+"We had a meeting about you," says ${all.length ? crew[all[0]].first : "somebody"}. "You ${all[0] === "sela" ? "were not" : "weren't"} invited."\n\n`;
       t += all.map(who => ({
         lena: `Lena is lying on it with her boots off, to see. "It turns out that we agree about hardly anything," she says. "We agree about your bunk. I've had patients come off stretchers wider than that."`,
         mira: `Mira is underneath. You can hear a ratchet. "It's rated for six," she says. "I don't have plans for six. I like a margin."`,

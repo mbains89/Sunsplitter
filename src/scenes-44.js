@@ -110,11 +110,11 @@ You say that you know what first means. He goes off down the corridor, at the sa
     get text() {
       let t = `Sela is adjusting the lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-"I have been watching people go past the vault," she says. "They walk faster there. They go without things for the sake of what is in it, and they are not allowed to be angry with it. It has not done anything. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint circles on the walls, and nobody can say what they are for. I cannot say it myself."`;
+"I have been watching people go past the vault," she says. "They walk faster there. They go without things for what is in it, and they cannot be angry with it. So they will need somebody else." She thinks about it quite calmly. "I am the nearest. I paint circles on the walls, and nobody can say what they are for."`;
       if (state.flags.sela_vault_vow === "accepted") {
         t += `\n\n"You have promised that you will not use your rank to put me inside the vault," she says. "I am speaking now of the other direction. One day a number of people may ask you to put me out."`;
       }
-      t += `\n\nShe sets the lamp to yellow. "It is not today," says Sela. "I only thought that you would like to know what the weather is."`;
+      t += `\n\nShe sets the lamp to yellow. "It is not today," says Sela. "But when they want somebody to blame, will you let them have me?"`;
       return t;
     },
     choices: [
@@ -156,7 +156,7 @@ She isn't angry. She goes back to the lamp, and turns the collar by a very small
 
 "Junction eleven said no to me at 0413," she says. "There's a rule. A committee wrote it, eight years before any of this, and they're all dead. So I did it the way that they wanted. Then at 0446 I did it the way that I wanted, and mine held. Theirs was for a ship with nothing wrong with it."
 
-She has gone quite pink. "It checks everything that I do," says Mira. "It checks it twice. It doesn't check them. They signed the form, and then they died, so it does what they say. I would like to know who's in charge. I don't need it to be me. I'd like it to be somebody who's breathing."`,
+She has gone quite pink. "It checks my work twice," says Mira. "It never checks theirs. I don't need to be in charge. I'd like it to be somebody who's breathing. So who decides?"`,
     choices: [
       { text: `"The living will decide what the future becomes."`,
         flag: { prom_mira: true },

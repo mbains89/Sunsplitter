@@ -12,9 +12,9 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
 ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\nJiro: There are two more of them. I'm sorry. I only do where.`;
-    else if (isAlive("jiro")) t += `\n\nJiro: I can tell you where they are. Then people ask me the next question, and I have to say that I don't know.`;
+    else if (isAlive("jiro")) t += `\n\nJiro: I can tell you where they are. I can't tell you what they are. That's usually when people leave the room.`;
     else if (second && isAlive("elias")) t += `\n\nElias: One. And you don't find out about the other. You'd think it'd get easier.`;
-    else if (isAlive("elias")) t += `\n\nElias: You'll wonder about the one you don't pick. I would. It doesn't help.`;
+    else if (isAlive("elias")) t += `\n\nElias: You'll wonder about the one you don't pick. I still count the ones at Tube 3. It doesn't help.`;
     if (second && mira) t += !courseSeen().length
       ? `\n\nMira: Or we stay in, and I mend the hull with it. The frames liked it last time. I have the graph.`
       : `\n\nMira: Or we stay in, and I mend the hull with it. One of the frames has started to tick. Everybody tells me that they can't hear anything.`;
@@ -26,7 +26,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
     let t = `You can reach Jiro, once. It takes the fuel that you've been saving to stop with, at the other end. If you spend it, there's only one way down to a planet, and it's about as wide as a door.`;
     if (f.planet === "committed") t += `\n\nYou told these people that they'd walk on that planet. This is what you were going to do it with.`;
-    if (mira) t += `\n\nMira: I want forty minutes first. What I have on the blister is eleven days old. If we go now, it'll be wrong by some amount, and I won't know the amount.`;
+    if (mira) t += `\n\nMira: I ran a cable right past him, that first night, and I didn't know he was in there. My figures are eleven days old. I want forty minutes. I'm not missing him twice.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. He's on his own air, and we can't see the gauge.`
       : f.water_vented ? `\n\nElias: Last time we had the clock. Nine hours. This time he's got it, and he can't tell us what it says. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. This one's on his own air, and we can't see the gauge.`
@@ -62,11 +62,11 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
     } else {
       t = `You've found out what keeps nudging the ship. It's in the wear log. Four pushes, and a rest, and four more, every six hours, for nineteen days. Machines don't rest. It's Jiro, in the navigation blister.`;
     }
-    t += `\n\nThe blister came off in the breach, with him on watch in it. It has no radio, and nobody thought that there could be enough air. He was on the first list of the dead.`;
+    t += `\n\nThe blister came off in the breach, with him on watch in it. It has no radio, and nobody thought that there could be enough air. He was on the first list of the missing.`;
     if (leftBehind("tomas")) t += `\n\nNobody says anything. You're all thinking about a green light.`;
     // SUN-FEWER-TAPS-01: one of the two says something
     t += firstSaid(
-      isAlive("tomas") && state.recovered.tomas && `\n\nTomas: Then he's been sitting out there ${f.priority === "ration" ? "while you all went short, and you thought that he was one of the reasons" : "for nineteen days, listening to nobody come"}. I know what that's like.`,
+      isAlive("tomas") && state.recovered.tomas && `\n\nTomas: Then he's been sitting out there ${f.priority === "ration" ? "while you all went short, and you thought that he was one of the reasons" : "for nineteen days, listening for you"}. I used to hold my breath, to hear better.`,
       isAlive("lena") && `\n\nLena: Nineteen days of his own breath. ${f.crisis === "self" ? "You had four minutes of it, and you couldn't do up your buttons. " : ""}Go and get him.`);
     if (isAlive("lena") && state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
@@ -88,7 +88,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
         : `Elias did all of it. Two people offered him a rest, and he told each of them that he was nearly there.`
       : `You did it an hour each. Nobody talked.`}
 
-A piece of the wall lies on the deck, ticking. The air in there has been breathed too often. Then a roll of paper comes out, and another: nineteen days of star charts, one every four hours, all worked out by hand. There wasn't anybody that he could send them to.
+A piece of the wall lies on the deck, ticking. A roll of paper comes out through the hole, and then another. It's nineteen days of star charts, one every four hours, all worked out by hand.
 
 After the last roll there's a man. He looks at the edge of the hole, and runs his thumb along it.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has. SUN-FEWER-TAPS-01: one of these, and Tomas.
@@ -103,7 +103,7 @@ After the last roll there's a man. He looks at the edge of the hole, and runs hi
 
   act3_reckoning_briefing: () => {
     const f = state.flags;
-    let t = `Jiro has worked out where you are, to inside forty kilometers, and he has covered the big table with it. ${f.planet === "deferred" ? `There's a planet that you can reach. It's the one from the first sweep, the one you said could wait.` : f.planet !== "committed" ? `There's a planet that you can reach. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
+    let t = `Jiro has covered the big table with charts. He knows where you are, to inside forty kilometers. ${f.planet === "deferred" ? `There's a planet that you can reach. It's the one from the first sweep, the one you said could wait.` : f.planet !== "committed" ? `There's a planet that you can reach. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
 Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day one hundred and eighty-one, counting from the breach, and it closes on day one hundred and eighty-four. There's one line in. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
     t += `\n\nJiro: To land, we'd want ten in the stores, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `I've drawn a small line next to the vault.` : `I'd start putting the ten aside.`}`;
@@ -224,7 +224,7 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
 Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge.
 
 She has been alone on a wreck for six years. She has been following you for eleven months.`;
-    if (mira) t += `\n\nMira: We can meet her once. If we miss her, there isn't a second time. It takes fuel, and we don't get it back.
+    if (mira) t += `\n\nMira: I can put us beside her once. If I miss, we've spent the fuel, and she's still out there.
 
 Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
     else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power. ${f.power === "cut" ? `The lights that you cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;

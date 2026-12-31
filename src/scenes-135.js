@@ -41,7 +41,7 @@ function monthsWho() {
 // The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `Lena: That's a boot. That's dreadful. He'll live, but he won't thank you.\n\nYou do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
+    `Lena: That's a boot. That's dreadful. He'll live. If Elias asks, you taught yourself.\n\nYou do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
     `Lena: Good. That's two of us who can.\n\nShe has been sitting down for all of this, and she'd like you not to mention it.`],
   elias: ["Elias. He was teaching you to fall over.",
     `Elias: Everybody wants to learn how to hit. Nobody learns how to fall.\n\nSo you fall over every evening, for an hour, off a box. In the last week he pushes you in the queue for supper. You go down, and you come up again, and you've still got the bowl.`,

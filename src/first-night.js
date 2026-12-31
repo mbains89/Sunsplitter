@@ -67,7 +67,7 @@ const NIGHT_CLUES = {
   push: { at: "act3_reckoning_pattern", next: "act3_reckoning_heading", shows: "outside",
     see: () => isAlive("mira") ? `Mira has scrolled back past all of it, to the first night. "There's this as well," she says. "I logged it as the breach. I've never liked it."`
       : `Further back in the same log is the first night. Somebody has written BREACH against it. It's the wrong shape.`,
-    get look() { return isAlive("mira") ? "\"What's wrong with it?\"" : "Look at the shape of it."; },
+    get look() { return isAlive("mira") ? "\"What's wrong with BREACH?\"" : "Look at the shape of it."; },
     get reply() {
       return isAlive("mira") ? [{ who: "mira", text: `"A strike goes straight through. It's over before the needle moves," says Mira. "This leaned on us. Something heavy came up against door six at four meters a second, and it went on leaning until the ring let go."` },
         { who: "mira", text: `She shuts the log. "I don't know what does that," she says. "I wrote BREACH because there was a box."` }]

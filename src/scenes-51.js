@@ -22,7 +22,7 @@ registerScenes({
     // SUN-SELA-ARC-01: after she has found out what the rest of the package was for. An older save hasn't, and hears only the hand-off.
     text: () => `Sela is taking a filter out of the crate. There's a stencil on the side of it, with the name of a congregation, and a number. It's enough for thousands.
 
-${listKnown() ? `"They are good filters," says Sela. "I have looked at every one of them. I thought that there might be something the matter with them, and there is not. They sent the ship good air, and they sent me to mark where it should be cut. I do not think that it was the same people who did the packing."
+${listKnown() ? `"They are good filters," says Sela. "I have looked at every one of them. They sent the ship good air, and they sent me to mark where it should be cut. I do not think that it was the same people who did the packing."
 
 She holds one up to the lamp, and looks through it.
 
