@@ -64,6 +64,7 @@ Elias shut that hatch on the pad, with people still in the tube, because an orde
 So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? You put in his number for him.
 
 ${shipReply()}
+
 ${shipWants()}`;
       return `${toldAgain() ? `Elias: Commander. Tube 3. When you've a minute.\n\nHe has never in his life said when you've a minute. He's looking at the panel by the hatch, the one for reporting faults.`
         : `Elias is at the hatch where Tube 3 used to be. He isn't checking it. That's how you know that something has happened. There's a panel beside it, for reporting faults.`}
