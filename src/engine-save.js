@@ -560,8 +560,8 @@ function validImportedSnapshot(data) {
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
     want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
-    wire: ["shut", "space", "woke"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
-    red_light: ["held", "sent", "moved"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm"], good_night_end: ["you", "all", "log"],
+    wire: ["shut", "space", "woke", "beer"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved", "hands"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word"], good_night_end: ["you", "all", "log"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01

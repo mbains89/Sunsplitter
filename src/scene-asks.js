@@ -107,6 +107,11 @@ const SCENE_ASKS = {
     { who: "mira", say: "What's the reserve for?", answer: "Mira: This. It's the last cold that we've got. If it happens again, there won't be anything to put in." },
     whyNotHere("mira", "Why won't you go in?", { who: "mira", say: "How sure are you about the suit?", answer: "Mira: Very. I'd like to be wrong. I went through it looking for where I was wrong." })
   ],
+  // SUN-OPINIONS-03: only from somebody who's wary of you.
+  wire: () => [whyNotHere("amara", "Why won't you come out?")].filter(Boolean),
+  rounded: () => [whyNotHere("jiro", "Why won't you give it to me?")].filter(Boolean),
+  red_light: () => [whyNotHere("sela", "Why won't you, with me?")].filter(Boolean),
+  good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
     { who: "elias", say: "What would you do?", answer: "Elias: Pick one. Then not talk about the other one until it's over." }
