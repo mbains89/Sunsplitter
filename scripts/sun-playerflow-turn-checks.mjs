@@ -98,6 +98,11 @@ async function afterTheAnswer(page) {
   assert.equal(now.crew, aboard - 1, "and then it falls");
   assert.ok(now.alone, "the picture alone"); await readOn();
   assert.ok(await page.evaluate(() => TURN_DIED.act3_lethal_lena_end.test(turnPages[turnAt].els.map(el => el.textContent).join(" "))), "with the words");
+  // "Show all" on an answer that comes before free time: the rest of it, and the faces under it.
+  await page.evaluate(() => { showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); state.scene = "lives_back"; makeChoice({ text: "Go.", next: "crew_walk", reply: "Nobody answers." }); });
+  assert.ok(!await page.locator("#free-time").isVisible(), "the faces wait for the answer");
+  await page.locator("#reveal-all").tap();
+  assert.ok(await page.locator("#free-time .face-now").count() > 0 && await page.locator("#free-time .face-now").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
 }
 // The card about the top bar, and the form for the log on a first run.
 async function firstOrders(browser, home) {

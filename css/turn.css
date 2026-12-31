@@ -162,5 +162,6 @@
 #app.free-time #main.turn #choices { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0; }
 #app.free-time #main.turn #choices > * { grid-column: 1 / -1; }
 #app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: center; }
-#app.free-time #main.turn .free-more { display: none; }
+#app.free-time #main.turn :is(.free-more, #choices-more) { display: none; }
 #app.free-time #main.turn .scene-text { order: 3; margin-top: 16px; color: var(--dim); }
+#app.free-time.turn-whole #main.turn .scene-text { order: 0; margin: 0 0 16px; }

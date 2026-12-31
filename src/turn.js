@@ -360,6 +360,11 @@ function turnShowWhole() {
   turnMapsAt(1);
   for (const el of [...turnMaps(), ...turnText().children]) el.classList.remove("turn-past", "turn-ahead", "reveal-hidden");
   document.getElementById("app").classList.toggle("turn-whole", over);
+  if (over && freeTimeOn()) {
+    // The rest of an answer, and under it the faces: without them there would be nobody to go to.
+    turnFaces();
+    return turnText().querySelectorAll(".choice-reply, #choice-made").forEach(el => el.classList.remove("turn-past"));
+  }
   if (!over) return;
   main.scrollTop = next ? next.offsetTop - 8 : 0;
   turnHome = 0;
