@@ -422,6 +422,9 @@ function eventHandoff(id) {
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
 //   (the scene a moment is standing in front of, cleared by lives_back). SUN-LAST-STRETCH-01: lives_last (the last second half that played, a key of LIVES_SECOND). Read by that group, time_pass, the Lena and
 //   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
+// SUN-BIG-ORDERS-01 (L-114), src/big-orders.js and src/shorter-run.js: orders ("big" in a run that plays with fewer choices; no
+//   flag in an older one, which plays as it did), early_side, side_long, side_small and side_turn (the side stories that this run
+//   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
 //   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;

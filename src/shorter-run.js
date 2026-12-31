@@ -6,6 +6,7 @@
 
 // By the names of the moments that start or carry each story: LIVES_BEATS and LATER_SCENES (scenes-77.js and scenes-80.js).
 const SIDE_EARLY = { aside: [], evening: [], mouse: [], hum: [], birthday: [], locked: [], life: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon", "cat"], almost: [] };
+const SIDE_MANY = ["aside", "life"]; // six stories behind each of these, so one of the two is there in every other run
 const SIDE_LONG = {
   sofa: ["sofa", "sofa_new", "sofa_out"], tap: ["tap", "tap_part"], rob: ["rob", "rob_back", "rob_left"], lander: ["lander", "lander_down"],
   roll: ["roll_one", "roll_two", "roll_three"], dream: ["dream_one", "dream_two", "dream_three"], tooth: ["tooth_one", "tooth_two", "tooth_three"],
@@ -39,7 +40,8 @@ function drawBigOrders() {
   const pick = (keys, had) => { const fresh = keys.filter(key => !had.includes(key)); return fresh.length ? fresh[Math.floor(chance() * fresh.length)] : [...keys].sort((a, b) => had.indexOf(b) - had.indexOf(a))[0]; };
   f.orders = "big";
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
-  f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(Object.keys(SIDE_EARLY).filter(key => key !== "almost"), was);
+  const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
+  f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(early, was);
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
   f.side_turn = pick(Object.keys(SIDE_TURN), was);
